@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Pop-up announcement: Littlefoot Matcha at North Hills, Raleigh NC, Saturday 28 November 2026, 10am-2pm (data/events.json,
+     source https://littlefootmatcha.com/pages/find-us, confidence "confirmed"; Small Business Saturday).
+     The date, the time and the place are the type; Littlefoot's own logo (small lockup, its own near-black); Mattie walking
+     over is the drawn element. Words on the image: 8 (Pop-up, Saturday, 28, November, 10–2, North Hills, Raleigh). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .logo { left: 72px; top: 76px; width: 300px; height: auto; display: block; }
+  .kicker { right: 72px; top: 80px; color: var(--matcha); }
+  .day { left: 72px; top: 200px; font-size: 132px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .num { left: 44px; top: 340px; font-size: 640px; line-height: 0.8; color: var(--matcha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.05em; white-space: nowrap; }
+  .mon { left: 880px; top: 372px; font-size: 104px; line-height: 1; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .rule { left: 72px; top: 916px; width: 936px; color: var(--ink); }
+  .time { left: 66px; top: 944px; font-size: 156px; line-height: 1; color: var(--ink); white-space: nowrap; letter-spacing: -0.035em; }
+  .place { left: 72px; top: 1112px; font-size: 76px; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+  .mattie { left: 806px; top: 1110px; width: 210px; height: 210px; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="logo" src="assets/littlefoot-logo.svg" alt="Littlefoot Matcha" data-blk>
+  <p class="label kicker" data-blk>Pop-up</p>
+  <p class="disp it day" data-blk>Saturday</p>
+  <p class="disp num" data-blk>28</p>
+  <p class="disp it mon" data-blk>November</p>
+  <div class="rule"></div>
+  <p class="disp time" data-blk>10am–2pm</p>
+  <p class="disp it place" data-blk>North Hills, Raleigh</p>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk1" width="64" height="64"/></svg>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+</div></body></html>

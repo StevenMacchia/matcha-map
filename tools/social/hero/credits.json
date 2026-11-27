@@ -1,0 +1,82 @@
+{
+  "fetched": "2026-11-27",
+  "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
+  "assets": [
+    {
+      "file": "assets/janes-photo.jpg",
+      "post": "post-1-shop",
+      "what": "Jane's Matcha photo: iced matcha latte, whisk, sieve and a pouch on a wooden counter (their og:image)",
+      "source": "https://janesmatcha.com/cdn/shop/files/JanesMatcha2026-87.jpg?v=1771878766",
+      "page": "https://janesmatcha.com/",
+      "licence": "Brand's own promotional image (og:image on their site), used to feature the brand; credit 'Photo: janesmatcha.com'. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/janes-logo.png",
+      "post": "post-1-shop",
+      "what": "Jane's Matcha wordmark, primary, green",
+      "source": "https://janesmatcha.com/cdn/shop/files/LOGO_PRIMARY_PLAIN_JANE_3.png?v=1771880499",
+      "page": "https://janesmatcha.com/",
+      "licence": "Brand's own logo from its site header, shown unaltered to identify the brand (nominative use); credit 'Logo: janesmatcha.com'."
+    },
+    {
+      "file": "assets/littlefoot-logo.svg",
+      "post": "post-2-popup",
+      "what": "Littlefoot Matcha wordmark (SVG, near-black)",
+      "source": "https://littlefootmatcha.com/cdn/shop/files/Layer_1.svg?v=1739348728",
+      "page": "https://littlefootmatcha.com/",
+      "licence": "Brand's own logo from its site header, unaltered (nominative use); credit 'Logo: littlefootmatcha.com'."
+    },
+    {
+      "file": "assets/beanflower-logo.webp",
+      "post": "post-5-new",
+      "what": "The Bean Flower wordmark, dark green (served as WebP from Squarespace's CDN)",
+      "source": "https://images.squarespace-cdn.com/content/v1/66171be8692e6a252c294096/bb72446e-f84a-49e6-9984-9a15b3d2f262/logo_bean+flower+final-07.png?format=1500w",
+      "page": "https://thebeanflower.com/",
+      "licence": "Brand's own logo from its site header, cropped to the wordmark's own bounds, colours unaltered (nominative use); credit 'Logo: thebeanflower.com'."
+    },
+    {
+      "file": "assets/map-seattle.png",
+      "post": "post-4-city",
+      "what": "Live map screenshot, Seattle, 47.613,-122.322 zoom 13.3, 48 pins, app chrome hidden",
+      "source": "https://matchamap.app/?at=47.613,-122.322,13.3",
+      "page": "https://matchamap.app/",
+      "licence": "Our own app. Basemap: OpenFreeMap tiles, map data © OpenStreetMap contributors (ODbL); credit both in the caption."
+    },
+    {
+      "file": "assets/map-raleigh.png",
+      "post": "post-3-weekend",
+      "what": "Live map screenshot, Raleigh, 35.84,-78.70 zoom 11, a 216 px strip used as texture",
+      "source": "https://matchamap.app/?at=35.84,-78.70,11",
+      "page": "https://matchamap.app/",
+      "licence": "Our own app. Basemap: OpenFreeMap tiles, map data © OpenStreetMap contributors (ODbL); credit both in the caption."
+    },
+    {
+      "file": "fonts/fraunces.woff2, fonts/fraunces-italic.woff2",
+      "post": "all",
+      "what": "Fraunces variable (Undercase Type), latin subset",
+      "source": "https://fonts.googleapis.com/css2?family=Fraunces (fonts.gstatic.com/s/fraunces/v38)",
+      "licence": "SIL Open Font License 1.1"
+    },
+    {
+      "file": "fonts/instrument-sans.woff2, fonts/instrument-sans-italic.woff2",
+      "post": "all",
+      "what": "Instrument Sans variable (Instrument), latin subset",
+      "source": "https://fonts.googleapis.com/css2?family=Instrument+Sans (fonts.gstatic.com/s/instrumentsans/v4)",
+      "licence": "SIL Open Font License 1.1"
+    },
+    {
+      "file": "(drawn at build) drink cartoons: Iced Matcha Latte, Matcha Milk Tea, Matcha Limeade",
+      "post": "post-1-shop, post-5-new",
+      "what": "Drink engine drawings (tools/illustrate/drink.js via tools/social/drinks.js drinkSvg). The Bean Flower's two names are from its own menu (data/shops-south-durham-bean-flower.json); Jane's has no menu in our data, so its drawing is the iced matcha latte in its own photo.",
+      "source": "this repo",
+      "licence": "Ours"
+    },
+    {
+      "file": "(inlined at build) Mattie: m-happy, m-walk1",
+      "post": "all",
+      "what": "Mascot symbols from site/characters.svg",
+      "source": "this repo",
+      "licence": "Ours"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Weekend roundup: Raleigh, Friday 27 to Sunday 29 November 2026, every pop-up data/events.json holds for city "Raleigh"
+     in those three days (6 dates from 3 brands). Typography-led listing; a hard-edged strip of the live map at Raleigh
+     (assets/map-raleigh.png, matchamap.app at 35.84,-78.70 z11) runs down the right edge as texture.
+     Headline words: 3 (This weekend, Raleigh); the listing is data. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 864px; top: 0; width: 216px; height: 1350px; background: url(assets/map-raleigh.png) -548px 0 / 1080px 1350px no-repeat; }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .head { left: 64px; top: 124px; font-size: 168px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 330px; width: 744px; }
+  .day { display: flex; align-items: baseline; gap: 24px; border-top: 2px solid var(--ink); padding-top: 14px; margin-top: 22px; }
+  .day:first-child { margin-top: 0; }
+  .day h2 { margin: 0; font-size: 60px; line-height: 1.05; color: var(--ink); }
+  .row { display: grid; grid-template-columns: 184px 1fr; column-gap: 24px; margin-top: 12px; }
+  .t { font: 600 40px/1.2 "Instrument Sans", sans-serif; color: var(--matcha); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .b { font: 600 40px/1.2 "Instrument Sans", sans-serif; color: var(--ink); }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--ink); opacity: .78; }
+  .sig { left: 528px; top: 60px; width: 288px; justify-content: flex-end; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <div class="map"></div>
+  <p class="label kicker" data-blk>This weekend</p>
+  <p class="disp it head" data-blk>Raleigh</p>
+  <div class="list" data-blk>
+    <div class="day"><h2 class="disp it">Friday 27</h2></div>
+    <div class="row"><span class="t">10–2</span><div><div class="b">Saikō Matcha House</div><div class="v">MODE at The Village District</div></div></div>
+    <div class="row"><span class="t">12–4</span><div><div class="b">amatō</div><div class="v">Maynard Crossing</div></div></div>
+    <div class="day"><h2 class="disp it">Saturday 28</h2></div>
+    <div class="row"><span class="t">10–2</span><div><div class="b">Littlefoot Matcha</div><div class="v">North Hills</div></div></div>
+    <div class="row"><span class="t">10:30–3</span><div><div class="b">amatō</div><div class="v">Maynard Crossing</div></div></div>
+    <div class="row"><span class="t">11–3</span><div><div class="b">Saikō Matcha House</div><div class="v">Maeve at The Village District</div></div></div>
+    <div class="day"><h2 class="disp it">Sunday 29</h2></div>
+    <div class="row"><span class="t">10:30–3</span><div><div class="b">amatō</div><div class="v">Maynard Crossing</div></div></div>
+  </div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

@@ -1,0 +1,28 @@
+/* Matcha Map hero posts: the shared tokens of docs/SOCIAL-DESIGN.md. Each post-*.html composes its own page on top. */
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: normal; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-italic.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: italic; }
+
+:root {
+  --matcha: #3E6B35; --cream: #FBF5E9; --ink: #2A1D16; --usucha: #DCE8C6; --hojicha: #B4622D;
+  --m: 72px; --g: 24px; --col: 56px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--cream); }
+.canvas { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--cream); color: var(--ink);
+  font-family: "Instrument Sans", sans-serif; font-kerning: normal; text-rendering: geometricPrecision; -webkit-font-smoothing: antialiased; }
+.canvas > * { position: absolute; margin: 0; }
+
+.disp { font-family: "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 0; font-weight: 500; letter-spacing: -0.02em; }
+.disp.it { font-style: italic; font-weight: 400; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
+.label { font: 600 36px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; }
+.body { font: 500 40px/1.25 "Instrument Sans", sans-serif; }
+
+/* the signature: Mattie and the name, once per post */
+.sig { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
+.sig svg { width: 68px; height: 68px; flex: none; }
+.sig span { font: 500 40px/1 "Fraunces", serif; font-variation-settings: "opsz" 48, "SOFT" 100; letter-spacing: -0.01em; }
+
+.rule { height: 0; border-top: 2px solid currentColor; }
+.drink svg { width: 100%; height: 100%; display: block; overflow: visible; }
