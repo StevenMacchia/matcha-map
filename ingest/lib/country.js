@@ -62,3 +62,21 @@ export function tzOf(row) {
   if (c === "MX") return lng < -114.5 ? "America/Tijuana" : lng > -88.5 ? "America/Cancun" : "America/Mexico_City";
   return null;
 }
+
+// Countries whose addresses have no street numbers (a building or area name is the address): a place there needs a street line, not a digit.
+export const ADDRESS_NUMBER_OPTIONAL = new Set(["AE", "SA", "QA", "KW", "BH", "OM"]);
+export const hasStreetLine = (country, street) => {
+  const s = String(street || "").trim();
+  return !!s && (ADDRESS_NUMBER_OPTIONAL.has(country) || /[0-9]/.test(s));
+};
+
+// Overture prints a locality in the local script. A city page and a card need the Latin name; these are the ones seen in the markets so far.
+const CITY_LATIN = { "دبي": "Dubai", "أبوظبي": "Abu Dhabi", "ابوظبي": "Abu Dhabi", "الشارقة": "Sharjah", "عجمان": "Ajman" };
+export const cityLatin = (c) => CITY_LATIN[String(c || "").trim()] || c;
+
+// An address Overture prints in capitals ("436 ECCLESALL ROAD") is title-cased; mixed case is left alone. A short token with a digit ("1C", "W1D") stays upper case.
+export const tidyAddress = (a) => {
+  const s = String(a || "").trim();
+  if (!s || /[a-z]/.test(s)) return s;
+  return s.toLowerCase().replace(/(^|[\s\-'’.(])([a-zà-ÿ])/g, (m, pre, ch) => pre + ch.toUpperCase()).replace(/\b(\d+[a-z]{1,2})\b/g, (m) => m.toUpperCase());
+};

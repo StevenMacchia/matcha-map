@@ -56,3 +56,47 @@ Events: `country` and optional `region` are in the event schema (`data/schema/ev
 4. Events and metrics.
 
 Each rung is one commit on `lane-international`; reports go to the command center with before and after counts per country.
+
+## First markets (rung 2, 2026-11-28)
+
+How the rows were found: `npm run shops:overture -- --pull-intl --scope 2` reads the Overture places Parquet (release 2026-11-18.0) by the bounding boxes in `ingest/lib/shops/markets-intl.js` and keeps places whose name says matcha (Latin, 抹茶, マッチャ, 말차) or is one of the matcha-first chains, by Overture's own `addresses[1].country`. `npm run shops:overture -- --build-intl --scope 2 --confirm` turns them into core `shop` rows in `data/shops-zz-overture-intl-core.json` (the existing pipeline, `npm run shops -- --no-osm --no-brands`, merges them into `data/shops.json`). Same evidence rules as the US: a row is shown with `confirmed_via: "overture"` and `verified: false`; the own-site reader (`confirmCandidate`) reads the shop's own site and, when it prints the address, makes the row `own-site` (verified). Every row keeps its Overture id, coordinates and each source's license; nothing is geocoded (Overture's coordinates are used), nothing is invented, no Google Places and no Yelp data is involved.
+
+Rules that differ from the US pull, and why:
+
+- Confidence: Overture scores smaller markets lower (20 of 31 Dutch matcha places sit at 0.5 to 0.6). A cafe or tea room at 0.6 or more may stand on Overture alone, as in the US. A place at 0.5 to 0.6, a restaurant, bar or hotel named for matcha, or a place with no category is kept only when its own site confirms matcha (3 mentions or 3 distinct matcha drinks).
+- Address: the number may follow the street name ("Prinsengracht 12"). In the UAE (and the Gulf, `ADDRESS_NUMBER_OPTIONAL`) addresses have no street numbers, so a street line is enough.
+- City: Overture prints a locality in the local script; the Arabic UAE names are mapped to Latin (`cityLatin`), capitals are title-cased (`normPlace`, `tidyAddress`).
+- `tz`: every non-US row gets its IANA zone in the slim file (`tzOf` in `ingest/lib/country.js`), so the card's "Open now" runs on the shop's clock.
+
+Counts (shops on the site layer; US 3,893 before and after):
+
+| Scope | Country | Before | After |
+|---|---|---|---|
+| 1 | GB | 0 | 33 |
+| 1 | FR | 0 | 25 |
+| 1 | NL | 0 | 20 |
+| 1 | PL | 0 | 18 |
+| 1 | SG | 0 | 11 |
+| 2 | DE | 0 | 29 |
+| 2 | ES | 0 | 23 |
+| 2 | CA | 0 | 16 |
+| 2 | CH | 0 | 11 |
+| 2 | AT | 0 | 7 |
+| 2 | BE, IT, CZ | 0 | 3 each |
+| 2 | SE | 0 | 2 |
+| 2 | PT, DK, AE | 0 | 1 each |
+| 2 | IE | 0 | 0 (the one candidate has no street address) |
+
+Held back for scope 3 (pulled, not added): JP about 91, MX 16, AU 14, KR 4. "serves" rows outside the US come only after the cities of scopes 1 and 2 all have their shops; none were added.
+
+### What in the readers and the card is US-only
+
+| Where | US assumption | Outside the US |
+|---|---|---|
+| `confirmCandidate` (`ingest/lib/shops/providers.js`) | the printed street number must lead the address and match; the zip compares the first 5 characters | a number after the street name is not seen, and UK and Dutch postcodes do not compare; the row uses Overture's address (`relaxAddress`) |
+| `extractAddress` text fallback (`ingest/lib/shops/brandsites.js`) | a street suffix (St, Ave, Blvd ...) plus a US state | finds nothing; JSON-LD `streetAddress` and `openingHours` are read anywhere |
+| `matchaDrinks` and `tools/shop-read.js` | English drink names, a price only with `$` | names come through, prices stay null; JP and KR menus are not read |
+| `site/shopcard.js` | the clock came from the state | now `tz` first (fixed) |
+| `site/app.js` distances and tours | miles everywhere: the list ("3 mi"), "Nearest ... mi", the "near you" tour within 60 miles, the nearest listed city within 30 miles (US city list) | stays miles until rung 3 sets km where it is the local unit |
+| Card address line | "street, city, ST" | "street, city" (no state); the postcode is not printed |
+| Phone | printed as the shop gave it | unchanged |

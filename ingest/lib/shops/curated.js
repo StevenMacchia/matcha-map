@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { stateAbbr } from "./merge.js";
-import { normCountry } from "../country.js";
+import { normCountry, hasStreetLine } from "../country.js";
 
 export const STATES = new Set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" "));
 // own-site, instagram-bio, press+site: confirmed (verified). public-page: a non-Yelp public page (ordering page header, Linktree, a market or mall
@@ -89,7 +89,7 @@ const POSTCODE = /^[A-Za-z0-9][A-Za-z0-9 \-]{1,9}$/;
 function checkRowIntl(r, country) {
   const name = str(r?.name), source_url = http(r?.source_url), address = str(r?.address), city = str(r?.city);
   if (!name) return { held: "no name" };
-  if (!address || !/\d/.test(address)) return { held: "no street address" };
+  if (!address || !hasStreetLine(country, address)) return { held: "no street address" };
   if (!city) return { held: "no city" };
   if (!source_url) return { held: "no public source_url" };
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.read || ""))) return { held: "no read date" };

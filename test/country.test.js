@@ -106,3 +106,31 @@ test("app.js reads the shard from the row's country, with no US assumption", () 
   const app = fs.readFileSync("site/app.js", "utf8");
   assert.match(app, /var c = s\.country \|\| "US"; if \(c !== "US"\) return "intl\/" \+ c;/);
 });
+
+test("a shop outside the US reads its own clock from tz, not the visitor's", async () => {
+  const { hoursTodayHtml } = await import("../site/shopcard.js");
+  const shop = { opening_hours: "Mo-Su 09:00-17:00", country: "GB", tz: "Europe/London" };
+  // 12:00 UTC on a Tuesday is noon in London: open. 03:00 UTC is 3 am there: closed, whatever the machine's zone is.
+  assert.match(hoursTodayHtml(shop, new Date("2026-12-01T12:00:00Z")), /mm-shop-open/);
+  assert.match(hoursTodayHtml(shop, new Date("2026-12-01T03:00:00Z")), /mm-shop-shut/);
+  const sg = { ...shop, country: "SG", tz: "Asia/Singapore" };
+  assert.match(hoursTodayHtml(sg, new Date("2026-12-01T03:00:00Z")), /mm-shop-open/, "3:00 UTC is 11 am in Singapore");
+});
+
+test("tzOf: one-zone countries map straight, big countries by band, US rows have none", async () => {
+  const { tzOf } = await import("../ingest/lib/country.js");
+  assert.equal(tzOf({ country: "NL" }), "Europe/Amsterdam");
+  assert.equal(tzOf({ country: "CA", lat: 49.28, lng: -123.12 }), "America/Vancouver");
+  assert.equal(tzOf({ country: "CA", lat: 43.65, lng: -79.38 }), "America/Toronto");
+  assert.equal(tzOf({ country: "AU", lat: -33.87, lng: 151.2 }), "Australia/Sydney");
+  assert.equal(tzOf({ country: "US", state: "NC" }), null);
+  assert.equal(tzOf({ country: "BR", lat: -23, lng: -46 }), null);
+});
+
+test("the map lifts its US lock for a place abroad and puts it back over the US", () => {
+  const app = fs.readFileSync("site/app.js", "utf8");
+  assert.match(app, /if \(tc && outsideUS\(tc\.lng, tc\.lat\)\) openWorld\(\);/, "moveMap opens the world for a target outside the US");
+  assert.match(app, /if \(!outsideUS\(c\.lng, c\.lat\)\) closeWorld\(\)/, "the lock comes back once the view is over the US");
+  assert.match(app, /if \(WORLD\) return null;/, "no maxBounds in the world view (a full-world box clamps the longitude to 180)");
+  assert.doesNotMatch(app, /setMaxBounds\(\[\[-180/, "never a full-world maxBounds");
+});

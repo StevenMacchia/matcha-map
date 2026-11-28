@@ -16,10 +16,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { shardKey, countryOf } from "./country.js";
+import { shardKey, countryOf, tzOf } from "./country.js";
 
 // `country` rides in the slim row only outside the US (a row with none is a US row), so the US slim list is byte for byte as before.
-export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tier", "opening_hours"];
+export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tz", "tier", "opening_hours"];
 export const DETAIL = ["address", "zip", "website", "instagram", "menu_url", "image_url", "image_credit", "menu_matcha", "menu", "note", "osm_url", "source"];
 
 export const isSiteRow = (s, env = process.env) =>
@@ -33,7 +33,7 @@ const r5 = (n) => Math.round(n * 1e5) / 1e5;
 export function slimRow(s) {
   const o = {};
   for (const k of SLIM) {
-    const v = s[k];
+    const v = k === "tz" ? tzOf(s) : s[k]; // the shop's own clock outside the US (US rows read their state's zone in site/shopcard.js)
     if (!has(v) || (k === "country" && countryOf(s) === "US")) continue;
     o[k] = k === "lat" || k === "lng" ? r5(v) : v;
   }

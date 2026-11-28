@@ -298,6 +298,7 @@
   // Whatever happens in here, the rest of the page goes on (the "nothing broken" rule).
   function lockRange() {
     if (map.isPre || !map.cameraForBounds || !map.setMinZoom) return;
+    if (WORLD) { try { map.setMinZoom(1.5); map.setMaxBounds(null); } catch (e) { /* keep the box */ } return; }
     try {
       var cam = map.cameraForBounds(HOME, { padding: 16 });
       if (cam && isFinite(cam.zoom)) { map.setMinZoom(Math.max(1, Math.min(4, cam.zoom - 0.25))); if (map.setMaxBounds) map.setMaxBounds(rangeFor(cam.zoom)); }
@@ -308,7 +309,15 @@
   // The range box for this screen (rung 8, 2026-11-23): USA_BOUNDS, grown north and south (or east and west) by just what
   // the screen needs at the lowest zoom allowed. MapLibre raises the zoom until the whole screen fits inside the box, so
   // on a tall phone the unchanged box put the first view on the upper Midwest at zoom 3.2 instead of the home view.
+  // Outside the US (international lane, rung 2): the map opens on the US and stays locked to it, until a move takes it somewhere else
+  // (a shop or pop-up abroad, a country or city chosen, a visitor abroad): then the lock lifts to the whole world, and it comes back when the view is
+  // over the US again. Nothing changes for a visit that stays in the US.
+  var WORLD = false; // no maxBounds in the world view: MapLibre clamps the longitude to 180 when the bounds span the whole world
+  function outsideUS(lng, lat) { return lng < USA_BOUNDS[0][0] || lng > USA_BOUNDS[1][0] || lat < USA_BOUNDS[0][1] || lat > USA_BOUNDS[1][1]; }
+  function openWorld() { if (WORLD) return; WORLD = true; if (!map.isPre) { try { map.setMinZoom(1.5); map.setMaxBounds(null); } catch (e) { /* the real map is built with it */ } } }
+  function closeWorld() { if (!WORLD) return; WORLD = false; lockRange(); }
   function rangeFor(z) {
+    if (WORLD) return null;
     var el = map.getContainer(), h = (el && el.clientHeight) || innerHeight || 0, w = (el && el.clientWidth) || innerWidth || 0;
     var world = 512 * Math.pow(2, Math.max(1, (isFinite(z) ? z : 4) - 0.25)), needX = w / world, needY = h / world;
     var fx = function (lng) { return (lng + 180) / 360; }, fy = function (lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
@@ -1347,6 +1356,8 @@
   });
 
   function moveMap(opts, done) {
+    var tc = opts.center ? maplibregl.LngLat.convert(opts.center) : null;
+    if (tc && outsideUS(tc.lng, tc.lat)) openWorld();
     // Listen first: jumpTo fires moveend before it returns.
     if (done) map.once("moveend", function () { setTimeout(done, 30); });
     if (calm()) { map.jumpTo(opts); } else {
@@ -2046,6 +2057,7 @@
     setTimeout(function () { h.hidden = true; }, 820);
   }
   function setupWhole() {
+    map.on("moveend", function () { if (WORLD) { var c = map.getCenter(); if (!outsideUS(c.lng, c.lat)) closeWorld(); } });
     var b = $("whole"), f = $("place-forget");
     if (b) b.addEventListener("click", function () {
       openedFrom = null; closeCard(true);
