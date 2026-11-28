@@ -53,13 +53,13 @@ export async function recordPageview(kv, request, env, now = new Date()) {
   const vk = await visitorKey(request, env, day);
   let fresh = false;
   try { if (!(await kv.get(vk))) { fresh = true; await kv.put(vk, "1", { expirationTtl: VISITOR_TTL }); } } catch { /* count the view anyway */ }
-  const md = { c: cls === "bot" ? "b" : "h", s: regionOf(request), n: countryOf(request), v: deviceOf(request.headers.get("user-agent") || ""), g: pathGroup(url.pathname), p: url.pathname.slice(0, 90), r: refHost(request), u: fresh ? 1 : 0 };
+  const md = { c: cls === "bot" ? "b" : "h", s: regionOf(request), n: countryOf(request), v: deviceOf(request.headers.get("user-agent") || ""), g: pathGroup(url.pathname), p: url.pathname.slice(0, 90), r: refHost(request), u: fresh ? 1 : 0, h: now.getUTCHours() };
   await kv.put(`mp:${day}:${rand()}`, "1", { expirationTtl: ROW_TTL, metadata: md });
   return md;
 }
 export async function recordFeature(kv, k, v, cls, now = new Date()) {
   if (!FEATURES.includes(k)) return false;
-  await kv.put(`mf:${dayOf(now)}:${rand()}`, "1", { expirationTtl: ROW_TTL, metadata: { k, v: String(v || "").slice(0, 60), c: cls === "bot" ? "b" : "h" } });
+  await kv.put(`mf:${dayOf(now)}:${rand()}`, "1", { expirationTtl: ROW_TTL, metadata: { k, v: String(v || "").slice(0, 60), c: cls === "bot" ? "b" : "h", h: now.getUTCHours() } });
   return true;
 }
 
@@ -123,6 +123,18 @@ export function geoSplit(c) {
   const state = {}, country = {};
   for (const [k, v] of Object.entries(c.state || {})) { if (US_STATES.has(k)) { state[k] = v; country.US = (country.US || 0) + v; } else country[k] = (country[k] || 0) + v; }
   return { ...c, state, country };
+}
+// Hour by hour, newest last, from the raw rows (the day rollups are not touched). Rows written before the "h" field existed cannot be
+// placed in an hour, so every hour before the first row that has one is { t, none: true }: "no data", not zero.
+// pageKeys / featKeys: list() entries ({ name: "mp:<day>:<id>", metadata }) covering the last hours' days.
+export function hourlySeries(pageKeys, featKeys, now = new Date(), hours = 48) {
+  const HR = 3600e3, end = Math.floor(now.getTime() / HR) * HR, start = end - (hours - 1) * HR, bucket = new Map();
+  let first = Infinity;
+  const at = (r) => { const m = r.metadata; if (!m || !Number.isInteger(m.h) || m.h < 0 || m.h > 23) return null; const t = Date.parse(r.name.split(":")[1] + "T00:00:00Z") + m.h * HR; return Number.isFinite(t) ? t : null; };
+  const cell = (t) => { let c = bucket.get(t); if (!c) bucket.set(t, (c = { human: 0, bot: 0, humanVisitors: 0, botVisitors: 0, taps: 0 })); return c; };
+  for (const r of pageKeys) { const t = at(r); if (t == null) continue; first = Math.min(first, t); if (t < start || t > end) continue; const c = cell(t), k = r.metadata.c === "b" ? "bot" : "human"; c[k]++; if (r.metadata.u) c[k + "Visitors"]++; }
+  for (const r of featKeys) { const t = at(r); if (t == null) continue; first = Math.min(first, t); if (t < start || t > end) continue; if (r.metadata.c !== "b") cell(t).taps++; }
+  return Array.from({ length: hours }, (_, i) => { const t = start + i * HR, iso = new Date(t).toISOString().slice(0, 13) + ":00:00Z"; return t < first ? { t: iso, none: true } : { t: iso, ...(bucket.get(t) || { human: 0, bot: 0, humanVisitors: 0, botVisitors: 0, taps: 0 }) }; });
 }
 // perDay: [{ day, counts }] oldest first. Returns the whole payload except map size and run health (the caller adds those).
 export function summarize(perDay, { names = {}, rsvp = { rows: [] }, windows = [7, 30] } = {}) {

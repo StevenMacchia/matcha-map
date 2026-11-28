@@ -15,6 +15,12 @@ KV is eventually consistent and has no atomic increment, so `get -> +1 -> put` o
 
 Finished days are rolled up once, on the first dashboard read after midnight UTC, into `m:<day>:all` (the full counters) plus `m:<day>:state`, `m:<day>:group`, `m:<day>:feature`. After that the dashboard reads one row per past day. Today is always counted live from the raw rows. This replaces the `m:<day>:<dimension>:<value>` layout in the brief: one JSON row per dimension is far fewer writes than one per value.
 
+## Hourly view
+
+Every view and tap row also carries `h`, the UTC hour (0 to 23) it was written in; the row key already has the day. `GET /api/metrics` returns `hourly`: 48 entries, oldest first, one per UTC hour ending with the current one, built on read from the **live rows** of the last three days (`mp:` and `mf:`). The day rollups are not touched and do not carry hours. Each entry is `{ t, human, bot, humanVisitors, botVisitors, taps }` (`humanVisitors` counts rows with the fresh flag, so it is people first seen that hour; `taps` is human feature taps). Rows written before `h` existed cannot be placed in an hour, so every hour before the first row that has one is `{ t, none: true }`: the dashboard shows it as shaded "no data", never as zero. After counting begins, a quiet hour is a real zero. The cost is `list()` calls for two more days of rows on each dashboard read.
+
+On `/m/` the "Visitors per day" card has a Day / Hour toggle (default Day). The hour chart is drawn in the viewer's local time, with local midnight marked and the date beside it, plus one line naming the three busiest local hours of the day over the 48 hours. Half-hour time zones are rounded to the UTC hour boundary.
+
 Cost: one KV write per view plus one per first visit of the day, one write per tap. At 1,000 views a day that is about 1,500 writes. If traffic ever passes the paid plan's limits, sample by writing every Nth bot view.
 
 ## Not counted, on purpose

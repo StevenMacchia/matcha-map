@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { rollup, summarize, lastDays, FEATURES } from "../functions/_lib/metrics.js";
+import { rollup, summarize, lastDays, hourlySeries, FEATURES } from "../functions/_lib/metrics.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
@@ -27,6 +27,15 @@ const perDay = lastDays(30, today).map((day) => ({ day, counts: day === today ? 
 const rsvpRows = pick.flatMap((e, i) => Array.from({ length: 6 - i }, () => ({ event: e.id, at: today + "T12:00:00Z" })));
 const data = summarize(perDay, { names, rsvp: { rows: rsvpRows } });
 data.map = { shops: shops.shops.length, events: evs.length, upcoming: evs.filter((e) => Date.parse(e.end || e.start) >= Date.now()).length };
+// sample hours: counting began 30 hours ago, so the 18 hours before that show as "no data"; busy at lunch and in the evening
+const now = new Date(), hp = [], hf = [], HR = 3600e3;
+for (let k = 0; k < 30; k++) {
+  const t = new Date(Math.floor(now.getTime() / HR) * HR - k * HR), lh = (t.getUTCHours() + 24 - 5) % 24, n = Math.round(2 + 9 * Math.exp(-((lh - 12.5) ** 2) / 8) + 12 * Math.exp(-((lh - 20) ** 2) / 6));
+  for (let i = 0; i < n; i++) hp.push({ name: "mp:" + t.toISOString().slice(0, 10) + ":x", metadata: { c: "h", u: i % 3 === 0 ? 1 : 0, h: t.getUTCHours() } });
+  for (let i = 0; i < (k % 4) + 1; i++) hp.push({ name: "mp:" + t.toISOString().slice(0, 10) + ":x", metadata: { c: "b", u: i === 0 && k % 3 === 0 ? 1 : 0, h: t.getUTCHours() } });
+  for (let i = 0; i < n * 2; i++) hf.push({ name: "mf:" + t.toISOString().slice(0, 10) + ":x", metadata: { k: "pin_tap", c: "h", h: t.getUTCHours() } });
+}
+data.hourly = hourlySeries(hp, hf, now, 48);
 data.run = run; data.sample = true; data.sampleRsvp = true;
 
 const html = read("site/m/index.html")

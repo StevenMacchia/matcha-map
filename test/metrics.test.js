@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { visitorClass, pathGroup, deviceOf, regionOf, refHost, countable, recordPageview, recordFeature, dayCounts, rollup, summarize, lastDays, parseDaily, FEATURES } from "../functions/_lib/metrics.js";
+import { visitorClass, pathGroup, deviceOf, regionOf, refHost, countable, recordPageview, recordFeature, dayCounts, rollup, summarize, lastDays, parseDaily, hourlySeries, FEATURES } from "../functions/_lib/metrics.js";
 import { onRequest } from "../functions/_middleware.js";
 import { onRequestPost as ev, clean } from "../functions/api/ev.js";
 import { onRequestGet as metrics } from "../functions/api/metrics.js";
@@ -144,4 +144,40 @@ test("states and countries are separate lists: US rows count under their state a
   const o = summarize([{ day: "2026-11-26", counts: old }]).windows[7];
   assert.deepEqual(o.states.map((x) => x.name), ["NC"]);
   assert.deepEqual(Object.fromEntries(o.countries.map((x) => [x.name, x.count])), { US: 5, GB: 2, SG: 1 });
+});
+
+test("every page view and feature row records its UTC hour, and nothing else about the row changes", async () => {
+  const kv = fakeKV(), now = new Date("2026-11-27T15:42:00Z");
+  const md = await recordPageview(kv, req("https://matchamap.app/"), {}, now);
+  assert.equal(md.h, 15);
+  await recordFeature(kv, "share", "", "human", new Date("2026-11-27T03:05:00Z"));
+  const p = (await kv.list({ prefix: "mp:" })).keys[0].metadata, f = (await kv.list({ prefix: "mf:" })).keys[0].metadata;
+  assert.equal(p.h, 15); assert.equal(f.h, 3);
+  assert.deepEqual(Object.keys(p).sort(), ["c", "g", "h", "n", "p", "r", "s", "u", "v"]); assert.deepEqual(Object.keys(f).sort(), ["c", "h", "k", "v"]);
+  const d = rollup((await kv.list({ prefix: "mp:" })).keys, (await kv.list({ prefix: "mf:" })).keys);
+  assert.deepEqual(d.views, { human: 1, bot: 0 }); assert.equal(d.feature.share, 1); // the day rollup is unchanged by the hour field
+});
+test("hourly series: 48 hours, people and bots, fresh visitors, taps; hours before the first hour-stamped row are no data, not zero", () => {
+  const now = new Date("2026-11-28T10:30:00Z"), row = (day, h, c = "h", u = 0) => ({ name: "mp:" + day + ":x", metadata: { c, u, h } });
+  const old = { name: "mp:2026-11-26:x", metadata: { c: "h", u: 1 } }; // written before the hour field: cannot be placed
+  const pages = [old, row("2026-11-27", 22), row("2026-11-27", 22, "h", 1), row("2026-11-27", 22, "b", 1), row("2026-11-28", 0), row("2026-11-28", 10, "h", 1), row("2026-11-28", 10)];
+  const feats = [{ name: "mf:2026-11-28:x", metadata: { k: "share", c: "h", h: 10 } }, { name: "mf:2026-11-28:x", metadata: { k: "share", c: "b", h: 10 } }];
+  const hr = hourlySeries(pages, feats, now, 48);
+  assert.equal(hr.length, 48); assert.equal(hr[0].t, "2026-11-26T11:00:00Z"); assert.equal(hr[47].t, "2026-11-28T10:00:00Z");
+  const at = (t) => hr.find((x) => x.t === t);
+  assert.ok(hr.slice(0, 35).every((x) => x.none)); // 2026-11-26T11 .. 2026-11-27T21: before the first hour-stamped row
+  assert.deepEqual(at("2026-11-27T22:00:00Z"), { t: "2026-11-27T22:00:00Z", human: 2, bot: 1, humanVisitors: 1, botVisitors: 1, taps: 0 });
+  assert.deepEqual(at("2026-11-27T23:00:00Z"), { t: "2026-11-27T23:00:00Z", human: 0, bot: 0, humanVisitors: 0, botVisitors: 0, taps: 0 }); // after counting began, a quiet hour is a real zero
+  assert.deepEqual(at("2026-11-28T10:00:00Z"), { t: "2026-11-28T10:00:00Z", human: 2, bot: 0, humanVisitors: 1, botVisitors: 0, taps: 1 }); // bot taps are not counted
+  assert.ok(hourlySeries([], [], now, 48).every((x) => x.none));
+  assert.ok(!hourlySeries([old], [], now, 48).some((x) => !x.none));
+});
+test("/api/metrics returns hourly: 48 hours, the live rows only, all no-data until a row carries an hour", async () => {
+  const kv = fakeKV(), env = { INTAKE: kv, INTAKE_TOKEN: "t".repeat(24), ASSETS: { fetch: async () => new Response("", { status: 404 }) } };
+  const call = async () => (await metrics({ request: new Request("https://matchamap.app/api/metrics", { headers: { authorization: "Bearer " + env.INTAKE_TOKEN } }), env })).json();
+  await kv.put("mp:" + new Date().toISOString().slice(0, 10) + ":old", "1", { metadata: { c: "h", s: "NC", u: 1 } });
+  let j = await call(); assert.equal(j.hourly.length, 48); assert.ok(j.hourly.every((x) => x.none));
+  await recordPageview(kv, req("https://matchamap.app/"), env);
+  j = await call(); assert.equal(j.hourly.length, 48); assert.equal(j.hourly[47].human, 1); assert.ok(!j.hourly[47].none);
+  assert.equal(j.series.length, 30); assert.equal(j.windows[7].views.human, 2); // the day numbers are untouched
 });
