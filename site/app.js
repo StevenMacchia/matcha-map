@@ -314,8 +314,9 @@
   // over the US again. Nothing changes for a visit that stays in the US.
   var WORLD = false; // no maxBounds in the world view: MapLibre clamps the longitude to 180 when the bounds span the whole world
   function outsideUS(lng, lat) { return lng < USA_BOUNDS[0][0] || lng > USA_BOUNDS[1][0] || lat < USA_BOUNDS[0][1] || lat > USA_BOUNDS[1][1]; }
-  function openWorld() { if (WORLD) return; WORLD = true; if (!map.isPre) { try { map.setMinZoom(1.5); map.setMaxBounds(null); } catch (e) { /* the real map is built with it */ } } }
-  function closeWorld() { if (!WORLD) return; WORLD = false; lockRange(); }
+  function zipPlaceholder(abroad) { var z = document.getElementById("zip"); if (z) z.placeholder = abroad ? "City or postcode" : "Zip or city"; }
+  function openWorld() { if (WORLD) return; WORLD = true; zipPlaceholder(true); if (!map.isPre) { try { map.setMinZoom(1.5); map.setMaxBounds(null); } catch (e) { /* the real map is built with it */ } } }
+  function closeWorld() { if (!WORLD) return; WORLD = false; zipPlaceholder(false); lockRange(); }
   function rangeFor(z) {
     if (WORLD) return null;
     var el = map.getContainer(), h = (el && el.clientHeight) || innerHeight || 0, w = (el && el.clientWidth) || innerWidth || 0;
@@ -1805,7 +1806,10 @@
   }
   function distOf(it) { return state.userLoc ? miles(state.userLoc, it.ll) : null; }
 
-  function distHTML(d) { return d != null ? "<span class=\"dist\">" + (d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) + " mi</span>" : ""; }
+  // Kilometres outside the US and the UK (the world view only; a visit in the US never sees them), miles elsewhere.
+  function useKm() { if (!WORLD || map.isPre) return false; var c = map.getCenter(); return !(c.lat > 49.8 && c.lat < 61 && c.lng > -8.7 && c.lng < 1.9); }
+  function distStr(d) { var km = useKm(), u = km ? d * 1.609344 : d; return (u < 10 ? Math.round(u * 10) / 10 : Math.round(u)) + (km ? " km" : " mi"); }
+  function distHTML(d) { return d != null ? "<span class=\"dist\">" + distStr(d) + "</span>" : ""; }
   // A row. grouped: the row sits under its city's "Place not posted yet" heading, so the place line is left out.
   // A city-only event never shows a distance: its pin is the city's centre, not the place.
   function isCityOnly(it) { return it.approx && !it.data.address; }
@@ -1830,7 +1834,7 @@
       return "<button type=\"button\" class=\"row shoprow" + (it.serves ? " shoprow-sv" : "") + "\" data-key=\"" + esc(it.key) + "\"><span class=\"th th-shop\" aria-hidden=\"true\" data-char=\"s-shop\"></span><span class=\"rt\"><strong>" + esc(s.name) + "</strong><span class=\"kindword\">" + (it.serves ? "Matcha on the menu" : "Shop") + "</span><span>" +
         esc([s.address, s.city].filter(Boolean).join(", ") || shopAddress(s)) + "</span>" + (typeof s.note === "string" && /\S/.test(s.note) ? "<span class=\"rownote\">" + esc(s.note.trim().slice(0, 60)) + "</span>" : "") + dist + "</span></button>";
     }
-    var br = window.MatchaCards && window.MatchaCards.row && window.MatchaCards.row(it, { distText: d != null ? (d < 10 ? Math.round(d * 10) / 10 : Math.round(d)) + " mi" : "" });
+    var br = window.MatchaCards && window.MatchaCards.row && window.MatchaCards.row(it, { distText: d != null ? distStr(d) : "" });
     if (br) return br;
     return "<button type=\"button\" class=\"row brandrow\" data-key=\"" + esc(it.key) + "\"><span class=\"th th-mochi\" aria-hidden=\"true\"><span class=\"mochi\"></span></span><span class=\"rt\"><strong>" + esc(it.data.brand) + "</strong>" + kindWord(it.data) + "<span>" +
       esc(it.data.home_city + ", " + it.data.home_state) + "</span>" + dist + "</span></button>";
@@ -1943,7 +1947,7 @@
       vis.concat(visibleShops(), visibleBrands()).forEach(function (it) { if (!it || !it.ll || (it.data && it.data.status === "past")) return; var d = miles(ref, it.ll); if (d < bd) { bd = d; best = it; } });
       if (best) {
         nearestKey = best.key;
-        line += " Nearest: " + placeWord(best) + ", " + Math.round(bd) + " mi.";
+        line += " Nearest: " + placeWord(best) + ", " + distStr(bd) + ".";
       }
     }
     var f = $("empty-feed");

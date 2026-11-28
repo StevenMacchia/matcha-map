@@ -111,7 +111,6 @@ function cityPage(c, k, nearby) {
   if (nearby.length) b += `<section class="cv-sec"><h2>More cities in ${esc(country)}</h2>\n<ul class="pg-chips">\n${nearby.slice(0, 12).map((x) => `<li><a href="/${worldPath(x.cc, x.slug)}">${esc(x.name)}</a> <span class="pg-dim">${plural(x.shops.length, "shop")}</span></li>`).join("\n")}\n</ul>\n<p class="pg-sub"><a href="/${worldPath(c.cc)}">All matcha shops in ${esc(country)}</a></p></section>\n`;
   b += `<p class="pg-cta" data-boiler><a class="pg-btn" href="/add/">Add a shop or pop-up</a></p>\n`;
   b += `<section class="pg-how" data-boiler><h2>How this map works</h2>\n<p>Matcha Map puts matcha shops and pop-ups on one map. Shop places come from Overture Maps and from each shop's own website; hours and menus are read from the shop's own pages. When a shop has not published something, the page says nothing instead of guessing.</p></section>\n`;
-  b += `<a class="cv-sticky" href="/?world=${esc(key)}">Open the map</a>\n`;
   const title = `Matcha shops in ${label}: addresses, hours and directions`;
   const desc = clip(`${plural(n, "matcha shop")} in ${label}: ${andList(names)}${n > 3 ? " and more" : ""}. Addresses, opening hours where posted, and directions on Matcha Map.`, 158);
   const canonical = `${SITE_URL}/${worldPath(c.cc, c.slug)}`;
