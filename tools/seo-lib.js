@@ -111,7 +111,9 @@ const WIN_RE = /[A-Z][a-z]{2} \d{1,2} to [A-Z][a-z]{2} \d{1,2}/g;
 //  2026-11-25 (perf lane): the Google Fonts stylesheet became two preloads of the self-hosted font, and the CSP no longer names fonts.googleapis.com / fonts.gstatic.com.
 const FONT_PRELOADS_RE = /<link rel="preload" href="\/fonts\/mplus-rounded-1c-latin-500\.woff2"[^>]*>\r?\n<link rel="preload" href="\/fonts\/mplus-rounded-1c-latin-700\.woff2"[^>]*>/;
 const FONT_LINK_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">';
-const asBefore = (html) => html.replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
+// the footer's follow line (2026-11-28) is set aside too, so adding it moved no plain page's lastmod
+const FOLLOW_RE = /<p class="pg-follow">[\s\S]*?<\/p>/;
+const asBefore = (html) => html.replace(FOLLOW_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
 const tokens = (t) => t.replace(UPDATED_RE, `$1 ${UPDATED}`).replace(WIN_RE, WIN);
 
 // ---- what a search engine reads from a page (the city-page freeze, test/city-page-seo-freeze.test.js) ----
