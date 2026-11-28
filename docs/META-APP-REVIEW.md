@@ -11,7 +11,7 @@ To be added: **`instagram_content_publish`**, for posting the daily outbox to @m
 ## Before you apply
 
 - [ ] App icon (1024x1024) and the display name "Matcha Map".
-- [ ] **Privacy policy URL:** `https://matchamap.app/privacy/` (replace `STEVEN_EMAIL_HERE` on that page and on `/data-deletion/` first).
+- [ ] **Privacy policy URL:** `https://matchamap.app/privacy/` (replace `contact@matchamap.app (filled 2026-11-28)` on that page and on `/data-deletion/` first).
 - [ ] **Data deletion instructions URL:** `https://matchamap.app/data-deletion/`.
 - [ ] App category (Utilities or Lifestyle) and a contact email on the app.
 - [ ] Business verification, if Meta asks for it.
