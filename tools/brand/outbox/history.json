@@ -138,5 +138,50 @@
         "comic"
       ]
     }
+  },
+  "2026-11-29": {
+    "brands": [
+      "cristalesdelrio",
+      "dangomatchaxlittlevscafe",
+      "longevitycitiesmatchawalk",
+      "longevityphiladelphia",
+      "matchamamibar",
+      "matchapandacaferittenhouse",
+      "matsumatcha.usa",
+      "midorimatcha",
+      "nanasgreentea_usa",
+      "readtalltales",
+      "tatyscoffee",
+      "teamaster.la"
+    ],
+    "shops": [
+      "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+      "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "brand:web-matsu-matcha-ca-los-angeles-547-s-western-ave-13aa5d",
+      "brand:web-midori-matcha-cafe-ca-los-angeles-123-astronau-bf1078",
+      "brand:web-tea-master-matcha-cafe-green-tea-shop-ca-los-a-fcffef",
+      "brand:web-matsu-matcha-ca-los-angeles-107-japanese-villa-6e6466"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "metro": "HI/honolulu",
+      "city": "CA/los-angeles"
+    },
+    "styles": {
+      "feed": [
+        "neon",
+        "washi"
+      ],
+      "story": [
+        "sticker",
+        "frost"
+      ]
+    }
   }
 }

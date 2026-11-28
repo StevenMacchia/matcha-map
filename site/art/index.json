@@ -195,6 +195,57 @@
     }
    }
   },
+  "banana-bread-latte": {
+   "file": "drinks/banana-bread-latte.svg",
+   "text": "banana bread latte",
+   "v": "drink-1.1269cs5.h4q7c1",
+   "spec": {
+    "v": "drink-1",
+    "name": "banana bread latte",
+    "label": "Banana Bread Latte",
+    "seed": 2753004286,
+    "size": "m",
+    "flavors": [
+     "banana"
+    ],
+    "side": "r",
+    "tilt": 3.3,
+    "pose": "m-peek",
+    "toppings": [],
+    "garnish": [],
+    "kind": "drink",
+    "vessel": "tall",
+    "temp": "iced",
+    "layers": [
+     {
+      "c": "#FFE07A",
+      "f": 0.26,
+      "n": "banana"
+     },
+     {
+      "c": "#FFF7EA",
+      "f": 0.3,
+      "n": "milk"
+     },
+     {
+      "c": "#7DB54E",
+      "f": 0.4,
+      "n": "matcha"
+     }
+    ],
+    "blend": "layered",
+    "ice": 3,
+    "fizz": false,
+    "streaks": null,
+    "top": null,
+    "straw": {
+     "c": "#FFE7A0",
+     "c2": "#E0A35A",
+     "w": 9,
+     "a": -2.9
+    }
+   }
+  },
   "banana-latte": {
    "file": "drinks/banana-latte.svg",
    "text": "banana latte",
@@ -7794,6 +7845,52 @@
     }
    }
   },
+  "salted-honey-matcha": {
+   "file": "drinks/salted-honey-matcha.svg",
+   "text": "salted honey matcha",
+   "v": "drink-1.1269cs5.h4q7c1",
+   "spec": {
+    "v": "drink-1",
+    "name": "salted honey matcha",
+    "label": "Salted Honey Matcha",
+    "seed": 2343489555,
+    "size": "m",
+    "flavors": [
+     "honey"
+    ],
+    "side": "l",
+    "tilt": -2.9,
+    "pose": "m-point",
+    "toppings": [],
+    "garnish": [],
+    "kind": "drink",
+    "vessel": "tall",
+    "temp": "iced",
+    "layers": [
+     {
+      "c": "#FFE5AE",
+      "f": 0.55,
+      "n": "milk"
+     },
+     {
+      "c": "#7DB54E",
+      "f": 0.45,
+      "n": "matcha"
+     }
+    ],
+    "blend": "marble",
+    "ice": 2,
+    "fizz": false,
+    "streaks": null,
+    "top": null,
+    "straw": {
+     "c": "#FFFBF0",
+     "c2": "#F28AA5",
+     "w": 9,
+     "a": 1.9
+    }
+   }
+  },
   "salted-vanilla": {
    "file": "drinks/salted-vanilla.svg",
    "text": "salted vanilla",
@@ -7893,6 +7990,38 @@
      "w": 9,
      "a": 4.7
     }
+   }
+  },
+  "shiba-inu-financiers-among-the-sweets": {
+   "file": "drinks/shiba-inu-financiers-among-the-sweets.svg",
+   "text": "shiba inu financiers among the sweets",
+   "v": "drink-1.1269cs5.h4q7c1",
+   "spec": {
+    "v": "drink-1",
+    "name": "shiba inu financiers among the sweets",
+    "label": "Shiba Inu Financiers Among The Swe",
+    "seed": 893302984,
+    "size": "m",
+    "flavors": [],
+    "side": "r",
+    "tilt": -2.2,
+    "pose": "m-peek",
+    "toppings": [],
+    "garnish": [],
+    "kind": "sweet",
+    "temp": "cold",
+    "layers": [],
+    "blend": "solid",
+    "ice": 0,
+    "fizz": false,
+    "streaks": null,
+    "top": null,
+    "straw": null,
+    "colors": [
+     "#FFE9B8"
+    ],
+    "vessel": "plate",
+    "item": "pastry"
    }
   },
   "signature-matcha": {
@@ -9845,15 +9974,6 @@
    "drinks": [
     "black-sesame",
     "hojicha-latte"
-   ]
-  },
-  "09be17d4f788": {
-   "file": "events/09be17d4f788.svg",
-   "text": "{\"brand\":\"Amato\",\"drinks\":[\"banana latte\"]}",
-   "v": "drink-1.1269cs5.h4q7c1",
-   "brand": "Amato",
-   "drinks": [
-    "banana-latte"
    ]
   },
   "09f9bacfc164": {
@@ -13882,6 +14002,16 @@
     "hojicha-latte"
    ]
   },
+  "df42a83f695e": {
+   "file": "events/df42a83f695e.svg",
+   "text": "{\"brand\":\"Central Matcha\",\"drinks\":[\"matcha shot\",\"iced matcha latte\"]}",
+   "v": "drink-1.1269cs5.h4q7c1",
+   "brand": "Central Matcha",
+   "drinks": [
+    "matcha-shot",
+    "iced-matcha-latte"
+   ]
+  },
   "dff4bcf1b2e1": {
    "file": "events/dff4bcf1b2e1.svg",
    "text": "{\"brand\":\"Creator’s Kitchen\",\"drinks\":[\"iced matcha latte\"]}",
@@ -13955,6 +14085,15 @@
     "iced-matcha-latte"
    ]
   },
+  "e4686654c3db": {
+   "file": "events/e4686654c3db.svg",
+   "text": "{\"brand\":\"SugarbyShelly\",\"drinks\":[\"cookie\"]}",
+   "v": "drink-1.1269cs5.h4q7c1",
+   "brand": "SugarbyShelly",
+   "drinks": [
+    "cookie"
+   ]
+  },
   "e499ad0219d3": {
    "file": "events/e499ad0219d3.svg",
    "text": "{\"brand\":\"Emily Lorem\",\"drinks\":[\"ube ice cream\"]}",
@@ -13971,16 +14110,6 @@
    "brand": "Ruma Latte",
    "drinks": [
     "strawberry-matcha"
-   ]
-  },
-  "e515c047c297": {
-   "file": "events/e515c047c297.svg",
-   "text": "{\"brand\":\"Central Matcha\",\"drinks\":[\"matcha shot\",\"iced matcha latte\"]}",
-   "v": "drink-1.1269cs5.h4q7c1",
-   "brand": "Central Matcha",
-   "drinks": [
-    "matcha-shot",
-    "iced-matcha-latte"
    ]
   },
   "e5b55337e852": {

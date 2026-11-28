@@ -1,0 +1,778 @@
+{
+  "date": "2026-11-29",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in California",
+      "tag": "Today",
+      "date": "2026-11-29",
+      "city": "Garden Grove",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/garden-grove/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchagardengrove",
+        "#gardengrovefood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "Today in California: Taty's Specialty Coffee & Tea; Matcha Mami Bar, books ✷ gifts ✷ gatherings.\n\nMore matcha in California: https://matchamap.app/city/ca/garden-grove/\n\n#matcha #matchapopup #matchamap #matchagardengrove #gardengrovefood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+            "brand": "Taty's Specialty Coffee & Tea",
+            "kind": "cafe",
+            "sub": "Garden Grove, CA",
+            "drinks": [
+              "Matcha coffee",
+              "matcha"
+            ]
+          },
+          {
+            "id": "9a6762c17c0d",
+            "brand": "Matcha Mami Bar",
+            "kind": "popup",
+            "sub": "From 8 am",
+            "drinks": []
+          },
+          {
+            "id": "c342382925b5",
+            "brand": "books ✷ gifts ✷ gatherings",
+            "kind": "popup",
+            "sub": "10 am to 2 pm",
+            "drinks": [
+              "banana bread latte"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "Today in California",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Taty's Specialty Coffee & Tea",
+          "Matcha Mami Bar, books ✷ gifts ✷ gatherings"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-california",
+      "style": "sticker",
+      "image_url": "https://matchamap.app/social/2026-11-29/01-story-location-california.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "08:30",
+      "title": "Taty's Specialty Coffee & Tea",
+      "tag": "New on the map",
+      "date": "2026-11-29",
+      "city": "Garden Grove",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/garden-grove/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchagardengrove",
+        "#gardengrovefood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "New on the map: Taty's Specialty Coffee & Tea (@tatyscoffee) in Garden Grove, CA. 6427 Westminster Blvd.\n\nMatcha on the menu: Matcha coffee, matcha, classic matcha latte (Oat), matcha einspanner.\n\nFind it and more matcha spots in Garden Grove: https://matchamap.app/city/ca/garden-grove/\n\n#matcha #matchapopup #matchamap #matchagardengrove #gardengrovefood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [
+        "tatyscoffee"
+      ],
+      "brands": [
+        "tatyscoffee"
+      ],
+      "shopId": "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+            "brand": "Taty's Specialty Coffee & Tea",
+            "kind": "cafe",
+            "sub": "Garden Grove, CA",
+            "drinks": [
+              "Matcha coffee",
+              "matcha"
+            ]
+          },
+          {
+            "id": "9a6762c17c0d",
+            "brand": "Matcha Mami Bar",
+            "kind": "popup",
+            "sub": "From 8 am",
+            "drinks": []
+          },
+          {
+            "id": "c342382925b5",
+            "brand": "books ✷ gifts ✷ gatherings",
+            "kind": "popup",
+            "sub": "10 am to 2 pm",
+            "drinks": [
+              "banana bread latte"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "Today in California",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Taty's Specialty Coffee & Tea",
+          "Matcha Mami Bar, books ✷ gifts ✷ gatherings"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+        "name": "Taty's Specialty Coffee & Tea",
+        "handle": "tatyscoffee",
+        "city": "Garden Grove",
+        "state": "CA",
+        "address": "6427 Westminster Blvd",
+        "drinks": [
+          "Matcha coffee",
+          "matcha",
+          "classic matcha latte (Oat)",
+          "matcha einspanner"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha coffee",
+              "plain": false
+            },
+            {
+              "name": "matcha",
+              "plain": false
+            },
+            {
+              "name": "classic matcha latte (Oat)",
+              "plain": false
+            },
+            {
+              "name": "matcha einspanner",
+              "plain": false
+            },
+            {
+              "name": "double matcha latte",
+              "plain": false
+            }
+          ],
+          "more": 7
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "02",
+      "name": "02-story-shop-taty-s-specialty-coffee-tea",
+      "style": "sticker",
+      "image_url": "https://matchamap.app/social/2026-11-29/02-story-shop-taty-s-specialty-coffee-tea.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "09:00",
+      "title": "Today in San Diego",
+      "tag": "Today",
+      "date": "2026-11-29",
+      "city": "San Diego",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/san-diego/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchasandiego",
+        "#sandiegofood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in San Diego: 2 matcha pop-ups.\n\nMatcha Mami Bar, from 8 am, The Ranch\nbooks ✷ gifts ✷ gatherings (@readtalltales), 10 am to 2 pm, Tall Tales\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in San Diego on the map: https://matchamap.app/city/ca/san-diego/\n\n#matcha #matchapopup #matchamap #matchasandiego #sandiegofood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [
+        "readtalltales"
+      ],
+      "brands": [
+        "matchamamibar",
+        "readtalltales"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+            "brand": "Taty's Specialty Coffee & Tea",
+            "kind": "cafe",
+            "sub": "Garden Grove, CA",
+            "drinks": [
+              "Matcha coffee",
+              "matcha"
+            ]
+          },
+          {
+            "id": "9a6762c17c0d",
+            "brand": "Matcha Mami Bar",
+            "kind": "popup",
+            "sub": "From 8 am",
+            "drinks": []
+          },
+          {
+            "id": "c342382925b5",
+            "brand": "books ✷ gifts ✷ gatherings",
+            "kind": "popup",
+            "sub": "10 am to 2 pm",
+            "drinks": [
+              "banana bread latte"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "Today in California",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Taty's Specialty Coffee & Tea",
+          "Matcha Mami Bar, books ✷ gifts ✷ gatherings"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "9a6762c17c0d",
+          "brand": "Matcha Mami Bar",
+          "handle": null,
+          "venue": "The Ranch",
+          "venueHandle": null,
+          "address": "2501 Sunset Avenue",
+          "city": "San Diego",
+          "state": "CA",
+          "day": "2026-11-29",
+          "time": "From 8 am",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "c342382925b5",
+          "brand": "books ✷ gifts ✷ gatherings",
+          "handle": "readtalltales",
+          "venue": "Tall Tales",
+          "venueHandle": null,
+          "address": "3131 Adams Avenue",
+          "city": "San Diego",
+          "state": "CA",
+          "day": "2026-11-29",
+          "time": "10 am to 2 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "banana bread latte",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "pastry",
+            "salted honey matcha",
+            "banana bread latte",
+            "shiba-inu financiers among the sweets"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "03",
+      "name": "03-story-today-san-diego",
+      "style": "sticker",
+      "image_url": "https://matchamap.app/social/2026-11-29/03-story-today-san-diego.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Nana's Green Tea",
+      "tag": "Featured shop",
+      "date": "2026-11-29",
+      "city": "Honolulu",
+      "state": "HI",
+      "region": null,
+      "link": "https://matchamap.app/city/hi/honolulu/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchahonolulu",
+        "#honolulufood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Featured: Nana's Green Tea (@nanasgreentea_usa) in Honolulu, HI. 2250 Kalakaua Ave.\n\nWhat they pour: THIS IS MATCHA, Matcha Salted Tiramisu Parfait, Matcha Salted Latte.\n\nFind it and more matcha spots in Honolulu: https://matchamap.app/city/hi/honolulu/\n\n#matcha #matchapopup #matchamap #matchahonolulu #honolulufood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [
+        {
+          "username": "nanasgreentea_usa",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "nanasgreentea_usa"
+      ],
+      "brands": [
+        "nanasgreentea_usa"
+      ],
+      "shopId": "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "HI/honolulu",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+        "name": "Nana's Green Tea",
+        "handle": "nanasgreentea_usa",
+        "city": "Honolulu",
+        "state": "HI",
+        "address": "2250 Kalakaua Ave",
+        "drinks": [
+          "THIS IS MATCHA",
+          "Matcha Salted Tiramisu Parfait",
+          "Matcha Salted Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "THIS IS MATCHA",
+              "plain": false
+            },
+            {
+              "name": "Matcha Salted Tiramisu Parfait",
+              "plain": false
+            },
+            {
+              "name": "Matcha Salted Latte",
+              "plain": false
+            }
+          ],
+          "more": 0
+        },
+        "tier": "shop",
+        "seen": "2026-11-23"
+      },
+      "n": "04",
+      "name": "04-feed-featured-shop-nana-s-green-tea",
+      "style": "neon",
+      "image_url": "https://matchamap.app/social/2026-11-29/04-feed-featured-shop-nana-s-green-tea.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "Today in Pennsylvania",
+      "tag": "Today",
+      "date": "2026-11-29",
+      "city": "Philadelphia",
+      "state": "PA",
+      "region": null,
+      "link": "https://matchamap.app/city/pa/philadelphia/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaphiladelphia",
+        "#philadelphiafood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Today in Pennsylvania: Longevity Philadelphia, Longevity Cities (Matcha Walk), Matcha Panda Cafe – Rittenhouse.\n\nMore matcha in Pennsylvania: https://matchamap.app/city/pa/philadelphia/\n\n#matcha #matchapopup #matchamap #matchaphiladelphia #philadelphiafood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:PA",
+        "rows": [
+          {
+            "id": "1de492414a5e",
+            "brand": "Longevity Philadelphia",
+            "kind": "popup",
+            "sub": "From 10 am",
+            "drinks": []
+          },
+          {
+            "id": "1308b166827f",
+            "brand": "Longevity Cities (Matcha Walk)",
+            "kind": "popup",
+            "sub": "10 am to 12 pm",
+            "drinks": []
+          },
+          {
+            "id": "b808fe47a5d1",
+            "brand": "Matcha Panda Cafe – Rittenhouse",
+            "kind": "popup",
+            "sub": "All day",
+            "drinks": []
+          }
+        ],
+        "place": "Pennsylvania",
+        "title": "Today in Pennsylvania",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Longevity Philadelphia, Longevity Cities (Matcha Walk), Matcha Panda Cafe – Rittenhouse"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "05",
+      "name": "05-story-location-pennsylvania",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-11-29/05-story-location-pennsylvania.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "12:00",
+      "title": "Today in Philadelphia",
+      "tag": "Today",
+      "date": "2026-11-29",
+      "city": "Philadelphia",
+      "state": "PA",
+      "region": null,
+      "link": "https://matchamap.app/city/pa/philadelphia/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaphiladelphia",
+        "#philadelphiafood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Today in Philadelphia: 3 matcha pop-ups.\n\nLongevity Philadelphia, from 10 am, Matcha Panda Cafe - Rittenhouse\nLongevity Cities (Matcha Walk), 10 am to 12 pm, Matcha Panda Cafe, Rittenhouse\nMatcha Panda Cafe – Rittenhouse, all day\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Philadelphia on the map: https://matchamap.app/city/pa/philadelphia/\n\n#matcha #matchapopup #matchamap #matchaphiladelphia #philadelphiafood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [
+        "longevityphiladelphia",
+        "longevitycitiesmatchawalk",
+        "matchapandacaferittenhouse"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:PA",
+        "rows": [
+          {
+            "id": "1de492414a5e",
+            "brand": "Longevity Philadelphia",
+            "kind": "popup",
+            "sub": "From 10 am",
+            "drinks": []
+          },
+          {
+            "id": "1308b166827f",
+            "brand": "Longevity Cities (Matcha Walk)",
+            "kind": "popup",
+            "sub": "10 am to 12 pm",
+            "drinks": []
+          },
+          {
+            "id": "b808fe47a5d1",
+            "brand": "Matcha Panda Cafe – Rittenhouse",
+            "kind": "popup",
+            "sub": "All day",
+            "drinks": []
+          }
+        ],
+        "place": "Pennsylvania",
+        "title": "Today in Pennsylvania",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Longevity Philadelphia, Longevity Cities (Matcha Walk), Matcha Panda Cafe – Rittenhouse"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "1de492414a5e",
+          "brand": "Longevity Philadelphia",
+          "handle": null,
+          "venue": "Matcha Panda Cafe - Rittenhouse",
+          "venueHandle": null,
+          "address": "",
+          "city": "Philadelphia",
+          "state": "PA",
+          "day": "2026-11-29",
+          "time": "From 10 am",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "1308b166827f",
+          "brand": "Longevity Cities (Matcha Walk)",
+          "handle": null,
+          "venue": "Matcha Panda Cafe, Rittenhouse",
+          "venueHandle": null,
+          "address": "2033 Chestnut St, Philadelphia, PA 19103",
+          "city": "Philadelphia",
+          "state": "PA",
+          "day": "2026-11-29",
+          "time": "10 am to 12 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "b808fe47a5d1",
+          "brand": "Matcha Panda Cafe – Rittenhouse",
+          "handle": null,
+          "venue": "",
+          "venueHandle": null,
+          "address": "2033 Chestnut Street",
+          "city": "Philadelphia",
+          "state": "PA",
+          "day": "2026-11-29",
+          "time": "All day",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "06",
+      "name": "06-story-today-philadelphia",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-11-29/06-story-today-philadelphia.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "city",
+      "time": "13:00",
+      "title": "New in Los Angeles",
+      "tag": "City feature",
+      "date": "2026-11-29",
+      "city": "Los Angeles",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/los-angeles/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchalosangeles",
+        "#losangelesfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New on the map in Los Angeles, CA: Matsu Matcha (@matsumatcha.usa), Midori Matcha Cafe (@midorimatcha), Tea Master Matcha Cafe & Green Tea Shop (@teamaster.la), Matsu Matcha (@matsumatcha.usa), and 27 more.\n\nEvery matcha spot in Los Angeles: https://matchamap.app/city/ca/los-angeles/\n\n#matcha #matchapopup #matchamap #matchalosangeles #losangelesfood #cafehopping #localeats\n",
+      "user_tags": [
+        {
+          "username": "matsumatcha.usa",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "username": "midorimatcha",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "username": "teamaster.la",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "matsumatcha.usa",
+        "midorimatcha",
+        "teamaster.la"
+      ],
+      "brands": [
+        "matsumatcha.usa",
+        "midorimatcha",
+        "teamaster.la",
+        "matsumatcha.usa"
+      ],
+      "shopId": null,
+      "group": null,
+      "role": null,
+      "why": "city feature",
+      "metro": "CA/los-angeles",
+      "events": [
+        {
+          "id": "brand:web-matsu-matcha-ca-los-angeles-547-s-western-ave-13aa5d",
+          "brand": "Matsu Matcha",
+          "handle": "matsumatcha.usa",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Los Angeles",
+          "state": "CA",
+          "day": "2026-11-29",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        },
+        {
+          "id": "brand:web-midori-matcha-cafe-ca-los-angeles-123-astronau-bf1078",
+          "brand": "Midori Matcha Cafe",
+          "handle": "midorimatcha",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Los Angeles",
+          "state": "CA",
+          "day": "2026-11-29",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        },
+        {
+          "id": "brand:web-tea-master-matcha-cafe-green-tea-shop-ca-los-a-fcffef",
+          "brand": "Tea Master Matcha Cafe & Green Tea Shop",
+          "handle": "teamaster.la",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Los Angeles",
+          "state": "CA",
+          "day": "2026-11-29",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        },
+        {
+          "id": "brand:web-matsu-matcha-ca-los-angeles-107-japanese-villa-6e6466",
+          "brand": "Matsu Matcha",
+          "handle": "matsumatcha.usa",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Los Angeles",
+          "state": "CA",
+          "day": "2026-11-29",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        }
+      ],
+      "more": 27,
+      "shop": null,
+      "n": "07",
+      "name": "07-feed-city-los-angeles",
+      "style": "washi",
+      "image_url": "https://matchamap.app/social/2026-11-29/07-feed-city-los-angeles.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "cristalesdelrio",
+      "dangomatchaxlittlevscafe",
+      "longevitycitiesmatchawalk",
+      "longevityphiladelphia",
+      "matchamamibar",
+      "matchapandacaferittenhouse",
+      "matsumatcha.usa",
+      "midorimatcha",
+      "nanasgreentea_usa",
+      "readtalltales",
+      "tatyscoffee",
+      "teamaster.la"
+    ],
+    "shops": [
+      "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+      "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "brand:web-matsu-matcha-ca-los-angeles-547-s-western-ave-13aa5d",
+      "brand:web-midori-matcha-cafe-ca-los-angeles-123-astronau-bf1078",
+      "brand:web-tea-master-matcha-cafe-green-tea-shop-ca-los-a-fcffef",
+      "brand:web-matsu-matcha-ca-los-angeles-107-japanese-villa-6e6466"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "neon",
+        "washi"
+      ],
+      "story": [
+        "sticker",
+        "frost"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "metro": "HI/honolulu",
+      "city": "CA/los-angeles"
+    }
+  }
+}
