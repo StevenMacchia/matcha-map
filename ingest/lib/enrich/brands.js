@@ -133,6 +133,17 @@ export function applyOwnPictures(data, root = ".") {
     if (r && r.thumb) { b.picture_local = "img/shops/" + r.thumb; b.picture_page = r.credit.page_url; }
     else { delete b.picture_local; delete b.picture_page; }
   }
+  return fitBudget(data);
+}
+// The file stays under MAX_BYTES (test/brands.test.js, the first-paint budget): when the own pictures push it over, the lowest-followed brands lose their
+// latest posts first, one post at a time, until it fits.
+export function fitBudget(data) {
+  let size = Buffer.byteLength(JSON.stringify(data));
+  if (size <= MAX_BYTES) return data;
+  for (const b of [...(data.brands || [])].filter((x) => (x.recent || []).length).sort((x, y) => (x.followers || 0) - (y.followers || 0))) {
+    while ((b.recent || []).length && size > MAX_BYTES) { size -= Buffer.byteLength(JSON.stringify(b.recent[b.recent.length - 1])) + 1; b.recent = b.recent.slice(0, -1); }
+    if (size <= MAX_BYTES) break;
+  }
   return data;
 }
 export function writeBrands(data, file = OUT) {
