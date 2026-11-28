@@ -354,7 +354,7 @@
   "http://dobrateanc.com/wavl": {
    "host": "dobrateanc.com",
    "brand": "dobrateanc.com",
-   "fetched_at": "2026-11-28T20:50:20.541Z",
+   "fetched_at": "2026-11-28T23:05:38.758Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -4573,7 +4573,7 @@
   "http://www.amausaan.us/": {
    "host": "amausaan.us",
    "brand": "amausaan.us",
-   "fetched_at": "2026-11-28T21:35:14.162Z",
+   "fetched_at": "2026-11-28T23:04:19.814Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -5885,7 +5885,7 @@
   "http://choicejuicery.com/carlsbad-gateway": {
    "host": "choicejuicery.com",
    "brand": "choicejuicery.com",
-   "fetched_at": "2026-11-28T21:35:46.888Z",
+   "fetched_at": "2026-11-28T23:04:19.815Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -6563,7 +6563,7 @@
   "http://itsbobatime.com/legacy/stores/show?id=19": {
    "host": "itsbobatime.com",
    "brand": "itsbobatime.com",
-   "fetched_at": "2026-11-28T21:36:11.849Z",
+   "fetched_at": "2026-11-28T23:04:19.816Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -6908,9 +6908,20 @@
   "http://mightybeancoffeeco.com/": {
    "host": "mightybeancoffeeco.com",
    "brand": "mightybeancoffeeco.com",
-   "fetched_at": "2026-11-28T21:36:19.692Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:04:19.816Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.mightybeancoffeeco.com/uploads/b/bc8ce6a0-7e1a-11ec-b515-37e7d0ebaf15/icon_180x180_ios.png?width=180",
+    "page_url": "http://mightybeancoffeeco.com/",
+    "fetched_at": "2026-11-28T23:04:25.823Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3886,
+    "sha": "bddc9ea1958028b5315b632503aee7de4a9c476c27b4636859c1a3b90e0fb0b8",
+    "file": "bddc9ea19580.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -6926,10 +6937,33 @@
   "http://mugscoffeeroasters.com/": {
    "host": "mugscoffeeroasters.com",
    "brand": "mugscoffeeroasters.com",
-   "fetched_at": "2026-11-28T21:36:20.268Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:04:19.817Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.mugscoffeeroasters.com/uploads/b/e8235de0-6a7b-11ea-bdda-fd5222fabad8/icon_180x180_ios_MTQ4ND.png?width=180",
+    "page_url": "http://mugscoffeeroasters.com/",
+    "fetched_at": "2026-11-28T23:04:26.046Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3410,
+    "sha": "b8498d4ac4a16384c470214c0206f26c946125d9223f1982a28425ad5d013695",
+    "file": "b8498d4ac4a1.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.mugscoffeeroasters.com/uploads/b/e8235de0-6a7b-11ea-bdda-fd5222fabad8/1_NTUzMD.png",
+    "page_url": "http://mugscoffeeroasters.com/",
+    "fetched_at": "2026-11-28T23:04:29.567Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 561,
+    "bytes": 12752,
+    "sha": "c3199a54793177be300eaabbdce552e5c1192b23b1ebd777e380dd947f0a1bf6",
+    "file": "c3199a547931.webp",
+    "thumb": "t/c3199a547931.webp"
+   },
    "rejected": []
   },
   "http://mensho.tokyo/": {
@@ -7361,27 +7395,72 @@
   "http://strawandspoon.com/": {
    "host": "strawandspoon.com",
    "brand": "strawandspoon.com",
-   "fetched_at": "2026-11-28T21:36:35.472Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:04:19.817Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.strawandspoon.com/uploads/b/e5fb8040-c722-11eb-876c-4d5f7cc2a929/icon_180x180_ios_OTIwOD.png?width=180",
+    "page_url": "http://strawandspoon.com/",
+    "fetched_at": "2026-11-28T23:04:25.827Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 179,
+    "height": 179,
+    "bytes": 2188,
+    "sha": "535c173fe96314973a22882654f376daf50d06afe8c2faf3e40911cc82f0636a",
+    "file": "535c173fe963.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.strawandspoon.com/uploads/b/e5fb8040-c722-11eb-876c-4d5f7cc2a929/main%20logo%20jpg.jpg",
+    "page_url": "http://strawandspoon.com/",
+    "fetched_at": "2026-11-28T23:04:29.390Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 560,
+    "bytes": 7030,
+    "sha": "027ebc03cfb506a2c65d279f2fdaa02bf62e08d30432d57d7feb1a6f9d79cbd0",
+    "file": "027ebc03cfb5.webp",
+    "thumb": "t/027ebc03cfb5.webp"
+   },
    "rejected": []
   },
   "http://taytahcafe.com/": {
    "host": "taytahcafe.com",
    "brand": "taytahcafe.com",
-   "fetched_at": "2026-11-28T21:36:36.013Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:04:20.006Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.taytahcafe.com/uploads/b/06948fc0-a788-11ef-b7ad-15a5e313156a/icon_180x180_ios_NTM5Mj.png?width=180",
+    "page_url": "http://taytahcafe.com/",
+    "fetched_at": "2026-11-28T23:04:25.814Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 2116,
+    "sha": "c0cbe25d08477e35deb5d1260e84d14aa82b417ca543bcd824374227059a972a",
+    "file": "c0cbe25d0847.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
   "http://tearexsf.com/": {
    "host": "tearexsf.com",
    "brand": "tearexsf.com",
-   "fetched_at": "2026-11-28T21:36:36.723Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:04:20.195Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.tearexsf.com/uploads/b/e5da6260-8dcd-11ef-b71d-1bea5b5185ff/icon_180x180_ios_OTA3NT.png?width=180",
+    "page_url": "http://tearexsf.com/",
+    "fetched_at": "2026-11-28T23:04:25.824Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3888,
+    "sha": "c42060d3e7c663ccac566aec2f8493f5b41276371f70508670622d5f41aae3df",
+    "file": "c42060d3e7c6.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -7499,9 +7578,20 @@
   "http://thefreezinpoint.com/": {
    "host": "thefreezinpoint.com",
    "brand": "thefreezinpoint.com",
-   "fetched_at": "2026-11-28T21:36:39.288Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:04:20.285Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.thefreezinpoint.com/uploads/b/c725a820-009b-11ed-969e-ff651456271c/icon_180x180_ios_OTIwMT.png?width=180",
+    "page_url": "http://thefreezinpoint.com/",
+    "fetched_at": "2026-11-28T23:04:26.060Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 2436,
+    "sha": "8397b0fb357f287156469f0df54ca7f19ad970842534e8e1b8c0e6c0ff6875b6",
+    "file": "8397b0fb357f.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -7624,9 +7714,20 @@
   "http://totalbodynutritionbeverlyhills.com/": {
    "host": "totalbodynutritionbeverlyhills.com",
    "brand": "totalbodynutritionbeverlyhills.com",
-   "fetched_at": "2026-11-28T21:36:42.552Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:04:25.814Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.totalbodynutritionbeverlyhills.com/uploads/b/9dedbca0-5ba2-11ed-9850-8304917a86a5/icon_180x180_ios_NzgzMj.png?width=180",
+    "page_url": "http://totalbodynutritionbeverlyhills.com/",
+    "fetched_at": "2026-11-28T23:04:30.933Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 4324,
+    "sha": "234dee23e771fd8c2bf169a0b8cd399086f7e0c4c703bfeff90db9aeab4c09be",
+    "file": "234dee23e771.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -9465,7 +9566,7 @@
   "http://www.itsbobatime.com/legacy/stores": {
    "host": "itsbobatime.com",
    "brand": "itsbobatime.com",
-   "fetched_at": "2026-11-28T21:37:44.360Z",
+   "fetched_at": "2026-11-28T23:04:25.823Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -11997,7 +12098,7 @@
   "http://www.wearesip.com/": {
    "host": "wearesip.com",
    "brand": "wearesip.com",
-   "fetched_at": "2026-11-28T21:40:38.719Z",
+   "fetched_at": "2026-11-28T23:04:25.824Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -12284,7 +12385,7 @@
   "https://7leavescafe.com/locations/segerstrom": {
    "host": "7leavescafe.com",
    "brand": "7leavescafe.com",
-   "fetched_at": "2026-11-28T21:40:41.583Z",
+   "fetched_at": "2026-11-28T23:04:25.896Z",
    "status": "error: HTTP 500",
    "logo": null,
    "photo": null,
@@ -12473,7 +12574,7 @@
   "https://chocolatebash.com/irvine/": {
    "host": "chocolatebash.com",
    "brand": "chocolatebash.com",
-   "fetched_at": "2026-11-28T21:40:48.833Z",
+   "fetched_at": "2026-11-28T23:04:26.060Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -12869,7 +12970,7 @@
   "https://itsbobatime.com/store-locations": {
    "host": "itsbobatime.com",
    "brand": "itsbobatime.com",
-   "fetched_at": "2026-11-28T21:41:05.049Z",
+   "fetched_at": "2026-11-28T23:04:26.358Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -12910,7 +13011,7 @@
   "https://locations.peets.com/ll/US/CA/Aptos/50-Rancho-Del-Mar": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:05.818Z",
+   "fetched_at": "2026-11-28T23:04:26.378Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13015,7 +13116,7 @@
   "https://locations.peets.com/ll/US/CA/Berkeley/2501-Telegraph-Ave_": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:06.354Z",
+   "fetched_at": "2026-11-28T23:04:26.724Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13024,7 +13125,7 @@
   "https://locations.peets.com/ll/US/CA/Corte-Madera/77-Casa-Buena-Dr": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:07.610Z",
+   "fetched_at": "2026-11-28T23:04:27.002Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13033,7 +13134,7 @@
   "https://locations.peets.com/ll/US/CA/Costa-Mesa/424-E_-17th-Street": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:07.960Z",
+   "fetched_at": "2026-11-28T23:04:29.390Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13117,7 +13218,7 @@
   "https://locations.peets.com/ll/US/CA/Davis/231-E-Street": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:08.114Z",
+   "fetched_at": "2026-11-28T23:04:29.567Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13190,7 +13291,7 @@
   "https://locations.peets.com/ll/US/CA/Elk-Grove/7127-Elk-Grove-Blvd": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:09.223Z",
+   "fetched_at": "2026-11-28T23:04:30.724Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13199,7 +13300,7 @@
   "https://locations.peets.com/ll/US/CA/La-Jolla/7910-Girard-Avenue": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:12.035Z",
+   "fetched_at": "2026-11-28T23:04:30.933Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13208,7 +13309,7 @@
   "https://locations.peets.com/ll/US/CA/Lake-Forest/23700-El-Toro-Road": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:14.828Z",
+   "fetched_at": "2026-11-28T23:04:31.172Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13217,7 +13318,7 @@
   "https://locations.peets.com/ll/US/CA/Redondo-Beach/1418-S_-Pacific-Coast-Hwy": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:15.164Z",
+   "fetched_at": "2026-11-28T23:04:35.523Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13283,7 +13384,7 @@
   "https://locations.peets.com/ll/US/CA/San-Diego/11922-Bernardo-Plaza-Drive": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:16.673Z",
+   "fetched_at": "2026-11-28T23:04:39.907Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13356,7 +13457,7 @@
   "https://locations.peets.com/ll/US/CA/San-Francisco/2139-C-Polk-Street": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:17.523Z",
+   "fetched_at": "2026-11-28T23:04:44.143Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13406,7 +13507,7 @@
   "https://locations.peets.com/ll/US/CA/San-Francisco/22-Battery-Street": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:17.801Z",
+   "fetched_at": "2026-11-28T23:04:48.481Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13472,7 +13573,7 @@
   "https://locations.peets.com/ll/US/CA/San-Francisco/2257-Market-Street": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:20.314Z",
+   "fetched_at": "2026-11-28T23:04:52.687Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -13528,7 +13629,7 @@
   "https://locations.peets.com/ll/US/CA/San-Francisco/3419-California-Street": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T21:41:20.344Z",
+   "fetched_at": "2026-11-28T23:04:56.925Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -15347,7 +15448,7 @@
   "https://thinkenergytea.com/": {
    "host": "thinkenergytea.com",
    "brand": "thinkenergytea.com",
-   "fetched_at": "2026-11-28T21:45:44.364Z",
+   "fetched_at": "2026-11-28T23:05:01.225Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -15377,7 +15478,7 @@
   "https://thousandoaksbubbleteashop.com/": {
    "host": "thousandoaksbubbleteashop.com",
    "brand": "thousandoaksbubbleteashop.com",
-   "fetched_at": "2026-11-28T21:45:45.418Z",
+   "fetched_at": "2026-11-28T23:05:01.307Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -15551,7 +15652,7 @@
   "https://www.amausaan.us/": {
    "host": "amausaan.us",
    "brand": "amausaan.us",
-   "fetched_at": "2026-11-28T21:45:49.258Z",
+   "fetched_at": "2026-11-28T23:05:01.336Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -23823,9 +23924,20 @@
   "http://www.breadsnbakes.com/": {
    "host": "breadsnbakes.com",
    "brand": "breadsnbakes.com",
-   "fetched_at": "2026-11-28T22:05:59.022Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:01.373Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.breadsnbakes.com/uploads/b/3610e2c0-0cc5-11ea-a0ab-29fe4644aa3c/icon_180x180_ios_MzM2Mj.png?width=180",
+    "page_url": "http://www.breadsnbakes.com/",
+    "fetched_at": "2026-11-28T23:05:05.894Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 2664,
+    "sha": "29235063a33071fd87242df942bd70a99f701735467f3b57ccbe37e4c14f360c",
+    "file": "29235063a330.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -23906,19 +24018,65 @@
   "http://www.gretabk.com/": {
    "host": "gretabk.com",
    "brand": "gretabk.com",
-   "fetched_at": "2026-11-28T22:06:01.586Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:05:05.481Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.gretabk.com/uploads/b/4f089220-93b5-11eb-91a3-e3e05806590b/icon_180x180_ios.png?width=180",
+    "page_url": "http://www.gretabk.com/",
+    "fetched_at": "2026-11-28T23:05:10.425Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3134,
+    "sha": "25f8f6ca8998aea5385c4d74f438d245359a25f4bc141611b7bbff666e33edf7",
+    "file": "25f8f6ca8998.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.gretabk.com/uploads/b/4f089220-93b5-11eb-91a3-e3e05806590b/Greta.png",
+    "page_url": "http://www.gretabk.com/",
+    "fetched_at": "2026-11-28T23:05:14.638Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 351,
+    "bytes": 3256,
+    "sha": "f194d00459555e5d8ef9293b57c87d1a07a6666dc7d94cd2e11609caeee5111f",
+    "file": "f194d0045955.webp",
+    "thumb": "t/f194d0045955.webp"
+   },
    "rejected": []
   },
   "http://www.hastingstea.com/": {
    "host": "hastingstea.com",
    "brand": "hastingstea.com",
-   "fetched_at": "2026-11-28T22:06:02.092Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:05:05.894Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.hastingstea.com/uploads/b/2c69cac0-67d8-11ea-a084-d997a5b6e1f8/icon_180x180_ios.png?width=180",
+    "page_url": "http://www.hastingstea.com/",
+    "fetched_at": "2026-11-28T23:05:10.493Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3074,
+    "sha": "a77efe993236e9fd5b785708f8a4670d798e7f45cb1c6abcec499c2086479966",
+    "file": "a77efe993236.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.hastingstea.com/uploads/b/2c69cac0-67d8-11ea-a084-d997a5b6e1f8/logo.png",
+    "page_url": "http://www.hastingstea.com/",
+    "fetched_at": "2026-11-28T23:05:15.122Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 560,
+    "bytes": 11700,
+    "sha": "3c456284b87d8504742f0a143d58eba703b5d4e3add55797f086c2b708353705",
+    "file": "3c456284b87d.webp",
+    "thumb": "t/3c456284b87d.webp"
+   },
    "rejected": []
   },
   "http://www.fuelfeverbk.com/": {
@@ -24114,9 +24272,20 @@
   "http://www.littleblackheartcoffee.com/": {
    "host": "littleblackheartcoffee.com",
    "brand": "littleblackheartcoffee.com",
-   "fetched_at": "2026-11-28T22:06:05.111Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:09.713Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.littleblackheartcoffee.com/uploads/b/2993f010-e0bf-11ea-a5c8-8f43d16a5d88/icon_180x180_ios.png?width=180",
+    "page_url": "http://www.littleblackheartcoffee.com/",
+    "fetched_at": "2026-11-28T23:05:14.573Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3180,
+    "sha": "de7bc552dd4a85659efb99e6f0e16f4f3aa23566204e3612bfbc656d0722651a",
+    "file": "de7bc552dd4a.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -24393,7 +24562,7 @@
   "http://www.royalcoffeegroup.com/": {
    "host": "royalcoffeegroup.com",
    "brand": "royalcoffeegroup.com",
-   "fetched_at": "2026-11-28T22:06:11.216Z",
+   "fetched_at": "2026-11-28T23:05:13.928Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -24620,7 +24789,7 @@
   "http://www.t2tea.com/en/us/home": {
    "host": "t2tea.com",
    "brand": "t2tea.com",
-   "fetched_at": "2026-11-28T22:06:14.584Z",
+   "fetched_at": "2026-11-28T23:05:14.056Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -25132,7 +25301,7 @@
   "https://locations.peets.com/ll/US/NY/New-York/853-Broadway": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:06:27.050Z",
+   "fetched_at": "2026-11-28T23:05:14.573Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -25162,7 +25331,7 @@
   "https://matchabar.co/pages/locate": {
    "host": "matchabar.co",
    "brand": "matchabar.co",
-   "fetched_at": "2026-11-28T22:06:27.510Z",
+   "fetched_at": "2026-11-28T23:05:14.638Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -26122,7 +26291,7 @@
   "https://www.blankstreet.com/locations/-/27": {
    "host": "blankstreet.com",
    "brand": "blankstreet.com",
-   "fetched_at": "2026-11-28T22:07:51.154Z",
+   "fetched_at": "2026-11-28T23:05:14.894Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -26373,7 +26542,7 @@
   "https://www.blankstreet.com/locations/-/50": {
    "host": "blankstreet.com",
    "brand": "blankstreet.com",
-   "fetched_at": "2026-11-28T22:08:03.673Z",
+   "fetched_at": "2026-11-28T23:05:14.939Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -26490,7 +26659,7 @@
   "https://www.blankstreet.com/locations/-/69": {
    "host": "blankstreet.com",
    "brand": "blankstreet.com",
-   "fetched_at": "2026-11-28T22:08:39.462Z",
+   "fetched_at": "2026-11-28T23:05:15.122Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -27668,7 +27837,7 @@
   "https://www.wasabi.uk.com/us": {
    "host": "wasabi.uk.com",
    "brand": "uk.com",
-   "fetched_at": "2026-11-28T22:10:34.462Z",
+   "fetched_at": "2026-11-28T23:05:15.211Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -28633,7 +28802,7 @@
   "http://marchebleutx.com/pages/order-ahead": {
    "host": "marchebleutx.com",
    "brand": "marchebleutx.com",
-   "fetched_at": "2026-11-28T22:11:14.260Z",
+   "fetched_at": "2026-11-28T23:05:15.651Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -28946,27 +29115,72 @@
   "http://slowdriptx.com/": {
    "host": "slowdriptx.com",
    "brand": "slowdriptx.com",
-   "fetched_at": "2026-11-28T22:11:24.635Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:05:15.810Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.slowdriptx.com/uploads/b/37547c70-f6dc-11eb-b54c-f1cc0d1fba70/icon_180x180_ios_NzcyNj.png?width=180",
+    "page_url": "http://slowdriptx.com/",
+    "fetched_at": "2026-11-28T23:05:20.727Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 1932,
+    "sha": "9c040237539ad79d34205b4a79c426eba70e223b6263a22771ad2a2fdcefd2a7",
+    "file": "9c040237539a.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.slowdriptx.com/uploads/b/37547c70-f6dc-11eb-b54c-f1cc0d1fba70/slow-drip-tx.jpg",
+    "page_url": "http://slowdriptx.com/",
+    "fetched_at": "2026-11-28T23:05:24.814Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 294,
+    "bytes": 24582,
+    "sha": "3b8ce2d2cfc4b478b9650913afdcbb3e6e119102f84aed7dd8bf10d0cf3639e5",
+    "file": "3b8ce2d2cfc4.webp",
+    "thumb": "t/3b8ce2d2cfc4.webp"
+   },
    "rejected": []
   },
   "http://sunshinesistercoffee.com/": {
    "host": "sunshinesistercoffee.com",
    "brand": "sunshinesistercoffee.com",
-   "fetched_at": "2026-11-28T22:11:24.692Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:18.156Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.sunshinesistercoffee.com/uploads/b/93d3a480-0e50-11ee-9d36-878d9e362fb1/icon_180x180_ios_NzkzMz.png?width=180",
+    "page_url": "http://sunshinesistercoffee.com/",
+    "fetched_at": "2026-11-28T23:05:23.340Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 179,
+    "height": 179,
+    "bytes": 4516,
+    "sha": "44f99f83ef82c12a9aa54d8ff5d1a49a18bae8f076d4c3526b2159d3b78f6a76",
+    "file": "44f99f83ef82.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
   "http://theclovecafe.com/": {
    "host": "theclovecafe.com",
    "brand": "theclovecafe.com",
-   "fetched_at": "2026-11-28T22:11:25.289Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:19.579Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.theclovecafe.com/uploads/b/30604080-e339-11ef-a7d9-111dcdea067e/icon_180x180_ios_MTAwND.png?width=180",
+    "page_url": "http://theclovecafe.com/",
+    "fetched_at": "2026-11-28T23:05:24.321Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 2582,
+    "sha": "5179cfaa29717a012cbe76343600a0ed5dbb7668e46c718feed13794c4122ec5",
+    "file": "5179cfaa2971.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -29540,7 +29754,7 @@
   "http://www.kerbeylanecafe.com/cafe-locations/round-rock/": {
    "host": "kerbeylanecafe.com",
    "brand": "kerbeylanecafe.com",
-   "fetched_at": "2026-11-28T22:11:40.619Z",
+   "fetched_at": "2026-11-28T23:05:22.393Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -29797,8 +30011,8 @@
   "http://www.railwayexpresscoffee.com/": {
    "host": "railwayexpresscoffee.com",
    "brand": "railwayexpresscoffee.com",
-   "fetched_at": "2026-11-28T22:11:49.096Z",
-   "status": "error: HTTP 429",
+   "fetched_at": "2026-11-28T23:05:22.631Z",
+   "status": "social",
    "logo": null,
    "photo": null,
    "rejected": []
@@ -29895,9 +30109,20 @@
   "http://www.steamcraftcoffeeshop.com/": {
    "host": "steamcraftcoffeeshop.com",
    "brand": "steamcraftcoffeeshop.com",
-   "fetched_at": "2026-11-28T22:11:51.091Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:23.340Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.steamcraftcoffeeshop.com/uploads/b/f53f9d20-7e5c-11ee-ab07-6fc044badf35/icon_180x180_ios_NDU3MT.png?width=180",
+    "page_url": "http://www.steamcraftcoffeeshop.com/",
+    "fetched_at": "2026-11-28T23:05:28.325Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 179,
+    "height": 179,
+    "bytes": 2532,
+    "sha": "06582ee9546589ad447609bf94aae4877098c067c02648fad13bc9871f2ff148",
+    "file": "06582ee95465.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -30034,9 +30259,20 @@
   "http://www.thecaffeinecollective.com/": {
    "host": "thecaffeinecollective.com",
    "brand": "thecaffeinecollective.com",
-   "fetched_at": "2026-11-28T22:11:56.035Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:23.764Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.thecaffeinecollective.com/uploads/b/6f91ebf0-a8f3-11ee-82a8-3de79e1b17ca/icon_180x180_ios_MzYwND.png?width=180",
+    "page_url": "http://www.thecaffeinecollective.com/",
+    "fetched_at": "2026-11-28T23:05:28.949Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3666,
+    "sha": "826f3b7cb9f06b4536b468db99bd616b6763f6892568e4eeb99ee23a3bc1078e",
+    "file": "826f3b7cb9f0.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -30068,9 +30304,20 @@
   "http://www.valleybrewtx.com/": {
    "host": "valleybrewtx.com",
    "brand": "valleybrewtx.com",
-   "fetched_at": "2026-11-28T22:11:56.823Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:23.937Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.valleybrewtx.com/uploads/b/d4ebc240-823b-11ed-ab3e-e9d6f77077f8/icon_180x180_ios_MTU2Nz.png?width=180",
+    "page_url": "http://www.valleybrewtx.com/",
+    "fetched_at": "2026-11-28T23:05:28.974Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 4098,
+    "sha": "4d8ff5bb68720600b47fbd2210bc558ac40d2c2309a66ed371ae5a825bb13309",
+    "file": "4d8ff5bb6872.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -30109,9 +30356,20 @@
   "http://zucchinikill.com/": {
    "host": "zucchinikill.com",
    "brand": "zucchinikill.com",
-   "fetched_at": "2026-11-28T22:11:58.203Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:24.321Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.zucchinikill.com/uploads/b/15040d10-51f1-11ea-b4d4-a9ff36472fa8/icon_180x180_ios_MTE0MT.png?width=180",
+    "page_url": "http://zucchinikill.com/",
+    "fetched_at": "2026-11-28T23:05:29.005Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 2058,
+    "sha": "7c4d08615eb0fa40a02de0469eaeae11eb7a836df90aab2456cbd519d2d374d1",
+    "file": "7c4d08615eb0.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -31429,7 +31687,7 @@
   "https://parisbaguette.com/locations/tx/mansfield/2031-east-broad-street/": {
    "host": "parisbaguette.com",
    "brand": "parisbaguette.com",
-   "fetched_at": "2026-11-28T22:13:26.834Z",
+   "fetched_at": "2026-11-28T23:05:24.814Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -32656,7 +32914,7 @@
   "https://www.mochinut.com/tx-locations": {
    "host": "mochinut.com",
    "brand": "mochinut.com",
-   "fetched_at": "2026-11-28T22:15:12.749Z",
+   "fetched_at": "2026-11-28T23:05:25.170Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -35392,9 +35650,20 @@
   "https://palatkacoffeeco.com/": {
    "host": "palatkacoffeeco.com",
    "brand": "palatkacoffeeco.com",
-   "fetched_at": "2026-11-28T22:16:51.565Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:25.234Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.palatkacoffeeco.com/uploads/b/4c47b7a0-6c77-11ea-9392-6591d706a5a3/icon_180x180_ios_ODk2NT.png?width=180",
+    "page_url": "https://palatkacoffeeco.com/",
+    "fetched_at": "2026-11-28T23:05:30.116Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 179,
+    "height": 179,
+    "bytes": 6942,
+    "sha": "474fb8b6f75992ffa73708c730519e5a641d7b00ff84539d9ce0fb2736390a85",
+    "file": "474fb8b6f759.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -35607,7 +35876,7 @@
   "https://taiyomatcha.com/": {
    "host": "taiyomatcha.com",
    "brand": "taiyomatcha.com",
-   "fetched_at": "2026-11-28T22:17:00.600Z",
+   "fetched_at": "2026-11-28T23:05:28.325Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -35669,7 +35938,7 @@
   "https://parisbaguette.com/locations/fl/tampa/17515-preserve-walk-in": {
    "host": "parisbaguette.com",
    "brand": "parisbaguette.com",
-   "fetched_at": "2026-11-28T22:16:54.376Z",
+   "fetched_at": "2026-11-28T23:05:26.634Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -36076,10 +36345,33 @@
   "https://www.qreatecoffee.com/": {
    "host": "qreatecoffee.com",
    "brand": "qreatecoffee.com",
-   "fetched_at": "2026-11-28T22:17:20.622Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:05:28.451Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.qreatecoffee.com/uploads/b/2b42b430-f99c-11e9-a5ea-0d2539c925b6/icon_180x180_ios_NzQzOD.png?width=180",
+    "page_url": "https://www.qreatecoffee.com/",
+    "fetched_at": "2026-11-28T23:05:32.943Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 179,
+    "height": 179,
+    "bytes": 2306,
+    "sha": "11cb125bfc6e2ce2467ea34f4803f47cf21edafc3e1824062349d5a8efb62d73",
+    "file": "11cb125bfc6e.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.qreatecoffee.com/uploads/b/2b42b430-f99c-11e9-a5ea-0d2539c925b6/cro_ODc5ND.jpg",
+    "page_url": "https://www.qreatecoffee.com/",
+    "fetched_at": "2026-11-28T23:05:37.195Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 700,
+    "bytes": 21752,
+    "sha": "fc675c28abc1dbf595714979ce9dc72234356df7d554b59f076bb50644ee1a60",
+    "file": "fc675c28abc1.webp",
+    "thumb": "t/fc675c28abc1.webp"
+   },
    "rejected": []
   },
   "https://www.raccooncoffeeusa.com/": {
@@ -36164,9 +36456,20 @@
   "https://www.superrecipescafe.com/": {
    "host": "superrecipescafe.com",
    "brand": "superrecipescafe.com",
-   "fetched_at": "2026-11-28T22:17:23.428Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:05:28.949Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.superrecipescafe.com/uploads/b/fbc2e8c0-67c9-11ea-9dc4-f10f4e4ec224/icon_180x180_ios_MzAyND.png?width=180",
+    "page_url": "https://www.superrecipescafe.com/",
+    "fetched_at": "2026-11-28T23:05:33.557Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 179,
+    "height": 179,
+    "bytes": 7814,
+    "sha": "ee12716d02ca0fd9b85b706f9726d35d900d71e4a1e7d6e7228eb17602620bf2",
+    "file": "ee12716d02ca.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -36231,7 +36534,7 @@
   "https://www.tehillahcoffeeco.com/about": {
    "host": "tehillahcoffeeco.com",
    "brand": "tehillahcoffeeco.com",
-   "fetched_at": "2026-11-28T22:17:24.352Z",
+   "fetched_at": "2026-11-28T23:05:28.974Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -37187,7 +37490,7 @@
   "http://www.arosacafe.com/": {
    "host": "arosacafe.com",
    "brand": "arosacafe.com",
-   "fetched_at": "2026-11-28T22:18:07.742Z",
+   "fetched_at": "2026-11-28T23:05:38.803Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -40315,11 +40618,45 @@
   "http://zerabakery.com/": {
    "host": "zerabakery.com",
    "brand": "zerabakery.com",
-   "fetched_at": "2026-11-28T22:33:36.168Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
-   "rejected": []
+   "fetched_at": "2026-11-28T23:05:29.005Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.zerabakery.com/uploads/b/57cc48e0-5ccb-11f0-baff-f7f3d0a0c03b/icon_180x180_ios_MzEwMT.png?width=152",
+    "page_url": "http://zerabakery.com/",
+    "fetched_at": "2026-11-28T23:05:42.196Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 152,
+    "height": 152,
+    "bytes": 4118,
+    "sha": "356e9770922f3800579c6f789f0bd2e82dc5303b1b0794dacffda9661c2bc029",
+    "file": "356e9770922f.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.zerabakery.com/uploads/b/57cc48e0-5ccb-11f0-baff-f7f3d0a0c03b/Zera-cafe.jpg",
+    "page_url": "http://zerabakery.com/",
+    "fetched_at": "2026-11-28T23:05:46.577Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "bytes": 21078,
+    "sha": "f06a26df39717b21d89b0c3380c32954ec187cd5942dc9da18bbdb4350e696dc",
+    "file": "f06a26df3971.webp",
+    "thumb": "t/f06a26df3971.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.zerabakery.com/uploads/b/57cc48e0-5ccb-11f0-baff-f7f3d0a0c03b/icon_180x180_ios_MzEwMT.png?width=180",
+     "reason": "HTTP 429"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.zerabakery.com/uploads/b/57cc48e0-5ccb-11f0-baff-f7f3d0a0c03b/icon_180x180_ios_MzEwMT.png?width=167",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "http://www.oromocafechicago.com/": {
    "host": "oromocafechicago.com",
@@ -40553,7 +40890,7 @@
   "https://locations.peets.com/ll/US/IL/Chicago/10-S_-LaSalle": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:33:42.114Z",
+   "fetched_at": "2026-11-28T23:05:29.259Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -40632,7 +40969,7 @@
   "https://locations.peets.com/ll/US/IL/Chicago/222-South-Riverside-Plaza": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:33:42.240Z",
+   "fetched_at": "2026-11-28T23:05:29.538Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -40807,7 +41144,7 @@
   "https://locations.peets.com/ll/US/IL/Chicago/600-North-Kingsbury-St_": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:33:42.483Z",
+   "fetched_at": "2026-11-28T23:05:30.116Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -40848,7 +41185,7 @@
   "https://locations.peets.com/ll/US/IL/Chicago/636-N_-Wells": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:33:42.776Z",
+   "fetched_at": "2026-11-28T23:05:30.991Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -40889,7 +41226,7 @@
   "https://www.drinkpedestrianstore.com/": {
    "host": "drinkpedestrianstore.com",
    "brand": "drinkpedestrianstore.com",
-   "fetched_at": "2026-11-28T22:33:53.766Z",
+   "fetched_at": "2026-11-28T23:05:33.881Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -40936,7 +41273,7 @@
   "https://parisbaguette.com/locations/il/schaumburg/1200-n-meacham-rd/": {
    "host": "parisbaguette.com",
    "brand": "parisbaguette.com",
-   "fetched_at": "2026-11-28T22:33:46.680Z",
+   "fetched_at": "2026-11-28T23:05:33.557Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -40970,7 +41307,7 @@
   "https://www.drinkpedestrianstore.com/belmont": {
    "host": "drinkpedestrianstore.com",
    "brand": "drinkpedestrianstore.com",
-   "fetched_at": "2026-11-28T22:33:54.021Z",
+   "fetched_at": "2026-11-28T23:05:33.984Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41321,10 +41658,33 @@
   "https://www.shopsophiescoffee.com/": {
    "host": "shopsophiescoffee.com",
    "brand": "shopsophiescoffee.com",
-   "fetched_at": "2026-11-28T22:34:06.534Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:05:35.225Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.shopsophiescoffee.com/uploads/b/87090ce0-e64d-11ea-b6a5-25e8be460000/icon_180x180_ios_MzEzND.png?width=180",
+    "page_url": "https://www.shopsophiescoffee.com/",
+    "fetched_at": "2026-11-28T23:05:39.631Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 6818,
+    "sha": "d6c5e0af0865465941fcb1894e63a93eeae7cf330b2e96f7e06aa99a92e23c1c",
+    "file": "d6c5e0af0865.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.shopsophiescoffee.com/uploads/b/87090ce0-e64d-11ea-b6a5-25e8be460000/sophies-cafe-social-new-logo.jpg",
+    "page_url": "https://www.shopsophiescoffee.com/",
+    "fetched_at": "2026-11-28T23:05:43.747Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 294,
+    "bytes": 7372,
+    "sha": "eaab95325993ebcc4066189544168315bee8b9860cea58a8c921c4f0242c78a0",
+    "file": "eaab95325993.webp",
+    "thumb": "t/eaab95325993.webp"
+   },
    "rejected": []
   },
   "https://www.pinipico.com/": {
@@ -41406,7 +41766,7 @@
   "http://briocoffeehouse.com/": {
    "host": "briocoffeehouse.com",
    "brand": "briocoffeehouse.com",
-   "fetched_at": "2026-11-28T22:34:09.734Z",
+   "fetched_at": "2026-11-28T23:05:37.195Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41619,7 +41979,7 @@
   "http://cutiescoffee.com/": {
    "host": "cutiescoffee.com",
    "brand": "cutiescoffee.com",
-   "fetched_at": "2026-11-28T22:34:20.226Z",
+   "fetched_at": "2026-11-28T23:05:37.415Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41648,7 +42008,7 @@
   "http://farmtotoast.com/": {
    "host": "farmtotoast.com",
    "brand": "farmtotoast.com",
-   "fetched_at": "2026-11-28T22:34:21.560Z",
+   "fetched_at": "2026-11-28T23:05:37.866Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41689,7 +42049,7 @@
   "http://heyrally.com/": {
    "host": "heyrally.com",
    "brand": "heyrally.com",
-   "fetched_at": "2026-11-28T22:34:22.098Z",
+   "fetched_at": "2026-11-28T23:05:38.004Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41698,7 +42058,7 @@
   "http://mohawkcoffeehouse.com/": {
    "host": "mohawkcoffeehouse.com",
    "brand": "mohawkcoffeehouse.com",
-   "fetched_at": "2026-11-28T22:34:22.845Z",
+   "fetched_at": "2026-11-28T23:05:38.096Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41739,7 +42099,7 @@
   "http://threegracescoffee.com/": {
    "host": "threegracescoffee.com",
    "brand": "threegracescoffee.com",
-   "fetched_at": "2026-11-28T22:34:24.632Z",
+   "fetched_at": "2026-11-28T23:05:38.219Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -41915,7 +42275,7 @@
   "http://www.cafeconmigo.com/": {
    "host": "cafeconmigo.com",
    "brand": "cafeconmigo.com",
-   "fetched_at": "2026-11-28T22:34:30.686Z",
+   "fetched_at": "2026-11-28T23:05:38.331Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -42769,7 +43129,7 @@
   "https://parisbaguette.com/locations/pa/newton-square/104-squire-drive": {
    "host": "parisbaguette.com",
    "brand": "parisbaguette.com",
-   "fetched_at": "2026-11-28T22:34:44.808Z",
+   "fetched_at": "2026-11-28T23:05:38.414Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -43055,7 +43415,7 @@
   "https://www.saxbyscoffee.com/location/saxbys-lehigh-university/": {
    "host": "saxbyscoffee.com",
    "brand": "saxbyscoffee.com",
-   "fetched_at": "2026-11-28T22:35:23.509Z",
+   "fetched_at": "2026-11-28T23:05:38.529Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -43971,7 +44331,7 @@
   "https://locations.peets.com/ll/US/MA/Boston/66-Charles-St": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:35:52.676Z",
+   "fetched_at": "2026-11-28T23:05:39.078Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -45332,7 +45692,7 @@
   "https://ensora.co/": {
    "host": "ensora.co",
    "brand": "ensora.co",
-   "fetched_at": "2026-11-28T22:36:41.177Z",
+   "fetched_at": "2026-11-28T23:05:39.094Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -46834,7 +47194,7 @@
   "http://meetfresh.us/en": {
    "host": "meetfresh.us",
    "brand": "meetfresh.us",
-   "fetched_at": "2026-11-28T22:38:44.783Z",
+   "fetched_at": "2026-11-28T23:05:39.160Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -49400,7 +49760,7 @@
   "http://www.greenfarmjuicery.com/mason-deerfield": {
    "host": "greenfarmjuicery.com",
    "brand": "greenfarmjuicery.com",
-   "fetched_at": "2026-11-28T22:47:38.946Z",
+   "fetched_at": "2026-11-28T23:05:39.450Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -49845,7 +50205,7 @@
   "https://beyondjuiceryeatery.com/location/brunswick-center-road/": {
    "host": "beyondjuiceryeatery.com",
    "brand": "beyondjuiceryeatery.com",
-   "fetched_at": "2026-11-28T22:47:47.671Z",
+   "fetched_at": "2026-11-28T23:05:39.578Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -50289,7 +50649,7 @@
   "https://www.greenfarmjuicery.com/hyde-park": {
    "host": "greenfarmjuicery.com",
    "brand": "greenfarmjuicery.com",
-   "fetched_at": "2026-11-28T22:48:29.730Z",
+   "fetched_at": "2026-11-28T23:05:40.578Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -50361,7 +50721,7 @@
   "https://www.mochinut.com/oh-locations": {
    "host": "mochinut.com",
    "brand": "mochinut.com",
-   "fetched_at": "2026-11-28T22:48:34.651Z",
+   "fetched_at": "2026-11-28T23:05:41.308Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -51249,7 +51609,7 @@
   "https://locations.peets.com/ll/US/VA/Arlington/3003-Washington-Blvd": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:49:22.784Z",
+   "fetched_at": "2026-11-28T23:05:41.376Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -51404,7 +51764,7 @@
   "https://locations.peets.com/ll/US/VA/Fairfax/3985-Pickett-Rd": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:49:23.140Z",
+   "fetched_at": "2026-11-28T23:05:43.608Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -51481,7 +51841,7 @@
   "https://locations.peets.com/ll/US/VA/Reston/11830-Freedom-Drive": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:49:23.265Z",
+   "fetched_at": "2026-11-28T23:05:43.685Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -51490,7 +51850,7 @@
   "https://locations.peets.com/ll/US/VA/Vienna/332-Maple-Ave_-East": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:49:23.853Z",
+   "fetched_at": "2026-11-28T23:05:43.747Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -53115,7 +53475,7 @@
   "https://parisbaguette.com/locations/ga/atlanta/1100-peachtree-st-ne/": {
    "host": "parisbaguette.com",
    "brand": "parisbaguette.com",
-   "fetched_at": "2026-11-28T22:50:53.237Z",
+   "fetched_at": "2026-11-28T23:05:46.577Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -53264,7 +53624,7 @@
   "https://vinings.kalemecrazy.net/": {
    "host": "vinings.kalemecrazy.net",
    "brand": "kalemecrazy.net",
-   "fetched_at": "2026-11-28T22:51:08.639Z",
+   "fetched_at": "2026-11-28T23:05:47.032Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -53273,7 +53633,7 @@
   "https://westcobb.kalemecrazy.net/": {
    "host": "westcobb.kalemecrazy.net",
    "brand": "kalemecrazy.net",
-   "fetched_at": "2026-11-28T22:51:10.018Z",
+   "fetched_at": "2026-11-28T23:05:47.906Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -54428,7 +54788,7 @@
   "https://locations.peets.com/ll/US/CO/Boulder/1695-29th-St_-Suite-1260": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:51:49.008Z",
+   "fetched_at": "2026-11-28T23:05:48.399Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -56305,7 +56665,7 @@
   "https://www.myanthemcoffee.com/arizona": {
    "host": "myanthemcoffee.com",
    "brand": "myanthemcoffee.com",
-   "fetched_at": "2026-11-28T22:53:55.993Z",
+   "fetched_at": "2026-11-28T23:05:49.541Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -56471,7 +56831,7 @@
   "http://matchaboba.com/": {
    "host": "matchaboba.com",
    "brand": "matchaboba.com",
-   "fetched_at": "2026-11-28T22:53:58.516Z",
+   "fetched_at": "2026-11-28T23:05:49.846Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -56974,7 +57334,7 @@
   "https://locations.peets.com/ll/US/OR/Portland/3646-Hawthorne-Blvd_": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:54:10.417Z",
+   "fetched_at": "2026-11-28T23:05:49.860Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -59647,7 +60007,7 @@
   "https://www.peoplesorganic.com/eden-prairie": {
    "host": "peoplesorganic.com",
    "brand": "peoplesorganic.com",
-   "fetched_at": "2026-11-28T22:55:46.689Z",
+   "fetched_at": "2026-11-28T23:05:52.120Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -59784,7 +60144,7 @@
   "http://msmatcha.shop/": {
    "host": "msmatcha.shop",
    "brand": "msmatcha.shop",
-   "fetched_at": "2026-11-28T22:55:49.972Z",
+   "fetched_at": "2026-11-28T23:05:52.243Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -59857,7 +60217,7 @@
   "https://locations.peets.com/ll/US/DC/Washington/1101-17th-St-NW": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:55:50.665Z",
+   "fetched_at": "2026-11-28T23:05:52.254Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -59973,7 +60333,7 @@
   "https://locations.peets.com/ll/US/DC/Washington/1829-14th-Street-NW": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:55:50.843Z",
+   "fetched_at": "2026-11-28T23:05:56.319Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -60009,7 +60369,7 @@
   "https://locations.peets.com/ll/US/DC/Washington/435-11th-St-NW": {
    "host": "locations.peets.com",
    "brand": "peets.com",
-   "fetched_at": "2026-11-28T22:55:51.011Z",
+   "fetched_at": "2026-11-28T23:06:00.538Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -61222,10 +61582,33 @@
   "https://www.lapinllc23.com/": {
    "host": "lapinllc23.com",
    "brand": "lapinllc23.com",
-   "fetched_at": "2026-11-28T22:56:25.728Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:06:04.771Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.lapinllc23.com/uploads/b/3f77a090-9faa-11ef-983b-7f73d33f4c66/icon_180x180_ios_MzczNj.png?width=180",
+    "page_url": "https://www.lapinllc23.com/",
+    "fetched_at": "2026-11-28T23:06:09.696Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 1990,
+    "sha": "90f73e76b305aabdff3aed51c2314f593657b39fb45a37404326b75bfc3f4c51",
+    "file": "90f73e76b305.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.lapinllc23.com/uploads/b/3f77a090-9faa-11ef-983b-7f73d33f4c66/LAPIN%20Logo%20grey%20bg.png",
+    "page_url": "https://www.lapinllc23.com/",
+    "fetched_at": "2026-11-28T23:06:13.977Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 560,
+    "bytes": 4624,
+    "sha": "214e6f7f6e736e3eca21868a52c83c94c5b8005d87d34d937411c812183b2604",
+    "file": "214e6f7f6e73.webp",
+    "thumb": "t/214e6f7f6e73.webp"
+   },
    "rejected": []
   },
   "http://www.maui-matcha.com/": {
@@ -61359,10 +61742,33 @@
   "http://www.springhollowcoffee.com/": {
    "host": "springhollowcoffee.com",
    "brand": "springhollowcoffee.com",
-   "fetched_at": "2026-11-28T22:56:28.878Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:06:08.995Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.springhollowcoffee.com/uploads/b/912c68f0-3b9f-11e9-9d50-d1a09d7acce2/icon_180x180_ios_NDM2ND.png?width=180",
+    "page_url": "http://www.springhollowcoffee.com/",
+    "fetched_at": "2026-11-28T23:06:13.887Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3456,
+    "sha": "aed44a7e6d75a40c943d376ce96a9bbfd348bc33f13d5bfb0c2cbdc9750667d1",
+    "file": "aed44a7e6d75.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.springhollowcoffee.com/uploads/b/912c68f0-3b9f-11e9-9d50-d1a09d7acce2/20200124_154950296_iOS.jpg",
+    "page_url": "http://www.springhollowcoffee.com/",
+    "fetched_at": "2026-11-28T23:06:18.412Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 747,
+    "bytes": 33788,
+    "sha": "a36b9290dcfeddf4e8c67286b0db81c72979811202ec240c447925fbbd5a435e",
+    "file": "a36b9290dcfe.webp",
+    "thumb": "t/a36b9290dcfe.webp"
+   },
    "rejected": []
   },
   "https://www.littlesweethi.com/": {
@@ -61400,47 +61806,119 @@
   "http://chambapan.com/": {
    "host": "chambapan.com",
    "brand": "chambapan.com",
-   "fetched_at": "2026-11-28T22:56:29.458Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:06:13.210Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.chambapan.com/uploads/b/1c1cfd00-d32f-11ee-bf9c-6356524e027b/icon_180x180_ios_MTAwMT.png?width=180",
+    "page_url": "http://chambapan.com/",
+    "fetched_at": "2026-11-28T23:06:18.366Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 3008,
+    "sha": "a18d921d39608734bfbd5ac18f380007f7d8954fb78675434c5231cd306723a3",
+    "file": "a18d921d3960.logo.webp"
+   },
    "photo": null,
-   "rejected": []
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.chambapan.com/uploads/b/1c1cfd00-d32f-11ee-bf9c-6356524e027b/IMG_2204.jpeg",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "http://grindcalimo.com/": {
    "host": "grindcalimo.com",
    "brand": "grindcalimo.com",
-   "fetched_at": "2026-11-28T22:56:30.119Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:06:13.977Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.grindcalimo.com/uploads/b/e0522180-4383-11ea-8a31-53040efb1af1/icon_180x180_ios_NzQ2Mz.png?width=180",
+    "page_url": "http://grindcalimo.com/",
+    "fetched_at": "2026-11-28T23:06:18.924Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 1416,
+    "sha": "509cae63989a60b22ff86e74025ef0338bcc0feb90e554f14e2bef3799fd7fca",
+    "file": "509cae63989a.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
   "http://handlebarlabelle.com/": {
    "host": "handlebarlabelle.com",
    "brand": "handlebarlabelle.com",
-   "fetched_at": "2026-11-28T22:56:30.797Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:06:17.452Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.handlebarlabelle.com/uploads/b/322af580-c3cb-11ee-bdd2-3530ce5bfdf2/icon_180x180_ios_MjI1ND.png?width=180",
+    "page_url": "http://handlebarlabelle.com/",
+    "fetched_at": "2026-11-28T23:06:22.616Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 4640,
+    "sha": "f2819c977662fc53c9f40d901e7794de43dcdff24f4b8688be3ef2d2079467b1",
+    "file": "f2819c977662.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
   "http://hulabowlswebster.com/": {
    "host": "hulabowlswebster.com",
    "brand": "hulabowlswebster.com",
-   "fetched_at": "2026-11-28T22:56:31.359Z",
-   "status": "error: HTTP 429",
+   "fetched_at": "2026-11-28T23:06:18.412Z",
+   "status": "no-assets",
    "logo": null,
    "photo": null,
-   "rejected": []
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.hulabowlswebster.com/uploads/b/8637b6a0-c15a-11f0-8192-9bb3e91cd48e/icon_180x180_ios_MTgyMT.png?width=180",
+     "reason": "HTTP 429"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.hulabowlswebster.com/uploads/b/8637b6a0-c15a-11f0-8192-9bb3e91cd48e/icon_180x180_ios_MTgyMT.png?width=167",
+     "reason": "HTTP 429"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.hulabowlswebster.com/uploads/b/8637b6a0-c15a-11f0-8192-9bb3e91cd48e/icon_180x180_ios_MTgyMT.png?width=152",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "http://kneadbakehouse.com/": {
    "host": "kneadbakehouse.com",
    "brand": "kneadbakehouse.com",
-   "fetched_at": "2026-11-28T22:56:32.055Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:06:18.924Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.kneadbakehouse.com/uploads/b/8f7580d0-fcd8-11e9-97f3-2532c2f99f9e/icon_180x180_ios_MzI0Nj.png?width=180",
+    "page_url": "http://kneadbakehouse.com/",
+    "fetched_at": "2026-11-28T23:06:23.736Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 6218,
+    "sha": "11f0a9879a8a6030b833cde0612c1d71725e814d1347a81ac29ed4c307aa0fe0",
+    "file": "11f0a9879a8a.logo.webp"
+   },
    "photo": null,
-   "rejected": []
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.kneadbakehouse.com/uploads/b/8f7580d0-fcd8-11e9-97f3-2532c2f99f9e/_DSC6346%201.jpg",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "https://www.ourimatcha.com/": {
    "host": "ourimatcha.com",
@@ -61476,7 +61954,7 @@
   "http://valleysocialcoffeehouse.com/": {
    "host": "valleysocialcoffeehouse.com",
    "brand": "valleysocialcoffeehouse.com",
-   "fetched_at": "2026-11-28T22:56:32.577Z",
+   "fetched_at": "2026-11-28T23:06:21.690Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61584,7 +62062,7 @@
   "http://www.starcafeseckman.com/": {
    "host": "starcafeseckman.com",
    "brand": "starcafeseckman.com",
-   "fetched_at": "2026-11-28T22:56:36.570Z",
+   "fetched_at": "2026-11-28T23:06:22.133Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61618,7 +62096,7 @@
   "http://www.the-gathering-grounds.com/": {
    "host": "the-gathering-grounds.com",
    "brand": "the-gathering-grounds.com",
-   "fetched_at": "2026-11-28T22:56:36.834Z",
+   "fetched_at": "2026-11-28T23:06:22.256Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61627,7 +62105,7 @@
   "http://www.thedbcafe.com/": {
    "host": "thedbcafe.com",
    "brand": "thedbcafe.com",
-   "fetched_at": "2026-11-28T22:56:37.092Z",
+   "fetched_at": "2026-11-28T23:06:22.465Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61866,7 +62344,7 @@
   "http://lowcountryciderco.com/": {
    "host": "lowcountryciderco.com",
    "brand": "lowcountryciderco.com",
-   "fetched_at": "2026-11-28T22:56:44.089Z",
+   "fetched_at": "2026-11-28T23:06:22.495Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61875,7 +62353,7 @@
   "http://www.brownfoxcoffee.com/": {
    "host": "brownfoxcoffee.com",
    "brand": "brownfoxcoffee.com",
-   "fetched_at": "2026-11-28T22:56:44.683Z",
+   "fetched_at": "2026-11-28T23:06:22.616Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61884,7 +62362,7 @@
   "http://www.cr4coffee.com/": {
    "host": "cr4coffee.com",
    "brand": "cr4coffee.com",
-   "fetched_at": "2026-11-28T22:56:45.044Z",
+   "fetched_at": "2026-11-28T23:06:22.682Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61945,7 +62423,7 @@
   "http://www.lulascoffeeco.com/": {
    "host": "lulascoffeeco.com",
    "brand": "lulascoffeeco.com",
-   "fetched_at": "2026-11-28T22:56:46.025Z",
+   "fetched_at": "2026-11-28T23:06:22.871Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -61986,16 +62464,50 @@
   "http://www.lowcountryciderco.com/": {
    "host": "lowcountryciderco.com",
    "brand": "lowcountryciderco.com",
-   "fetched_at": "2026-11-28T22:56:45.486Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
-   "rejected": []
+   "fetched_at": "2026-11-28T23:06:22.805Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.lowcountryciderco.com/uploads/b/ee0995f0-516f-11ec-a5a0-bd1323138843/icon_180x180_ios_MTgwND.png?width=152",
+    "page_url": "http://www.lowcountryciderco.com/",
+    "fetched_at": "2026-11-28T23:06:39.248Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 152,
+    "height": 152,
+    "bytes": 7234,
+    "sha": "0e629e3e5d8bf45e6161b7fc2c30b98a569b866432e1718808582e62e9458b47",
+    "file": "0e629e3e5d8b.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.lowcountryciderco.com/uploads/b/ee0995f0-516f-11ec-a5a0-bd1323138843/IMG_7480.jpeg",
+    "page_url": "http://www.lowcountryciderco.com/",
+    "fetched_at": "2026-11-28T23:06:43.390Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 364,
+    "bytes": 46620,
+    "sha": "967ed6c4e994a8574d45d193d17ace4f51bc8291fbc3c89cc0ce03107def3370",
+    "file": "967ed6c4e994.webp",
+    "thumb": "t/967ed6c4e994.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.lowcountryciderco.com/uploads/b/ee0995f0-516f-11ec-a5a0-bd1323138843/icon_180x180_ios_MTgwND.png?width=180",
+     "reason": "HTTP 429"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.lowcountryciderco.com/uploads/b/ee0995f0-516f-11ec-a5a0-bd1323138843/icon_180x180_ios_MTgwND.png?width=167",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "http://www.rockhill.coffee/": {
    "host": "rockhill.coffee",
    "brand": "rockhill.coffee",
-   "fetched_at": "2026-11-28T22:56:47.048Z",
+   "fetched_at": "2026-11-28T23:06:23.007Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -62505,7 +63017,7 @@
   "http://www.kavarna.com/": {
    "host": "kavarna.com",
    "brand": "kavarna.com",
-   "fetched_at": "2026-11-28T22:57:05.494Z",
+   "fetched_at": "2026-11-28T23:06:23.061Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -62514,7 +63026,7 @@
   "http://www.kstreetcafe.online/": {
    "host": "kstreetcafe.online",
    "brand": "kstreetcafe.online",
-   "fetched_at": "2026-11-28T22:57:05.852Z",
+   "fetched_at": "2026-11-28T23:06:23.223Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -62575,19 +63087,64 @@
   "http://www.rollplay.shop/": {
    "host": "rollplay.shop",
    "brand": "rollplay.shop",
-   "fetched_at": "2026-11-28T22:57:06.858Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:06:23.424Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.rollplay.shop/uploads/b/ff0f9f40-dc4e-11ec-9462-6b0bd7b83e77/icon_180x180_ios_MzMzNz.png?width=152",
+    "page_url": "http://www.rollplay.shop/",
+    "fetched_at": "2026-11-28T23:06:37.702Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 152,
+    "height": 152,
+    "bytes": 1600,
+    "sha": "3211ac87e3590449448a0be2951cfac445cb41cd9b177778d1119e7220771d9f",
+    "file": "3211ac87e359.logo.webp"
+   },
    "photo": null,
-   "rejected": []
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.rollplay.shop/uploads/b/ff0f9f40-dc4e-11ec-9462-6b0bd7b83e77/icon_180x180_ios_MzMzNz.png?width=180",
+     "reason": "too small"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.rollplay.shop/uploads/b/ff0f9f40-dc4e-11ec-9462-6b0bd7b83e77/icon_180x180_ios_MzMzNz.png?width=167",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "http://www.redcanoecoffeehouse.com/": {
    "host": "redcanoecoffeehouse.com",
    "brand": "redcanoecoffeehouse.com",
-   "fetched_at": "2026-11-28T22:57:06.827Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-11-28T23:06:23.299Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.redcanoecoffeehouse.com/uploads/b/b3774520-77e4-11ed-82ff-1df1da897e44/icon_180x180_ios_OTk0OT.png?width=180",
+    "page_url": "http://www.redcanoecoffeehouse.com/",
+    "fetched_at": "2026-11-28T23:06:28.477Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "bytes": 5872,
+    "sha": "d0a0ef8b47879622158eae06eb0ed9e45d6d2c13fee9d93623b5b1aaeefb89f3",
+    "file": "d0a0ef8b4787.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.redcanoecoffeehouse.com/uploads/b/b3774520-77e4-11ed-82ff-1df1da897e44/websiteart%20(6).png",
+    "page_url": "http://www.redcanoecoffeehouse.com/",
+    "fetched_at": "2026-11-28T23:06:33.445Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 560,
+    "bytes": 22348,
+    "sha": "99aa9b1d626784e4610b1ca635311f0c1d21c1b07053c208f50166d6a2daaf6c",
+    "file": "99aa9b1d6267.webp",
+    "thumb": "t/99aa9b1d6267.webp"
+   },
    "rejected": []
   },
   "http://www.katescoffeekoop.com/": {
@@ -62666,7 +63223,7 @@
   "https://pieceoflovemke.com/": {
    "host": "pieceoflovemke.com",
    "brand": "pieceoflovemke.com",
-   "fetched_at": "2026-11-28T22:57:10.665Z",
+   "fetched_at": "2026-11-28T23:06:25.994Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -62675,7 +63232,7 @@
   "https://kickback.cafe/": {
    "host": "kickback.cafe",
    "brand": "kickback.cafe",
-   "fetched_at": "2026-11-28T22:57:10.436Z",
+   "fetched_at": "2026-11-28T23:06:25.932Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -63600,7 +64157,7 @@
   "http://rubyscafe.com/index.html": {
    "host": "rubyscafe.com",
    "brand": "rubyscafe.com",
-   "fetched_at": "2026-11-28T22:57:48.894Z",
+   "fetched_at": "2026-11-28T23:06:26.081Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -63745,7 +64302,7 @@
   "http://www.squeezyfresh.com/": {
    "host": "squeezyfresh.com",
    "brand": "squeezyfresh.com",
-   "fetched_at": "2026-11-28T22:57:51.388Z",
+   "fetched_at": "2026-11-28T23:06:26.832Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -64312,7 +64869,7 @@
   "https://cachecoffeeandmore.com/affiliate-program/": {
    "host": "cachecoffeeandmore.com",
    "brand": "cachecoffeeandmore.com",
-   "fetched_at": "2026-11-28T22:58:03.576Z",
+   "fetched_at": "2026-11-28T23:06:27.029Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -64889,7 +65446,7 @@
   "https://coffeeinclination.com/": {
    "host": "coffeeinclination.com",
    "brand": "coffeeinclination.com",
-   "fetched_at": "2026-11-28T22:58:21.819Z",
+   "fetched_at": "2026-11-28T23:06:27.374Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -64930,7 +65487,7 @@
   "https://www.beaconcoffeestand.com/": {
    "host": "beaconcoffeestand.com",
    "brand": "beaconcoffeestand.com",
-   "fetched_at": "2026-11-28T22:58:24.859Z",
+   "fetched_at": "2026-11-28T23:06:27.445Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65320,7 +65877,7 @@
   "http://www.sasquatch-cave.com/": {
    "host": "sasquatch-cave.com",
    "brand": "sasquatch-cave.com",
-   "fetched_at": "2026-11-28T22:58:36.855Z",
+   "fetched_at": "2026-11-28T23:06:27.540Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65418,7 +65975,7 @@
   "http://blackbirdmenu.online/": {
    "host": "blackbirdmenu.online",
    "brand": "blackbirdmenu.online",
-   "fetched_at": "2026-11-28T22:58:39.936Z",
+   "fetched_at": "2026-11-28T23:06:27.735Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65479,7 +66036,7 @@
   "http://thesweetandsourdoughbakery.com/": {
    "host": "thesweetandsourdoughbakery.com",
    "brand": "thesweetandsourdoughbakery.com",
-   "fetched_at": "2026-11-28T22:58:42.521Z",
+   "fetched_at": "2026-11-28T23:06:27.751Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65547,7 +66104,7 @@
   "http://www.buttersugarflourindy.com/": {
    "host": "buttersugarflourindy.com",
    "brand": "buttersugarflourindy.com",
-   "fetched_at": "2026-11-28T22:58:42.997Z",
+   "fetched_at": "2026-11-28T23:06:27.959Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65581,7 +66138,7 @@
   "http://www.coffeedvine.com/": {
    "host": "coffeedvine.com",
    "brand": "coffeedvine.com",
-   "fetched_at": "2026-11-28T22:58:43.118Z",
+   "fetched_at": "2026-11-28T23:06:27.968Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65611,7 +66168,7 @@
   "https://refugecafe.co/": {
    "host": "refugecafe.co",
    "brand": "refugecafe.co",
-   "fetched_at": "2026-11-28T22:58:43.892Z",
+   "fetched_at": "2026-11-28T23:06:28.149Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65769,7 +66326,7 @@
   "http://coffeedazeict.com/": {
    "host": "coffeedazeict.com",
    "brand": "coffeedazeict.com",
-   "fetched_at": "2026-11-28T22:58:48.867Z",
+   "fetched_at": "2026-11-28T23:06:28.205Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65778,7 +66335,7 @@
   "http://pourcoffeekc.com/": {
    "host": "pourcoffeekc.com",
    "brand": "pourcoffeekc.com",
-   "fetched_at": "2026-11-28T22:58:49.535Z",
+   "fetched_at": "2026-11-28T23:06:28.292Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -65787,11 +66344,40 @@
   "http://www.janeslanding.com/": {
    "host": "janeslanding.com",
    "brand": "janeslanding.com",
-   "fetched_at": "2026-11-28T22:58:50.145Z",
-   "status": "error: HTTP 429",
-   "logo": null,
-   "photo": null,
-   "rejected": []
+   "fetched_at": "2026-11-28T23:06:28.416Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.janeslanding.com/uploads/b/7ab1c890-1d2e-11ea-99a6-af09270511d1/icon_180x180_ios_MjgwOT.png?width=167",
+    "page_url": "http://www.janeslanding.com/",
+    "fetched_at": "2026-11-28T23:06:37.729Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 167,
+    "height": 167,
+    "bytes": 3250,
+    "sha": "25a0377faab79a3fb471ab0f082b5ac97b7467469cf9c9013e58cbaf0607eb75",
+    "file": "25a0377faab7.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.janeslanding.com/uploads/b/7ab1c890-1d2e-11ea-99a6-af09270511d1/jl_logo_G_full.jpg",
+    "page_url": "http://www.janeslanding.com/",
+    "fetched_at": "2026-11-28T23:06:41.933Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 427,
+    "bytes": 7824,
+    "sha": "2608eaffcb1c4f46bfa9d67ee8451993560f6d92cd5a892bcc97167395422c47",
+    "file": "2608eaffcb1c.webp",
+    "thumb": "t/2608eaffcb1c.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.janeslanding.com/uploads/b/7ab1c890-1d2e-11ea-99a6-af09270511d1/icon_180x180_ios_MjgwOT.png?width=180",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "https://lilcoffeecabin.com/": {
    "host": "lilcoffeecabin.com",
@@ -65941,7 +66527,7 @@
   "https://www.merakimarket.co/": {
    "host": "merakimarket.co",
    "brand": "merakimarket.co",
-   "fetched_at": "2026-11-28T22:58:54.763Z",
+   "fetched_at": "2026-11-28T23:06:28.734Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -66030,7 +66616,7 @@
   "http://henryandthefish.com/": {
    "host": "henryandthefish.com",
    "brand": "henryandthefish.com",
-   "fetched_at": "2026-11-28T22:58:55.429Z",
+   "fetched_at": "2026-11-28T23:06:28.813Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -66750,7 +67336,7 @@
   "http://www.beancountercoffeehouse.com/": {
    "host": "beancountercoffeehouse.com",
    "brand": "beancountercoffeehouse.com",
-   "fetched_at": "2026-11-28T22:59:14.988Z",
+   "fetched_at": "2026-11-28T23:06:29.038Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67064,7 +67650,7 @@
   "http://nxtcoffeebar.com/": {
    "host": "nxtcoffeebar.com",
    "brand": "nxtcoffeebar.com",
-   "fetched_at": "2026-11-28T22:59:21.622Z",
+   "fetched_at": "2026-11-28T23:06:29.226Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67165,7 +67751,7 @@
   "http://www.queenofcupsri.com/": {
    "host": "queenofcupsri.com",
    "brand": "queenofcupsri.com",
-   "fetched_at": "2026-11-28T22:59:25.880Z",
+   "fetched_at": "2026-11-28T23:06:29.439Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67344,7 +67930,7 @@
   "http://bandidobham.com/": {
    "host": "bandidobham.com",
    "brand": "bandidobham.com",
-   "fetched_at": "2026-11-28T22:59:30.600Z",
+   "fetched_at": "2026-11-28T23:06:29.677Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67384,7 +67970,7 @@
   "http://redccafe.com/": {
    "host": "redccafe.com",
    "brand": "redccafe.com",
-   "fetched_at": "2026-11-28T22:59:30.921Z",
+   "fetched_at": "2026-11-28T23:06:29.861Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67413,7 +67999,7 @@
   "http://apostolicoffee.com/": {
    "host": "apostolicoffee.com",
    "brand": "apostolicoffee.com",
-   "fetched_at": "2026-11-28T22:59:31.471Z",
+   "fetched_at": "2026-11-28T23:06:30.081Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67422,7 +68008,7 @@
   "http://cordialky.com/": {
    "host": "cordialky.com",
    "brand": "cordialky.com",
-   "fetched_at": "2026-11-28T22:59:31.639Z",
+   "fetched_at": "2026-11-28T23:06:30.264Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -67515,11 +68101,28 @@
   "http://www.shaffercoffeeco.com/": {
    "host": "shaffercoffeeco.com",
    "brand": "shaffercoffeeco.com",
-   "fetched_at": "2026-11-28T22:59:34.623Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-11-28T23:06:30.482Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.shaffercoffeeco.com/uploads/b/6d444fe0-2e90-11ea-a63b-711284731f7f/icon_180x180_ios_NDA3MT.png?width=167",
+    "page_url": "http://www.shaffercoffeeco.com/",
+    "fetched_at": "2026-11-28T23:06:39.264Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 167,
+    "height": 167,
+    "bytes": 3430,
+    "sha": "597b8ceea249db2a6f7f93337322aa295ce91c1a1fbfffebdc3d5a7f252150ad",
+    "file": "597b8ceea249.logo.webp"
+   },
    "photo": null,
-   "rejected": []
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.shaffercoffeeco.com/uploads/b/6d444fe0-2e90-11ea-a63b-711284731f7f/icon_180x180_ios_NDA3MT.png?width=180",
+     "reason": "HTTP 429"
+    }
+   ]
   },
   "http://www.olivesapron.com/": {
    "host": "olivesapron.com",
@@ -68074,7 +68677,7 @@
   "http://thewildbrew.com/": {
    "host": "thewildbrew.com",
    "brand": "thewildbrew.com",
-   "fetched_at": "2026-11-28T22:59:49.453Z",
+   "fetched_at": "2026-11-28T23:06:31.915Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68083,7 +68686,7 @@
   "http://table304.com/": {
    "host": "table304.com",
    "brand": "table304.com",
-   "fetched_at": "2026-11-28T22:59:49.351Z",
+   "fetched_at": "2026-11-28T23:06:31.349Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68092,7 +68695,7 @@
   "http://www.romneybrewstation.com/": {
    "host": "romneybrewstation.com",
    "brand": "romneybrewstation.com",
-   "fetched_at": "2026-11-28T22:59:50.012Z",
+   "fetched_at": "2026-11-28T23:06:32.139Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68321,7 +68924,7 @@
   "https://www.hyggecoffeebarme.com/": {
    "host": "hyggecoffeebarme.com",
    "brand": "hyggecoffeebarme.com",
-   "fetched_at": "2026-11-28T22:59:58.461Z",
+   "fetched_at": "2026-11-28T23:06:32.341Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68388,7 +68991,7 @@
   "http://thecoffeevineyard.com/": {
    "host": "thecoffeevineyard.com",
    "brand": "thecoffeevineyard.com",
-   "fetched_at": "2026-11-28T22:59:58.794Z",
+   "fetched_at": "2026-11-28T23:06:32.413Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68397,7 +69000,7 @@
   "http://thegrindhousems.com/": {
    "host": "thegrindhousems.com",
    "brand": "thegrindhousems.com",
-   "fetched_at": "2026-11-28T22:59:58.840Z",
+   "fetched_at": "2026-11-28T23:06:32.963Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68470,7 +69073,7 @@
   "https://ridgeland.kalemecrazy.net/": {
    "host": "ridgeland.kalemecrazy.net",
    "brand": "kalemecrazy.net",
-   "fetched_at": "2026-11-28T22:59:59.478Z",
+   "fetched_at": "2026-11-28T23:06:33.150Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -68617,7 +69220,7 @@
   "http://www.glacierperkscoffeehouse.com/": {
    "host": "glacierperkscoffeehouse.com",
    "brand": "glacierperkscoffeehouse.com",
-   "fetched_at": "2026-11-28T23:00:05.669Z",
+   "fetched_at": "2026-11-28T23:06:33.445Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68658,7 +69261,7 @@
   "http://www.lunacoffeebar.co/": {
    "host": "lunacoffeebar.co",
    "brand": "lunacoffeebar.co",
-   "fetched_at": "2026-11-28T23:00:05.933Z",
+   "fetched_at": "2026-11-28T23:06:33.700Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68667,7 +69270,7 @@
   "https://www.spillthebeansmohall.com/": {
    "host": "spillthebeansmohall.com",
    "brand": "spillthebeansmohall.com",
-   "fetched_at": "2026-11-28T23:00:06.413Z",
+   "fetched_at": "2026-11-28T23:06:34.076Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68676,7 +69279,7 @@
   "http://coteaucottage.com/": {
    "host": "coteaucottage.com",
    "brand": "coteaucottage.com",
-   "fetched_at": "2026-11-28T23:00:06.137Z",
+   "fetched_at": "2026-11-28T23:06:33.892Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68728,7 +69331,7 @@
   "http://getwanderingbisoncoffee.com/": {
    "host": "getwanderingbisoncoffee.com",
    "brand": "getwanderingbisoncoffee.com",
-   "fetched_at": "2026-11-28T23:00:06.683Z",
+   "fetched_at": "2026-11-28T23:06:34.152Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68737,7 +69340,7 @@
   "http://ponyexpresso57717.com/": {
    "host": "ponyexpresso57717.com",
    "brand": "ponyexpresso57717.com",
-   "fetched_at": "2026-11-28T23:00:06.710Z",
+   "fetched_at": "2026-11-28T23:06:34.355Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68746,7 +69349,7 @@
   "http://thebankmilbanksd.com/": {
    "host": "thebankmilbanksd.com",
    "brand": "thebankmilbanksd.com",
-   "fetched_at": "2026-11-28T23:00:07.240Z",
+   "fetched_at": "2026-11-28T23:06:34.511Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -68900,7 +69503,7 @@
   "http://www.nellscoffee.com/": {
    "host": "nellscoffee.com",
    "brand": "nellscoffee.com",
-   "fetched_at": "2026-11-28T23:00:10.999Z",
+   "fetched_at": "2026-11-28T23:06:34.613Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -69061,7 +69664,7 @@
   "http://reddaisycafe.com/": {
    "host": "reddaisycafe.com",
    "brand": "reddaisycafe.com",
-   "fetched_at": "2026-11-28T23:00:11.998Z",
+   "fetched_at": "2026-11-28T23:06:34.742Z",
    "status": "error: HTTP 429",
    "logo": null,
    "photo": null,
@@ -69965,7 +70568,7 @@
   "http://thehumblelush@gmail.com/": {
    "host": "gmail.com",
    "brand": "gmail.com",
-   "fetched_at": "2026-11-28T23:01:02.021Z",
+   "fetched_at": "2026-11-28T23:06:34.873Z",
    "status": "error: Request cannot be constructed from a URL that includes credentials: http://thehu",
    "logo": null,
    "photo": null,
@@ -70131,7 +70734,7 @@
   "http://whiteoakcoffee.com/": {
    "host": "whiteoakcoffee.com",
    "brand": "whiteoakcoffee.com",
-   "fetched_at": "2026-11-28T23:01:04.946Z",
+   "fetched_at": "2026-11-28T23:06:34.874Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -70940,7 +71543,7 @@
   "https://1shotcafe.com/": {
    "host": "1shotcafe.com",
    "brand": "1shotcafe.com",
-   "fetched_at": "2026-11-28T23:01:25.968Z",
+   "fetched_at": "2026-11-28T23:06:34.887Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -71437,7 +72040,7 @@
   "https://frescacafe.com/": {
    "host": "frescacafe.com",
    "brand": "frescacafe.com",
-   "fetched_at": "2026-11-28T23:01:38.737Z",
+   "fetched_at": "2026-11-28T23:06:34.943Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -71831,7 +72434,7 @@
   "https://seausathai.com/": {
    "host": "seausathai.com",
    "brand": "seausathai.com",
-   "fetched_at": "2026-11-28T23:01:50.092Z",
+   "fetched_at": "2026-11-28T23:06:34.957Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -72070,7 +72673,7 @@
   "https://www.bunkhousehotels.com/hotel-saint-augustine": {
    "host": "bunkhousehotels.com",
    "brand": "bunkhousehotels.com",
-   "fetched_at": "2026-11-28T23:01:52.709Z",
+   "fetched_at": "2026-11-28T23:06:34.963Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -72728,7 +73331,7 @@
   "https://www.weddingchicks.com/real-weddings/east-asian-styled-shoot": {
    "host": "weddingchicks.com",
    "brand": "weddingchicks.com",
-   "fetched_at": "2026-11-28T23:02:08.401Z",
+   "fetched_at": "2026-11-28T23:06:35.035Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -73293,7 +73896,7 @@
   "http://www.minsmatcha.com/": {
    "host": "minsmatcha.com",
    "brand": "minsmatcha.com",
-   "fetched_at": "2026-11-28T23:02:22.366Z",
+   "fetched_at": "2026-11-28T23:06:34.823Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -78788,5 +79391,5 @@
    "lilcoffeecabin.com"
   ]
  },
- "generated": "2026-11-28T23:03:10.360Z"
+ "generated": "2026-11-28T23:06:44.096Z"
 }
