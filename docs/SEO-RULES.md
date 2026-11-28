@@ -107,3 +107,15 @@ First run, by hand: `node tools/seo-gate.js --baseline`. Without a state the gat
 **Fails as.** Only `N pages the last passing run indexed are waiting in the pace queue (the queue never demotes): city/..., ...`, which is a generator defect, not a pace breach.
 
 Since 2026-11-24, before that the rule refused the deploy above 150 newly indexable pages (and 300 new event pages). The change came from the first real case: a shop import that earned an index for 209 pages at once, which should flow out over three runs rather than block the picture refresh and the day's events.
+
+## World pages (international lane, 2026-11-28)
+
+Cities outside the US live under `/world/`: `/world/<cc>/<slug>/` (a city, for example `/world/gb/london/`), `/world/<cc>/` (a country hub) and `/world/` (the index). They are written by `tools/gen-world-pages.js` (`npm run world-pages`, part of `npm run ingest` and the daily run) and added to the sitemap by `tools/gen-sitemap-extras.js`; `tools/gen-pages.js` and its frozen baseline are not touched. The country is in the URL (the ISO code) and in every title: "Matcha shops in London, United Kingdom: addresses, hours and directions".
+
+- Rule 1 (earned index), world version, in `tools/world-lib.js`: a city page is indexable with at least one upcoming pop-up, OR at least two shops, OR one shop whose own site confirmed it (`verified`). One unconfirmed Overture shop alone is a noindex page that still exists and links. A country hub or `/world/` is indexable with at least three indexable city pages. Each page carries `data-seo="u0 s3 v1"` (pop-ups, shops, verified; a hub `h<n>`, its count of indexable city pages) and the gate checks noindex and sitemap membership against it.
+- Rule 2: the stamps of the world pages sit in `data/pages-lastmod.json` under `world`, `world/<cc>` and `world/<cc>/<slug>` and follow the same hash rule; the world pages print no "Updated" line.
+- Rule 3: a published `/world/` page must keep its page.
+- Rule 4 and 7: titles and descriptions are unique across all trees; the JSON-LD (breadcrumb, `CafeOrCoffeeShop` with `addressCountry`, FAQ on indexable pages) is checked with the rest.
+- Rule 5: an indexable world page has at least 150 words outside the boilerplate, like a city or state page.
+- Rule 9 (pace) counts a world page as a newly indexable evergreen page; there are at most a few dozen, well under the cap.
+- `test/world-pages.test.js` and the world section of `test/city-page-seo-freeze.test.js` pin all of this, and show that the US generator adds nothing under `/world/`.

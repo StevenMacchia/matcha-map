@@ -1820,7 +1820,7 @@
       var thumb = src
         ? "<span class=\"th\"><img src=\"" + esc(src) + "\" alt=\"\" width=\"56\" height=\"56\" data-eid=\"" + esc(e.id) + "\" loading=\"lazy\" decoding=\"async\"" + remoteAttr(e) + "></span>"
         : (window.Drawn ? "<span class=\"th th-drawn\">" + window.Drawn.card(e, { mode: "thumb" }) + "</span>" : "<span class=\"th th-face\">" + THUMB_FACE + "</span>");
-      var place = apx ? (grouped ? "" : "<span class=\"apl\">Place not posted yet</span> · " + esc(cityLine(e))) : esc([e.venue, e.city + ", " + e.state].filter(Boolean).join(" · "));
+      var place = apx ? (grouped ? "" : "<span class=\"apl\">Place not posted yet</span> · " + esc(cityLine(e))) : esc([e.venue, cityLine(e)].filter(Boolean).join(" · "));
       return "<button type=\"button\" class=\"row erow" + (apx ? " ap" : "") + (e.status === "past" ? " past" : "") + "\" data-key=\"" + esc(it.key) + "\">" + thumb + "<span class=\"rt\"><strong>" + esc(e.brand) + "</strong>" + kindWord(e) + "<span class=\"when\">" +
         esc(whenText(e)) + unc + "</span>" + (place ? "<span>" + place + "</span>" : "") +
         (m ? "<span class=\"menu-prev\">" + esc(m) + "</span>" : "") + dist + "</span></button>";
@@ -2283,8 +2283,49 @@
   }
   function goCity(q) {
     var c = findListed(q);
-    if (!c) { zipError("No such zip or city"); return; }
+    if (!c) { // not a US city: the cities outside the US that have shops (data/world.json, written by tools/gen-world-pages.js)
+      loadWorld().then(function (w) { var wc = findWorldCity(w, q); if (wc) landWorld(wc); else zipError("No such zip or city"); });
+      return;
+    }
     landAt([c[2], c[3]], c[0] + ", " + c[1], "", false);
+  }
+  // Outside the US (international lane, rung 3): the countries and cities that have shops, for ?world=<cc>/<slug>, the place box and the home links.
+  var worldP = null;
+  function loadWorld() {
+    if (!worldP) worldP = fetch("data/world.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return worldP;
+  }
+  function foldName(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  // "london", "london, gb", "london, united kingdom"; the city with the most shops wins a shared name
+  function findWorldCity(w, q) {
+    if (!w) return null;
+    var parts = String(q || "").split(","), name = foldName(parts[0]), tail = foldName(parts.slice(1).join(" "));
+    if (!name) return null;
+    var cname = {}; (w.countries || []).forEach(function (k) { cname[k.cc] = foldName(k.name); });
+    var hits = (w.cities || []).filter(function (c) { return foldName(c.name) === name && (!tail || tail === c.cc.toLowerCase() || tail === cname[c.cc]); });
+    return hits[0] || null;
+  }
+  function landWorld(c) {
+    openWorld();
+    landAt([c.lat, c.lng], c.name + ", " + c.cc, "", false, "city", 11);
+  }
+  // ?world=gb/london centres on that city, ?world=gb shows the whole country
+  function openWorldLink(v) {
+    var m = /^([a-z]{2})(?:\/([a-z0-9-]{1,60}))?$/.exec(String(v || "").toLowerCase());
+    if (!m) return;
+    loadWorld().then(function (w) {
+      if (!w) return;
+      var cc = m[1].toUpperCase();
+      if (m[2]) {
+        var c = (w.cities || []).filter(function (x) { return x.cc === cc && x.slug === m[2]; })[0];
+        if (c) { rememberSoon("link", c.name); landWorld(c); }
+      } else {
+        var k = (w.countries || []).filter(function (x) { return x.cc === cc; })[0];
+        if (!k) return;
+        openWorld(); closeCard(true);
+        map.fitBounds([[k.bbox[0], k.bbox[1]], [k.bbox[2], k.bbox[3]]], { padding: 40, maxZoom: 7, duration: calm() ? 0 : 1400 });
+      }
+    });
   }
   // The input takes a zip or a city; the datalist of listed cities (biggest first) is filled on the first focus.
   function goPlace(v) { var z = /(?:^|\s)(\d{5})\s*$/.exec(v); if (z) goZip(z[1], false); else if (v.trim()) goCity(v); }
@@ -2545,6 +2586,7 @@
     if (bk) { widenFor(bk); rememberSoon("link", items[bk] ? items[bk].name : ""); flyTo(bk); return true; }
     var c = dl.city && DL.findCityBySlug(window.CITY_LIST, dl.city);
     if (c) { landAt([c[2], c[3]], c[0] + ", " + c[1], "", false, "page"); return true; }
+    if (dl.world) { openWorldLink(dl.world); return true; }
     if (dl.q) { goPlace(dl.q); return true; }
     return false;
   }
@@ -2717,6 +2759,7 @@
     try { saved = PL && PL.read(localStorage); } catch (e) { saved = null; }
     var zip = /^\d{5}$/.test(zs);
     if (saved && saved.how === "zip" && zip) { openedFrom = saved; goZip(zs, true, saved.zoom); syncWhole(); return; }
+    if (saved && outsideUS(saved.lng, saved.lat)) openWorld(); // a visit that ended abroad opens there
     if (saved) { openedFrom = saved; map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom }); clearTimeout(moveT); renderList(false); syncWhole(); return; }
     if (zip) goZip(zs, true);
   }

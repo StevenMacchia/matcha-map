@@ -184,11 +184,12 @@ export function eventArtSizes(dir) {
 export function eventLd(e, ctx) {
   const approx = isApprox(e);
   const place = { "@type": "Place", name: approx || !e.venue ? [e.city, e.state].filter(Boolean).join(", ") : e.venue };
-  const addr = { "@type": "PostalAddress", addressCountry: "US" };
+  const cc = /^[A-Z]{2}$/.test(String(e.country || "")) ? e.country : "US"; // an event abroad names its own country (international lane, rung 4)
+  const addr = { "@type": "PostalAddress", addressCountry: cc };
   if (e.city) addr.addressLocality = e.city;
   if (e.state) addr.addressRegion = e.state;
   if (!approx && e.address) addr.streetAddress = e.address;
-  if (!approx && /^\d{5}(-\d{4})?$/.test(String(e.zip || ""))) addr.postalCode = String(e.zip);
+  if (!approx && (cc === "US" ? /^\d{5}(-\d{4})?$/.test(String(e.zip || "")) : /^[A-Za-z0-9][A-Za-z0-9 -]{1,9}$/.test(String(e.zip || "").trim()))) addr.postalCode = String(e.zip).trim();
   place.address = addr;
   if (!approx && typeof e.lat === "number" && typeof e.lng === "number" && isFinite(e.lat) && isFinite(e.lng)) place.geo = { "@type": "GeoCoordinates", latitude: e.lat, longitude: e.lng };
   // the pop-up brand: its own site, else its page here, else its Instagram; sameAs its Instagram when held
@@ -231,7 +232,7 @@ const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsi
 
 // image: a page's own share card (a city card from `npm run weekend`); the site card otherwise.
 // seo: the page's data summary for the gate ("u1 s0 b2 n3"), written on <html> as data-seo (docs/SEO-RULES.md, rule 1).
-export function shell({ title, desc, canonical, ld = [], body, image, noindex = false, seo = "", tpl2 = false }) {
+export function shell({ title, desc, canonical, ld = [], body, image, noindex = false, seo = "", tpl2 = false, foot = "" }) {
   const og = image || `${SITE_URL}/og.png`;
   return `<!doctype html>
 <html lang="en" class="pg"${seo ? ` data-seo="${esc(seo)}"` : ""}${tpl2 ? ' data-tpl="2"' : ""}>
@@ -271,7 +272,7 @@ ${tpl2 ? `<link rel="stylesheet" href="/city.css?v=${CITY_CSS_V}">\n` : ""}${ld.
 <main class="pg-main">
 ${body}
 </main>
-<footer class="pg-foot" data-boiler><p>Matcha Map is a free map of matcha pop-ups across America. Map data \u00a9 OpenStreetMap contributors.</p></footer>
+<footer class="pg-foot" data-boiler><p>${foot ? esc(foot) : "Matcha Map is a free map of matcha pop-ups across America. Map data \u00a9 OpenStreetMap contributors."}</p></footer>
 </body>
 </html>
 `;
@@ -996,7 +997,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const data = loadData({ root, now });
   const out = buildSite(data);
   const lastmods = { ...out.lastmods };
-  for (const k of Object.keys(data.prevPages)) if (k.startsWith("e/")) lastmods[k] = data.prevPages[k]; // the event pages' stamps belong to gen-event-pages.js
+  for (const k of Object.keys(data.prevPages)) if (k.startsWith("e/") || k === "world" || k.startsWith("world/")) lastmods[k] = data.prevPages[k]; // the event pages' stamps belong to gen-event-pages.js, the world pages' to gen-world-pages.js
   fs.writeFileSync(path.join(root, "data/pages-lastmod.json"), JSON.stringify(lastmods) + "\n"); // not under site/: the live app must not load it
   const site = path.join(root, "site");
   const onDisk = dirsWithIndex(path.join(site, "brand")); // published before this run: a brand page missing now gets a 301 (rule 3)

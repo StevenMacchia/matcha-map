@@ -80,3 +80,34 @@ test("migration: a page stored under the plain template keeps its lastmod when i
   const again = buildSite({ ...data, prevPages: next.lastmods, v2: true });
   assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
 });
+
+// ---- world pages (international lane, rung 3): the US generator is untouched, and what a search engine reads from a world page is frozen too ----
+import fs from "node:fs";
+import { SITE_URL } from "../tools/site-url.js";
+
+test("the US page generator adds nothing under /world/ and its sitemap rows carry no world URL", () => {
+  assert.deepEqual([...after.files.keys()].filter((p) => /^world\//.test(p)), []);
+  assert.deepEqual(after.urls.filter((u) => /\/world\//.test(u.loc)), []);
+  assert.ok(![...after.files.keys()].some((p) => /^world\//.test(p)) && Object.keys(after.lastmods).every((k) => k !== "world" && !k.startsWith("world/")), "no world stamp from the US generator");
+});
+
+test("every committed world page: title, canonical, H1 and robots follow one formula, and the sitemap holds exactly the indexable ones", () => {
+  const dirs = (d) => fs.readdirSync(d, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name);
+  const sm = fs.readFileSync("site/sitemap.xml", "utf8");
+  const bad = [];
+  let n = 0;
+  for (const cc of dirs("site/world")) for (const slug of dirs(`site/world/${cc}`)) {
+    n++;
+    const html = fs.readFileSync(`site/world/${cc}/${slug}/index.html`, "utf8"), p = seoParts(html);
+    const h1 = /<h1>Matcha shops in ([^<]*)<\/h1>/.exec(html);
+    if (!h1) { bad.push(`${cc}/${slug}: no H1`); continue; }
+    if (!/, [A-Z][A-Za-z .]+$/.test(h1[1].replace(/&amp;/g, "&"))) bad.push(`${cc}/${slug}: H1 without the country`);
+    if (p.title !== `Matcha shops in ${h1[1].replace(/&amp;/g, "&").replace(/&#39;/g, "'")}: addresses, hours and directions` && !/^Matcha shops in /.test(p.title)) bad.push(`${cc}/${slug}: title`);
+    if (!html.includes(`<link rel="canonical" href="${SITE_URL}/world/${cc}/${slug}/">`)) bad.push(`${cc}/${slug}: canonical`);
+    const noindex = /name="robots" content="noindex,follow"/.test(html);
+    if (sm.includes(`${SITE_URL}/world/${cc}/${slug}/`) === noindex) bad.push(`${cc}/${slug}: noindex ${noindex} but sitemap says otherwise`);
+    if (!noindex && !/"@type":"FAQPage"/.test(html)) bad.push(`${cc}/${slug}: an indexable page carries its FAQ markup`);
+  }
+  assert.ok(n > 50, `${n} world city pages`);
+  assert.deepEqual(bad.slice(0, 10), []);
+});

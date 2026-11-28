@@ -15,6 +15,7 @@
       q: clean(p.get("q"), 80),
       city: clean(p.get("city"), 80).toLowerCase(),
       event: /^[a-z0-9]{6,32}$/i.test(p.get("event") || "") ? p.get("event") : "",
+      world: /^[a-z]{2}(?:\/[a-z0-9-]{1,60})?$/i.test(p.get("world") || "") ? p.get("world").toLowerCase() : "", // ?world=gb/london or ?world=gb (outside the US)
       shop: /^(?:osm:(?:node|way|relation)\/\d{1,15}|brand:[a-z0-9._-]{1,60})$/i.test(p.get("shop") || "") ? p.get("shop") : "",
       brand: clean(p.get("brand"), 60).replace(/^@/, "").toLowerCase(),
       plan: clean(p.get("plan"), 400).split(",").map(function (s) { return s.trim(); }).filter(function (s, i, a) { return /^[a-z0-9]{6,32}$/i.test(s) && a.indexOf(s) === i; }).slice(0, 12)

@@ -92,7 +92,7 @@ function checkNode(node, at, err, stats) {
 }
 
 export function checkSite(siteDir = path.join(root, "site")) {
-  const files = [...walkFiles(path.join(siteDir, "e")), ...walkFiles(path.join(siteDir, "city")), ...walkFiles(path.join(siteDir, "state")), ...walkFiles(path.join(siteDir, "brand"))];
+  const files = [...walkFiles(path.join(siteDir, "e")), ...walkFiles(path.join(siteDir, "city")), ...walkFiles(path.join(siteDir, "state")), ...walkFiles(path.join(siteDir, "brand")), ...walkFiles(path.join(siteDir, "world"))];
   const stats = { files: files.length, blocks: 0, events: 0, orgs: 0, shops: 0, faqs: 0, crumbs: 0, listItems: 0 };
   const errors = [];
   for (const f of files) {

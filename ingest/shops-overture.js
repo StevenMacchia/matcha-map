@@ -16,7 +16,7 @@ import { confirmCandidate } from "./lib/shops/providers.js";
 import { createPdfGetter } from "./lib/shops/pdf-menus.js";
 import { STATES } from "./lib/shops/curated.js";
 import { MARKETS } from "./lib/shops/markets-intl.js";
-import { normCountry, hasStreetLine, cityLatin, tidyAddress } from "./lib/country.js";
+import { normCountry, hasStreetLine, cityLatin, tidyAddress, dedupeSameAddress } from "./lib/country.js";
 import { info, warn } from "./lib/log.js";
 
 export const RELEASE = "2026-11-18.0";
@@ -207,6 +207,7 @@ async function main() {
     // a place that needs its own site (needsOwnSite) and was not confirmed by it is dropped here
     rows = rows.filter((r, i) => !needsOwnSite(uniq[i]) || siteOk.has(i));
     for (const p of uniq) { const o = byCountry[p.country]; o.kept = (o.kept || 0); }
+    rows = dedupeSameAddress(rows);
     rows.forEach((r) => { byCountry[r.country].kept++; });
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     fs.writeFileSync(outFile, JSON.stringify({ generated: new Date().toISOString(), group: "overture-intl-core", release, shops: rows }, null, 1) + "\n");

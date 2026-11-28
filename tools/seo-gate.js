@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./site-url.js";
 import { cityIndexable, stateIndexable, PACE_ADMIT } from "./gen-pages.js";
 import { checkSite } from "./check-jsonld.js";
+import { parseWorldSeo, worldIndexable, WORLD_HUB_MIN_CITIES } from "./world-lib.js";
 import { readState, writeState, readSitemapRows, isSitemapIndex, parseRedirects, hash12, hashInput, dayText, SITEMAP_SPLIT } from "./seo-lib.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,8 +21,8 @@ export const FAQ_SHARE = 0.05; // rule 5: no FAQ answer on more than 5% of index
 export const PACE_LIMIT = PACE_ADMIT; // rule 9: the generator's cap on newly indexable city pages per run; the gate only reports against it
 export const FILE_LIMIT = 50000; // rule 6: URLs per sitemap file
 // rule 8: the top of each tree and a page inside it
-const PROTECTED = ["/", "/city/", "/state/", "/weekend/", "/e/", "/brand/", "/city/nc/raleigh/", "/state/nc/", "/weekend/raleigh-nc/", "/e/abc123def456/", "/brand/moonbee/"];
-const TREES = ["city", "state", "brand", "e", "weekend"];
+const PROTECTED = ["/", "/city/", "/state/", "/weekend/", "/e/", "/brand/", "/world/", "/world/gb/london/", "/city/nc/raleigh/", "/state/nc/", "/weekend/raleigh-nc/", "/e/abc123def456/", "/brand/moonbee/"];
+const TREES = ["city", "state", "brand", "e", "weekend", "world"];
 const SECTION_LABEL = ["intro", "events", "shops", "brands", "nearby", "faq"];
 
 const attr = (html, re) => { const m = re.exec(html); return m ? m[1] : null; };
@@ -104,7 +105,18 @@ function rule1(ctx) {
     if (p.noindex === want) bad.push(`${p.key}: counts ${p.seo} say ${want ? "indexable" : "noindex"}, the page is ${p.noindex ? "noindex" : "indexable"}`);
     if (inMap.has(p.path) !== want) bad.push(`${p.key}: counts ${p.seo} say ${want ? "in" : "out of"} the sitemap, it is ${inMap.has(p.path) ? "in" : "out"}`);
   }
-  return { ok: !bad.length, examples: bad, msg: `${num(cities.length)} city pages, ${num(ix)} indexable, ${num(queued)} earned and waiting in the pace queue, ${num(cities.length - ix - queued)} noindex` };
+  // world pages (/world/): a city page earns an index with an upcoming pop-up, two shops or one shop confirmed on its own site (tools/world-lib.js); a hub with three indexable city pages
+  const world = ctx.pages.filter((p) => p.tree === "world");
+  let wix = 0;
+  for (const p of world) {
+    const w = parseWorldSeo(p.seo);
+    if (!w) { bad.push(`${p.key}: no data-seo summary`); continue; }
+    const want = w.hub ? w.cities >= WORLD_HUB_MIN_CITIES : worldIndexable(w).indexable;
+    if (want) wix++;
+    if (p.noindex === want) bad.push(`${p.key}: ${p.seo} says ${want ? "indexable" : "noindex"}, the page is ${p.noindex ? "noindex" : "indexable"}`);
+    if (inMap.has(p.path) !== want) bad.push(`${p.key}: ${p.seo} says ${want ? "in" : "out of"} the sitemap, it is ${inMap.has(p.path) ? "in" : "out"}`);
+  }
+  return { ok: !bad.length, examples: bad, msg: `${num(cities.length)} city pages, ${num(ix)} indexable, ${num(queued)} earned and waiting in the pace queue, ${num(cities.length - ix - queued)} noindex; ${num(world.length)} world pages, ${num(wix)} indexable` };
 }
 
 function rule2(ctx) {
@@ -150,7 +162,7 @@ function rule3(ctx) {
     if (have.has(k)) continue;
     const p = pathOfKey(k);
     if (/^(e|brand)\//.test(k)) { if (!redirects.has(p)) bad.push(`${p}: published before, missing now, and no 301 in site/_redirects`); }
-    else if (/^(city|state)(\/|$)/.test(k)) bad.push(`${p}: a published ${k.split("/")[0]} page is missing (it must keep its page, noindex if empty)`);
+    else if (/^(city|state|world)(\/|$)/.test(k)) bad.push(`${p}: a published ${k.split("/")[0]} page is missing (it must keep its page, noindex if empty)`);
   }
   return { ok: !bad.length, examples: bad, msg: prior ? `${num(n)} published paths all present or redirected; ${num(redirects.size)} 301 lines` : `no previous state; ${num(redirects.size)} 301 lines` };
 }
@@ -172,7 +184,7 @@ function rule4(ctx) {
 
 function rule5(ctx) {
   const bad = [], inMap = new Set(ctx.rows.map((r) => pathOfLoc(r.loc)));
-  const idx = ctx.pages.filter((p) => (p.tree === "city" || p.tree === "state") && inMap.has(p.path));
+  const idx = ctx.pages.filter((p) => (p.tree === "city" || p.tree === "state" || p.tree === "world") && inMap.has(p.path));
   const faq = new Map();
   let min = Infinity;
   for (const p of idx) {

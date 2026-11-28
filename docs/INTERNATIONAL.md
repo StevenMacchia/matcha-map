@@ -100,3 +100,26 @@ Held back for scope 3 (pulled, not added): JP about 91, MX 16, AU 14, KR 4. "ser
 | `site/app.js` distances and tours | miles everywhere: the list ("3 mi"), "Nearest ... mi", the "near you" tour within 60 miles, the nearest listed city within 30 miles (US city list) | stays miles until rung 3 sets km where it is the local unit |
 | Card address line | "street, city, ST" | "street, city" (no state); the postcode is not printed |
 | Phone | printed as the shop gave it | unchanged |
+
+## Pages and the map (rung 3)
+
+World pages (`tools/gen-world-pages.js`, rules in `docs/SEO-RULES.md`, "World pages"): `/world/` lists the countries, `/world/<cc>/` the cities of one country, `/world/<cc>/<slug>/` one city on the city look (hero with the skyline, a mini map, one card per shop with address, hours where the shop's own site prints them and Directions, questions, the other cities of the country). The country is in the URL and the title. English city names (Vienna, Warsaw, Munich) come from `cityLatin` in `ingest/lib/country.js`. A page exists for every city with a shop; it is in the sitemap only when it earns an index.
+
+The map keeps opening on the US. Its range lock (`maxBounds`, US only) lifts when a move targets a place outside the US (`openWorld` in `site/app.js`: a shop card abroad, `?world=`, a typed city abroad, "Near me" from abroad, or a saved place abroad) and comes back when the view is over the US again. In the world view there is no `maxBounds` at all: MapLibre clamps the longitude to 180 when the bounds span the whole world.
+
+Whichever needs less chrome: there is no new button. Three existing doors work abroad:
+
+- the place box takes a city that has shops ("Amsterdam", "paris, france"; `data/world.json` lists them, `findWorldCity`), and "Near me" works from anywhere;
+- `?world=gb/london` centres on a city page's city, `?world=gb` fits a whole country (the pages' "Open on the map" buttons use it);
+- the home page's link block lists the countries (`<!-- world:start -->` markers in `site/index.html`, written by `npm run world-pages`).
+
+`site/data/world.json` = `{ countries: [{ cc, name, n, bbox }], cities: [{ cc, slug, name, lat, lng, n }] }`.
+
+Distances: the live map and the US pages still say miles. World pages print no distances. Switching the live map to km for metric countries is the one item left from the readers audit.
+
+## Events and the daily report (rung 4)
+
+- A pop-up source abroad carries `home_country` (ISO code) and, for a country with several zones, `tz` or `home_lat` and `home_lng` (`sourceTz` in `ingest/lib/country.js`). `ingest/lib/extract.js` reads the country from a hint (`hints.country`) or the source, drops the state (outside the US the admin-1 region is not a state), keeps a candidate that names only a city, and reads dates on the source's own clock. The candidate, the event record (`clean` in `ingest/lib/write.js`), the geocoder (`countrycodes` follows the country) and the slim events file (`country` only when it is not US) carry it.
+- The own-site reader (`ingest/lib/sites/ownsites.js`) and the host-venue adapter (`ingest/lib/sites/markets.js`, a market entry takes `country` and `tz`) accept non-US venues. No non-US market or brand site was added: each needs its own page checked first (nothing invented), and no pop-up abroad is in `data/sources.json` yet. Until one is, `data/events.json` has no event outside the US.
+- Still US-only on purpose: `ingest/lib/sites/luma.js` and `ingest/lib/mato-city.js` skip non-US venues; the Eventbrite, Ticketmaster and Yelp events readers use US searches; the Instagram watch list reads hashtags for US places. Event JSON-LD (`eventLd`) names the event's own country.
+- Reports: `docs/DAILY.md` gets `- By country: US shops 3893, events 713 (380 upcoming); GB shops 32, events 0 (0 upcoming)` as soon as a country other than the US has a row (`countryLine` in `ingest/daily.js`); `tools/daily-status.js` writes it as `countries` into `site/data/daily-status.json`. The edge metrics already key on the visitor's country; `site/m/` and `functions/` were not touched.

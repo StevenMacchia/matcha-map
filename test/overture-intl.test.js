@@ -60,3 +60,12 @@ test("toCandidateIntl has no US state and carries the country", () => {
   assert.equal(c.country, "NL");
   assert.equal(c.website, "https://matcharoom.example/");
 });
+
+test("one shop held twice by Overture, a few hundred metres apart, is one row", async () => {
+  const { dedupeSameAddress } = await import("../ingest/lib/country.js");
+  const a = { name: "Matcha Mochi Cafe", city: "London", address: "Central, 72-76 Eversholt St" };
+  const b = { name: "Matcha Mochi Cafe", city: "London", address: "72-76 Eversholt Street", website: "https://x.example/" };
+  const c = { name: "Matcha Mochi Cafe by Mincha", city: "London", address: "163 City Rd" };
+  assert.deepEqual(dedupeSameAddress([a, b, c]), [b, c], "the row with a website stays");
+  assert.equal(dedupeSameAddress([{ name: "Moya Matcha", city: "London", address: "45 Commercial Street" }, { name: "Moya Matcha", city: "London", address: "4 Market Street" }]).length, 2, "two branches stay two");
+});

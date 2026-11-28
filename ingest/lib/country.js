@@ -72,7 +72,9 @@ export const hasStreetLine = (country, street) => {
 
 // Overture prints a locality in the local script. A city page and a card need the Latin name; these are the ones seen in the markets so far.
 const CITY_LATIN = { "دبي": "Dubai", "أبوظبي": "Abu Dhabi", "ابوظبي": "Abu Dhabi", "الشارقة": "Sharjah", "عجمان": "Ajman" };
-export const cityLatin = (c) => CITY_LATIN[String(c || "").trim()] || c;
+// The English name of a city Overture prints in its own language (Wien, Warszawa, München): one page and one pin per city, in the name a visitor types.
+const CITY_EN = { wien: "Vienna", warszawa: "Warsaw", praha: "Prague", münchen: "Munich", munchen: "Munich", milano: "Milan", köln: "Cologne", koln: "Cologne", antwerpen: "Antwerp", roma: "Rome", lisboa: "Lisbon", "den haag": "The Hague", "'s-gravenhage": "The Hague", "s-gravenhage": "The Hague", zürich: "Zurich", genève: "Geneva", bruxelles: "Brussels", brussel: "Brussels", københavn: "Copenhagen", göteborg: "Gothenburg", torino: "Turin", firenze: "Florence", venezia: "Venice", napoli: "Naples", montréal: "Montreal", "québec": "Quebec City", krakow: "Kraków" };
+export const cityLatin = (c) => { const s = String(c || "").trim(); return CITY_LATIN[s] || CITY_EN[s.toLowerCase()] || c; };
 
 // An address Overture prints in capitals ("436 ECCLESALL ROAD") is title-cased; mixed case is left alone. A short token with a digit ("1C", "W1D") stays upper case.
 export const tidyAddress = (a) => {
@@ -80,3 +82,20 @@ export const tidyAddress = (a) => {
   if (!s || /[a-z]/.test(s)) return s;
   return s.toLowerCase().replace(/(^|[\s\-'’.(])([a-zà-ÿ])/g, (m, pre, ch) => pre + ch.toUpperCase()).replace(/\b(\d+[a-z]{1,2})\b/g, (m) => m.toUpperCase());
 };
+
+// Overture often holds one shop twice with coordinates a few hundred metres apart. Same name, same city and the same first street number
+// (or the same street line) is one shop: the row with a website, then more filled fields, is kept.
+export function dedupeSameAddress(rows) {
+  const key = (r) => {
+    const n = /\d+/.exec(String(r.address || ""));
+    return [String(r.name || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), String(r.city || "").toLowerCase(), n ? n[0] : String(r.address || "").toLowerCase()].join("|");
+  };
+  const score = (r) => (r.website ? 4 : 0) + (r.opening_hours ? 2 : 0) + (r.confirmed_via === "own-site" ? 2 : 0) + Object.values(r).filter((v) => v != null && v !== "").length / 100;
+  const best = new Map();
+  for (const r of rows) { const k = key(r); if (!best.has(k) || score(r) > score(best.get(k))) best.set(k, r); }
+  const keep = new Set(best.values());
+  return rows.filter((r) => keep.has(r));
+}
+
+// The clock of a source outside the US: its own `tz` when it names one, else the country's zone (a country with several zones needs the `tz`, or the source's coordinates).
+export const sourceTz = (source, country) => (source && source.tz) || tzOf({ country, lat: source && source.home_lat, lng: source && source.home_lng });

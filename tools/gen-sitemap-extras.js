@@ -8,7 +8,7 @@ import { SITE_URL } from "./site-url.js";
 import { parseSitemap, sitemapFiles, readSitemapRows, writeSitemaps } from "./seo-lib.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const EXTRA_PREFIXES = ["/weekend/", "/e/", "/feeds/"];
+export const EXTRA_PREFIXES = ["/weekend/", "/e/", "/feeds/", "/world/"];
 export { parseSitemap };
 export const pathOf = (loc) => { try { return new URL(loc).pathname; } catch { return loc; } };
 
@@ -22,6 +22,13 @@ export function extraPaths(siteDir) {
     // empty-weekend pages are noindex: keep them out of the sitemap
     if (d.isDirectory() && fs.existsSync(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(f, "utf8"))) out.push(`/weekend/${d.name}/`);
   }
+  // the world pages (tools/gen-world-pages.js): only those that earned an index, never a noindex page
+  const walkWorld = (rel) => {
+    const f = path.join(siteDir, "world", rel, "index.html");
+    if (fs.existsSync(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(f, "utf8"))) out.push("/world/" + (rel ? rel + "/" : ""));
+    for (const d of dirs(path.join(siteDir, "world", rel))) if (d.isDirectory()) walkWorld(rel ? rel + "/" + d.name : d.name);
+  };
+  walkWorld("");
   for (const d of dirs(path.join(siteDir, "e"))) if (d.isDirectory() && fs.existsSync(path.join(siteDir, "e", d.name, "index.html"))) out.push(`/e/${d.name}/`);
   for (const f of dirs(path.join(siteDir, "feeds"))) if (f.isFile() && f.name.endsWith(".ics")) out.push(`/feeds/${f.name}`);
   return out.sort();
@@ -50,7 +57,7 @@ export function run({ root = ROOT, now = new Date(), split, chunk } = {}) {
   // an event page: the lastmod gen-event-pages.js stored with its content hash (data/pages-lastmod.json); it moves only when the page does
   let stored = {};
   try { stored = JSON.parse(fs.readFileSync(path.join(root, "data", "pages-lastmod.json"), "utf8")); } catch { /* none yet */ }
-  const rows = mergeRows(existing, paths, base, (p) => { const m = /^[/]e[/]([^/]+)[/]$/.exec(p); return m ? (stored["e/" + m[1]] && stored["e/" + m[1]][1]) || seen.get(m[1]) || "" : ""; });
+  const rows = mergeRows(existing, paths, base, (p) => { const w = /^[/]world[/](.*?)[/]?$/.exec(p); if (w) return (stored[w[1] ? "world/" + w[1] : "world"] || [])[1] || ""; const m = /^[/]e[/]([^/]+)[/]$/.exec(p); return m ? (stored["e/" + m[1]] && stored["e/" + m[1]][1]) || seen.get(m[1]) || "" : ""; });
   const opts = {};
   if (split) opts.split = split;
   if (chunk) opts.chunk = chunk;

@@ -54,7 +54,7 @@ export function normPlace(s) {
   let city = s.city == null ? s.city : String(s.city).replace(/\s+/g, " ").trim();
   if (city && !(/[a-z]/.test(city) && /[A-Z]/.test(city))) {
     const low = city.toLowerCase();
-    city = CITY_CASE[low] || low.replace(/(^|[\s\-'\u2019.(])([a-z])/g, (m, pre, ch) => pre + ch.toUpperCase());
+    city = CITY_CASE[low] || low.replace(/(^|[\s\-'\u2019.(])(\p{Ll})/gu, (m, pre, ch) => pre + ch.toUpperCase());
   }
   if (s.country && s.country !== "US") return { ...s, city }; // outside the US `state` is left as given (usually null; the admin-1 name is `region`)
   const state = s.state && /^[A-Za-z]{2}$/.test(String(s.state).trim()) ? String(s.state).trim().toUpperCase() : s.state;
