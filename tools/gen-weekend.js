@@ -7,7 +7,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./site-url.js";
-import { esc, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, makeCityLocator, cityPath, loadCities, eventArtSizes, weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR } from "./gen-pages.js";
+import { FOLLOW_HTML, esc, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, makeCityLocator, cityPath, loadCities, eventArtSizes, weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR } from "./gen-pages.js";
 export { weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR }; // the window rule lives in gen-pages.js (city pages link here too)
 import { cityCardHtml, renderCards, MAX_OG_BYTES } from "./gen-og.js";
 import { drinkLookup, drinkSlug, drinkName, slugify } from "../site/search.js";
@@ -58,7 +58,7 @@ ${ld.map(ldScript).join("\n")}
 `;
 }
 const FOOT = `</main>
-<footer class="pg-foot"><p>Matcha Map is a free map of matcha pop-ups across America. Map data © OpenStreetMap contributors.</p></footer>
+<footer class="pg-foot"><p>Matcha Map is a free map of matcha pop-ups across America. Map data © OpenStreetMap contributors.</p>${FOLLOW_HTML}</footer>
 </body>
 </html>
 `;

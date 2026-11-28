@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { SITE_URL } from "./site-url.js";
+import { SITE_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "./site-url.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
 import { brandOf as cleanBrand, placeOf } from "../ingest/lib/names.js";
 import { tzForPlace } from "../ingest/lib/tz.js";
@@ -227,6 +227,8 @@ export const eventPageId = (e) => (e.id && /^[a-z0-9]{6,32}$/i.test(e.id) ? e.id
 export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 // ---- html ----
+// The follow line under every page's footer: our own Instagram, a few words, a plain link (seo-lib hashes plain pages without it, so adding it moved no lastmod).
+export const FOLLOW_HTML = `<p class="pg-follow">Follow <a href="${INSTAGRAM_URL}" rel="noopener">@${INSTAGRAM_HANDLE}</a> on Instagram for <span>new pop-ups.</span></p>`;
 export const CITY_CSS_V = 2; // bump when site/city.css changes (the file is cached)
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; manifest-src 'self'; connect-src 'self' https://cloudflareinsights.com";
 
@@ -272,7 +274,7 @@ ${tpl2 ? `<link rel="stylesheet" href="/city.css?v=${CITY_CSS_V}">\n` : ""}${ld.
 <main class="pg-main">
 ${body}
 </main>
-<footer class="pg-foot" data-boiler><p>${foot ? esc(foot) : "Matcha Map is a free map of matcha pop-ups across America. Map data \u00a9 OpenStreetMap contributors."}</p></footer>
+<footer class="pg-foot" data-boiler><p>${foot ? esc(foot) : "Matcha Map is a free map of matcha pop-ups across America. Map data \u00a9 OpenStreetMap contributors."}</p>${FOLLOW_HTML}</footer>
 </body>
 </html>
 `;
@@ -941,7 +943,8 @@ export const SEO_END = "<!-- seo:end -->";
 export function homeHead() {
   const title = "Matcha Map: matcha pop-ups across America, by day";
   const desc = "Find matcha pop-ups near you, day by day. One map of pop-ups, markets and shops across America, with times, places and menus.";
-  const ld = { "@context": "https://schema.org", "@type": "WebSite", name: "Matcha Map", url: SITE_URL + "/", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/?q={search_term_string}" }, "query-input": "required name=search_term_string" } };
+  const ld = { "@context": "https://schema.org", "@type": "WebSite", name: "Matcha Map", url: SITE_URL + "/", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/?q={search_term_string}" }, "query-input": "required name=search_term_string" },
+    publisher: { "@type": "Organization", name: "Matcha Map", url: SITE_URL + "/", logo: SITE_URL + "/icons/icon-512.png", sameAs: [INSTAGRAM_URL] } };
   return [SEO_START,
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(desc)}">`,

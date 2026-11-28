@@ -535,6 +535,7 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 .about-cast { display: flex; align-items: flex-end; gap: 6px; margin-bottom: 4px; }
 .about-mascot { display: block; width: 68px; height: 68px; }
 .about-chasen { display: block; width: 24px; height: 36px; }
+.about-follow span { white-space: nowrap; }
 .about-mascot .m-arm-r { animation: wave .6s ease-in-out .3s 2; }
 
 /* ---------- wide ---------- */
