@@ -145,3 +145,14 @@ test("the live map says kilometres outside the US and the UK, and City or postco
   assert.doesNotMatch(app, /" mi<\/span>"|\+ " mi\."/, "no hard-coded miles left in the list and the nearest line");
   assert.match(app, /abroad \? "City or postcode" : "Zip or city"/);
 });
+
+test("a visible World button: on the opening view, the whole world with every shop, and back to the United States", () => {
+  const app = fs.readFileSync("site/app.js", "utf8"), html = fs.readFileSync("site/index.html", "utf8");
+  assert.match(html, /<button type="button" id="world" class="geo geo-world" hidden>World<\/button>/);
+  assert.match(app, /function showWorld\(\)/);
+  assert.match(app, /b\.textContent = WORLD \? "United States" : "World"/);
+  assert.match(app, /if \(String\(v\)\.toLowerCase\(\) === "all"\) \{ showWorld\(\); return; \}/, "?world=all opens the world");
+  assert.match(app, /btn\.hidden = WORLD \|\| !hawaiiHas/, "Hawaii steps aside in the world view");
+  const dl = JSON.parse(JSON.stringify({}));
+  void dl;
+});
