@@ -9,7 +9,7 @@
 //   npm run shops:images -- [--kind shops|brands|all] [--state CA,NY] [--limit 150] [--minutes 0] [--gap 3000] [--workers 4]
 //                           [--dry] [--force] [--root <dir>] [--no-site]
 //   --dry    prints what would be fetched (counts by state, the first addresses) and touches nothing.
-//   --force  ignores the 30-day skip.
+//   --force  ignores the 30-day skip.   --retry-errors  reads again, now, the pages whose last read failed (a 429 or a timeout).
 // A page read fewer than 30 days ago is skipped (3 days when the read failed).
 import fs from "node:fs";
 import path from "node:path";
@@ -247,7 +247,8 @@ export async function run(o = {}) {
   const todo = [];
   for (const e of list) {
     if (blocked.hosts && blocked.hosts[hostOf(e.page)]) { stats.skippedBlocked++; continue; }
-    if (!o.force && isFresh(doc.pages[e.page], nowMs)) { stats.skippedFresh++; continue; }
+    const prev = doc.pages[e.page];
+    if (!o.force && !(o.retryErrors && prev && /^error/.test(prev.status || "")) && isFresh(prev, nowMs)) { stats.skippedFresh++; continue; }
     todo.push(e);
   }
   const run = todo.slice(0, limit);
@@ -295,9 +296,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const o = {
     root: opt("--root", "."), kind: opt("--kind", "shops"), states: opt("--state") ? opt("--state").split(",").map((s) => s.trim().toUpperCase()) : null,
     limit: +opt("--limit", LIMIT), minutes: +opt("--minutes", 0), gap: +opt("--gap", 3000), workers: +opt("--workers", 4),
-    dry: flag("--dry"), force: flag("--force"), noSite: flag("--no-site"),
+    dry: flag("--dry"), force: flag("--force"), retryErrors: flag("--retry-errors"), noSite: flag("--no-site"),
   };
   const r = await run(o);
   console.log(JSON.stringify(r, null, 1));
   if (!o.dry) console.log(`images: ${r.fetched} pages read, ${r.shops} shops and brands covered, ${r.logos} logos, ${r.photos} photos, ${r.files} files, ${(r.bytes / 1048576).toFixed(2)} MB added`);
+  process.exit(0); // an idle socket or the redraw Chrome must not keep a batch alive after its summary
 }
