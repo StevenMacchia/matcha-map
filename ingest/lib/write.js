@@ -10,6 +10,7 @@ import { judge, hasSignal } from "./quality.js";
 import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
+import { normCountry, countryOf } from "./country.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -38,16 +39,18 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
-const DEFAULTS = { approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
+const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
 export function clean(e) {
   const o = {};
   for (const k of FIELDS) {
     const v = e[k];
     o[k] = v === undefined || v === null ? (DEFAULTS[k] ? DEFAULTS[k]() : null) : v;
   }
+  o.country = normCountry(o.country) || "US"; // ISO 3166-1 alpha-2; a row from before the field existed is a US row (ingest/lib/country.js)
+  if (o.region == null) delete o.region; // admin-1 name, only outside the US
   o.city = tidyCity(o.city); // "philadelphia" from a listing prints and groups as Philadelphia
   o.posts = { ...emptyPosts(), ...(Array.isArray(o.posts) ? postsFrom(o.posts) : o.posts) };
   o.links = { ...emptyLinks(), ...o.links };
@@ -137,7 +140,7 @@ export function keepEvent(e, { sourceIds = null } = {}) {
   // Any find that is not a source of its own (watch-list accounts, hashtag finds, review items) needs a matcha signal in brand or text.
   // A source in data/sources.json is a brand record (kind popup, category matcha) and is the signal itself.
   if (sourceIds && !isPseudoId(e.source_id) && !sourceIds.has(e.source_id) && !hasSignal(e.brand, e.title, e.description, e.venue, (e.menu || []).join(" "))) return false;
-  if (!e.state) return false; // no state, no place on the map (the schema needs one)
+  if (!e.state && countryOf(e) === "US") return false; // no state, no place on the map (the schema needs one); outside the US a country and a city are enough
   if (GENERIC_TITLE.test(String(e.title || "").trim()) && hasNoBrand(e)) return false;
   if (sourceIds && isWatchPseudo(e, sourceIds) && !passesWatchRule([e.title, e.description, e.brand, e.venue, (e.menu || []).join(" ")], e)) return false;
   return true;

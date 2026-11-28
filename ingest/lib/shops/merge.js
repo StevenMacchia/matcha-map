@@ -18,7 +18,7 @@ export function dedupe(list, within = 150) {
     // within 75 m of the same spot.
     const dup = out.find((o) => { const d = metres(o, s), n = norm(o.name); return (n === k && d <= within) || (d <= 75 && (n.startsWith(k + " ") || k.startsWith(n + " "))); });
     if (!dup) { out.push({ ...s }); continue; }
-    for (const f of ["address", "city", "state", "zip", "website", "instagram", "phone", "opening_hours", "cuisine", "menu_url", "image_url", "image_credit", "source_url", "read", "confirmed_via", "note", "menu_matcha", "overture_id", "overture_sources"]) if (!dup[f] && s[f]) dup[f] = s[f];
+    for (const f of ["address", "city", "state", "country", "region", "zip", "website", "instagram", "phone", "opening_hours", "cuisine", "menu_url", "image_url", "image_credit", "source_url", "read", "confirmed_via", "note", "menu_matcha", "overture_id", "overture_sources"]) if (!dup[f] && s[f]) dup[f] = s[f];
     if (s.tier === "shop" && dup.tier === "serves") dup.tier = "shop";
     if (s.verified && !dup.verified) dup.verified = true;
     if (s.brand_id && !dup.brand_id) dup.brand_id = s.brand_id;
@@ -56,6 +56,7 @@ export function normPlace(s) {
     const low = city.toLowerCase();
     city = CITY_CASE[low] || low.replace(/(^|[\s\-'\u2019.(])([a-z])/g, (m, pre, ch) => pre + ch.toUpperCase());
   }
+  if (s.country && s.country !== "US") return { ...s, city }; // outside the US `state` is left as given (usually null; the admin-1 name is `region`)
   const state = s.state && /^[A-Za-z]{2}$/.test(String(s.state).trim()) ? String(s.state).trim().toUpperCase() : s.state;
   return { ...s, city, state };
 }
@@ -99,6 +100,7 @@ export function stateAbbr(v) {
 // Fill state (two letters) from the OSM tag, the zip, or the nearest known city within 40 km.
 // cities: { "City|ST": [lat, lng] } (site/cities.js).
 export function fillState(s, cities = {}) {
+  if (s.country && s.country !== "US") return s; // US zip ranges and the US city list mean nothing elsewhere
   let st = s.state && (FULL[s.state.toLowerCase()] || (/^[A-Za-z]{2}$/.test(s.state) ? s.state.toUpperCase() : null));
   st = st || stateFromZip(s.zip);
   if (!st) {

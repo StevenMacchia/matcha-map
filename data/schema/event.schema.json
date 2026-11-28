@@ -44,6 +44,7 @@
         "address",
         "city",
         "state",
+        "country",
         "zip",
         "lat",
         "lng",
@@ -139,8 +140,24 @@
           "type": "string"
         },
         "state": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$",
+          "description": "Two-letter US state (or DC). Required for US rows, optional (null) elsewhere."
+        },
+        "country": {
           "type": "string",
-          "pattern": "^[A-Z]{2}$"
+          "pattern": "^[A-Z]{2}$",
+          "description": "ISO 3166-1 alpha-2 country code. Rows from before the field existed are US."
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Admin-1 region name (Overture addresses.region) for rows outside the US; absent for US rows."
         },
         "zip": {
           "type": [

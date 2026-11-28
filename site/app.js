@@ -2826,7 +2826,8 @@
     }).catch(function () { /* the storefront layer is optional */ });
   }
   var shardP = {}, SHARD_DIR = "data/shops/"; // one details file per state: data/shops/<ST>.json
-  function shardOf(s) { return /^[A-Z]{2}$/.test(s.state || "") ? s.state : "_"; }
+  // US rows (no country, or "US") use <ST>.json; every other country has one file, intl/<CC>.json (no US assumption: a row with a country is read as it says).
+  function shardOf(s) { var c = s.country || "US"; if (c !== "US") return "intl/" + c; return /^[A-Z]{2}$/.test(s.state || "") ? s.state : "_"; }
   // resolves once the shop's details are merged into its record (or could not be fetched: the card then shows what the slim row has)
   function loadShopDetail(it) {
     var s = it.data, k = shardOf(s);

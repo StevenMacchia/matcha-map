@@ -1,0 +1,58 @@
+# International (lane-international, started 2026-11-28)
+
+Steven, 2026-11-28: "we need to expand this to start supporting the entire global", "at least major matcha places", "Dubai, all of europe, america, canada", Mexico and Latin America, Tokyo, Kyoto, Seoul, Singapore, Australia. Budget: at most 20% of the weekly all-models limit for the whole expansion. Why now: the metrics panel shows GB as the second visitor source (56, against NC 74), then NL 19, SG 13, FR 9, PL 9: about 26% of listed visitors are outside the US and every one of the 3,945 rows in `data/shops.json` was in a US state or DC.
+
+Order of work: (1) UK, Netherlands, France, Poland, Singapore, where the traffic already is; (2) Dubai, Canada, the big European capitals; (3) the rest of Europe, Mexico and Latin America, Tokyo, Kyoto, Seoul, Australia. Dedicated matcha shops (tier `shop`) go first everywhere. `serves` rows outside the US come only after every city in scopes 1 and 2 has its shops.
+
+## The schema (rung 1)
+
+`country` is on every shop row and every event row: an ISO 3166-1 alpha-2 code, upper case (`US`, `GB`, `NL`; the code for the United Kingdom is `GB`, not `UK`). A row written before the field existed is a US row, and `data/shops.json`, `data/events.json` and `site/data/events.json` were backfilled to `US` by `tools/backfill-country.mjs`. The helpers live in `ingest/lib/country.js` (`normCountry`, `countryOf`, `withCountry`, `shardKey`, `COUNTRY_CODES`); `test/country.test.js` fails if any row has no valid country.
+
+| Field | US rows | Rows elsewhere |
+|---|---|---|
+| `country` | `US` | the ISO code |
+| `state` | the two-letter state or DC, required | `null`; never an invented two-letter code |
+| `region` | absent | Overture's admin-1 name (`addresses[].region`: "ENG", "Île-de-France", "Ontario"), optional |
+| `zip` | five digits | the postal code as printed ("W1D 4TQ", "1015 CJ"); the field keeps its name so US code and files do not change |
+| `address` | starts with the street number | has a digit somewhere ("Prinsengracht 12" and "12 Old Compton St" both count) |
+| id (`brand:web-<name>-<x>-<city>-<address>-<hash>`) | `<x>` is the lower-case state, as before | `<x>` is the lower-case country code, so no US id changed and a London id cannot collide with a US one |
+
+Curated rows (`data/shops-<region>-<part>.json`, `ingest/lib/shops/curated.js`) take `country` and `region`; `checkRow` sends a row with a non-US country through `checkRowIntl`. A `country` that is not an ISO code holds the row ("country is not an ISO 3166-1 alpha-2 code"). Everything US stays on the old path byte for byte.
+
+The geocoder (`ingest/lib/geocode.js`) used to ask Nominatim and Mapbox for `countrycodes=us` only. It now takes the row's country: US rows ask exactly as before and keep their cache keys; other countries use cache keys prefixed with the country code and ask with that country. An Overture place brings its own coordinates and is not geocoded at all.
+
+Events: `country` and optional `region` are in the event schema (`data/schema/event.schema.json`), in `FIELDS` of `ingest/lib/write.js` (`clean` defaults country to `US`), and `keepEvent` no longer drops a non-US event for having no state.
+
+## Slim data files and the loader
+
+`data/shops.json` stays the source of truth. The site gets:
+
+- `site/data/shops.json`, the slim first-paint list. A US row is exactly what it was; a non-US row also carries `country` (a row with no `country` is a US row, so a page cached under an older `app.js` still draws US pins).
+- `site/data/shops/<ST>.json`, card details, one file per US state (`CA.json` is California).
+- `site/data/shops/intl/<CC>.json`, card details, one file per other country (`intl/CA.json` is Canada, `intl/GB.json` the United Kingdom). The `intl/` folder keeps Canada away from California on a case-insensitive disk and in the URL space. Shards for a state or country that lost its last shop are removed.
+- `site/data/shops-photos.json`, unchanged.
+
+`site/app.js` (`shardOf`) reads the shard from the row's own `country`; it makes no US assumption. `ingest/lib/site-shops.js` writes the files (`shardName(row)` takes a row or a state string). If one country grows past about 75 KB compressed in one file (the size of CA.json today), split it by region as `intl/<CC>-<region>.json`; no country is near that.
+
+## Keys: city pages, slim files, metrics
+
+- Slim files: US by state, everything else by country (above).
+- City pages today are `site/city/<st>/<slug>/` and the state hubs `site/state/<st>/`, keyed on the state, from `data/cities.json` (US Census, 2,410 places). International city pages cannot share that key space (`ca` is a state and a country), so they get their own: `/city/<cc>/<slug>/` is NOT used; the planned form is `/world/<cc>/<slug>/` with a country hub at `/world/<cc>/` (rung 3), with the country name in the title where the city name alone is ambiguous ("Portland" has one in the US; "London, Ontario" and "London, UK" both exist). City pages stay on the v2 template and under the freeze test (`test/city-page-seo-freeze.test.js`, `docs/SEO-RULES.md`).
+- Edge metrics (`functions/_lib/metrics.js`, `regionOf`) already key on Cloudflare's country: a US visitor is keyed by state (`regionCode`), everyone else by the two-letter country code, `??` when unknown. No metrics change is needed for the data model; the dashboard panel split belongs to the metrics lane (`site/m/` is not touched here).
+
+## What stays US-only
+
+- Yelp: leads only, nothing stored (`docs/YELP-TERMS.md`). The Yelp Fusion lookups and `ingest/yelp.js` are not run outside the US, and no Yelp content reaches a non-US row.
+- The Census city list (`data/cities.json`), `fillState` (zip ranges and nearest city), `stateFromZip`, the state name table and `STATES` in `ingest/lib/shops/curated.js`: US rows only. `fillState` and `normPlace` return a non-US row untouched.
+- The metro boxes for OpenStreetMap shops (`ingest/lib/shops/boxes.js`) and the top-50-per-state discovery plan.
+- Time zones for events outside the US: see the events rung.
+- Google Places data is never used anywhere. Instagram only through the Graph API.
+
+## Rungs
+
+1. Country in the model (this document, `test/country.test.js`).
+2. First markets: Overture candidates, readers, counts per country.
+3. Pages and SEO.
+4. Events and metrics.
+
+Each rung is one commit on `lane-international`; reports go to the command center with before and after counts per country.
