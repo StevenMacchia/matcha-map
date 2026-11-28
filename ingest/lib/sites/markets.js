@@ -19,6 +19,7 @@
 import { decode, htmlToLines } from "../html.js";
 import { findDates, findTime } from "../extract.js";
 import { zonedIso, tzFor } from "../tz.js";
+import { normCountry, sourceTz } from "../country.js";
 import { ldEvents, ldToRaw, siteBudget, gate, finish, skipped, CAP, hasMatcha, slugify, candidateFor } from "./common.js";
 import { readEvents } from "../write.js";
 import { tagKinds } from "./textfind.js";
@@ -26,7 +27,8 @@ import { tagKinds } from "./textfind.js";
 export const name = "markets";
 export const host = "smorgasburg.com";
 
-// id, market name, city/state, the street address of the market, and the pages to start from.
+// id, market name, city/state, the street address of the market, and the pages to start from. A market outside the US adds `country` (ISO code,
+// no state needed) and, for a country with several zones, `tz` (international lane, rung 4).
 export const MARKETS = [
   { id: "smorgasburg", name: "Smorgasburg", city: "Brooklyn", state: "NY", address: "Brooklyn Bridge Park, Brooklyn, NY", pages: ["https://www.smorgasburg.com/"] },
   { id: "vanderbilt", name: "Urbanspace Vanderbilt", city: "New York", state: "NY", address: "230 Park Ave, New York, NY 10169", pages: ["https://www.urbanspacenyc.com/"] },
@@ -161,13 +163,14 @@ export function knownOnDay(existing, title, city, day) {
 
 // Vendors and dates -> RawItems, one per vendor per date. Time from the date line when it names one, else all-day.
 export function vendorEvents(vendors, dates, market, url) {
-  const tz = tzFor({ city: market.city, state: market.state }) || "America/New_York";
+  const cc = normCountry(market.country) || "US";
+  const tz = (cc !== "US" && (market.tz || sourceTz({ tz: market.tz }, cc))) || tzFor({ city: market.city, state: market.state }) || "America/New_York";
   const out = [];
   for (const v of vendors) {
     for (const d of dates) {
       const t = d.time;
       const hints = {
-        title: `${v} at ${market.name}`, all_day: !t, venue: market.name, address: market.address || null, city: market.city, state: market.state,
+        title: `${v} at ${market.name}`, all_day: !t, venue: market.name, address: market.address || null, city: market.city, state: cc === "US" ? market.state : null, ...(cc !== "US" ? { country: cc } : {}),
         start: zonedIso(tz, d.y, d.mo, d.d, t ? t.start.h : 0, t ? t.start.mi : 0), end: t?.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null,
       };
       out.push({ source_url: url, text: `${v} at ${market.name}. Listed on the market's vendor page.`, description: `Listed on the ${market.name} vendor page.`, image_url: null, tags: null, hints, organizer: { name: v, url: null } });
@@ -297,7 +300,7 @@ export async function discover(ctx) {
   // Roster vendors without dates: watch-list candidates, no event.
   const haveIds = new Set(sources.map((s) => s.id));
   for (const { vendor, market } of rosterOnly) {
-    const src = { id: `${name}:${slugify(vendor)}`, brand: vendor, home_city: market.city, home_state: market.state };
+    const src = { id: `${name}:${slugify(vendor)}`, brand: vendor, home_city: market.city, home_state: market.state, ...(market.country ? { home_country: market.country } : {}) };
     if (haveIds.has(src.id) || out.candidates.some((c) => c.evidence?.includes(`org=${slugify(vendor)};`))) continue;
     haveIds.add(src.id);
     out.candidates.push(candidateFor(name, { hints: { title: `${vendor} at ${market.name}` } }, src));

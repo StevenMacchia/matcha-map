@@ -16,6 +16,7 @@ const KEEP = ["id", "brand", "handle", "start", "end", "all_day", "venue", "city
 export function slimEvent(e) {
   const o = {};
   for (const k of KEEP) if (e[k] !== undefined && e[k] !== null) o[k] = e[k];
+  if (e.country && e.country !== "US") o.country = e.country; // a US event stays exactly as it was (a row with no country is a US row)
   // menu names only: a menu item may be an object with a price in the full record
   if (Array.isArray(e.menu) && e.menu.length) o.menu = e.menu.map((m) => (m && typeof m === "object" ? m.name || m.item || "" : String(m))).filter(Boolean);
   const loc = e.image && typeof e.image.local === "string" ? e.image.local : "";

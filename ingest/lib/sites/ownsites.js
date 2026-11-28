@@ -11,6 +11,7 @@
 // a time that the page does not print; `npm run ingest` still promotes only confirmed or likely items (docs/LANES.md).
 import { findDates, refDate } from "../extract.js";
 import { tzFor } from "../tz.js";
+import { normCountry, sourceTz } from "../country.js";
 import { htmlToLines, decode } from "../html.js";
 import { needsMatchaFilter } from "../../adapters/mato.js";
 import { siteBudget, gate, skipped, CAP, hasMatcha } from "./common.js";
@@ -69,7 +70,8 @@ export function eventBlocks(lines) {
 
 // One page -> RawItems for a source. now is the reference day for year-less dates.
 export function readOwnPage(html, source, pageUrl, now = new Date()) {
-  const tz = tzFor({ city: source.home_city, state: source.home_state }) || "America/New_York";
+  const cc = normCountry(source.home_country) || "US"; // a source abroad reads its dates on its own clock (international lane, rung 4)
+  const tz = (cc !== "US" && sourceTz(source, cc)) || tzFor({ city: source.home_city, state: source.home_state }) || "America/New_York";
   const ref = refDate(now, tz);
   const items = [], seen = new Set();
   for (const block of eventBlocks(htmlToLines(html))) {
@@ -83,7 +85,7 @@ export function readOwnPage(html, source, pageUrl, now = new Date()) {
       if (seen.has(text) || !TIME.test(text)) return;
       if (needsMatchaFilter(source) && !hasMatcha(text, source.brand)) return;
       seen.add(text);
-      items.push({ source_url: pageUrl, text, maxAheadDays: 60, handle: source.instagram || null, source_hint: source });
+      items.push({ source_url: pageUrl, text, maxAheadDays: 60, handle: source.instagram || null, source_hint: source, ...(cc !== "US" ? { hints: { country: cc } } : {}) });
     });
   }
   return items;
