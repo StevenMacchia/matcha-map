@@ -127,28 +127,38 @@ export function geoSplit(c) {
 // Hour by hour, newest last, from the raw rows (the day rollups are not touched). Rows written before the "h" field existed cannot be
 // placed in an hour, so every hour before the first row that has one is { t, none: true }: "no data", not zero.
 // pageKeys / featKeys: list() entries ({ name: "mp:<day>:<id>", metadata }) covering the last hours' days.
-export function hourlySeries(pageKeys, featKeys, now = new Date(), hours = 48) {
-  const HR = 3600e3, end = Math.floor(now.getTime() / HR) * HR, start = end - (hours - 1) * HR, bucket = new Map();
+const HR = 3600e3;
+// The hour (ms since epoch, start of the UTC hour) a row was written in, or null for a row written before the "h" field existed.
+const rowHour = (r) => { const m = r.metadata; if (!m || !Number.isInteger(m.h) || m.h < 0 || m.h > 23) return null; const t = Date.parse(r.name.split(":")[1] + "T00:00:00Z") + m.h * HR; return Number.isFinite(t) ? t : null; };
+// The rows written in the last `hours` hours, this one included. Rows without an hour fall outside.
+export function rowsInLast(rows, now = new Date(), hours = 24) {
+  const end = Math.floor(now.getTime() / HR) * HR, start = end - (hours - 1) * HR;
+  return rows.filter((r) => { const t = rowHour(r); return t != null && t >= start && t <= end; });
+}
+export function hourlySeries(pageKeys, featKeys, now = new Date(), hours = 24) {
+  const end = Math.floor(now.getTime() / HR) * HR, start = end - (hours - 1) * HR, bucket = new Map();
   let first = Infinity;
-  const at = (r) => { const m = r.metadata; if (!m || !Number.isInteger(m.h) || m.h < 0 || m.h > 23) return null; const t = Date.parse(r.name.split(":")[1] + "T00:00:00Z") + m.h * HR; return Number.isFinite(t) ? t : null; };
+  const at = rowHour;
   const cell = (t) => { let c = bucket.get(t); if (!c) bucket.set(t, (c = { human: 0, bot: 0, humanVisitors: 0, botVisitors: 0, taps: 0 })); return c; };
   for (const r of pageKeys) { const t = at(r); if (t == null) continue; first = Math.min(first, t); if (t < start || t > end) continue; const c = cell(t), k = r.metadata.c === "b" ? "bot" : "human"; c[k]++; if (r.metadata.u) c[k + "Visitors"]++; }
   for (const r of featKeys) { const t = at(r); if (t == null) continue; first = Math.min(first, t); if (t < start || t > end) continue; if (r.metadata.c !== "b") cell(t).taps++; }
   return Array.from({ length: hours }, (_, i) => { const t = start + i * HR, iso = new Date(t).toISOString().slice(0, 13) + ":00:00Z"; return t < first ? { t: iso, none: true } : { t: iso, ...(bucket.get(t) || { human: 0, bot: 0, humanVisitors: 0, botVisitors: 0, taps: 0 }) }; });
 }
 // perDay: [{ day, counts }] oldest first. Returns the whole payload except map size and run health (the caller adds those).
-export function summarize(perDay, { names = {}, rsvp = { rows: [] }, windows = [7, 30] } = {}) {
+// last24: optional { counts, since } for the 24 hours window (counts from rollup() over rowsInLast(); since is an ISO time, the cutoff for RSVPs).
+export function summarize(perDay, { names = {}, rsvp = { rows: [] }, windows = [7, 30], last24 = null } = {}) {
+  if (last24) windows = [24, ...windows];
   const series = perDay.map(({ day, counts: c }) => ({ day, human: c.views.human, bot: c.views.bot, humanVisitors: c.visitors.human, botVisitors: c.visitors.bot }));
   const out = { series, windows: {} };
   for (const w of windows) {
-    const days = perDay.slice(-w), agg = { state: {}, country: {}, group: {}, path: {}, ref: {}, device: {}, feature: {}, item: {} };
+    const is24 = w === 24, days = is24 ? [{ day: String(last24.since).slice(0, 10), counts: last24.counts }] : perDay.slice(-w), agg = { state: {}, country: {}, group: {}, path: {}, ref: {}, device: {}, feature: {}, item: {} };
     let views = { human: 0, bot: 0 }, visitors = { human: 0, bot: 0 };
     for (const { counts: rolled } of days) {
       const c = geoSplit(rolled);
       for (const k of Object.keys(agg)) addInto(agg[k], c[k]);
       views.human += c.views.human; views.bot += c.views.bot; visitors.human += c.visitors.human; visitors.bot += c.visitors.bot;
     }
-    const cutoff = days.length ? days[0].day : "", rows = rsvp.rows.filter((r) => (r.at || "").slice(0, 10) >= cutoff), perEvent = {}, perDayR = {};
+    const cutoff = days.length ? days[0].day : "", rows = is24 ? rsvp.rows.filter((r) => Date.parse(r.at) >= Date.parse(last24.since)) : rsvp.rows.filter((r) => (r.at || "").slice(0, 10) >= cutoff), perEvent = {}, perDayR = {};
     for (const r of rows) { perEvent[r.event] = (perEvent[r.event] || 0) + 1; const d = r.at.slice(0, 10); perDayR[d] = (perDayR[d] || 0) + 1; }
     out.windows[w] = {
       views, visitors, states: top(agg.state, 60), countries: top(agg.country, 40), groups: top(agg.group, 10), paths: top(agg.path, 12), referrers: top(agg.ref, 10), devices: top(agg.device, 5),

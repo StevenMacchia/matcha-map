@@ -2,7 +2,7 @@
 // Visitors human vs bot per day, by state, path group, top paths and referrers, devices, feature counts, top clicked cards
 // (resolved to names from the data files), RSVP totals per day and top pop-ups, map size, and the last daily run.
 import { json, kvOf, guard, methodNot } from "../_lib/http.js";
-import { dayOf, lastDays, dayCounts, summarize, listAll, hourlySeries, ROW_TTL } from "../_lib/metrics.js";
+import { dayOf, lastDays, dayCounts, summarize, listAll, hourlySeries, rowsInLast, rollup, ROW_TTL } from "../_lib/metrics.js";
 
 async function asset(env, request, path) {
   try { const r = await env.ASSETS.fetch(new URL(path, request.url)); return r.ok ? await r.json() : null; } catch { return null; }
@@ -28,10 +28,12 @@ export async function countingSince(kv) {
   return Number.isFinite(exp) ? new Date((exp - ROW_TTL) * 1000).toISOString() : day + "T00:00:00Z";
 }
 
-// The last 48 hours from the live rows of the last three UTC days (a finished day's rollup has no hours).
-export async function hourly(kv, now = new Date()) {
-  const days = lastDays(3, dayOf(now)), [p, f] = await Promise.all([Promise.all(days.map((d) => listAll(kv, `mp:${d}:`))), Promise.all(days.map((d) => listAll(kv, `mf:${d}:`)))]);
-  return hourlySeries(p.flat(), f.flat(), now, 48);
+// The last 24 hours come from the live rows of the last two UTC days (a finished day's rollup has no hours): the hour by hour series for the
+// chart, and the whole-dashboard counts for the 24 hours window. Rows written before the "h" field existed fall outside both.
+export async function last24(kv, now = new Date()) {
+  const days = lastDays(2, dayOf(now)), [p, f] = await Promise.all([Promise.all(days.map((d) => listAll(kv, `mp:${d}:`))), Promise.all(days.map((d) => listAll(kv, `mf:${d}:`)))]);
+  const pages = p.flat(), feats = f.flat(), since = new Date(Math.floor(now.getTime() / 3600e3) * 3600e3 - 23 * 3600e3).toISOString();
+  return { hourly: hourlySeries(pages, feats, now, 24), counts: rollup(rowsInLast(pages, now, 24), rowsInLast(feats, now, 24)), since };
 }
 
 export async function onRequestGet({ request, env }) {
@@ -43,8 +45,9 @@ export async function onRequestGet({ request, env }) {
   const events = (slim && slim.events) || [], names = {};
   for (const e of events) names["e:" + e.id] = `${e.brand || e.title}${e.city ? ", " + e.city : ""}${e.state ? " " + e.state : ""}${e.start ? " (" + String(e.start).slice(5, 10) + ")" : ""}`;
   const now = Date.now(), upcoming = events.filter((e) => Date.parse(e.end || e.start) >= now).length;
-  const out = summarize(perDay, { names, rsvp: await rsvpRows(kv) });
-  out.hourly = await hourly(kv).catch(() => null);
+  const [rsvp, live] = await Promise.all([rsvpRows(kv), last24(kv).catch(() => null)]);
+  const out = summarize(perDay, { names, rsvp, last24: live });
+  out.hourly = live ? live.hourly : null;
   out.today = today; out.since = await countingSince(kv); out.generatedAt = new Date().toISOString();
   out.map = { shops: shops ? (shops.shops || []).length : null, events: events.length, upcoming, dataGenerated: slim ? slim.generated : null };
   out.run = daily || null;

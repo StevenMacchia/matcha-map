@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { visitorClass, pathGroup, deviceOf, regionOf, refHost, countable, recordPageview, recordFeature, dayCounts, rollup, summarize, lastDays, parseDaily, hourlySeries, FEATURES } from "../functions/_lib/metrics.js";
+import { visitorClass, pathGroup, deviceOf, regionOf, refHost, countable, recordPageview, recordFeature, dayCounts, rollup, summarize, lastDays, parseDaily, hourlySeries, rowsInLast, FEATURES } from "../functions/_lib/metrics.js";
 import { onRequest } from "../functions/_middleware.js";
 import { onRequestPost as ev, clean } from "../functions/api/ev.js";
 import { onRequestGet as metrics } from "../functions/api/metrics.js";
@@ -157,27 +157,56 @@ test("every page view and feature row records its UTC hour, and nothing else abo
   const d = rollup((await kv.list({ prefix: "mp:" })).keys, (await kv.list({ prefix: "mf:" })).keys);
   assert.deepEqual(d.views, { human: 1, bot: 0 }); assert.equal(d.feature.share, 1); // the day rollup is unchanged by the hour field
 });
-test("hourly series: 48 hours, people and bots, fresh visitors, taps; hours before the first hour-stamped row are no data, not zero", () => {
+test("hourly series: 24 hours, people and bots, fresh visitors, taps; hours before the first hour-stamped row are no data, not zero", () => {
   const now = new Date("2026-11-28T10:30:00Z"), row = (day, h, c = "h", u = 0) => ({ name: "mp:" + day + ":x", metadata: { c, u, h } });
   const old = { name: "mp:2026-11-26:x", metadata: { c: "h", u: 1 } }; // written before the hour field: cannot be placed
   const pages = [old, row("2026-11-27", 22), row("2026-11-27", 22, "h", 1), row("2026-11-27", 22, "b", 1), row("2026-11-28", 0), row("2026-11-28", 10, "h", 1), row("2026-11-28", 10)];
   const feats = [{ name: "mf:2026-11-28:x", metadata: { k: "share", c: "h", h: 10 } }, { name: "mf:2026-11-28:x", metadata: { k: "share", c: "b", h: 10 } }];
-  const hr = hourlySeries(pages, feats, now, 48);
-  assert.equal(hr.length, 48); assert.equal(hr[0].t, "2026-11-26T11:00:00Z"); assert.equal(hr[47].t, "2026-11-28T10:00:00Z");
+  const hr = hourlySeries(pages, feats, now, 24);
+  assert.equal(hr.length, 24); assert.equal(hr[0].t, "2026-11-27T11:00:00Z"); assert.equal(hr[23].t, "2026-11-28T10:00:00Z");
   const at = (t) => hr.find((x) => x.t === t);
-  assert.ok(hr.slice(0, 35).every((x) => x.none)); // 2026-11-26T11 .. 2026-11-27T21: before the first hour-stamped row
+  assert.ok(hr.slice(0, 11).every((x) => x.none)); // 2026-11-27T11 .. T21: before the first hour-stamped row
   assert.deepEqual(at("2026-11-27T22:00:00Z"), { t: "2026-11-27T22:00:00Z", human: 2, bot: 1, humanVisitors: 1, botVisitors: 1, taps: 0 });
   assert.deepEqual(at("2026-11-27T23:00:00Z"), { t: "2026-11-27T23:00:00Z", human: 0, bot: 0, humanVisitors: 0, botVisitors: 0, taps: 0 }); // after counting began, a quiet hour is a real zero
   assert.deepEqual(at("2026-11-28T10:00:00Z"), { t: "2026-11-28T10:00:00Z", human: 2, bot: 0, humanVisitors: 1, botVisitors: 0, taps: 1 }); // bot taps are not counted
-  assert.ok(hourlySeries([], [], now, 48).every((x) => x.none));
-  assert.ok(!hourlySeries([old], [], now, 48).some((x) => !x.none));
+  assert.ok(hourlySeries([], [], now, 24).every((x) => x.none));
+  assert.ok(!hourlySeries([old], [], now, 24).some((x) => !x.none));
 });
-test("/api/metrics returns hourly: 48 hours, the live rows only, all no-data until a row carries an hour", async () => {
+test("/api/metrics returns hourly: 24 hours, the live rows only, all no-data until a row carries an hour", async () => {
   const kv = fakeKV(), env = { INTAKE: kv, INTAKE_TOKEN: "t".repeat(24), ASSETS: { fetch: async () => new Response("", { status: 404 }) } };
   const call = async () => (await metrics({ request: new Request("https://matchamap.app/api/metrics", { headers: { authorization: "Bearer " + env.INTAKE_TOKEN } }), env })).json();
   await kv.put("mp:" + new Date().toISOString().slice(0, 10) + ":old", "1", { metadata: { c: "h", s: "NC", u: 1 } });
-  let j = await call(); assert.equal(j.hourly.length, 48); assert.ok(j.hourly.every((x) => x.none));
+  let j = await call(); assert.equal(j.hourly.length, 24); assert.ok(j.hourly.every((x) => x.none));
+  assert.deepEqual(j.windows[24].views, { human: 0, bot: 0 }); assert.deepEqual(j.windows[24].states, []); assert.equal(j.windows[24].rsvp.total, 0); // rows without an hour fall outside the 24 hours window
   await recordPageview(kv, req("https://matchamap.app/"), env);
-  j = await call(); assert.equal(j.hourly.length, 48); assert.equal(j.hourly[47].human, 1); assert.ok(!j.hourly[47].none);
+  j = await call(); assert.equal(j.hourly.length, 24); assert.equal(j.hourly[23].human, 1); assert.ok(!j.hourly[23].none);
+  assert.equal(j.windows[24].views.human, 1); assert.equal(j.windows[24].states[0].name, "NC"); assert.equal(j.windows[24].countries[0].name, "US");
   assert.equal(j.series.length, 30); assert.equal(j.windows[7].views.human, 2); // the day numbers are untouched
+});
+
+test("the 24 hours window: only rows with an hour inside the last 24 hours, counted by the same rollup, plus the RSVPs of those hours", async () => {
+  const now = new Date("2026-11-28T10:30:00Z"), cf = (country, regionCode) => ({ country, regionCode }), kv = fakeKV();
+  const at = (iso, c, ip) => recordPageview(kv, req("https://matchamap.app/city/nc/raleigh/", UA.phone, c, { "cf-connecting-ip": ip }), {}, new Date(iso));
+  await at("2026-11-28T10:10:00Z", cf("US", "NC"), "198.51.100.1"); await at("2026-11-28T02:00:00Z", cf("US", "CA"), "198.51.100.2");
+  await at("2026-11-28T09:00:00Z", cf("CA", "ON"), "198.51.100.3"); await at("2026-11-27T10:59:00Z", cf("US", "TX"), "198.51.100.4"); // its hour (10:00 the day before) is the 25th hour back: outside, the window is the 24 hour buckets 11:00 .. 10:00
+  await at("2026-11-27T09:59:00Z", cf("US", "OR"), "198.51.100.5"); // outside: 25 hours back
+  await kv.put("mp:2026-11-27:old", "1", { metadata: { c: "h", s: "FL", n: "US", g: "home", p: "/", r: "direct", v: "mobile", u: 1 } }); // no hour: outside
+  await recordFeature(kv, "card_open", "e:abc123def456", "human", new Date("2026-11-28T08:00:00Z")); await recordFeature(kv, "share", "", "human", new Date("2026-11-27T01:00:00Z"));
+  const pages = (await kv.list({ prefix: "mp:" })).keys, feats = (await kv.list({ prefix: "mf:" })).keys;
+  assert.equal(rowsInLast(pages, now, 24).length, 3);
+  const counts = rollup(rowsInLast(pages, now, 24), rowsInLast(feats, now, 24)), since = "2026-11-27T11:00:00.000Z";
+  const rsvp = { rows: [{ event: "abc123def456", at: "2026-11-28T05:00:00Z" }, { event: "abc123def456", at: "2026-11-27T10:00:00Z" }] };
+  const out = summarize([{ day: "2026-11-28", counts: rollup([], []) }], { rsvp, last24: { counts, since }, names: { "e:abc123def456": "Mato, Austin TX" } });
+  const w = out.windows[24];
+  assert.deepEqual(w.views, { human: 3, bot: 0 }); assert.equal(w.visitors.human, 3);
+  assert.deepEqual(w.states.map((x) => x.name).sort(), ["CA", "NC"]); assert.deepEqual(Object.fromEntries(w.countries.map((x) => [x.name, x.count])), { US: 2, CA: 1 });
+  assert.equal(w.groups[0].name, "city"); assert.equal(w.devices[0].name, "mobile");
+  assert.equal(w.features.find((f) => f.name === "card_open").count, 1); assert.equal(w.features.find((f) => f.name === "share").count, 0);
+  assert.equal(w.clicked[0].label, "Mato, Austin TX"); assert.equal(w.rsvp.total, 1);
+  assert.deepEqual(Object.keys(out.windows).sort(), ["24", "30", "7"]);
+  // nothing in the last 24 hours: every list is empty, every count is zero, and the 7 and 30 day windows are as before
+  const none = summarize([{ day: "2026-11-28", counts: rollup([], []) }], { last24: { counts: rollup([], []), since } }).windows[24];
+  assert.deepEqual(none.views, { human: 0, bot: 0 }); assert.deepEqual([none.states, none.countries, none.groups, none.paths, none.referrers, none.clicked], [[], [], [], [], [], []]);
+  assert.equal(none.features.length, FEATURES.length); assert.equal(none.rsvp.total, 0);
+  assert.ok(!("24" in summarize([{ day: "2026-11-28", counts: rollup([], []) }]).windows));
 });

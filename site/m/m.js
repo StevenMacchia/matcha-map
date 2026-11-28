@@ -2,7 +2,7 @@
 // window.MMDash.render(data, days) is also what the published artifact calls with its own data.
 (function () {
   "use strict";
-  var NS = "http://www.w3.org/2000/svg", W = 30, DATA = null, MODE = "day";
+  var NS = "http://www.w3.org/2000/svg", W = 30, DATA = null;
   var LABEL = { map_move: "Moved the map", zoom_in: "Zoomed in", zoom_out: "Zoomed out", pin_tap: "Tapped a pin", card_open: "Opened a card", going: "I'm going", directions: "Directions", calendar: "Calendar", share: "Share", near_me: "Near me", search: "Searched", date_filter: "Date filter", list_tap: "Tapped the list", promote: "Promote this pop-up", report: "Report a problem", alerts_signup: "Alerts sign-up", theme_toggle: "Theme toggle" };
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, attrs, kids) {
@@ -54,14 +54,14 @@
     [0, Math.floor((series.length - 1) / 2), series.length - 1].forEach(function (i) { if (!series[i]) return; var t = sv("text", { x: x(i), y: h - 6, "text-anchor": i === 0 ? "start" : i === series.length - 1 ? "end" : "middle" }); t.textContent = series[i].day.slice(5); s.appendChild(t); });
     return s;
   }
-  function chartW() { return window.innerWidth < 600 ? 340 : 640; }
+  function chartW() { return window.innerWidth < 600 ? 340 : window.innerWidth < 1000 ? 640 : 960; }
   var hourOf = function (iso) { return new Date(iso).getHours(); };
   var hourName = function (iso) { return new Date(iso).toLocaleTimeString("en-US", { hour: "numeric" }).replace(" ", "").toLowerCase(); };
-  // The last 48 hours, people and bots (visitors first seen that hour). Hours with no data are shaded, not drawn as zero; local midnight is marked.
+  // The last 24 hours, people and bots (visitors first seen that hour). Hours with no data are shaded, not drawn as zero; local midnight is marked.
   function hourLine(hrs) {
-    var w = chartW(), h = 220, p = { l: 34, r: 8, t: 14, b: 24 }, n = hrs.length, step = w < 500 ? 12 : 6, cw = (w - p.l - p.r) / (n - 1);
+    var w = chartW(), h = 220, p = { l: 34, r: 8, t: 14, b: 24 }, n = hrs.length, step = w < 500 ? 6 : 3, cw = (w - p.l - p.r) / (n - 1);
     var max = Math.max(4, Math.max.apply(null, hrs.map(function (d) { return d.none ? 0 : Math.max(d.humanVisitors, d.botVisitors); }))); max = Math.ceil(max / 4) * 4;
-    var s = sv("svg", { "class": "chart", viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": "Visitors per hour for the last 48 hours, people and bots, in your local time" });
+    var s = sv("svg", { "class": "chart", viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": "Visitors per hour for the last 24 hours, people and bots, in your local time" });
     var x = function (i) { return p.l + i * cw; }, y = function (v) { return h - p.b - v * (h - p.t - p.b) / max; };
     var nd = 0; while (nd < n && hrs[nd].none) nd++;
     if (nd > 0) {
@@ -96,36 +96,29 @@
     });
     return s;
   }
-  // The three local hours of the day with the most people page views over the window.
+  // The three local hours of the day with the most people page views over the last 24 hours.
   function busiest(hrs) {
     var by = {}; hrs.forEach(function (d) { if (!d.none && d.human) { var k = hourOf(d.t); by[k] = (by[k] || 0) + d.human; } });
     var top = Object.keys(by).sort(function (a, b) { return by[b] - by[a] || a - b; }).slice(0, 3);
     if (!top.length) return "No people counted by the hour yet.";
-    return "Busiest hours, your local time, last 48 hours: " + top.map(function (k) { var d = new Date(); d.setHours(Number(k), 0, 0, 0); return d.toLocaleTimeString("en-US", { hour: "numeric" }); }).join(", ") + ".";
+    return "Busiest hours, your local time, last 24 hours: " + top.map(function (k) { var d = new Date(); d.setHours(Number(k), 0, 0, 0); return d.toLocaleTimeString("en-US", { hour: "numeric" }); }).join(", ") + ".";
   }
-  function modeToggle() {
-    var seg = el("div", { cls: "seg mini", role: "group", "aria-label": "Chart range" });
-    [["day", "Day"], ["hour", "Hour"]].forEach(function (m) { seg.appendChild(el("button", { type: "button", "data-mode": m[0], "aria-pressed": String(MODE === m[0]), text: m[1] })); });
-    return el("div", { cls: "modebar" }, [seg]);
-  }
-  function hourBody(d, series, pend) {
-    var tog = modeToggle(), hrs = d.hourly;
-    if (MODE === "hour") {
-      if (!hrs || !hrs.length) return [tog, el("p", { cls: "empty", text: "Hourly numbers are not available." })];
-      if (!hrs.some(function (x) { return !x.none; })) return [tog, el("p", { cls: "empty", text: "No data yet. Hourly counting starts with the first page view after this update." })];
-      return [tog, hourLine(hrs), legend(), el("p", { cls: "note", text: busiest(hrs) + " Shaded hours have no data: they are from before hourly counting began." })];
-    }
-    return [tog, pend ? el("p", { cls: "empty", text: "Counting from launch." }) : line(series), pend ? none() : legend()];
+  // The chart card follows the window at the top: per hour (local time) for 24 hours, per day for 7 and 30.
+  function chartCard(d, win, series, pend, sm) {
+    if (win !== 24) return card("Visitors per day", [pend ? el("p", { cls: "empty", text: "Counting from launch." }) : line(series), pend ? none() : legend()], "wide", sm);
+    var hrs = d.hourly;
+    if (!hrs || !hrs.some(function (x) { return !x.none; })) return card("Visitors per hour", [el("p", { cls: "empty", text: !hrs ? "Hourly numbers are not available." : "No data yet. Hourly counting starts with the first page view after this update." })], "wide", sm);
+    return card("Visitors per hour", [hourLine(hrs), legend(), el("p", { cls: "note", text: busiest(hrs) + (hrs.some(function (x) { return x.none; }) ? " Shaded hours have no data: they are from before hourly counting began." : "") })], "wide", sm);
   }
   function legend() { return el("div", { cls: "legend" }, [el("span", {}, [el("i"), document.createTextNode("People")]), el("span", {}, [el("i", { cls: "b" }), document.createTextNode("Bots")])]); }
 
   function render(d, win) {
-    var w = d.windows[win], series = d.series.slice(-win), board = $("board");
-    var has = w.views.human + w.views.bot > 0, pend = !has && !d.sample, sm = d.sample ? { t: "sample", s: 1 } : null;
+    var w = d.windows[win] || d.windows[30], series = d.series.slice(-Math.min(win, 30)), board = $("board");
+    var has = w.views.human + w.views.bot > 0, pend = !has && !d.sample && win !== 24, sm = d.sample ? { t: "sample", s: 1 } : null;
     var count = function (re) { return sum(w.features, function (f) { return re.test(f.name) ? f.count : 0; }); };
-    var sub = pend ? "counting from launch" : d.sample ? "sample" : "last " + win + " days";
+    var sub = pend ? "counting from launch" : d.sample ? "sample" : win === 24 ? "last 24 hours" : "last " + win + " days";
     var since = d.since ? new Date(d.since).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;
-    var stamp = el("p", { cls: "since" }, [el("b", { text: d.sample ? "Sample numbers. " : since ? "Counting since " + since + ". " : "Not counting yet. " }), document.createTextNode(d.sample ? "Real counting starts at launch. " : "Visits before that were not counted. Google Search Console counts Google searches and clicks, not visits to the site, so the two will not match. "), el("span", { id: "upd", text: d.generatedAt && !d.sample ? "Updated " + new Date(d.generatedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + ", refreshes every 5 minutes. " : "" }), d.sample ? none() : el("button", { type: "button", id: "refresh", text: "Refresh now" })]);
+    var stamp = el("p", { cls: "since" }, [el("b", { text: d.sample ? "Sample numbers. " : since ? "Counting since " + since + ". " : "Not counting yet. " }), document.createTextNode(d.sample ? "Real counting starts at launch. " : win === 24 && d.hourly && d.hourly.some(function (x) { return x.none; }) ? "The 24 hours view counts only from the moment hourly counting began. " : "Visits before that were not counted. Google Search Console counts Google searches and clicks, not visits to the site, so the two will not match. "), el("span", { id: "upd", text: d.generatedAt && !d.sample ? "Updated " + new Date(d.generatedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + ", refreshes every 5 minutes. " : "" }), d.sample ? none() : el("button", { type: "button", id: "refresh", text: "Refresh now" })]);
     var tiles = el("div", { cls: "tiles" }, [
       tile("People (visitors)", pend ? "—" : fmt(w.visitors.human), sub, pend ? "pend" : ""),
       tile("Bots (visitors)", pend ? "—" : fmt(w.visitors.bot), pend ? sub : "kept out of the rest", pend ? "pend" : ""),
@@ -145,7 +138,7 @@
     var mapBox = el("div", { cls: "tiles" }, [tile("Shops", fmt(m.shops)), tile("Events", fmt(m.events)), tile("Upcoming", fmt(m.upcoming))]);
     var devs = w.devices.map(function (x) { return x.name + " " + x.count; }).join(", ") || "none yet";
     var grid = el("div", { cls: "grid" }, [
-      card(MODE === "hour" ? "Visitors per hour" : "Visitors per day", hourBody(d, series, pend), "wide", sm),
+      chartCard(d, win, series, pend, sm),
       card("Visitors by US state", [bars(w.states.slice(0, 15).map(function (x) { return { label: x.name, count: x.count }; }))], "", sm),
       card("Visitors by country", [bars((w.countries || []).slice(0, 12).map(function (x) { return { label: countryName(x.name), count: x.count }; }))], "", sm),
       card("How people use the site", [bars(feats)], "wide", sm),
@@ -173,7 +166,7 @@
   }
   var TOKEN = null;
   function refresh() { if (!TOKEN || document.hidden) return; load(TOKEN).then(function (d) { DATA = d; render(d, W); }).catch(function () { /* keep what is on screen */ }); }
-  document.addEventListener("click", function (e) { var mb = e.target && e.target.getAttribute && e.target.getAttribute("data-mode"); if (mb) { MODE = mb; if (DATA) render(DATA, W); return; } if (e.target && e.target.id === "refresh") { e.target.disabled = true; e.target.textContent = "Refreshing..."; TOKEN = TOKEN; if (TOKEN) load(TOKEN).then(function (d) { DATA = d; render(d, W); }).catch(function () { e.target.disabled = false; e.target.textContent = "Refresh now"; }); } });
+  document.addEventListener("click", function (e) { if (e.target && e.target.id === "refresh") { e.target.disabled = true; e.target.textContent = "Refreshing..."; TOKEN = TOKEN; if (TOKEN) load(TOKEN).then(function (d) { DATA = d; render(d, W); }).catch(function () { e.target.disabled = false; e.target.textContent = "Refresh now"; }); } });
   setInterval(refresh, 5 * 60 * 1000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) refresh(); });
   function show(d) { DATA = d; $("gate").hidden = true; $("board").hidden = false; render(d, W); }
