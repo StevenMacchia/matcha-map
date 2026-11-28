@@ -131,3 +131,17 @@ test("the confirmed-shops sentence agrees in number", () => {
   const two = buildWorld({ shops: [shop({ name: "A", verified: true }), shop({ name: "B", verified: true }), shop({ name: "C" })], prev: {}, day: "2026-11-28" }).files.get("world/gb/london/index.html");
   assert.match(two, /2 shops were confirmed on the shop/);
 });
+
+test("no sticky button covers a listing on a world page; the lead card already has Open on the map", () => {
+  for (const [f, h] of out.files) if (f.endsWith(".html")) assert.doesNotMatch(h, /cv-sticky/, f);
+  assert.match(out.files.get("world/gb/london/index.html"), /Open London on the map/);
+});
+
+test("the live map says kilometres outside the US and the UK, and City or postcode abroad", () => {
+  const app = fs.readFileSync("site/app.js", "utf8");
+  assert.match(app, /function useKm\(\) \{ if \(!WORLD \|\| map\.isPre\) return false;/, "kilometres only in the world view");
+  assert.match(app, /c\.lat > 49\.8 && c\.lat < 61 && c\.lng > -8\.7 && c\.lng < 1\.9/, "the UK keeps miles");
+  assert.match(app, /distText: d != null \? distStr\(d\) : ""/);
+  assert.doesNotMatch(app, /" mi<\/span>"|\+ " mi\."/, "no hard-coded miles left in the list and the nearest line");
+  assert.match(app, /abroad \? "City or postcode" : "Zip or city"/);
+});
