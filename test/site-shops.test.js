@@ -40,13 +40,14 @@ test("committed files: slim list is current, small, and the details and photos c
   full.forEach((s, i) => {
     assert.equal(slim[i].id, s.id);
     for (const k of Object.keys(slim[i])) assert.ok(SLIM.includes(k), `slim row carries ${k}`);
-    const k = shardName(s.state);
+    const k = shardName(s);
     shards[k] ??= JSON.parse(fs.readFileSync(`site/data/shops/${k}.json`, "utf8")).shops;
     const want = detailRow(s);
     if (Object.keys(want).length) assert.deepEqual(shards[k][s.id], want, `${s.id} details`);
     if (s.image_url) assert.equal(photos[s.id], s.image_url);
   });
-  for (const f of fs.readdirSync("site/data/shops")) assert.ok(shards[f.slice(0, -5)], `${f} has rows`);
+  for (const f of fs.readdirSync("site/data/shops")) if (f !== "intl") assert.ok(shards[f.slice(0, -5)], `${f} has rows`);
+  for (const f of fs.readdirSync("site/data/shops/intl")) assert.ok(shards["intl/" + f.slice(0, -5)], `intl/${f} has rows`);
   assert.ok(DETAIL.includes("address") && DETAIL.includes("menu_matcha"));
 });
 

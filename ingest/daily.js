@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { yelpDue, stampYelp, todayUTC } from "./lib/day-gate.js";
 import { acquire, waitFor } from "./lib/runlock.js";
 import { readSiteShops } from "./lib/site-shops.js";
+import { countryOf } from "./lib/country.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GH = "C:\\Program Files\\GitHub CLI\\gh.exe";
@@ -45,7 +46,7 @@ export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "sit
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
 const PAGES_SCRIPT = `
 const u = (p) => import(${JSON.stringify(pathToFileURL(ROOT + path.sep).href)} + p);
-for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-sitemap-extras.js", "run"]]) {
+for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"]]) {
   const m = await u(f); await m[fn](); console.log("ok " + f);
 }`;
 
@@ -104,6 +105,7 @@ export function renderReport(d) {
     `- Events: ${d.events.total} total, ${d.events.upcoming} upcoming`,
     `- Shops shown: ${d.shopsShown}`,
     `- Cities with an upcoming pop-up: ${d.citiesUpcoming}`,
+    ...(countryLine(d.countries) ? [countryLine(d.countries)] : []),
     `- Pages: city ${d.pages.city}, brand ${d.pages.brand}, event ${d.pages.event}, weekend ${d.pages.weekend}`,
     `- SEO pace queue: ${paceText(d.pace)}`,
     `- New today (${d.newTotal}) by source: ${list(d.newBySource)}`,
@@ -138,6 +140,22 @@ export function countIndex(dir) {
   return n;
 }
 
+// Per country (international lane, rung 4): shops on the map, events, upcoming events. A row with no country is a US row.
+export function summarizeCountries({ events = [], shops = [] }) {
+  const out = {};
+  const at = (r) => (out[countryOf(r)] = out[countryOf(r)] || { shops: 0, events: 0, upcoming: 0 });
+  for (const s of shops) at(s).shops++;
+  for (const e of events) { const o = at(e); o.events++; if (e.status === "upcoming") o.upcoming++; }
+  return out;
+}
+// "- By country: US shops 3893, events 713 (380 upcoming); GB shops 32, events 0 (0 upcoming)"; empty until a country other than the US has a row, so the US-only report is unchanged.
+export function countryLine(c) {
+  const rows = Object.entries(c || {});
+  if (!rows.some(([k]) => k !== "US")) return "";
+  rows.sort((a, b) => (a[0] === "US" ? -1 : b[0] === "US" ? 1 : b[1].shops + b[1].events - a[1].shops - a[1].events || a[0].localeCompare(b[0])));
+  return `- By country: ${rows.map(([k, v]) => `${k} shops ${v.shops}, events ${v.events} (${v.upcoming} upcoming)`).join("; ")}`;
+}
+
 // Pure: the numbers from already-read data.
 export function summarize({ events, shops, keyed, today }) {
   const up = events.filter((e) => e.status === "upcoming");
@@ -149,6 +167,7 @@ export function summarize({ events, shops, keyed, today }) {
     events: { total: events.length, upcoming: up.length },
     shopsShown: shops.filter((s) => s.verified).length,
     citiesUpcoming: cities.size,
+    countries: summarizeCountries({ events, shops }),
     newTotal: newToday.length, newBySource,
     calls: (keyed && keyed.days && keyed.days[today]) || {},
   };

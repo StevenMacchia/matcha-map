@@ -298,6 +298,7 @@
   // Whatever happens in here, the rest of the page goes on (the "nothing broken" rule).
   function lockRange() {
     if (map.isPre || !map.cameraForBounds || !map.setMinZoom) return;
+    if (WORLD) { try { map.setMinZoom(1.5); map.setMaxBounds(null); } catch (e) { /* keep the box */ } return; }
     try {
       var cam = map.cameraForBounds(HOME, { padding: 16 });
       if (cam && isFinite(cam.zoom)) { map.setMinZoom(Math.max(1, Math.min(4, cam.zoom - 0.25))); if (map.setMaxBounds) map.setMaxBounds(rangeFor(cam.zoom)); }
@@ -308,7 +309,15 @@
   // The range box for this screen (rung 8, 2026-11-23): USA_BOUNDS, grown north and south (or east and west) by just what
   // the screen needs at the lowest zoom allowed. MapLibre raises the zoom until the whole screen fits inside the box, so
   // on a tall phone the unchanged box put the first view on the upper Midwest at zoom 3.2 instead of the home view.
+  // Outside the US (international lane, rung 2): the map opens on the US and stays locked to it, until a move takes it somewhere else
+  // (a shop or pop-up abroad, a country or city chosen, a visitor abroad): then the lock lifts to the whole world, and it comes back when the view is
+  // over the US again. Nothing changes for a visit that stays in the US.
+  var WORLD = false; // no maxBounds in the world view: MapLibre clamps the longitude to 180 when the bounds span the whole world
+  function outsideUS(lng, lat) { return lng < USA_BOUNDS[0][0] || lng > USA_BOUNDS[1][0] || lat < USA_BOUNDS[0][1] || lat > USA_BOUNDS[1][1]; }
+  function openWorld() { if (WORLD) return; WORLD = true; if (!map.isPre) { try { map.setMinZoom(1.5); map.setMaxBounds(null); } catch (e) { /* the real map is built with it */ } } }
+  function closeWorld() { if (!WORLD) return; WORLD = false; lockRange(); }
   function rangeFor(z) {
+    if (WORLD) return null;
     var el = map.getContainer(), h = (el && el.clientHeight) || innerHeight || 0, w = (el && el.clientWidth) || innerWidth || 0;
     var world = 512 * Math.pow(2, Math.max(1, (isFinite(z) ? z : 4) - 0.25)), needX = w / world, needY = h / world;
     var fx = function (lng) { return (lng + 180) / 360; }, fy = function (lat) { var s = Math.sin(lat * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
@@ -1347,6 +1356,8 @@
   });
 
   function moveMap(opts, done) {
+    var tc = opts.center ? maplibregl.LngLat.convert(opts.center) : null;
+    if (tc && outsideUS(tc.lng, tc.lat)) openWorld();
     // Listen first: jumpTo fires moveend before it returns.
     if (done) map.once("moveend", function () { setTimeout(done, 30); });
     if (calm()) { map.jumpTo(opts); } else {
@@ -1809,7 +1820,7 @@
       var thumb = src
         ? "<span class=\"th\"><img src=\"" + esc(src) + "\" alt=\"\" width=\"56\" height=\"56\" data-eid=\"" + esc(e.id) + "\" loading=\"lazy\" decoding=\"async\"" + remoteAttr(e) + "></span>"
         : (window.Drawn ? "<span class=\"th th-drawn\">" + window.Drawn.card(e, { mode: "thumb" }) + "</span>" : "<span class=\"th th-face\">" + THUMB_FACE + "</span>");
-      var place = apx ? (grouped ? "" : "<span class=\"apl\">Place not posted yet</span> · " + esc(cityLine(e))) : esc([e.venue, e.city + ", " + e.state].filter(Boolean).join(" · "));
+      var place = apx ? (grouped ? "" : "<span class=\"apl\">Place not posted yet</span> · " + esc(cityLine(e))) : esc([e.venue, cityLine(e)].filter(Boolean).join(" · "));
       return "<button type=\"button\" class=\"row erow" + (apx ? " ap" : "") + (e.status === "past" ? " past" : "") + "\" data-key=\"" + esc(it.key) + "\">" + thumb + "<span class=\"rt\"><strong>" + esc(e.brand) + "</strong>" + kindWord(e) + "<span class=\"when\">" +
         esc(whenText(e)) + unc + "</span>" + (place ? "<span>" + place + "</span>" : "") +
         (m ? "<span class=\"menu-prev\">" + esc(m) + "</span>" : "") + dist + "</span></button>";
@@ -2046,6 +2057,7 @@
     setTimeout(function () { h.hidden = true; }, 820);
   }
   function setupWhole() {
+    map.on("moveend", function () { if (WORLD) { var c = map.getCenter(); if (!outsideUS(c.lng, c.lat)) closeWorld(); } });
     var b = $("whole"), f = $("place-forget");
     if (b) b.addEventListener("click", function () {
       openedFrom = null; closeCard(true);
@@ -2271,8 +2283,49 @@
   }
   function goCity(q) {
     var c = findListed(q);
-    if (!c) { zipError("No such zip or city"); return; }
+    if (!c) { // not a US city: the cities outside the US that have shops (data/world.json, written by tools/gen-world-pages.js)
+      loadWorld().then(function (w) { var wc = findWorldCity(w, q); if (wc) landWorld(wc); else zipError("No such zip or city"); });
+      return;
+    }
     landAt([c[2], c[3]], c[0] + ", " + c[1], "", false);
+  }
+  // Outside the US (international lane, rung 3): the countries and cities that have shops, for ?world=<cc>/<slug>, the place box and the home links.
+  var worldP = null;
+  function loadWorld() {
+    if (!worldP) worldP = fetch("data/world.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    return worldP;
+  }
+  function foldName(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  // "london", "london, gb", "london, united kingdom"; the city with the most shops wins a shared name
+  function findWorldCity(w, q) {
+    if (!w) return null;
+    var parts = String(q || "").split(","), name = foldName(parts[0]), tail = foldName(parts.slice(1).join(" "));
+    if (!name) return null;
+    var cname = {}; (w.countries || []).forEach(function (k) { cname[k.cc] = foldName(k.name); });
+    var hits = (w.cities || []).filter(function (c) { return foldName(c.name) === name && (!tail || tail === c.cc.toLowerCase() || tail === cname[c.cc]); });
+    return hits[0] || null;
+  }
+  function landWorld(c) {
+    openWorld();
+    landAt([c.lat, c.lng], c.name + ", " + c.cc, "", false, "city", 11);
+  }
+  // ?world=gb/london centres on that city, ?world=gb shows the whole country
+  function openWorldLink(v) {
+    var m = /^([a-z]{2})(?:\/([a-z0-9-]{1,60}))?$/.exec(String(v || "").toLowerCase());
+    if (!m) return;
+    loadWorld().then(function (w) {
+      if (!w) return;
+      var cc = m[1].toUpperCase();
+      if (m[2]) {
+        var c = (w.cities || []).filter(function (x) { return x.cc === cc && x.slug === m[2]; })[0];
+        if (c) { rememberSoon("link", c.name); landWorld(c); }
+      } else {
+        var k = (w.countries || []).filter(function (x) { return x.cc === cc; })[0];
+        if (!k) return;
+        openWorld(); closeCard(true);
+        map.fitBounds([[k.bbox[0], k.bbox[1]], [k.bbox[2], k.bbox[3]]], { padding: 40, maxZoom: 7, duration: calm() ? 0 : 1400 });
+      }
+    });
   }
   // The input takes a zip or a city; the datalist of listed cities (biggest first) is filled on the first focus.
   function goPlace(v) { var z = /(?:^|\s)(\d{5})\s*$/.exec(v); if (z) goZip(z[1], false); else if (v.trim()) goCity(v); }
@@ -2533,6 +2586,7 @@
     if (bk) { widenFor(bk); rememberSoon("link", items[bk] ? items[bk].name : ""); flyTo(bk); return true; }
     var c = dl.city && DL.findCityBySlug(window.CITY_LIST, dl.city);
     if (c) { landAt([c[2], c[3]], c[0] + ", " + c[1], "", false, "page"); return true; }
+    if (dl.world) { openWorldLink(dl.world); return true; }
     if (dl.q) { goPlace(dl.q); return true; }
     return false;
   }
@@ -2705,6 +2759,7 @@
     try { saved = PL && PL.read(localStorage); } catch (e) { saved = null; }
     var zip = /^\d{5}$/.test(zs);
     if (saved && saved.how === "zip" && zip) { openedFrom = saved; goZip(zs, true, saved.zoom); syncWhole(); return; }
+    if (saved && outsideUS(saved.lng, saved.lat)) openWorld(); // a visit that ended abroad opens there
     if (saved) { openedFrom = saved; map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom }); clearTimeout(moveT); renderList(false); syncWhole(); return; }
     if (zip) goZip(zs, true);
   }
@@ -2826,7 +2881,8 @@
     }).catch(function () { /* the storefront layer is optional */ });
   }
   var shardP = {}, SHARD_DIR = "data/shops/"; // one details file per state: data/shops/<ST>.json
-  function shardOf(s) { return /^[A-Z]{2}$/.test(s.state || "") ? s.state : "_"; }
+  // US rows (no country, or "US") use <ST>.json; every other country has one file, intl/<CC>.json (no US assumption: a row with a country is read as it says).
+  function shardOf(s) { var c = s.country || "US"; if (c !== "US") return "intl/" + c; return /^[A-Z]{2}$/.test(s.state || "") ? s.state : "_"; }
   // resolves once the shop's details are merged into its record (or could not be fetched: the card then shows what the slim row has)
   function loadShopDetail(it) {
     var s = it.data, k = shardOf(s);

@@ -15,6 +15,8 @@ import { createFetcher } from "./lib/fetch.js";
 import { confirmCandidate } from "./lib/shops/providers.js";
 import { createPdfGetter } from "./lib/shops/pdf-menus.js";
 import { STATES } from "./lib/shops/curated.js";
+import { MARKETS } from "./lib/shops/markets-intl.js";
+import { normCountry, hasStreetLine, cityLatin, tidyAddress, dedupeSameAddress, metroOf, isLatinName } from "./lib/country.js";
 import { info, warn } from "./lib/log.js";
 
 export const RELEASE = "2026-11-18.0";
@@ -59,6 +61,26 @@ export async function pullWide({ release = RELEASE, out, state, counties = [] })
     to_json([{'dataset':s.dataset,'license':s.license,'record_id':s.record_id} for s in sources]) AS sources
     FROM read_parquet('${BUCKET}/${release}/theme=places/type=place/*', hive_partitioning=1) WHERE ${where}) TO '${target}' (FORMAT JSON)`);
 }
+// International pull (lane-international): matcha-named places, in the bounding boxes of the given markets, kept by Overture's own country. Same
+// columns as pull(), plus the admin-1 region. Only names that say matcha (or 抹茶, マッチャ, 말차) and the matcha-first chains: the tea rooms and cafes
+// (the "serves" candidates) wait until every city of scopes 1 and 2 has its shops.
+export const MATCHA_NAME_SQL = "(names.primary ILIKE '%matcha%' OR names.primary LIKE '%抹茶%' OR names.primary LIKE '%マッチャ%' OR names.primary LIKE '%말차%' OR names.primary ILIKE '%kettl%' OR names.primary ILIKE '%setsugekka%' OR names.primary ILIKE '%nana''s green tea%' OR names.primary ILIKE '%tsujiri%' OR names.primary ILIKE '%ippodo%')";
+export async function pullIntl({ release = RELEASE, out, markets }) {
+  const { DuckDBInstance } = await import("@duckdb/node-api");
+  const db = await DuckDBInstance.create(":memory:");
+  const c = await db.connect();
+  await c.run("INSTALL httpfs; LOAD httpfs; SET s3_region='us-west-2';");
+  const boxes = markets.map((m) => `(bbox.xmin BETWEEN ${m.bbox[0]} AND ${m.bbox[2]} AND bbox.ymin BETWEEN ${m.bbox[1]} AND ${m.bbox[3]})`).join(" OR ");
+  const ccs = markets.map((m) => `'${m.cc}'`).join(",");
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const target = out.split(String.fromCharCode(92)).join("/");
+  await c.run(`COPY (SELECT id, names.primary AS name, taxonomy.primary AS tax, round(confidence,3) AS conf, operating_status AS status,
+    addresses[1].freeform AS street, addresses[1].locality AS city, addresses[1].region AS region, addresses[1].postcode AS zip, addresses[1].country AS country,
+    websites[1] AS website, socials AS socials, phones[1] AS phone, round((bbox.xmin+bbox.xmax)/2,6) AS lng, round((bbox.ymin+bbox.ymax)/2,6) AS lat,
+    to_json([{'dataset':s.dataset,'license':s.license,'record_id':s.record_id} for s in sources]) AS sources
+    FROM read_parquet('${BUCKET}/${release}/theme=places/type=place/*', hive_partitioning=1)
+    WHERE (${boxes}) AND confidence >= 0.5 AND ${MATCHA_NAME_SQL} AND addresses[1].country IN (${ccs})) TO '${target}' (FORMAT JSON)`);
+}
 // The wide category set: restaurants of every cuisine, bars of every kind, bakeries, desserts, ice cream, juice, bubble tea, brunch and breakfast.
 export const WIDE = /(^|_)restaurant$|^(bar|cocktail_bar|wine_bar|pub|sports_bar|lounge|beer_bar|hotel_bar|tiki_bar|brewery|winery|bakery|dessert_shop|ice_cream_shop|frozen_yogurt_shop|juice_bar|smoothie_juice_bar|bubble_tea_shop|donut_shop|bagel_shop|creperie|breakfast_and_brunch|diner|gastropub|food_truck|cafeteria|sandwich_shop|salad_bar|health_food_restaurant|patisserie|chocolate_shop|candy_store|tea_room|tea_shop|coffee_shop|cafe|coffee_roastery)$/;
 export const wideCategory = (p) => WIDE.test(p.tax || "");
@@ -86,7 +108,13 @@ const compactSources = (s) => (typeof s === "string" ? safeJson(s) : s || []).ma
 // Overture regions are ISO 3166-2 ("US-HI").
 export const stateOf = (p) => String(p.state || "").toUpperCase().replace(/^US-/, "");
 export const usable = (p) => p && p.name && STATES.has(stateOf(p)) && /^\d/.test(String(p.street || "").trim()) && p.country === "US" && !CLOSED.test(p.status || "") && (p.conf ?? 0) >= 0.6;
-export const isMatchaNamed = (p) => /matcha|抹茶/i.test(p.name) && (FOOD.has(p.tax) || /cafe|coffee|tea|restaurant|bakery|dessert|juice|food/i.test(p.tax || ""));
+// Outside the US (lane-international): a place needs a name, a street line with a digit in it (the number can follow the street name), an Overture country
+// that is one of ours, not closed, and the same 0.6 confidence floor. `state` is never filled; Overture's admin-1 name stays in `region`.
+export const usableIntl = (p, codes = new Set(MARKETS.map((m) => m.cc)), floor = 0.6) => !!p && !!p.name && codes.has(normCountry(p.country)) && p.country !== "US" && hasStreetLine(p.country, p.street) && isLatinName(placeName(p)) && !CLOSED.test(p.status || "") && (p.conf ?? 0) >= floor;
+// Overture's confidence runs lower outside the US (many real matcha shops in the Netherlands sit at 0.5), so a place between 0.5 and 0.6, a restaurant or bar named for
+// matcha, or one with no category is kept only when its own site confirms it; a cafe or tea room at 0.6 or more may stand on Overture alone, as in the US.
+export const needsOwnSite = (p) => (p.conf ?? 0) < 0.6 || !p.tax || /restaurant|bar$|pub$|lounge|hotel/.test(p.tax);
+export const isMatchaNamed = (p) => /matcha|抹茶|マッチャ|말차/i.test(p.name) && (FOOD.has(p.tax) || /cafe|coffee|tea|restaurant|bakery|dessert|juice|food/i.test(p.tax || ""));
 
 export function coreRow(p, today = new Date().toISOString().slice(0, 10)) {
   const held = /maiko/i.test(p.name);
@@ -98,6 +126,22 @@ export function coreRow(p, today = new Date().toISOString().slice(0, 10)) {
     notes: held ? "Held: all Matcha Cafe Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json." : `From Overture Maps places (${p.tax}); matcha in the name; unverified until the shop's own site confirms.`,
   };
 }
+
+// The city a page prints: the metro by coordinates in Japan, Korea and Mexico City, else Overture's locality with the Latin and English fixes.
+export const placeName = (p) => metroOf(p) || cityLatin(p.city);
+export function coreRowIntl(p, today = new Date().toISOString().slice(0, 10)) {
+  const held = /maiko/i.test(p.name);
+  const region = String(p.region || "").replace(new RegExp("^" + p.country + "-"), "").trim() || null;
+  return {
+    name: p.name, address: tidyAddress(p.street), city: placeName(p), state: null, region, country: normCountry(p.country), zip: p.zip || null,
+    website: ownSite(p.website), instagram: igHandle(p.socials), phone: p.phone || null, opening_hours: null, menu_url: null, image_url: null, image_credit: null,
+    source_url: ownSite(p.website) || "https://docs.overturemaps.org/guides/places/", read: today, ...(held ? {} : { confirmed_via: "overture" }), tier: "shop",
+    overture_id: p.id, lat: p.lat, lng: p.lng, overture_sources: compactSources(p.sources),
+    notes: held ? "Held: all Matcha Cafe Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json." : `From Overture Maps places (${p.tax}); matcha in the name; unverified until the shop's own site confirms.`,
+  };
+}
+// A candidate for the own-site reader: the same shape toCandidate gives, with the country and region and no US state.
+export const toCandidateIntl = (p) => ({ ...toCandidate({ ...p, state: "" }), state: "", country: normCountry(p.country), region: String(p.region || "").replace(/^[A-Z]{2}-/, "") || null });
 
 // Cafes, tea rooms and the rest with a website, in the order the menu reader should read them.
 const PRIORITY = { tea_room: 0, bubble_tea_shop: 0, tea_shop: 0, japanese_restaurant: 1, dessert_shop: 1, coffee_roastery: 2, cafe: 3, coffee_shop: 3, bakery: 4, juice_bar: 4, smoothie_juice_bar: 4, ice_cream_shop: 4 };
@@ -111,6 +155,15 @@ async function main() {
   const dir = `.cache/overture/${release}`;
   const file = arg("--in", `${dir}/places-us.ndjson`);
   if (argv.includes("--pull")) { info(`overture: pulling ${release} (DuckDB over S3)`); await pull({ release, out: file }); info(`overture: wrote ${file}`); }
+  if (argv.includes("--pull-intl")) {
+    const scope = +arg("--scope", 2), only = arg("--countries") ? new Set(String(arg("--countries")).split(",")) : null;
+    const markets = MARKETS.filter((m) => m.scope <= scope && (!only || only.has(m.cc)));
+    const out = arg("--out", `${dir}/places-intl.ndjson`);
+    info(`overture: international pull ${release} for ${markets.map((m) => m.cc).join(" ")} (DuckDB over S3)`);
+    await pullIntl({ release, out, markets });
+    info(`overture: wrote ${out}`);
+    return;
+  }
   if (argv.includes("--pull-wide")) {
     const counties = String(arg("--counties", "")).split(",").map((x) => x.trim()).filter(Boolean);
     info(`overture: wide pull ${release} state ${arg("--state", "NC")} counties ${counties.join("+") || "all"}`);
@@ -124,6 +177,45 @@ async function main() {
     const seen = new Set(), uniq = rows.filter((r) => { const k = `${r.name}|${r.address}`.toLowerCase(); return seen.has(k) ? false : (seen.add(k), true); });
     fs.writeFileSync("data/shops-zz-overture-core.json", JSON.stringify({ generated: new Date().toISOString(), group: "overture-core", release, shops: uniq }, null, 1) + "\n");
     info(`overture: ${uniq.length} matcha-named places written (${uniq.filter((r) => !r.confirmed_via).length} held)`);
+  }
+  if (argv.includes("--build-intl")) {
+    // Every matcha-named food or drink place outside the US becomes a core shop row; with --confirm the shop's own site is read first (concurrent, polite):
+    // a site that prints the address makes the row verified (own-site), one that only mentions matcha keeps "overture", one that does not is held out.
+    const scope = +arg("--scope", 2), codes = new Set(MARKETS.filter((m) => m.scope <= scope).map((m) => m.cc));
+    const cands = places.filter((p) => usableIntl(p, codes, 0.5) && isMatchaNamed(p));
+    const seen = new Set(), uniq = cands.filter((p) => { const k = `${p.name}|${p.street}`.toLowerCase(); return seen.has(k) ? false : (seen.add(k), true); });
+    const byCountry = {};
+    for (const p of uniq) { const c = p.country; (byCountry[c] = byCountry[c] || { places: 0, with_website: 0, confirmed: 0 }).places++; if (ownSite(p.website)) byCountry[c].with_website++; }
+    const outFile = arg("--out", "data/shops-zz-overture-intl-core.json");
+    let rows = uniq.map((p) => coreRowIntl(p)); const siteOk = new Set();
+    if (argv.includes("--confirm")) {
+      const f2 = createFetcher({});
+      const heldReasons = {};
+      let next = 0;
+      const work = async () => {
+        while (next < uniq.length) {
+          const i = next++, p = uniq[i];
+          if (!ownSite(p.website)) continue;
+          const r = await confirmCandidate(toCandidateIntl(p), (u) => f2.get(u), { relaxAddress: true, getPdf: null }).catch((e) => ({ held: "error: " + e.message.slice(0, 40) }));
+          if (r.held) { heldReasons[r.held] = (heldReasons[r.held] || 0) + 1; continue; }
+          const base = rows[i];
+          rows[i] = { ...base, ...Object.fromEntries(Object.entries(r.row).filter(([k, v]) => v != null && !["state", "zip", "city", "address", "name"].includes(k))), confirmed_via: r.row.confirmed_via, notes: base.notes };
+          byCountry[p.country].confirmed++; siteOk.add(i);
+        }
+      };
+      await Promise.all(Array.from({ length: Math.max(1, +arg("--conc", 8)) }, work));
+      info(`overture intl: own-site read, held ${JSON.stringify(heldReasons)}`);
+    }
+    // a place that needs its own site (needsOwnSite) and was not confirmed by it is dropped here
+    rows = rows.filter((r, i) => !needsOwnSite(uniq[i]) || siteOk.has(i));
+    for (const p of uniq) { const o = byCountry[p.country]; o.kept = (o.kept || 0); }
+    rows = dedupeSameAddress(rows);
+    rows.forEach((r) => { byCountry[r.country].kept++; });
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, JSON.stringify({ generated: new Date().toISOString(), group: "overture-intl-core", release, shops: rows }, null, 1) + "\n");
+    info(`overture intl: ${rows.length} matcha-named places to ${outFile}`);
+    console.log(JSON.stringify(byCountry, null, 1));
+    return;
   }
   if (argv.includes("--menus")) {
     const limit = +arg("--limit", 1500);

@@ -43,6 +43,7 @@
     "social:styles": "node tools/social/styles-sheet.js",
     "social:publish": "node tools/social/publish.js",
     "pages": "node tools/gen-pages.js && node tools/slim-events.js",
+    "world-pages": "node tools/gen-world-pages.js",
     "og": "node tools/gen-og.js",
     "images": "node tools/shrink-images.js",
     "art": "node tools/illustrate/run.js",

@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { stateAbbr } from "./merge.js";
+import { normCountry, hasStreetLine } from "../country.js";
 
 export const STATES = new Set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC".split(" "));
 // own-site, instagram-bio, press+site: confirmed (verified). public-page: a non-Yelp public page (ordering page header, Linktree, a market or mall
@@ -23,8 +24,9 @@ const slug = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[^a
 
 // Ids are "brand:web-<slug>-<hash>" (at most 60 characters after "brand:"): the site's ?shop= deep link accepts only osm:<type>/<n> and
 // brand:<[a-z0-9._-]{1,60}>, and a "web-" id never equals an OSM id, so only the 150 m same-name dedupe merges a researched row with another.
-export function shopId(name, state, city, address) {
-  const full = `${slug(name)}-${state.toLowerCase()}-${slug(city)}-${slug(address)}`;
+// Outside the US the country code stands where the state is, so a US id never changes and a London row can not collide with a US one.
+export function shopId(name, state, city, address, country = "US") {
+  const full = `${slug(name)}-${country !== "US" ? country.toLowerCase() : state.toLowerCase()}-${slug(city)}-${slug(address)}`;
   const h = createHash("sha1").update(full).digest("hex").slice(0, 6);
   return `brand:web-${full.slice(0, 46).replace(/-+$/, "")}-${h}`;
 }
@@ -45,6 +47,11 @@ function matchaItems(list) {
 
 // One raw row -> { shop } (without coordinates) or { held: reason }.
 export function checkRow(r, file = "") {
+  // `country` (ISO alpha-2) defaults to US; a value that is not a country code holds the row. Outside the US the street-number-first, state and
+  // 5-digit-zip rules below do not apply: the address needs a digit somewhere, `state` is optional, `region` is the admin-1 name.
+  const country = r && r.country != null && r.country !== "" ? normCountry(r.country) : "US";
+  if (!country) return { held: "country is not an ISO 3166-1 alpha-2 code" };
+  if (country !== "US") return checkRowIntl(r, country);
   // A site prints "Arizona" for AZ, and an address can lead with the shop's own name ("Mad Coffee & More, 8049 US Highway 83"): both are repaired here
   // so a good row is not held for them. A city the provider did not have falls back to the listing name's " - City" suffix ("Kyuramen - Cherry Hill").
   // A state field that carries a whole address tail ("STE 109A, LOS ANGELES, CA") still ends in the two letters.
@@ -67,11 +74,38 @@ export function checkRow(r, file = "") {
   return {
     shop: {
       id: shopId(name, state, city, address),
-      name, address, city, state, zip,
+      name, address, city, state, country: "US", zip,
       website: http(r.website), instagram: handle(r.instagram), phone: str(r.phone), opening_hours: str(r.opening_hours),
       menu_url: http(r.menu_url), image_url: http(r.image_url), image_credit: str(r.image_credit),
       tier, ...(menu_matcha ? { menu_matcha } : {}),
  note: str(r.note) ? str(r.note).slice(0, 120) : null,
+      ...(str(r.overture_id) ? { overture_id: str(r.overture_id), ...(Number.isFinite(r.lat) && Number.isFinite(r.lng) ? { lat: r.lat, lng: r.lng } : {}), overture_sources: Array.isArray(r.overture_sources) ? r.overture_sources.slice(0, 4) : [] } : {}),
+      cuisine: null, source: "web", source_url, read: r.read, confirmed_via: via, verified: !!via && via !== "public-page" && via !== "overture",
+    },
+  };
+}
+
+const POSTCODE = /^[A-Za-z0-9][A-Za-z0-9 \-]{1,9}$/;
+function checkRowIntl(r, country) {
+  const name = str(r?.name), source_url = http(r?.source_url), address = str(r?.address), city = str(r?.city);
+  if (!name) return { held: "no name" };
+  if (!address || !hasStreetLine(country, address)) return { held: "no street address" };
+  if (!city) return { held: "no city" };
+  if (!source_url) return { held: "no public source_url" };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(r.read || ""))) return { held: "no read date" };
+  const via = CONFIRMED_VIA.has(r.confirmed_via) ? r.confirmed_via : null;
+  const tier = r.tier === "serves" ? "serves" : "shop";
+  const menu_matcha = tier === "serves" ? matchaItems(r.menu_matcha) : null;
+  if (tier === "serves" && (!http(r.menu_url) || menu_matcha.length < (WEAK_NOTE.test(str(r.note)) ? 1 : MIN_SERVES_ITEMS))) return { held: `serves tier needs a menu_url and at least ${MIN_SERVES_ITEMS} distinct matcha drinks` };
+  const zip = POSTCODE.test(String(r.zip || "").trim()) ? String(r.zip).trim() : null;
+  return {
+    shop: {
+      id: shopId(name, "", city, address, country),
+      name, address, city, state: null, region: str(r.region), country, zip,
+      website: http(r.website), instagram: handle(r.instagram), phone: str(r.phone), opening_hours: str(r.opening_hours),
+      menu_url: http(r.menu_url), image_url: http(r.image_url), image_credit: str(r.image_credit),
+      tier, ...(menu_matcha ? { menu_matcha } : {}),
+      note: str(r.note) ? str(r.note).slice(0, 120) : null,
       ...(str(r.overture_id) ? { overture_id: str(r.overture_id), ...(Number.isFinite(r.lat) && Number.isFinite(r.lng) ? { lat: r.lat, lng: r.lng } : {}), overture_sources: Array.isArray(r.overture_sources) ? r.overture_sources.slice(0, 4) : [] } : {}),
       cuisine: null, source: "web", source_url, read: r.read, confirmed_via: via, verified: !!via && via !== "public-page" && via !== "overture",
     },
@@ -98,12 +132,12 @@ export async function curatedShops({ geocoder, fetched, dir = "data" }) {
     if (seen.has(s.id)) continue;
     seen.add(s.id);
     // An Overture place brings its own coordinates (open data); everything else is geocoded from its street address.
-    if (s.overture_id && Number.isFinite(s.lat) && Number.isFinite(s.lng) && s.lat > 17 && s.lat < 72) { shops.push({ ...s, geocode_source: "overture", osm_url: null, fetched }); continue; }
-    const ev = { id: s.id, address: s.address, city: s.city, state: s.state, zip: s.zip, confidence: "confirmed" };
+    if (s.overture_id && Number.isFinite(s.lat) && Number.isFinite(s.lng) && (s.country !== "US" ? Math.abs(s.lat) <= 90 && Math.abs(s.lng) <= 180 : s.lat > 17 && s.lat < 72)) { shops.push({ ...s, geocode_source: "overture", osm_url: null, fetched }); continue; }
+    const ev = { id: s.id, address: s.address, city: s.city, state: s.state, country: s.country, region: s.region, zip: s.zip, confidence: "confirmed" };
     await geocoder.geocode(ev);
     // A suite or unit number often defeats Nominatim: ask again with the street alone (also when the first try fell back to the city centre, geocode_source "none").
     const bare = s.address.split(",")[0].replace(/[\s]+(?:suite|ste\.?|unit|#|space|bldg|building|\d+(?:st|nd|rd|th) floor|ground floor|floor)\s*[\w-]*.*$/i, "").replace(/\s*\(.*$/, "").trim();
-    if ((ev.lat == null || ev.geocode_source === "none") && bare && bare !== s.address) { const again = { id: ev.id + "~bare", address: bare, city: s.city, state: s.state, zip: s.zip, confidence: "confirmed" }; await geocoder.geocode(again); Object.assign(ev, { lat: again.lat, lng: again.lng, geocode_source: again.geocode_source }); }
+    if ((ev.lat == null || ev.geocode_source === "none") && bare && bare !== s.address) { const again = { id: ev.id + "~bare", address: bare, city: s.city, state: s.state, country: s.country, region: s.region, zip: s.zip, confidence: "confirmed" }; await geocoder.geocode(again); Object.assign(ev, { lat: again.lat, lng: again.lng, geocode_source: again.geocode_source }); }
     if (ev.lat == null || !["nominatim", "mapbox", "manual"].includes(ev.geocode_source)) { held.push({ file, name: s.name, why: "address not geocoded" }); continue; }
     shops.push({ ...s, lat: ev.lat, lng: ev.lng, geocode_source: ev.geocode_source, osm_url: null, fetched });
   }

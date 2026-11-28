@@ -16,22 +16,25 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { shardKey, countryOf, tzOf } from "./country.js";
 
-export const SLIM = ["id", "name", "lat", "lng", "city", "state", "tier", "opening_hours"];
+// `country` rides in the slim row only outside the US (a row with none is a US row), so the US slim list is byte for byte as before.
+export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tz", "tier", "opening_hours"];
 export const DETAIL = ["address", "zip", "website", "instagram", "menu_url", "image_url", "image_credit", "menu_matcha", "menu", "note", "osm_url", "source"];
 
 export const isSiteRow = (s, env = process.env) =>
   !!s && (s.verified || s.confirmed_via === "public-page" || s.confirmed_via === "overture") && s.status !== "closed" && (s.tier !== "serves" || env.SHOPS_SERVES !== "0");
 
-export const shardName = (state) => (/^[A-Z]{2}$/.test(String(state || "")) ? state : "_");
+// Takes a state string ("NC") or a whole row. US rows: <ST>.json; every other country: intl/<CC>.json (ingest/lib/country.js).
+export const shardName = (v) => shardKey(v && typeof v === "object" ? v : { state: v });
 const has = (v) => v != null && v !== "" && !(Array.isArray(v) && !v.length);
 const r5 = (n) => Math.round(n * 1e5) / 1e5;
 
 export function slimRow(s) {
   const o = {};
   for (const k of SLIM) {
-    const v = s[k];
-    if (!has(v)) continue;
+    const v = k === "tz" ? tzOf(s) : s[k]; // the shop's own clock outside the US (US rows read their state's zone in site/shopcard.js)
+    if (!has(v) || (k === "country" && countryOf(s) === "US")) continue;
     o[k] = k === "lat" || k === "lng" ? r5(v) : v;
   }
   return o;
@@ -56,7 +59,7 @@ export function writeSiteShops(doc, root = ".") {
   fs.mkdirSync(sd, { recursive: true });
   const rows = doc.shops || [], byState = {}, photos = {};
   for (const s of rows) {
-    const k = shardName(s.state);
+    const k = shardName(s);
     const d = detailRow(s);
     if (Object.keys(d).length) (byState[k] = byState[k] || {})[s.id] = d;
     if (has(s.image_url)) photos[s.id] = s.image_url;
@@ -64,8 +67,17 @@ export function writeSiteShops(doc, root = ".") {
   const head = { generated: doc.generated, attribution: doc.attribution };
   fs.writeFileSync(path.join(dir, "shops.json"), JSON.stringify({ ...head, shops: rows.map(slimRow) }) + "\n");
   fs.writeFileSync(path.join(dir, "shops-photos.json"), JSON.stringify({ generated: doc.generated, photos }) + "\n");
-  for (const f of fs.readdirSync(sd)) if (f.endsWith(".json") && !byState[f.slice(0, -5)]) fs.unlinkSync(path.join(sd, f));
-  for (const [k, shops] of Object.entries(byState)) fs.writeFileSync(path.join(sd, k + ".json"), JSON.stringify({ state: k, shops }) + "\n");
+  // Shards for a state or country that no longer has a shop are removed (US files in shops/, other countries in shops/intl/).
+  for (const sub of ["", "intl"]) {
+    const d = path.join(sd, sub);
+    if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d)) if (f.endsWith(".json") && !byState[(sub ? sub + "/" : "") + f.slice(0, -5)]) fs.unlinkSync(path.join(d, f));
+  }
+  for (const [k, shops] of Object.entries(byState)) {
+    const intl = k.startsWith("intl/");
+    if (intl) fs.mkdirSync(path.join(sd, "intl"), { recursive: true });
+    fs.writeFileSync(path.join(sd, k + ".json"), JSON.stringify(intl ? { country: k.slice(5), shops } : { state: k, shops }) + "\n");
+  }
   return { rows: rows.length, shards: Object.keys(byState).length, photos: Object.keys(photos).length };
 }
 

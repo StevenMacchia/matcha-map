@@ -159,6 +159,8 @@ async function main() {
   catch (e) { warn(`weekend pages not regenerated: ${e.message}`); }
   try { const { run } = await import("../tools/gen-brand-extras.js"); const o = run(); info(`brand extras: ${o.count}`); }
   catch (e) { warn(`brand extras not regenerated: ${e.message}`); }
+  try { const { run } = await import("../tools/gen-world-pages.js"); const o = run(); info(`world pages: ${o.pages.length} (${o.pages.filter((p) => p.indexable).length} indexable)`); }
+  catch (e) { warn(`world pages not regenerated: ${e.message}`); }
   try { const { run } = await import("../tools/gen-sitemap-extras.js"); const o = run(); info(`sitemap: +${o.added} urls`); }
   catch (e) { warn(`sitemap extras not added: ${e.message}`); }
 }

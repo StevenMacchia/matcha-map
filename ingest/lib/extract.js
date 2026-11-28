@@ -1,5 +1,6 @@
 // Rule extractor: RawItem -> event candidates. No network. Pure functions.
 import { STATES, tzFor, zonedIso, parts } from "./tz.js";
+import { normCountry, sourceTz } from "./country.js";
 
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 };
 const MON = "(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
@@ -190,7 +191,9 @@ export function refDate(when, tz) {
 export function extract(raw, ctx = {}) {
   const source = ctx.source || {};
   const now = ctx.now ? new Date(ctx.now) : new Date();
-  const homeTz = tzFor({ state: source.home_state, city: source.home_city }) || "America/New_York";
+  // Country (international lane, rung 4): a hint or the source's home_country, else US. Outside the US no state is needed and the clock is the source's own (source.tz, or the country's zone).
+  const country = normCountry(raw.hints?.country) || normCountry(source.home_country) || "US";
+  const homeTz = (country !== "US" && sourceTz(source, country)) || tzFor({ state: source.home_state, city: source.home_city }) || "America/New_York";
   const text = String(raw.text || "").replace(/\s+/g, " ").trim();
   const hints = raw.hints || {};
   const ref = refDate(raw.published_at || now, homeTz);
@@ -206,8 +209,9 @@ export function extract(raw, ctx = {}) {
   let city = hints.city || addr?.city || place.city || null;
   let state = hints.state || addr?.state || place.state || null;
   let cityInferred = false;
-  if (!city || !state) { city = source.home_city || null; state = source.home_state || null; cityInferred = true; }
-  const tz = hints.tz || tzFor({ city, state }) || homeTz;
+  if (country !== "US") state = null; // outside the US the admin-1 region is not a state
+  if (!city || (!state && country === "US")) { city = source.home_city || null; state = country === "US" ? source.home_state || null : null; cityInferred = true; }
+  const tz = hints.tz || (country !== "US" ? homeTz : tzFor({ city, state }) || homeTz);
 
   // When: hints give an exact start; otherwise read dates and times from text.
   const slots = [];
@@ -255,7 +259,7 @@ export function extract(raw, ctx = {}) {
       title: title.slice(0, 120),
       start: s.start, end: s.end, tz, all_day: s.all_day,
       venue: venue || "", address: addr?.address || "",
-      city: city || "", state: state || "", zip: addr?.zip || null,
+      city: city || "", state: country === "US" ? state || "" : null, country, zip: addr?.zip || null,
       source_url: raw.source_url, confidence: conf, extracted_by: "rule",
       cityInferred, hasAddress: hasAddr, timed: s.timed,
     });

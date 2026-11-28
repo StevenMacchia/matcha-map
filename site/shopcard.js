@@ -86,8 +86,8 @@ const ZONE = {
   CA: "America/Los_Angeles", NV: "America/Los_Angeles", OR: "America/Los_Angeles", WA: "America/Los_Angeles",
   AK: "America/Anchorage", HI: "Pacific/Honolulu",
 };
-function localNow(now, state) {
-  const zone = ZONE[String(state || "").toUpperCase()];
+function localNow(now, state, tz) {
+  const zone = tz || ZONE[String(state || "").toUpperCase()]; // tz: an IANA zone on rows outside the US (ingest/lib/country.js tzOf)
   if (zone) {
     try {
       const o = {};
@@ -126,7 +126,7 @@ export function hoursState(week, at) {
 export function hoursTodayHtml(shop, now = new Date()) {
   const raw = shop && typeof shop.opening_hours === "string" ? shop.opening_hours.replace(/\s+/g, " ").trim() : "";
   if (!raw) return "";
-  const week = parseHours(raw), st = week && hoursState(week, localNow(now, shop.state));
+  const week = parseHours(raw), st = week && hoursState(week, localNow(now, shop.state, shop.tz));
   if (!st) return `<div class="mm-shop-hours mm-shop-raw">${ICON.clock}<div><p class="mm-shop-hlabel">Hours</p><p class="mm-shop-htext">${esc(cut(raw, 160))}</p></div></div>`;
   return `<div class="mm-shop-hours ${st.open ? "mm-shop-open" : "mm-shop-shut"}">${ICON.clock}<p class="mm-shop-htext">${esc(st.text)}</p></div>`;
 }

@@ -53,20 +53,20 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
   let remoteCalls = 0; // venue requests sent this run; maxRemote keeps a run small
   let throttled = false; // a 429 ends the venue lookups of the run (no retries)
 
-  async function remote(q) {
+  async function remote(q, cc = "us") { // cc: the ISO code, lower case; US rows ask exactly as before
     if (noFetch) return null;
     const wait = last + 1000 - Date.now();
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     last = Date.now();
     try {
       if (env.MAPBOX_TOKEN) {
-        const u = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(q)}.json?country=us&limit=1&access_token=${env.MAPBOX_TOKEN}`;
+        const u = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(q)}.json?country=${cc}&limit=1&access_token=${env.MAPBOX_TOKEN}`;
         const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
         const j = await r.json();
         const c = j.features?.[0]?.center;
         return c ? { lat: c[1], lng: c[0], source: "mapbox" } : null;
       }
-      const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&countrycodes=us&limit=1`;
+      const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&countrycodes=${cc}&limit=1`;
       const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
@@ -82,7 +82,7 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
   // A venue: first the bare name bounded to a 0.4 degree box around the city's centre (finds suburbs the comma form misses),
   // then "<venue>, <city>, <state>"; each up to three hits, the first one that matches the name wins.
   // Cached under "venue: <query>"; an HTTP error (429 included) is not cached as a miss, so the next run asks again.
-  async function venueRemote(venue, tail, center) {
+  async function venueRemote(venue, tail, center, cc = "us") {
     const box = center ? `&viewbox=${center.lng - 0.4},${center.lat + 0.4},${center.lng + 0.4},${center.lat - 0.4}&bounded=1` : "";
     const tries = center ? [`${encodeURIComponent(venue)}${box}`, encodeURIComponent(`${venue}, ${tail}`)] : [encodeURIComponent(`${venue}, ${tail}`)];
     for (const q of tries) {
@@ -92,7 +92,7 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
       last = Date.now();
       remoteCalls++;
       try {
-        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${q}&countrycodes=us&limit=3`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
+        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${q}&countrycodes=${cc}&limit=3`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
         if (r.status === 429) { throttled = true; warn("geocode: Nominatim answered 429, venue lookups stop for this run"); return undefined; }
         if (!r.ok) throw new Error("HTTP " + r.status);
         const j = await r.json();
@@ -105,15 +105,15 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
     }
     return null;
   }
-  async function lookupVenue(venue, city, state) {
+  async function lookupVenue(venue, city, state, cc = "us") {
     if (!lookableVenue(venue)) return null;
     const tail = [city, state].filter(Boolean).join(", ");
-    const key = "venue: " + normKey(`${venue}, ${tail}`);
+    const key = (cc === "us" ? "venue: " : "venue " + cc + ": ") + normKey(`${venue}, ${tail}`);
     const c = cache[key];
     if (c && !c.miss) return c;
     if (c && c.miss && (noFetch || Date.now() - c.at < MISS_RETRY_MS)) return null;
-    const listed = city && state ? findCity(city, state) : null;
-    const r = await venueRemote(venue.trim(), tail, listed);
+    const listed = cc === "us" && city && state ? findCity(city, state) : null;
+    const r = await venueRemote(venue.trim(), tail, listed, cc);
     if (r === undefined) return null;
     cache[key] = r || { miss: true, at: Date.now() };
     dirty = true;
@@ -121,13 +121,13 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
   }
 
   // Look a query up: cache first, then remote. Misses are remembered for a week.
-  async function lookup(q) {
-    const key = normKey(q);
+  async function lookup(q, cc = "us") {
+    const key = cc === "us" ? normKey(q) : cc + "|" + normKey(q);
     if (!key) return null;
     const c = cache[key];
     if (c && !c.miss) return c;
     if (c && c.miss && (noFetch || Date.now() - c.at < MISS_RETRY_MS)) return null;
-    const r = await remote(q);
+    const r = await remote(q, cc);
     if (r) { cache[key] = r; dirty = true; }
     else if (!noFetch) { cache[key] = { miss: true, at: Date.now() }; dirty = true; }
     return r;
@@ -143,16 +143,18 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
     if (ov && typeof ov.lat === "number") {
       return Object.assign(ev, { lat: ov.lat, lng: ov.lng, geocode_source: "manual" });
     }
-    const tail = [ev.city, ev.state].filter(Boolean).join(", ");
+    // Outside the US the country scopes the query (countrycodes) and the admin-1 region stands where the state would.
+    const cc = ev.country && ev.country !== "US" ? String(ev.country).toLowerCase() : "us";
+    const tail = [ev.city, ev.state || (cc === "us" ? null : ev.region)].filter(Boolean).join(", ");
     const z = ev.zip ? " " + ev.zip : "";
     let hit = null;
     let viaVenue = false;
     if (ev.address) {
-      hit = await lookup(`${ev.address}, ${tail}${z}`);
-      if (!hit && /suite|ste|unit|#/i.test(ev.address)) hit = await lookup(`${stripSuite(ev.address)}, ${tail}${z}`);
+      hit = await lookup(`${ev.address}, ${tail}${z}`, cc);
+      if (!hit && /suite|ste|unit|#/i.test(ev.address)) hit = await lookup(`${stripSuite(ev.address)}, ${tail}${z}`, cc);
     }
     if (!hit && ev.venue && !ev.address) {
-      hit = await lookupVenue(ev.venue, ev.city, ev.state);
+      hit = await lookupVenue(ev.venue, ev.city, ev.state, cc);
       viaVenue = !!hit;
     }
     if (hit) {
@@ -162,8 +164,8 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
     }
     // Last resort: the city centre, so it still shows on the map, roughly. A city of data/cities.json with its state comes from the
     // file (Census coordinates), so a listing that names only a city costs no Nominatim request.
-    const listed = ev.city && ev.state ? findCity(ev.city, ev.state) : null;
-    const c = listed ? { lat: listed.lat, lng: listed.lng } : tail ? await lookup(tail) : null;
+    const listed = cc === "us" && ev.city && ev.state ? findCity(ev.city, ev.state) : null;
+    const c = listed ? { lat: listed.lat, lng: listed.lng } : tail ? await lookup(tail, cc) : null;
     if (c) {
       ev.lat = c.lat; ev.lng = c.lng; ev.geocode_source = "none"; ev.approx = true;
       ev.confidence = "unsure";
