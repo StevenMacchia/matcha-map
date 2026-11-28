@@ -17,7 +17,7 @@ export const MAX_W = 1200;
 export const OVER = 250 * 1024;
 export const WIDE = 1600;
 export const THUMB_W = 400;
-const TYPE = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
+const TYPE = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", svg: "image/svg+xml" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // One headless Chrome for a batch. -> { shrink(buf, ext, maxW) -> Buffer|null, close() }
@@ -52,8 +52,31 @@ export async function openShrinker() {
     const out = Buffer.from(b64, "base64");
     return force || out.length < buf.length ? out : null;
   }
+  // A picture redrawn as WebP at most maxW wide (never enlarged; an svg is drawn at maxW). Photos are flattened on white, logos keep
+  // their transparency. -> { buf, width, height, flat } or null; flat is the spread of brightness over a 24 px sample (under 6: one flat colour).
+  async function webp(buf, ext, { maxW = MAX_W, quality = 0.8, flatten = false, hint = null } = {}) {
+    const type = TYPE[ext];
+    if (!type) return null;
+    const src = `data:${type};base64,` + buf.toString("base64");
+    const hw = (hint && hint.width) || 0, hh = (hint && hint.height) || 0;
+    const expr = `(async () => { const im = new Image(); im.src = ${JSON.stringify(src)}; await im.decode();
+      const nw = im.naturalWidth || ${hw} || 192, nh = im.naturalHeight || ${hh} || nw;
+      const k = ${ext === "svg" ? `${maxW} / nw` : `Math.min(1, ${maxW} / nw)`}, w = Math.max(1, Math.round(nw * k)), h = Math.max(1, Math.round(nh * k));
+      const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+      if (${flatten}) { x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); }
+      x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, w, h);
+      const t = document.createElement("canvas"); t.width = 24; t.height = 24; const y = t.getContext("2d"); y.fillStyle = "#fff"; y.fillRect(0, 0, 24, 24); y.drawImage(c, 0, 0, 24, 24);
+      const d = y.getImageData(0, 0, 24, 24).data; let s = 0, s2 = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) { const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; s += l; s2 += l * l; n++; }
+      const flat = Math.sqrt(Math.max(0, s2 / n - (s / n) * (s / n)));
+      return { b64: c.toDataURL("image/webp", ${quality}).split(",")[1], w, h, flat }; })()`;
+    const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
+    const v = r.result?.result?.value;
+    if (!v || !v.b64) return null;
+    return { buf: Buffer.from(v.b64, "base64"), width: v.w, height: v.h, flat: v.flat };
+  }
   async function close() { try { ws.close(); } catch { /* gone */ } p.kill(); await sleep(300); try { fs.rmSync(ud, { recursive: true, force: true }); } catch { /* locked */ } }
-  return { shrink, close };
+  return { shrink, webp, close };
 }
 
 // For one buffer (ingest). -> Buffer (smaller) or null.

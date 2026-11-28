@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { shardKey, countryOf, tzOf } from "./country.js";
+import { shopImageRefs } from "./shops/image-refs.js";
 
 // `country` rides in the slim row only outside the US (a row with none is a US row), so the US slim list is byte for byte as before.
 export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tz", "tier", "opening_hours"];
@@ -57,12 +58,16 @@ export function readSiteShops(root = ".") {
 export function writeSiteShops(doc, root = ".") {
   const dir = path.join(root, "site", "data"), sd = path.join(dir, "shops");
   fs.mkdirSync(sd, { recursive: true });
-  const rows = doc.shops || [], byState = {}, photos = {};
+  const rows = doc.shops || [], byState = {}, photos = {}, own = shopImageRefs(root).shops;
   for (const s of rows) {
     const k = shardName(s);
     const d = detailRow(s);
+    // the shop's own logo and photo kept on this site (docs/IMAGES.md), only when the files exist: thumb is the pin's picture, src the page the credit links to
+    const im = own.get(s.id);
+    if (im) d.images = { ...(im.logo ? { logo: im.logo } : {}), ...(im.photo ? { photo: im.photo } : {}), ...(im.thumb ? { thumb: im.thumb } : {}), src: im.credit.page_url };
     if (Object.keys(d).length) (byState[k] = byState[k] || {})[s.id] = d;
-    if (has(s.image_url)) photos[s.id] = s.image_url;
+    if (im && im.thumb) photos[s.id] = im.thumb;
+    else if (has(s.image_url)) photos[s.id] = s.image_url;
   }
   const head = { generated: doc.generated, attribution: doc.attribution };
   fs.writeFileSync(path.join(dir, "shops.json"), JSON.stringify({ ...head, shops: rows.map(slimRow) }) + "\n");

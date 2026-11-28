@@ -159,3 +159,37 @@ same sha under different brands, and the command center is told why. Then the ru
    brand pictures should decide whether an own-site photo replaces them. Rung 2 will prefer our own-site photo over them on brand
    cards only if the command center says so.
 3. No new dependency: WebP comes from the headless Chrome the repo already uses.
+
+## Rung 1 record: the fetcher (built 2026-11-28)
+
+Files: `ingest/lib/shops/images.js` (pick, refuse, judge, no network), `ingest/lib/shops/image-refs.js` (which files a shop or brand has,
+takedown list honoured), `ingest/shops-images.js` (runner, `npm run shops:images`), `tools/shrink-images.js` (new `webp()` redraw),
+`ingest/lib/site-shops.js` (the detail rows carry `images: { logo, photo, thumb, src }` and `shops-photos.json` carries the thumb,
+only for files that exist), `test/shop-images.test.js` + `test/fixtures/shop-images/`.
+
+```
+npm run shops:images -- --dry --state CA            what would be read (counts by state, first addresses); touches nothing
+npm run shops:images -- --state CA,NY --limit 150   a batch (page reads, default 150; --minutes caps the time, --gap 3000 ms per host)
+npm run shops:images -- --kind brands               pop-up brands with an own site (state-less; after the shops)
+```
+
+How it behaves: pages are grouped by exact address (a chain's 438 shops are one read) and ordered by state size; robots.txt is asked for
+every page and every image address; one request per host at a time with a 3 s gap (4 workers across different hosts); a page is read
+once (first 1.5 MB), JSON-LD logo, `apple-touch-icon`, large icon, a logo-looking `<img>` for the logo and `og:image`, `twitter:image`,
+JSON-LD image, the biggest hero `<img>` for the photo; at most 3 candidates a kind; refusals by address (Meta, Google, Yelp,
+Tripadvisor, social, stock, gif, svg for a photo, sprites, tracking pixels, Squarespace, Wix, Shopify, Square, Toast, GoDaddy, Weebly
+defaults), by size (logo under 48x96 or 800 bytes, photo under 400x240 or 8 KB, odd shapes), by look (a flat colour, a photo that is the
+logo), and after the batch by sha: a picture used under two or more sites is dropped everywhere and remembered in
+`data/shop-images.json` `defaults` so it is never taken again. A page read in the last 30 days is skipped (3 days when it failed).
+A page over 1.5 MB is read for its first 1.5 MB (its tags come first). SVG logos are redrawn to WebP; an SVG with several symbols or a script
+is refused.
+
+Trial on 10 real California shop sites (own sites only, scratch folder, real Chrome): 10 pages read in 34 s, 8 logos, 9 photos, 26 files,
+**316 KB** (about 32 KB a site); refused: 3 too small, 1 photo that is the logo, 1 tracking pixel. Looked at: a 560 px photo and a 192 px
+logo come out clean. That is the basis for the 55 MB total above.
+
+Dry run on California (`--dry --state CA`): **657 page addresses** cover the state's shops (1,090 rows; chains share a page: Yogen Fruz 41,
+Meet Fresh 23, Saxbys 22, Mochinut 20 ...; a chain that has shops elsewhere is read in the batch of any state it serves, once); the default
+cap of 150 reads takes the 150 biggest first and leaves 507 waiting. All US shops: **2,454 page addresses for 3,635 shops** (the
+3,849 own-site rows minus order-page and booking hosts that are not a brand's site; 1,832 distinct hosts, some with a page per location).
+Pop-up brands: 218 page addresses for 254 brands. So the whole country is about 2,700 page reads and about 60 MB.
