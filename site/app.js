@@ -2051,7 +2051,27 @@
   // The button only means something over the whole mainland (or in Hawaii, as "Mainland").
   function syncHawaii() {
     var btn = $("hawaii");
-    if (btn) btn.hidden = !hawaiiHas || !(inHawaii || map.getZoom() < 5);
+    if (btn) btn.hidden = WORLD || !hawaiiHas || !(inHawaii || map.getZoom() < 5);
+  }
+  // The world button (international lane): the whole world with every shop on it, and back to the United States. It shows on the
+  // opening view and while the world is in view; zoomed in on a city it steps aside, like Hawaii.
+  var WORLD_VIEW = [[-135, -42], [160, 64]];
+  function showWorld() {
+    closeCard(true);
+    openWorld();
+    if (calm()) map.fitBounds(WORLD_VIEW, { padding: 16, animate: false }); else map.fitBounds(WORLD_VIEW, { padding: 16, duration: 1600, curve: 1.3 });
+  }
+  function setupWorldButton() {
+    var b = $("world");
+    if (!b) return;
+    function sync() { b.hidden = map.getZoom() >= (WORLD ? 4.5 : 5); b.textContent = WORLD ? "United States" : "World"; syncHawaii(); }
+    b.addEventListener("click", function () {
+      if (!WORLD) { loadWorld(); showWorld(); return; }
+      closeCard(true);
+      if (calm()) map.fitBounds(HOME, { padding: 16, animate: false }); else map.fitBounds(HOME, { padding: 16, duration: 1400, curve: 1.3 });
+    });
+    map.on("moveend", sync);
+    sync();
   }
   function hop() {
     if (calm()) return;
@@ -2315,7 +2335,8 @@
   }
   // ?world=gb/london centres on that city, ?world=gb shows the whole country
   function openWorldLink(v) {
-    var m = /^([a-z]{2})(?:\/([a-z0-9-]{1,60}))?$/.exec(String(v || "").toLowerCase());
+    if (String(v).toLowerCase() === "all") { showWorld(); return; } // ?world=all: the whole world
+    var m =/^([a-z]{2})(?:\/([a-z0-9-]{1,60}))?$/.exec(String(v || "").toLowerCase());
     if (!m) return;
     loadWorld().then(function (w) {
       if (!w) return;
@@ -2724,6 +2745,7 @@
     else fullDone = true;
     buildBrands(res[1] || []);
     setupHawaii();
+    setupWorldButton();
     setupWhole();
     // a breath between reading the data and building the list keeps each under a long task on a phone (N7c)
     return new Promise(function (ok) { setTimeout(ok, 0); }).then(function () { firstList(res); });

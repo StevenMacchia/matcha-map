@@ -437,6 +437,7 @@ body.show-list .list-panel { display: block; }
 /* Hawaii jump: a small Mattie hops off the button */
 .geo { position: absolute; top: 12px; right: 12px; z-index: 500; min-height: 44px; padding: 0 16px; border-radius: var(--pill); border: 1.5px solid var(--edge); background: var(--btnfill); color: var(--deep); font-weight: 800; font-size: 15px; box-shadow: var(--shadow); cursor: pointer; }
 .geo:hover { background: var(--foam); }
+.geo-world { top: 66px; } /* under the Hawaii and Whole map buttons, which share the corner */
 /* the Show sheet's "Next visit" row: the remembered place and Forget (site/place.js) */
 .sp-place { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); margin: 0 0 6px; }
 .sp-place .linkbtn { flex: none; }

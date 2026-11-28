@@ -145,3 +145,26 @@ test("the live map says kilometres outside the US and the UK, and City or postco
   assert.doesNotMatch(app, /" mi<\/span>"|\+ " mi\."/, "no hard-coded miles left in the list and the nearest line");
   assert.match(app, /abroad \? "City or postcode" : "Zip or city"/);
 });
+
+test("a visible World button: on the opening view, the whole world with every shop, and back to the United States", () => {
+  const app = fs.readFileSync("site/app.js", "utf8"), html = fs.readFileSync("site/index.html", "utf8");
+  assert.match(html, /<button type="button" id="world" class="geo geo-world" hidden>World<\/button>/);
+  assert.match(app, /function showWorld\(\)/);
+  assert.match(app, /b\.textContent = WORLD \? "United States" : "World"/);
+  assert.match(app, /if \(String\(v\)\.toLowerCase\(\) === "all"\) \{ showWorld\(\); return; \}/, "?world=all opens the world");
+  assert.match(app, /btn\.hidden = WORLD \|\| !hawaiiHas/, "Hawaii steps aside in the world view");
+  const dl = JSON.parse(JSON.stringify({}));
+  void dl;
+});
+
+test("the deep link parser takes ?world= as all, a country, or a country and a city", async () => {
+  const vm = await import("node:vm");
+  const ctx = { window: {}, URLSearchParams };
+  vm.runInNewContext(fs.readFileSync("site/deeplink.js", "utf8"), ctx);
+  const DL = ctx.window.MatchaDeepLink;
+  assert.equal(DL.parse("?world=ALL").world, "all");
+  assert.equal(DL.parse("?world=GB/London").world, "gb/london");
+  assert.equal(DL.parse("?world=gb").world, "gb");
+  assert.equal(DL.parse("?world=../x").world, "");
+  assert.equal(DL.parse("").world, "");
+});
