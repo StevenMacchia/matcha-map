@@ -4,7 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { SLIM, DETAIL, slimRow, detailRow, shardName, isSiteRow, readSiteShops } from "../ingest/lib/site-shops.js";
+import { SLIM, DETAIL, slimRow, detailRow, detailFor, photoFor, shardName, isSiteRow, readSiteShops } from "../ingest/lib/site-shops.js";
+import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 
 const slimDoc = () => JSON.parse(fs.readFileSync("site/data/shops.json", "utf8"));
 
@@ -36,15 +37,15 @@ test("committed files: slim list is current, small, and the details and photos c
   const raw = fs.readFileSync("site/data/shops.json");
   const br = zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } }).length;
   assert.ok(br < 200 * 1024, `the first-paint list is ${br} bytes compressed, over the 200 KB budget`);
-  const shards = {}, photos = JSON.parse(fs.readFileSync("site/data/shops-photos.json", "utf8")).photos;
+  const own = shopImageRefs(".").shops, shards = {}, photos = JSON.parse(fs.readFileSync("site/data/shops-photos.json", "utf8")).photos;
   full.forEach((s, i) => {
     assert.equal(slim[i].id, s.id);
     for (const k of Object.keys(slim[i])) assert.ok(SLIM.includes(k), `slim row carries ${k}`);
     const k = shardName(s);
     shards[k] ??= JSON.parse(fs.readFileSync(`site/data/shops/${k}.json`, "utf8")).shops;
-    const want = detailRow(s);
+    const want = detailFor(s, own.get(s.id));
     if (Object.keys(want).length) assert.deepEqual(shards[k][s.id], want, `${s.id} details`);
-    if (s.image_url) assert.equal(photos[s.id], s.image_url);
+    if (photoFor(s, own.get(s.id))) assert.equal(photos[s.id], photoFor(s, own.get(s.id)));
   });
   for (const f of fs.readdirSync("site/data/shops")) if (f !== "intl") assert.ok(shards[f.slice(0, -5)], `${f} has rows`);
   for (const f of fs.readdirSync("site/data/shops/intl")) assert.ok(shards["intl/" + f.slice(0, -5)], `intl/${f} has rows`);

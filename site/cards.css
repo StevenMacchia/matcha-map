@@ -379,3 +379,7 @@
 
 /* the grip, visible on cream */
 .sheet-grip::before { background: color-mix(in srgb, var(--muted, #6B5A4F) 45%, var(--panel, #FFFDF7)); }
+
+.mm-piccredit { text-align: center; font-size: .75rem; line-height: 1.35; color: var(--muted, #6B5A4F); }
+.mm-piccredit a { color: inherit; text-underline-offset: 2px; }
+.mm-piccredit .mm-shop-remove { margin-left: 6px; white-space: nowrap; }

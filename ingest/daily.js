@@ -24,7 +24,7 @@ const CHROME_DEFAULT = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const IDENTITY = ["-c", "user.name=Steven Macchia", "-c", "user.email=64022630+StevenMacchia@users.noreply.github.com"];
 const MODEL_KEYS = ["CLAUDE_API_KEY", "ANTHROPIC_API_KEY"];
 
-export const STEP_NAMES = ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "pages", "seo-gate", "social", "smoke", "perf-gate", "report", "daily-status", "commit", "push", "deploy", "notify"];
+export const STEP_NAMES = ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "pages", "seo-gate", "social", "smoke", "perf-gate", "report", "daily-status", "commit", "push", "deploy", "notify"];
 // Same arguments as YELP_LEADS in ingest/loop.js (test/daily.test.js checks they match).
 export const YELP_ARGS = ["ingest/shops-keyed.js", "--provider", "yelp", "--limit", "250"];
 const SCRIPTS = {
@@ -33,6 +33,8 @@ const SCRIPTS = {
   ingest: ["ingest/run.js"],
   "yelp-leads": YELP_ARGS,
   deepen: ["ingest/shops-deepen.js", "--new"],
+  // a bounded slice of own-site logos and photos a day (docs/IMAGES.md): the oldest-read pages first, at most 100 page reads or 20 minutes; soft
+  "shops-images": ["ingest/shops-images.js", "--kind", "all", "--limit", "100", "--minutes", "20"],
   smoke: ["tools/smoke.js"],
   "perf-gate": ["tools/perf-gate.js"], // Lighthouse mobile on four page types against the budgets in docs/PERFORMANCE.md; soft
   "seo-gate": ["tools/seo-gate.js"],
@@ -40,7 +42,7 @@ const SCRIPTS = {
   social: ["tools/social/outbox.js"], // npm run social; writes tools/brand/outbox/<date>/ and site/social/<date>/
 };
 // Explicit paths only, each only if it exists. Never `git add -A`.
-export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/sources.json", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md"];
+export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md"];
 // site/sitemap-1.xml, sitemap-2.xml... exist only once the sitemap passes 45,000 URLs; they are staged by name when present.
 export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "site")) ? fs.readdirSync(path.join(root, "site")).filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => `site/${n}`) : []);
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
@@ -222,7 +224,7 @@ function dataHash() {
   const h = crypto.createHash("sha1");
   const dataDir = path.join(ROOT, "data");
   const keyed = fs.existsSync(dataDir) ? fs.readdirSync(dataDir).filter((f) => /^shops-keyed-.+\.json$/.test(f)).map((f) => `data/${f}`) : [];
-  for (const f of ["data/events.json", "data/shops.json", "data/shops-extra.json", "site/data/shops.json", ...keyed]) { try { h.update(f).update(fs.readFileSync(path.join(ROOT, f))); } catch { /* absent */ } }
+  for (const f of ["data/events.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "site/data/shops.json", ...keyed]) { try { h.update(f).update(fs.readFileSync(path.join(ROOT, f))); } catch { /* absent */ } }
   return h.digest("hex");
 }
 
@@ -293,7 +295,7 @@ async function main() {
   try {
   for (const name of STEP_NAMES) {
     if (!want(name)) continue;
-    if (["yelp-leads", "overture", "deepen"].includes(name)) snapshot();
+    if (["yelp-leads", "overture", "deepen", "shops-images"].includes(name)) snapshot();
     switch (name) {
       case "pull": fromRun("pull", await node(["tools/sync-checkout.js"])); break;
       case "discover": case "watch": case "ingest": case "deepen": fromRun(name, await node(SCRIPTS[name])); break;
@@ -308,6 +310,12 @@ async function main() {
         if (fs.existsSync(path.join(ROOT, "ingest/overture.js"))) fromRun(name, await node(["ingest/overture.js", "--incremental"]));
         else rec(name, "off", null, "no adapter yet");
         break;
+      case "shops-images": {
+        // soft like social: a failure is recorded as "shops-images FAILED (soft)" and never stops the run, the commit, the push or the deploy
+        const r = await node(SCRIPTS["shops-images"]);
+        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? "" : `shops-images FAILED (soft): ${r.note}`);
+        break;
+      }
       case "pages": await pagesStep(); break;
       case "seo-gate": await gateStep(); break;
       case "social": {

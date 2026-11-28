@@ -6,6 +6,8 @@ export const MAX_FORM_AGE_MS = 24 * 36e5; // a form page open for a day is stale
 export const DAILY_LIMIT = 10;            // submissions per IP per day
 export const HONEYPOT = "company";        // hidden field; bots fill it, people never see it
 export const REPORT_REASONS = ["wrong-date", "wrong-place", "cancelled", "not-matcha", "other"];
+// A picture on a shop or pop-up brand card (docs/IMAGES.md): reported from the card's "Remove my image" link, filed in the same report queue.
+export const IMAGE_REASONS = ["remove-image", "wrong-image"];
 
 // Strip control characters, trim, cap length.
 export function str(v, max = 200) {
@@ -118,9 +120,13 @@ export function validateReport(body, { now = Date.now() } = {}) {
   if (gate.stale) errors.form = "This page has been open a while. Reload it and try again.";
   const ev = str(String(b.event || ""), 40);
   const event = /^[a-z0-9]{6,32}$/i.test(ev) ? ev.toLowerCase() : "";
-  const reason = REPORT_REASONS.includes(b.reason) ? b.reason : "";
-  const clean = { event, reason, details: para(b.details, 600), email: FIELDS.email(b.email) };
-  if (!event) errors.event = "Which pop-up? Open this page from a card.";
+  const sh = str(String(b.shop || ""), 160), shop = /^[a-z0-9][a-z0-9:_./-]{2,120}$/i.test(sh) ? sh : "";
+  const br = str(String(b.brand || ""), 40).replace(/^@/, ""), brand = /^[A-Za-z0-9._]{1,40}$/.test(br) ? br : "";
+  // a picture report names a shop or a brand instead of an event; its reasons are its own
+  const about = shop || brand ? "image" : "";
+  const reason = (about ? IMAGE_REASONS.concat("other") : REPORT_REASONS).includes(b.reason) ? b.reason : "";
+  const clean = { event: about ? "" : event, ...(shop ? { shop } : {}), ...(brand && !shop ? { brand } : {}), reason, details: para(b.details, 600), email: FIELDS.email(b.email) };
+  if (!event && !about) errors.event = "Which pop-up? Open this page from a card.";
   if (!reason) errors.reason = "Pick what is wrong.";
   if (reason === "other" && !clean.details) errors.details = "Tell us a little.";
   if (String(b.email || "") && !clean.email) errors.email = "That email does not look right.";

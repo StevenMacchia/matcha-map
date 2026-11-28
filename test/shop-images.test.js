@@ -176,7 +176,7 @@ test("runner: one read per page address, assets stored by content, shops point a
   const site = JSON.parse(fs.readFileSync(path.join(root, "site/data/shops/NC.json"), "utf8"));
   assert.equal(site.shops["s:1"].images.photo, refs.shops.get("s:1").photo);
   assert.equal(site.shops["s:1"].images.src, "https://jade.example/");
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, "site/data/shops-photos.json"), "utf8")).photos["s:1"], refs.shops.get("s:1").thumb);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, "site/data/shops-photos.json"), "utf8")).photos["s:1"], "img/shops/" + refs.shops.get("s:1").thumb);
   assert.ok(!site.shops["s:5"] || !site.shops["s:5"].images);
   // the duplicates' files are gone from disk
   const files = fs.readdirSync(path.join(root, "site/img/shops")).concat(fs.readdirSync(path.join(root, "site/img/shops/t")));

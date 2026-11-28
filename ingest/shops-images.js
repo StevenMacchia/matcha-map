@@ -17,6 +17,7 @@ import { pathToFileURL } from "node:url";
 import { createFetcher, UA } from "./lib/fetch.js";
 import { readSiteShops, buildSiteShops } from "./lib/site-shops.js";
 import { isUS } from "./lib/country.js";
+import { applyOwnPictures } from "./lib/enrich/brands.js";
 import {
   candidates, rejectUrl, judge, sniff, svgOk, shaOf, sha12, brandOf, hostOf, ownSite, isFresh, sharedShas, MAX_TRY,
 } from "./lib/shops/images.js";
@@ -25,7 +26,7 @@ import { IMG_DIR, DATA, BLOCKED, readDoc, readBlocked, shopImageRefs, filesOf } 
 export const LIMIT = 150;
 export const MAX_PAGE_BYTES = 1.5 * 1024 * 1024;
 export const MAX_IMG_BYTES = 8 * 1024 * 1024;
-const SIZES = { photo: { maxW: 560, quality: 0.78, flatten: true }, logo: { maxW: 192, quality: 0.82, flatten: false }, thumb: { maxW: 160, quality: 0.7, flatten: true } };
+const SIZES = { photo: { maxW: 560, quality: 0.78, flatten: true }, logo: { maxW: 192, quality: 0.82, flatten: false }, thumb: { maxW: 200, quality: 0.7, flatten: true } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const now = () => new Date();
 
@@ -224,6 +225,18 @@ export function pruneFiles(root) {
   return n;
 }
 
+// The brand cards read picture_local from site/data/brands.json: set it (or clear it) from what is kept now, leaving the rest of the file as it is.
+export function patchBrands(root = ".") {
+  const f = path.join(root, "site", "data", "brands.json");
+  if (!fs.existsSync(f)) return 0;
+  const data = JSON.parse(fs.readFileSync(f, "utf8"));
+  const before = JSON.stringify(data);
+  applyOwnPictures(data, root);
+  if (JSON.stringify(data) === before) return 0;
+  fs.writeFileSync(f, JSON.stringify(data) + "\n");
+  return (data.brands || []).filter((b) => b.picture_local).length;
+}
+
 // ---- the run -----------------------------------------------------------------------------------------------------
 export async function run(o = {}) {
   const root = o.root || ".", limit = o.limit ?? LIMIT, nowMs = (o.now || now)().getTime();
@@ -269,7 +282,10 @@ export async function run(o = {}) {
   fs.writeFileSync(path.join(root, DATA), JSON.stringify(doc, null, 1) + "\n");
   stats.pruned = pruneFiles(root);
   for (const e of run) { const p = doc.pages[e.page]; if (p && p.logo) stats.logos += e.ids.length; if (p && p.photo) stats.photos += e.ids.length; }
-  if (!o.noSite) buildSiteShops(root);
+  if (!o.noSite) {
+    buildSiteShops(root);
+    patchBrands(root);
+  }
   return stats;
 }
 

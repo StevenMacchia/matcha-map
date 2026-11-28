@@ -193,3 +193,33 @@ Meet Fresh 23, Saxbys 22, Mochinut 20 ...; a chain that has shops elsewhere is r
 cap of 150 reads takes the 150 biggest first and leaves 507 waiting. All US shops: **2,454 page addresses for 3,635 shops** (the
 3,849 own-site rows minus order-page and booking hosts that are not a brand's site; 1,832 distinct hosts, some with a page per location).
 Pop-up brands: 218 page addresses for 254 brands. So the whole country is about 2,700 page reads and about 60 MB.
+
+## Rung 2 record: showing them (built 2026-11-28)
+
+* **Shop card** (`site/shopcard.js`, `shopcard.css`): the logo is an `<img class="mm-shop-logo" alt="" width="52" height="52" loading="lazy">` laid over
+  the drawn tile (the tile stays under it while it loads and when it fails: `site/cards.js` removes a broken image); the photo is
+  `img/shops/<sha12>.webp` from this site (`width`/`height` set, lazy, inside the 4:3 frame, so nothing shifts) with the caption
+  **"Photo: <shop> website"** (the credit text the record already had) or "Photo: brand site", linked to the page the picture came from,
+  and **Remove my image** beside it. A hotlinked `image_url` is only the fallback for a shop with no local copy. File names are checked
+  against `^(t/)?[0-9a-f]{12}(\.logo)?\.webp$` before they reach a `src`.
+* **Pins and rows**: `site/data/shops-photos.json` now holds `img/shops/t/<sha12>.webp` (200 px, about 6 to 9 KB) for every shop that has a kept
+  photo instead of the hotlinked original (often 0.2 to 2 MB), and `image_url` leaves the shop's details when the local photo exists.
+* **Remove my image**: `report/?shop=<id>&reason=remove-image` (shop cards) and `report/?brand=<handle>&reason=remove-image` (brand cards).
+  `functions/_lib/validate.js` accepts a `shop` or `brand` in place of `event` with reasons `remove-image`, `wrong-image`, `other`; the
+  report lands in the same KV `report:<id>` queue as pop-up reports (`GET /api/queue?kinds=report`), with `shop` or `brand` and
+  `reason: "remove-image"`. The form shows only the reasons that fit. What the daily or the command center does with a queued
+  request: add the shop id (or brand handle, or a whole host) to `data/shop-images-blocked.json`
+  (`{ "shops": { "<id>": { "reason": "remove-image", "date": "2026-12-02" } }, "brands": {...}, "hosts": {...} }`), then run
+  `npm run shops:images -- --limit 0`, which prunes the files nothing points at and rebuilds the slim files. The runner never
+  fetches a blocked host again, and a blocked shop or brand has no reference in any slim file.
+* **Pop-up brands**: `writeBrands` (`ingest/lib/enrich/brands.js`, used by `npm run brands` and the watch step) sets `picture_local`
+  to the brand's own-site photo thumb and `picture_page` to its source page; the brand card and the brand pin already prefer
+  `picture_local`, so the Instagram-hosted picture stops being shown for those brands. `picture` is left alone (the SEO counts read it:
+  `brandsWithPicture`), and a brand without an own-site photo keeps its current picture. The brand card gets a "Photo: brand site /
+  Remove my image" line.
+* **City pages**: the shop's logo over its initials tile (`tools/city-v2.js`, `<img class="pg-logo" alt="">` inside the tile, initials kept in the
+  markup). `tools/seo-lib.js` sets `<img class="pg-logo">` aside in `hashInput` (as it does the footer follow line), and the tpl 2 hash reads
+  words, links and JSON-LD only. **Proof**: `npm run pages` with and without `data/shop-images.json` gives the same hash and lastmod for
+  all 3,539 pages in `data/pages-lastmod.json` (0 differences); `test/shop-images-site.test.js` repeats it on the built city, state, brand
+  and world pages. No JSON-LD `image` or `logo` is added in this lane (that would change SEO parts: a later, deliberate step).
+* Screenshots: `docs/screens/images-2026-11-28/` (a shop card at 390 and 1440 with logo header and photo credit, a Raleigh city row with logos at 390 and 1440).

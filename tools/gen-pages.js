@@ -7,6 +7,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { SITE_URL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "./site-url.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
+import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 import { brandOf as cleanBrand, placeOf } from "../ingest/lib/names.js";
 import { tzForPlace } from "../ingest/lib/tz.js";
 import { cityBodyV2, skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
@@ -544,7 +545,10 @@ function nearbySection(c, nb) {
 }
 
 // What city-v2.js needs from this file (it imports nothing back, so the two stay apart).
-const H = { esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, KM_PER_MI, NEARBY_MI };
+// a shop's own logo file (data/shop-images.json, docs/IMAGES.md), read once
+let OWN_LOGOS = null;
+const ownLogo = (id) => ((OWN_LOGOS ||= shopImageRefs(".").shops).get(id) || {}).logo || "";
+const H = { ownLogo, esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, KM_PER_MI, NEARBY_MI };
 
 /// One city page: { html, lastDay, secs, win }. The date text is the UPDATED token and the weekend window the WIN token until buildSite
 // hashes the page. secs: the page's sections as text, hashed apart so the gate can say which one moved (docs/SEO-RULES.md, rule 2).
