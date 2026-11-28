@@ -158,8 +158,10 @@ test("a visible World button: on the opening view, the whole world with every sh
 });
 
 test("the deep link parser takes ?world= as all, a country, or a country and a city", async () => {
-  const { createRequire } = await import("node:module");
-  const DL = createRequire(import.meta.url)("../site/deeplink.js");
+  const vm = await import("node:vm");
+  const ctx = { window: {}, URLSearchParams };
+  vm.runInNewContext(fs.readFileSync("site/deeplink.js", "utf8"), ctx);
+  const DL = ctx.window.MatchaDeepLink;
   assert.equal(DL.parse("?world=ALL").world, "all");
   assert.equal(DL.parse("?world=GB/London").world, "gb/london");
   assert.equal(DL.parse("?world=gb").world, "gb");
