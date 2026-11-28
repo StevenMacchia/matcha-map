@@ -16,7 +16,7 @@ import { confirmCandidate } from "./lib/shops/providers.js";
 import { createPdfGetter } from "./lib/shops/pdf-menus.js";
 import { STATES } from "./lib/shops/curated.js";
 import { MARKETS } from "./lib/shops/markets-intl.js";
-import { normCountry, hasStreetLine, cityLatin, tidyAddress, dedupeSameAddress } from "./lib/country.js";
+import { normCountry, hasStreetLine, cityLatin, tidyAddress, dedupeSameAddress, metroOf, isLatinName } from "./lib/country.js";
 import { info, warn } from "./lib/log.js";
 
 export const RELEASE = "2026-11-18.0";
@@ -110,7 +110,7 @@ export const stateOf = (p) => String(p.state || "").toUpperCase().replace(/^US-/
 export const usable = (p) => p && p.name && STATES.has(stateOf(p)) && /^\d/.test(String(p.street || "").trim()) && p.country === "US" && !CLOSED.test(p.status || "") && (p.conf ?? 0) >= 0.6;
 // Outside the US (lane-international): a place needs a name, a street line with a digit in it (the number can follow the street name), an Overture country
 // that is one of ours, not closed, and the same 0.6 confidence floor. `state` is never filled; Overture's admin-1 name stays in `region`.
-export const usableIntl = (p, codes = new Set(MARKETS.map((m) => m.cc)), floor = 0.6) => !!p && !!p.name && codes.has(normCountry(p.country)) && p.country !== "US" && hasStreetLine(p.country, p.street) && !!String(p.city || "").trim() && !CLOSED.test(p.status || "") && (p.conf ?? 0) >= floor;
+export const usableIntl = (p, codes = new Set(MARKETS.map((m) => m.cc)), floor = 0.6) => !!p && !!p.name && codes.has(normCountry(p.country)) && p.country !== "US" && hasStreetLine(p.country, p.street) && isLatinName(placeName(p)) && !CLOSED.test(p.status || "") && (p.conf ?? 0) >= floor;
 // Overture's confidence runs lower outside the US (many real matcha shops in the Netherlands sit at 0.5), so a place between 0.5 and 0.6, a restaurant or bar named for
 // matcha, or one with no category is kept only when its own site confirms it; a cafe or tea room at 0.6 or more may stand on Overture alone, as in the US.
 export const needsOwnSite = (p) => (p.conf ?? 0) < 0.6 || !p.tax || /restaurant|bar$|pub$|lounge|hotel/.test(p.tax);
@@ -127,11 +127,13 @@ export function coreRow(p, today = new Date().toISOString().slice(0, 10)) {
   };
 }
 
+// The city a page prints: the metro by coordinates in Japan, Korea and Mexico City, else Overture's locality with the Latin and English fixes.
+export const placeName = (p) => metroOf(p) || cityLatin(p.city);
 export function coreRowIntl(p, today = new Date().toISOString().slice(0, 10)) {
   const held = /maiko/i.test(p.name);
   const region = String(p.region || "").replace(new RegExp("^" + p.country + "-"), "").trim() || null;
   return {
-    name: p.name, address: tidyAddress(p.street), city: cityLatin(p.city), state: null, region, country: normCountry(p.country), zip: p.zip || null,
+    name: p.name, address: tidyAddress(p.street), city: placeName(p), state: null, region, country: normCountry(p.country), zip: p.zip || null,
     website: ownSite(p.website), instagram: igHandle(p.socials), phone: p.phone || null, opening_hours: null, menu_url: null, image_url: null, image_credit: null,
     source_url: ownSite(p.website) || "https://docs.overturemaps.org/guides/places/", read: today, ...(held ? {} : { confirmed_via: "overture" }), tier: "shop",
     overture_id: p.id, lat: p.lat, lng: p.lng, overture_sources: compactSources(p.sources),

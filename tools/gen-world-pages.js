@@ -93,7 +93,7 @@ function cityPage(c, k, nearby) {
   const country = k.name, label = `${c.name}, ${country}`, n = c.shops.length;
   const names = c.shops.slice(0, 3).map((s) => s.name);
   const withHours = c.shops.filter((s) => s.opening_hours).length, withSite = c.shops.filter((s) => safeUrl(s.website)).length;
-  const lead = `${plural(n, "matcha shop")} in ${label}: ${andList(names)}${n > 3 ? " and more" : ""}. ${c.verified ? `${c.verified === n ? "Every one" : plural(c.verified, "shop")} was confirmed on the shop's own website. ` : ""}Each listing has an address and a Directions link${withHours ? `, and opening hours where the shop's own site prints them` : ""}. Pop-up dates are not listed for ${c.name} yet.`;
+  const lead = `${plural(n, "matcha shop")} in ${label}: ${andList(names)}${n > 3 ? " and more" : ""}. ${c.verified ? `${c.verified === n ? "Every one was" : c.verified === 1 ? "1 shop was" : `${c.verified} shops were`} confirmed on the shop's own website. ` : ""}Each listing has an address and a Directions link${withHours ? `, and opening hours where the shop's own site prints them` : ""}. Pop-up dates are not listed for ${c.name} yet.`;
   const key = `${c.cc.toLowerCase()}/${c.slug}`;
   const faq = [
     { q: `Where can I get matcha in ${c.name}?`, a: `${plural(n, "matcha shop")} ${n === 1 ? "is" : "are"} listed in ${label}${n > 1 ? `, among them ${andList(names)}` : `: ${names[0]}`}. The list above gives each address and a Directions link.` },

@@ -43,7 +43,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-1407-breakfast-club-specialty-coffee-matcha-de-50f2a6",
@@ -86,7 +86,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-66matcha-fr-paris-66-rue-du-temple-c9e33a",
@@ -134,7 +134,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-a-matcha-a-day-es-palma-carrer-d-anni-bal-23-c54ee8",
@@ -182,7 +182,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-about-cafe-matcha-coffee-desserts-bar-chmielna-d3a632",
@@ -225,7 +225,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-about-cafe-matcha-coffee-desserts-bar-po-wiejs-d25780",
@@ -268,7 +268,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-about-matcha-pl-warsaw-nowy-s-wiat-66-9fb5f3",
@@ -311,7 +311,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-all-hands-cafe-telok-ayer-shokupan-steak-desse-839b89",
@@ -354,7 +354,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-amae-cafe-cafe-de-especialidad-matcha-es-madri-a4bb08",
@@ -402,7 +402,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-at-matcha-ca-montreal-220-rue-rachel-e-394fe1",
@@ -445,7 +445,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-atelier-matcha-jp-tokyo-ginza-8-chome-18-4-1f-20cbe0",
+   "name": "Atelier Matcha",
+   "address": "Ginza, 8 Chome−18−4 東銀座ビル 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0061",
+   "website": "https://ateliermatcha.com/",
+   "instagram": null,
+   "phone": "+81358015991",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://ateliermatcha.com/cdn/shop/files/C464B57B-E527-48CD-A369-A066B8B7392B.jpg?v=1635078338&width=1024",
+   "image_credit": "Photo: Atelier Matcha website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "ef7c5524-48fe-40d2-9133-d2b1a81b858f",
+   "lat": 35.666115,
+   "lng": 139.765175,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "110570654640773"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://ateliermatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-atelier-matcha-jp-tokyo-1-5-8-c3623a",
+   "name": "Atelier Matcha",
+   "address": "日本橋人形町1-5-8",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "103-0013",
+   "website": "https://ateliermatcha.com",
+   "instagram": "ateliermatcha_tokyo",
+   "phone": "+81336677277",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://ateliermatcha.com/cdn/shop/files/C464B57B-E527-48CD-A369-A066B8B7392B.jpg?v=1635078338&width=1024",
+   "image_credit": "Photo: Atelier Matcha website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "37997aea-5bad-438b-b23e-1f4ebfb00fc6",
+   "lat": 35.685549,
+   "lng": 139.782082,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "6109e4518c3c5908e6802af5"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://ateliermatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-atomic-matcha-cz-prague-prvni-ho-pluku-144-14-eafa63",
@@ -488,7 +574,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-au-matcha-fr-paris-161-rue-st-charles-3b1c13",
@@ -536,7 +622,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-barista-i-bambino-bawialnia-po-a-czona-z-kawia-923741",
@@ -579,7 +665,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-bella-mia-matcha-ca-london-605-richmond-st-uni-47ebc9",
@@ -622,7 +708,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-bert-coffee-matcha-at-vienna-fleischmarkt-20-785785",
@@ -670,7 +756,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-bluematcha-bio-matcha-aus-japan-ch-luzern-ster-b42269",
@@ -718,7 +804,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-cakester-cafe-breakfast-coffee-matcha-pl-krako-7c801e",
@@ -761,7 +847,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-capoon-matcha-cafe-jp-tokyo-2-chome-33-2-kichi-5b19fa",
+   "name": "Capoon Matcha Cafe",
+   "address": "2 Chome-33-2 Kichijoji Honcho",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "180-0004",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "31042cf2-21b8-4028-b494-2bb6be9a6cd7",
+   "lat": 35.704645,
+   "lng": 139.574516,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "523055891388104"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-capoon-jp-tokyo-2-26-18-201-afbf26",
+   "name": "Capoon抹茶製造所　下北沢",
+   "address": "北沢2-26-18 アーバンテラス下北沢　201",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "155-0031",
+   "website": null,
+   "instagram": null,
+   "phone": "+818010255790",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "81ca72c1-5770-4505-ad04-591431a0cd04",
+   "lat": 35.667297,
+   "lng": 139.674881,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "491108777408717"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-celina-s-matcha-coffee-club-at-vienna-kolingas-00fc22",
@@ -804,7 +976,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-chasen-brew-specialty-matcha-coffee-at-vienna-732f21",
@@ -847,7 +1019,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-chasen-matcha-mx-jua-rez-av-de-la-raza-4347-3-95cbc4",
+   "name": "Chasen Matcha",
+   "address": "Av de la Raza 4347-3",
+   "city": "Juárez",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "32350",
+   "website": "http://www.matchachasen.com/",
+   "instagram": null,
+   "phone": "+526565577348",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "84bd9e04-dfc2-4105-abfd-6cc489ab9d87",
+   "lat": 31.73073,
+   "lng": -106.447319,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "202145579644262"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.matchachasen.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-chatisserie-108-matcha-saro-jp-tokyo-2-22-12-977132",
+   "name": "chatisserie 108 MATCHA SARO",
+   "address": "玉川2丁目22-12",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "158-0094",
+   "website": "http://www.108matcha-saro.com",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "9b9b8c83-9847-46db-914f-1d395aab7bd3",
+   "lat": 35.612303,
+   "lng": 139.627388,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2085531071562426"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.108matcha-saro.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-chez-nous-vos-the-s-salon-de-the-bar-a-matcha-9614d1",
@@ -890,7 +1148,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-chotto-matcha-asakusa-jp-tokyo-1f-creal-1-chom-da1249",
+   "name": "Chotto Matcha - Asakusa",
+   "address": "1F CREAL浅草スカイビュースクエア, 1 Chome-10-14 Hanakawado",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "111-0033",
+   "website": "http://Chottomatcha.net/",
+   "instagram": "chottomatchajp",
+   "phone": "+819012228409",
+   "opening_hours": "Mo-Su 09:00-18:00",
+   "menu_url": "http://chottomatcha.net/pages/matcha-menu",
+   "image_url": "http://chottomatcha.net/cdn/shop/files/456097_073944619fcc456bb815ed49d9491726_mv2.png?v=1755763161",
+   "image_credit": "Photo: Chotto Matcha - Asakusa website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "7a6ef0a1-4286-4bf5-a14c-38b87f97847b",
+   "lat": 35.712843,
+   "lng": 139.79937,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "636378963384943"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://chottomatcha.net/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-cloud-club-matcha-ginza-yanagi-dori-jp-tokyo-2-ce687f",
+   "name": "Cloud Club Matcha Ginza Yanagi Dori",
+   "address": "20-10 Ginza 1-Chōme",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "104-0061",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "4e5272c9-13bf-4e07-9cd4-264482866ac8",
+   "lat": 35.672321,
+   "lng": 139.77021,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "69b8ae2267edf70804be6990"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-coffee-stories-specialty-coffee-matcha-lovers-39bf51",
@@ -938,7 +1282,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-coffee-matcha-bar-basel-ch-basel-schneidergass-fb91b3",
@@ -986,7 +1330,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-cotton-s-coffee-coffee-matcha-onigiri-gb-londo-c8e142",
@@ -1034,7 +1378,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-cukiernia-wypiekamy-kawiarnia-matcha-desery-wa-6e6608",
@@ -1077,7 +1421,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-cza-cza-kawa-matcha-pl-warsaw-ulica-targowa-48-81515e",
@@ -1120,7 +1464,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-daily-matcha-de-munich-leopoldstra-e-20-2fef16",
@@ -1168,7 +1512,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-drip-coffee-matcha-bar-de-cologne-sudermanstra-44ea14",
@@ -1216,7 +1560,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-e-o-matcha-gb-london-20-22-wenlock-road-c1d319",
@@ -1259,7 +1603,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-edomatcha-au-sydney-488-king-st-027cbc",
+   "name": "EdoMatcha",
+   "address": "488 King St",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2042",
+   "website": "http://edomatcha.com",
+   "instagram": "edomatcha",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://www.thehypemenu.com/articles/edomatcha-kagoshima-vs-sen-review",
+   "image_url": "http://edomatcha.com.au/cdn/shop/files/edomatcha_01b12ff3-20eb-440c-8836-ed0bbfbfc902.jpg?v=1787868404",
+   "image_credit": "Photo: EdoMatcha website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "e5ff2e12-fb2f-4ebe-a53a-1e1ddfcb77af",
+   "lat": -33.901525,
+   "lng": 151.179008,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "696009a1f781bc7ec0ed26dd"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://edomatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-eleven-coffee-vevey-speciality-coffee-matcha-c-ba6d86",
@@ -1307,7 +1694,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-enjoy-coffee-matcha-bubble-tea-pl-wodzis-aw-s-9f1744",
@@ -1350,7 +1737,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-estacio-n-matcha-es-ciudad-real-calle-de-la-li-94c1b9",
@@ -1398,7 +1785,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-estamina-coffee-matcha-es-madrid-c-de-donoso-c-7e546c",
@@ -1441,7 +1828,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-fulfilled-matcha-bar-healthy-food-cafe-caterin-3d8cb4",
@@ -1489,7 +1876,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-gogimatcha-au-melbourne-597-little-lonsdale-st-385679",
+   "name": "GogiMatcha",
+   "address": "597 Little Lonsdale St",
+   "city": "Melbourne",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3000",
+   "website": "http://www.gogimatcha.com/",
+   "instagram": "gogimatcha",
+   "phone": "+61403828597",
+   "opening_hours": "Mo 17:00-23:00, Tu 17:00-23:00, We 17:00-23:00, Th 12:00-15:00, Th 17:00-23:00, Fr 12:00-15:00, Fr 17:00-21:00, Sa 12:00-15:00, Sa 17:00-23:00, Su 12:00-15:00, Su 17:00-22:00",
+   "menu_url": "http://www.gogimatcha.com/menu",
+   "image_url": "http://static1.squarespace.com/static/5f646e1bc8acbd038877f722/t/5f6887c128978b1bff326090/1600686021575/Gogimatcha_slim+logo.png?format=1500w",
+   "image_credit": "Photo: GogiMatcha website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "c3b86040-47a7-4956-a3f6-05d5f7db780c",
+   "lat": -37.813677,
+   "lng": 144.953781,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2185228738217435"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.gogimatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-good-mood-matcha-gb-london-16-horner-square-2da4c9",
@@ -1532,7 +1962,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-greenzen-poke-matcha-bar-gb-london-unit-2-tick-8a52cd",
@@ -1580,7 +2010,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-hallo-matcha-cafe-de-mu-nster-hansaring-40-364579",
@@ -1628,7 +2058,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-hanami-taiyaki-coffee-shop-matcha-fr-paris-25-f9f5c5",
@@ -1676,7 +2106,50 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-heavy-matcha-mx-tijuana-brasil-9135-9b4cce",
+   "name": "Heavy Matcha",
+   "address": "Brasil 9135",
+   "city": "Tijuana",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "22040",
+   "website": null,
+   "instagram": null,
+   "phone": "+526643310812",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "d9d2a9e2-cb8e-4421-aa63-a4b89d19fbc6",
+   "lat": 32.522003,
+   "lng": -117.026047,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "853497121180732"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-hello-boba-bubble-tea-matcha-pl-lublin-krakows-0be285",
@@ -1719,7 +2192,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-hello-matcha-mx-mexico-city-boulevard-de-la-lu-7eef7a",
+   "name": "Hello Matcha",
+   "address": "Boulevard de la Luz 270",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "01900",
+   "website": null,
+   "instagram": null,
+   "phone": "+525522895520",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "016f0474-bf11-4458-b3c2-02f88a43d0b2",
+   "lat": 19.3159,
+   "lng": -99.212563,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "116094040177392"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-hey-matcha-nl-amsterdam-groenhoven-341-b34d55",
@@ -1767,7 +2283,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-honeymoon-matcha-at-vienna-zieglergasse-2-958c70",
@@ -1815,7 +2331,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-how-matcha-cafe-marylebone-gb-london-47-blandf-7838c1",
@@ -1858,7 +2374,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-ikigai-matcha-house-es-madrid-c-de-argumosa-26-04fb51",
@@ -1906,7 +2422,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-ippuku-matcha-jp-tokyo-3-44-11-dd138d",
+   "name": "IPPUKU&MATCHA 代々木上原店",
+   "address": "上原3-44-11",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "151-0064",
+   "website": "https://ippukuandmatcha.jp",
+   "instagram": "ippukuandmatcha",
+   "phone": "+818073068686",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://ippukuandmatcha.jp/wp-content/uploads/2019/07/ogp.png",
+   "image_credit": "Photo: IPPUKU&MATCHA 代々木上原店 website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "9c48b859-93a4-43bd-9056-27a54271cfcb",
+   "lat": 35.668036,
+   "lng": 139.678627,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "64e055b5f494c87e79997ff4"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://ippukuandmatcha.jp/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-japan-premium-lounge-cafe-matcha-experience-jp-3a40c8",
+   "name": "Japan Premium Lounge Cafe｜Matcha experience",
+   "address": "WAKO BLD., 8 Chome-3-11 Ginza",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0061",
+   "website": null,
+   "instagram": null,
+   "phone": "+81362638468",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "16bd79dc-d4dc-4b3e-bca8-517abbb715a8",
+   "lat": 35.668978,
+   "lng": 139.759239,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "263741300642606"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-jenki-matcha-bar-gb-london-400-oxford-st-ac2d86",
@@ -1949,7 +2551,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-jenki-matcha-covent-garden-gb-london-50a-long-814625",
@@ -1992,7 +2594,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-jenki-matcha-spitalfields-gb-london-43-brushfi-a6ac02",
@@ -2035,7 +2637,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-joy-of-matcha-be-oudsbergen-weg-naar-zwartberg-b8f1ae",
@@ -2083,7 +2685,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-jungle-roast-coffee-juice-matcha-bar-gb-london-c062d3",
@@ -2131,7 +2733,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-just-matcha-ca-victoria-2021-oak-bay-ave-8adcb2",
@@ -2174,7 +2776,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-just-matcha-tea-shop-ca-victoria-544-pandora-a-5d8904",
@@ -2217,7 +2819,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kai-matcha-club-de-munich-schlo-rstra-e-4-c75b21",
@@ -2265,7 +2867,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kai-matcha-house-de-berlin-eberswalder-str-2-943aeb",
@@ -2308,7 +2910,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kasuteira-matcha-desserts-and-drinks-de-berlin-65fe13",
@@ -2351,7 +2953,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kawiarnia-lukier-i-kruszonka-cukiernia-matcha-cf4185",
@@ -2394,7 +2996,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kukai-matcha-studio-be-antwerp-falconplein-37-058296",
@@ -2442,7 +3044,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kumori-matcha-de-jork-struckweg-5a-be1149",
@@ -2490,7 +3092,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kusa-matcha-nl-nijmegen-tolhuis-2746-55f3eb",
@@ -2538,7 +3140,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kyoto-matcha-gb-london-26-west-avenue-7ae782",
@@ -2586,7 +3188,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-kyto-coffee-roastery-kywa-matcha-b2b-de-du-sse-2a0a22",
@@ -2634,7 +3236,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-la-croissanteria-paris-cafeteria-desayunos-alm-73a06d",
@@ -2682,7 +3284,7 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-la-matchateri-a-es-madrid-calle-de-apodaca-6-3b99b3",
@@ -2730,7 +3332,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-latte-club-coffee-matcha-bar-bastille-fr-paris-cd3566",
@@ -2778,7 +3380,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-lera-matcha-coffee-goods-nl-amsterdam-ferdinan-7a0bac",
@@ -2826,7 +3428,7 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-letcha-matcha-more-de-munich-herzogstra-e-1a-2ccd0b",
@@ -2874,7 +3476,136 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-little-bean-cafe-matcha-cake-au-melbourne-go1b-7e23c8",
+   "name": "Little Bean CAFE-Matcha-Cake",
+   "address": "Go1b/4 Joseph Rd",
+   "city": "Melbourne",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3011",
+   "website": null,
+   "instagram": null,
+   "phone": "+61427474117",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "ef87ad59-6dc1-4ce1-9018-2ae6311202b5",
+   "lat": -37.799736,
+   "lng": 144.909691,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "106785822216514"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-maccha-house-jp-kyoto-3-337-61bfb5",
+   "name": "Maccha House 抹茶館",
+   "address": "東山区清水3-337",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0862",
+   "website": "https://sp.createrestaurants.com",
+   "instagram": null,
+   "phone": "+81755325630",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "3989f1b4-62b6-40a3-94b6-98e2623c6b3e",
+   "lat": 34.997469,
+   "lng": 135.781136,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "183553965926818"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://sp.createrestaurants.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-maccha-house-jp-fukuoka-2-1-028-38e6cb",
+   "name": "MACCHA HOUSE 抹茶館 天神地下街",
+   "address": "中央区天神2 地下1-028",
+   "city": "Fukuoka",
+   "state": null,
+   "region": "40",
+   "country": "JP",
+   "zip": "810-0001",
+   "website": "http://maccha-house.com",
+   "instagram": null,
+   "phone": "+81922356466",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "eac90dac-0c5b-4b5b-a02d-6833d7c7ec48",
+   "lat": 33.588163,
+   "lng": 130.400925,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "674ae281573ea2677358a7d0"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://maccha-house.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-made-matcha-bar-gb-sheffield-436-ecclesall-roa-7d39ed",
@@ -2922,7 +3653,7 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-maison-matcha-es-madrid-c-del-monte-esquinza-3-c8eb93",
@@ -2970,7 +3701,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-maison-matcha-es-madrid-calle-de-don-ramo-n-de-b1d63f",
@@ -3013,7 +3744,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-maison-matcha-es-valencia-calle-barcelona-15-ba8fd4",
@@ -3056,7 +3787,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-maison-matcha-cafe-jp-kyoto-torokko-arashiyama-796cf2",
+   "name": "Maison Matcha Café",
+   "address": "Torokko Arashiyama Sta, 4-2 Sagaogurayama Tabuchiyamacho",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "616-8394",
+   "website": "http://www.mm-foods.net/",
+   "instagram": null,
+   "phone": "+81758635560",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "27f770ca-f10f-4035-975d-71d3c3cba92c",
+   "lat": 35.017275,
+   "lng": 135.670479,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1403103739836006"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.mm-foods.net/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-maison-satori-maison-du-matcha-et-du-japon-a-l-80846a",
@@ -3104,7 +3878,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mamatchai-fr-paris-46-rue-saint-honore-a53b83",
@@ -3152,7 +3926,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-maora-matcha-de-cologne-mittelstra-e-23-b08966",
@@ -3195,7 +3969,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mari-s-metcha-matcha-at-vienna-neustiftgasse-7-e2e825",
@@ -3243,7 +4017,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-mx-mexico-city-boulevard-manuel-a-vila-e82747",
+   "name": "Matcha",
+   "address": "Boulevard Manuel Ávila Camacho 3130",
+   "city": "Mexico City",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "54020",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "456c3ffb-6c29-4988-86cc-b1c8fa6c492b",
+   "lat": 19.547518,
+   "lng": -99.210464,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2091911374360617"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-fr-mulhouse-4-rue-mercie-re-8ea452",
@@ -3286,7 +4103,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-bubble-tea-marseille-fr-marseille-20-bo-a7377a",
@@ -3334,7 +4151,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-co-ch-du-bendorf-bahnhofstrasse-30-d5701b",
@@ -3382,7 +4199,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-coffee-by-mama-carmen-s-es-palma-costa-362a67",
@@ -3430,7 +4247,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-16-ae-dubai-mileo-the-palm-west-beach-p-7cab19",
@@ -3473,7 +4290,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-alle-e-de-brienne-fr-toulouse-31bis-all-263ce6",
@@ -3521,7 +4338,7 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-and-beyond-gb-london-191-king-s-road-ch-66d8c0",
@@ -3564,7 +4381,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-and-espresso-miyano-yu-jp-tokyo-nezu-2-e45529",
+   "name": "Matcha and Espresso Miyano-yu",
+   "address": "Nezu, 2 Chome−19−8 SENTOビル 1C",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "113-0031",
+   "website": "https://www.miyanoyu.tokyo/",
+   "instagram": "miyano__yu",
+   "phone": "+81368829205",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/3287934/983815_415434.jpeg",
+   "image_credit": "Photo: Matcha and Espresso Miyano-yu website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "50f54fb8-0eda-4c61-99b1-6aeb9d399ef0",
+   "lat": 35.718367,
+   "lng": 139.765274,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "100471678556642"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.miyanoyu.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-and-onigiri-rice-ball-cafe-nigicha-jp-t-7f1bfd",
+   "name": "Matcha and Onigiri(Rice Ball) Cafe NIGICHA",
+   "address": "Shinjuku, 1 Chome−3−8 Ykb新宿御苑 1階",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "160-0022",
+   "website": "http://nigicha.com/",
+   "instagram": "nigicha138",
+   "phone": "03-5315-0540",
+   "opening_hours": null,
+   "menu_url": "https://www.nigicha.com/menu/onigiri",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "0a7ab74f-5250-4b0f-be7b-02fbd44342c2",
+   "lat": 35.68804,
+   "lng": 139.712166,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "393530287186389"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://nigicha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-atelier-madrid-es-madrid-calle-de-caste-e27447",
@@ -3612,7 +4515,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-bar-mx-mexico-city-monte-athos-355-052c75",
+   "name": "Matcha Bar",
+   "address": "Monte Athos 355",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "11000",
+   "website": "http://www.greenrepublic.mx/",
+   "instagram": "greenrepublicmx",
+   "phone": "+525550357861",
+   "opening_hours": null,
+   "menu_url": "https://cdn.shopify.com/s/files/1/2615/4896/files/menu_green_2023sin_precios.pdf?v=1682373083",
+   "image_url": "http://greenrepublic.mx/cdn/shop/files/Opengraph_3x_a851d790-1fcc-454b-905e-fac4408b2f9b.png?v=1667256412",
+   "image_credit": "Photo: Matcha Bar website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "e79f868b-b108-4864-9e8a-c8140e7e4aba",
+   "lat": 19.419193,
+   "lng": -99.214439,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "326337728202317"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.greenrepublic.mx/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-bar-dk-copenhagen-kongens-nytorv-13-1b2490",
@@ -3655,7 +4601,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-boutique-nl-nijmegen-plein-1944-51-c6add7",
@@ -3703,7 +4649,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-brunch-and-coffee-mx-tulancingo-cuauhte-4a5923",
+   "name": "Matcha Brunch and Coffee",
+   "address": "Cuauhtémoc 205",
+   "city": "Tulancingo",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "43600",
+   "website": null,
+   "instagram": null,
+   "phone": "+527753763215",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "71f39274-ed15-4699-9928-c459b8ccefe9",
+   "lat": 20.083079,
+   "lng": -98.368767,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "496775930175717"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-bunny-ch-basel-schneidergasse-16-89b571",
@@ -3751,7 +4740,98 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-cafe-studio-ginza-jp-tokyo-ginza-5-chom-ff907c",
+   "name": "Matcha Cafe & Studio Ginza",
+   "address": "Ginza, 5 Chome−9−11 ファゼンダビル 4階 LPC JAPAN STUDIO 内",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0061",
+   "website": "https://lpc-japan-studio.tokyo/",
+   "instagram": "lpc_japan_studio_ginza",
+   "phone": "0359628516",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://lpc-japan-studio.tokyo/wp-content/uploads/2026/01/LPC-JAPAN-STUDIO銀座本店.webp",
+   "image_credit": "Photo: Matcha Cafe & Studio Ginza website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "a93af4db-0bde-4a35-a224-4cb9e3e2e295",
+   "lat": 35.669832,
+   "lng": 139.76503,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1002756519581743"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://lpc-japan-studio.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-cafe-hanon-jp-kyoto-599-d8bf08",
+   "name": "Matcha Cafe Hanon",
+   "address": "中京区西魚屋町599",
+   "city": "Kyoto",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "604-8142",
+   "website": "https://cafe-hanon.com/matcha-cafe-hanon/",
+   "instagram": "ginzacafe_hanon",
+   "phone": "03-3248-5757",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "f2257ece-8ae0-4e96-bedb-0b5b9a545750",
+   "lat": 35.004669,
+   "lng": 135.761971,
+   "overture_sources": [
+    {
+     "dataset": "Uberall",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "178872452"
+    },
+    {
+     "dataset": "Uberall",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "178872452"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://cafe-hanon.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-cafe-maiko-ca-richmond-8279-saba-rd-cab45e",
@@ -3794,7 +4874,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z",
+   "fetched": "2026-11-28T17:33:12.014Z",
    "menu": {
     "items": [
      {
@@ -3955,7 +5035,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-corner-de-leipzig-kurt-eisner-stra-e-66-e95022",
@@ -4003,7 +5083,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-crew-cz-prague-roztylska-2321-19-c56340",
@@ -4046,7 +5126,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-disley-gb-stockport-36-market-st-f23a28",
@@ -4094,7 +5174,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-dream-de-hamburg-feldstra-e-29-4e0031",
@@ -4137,7 +5217,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-eats-gb-london-115-globe-rd-466905",
@@ -4185,7 +5265,179 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-garden-kyoto-yasaka-jp-kyoto-87-hoshino-9adace",
+   "name": "Matcha Garden Kyoto Yasaka",
+   "address": "87 Hoshinocho",
+   "city": "Kyoto",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "605-0853",
+   "website": "http://matchagdn.com",
+   "instagram": "matcha_garden",
+   "phone": "0263-31-0301",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "b91313f3-9fd0-4a80-9f55-04539d0fa26f",
+   "lat": 34.998619,
+   "lng": 135.778358,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "108047741386285"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://matchagdn.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-garden-mx-mx-monterrey-puerta-del-sol-n-0337b7",
+   "name": "Matcha Garden MX",
+   "address": "Puerta del Sol Nte. 209",
+   "city": "Monterrey",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "64639",
+   "website": "http://matchagardenmx.com/Menu/menu.pdf",
+   "instagram": null,
+   "phone": "+528131850037",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "cb56f581-ef68-48de-97ed-36b4bd4bf814",
+   "lat": 25.701229,
+   "lng": -100.377487,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2461143030567622"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://matchagardenmx.com/Menu/menu.pdf",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-house-au-adelaide-80-grote-st-46e259",
+   "name": "Matcha House",
+   "address": "80 Grote St",
+   "city": "Adelaide",
+   "state": null,
+   "region": "SA",
+   "country": "AU",
+   "zip": "5000",
+   "website": "http://www.matchahouse.com.au",
+   "instagram": "matchahouse",
+   "phone": "0435848018",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "0029fd00-9053-448e-8094-5c6dd873470d",
+   "lat": -34.905413,
+   "lng": 138.59597,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "5ad7312b356b490f8d6e6beb"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.matchahouse.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-house-au-adelaide-4-80-grote-st-3a142b",
+   "name": "Matcha House",
+   "address": "4/80 Grote St",
+   "city": "Adelaide",
+   "state": null,
+   "region": "SA",
+   "country": "AU",
+   "zip": "5000",
+   "website": "http://www.matchahouse.com.au/",
+   "instagram": "matchahouse",
+   "phone": "0435848018",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "2c2351d4-a86c-4df6-ab88-d2347dbff7c8",
+   "lat": -34.928564,
+   "lng": 138.596321,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "613688235377259"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.matchahouse.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-ka-ru-de-stuttgart-858-handels-gmbh-hum-5aa13a",
@@ -4233,7 +5485,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-komachi-at-vienna-operngasse-23-f5dada",
@@ -4281,7 +5533,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-lounge-gb-luton-6-bury-park-road-7fff19",
@@ -4329,7 +5581,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-made-ca-vancouver-134-w-hastings-st-d7f247",
@@ -4372,7 +5624,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-mafia-nl-amsterdam-eerste-looiersdwarss-d77e13",
@@ -4420,7 +5672,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-maiden-au-st-kilda-72a-acland-street-50320a",
+   "name": "Matcha Maiden",
+   "address": "72a Acland Street",
+   "city": "St Kilda",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3182",
+   "website": "https://www.matchamaiden.com/",
+   "instagram": "matcha_maiden",
+   "phone": "+61411701377",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://www.matchamaiden.com/wp-content/uploads/2022/09/matcha-maiden-organic-matcha-70g-2-pack-iced-latte-wooden-table.jpg",
+   "image_credit": "Photo: Matcha Maiden website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "d38e6e76-ae03-4e44-9248-373a505c9910",
+   "lat": -37.866825,
+   "lng": 144.978096,
+   "overture_sources": [
+    {
+     "dataset": "Microsoft",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1970324839135932"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.matchamaiden.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-mami-mx-san-luis-ri-o-colorado-avenida-ccaf14",
+   "name": "Matcha Mami",
+   "address": "Avenida Nuevo León 207",
+   "city": "San Luis Río Colorado",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "83480",
+   "website": null,
+   "instagram": null,
+   "phone": "+19282598880",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "731775fe-ecf4-4572-b78b-6cdedb694ef3",
+   "lat": 32.449911,
+   "lng": -114.798264,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "929099060289468"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-mania-ch-stans-stansstaderstrasse-29-542d3f",
@@ -4468,7 +5806,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-matcha-by-grow-green-tea-au-sydney-lane-4b0dcd",
+   "name": "Matcha Matcha by Grow Green Tea",
+   "address": "Lane Cove Business Park, 16 Mars Rd",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2066",
+   "website": "http://www.matchamatcha.net/",
+   "instagram": "matchamatcha.official",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://matchamatcha.net/cdn/shop/files/matchamatcha_top2026_7b867db5-2247-4d2c-afba-743c32a67f67.png?v=1787102961",
+   "image_credit": "Photo: Matcha Matcha by Grow Green Tea website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "78dd0f5d-a636-4329-acae-28cfd01ff431",
+   "lat": -33.812265,
+   "lng": 151.147079,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "283278065357716"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.matchamatcha.net/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-me-pl-o-dz-gen-lucjana-z-eligowskiego-4-fc0d96",
@@ -4511,7 +5892,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-mi-o-cafe-mx-mexico-city-c-chilpancingo-f873cf",
+   "name": "Matcha Mío Café",
+   "address": "C. Chilpancingo 9",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "06100",
+   "website": "http://www.matchamexico.mx/",
+   "instagram": "matcha_mexico",
+   "phone": "+525523268290",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://www.matchamexico.mx/wp-content/uploads/2023/01/cropped-logo-matcha-mexico-512x512-fav.jpg",
+   "image_credit": "Photo: Matcha Mío Café website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "a7d987e5-87d9-4af1-9bf6-a2c70b299041",
+   "lat": 19.409899,
+   "lng": -99.170364,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1599493800335931"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.matchamexico.mx/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-mochi-cafe-gb-london-central-72-76-ever-e4422e",
@@ -4554,7 +5978,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-mochi-cafe-by-mincha-gb-london-matcha-m-c0130d",
@@ -4602,7 +6026,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-mochis-mx-los-mochis-calle-ignacio-alle-11bfc8",
+   "name": "Matcha Mochis",
+   "address": "Calle Ignacio Allende 600 norte Edificio PLAZA Y CENTRO COMERCIAL, Int. 26",
+   "city": "Los Mochis",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "81200",
+   "website": null,
+   "instagram": null,
+   "phone": "+526686885491",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "4cf286f9-0fcf-4578-af41-1e52dc6634a3",
+   "lat": 25.796444,
+   "lng": -108.985558,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "380222832394086"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-moka-fr-cugnaux-12-pl-de-l-europe-f2db54",
@@ -4650,7 +6117,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-moments-be-roeselare-t-motje-20-cdbd68",
@@ -4698,7 +6165,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-muchacha-mx-mexicali-padre-eusebio-kino-92c497",
+   "name": "Matcha Muchacha",
+   "address": "Padre Eusebio Kino 300-Loc 3",
+   "city": "Mexicali",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "21210",
+   "website": null,
+   "instagram": null,
+   "phone": "+526866977613",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "0db316fd-fc38-41d2-ac26-031ed1472f20",
+   "lat": 32.662897,
+   "lng": -115.428001,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "106127737618971"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-next-door-nl-rotterdam-hoogstraat-57a-734ffc",
@@ -4746,7 +6256,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-oishii-nl-maastricht-dorpstraat-1c-979959",
@@ -4794,7 +6304,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-passion-gmbh-de-eu-enheim-hofriedgasse-001187",
@@ -4842,7 +6352,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-production-facility-ch-fehraltorf-luppm-5734f9",
@@ -4890,7 +6400,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-republic-jp-uji-26-2-ac080b",
+   "name": "Matcha Republic",
+   "address": "宇治妙楽26-2",
+   "city": "Uji",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "611-0021",
+   "website": "https://www.matcha-republic.com",
+   "instagram": "matcharepublic_",
+   "phone": "0774398996",
+   "opening_hours": null,
+   "menu_url": "https://www.matcha-republic.com/menu",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "f1f470c3-562b-42b8-898b-f06e14ace4c7",
+   "lat": 34.890593,
+   "lng": 135.803398,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "125068564018500"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.matcha-republic.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-rina-bar-mu-nchen-de-munich-brienner-st-cb6b5a",
@@ -4938,7 +6491,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-room-paris-fr-paris-38-avenue-junot-a7ddbe",
@@ -4981,7 +6534,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-sando-edinburgh-matcha-coffee-sandwich-8eab54",
@@ -5029,7 +6582,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-social-club-fr-paris-39-rue-des-petits-4a3c1f",
@@ -5072,7 +6625,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-stand-maruni-jp-tokyo-tsukiji-4-chome-1-5bc5d0",
+   "name": "Matcha Stand Maruni",
+   "address": "Tsukiji, 4 Chome−14−18 江戸市ビル 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0045",
+   "website": "https://matchastandmaruni.com/",
+   "instagram": "matchastand02",
+   "phone": "+81362643835",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://matchastandmaruni.com/cdn/shop/files/5AAB2B8F-B67C-47EA-BA07-BA985E61736F_56fbe5b3-2411-40b9-b14b-5179bba17907.jpg?v=1756941619",
+   "image_credit": "Photo: Matcha Stand Maruni website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "d3efaff4-23a9-464d-bef6-f747632f2389",
+   "lat": 35.665136,
+   "lng": 139.771042,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2092161147485023"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://matchastandmaruni.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-stand-maruni-tokyo-tsukiji-jp-tokyo-104-735191",
+   "name": "Matcha Stand Maruni Tokyo Tsukiji",
+   "address": "日本〒104-0045 Tōkyō-to, Chūō-ku, Tsukiji, 4 Chome−14−18 妙泉寺ビル101",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": null,
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "56b02a44-6a02-4424-98f6-de7488d89a08",
+   "lat": 35.664911,
+   "lng": 139.787209,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2199104673738935"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-tea-dessert-ca-markham-505-hwy-7-e-b1a131",
@@ -5115,7 +6754,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-tea-es-es-vale-ncia-plac-a-del-mercat-2-bf37ed",
@@ -5163,7 +6802,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-tea-lab-ca-burnaby-4500-kingsway-1828-4c4a5a",
@@ -5206,7 +6845,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-times-asakusa-jp-tokyo-1-9-2-d3cc97",
+   "name": "MATCHA TIMES Asakusa",
+   "address": "雷門1-9-2",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "111-0034",
+   "website": "https://matcha-times.com",
+   "instagram": "matchatimes.jp",
+   "phone": "+81-80-2645-5197",
+   "opening_hours": "Mo-Th 09:00-17:30; Fr-Su 09:00-21:30",
+   "menu_url": "https://matcha-times.com/menu",
+   "image_url": "https://matcha-times.com/img/tea_field.webp",
+   "image_credit": "Photo: MATCHA TIMES Asakusa website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "de375426-3e0a-47ec-9d01-d702b80a962b",
+   "lat": 35.710415,
+   "lng": 139.792557,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "6999359da8e80a04a64c934a"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://matcha-times.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-venture-london-gb-london-creams-562-564-9bfddc",
@@ -5249,7 +6931,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-winkel-nl-roermond-looskade-20-4bb47e",
@@ -5297,7 +6979,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-ya-se-stockholm-49-valhallava-gen-6def08",
@@ -5345,7 +7027,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-zanmai-ca-montreal-1428-rue-mackay-6418a9",
@@ -5388,7 +7070,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-zen-online-shop-te-matcha-ecolo-gico-pr-a2eb6b",
@@ -5436,7 +7118,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-ya-au-sydney-1-steam-mill-ln-d94878",
+   "name": "Matcha-Ya",
+   "address": "1 Steam Mill Ln",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2000",
+   "website": "http://matchaya.com.au",
+   "instagram": "matchaya_sydney",
+   "phone": "+61473437631",
+   "opening_hours": null,
+   "menu_url": "https://matchaya.com.au/MENU/MATCHA-YA.pdf",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "4b69034e-1881-49ac-ac9c-c55ca53ed54c",
+   "lat": -33.878241,
+   "lng": 151.20121,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1966554473593508"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://matchaya.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-coffee-mx-san-marti-n-texmelucan-calle-b92d58",
+   "name": "Matcha&coffee",
+   "address": "Calle de Veraza 5",
+   "city": "San Martín Texmelucan",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "74000",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "e94df94f-76fe-4ff0-8819-f69b9c22fa43",
+   "lat": 19.282269,
+   "lng": -98.434486,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "967279746816600"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchado-gb-london-unit-119-lower-stable-stree-c7884b",
@@ -5484,7 +7252,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchahouse-ch-zurich-ausstellungsstrasse-70-95ee62",
@@ -5532,7 +7300,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchamaus-de-munich-schellingstra-e-16-46164b",
@@ -5580,7 +7348,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchamind-gb-edinburgh-19-brighton-place-a1ece9",
@@ -5628,7 +7396,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchamo-cafe-matcha-specialty-coffee-it-milan-a1bbf6",
@@ -5676,7 +7444,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchamore-de-karlsruhe-auer-stra-e-74-75d649",
@@ -5719,7 +7487,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcharista-nl-alkmaar-luttik-oudorp-117-417c11",
@@ -5767,7 +7535,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcharonin-ch-dietikon-alfred-comte-strasse-9-c573f4",
@@ -5815,7 +7583,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchas-de-gie-en-johannette-lein-gasse-8-10-3ca141",
@@ -5858,7 +7626,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaseekers-limited-gb-london-10-16-tiller-r-9b3dc3",
@@ -5906,7 +7674,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchasome-de-berlin-torstra-e-68-f1b44b",
@@ -5949,7 +7717,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchatea-cz-teplice-na-me-sti-svobody-3316-d92020",
@@ -5992,7 +7760,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchatelier-it-milan-via-paolo-sarpi-50-0f6f1b",
@@ -6040,7 +7808,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchatime-dixie-ca-mississauga-966-dundas-st-1ea24d",
@@ -6083,7 +7851,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaverket-se-stockholm-birkagatan-19-bcb754",
@@ -6126,7 +7894,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaya-sg-singapore-01-33-jem-de133d",
@@ -6169,7 +7937,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaya-sg-orchard-391-orchard-road-03-10a-52bb22",
@@ -6212,7 +7980,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaya-capitaspring-sg-singapore-86-market-s-7f0c09",
@@ -6255,7 +8023,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaya-suntec-sg-singapore-suntec-city-sunte-10df42",
@@ -6298,7 +8066,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchaya-tiong-bahru-sg-singapore-tiong-bahru-c10cd6",
@@ -6341,7 +8109,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcha-75003-fr-paris-7-rue-volta-ea141d",
@@ -6389,7 +8157,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matchin-matcha-fr-paris-3-rue-saint-claude-4b224c",
@@ -6437,7 +8205,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-matcho-coffee-matcha-goods-de-konstanz-bodanst-881900",
@@ -6485,7 +8253,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-midori-matcha-preston-markets-au-melbourne-30a-26bc20",
+   "name": "Midori Matcha (Preston Markets)",
+   "address": "30A The Centreway",
+   "city": "Melbourne",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3072",
+   "website": null,
+   "instagram": null,
+   "phone": "+61412054945",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "fcf91b1d-9405-4d61-ae13-09b34c529e66",
+   "lat": -37.738657,
+   "lng": 145.001808,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1522491881390798"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-midori-matcha-cafe-fr-lyon-52-gd-rue-de-la-cro-ea5484",
@@ -6533,7 +8344,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-miro-cafe-matcha-matcha-bar-pl-warsaw-dobra-42-f06547",
@@ -6576,7 +8387,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mix-matcha-ca-toronto-1325-finch-avenue-west-9bf7c0",
@@ -6619,7 +8430,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-mix-n-matcha-and-mrs-toastie-au-bendigo-the-la-60ec04",
+   "name": "Mix N' Matcha and Mrs. Toastie",
+   "address": "The Laneway beside, 320 Lyttleton Terrace",
+   "city": "Bendigo",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3550",
+   "website": "http://mixnmatcha.square.site/",
+   "instagram": null,
+   "phone": "+61422439516",
+   "opening_hours": null,
+   "menu_url": "http://mixnmatcha.square.site/",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "4dadf8c6-a5a0-42ed-99da-a4cc7a6ab98f",
+   "lat": -36.761574,
+   "lng": 144.281395,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "251660961363439"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://mixnmatcha.square.site/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-miyabi-matcha-fr-paris-2-rue-joseph-sansboeuf-8777a2",
@@ -6667,7 +8521,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mo-matcha-es-madrid-18-calle-de-augusto-figuer-5ea94b",
@@ -6715,7 +8569,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mo-matcha-es-madrid-calle-del-pez-16-bf5a66",
@@ -6763,7 +8617,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-moko-s-matcha-milano-it-milan-via-della-moscov-049f05",
@@ -6806,7 +8660,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mola-concept-store-coffee-matcha-fr-saint-loui-685bc6",
@@ -6849,7 +8703,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-moya-matcha-gb-london-45-55-commercial-street-3e3501",
@@ -6897,7 +8751,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-moya-matcha-gb-london-4-market-street-d6cf75",
@@ -6945,7 +8799,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-moya-matcha-pl-warsaw-ul-mieczys-awa-kar-owicz-9bfee1",
@@ -6988,7 +8842,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-moya-matcha-pl-warsaw-oleandro-w-6-ac5888",
@@ -7031,7 +8885,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-moya-matcha-nederland-nl-helmond-de-hoefkens-1-8a8a79",
@@ -7079,7 +8933,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mr-matcha-nl-groningen-osloweg-93a-16a369",
@@ -7127,7 +8981,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-mug-life-crisis-alt-coffee-matcha-board-game-c-ec9b41",
@@ -7175,7 +9029,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-my-matchai-de-oberhausen-weseler-stra-e-114-38db14",
@@ -7223,7 +9077,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-niebo-matcha-bar-pl-lublin-prezydenta-gabriela-1e49d9",
@@ -7266,7 +9120,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-nomu-boba-matcha-coffee-nl-amsterdam-haarlemme-116966",
@@ -7314,7 +9168,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-nuance-cafe-terrasse-brunch-ramen-paris-matcha-ebbaf7",
@@ -7357,7 +9211,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-oh-matcha-au-sydney-shop-11-501-george-st-590968",
+   "name": "Oh Matcha",
+   "address": "Shop 11/501 George St",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2000",
+   "website": "https://ohmatcha.com.au",
+   "instagram": "ohmatcha.sydney",
+   "phone": "+61292611094",
+   "opening_hours": null,
+   "menu_url": "https://www.ohmatcha.com.au/dairy-free-menu",
+   "image_url": "https://static.wixstatic.com/media/f07ad2_2dd6da553c2f40b6b8f2a08e4d9f336d~mv2.png/v1/fill/w_1360,h_712,al_c/f07ad2_2dd6da553c2f40b6b8f2a08e4d9f336d~mv2.png",
+   "image_credit": "Photo: Oh Matcha website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "fe692866-b84d-4235-b7b6-78f6ee11358f",
+   "lat": -33.874672,
+   "lng": 151.206367,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1918055528518342"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://ohmatcha.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-oishi-bar-a-matcha-ca-montreal-1289-rue-beaubi-e5af7f",
@@ -7400,7 +9297,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-olea-specialty-coffee-matcha-gb-brighton-82-no-96ffde",
@@ -7448,7 +9345,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-one-matcha-au-perth-shop-9-189-william-st-62e42b",
+   "name": "One Matcha",
+   "address": "Shop 9/189 William St",
+   "city": "Perth",
+   "state": null,
+   "region": "WA",
+   "country": "AU",
+   "zip": "6003",
+   "website": "https://www.hatchcafe.com.au/",
+   "instagram": null,
+   "phone": "+61493346288",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "4ed5d2da-4fde-4d6d-a1be-45891ffa4d17",
+   "lat": -31.949318,
+   "lng": 115.858994,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "655533457649500"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.hatchcafe.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-oshi-matcha-fr-paris-9-rue-de-l-e-toile-8708c9",
@@ -7496,7 +9436,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-palmatcha-es-alicante-avenida-me-dico-vicente-e9ac78",
@@ -7539,7 +9479,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-pim-pam-cafe-specialty-coffee-ceremonial-match-0d8b9b",
@@ -7582,7 +9522,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-poranek-na-lato-kawa-matcha-ciasto-lody-gofry-4db0c9",
@@ -7625,7 +9565,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-ri-n-matcha-richmond-gb-richmond-1-red-lion-st-2d425b",
@@ -7673,7 +9613,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-sabi-matcha-house-es-granada-calle-ma-laga-13-786e7c",
@@ -7721,7 +9661,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-sama-i-specialty-coffee-matcha-es-palma-carrer-cf32ba",
@@ -7764,7 +9704,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-seicha-matcha-limonade-de-hamburg-palmaille-98-bcf61e",
@@ -7807,7 +9747,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-seivi-artisanal-matcha-and-roasted-jp-kyoto-ta-91334f",
+   "name": "SEIVI ARTISANAL MATCHA and ROASTED",
+   "address": "Tamamizucho, 71-3 71-3 Tamamizu-cho, Higashiyama-ku, Kyoto City, Kyoto",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0851",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "d8abb344-55ae-4b59-9bc2-2ecbba6233b5",
+   "lat": 34.998709,
+   "lng": 135.777321,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "960176587169539"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-shaka-shaka-matcha-speciality-matcha-cafe-omot-7797bf",
+   "name": "SHAKA SHAKA MATCHA 〜Speciality Matcha Cafe Omotesando〜",
+   "address": "Minamiaoyama, 3 Chome−15−9 ウォールナットビラ 1階",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "107-0062",
+   "website": "https://matcha-select.com/shakashaka?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
+   "instagram": "matcha.monster.shakashaka",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "f8ef3256-512c-4219-bd86-25f251e93310",
+   "lat": 35.664682,
+   "lng": 139.715294,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "974193785788029"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://matcha-select.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-shinmatcha-nl-nl-rotterdam-rodezand-23b-3fe72b",
@@ -7855,7 +9881,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-shodai-matcha-fr-paris-7-rue-volta-fa2820",
@@ -7903,7 +9929,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-shukery-coffee-matcha-fr-paris-18-av-de-l-ope-7c5b57",
@@ -7951,7 +9977,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-skosh-cafe-japanese-inspired-onigiri-sando-spe-426082",
@@ -7994,7 +10020,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-smatchalondon-gb-london-smatcha-kiosk-1st-floo-ce25e0",
@@ -8037,7 +10063,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-snap-cafe-the-clift-specialty-coffee-freshly-w-aef6c2",
@@ -8080,7 +10106,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-story-of-matcha-so-ma-ch-st-gallen-marktgasse-4432f2",
@@ -8128,7 +10154,93 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-super-matcha-kr-seoul-23-55-ae2a80",
+   "name": "Super Matcha",
+   "address": "용산구 한강대로23길 55",
+   "city": "Seoul",
+   "state": null,
+   "region": null,
+   "country": "KR",
+   "zip": "04377",
+   "website": null,
+   "instagram": "supermatcha.official",
+   "phone": "+82220120689",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "19fe030a-5d43-495e-9690-06a6659f2b68",
+   "lat": 37.529533,
+   "lng": 126.964882,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "64576e5a5e34a149d5c6d5b0"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-super-matcha-kr-seoul-668-90-1-2-6ce110",
+   "name": "Super Matcha",
+   "address": "668-90 성수1가제2동",
+   "city": "Seoul",
+   "state": null,
+   "region": null,
+   "country": "KR",
+   "zip": "04768",
+   "website": "http://www.supermatcha.kr/",
+   "instagram": null,
+   "phone": "+827046323882",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "137d0d23-82f8-4e81-8043-06e18117c732",
+   "lat": 37.547455,
+   "lng": 127.043694,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "105614334132727"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.supermatcha.kr/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-superbolt-lab-matcha-tea-vancouver-ca-vancouve-9bde55",
@@ -8171,7 +10283,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-sushi-matcha-nl-heerlen-oranje-nassaustraat-15-2807cb",
@@ -8219,7 +10331,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-table-chairs-cowork-study-cafe-coffee-matcha-e-bca2fb",
@@ -8267,7 +10379,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-tea-guys-utrecht-centraal-matcha-bubble-tea-nl-6cfa15",
@@ -8315,7 +10427,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-tea-the-moment-japanese-matcha-tea-nl-eindhove-1aa0e9",
@@ -8363,7 +10475,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-teamatcha-te-matcha-ceremonial-es-granollers-p-c07e85",
@@ -8411,7 +10523,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-teina-matcha-bar-mx-jerez-99362-guadalajara-28-012dea",
+   "name": "Teina Matcha Bar",
+   "address": "99362, Guadalajara 28",
+   "city": "Jerez",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "99362",
+   "website": null,
+   "instagram": null,
+   "phone": "+524941183066",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "40a36e04-0175-4a84-9f95-5358b5914f4c",
+   "lat": 22.655082,
+   "lng": -103.00547,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "103516587798923"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-district-coffee-tea-matcha-at-vienna-getre-1f5b91",
@@ -8459,7 +10614,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-healthy-stop-acai-protein-matcha-de-marktr-64ed8e",
@@ -8507,7 +10662,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-club-ch-zurich-ba-rengasse-16-acc298",
@@ -8550,7 +10705,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-house-europe-es-barcelona-carrer-de-8193dc",
@@ -8598,7 +10753,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-lab-gb-london-212-kensington-high-s-942793",
@@ -8646,7 +10801,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-league-nl-baarn-baarnsche-dijk-3-8a6dfd",
@@ -8694,7 +10849,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-project-x-copper-express-sg-singapo-b6889e",
@@ -8737,7 +10892,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-society-nl-maastricht-nieuwstraat-2-b81ec8",
@@ -8785,7 +10940,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-the-matcha-society-inside-ryu-izakaya-ca-richm-424fdb",
@@ -8828,7 +10983,179 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-the-matcha-tokyo-shibuya-jp-tokyo-6-20-10-523501",
+   "name": "THE MATCHA TOKYO SHIBUYA",
+   "address": "神宮前6-20-10",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "150-0002",
+   "website": "https://www.the-matcha.tokyo/pages/cafe",
+   "instagram": "the_matcha_tokyo",
+   "phone": "+81368050687",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://www.the-matcha.tokyo/cdn/shop/files/tmt_logo_sp_1200x1200.jpg?v=1714658973",
+   "image_credit": "Photo: THE MATCHA TOKYO SHIBUYA website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "9c923679-c8c7-40e3-a01d-5243912e4104",
+   "lat": 35.660769,
+   "lng": 139.701698,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "6110d3ca7474ae2ce2bcc4e9"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.the-matcha.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-the-matcha-tokyo-shinjuku-jp-tokyo-shinjuku-4-2451b7",
+   "name": "The Matcha Tokyo Shinjuku",
+   "address": "Shinjuku, 4 Chome−1−6 NEWoMan新宿 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "160-0022",
+   "website": "https://www.the-matcha.tokyo",
+   "instagram": "the_matcha_tokyo",
+   "phone": "+81364577701",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://www.the-matcha.tokyo/cdn/shop/files/tmt_logo_sp_1200x1200.jpg?v=1714658973",
+   "image_credit": "Photo: The Matcha Tokyo Shinjuku website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "bdd95acd-8721-4b0e-8c41-c2d5f839632a",
+   "lat": 35.688829,
+   "lng": 139.702019,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "102219491408850"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.the-matcha.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-the-matcha-tokyo-jp-osaka-3-1-3-4b9632",
+   "name": "The Matcha Tokyo ルクア大阪",
+   "address": "北区梅田3丁目1-3",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "530-0001",
+   "website": "https://www.the-matcha.tokyo",
+   "instagram": "the_matcha_tokyo",
+   "phone": "+81661511578",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://www.the-matcha.tokyo/cdn/shop/files/tmt_logo_sp_1200x1200.jpg?v=1714658973",
+   "image_credit": "Photo: The Matcha Tokyo ルクア大阪 website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "77cc05f5-c1be-4a08-a3ff-ea05d8fdd940",
+   "lat": 34.703032,
+   "lng": 135.494865,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "107470277746756"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.the-matcha.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-torikami-matcha-coffee-house-mx-mexico-city-c-2e0bdb",
+   "name": "Torikami Matcha & Coffee House",
+   "address": "C. Tehuantepec 280",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "06100",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "6a2d7734-dde6-4c0e-97a1-fe5332251e37",
+   "lat": 19.403279,
+   "lng": -99.17025,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "441316475741470"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-tsujiri-matcha-house-liverpool-hope-street-gb-0308de",
@@ -8871,7 +11198,50 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-ujin-matcha-house-au-canberra-64-northbourne-a-b51f71",
+   "name": "Ujin Matcha House | 宇仁茶館",
+   "address": "64 Northbourne Ave",
+   "city": "Canberra",
+   "state": null,
+   "region": "ACT",
+   "country": "AU",
+   "zip": "2601",
+   "website": "https://ujin-matchahouse.com.au/",
+   "instagram": "ujin.matchahouse",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://ujin-matchahouse.com.au/menu",
+   "image_url": "https://img1.wsimg.com/isteam/ip/5c2322e7-bd8b-49a7-822f-ad27e809f438/15845.png",
+   "image_credit": "Photo: Ujin Matcha House | 宇仁茶館 website",
+   "tier": "shop",
+   "note": null,
+   "overture_id": "14c995a0-c0f0-457f-bed4-68211b0fc489",
+   "lat": -35.277426,
+   "lng": 149.130081,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "934128403120170"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://ujin-matchahouse.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-umami-matcha-cafe-fr-paris-22-rue-be-ranger-7be1c5",
@@ -8919,7 +11289,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-umami-matcha-cafe-to-go-fr-paris-5-rue-pierre-78b6ee",
@@ -8962,7 +11332,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-veneno-de-rosali-a-specialty-coffee-matcha-es-668157",
@@ -9005,7 +11375,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-ventura-matcha-nl-haarlem-van-zeggelenstraat-1-a876e4",
@@ -9053,7 +11423,93 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-verde-matcha-mx-los-cabos-calle-mariano-matamo-4eac9e",
+   "name": "Verde Matcha",
+   "address": "Calle Mariano Matamoros Frente a COBACH 04, Antonio Mijares &",
+   "city": "Los Cabos",
+   "state": null,
+   "region": "BCS",
+   "country": "MX",
+   "zip": "23468",
+   "website": null,
+   "instagram": null,
+   "phone": "+526241444862",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "67d8a1c8-4d7b-4694-acd7-a6b896a5198d",
+   "lat": 22.893949,
+   "lng": -109.920479,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "315117549147192"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-verde-matcha-garita-de-otay-mx-tijuana-juventi-480001",
+   "name": "Verde Matcha Garita de Otay",
+   "address": "Juventino Rosas 1902",
+   "city": "Tijuana",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "22435",
+   "website": null,
+   "instagram": null,
+   "phone": "+526634984754",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "0b7953ca-2d3a-45a4-807b-367f8b91f5f0",
+   "lat": 32.54653,
+   "lng": -116.936836,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "446025921937442"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-very-matcha-gmbh-de-bamberg-an-der-spinnerei-6-2e1f52",
@@ -9101,7 +11557,7 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-wakaba-matcha-de-du-sseldorf-marienstra-e-26-4b468c",
@@ -9144,7 +11600,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-whisk-matcha-cafe-ca-vancouver-18-e-pender-st-d24f71",
@@ -9187,7 +11643,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-whisk-matcha-cafe-ca-vancouver-39-kingsway-9cccff",
@@ -9230,7 +11686,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-yasumi-matcha-fr-aix-en-provence-7-rue-aumo-ne-7efbdf",
@@ -9278,7 +11734,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-yellow-monkey-specialty-coffeeshop-matcha-pl-k-a10bd4",
@@ -9321,7 +11777,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-yu-gen-matcha-pl-radomsko-plac-3-maja-11-2f94fa",
@@ -9364,7 +11820,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-zenergy-bio-matcha-tee-de-munich-thierschstra-f7314e",
@@ -9412,7 +11868,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-zenergy-matcha-de-du-sseldorf-platanenstr-27-f8d94c",
@@ -9460,7 +11916,7 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-zentea-premium-matcha-gb-winchester-65b-high-s-32c33c",
@@ -9508,7 +11964,824 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T16:47:58.904Z"
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--kr-jeju-112-5c4ebc",
+   "name": "글로시말차",
+   "address": "제주시 조천읍 조함해안로 112",
+   "city": "Jeju",
+   "state": null,
+   "region": null,
+   "country": "KR",
+   "zip": "63331",
+   "website": null,
+   "instagram": null,
+   "phone": "+82647837773",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "395f791e-59b3-4f42-9f0d-7ed6679a7f75",
+   "lat": 33.545776,
+   "lng": 126.639679,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "115837061469475"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-ima-jp-tokyo-5-1-1-0e430f",
+   "name": "一〇八抹茶茶廊　光が丘IMA店",
+   "address": "光が丘5-1-1",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "179-0072",
+   "website": "https://www.108matcha-saro.com/#shop",
+   "instagram": null,
+   "phone": "+81369098155",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "627cc816-f226-4a02-82c7-7eef8f065be6",
+   "lat": 35.75922,
+   "lng": 139.628616,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "607bcb87e04c4d3be4f1f263"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.108matcha-saro.com/#shop",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-kyoto-8-3-ed0357",
+   "name": "京町家茶屋 抹茶亭 福寿園",
+   "address": "下京区東塩小路高倉町8-3",
+   "city": "Kyoto",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "600-8214",
+   "website": "http://www.fukujuen.com",
+   "instagram": null,
+   "phone": "+81756445802",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "56700861-fe04-43ee-bedd-e084446f3a1e",
+   "lat": 34.984571,
+   "lng": 135.758873,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "56064a5d498e86a5732eb646"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.fukujuen.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-kyoto-57-3-e06440",
+   "name": "京都北山 抹茶フォンデュとかき氷のお店",
+   "address": "京都市北区上賀茂薮田町57-3",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "603-8062",
+   "website": null,
+   "instagram": null,
+   "phone": "+81757220448",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "3c9c1369-11d0-4602-bf48-1eee18775f9a",
+   "lat": 35.052626,
+   "lng": 135.759621,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1022445294476423"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-uji-14-1-f5a42f",
+   "name": "宇治抹茶可樂餅",
+   "address": "宇治一番14-1號",
+   "city": "Uji",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": null,
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "d275ce27-bb49-471a-b48b-021aa72af36a",
+   "lat": 34.889267,
+   "lng": 135.801338,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "221777011365089"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-matcha-cafe-jp-tokyo-shinjuku-2-chome-15-8-1f-0ea079",
+   "name": "抹チョ Matcha Cafe",
+   "address": "Shinjuku, 2 Chome−15−8 川本ビル １F 緑色建物より路地に入り４軒目",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "160-0022",
+   "website": null,
+   "instagram": null,
+   "phone": "+81363800286",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "6c64b9c9-4ed4-4f0a-a54e-c64c58a7304b",
+   "lat": 35.691044,
+   "lng": 139.709099,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "327099827145814"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-kyoto-604-8046-503-15-e68403",
+   "name": "抹茶カフェ 宇治久兵衛",
+   "address": "〒604-8046 京都府京都市中京区東側町５０３−１５",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "604-8046",
+   "website": "https://matcharin.theshop.jp/",
+   "instagram": null,
+   "phone": "+818085041052",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "c9415666-0f75-4dd1-a2a1-c0f94aae4779",
+   "lat": 35.005972,
+   "lng": 135.767448,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "187391344467130"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://matcharin.theshop.jp/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-tokyo-5-10-1-2cf39e",
+   "name": "抹茶カフェ舞妓表参道店",
+   "address": "神宮前5-10-1",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "150-0001",
+   "website": "http://www.matchacafe-maiko.jp",
+   "instagram": null,
+   "phone": "+81364505648",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "433a3ffe-9f39-4472-8f9d-0082355c3284",
+   "lat": 35.667404,
+   "lng": 139.706909,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1783616654982602"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.matchacafe-maiko.jp",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-osaka-1-chome-7-10-toyosaki-daa29f",
+   "name": "抹茶きぶん",
+   "address": "1 Chome-7-10 Toyosaki",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "531-0072",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "866c8cc0-f201-48ed-b09a-2f9acaa75bc2",
+   "lat": 34.710863,
+   "lng": 135.50396,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "284264741427042"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-uji-146-301e9a",
+   "name": "抹茶ロースタリー",
+   "address": "妙楽146",
+   "city": "Uji",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "611-0021",
+   "website": "https://matcharoastery.com",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "89cc336e-82f0-4267-99b1-a852c58b281e",
+   "lat": 34.890053,
+   "lng": 135.80407,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "645751684e67d0287fe6552c"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://matcharoastery.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-kyoto-209-3d81c8",
+   "name": "抹茶共和国京都河原町店",
+   "address": "中京区鍋屋町209",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "604-8015",
+   "website": "https://www.matcha-republic.com",
+   "instagram": null,
+   "phone": "+81753665801",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "03721a17-2d1f-4d41-8f7c-a3ee2c3c07bb",
+   "lat": 35.005167,
+   "lng": 135.770714,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "102059934638581"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.matcha-republic.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-sendai-1-3ba200",
+   "name": "抹茶処やすらぎ",
+   "address": "青葉区大倉字上下1",
+   "city": "Sendai",
+   "state": null,
+   "region": "04",
+   "country": "JP",
+   "zip": "989-3213",
+   "website": "https://yasuragi.jogi.jp",
+   "instagram": null,
+   "phone": "+81223932011",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "ec47d86d-8e1a-4a2a-ac95-7d9e6b27150c",
+   "lat": 38.364384,
+   "lng": 140.669823,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "623ff99c98c5dc74efea92c8"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://yasuragi.jogi.jp",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-kyoto-3-chome-323-4-kiyomizu-bd327f",
+   "name": "抹茶堂",
+   "address": "3 Chome-323-4 Kiyomizu",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0862",
+   "website": null,
+   "instagram": null,
+   "phone": "+81755612014",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "e161f24e-ff96-4355-8089-44dd1b976a04",
+   "lat": 34.996878,
+   "lng": 135.780769,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "103876702013631"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-tokyo-asakusa-1-chome-36-8-venis-1f-ebadd4",
+   "name": "浅草濃厚抹茶専門店 極",
+   "address": "Asakusa, 1 Chome−36−8 Venis 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "111-0032",
+   "website": null,
+   "instagram": null,
+   "phone": "+818059258118",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "672df187-9669-45f5-af42-975293e026fd",
+   "lat": 35.712755,
+   "lng": 139.796883,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "102366632220659"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-chasen-jp-kyoto-901-f45ee7",
+   "name": "焼き窯抹茶スイーツ専門店　茶筅Chasen",
+   "address": "下京区東塩小路町901",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "6120031",
+   "website": "https://kyoto-chasen.jimdo.com/",
+   "instagram": null,
+   "phone": "+81753523401",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "0fa679a0-4a14-432a-870a-885fa8277615",
+   "lat": 34.985918,
+   "lng": 135.757866,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2023952701209645"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://kyoto-chasen.jimdo.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-osaka-nipponbashi-5-chome-7-20-2-58cdc4",
+   "name": "茶庭 仁 - 玉露と抹茶の庵",
+   "address": "Nipponbashi, 5 Chome−7−20 たけやビル 2階",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "556-0005",
+   "website": null,
+   "instagram": null,
+   "phone": "+81674107967",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "bf7aeb88-335e-4fea-b645-b837cafa916c",
+   "lat": 34.657024,
+   "lng": 135.505852,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "554084914464383"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-saijoen-jp-nagoya-shi-3-28-12-b03090",
+   "name": "西条園 抹茶カフェ 大名古屋ビルヂング店(Saijoen)",
+   "address": "中村区名駅3-28-12",
+   "city": "Nagoya-shi",
+   "state": null,
+   "region": "23",
+   "country": "JP",
+   "zip": "450-0002",
+   "website": "https://saijoen.jp",
+   "instagram": "saijoen_aiya",
+   "phone": "+818044432830",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "c159bb63-8ba2-4002-9d99-07c59dedb9d3",
+   "lat": 35.171415,
+   "lng": 136.884186,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "61480f29ceac0f33cedc310e"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://saijoen.jp",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web--jp-tokoname-1-1-8cf8bf",
+   "name": "西条園抹茶カフェ",
+   "address": "セントレア1-1",
+   "city": "Tokoname",
+   "state": null,
+   "region": "23",
+   "country": "JP",
+   "zip": "479-0881",
+   "website": "http://www.saijoen.jp/cafe.html",
+   "instagram": null,
+   "phone": "+818044432830",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "32ae8b76-41ae-49c6-b179-afd20016cd77",
+   "lat": 34.859184,
+   "lng": 136.814293,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "55cd8aef498e24c4e6eae55a"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "http://www.saijoen.jp/cafe.html",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
+  },
+  {
+   "id": "brand:web-yui-matcha-experience-dotonbori-jp-osaka-doton-8c61ae",
+   "name": "道頓堀茶論 結-YUI- 茶道体験教室（Matcha Experience Dotonbori）",
+   "address": "Dotonbori, 1 Chome−1−6 Y'sピア 並木座ビル4階",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "542-0071",
+   "website": null,
+   "instagram": null,
+   "phone": "+818063489184",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "overture_id": "f450accd-2ba1-4aba-9b59-ef52832e1e68",
+   "lat": 34.668848,
+   "lng": 135.505501,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "109773354941707"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "verified": false,
+   "geocode_source": "overture",
+   "osm_url": null,
+   "fetched": "2026-11-28T17:33:12.014Z"
   },
   {
    "id": "brand:web-bucko-s-coffee-ak-fairbanks-281-bentley-trust-f6bb20",

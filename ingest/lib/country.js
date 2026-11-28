@@ -99,3 +99,17 @@ export function dedupeSameAddress(rows) {
 
 // The clock of a source outside the US: its own `tz` when it names one, else the country's zone (a country with several zones needs the `tz`, or the source's coordinates).
 export const sourceTz = (source, country) => (source && source.tz) || tzOf({ country, lat: source && source.home_lat, lng: source && source.home_lng });
+
+// Japan, Korea and Mexico City print localities in wards and local script ("渋谷区", "서울특별시", "Cuauhtémoc"): the metro a place belongs to, by coordinates, in English.
+// null outside these boxes: the place keeps its own Latin locality, and one with only a non-Latin locality is not usable (it has no name a page can print).
+const METROS = [
+  ["JP", "Tokyo", 35.5, 35.85, 139.55, 139.95], ["JP", "Uji", 34.85, 34.93, 135.77, 135.84], ["JP", "Kyoto", 34.9, 35.1, 135.65, 135.85], ["JP", "Osaka", 34.55, 34.8, 135.35, 135.6],
+  ["KR", "Seoul", 37.42, 37.7, 126.8, 127.2], ["MX", "Mexico City", 19.2, 19.6, -99.35, -98.95],
+];
+export function metroOf(row) {
+  const c = countryOf(row), lat = +row.lat, lng = +row.lng;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  const m = METROS.find(([cc, , s, n, w, e]) => cc === c && lat >= s && lat <= n && lng >= w && lng <= e);
+  return m ? m[1] : null;
+}
+export const isLatinName = (s) => /^[\p{Script=Latin}\p{N}\s.'’()\/&-]+$/u.test(String(s || "").trim());

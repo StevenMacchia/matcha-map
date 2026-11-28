@@ -124,3 +124,10 @@ test("plurals read right: cities and countries, never citys", () => {
   assert.doesNotMatch(all, /\bcitys\b|\bcountrys\b/);
   assert.match(out.files.get("world/index.html"), /5 countries/);
 });
+
+test("the confirmed-shops sentence agrees in number", () => {
+  const html = [...out.files.values()].join(" ");
+  assert.doesNotMatch(html, /\b[2-9] shops was\b/);
+  const two = buildWorld({ shops: [shop({ name: "A", verified: true }), shop({ name: "B", verified: true }), shop({ name: "C" })], prev: {}, day: "2026-11-28" }).files.get("world/gb/london/index.html");
+  assert.match(two, /2 shops were confirmed on the shop/);
+});

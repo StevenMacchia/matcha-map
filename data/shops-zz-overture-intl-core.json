@@ -1,8 +1,584 @@
 {
- "generated": "2026-11-28T16:23:52.368Z",
+ "generated": "2026-11-28T17:33:05.239Z",
  "group": "overture-intl-core",
  "release": "2026-11-18.0",
  "shops": [
+  {
+   "name": "Matcha Bar",
+   "address": "Monte Athos 355",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "11000",
+   "website": "http://www.greenrepublic.mx/",
+   "instagram": "greenrepublicmx",
+   "phone": "+525550357861",
+   "opening_hours": null,
+   "menu_url": "https://cdn.shopify.com/s/files/1/2615/4896/files/menu_green_2023sin_precios.pdf?v=1682373083",
+   "image_url": "http://greenrepublic.mx/cdn/shop/files/Opengraph_3x_a851d790-1fcc-454b-905e-fac4408b2f9b.png?v=1667256412",
+   "image_credit": "Photo: Matcha Bar website",
+   "source_url": "http://www.greenrepublic.mx/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "e79f868b-b108-4864-9e8a-c8140e7e4aba",
+   "lat": 19.419193,
+   "lng": -99.214439,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "326337728202317"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Torikami Matcha & Coffee House",
+   "address": "C. Tehuantepec 280",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "06100",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "6a2d7734-dde6-4c0e-97a1-fe5332251e37",
+   "lat": 19.403279,
+   "lng": -99.17025,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "441316475741470"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Mío Café",
+   "address": "C. Chilpancingo 9",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "06100",
+   "website": "http://www.matchamexico.mx/",
+   "instagram": "matcha_mexico",
+   "phone": "+525523268290",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://www.matchamexico.mx/wp-content/uploads/2023/01/cropped-logo-matcha-mexico-512x512-fav.jpg",
+   "image_credit": "Photo: Matcha Mío Café website",
+   "source_url": "http://www.matchamexico.mx/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "a7d987e5-87d9-4af1-9bf6-a2c70b299041",
+   "lat": 19.409899,
+   "lng": -99.170364,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1599493800335931"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Hello Matcha",
+   "address": "Boulevard de la Luz 270",
+   "city": "Mexico City",
+   "state": null,
+   "region": "CMX",
+   "country": "MX",
+   "zip": "01900",
+   "website": null,
+   "instagram": null,
+   "phone": "+525522895520",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "016f0474-bf11-4458-b3c2-02f88a43d0b2",
+   "lat": 19.3159,
+   "lng": -99.212563,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "116094040177392"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha",
+   "address": "Boulevard Manuel Ávila Camacho 3130",
+   "city": "Mexico City",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "54020",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "456c3ffb-6c29-4988-86cc-b1c8fa6c492b",
+   "lat": 19.547518,
+   "lng": -99.210464,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2091911374360617"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (steakhouse); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha&coffee",
+   "address": "Calle de Veraza 5",
+   "city": "San Martín Texmelucan",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "74000",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "e94df94f-76fe-4ff0-8819-f69b9c22fa43",
+   "lat": 19.282269,
+   "lng": -98.434486,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "967279746816600"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Brunch and Coffee",
+   "address": "Cuauhtémoc 205",
+   "city": "Tulancingo",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "43600",
+   "website": null,
+   "instagram": null,
+   "phone": "+527753763215",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "71f39274-ed15-4699-9928-c459b8ccefe9",
+   "lat": 20.083079,
+   "lng": -98.368767,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "496775930175717"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Verde Matcha",
+   "address": "Calle Mariano Matamoros Frente a COBACH 04, Antonio Mijares &",
+   "city": "Los Cabos",
+   "state": null,
+   "region": "BCS",
+   "country": "MX",
+   "zip": "23468",
+   "website": null,
+   "instagram": null,
+   "phone": "+526241444862",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "67d8a1c8-4d7b-4694-acd7-a6b896a5198d",
+   "lat": 22.893949,
+   "lng": -109.920479,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "315117549147192"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Teina Matcha Bar",
+   "address": "99362, Guadalajara 28",
+   "city": "Jerez",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "99362",
+   "website": null,
+   "instagram": null,
+   "phone": "+524941183066",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "40a36e04-0175-4a84-9f95-5358b5914f4c",
+   "lat": 22.655082,
+   "lng": -103.00547,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "103516587798923"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Mochis",
+   "address": "Calle Ignacio Allende 600 norte Edificio PLAZA Y CENTRO COMERCIAL, Int. 26",
+   "city": "Los Mochis",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "81200",
+   "website": null,
+   "instagram": null,
+   "phone": "+526686885491",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "4cf286f9-0fcf-4578-af41-1e52dc6634a3",
+   "lat": 25.796444,
+   "lng": -108.985558,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "380222832394086"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Garden MX",
+   "address": "Puerta del Sol Nte. 209",
+   "city": "Monterrey",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "64639",
+   "website": "http://matchagardenmx.com/Menu/menu.pdf",
+   "instagram": null,
+   "phone": "+528131850037",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://matchagardenmx.com/Menu/menu.pdf",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "cb56f581-ef68-48de-97ed-36b4bd4bf814",
+   "lat": 25.701229,
+   "lng": -100.377487,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2461143030567622"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Chasen Matcha",
+   "address": "Av de la Raza 4347-3",
+   "city": "Juárez",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "32350",
+   "website": "http://www.matchachasen.com/",
+   "instagram": null,
+   "phone": "+526565577348",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.matchachasen.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "84bd9e04-dfc2-4105-abfd-6cc489ab9d87",
+   "lat": 31.73073,
+   "lng": -106.447319,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "202145579644262"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Heavy Matcha",
+   "address": "Brasil 9135",
+   "city": "Tijuana",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "22040",
+   "website": null,
+   "instagram": null,
+   "phone": "+526643310812",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "d9d2a9e2-cb8e-4421-aa63-a4b89d19fbc6",
+   "lat": 32.522003,
+   "lng": -117.026047,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "853497121180732"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Verde Matcha Garita de Otay",
+   "address": "Juventino Rosas 1902",
+   "city": "Tijuana",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "22435",
+   "website": null,
+   "instagram": null,
+   "phone": "+526634984754",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "0b7953ca-2d3a-45a4-807b-367f8b91f5f0",
+   "lat": 32.54653,
+   "lng": -116.936836,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "446025921937442"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Muchacha",
+   "address": "Padre Eusebio Kino 300-Loc 3",
+   "city": "Mexicali",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "21210",
+   "website": null,
+   "instagram": null,
+   "phone": "+526866977613",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "0db316fd-fc38-41d2-ac26-031ed1472f20",
+   "lat": 32.662897,
+   "lng": -115.428001,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "106127737618971"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Mami",
+   "address": "Avenida Nuevo León 207",
+   "city": "San Luis Río Colorado",
+   "state": null,
+   "region": null,
+   "country": "MX",
+   "zip": "83480",
+   "website": null,
+   "instagram": null,
+   "phone": "+19282598880",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "731775fe-ecf4-4572-b78b-6cdedb694ef3",
+   "lat": 32.449911,
+   "lng": -114.798264,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "929099060289468"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
   {
    "name": "Whisk Matcha Cafe",
    "address": "18 E Pender St",
@@ -7941,6 +8517,556 @@
    "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
   },
   {
+   "name": "One Matcha",
+   "address": "Shop 9/189 William St",
+   "city": "Perth",
+   "state": null,
+   "region": "WA",
+   "country": "AU",
+   "zip": "6003",
+   "website": "https://www.hatchcafe.com.au/",
+   "instagram": null,
+   "phone": "+61493346288",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://www.hatchcafe.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "4ed5d2da-4fde-4d6d-a1be-45891ffa4d17",
+   "lat": -31.949318,
+   "lng": 115.858994,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "655533457649500"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Maiden",
+   "address": "72a Acland Street",
+   "city": "St Kilda",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3182",
+   "website": "https://www.matchamaiden.com/",
+   "instagram": "matcha_maiden",
+   "phone": "+61411701377",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://www.matchamaiden.com/wp-content/uploads/2022/09/matcha-maiden-organic-matcha-70g-2-pack-iced-latte-wooden-table.jpg",
+   "image_credit": "Photo: Matcha Maiden website",
+   "source_url": "https://www.matchamaiden.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "d38e6e76-ae03-4e44-9248-373a505c9910",
+   "lat": -37.866825,
+   "lng": 144.978096,
+   "overture_sources": [
+    {
+     "dataset": "Microsoft",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1970324839135932"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "GogiMatcha",
+   "address": "597 Little Lonsdale St",
+   "city": "Melbourne",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3000",
+   "website": "http://www.gogimatcha.com/",
+   "instagram": "gogimatcha",
+   "phone": "+61403828597",
+   "opening_hours": "Mo 17:00-23:00, Tu 17:00-23:00, We 17:00-23:00, Th 12:00-15:00, Th 17:00-23:00, Fr 12:00-15:00, Fr 17:00-21:00, Sa 12:00-15:00, Sa 17:00-23:00, Su 12:00-15:00, Su 17:00-22:00",
+   "menu_url": "http://www.gogimatcha.com/menu",
+   "image_url": "http://static1.squarespace.com/static/5f646e1bc8acbd038877f722/t/5f6887c128978b1bff326090/1600686021575/Gogimatcha_slim+logo.png?format=1500w",
+   "image_credit": "Photo: GogiMatcha website",
+   "source_url": "http://www.gogimatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "c3b86040-47a7-4956-a3f6-05d5f7db780c",
+   "lat": -37.813677,
+   "lng": 144.953781,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2185228738217435"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (korean_restaurant); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Little Bean CAFE-Matcha-Cake",
+   "address": "Go1b/4 Joseph Rd",
+   "city": "Melbourne",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3011",
+   "website": null,
+   "instagram": null,
+   "phone": "+61427474117",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "ef87ad59-6dc1-4ce1-9018-2ae6311202b5",
+   "lat": -37.799736,
+   "lng": 144.909691,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "106785822216514"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Ujin Matcha House | 宇仁茶館",
+   "address": "64 Northbourne Ave",
+   "city": "Canberra",
+   "state": null,
+   "region": "ACT",
+   "country": "AU",
+   "zip": "2601",
+   "website": "https://ujin-matchahouse.com.au/",
+   "instagram": "ujin.matchahouse",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://ujin-matchahouse.com.au/menu",
+   "image_url": "https://img1.wsimg.com/isteam/ip/5c2322e7-bd8b-49a7-822f-ad27e809f438/15845.png",
+   "image_credit": "Photo: Ujin Matcha House | 宇仁茶館 website",
+   "source_url": "https://ujin-matchahouse.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "14c995a0-c0f0-457f-bed4-68211b0fc489",
+   "lat": -35.277426,
+   "lng": 149.130081,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "934128403120170"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "EdoMatcha",
+   "address": "488 King St",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2042",
+   "website": "http://edomatcha.com",
+   "instagram": "edomatcha",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://www.thehypemenu.com/articles/edomatcha-kagoshima-vs-sen-review",
+   "image_url": "http://edomatcha.com.au/cdn/shop/files/edomatcha_01b12ff3-20eb-440c-8836-ed0bbfbfc902.jpg?v=1787868404",
+   "image_credit": "Photo: EdoMatcha website",
+   "source_url": "http://edomatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "e5ff2e12-fb2f-4ebe-a53a-1e1ddfcb77af",
+   "lat": -33.901525,
+   "lng": 151.179008,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "696009a1f781bc7ec0ed26dd"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Matcha by Grow Green Tea",
+   "address": "Lane Cove Business Park, 16 Mars Rd",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2066",
+   "website": "http://www.matchamatcha.net/",
+   "instagram": "matchamatcha.official",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://matchamatcha.net/cdn/shop/files/matchamatcha_top2026_7b867db5-2247-4d2c-afba-743c32a67f67.png?v=1787102961",
+   "image_credit": "Photo: Matcha Matcha by Grow Green Tea website",
+   "source_url": "http://www.matchamatcha.net/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "78dd0f5d-a636-4329-acae-28cfd01ff431",
+   "lat": -33.812265,
+   "lng": 151.147079,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "283278065357716"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (smoothie_juice_bar); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha House",
+   "address": "80 Grote St",
+   "city": "Adelaide",
+   "state": null,
+   "region": "SA",
+   "country": "AU",
+   "zip": "5000",
+   "website": "http://www.matchahouse.com.au",
+   "instagram": "matchahouse",
+   "phone": "0435848018",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.matchahouse.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "tier": "shop",
+   "overture_id": "0029fd00-9053-448e-8094-5c6dd873470d",
+   "lat": -34.905413,
+   "lng": 138.59597,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "5ad7312b356b490f8d6e6beb"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (dessert_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha House",
+   "address": "4/80 Grote St",
+   "city": "Adelaide",
+   "state": null,
+   "region": "SA",
+   "country": "AU",
+   "zip": "5000",
+   "website": "http://www.matchahouse.com.au/",
+   "instagram": "matchahouse",
+   "phone": "0435848018",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.matchahouse.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "tier": "shop",
+   "overture_id": "2c2351d4-a86c-4df6-ab88-d2347dbff7c8",
+   "lat": -34.928564,
+   "lng": 138.596321,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "613688235377259"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Mix N' Matcha and Mrs. Toastie",
+   "address": "The Laneway beside, 320 Lyttleton Terrace",
+   "city": "Bendigo",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3550",
+   "website": "http://mixnmatcha.square.site/",
+   "instagram": null,
+   "phone": "+61422439516",
+   "opening_hours": null,
+   "menu_url": "http://mixnmatcha.square.site/",
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://mixnmatcha.square.site/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "4dadf8c6-a5a0-42ed-99da-a4cc7a6ab98f",
+   "lat": -36.761574,
+   "lng": 144.281395,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "251660961363439"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms.",
+   "menu_matcha": [
+    {
+     "name": "Banana Matcha",
+     "price": null
+    },
+    {
+     "name": "Biscoff Matcha",
+     "price": null
+    },
+    {
+     "name": "Frankenstein Matcha",
+     "price": null
+    },
+    {
+     "name": "Ghost Matcha",
+     "price": null
+    },
+    {
+     "name": "Iced Matcha Latte",
+     "price": null
+    },
+    {
+     "name": "Matcha Espresso",
+     "price": null
+    },
+    {
+     "name": "Matcha Latte Hot",
+     "price": null
+    },
+    {
+     "name": "Seasalt Foam On Matcha",
+     "price": null
+    },
+    {
+     "name": "Strawberry Foam On Matcha",
+     "price": null
+    },
+    {
+     "name": "Strawberry Matcha",
+     "price": null
+    },
+    {
+     "name": "Ube Matcha",
+     "price": null
+    }
+   ]
+  },
+  {
+   "name": "Matcha-Ya",
+   "address": "1 Steam Mill Ln",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2000",
+   "website": "http://matchaya.com.au",
+   "instagram": "matchaya_sydney",
+   "phone": "+61473437631",
+   "opening_hours": null,
+   "menu_url": "https://matchaya.com.au/MENU/MATCHA-YA.pdf",
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://matchaya.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "4b69034e-1881-49ac-ac9c-c55ca53ed54c",
+   "lat": -33.878241,
+   "lng": 151.20121,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1966554473593508"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha-Ya",
+   "address": "NW.05/10 Steam Mill La",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2000",
+   "website": "http://matchaya.com.au",
+   "instagram": "matchaya_sydney",
+   "phone": "+61473437631",
+   "opening_hours": null,
+   "menu_url": "https://matchaya.com.au/MENU/MATCHA-YA.pdf",
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://matchaya.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "9cabd999-4e86-4cbf-8887-cc75da0b1826",
+   "lat": -33.878241,
+   "lng": 151.20121,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1966554473593508"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Oh Matcha",
+   "address": "Shop 11/501 George St",
+   "city": "Sydney",
+   "state": null,
+   "region": "NSW",
+   "country": "AU",
+   "zip": "2000",
+   "website": "https://ohmatcha.com.au",
+   "instagram": "ohmatcha.sydney",
+   "phone": "+61292611094",
+   "opening_hours": null,
+   "menu_url": "https://www.ohmatcha.com.au/dairy-free-menu",
+   "image_url": "https://static.wixstatic.com/media/f07ad2_2dd6da553c2f40b6b8f2a08e4d9f336d~mv2.png/v1/fill/w_1360,h_712,al_c/f07ad2_2dd6da553c2f40b6b8f2a08e4d9f336d~mv2.png",
+   "image_credit": "Photo: Oh Matcha website",
+   "source_url": "https://ohmatcha.com.au/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "tier": "shop",
+   "overture_id": "fe692866-b84d-4235-b7b6-78f6ee11358f",
+   "lat": -33.874672,
+   "lng": 151.206367,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1918055528518342"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (dessert_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Midori Matcha (Preston Markets)",
+   "address": "30A The Centreway",
+   "city": "Melbourne",
+   "state": null,
+   "region": "VIC",
+   "country": "AU",
+   "zip": "3072",
+   "website": null,
+   "instagram": null,
+   "phone": "+61412054945",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "fcf91b1d-9405-4d61-ae13-09b34c529e66",
+   "lat": -37.738657,
+   "lng": 145.001808,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1522491881390798"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (specialty_foods_store); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
    "name": "Matcha 16",
    "address": "MILEO THE PALM, West Beach, Palm Jumeirah",
    "city": "Dubai",
@@ -7967,6 +9093,1775 @@
      "dataset": "meta",
      "license": "CDLA-Permissive-2.0",
      "record_id": "623641307497630"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "글로시말차",
+   "address": "제주시 조천읍 조함해안로 112",
+   "city": "Jeju",
+   "state": null,
+   "region": null,
+   "country": "KR",
+   "zip": "63331",
+   "website": null,
+   "instagram": null,
+   "phone": "+82647837773",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "395f791e-59b3-4f42-9f0d-7ed6679a7f75",
+   "lat": 33.545776,
+   "lng": 126.639679,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "115837061469475"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "MACCHA HOUSE 抹茶館 天神地下街",
+   "address": "中央区天神2 地下1-028",
+   "city": "Fukuoka",
+   "state": null,
+   "region": "40",
+   "country": "JP",
+   "zip": "810-0001",
+   "website": "http://maccha-house.com",
+   "instagram": null,
+   "phone": "+81922356466",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://maccha-house.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "eac90dac-0c5b-4b5b-a02d-6833d7c7ec48",
+   "lat": 33.588163,
+   "lng": 130.400925,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "674ae281573ea2677358a7d0"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Super Matcha",
+   "address": "용산구 한강대로23길 55",
+   "city": "Seoul",
+   "state": null,
+   "region": null,
+   "country": "KR",
+   "zip": "04377",
+   "website": null,
+   "instagram": "supermatcha.official",
+   "phone": "+82220120689",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "19fe030a-5d43-495e-9690-06a6659f2b68",
+   "lat": 37.529533,
+   "lng": 126.964882,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "64576e5a5e34a149d5c6d5b0"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (dessert_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Republic",
+   "address": "宇治妙楽26-2",
+   "city": "Uji",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "611-0021",
+   "website": "https://www.matcha-republic.com",
+   "instagram": "matcharepublic_",
+   "phone": "0774398996",
+   "opening_hours": null,
+   "menu_url": "https://www.matcha-republic.com/menu",
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://www.matcha-republic.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "f1f470c3-562b-42b8-898b-f06e14ace4c7",
+   "lat": 34.890593,
+   "lng": 135.803398,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "125068564018500"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "宇治抹茶可樂餅",
+   "address": "宇治一番14-1號",
+   "city": "Uji",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": null,
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "d275ce27-bb49-471a-b48b-021aa72af36a",
+   "lat": 34.889267,
+   "lng": 135.801338,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "221777011365089"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (food_and_drink); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶ロースタリー",
+   "address": "妙楽146",
+   "city": "Uji",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "611-0021",
+   "website": "https://matcharoastery.com",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://matcharoastery.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "89cc336e-82f0-4267-99b1-a852c58b281e",
+   "lat": 34.890053,
+   "lng": 135.80407,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "645751684e67d0287fe6552c"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Super Matcha",
+   "address": "668-90 성수1가제2동",
+   "city": "Seoul",
+   "state": null,
+   "region": null,
+   "country": "KR",
+   "zip": "04768",
+   "website": "http://www.supermatcha.kr/",
+   "instagram": null,
+   "phone": "+827046323882",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.supermatcha.kr/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "137d0d23-82f8-4e81-8043-06e18117c732",
+   "lat": 37.547455,
+   "lng": 127.043694,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "105614334132727"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "茶庭 仁 - 玉露と抹茶の庵",
+   "address": "Nipponbashi, 5 Chome−7−20 たけやビル 2階",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "556-0005",
+   "website": null,
+   "instagram": null,
+   "phone": "+81674107967",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "bf7aeb88-335e-4fea-b645-b837cafa916c",
+   "lat": 34.657024,
+   "lng": 135.505852,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "554084914464383"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Maison Matcha Café",
+   "address": "Torokko Arashiyama Sta, 4-2 Sagaogurayama Tabuchiyamacho",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "616-8394",
+   "website": "http://www.mm-foods.net/",
+   "instagram": null,
+   "phone": "+81758635560",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.mm-foods.net/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "27f770ca-f10f-4035-975d-71d3c3cba92c",
+   "lat": 35.017275,
+   "lng": 135.670479,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1403103739836006"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "京都北山 抹茶フォンデュとかき氷のお店",
+   "address": "京都市北区上賀茂薮田町57-3",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "603-8062",
+   "website": null,
+   "instagram": null,
+   "phone": "+81757220448",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "3c9c1369-11d0-4602-bf48-1eee18775f9a",
+   "lat": 35.052626,
+   "lng": 135.759621,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1022445294476423"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (dessert_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "西条園抹茶カフェ",
+   "address": "セントレア1-1",
+   "city": "Tokoname",
+   "state": null,
+   "region": "23",
+   "country": "JP",
+   "zip": "479-0881",
+   "website": "http://www.saijoen.jp/cafe.html",
+   "instagram": null,
+   "phone": "+818044432830",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.saijoen.jp/cafe.html",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "32ae8b76-41ae-49c6-b179-afd20016cd77",
+   "lat": 34.859184,
+   "lng": 136.814293,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "55cd8aef498e24c4e6eae55a"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (dessert_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶きぶん",
+   "address": "1 Chome-7-10 Toyosaki",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "531-0072",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "866c8cc0-f201-48ed-b09a-2f9acaa75bc2",
+   "lat": 34.710863,
+   "lng": 135.50396,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "284264741427042"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "The Matcha Tokyo ルクア大阪",
+   "address": "北区梅田3丁目1-3",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "530-0001",
+   "website": "https://www.the-matcha.tokyo",
+   "instagram": "the_matcha_tokyo",
+   "phone": "+81661511578",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://www.the-matcha.tokyo/cdn/shop/files/tmt_logo_sp_1200x1200.jpg?v=1714658973",
+   "image_credit": "Photo: The Matcha Tokyo ルクア大阪 website",
+   "source_url": "https://www.the-matcha.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "77cc05f5-c1be-4a08-a3ff-ea05d8fdd940",
+   "lat": 34.703032,
+   "lng": 135.494865,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "107470277746756"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Cafe Hanon",
+   "address": "中京区西魚屋町599",
+   "city": "Kyoto",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "604-8142",
+   "website": "https://cafe-hanon.com/matcha-cafe-hanon/",
+   "instagram": "ginzacafe_hanon",
+   "phone": "03-3248-5757",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://cafe-hanon.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "f2257ece-8ae0-4e96-bedb-0b5b9a545750",
+   "lat": 35.004669,
+   "lng": 135.761971,
+   "overture_sources": [
+    {
+     "dataset": "Uberall",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "178872452"
+    },
+    {
+     "dataset": "Uberall",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "178872452"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶カフェ 宇治久兵衛",
+   "address": "〒604-8046 京都府京都市中京区東側町５０３−１５",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "604-8046",
+   "website": "https://matcharin.theshop.jp/",
+   "instagram": null,
+   "phone": "+818085041052",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://matcharin.theshop.jp/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "c9415666-0f75-4dd1-a2a1-c0f94aae4779",
+   "lat": 35.005972,
+   "lng": 135.767448,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "187391344467130"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶共和国京都河原町店",
+   "address": "中京区鍋屋町209",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "604-8015",
+   "website": "https://www.matcha-republic.com",
+   "instagram": null,
+   "phone": "+81753665801",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://www.matcha-republic.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "03721a17-2d1f-4d41-8f7c-a3ee2c3c07bb",
+   "lat": 35.005167,
+   "lng": 135.770714,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "102059934638581"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Maccha House 抹茶館",
+   "address": "東山区清水3-337",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0862",
+   "website": "https://sp.createrestaurants.com",
+   "instagram": null,
+   "phone": "+81755325630",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://sp.createrestaurants.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "3989f1b4-62b6-40a3-94b6-98e2623c6b3e",
+   "lat": 34.997469,
+   "lng": 135.781136,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "183553965926818"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Garden Kyoto Yasaka",
+   "address": "87 Hoshinocho",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0853",
+   "website": "http://matchagdn.com",
+   "instagram": "matcha_garden",
+   "phone": "0263-31-0301",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://matchagdn.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "b91313f3-9fd0-4a80-9f55-04539d0fa26f",
+   "lat": 34.998619,
+   "lng": 135.778358,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "108047741386285"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "SEIVI ARTISANAL MATCHA and ROASTED",
+   "address": "Tamamizucho, 71-3 71-3 Tamamizu-cho, Higashiyama-ku, Kyoto City, Kyoto",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0851",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "d8abb344-55ae-4b59-9bc2-2ecbba6233b5",
+   "lat": 34.998709,
+   "lng": 135.777321,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "960176587169539"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "matcha garden 京都八坂",
+   "address": "東山区星野町88",
+   "city": "Kyoto",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "605-0853",
+   "website": "https://matchagdn.com",
+   "instagram": "matcha_garden",
+   "phone": "0263-31-0301",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://matchagdn.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "21df9b2a-fa5d-485d-8361-fc0a7404924d",
+   "lat": 34.998226,
+   "lng": 135.778297,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "5fa0f0909486e65a6745293c"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (dessert_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶堂",
+   "address": "3 Chome-323-4 Kiyomizu",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "605-0862",
+   "website": null,
+   "instagram": null,
+   "phone": "+81755612014",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "e161f24e-ff96-4355-8089-44dd1b976a04",
+   "lat": 34.996878,
+   "lng": 135.780769,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "103876702013631"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "焼き窯抹茶スイーツ専門店　茶筅Chasen",
+   "address": "下京区東塩小路町901",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "6120031",
+   "website": "https://kyoto-chasen.jimdo.com/",
+   "instagram": null,
+   "phone": "+81753523401",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://kyoto-chasen.jimdo.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "0fa679a0-4a14-432a-870a-885fa8277615",
+   "lat": 34.985918,
+   "lng": 135.757866,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2023952701209645"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (ice_cream_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "京町家茶屋 抹茶亭 福寿園",
+   "address": "下京区東塩小路高倉町8-3",
+   "city": "Kyoto",
+   "state": null,
+   "region": "26",
+   "country": "JP",
+   "zip": "600-8214",
+   "website": "http://www.fukujuen.com",
+   "instagram": null,
+   "phone": "+81756445802",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.fukujuen.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "56700861-fe04-43ee-bedd-e084446f3a1e",
+   "lat": 34.984571,
+   "lng": 135.758873,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "56064a5d498e86a5732eb646"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "福寿園 抹茶ハウス",
+   "address": "Higashishiokoji Takakuracho, 8-3 京都駅八条口 アスティ京都「京都おもてなし小路」",
+   "city": "Kyoto",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "600-8215",
+   "website": "http://www.fukujuen-kyotohonten.com/",
+   "instagram": null,
+   "phone": "+81756445802",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.fukujuen-kyotohonten.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "7b57c574-b728-4fd1-939b-912b14db9d7f",
+   "lat": 34.984549,
+   "lng": 135.759575,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "258740648118054"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "道頓堀茶論 結-YUI- 茶道体験教室（Matcha Experience Dotonbori）",
+   "address": "Dotonbori, 1 Chome−1−6 Y'sピア 並木座ビル4階",
+   "city": "Osaka",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "542-0071",
+   "website": null,
+   "instagram": null,
+   "phone": "+818063489184",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "f450accd-2ba1-4aba-9b59-ef52832e1e68",
+   "lat": 34.668848,
+   "lng": 135.505501,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "109773354941707"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "一〇八抹茶茶廊　光が丘IMA店",
+   "address": "光が丘5-1-1",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "179-0072",
+   "website": "https://www.108matcha-saro.com/#shop",
+   "instagram": null,
+   "phone": "+81369098155",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://www.108matcha-saro.com/#shop",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "627cc816-f226-4a02-82c7-7eef8f065be6",
+   "lat": 35.75922,
+   "lng": 139.628616,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "607bcb87e04c4d3be4f1f263"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "chatisserie 108 MATCHA SARO",
+   "address": "玉川2丁目22-12",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "158-0094",
+   "website": "http://www.108matcha-saro.com",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.108matcha-saro.com",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "9b9b8c83-9847-46db-914f-1d395aab7bd3",
+   "lat": 35.612303,
+   "lng": 139.627388,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2085531071562426"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Japan Premium Lounge Cafe｜Matcha experience",
+   "address": "WAKO BLD., 8 Chome-3-11 Ginza",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0061",
+   "website": null,
+   "instagram": null,
+   "phone": "+81362638468",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "16bd79dc-d4dc-4b3e-bca8-517abbb715a8",
+   "lat": 35.668978,
+   "lng": 139.759239,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "263741300642606"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "The Matcha Tokyo Shinjuku",
+   "address": "Shinjuku, 4 Chome−1−6 NEWoMan新宿 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "160-0022",
+   "website": "https://www.the-matcha.tokyo",
+   "instagram": "the_matcha_tokyo",
+   "phone": "+81364577701",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://www.the-matcha.tokyo/cdn/shop/files/tmt_logo_sp_1200x1200.jpg?v=1714658973",
+   "image_credit": "Photo: The Matcha Tokyo Shinjuku website",
+   "source_url": "https://www.the-matcha.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "bdd95acd-8721-4b0e-8c41-c2d5f839632a",
+   "lat": 35.688829,
+   "lng": 139.702019,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "102219491408850"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "西条園 抹茶カフェ 大名古屋ビルヂング店(Saijoen)",
+   "address": "中村区名駅3-28-12",
+   "city": "Nagoya-shi",
+   "state": null,
+   "region": "23",
+   "country": "JP",
+   "zip": "450-0002",
+   "website": "https://saijoen.jp",
+   "instagram": "saijoen_aiya",
+   "phone": "+818044432830",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://saijoen.jp",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "c159bb63-8ba2-4002-9d99-07c59dedb9d3",
+   "lat": 35.171415,
+   "lng": 136.884186,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "61480f29ceac0f33cedc310e"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Capoon Matcha Cafe",
+   "address": "2 Chome-33-2 Kichijoji Honcho",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "180-0004",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "31042cf2-21b8-4028-b494-2bb6be9a6cd7",
+   "lat": 35.704645,
+   "lng": 139.574516,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "523055891388104"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha and Onigiri(Rice Ball) Cafe NIGICHA",
+   "address": "Shinjuku, 1 Chome−3−8 Ykb新宿御苑 1階",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "160-0022",
+   "website": "http://nigicha.com/",
+   "instagram": "nigicha138",
+   "phone": "03-5315-0540",
+   "opening_hours": null,
+   "menu_url": "https://www.nigicha.com/menu/onigiri",
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://nigicha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "0a7ab74f-5250-4b0f-be7b-02fbd44342c2",
+   "lat": 35.68804,
+   "lng": 139.712166,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "393530287186389"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹チョ Matcha Cafe",
+   "address": "Shinjuku, 2 Chome−15−8 川本ビル １F 緑色建物より路地に入り４軒目",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "160-0022",
+   "website": null,
+   "instagram": null,
+   "phone": "+81363800286",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "6c64b9c9-4ed4-4f0a-a54e-c64c58a7304b",
+   "lat": 35.691044,
+   "lng": 139.709099,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "327099827145814"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "IPPUKU&MATCHA 代々木上原店",
+   "address": "上原3-44-11",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "151-0064",
+   "website": "https://ippukuandmatcha.jp",
+   "instagram": "ippukuandmatcha",
+   "phone": "+818073068686",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://ippukuandmatcha.jp/wp-content/uploads/2019/07/ogp.png",
+   "image_credit": "Photo: IPPUKU&MATCHA 代々木上原店 website",
+   "source_url": "https://ippukuandmatcha.jp/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "9c48b859-93a4-43bd-9056-27a54271cfcb",
+   "lat": 35.668036,
+   "lng": 139.678627,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "64e055b5f494c87e79997ff4"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Capoon抹茶製造所　下北沢",
+   "address": "北沢2-26-18 アーバンテラス下北沢　201",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "155-0031",
+   "website": null,
+   "instagram": null,
+   "phone": "+818010255790",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "81ca72c1-5770-4505-ad04-591431a0cd04",
+   "lat": 35.667297,
+   "lng": 139.674881,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "491108777408717"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (coffee_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha and Espresso Miyano-yu",
+   "address": "Nezu, 2 Chome−19−8 SENTOビル 1C",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "113-0031",
+   "website": "https://www.miyanoyu.tokyo/",
+   "instagram": "miyano__yu",
+   "phone": "+81368829205",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/3287934/983815_415434.jpeg",
+   "image_credit": "Photo: Matcha and Espresso Miyano-yu website",
+   "source_url": "https://www.miyanoyu.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "50f54fb8-0eda-4c61-99b1-6aeb9d399ef0",
+   "lat": 35.718367,
+   "lng": 139.765274,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "100471678556642"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "THE MATCHA TOKYO SHIBUYA",
+   "address": "神宮前6-20-10",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "150-0002",
+   "website": "https://www.the-matcha.tokyo/pages/cafe",
+   "instagram": "the_matcha_tokyo",
+   "phone": "+81368050687",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://www.the-matcha.tokyo/cdn/shop/files/tmt_logo_sp_1200x1200.jpg?v=1714658973",
+   "image_credit": "Photo: THE MATCHA TOKYO SHIBUYA website",
+   "source_url": "https://www.the-matcha.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "9c923679-c8c7-40e3-a01d-5243912e4104",
+   "lat": 35.660769,
+   "lng": 139.701698,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "6110d3ca7474ae2ce2bcc4e9"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶カフェ舞妓表参道店",
+   "address": "神宮前5-10-1",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "150-0001",
+   "website": "http://www.matchacafe-maiko.jp",
+   "instagram": null,
+   "phone": "+81364505648",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "http://www.matchacafe-maiko.jp",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "433a3ffe-9f39-4472-8f9d-0082355c3284",
+   "lat": 35.667404,
+   "lng": 139.706909,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1783616654982602"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "SHAKA SHAKA MATCHA 〜Speciality Matcha Cafe Omotesando〜",
+   "address": "Minamiaoyama, 3 Chome−15−9 ウォールナットビラ 1階",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "107-0062",
+   "website": "https://matcha-select.com/shakashaka?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
+   "instagram": "matcha.monster.shakashaka",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://matcha-select.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "f8ef3256-512c-4219-bd86-25f251e93310",
+   "lat": 35.664682,
+   "lng": 139.715294,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "974193785788029"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Stand Maruni",
+   "address": "Tsukiji, 4 Chome−14−18 江戸市ビル 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0045",
+   "website": "https://matchastandmaruni.com/",
+   "instagram": "matchastand02",
+   "phone": "+81362643835",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://matchastandmaruni.com/cdn/shop/files/5AAB2B8F-B67C-47EA-BA07-BA985E61736F_56fbe5b3-2411-40b9-b14b-5179bba17907.jpg?v=1756941619",
+   "image_credit": "Photo: Matcha Stand Maruni website",
+   "source_url": "https://matchastandmaruni.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "d3efaff4-23a9-464d-bef6-f747632f2389",
+   "lat": 35.665136,
+   "lng": 139.771042,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2092161147485023"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Atelier Matcha",
+   "address": "Ginza, 8 Chome−18−4 東銀座ビル 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0061",
+   "website": "https://ateliermatcha.com/",
+   "instagram": null,
+   "phone": "+81358015991",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://ateliermatcha.com/cdn/shop/files/C464B57B-E527-48CD-A369-A066B8B7392B.jpg?v=1635078338&width=1024",
+   "image_credit": "Photo: Atelier Matcha website",
+   "source_url": "https://ateliermatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "ef7c5524-48fe-40d2-9133-d2b1a81b858f",
+   "lat": 35.666115,
+   "lng": 139.765175,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "110570654640773"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Cafe & Studio Ginza",
+   "address": "Ginza, 5 Chome−9−11 ファゼンダビル 4階 LPC JAPAN STUDIO 内",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "104-0061",
+   "website": "https://lpc-japan-studio.tokyo/",
+   "instagram": "lpc_japan_studio_ginza",
+   "phone": "0359628516",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "https://lpc-japan-studio.tokyo/wp-content/uploads/2026/01/LPC-JAPAN-STUDIO銀座本店.webp",
+   "image_credit": "Photo: Matcha Cafe & Studio Ginza website",
+   "source_url": "https://lpc-japan-studio.tokyo/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "a93af4db-0bde-4a35-a224-4cb9e3e2e295",
+   "lat": 35.669832,
+   "lng": 139.76503,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "1002756519581743"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "MATCHA TIMES Asakusa",
+   "address": "雷門1-9-2",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "111-0034",
+   "website": "https://matcha-times.com",
+   "instagram": "matchatimes.jp",
+   "phone": "+81-80-2645-5197",
+   "opening_hours": "Mo-Th 09:00-17:30; Fr-Su 09:00-21:30",
+   "menu_url": "https://matcha-times.com/menu",
+   "image_url": "https://matcha-times.com/img/tea_field.webp",
+   "image_credit": "Photo: MATCHA TIMES Asakusa website",
+   "source_url": "https://matcha-times.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "tier": "shop",
+   "overture_id": "de375426-3e0a-47ec-9d01-d702b80a962b",
+   "lat": 35.710415,
+   "lng": 139.792557,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "6999359da8e80a04a64c934a"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (cafe); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Cloud Club Matcha Ginza Yanagi Dori",
+   "address": "20-10 Ginza 1-Chōme",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "104-0061",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "4e5272c9-13bf-4e07-9cd4-264482866ac8",
+   "lat": 35.672321,
+   "lng": 139.77021,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "69b8ae2267edf70804be6990"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "浅草濃厚抹茶専門店 極",
+   "address": "Asakusa, 1 Chome−36−8 Venis 1F",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "111-0032",
+   "website": null,
+   "instagram": null,
+   "phone": "+818059258118",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "672df187-9669-45f5-af42-975293e026fd",
+   "lat": 35.712755,
+   "lng": 139.796883,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "102366632220659"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (ice_cream_shop); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Chotto Matcha - Asakusa",
+   "address": "1F CREAL浅草スカイビュースクエア, 1 Chome-10-14 Hanakawado",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": "111-0033",
+   "website": "http://Chottomatcha.net/",
+   "instagram": "chottomatchajp",
+   "phone": "+819012228409",
+   "opening_hours": "Mo-Su 09:00-18:00",
+   "menu_url": "http://chottomatcha.net/pages/matcha-menu",
+   "image_url": "http://chottomatcha.net/cdn/shop/files/456097_073944619fcc456bb815ed49d9491726_mv2.png?v=1755763161",
+   "image_credit": "Photo: Chotto Matcha - Asakusa website",
+   "source_url": "http://chottomatcha.net/",
+   "read": "2026-11-28",
+   "confirmed_via": "own-site",
+   "tier": "shop",
+   "overture_id": "7a6ef0a1-4286-4bf5-a14c-38b87f97847b",
+   "lat": 35.712843,
+   "lng": 139.79937,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "636378963384943"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Atelier Matcha",
+   "address": "日本橋人形町1-5-8",
+   "city": "Tokyo",
+   "state": null,
+   "region": "13",
+   "country": "JP",
+   "zip": "103-0013",
+   "website": "https://ateliermatcha.com",
+   "instagram": "ateliermatcha_tokyo",
+   "phone": "+81336677277",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": "http://ateliermatcha.com/cdn/shop/files/C464B57B-E527-48CD-A369-A066B8B7392B.jpg?v=1635078338&width=1024",
+   "image_credit": "Photo: Atelier Matcha website",
+   "source_url": "https://ateliermatcha.com/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "37997aea-5bad-438b-b23e-1f4ebfb00fc6",
+   "lat": 35.685549,
+   "lng": 139.782082,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "6109e4518c3c5908e6802af5"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "Matcha Stand Maruni Tokyo Tsukiji",
+   "address": "日本〒104-0045 Tōkyō-to, Chūō-ku, Tsukiji, 4 Chome−14−18 妙泉寺ビル101",
+   "city": "Tokyo",
+   "state": null,
+   "region": null,
+   "country": "JP",
+   "zip": null,
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://docs.overturemaps.org/guides/places/",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "56b02a44-6a02-4424-98f6-de7488d89a08",
+   "lat": 35.664911,
+   "lng": 139.787209,
+   "overture_sources": [
+    {
+     "dataset": "meta",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": "2199104673738935"
+    },
+    {
+     "dataset": "Overture",
+     "license": "CDLA-Permissive-2.0",
+     "record_id": null
+    }
+   ],
+   "notes": "From Overture Maps places (tea_room); matcha in the name; unverified until the shop's own site confirms."
+  },
+  {
+   "name": "抹茶処やすらぎ",
+   "address": "青葉区大倉字上下1",
+   "city": "Sendai",
+   "state": null,
+   "region": "04",
+   "country": "JP",
+   "zip": "989-3213",
+   "website": "https://yasuragi.jogi.jp",
+   "instagram": null,
+   "phone": "+81223932011",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "source_url": "https://yasuragi.jogi.jp",
+   "read": "2026-11-28",
+   "confirmed_via": "overture",
+   "tier": "shop",
+   "overture_id": "ec47d86d-8e1a-4a2a-ac95-7d9e6b27150c",
+   "lat": 38.364384,
+   "lng": 140.669823,
+   "overture_sources": [
+    {
+     "dataset": "Foursquare",
+     "license": "Apache-2.0",
+     "record_id": "623ff99c98c5dc74efea92c8"
     },
     {
      "dataset": "Overture",
