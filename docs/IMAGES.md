@@ -1,0 +1,161 @@
+# Shop and pop-up logos and photos (lane-images)
+
+Owner: the images lane (2026-11-28). Branch `lane-images`. Steven's ask: logos and photos for US shops and pop-up brands that have
+them on their own website, shown on the cards, with a credit and a way to take one down. This file is the plan and, as the rungs
+land, the record. Numbers marked "expected" are estimates from `data/shops.json` on 2026-11-28 and are replaced by measured ones.
+
+## The rules (Steven's, not ours to relax)
+
+1. **Own website only.** An image comes from the brand's own site (the `website` on its record). Never Instagram, Facebook or any
+   Meta host (`fbcdn.net`, `cdninstagram.com`, `facebook.com`, `instagram.com`, `fb.com`), never Google Places or Google-hosted
+   pictures (`googleusercontent.com`, `ggpht.com`, `maps.google`, `gstatic.com`), never Yelp (`yelpcdn.com`, `yelp.com`) or
+   Tripadvisor (`tripadvisor.com`, `tacdn.com`), never stock, never generated.
+2. **Nothing invented.** No logo is drawn, guessed or built from initials. A shop with no usable asset keeps today's initials tile
+   and no photo block.
+3. **Every asset is recorded** with source URL, page URL and fetch date, and shown with a credit that links to the source page.
+4. **Polite.** robots.txt respected (the repo's own `createFetcher`), one request per host at a time, a few seconds apart, one
+   home-page fetch per page URL, a per-run cap.
+5. **Honest lastmod.** Adding an image must not move a page's lastmod unless its SEO parts change (`hashInput` / `seoParts` in
+   `tools/seo-lib.js`). See "SEO" below.
+6. **Takedown.** A brand can ask for its image to be removed; that request is honoured and the asset is never fetched again.
+7. Commits use Steven's identity, no `git add -A`, nothing pushed or merged to `main` by this lane.
+
+## What the site does with pictures today (rung 0 read)
+
+* **Shops already have a photo field.** `data/shops.json` carries `image_url` and `image_credit` ("Photo: <shop> website") on
+  2,606 of the 3,893 US site rows (67%). It is the shop's own `og:image` / JSON-LD image, **hotlinked** from the brand's CDN
+  (`cdn.shopify.com` 475, `parisbaguette.com` 325, Squarespace 308, Wix 277, getbento 96, Cloudinary 56, ...), usually the full
+  original (often 2,500 px wide, 0.2 to 2 MB). Read by `ingest/shops-deepen.js`, `ingest/shops-fill.js`, `providers.js`.
+* **Where the slim files put it.** `ingest/lib/site-shops.js`: `image_url` and `image_credit` are in `DETAIL`
+  (`site/data/shops/<ST>.json`, fetched when a card opens); `site/data/shops-photos.json` (460 KB, `{ photos: { id: url } }`) is
+  fetched once `site/pics.js` opens, and fills the pins' pictures.
+* **How a picture loads.** `site/pics.js` holds every other-site picture back: `<img data-pic>` gets its `src` only after a touch
+  (or 10 s, six at most), when on screen, three at a time, 30 a visit, never under Save-Data. A card the visitor opens loads its
+  own photo at once. Own-origin paths (`img/...`) load normally.
+* **The card.** `site/shopcard.js`: `shopCardHtml` -> header (`.mm-shop-art` initials/character tile, `data-char="s-shop"`), hours,
+  actions, menu, then `photoHtml()` (a `<figure class="mm-shop-fig">` with `figcaption` = the credit). Styles `site/shopcard.css`.
+* **Events already have local WebP/JPG copies**: `site/img/events/<id>.<ext>` plus `thumbs/` (189 files, 23 MB), downloaded by
+  `ingest/lib/images.js` (robots, 1 req/s/host, header sniffing, over-2 MB redraw) and shrunk by `tools/shrink-images.js`, which
+  uses **headless Chrome through DevTools and a canvas** (no image library, no new dependency; `CHROME_PATH`). Credit and link
+  back come from the event.
+* **Pop-up brands** (`site/data/brands.json`, 551 brands) carry `picture` (78 have one) which is mostly an Instagram CDN address
+  (`fbcdn.net`). **Those are outside our rule and this lane does not touch or add to them**; it adds own-site assets next to them.
+  Which pictures to prefer is a separate decision (flagged in the first report).
+* **A shop's own site** is `website` on the row of `data/shops.json` (3,849 of the 3,893 US site rows have one that is not a social
+  or aggregator host; 38 have none; 6 point at social/aggregators). Pop-up brands: `website` in `site/data/brands.json`
+  (337 have one; 254 are not Eventbrite/Luma/Instagram-style hosts).
+* **Report a problem.** `site/report/index.html` posts to `functions/api/report.js` (`validateReport`, reasons
+  `wrong-date, wrong-place, cancelled, not-matcha, other`, **event id only**), stored in KV as `report:<id>` for 90 days and read with
+  `GET /api/queue?kinds=report` (docs/INTAKE.md). There is no shop report path yet; the claim form is the owner path for shops.
+  "data/review" is the per-day ingest review output, not the report inbox; the equivalent for reports is the KV `report:` queue.
+* **Perf gate.** `tools/perf-gate.js` runs Lighthouse mobile on home, one city, one state, one brand page. Home budget:
+  perf >= 60, LCP <= 9.5 s, total <= 5.0 MB, **own-origin bytes <= 1.8 MB, third-party photo bytes <= 600 KB**, shops.json <= 200 KB.
+  City/state/brand: perf >= 90, LCP <= 2.5 s, total <= 600/400/400 KB. Card gate (642 cases), shop gate (288, 4 known
+  "longest-name" fails), map gate (344) render cards in Chrome at 320 to 1440 px. Fixtures named "no photo" / "no picture" exist.
+
+## The plan
+
+### Storage: content-addressed, not one folder per shop (a deviation, with a reason)
+
+Brief says `site/img/shops/<id>/logo.webp`. The data says that does not scale and duplicates itself:
+
+* The site is **6,275 files and 113 MB** today; Cloudflare Pages allows **20,000 files** per deployment. Three files per shop for
+  3,849 shops is 11,500 files: 17,800 total, one batch from the wall.
+* **Chains share one image.** Peet's is 438 shop rows, Paris Baguette 325, Blank Street 55, Kyu Ramen 50, Rush Bowls 50, ...
+  Only **1,832 distinct hosts** serve 3,849 rows. Per-shop copies would store the same logo 438 times.
+
+So: the home page of a host is fetched **once per distinct page URL** and the assets are stored **by content**:
+
+```
+site/img/shops/<sha12>.webp      the photo, 560 px wide max, WebP q0.78 (about 25 to 45 KB)
+site/img/shops/<sha12>.logo.webp the logo, 192 px wide max, WebP (about 3 to 10 KB; transparent kept)
+site/img/shops/t/<sha12>.webp    the photo's thumb, 160 px wide, for pins and list rows (about 4 to 8 KB)
+```
+
+`data/shop-images.json` maps each shop id to its assets: `{ source_url, page_url, host, fetched_at, kind: "logo"|"photo",
+width, height, bytes, sha, file }`. The slim detail row (`site/data/shops/<ST>.json`) carries
+`images: { logo: "<sha12>.logo.webp", photo: "<sha12>.webp" }` **only when the file exists**. Originals are never written to the
+repo (they are held in memory, redrawn, discarded). Files nothing points at are pruned. The path is therefore per image, not
+per shop, which keeps files and bytes bounded by distinct brands, not by locations.
+
+### Rung 1, the fetcher
+
+`ingest/lib/shops/images.js` (pure picking and rejecting, fixtures) + `ingest/shops-images.js`, runner `npm run shops:images`.
+
+* Order: US site shops with an own-site URL, state by state (largest first), then pop-up brands with an own site.
+* One GET of the page per distinct URL (HTML only, `createFetcher`, robots, 1 request/host/step, 3 s gap, per-run cap
+  `--limit`, default 150 fetches). One image download per chosen asset (same robots check, 6 MB cap, jpg/png/webp/gif first frame
+  read by Chrome, no SVG).
+* **Logo order:** JSON-LD `Organization.logo` / `logo` (string or ImageObject), then `apple-touch-icon` (largest) or a large
+  `icon` (>= 120 px declared), then an `<img>` whose alt, class, id or filename says `logo` (in the header first).
+* **Photo order:** `og:image` (`og:image:secure_url`), `twitter:image`, JSON-LD `image`, then the largest hero-like `<img>`
+  (declared or measured, >= 400 px wide).
+* **Rejected** (each counted by reason in the report): tracking pixels and anything under 120 px (logo) / 400 px (photo) wide or
+  under 4 KB; SVG and sprites; generic platform defaults (Square, Toast, Wix, Squarespace, Shopify placeholders and their
+  default social-share art, GoDaddy and Weebly stock, favicon-only, "no-image", "placeholder", "default", "coming-soon");
+  Meta, Google, Yelp and Tripadvisor hosts; a logo that is the photo (same bytes); a photo whose sha appears under **different
+  brands** (same sha under the same brand/host is a chain and is fine); pictures that are mostly one flat colour; a page that
+  redirects to a social or aggregator host.
+* **Skip:** an asset fetched in the last 30 days; a shop on `data/shop-images-blocked.json` (takedowns); robots-blocked hosts
+  are remembered for 30 days.
+* `--dry` prints what would be fetched and picked; nothing is written.
+* Re-encoding uses the existing Chrome canvas (`tools/shrink-images.js`, extended to write `image/webp` and to cap by width), so
+  there is no new dependency.
+* Tests: HTML fixtures per platform (Shopify, Squarespace, Wix, Toast, Square, a plain site, a Meta-only page), picker,
+  rejecter, dedupe, 30-day skip, takedown skip.
+
+### Rung 2, show them
+
+* **Logo** replaces the initials tile in the card header (`.mm-shop-art`) when `images.logo` exists; the tile stays the fallback
+  and also shows while the logo loads. 44 px, `width`/`height` set, `loading="lazy"`, `decoding="async"`.
+* **Photo** goes where `photoHtml()` already shows the shop's picture, from our own origin (`/img/shops/<sha12>.webp`), with
+  `width` and `height` (no layout shift), lazy, and the caption **"Photo: brand site"** linking to the source page, with the
+  existing credit as the fallback. A hotlinked `image_url` is used only when we have no local copy.
+* **Pins and list rows** use the thumb (160 px) from `shops-photos.json`, which also gets **smaller** (a 22-character file name
+  instead of a 100 to 200 character CDN URL); the 30-picture loader rules stay. Net effect on the perf gate: own-origin bytes up
+  by a few KB a card, third-party photo bytes (the full-size hotlinks: 1 MB each) down.
+* **Takedown:** the report form gains a shop mode, `report/?shop=<id>`, with the reason **"Remove my image"** (also "Wrong image",
+  "Other"). `validateReport` accepts `shop` (via `shopIdOf`) next to `event`; stored as `report:<id>` with `shop` and `reason:
+  "remove-image"`. `npm run shops:images -- --takedowns` reads `GET /api/queue?kinds=report` (needs the intake token, like the
+  other readers), writes `data/shop-images-blocked.json`, deletes the files and the references, and rebuilds the slim files. A
+  "Photo: brand site / Remove my image" pair sits under every credited photo. Owners can also write to the contact address
+  already in the site footer; the same blocklist applies.
+* **City, brand and world pages.** Logo beside the listing (a 32 px `<img class="pg-logo" alt="">`) only if the lastmod does not
+  move. City and state pages are template 2 and hashed by `seoParts` (head, headings, lead, JSON-LD, FAQ, `<main>` hrefs and
+  text): an `<img>` with an empty `alt` adds none of those, so their hash does not move. **Brand and world pages are hashed
+  whole**, so image markup would move every lastmod: `hashInput` gets an `IMG_RE` (like `FOLLOW_RE`, 2026-11-28) that sets
+  `<img class="pg-logo" ...>` aside, with a test that adding the logos changes no hash on a city, state, brand or world page.
+  JSON-LD gets no `image`/`logo` field in this lane (that would change SEO parts; it is a later, deliberate step).
+* Gates: card, shop, map, perf, SEO run as on `main` (the 4 known shop-gate cases excepted), plus a new card-gate fixture "logo and
+  photo". Screenshots at 390 and 1440 of a card with logo and photo, and of a city page row with a logo.
+
+### Rung 3, across America
+
+State batches, largest first: **CA, NY, TX, FL, WA, then IL, PA, NC, MA, OH, MI, NJ ...**, then pop-up brands. After every batch the
+report says: shops tried, distinct sites fetched, logos found, photos found, rejected and why (by reason), files and bytes added,
+duplicates. **A batch is held** (nothing committed from it) when more than 25% of its assets look like platform defaults or the
+same sha under different brands, and the command center is told why. Then the runner joins the daily as a bounded-slice step
+(`shops-images`, ~60 sites a day, oldest `fetched_at` first, soft step, `--limit` and a time cap), documented in
+`docs/DAILY-RUN.md`. `site/img/shops` is added to the daily's commit paths; the file count is checked against 20,000 by a test.
+
+## Expected counts (replaced by measured ones)
+
+| | Expected | Basis |
+|---|---|---|
+| US site shops with an own site | 3,849 | `data/shops.json` 2026-11-28 |
+| Distinct hosts (fetches) | 1,832 | the same rows grouped by host; page URLs may be more where a chain has per-location pages |
+| Pop-up brands with an own site | 254 (220 hosts) | `site/data/brands.json` |
+| Photos found | about 1,250 hosts (about 3,000 shop rows) | 67% of rows already have an `og:image`; a few more from JSON-LD; fewer after rejecting platform defaults |
+| Logos found | about 950 hosts (about 2,600 rows) | JSON-LD logo and apple-touch-icon are common but many are platform defaults or favicons |
+| Rejected | 20 to 30% of candidates | defaults, too small, SVG, duplicates, robots |
+| Files added | about 3,200 (950 logos + 1,250 photos + 1,250 thumbs) | site goes from 6,275 to about 9,500 of 20,000 |
+| Bytes added | about 55 MB (photo 35 KB, thumb 6 KB, logo 6 KB) | site goes from 113 MB to about 170 MB; shops-photos.json shrinks from 460 KB |
+| Pop-up brands with own-site assets | about 150 | |
+
+## Open decisions (made here, reported to the command center)
+
+1. Content-addressed storage instead of `<id>/` folders (above).
+2. Brand `picture` values on Instagram CDNs are not ours to remove in this lane, but they break rule 1 as written; whoever owns
+   brand pictures should decide whether an own-site photo replaces them. Rung 2 will prefer our own-site photo over them on brand
+   cards only if the command center says so.
+3. No new dependency: WebP comes from the headless Chrome the repo already uses.
