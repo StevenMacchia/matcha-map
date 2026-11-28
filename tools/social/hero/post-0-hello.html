@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Hello post: Matcha Map's own first post. The hero is a real crop of the live map over Manhattan, Brooklyn and Jersey City
+     (matchamap.app at 40.728,-73.99 z12.6, 256 pins in view, assets/map-nyc.png), app chrome hidden, nothing redrawn.
+     Mattie waves from the seam, so the signature is the name only. Counts go in the caption.
+     Words on the image: 8 (Hello from Matcha Map, Every matcha near you., matchamap.app). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--cream); }
+  .map { left: 0; top: 0; width: 1080px; height: 860px; object-fit: cover; object-position: 50% 42%; display: block; }
+  .seam { left: 0; top: 858px; width: 1080px; height: 4px; background: var(--matcha); }
+  .mattie { left: 742px; top: 612px; width: 280px; height: 280px; }
+  .kicker { left: 72px; top: 912px; color: var(--matcha); }
+  .h1 { left: 66px; top: 968px; font-size: 132px; line-height: 1; color: var(--ink); white-space: nowrap; letter-spacing: -0.02em; }
+  .h2 { left: 66px; top: 1100px; font-size: 132px; line-height: 1; color: var(--matcha); white-space: nowrap; letter-spacing: -0.02em; }
+  .url { right: 72px; top: 1252px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-nyc.png" alt="">
+  <div class="seam"></div>
+  <svg class="mattie" viewBox="0 0 64 64"><use href="#m-wave" width="64" height="64"/></svg>
+  <p class="label kicker" data-blk>Hello from Matcha Map</p>
+  <p class="disp h1" data-blk>Every matcha</p>
+  <p class="disp it h2" data-blk>near you.</p>
+  <p class="label url" data-blk>matchamap.app</p>
+</div></body></html>

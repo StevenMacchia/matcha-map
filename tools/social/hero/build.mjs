@@ -40,23 +40,24 @@ export function inline(html) {
 }
 
 const want = process.argv.slice(2);
-const posts = fs.readdirSync(HERE).filter((f) => /^post-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, ""))
+const posts = fs.readdirSync(HERE).filter((f) => /^(post|avatar)-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, ""))
   .filter((p) => !want.length || want.includes(p)).sort();
 fs.mkdirSync(OUT, { recursive: true });
-const jobs = posts.map((p) => ({ html: inline(fs.readFileSync(path.join(HERE, p + ".html"), "utf8")), out: path.join(OUT, p + ".png"), size: "feed" }));
+SIZES.avatar = [1080, 1080]; // profile pictures (avatar-*.html), square; Instagram shows them in a circle
+const jobs = posts.map((p) => ({ html: inline(fs.readFileSync(path.join(HERE, p + ".html"), "utf8")), out: path.join(OUT, p + ".png"), size: p.startsWith("avatar-") ? "avatar" : "feed" }));
 const res = await renderPages(jobs);
 let bad = 0;
 for (const r of res) {
   const c = r.check || {};
   const fails = ["small", "off", "cut", "overlap"].filter((k) => !c[k] || c[k].length);
-  if (!r.ok || fails.length || !(c.min >= 35.5)) bad++;
+  if (!r.ok || fails.length || !(c.min >= 35.5 || /avatar-/.test(r.out))) bad++;
   console.log(`${path.basename(r.out)}: ${r.ok ? "rendered" : "NOT rendered"}, smallest text ${c.min}px` +
     (fails.length ? `, FAIL ${JSON.stringify(Object.fromEntries(fails.map((k) => [k, c[k]])))}` : ", no overlap, no overflow"));
 }
 
 // contact sheet: the five side by side at 40%, with their names under them
 if (!want.length) {
-  const all = posts.map((p) => [p, path.join(OUT, p + ".png")]).filter(([, f]) => fs.existsSync(f));
+  const all = posts.filter((p) => p.startsWith("post-")).map((p) => [p, path.join(OUT, p + ".png")]).filter(([, f]) => fs.existsSync(f));
   const W = 72 + all.length * (432 + 48) - 48 + 72, H = 72 + 540 + 96 + 48;
   SIZES.sheet = [W, H]; // a size for this sheet only; render.js is not edited
   const cells = all.map(([p, f], i) => `<figure style="position:absolute;left:${72 + i * 480}px;top:72px;margin:0;width:432px">

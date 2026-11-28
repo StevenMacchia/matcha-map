@@ -46,6 +46,7 @@ const html = `<!doctype html>
 body { margin: 0; background: var(--cream); color: var(--ink); font: 500 16px/1.45 "Instrument Sans", system-ui, sans-serif; }
 header { max-width: 1040px; margin: 0 auto; padding: 40px 24px 8px; }
 h1 { font: italic 400 48px/1 "Fraunces", serif; margin: 0 0 12px; letter-spacing: -0.02em; }
+.av { display: flex; align-items: center; gap: 16px; margin: 0 0 16px; font-weight: 600; } .av img { border-radius: 50%; } .av a { color: var(--matcha); }
 .how { margin: 0; color: #5b4a40; }
 .how b { color: var(--ink); }
 .post { max-width: 1040px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: 400px 1fr; gap: 40px; border-top: 1px solid rgba(42,29,22,.18); }
@@ -69,6 +70,7 @@ h2 { font: 500 32px/1.1 "Fraunces", serif; margin: 6px 0 18px; letter-spacing: -
 <body>
 <header>
   <h1>Posting kit</h1>
+  <p class="av"><img src="data:image/png;base64,${b64("out/avatar-matchamap.png")}" alt="Matcha Map profile picture" width="96" height="96"><a download="matchamap-profile.png" href="data:image/png;base64,${b64("out/avatar-matchamap.png")}">Save profile picture</a></p>
   <p class="how"><b>1.</b> Press the green button: the caption is copied and the image saved (on a phone, the share sheet opens; pick Instagram). <b>2.</b> New post in Instagram, add the image. <b>3.</b> Paste the caption. The rows under each caption give the collaborator to invite, the accounts to tag in the photo, the location and the alt text.</p>
 </header>
 ${items}

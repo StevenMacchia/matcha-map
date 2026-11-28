@@ -1,6 +1,15 @@
 {
-  "note": "Captions, tags and posting extras for the five hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating).",
+  "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating).",
   "posts": [
+    {
+      "id": "post-0-hello",
+      "title": "Hello: Matcha Map's own first post",
+      "collab": [],
+      "tag": [],
+      "location": "New York, New York",
+      "alt": "The Matcha Map map over Manhattan, Brooklyn and Jersey City, dense with matcha shop and pop-up pins, with Mattie the matcha cup waving. Text: Hello from Matcha Map. Every matcha near you. matchamap.app",
+      "caption": "Hi, we're Matcha Map. We put every matcha spot we could find on one map: over 3,900 matcha shops and cafés around the US, plus the pop-ups coming up and when and where they are.\n\nIt's at matchamap.app, link in bio. If your favorite spot or pop-up isn't on there yet, leave it in the comments.\n\nThat's NYC on the map right now.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanyc #nycfood #matchalatte #matchalover"
+    },
     {
       "id": "post-6-saiko",
       "title": "Pop-up: Saikō Matcha House, Sat 28 Nov (first post)",

@@ -64,4 +64,4 @@ The drawings (drink cartoons, Mattie) keep their own colours. Brand photos and l
 
 ## Banned
 
-Rounded boxes, and boxes inside boxes. Pills, badge chips, tag rows. Tile grids. "Link in bio" footers and handle bars. Rotating pastel palettes and per-day themes. Emoji on the image. Drop shadows, glows, gradients used as decoration, stickers, confetti, sparkles. Centred-everything layouts. Anything that reads as a template or generic SaaS (cards with icons, stat tiles, three-up feature rows).
+Rounded boxes, and boxes inside boxes. Pills, badge chips, tag rows. Tile grids. "Link in bio" footers and handle bars. Rotating pastel palettes and per-day themes. Emoji on the image. Drop shadows, glows, gradients used as decoration, stickers, confetti, sparkles. Centred-everything layouts. Anything that reads as a template or generic SaaS (cards with icons, stat tiles, three-up feature rows). Anything that looks or reads AI-made (the account was flagged for it once): no generated images, only brand photos, real map crops and the drawn art; captions written the way a person types them, with no em dashes and no "discover / elevate / journey / dive in" copy.
