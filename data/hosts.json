@@ -247,12 +247,15 @@
       "state": "NC",
       "address": "411 W Morgan St, Raleigh, NC 27603",
       "website": "https://www.morganfoodhall.com/",
-      "source_url": "https://www.instagram.com/morganstreetfoodhall/ (handle given by the owner 2026-11-29; address from https://downtownraleigh.org/go/morgan-street-food-hall and https://www.visitraleigh.com/listing/morgan-street-food-hall/70169/)",
+      "source_url": "https://downtownraleigh.org/go/morgan-street-food-hall",
       "checked": "2026-11-29",
       "aliases": [
         "Morgan Street Food Hall",
         "Morgan Street"
-      ]
+      ],
+      "notes": "Handle given by the owner on 2026-11-29 (the site renders by script). Address also on https://www.visitraleigh.com/listing/morgan-street-food-hall/70169/",
+      "schedule_kind": null,
+      "schedule_url": null
     },
     {
       "name": "Fenton",
@@ -261,13 +264,16 @@
       "state": "NC",
       "address": "21 Fenton Main St, Cary, NC 27511",
       "website": "https://www.fentonnc.com/",
-      "source_url": "https://www.instagram.com/fentonnc/ (handle given by the owner 2026-11-29; address from https://www.visitraleigh.com/listing/fenton/74357/)",
+      "source_url": "https://www.visitraleigh.com/listing/fenton/74357/",
       "checked": "2026-11-29",
       "aliases": [
         "Fenton",
         "Fenton Square",
         "Fenton Main Street"
-      ]
+      ],
+      "notes": "Handle given by the owner on 2026-11-29 (fentonnc.com answers 403 to fetches).",
+      "schedule_kind": null,
+      "schedule_url": null
     }
   ]
 }
