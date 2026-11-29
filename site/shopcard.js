@@ -204,7 +204,24 @@ export function addressLine(s, ctx) {
 // A picture the shop's record carries: image_url with image_credit ("Photo: <shop> website", from the pipeline), the
 // credit as a caption under the photo; neither shows unless both are there. The older { local, url, credit } shape that
 // events use still works, credit on the photo.
+// The shop's own logo and photo kept on this site (ingest/shops-images.js, docs/IMAGES.md): s.images = { logo, photo, thumb, src } with bare
+// file names under img/shops/, src the page they were taken from. Only a well-formed name is used.
+const IMG_NAME = /^(?:t\/)?[0-9a-f]{12}(?:\.logo)?\.webp$/;
+const ownImg = (s, k, ctx) => { const f = s && s.images && s.images[k]; return typeof f === "string" && IMG_NAME.test(f) ? (ctx.base || "") + "img/shops/" + f : ""; };
+function logoHtml(s, ctx) { const u = ownImg(s, "logo", ctx); return u ? `<img class="mm-shop-logo" src="${esc(u)}" alt="" width="52" height="52" loading="lazy" decoding="async">` : ""; }
+function ownPhotoHtml(s, ctx) {
+  const u = ownImg(s, "photo", ctx);
+  if (!u) return "";
+  const page = safeUrl(s.images.src), host = hostOf(page);
+  // the credit text the record already had ("Photo: <shop> website"), else "Photo: brand site"; it links to the page the picture was taken from
+  const text = typeof s.image_credit === "string" && /^Photo:/.test(s.image_credit.trim()) ? s.image_credit.trim() : "Photo: brand site";
+  const credit = page ? `<a href="${esc(page)}" target="_blank" rel="noopener"${host ? ` title="${esc(host)}"` : ""}>${esc(cut(text, 80))}</a>` : esc(cut(text, 80));
+  const remove = s.id ? ` <a class="mm-shop-remove" href="${esc((ctx.base || "") + "report/?shop=" + encodeURIComponent(String(s.id)) + "&reason=remove-image")}" rel="nofollow">Remove my image</a>` : "";
+  return `<figure class="mm-shop-fig"><div class="mm-shop-photo"><img src="${esc(u)}" alt="${esc("Photo of " + s.name)}" width="560" height="420" loading="lazy" decoding="async"></div><figcaption class="mm-shop-cap">${credit}${remove}</figcaption></figure>`;
+}
 function photoHtml(s, ctx) {
+  const own = ownPhotoHtml(s, ctx);
+  if (own) return own;
   // the page only loads https pictures (CSP img-src): an http address is asked for over https
   const url = safeUrl(typeof s.image_url === "string" ? s.image_url.replace(/^http:\/\//i, "https://") : ""), credit = typeof s.image_credit === "string" ? s.image_credit.trim() : "";
   if (url && credit) {
@@ -235,8 +252,8 @@ function popsHereHtml(list) {
 export function shopCardHtml(s, ctx = {}) {
   if (!s || !s.name) return "";
   const now = ctx.now instanceof Date ? ctx.now : new Date();
-  const name = String(s.name), addr = addressLine(s, ctx), serves = isServes(s);
-  const head = `<div class="mm-shop-head"><span class="mm-shop-art${serves ? " mm-shop-art-sv" : ""}" data-char="s-shop" aria-hidden="true"></span><div class="mm-shop-id">` +
+  const name = String(s.name), addr = addressLine(s, ctx), serves = isServes(s), logo = logoHtml(s, ctx);
+  const head = `<div class="mm-shop-head"><span class="mm-shop-art${serves ? " mm-shop-art-sv" : ""}${logo ? " mm-shop-art-logo" : ""}" data-char="s-shop" aria-hidden="true">${logo}</span><div class="mm-shop-id">` +
     `<h3 class="mm-shop-name">${esc(cut(name, 80))}</h3>` + (serves ? `<div class="mm-shop-kinds"><p class="mm-shop-kind">Cafe</p><p class="mm-shop-sv">Matcha on the menu</p></div>` : `<p class="mm-shop-kind">Matcha shop</p>`) + `</div></div>` +
     (addr ? `<p class="mm-shop-addr">${esc(cut(addr, 140))}</p>` : "") +
     (typeof s.note === "string" && s.note.trim() ? `<p class="mm-shop-note">${esc(cut(s.note, 120))}</p>` : "");

@@ -17,6 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { shardKey, countryOf, tzOf } from "./country.js";
+import { shopImageRefs } from "./shops/image-refs.js";
 
 // `country` rides in the slim row only outside the US (a row with none is a US row), so the US slim list is byte for byte as before.
 export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tz", "tier", "opening_hours"];
@@ -45,6 +46,18 @@ export function detailRow(s) {
   return o;
 }
 
+// The card's details with the shop's own pictures kept on this site (docs/IMAGES.md; im from ingest/lib/shops/image-refs.js, only for files that
+// exist): images { logo, photo, thumb, src } (bare file names under img/shops/, src the page they were taken from); the pictures stand in for the
+// hotlinked original, so image_url is left out when there is a local photo. The credit text stays.
+export function detailFor(s, im) {
+  const d = detailRow(s);
+  if (im && im.photo) delete d.image_url;
+  if (im) d.images = { ...(im.logo ? { logo: im.logo } : {}), ...(im.photo ? { photo: im.photo } : {}), ...(im.thumb ? { thumb: im.thumb } : {}), src: im.credit.page_url };
+  return d;
+}
+// The pin's picture: the local thumb (a path on this site), else the hotlinked address, else none.
+export const photoFor = (s, im) => (im && im.thumb ? "img/shops/" + im.thumb : has(s.image_url) ? s.image_url : undefined);
+
 // The site layer from data/shops.json: { generated, attribution, shops } with every field.
 export function readSiteShops(root = ".") {
   const src = path.join(root, "data", "shops.json");
@@ -57,12 +70,13 @@ export function readSiteShops(root = ".") {
 export function writeSiteShops(doc, root = ".") {
   const dir = path.join(root, "site", "data"), sd = path.join(dir, "shops");
   fs.mkdirSync(sd, { recursive: true });
-  const rows = doc.shops || [], byState = {}, photos = {};
+  const rows = doc.shops || [], byState = {}, photos = {}, own = shopImageRefs(root).shops;
   for (const s of rows) {
     const k = shardName(s);
-    const d = detailRow(s);
+    const im = own.get(s.id), d = detailFor(s, im);
     if (Object.keys(d).length) (byState[k] = byState[k] || {})[s.id] = d;
-    if (has(s.image_url)) photos[s.id] = s.image_url;
+    const ph = photoFor(s, im);
+    if (ph) photos[s.id] = ph;
   }
   const head = { generated: doc.generated, attribution: doc.attribution };
   fs.writeFileSync(path.join(dir, "shops.json"), JSON.stringify({ ...head, shops: rows.map(slimRow) }) + "\n");

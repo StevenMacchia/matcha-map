@@ -113,7 +113,9 @@ const FONT_PRELOADS_RE = /<link rel="preload" href="\/fonts\/mplus-rounded-1c-la
 const FONT_LINK_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">';
 // the footer's follow line (2026-11-28) is set aside too, so adding it moved no plain page's lastmod
 const FOLLOW_RE = /<p class="pg-follow">[\s\S]*?<\/p>/;
-const asBefore = (html) => html.replace(FOLLOW_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
+// a shop's or brand's own logo beside a listing (2026-11-28, docs/IMAGES.md) is an <img class="pg-logo" alt="">: it carries no words and no link, and is set aside the same way
+const LOGO_RE = /<img class="pg-logo"[^>]*>/g;
+const asBefore = (html) => html.replace(FOLLOW_RE, "").replace(LOGO_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
 const tokens = (t) => t.replace(UPDATED_RE, `$1 ${UPDATED}`).replace(WIN_RE, WIN);
 
 // ---- what a search engine reads from a page (the city-page freeze, test/city-page-seo-freeze.test.js) ----

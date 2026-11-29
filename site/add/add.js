@@ -31,6 +31,17 @@
     });
   } catch (e) { /* old browser: no prefill */ }
 
+  // Report a problem is for a pop-up (?event=) or for a picture on a shop or brand card (?shop= or ?brand=, from "Remove my image"):
+  // each shows only its own reasons.
+  var imageReport = form.id === "report-form" && !!((form.elements.shop && form.elements.shop.value) || (form.elements.brand && form.elements.brand.value));
+  if (form.id === "report-form") {
+    Array.prototype.forEach.call(form.querySelectorAll("#reason option"), function (o) {
+      var img = o.hasAttribute("data-image"), pop = /^(wrong-date|wrong-place|cancelled|not-matcha)$/.test(o.value);
+      if (imageReport ? pop : img) o.remove();
+    });
+    if (imageReport) { var lead = document.querySelector(".fm-lead"); if (lead) lead.textContent = "Tell Mattie what is wrong with this picture. We take it down when the owner asks."; }
+  }
+
   // Alerts: fill the city picker from the site's top cities; a ?city= for any other listed city adds that one.
   var pick = form.querySelector("select[data-cities]");
   if (pick && window.CITY_LIST) {
@@ -78,7 +89,7 @@
       need("city", "City and state, like Austin, TX.");
       if (value("end") && !value("start")) e.start = "Add the start time too.";
     }
-    if (form.id === "report-form") { need("reason", "Pick what is wrong."); need("event", "Open this page from a pop-up card."); if (value("reason") === "other") need("details", "Tell us a little."); }
+    if (form.id === "report-form") { need("reason", "Pick what is wrong."); if (!imageReport) need("event", "Open this page from a pop-up card."); if (value("reason") === "other") need("details", "Tell us a little."); }
     if (form.id === "claim-form") { need("brand", "Which brand?"); need("handle", "Add the handle."); need("role", "What is your role there?"); need("email", "We need an email to reply to."); need("proof", "Add a link that shows it is yours."); if (value("proof") && !/^https?:\/\/\S+\.\S+/i.test(value("proof"))) e.proof = "That link needs to start with https://";
       if (value("menu").split(/\n/).filter(function (l) { return l.trim(); }).length > 40) e.menu = "Up to 40 lines, please.";
       if (value("menu_url") && !/^https?:\/\/\S+\.\S+/i.test(value("menu_url"))) e.menu_url = "That link needs to start with https://"; }

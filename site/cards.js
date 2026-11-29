@@ -623,6 +623,12 @@ function brandFacts(brand, ctx) {
     fol: followersWord(b.followers), web: safeUrl(brand.website || b.website),
     city: brand.home_city || b.home_city || "", state: brand.home_state || b.home_state || "" };
 }
+// "Photo: brand site" under a brand card whose picture is one kept from the brand's own website (picture_local under img/shops/), with the way to ask for it to go.
+function ownPicCredit(b, h, base) {
+  const page = safeUrl(b && b.picture_page);
+  if (!page || !/^img\/shops\/t\/[0-9a-f]{12}\.webp$/.test(String(b.picture_local || ""))) return "";
+  return `<p class="mm-piccredit"><a href="${esc(page)}" target="_blank" rel="noopener">Photo: brand site</a>${h ? ` <a class="mm-shop-remove" href="${esc(base)}report/?brand=${encodeURIComponent(h)}&amp;reason=remove-image" rel="nofollow">Remove my image</a>` : ""}</p>`;
+}
 export function brandCardHtml(brand, events = [], ctx = {}) {
   brand = brand || {};
   const F = brandFacts(brand, ctx), { h, b, name, pic, kind, web } = F, base = ctx.base || "/";
@@ -657,6 +663,7 @@ export function brandCardHtml(brand, events = [], ctx = {}) {
     }).join("")}</ul></section>` : "") +
     (up.length ? "" : `<p class="mm-nodates">No upcoming dates posted</p>`) +
     `<div class="mm-acts">${links.join("")}</div>` +
+    ownPicCredit(b, h, base) +
     `<p class="mm-foot"><a class="mm-report mm-claim" href="${esc(claim)}">${ICON.flag}<span>Claim this page</span></a></p></article>`;
 }
 // The list row for a brand: picture (or the initial), name, kind, and the followers word or else the bio line.

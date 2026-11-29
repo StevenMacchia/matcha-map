@@ -1,6 +1,7 @@
 // Brand facts for the card: site/data/brands.json, one entry per Instagram handle the Graph API has read.
 // Built from data/watchlist.json (what recordGraph stored) and data/sources.json (kind, home city). Nothing is fetched here.
 import fs from "node:fs";
+import { shopImageRefs } from "../shops/image-refs.js";
 import path from "node:path";
 
 export const OUT = "site/data/brands.json";
@@ -122,7 +123,31 @@ export function buildBrands(wl, sources, now = new Date()) {
   return { generated: new Date(now).toISOString(), brands };
 }
 
+// A pop-up brand's own-website photo (ingest/shops-images.js, docs/IMAGES.md) replaces its Instagram-hosted picture on the cards and pins:
+// picture_local is the thumb on this site, picture_page the page it was taken from (the credit). The Meta address stays in `picture` (the
+// SEO counts read it) until a brand has none of its own; a brand with no own-site photo keeps what it had.
+export function applyOwnPictures(data, root = ".") {
+  const refs = shopImageRefs(root).brands;
+  for (const b of data.brands || []) {
+    const r = refs.get(b.handle);
+    if (r && r.thumb) { b.picture_local = "img/shops/" + r.thumb; b.picture_page = r.credit.page_url; }
+    else { delete b.picture_local; delete b.picture_page; }
+  }
+  return fitBudget(data);
+}
+// The file stays under MAX_BYTES (test/brands.test.js, the first-paint budget): when the own pictures push it over, the lowest-followed brands lose their
+// latest posts first, one post at a time, until it fits.
+export function fitBudget(data) {
+  let size = Buffer.byteLength(JSON.stringify(data));
+  if (size <= MAX_BYTES) return data;
+  for (const b of [...(data.brands || [])].filter((x) => (x.recent || []).length).sort((x, y) => (x.followers || 0) - (y.followers || 0))) {
+    while ((b.recent || []).length && size > MAX_BYTES) { size -= Buffer.byteLength(JSON.stringify(b.recent[b.recent.length - 1])) + 1; b.recent = b.recent.slice(0, -1); }
+    if (size <= MAX_BYTES) break;
+  }
+  return data;
+}
 export function writeBrands(data, file = OUT) {
+  applyOwnPictures(data);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, JSON.stringify(data) + "\n");
   return file;

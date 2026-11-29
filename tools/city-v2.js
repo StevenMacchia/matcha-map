@@ -80,6 +80,8 @@ ${menu}${note}
 </li>`;
 }
 
+// The shop's own logo (docs/IMAGES.md) over its initials tile: the initials stay in the markup and the logo is an <img class="pg-logo" alt=""> that tools/seo-lib.js sets aside, so a page's words, links and lastmod do not move.
+const ownLogoTag = (H, s) => { const f = H.ownLogo && H.ownLogo(s.id); return f ? `<img class="pg-logo" src="/img/shops/${H.esc(f)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : ""; };
 function shopCardV2(H, x, { s, km: dd }) {
   const w = H.safeUrl(s.website);
   const rules = H.parseOpeningHours(s.opening_hours);
@@ -91,7 +93,7 @@ function shopCardV2(H, x, { s, km: dd }) {
   const pour = pick.length ? `<div class="cv-pour"><span class="cv-pour-h">What they pour</span><ul>${pick.map(({ m, slug }) => `<li>${slug ? `<img src="/art/${H.esc(x.art.drinks[slug].file)}" alt="" width="44" height="44" loading="lazy" decoding="async">` : `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-pour"/></svg>`}<span>${H.esc(m.name)}</span></li>`).join("")}</ul></div>` : "";
   const go = isFinite(s.lat) && isFinite(s.lng) ? `<a class="cv-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lng}" rel="noopener">Directions</a>` : "";
   return `<li class="cv-shop">
-<div class="cv-shop-head"><span class="cv-init cvt${hashStr(s.name) % 3}" aria-hidden="true">${H.esc(initials(s.name))}</span><div class="cv-shop-id"><strong>${w ? `<a href="${H.esc(w)}" rel="noopener">${H.esc(s.name)}</a>` : H.esc(s.name)}</strong> <span class="pg-dim">${Math.round(dd / H.KM_PER_MI)} mi</span><br>${H.esc(s.address || "")}</div></div>
+<div class="cv-shop-head"><span class="cv-init cvt${hashStr(s.name) % 3}" aria-hidden="true">${H.esc(initials(s.name))}${ownLogoTag(H, s)}</span><div class="cv-shop-id"><strong>${w ? `<a href="${H.esc(w)}" rel="noopener">${H.esc(s.name)}</a>` : H.esc(s.name)}</strong> <span class="pg-dim">${Math.round(dd / H.KM_PER_MI)} mi</span><br>${H.esc(s.address || "")}</div></div>
 ${hours ? `<p class="cv-hours"><span class="pg-dim">Hours: ${H.esc(hours)}</span></p>` : ""}
 ${pour}${go ? `<p class="cv-acts">${go}</p>` : ""}
 </li>`;
