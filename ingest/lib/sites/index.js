@@ -124,7 +124,9 @@ const N2 = [reddit, mastodon, gnews, ticketmaster, eventbriteApi, yelpEvents];
 SITES.push(...N2);
 NAMES.push(...N2.map((s) => s.name));
 // Third Population window: a pop-up brand's own website, read for an "Upcoming Events" block (the Saikō shape). Items belong to the real source.
+// Own-sites lane (2026-11-29): beacons reads Beacons pages first (its own-site links feed ownsites), then ownsites reads the brand sites.
+import * as beacons from "./beacons.js";
 import * as ownsites from "./ownsites.js";
-SITES.push(ownsites);
-NAMES.push(ownsites.name);
-export const REVIEW_ONLY = new Set(["reddit", "mastodon", "gnews", "yelpevents", "roundups", "ownsites"]);
+SITES.push(beacons, ownsites);
+NAMES.push(beacons.name, ownsites.name);
+export const REVIEW_ONLY = new Set(["reddit", "mastodon", "gnews", "yelpevents", "roundups", "ownsites", "beacons"]);

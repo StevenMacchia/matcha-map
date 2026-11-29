@@ -29,7 +29,8 @@ One post per file in `data/inbox/`. First line is the post URL (optional), the r
 - Meetup: public search for "matcha" in each listed city. The hosting group is the organizer.
 - Allevents.in: the matcha page of each listed city. Confidence is at most `likely`; an event another site has is dropped by title and day.
 - Eventbrite, Allevents and Meetup walk the city list in population order, `CRAWL_CITIES_PER_RUN` cities a run (default 150), from a cursor in `.cache/crawl-state.json`. About seven runs cover every city. A city with a 404 or no matcha events is left alone for 7 days.
-- Linktree: `linktr.ee/robots.txt` disallows every bot it does not name, so Linktree pages are skipped. Beacons allows crawling; no source is on it yet.
+- Linktree: `linktr.ee/robots.txt` disallows every bot it does not name, so Linktree pages are skipped. Beacons (`ingest/lib/sites/beacons.js`, 2026-11-29): robots.txt allows everything, but the profile pages answer HTTP 403 from Cloudflare to the project fetcher; the run stops at the first 403 and nothing is worked around. When a page does answer, dated link titles are items, schedule and ICS links are leads, and own-site links feed the own-site reader through `.cache/beacons-sites.json`.
+- Own sites (`ingest/lib/sites/ownsites.js`): every brand site we know (sources with a website, watching accounts with a profile website, own-site links off Beacons pages), 60 hosts a run from `.cache/ownsites-state.json`, oldest read first; `npm run discover -- --only ownsites --plan` shows the run without fetching. Finds go to `data/review/`; `npm run ingest` promotes confirmed and likely ones.
 - Skipped on purpose: Yelp's own event pages (robots), Posh (client-rendered, disallowed API), Partiful (private invite links), Resident Advisor (club music).
 
 ## Open data, markets, feeds
