@@ -120,7 +120,8 @@ export function sync({ cwd = process.cwd(), dry = false, log = console.log } = {
   const moved = [];
   const aside = (p) => { const to = path.join(keep, "untracked", p); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.renameSync(path.join(cwd, p), to); moved.push([p, to]); };
   for (const p of blockers) aside(p);
-  if (dirty.length) { const c = git(["checkout", "--", ...dirty]); if (c.status !== 0) return stop(`git checkout failed: ${(c.stderr || "").trim()}; local copies are in ${keep}`); act(`checked out ${dirty.length} file(s)`); }
+  // Paths go to git through stdin, NUL-separated: on 2026-11-29 1,026 dirty paths made a 33,589-character command line, over the Windows 32K cap, and git never ran.
+  if (dirty.length) { const c = git(["checkout", "--pathspec-from-file=-", "--pathspec-file-nul", "--"], { input: dirty.join("\0") }); if (c.status !== 0) return stop(`git checkout failed: ${(c.stderr || "").trim()}; local copies are in ${keep}`); act(`checked out ${dirty.length} file(s)`); }
   let m = git(["merge", "--ff-only", "origin/main"]);
   if (m.status !== 0) {
     // Paths git itself names as in the way (indented lines of its message) are moved aside once and the fast-forward is retried.
