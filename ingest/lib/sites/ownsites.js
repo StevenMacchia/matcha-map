@@ -25,7 +25,7 @@ import { normCountry, sourceTz } from "../country.js";
 import { htmlToLines, decode } from "../html.js";
 import { needsMatchaFilter } from "../../adapters/mato.js";
 import { siteBudget, gate, skipped, hasMatcha, slugify } from "./common.js";
-import { platform, productsUrl, shopifyItems, readEventsPage, isEventsPath } from "./shop-events.js";
+import { platform, productsUrl, shopifyItems, readEventsPage, isEventsPath, explicitDates } from "./shop-events.js";
 
 export const name = "ownsites";
 export const host = "own sites";
@@ -38,11 +38,18 @@ export const CAP = 400;                 // network fetches a run, robots.txt inc
 // Not a brand's own site: social networks, link-in-bio pages (linktr.ee is closed to us by robots; beacons.ai has its own reader),
 // marketplaces, ticketing and event hosts read elsewhere, ordering, booking, payment, forms, link shorteners, maps and newsletters.
 const SKIP_HOST = /(^|\.)(instagram\.com|facebook\.com|fb\.com|tiktok\.com|threads\.net|youtube\.com|youtu\.be|x\.com|twitter\.com|pinterest\.com|snapchat\.com|spotify\.com|discord\.gg|discord\.com|twitch\.tv|linkedin\.com|linktr\.ee|beacons\.ai|linkin\.bio|hoo\.be|sprout\.link|bio\.site|lnk\.bio|tap\.bio|campsite\.bio|stan\.store|komi\.io|milkshake\.app|solo\.to|snipfeed\.co|eventbrite\.[a-z.]+|ma\.to|lu\.ma|luma\.com|partiful\.com|posh\.vip|eventeny\.com|sweatpals\.com|meetup\.com|allevents\.in|amazon\.com|a\.co|etsy\.com|shop\.app|shopmy\.us|bookshop\.org|hotplate\.com|toasttab\.com|doordash\.com|ubereats\.com|grubhub\.com|squareup\.com|sevenrooms\.com|opentable\.com|resy\.com|calendly\.com|venmo\.com|cash\.app|paypal\.com|paypal\.me|zelle\.com|ko-fi\.com|patreon\.com|gofundme\.com|forms\.gle|docs\.google\.com|google\.com|goo\.gl|tally\.so|jotform\.com|typeform\.com|tinyurl\.com|bit\.ly|wa\.me|t\.me|substack\.com|mailchi\.mp|getpie\.app|getpie\.at|apple\.com)$/i;
-const HEADING = /^(?:upcoming\s+)?(?:events?|pop[\s-]?ups?|markets?|appearances?|schedule|calendar|where to find us|come say hi|next up|what'?s next|upcoming)(?:\s+(?:events?|pop[\s-]?ups?|dates|appearances|schedule|calendar|markets?))?\s*:?$/i;
+// Rung 4 widened the heading words: "where we'll be", "catch us", "see you at", "find us irl", "upcoming dates", "this week(end)", "this month", "tour", "residency".
+const HEADING = /^(?:upcoming\s+)?(?:events?|pop[\s-]?ups?|markets?|appearances?|schedule|calendar|dates|tour|residenc(?:y|ies)|where to find us|where we(?:'|’)?(?:ll| will) be|find us(?: irl)?|catch us|see you (?:at|there|soon)|come say hi|next up|what'?s next|upcoming|this (?:week|weekend|month))(?:\s+(?:events?|pop[\s-]?ups?|dates|appearances|schedule|calendar|markets?))?\s*[:!]?$/i;
 const NEXT_SECTION = /^(?:about(?: us)?|shop|contact(?: us)?|menu|faq|our story|follow us|newsletter|subscribe|sign up|past events?|previous events?|catering|private events?|book(?:ing)?|gallery|press|reviews?|testimonials?|footer|cart|policies|shipping|returns|careers|blog|journal)\s*:?$/i;
-const EVENT_LINK = /(?:events?|upcoming|schedule|calendar|pop-?ups?|find-?us|markets?|appearances)/i;
+const EVENT_LINK = /(?:events?|upcoming|schedule|calendar|pop-?ups?|find-?us|markets?|appearances|where-?to-?find|locations?|visit)/i;
 const BLOCK_LINES = 14;
 const TIME = /\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)|\b\d{1,2}:\d{2}\b|\bnoon\b/i;
+// A standing day: "every Saturday", "Saturdays", "weekly", "first Sunday of the month" (the extractor reads no date from these; they are series).
+const WEEKDAY = "(sun|mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?)days?";
+const RECUR = new RegExp(`\\b(?:every|each)\\s+(?:other\\s+)?${WEEKDAY}|\\b(?:1st|2nd|3rd|4th|first|second|third|fourth|last)\\s+${WEEKDAY}\\s+of\\s+(?:the|every|each)\\s+month|\\b(?:sun|mon|tues|wednes|thurs|fri|satur)days\\b|\\bweekly\\b`, "i");
+const WD = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+export const SERIES_FILE = "data/series.json";
+export function readSeries(file = SERIES_FILE) { try { return JSON.parse(fs.readFileSync(file, "utf8")).series || []; } catch { return []; } }
 
 const hostOf = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.hostname.replace(/^www\./, "").toLowerCase() : null; } catch { return null; } };
 // A brand's own http site, or null (social, link-in-bio and marketplace hosts are not one).
@@ -135,6 +142,44 @@ function readWatchlist(file = "data/watchlist.json") {
   try { return JSON.parse(fs.readFileSync(file, "utf8")).accounts || []; } catch { return []; }
 }
 
+// Weekdays named in a recurrence line -> [0..6] (0 Sunday), the shape data/series.json uses.
+export function weekdaysOf(text) {
+  const out = new Set();
+  for (const m of String(text).matchAll(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*days?\b/gi)) out.add(WD.indexOf(m[1].toLowerCase()));
+  return [...out].filter((n) => n >= 0).sort();
+}
+// A standing-day line ("Overland Park Farmers Market | 8am-12pm | Every Saturday") -> a series lead for the human who keeps data/series.json,
+// or null when the line names no weekday and no time, or data/series.json already has an active series of that source whose venue or
+// recheck pattern the line names. Nothing is projected here: a series row needs a place a person has checked (docs/SERIES.md).
+export function seriesLead(text, source, pageUrl, series = []) {
+  if (!RECUR.test(text) || !TIME.test(text)) return null;
+  const days = weekdaysOf(text);
+  if (!days.length) return null;
+  const low = text.toLowerCase();
+  const known = series.find((s) => s.active !== false && s.source_id === source.id && [s.recheck?.pattern, ...String(s.venue || "").split(/[,(]/)].filter((w) => w && w.trim().length >= 4).some((w) => low.includes(w.trim().toLowerCase())));
+  if (known) return null;
+  return { source_id: source.id, url: pageUrl, kind: "series", found_via: "search", found_from: `ownsites:${source.id}`, weekdays: days, evidence: `${text} (weekly on ${days.map((d) => WD[d]).join(", ")}; add to data/series.json after checking the place)`.slice(0, 240) };
+}
+
+// Map links on a page -> [{text, place}]: the anchor text (often the venue) and the place the link's address carries
+// (Google Maps ?q=, /place/<name>, /search/<name>, /dir/<from>/<to>, Apple Maps ?q=, ?address=), decoded, or null.
+export function mapLinks(html) {
+  const out = [];
+  for (const m of String(html || "").matchAll(/<a\b[^>]*href=["']([^"']*(?:maps\.app\.goo\.gl|google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.apple\.com|goo\.gl\/maps)[^"']*)["'][^>]*>([\s\S]{0,160}?)<\/a>/gi)) {
+    const text = decode(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+    let place = null;
+    try {
+      const u = new URL(decode(m[1]));
+      const q = u.searchParams.get("q") || u.searchParams.get("query") || u.searchParams.get("address") || u.searchParams.get("daddr") || u.searchParams.get("destination");
+      const seg = /\/(?:place|search|dir)\/([^/@?]+)/.exec(u.pathname);
+      const raw = q || (seg ? decodeURIComponent(seg[1].split("/").pop()) : null);
+      if (raw && !/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(raw) && !/^(?:place_id|ChI)/i.test(raw)) place = raw.replace(/\+/g, " ").replace(/\s+/g, " ").trim();
+    } catch { /* not a URL */ }
+    if (text || place) out.push({ text, place });
+  }
+  return out;
+}
+
 // Same-host links on a page whose address or text names an events page, home first, at most two.
 export function eventLinks(html, pageUrl) {
   let base; try { base = new URL(pageUrl); } catch { return []; }
@@ -169,25 +214,54 @@ export function eventBlocks(lines) {
   return blocks;
 }
 
-// One page -> RawItems for a source. now is the reference day for year-less dates.
-export function readOwnPage(html, source, pageUrl, now = new Date()) {
+// A line plus a map link's place: when the text names the link's anchor text (the venue) and not the address the link carries, the
+// address is appended, so the extractor has a street to read.
+export function withMapPlace(text, maps) {
+  const low = text.toLowerCase();
+  for (const m of maps) {
+    if (!m.place || m.text.length < 3 || !low.includes(m.text.toLowerCase()) || low.includes(m.place.toLowerCase())) continue;
+    return `${text}, ${m.place}`;
+  }
+  return text;
+}
+
+// One page -> RawItems for a source. now is the reference day for year-less dates. opts.series: data/series.json rows (recurrence lines
+// become series leads in opts.leads, when given). A page whose address says events, pop-ups, schedule or calendar is read line by line
+// when it has no events heading of its own (a list, a table or cards on a dedicated page; the Shopify page body has no heading).
+export function readOwnPage(html, source, pageUrl, now = new Date(), opts = {}) {
   const cc = normCountry(source.home_country) || "US"; // a source abroad reads its dates on its own clock (international lane, rung 4)
   const tz = (cc !== "US" && sourceTz(source, cc)) || tzFor({ city: source.home_city, state: source.home_state }) || "America/New_York";
   const ref = refDate(now, tz);
-  const items = [], seen = new Set();
-  for (const block of eventBlocks(htmlToLines(html))) {
+  const items = [], seen = new Set(), maps = mapLinks(html);
+  const lines = htmlToLines(html);
+  const addLead = (l) => { const lead = seriesLead(l, source, pageUrl, opts.series || []); if (lead && !opts.leads.some((x) => x.evidence === lead.evidence)) opts.leads.push(lead); };
+  for (const block of eventBlocks(lines)) {
+    const used = new Set(); // a neighbour line travels with one dated line only
     block.forEach((l, i) => {
-      if (l.length > 300 || !findDates(l, ref).length) return;
+      if (l.length > 300) return;
+      // An explicit date only ("Nov 28", "11/28"): a bare weekday on a brand page is store hours or a standing day ("monday - friday 10am - 4pm"), never one event.
+      if (!explicitDates(l, ref).length) { if (opts.leads) addLead(l); return; }
       // The venue and the time often stand on their own lines: borrow the line before (if it has no date) and the one after (if it has none).
-      const before = i > 0 && !findDates(block[i - 1], ref).length && block[i - 1].length < 120 ? block[i - 1] : "";
-      const after = i + 1 < block.length && !findDates(block[i + 1], ref).length && block[i + 1].length < 120 ? block[i + 1] : "";
-      const text = [before, l, after].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+      const free = (j) => j >= 0 && j < block.length && !used.has(j) && !explicitDates(block[j], ref).length && block[j].length < 120;
+      const before = free(i - 1) ? block[i - 1] : "", after = free(i + 1) ? block[i + 1] : "";
+      const text = withMapPlace([before, l, after].filter(Boolean).join(" ").replace(/\s+/g, " ").trim(), maps);
       // A date alone is not an event: the printed text must also carry a time of day.
       if (seen.has(text) || !TIME.test(text)) return;
       if (needsMatchaFilter(source) && !hasMatcha(text, source.brand)) return;
       seen.add(text);
+      if (before) used.add(i - 1);
+      if (after) used.add(i + 1);
       items.push({ source_url: pageUrl, text, maxAheadDays: 60, handle: source.instagram || null, source_hint: source, ...(cc !== "US" ? { hints: { country: cc } } : {}) });
     });
+  }
+  if (!items.length && isEventsPath(pageUrl)) {
+    for (const it of readEventsPage(html, source, pageUrl, now)) {
+      const text = withMapPlace(it.text, maps);
+      if (seen.has(text) || (needsMatchaFilter(source) && !hasMatcha(text, source.brand))) continue;
+      seen.add(text);
+      items.push({ ...it, text, ...(cc !== "US" ? { hints: { country: cc } } : {}) });
+    }
+    if (opts.leads) for (const l of lines) if (l.length <= 300 && !explicitDates(l, ref).length) addLead(l);
   }
   return items;
 }
@@ -197,20 +271,27 @@ export async function discover(ctx) {
   const p = plan(ctx);
   if (!p.qualify) return skipped("no source or watch-list account has a website of its own that is not already read");
   const b = siteBudget(fetcher, name, cap);
-  const items = [];
+  const items = [], leads = [];
+  const series = ctx.series || readSeries();
   const stats = { qualify: p.qualify, hosts: 0, pages: 0, withBlock: 0, shopify: 0, square: 0, products: 0, skipped: [] };
   const stamp = new Date(now).toISOString();
+  // A host that answers 403 or 429 is skipped for the run, not the run stopped: the other hosts are other sites (the shared budget's
+  // stop is per site; the 2026-11-29 dry run lost 33 hosts to one store's 403 before this).
+  let last = null;
+  const unblock = () => { if (b.st.stopped && last) { last.status = b.st.stopped; stats.skipped.push(`${last.host}: HTTP ${b.st.stopped}`); stats.blocked = (stats.blocked || 0) + 1; } b.st.stopped = null; };
   for (const c of p.batch) {
-    if (b.st.stopped || b.left() <= 0) break;
+    unblock();
+    if (b.left() <= 0) break;
     stats.hosts++;
     const rec = { read: stamp, pages: 0, items: 0, brand: c.source.brand };
     p.state.hosts[c.host] = rec;
+    last = { host: c.host, get status() { return rec.status; }, set status(v) { rec.status = v; } };
     const g = await gate(b, new URL(c.url).host); // robots.txt of the host as written (www and all); c.host is the bare key
     if (!g.ok) { stats.skipped.push(`${c.host}: ${g.reason}`); rec.skipped = g.reason; continue; }
     const home = await b.get(c.url);
     if (!home.ok) { rec.status = home.status || home.error || "no answer"; continue; }
     stats.pages++; rec.pages++;
-    let found = readOwnPage(home.text, c.source, c.url, now);
+    let found = readOwnPage(home.text, c.source, c.url, now, { leads, series });
     const shop = platform(home.text, c.url);
     if (shop) { rec.platform = shop; stats[shop]++; }
     if (shop === "shopify" && !b.st.stopped && b.left() > 0) {
@@ -227,17 +308,15 @@ export async function discover(ctx) {
       const r = await b.get(link);
       if (!r.ok) continue;
       stats.pages++; rec.pages++;
-      let more = readOwnPage(r.text, c.source, link, now);
-      // A store's own events page has no heading of its own: every dated, timed line on it counts.
-      if (!more.length && shop && isEventsPath(link)) more = readEventsPage(r.text, c.source, link, now);
-      found = found.concat(more);
+      found = found.concat(readOwnPage(r.text, c.source, link, now, { leads, series }));
     }
     rec.items = found.length;
     if (found.length) stats.withBlock++;
     items.push(...found);
   }
+  unblock();
   if (!fetcher?.noFetch && ctx.persist !== false) saveState(p.state, ctx.stateFile || STATE_FILE);
-  return { items, candidates: [], leads: [], stats: { ...stats, skipped: undefined, skippedHosts: stats.skipped, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
+  return { items, candidates: [], leads, stats: { ...stats, series: leads.length, skipped: undefined, skippedHosts: stats.skipped, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
 }
 
 export default { name, host, discover, plan };

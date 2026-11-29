@@ -37,6 +37,9 @@ export const productsUrl = (url) => new URL("/products.json?limit=250", url).hre
 export const isEventsPath = (url) => { try { return EVENTS_PATH.test(new URL(url).pathname); } catch { return false; } };
 
 const refFor = (source, now) => refDate(now, tzFor({ city: source.home_city, state: source.home_state }) || "America/New_York");
+// Dates written out (month and day, or numeric): a bare weekday ("Saturday", "this weekend") on a shop or brand page is hours or a standing
+// day, not one event, so the own-site readers take explicit dates only.
+export const explicitDates = (text, ref) => findDates(text, ref).filter((d) => ["md", "dm", "num"].includes(d.kind));
 
 // products.json text -> RawItems for the store's events. now: the reference day.
 export function shopifyItems(json, source, pageUrl, now = new Date()) {
@@ -49,36 +52,66 @@ export function shopifyItems(json, source, pageUrl, now = new Date()) {
     const title = decode(String(p.title || "")).replace(/\s+/g, " ").trim();
     if (!title || !p.handle) continue;
     const words = [title, p.product_type, ...[].concat(p.tags || [])].filter(Boolean).join(" | ");
-    if (!findDates(title, ref).length || !EVENT_WORD.test(words)) continue;
+    if (!explicitDates(title, ref).length || !EVENT_WORD.test(words)) continue;
     const touched = Date.parse(p.updated_at || p.published_at || p.created_at || "");
     if (touched && touched < since) continue;
     // The body often prints the time and the place: keep its first lines that carry a date, a time or an address-like number.
-    const body = htmlToLines(String(p.body_html || "")).filter((l) => l.length <= 240 && (findDates(l, ref).length || TIME.test(l) || /\b\d{2,5}\s+[A-Z][a-z]/.test(l) || /\b(?:at|@)\s+[A-Z]/.test(l))).slice(0, 3);
+    const body = htmlToLines(String(p.body_html || "")).filter((l) => l.length <= 240 && (explicitDates(l, ref).length || TIME.test(l) || /\b\d{2,5}\s+[A-Z][a-z]/.test(l) || /\b(?:at|@)\s+[A-Z]/.test(l))).slice(0, 3);
     const text = [title, ...body].map((x) => x.replace(/[.\s]+$/, "")).join(". ").replace(/\s+/g, " ").trim();
     items.push({ source_url: new URL(`/products/${p.handle}`, pageUrl).href, text, maxAheadDays: 60, handle: source.instagram || null, source_hint: source, published_at: p.published_at || null });
   }
   return items;
 }
 
-// A store's dedicated events page -> RawItems: every dated line that (with its neighbours) carries a time of day; a line repeated on
-// the page (navigation) is not one, and a neighbour line travels with one dated line only (the line after one event is not the line
-// before the next).
+// Calendar widgets print a date one token a line ("Dec" / "6" / "Sun" / "2:00 pm" / "-" / "4:00 pm"): runs of short lines are joined
+// back into one line before the dates are read.
+export function joinShortLines(lines, max = 10) {
+  const out = [];
+  let run = [];
+  const flush = () => { if (run.length) out.push(run.join(" ")); run = []; };
+  for (const l of lines) {
+    if (l.length <= max && !UI_LINE.test(l)) { run.push(l); continue; }
+    flush(); out.push(l); // a long line, or a button or price tag, which never joins a date
+  }
+  flush();
+  return out;
+}
+const UI_LINE = /^(?:get tickets|read more(?: details below)?!?|buy(?: now| tickets)?|register(?: now)?|rsvp|sold out|a few left|only \d+ left|learn more|more info|details|share|add to calendar|\$[\d.,]+(?:\s*usd)?|free|recurring|part of series|featured|adult'?s only|all ages)$/i;
+
+// An events page -> RawItems, read as cards: every line with an explicit date starts one; the line before it (a title) and up to four lines
+// after it (title, venue, address) travel with it until the next card's date or title, a long paragraph or a button; a following line that
+// names the same day ("Dec 6 Sun 2:00 pm - 4:00 pm" then "Matcha Set! 12/06") is the same card. The card must carry a time of day; a line
+// repeated on the page (navigation) is not one, and a line travels with one card only.
 export function readEventsPage(html, source, pageUrl, now = new Date()) {
   const ref = refFor(source, now);
-  const lines = htmlToLines(html);
+  const lines = joinShortLines(htmlToLines(html));
   const count = new Map();
   for (const l of lines) count.set(l, (count.get(l) || 0) + 1);
+  const days = (l) => new Set(explicitDates(l, ref).flatMap((d) => d.dates.map((x) => `${x.y}-${x.mo}-${x.d}`)));
+  const dated = (l) => days(l).size > 0;
+  // A line repeated on the page is navigation, unless it is an address (the venue's street repeats under every card of a calendar).
+  const address = (l) => /\b\d{2,5}\s+[A-Z]/.test(l);
+  const plain = (j) => j >= 0 && j < lines.length && !used.has(j) && (count.get(lines[j]) === 1 || address(lines[j])) && lines[j].length <= 120 && !dated(lines[j]) && !UI_LINE.test(lines[j]);
   const items = [], seen = new Set(), used = new Set();
   lines.forEach((l, i) => {
-    if (l.length > 300 || count.get(l) > 1 || !findDates(l, ref).length) return;
-    const near = (j) => (j >= 0 && j < lines.length && !used.has(j) && !findDates(lines[j], ref).length && lines[j].length < 120 && count.get(lines[j]) === 1 ? lines[j] : "");
-    const before = near(i - 1), after = near(i + 1);
-    const text = [before, l, after].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+    if (l.length > 300 || count.get(l) > 1 || used.has(i) || !dated(l)) return;
+    const mine = days(l);
+    const sameDay = (j) => j < lines.length && !used.has(j) && lines[j].length <= 120 && dated(lines[j]) && [...days(lines[j])].every((d) => mine.has(d));
+    const parts = [], took = [i];
+    if (plain(i - 1)) { parts.push(lines[i - 1]); took.push(i - 1); }
+    parts.push(l);
+    for (let j = i + 1; j < lines.length && parts.length < 6; j++) {
+      if (lines[j].length > 120) break;
+      if (dated(lines[j])) { if (!sameDay(j)) break; parts.push(lines[j]); took.push(j); continue; }
+      // Once the card has its time, a line right before the next card's date is that card's title, not this card's venue.
+      if (TIME.test(parts.join(" ")) && j + 1 < lines.length && dated(lines[j + 1]) && !sameDay(j + 1)) break;
+      if (!plain(j)) continue;
+      parts.push(lines[j]); took.push(j);
+    }
+    const text = parts.join(" ").replace(/\s+/g, " ").trim();
     if (seen.has(text) || !TIME.test(text)) return;
     seen.add(text);
-    if (before) used.add(i - 1);
-    if (after) used.add(i + 1);
-    used.add(i);
+    took.forEach((j) => used.add(j));
     items.push({ source_url: pageUrl, text, maxAheadDays: 60, handle: source.instagram || null, source_hint: source });
   });
   return items;
