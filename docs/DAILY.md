@@ -1,23 +1,19 @@
-Daily run 2026-11-29: ok, 17 new events
+Daily run 2026-11-29: ok, 84 new events
 
-Run: 2026-11-29 08:27 ET / 2026-11-29 13:27 UTC. Total 27m 20s.
+Run: 2026-11-29 14:40 ET / 2026-11-29 19:40 UTC. Total 6m 33s.
 
-- Events: 723 total, 332 upcoming
+- Events: 793 total, 376 upcoming
 - Shops shown: 734
-- Cities with an upcoming pop-up: 86
-- By country: US shops 3893, events 723 (332 upcoming); JP shops 44, events 0 (0 upcoming); GB shops 32, events 0 (0 upcoming); DE shops 29, events 0 (0 upcoming); CA shops 25, events 0 (0 upcoming); FR shops 25, events 0 (0 upcoming); ES shops 23, events 0 (0 upcoming); NL shops 20, events 0 (0 upcoming); PL shops 18, events 0 (0 upcoming); MX shops 16, events 0 (0 upcoming); AU shops 13, events 0 (0 upcoming); CH shops 11, events 0 (0 upcoming); SG shops 10, events 0 (0 upcoming); AT shops 7, events 0 (0 upcoming); AE shops 6, events 0 (0 upcoming); KR shops 6, events 0 (0 upcoming); IT shops 4, events 0 (0 upcoming); BE shops 3, events 0 (0 upcoming); CZ shops 3, events 0 (0 upcoming); SE shops 2, events 0 (0 upcoming); DK shops 1, events 0 (0 upcoming); PT shops 1, events 0 (0 upcoming)
-- Pages: city 2420, brand 538, event 332, weekend 86
+- Cities with an upcoming pop-up: 96
+- By country: US shops 3893, events 793 (376 upcoming); JP shops 44, events 0 (0 upcoming); GB shops 32, events 0 (0 upcoming); DE shops 29, events 0 (0 upcoming); CA shops 25, events 0 (0 upcoming); FR shops 25, events 0 (0 upcoming); ES shops 23, events 0 (0 upcoming); NL shops 20, events 0 (0 upcoming); PL shops 18, events 0 (0 upcoming); MX shops 16, events 0 (0 upcoming); AU shops 13, events 0 (0 upcoming); CH shops 11, events 0 (0 upcoming); SG shops 10, events 0 (0 upcoming); AT shops 7, events 0 (0 upcoming); AE shops 6, events 0 (0 upcoming); KR shops 6, events 0 (0 upcoming); IT shops 4, events 0 (0 upcoming); BE shops 3, events 0 (0 upcoming); CZ shops 3, events 0 (0 upcoming); SE shops 2, events 0 (0 upcoming); DK shops 1, events 0 (0 upcoming); PT shops 1, events 0 (0 upcoming)
+- Pages: city 2420, brand 609, event 322, weekend 86
 - SEO pace queue: 0 newly indexable admitted, 0 earned and waiting (100 per run)
-- New today (17) by source: central-matcha 3, after-school-coffee-house 1, allevents:anaheim-public-library 1, allevents:we-ll-meet-outside-of-the-cafe-right-at-the-entrance-look-fo 1, big-wiss-matcha 1, eventbrite:momoko-mart-chinatown 1, eventbrite:the-ayer 1, for-the-love-of-matcha 1, jane-coffee-and-matcha 1, mato:_b4dinner 1, mato:christinessago 1, mato:fujiyahawaii 1, mato:magnifico_coffee_roasters 1, muni-cafe 1, review:longevity-cities-matcha-walk 1
-- Keyed calls today: none
+- New today (84) by source: alma-matcha 11, after-school-coffee-house 4, amato-raleigh 3, central-matcha 3, 333-matcha 2, cafe-86 2, dallas-matcha-club 2, gishiki-matcha 2, green-times-matcha 2, hashtag:janesmatcha 2, instagram:saiko-matcha 2, mato:bluewillowteaspot 2, more-than-matcha 2, rockys-matcha 2, tea-loft 2, the-sen-tea-coffee-house 2, allevents:anaheim-public-library 1, allevents:emme-beauty-bar 1, allevents:roebling-books-coffee 1, allevents:sanctuary-camelback-mountain-resort-spa 1, allevents:we-ll-meet-outside-of-the-cafe-right-at-the-entrance-look-fo 1, bearly-awake-cafe 1, big-wiss-matcha 1, celeste-matcha-haven 1, daily-dosa-cafe 1, eventbrite:momoko-mart-chinatown 1, eventbrite:spark-by-hilton-summerville 1, eventbrite:the-ayer 1, exit-plan-matcha 1, for-the-love-of-matcha 1, hashtag:market 1, hashtag:matchainarizona 1, hashtag:matchatok 1, hashtag:private 1, hashtag:shikisand-matcha 1, hashtag:vintagemarket 1, isshiki-matcha 1, jane-coffee-and-matcha 1, mato:_b4dinner 1, mato:admaritea 1, mato:balancemeoutnow 1, mato:christinessago 1, mato:fujiyahawaii 1, mato:kyotocoastmatcha 1, mato:magnifico_coffee_roasters 1, mato:moodymatcharitual 1, mizuba-tea-co 1, muni-cafe 1, numumatcha 1, review:longevity-cities-matcha-walk 1, shogun-matcha 1, sml-wrld-cafe 1, stonemill-matcha 1, the-matcha-edit 1, umami-matchahtx 1
+- Keyed calls today: yelp 250
 - Social outbox: tools/brand/outbox/2026-11-29 (2 items)
 - Failures: none
 
 Steps:
-- pull: ok 1s
-- discover: ok 1047s
-- watch: ok 32s
-- ingest: ok 177s
-- pages: ok 14s
-- seo-gate: ok 5s (seo gate: 9 rules, 0 failed; indexable 1974, noindex 1610, lastmod moved 508, pace queue 0)
-- smoke: ok 364s
+- pages: ok 28s
+- seo-gate: ok 5s (seo gate: 9 rules, 0 failed; indexable 2034, noindex 1611, lastmod moved 46, pace queue 0)
+- smoke: ok 360s

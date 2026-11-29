@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T13:00:01.976Z",
+  "generated": "2026-11-29T18:00:02.831Z",
   "items": [
     {
       "brand": "Japan Village",
@@ -983,6 +983,34 @@
       "notes": "found by mato; pin at the city centre"
     },
     {
+      "brand": "Roebling Books & Coffee",
+      "title": "Matcha & Meow Book Club",
+      "start": "2026-11-29T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "address": "601 Overton St",
+      "city": "Newport",
+      "state": "KY",
+      "zip": "41071",
+      "lat": 39.093581,
+      "lng": -84.489569,
+      "approx": false,
+      "source_id": "allevents:roebling-books-coffee",
+      "kind": "organizer",
+      "source_url": "https://allevents.in/newport/matcha-and-meow-book-club/200030915001531",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/newport/matcha-and-meow-book-club/200030915001531"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://allevents.in/newport/matcha-and-meow-book-club/200030915001531"
+      ],
+      "notes": "found by allevents"
+    },
+    {
       "brand": "Littlefoot Matcha",
       "title": "Littlefoot Matcha pop-up",
       "start": "2026-12-03T16:00:00-05:00",
@@ -1009,6 +1037,36 @@
         "https://littlefootmatcha.com/pages/find-us"
       ],
       "notes": "found by ownsites; city inferred from the source; pin at the city centre"
+    },
+    {
+      "brand": "Roots Kava Bar",
+      "title": "Friday Night Comedy and Open Mic at Roots Kava Bar, Port Jefferson",
+      "start": "2026-12-04T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Roots Kava Bar",
+      "address": "250 East Main Street",
+      "city": "Port Jefferson",
+      "state": "NY",
+      "zip": "11777",
+      "lat": 40.945446,
+      "lng": -73.067637,
+      "approx": false,
+      "source_id": "eventbrite:roots-kava-bar",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/friday-night-comedy-and-open-mic-at-roots-kava-bar-port-jefferson-tickets-2003844776669",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/friday-night-comedy-and-open-mic-at-roots-kava-bar-port-jefferson-tickets-2003844776669"
+      },
+      "description": "Alcohol-free comedy night every Friday in Port Jeff. Sign-ups 7:30, open mic 8, comedy 9. Kava, coffee, matcha and mocktails.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/friday-night-comedy-and-open-mic-at-roots-kava-bar-port-jefferson-tickets-2003844776669"
+      ],
+      "notes": "found by eventbrite"
     },
     {
       "brand": "Pilates by Siren Curves MAT STUDIO",
@@ -1039,6 +1097,91 @@
         "https://www.eventbrite.com/e/poppismas-x-pilates-matcha-mingle-tickets-2005105551681"
       ],
       "notes": "found by eventbrite"
+    },
+    {
+      "brand": "EMME Beauty Bar",
+      "title": "Nails & Matcha: A Morning at EMME Beauty Bar | Mandeville",
+      "start": "2026-12-04T09:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "EMME Beauty Bar",
+      "address": "4450 Highway",
+      "city": "Mandeville",
+      "state": "LA",
+      "lat": 30.398018,
+      "lng": -90.101575,
+      "approx": false,
+      "source_id": "allevents:emme-beauty-bar",
+      "kind": "popup",
+      "source_url": "https://allevents.in/mandeville/nails-and-matcha-a-morning-at-emme-beauty-bar-mandeville/200031057325024",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/mandeville/nails-and-matcha-a-morning-at-emme-beauty-bar-mandeville/200031057325024"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://allevents.in/mandeville/nails-and-matcha-a-morning-at-emme-beauty-bar-mandeville/200031057325024"
+      ],
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Sanctuary Camelback Mountain Resort & Spa",
+      "title": "12/4 Matcha & Mahjong",
+      "start": "2026-12-04T10:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": false,
+      "venue": "Sanctuary Camelback Mountain Resort & Spa",
+      "city": "Paradise Valley",
+      "state": "AZ",
+      "lat": 33.5522,
+      "lng": -111.9613,
+      "approx": true,
+      "source_id": "allevents:sanctuary-camelback-mountain-resort-spa",
+      "kind": "popup",
+      "source_url": "https://allevents.in/paradise-valley/12-4-matcha-and-mahjong/4700031116430700",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/paradise-valley/12-4-matcha-and-mahjong/4700031116430700"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://allevents.in/paradise-valley/12-4-matcha-and-mahjong/4700031116430700"
+      ],
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
+      "brand": "Blue Willow Teaspot",
+      "handle": "bluewillowteaspot",
+      "title": "Matcha Workshop with Niko",
+      "start": "2026-12-04T11:00:00-08:00",
+      "end": "2026-12-04T12:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Blue Willow Teaspot",
+      "city": "Berkeley",
+      "state": "CA",
+      "lat": 37.881892,
+      "lng": -122.297657,
+      "approx": false,
+      "source_id": "mato:bluewillowteaspot",
+      "kind": "organizer",
+      "source_url": "https://ma.to/event/matcha-workshop-with-niko-04-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/matcha-workshop-with-niko-04-dec-2026"
+      },
+      "description": "” At the 11am-12pm session, traditional handmade wagashi is provided by ; a second session runs 1-2pm. The workshop takes place at Blue Willow Teaspot in Berkeley.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://ma.to/event/matcha-workshop-with-niko-04-dec-2026"
+      ],
+      "notes": "found by mato"
     },
     {
       "brand": "Personal",
@@ -1105,31 +1248,61 @@
     },
     {
       "brand": "Cafe of the Day",
-      "title": "Matcha + Meetup: Baltimore  Creatives (Giving Back Edition)",
+      "title": "Matcha + Meetup: NYC | Teachers Edition",
       "start": "2026-12-05T00:00:00-05:00",
       "tz": "America/New_York",
       "all_day": true,
       "venue": "Cafe of the Day",
-      "city": "Baltimore",
-      "state": "MD",
-      "lat": 39.3,
-      "lng": -76.6105,
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.6627,
+      "lng": -73.9387,
       "approx": true,
       "source_id": "eventbrite:cafe-of-the-day",
       "kind": "organizer",
-      "source_url": "https://www.eventbrite.com/e/matcha-meetup-baltimore-creatives-giving-back-edition-tickets-1988350701473",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120",
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://www.eventbrite.com/e/matcha-meetup-baltimore-creatives-giving-back-edition-tickets-1988350701473"
+        "other": "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120"
       },
-      "description": "Join us for brunch or coffee at different cafe. Build your community while supporting local businesses and giving back to people in need.",
+      "description": "Join us for coffee! Each gathering is at a different coffee shop. Sip and socialize while building community with fellow teachers!",
       "confidence": "unsure",
       "extracted_by": "rule",
       "evidence": [
-        "https://www.eventbrite.com/e/matcha-meetup-baltimore-creatives-giving-back-edition-tickets-1988350701473"
+        "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120"
       ],
       "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Energi Studios",
+      "title": "December 2026 Spicy Sculpt with Goldies x Energi",
+      "start": "2026-12-05T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Energi Studios",
+      "address": "4126 Lorain Avenue",
+      "city": "Cleveland",
+      "state": "OH",
+      "zip": "44113",
+      "lat": 41.480215,
+      "lng": -81.714069,
+      "approx": false,
+      "source_id": "eventbrite:energi-studios",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/december-2026-spicy-sculpt-with-goldies-x-energi-registration-2004799251529",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/december-2026-spicy-sculpt-with-goldies-x-energi-registration-2004799251529"
+      },
+      "description": "Join us for Spicy Sculpt, a feel-good sculpt pilates class set to a Latin playlist, followed by coffee and matcha at Goldie's!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/december-2026-spicy-sculpt-with-goldies-x-energi-registration-2004799251529"
+      ],
+      "notes": "found by eventbrite; dropped: better source has it"
     },
     {
       "brand": "Bluestone Lane - Downtown Café",
@@ -1192,6 +1365,36 @@
       "extracted_by": "rule",
       "evidence": [
         "https://www.eventbrite.com/e/japan-house-mottainai-bazaar-matcha-cafe-tickets-2005045445903"
+      ],
+      "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Northeast Tea House",
+      "title": "Matcha Cultivars, History, and Preparation!",
+      "start": "2026-12-05T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "venue": "Northeast Tea House",
+      "address": "224 East Hennepin Avenue",
+      "city": "Minneapolis",
+      "state": "MN",
+      "zip": "55414",
+      "lat": 44.987698,
+      "lng": -93.256485,
+      "approx": false,
+      "source_id": "eventbrite:northeast-tea-house",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/matcha-cultivars-history-and-preparation-tickets-2005210721246",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-cultivars-history-and-preparation-tickets-2005210721246"
+      },
+      "description": "Join us for a deep dive into the world of Matcha and its many cultivars, tasting, learning, and exploring together!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-cultivars-history-and-preparation-tickets-2005210721246"
       ],
       "notes": "found by eventbrite"
     },
@@ -1542,6 +1745,91 @@
       "notes": "found by eventbrite; dropped: better source has it"
     },
     {
+      "brand": "Matcha event",
+      "title": "Pink Pilates + Matcha & Social Hour",
+      "start": "2026-12-06T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "city": "Burnsville",
+      "state": "MN",
+      "lat": 44.7644,
+      "lng": -93.2794,
+      "approx": true,
+      "source_id": "eventbrite:event",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/pink-pilates-matcha-social-hour-tickets-2004530912921",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/pink-pilates-matcha-social-hour-tickets-2004530912921"
+      },
+      "description": "Join Allform Club for Pink Pilates, matcha, and social hour! Enjoy a 45-minute beginner-friendly class. Wear pink and come connect!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/pink-pilates-matcha-social-hour-tickets-2004530912921"
+      ],
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: Mesa",
+      "start": "2026-12-06T00:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": true,
+      "venue": "Cafe of the Day",
+      "city": "Mesa",
+      "state": "AZ",
+      "lat": 33.4006,
+      "lng": -111.7165,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-mesa-tickets-1974526090690",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-mesa-tickets-1974526090690"
+      },
+      "description": "Join us for coffee at different cafes each gathering. Build your community in your city with a fun day out! Meetup. Matcha. Support local!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-mesa-tickets-1974526090690"
+      ],
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "The Ayer",
+      "title": "A Very Merry Crafting Affair",
+      "start": "2026-12-06T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "venue": "The Ayer",
+      "address": "2010 Terry Avenue",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98121",
+      "lat": 47.617417,
+      "lng": -122.334901,
+      "approx": false,
+      "source_id": "eventbrite:the-ayer",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/a-very-merry-crafting-affair-tickets-2005485377751",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/a-very-merry-crafting-affair-tickets-2005485377751"
+      },
+      "description": "Join Vale for a cozy Sunday of ornament decorating and winter drink tastings. We’ll provide the ornaments, craft supplies, and matcha!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/a-very-merry-crafting-affair-tickets-2005485377751"
+      ],
+      "notes": "found by eventbrite; dropped: better source has it"
+    },
+    {
       "brand": "Roots Bookstore & Market",
       "handle": "therootsbooksandmarket",
       "title": "The Anime Edit Con 2026",
@@ -1600,6 +1888,36 @@
         "https://www.eventbrite.com/e/merry-matcha-makingg-tickets-2005516578072"
       ],
       "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Blue Willow Teaspot",
+      "handle": "bluewillowteaspot",
+      "title": "Organic Matcha Workshop",
+      "start": "2026-12-10T15:00:00-08:00",
+      "end": "2026-12-10T16:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Blue Willow Tea",
+      "city": "Berkeley",
+      "state": "CA",
+      "lat": 37.870839,
+      "lng": -122.272863,
+      "approx": true,
+      "source_id": "mato:bluewillowteaspot",
+      "kind": "organizer",
+      "source_url": "https://ma.to/event/organic-matcha-workshop-10-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/organic-matcha-workshop-10-dec-2026"
+      },
+      "description": "Blue Willow Tea and Mika’s Teabox present an Organic Matcha Workshop from 3:00 to 4:00 PM.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://ma.to/event/organic-matcha-workshop-10-dec-2026"
+      ],
+      "notes": "found by mato; pin at the city centre"
     },
     {
       "brand": "Bella Cucina",
@@ -1750,6 +2068,34 @@
       "notes": "found by eventbrite; dropped: better source has it"
     },
     {
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: Charlotte Creatives (Giving Back Edition)",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Cafe of the Day",
+      "city": "Charlotte",
+      "state": "NC",
+      "lat": 35.209,
+      "lng": -80.831,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512"
+      },
+      "description": "Join us for brunch or coffee at different cafe. Build your community while supporting local businesses and giving back to people in need.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512"
+      ],
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
       "brand": "Café on 1st",
       "title": "ARTISTICO",
       "start": "2026-12-12T00:00:00-07:00",
@@ -1776,6 +2122,40 @@
       "extracted_by": "rule",
       "evidence": [
         "https://www.eventbrite.com/e/artistico-tickets-2004453937686"
+      ],
+      "notes": "found by eventbrite; dropped: better source has it"
+    },
+    {
+      "brand": "Fresh Cups",
+      "title": "Live Music Saturday at Fresh Cups",
+      "start": "2026-12-12T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "venue": "Fresh Cups",
+      "address": "9924 Northeast 185th Street",
+      "city": "Bothell",
+      "state": "WA",
+      "zip": "98011",
+      "lat": 47.761816,
+      "lng": -122.208452,
+      "approx": false,
+      "source_id": "eventbrite:fresh-cups",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/live-music-saturday-at-fresh-cups-tickets-2004565880510",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/live-music-saturday-at-fresh-cups-tickets-2004565880510"
+      },
+      "menu": [
+        "ceremonial",
+        "pastry"
+      ],
+      "description": "Enjoy live local music with Vietnamese coffee, ceremonial matcha, and fresh pastries at Fresh Cups Bothell.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/live-music-saturday-at-fresh-cups-tickets-2004565880510"
       ],
       "notes": "found by eventbrite; dropped: better source has it"
     },
@@ -1934,6 +2314,39 @@
       "notes": "found by eventbrite"
     },
     {
+      "brand": "Neighborhood Cafe",
+      "title": "Sweet Thang Sunday",
+      "start": "2026-12-13T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "venue": "Neighborhood Cafe",
+      "address": "17165 Southcenter Parkway",
+      "city": "Tukwila",
+      "state": "WA",
+      "zip": "98188",
+      "lat": 47.449536,
+      "lng": -122.263225,
+      "approx": false,
+      "source_id": "eventbrite:neighborhood-cafe",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/sweet-thang-sunday-tickets-1983022791551",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/sweet-thang-sunday-tickets-1983022791551"
+      },
+      "menu": [
+        "matcha flight"
+      ],
+      "description": "It's Sweet Thang Sunday!! Join us for our monthly R&B Sunday brunch at Neighborhood Cafe in Tukwila!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/sweet-thang-sunday-tickets-1983022791551"
+      ],
+      "notes": "found by eventbrite"
+    },
+    {
       "brand": "Personal",
       "title": "Alma Matcha Motor Co.",
       "start": "2026-12-13T08:00:00-05:00",
@@ -2052,6 +2465,34 @@
       "notes": "found by mato; pin at the city centre"
     },
     {
+      "brand": "Cafe of the Month",
+      "title": "Matcha + Meetup: Boston | Film + Music Speed Networking Roulette",
+      "start": "2026-12-19T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Cafe of the Month",
+      "city": "Boston",
+      "state": "MA",
+      "lat": 42.3386,
+      "lng": -71.0183,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-month",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-boston-film-music-speed-networking-roulette-tickets-1994314592632",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-boston-film-music-speed-networking-roulette-tickets-1994314592632"
+      },
+      "description": "Five Rounds. Five Curated Conversations. Endless possibilities for collaborations in this roulette edition of speed networking.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-boston-film-music-speed-networking-roulette-tickets-1994314592632"
+      ],
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
       "brand": "Postern Coffee",
       "handle": "posterncoffee",
       "title": "Tea and Matcha Workshop",
@@ -2082,89 +2523,149 @@
       "notes": "found by mato"
     },
     {
-      "brand": "Cafe of the Month",
-      "title": "Matcha + Meetup: D.C. | Entrepreneur Speed Networking Roulette",
+      "brand": "KINKA",
+      "title": "Matcha 101 'Whisk & Sip'",
       "start": "2026-12-20T00:00:00-05:00",
       "tz": "America/New_York",
       "all_day": true,
-      "venue": "Cafe of the Month",
-      "city": "Washington",
-      "state": "DC",
-      "lat": 38.9042,
-      "lng": -77.0165,
-      "approx": true,
-      "source_id": "eventbrite:cafe-of-the-month",
+      "venue": "KINKA",
+      "address": "63 East 7th Street",
+      "city": "New York",
+      "state": "NY",
+      "zip": "10003",
+      "lat": 40.727665,
+      "lng": -73.986861,
+      "approx": false,
+      "source_id": "eventbrite:kinka",
       "kind": "organizer",
-      "source_url": "https://www.eventbrite.com/e/matcha-meetup-dc-entrepreneur-speed-networking-roulette-tickets-1994362321390",
+      "source_url": "https://www.eventbrite.com/e/matcha-101-whisk-sip-tickets-2005061732617",
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://www.eventbrite.com/e/matcha-meetup-dc-entrepreneur-speed-networking-roulette-tickets-1994362321390"
+        "other": "https://www.eventbrite.com/e/matcha-101-whisk-sip-tickets-2005061732617"
+      },
+      "description": "Join us Matcha 101! Learn about Matcha and How to whisk and drink.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-101-whisk-sip-tickets-2005061732617"
+      ],
+      "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Spark by Hilton Summerville",
+      "title": "Matcha Making Class: Ugly Christmas Sweater Edition",
+      "start": "2026-12-20T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Spark by Hilton Summerville",
+      "address": "220 Holiday Drive",
+      "city": "Summerville",
+      "state": "SC",
+      "zip": "29483",
+      "lat": 33.042903,
+      "lng": -80.154958,
+      "approx": false,
+      "source_id": "eventbrite:spark-by-hilton-summerville",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-making-class-ugly-christmas-sweater-edition-tickets-2005522290157",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-making-class-ugly-christmas-sweater-edition-tickets-2005522290157"
+      },
+      "description": "It's the most wonderful time of the year… to sip matcha! Join us for a festive twist on our signature Matcha Making Class!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-making-class-ugly-christmas-sweater-edition-tickets-2005522290157"
+      ],
+      "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Cafe of the Month",
+      "title": "Matcha + Meetup: Scottsdale | Entrepreneur Speed Networking Roulette",
+      "start": "2026-12-20T00:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": true,
+      "venue": "Cafe of the Month",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "lat": 33.6843,
+      "lng": -111.8614,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-month",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-scottsdale-entrepreneur-speed-networking-roulette-tickets-1994341105934",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-scottsdale-entrepreneur-speed-networking-roulette-tickets-1994341105934"
       },
       "description": "Five Rounds. Five Curated Conversations. Endless possibilities for collaborations in this roulette edition of speed networking.",
       "confidence": "unsure",
       "extracted_by": "rule",
       "evidence": [
-        "https://www.eventbrite.com/e/matcha-meetup-dc-entrepreneur-speed-networking-roulette-tickets-1994362321390"
-      ],
-      "notes": "found by eventbrite; pin at the city centre"
-    },
-    {
-      "brand": "Cafe of the Day",
-      "title": "Matcha + Meetup: Atlanta | Creatives Edition",
-      "start": "2026-12-26T00:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Cafe of the Day",
-      "city": "Atlanta",
-      "state": "GA",
-      "lat": 33.7629,
-      "lng": -84.4227,
-      "approx": true,
-      "source_id": "eventbrite:cafe-of-the-day",
-      "kind": "organizer",
-      "source_url": "https://www.eventbrite.com/e/matcha-meetup-atlanta-creatives-edition-tickets-1972035633666",
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://www.eventbrite.com/e/matcha-meetup-atlanta-creatives-edition-tickets-1972035633666"
-      },
-      "menu": [
-        "latte"
-      ],
-      "description": "Join us for coffee, latte, or matcha! Each gathering is at a different coffee shop. Sip and socialize while building community.",
-      "confidence": "unsure",
-      "extracted_by": "rule",
-      "evidence": [
-        "https://www.eventbrite.com/e/matcha-meetup-atlanta-creatives-edition-tickets-1972035633666"
+        "https://www.eventbrite.com/e/matcha-meetup-scottsdale-entrepreneur-speed-networking-roulette-tickets-1994341105934"
       ],
       "notes": "found by eventbrite; pin at the city centre"
     },
     {
       "brand": "Cafe of the Month",
-      "title": "Matcha + Meetup: Atlanta | Film + Music Industry Monthly Mingle",
-      "start": "2026-12-26T00:00:00-05:00",
-      "tz": "America/New_York",
+      "title": "Matcha + Meetup: Nashville | Film + Music Industry Monthly Mingle",
+      "start": "2026-12-26T00:00:00-06:00",
+      "tz": "America/Chicago",
       "all_day": true,
       "venue": "Cafe of the Month",
-      "city": "Atlanta",
-      "state": "GA",
-      "lat": 33.7629,
-      "lng": -84.4227,
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.1718,
+      "lng": -86.785,
       "approx": true,
       "source_id": "eventbrite:cafe-of-the-month",
       "kind": "organizer",
-      "source_url": "https://www.eventbrite.com/e/matcha-meetup-atlanta-film-music-industry-monthly-mingle-tickets-1992291227693",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-nashville-film-music-industry-monthly-mingle-tickets-1992383964070",
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://www.eventbrite.com/e/matcha-meetup-atlanta-film-music-industry-monthly-mingle-tickets-1992291227693"
+        "other": "https://www.eventbrite.com/e/matcha-meetup-nashville-film-music-industry-monthly-mingle-tickets-1992383964070"
       },
       "description": "Life can be lonely for creatives when you're busy with your passions. Meet us at a different cafe each month for coffee and conversation!",
       "confidence": "unsure",
       "extracted_by": "rule",
       "evidence": [
-        "https://www.eventbrite.com/e/matcha-meetup-atlanta-film-music-industry-monthly-mingle-tickets-1992291227693"
+        "https://www.eventbrite.com/e/matcha-meetup-nashville-film-music-industry-monthly-mingle-tickets-1992383964070"
+      ],
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: Scottsdale",
+      "start": "2026-12-26T00:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": true,
+      "venue": "Cafe of the Day",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "lat": 33.6843,
+      "lng": -111.8614,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-scottsdale-tickets-1971927026820",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-scottsdale-tickets-1971927026820"
+      },
+      "menu": [
+        "latte"
+      ],
+      "description": "Join us for coffee, latte, or matcha at different cafes each gathering. Build your community in your city with a fun day out!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-scottsdale-tickets-1971927026820"
       ],
       "notes": "found by eventbrite; pin at the city centre"
     },

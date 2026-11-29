@@ -1,0 +1,694 @@
+{
+  "date": "2026-11-30",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Tulsa",
+      "tag": "Today",
+      "date": "2026-11-30",
+      "city": "Tulsa",
+      "state": "OK",
+      "region": null,
+      "link": "https://matchamap.app/city/ok/tulsa/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchatulsa",
+        "#tulsafood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Today in Tulsa: Matchaintulsa; Brice's Coffee & Bake House.\n\nMore matcha in Tulsa: https://matchamap.app/city/ok/tulsa/\n\n#matcha #matchapopup #matchamap #matchatulsa #tulsafood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "c:OK/tulsa",
+        "rows": [
+          {
+            "id": "363af1c19755",
+            "brand": "Matchaintulsa",
+            "kind": "popup",
+            "sub": "9:30 am to 2 pm",
+            "drinks": [
+              "cupcake"
+            ]
+          },
+          {
+            "id": "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+            "brand": "Brice's Coffee & Bake House",
+            "kind": "cafe",
+            "sub": "Tulsa, OK",
+            "drinks": [
+              "RED MATCHA",
+              "MATCHA"
+            ]
+          }
+        ],
+        "place": "Tulsa",
+        "title": "Today in Tulsa",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Matchaintulsa",
+          "Brice's Coffee & Bake House"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-tulsa",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-11-30/01-story-location-tulsa.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Tulsa",
+      "tag": "Today",
+      "date": "2026-11-30",
+      "city": "Tulsa",
+      "state": "OK",
+      "region": null,
+      "link": "https://matchamap.app/city/ok/tulsa/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchatulsa",
+        "#tulsafood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in Tulsa. Matchaintulsa is popping up at Prism Caf in Tulsa, OK, today, Monday, November 30, 9:30 am to 2 pm.\n\nOn the menu: cupcake.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Tulsa on the map: https://matchamap.app/city/ok/tulsa/\n\n#matcha #matchapopup #matchamap #matchatulsa #tulsafood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [
+        "matchaintulsa"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "c:OK/tulsa",
+        "rows": [
+          {
+            "id": "363af1c19755",
+            "brand": "Matchaintulsa",
+            "kind": "popup",
+            "sub": "9:30 am to 2 pm",
+            "drinks": [
+              "cupcake"
+            ]
+          },
+          {
+            "id": "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+            "brand": "Brice's Coffee & Bake House",
+            "kind": "cafe",
+            "sub": "Tulsa, OK",
+            "drinks": [
+              "RED MATCHA",
+              "MATCHA"
+            ]
+          }
+        ],
+        "place": "Tulsa",
+        "title": "Today in Tulsa",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Matchaintulsa",
+          "Brice's Coffee & Bake House"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "363af1c19755",
+          "brand": "Matchaintulsa",
+          "handle": null,
+          "venue": "Prism Caf",
+          "venueHandle": null,
+          "address": "217 W. Latimer St",
+          "city": "Tulsa",
+          "state": "OK",
+          "day": "2026-11-30",
+          "time": "9:30 am to 2 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "cupcake",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "cupcake"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-tulsa",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-11-30/02-story-today-tulsa.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "09:00",
+      "title": "Brice's Coffee & Bake House",
+      "tag": "New on the map",
+      "date": "2026-11-30",
+      "city": "Tulsa",
+      "state": "OK",
+      "region": null,
+      "link": "https://matchamap.app/city/ok/tulsa/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchatulsa",
+        "#tulsafood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "New on the map: Brice's Coffee & Bake House (@bricesbakery) in Tulsa, OK. 8929 South Memorial Drive, Suites 280 & 290.\n\nMatcha on the menu: RED MATCHA, MATCHA, 16 oz, matcha latte, hot or iced.\n\nFind it and more matcha spots in Tulsa: https://matchamap.app/city/ok/tulsa/\n\n#matcha #matchapopup #matchamap #matchatulsa #tulsafood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [
+        "bricesbakery"
+      ],
+      "brands": [
+        "bricesbakery"
+      ],
+      "shopId": "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+      "group": {
+        "key": "c:OK/tulsa",
+        "rows": [
+          {
+            "id": "363af1c19755",
+            "brand": "Matchaintulsa",
+            "kind": "popup",
+            "sub": "9:30 am to 2 pm",
+            "drinks": [
+              "cupcake"
+            ]
+          },
+          {
+            "id": "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+            "brand": "Brice's Coffee & Bake House",
+            "kind": "cafe",
+            "sub": "Tulsa, OK",
+            "drinks": [
+              "RED MATCHA",
+              "MATCHA"
+            ]
+          }
+        ],
+        "place": "Tulsa",
+        "title": "Today in Tulsa",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Matchaintulsa",
+          "Brice's Coffee & Bake House"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+        "name": "Brice's Coffee & Bake House",
+        "handle": "bricesbakery",
+        "city": "Tulsa",
+        "state": "OK",
+        "address": "8929 South Memorial Drive, Suites 280 & 290",
+        "drinks": [
+          "RED MATCHA",
+          "MATCHA",
+          "16 oz, matcha latte, hot or iced"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "RED MATCHA",
+              "plain": false
+            },
+            {
+              "name": "MATCHA",
+              "plain": false
+            },
+            {
+              "name": "16 oz, matcha latte, hot or iced",
+              "plain": false
+            }
+          ],
+          "more": 0
+        },
+        "tier": "serves",
+        "seen": "2026-11-25"
+      },
+      "n": "03",
+      "name": "03-story-shop-brice-s-coffee-bake-house",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-11-30/03-story-shop-brice-s-coffee-bake-house.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Qatra Specialty Coffee",
+      "tag": "Featured shop",
+      "date": "2026-11-30",
+      "city": "San Antonio",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/san-antonio/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchasanantonio",
+        "#sanantoniofood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Featured: Qatra Specialty Coffee (@qatra.coffee) in San Antonio, TX. 7302 Louis Pasteur Dr #101.\n\nWhat they pour: Matcha Latte, Cold Matcha, Iced Lavender Matcha, Iced Strawberry Matcha, Iced Vanilla Matcha, and 7 more.\n\nFind it and more matcha spots in San Antonio: https://matchamap.app/city/tx/san-antonio/\n\n#matcha #matchapopup #matchamap #matchasanantonio #sanantoniofood #cafehopping #localeats\n",
+      "user_tags": [
+        {
+          "username": "qatra.coffee",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "qatra.coffee"
+      ],
+      "brands": [
+        "qatra.coffee"
+      ],
+      "shopId": "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "TX/san-antonio",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
+        "name": "Qatra Specialty Coffee",
+        "handle": "qatra.coffee",
+        "city": "San Antonio",
+        "state": "TX",
+        "address": "7302 Louis Pasteur Dr #101",
+        "drinks": [
+          "Matcha Latte",
+          "Cold Matcha",
+          "Iced Lavender Matcha",
+          "Iced Strawberry Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Cold Matcha",
+              "plain": false
+            },
+            {
+              "name": "Iced Lavender Matcha",
+              "plain": false
+            },
+            {
+              "name": "Iced Strawberry Matcha",
+              "plain": false
+            },
+            {
+              "name": "Iced Vanilla Matcha",
+              "plain": false
+            }
+          ],
+          "more": 7
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "04",
+      "name": "04-feed-featured-shop-qatra-specialty-coffee",
+      "style": "neon",
+      "image_url": "https://matchamap.app/social/2026-11-30/04-feed-featured-shop-qatra-specialty-coffee.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in Georgia",
+      "tag": "New on the map",
+      "date": "2026-11-30",
+      "city": "Atlanta",
+      "state": "GA",
+      "region": null,
+      "link": "https://matchamap.app/city/ga/atlanta/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaatlanta",
+        "#atlantafood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New in Georgia: Sweet Hut Bakery & Cafe.\n\nMore matcha in Georgia: https://matchamap.app/city/ga/atlanta/\n\n#matcha #matchapopup #matchamap #matchaatlanta #atlantafood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:GA",
+        "rows": [
+          {
+            "id": "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
+            "brand": "Sweet Hut Bakery & Cafe",
+            "kind": "cafe",
+            "sub": "Atlanta, GA",
+            "drinks": [
+              "Strawberry Peach Matcha Latte",
+              "Strawberry Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Georgia",
+        "title": "New in Georgia",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Sweet Hut Bakery & Cafe"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "05",
+      "name": "05-story-location-georgia",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-11-30/05-story-location-georgia.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Sweet Hut Bakery & Cafe",
+      "tag": "New on the map",
+      "date": "2026-11-30",
+      "city": "Atlanta",
+      "state": "GA",
+      "region": null,
+      "link": "https://matchamap.app/city/ga/atlanta/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaatlanta",
+        "#atlantafood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New on the map: Sweet Hut Bakery & Cafe (@sweethutbakerycafe) in Atlanta, GA. 935 Peachtree St NE, Suite 935.\n\nMatcha on the menu: Strawberry Peach Matcha Latte, Strawberry Matcha Latte, Matcha Latte, Matcha Frappe.\n\nFind it and more matcha spots in Atlanta: https://matchamap.app/city/ga/atlanta/\n\n#matcha #matchapopup #matchamap #matchaatlanta #atlantafood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [
+        "sweethutbakerycafe"
+      ],
+      "brands": [
+        "sweethutbakerycafe"
+      ],
+      "shopId": "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
+      "group": {
+        "key": "s:GA",
+        "rows": [
+          {
+            "id": "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
+            "brand": "Sweet Hut Bakery & Cafe",
+            "kind": "cafe",
+            "sub": "Atlanta, GA",
+            "drinks": [
+              "Strawberry Peach Matcha Latte",
+              "Strawberry Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Georgia",
+        "title": "New in Georgia",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Sweet Hut Bakery & Cafe"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
+        "name": "Sweet Hut Bakery & Cafe",
+        "handle": "sweethutbakerycafe",
+        "city": "Atlanta",
+        "state": "GA",
+        "address": "935 Peachtree St NE, Suite 935",
+        "drinks": [
+          "Strawberry Peach Matcha Latte",
+          "Strawberry Matcha Latte",
+          "Matcha Latte",
+          "Matcha Frappe"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Strawberry Peach Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Strawberry Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha Frappe",
+              "plain": false
+            },
+            {
+              "name": "Sliced Matcha Swiss Roll",
+              "plain": false
+            }
+          ],
+          "more": 7
+        },
+        "tier": "serves",
+        "seen": "2026-11-25"
+      },
+      "n": "06",
+      "name": "06-story-shop-sweet-hut-bakery-cafe",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-11-30/06-story-shop-sweet-hut-bakery-cafe.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "city",
+      "time": "13:00",
+      "title": "New in Brooklyn",
+      "tag": "City feature",
+      "date": "2026-11-30",
+      "city": "Brooklyn",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/brooklyn/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchabrooklyn",
+        "#brooklynfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New on the map in Brooklyn, NY: Matchaful Williamsburg (@matchaful), Kettl (@kettltea), Kettl Matcha Sen Mon Ten (@kettltea), Matchaful Clinton Hill Culinary Lab (@matchaful), and 12 more.\n\nEvery matcha spot in Brooklyn: https://matchamap.app/city/ny/brooklyn/\n\n#matcha #matchapopup #matchamap #matchabrooklyn #brooklynfood #weekendplans #matchadrinks\n",
+      "user_tags": [
+        {
+          "username": "matchaful",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "username": "kettltea",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "matchaful",
+        "kettltea"
+      ],
+      "brands": [
+        "matchaful",
+        "kettltea",
+        "kettltea",
+        "matchaful"
+      ],
+      "shopId": null,
+      "group": null,
+      "role": null,
+      "why": "city feature",
+      "metro": "NY/brooklyn",
+      "events": [
+        {
+          "id": "brand:web-matchaful-williamsburg-ny-brooklyn-92-berry-st-b5a202",
+          "brand": "Matchaful Williamsburg",
+          "handle": "matchaful",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Brooklyn",
+          "state": "NY",
+          "day": "2026-11-30",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        },
+        {
+          "id": "osm:node/2268954021",
+          "brand": "Kettl",
+          "handle": "kettltea",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Brooklyn",
+          "state": "NY",
+          "day": "2026-11-30",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        },
+        {
+          "id": "brand:web-kettl-matcha-sen-mon-ten-ny-brooklyn-38-norman-05a9ef",
+          "brand": "Kettl Matcha Sen Mon Ten",
+          "handle": "kettltea",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Brooklyn",
+          "state": "NY",
+          "day": "2026-11-30",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        },
+        {
+          "id": "brand:web-matchaful-clinton-hill-culinary-lab-ny-brookly-fb4266",
+          "brand": "Matchaful Clinton Hill Culinary Lab",
+          "handle": "matchaful",
+          "kind": "cafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Brooklyn",
+          "state": "NY",
+          "day": "2026-11-30",
+          "time": "New on the map",
+          "menu": [],
+          "series": null,
+          "pour": {
+            "items": [],
+            "more": 0
+          }
+        }
+      ],
+      "more": 12,
+      "shop": null,
+      "n": "07",
+      "name": "07-feed-city-brooklyn",
+      "style": "washi",
+      "image_url": "https://matchamap.app/social/2026-11-30/07-feed-city-brooklyn.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "bricesbakery",
+      "centralmatcha",
+      "kettltea",
+      "matchaful",
+      "matchaintulsa",
+      "qatra.coffee",
+      "sweethutbakerycafe"
+    ],
+    "shops": [
+      "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
+      "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+      "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
+      "brand:web-matchaful-williamsburg-ny-brooklyn-92-berry-st-b5a202",
+      "osm:node/2268954021",
+      "brand:web-kettl-matcha-sen-mon-ten-ny-brooklyn-38-norman-05a9ef",
+      "brand:web-matchaful-clinton-hill-culinary-lab-ny-brookly-fb4266"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "neon",
+        "washi"
+      ],
+      "story": [
+        "frost",
+        "comic"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
+      "metro": "TX/san-antonio",
+      "city": "NY/brooklyn"
+    }
+  }
+}
