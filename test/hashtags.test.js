@@ -275,47 +275,51 @@ const GEN = ["matchapopup", "matchapopups", "matchacart", "matchaevent", "matcha
 const cityTags = (n) => Array.from({ length: n }, (_, i) => `c${i}matcha`);
 // triangle: [] keeps these rotation tests on the general tags and the walk alone (the Triangle set has its own test in test/triangle-hosts.test.js).
 const rcfg = (o = {}) => ({ general: GEN, triangle: [], cities: cityTags(60), cursor: 0, missing: [], ids: {}, stats: {}, ...o });
-test("rotation: 8 general tags every week, the other 22 slots walk the city tags from where the last week stopped", () => {
+// A synthetic rotation pool: two states, their tags in preference order.
+const POOL = new Map([["WI", { tags: ["wisconsinmatcha", "milwaukeematcha"], need: 0, pop: 1 }], ["TX", { tags: ["houstonmatcha", "dallasmatcha", "texasmatcha"], need: 2, pop: 9 }]]);
+test("the week since 2026-11-29: the kept general tags and the Triangle set, then yield, then the state rotation fills to 30; a rolling window, no cursor", () => {
   const c = rcfg();
-  const w0 = new Date("2026-11-16T12:00:00Z"), w1 = new Date("2026-11-23T12:00:00Z"), w2 = new Date("2026-11-30T12:00:00Z");
   assert.equal(WEEK_SLOTS, 30);
-  const t0 = startWeek(c, w0);
-  assert.deepEqual(t0.slice(0, 8), GEN);
-  assert.deepEqual(t0.slice(8), cityTags(22));
-  assert.equal(c.cursor, 22);
-  assert.deepEqual(startWeek(c, w0), t0, "the same week is stable and does not advance again");
-  assert.deepEqual(weekTags(c, w0), t0);
-  const t1 = startWeek(c, w1);
-  assert.deepEqual(t1.slice(8), cityTags(44).slice(22));
-  const t2 = startWeek(c, w2);
-  assert.deepEqual(t2.slice(8), [...cityTags(60).slice(44), ...cityTags(6)], "wraps after about three weeks: every one of the 60 is read");
-  assert.equal(new Set([...t0, ...t1, ...t2]).size - 8, 60);
+  const w0 = new Date("2026-11-30T12:00:00Z");
+  const tags = weekTags(c, w0, { pool: POOL });
+  assert.deepEqual(tags.slice(0, 5), ["matchapopup", "matchaevent", "matchabar", "matchafest", "matchamarket"], "matchacart, popupmatcha and matchapopups are retired even though the config lists them");
+  assert.deepEqual(tags.slice(5), ["wisconsinmatcha", "houstonmatcha", "milwaukeematcha", "dallasmatcha", "texasmatcha"], "one tag per state per visit, the state with no coverage first; the pool runs dry before 30");
+  assert.deepEqual(startWeek(c, w0, { pool: POOL }), weekTags(c, w0, { pool: POOL }), "startWeek only forgets the old fixed list");
+  assert.equal(c.week, undefined);
+  // reading a rotation tag holds its slot for 7 days and takes it out of the list; the fixed tags stay
+  c.stats.wisconsinmatcha = { runs: 1, posts: 3, kept: 0, accounts: 0, last_run: w0.toISOString() };
+  const later = weekTags(c, new Date(w0.getTime() + 2 * 86400000), { pool: POOL });
+  assert.ok(!later.includes("wisconsinmatcha") && later.includes("milwaukeematcha"));
+  assert.ok(weekTags(c, new Date(w0.getTime() + 8 * 86400000), { pool: POOL }).includes("wisconsinmatcha"), "back after a week");
 });
-test("rotation: a missing tag is never asked again; a city tag with zero yield twice goes to the back", () => {
-  const c = rcfg({ missing: ["c1matcha"] });
-  assert.ok(!startWeek(c, new Date("2026-11-16T12:00:00Z")).includes("c1matcha"));
-  recordYield(c, "c5matcha", { kept: 0, accounts: 0 });
-  assert.equal(c.cities[5], "c5matcha", "once is not enough");
-  recordYield(c, "c5matcha", { kept: 0, accounts: 0 });
-  assert.equal(c.cities.at(-1), "c5matcha");
-  assert.equal(c.cities.length, 60);
-  recordYield(c, "c6matcha", { kept: 0, accounts: 0 });
-  recordYield(c, "c6matcha", { kept: 0, accounts: 2 });
-  recordYield(c, "c6matcha", { kept: 0, accounts: 0 });
-  assert.equal(c.cities[5], "c6matcha", "a yield resets the count");
-  assert.equal(yieldOf({ stats: { t: { runs: 2, kept: 1, accounts: 3 } } }, "t"), 2);
+test("rotation: a missing tag is never asked again; two zero-yield reads park a tag for 8 weeks; a kept event resets the count", () => {
+  const c = rcfg({ missing: ["wisconsinmatcha"] });
+  const w0 = new Date("2026-11-30T12:00:00Z");
+  assert.ok(!weekTags(c, w0, { pool: POOL }).includes("wisconsinmatcha"));
+  recordYield(c, "milwaukeematcha", { kept: 0, accounts: 0 }, w0);
+  assert.equal(c.stats.milwaukeematcha.parked_until, undefined, "once is not enough");
+  recordYield(c, "milwaukeematcha", { kept: 0, accounts: 3 }, w0);
+  assert.ok(c.stats.milwaukeematcha.parked_until > 0 && c.stats.milwaukeematcha.parked === 1, "accounts added do not count as yield any more");
+  assert.ok(!weekTags(c, w0, { pool: POOL }).includes("milwaukeematcha"));
+  assert.ok(weekTags(c, new Date(w0.getTime() + 9 * 7 * 86400000), { pool: POOL }).includes("milwaukeematcha"), "eligible again after 8 weeks");
+  recordYield(c, "dallasmatcha", { kept: 0 }, w0); recordYield(c, "dallasmatcha", { kept: 1 }, w0); recordYield(c, "dallasmatcha", { kept: 0 }, w0);
+  assert.equal(c.stats.dallasmatcha.parked_until, undefined, "a kept event resets the count");
+  recordYield(c, "matchapopup", { kept: 0 }, w0); recordYield(c, "matchapopup", { kept: 0 }, w0);
+  assert.equal(c.stats.matchapopup.parked_until, undefined, "a fixed tag is never parked");
+  assert.equal(yieldOf({ stats: { t: { runs: 2, kept: 1, accounts: 3 } } }, "t"), 0.5);
   const m = rcfg();
   markMissing(m, "xmatcha"); markMissing(m, "xmatcha");
   assert.deepEqual(m.missing, ["xmatcha"]);
 });
-test("budget: planTags spends only the free slots of the 30 per 7 days, and never a missing tag", () => {
+test("budget: planTags spends only the free slots of the 30 per 7 days, counts tags already read this week, and never a missing tag", () => {
   const rate = createRate({ file: tmp("rate.json"), now: () => now.getTime() });
   const used = [...GEN, ...cityTags(10)];
-  for (const t of used) rate.hashtagUsed(t); // 18 used this week, as today
-  const plan = planTags(rcfg({ missing: ["c12matcha"] }), rate, now);
-  assert.ok(!plan.includes("c12matcha"));
+  for (const t of used) rate.hashtagUsed(t); // 18 used this week, as on 2026-11-23
+  const plan = planTags(rcfg({ missing: ["texasmatcha"] }), rate, now);
+  assert.ok(!plan.includes("texasmatcha"));
   assert.equal(plan.filter((t) => !used.includes(t)).length, 12, "18 used leaves 12 new tags");
-  assert.equal(plan.length, 30);
+  assert.equal(new Set([...plan, ...used]).size, 30, "never more than 30 unique in the window, the ones already read included");
+  assert.ok(!plan.includes("matchacart"), "a retired tag is not read even though it was counted");
 });
 test("harvest: a tag Instagram does not have is recorded missing, counts toward the budget and is never searched again", async () => {
   const file = tmp("hashtags.json");
@@ -323,15 +327,16 @@ test("harvest: a tag Instagram does not have is recorded missing, counts toward 
   const rate = createRate({ file: tmp("rate.json"), now: () => now.getTime() });
   let searches = 0;
   const http = async (u) => { if (/ig_hashtag_search/.test(u)) searches++; return { ok: true, status: 200, json: async () => ({ data: [] }) }; };
-  await harvest({ now, env, http, rate, file, wl: { accounts: [] }, sources: [] });
+  const pool = new Map([["XX", { tags: ["gone2matcha"], need: 0, pop: 1 }]]);
+  await harvest({ now, env, http, rate, file, wl: { accounts: [] }, sources: [], pool });
   assert.equal(searches, 2);
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.deepEqual(saved.missing.sort(), ["gone1", "gone2matcha"]);
   assert.equal(rate.hashtagsCounted().length, 2, "a miss counts until a live run shows otherwise");
-  await harvest({ now: new Date(now.getTime() + 8 * 24 * 3600000), env, http, rate, file, wl: { accounts: [] }, sources: [] });
+  await harvest({ now: new Date(now.getTime() + 8 * 24 * 3600000), env, http, rate, file, wl: { accounts: [] }, sources: [], pool });
   assert.equal(searches, 2, "no second search for a missing tag");
 });
-test("harvest: the funnel and every brand to the watch list (hashtag, bare, name), yield per tag; the walk resumes after the last tag read", async () => {
+test("harvest: the funnel and every brand to the watch list (hashtag, bare, name), yield per tag; every tag read holds a slot", async () => {
   const file = tmp("hashtags.json");
   fs.writeFileSync(file, JSON.stringify(rcfg({ general: ["matchapopup"], cities: cityTags(40) })));
   const rate = createRate({ file: tmp("rate.json"), now: () => now.getTime() });
@@ -354,6 +359,7 @@ test("harvest: the funnel and every brand to the watch list (hashtag, bare, name
   assert.ok(f.proposed > f.accounts && Object.keys(f.reasons).length, JSON.stringify(f.reasons));
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.equal(saved.stats.matchapopup.accounts, f.accounts, "the first tag gets the accounts");
-  assert.equal(saved.cursor, saved.cities.indexOf("c3matcha") + 1, "the walk resumes right after the last tag read");
-  assert.ok(!saved.week.tags.includes("c4matcha"));
+  assert.equal(saved.cursor, undefined, "no walk cursor any more: the window is rolling");
+  assert.equal(saved.week, undefined);
+  assert.equal(Object.values(saved.stats).filter((s) => s.last_run).length, 5, "every tag read holds a slot by its last_run");
 });

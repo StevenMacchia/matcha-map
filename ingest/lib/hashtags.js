@@ -13,8 +13,8 @@
 // like the others). The slug, not the tag, is in the id so two brands under one tag never share an event id.
 //
 // Cost: ids are cached in data/hashtags.json, so a tag is 1 call per page of recent_media (up to 3) plus 1 for top_media once
-// a day. A tag is re-read at most every HARVEST_GAP_HOURS (recent_media only reaches back 24 hours). Every ig_hashtag_search counts
-// toward the 30-per-7-days budget, a miss included, until a live run shows otherwise.
+// a day. A fixed or yield tag is re-read at most every HARVEST_GAP_HOURS (recent_media only reaches back 24 hours), a rotation tag once a week.
+// Every ig_hashtag_search counts toward the 30-per-7-days budget, a miss included, until a live run shows otherwise (the week block below).
 import fs from "node:fs";
 import { shortcodeOf, hashtagId, hashtagEdge, creds, Stop } from "../adapters/instagram-graph.js";
 import { hasMatcha } from "../adapters/mato.js";
@@ -34,51 +34,126 @@ export const HARVEST_GAP_HOURS = 6;
 export const MAX_PAGES = 3;
 // The hashtag step may spend at most this many calls of a watch run; the rest of the run's budget goes to account reads.
 export const RUN_CALLS = 90;
-// Week 0 of the rotation (a Monday). Weeks advance the city cursor.
-const EPOCH = Date.UTC(2026, 10, 16);
-// 30 unique hashtags a rolling 7 days: the general tags and the Triangle tags (cfg.triangle, Raleigh-Durham, where Steven lives) every week;
-// the rest of the slots go to the other city tags by yield: the TOP_CITIES best-yielding city tags (yieldOf, read at least once, yield above 0)
-// stay in, the remaining slots walk the city list from the cursor (a zero-yield tag is parked at the back after PARK_AFTER reads).
+// 30 unique hashtags a rolling 7 days (Meta counts every ig_hashtag_search, a miss too), spent like this since 2026-11-29 (watch2 lane, rung 4):
+//  1. the general tags that have kept events (GENERAL; RETIRED_GENERAL names the ones that gave 0 events in 6 weekly reads and are never read again)
+//     and the Triangle set, every week, re-read every HARVEST_GAP_HOURS;
+//  2. up to TOP_CITIES city tags by yield (kept events per read, read at least once), re-read every HARVEST_GAP_HOURS;
+//  3. the rest of the 30 by a state-by-state rotation over the target cities (the 15 largest of every state, data/cities.json): a metro tag per
+//     large metro (<city>matcha and the nickname forms: dmvmatcha, bayareamatcha, phillymatcha, ...) and a state tag (<statename>matcha) for every
+//     state. States with no coverage go first (data/coverage-board.json, tools/coverage-board.js; no board: by population), and a state with no
+//     coverage reads its state tag first; a covered state reads its biggest holes first and its state tag last. One tag per state per visit, the
+//     state longest since its last rotation read first, so every state is reached within a few weeks. A rotation tag is read at most once a week
+//     (ROTATION_GAP_HOURS) and parked for PARK_WEEKS weeks after PARK_AFTER zero-yield reads in a row.
+// The accounting is a rolling window, not a Monday list: a tag read in the last 7 days (stats.last_run, and the rate counter's own record) holds a
+// slot whether or not it is read again, and the rotation fills only the slots left. So the list never names more than 30 unique tags in any
+// 7-day window, however the hourly runs fall. The old cfg.cities walk (biggest city first) and cfg.week / cfg.cursor are no longer read.
 export const WEEK_SLOTS = 30;
 export const TOP_CITIES = 6;
-// A city tag that yields nothing (no accounts added, no events kept) this many reads in a row goes to the back of the walk.
+export const MIN_YIELD_KEPT = 2; // a tag holds a yield slot only with this many kept events in all: one event in six reads is the rotation's job
 export const PARK_AFTER = 2;
-
-// ---- config ----------------------------------------------------------------------------------
-export function loadConfig(file = FILE) {
-  let c = {};
-  try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch { warn("data/hashtags.json missing or invalid"); }
-  return { note: "", active: [], rotation: [], ids: {}, stats: {}, missing: [], ...c };
-}
-export function saveConfig(cfg, file = FILE) { fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + "\n"); }
-
-// Yield of a tag per read: events kept plus accounts added. A tag never read yields 0.
-export const yieldOf = (cfg, tag) => { const s = cfg.stats?.[tag]; return s && s.runs ? ((s.kept || 0) + (s.accounts || 0)) / s.runs : 0; };
-
-const weekId = (now) => Math.floor((new Date(now).getTime() - EPOCH) / WEEK);
-
-// Tags read every week: the general ones, then the Triangle set (cfg.triangle, this list when the config has none: data/hashtags.json is a state
-// file the hourly run rewrites and merges take main's copy of, so the set must not live there alone). #raleighfoodie is too broad to read.
+export const PARK_WEEKS = 8;
+export const ROTATION_GAP_HOURS = 7 * 24;
+export const GENERAL = ["matchapopup", "matchaevent", "matchabar", "matchafest", "matchamarket"];
+export const RETIRED_GENERAL = new Set(["matchacart", "popupmatcha", "matchapopups"]); // 6 weekly reads each, 0 kept events (595 posts between them)
 export const TRIANGLE = ["raleighmatcha", "matcharaleigh", "durhammatcha", "matchadurham", "raleighpopup", "durhampopup", "trianglematcha", "ncmatcha", "carymatcha", "chapelhillmatcha"];
-export const everyWeek = (cfg) => [...new Set([...(cfg.general || []), ...(cfg.triangle || TRIANGLE)])];
-// The next week's city tags from a cursor: the best-yielding city tags first, then the walk; skips tags known missing and the every-week
-// tags; wraps once around the list.
-function pickCities(cfg, cursor) {
-  const fixed = everyWeek(cfg), cities = cfg.cities || [], slots = Math.max(0, WEEK_SLOTS - fixed.length), skip = new Set([...(cfg.missing || []), ...fixed]);
-  const top = cities.filter((t) => !skip.has(t) && cfg.stats?.[t]?.runs && yieldOf(cfg, t) > 0).sort((a, b) => yieldOf(cfg, b) - yieldOf(cfg, a)).slice(0, Math.min(TOP_CITIES, slots));
-  const tags = top.slice();
-  let n = 0, i = cities.length ? ((cursor % cities.length) + cities.length) % cities.length : 0;
-  while (tags.length < slots && n < cities.length) { const t = cities[i]; if (!skip.has(t) && !tags.includes(t)) tags.push(t); i = (i + 1) % cities.length; n++; }
-  return { tags, cursor: i };
+// The general set: the config's list less the retired tags, else GENERAL. data/hashtags.json is a state file merges take main's copy of, so the trim lives here.
+export const generalTags = (cfg) => (cfg.general || GENERAL).filter((t) => !RETIRED_GENERAL.has(t));
+export const everyWeek = (cfg) => [...new Set([...generalTags(cfg), ...(cfg.triangle || TRIANGLE)])];
+const weekId = (now) => Math.floor((new Date(now).getTime() - Date.UTC(2026, 10, 16)) / WEEK);
+const readWithin = (cfg, tag, now, ms) => { const l = cfg.stats?.[tag]?.last_run; return !!l && new Date(now) - Date.parse(l) < ms; };
+// How soon a tag may be read again: the fixed and yield tags every HARVEST_GAP_HOURS, a rotation tag once a week.
+export const gapHoursFor = (cfg, tag, now = new Date()) => (everyWeek(cfg).includes(tag) || topYield(cfg).includes(tag) ? HARVEST_GAP_HOURS : ROTATION_GAP_HOURS);
+export const tagDue = (cfg, tag, now = new Date()) => !readWithin(cfg, tag, now, gapHoursFor(cfg, tag, now) * HOUR);
+
+// Yield of a tag per read: events kept per read (accounts added no longer count: #matchabar gave 156 accounts and 3 events). A tag never read yields 0.
+export const yieldOf = (cfg, tag) => { const s = cfg.stats?.[tag]; return s && s.runs ? (s.kept || 0) / s.runs : 0; };
+// The city tags kept because they yield: read at least once, kept events, best first, at most TOP_CITIES; never a fixed, missing or parked tag.
+export function topYield(cfg, now = new Date()) {
+  const fixed = new Set(everyWeek(cfg)), missing = new Set(cfg.missing || []);
+  return Object.keys(cfg.stats || {}).filter((t) => !fixed.has(t) && !missing.has(t) && !isParked(cfg, t, now) && (cfg.stats[t].kept || 0) >= MIN_YIELD_KEPT && cfg.stats[t].runs > 0)
+    .sort((a, b) => yieldOf(cfg, b) - yieldOf(cfg, a) || a.localeCompare(b)).slice(0, TOP_CITIES);
+}
+export const isParked = (cfg, tag, now = new Date()) => (cfg.stats?.[tag]?.parked_until ?? -1) > weekId(now);
+
+// ---- the rotation pool ---------------------------------------------------------------------------
+const STATE_TAG_NAMES = { AL: "alabama", AK: "alaska", AZ: "arizona", AR: "arkansas", CA: "california", CO: "colorado", CT: "connecticut", DE: "delaware", DC: "dc", FL: "florida", GA: "georgia", HI: "hawaii", ID: "idaho", IL: "illinois", IN: "indiana", IA: "iowa", KS: "kansas", KY: "kentucky", LA: "louisiana", ME: "maine", MD: "maryland", MA: "massachusetts", MI: "michigan", MN: "minnesota", MS: "mississippi", MO: "missouri", MT: "montana", NE: "nebraska", NV: "nevada", NH: "newhampshire", NJ: "newjersey", NM: "newmexico", NY: "newyork", NC: "northcarolina", ND: "northdakota", OH: "ohio", OK: "oklahoma", OR: "oregon", PA: "pennsylvania", RI: "rhodeisland", SC: "southcarolina", SD: "southdakota", TN: "tennessee", TX: "texas", UT: "utah", VT: "vermont", VA: "virginia", WA: "washington", WV: "westvirginia", WI: "wisconsin", WY: "wyoming" };
+export const stateTag = (st) => (STATE_TAG_NAMES[st] ? `${STATE_TAG_NAMES[st]}matcha` : null);
+// Nickname tags per metro, the forms people actually tag with (the Graph counts a miss, so only well-known ones).
+const METRO_NICKS = { "New York": ["nycmatcha"], "Los Angeles": ["lamatcha"], "San Francisco": ["sfmatcha", "bayareamatcha"], Atlanta: ["atlmatcha"], Houston: ["htxmatcha"], Dallas: ["dfwmatcha"], Washington: ["dmvmatcha"], Portland: ["pdxmatcha"], "St. Louis": ["stlmatcha"], "Kansas City": ["kcmatcha"], "New Orleans": ["nolamatcha"], Philadelphia: ["phillymatcha"], "Las Vegas": ["vegasmatcha"], Chicago: ["chimatcha"], Sacramento: ["sacmatcha"], Cincinnati: ["cincymatcha"], Indianapolis: ["indymatcha"], "Oklahoma City": ["okcmatcha"], Albuquerque: ["abqmatcha"], "Salt Lake City": ["slcmatcha"], "San Diego": ["sdmatcha"], Honolulu: ["oahumatcha"] };
+export const METRO_RANK_US = 80; // target cities this big get a metro tag of their own
+export const RADIUS_TARGET_RANK = 15;
+// rotationPool(cities, coverage) -> Map state -> {tags: [tag...] in preference order, need}. coverage: data/coverage-board.json (or null).
+// need: 0 no event in the state's target cities, 1 none upcoming, 2 otherwise; ties by population (bigger first).
+export function rotationPool(cities = loadCities(), coverage = null) {
+  const byCity = new Map((coverage?.cities || []).map((c) => [`${c.name}|${c.state}`, c]));
+  const targets = cities.filter((c) => c.rank_in_state <= RADIUS_TARGET_RANK);
+  const pool = new Map();
+  for (const c of targets) {
+    const st = c.state;
+    const e = pool.get(st) || pool.set(st, { metros: [], pop: 0, events: 0, upcoming: 0 }).get(st);
+    const cov = byCity.get(`${c.name}|${c.state}`);
+    e.pop += c.pop; e.events += cov?.events?.all || 0; e.upcoming += cov?.events?.upcoming || 0;
+    if (c.rank_us <= METRO_RANK_US) {
+      // a city tag that is another state's tag (Washington, DC and Washington state) is left to that state: the nicknames carry the metro
+      const own = `${letters(c.name)}matcha`, taken = Object.entries(STATE_TAG_NAMES).some(([s, n]) => s !== st && `${n}matcha` === own);
+      for (const t of [...(taken ? [] : [own]), ...(METRO_NICKS[c.name] || [])]) if (!e.metros.some((m) => m.tag === t)) e.metros.push({ tag: t, upcoming: cov?.events?.upcoming || 0, pop: c.pop });
+    }
+  }
+  const out = new Map();
+  for (const [st, e] of pool) {
+    const need = coverage ? (e.events === 0 ? 0 : e.upcoming === 0 ? 1 : 2) : 2;
+    const metros = e.metros.sort((a, b) => a.upcoming - b.upcoming || b.pop - a.pop).map((m) => m.tag); // the biggest holes first
+    const s = stateTag(st);
+    const tags = [...new Set(need === 0 ? [s, ...metros] : [...metros, s])].filter(Boolean);
+    out.set(st, { tags, need, pop: e.pop });
+  }
+  return out;
+}
+let coverageCache;
+export function loadCoverage(file = "data/coverage-board.json") {
+  if (coverageCache !== undefined) return coverageCache;
+  try { coverageCache = JSON.parse(fs.readFileSync(file, "utf8")); } catch { coverageCache = null; }
+  return coverageCache;
+}
+export const resetCoverage = () => { coverageCache = undefined; };
+// A tag the rotation may still read: not fixed, missing or parked, and not read within the week.
+const eligible = (cfg, t, now, skip) => !skip.has(t) && !(cfg.missing || []).includes(t) && !isParked(cfg, t, now) && !readWithin(cfg, t, now, ROTATION_GAP_HOURS * HOUR);
+// The states in visiting order: the longest since any of its rotation tags was read first (never read first), then by need, then by population.
+export function stateOrder(pool, cfg, now = new Date()) {
+  const last = (e) => Math.max(0, ...e.tags.map((t) => (cfg.stats?.[t]?.last_run ? Date.parse(cfg.stats[t].last_run) : 0)));
+  return [...pool.entries()].sort(([, a], [, b]) => last(a) - last(b) || a.need - b.need || b.pop - a.pop).map(([st]) => st);
+}
+// fillRotation(cfg, n, {now, pool, skip}) -> up to n tags, one per state per round, in visiting order.
+export function fillRotation(cfg, n, { now = new Date(), pool = rotationPool(loadCities(), loadCoverage()), skip = new Set() } = {}) {
+  const out = [], taken = new Set(skip);
+  const order = stateOrder(pool, cfg, now);
+  for (let round = 0; out.length < n && round < 4; round++) {
+    let any = false;
+    for (const st of order) {
+      if (out.length >= n) break;
+      const t = pool.get(st).tags.find((x) => eligible(cfg, x, now, taken));
+      if (t) { out.push(t); taken.add(t); any = true; }
+    }
+    if (!any) break;
+  }
+  return out;
+}
+// The state a rotation tag stands for, or null.
+export function stateOfTag(tag, pool = rotationPool(loadCities(), loadCoverage())) {
+  for (const [st, e] of pool) if (e.tags.includes(tag)) return st;
+  return null;
 }
 
-// The tags for a week. New shape: cfg.general (read every week) plus the city tags from cfg.cursor onward, which advances a week at a time;
-// the week's list is fixed once the harvest starts it (cfg.week). Old shape: cfg.active with rotation lists that swap out the lowest-yield city tags.
-export function weekTags(cfg, now = new Date()) {
-  if (cfg.general) {
-    // A week fixed before the Triangle set existed still gets it: every-week tags missing from the fixed list come after it.
-    if (cfg.week?.id === weekId(now)) return [...new Set([...cfg.week.tags, ...everyWeek(cfg)])];
-    return everyWeek(cfg).concat(pickCities(cfg, cfg.cursor || 0).tags);
+// The tags that may be read now: fixed, yield, then the rotation fills what is left of WEEK_SLOTS once every tag still counted in the rolling 7 days
+// (stats.last_run, plus `counted` from the rate counter) has its slot. A recent rotation tag is not listed again (it is not due for a week), but it
+// holds its slot, so fixed + yield + fill + recent never passes 30. Old shape (cfg.active with rotation lists): unchanged.
+export function weekTags(cfg, now = new Date(), { counted = [], pool } = {}) {
+  if (cfg.general || cfg.triangle || !cfg.active) {
+    const list = [...everyWeek(cfg), ...topYield(cfg, now)];
+    const recent = Object.keys(cfg.stats || {}).filter((t) => readWithin(cfg, t, now, WEEK) && !RETIRED_GENERAL.has(t));
+    const held = new Set([...list, ...recent, ...counted]);
+    const fill = fillRotation(cfg, Math.max(0, WEEK_SLOTS - held.size), { now, pool, skip: held });
+    return [...new Set([...list, ...fill])];
   }
   const rot = cfg.rotation || [];
   if (rot.length < 2) return cfg.active.slice();
@@ -91,39 +166,38 @@ export function weekTags(cfg, now = new Date()) {
   incoming.slice(0, order.length).forEach((t, k) => { out[out.indexOf(order[k][0])] = t; });
   return out;
 }
-
-// Fix this week's list and move the cursor on (once per week). Returns the tags; a no-op for the old shape.
-export function startWeek(cfg, now = new Date()) {
-  if (!cfg.general) return weekTags(cfg, now);
-  const w = weekId(now);
-  if (cfg.week?.id !== w) { const p = pickCities(cfg, cfg.cursor || 0); cfg.week = { id: w, tags: everyWeek(cfg).concat(p.tags) }; cfg.cursor = p.cursor; }
-  else cfg.week.tags = [...new Set([...cfg.week.tags, ...everyWeek(cfg)])];
-  return cfg.week.tags.slice();
+// Kept for callers: the list is rolling now, so starting a week only forgets the old fixed week list. Returns the tags for now.
+export function startWeek(cfg, now = new Date(), opts = {}) {
+  delete cfg.week; delete cfg.cursor;
+  return weekTags(cfg, now, opts);
 }
 
 // The tags to read now, in priority order, stopping where the 30-per-7-days budget is full (tags already counted still fit). Missing tags are never queried.
-export function planTags(cfg, rate, now = new Date()) {
+export function planTags(cfg, rate, now = new Date(), { pool } = {}) {
   const counted = new Set(rate.hashtagsCounted()), missing = new Set(cfg.missing || []);
   let free = rate.hashtagFree();
-  return weekTags(cfg, now).filter((t) => !missing.has(t)).filter((t) => counted.has(t) || (free > 0 && free--));
+  return weekTags(cfg, now, { counted: [...counted], pool }).filter((t) => !missing.has(t)).filter((t) => counted.has(t) || (free > 0 && free--));
 }
 
 // A tag is not on Instagram: remember it, never ask again.
 export function markMissing(cfg, tag) { if (!cfg.missing.includes(tag)) cfg.missing.push(tag); }
 
-// After a read: count what the tag gave. A city tag with no yield PARK_AFTER reads in a row moves to the back of the walk.
-export function recordYield(cfg, tag, { kept = 0, accounts = 0 }) {
+// After a read: count what the tag gave. A tag outside the fixed set with no kept event PARK_AFTER reads in a row is parked for PARK_WEEKS weeks.
+export function recordYield(cfg, tag, { kept = 0, accounts = 0 }, now = new Date()) {
   const st = cfg.stats[tag] ||= { runs: 0, posts: 0, kept: 0, accounts: 0, last_run: null, last_top: null };
   st.kept = st.kept || 0; st.accounts = (st.accounts || 0) + accounts;
-  const i = (cfg.cities || []).indexOf(tag);
-  if (i < 0) return;
-  st.zero = kept + accounts > 0 ? 0 : (st.zero || 0) + 1;
-  if (st.zero >= PARK_AFTER) {
-    cfg.cities.splice(i, 1); cfg.cities.push(tag);
-    if (i < (cfg.cursor || 0)) cfg.cursor--;
-    st.zero = 0; st.parked = (st.parked || 0) + 1;
-  }
+  if (everyWeek(cfg).includes(tag)) return;
+  st.zero = kept > 0 ? 0 : (st.zero || 0) + 1;
+  if (st.zero >= PARK_AFTER) { st.parked_until = weekId(now) + PARK_WEEKS; st.zero = 0; st.parked = (st.parked || 0) + 1; }
 }
+
+// ---- config ----------------------------------------------------------------------------------
+export function loadConfig(file = FILE) {
+  let c = {};
+  try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch { warn("data/hashtags.json missing or invalid"); }
+  return { note: "", active: [], rotation: [], ids: {}, stats: {}, missing: [], ...c };
+}
+export function saveConfig(cfg, file = FILE) { fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + "\n"); }
 
 // ---- brand from a caption --------------------------------------------------------------------
 const GENERIC = new Set(["matcha", "matchapopup", "matchapopups", "matchaevent", "matchaevents", "popup", "popups", "popupshop", "food", "foodie", "foodies", "coffee", "cafe", "cafes", "smallbusiness", "smallbiz", "explore", "explorepage", "fyp", "foryou", "foryoupage", "viral", "trending", "reels", "instagood", "love", "tea", "teatime", "barista", "coffeeshop", "matchalatte", "matchalover", "matchalovers", "matchatime", "matchagirl", "matchagirls", "matchaaddict", "matchaobsessed", "matchaholic", "matchagram", "matchalife", "matchaday", "matchaseason", "matchacommunity", "matchadrink", "matchatea", "matchacafe", "matchalatteart", "matchalove", "matchacoffee", "matchaeverything", "matchacart", "matchabar", "matchafest", "matchamarket", "matchatruck", "matchastand", "popupmatcha", "matchapopupshop", "supportsmallbusiness", "shoplocal", "weekend", "sunday", "saturday", "matchamap", "matchamoment", "matchamonday", "matchamania", "matchamadness", "matchavibes", "matchalattes", "icedmatcha", "icedmatchalatte", "matchaaesthetic", "matchareels", "matchamilk", "matchapowder", "matcharecipe", "matcharecipes", "matchadessert", "matchacake", "matchacookies", "matchasweets", "popupevent", "popupevents", "popupmarket", "popupexperience", "coffeepopup", "cafepopup", "coffeecart", "coffeebar", "privateevents", "events", "marketplace", "vendor", "vendors", "localbusiness", "ootd", "grwm", "outfit", "christmas", "christmasmenu", "wintermenu", "holiday", "holidays", "thanksgiving", "halloween", "fall", "winter", "summer", "spring", "vegan", "plantbased", "healthy", "wellness", "aesthetic", "pilates", "hojicha", "chai", "latte", "lattes", "yummy", "delicious", "tasty", "recipe", "recipes", "homemade", "baking", "bakery", "dessert", "desserts", "sweets", "mocktails", "mocktail", "drinks", "pourtoi", "japan", "japanese", "korean", "filipino", "vietnamese", "indonesian", "asian"]);
@@ -582,7 +656,7 @@ export const funnelLine = (f) => `funnel: ${f.posts} posts, ${f.matcha} matcha, 
 // harvest({now, env, http, rate, room, file, wl, sources, events, dry}) -> {candidates, accounts, stats}
 //  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
 //  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
-export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false } = {}) {
+export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool } = {}) {
   const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {} };
   const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
   const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
@@ -590,8 +664,8 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   if (!c) return { candidates: [], accounts: [], stats };
   const cfg = loadConfig(file);
   startWeek(cfg, now);
-  const plan = planTags(cfg, rate, now);
-  const queried = weekTags(cfg, now);
+  const plan = planTags(cfg, rate, now, { pool });
+  const queried = [...new Set([...weekTags(cfg, now, { pool }), ...rate.hashtagsCounted()])];
   const known = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const names = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
   const homes = new Map();
@@ -609,7 +683,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   for (const tag of plan) {
     if (!room()) break;
     const st = cfg.stats[tag] ||= { runs: 0, posts: 0, kept: 0, accounts: 0, last_run: null, last_top: null };
-    if (st.last_run && new Date(now) - Date.parse(st.last_run) < HARVEST_GAP_HOURS * HOUR) { stats.skipped++; continue; }
+    if (!tagDue(cfg, tag, now)) { stats.skipped++; continue; }
     let posts = [];
     try {
       if (!cfg.ids[tag]) {
@@ -659,19 +733,11 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       candidates.push(...good);
     }
     st.runs++; st.posts += posts.length; st.kept += kept; st.last_run = new Date(now).toISOString();
-    recordYield(cfg, tag, { kept, accounts: fresh });
+    recordYield(cfg, tag, { kept, accounts: fresh }, now);
     stats.kept += kept;
   }
-  // City tags the week's budget could not fit stay first in line: the walk resumes at the first one left unread.
-  if (cfg.general && cfg.week) {
-    const planned = new Set(plan), missing = new Set(cfg.missing);
-    const fixed = new Set(everyWeek(cfg));
-    const left = cfg.week.tags.filter((t) => !fixed.has(t) && !planned.has(t) && !missing.has(t));
-    const first = left.length ? cfg.cities.indexOf(left[0]) : -1;
-    if (first >= 0) { cfg.cursor = first; cfg.week.tags = cfg.week.tags.filter((t) => !left.includes(t)); }
-  }
   if (!dry) saveConfig(cfg, file);
-  info(`hashtags: ${stats.tags} read, ${stats.skipped} read within ${HARVEST_GAP_HOURS}h, ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
+  info(`hashtags: ${stats.tags} read, ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
   info(funnelLine(funnel));
   info(candidateLine({ proposed: funnel.proposed, kept: funnel.accounts, reasons: funnel.reasons }));
   return { candidates, accounts, stats };
