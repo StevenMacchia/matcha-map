@@ -14,7 +14,8 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine, hostItems } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText } from "./lib/hashtags.js";
+import { findCity } from "./lib/cities.js";
 import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, MIN_RUN_CALLS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
@@ -70,7 +71,13 @@ async function main() {
   const retired = retireJunk(wl.accounts, { now, queried: queried0 });
   if (retired.length) info(`caption rules: ${retired.length} never-read hashtag candidates dropped unread (${retired.slice(0, 12).map((h) => "@" + h).join(", ")}${retired.length > 12 ? ", ..." : ""})`);
   // Accounts with an event on the map are watching, read every 24 h while one is upcoming.
-  const evIdx = wlib.eventIndex(readEvents(), sources);
+  const events0 = readEvents();
+  const evIdx = wlib.eventIndex(events0, sources);
+  // city, state, lat, lng on every account the data knows a place for (a host, its latest event, a shop row, its source, its biography): the
+  // coverage board assigns accounts to target cities by them. Blanks only, so a run after a merge fills what the other copy lacked.
+  const shops0 = (() => { try { return JSON.parse(fs.readFileSync("data/shops.json", "utf8")).shops || []; } catch { return []; } })();
+  const places = wlib.fillPlaces(wl.accounts, wlib.placeIndex({ events: events0, shops: shops0, sources, findCity }), { home: homeFromText });
+  if (Object.keys(places.filled).length || places.points) info(`places: ${Object.entries(places.filled).map(([k, n]) => `${n} from ${k}`).join(", ") || "no new city"}; ${places.points} accounts got a point`);
   const rule = wlib.applyEventRule(wl.accounts, evIdx, now);
   if (rule.promoted.length || rule.fast) info(`event rule: ${rule.promoted.length} accounts with an event on the map are now watching${rule.promoted.length ? ` (${rule.promoted.slice(0, 10).map((h) => "@" + h).join(", ")}${rule.promoted.length > 10 ? ", ..." : ""})` : ""}; ${rule.fast} moved to a 24-hour read while an event is upcoming`);
   if (dry) {

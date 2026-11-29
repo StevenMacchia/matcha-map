@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T21:29:43.853Z",
+ "generated": "2026-11-29T21:52:02.671Z",
  "radius_km": 20,
  "target_rank": 15,
  "summary": {
@@ -8,7 +8,7 @@
   "upcoming": 181,
   "last30": 158,
   "with_shops": 521,
-  "with_watched": 3,
+  "with_watched": 71,
   "states": 51,
   "states_any": 36,
   "states_upcoming": 34,
@@ -57,7 +57,7 @@
    "upcoming": 3,
    "all": 4,
    "shops_with_handle": 15,
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Jacksonville",
@@ -75,7 +75,7 @@
    "upcoming": 0,
    "all": 1,
    "shops_with_handle": 3,
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "San Jose",
@@ -84,7 +84,7 @@
    "upcoming": 0,
    "all": 2,
    "shops_with_handle": 71,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Charlotte",
@@ -93,7 +93,7 @@
    "upcoming": 1,
    "all": 1,
    "shops_with_handle": 16,
-   "watched": 0
+   "watched": 3
   },
   {
    "name": "Columbus",
@@ -102,7 +102,7 @@
    "upcoming": 2,
    "all": 3,
    "shops_with_handle": 11,
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Indianapolis",
@@ -120,7 +120,7 @@
    "upcoming": 1,
    "all": 6,
    "shops_with_handle": 24,
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Oklahoma City",
@@ -138,7 +138,7 @@
    "upcoming": 2,
    "all": 4,
    "shops_with_handle": 12,
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "El Paso",
@@ -147,7 +147,7 @@
    "upcoming": 1,
    "all": 3,
    "shops_with_handle": 1,
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Las Vegas",
@@ -174,7 +174,7 @@
    "upcoming": 0,
    "all": 0,
    "shops_with_handle": 5,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Baltimore",
@@ -183,7 +183,7 @@
    "upcoming": 1,
    "all": 1,
    "shops_with_handle": 9,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Milwaukee",
@@ -237,7 +237,7 @@
    "upcoming": 0,
    "all": 3,
    "shops_with_handle": 6,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Colorado Springs",
@@ -255,7 +255,7 @@
    "upcoming": 0,
    "all": 0,
    "shops_with_handle": 10,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Virginia Beach",
@@ -273,7 +273,7 @@
    "upcoming": 1,
    "all": 1,
    "shops_with_handle": 54,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Minneapolis",
@@ -282,7 +282,7 @@
    "upcoming": 3,
    "all": 5,
    "shops_with_handle": 18,
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Bakersfield",
@@ -309,7 +309,7 @@
    "upcoming": 1,
    "all": 8,
    "shops_with_handle": 10,
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Arlington",
@@ -345,7 +345,7 @@
    "upcoming": 3,
    "all": 5,
    "shops_with_handle": 14,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "New Orleans",
@@ -354,7 +354,7 @@
    "upcoming": 2,
    "all": 4,
    "shops_with_handle": 3,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Henderson",
@@ -372,7 +372,7 @@
    "upcoming": 3,
    "all": 7,
    "shops_with_handle": 17,
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Lexington",
@@ -453,7 +453,7 @@
    "upcoming": 1,
    "all": 1,
    "shops_with_handle": 16,
-   "watched": 6
+   "watched": 8
   },
   {
    "name": "Lincoln",
@@ -480,7 +480,7 @@
    "upcoming": 0,
    "all": 1,
    "shops_with_handle": 35,
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Anchorage",
@@ -521,7 +521,7 @@
     "total": 315,
     "with_handle": 248
    },
-   "watched": 0
+   "watched": 19
   },
   {
    "name": "Los Angeles",
@@ -542,7 +542,7 @@
     "total": 141,
     "with_handle": 111
    },
-   "watched": 0
+   "watched": 14
   },
   {
    "name": "Chicago",
@@ -563,7 +563,7 @@
     "total": 64,
     "with_handle": 50
    },
-   "watched": 0
+   "watched": 9
   },
   {
    "name": "Houston",
@@ -584,7 +584,7 @@
     "total": 31,
     "with_handle": 22
    },
-   "watched": 0
+   "watched": 15
   },
   {
    "name": "Phoenix",
@@ -605,7 +605,7 @@
     "total": 19,
     "with_handle": 15
    },
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Philadelphia",
@@ -626,7 +626,7 @@
     "total": 68,
     "with_handle": 55
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "San Antonio",
@@ -647,7 +647,7 @@
     "total": 18,
     "with_handle": 12
    },
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "San Diego",
@@ -668,7 +668,7 @@
     "total": 60,
     "with_handle": 51
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Dallas",
@@ -689,7 +689,7 @@
     "total": 13,
     "with_handle": 12
    },
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Jacksonville",
@@ -731,7 +731,7 @@
     "total": 4,
     "with_handle": 3
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "San Jose",
@@ -752,7 +752,7 @@
     "total": 91,
     "with_handle": 71
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Austin",
@@ -773,7 +773,7 @@
     "total": 15,
     "with_handle": 12
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Charlotte",
@@ -794,7 +794,7 @@
     "total": 21,
     "with_handle": 16
    },
-   "watched": 0
+   "watched": 3
   },
   {
    "name": "Columbus",
@@ -815,7 +815,7 @@
     "total": 15,
     "with_handle": 11
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Indianapolis",
@@ -857,7 +857,7 @@
     "total": 129,
     "with_handle": 100
    },
-   "watched": 0
+   "watched": 6
   },
   {
    "name": "Seattle",
@@ -878,7 +878,7 @@
     "total": 51,
     "with_handle": 39
    },
-   "watched": 0
+   "watched": 12
   },
   {
    "name": "Denver",
@@ -899,7 +899,7 @@
     "total": 30,
     "with_handle": 24
    },
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Oklahoma City",
@@ -941,7 +941,7 @@
     "total": 15,
     "with_handle": 12
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Washington",
@@ -962,7 +962,7 @@
     "total": 61,
     "with_handle": 56
    },
-   "watched": 0
+   "watched": 7
   },
   {
    "name": "El Paso",
@@ -983,7 +983,7 @@
     "total": 4,
     "with_handle": 1
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Las Vegas",
@@ -1025,7 +1025,7 @@
     "total": 57,
     "with_handle": 50
    },
-   "watched": 0
+   "watched": 6
   },
   {
    "name": "Detroit",
@@ -1046,7 +1046,7 @@
     "total": 25,
     "with_handle": 24
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Louisville",
@@ -1088,7 +1088,7 @@
     "total": 59,
     "with_handle": 45
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Memphis",
@@ -1109,7 +1109,7 @@
     "total": 6,
     "with_handle": 5
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Baltimore",
@@ -1130,7 +1130,7 @@
     "total": 12,
     "with_handle": 9
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Milwaukee",
@@ -1235,7 +1235,7 @@
     "total": 44,
     "with_handle": 37
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Atlanta",
@@ -1256,7 +1256,7 @@
     "total": 31,
     "with_handle": 24
    },
-   "watched": 0
+   "watched": 9
   },
   {
    "name": "Mesa",
@@ -1298,7 +1298,7 @@
     "total": 6,
     "with_handle": 6
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Raleigh",
@@ -1319,7 +1319,7 @@
     "total": 38,
     "with_handle": 33
    },
-   "watched": 6
+   "watched": 11
   },
   {
    "name": "Colorado Springs",
@@ -1361,7 +1361,7 @@
     "total": 12,
     "with_handle": 10
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Miami",
@@ -1382,7 +1382,7 @@
     "total": 41,
     "with_handle": 37
    },
-   "watched": 0
+   "watched": 12
   },
   {
    "name": "Virginia Beach",
@@ -1424,7 +1424,7 @@
     "total": 71,
     "with_handle": 54
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Oakland",
@@ -1445,7 +1445,7 @@
     "total": 111,
     "with_handle": 85
    },
-   "watched": 0
+   "watched": 3
   },
   {
    "name": "Minneapolis",
@@ -1466,7 +1466,7 @@
     "total": 26,
     "with_handle": 18
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Bakersfield",
@@ -1529,7 +1529,7 @@
     "total": 12,
     "with_handle": 10
    },
-   "watched": 0
+   "watched": 5
   },
   {
    "name": "Arlington",
@@ -1613,7 +1613,7 @@
     "total": 16,
     "with_handle": 14
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "New Orleans",
@@ -1634,7 +1634,7 @@
     "total": 4,
     "with_handle": 3
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Henderson",
@@ -1676,7 +1676,7 @@
     "total": 23,
     "with_handle": 17
    },
-   "watched": 0
+   "watched": 4
   },
   {
    "name": "Anaheim",
@@ -1697,7 +1697,7 @@
     "total": 68,
     "with_handle": 55
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Orlando",
@@ -1718,7 +1718,7 @@
     "total": 15,
     "with_handle": 8
    },
-   "watched": 0
+   "watched": 7
   },
   {
    "name": "Lexington",
@@ -1970,7 +1970,7 @@
     "total": 312,
     "with_handle": 244
    },
-   "watched": 0
+   "watched": 3
   },
   {
    "name": "Durham",
@@ -1991,7 +1991,7 @@
     "total": 19,
     "with_handle": 16
    },
-   "watched": 6
+   "watched": 8
   },
   {
    "name": "Lincoln",
@@ -2054,7 +2054,7 @@
     "total": 41,
     "with_handle": 35
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Anchorage",
@@ -2117,7 +2117,7 @@
     "total": 6,
     "with_handle": 3
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Reno",
@@ -2180,7 +2180,7 @@
     "total": 7,
     "with_handle": 3
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Chula Vista",
@@ -2285,7 +2285,7 @@
     "total": 8,
     "with_handle": 5
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Toledo",
@@ -2558,7 +2558,7 @@
     "total": 5,
     "with_handle": 3
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Cape Coral",
@@ -2663,7 +2663,7 @@
     "total": 12,
     "with_handle": 5
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "McKinney",
@@ -2726,7 +2726,7 @@
     "total": 17,
     "with_handle": 11
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Des Moines",
@@ -2747,7 +2747,7 @@
     "total": 5,
     "with_handle": 1
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Worcester",
@@ -2915,7 +2915,7 @@
     "total": 7,
     "with_handle": 4
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Columbus",
@@ -3125,7 +3125,7 @@
     "total": 12,
     "with_handle": 10
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Chattanooga",
@@ -3167,7 +3167,7 @@
     "total": 18,
     "with_handle": 17
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Tempe",
@@ -3272,7 +3272,7 @@
     "total": 39,
     "with_handle": 33
    },
-   "watched": 2
+   "watched": 6
   },
   {
    "name": "Aurora",
@@ -3503,7 +3503,7 @@
     "total": 65,
     "with_handle": 59
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Hollywood",
@@ -3650,7 +3650,7 @@
     "total": 54,
     "with_handle": 39
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Naperville",
@@ -3923,7 +3923,7 @@
     "total": 2,
     "with_handle": 1
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Elizabeth",
@@ -4511,7 +4511,7 @@
     "total": 58,
     "with_handle": 52
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Lowell",
@@ -5183,7 +5183,7 @@
     "total": 16,
     "with_handle": 15
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Green Bay",
@@ -5351,7 +5351,7 @@
     "total": 5,
     "with_handle": 4
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Yuma",
@@ -5498,7 +5498,7 @@
     "total": 2,
     "with_handle": 0
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Davenport",
@@ -5624,7 +5624,7 @@
     "total": 48,
     "with_handle": 40
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Roanoke",
@@ -6086,7 +6086,7 @@
     "total": 9,
     "with_handle": 3
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Nashua",
@@ -7661,7 +7661,7 @@
     "total": 288,
     "with_handle": 230
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Greenville",
@@ -7703,7 +7703,7 @@
     "total": 4,
     "with_handle": 2
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Johnson City",
@@ -7745,7 +7745,7 @@
     "total": 5,
     "with_handle": 4
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Wilmington",
@@ -8270,7 +8270,7 @@
     "total": 23,
     "with_handle": 19
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Haverhill",
@@ -8564,7 +8564,7 @@
     "total": 2,
     "with_handle": 2
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Burnsville",
@@ -9404,7 +9404,7 @@
     "total": 326,
     "with_handle": 254
    },
-   "watched": 0
+   "watched": 3
   },
   {
    "name": "Youngstown",
@@ -9992,7 +9992,7 @@
     "total": 0,
     "with_handle": 0
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Middletown",
@@ -10685,7 +10685,7 @@
     "total": 1,
     "with_handle": 1
    },
-   "watched": 0
+   "watched": 2
   },
   {
    "name": "Concord",
