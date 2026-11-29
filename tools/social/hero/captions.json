@@ -1,6 +1,49 @@
 {
-  "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating).",
+  "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la).",
   "posts": [
+    {
+      "id": "post-7-amato",
+      "title": "Pop-up today: amatō, Sun 29 Nov, Maynard Crossing",
+      "collab": [
+        "amatosweetlover"
+      ],
+      "tag": [
+        "amatosweetlover"
+      ],
+      "location": "Maynard Crossing, Cary",
+      "alt": "Poster: amatō pop-up today, Sunday 29 November, 10:30am to 3pm, Maynard Crossing, Cary NC, with Matcha Map's cup mascot.",
+      "caption": "amatō is popping up today, Sunday November 29, 10:30am–3pm at Maynard Crossing in Cary (1283 NW Maynard Rd). Matcha and hōjicha drinks and Japanese inspired desserts, last day of their Thanksgiving weekend pop-up.\n\nTimes can change, so check @amatosweetlover before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #supportsmallbusiness #weekendplans"
+    },
+    {
+      "id": "post-8-nanas",
+      "title": "Featured shop: Nana's Green Tea, Honolulu",
+      "collab": [
+        "nanasgreentea_usa"
+      ],
+      "tag": [
+        "nanasgreentea_usa"
+      ],
+      "location": "Nana's Green Tea, Honolulu",
+      "alt": "Photo from Nana's Green Tea: matcha drinks and desserts on a table dusted with matcha, a matcha parfait, a roll cake, a hot matcha latte and a bowl with mochi. Below it, the nana's green tea logo, 'Honolulu', '2250 Kalākaua Ave' and a drawing of an iced matcha latte.",
+      "caption": "Nana's Green Tea on Kalākaua Ave in Honolulu. The matcha cafe from Tokyo, open every day 11am–9:45pm at 2250 Kalākaua Ave, lower level.\n\nOn their menu: matcha lattes, matcha floats with mochi, matcha frappes and a warabimochi parfait.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @nanasgreentea_usa (nanasgreenteausa.com)\n\n#matcha #matchapopup #matchamap #matchahonolulu #honolulufood #matchalatte #cafehopping"
+    },
+    {
+      "id": "post-9-la",
+      "title": "City feature: Los Angeles",
+      "collab": [],
+      "tag": [
+        "cafe_matcha",
+        "chitchatla",
+        "junbimatcha",
+        "kettltea",
+        "matsumatcha.usa",
+        "midorimatcha",
+        "teamaster.la"
+      ],
+      "location": "Los Angeles, California",
+      "alt": "The Matcha Map map of central Los Angeles, from Sawtelle and Culver City across Hollywood and Koreatown to Little Tokyo, dotted with matcha shop and pop-up pins, with the words Los Angeles.",
+      "caption": "Los Angeles has 96 places on the map that pour matcha: 15 matcha shops and 81 cafés with it on the menu.\n\nMatcha shops: @cafe_matcha @chitchatla @junbimatcha @kettltea @matsumatcha.usa @midorimatcha @teamaster.la\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchalosangeles #losangelesfood #cafehopping #matchalatte"
+    },
     {
       "id": "post-0-hello",
       "title": "Hello: Matcha Map's own first post",

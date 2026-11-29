@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Pop-up today: amatō at Maynard Crossing, 1283 NW Maynard Rd, Cary NC, Sunday 29 November 2026, 10:30am-3pm
+     (data/events.json 0a0ebb9276d0; ma.to/event/amato-pop-up-nov-29-29-nov-2026 gives the same time and the street address;
+     amatō's Instagram bio names Maynard Crossing). The other row for today, the Durham Underground Market (693434f07d91),
+     was left off: amatō is not named in the Eventeny page text and it runs at the same hours 30 miles away.
+     amatō has no website, so no logo or photo: the name is set in type, as the Littlefoot poster's logo slot.
+     Words on the image: 9 (amatō, Pop-up today, Sunday, 29, November, 10:30am–3pm, Maynard Crossing, Cary NC). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .name { left: 66px; top: 52px; font-size: 140px; line-height: 1; color: var(--matcha); white-space: nowrap; }
+  /* Fraunces has no ō, so the macron is drawn over the o in the same ink */
+  .name .o { position: relative; }
+  .name .o::after { content: ""; position: absolute; left: 0.1em; width: 0.32em; top: 0.34em; height: 0.065em; background: currentColor; border-radius: 0.035em; }
+  .kicker { right: 72px; top: 104px; color: var(--matcha); }
+  .day { left: 72px; top: 236px; font-size: 120px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .num { left: 44px; top: 372px; font-size: 600px; line-height: 0.8; color: var(--matcha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.05em; white-space: nowrap; }
+  .mon { left: 880px; top: 404px; font-size: 104px; line-height: 1; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .rule { left: 72px; top: 916px; width: 936px; color: var(--ink); }
+  .time { left: 66px; top: 944px; font-size: 140px; line-height: 1; color: var(--ink); white-space: nowrap; letter-spacing: -0.035em; }
+  .place { left: 72px; top: 1104px; font-size: 76px; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+  .sub { left: 72px; top: 1196px; color: var(--matcha); white-space: nowrap; }
+  .mattie { left: 806px; top: 1100px; width: 210px; height: 210px; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="disp it name" data-blk>amat<span class="o">o</span></p>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it day" data-blk>Sunday</p>
+  <p class="disp num" data-blk>29</p>
+  <p class="disp it mon" data-blk>November</p>
+  <div class="rule"></div>
+  <p class="disp time" data-blk>10:30am–3pm</p>
+  <p class="disp it place" data-blk>Maynard Crossing</p>
+  <p class="label sub" data-blk>Cary, NC</p>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk1" width="64" height="64"/></svg>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+</div></body></html>
