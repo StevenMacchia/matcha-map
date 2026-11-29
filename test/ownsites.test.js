@@ -95,7 +95,7 @@ test("plan: the longest-unread hosts first, never more than the cap, and nothing
   assert.deepEqual(p.batch.map((c) => c.host), ["matelnabakes.com", "onmato.com", "saikomatchahouse.com"]); // never read (alphabetical), then the oldest read
   assert.equal(p.pagesMax, 3 * (own.PAGES_PER_HOST + 1));
   assert.equal(p.neverRead, 2);
-  assert.match(own.planLines(p)[0], /4 hosts qualify .*3 this run \(cap 3\), at most 12 fetches/);
+  assert.match(own.planLines(p)[0], /4 hosts qualify .*3 this run \(cap 3\), at most 15 fetches/);
   assert.equal(own.plan({ sources: SOURCES, watchlist: WL, stateFile, env: { OWNSITES_HOSTS_PER_RUN: "1" } }).batch.length, 1);
   assert.equal(JSON.parse(fs.readFileSync(stateFile, "utf8")).hosts["matelnabakes.com"], undefined, "a plan writes no state");
 });
