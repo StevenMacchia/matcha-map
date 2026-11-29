@@ -19,7 +19,7 @@ import { readSiteShops, buildSiteShops } from "./lib/site-shops.js";
 import { isUS } from "./lib/country.js";
 import { applyOwnPictures } from "./lib/enrich/brands.js";
 import {
-  candidates, rejectUrl, judge, sniff, svgOk, shaOf, sha12, brandOf, hostOf, ownSite, isFresh, sharedShas, MAX_TRY,
+  candidates, rejectUrl, judge, sniff, svgOk, shaOf, sha12, brandOf, hostOf, ownSite, isFresh, sharedShas, logoLike, squareSmall, MAX_TRY,
 } from "./lib/shops/images.js";
 import { IMG_DIR, DATA, BLOCKED, readDoc, readBlocked, shopImageRefs, filesOf } from "./lib/shops/image-refs.js";
 
@@ -141,22 +141,30 @@ export async function readPage(pageUrl, ctx) {
   const { logos, photos } = candidates(page.html, page.final);
   for (const kind of ["logo", "photo"]) {
     const list = kind === "logo" ? logos : photos;
-    let tried = 0;
+    let tried = 0, suspect = null;
     for (const c of list) {
       const bad = rejectUrl(c.url, kind);
       if (bad) { reject(kind, c.url, bad); continue; }
       if (tried++ >= MAX_TRY) break;
       const got = await tryAsset(kind, c, pageUrl, entry, ctx).catch((e) => ({ reason: String(e.message || e).slice(0, 60) }));
       if (got.asset) { entry[kind] = got.asset; break; }
+      // a square or nearly square picture under 800 px wide is the shape of a logo: another candidate goes first, this one only if none does
+      if (got.suspect) { suspect = suspect || { c, pre: got.suspect }; continue; }
       reject(kind, c.url, got.reason);
+    }
+    if (kind === "photo" && !entry.photo && suspect) {
+      const got = await tryAsset(kind, suspect.c, pageUrl, entry, ctx, suspect.pre).catch((e) => ({ reason: String(e.message || e).slice(0, 60) }));
+      if (got.asset) entry.photo = got.asset; else reject(kind, suspect.c.url, got.reason);
     }
   }
   if (!entry.logo && !entry.photo) entry.status = "no-assets";
   return entry;
 }
 
-async function tryAsset(kind, cand, pageUrl, entry, ctx) {
-  const { buf } = await getImage(cand.url, ctx);
+// pre: { buf } of a picture already downloaded and set aside as a suspect (square and small), tried again when nothing else passed.
+async function tryAsset(kind, cand, pageUrl, entry, ctx, pre = null) {
+  if (kind === "photo" && !pre && entry.logo && entry.logo.source_url === cand.url) return { reason: "photo is the logo" };
+  const { buf } = pre || await getImage(cand.url, ctx);
   const head = sniff(buf);
   if (!head) return { reason: "not a picture" };
   if (head.ext === "svg") { if (kind !== "logo") return { reason: "svg" }; const bad = svgOk(buf); if (bad) return { reason: bad }; }
@@ -165,11 +173,13 @@ async function tryAsset(kind, cand, pageUrl, entry, ctx) {
   const sha = shaOf(buf), key = kind + ":" + sha;
   if (ctx.doc.defaults && ctx.doc.defaults[key]) return { reason: "same picture under different brands" };
   if (kind === "photo" && entry.logo && entry.logo.sha === sha) return { reason: "photo is the logo" };
+  if (kind === "photo" && !pre && squareSmall(head)) return { suspect: { buf }, reason: "near-square and small" };
   const dir = path.join(ctx.root, IMG_DIR), name = sha12(sha) + (kind === "logo" ? ".logo.webp" : ".webp"), thumb = kind === "photo" ? "t/" + sha12(sha) + ".webp" : null;
   const have = fs.existsSync(path.join(dir, name)) && (!thumb || fs.existsSync(path.join(dir, thumb)));
   let width, height, bytes;
   if (have) {
     const h = sniff(fs.readFileSync(path.join(dir, name))) || {};
+    if (kind === "photo") { const look = await (await ctx.encoder()).look(fs.readFileSync(path.join(dir, name)), "webp"); if (logoLike(look)) return { reason: "looks like a logo" }; }
     width = h.width; height = h.height; bytes = fs.statSync(path.join(dir, name)).size;
     ctx.stats.reused++;
   } else {
@@ -177,6 +187,7 @@ async function tryAsset(kind, cand, pageUrl, entry, ctx) {
     const out = await enc.webp(buf, head.ext, { ...SIZES[kind], hint: head });
     if (!out) return { reason: "could not redraw" };
     if (out.flat != null && out.flat < (kind === "photo" ? 6 : 1.5)) return { reason: "flat colour" };
+    if (kind === "photo" && logoLike(out.sample)) return { reason: "looks like a logo" };
     fs.mkdirSync(path.join(dir, "t"), { recursive: true });
     fs.writeFileSync(path.join(dir, name), out.buf);
     width = out.width; height = out.height; bytes = out.buf.length; ctx.stats.bytes += bytes; ctx.stats.files++;
@@ -185,7 +196,7 @@ async function tryAsset(kind, cand, pageUrl, entry, ctx) {
       if (t) { fs.writeFileSync(path.join(dir, thumb), t.buf); ctx.stats.bytes += t.buf.length; ctx.stats.files++; }
     }
   }
-  return { asset: { source_url: cand.url, page_url: pageUrl, fetched_at: ctx.at().toISOString(), kind, via: cand.via, width, height, bytes, sha, file: name, ...(thumb && fs.existsSync(path.join(dir, thumb)) ? { thumb } : {}) } };
+  return { asset: { source_url: cand.url, page_url: pageUrl, fetched_at: ctx.at().toISOString(), kind, via: cand.via, width, height, src_width: head.width || null, src_height: head.height || null, bytes, sha, file: name, ...(thumb && fs.existsSync(path.join(dir, thumb)) ? { thumb } : {}) } };
 }
 
 // ---- cross-brand duplicates ---------------------------------------------------------------------------------------
@@ -237,6 +248,52 @@ export function patchBrands(root = ".") {
   return (data.brands || []).filter((b) => b.picture_local).length;
 }
 
+// ---- the photo pick again, on the files already kept (no network) -----------------------------------------------------
+// A photo that is really a logo (docs/IMAGES.md): the same source address or sha as the page's logo, a look of few colours or wide uniform
+// edge bands (logoLike), or a near-square picture the file shows was under 560 px wide. Each is set aside (the logo stays), the page is flagged
+// `retry` so the next run reads it again and takes the next candidate, and the files nothing needs are pruned. A near-square photo stored at
+// exactly 560 px may have come from a source of 560 to 800 px: it is not demoted, only flagged for that re-read. -> counts.
+export async function recheckPhotos({ root = ".", dry = false, encoder = null } = {}) {
+  const doc = readDoc(root), dir = path.join(root, IMG_DIR);
+  const st = {};
+  try { for (const s of readSiteShops(root).shops) st[s.id] = s.state || "_"; } catch { /* no shops file */ }
+  const stateOf = new Map();
+  for (const [id, url] of Object.entries(doc.shops || {})) { const k = st[id] || "_"; (stateOf.get(url) || stateOf.set(url, new Map()).get(url)).set(k, ((stateOf.get(url).get(k)) || 0) + 1); }
+  const out = { photos: 0, demoted: 0, byReason: {}, undetermined: 0, byState: {}, shopsLosingPhoto: 0, pages: [] };
+  const enc = encoder || await (await import("../tools/shrink-images.js")).openShrinker();
+  try {
+    for (const [url, p] of Object.entries(doc.pages)) {
+      const a = p.photo;
+      if (!a) continue;
+      out.photos++;
+      let why = null;
+      if (p.logo && (p.logo.source_url === a.source_url || p.logo.sha === a.sha)) why = "photo is the logo";
+      if (!why && a.width && a.height && a.width < 560 && squareSmall({ width: a.width, height: a.height })) why = "near-square and small";
+      if (!why) {
+        const f = path.join(dir, a.file);
+        if (fs.existsSync(f) && logoLike(await enc.look(fs.readFileSync(f), "webp"))) why = "looks like a logo";
+      }
+      if (!why) {
+        if (a.width === 560 && a.height && squareSmall({ width: a.width, height: a.height }) && !a.src_width) { out.undetermined++; if (!dry) p.retry = true; }
+        continue;
+      }
+      out.demoted++; out.byReason[why] = (out.byReason[why] || 0) + 1;
+      const shops = stateOf.get(url) || new Map();
+      for (const [k, n] of shops) { out.byState[k] = out.byState[k] || { pages: 0, shops: 0 }; out.byState[k].pages++; out.byState[k].shops += n; out.shopsLosingPhoto += n; }
+      out.pages.push(url);
+      if (dry) continue;
+      (p.rejected = p.rejected || []).push({ kind: "photo", url: a.source_url, reason: why });
+      p.photo = null; p.retry = true;
+      if (!p.logo && p.status === "ok") p.status = "no-assets";
+    }
+  } finally { if (!encoder && enc.close) await enc.close(); }
+  if (!dry) {
+    fs.writeFileSync(path.join(root, DATA), JSON.stringify(doc, null, 1) + "\n");
+    out.pruned = pruneFiles(root);
+  }
+  return out;
+}
+
 // ---- the run -----------------------------------------------------------------------------------------------------
 export async function run(o = {}) {
   const root = o.root || ".", limit = o.limit ?? LIMIT, nowMs = (o.now || now)().getTime();
@@ -251,6 +308,7 @@ export async function run(o = {}) {
     if (!o.force && !(o.retryErrors && prev && /^error/.test(prev.status || "")) && isFresh(prev, nowMs)) { stats.skippedFresh++; continue; }
     todo.push(e);
   }
+  todo.sort((x, y) => !!(doc.pages[y.page] && doc.pages[y.page].retry) - !!(doc.pages[x.page] && doc.pages[x.page].retry)); // pages flagged retry first (stable for the rest)
   const run = todo.slice(0, limit);
   const byState = {};
   for (const e of run) for (const [st, n] of Object.entries(e.states)) { const k = e.kind === "brand" ? "brands" : st; (byState[k] = byState[k] || { pages: 0, shops: 0 }); byState[k].pages++; byState[k].shops += n; }
@@ -298,6 +356,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     limit: +opt("--limit", LIMIT), minutes: +opt("--minutes", 0), gap: +opt("--gap", 3000), workers: +opt("--workers", 4),
     dry: flag("--dry"), force: flag("--force"), retryErrors: flag("--retry-errors"), noSite: flag("--no-site"),
   };
+  if (flag("--recheck-photos")) {
+    const r = await recheckPhotos({ root: o.root, dry: o.dry });
+    if (!o.dry) { buildSiteShops(o.root); patchBrands(o.root); }
+    console.log(JSON.stringify({ ...r, pages: undefined, sample: r.pages.slice(0, 8) }, null, 1));
+    process.exit(0);
+  }
   const r = await run(o);
   console.log(JSON.stringify(r, null, 1));
   if (!o.dry) console.log(`images: ${r.fetched} pages read, ${r.shops} shops and brands covered, ${r.logos} logos, ${r.photos} photos, ${r.files} files, ${(r.bytes / 1048576).toFixed(2)} MB added`);

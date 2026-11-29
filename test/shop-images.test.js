@@ -139,7 +139,7 @@ function net(pages, images) {
   };
   return { fetchFn, seen };
 }
-const encoder = { webp: async (buf, ext, o) => ({ buf: Buffer.alloc(o.maxW === 160 ? 2000 : o.maxW === 192 ? 3000 : 30000, 7), width: o.maxW, height: Math.round(o.maxW * 0.6), flat: 40 }) };
+const encoder = { webp: async (buf, ext, o) => ({ buf: Buffer.alloc(o.maxW === 200 ? 2000 : o.maxW === 192 ? 3000 : 30000, 7), width: o.maxW, height: Math.round(o.maxW * 0.6), flat: 40 }), look: async () => null };
 const baseOpts = (root, n, extra = {}) => ({ root, fetchFn: n.fetchFn, fetcher: { allowed: async () => true }, encoder, gap: 0, workers: 2, at: () => new Date("2026-12-01T12:00:00Z"), ...extra });
 
 test("runner: one read per page address, assets stored by content, shops point at them, nothing else", async () => {

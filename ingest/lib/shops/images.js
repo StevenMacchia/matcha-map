@@ -211,6 +211,36 @@ export function judge(kind, { width, height, bytes, ext }) {
   if (Math.max(w, h) / Math.min(w, h) > 4) return "odd shape";
   return null;
 }
+// ---- is this "photo" really a logo? ----------------------------------------------------------------------------
+// Many sites set their logo (or a framed logo, or a letterboxed one) as og:image. A photo is not shown when it looks like one:
+//   - the two most common colours cover most of the pixels (a logo on a flat ground, a framed mark), or
+//   - two opposite edges are wide bands of one colour the middle does not share (black bars, a matte).
+// sample: { w, h, data } with 3 bytes a pixel (the picture on white, from tools/shrink-images.js). -> a reason string or null.
+export const LOGO_TOP2 = 0.8;
+export function logoLike(sample) {
+  if (!sample || !sample.data || !sample.w || !sample.h) return null;
+  const { w, h, data } = sample, bins = new Int32Array(w * h);
+  const count = new Map();
+  for (let i = 0; i < w * h; i++) {
+    const b = ((data[i * 3] >> 5) << 6) | ((data[i * 3 + 1] >> 5) << 3) | (data[i * 3 + 2] >> 5); // 3 bits a channel
+    bins[i] = b; count.set(b, (count.get(b) || 0) + 1);
+  }
+  const top = [...count.values()].sort((a, b) => b - a);
+  if (((top[0] || 0) + (top[1] || 0)) / (w * h) >= LOGO_TOP2) return "looks like a logo";
+  const band = Math.max(3, Math.round(0.05 * Math.min(w, h)));
+  const uniform = (idx) => { const c = new Map(); for (const i of idx) c.set(bins[i], (c.get(bins[i]) || 0) + 1); let best = -1, n = 0; for (const [k, v] of c) if (v > n) { n = v; best = k; } return n / idx.length >= 0.95 ? best : -1; };
+  const col = (x0, x1) => { const r = []; for (let y = 0; y < h; y++) for (let x = x0; x < x1; x++) r.push(y * w + x); return r; };
+  const row = (y0, y1) => { const r = []; for (let y = y0; y < y1; y++) for (let x = 0; x < w; x++) r.push(y * w + x); return r; };
+  const share = (idx, k) => { let n = 0; for (const i of idx) if (bins[i] === k) n++; return n / idx.length; };
+  for (const [a, b, mid] of [[col(0, band), col(w - band, w), col(band, w - band)], [row(0, band), row(h - band, h), row(band, h - band)]]) {
+    const ka = uniform(a), kb = uniform(b);
+    if (ka >= 0 && ka === kb && share(mid, ka) < 0.6) return "looks like a logo";
+  }
+  return null;
+}
+// a square or nearly square picture under 800 px wide is the shape of a logo or an icon: prefer another candidate
+export const squareSmall = ({ width, height }) => !!width && !!height && width < 800 && Math.abs(width - height) / Math.max(width, height) <= 0.12;
+
 export const shaOf = (buf) => createHash("sha256").update(buf).digest("hex");
 export const sha12 = (hex) => hex.slice(0, 12);
 
@@ -219,7 +249,7 @@ export const DAY = 86400000;
 export const FRESH_DAYS = 30, RETRY_DAYS = 3;
 // A page entry from data/shop-images.json is skipped while it is fresh: 30 days when the read finished, 3 days when it failed.
 export function isFresh(entry, now = Date.now()) {
-  if (!entry || !entry.fetched_at) return false;
+  if (!entry || !entry.fetched_at || entry.retry) return false; // retry: the pick changed (a photo was set aside), so the next run reads the page again
   const age = now - Date.parse(entry.fetched_at);
   return age >= 0 && age < (/^error/.test(entry.status || "") ? RETRY_DAYS : FRESH_DAYS) * DAY;
 }

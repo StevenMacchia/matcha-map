@@ -69,14 +69,18 @@ export async function openShrinker() {
       const d = y.getImageData(0, 0, 24, 24).data; let s = 0, s2 = 0, n = 0;
       for (let i = 0; i < d.length; i += 4) { const l = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]; s += l; s2 += l * l; n++; }
       const flat = Math.sqrt(Math.max(0, s2 / n - (s / n) * (s / n)));
-      return { b64: c.toDataURL("image/webp", ${quality}).split(",")[1], w, h, flat }; })()`;
+      const u = document.createElement("canvas"); u.width = 64; u.height = 64; const z = u.getContext("2d"); z.fillStyle = "#fff"; z.fillRect(0, 0, 64, 64); z.drawImage(c, 0, 0, 64, 64);
+      const sd = z.getImageData(0, 0, 64, 64).data; let bin = ""; for (let i = 0; i < sd.length; i += 4) bin += String.fromCharCode(sd[i], sd[i + 1], sd[i + 2]);
+      return { b64: c.toDataURL("image/webp", ${quality}).split(",")[1], w, h, flat, sample: btoa(bin) }; })()`;
     const r = await send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true });
     const v = r.result?.result?.value;
     if (!v || !v.b64) return null;
-    return { buf: Buffer.from(v.b64, "base64"), width: v.w, height: v.h, flat: v.flat };
+    return { buf: Buffer.from(v.b64, "base64"), width: v.w, height: v.h, flat: v.flat, sample: { w: 64, h: 64, data: Buffer.from(v.sample, "base64") } }; // sample: 64 x 64 RGB (3 bytes a pixel), the picture on white
   }
   async function close() { try { ws.close(); } catch { /* gone */ } p.kill(); await sleep(300); try { fs.rmSync(ud, { recursive: true, force: true }); } catch { /* locked */ } }
-  return { shrink, webp, close };
+  // only the 64 x 64 sample of a picture (ingest/lib/shops/images.js logoLike reads it)
+  async function look(buf, ext) { const r = await webp(buf, ext, { maxW: 64, quality: 0.1, flatten: true }); return r ? r.sample : null; }
+  return { shrink, webp, look, close };
 }
 
 // For one buffer (ingest). -> Buffer (smaller) or null.
