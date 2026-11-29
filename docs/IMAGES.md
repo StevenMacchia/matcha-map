@@ -247,79 +247,91 @@ never fired: the worst batch was TX at 14.8%.
 (A chain's page is read once, in the batch of the state where it has most shops, and covers its shops in every state; the columns
 above count the shops in the states named. The final totals per state are below.)
 
+### A logo is not a photo (added after the first full run)
+
+42 & Lawrence set its logo inside a thick black frame as its `og:image`; as a hero photo it looked broken (the bars are in the source: a 400 x 400
+JPEG; the card's 4:3 `object-fit: cover` crops the frame's top and bottom and leaves two side bars; the WebP is the same picture). The picker
+now refuses a "photo" that (a) has the same source address or sha as the page's logo, (b) looks like a logo: the two most common colours (3 bits a
+channel, 64 x 64 sample) cover 80% of the pixels, or two opposite edges are wide uniform bands of a colour the middle does not share, or (c) is
+square or nearly square and under 800 px wide, which is tried only when no other candidate passes. The logo is kept. `--recheck-photos` applies
+the same rules to the pictures already on disk with no network: **567 of 1,845 photos were set aside** (519 look like a logo, 47 small squares, 1 the
+logo's own address; CA 223 pages / 405 shops, NC 22 / 31, NY 36 / 53, TX 35 / 45; 1,002 shop rows in all, Peet's wordmark being many of them), and the 696 flagged
+pages were read again so the next candidate could take over: a photo came back on 476 shop rows. A templated address (`?w={width}`, Contentful) is now asked for at 1,200 px,
+which gave Peet's real hero photo to its 438 shops. Source width and height are recorded on every new asset (`src_width`, `src_height`). Tests:
+`test/shop-images-logo.test.js` (the real 42 & Lawrence file is read as a logo by Chrome; synthetic framed, barred and product samples; the runner skips a photo that is the logo
+and prefers a wide candidate to a small square; the recheck).
+
 ### Totals, per state (shops that may be drawn, from `data/shops.json`)
 
 | State | Site shops | Own-site page read | With a logo | With a photo | With either |
 |---|---|---|---|---|---|
-| CA | 1106 | 1066 | 900 | 828 | 979 |
-| NY | 362 | 348 | 225 | 289 | 324 |
-| TX | 257 | 229 | 178 | 163 | 212 |
-| FL | 192 | 184 | 155 | 147 | 174 |
-| IL | 155 | 140 | 102 | 98 | 123 |
-| PA | 126 | 116 | 71 | 86 | 98 |
-| WA | 115 | 106 | 89 | 79 | 102 |
-| NC | 114 | 110 | 87 | 89 | 103 |
-| MA | 103 | 95 | 62 | 87 | 92 |
-| OH | 100 | 86 | 55 | 60 | 74 |
-| NJ | 99 | 94 | 80 | 80 | 92 |
-| MI | 98 | 91 | 44 | 60 | 78 |
-| GA | 89 | 80 | 65 | 50 | 72 |
-| VA | 85 | 81 | 61 | 55 | 71 |
-| CO | 73 | 73 | 50 | 59 | 72 |
-| AZ | 67 | 61 | 49 | 52 | 60 |
-| OR | 64 | 61 | 49 | 45 | 53 |
-| NV | 54 | 51 | 43 | 47 | 49 |
-| MD | 45 | 44 | 36 | 23 | 38 |
-| MN | 42 | 38 | 27 | 28 | 33 |
-| WI | 38 | 27 | 22 | 15 | 23 |
+| CA | 1106 | 1066 | 900 | 769 | 968 |
+| NY | 362 | 348 | 225 | 264 | 321 |
+| TX | 257 | 229 | 180 | 146 | 210 |
+| FL | 192 | 184 | 155 | 124 | 172 |
+| IL | 155 | 140 | 103 | 89 | 121 |
+| PA | 126 | 116 | 71 | 82 | 98 |
+| WA | 115 | 106 | 89 | 66 | 100 |
+| NC | 114 | 110 | 87 | 75 | 100 |
+| MA | 103 | 95 | 62 | 77 | 90 |
+| OH | 100 | 86 | 55 | 57 | 74 |
+| NJ | 99 | 94 | 80 | 72 | 91 |
+| MI | 98 | 91 | 44 | 59 | 78 |
+| GA | 89 | 80 | 65 | 43 | 71 |
+| VA | 85 | 81 | 61 | 53 | 71 |
+| CO | 73 | 73 | 50 | 52 | 70 |
+| AZ | 67 | 61 | 49 | 46 | 59 |
+| OR | 64 | 61 | 49 | 41 | 53 |
+| NV | 54 | 51 | 43 | 42 | 49 |
+| MD | 45 | 44 | 36 | 21 | 38 |
+| MN | 42 | 38 | 27 | 22 | 29 |
+| WI | 38 | 27 | 22 | 13 | 23 |
 | TN | 34 | 32 | 28 | 25 | 30 |
 | DC | 33 | 33 | 15 | 25 | 29 |
-| MO | 33 | 27 | 18 | 11 | 22 |
-| SC | 30 | 27 | 18 | 21 | 22 |
-| HI | 28 | 28 | 20 | 22 | 25 |
-| IA | 27 | 14 | 13 | 6 | 13 |
-| CT | 26 | 25 | 21 | 20 | 25 |
+| MO | 33 | 27 | 18 | 10 | 21 |
+| SC | 30 | 27 | 20 | 19 | 22 |
+| HI | 28 | 28 | 20 | 17 | 23 |
+| IA | 27 | 14 | 13 | 4 | 13 |
+| CT | 26 | 25 | 21 | 19 | 25 |
 | UT | 26 | 23 | 20 | 14 | 22 |
-| IN | 25 | 18 | 7 | 10 | 11 |
-| LA | 25 | 24 | 17 | 15 | 21 |
-| AR | 23 | 20 | 15 | 15 | 17 |
-| OK | 22 | 21 | 16 | 15 | 19 |
+| IN | 25 | 18 | 7 | 9 | 10 |
+| LA | 25 | 24 | 17 | 13 | 21 |
+| AR | 23 | 20 | 15 | 14 | 17 |
+| OK | 22 | 21 | 16 | 14 | 19 |
 | KS | 20 | 17 | 12 | 11 | 14 |
 | NM | 17 | 17 | 15 | 14 | 16 |
-| KY | 16 | 12 | 7 | 7 | 8 |
-| NE | 16 | 15 | 11 | 11 | 14 |
-| NH | 14 | 14 | 12 | 8 | 13 |
+| KY | 16 | 12 | 7 | 5 | 7 |
+| NE | 16 | 15 | 11 | 10 | 14 |
+| NH | 14 | 14 | 12 | 6 | 13 |
 | AL | 13 | 12 | 10 | 5 | 10 |
-| RI | 13 | 13 | 12 | 10 | 12 |
+| RI | 13 | 13 | 12 | 7 | 12 |
 | ID | 10 | 9 | 7 | 5 | 9 |
-| WV | 9 | 9 | 4 | 4 | 5 |
+| WV | 9 | 9 | 4 | 2 | 4 |
 | ME | 8 | 8 | 4 | 3 | 5 |
-| AK | 7 | 5 | 4 | 4 | 5 |
+| AK | 7 | 5 | 4 | 3 | 5 |
 | MS | 7 | 7 | 3 | 3 | 3 |
 | ND | 6 | 4 | 2 | 2 | 2 |
-| MT | 5 | 5 | 2 | 2 | 2 |
-| SD | 5 | 4 | 1 | 1 | 1 |
+| MT | 5 | 5 | 2 | 0 | 2 |
+| SD | 5 | 4 | 1 | 0 | 1 |
 | VT | 4 | 4 | 3 | 3 | 4 |
-| WY | 4 | 4 | 0 | 1 | 1 |
+| WY | 4 | 4 | 0 | 0 | 0 |
 | DE | 3 | 3 | 2 | 2 | 2 |
-| **US** | **3893** | **3635** | **2769** | **2735** | **3304** |
+| **US** | **3893** | **3635** | **2774** | **2477** | **3261** |
 
 * **3,893** US shops on the map; **3,635** have an own website (the other 258 have none, or only an Instagram, Facebook, link-page,
-  delivery or booking address, which is never read). **2,769 have a logo (76% of those read), 2,735 a photo (75%), 3,304 at least one (91%).**
-  Expected in the plan: about 2,600 logos and 3,000 photos; logos came out higher and photos lower, because many sites' `og:image` is a
-  logo or a platform default (refused) and the photo rule wants 400 x 240 or more.
-* **Distinct pictures:** 1,903 page addresses with a logo, 1,845 with a photo (chains share one file). Pictures refused because two or more
-  different brands used them (platform defaults and stock): 31 pictures, dropped everywhere and remembered in `data/shop-images.json`.
-* **On disk:** `site/img/shops` is **47 MB in 3,689 files** (expected 55 MB in 3,200). The site is now 9,964 files of the 20,000 Cloudflare
-  Pages allows, and `site/data/shops-photos.json` fell from 460 KB to 321 KB (local names are shorter than CDN URLs).
-* **Failed reads still open:** 140 pages (65 HTTP 404, 56 HTTP 429, 8 HTTP 403, 9 fetch failed, 1 bad address). The 429s are chains that
-  throttle us; the daily `shops-images` step tries them again every 3 days.
-* **Pop-up brands:** 551 brands, 254 with an own website on 218 page addresses (7 already read for a shop on the same site, 10 sites
-  redirected to a social page). **152 brands now have an own-site photo** (129 a logo). Before: 78 brands had a picture, 70 of them Meta-hosted. **18 of
-  those 70 are now replaced by the brand's own photo; 52 brands remain on Meta-hosted pictures** (no own-site photo found), and 134 brands
-  that had no picture now have one. To keep `site/data/brands.json` under its 400 KB cap the 18 lowest-followed brands lost their latest
-  post (`fitBudget` in `ingest/lib/enrich/brands.js`).
-* **Lastmod:** with all 2,769 logos in place, 878 city pages carry 3,116 logo tags, and `npm run pages` with and without
+  delivery or booking address, which is never read). **2,774 have a logo (76% of those read), 2,477 a photo (68%), 3,261 at least one (90%).**
+  Before the logo check the photo count was 2,735; 258 shops lost a "photo" that was a logo.
+* **Distinct pictures:** 1,907 page addresses with a logo, 1,607 with a photo (chains share one file). Pictures refused because two or more
+  different brands used them (platform defaults and stock): 31, dropped everywhere and remembered in `data/shop-images.json`.
+* **On disk:** `site/img/shops` is **46 MB in 3,280 files** (expected 55 MB in 3,200). The site is about 9,950 files of the 20,000 Cloudflare
+  Pages allows, and `site/data/shops-photos.json` fell from 460 KB to about 320 KB (local names are shorter than CDN URLs).
+* **Failed reads still open:** about 140 pages (404, 429 rate limits, 403, no connection). The 429s are chains that throttle us; the daily
+  `shops-images` step tries them again every 3 days.
+* **Pop-up brands:** 551 brands, 254 with an own website on 218 page addresses. **113 brands have an own-site photo** after the logo check
+  (152 before). Before: 78 brands had a picture, 70 of them Meta-hosted. **12 of those 70 are replaced by the brand's own photo; 58 brands remain on
+  Meta-hosted pictures.** To keep `site/data/brands.json` under its 400 KB cap the lowest-followed brands lose their latest post when needed
+  (`fitBudget` in `ingest/lib/enrich/brands.js`).
+* **Lastmod:** with all the logos in place, 878 city pages carry 3,116 logo tags, and `npm run pages` with and without
   `data/shop-images.json` still gives the same hash and lastmod for all 3,539 pages (0 differ).
 * **Credit and takedown:** every photo shows "Photo: <shop> website" (the pipeline's existing credit text) or "Photo: brand site",
   linked to the page it was taken from, and "Remove my image" opening `report/?shop=<id>&reason=remove-image` (brand cards:
@@ -328,11 +340,11 @@ above count the shops in the states named. The final totals per state are below.
   the host from being fetched for that id again. Every asset is recorded with its source URL, page URL, fetch date, size and sha in
   `data/shop-images.json`.
 * **Daily:** `shops-images` (100 page reads or 20 minutes a day, soft step) keeps it fresh; documented in `docs/DAILY-RUN.md`.
+* A chain with a page per location is many page reads, not one (Peet's: about 150 pages for 438 shops); only chains whose shops all list one address are one read.
 
 ### Known limits
 
-* An `og:image` that is the site's logo is kept as the "photo" when it passes the size rules (the code cannot tell a logo on white from a
-  photo); where a logo was also found and is byte-identical it is dropped as "photo is the logo".
+* The logo check is a heuristic: a few real photos on a white ground are set aside (the logo shows instead), and a few round logos still pass as photos.
 * A page that only shows its pictures after JavaScript runs, or has no `og:image` and no hero `<img>`, gets nothing (164 pages).
 * The first read per host takes one page; a site with a separate "about" or "gallery" page is not crawled further.
 * Pictures are the brand's own; nothing is taken from Instagram, Facebook, Google, Yelp or Tripadvisor, and no stock. If a brand

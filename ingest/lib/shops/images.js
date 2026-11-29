@@ -80,7 +80,8 @@ const attrOf = (tag, name) => {
   const m = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
   return m ? decode(m[1] ?? m[2] ?? m[3] ?? "").trim() : "";
 };
-const resolve = (u, base) => { try { const x = new URL(String(u).trim(), base); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+// a templated address (Contentful and others: ?w={width}) is asked for at 1200 px
+const resolve = (u, base) => { try { const x = new URL(String(u).trim().replace(/(%7B|{)width(%7D|})/gi, "1200"), base); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
 // the widest picture in a srcset ("a.jpg 400w, b.jpg 1200w") or "" when there is none
 function widest(srcset) {
   let best = "", bw = -1;

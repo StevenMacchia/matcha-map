@@ -266,6 +266,7 @@ export async function recheckPhotos({ root = ".", dry = false, encoder = null } 
       const a = p.photo;
       if (!a) continue;
       out.photos++;
+      if (a.src_width) continue; // picked by the current rules (the source size is recorded since the logo check): nothing to redo
       let why = null;
       if (p.logo && (p.logo.source_url === a.source_url || p.logo.sha === a.sha)) why = "photo is the logo";
       if (!why && a.width && a.height && a.width < 560 && squareSmall({ width: a.width, height: a.height })) why = "near-square and small";
