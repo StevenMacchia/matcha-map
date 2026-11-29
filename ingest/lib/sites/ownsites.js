@@ -8,8 +8,10 @@
 // "host" accounts are left to the hosts reader (data/hosts.json, ingest/watch.js), and a watch-list account with no source record gets a
 // pseudo source `ownsites:<handle>` (brand from its profile name), so its finds pass the pseudo-source matcha rule in the writer.
 // Pace: at most HOSTS_PER_RUN hosts a run (OWNSITES_HOSTS_PER_RUN), the longest-unread first; `.cache/ownsites-state.json` keeps the
-// last read per host. Pages read per host: the home page and up to two same-host pages the home page links as events, upcoming,
-// schedule, calendar, pop-ups or "find us" (at most three content requests plus robots.txt, through the shared site budget).
+// last read per host. Pages read per host: the home page, a Shopify store's /products.json (rung 3, shop-events.js: products whose
+// title carries a date and an event word), and up to two same-host pages the home page links as events, upcoming, schedule, calendar,
+// pop-ups or "find us" (at most four content requests plus robots.txt, through the shared site budget). On a store's dedicated events
+// page every dated, timed line counts (readEventsPage); a Square Online store is an empty shell and is only counted.
 // What is kept: only lines under an events-type heading (up to the next heading, at most 14 lines), and only a line that carries a date the
 // extractor can read; a short date line borrows the line before it and the line after it (the venue and time often sit on their own lines).
 // A dated line outside such a block (a blog post, a copyright year, a sale end date) is not an event. Nothing here sets a date, a place or
@@ -23,13 +25,14 @@ import { normCountry, sourceTz } from "../country.js";
 import { htmlToLines, decode } from "../html.js";
 import { needsMatchaFilter } from "../../adapters/mato.js";
 import { siteBudget, gate, skipped, hasMatcha, slugify } from "./common.js";
+import { platform, productsUrl, shopifyItems, readEventsPage, isEventsPath } from "./shop-events.js";
 
 export const name = "ownsites";
 export const host = "own sites";
 
 export const STATE_FILE = ".cache/ownsites-state.json";
 export const HOSTS_PER_RUN = 60;        // OWNSITES_HOSTS_PER_RUN overrides
-export const PAGES_PER_HOST = 3;        // home page plus two linked events pages
+export const PAGES_PER_HOST = 4;        // home page, a Shopify store's products.json, and two linked events pages
 export const CAP = 400;                 // network fetches a run, robots.txt included (docs/LANES.md: under 400 pages a run)
 
 // Not a brand's own site: social networks, link-in-bio pages (linktr.ee is closed to us by robots; beacons.ai has its own reader),
@@ -195,7 +198,7 @@ export async function discover(ctx) {
   if (!p.qualify) return skipped("no source or watch-list account has a website of its own that is not already read");
   const b = siteBudget(fetcher, name, cap);
   const items = [];
-  const stats = { qualify: p.qualify, hosts: 0, pages: 0, withBlock: 0, skipped: [] };
+  const stats = { qualify: p.qualify, hosts: 0, pages: 0, withBlock: 0, shopify: 0, square: 0, products: 0, skipped: [] };
   const stamp = new Date(now).toISOString();
   for (const c of p.batch) {
     if (b.st.stopped || b.left() <= 0) break;
@@ -208,12 +211,26 @@ export async function discover(ctx) {
     if (!home.ok) { rec.status = home.status || home.error || "no answer"; continue; }
     stats.pages++; rec.pages++;
     let found = readOwnPage(home.text, c.source, c.url, now);
+    const shop = platform(home.text, c.url);
+    if (shop) { rec.platform = shop; stats[shop]++; }
+    if (shop === "shopify" && !b.st.stopped && b.left() > 0) {
+      const r = await b.get(productsUrl(c.url));
+      if (r.ok) {
+        stats.pages++; rec.pages++;
+        const pi = shopifyItems(r.text, c.source, c.url, now);
+        stats.products += pi.length; rec.products = pi.length;
+        found = found.concat(pi);
+      }
+    }
     for (const link of eventLinks(home.text, c.url)) {
       if (b.st.stopped || b.left() <= 0) break;
       const r = await b.get(link);
       if (!r.ok) continue;
       stats.pages++; rec.pages++;
-      found = found.concat(readOwnPage(r.text, c.source, link, now));
+      let more = readOwnPage(r.text, c.source, link, now);
+      // A store's own events page has no heading of its own: every dated, timed line on it counts.
+      if (!more.length && shop && isEventsPath(link)) more = readEventsPage(r.text, c.source, link, now);
+      found = found.concat(more);
     }
     rec.items = found.length;
     if (found.length) stats.withBlock++;
