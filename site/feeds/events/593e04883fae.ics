@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dessert Before Dinner pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:593e04883fae@matchamap-cu7.pages.dev
+DTSTAMP:20261129T131800Z
+LAST-MODIFIED:20261129T130001Z
+DTSTART:20261129T160000Z
+DTEND:20261129T180000Z
+SUMMARY:November Craft Cafe
+LOCATION:Philadelphia\, PA
+DESCRIPTION:November Craft Cafe is a decoden trinket-tin workshop at PGP on
+  Pine with DB4D\, Soph's Matcha and People's Gallery Project.\nMenu: brown
+ ie\, cold brew\nDetails not confirmed yet. Check the brand's post before y
+ ou go.\nMore: https://matchamap.app/e/593e04883fae/
+URL:https://matchamap.app/e/593e04883fae/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

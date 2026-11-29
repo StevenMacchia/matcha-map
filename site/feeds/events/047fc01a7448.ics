@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:After School Coffee House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:047fc01a7448@matchamap-cu7.pages.dev
+DTSTAMP:20261129T131800Z
+LAST-MODIFIED:20261129T131800Z
+DTSTART:20261211T160000Z
+DTEND:20261211T180000Z
+SUMMARY:Jones Road Georgetown Grand Opening
+LOCATION:Washington\, DC
+DESCRIPTION:Jones Road Beauty marks its Washington\, DC arrival with a Geor
+ getown grand opening.\nMenu: chocolate\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/047fc01a7448
+ /
+URL:https://matchamap.app/e/047fc01a7448/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,166 +1,6 @@
 {
-  "generated": "2026-11-28T18:08:58.350Z",
+  "generated": "2026-11-29T13:18:00.415Z",
   "events": [
-    {
-      "id": "2a10a6a19b32",
-      "brand": "UNLABELED Coffee and Matcha",
-      "source_id": "unlabeled-coffee",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "unlabeled.coffee",
-      "source_url": "https://www.instagram.com/p/De9bHMBS8eV/",
-      "title": "UNLABELED Coffee and Matcha pop-up at Kuns Park",
-      "start": "2026-10-29T00:00:00-07:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": true,
-      "venue": "Kuns Park",
-      "address": "",
-      "city": "Los Angeles",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 34.104221,
-      "lng": -117.778071,
-      "geocode_source": "nominatim-venue",
-      "approx": false,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-11-24T01:16:21.169Z",
-      "first_seen": "2026-11-22T20:31:15.526Z",
-      "extracted_by": "rule",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/870801690_17902247820606556_9166984970062392489_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=_l7Vb75TM-wQ7kNvwFvZc5h&_nc_oc=AdqMB7zfb-5XyYrbGOz38Vix6348oT5Kk4HDmXojbF2Vl8t1n9K-nvYwBsddwMfKrec&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ykRgNDOwzMx8J261wDfqAw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQQHPdoBqsbMcCcwN43WJKgBc0jYhIwoY3WWq797iz36ew&oe=6B0AC4E9",
-        "local": null,
-        "credit": "@unlabeled.coffee",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/870801690_17902247820606556_9166984970062392489_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=_l7Vb75TM-wQ7kNvwFvZc5h&_nc_oc=AdqMB7zfb-5XyYrbGOz38Vix6348oT5Kk4HDmXojbF2Vl8t1n9K-nvYwBsddwMfKrec&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=ykRgNDOwzMx8J261wDfqAw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQQHPdoBqsbMcCcwN43WJKgBc0jYhIwoY3WWq797iz36ew&oe=6B0AC4E9",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/De9bHMBS8eV/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "No tricks, just treats! Catch the UNLABELED at Kuns Park from October 29 to November 1 (8 AM - 2 PM)!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/unlabeled.coffee/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/De9bHMBS8eV/"
-      ],
-      "series": null
-    },
-    {
-      "id": "4bebe9b9ca02",
-      "brand": "Vale Matcha",
-      "source_id": "vale-matcha",
-      "kind": "cafe",
-      "category": "matcha",
-      "handle": null,
-      "source_url": "https://ma.to/event/vale-x-skye-strawberry-matcha-bar-launch-2026-10-29",
-      "title": "Strawberry Matcha Bar Launch",
-      "start": "2026-10-29T09:00:00-07:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "Vale Matcha & Coffee",
-      "address": "",
-      "city": "Seattle",
-      "state": "WA",
-      "country": "US",
-      "zip": null,
-      "lat": 47.617271,
-      "lng": -122.334857,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "likely",
-      "status": "past",
-      "last_seen": "2026-11-22T12:51:45.145Z",
-      "first_seen": "2026-11-22T12:51:45.145Z",
-      "extracted_by": "rule",
-      "image": null,
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": null,
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/valematcha/",
-        "tiktok": "https://www.tiktok.com/@valematcha"
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [],
-      "series": null
-    },
-    {
-      "id": "53862279f9e5",
-      "brand": "Green Times Matcha",
-      "source_id": "green-times-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "greentimes.matcha",
-      "source_url": "https://www.instagram.com/p/DfEY0Ejsjtz/",
-      "title": "Green Times Matcha pop-up",
-      "start": "2026-10-29T11:00:00-10:00",
-      "end": "2026-10-29T15:00:00-10:00",
-      "tz": "Pacific/Honolulu",
-      "all_day": false,
-      "venue": "",
-      "address": "307 Kamani St",
-      "city": "Honolulu",
-      "state": "HI",
-      "country": "US",
-      "zip": null,
-      "lat": 21.296565,
-      "lng": -157.85636,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "likely",
-      "status": "past",
-      "last_seen": "2026-11-24T03:30:45.515Z",
-      "first_seen": "2026-11-22T20:31:16.778Z",
-      "extracted_by": "rule",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/870560020_17918089359531392_1440907450013614518_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=UC-BM_CXZ98Q7kNvwECZQb-&_nc_oc=AdpleGeJcv8s-d0UqmIe8N55XzZrCfdCnBqbN43-zFqgJEUezzZ34EPwXSh9n-otD7o&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=5968I4SnBWS4jP1Ufjg2Cg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQRYJKuxLvZn9-uPHc9EO8CSc-6NN6EoijDfzueTeF0-1A&oe=6B0ABEC7",
-        "local": null,
-        "credit": "@greentimes.matcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/870560020_17918089359531392_1440907450013614518_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=UC-BM_CXZ98Q7kNvwECZQb-&_nc_oc=AdpleGeJcv8s-d0UqmIe8N55XzZrCfdCnBqbN43-zFqgJEUezzZ34EPwXSh9n-otD7o&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=5968I4SnBWS4jP1Ufjg2Cg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQRYJKuxLvZn9-uPHc9EO8CSc-6NN6EoijDfzueTeF0-1A&oe=6B0ABEC7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DfEY0Ejsjtz/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Green Times will be serving at fishcakehawaii tomorrow! (10/29)",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/greentimes.matcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DfEY0Ejsjtz/"
-      ],
-      "series": null
-    },
     {
       "id": "0b18717cb341",
       "brand": "Matcha House",
@@ -1602,7 +1442,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -3868,7 +3708,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "past",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T12:51:45.145Z",
       "extracted_by": "rule",
       "image": {
@@ -4104,7 +3944,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -8548,7 +8388,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -10032,7 +9872,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -12288,7 +12128,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "past",
-      "last_seen": "2026-11-27T23:25:02.000Z",
+      "last_seen": "2026-11-28T23:25:02.487Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -13680,7 +13520,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-11-27T23:25:02.000Z",
+      "last_seen": "2026-11-28T23:25:02.487Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -18497,62 +18337,6 @@
       "series": null
     },
     {
-      "id": "68f970aee5d8",
-      "brand": "Moody Matcha Ritual",
-      "source_id": "mato:moodymatcharitual",
-      "kind": "organizer",
-      "category": "matcha",
-      "handle": "moodymatcharitual",
-      "source_url": "https://ma.to/event/moody-matcha-workshop-28-nov-2026",
-      "title": "Moody Matcha Workshop",
-      "start": "2026-11-28",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "Jiaren Cafe",
-      "address": "",
-      "city": "San Francisco",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 37.7793,
-      "lng": -122.4193,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-22T18:13:07.235Z",
-      "extracted_by": "rule",
-      "image": {
-        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/e80f6e9302d050bb4d977e82882cfd00dfcaa625a69ccc2530524c7d498f82ef-original.webp",
-        "local": "img/events/68f970aee5d8.webp",
-        "credit": "@moodymatcharitual",
-        "width": 360,
-        "height": 640
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://ma.to/event/moody-matcha-workshop-28-nov-2026"
-      },
-      "menu": [],
-      "price": null,
-      "description": "A weekly public matcha workshop from Moody Matcha Ritual at Jiaren Cafe. The workshop is presented as a creative session, and advance sign-up is requested. The workshop recurs weekly.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/moodymatcharitual/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://ma.to/event/moody-matcha-workshop-28-nov-2026"
-      ],
-      "series": null
-    },
-    {
       "id": "c60aca9c0b92",
       "brand": "Boxi Park",
       "source_id": "mato:boxiparklakenona",
@@ -18736,7 +18520,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T03:30:45.515Z",
       "first_seen": "2026-11-22T23:56:32.160Z",
       "extracted_by": "rule",
@@ -18792,7 +18576,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
@@ -18850,7 +18634,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
@@ -18906,7 +18690,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T12:16:21.482Z",
       "first_seen": "2026-11-23T23:00:54.877Z",
       "extracted_by": "rule",
@@ -18965,7 +18749,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-27T18:00:03.572Z",
       "extracted_by": "rule",
@@ -19021,7 +18805,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T01:16:21.169Z",
       "first_seen": "2026-11-22T23:56:32.160Z",
       "extracted_by": "rule",
@@ -19059,7 +18843,7 @@
       "source_id": "big-wiss-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "whatatastematcha",
       "source_url": "https://bigwissmatcha.com/",
       "title": "Big Wiss Matcha pop-up",
       "start": "2026-11-28T00:00:00-05:00",
@@ -19077,8 +18861,8 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-28T21:25:02.314Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "rule",
       "image": null,
@@ -19109,7 +18893,7 @@
       "source_id": "central-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "centralmatcha",
       "source_url": "https://centralmatcha.com/pages/find-us",
       "title": "Central Matcha pop-up",
       "start": "2026-11-28T00:00:00-06:00",
@@ -19127,8 +18911,8 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-28T21:25:02.314Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "rule",
       "image": null,
@@ -19177,7 +18961,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T18:17:06.315Z",
       "first_seen": "2026-11-24T18:17:06.315Z",
       "extracted_by": "rule",
@@ -19227,7 +19011,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-23T23:33:17.810Z",
       "first_seen": "2026-11-23T02:33:15.953Z",
       "extracted_by": "rule",
@@ -19283,7 +19067,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T03:30:45.515Z",
       "first_seen": "2026-11-22T20:31:16.778Z",
       "extracted_by": "rule",
@@ -19339,7 +19123,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-23T23:33:17.810Z",
       "first_seen": "2026-11-23T23:33:17.810Z",
       "extracted_by": "rule",
@@ -19389,7 +19173,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T18:17:06.315Z",
       "first_seen": "2026-11-23T02:33:15.953Z",
       "extracted_by": "rule",
@@ -19451,7 +19235,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-23T13:04:49.907Z",
       "extracted_by": "rule",
@@ -19489,7 +19273,7 @@
       "source_id": "central-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "centralmatcha",
       "source_url": "https://centralmatcha.com/pages/find-us",
       "title": "Central Matcha pop-up at Bell",
       "start": "2026-11-28T00:00:00-06:00",
@@ -19507,8 +19291,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-28T21:25:02.314Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "rule",
       "image": null,
@@ -19557,7 +19341,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-23T01:04:15.523Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
@@ -19605,7 +19389,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T18:17:06.315Z",
       "first_seen": "2026-11-24T18:17:06.315Z",
       "extracted_by": "rule",
@@ -19664,7 +19448,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-27T18:00:03.572Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
@@ -19712,16 +19496,16 @@
       "venue": "homme essentials",
       "address": "",
       "city": "Washington",
-      "state": "DC",
+      "state": "VA",
       "country": "US",
       "zip": null,
-      "lat": 38.9042,
-      "lng": -77.0165,
+      "lat": 36.740236,
+      "lng": -81.942167,
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "status": "past",
+      "last_seen": "2026-11-28T23:25:02.487Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -19777,7 +19561,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "past",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -19947,7 +19731,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "past",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": {
@@ -20003,7 +19787,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "past",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -20058,8 +19842,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T23:37:45.171Z",
       "extracted_by": "manual",
       "image": null,
@@ -20108,7 +19892,7 @@
       "geocode_source": "yelp",
       "approx": false,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-22T18:26:06.518Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
@@ -20218,7 +20002,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
@@ -20256,7 +20040,7 @@
       "source_id": "amato-raleigh",
       "kind": "cafe",
       "category": "bakery",
-      "handle": null,
+      "handle": "amatosweetlover",
       "source_url": "https://ma.to/event/amato-pop-up-nov-28-28-nov-2026",
       "title": "amatō Pop-Up: Nov 28",
       "start": "2026-11-28T10:30:00-05:00",
@@ -20274,8 +20058,8 @@
       "geocode_source": "nominatim-venue",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -20330,8 +20114,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -20386,7 +20170,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T18:17:06.315Z",
       "first_seen": "2026-11-23T08:33:15.837Z",
       "extracted_by": "rule",
@@ -20444,8 +20228,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T23:00:54.877Z",
       "extracted_by": "manual",
       "image": null,
@@ -20606,8 +20390,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -20663,7 +20447,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-23T12:17:36.576Z",
       "extracted_by": "rule",
@@ -20721,7 +20505,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-23T18:33:18.178Z",
       "extracted_by": "rule",
@@ -20759,7 +20543,7 @@
       "source_id": "mellobun-matte-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "mellobunbakery",
       "source_url": "https://ma.to/event/mellobun-cafe-salvatore-galateria-28-nov-2026",
       "title": "Mellobun Cafe: Salvatore Galateria",
       "start": "2026-11-28T09:00:00-08:00",
@@ -20777,8 +20561,8 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-28T23:25:02.487Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -20835,8 +20619,8 @@
       "geocode_source": "nominatim-venue",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -20896,8 +20680,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -20943,7 +20727,7 @@
       "source_id": "ondo-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "geummy",
       "source_url": "https://ma.to/event/poolside-brunch-contrast-therapy-28-nov-2026",
       "title": "Poolside Brunch & Contrast Therapy",
       "start": "2026-11-28T09:30:00-08:00",
@@ -20961,8 +20745,8 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-28T21:25:02.314Z",
       "first_seen": "2026-11-27T13:21:46.735Z",
       "extracted_by": "rule",
       "image": {
@@ -21017,7 +20801,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
@@ -21055,7 +20839,7 @@
       "source_id": "mellobun-matte-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "mellobunbakery",
       "source_url": "https://ma.to/event/mellobun-cafe-at-parkside-pharmacy-28-nov-2026",
       "title": "Mellobun Cafe at Parkside Pharmacy",
       "start": "2026-11-28T10:00:00-08:00",
@@ -21073,8 +20857,8 @@
       "geocode_source": "nominatim-venue",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-28T23:25:02.487Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -21131,7 +20915,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-27T23:25:02.000Z",
       "first_seen": "2026-11-27T23:25:02.000Z",
       "extracted_by": "rule",
@@ -21189,8 +20973,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": {
@@ -21245,8 +21029,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -21298,7 +21082,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-23T00:33:14.962Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
@@ -21352,8 +21136,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -21421,7 +21205,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:00:03.457Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
@@ -21480,7 +21264,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
@@ -21536,8 +21320,8 @@
       "geocode_source": "manual",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -21598,7 +21382,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-23T18:58:49.292Z",
       "extracted_by": "rule",
@@ -21654,8 +21438,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -21717,8 +21501,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -21782,7 +21566,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-23T00:33:14.962Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
@@ -21836,8 +21620,8 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": {
@@ -21895,7 +21679,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T12:16:21.482Z",
       "first_seen": "2026-11-23T12:13:27.855Z",
       "extracted_by": "rule",
@@ -21951,7 +21735,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-24T03:30:45.515Z",
       "first_seen": "2026-11-22T20:31:16.778Z",
       "extracted_by": "rule",
@@ -22007,8 +21791,8 @@
       "geocode_source": "nominatim-venue",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -22040,6 +21824,63 @@
       "series": null
     },
     {
+      "id": "68f970aee5d8",
+      "brand": "Moody Matcha Ritual",
+      "source_id": "mato:moodymatcharitual",
+      "kind": "organizer",
+      "category": "matcha",
+      "handle": "moodymatcharitual",
+      "source_url": "https://ma.to/event/weekly-matcha-workshop-28-nov-2026",
+      "title": "Weekly Matcha Workshop",
+      "start": "2026-11-28T16:00:00-08:00",
+      "end": null,
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Jiaren Cafe",
+      "address": "",
+      "city": "San Francisco",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 37.7793,
+      "lng": -122.4193,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-22T18:13:07.235Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/13307fee8e97bb347de58e7aedbbbbd3827c45e3950316eb43157a57d73c4243-original.webp",
+        "local": "img/events/68f970aee5d8.webp",
+        "credit": "@moodymatcharitual",
+        "width": 360,
+        "height": 640
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/weekly-matcha-workshop-28-nov-2026"
+      },
+      "menu": [],
+      "price": null,
+      "description": "A weekly public matcha workshop from Moody Matcha Ritual at Jiaren Cafe. The workshop is presented as a creative session, and advance sign-up is requested. The workshop recurs weekly.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/moodymatcharitual/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/weekly-matcha-workshop-28-nov-2026",
+        "https://ma.to/event/moody-matcha-workshop-28-nov-2026"
+      ],
+      "series": null
+    },
+    {
       "id": "6b14d1f0c292",
       "brand": "Jiaren Cafe",
       "source_id": "eventbrite:jiaren-cafe",
@@ -22063,7 +21904,7 @@
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:08:58.350Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
@@ -22096,63 +21937,6 @@
       "series": null
     },
     {
-      "id": "90a3138f5a5b",
-      "brand": "She’s Invited",
-      "source_id": "mato:shesinvited",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "shesinvited",
-      "source_url": "https://ma.to/event/matcha-and-thrift-29-nov-2026",
-      "title": "Pink Matcha & Thrift Finds",
-      "start": "2026-11-29",
-      "end": null,
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "Monarca Thrift Club",
-      "address": "2400 N 2nd Street",
-      "city": "Minneapolis",
-      "state": "MN",
-      "country": "US",
-      "zip": null,
-      "lat": 45.003984,
-      "lng": -93.279664,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-22T18:13:07.235Z",
-      "extracted_by": "rule",
-      "image": {
-        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/b5c44201421a6cdb356216c61d12fe57110ee467be2c3abdc85d4f0ed3ee5a41-original.webp",
-        "local": "img/events/90a3138f5a5b.webp",
-        "credit": "@shesinvited",
-        "width": 480,
-        "height": 640
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://ma.to/event/matcha-and-thrift-29-nov-2026"
-      },
-      "menu": [],
-      "price": null,
-      "description": "SHE’S INVITED hosts an all-girls thrifting and matcha day at Monarca Thrift Club.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/shesinvited/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://ma.to/event/matcha-and-thrift-29-nov-2026",
-        "https://ma.to/event/all-girls-thrift-matcha-29-nov-2026"
-      ],
-      "series": null
-    },
-    {
       "id": "bc46ef89ea38",
       "brand": "Boxi Park",
       "source_id": "mato:boxiparklakenona",
@@ -22176,8 +21960,8 @@
       "geocode_source": "nominatim-venue",
       "approx": false,
       "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "status": "past",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -22232,7 +22016,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-11-28T18:00:03.457Z",
       "first_seen": "2026-11-22T18:29:32.330Z",
       "extracted_by": "rule",
@@ -22265,6 +22049,56 @@
       "series": null
     },
     {
+      "id": "63cbb453c1b6",
+      "brand": "Big Wiss Matcha",
+      "source_id": "big-wiss-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://bigwissmatcha.com/",
+      "title": "Big Wiss Matcha pop-up",
+      "start": "2026-11-29T00:00:00-05:00",
+      "end": null,
+      "tz": "America/Detroit",
+      "all_day": true,
+      "venue": "",
+      "address": "",
+      "city": "Dearborn",
+      "state": "MI",
+      "country": "US",
+      "zip": null,
+      "lat": 42.3131,
+      "lng": -83.2115,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "rule",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://bigwissmatcha.com/"
+      },
+      "menu": [],
+      "price": null,
+      "description": null,
+      "links": {
+        "website": "https://bigwissmatcha.com/",
+        "instagram": "https://www.instagram.com/whatatastematcha/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://bigwissmatcha.com/"
+      ],
+      "series": null
+    },
+    {
       "id": "b808fe47a5d1",
       "brand": "Matcha Panda Cafe – Rittenhouse",
       "source_id": "eventbrite:matcha-panda-cafe-rittenhouse",
@@ -22289,7 +22123,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T18:00:03.572Z",
       "extracted_by": "rule",
       "image": {
@@ -22345,15 +22179,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:00:04.328Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198432165%2F1930336273943%2F1%2Foriginal.20261121-024438?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=de672f4d54653604c532b3afdfa5b559",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198432165%2F1930336273943%2F1%2Foriginal.20261121-024438?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=e043c289e448c117e9562e3b652a26e3",
         "local": "img/events/fdd859904b7c.jpg",
         "credit": "eventbrite.com",
-        "width": 512,
-        "height": 640
+        "width": 400,
+        "height": 500
       },
       "image_url": null,
       "posts": {
@@ -22567,15 +22401,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T18:00:05.195Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198630075%2F2994836093776%2F1%2Foriginal.20261124-184703?crop=focalpoint&fit=crop&h=200&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.481&fp-y=0.06&s=981b553c1310aae7b1f4a9e227e18fb4",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198630075%2F2994836093776%2F1%2Foriginal.20261124-184703?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.481&fp-y=0.06&s=d65ec2d837674d505b757dade5cd5e2e",
         "local": "img/events/c247893ea25c.jpg",
         "credit": "eventbrite.com",
-        "width": 512,
-        "height": 200
+        "width": 1200,
+        "height": 1500
       },
       "image_url": null,
       "posts": {
@@ -22684,7 +22518,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T00:33:14.962Z",
       "extracted_by": "rule",
       "image": {
@@ -22740,8 +22574,8 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
       "extracted_by": "sweep",
       "image": null,
       "image_url": null,
@@ -22786,12 +22620,12 @@
       "zip": null,
       "lat": 40.0094,
       "lng": -75.1333,
-      "geocode_source": "manual",
+      "geocode_source": "none",
       "approx": true,
-      "confidence": "likely",
+      "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
       "extracted_by": "rule",
       "image": null,
       "image_url": null,
@@ -22840,7 +22674,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T19:09:02.673Z",
       "extracted_by": "rule",
       "image": {
@@ -22896,7 +22730,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -22916,7 +22750,7 @@
         "pastry"
       ],
       "price": null,
-      "description": "A Thanksgiving weekend pop-up from amatō at Maynard Crossing, serving matcha and hōjicha drinks.",
+      "description": "The Sunday session of the amatō Thanksgiving weekend pop-up features Claudia Pastry at Maynard Crossing. Matcha, hōjicha drinks, and Japanese-inspired desserts are available during the event.",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/amatosweetlover/",
@@ -22931,7 +22765,7 @@
     },
     {
       "id": "33825468dbe7",
-      "brand": "Creamed | HTX",
+      "brand": "Creamed",
       "source_id": "mato:creamedtx",
       "kind": "popup",
       "category": "matcha",
@@ -22954,7 +22788,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-27T23:25:02.000Z",
       "extracted_by": "rule",
       "image": {
@@ -23017,15 +22851,15 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F895489643%2F3285258954%2F1%2Foriginal.20241109-173903?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.509868421053&fp-y=0.5953307393&s=9e20b4d029a3c03eb680d3f3ab111f2b",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F895489643%2F3285258954%2F1%2Foriginal.20241109-173903?crop=focalpoint&fit=crop&w=352&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.509868421053&fp-y=0.5953307393&s=01231ad2e06ddcd0c6707e25d1951525",
         "local": "img/events/57d7e842a46b.jpg",
         "credit": "eventbrite.com",
-        "width": 512,
-        "height": 692
+        "width": 352,
+        "height": 476
       },
       "image_url": null,
       "posts": {
@@ -23048,6 +22882,65 @@
       "pay": null,
       "evidence": [
         "https://www.eventbrite.com/e/matcha-101-whisk-sip-tickets-2004290027426"
+      ],
+      "series": null
+    },
+    {
+      "id": "593e04883fae",
+      "brand": "Dessert Before Dinner",
+      "source_id": "mato:_b4dinner",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "_b4dinner",
+      "source_url": "https://ma.to/event/november-craft-cafe-29-nov-2026",
+      "title": "November Craft Cafe",
+      "start": "2026-11-29T11:00:00-05:00",
+      "end": "2026-11-29T13:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "PGP on Pine",
+      "address": "",
+      "city": "Philadelphia",
+      "state": "PA",
+      "country": "US",
+      "zip": null,
+      "lat": 40.0094,
+      "lng": -75.1333,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:00:01.976Z",
+      "first_seen": "2026-11-29T13:00:01.976Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/71079d969d96f81565a184782a3022efceda817133d0ce0ab609f683a27258f0-original.webp",
+        "local": "img/events/593e04883fae.webp",
+        "credit": "@_b4dinner",
+        "width": 518,
+        "height": 640
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/november-craft-cafe-29-nov-2026"
+      },
+      "menu": [
+        "brownie",
+        "cold brew"
+      ],
+      "price": null,
+      "description": "November Craft Cafe is a decoden trinket-tin workshop at PGP on Pine with DB4D, Soph's Matcha and People's Gallery Project.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/_b4dinner/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/november-craft-cafe-29-nov-2026"
       ],
       "series": null
     },
@@ -23076,7 +22969,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T03:30:45.515Z",
       "extracted_by": "manual",
       "image": null,
@@ -23251,7 +23144,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -23283,7 +23176,7 @@
       "series": null
     },
     {
-      "id": "df42a83f695e",
+      "id": "e515c047c297",
       "brand": "Central Matcha",
       "source_id": "central-matcha",
       "kind": "popup",
@@ -23295,8 +23188,8 @@
       "end": "2026-11-29T14:00:00-06:00",
       "tz": "America/Chicago",
       "all_day": false,
-      "venue": "Mueller",
-      "address": "2006 Philomena St",
+      "venue": "Texas Farmers' Market at Mueller",
+      "address": "2006 Philomena St, Austin, TX 78723",
       "city": "Austin",
       "state": "TX",
       "country": "US",
@@ -23305,11 +23198,11 @@
       "lng": -97.702653,
       "geocode_source": "nominatim",
       "approx": false,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
-      "extracted_by": "rule",
+      "extracted_by": "sweep",
       "image": null,
       "image_url": "https://scontent-atl3-2.xx.fbcdn.net/v/t51.2885-15/225603686_573153657045146_7170797240610520053_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=7d201b&_nc_ohc=dgYX7IAGa88Q7kNvwEvfByM&_nc_oc=Adq7zaGT_mVmaJ4QhmyxfOMs4gvpCZ_J0QW1-nlirmfIBCrJVLGhQevTG3lNdD2_Gb8&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&edm=AJ-jyNUEAAAA&oh=00_AQRUZxOIHQspcbbM7EjQVd0pNkeZCmadPz18xqVEBjQnqA&oe=6B09F943",
       "posts": {
@@ -23343,7 +23236,7 @@
         "weekdays": [
           0
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://centralmatcha.com/pages/find-us",
         "projected": false
       }
@@ -23411,7 +23304,7 @@
       "kind": "popup",
       "category": "matcha",
       "handle": "mellobunbakery",
-      "source_url": "https://ma.to/event/bloom-brew-pop-up-market-29-nov-2026",
+      "source_url": "https://ma.to/event/sunday-bloom-n-brew-29-nov-2026",
       "title": "Bloom & Brew Pop-Up Market",
       "start": "2026-11-29T09:00:00-08:00",
       "end": "2026-11-29T13:00:00-08:00",
@@ -23429,39 +23322,163 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/047dacab8547a12793233b6e3617f98d69720566e974a3ff8c26afd00e360e32-original.webp",
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/7d159e394b3ed641e293cebf0c42094a6ce193d26556e75848a16cae6f5d912d-original.webp",
         "local": "img/events/0bf42e9f695a.webp",
         "credit": "@mellobunbakery",
-        "width": 480,
+        "width": 512,
         "height": 640
       },
       "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/924303630_17944563159389994_243291704621103949_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Ch-cmYUMwxMQ7kNvwGBKPlo&_nc_oc=AdrdvugU6rfdnnUlE3YFAGH5bGErgFZ-kS407MwQFLA-FLoUgE23UnWBphYps2YSvMg&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=FOGQquNpO-scaPrF0RG-nw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQSN8oicqvnOi3UmFhaXLILHAhW-A_wTcAXtR3nIOevfcQ&oe=6B0A854A",
       "posts": {
         "instagram": "https://www.instagram.com/p/DgGbTMJklz8/",
         "tiktok": null,
-        "other": "https://ma.to/event/bloom-brew-pop-up-market-29-nov-2026"
+        "other": "https://ma.to/event/sunday-bloom-n-brew-29-nov-2026"
       },
       "menu": [
-        "mochi",
         "pastry",
-        "cookie",
-        "hojicha"
+        "chocolate",
+        "banana",
+        "strawberry",
+        "hojicha",
+        "mochi",
+        "cookie"
       ],
       "price": null,
-      "description": "Bloom & Brew returns to EOC Studio with drinks, baked goods, shopping, a photo booth, and hair blowouts.",
+      "description": "Sunday Bloom 'n Brew is a pop-up market at EOC Studio in Sacramento, open 9 AM to 1 PM on Sunday, November 29 for walk-ups and pre-orders.",
       "links": {
         "website": "https://mellobunbakery.com",
         "instagram": "https://www.instagram.com/mellobunbakery/",
         "tiktok": null
       },
+      "hours": "9 AM to 1 PM",
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/sunday-bloom-n-brew-29-nov-2026",
+        "https://ma.to/event/bloom-brew-pop-up-market-29-nov-2026"
+      ],
+      "series": null
+    },
+    {
+      "id": "85d71bf287b7",
+      "brand": "Magnifico Coffee Roasters",
+      "source_id": "mato:magnifico_coffee_roasters",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "magnifico_coffee_roasters",
+      "source_url": "https://ma.to/event/tres-leches-cake-pop-up-29-nov-2026",
+      "title": "Tres Leches Cake Pop-Up",
+      "start": "2026-11-29T11:00:00-06:00",
+      "end": null,
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Magnifico Coffee Roasters",
+      "address": "",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "US",
+      "zip": null,
+      "lat": 41.837,
+      "lng": -87.6849,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:00:01.976Z",
+      "first_seen": "2026-11-29T13:00:01.976Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/788759f2c6a94ac26851547315aa4af425c61f9a518ef52e9080e5c9bb9f47ac-original.webp",
+        "local": "img/events/85d71bf287b7.webp",
+        "credit": "@magnifico_coffee_roasters",
+        "width": 512,
+        "height": 640
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/tres-leches-cake-pop-up-29-nov-2026"
+      },
+      "menu": [
+        "cake",
+        "vanilla",
+        "strawberry",
+        "coconut",
+        "hojicha",
+        "banana",
+        "kinako"
+      ],
+      "price": null,
+      "description": "A tres leches cake pop-up at Magnifico Coffee Roasters with three flavors. Classic is vanilla sponge soaked in sweetened milk, topped with whipped cream and strawberries.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/magnifico_coffee_roasters/",
+        "tiktok": null
+      },
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/bloom-brew-pop-up-market-29-nov-2026"
+        "https://ma.to/event/tres-leches-cake-pop-up-29-nov-2026"
+      ],
+      "series": null
+    },
+    {
+      "id": "90a3138f5a5b",
+      "brand": "She’s Invited",
+      "source_id": "mato:shesinvited",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "shesinvited",
+      "source_url": "https://ma.to/event/all-girls-thrift-matcha-29-nov-2026",
+      "title": "Pink Matcha & Thrift Finds",
+      "start": "2026-11-29T11:00:00-06:00",
+      "end": "2026-11-29T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Monarca Thrift Club",
+      "address": "2400 N 2nd Street",
+      "city": "Minneapolis",
+      "state": "MN",
+      "country": "US",
+      "zip": null,
+      "lat": 45.003984,
+      "lng": -93.279664,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-22T18:13:07.235Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/b5c44201421a6cdb356216c61d12fe57110ee467be2c3abdc85d4f0ed3ee5a41-original.webp",
+        "local": "img/events/90a3138f5a5b.webp",
+        "credit": "@shesinvited",
+        "width": 480,
+        "height": 640
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/all-girls-thrift-matcha-29-nov-2026"
+      },
+      "menu": [],
+      "price": "free",
+      "description": "SHE’S INVITED hosts an all-girls thrifting and matcha day at Monarca Thrift Club.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/shesinvited/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/all-girls-thrift-matcha-29-nov-2026"
       ],
       "series": null
     },
@@ -23552,7 +23569,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -23569,14 +23586,13 @@
         "other": "https://ma.to/event/bloom-brew-pop-up-market-29-nov-2026"
       },
       "menu": [
-        "chocolate",
-        "banana",
         "cookie",
         "hojicha",
+        "mochi",
         "pastry"
       ],
       "price": null,
-      "description": "A joint pop-up from Mellobun Bakery and Matte Matcha Bar at Bloom 'n Brew inside Evolution of Cuts Studio. Mellobun features chocolate banana salt breads, apple biscoff cinnamon rolls, and cookies.",
+      "description": "A joint pop-up from Mellobun Bakery and Matte Matcha Bar at Evolution of Cuts Studio.",
       "links": {
         "website": "https://mellobunbakery.com",
         "instagram": "https://www.instagram.com/mellobunbakery/",
@@ -23673,7 +23689,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": {
@@ -23735,7 +23751,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -23910,7 +23926,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -23969,7 +23985,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -23999,7 +24015,7 @@
     },
     {
       "id": "c342382925b5",
-      "brand": "books ✷ gifts ✷ gatherings",
+      "brand": "Tall Tales Books & More",
       "source_id": "mato:readtalltales",
       "kind": "popup",
       "category": "matcha",
@@ -24020,9 +24036,9 @@
       "lng": -117.126669,
       "geocode_source": "nominatim",
       "approx": false,
-      "confidence": "likely",
+      "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T14:25:02.158Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T14:25:02.158Z",
       "extracted_by": "rule",
       "image": {
@@ -24083,7 +24099,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -24139,7 +24155,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T12:31:01.604Z",
       "extracted_by": "rule",
       "image": {
@@ -24251,7 +24267,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -24649,7 +24665,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -24718,7 +24734,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -24938,7 +24954,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:29:51.476Z",
       "extracted_by": "rule",
       "image": {
@@ -24998,7 +25014,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -25067,7 +25083,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T18:00:05.195Z",
       "extracted_by": "rule",
       "image": {
@@ -25123,7 +25139,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -25247,7 +25263,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -25305,7 +25321,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -25361,8 +25377,8 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
       "extracted_by": "rule",
       "image": {
         "url": "https://cdn-az.allevents.in/events9/banners/d164a2a38df30264ae8e84992fbb34afed70c298c3ed3bffa37fb79aef170d06-rimg-w1200-h600-dcf8f8f8-gmir.jpg?v=1795160529",
@@ -25417,7 +25433,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T12:31:01.604Z",
       "extracted_by": "rule",
       "image": {
@@ -25473,7 +25489,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -25541,7 +25557,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -25664,7 +25680,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -25720,7 +25736,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -25773,7 +25789,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -25812,7 +25828,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -25842,7 +25858,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -25880,7 +25896,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -25910,7 +25926,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -25978,7 +25994,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T23:37:45.171Z",
       "extracted_by": "manual",
       "image": null,
@@ -26028,7 +26044,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:21:13.162Z",
       "extracted_by": "rule",
       "image": null,
@@ -26078,7 +26094,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": null,
@@ -26128,15 +26144,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T12:52:52.775Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198355506%2F164096185479%2F1%2Foriginal.20261119-221225?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.503&fp-y=0.167&s=fe99fde625f6448afdb0a77eccfff5c3",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198355506%2F164096185479%2F1%2Foriginal.20261119-221225?crop=focalpoint&fit=crop&w=355&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.503&fp-y=0.167&s=cd3fa1e5ed7d47ef2226c1c9b6cd943c",
         "local": "img/events/ad18f7388ca1.jpg",
         "credit": "eventbrite.com",
-        "width": 1122,
-        "height": 1402
+        "width": 355,
+        "height": 444
       },
       "image_url": null,
       "posts": {
@@ -26184,7 +26200,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T18:33:18.178Z",
       "extracted_by": "rule",
       "image": {
@@ -26240,7 +26256,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -26293,7 +26309,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -26332,7 +26348,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -26418,7 +26434,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -26456,7 +26472,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -26542,7 +26558,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -26598,7 +26614,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-27T23:25:02.000Z",
+      "last_seen": "2026-11-28T23:25:02.487Z",
       "first_seen": "2026-11-22T18:21:36.297Z",
       "extracted_by": "rule",
       "image": {
@@ -26654,7 +26670,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -26710,7 +26726,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:04:49.907Z",
       "extracted_by": "rule",
       "image": {
@@ -26875,7 +26891,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T18:00:03.572Z",
       "extracted_by": "rule",
       "image": {
@@ -26933,7 +26949,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:29:51.476Z",
       "extracted_by": "rule",
       "image": {
@@ -26989,7 +27005,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T18:00:10.224Z",
       "extracted_by": "rule",
       "image": {
@@ -27121,6 +27137,106 @@
       "series": null
     },
     {
+      "id": "89582fc34828",
+      "brand": "Central Matcha",
+      "source_id": "central-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://centralmatcha.com/pages/find-us",
+      "title": "Central Matcha pop-up at Bell",
+      "start": "2026-12-05T00:00:00-06:00",
+      "end": null,
+      "tz": "America/Chicago",
+      "all_day": true,
+      "venue": "Bell",
+      "address": "200 S Bell Blvd",
+      "city": "Cedar Park",
+      "state": "TX",
+      "country": "US",
+      "zip": "78613",
+      "lat": 30.508265,
+      "lng": -97.822722,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "rule",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://centralmatcha.com/pages/find-us"
+      },
+      "menu": [],
+      "price": null,
+      "description": null,
+      "links": {
+        "website": "https://centralmatcha.com/",
+        "instagram": "https://www.instagram.com/centralmatcha/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://centralmatcha.com/pages/find-us"
+      ],
+      "series": null
+    },
+    {
+      "id": "d1cb755cd5ba",
+      "brand": "Central Matcha",
+      "source_id": "central-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://centralmatcha.com/pages/find-us",
+      "title": "Central Matcha pop-up",
+      "start": "2026-12-05T00:00:00-06:00",
+      "end": null,
+      "tz": "America/Chicago",
+      "all_day": true,
+      "venue": "",
+      "address": "",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "zip": null,
+      "lat": 30.2986,
+      "lng": -97.7541,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "rule",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://centralmatcha.com/pages/find-us"
+      },
+      "menu": [],
+      "price": null,
+      "description": null,
+      "links": {
+        "website": "https://centralmatcha.com/",
+        "instagram": "https://www.instagram.com/centralmatcha/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://centralmatcha.com/pages/find-us"
+      ],
+      "series": null
+    },
+    {
       "id": "0d840c84643f",
       "brand": "Dream Tea NYC",
       "source_id": "dream-tea-nyc",
@@ -27145,7 +27261,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T19:09:02.673Z",
       "extracted_by": "rule",
       "image": {
@@ -27201,7 +27317,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T15:21:19.595Z",
       "extracted_by": "manual",
       "image": null,
@@ -27270,7 +27386,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -27386,7 +27502,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -27442,7 +27558,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:00:04.328Z",
       "extracted_by": "rule",
       "image": {
@@ -27499,7 +27615,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -27555,7 +27671,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -27612,7 +27728,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -27669,7 +27785,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T19:09:02.673Z",
       "extracted_by": "rule",
       "image": {
@@ -27725,7 +27841,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T03:30:45.515Z",
       "extracted_by": "manual",
       "image": null,
@@ -27835,7 +27951,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -27900,7 +28016,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "sweep",
       "image": {
@@ -28068,7 +28184,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -28176,7 +28292,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -28215,10 +28331,66 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
+    },
+    {
+      "id": "7dedff0e9ca1",
+      "brand": "Christine’s Sago | ATX",
+      "source_id": "mato:christinessago",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "christinessago",
+      "source_url": "https://ma.to/event/p-thais-pop-up-market-05-dec-2026",
+      "title": "P Thai's Pop-Up Market",
+      "start": "2026-12-05T12:00:00-06:00",
+      "end": "2026-12-05T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "P Thai's",
+      "address": "",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "zip": null,
+      "lat": 30.308747,
+      "lng": -97.715322,
+      "geocode_source": "nominatim-venue",
+      "approx": false,
+      "confidence": "likely",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:00:01.976Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/5259f0a16c982ed7463612f9430af197c68d35f8a1332ed5f83cd5d28071c29e-original.webp",
+        "local": "img/events/7dedff0e9ca1.webp",
+        "credit": "@christinessago",
+        "width": 518,
+        "height": 640
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/p-thais-pop-up-market-05-dec-2026"
+      },
+      "menu": [],
+      "price": null,
+      "description": "P Thai’s Pop-Up Market brings together Stir serving hand-whisked matcha and Vietnamese coffee, Kat’s Hand Baked and Bakecation by Glo with fresh artisanal baked goods, and Christine’s Sago with…",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/christinessago/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/p-thais-pop-up-market-05-dec-2026"
+      ],
+      "series": null
     },
     {
       "id": "a879867d14a2",
@@ -28245,7 +28417,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -28298,7 +28470,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "rule",
       "image": {
@@ -28354,7 +28526,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -28422,7 +28594,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -28525,8 +28697,8 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
       "extracted_by": "rule",
       "image": {
         "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/9c4c8727ee46dc742c148d317ca2e9c9dc73a09aeaddbd798a87d89994d06d30-original.webp",
@@ -28583,7 +28755,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -28648,7 +28820,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "manual",
       "image": null,
@@ -28702,7 +28874,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -28765,7 +28937,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -28883,7 +29055,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -29002,7 +29174,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -29039,7 +29211,7 @@
     },
     {
       "id": "64410e59c7c7",
-      "brand": "Jiaren Cafe: Coffee, Boba & Events",
+      "brand": "Jiaren Cafe",
       "source_id": "mato:jiarencafe",
       "kind": "organizer",
       "category": "matcha",
@@ -29062,7 +29234,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -29119,7 +29291,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -29177,15 +29349,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T12:52:52.775Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198250936%2F3002587842824%2F1%2Foriginal.20261118-161325?crop=focalpoint&fit=crop&w=350&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=f6628b9f3f9526829fabff580e469486",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198250936%2F3002587842824%2F1%2Foriginal.20261118-161325?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=b1f6b73f8baf0f04ec395747e8ba325d",
         "local": "img/events/8692154643bf.jpg",
         "credit": "eventbrite.com",
-        "width": 350,
-        "height": 197
+        "width": 512,
+        "height": 288
       },
       "image_url": null,
       "posts": {
@@ -29345,7 +29517,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": {
@@ -29622,8 +29794,8 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
-      "first_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
       "extracted_by": "rule",
       "image": {
         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198707443%2F3014509025022%2F1%2Foriginal.20261125-211047?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.939&fp-y=0.243&s=a048de2f2acd0b33fc9a484551a0b42b",
@@ -29734,7 +29906,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -29905,7 +30077,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:29:51.476Z",
       "extracted_by": "rule",
       "image": {
@@ -29961,7 +30133,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -30083,7 +30255,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -30258,7 +30430,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -30326,7 +30498,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:21:46.735Z",
       "extracted_by": "rule",
       "image": {
@@ -30382,7 +30554,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -30441,7 +30613,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -30496,7 +30668,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": {
@@ -30608,7 +30780,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T16:51:56.874Z",
       "extracted_by": "rule",
       "image": {
@@ -30664,15 +30836,15 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192622442%2F55303883129%2F1%2Foriginal.20260903-205717?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=0ee8f016b263a6b075daf9f8fbc7c00f",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192622442%2F55303883129%2F1%2Foriginal.20260903-205717?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=c015ca2b759708434521518e421893d4",
         "local": "img/events/0994c21b5f64.jpg",
         "credit": "eventbrite.com",
-        "width": 512,
-        "height": 256
+        "width": 1200,
+        "height": 600
       },
       "image_url": "https://cdn.evbuc.com/images/1192622442/55303883129/1/original.20260903-205717?crop=focalpoint&fit=crop&w=1880&auto=format,compress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ecd1c079d5fc62ad61a7ff25220b6b3a",
       "posts": {
@@ -30722,7 +30894,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -30777,7 +30949,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -30833,7 +31005,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -30872,7 +31044,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -30956,7 +31128,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -30995,7 +31167,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -31079,7 +31251,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -31144,7 +31316,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -31197,7 +31369,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
@@ -31253,7 +31425,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -31321,7 +31493,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -31360,7 +31532,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -31446,7 +31618,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -31514,7 +31686,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -31552,7 +31724,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -31582,7 +31754,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -31621,7 +31793,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -31651,7 +31823,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -31804,6 +31976,64 @@
       "series": null
     },
     {
+      "id": "047fc01a7448",
+      "brand": "After School Coffee House",
+      "source_id": "after-school-coffee-house",
+      "kind": "popup",
+      "category": "coffee",
+      "handle": null,
+      "source_url": "https://ma.to/event/jones-road-georgetown-grand-opening-11-dec-2026",
+      "title": "Jones Road Georgetown Grand Opening",
+      "start": "2026-12-11T11:00:00-05:00",
+      "end": "2026-12-11T13:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Jones Road Beauty, Georgetown",
+      "address": "",
+      "city": "Washington",
+      "state": "DC",
+      "country": "US",
+      "zip": null,
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/c630816496fee9fa5b9f7191daee840c6b579191cc01cfbb3db8aaec2e18ecdf-original.webp",
+        "local": "img/events/047fc01a7448.webp",
+        "credit": "@afterschoolcoffeehouse",
+        "width": 912,
+        "height": 1200
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/jones-road-georgetown-grand-opening-11-dec-2026"
+      },
+      "menu": [
+        "chocolate"
+      ],
+      "price": null,
+      "description": "Jones Road Beauty marks its Washington, DC arrival with a Georgetown grand opening.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/afterschoolcoffeehouse/",
+        "tiktok": null
+      },
+      "hours": "until sold out",
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/jones-road-georgetown-grand-opening-11-dec-2026"
+      ],
+      "series": null
+    },
+    {
       "id": "3327711c3213",
       "brand": "Howdy Y'all Coffee",
       "source_id": "howdy-yall-coffee",
@@ -31828,7 +32058,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -31867,7 +32097,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -31897,7 +32127,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -31935,7 +32165,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -31965,7 +32195,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T23:37:45.171Z",
       "extracted_by": "manual",
       "image": {
@@ -32000,6 +32230,62 @@
       "series": null
     },
     {
+      "id": "53da81869171",
+      "brand": "Momoko Mart @ Chinatown",
+      "source_id": "eventbrite:momoko-mart-chinatown",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208",
+      "title": "Bliss’d & Whisk’d",
+      "start": "2026-12-12T00:00:00-05:00",
+      "end": null,
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Momoko Mart @ Chinatown",
+      "address": "5389 New Peachtree Road",
+      "city": "Atlanta",
+      "state": "GA",
+      "country": "US",
+      "zip": "30341",
+      "lat": 33.7629,
+      "lng": -84.4227,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:00:01.976Z",
+      "first_seen": "2026-11-29T13:00:01.976Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198835143%2F3019223936981%2F1%2Foriginal.20261128-184714?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.528&fp-y=0.906&s=a87c010c3000e3a7096e635c2be0abaa",
+        "local": "img/events/53da81869171.jpg",
+        "credit": "eventbrite.com",
+        "width": 400,
+        "height": 500
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Join Momoko Mart and Bliss’d for an interactive matcha experience where good drinks, good company, and a little creativity come together.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208"
+      ],
+      "series": null
+    },
+    {
       "id": "57e03416d572",
       "brand": "Grounded: Plant Shop, Cafe, & Wellness Studio",
       "source_id": "eventbrite:grounded-plant-shop-cafe-wellness-studio",
@@ -32024,15 +32310,15 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T13:00:06.639Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-26T18:00:04.328Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198650451%2F886739668473%2F1%2Foriginal.20261125-000545?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.48&fp-y=0.716&s=1ec16b2ae93df8b879f558fd7298b0bd",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198650451%2F886739668473%2F1%2Foriginal.20261125-000545?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.48&fp-y=0.716&s=fe796797a34b2b0005fd06dc943d97bd",
         "local": "img/events/57e03416d572.jpg",
         "credit": "eventbrite.com",
-        "width": 512,
-        "height": 768
+        "width": 1200,
+        "height": 1800
       },
       "image_url": null,
       "posts": {
@@ -32080,15 +32366,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T12:31:01.604Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198526149%2F3009667486841%2F1%2Foriginal.20261123-120053?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.089&fp-y=0.886&s=357306eee74ffee2a41c950f6dd2b253",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198526149%2F3009667486841%2F1%2Foriginal.20261123-120053?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.089&fp-y=0.886&s=f17ea3576d5453fa1efcc6bcc79e36cf",
         "local": "img/events/6d61a8ba1dfd.jpg",
         "credit": "eventbrite.com",
-        "width": 400,
-        "height": 200
+        "width": 512,
+        "height": 256
       },
       "image_url": null,
       "posts": {
@@ -32138,7 +32424,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T12:51:45.145Z",
       "extracted_by": "rule",
       "image": {
@@ -32196,15 +32482,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T18:00:10.224Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198607874%2F1211508609%2F1%2Foriginal.20261124-135709?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=fb7246c7cb64bd53c47b030cd98a2ab6",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198607874%2F1211508609%2F1%2Foriginal.20261124-135709?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=4b331822543ba21aa5cbd7cb7e849862",
         "local": "img/events/c49ef320b364.jpg",
         "credit": "eventbrite.com",
-        "width": 782,
-        "height": 716
+        "width": 400,
+        "height": 366
       },
       "image_url": null,
       "posts": {
@@ -32360,7 +32646,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T15:21:19.595Z",
       "extracted_by": "manual",
       "image": null,
@@ -32429,7 +32715,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -32485,7 +32771,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:00:06.639Z",
       "extracted_by": "rule",
       "image": {
@@ -32543,7 +32829,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T23:37:45.171Z",
       "extracted_by": "manual",
       "image": null,
@@ -32595,7 +32881,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T18:22:28.723Z",
       "extracted_by": "manual",
       "image": null,
@@ -32648,7 +32934,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -32681,6 +32967,62 @@
       "series": null
     },
     {
+      "id": "e6c14c5ba8ab",
+      "brand": "Jane Coffee and Matcha",
+      "source_id": "jane-coffee-and-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://ma.to/event/ver-studio-holiday-bazaar-12-dec-2026",
+      "title": "Ver Studio Holiday Bazaar",
+      "start": "2026-12-12T11:00:00-05:00",
+      "end": "2026-12-12T16:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Ver Studio",
+      "address": "",
+      "city": "Washington",
+      "state": "DC",
+      "country": "US",
+      "zip": null,
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "geocode_source": "none",
+      "approx": true,
+      "confidence": "unsure",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "rule",
+      "image": {
+        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/1c23656fa9f5695bd92e60bf659fc40ab2c86da545374c8c44101301bc4ac26f-original.webp",
+        "local": "img/events/e6c14c5ba8ab.webp",
+        "credit": "@janecoffeeandmatcha",
+        "width": 512,
+        "height": 640
+      },
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/ver-studio-holiday-bazaar-12-dec-2026"
+      },
+      "menu": [],
+      "price": null,
+      "description": "The 2nd Annual Ver Studio Holiday Bazaar brings a curated collection of independent brands, local makers and artisans to a festive indoor-outdoor shopping experience in the Palisades.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/janecoffeeandmatcha/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://ma.to/event/ver-studio-holiday-bazaar-12-dec-2026"
+      ],
+      "series": null
+    },
+    {
       "id": "42ce152c9009",
       "brand": "PIP coffee+clay",
       "source_id": "mato:pipcoffeeclay",
@@ -32705,7 +33047,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -32823,7 +33165,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -32942,7 +33284,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -32992,7 +33334,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -33117,7 +33459,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -33156,7 +33498,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -33186,7 +33528,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -33244,7 +33586,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -33309,7 +33651,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -33363,7 +33705,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -33426,7 +33768,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "manual",
       "image": null,
@@ -33478,7 +33820,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:00:04.328Z",
       "extracted_by": "rule",
       "image": {
@@ -33537,7 +33879,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T18:00:05.195Z",
       "extracted_by": "rule",
       "image": {
@@ -33593,7 +33935,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -33650,7 +33992,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -33762,7 +34104,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:04:49.907Z",
       "extracted_by": "rule",
       "image": {
@@ -33818,15 +34160,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T18:00:03.572Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198718957%2F3022321694549%2F1%2Foriginal.20261126-014702?crop=focalpoint&fit=crop&w=267&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=fd599f1ff8e16c17c4b576bbd1fe93ad",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198718957%2F3022321694549%2F1%2Foriginal.20261126-014702?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=13f8eee8bb3e9e5374fa7745145722ff",
         "local": "img/events/a352375a7d75.jpg",
         "credit": "eventbrite.com",
-        "width": 267,
-        "height": 289
+        "width": 1169,
+        "height": 1265
       },
       "image_url": null,
       "posts": {
@@ -33874,7 +34216,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T12:52:52.775Z",
       "extracted_by": "rule",
       "image": {
@@ -33932,7 +34274,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:00:04.328Z",
       "extracted_by": "rule",
       "image": {
@@ -33988,7 +34330,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -34044,7 +34386,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -34110,7 +34452,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T18:29:44.592Z",
       "extracted_by": "rule",
       "image": {
@@ -34166,7 +34508,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T23:37:45.171Z",
       "extracted_by": "manual",
       "image": null,
@@ -34270,7 +34612,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -34335,7 +34677,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -34403,7 +34745,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -34462,7 +34804,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -34518,7 +34860,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:04:49.907Z",
       "extracted_by": "rule",
       "image": {
@@ -34574,7 +34916,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T12:51:45.145Z",
       "extracted_by": "rule",
       "image": {
@@ -34610,7 +34952,7 @@
       "series": null
     },
     {
-      "id": "43aeff9a1f1a",
+      "id": "00eb146ceeae",
       "brand": "Dream Tea NYC",
       "source_id": "dream-tea-nyc",
       "kind": "tea-brand",
@@ -34622,21 +34964,21 @@
       "end": "2026-12-14T11:00:00-05:00",
       "tz": "America/New_York",
       "all_day": false,
-      "venue": "Empire Stores (Time Out Market)",
-      "address": "53 Water St, Brooklyn, NY 11201",
+      "venue": "Empire Stores",
+      "address": "83 Water Street",
       "city": "Brooklyn",
       "state": "NY",
       "country": "US",
       "zip": "11201",
-      "lat": 40.703341,
-      "lng": -73.991574,
+      "lat": 40.70331,
+      "lng": -73.990971,
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:29:51.476Z",
-      "extracted_by": "sweep",
+      "extracted_by": "rule",
       "image": {
         "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197657641%2F2891855102831%2F1%2Foriginal.20261110-053800?crop=focalpoint&fit=crop&h=230&w=460&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=d87c2ae5fc457d06857af2f7e6d297a4",
         "local": "img/events/00eb146ceeae.jpg",
@@ -34694,7 +35036,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -34733,7 +35075,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -34763,7 +35105,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -34819,7 +35161,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -34858,7 +35200,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -34888,7 +35230,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -34923,7 +35265,7 @@
         "weekdays": [
           2
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35007,7 +35349,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35046,7 +35388,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35076,7 +35418,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35114,7 +35456,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35252,7 +35594,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35291,7 +35633,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35321,7 +35663,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35359,7 +35701,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35389,7 +35731,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -35457,7 +35799,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T01:04:15.523Z",
       "extracted_by": "rule",
       "image": {
@@ -35513,15 +35855,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198718097%2F3003382173487%2F1%2Foriginal.20261126-012300?crop=focalpoint&fit=crop&w=350&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.775&fp-y=0.866&s=e31db24d243d3d70fd3a87a3fbb5d3a1",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198718097%2F3003382173487%2F1%2Foriginal.20261126-012300?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.775&fp-y=0.866&s=ff5ba10dbe06b46e14c42f4ebcc72184",
         "local": "img/events/11ec11fcbe7a.jpg",
         "credit": "eventbrite.com",
-        "width": 350,
-        "height": 175
+        "width": 1200,
+        "height": 600
       },
       "image_url": null,
       "posts": {
@@ -35569,7 +35911,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35607,7 +35949,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35637,7 +35979,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35676,7 +36018,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -35706,7 +36048,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-23T18:33:18.178Z",
       "extracted_by": "rule",
       "image": {
@@ -35762,7 +36104,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T15:21:19.595Z",
       "extracted_by": "manual",
       "image": null,
@@ -35831,7 +36173,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:13:07.235Z",
       "extracted_by": "rule",
       "image": {
@@ -35887,7 +36229,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "manual",
       "image": null,
@@ -35942,7 +36284,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -35977,7 +36319,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -36007,7 +36349,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36046,7 +36388,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -36076,7 +36418,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36114,7 +36456,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -36144,7 +36486,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -36207,7 +36549,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36242,7 +36584,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -36380,7 +36722,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -36446,7 +36788,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "rule",
       "image": {
@@ -36502,7 +36844,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:29:51.476Z",
       "extracted_by": "rule",
       "image": {
@@ -36558,7 +36900,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T05:46:08.665Z",
       "extracted_by": "sweep",
       "image": null,
@@ -36615,7 +36957,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36650,7 +36992,7 @@
         "weekdays": [
           0
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -36680,7 +37022,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36718,7 +37060,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -36748,7 +37090,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T18:00:03.457Z",
       "extracted_by": "rule",
       "image": {
@@ -36806,7 +37148,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36845,7 +37187,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -36875,7 +37217,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36914,7 +37256,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -36944,7 +37286,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -36979,7 +37321,7 @@
         "weekdays": [
           2
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37009,7 +37351,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37048,7 +37390,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37078,7 +37420,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37116,7 +37458,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37146,7 +37488,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T06:33:16.113Z",
       "extracted_by": "rule",
       "image": {
@@ -37210,7 +37552,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37249,7 +37591,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37279,7 +37621,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37317,7 +37659,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37347,7 +37689,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "manual",
       "image": null,
@@ -37402,7 +37744,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37437,7 +37779,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -37467,7 +37809,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37505,7 +37847,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37535,7 +37877,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37574,7 +37916,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37604,7 +37946,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -37667,7 +38009,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37702,7 +38044,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -37850,7 +38192,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -37916,7 +38258,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -37951,7 +38293,7 @@
         "weekdays": [
           0
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -37981,7 +38323,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38019,7 +38361,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38049,7 +38391,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -38103,7 +38445,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38142,7 +38484,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38172,7 +38514,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38211,7 +38553,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38241,7 +38583,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38276,7 +38618,7 @@
         "weekdays": [
           2
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38306,7 +38648,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38345,7 +38687,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38375,7 +38717,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38413,7 +38755,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38503,7 +38845,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:29:51.476Z",
       "extracted_by": "rule",
       "image": {
@@ -38559,7 +38901,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38597,7 +38939,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38627,7 +38969,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -38666,7 +39008,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -38872,15 +39214,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:00:04.328Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198746387%2F3018329861961%2F1%2Foriginal.20261126-152212?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.491&fp-y=0.366&s=d58286a0b680c76dfba5270e48b00af2",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198746387%2F3018329861961%2F1%2Foriginal.20261126-152212?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.491&fp-y=0.366&s=9947524b100d64add53907e6256b5983",
         "local": "img/events/4a5c658e3668.jpg",
         "credit": "eventbrite.com",
-        "width": 512,
-        "height": 640
+        "width": 1080,
+        "height": 1350
       },
       "image_url": null,
       "posts": {
@@ -39053,7 +39395,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": {
@@ -39113,7 +39455,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39148,7 +39490,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -39178,7 +39520,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39217,7 +39559,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -39247,7 +39589,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39285,7 +39627,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -39315,7 +39657,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39350,7 +39692,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -39504,7 +39846,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "image": null,
@@ -39570,7 +39912,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39605,7 +39947,7 @@
         "weekdays": [
           0
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -39635,7 +39977,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39673,7 +40015,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -39825,7 +40167,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T17:52:31.893Z",
       "extracted_by": "manual",
       "image": null,
@@ -39864,7 +40206,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -39894,7 +40236,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T18:19:43.168Z",
       "extracted_by": "manual",
       "image": null,
@@ -39933,7 +40275,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -39963,7 +40305,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T18:19:43.168Z",
       "extracted_by": "manual",
       "image": null,
@@ -39998,7 +40340,7 @@
         "weekdays": [
           2
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40028,7 +40370,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T18:22:33.386Z",
       "extracted_by": "manual",
       "image": null,
@@ -40067,7 +40409,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40097,7 +40439,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-25T18:22:33.386Z",
       "extracted_by": "manual",
       "image": null,
@@ -40135,7 +40477,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40165,7 +40507,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:19:10.133Z",
       "extracted_by": "manual",
       "image": null,
@@ -40203,7 +40545,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40233,7 +40575,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-26T18:19:10.133Z",
       "extracted_by": "manual",
       "image": null,
@@ -40272,7 +40614,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40302,7 +40644,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:21:46.735Z",
       "extracted_by": "manual",
       "image": null,
@@ -40340,7 +40682,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40370,7 +40712,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-27T13:21:46.735Z",
       "extracted_by": "manual",
       "image": null,
@@ -40409,7 +40751,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40439,7 +40781,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-24T18:19:43.168Z",
       "extracted_by": "rule",
       "image": {
@@ -40495,7 +40837,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:21:13.162Z",
       "extracted_by": "manual",
       "image": null,
@@ -40530,7 +40872,7 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
         "projected": false
       }
@@ -40560,7 +40902,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:21:13.162Z",
       "extracted_by": "manual",
       "image": null,
@@ -40598,7 +40940,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40628,7 +40970,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:21:13.162Z",
       "extracted_by": "manual",
       "image": null,
@@ -40667,7 +41009,7 @@
           5,
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
       }
@@ -40697,7 +41039,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-28T13:21:13.162Z",
       "extracted_by": "manual",
       "image": null,
@@ -40732,9 +41074,208 @@
         "weekdays": [
           6
         ],
-        "until": "2027-01-09",
+        "until": "2027-01-10",
         "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
         "projected": false
+      }
+    },
+    {
+      "id": "e5cdf41f17e5",
+      "brand": "Central Matcha",
+      "source_id": "central-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "centralmatcha",
+      "source_url": "https://centralmatcha.com/pages/find-us",
+      "title": "Central Matcha at Texas Farmers' Market at Mueller",
+      "start": "2027-01-10T10:00:00-06:00",
+      "end": "2027-01-10T14:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Texas Farmers' Market at Mueller",
+      "address": "2006 Philomena St, Austin, TX 78723",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "zip": null,
+      "lat": 30.299843,
+      "lng": -97.702653,
+      "geocode_source": "manual",
+      "approx": false,
+      "confidence": "likely",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "manual",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha shot",
+        "iced matcha latte",
+        "ceremonial-grade matcha lattes"
+      ],
+      "price": null,
+      "description": "Austin's Central Matcha serves whisked ceremonial-grade matcha from a market stand at the Sunday Mueller farmers market. Expect matcha shots and iced lattes made to order, plus tins and kits to take h",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": "Market runs 10am-2pm Sundays",
+      "pay": null,
+      "evidence": [
+        "https://centralmatcha.com/pages/find-us",
+        "https://centralmatcha.com/",
+        "https://www.texasfarmersmarket.org/",
+        "https://www.tiktok.com/@eleanorrlee/video/7500679160461937962"
+      ],
+      "series": {
+        "id": "central-matcha-mueller",
+        "rule": "weekly on Sundays",
+        "weekdays": [
+          0
+        ],
+        "until": "2027-01-10",
+        "source_url": "https://centralmatcha.com/pages/find-us",
+        "projected": true
+      }
+    },
+    {
+      "id": "66951f50046a",
+      "brand": "For the Love of Matcha",
+      "source_id": "for-the-love-of-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "fortheloveofmatchacafe",
+      "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
+      "title": "For the Love of Matcha at Temescal Farmers Market",
+      "start": "2027-01-10T09:00:00-08:00",
+      "end": "2027-01-10T13:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Temescal Farmers Market (DMV parking lot)",
+      "address": "5300 Claremont Ave, Oakland, CA 94618",
+      "city": "Oakland",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 37.839909,
+      "lng": -122.259415,
+      "geocode_source": "manual",
+      "approx": false,
+      "confidence": "likely",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "manual",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha latte",
+        "sweet potato matcha"
+      ],
+      "price": null,
+      "description": "A weekly matcha pop-up at the Temescal Farmers Market in Oakland that closes once it sells out, so go early. Seasonal specials such as sweet potato matcha rotate in.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": "Sun 9am-1pm, closes once sold out",
+      "pay": null,
+      "evidence": [
+        "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
+        "https://joe.coffee/locations/ca/oakland/for-the-love-of-matcha-oakland/",
+        "https://www.instagram.com/reel/Dfvi65thyaz",
+        "https://www.agriculturalinstitute.org/grand-lake"
+      ],
+      "series": {
+        "id": "ftlom-temescal-sundays",
+        "rule": "weekly on Sundays",
+        "weekdays": [
+          0
+        ],
+        "until": "2027-01-10",
+        "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
+        "projected": true
+      }
+    },
+    {
+      "id": "b0fc0d9f79ca",
+      "brand": "Muni Cafe",
+      "source_id": "muni-cafe",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
+      "title": "Muni Cafe at Anh Oi Bake Shop",
+      "start": "2027-01-10T10:00:00-08:00",
+      "end": "2027-01-10T17:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Anh Oi Bake Shop",
+      "address": "314 6th Ave S, Seattle, WA 98104",
+      "city": "Seattle",
+      "state": "WA",
+      "country": "US",
+      "zip": null,
+      "lat": 47.599507,
+      "lng": -122.326189,
+      "geocode_source": "manual",
+      "approx": false,
+      "confidence": "likely",
+      "status": "upcoming",
+      "last_seen": "2026-11-29T13:18:00.415Z",
+      "first_seen": "2026-11-29T13:18:00.415Z",
+      "extracted_by": "manual",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "daydreamer",
+        "biko latte",
+        "sesame ube latte (matcha or espresso)"
+      ],
+      "price": null,
+      "description": "Muni Cafe is the resident drink counter at a Japantown bakery. Lattes come with matcha or espresso, in Filipino-inspired flavors like biko and ube.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": "Wed-Sun 10am-5pm; closed Nov 25-29",
+      "pay": null,
+      "evidence": [
+        "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
+        "https://southseattleemerald.org/news/2026/05/11/south-end-life-a-vietnamese-american-cookie-shop-provides-a-sweet-offering-in-historic-cid-building"
+      ],
+      "series": {
+        "id": "muni-cafe-anh-oi",
+        "rule": "weekly on Sundays, Wednesdays, Thursdays, Fridays, Saturdays",
+        "weekdays": [
+          0,
+          3,
+          4,
+          5,
+          6
+        ],
+        "until": "2027-01-10",
+        "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
+        "projected": true
       }
     },
     {
@@ -40810,7 +41351,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-23T18:33:18.178Z",
       "extracted_by": "rule",
       "image": {
@@ -40866,7 +41407,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
@@ -40978,7 +41519,7 @@
       "approx": true,
       "confidence": "unsure",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:00:03.457Z",
+      "last_seen": "2026-11-29T13:00:01.976Z",
       "first_seen": "2026-11-23T18:33:18.178Z",
       "extracted_by": "rule",
       "image": {
@@ -41034,15 +41575,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-23T13:04:49.907Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1195920350%2F2982588493535%2F1%2Foriginal.20261016-041831?crop=focalpoint&fit=crop&w=352&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.507&fp-y=0.467&s=38eea55988c93b0ace542861eaf78462",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1195920350%2F2982588493535%2F1%2Foriginal.20261016-041831?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.507&fp-y=0.467&s=8d1d702e97b52b79f5757577cd4651c9",
         "local": "img/events/6f4e1e459d04.jpg",
         "credit": "eventbrite.com",
-        "width": 352,
-        "height": 626
+        "width": 512,
+        "height": 910
       },
       "image_url": null,
       "posts": {
@@ -41320,15 +41861,15 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-11-28T18:08:58.350Z",
+      "last_seen": "2026-11-29T13:18:00.415Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "image": {
-        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194736949%2F2210789097043%2F1%2Foriginal.20260930-161559?crop=focalpoint&fit=crop&w=400&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.506&fp-y=0.787&s=7541eb1e8265e7db582a97ce3e6706cc",
+        "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194736949%2F2210789097043%2F1%2Foriginal.20260930-161559?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.506&fp-y=0.787&s=f7ea3f31565ec63832f76e3f44c7d742",
         "local": "img/events/1592600cd51b.jpg",
         "credit": "eventbrite.com",
-        "width": 400,
-        "height": 500
+        "width": 1080,
+        "height": 1350
       },
       "image_url": null,
       "posts": {
