@@ -80,7 +80,7 @@ address rule needs the address, which is in the details. On today's data both ru
 | Page | Performance | Largest paint | Transferred | Also |
 |---|--:|--:|--:|---|
 | city, state, brand | at least 90 | at most 2.5 s | 0.6 / 0.4 / 0.4 MB | |
-| home | at least 65 (ratchet; 60 until the speed pass) | at most 3.0 s (ratchet; 9.5 s until the speed pass) | at most 5 MB | own origin at most 1.8 MB; other sites' pictures at most 600 KB; `data/shops.json` at most 200 KB |
+| home | at least 80 (ratchet; 60 until the speed pass) | at most 2.5 s (ratchet; 9.5 s until the speed pass) | at most 5 MB | own origin at most 1.8 MB; other sites' pictures at most 600 KB; `data/shops.json` at most 200 KB |
 
 The home page is held below the requested 85 / 2.5 s / 2 MB for two reasons that are not code size. Map tiles: the first view
 at the national zoom is six OpenFreeMap tiles of 0.24 to 0.61 MB each (2.6 to 3.0 MB), served by a third party in the
@@ -173,4 +173,45 @@ CLS is 0.19 before and after this rung (the city index under the list moves down
 noted for a later one. One more candidate for the largest paint exists: the map's credit line ("OpenFreeMap © OpenMapTiles",
 5,542 px²) when it paints after the map is shown (seen on the throttled load, not in any Lighthouse run so far).
 
-Ratchet: home performance 60 to 65, largest paint 9.5 s to 3.0 s.
+Ratchet after rung 1: home performance 60 to 65, largest paint 9.5 s to 3.0 s.
+
+### Rung 2: blocking time (the list, the pins, the opening's map zoom)
+
+What Lighthouse counted as blocking, from its own trace (`--save-assets`) and CPU profiles of the same load:
+
+- Most of the blocked time was not script. The main thread sat waiting on the compositor and the GPU thread while the
+  opening animated on Lighthouse's software GPU (SwiftShader): with motion off (`?motion=reduce`) the same build scored
+  96 with 22 to 98 ms of blocking. The single heaviest piece was the opening's map zoom (a jump out by 0.35 and a 0.9 s
+  ease back), which made MapLibre redraw the map on the main thread every frame while 147 pins dropped in. In about half
+  the runs on this shared machine one frame of the opening also stalled 0.5 to 0.9 s on the GPU (2 to 2.5 s in the model);
+  that stall is the machine (other sessions' Chrome on the same GPU), and the gate's second run absorbs it.
+- The list was built whole five times during the first load (75 to 152 ms each at 4x CPU), the last time with the same
+  HTML, and twice during the opening's zoom (once mid-move, once at its end).
+- The 147 pins were made in one frame (about 0.5 s at 4x: the character SVGs, then style and layout).
+
+What changed:
+
+- The opening's settle is a CSS scale of the map from .9 to 1 under the same fade (shell.css); no map zoom, so the map
+  draws once. Same direction (the camera easing in a touch), a little smaller; the pins still drop in, Mattie still hops,
+  the petals still fall.
+- The list goes in by slices: the first 24 rows at once, the rest 30 at a time in tasks straight after (`fillList`), and it
+  is not rebuilt when the HTML is the same. The three places that look a row up right after a render (the brands' Show
+  all, a city's "place not posted yet" group, focus back to the row a card was opened from) put the rest in first
+  (`flushList`). The RSVP counts paint once the last slice is in.
+- A move's list waits for the move to end (no build 80 ms into a move that is still running).
+- Before the opening has started (the map not on screen yet) the pins go on 16 a frame.
+- Not done, on purpose: switching the opening to the calm fade when the browser draws with a software GPU. Lighthouse
+  would read about 96, but it would then measure a different page from the one phones get.
+
+| Run | Perf | FCP | LCP | Speed index | TBT | CLS | Transferred | Own origin |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Rung 1, three single runs (alternated with rung 2) | 75, 72, 75 | 1.7 s | 1.8 s | 4.2 to 4.5 s | 951 to 1,144 ms | 0.003 | 4.22 MB | |
+| Rung 2, three single runs (alternated with rung 1) | 90, 96, 96 | 1.7 s | 1.8 s | 3.7 to 4.1 s | 99 to 301 ms | 0.003 | 3.99 MB | |
+| Rung 2, gate, all four pages | 88 | 1.7 s | 1.8 s | 3.8 s | 374 ms | 0.003 | 3.99 MB | 1,315 KB |
+| Rung 2, gate, home, three in a row | 85, 93, 96 | 1.7 s | 1.8 s | 3.7 to 4.0 s | 495, 234, 75 ms | 0.003 | 3.99 MB | 1,315 KB |
+
+The same gate run: city 99 (LCP 1.9 s), state 100 (1.7 s), brand 99 (1.8 s). Map tiles fell from 2,981 KB to 2,768 KB
+(no tiles fetched for the zoomed-out first frame of the old settle).
+
+Ratchet after rung 2: home performance 65 to 80, largest paint 3.0 s to 2.5 s (the target). Blocking time still moves
+75 to 500 ms run to run on this machine, which is what the 10 points of slack are for.

@@ -191,7 +191,7 @@ body { background: var(--canvas); }
 
 /* ---------- the opening (app.js: html.opening, then .open-go; .fadein on repeat visits and in calm mode) ---------- */
 html.opening:not(.open-go) #map, html.fadein:not(.open-go) #map { opacity: 0; }
-html.opening:not(.open-go) #map { transform: scale(1.05); }
+html.opening:not(.open-go) #map { transform: scale(.9); } /* the camera easing in a touch (it was a map zoom: app.js playIntro) */
 html.open-go #map { opacity: 1; transform: none; transition: opacity .7s ease, transform 1s var(--out); }
 html.fadein.open-go #map { transition: opacity .3s ease; }
 /* The header, the chips and the list line stay as they first painted (they paint before the scripts run: theme.js); the
