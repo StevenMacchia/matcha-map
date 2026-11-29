@@ -57,6 +57,14 @@ test("the gate: budgets, the targets exist, and a missed budget is named", () =>
     { url: "http://x/a.js", transferSize: 10, mimeType: "text/javascript" }, { url: "https://tiles.openfreemap.org/2/1/1.pbf", transferSize: 600 },
     { url: "https://scontent.cdninstagram.com/a.jpg", transferSize: 900, mimeType: "image/jpeg", resourceType: "Image" }] } } } };
   assert.deepEqual(split(lh, "http://x"), { own: 10, photos: 900, tiles: 600 });
+  // a picture the service worker answered (0 bytes transferred, 200, a size) counts at its size, once; a data: URL never does
+  const sw = { audits: { "network-requests": { details: { items: [
+    { url: "http://x/img/events/pins/a.webp", transferSize: 0, resourceSize: 8000, statusCode: 200, resourceType: "Image" },
+    { url: "http://x/img/events/pins/a.webp", transferSize: 0, resourceSize: 8000, statusCode: 200, resourceType: "Image" },
+    { url: "http://x/art/index.json", transferSize: 35000, resourceSize: 380000, statusCode: 200, resourceType: "Fetch" },
+    { url: "http://x/art/index.json", transferSize: 0, resourceSize: 380000, statusCode: 200, resourceType: "Fetch" },
+    { url: "data:image/png;base64,xx", transferSize: 0, resourceSize: 50, statusCode: 200, resourceType: "Image" }] } } } };
+  assert.equal(split(sw, "http://x").own, 8000 + 35000, "a picture once at its size; a text file read again from the cache not twice");
 });
 
 test("the home list goes in by slices and is not rebuilt when it reads the same; the opening does not redraw the map", () => {
@@ -70,4 +78,13 @@ test("the home list goes in by slices and is not rebuilt when it reads the same;
   const intro = app.slice(app.indexOf("function playIntro()"), app.indexOf("function playIntro()") + 1500);
   assert.doesNotMatch(intro, /easeTo|jumpTo/, "the opening's settle is CSS (shell.css), not a map zoom");
   assert.match(fs.readFileSync("site/shell.css", "utf8"), /html\.opening:not\(\.open-go\) #map \{ transform: scale\(\.9\); \}/);
+});
+
+test("pins and list rows use the pin copy of this site's event pictures (img/events/pins/<name>.webp), and every picture has one", () => {
+  const pins = fs.readFileSync("site/pins.js", "utf8"), cards = fs.readFileSync("site/cards.js", "utf8");
+  assert.match(pins, /"pins\/" \+ m\[2\]\.replace\(\/\\.\[\^\.\]\+\$\/, ""\) \+ "\.webp"/);
+  assert.match(cards, /pins\/\$\{m\[2\]\.replace\(\/\\.\[\^\.\]\+\$\/, ""\)\}\.webp/);
+  const dir = "site/img/events", have = new Set(fs.readdirSync(dir + "/pins"));
+  const missing = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !have.has(f.replace(/\.[^.]+$/, "") + ".webp"));
+  assert.deepEqual(missing, [], "npm run images writes the pin copies");
 });

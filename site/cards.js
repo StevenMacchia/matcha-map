@@ -300,9 +300,9 @@ function heroHtml(e, ctx, v, name) {
 // A picture on another site is written as data-pic and site/pics.js fetches it when it is on screen and the visitor has
 // touched the page (a full size photo for a 40 to 68 px thumbnail); a path on this site keeps src. The drawn art or the
 // initial under it shows until then.
-// A list row shows a 68 px box: its 400 px copy (img/events/thumbs/<name>, npm run images) when the picture is one of ours;
-// data-full keeps the full file for the error handler below, which tries it once if the copy is missing.
-const thumbOf = (u) => { const m = /^(.*\/img\/events\/|img\/events\/)([^/]+\.(?:jpe?g|png|webp))$/i.exec(u); return m ? `${m[1]}thumbs/${m[2]}` : ""; };
+// A list row shows a 68 px box: its pin copy (img/events/pins/<name>.webp, short side 192 px, npm run images) when the picture
+// is one of ours; data-full keeps the full file for the error handler below, which tries it once if the copy is missing.
+const thumbOf = (u) => { const m = /^(.*\/img\/events\/|img\/events\/)([^/]+\.(?:jpe?g|png|webp))$/i.exec(u); return m ? `${m[1]}pins/${m[2].replace(/\.[^.]+$/, "")}.webp` : ""; };
 const isRemote = (u) => /^https:\/\//i.test(u);
 const picAttr = (u) => (isRemote(u) ? `data-pic="${esc(u)}" fetchpriority="low"` : `src="${esc(u)}"`);
 function avatarHtml(name, pic, cls = "mm-avatar") {

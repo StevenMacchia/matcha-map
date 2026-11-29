@@ -42,8 +42,14 @@ export function targets() {
 export function split(lh, origin) {
   const items = (lh.audits["network-requests"].details || { items: [] }).items;
   let own = 0, photos = 0, tiles = 0;
+  // A picture the page's service worker answered reads 0 bytes transferred (the worker's own fetch is not in the page's
+  // list), which hid 0.7 to 1 MB of pictures on local runs while the live gate counted them (speed pass, rung 3): such a
+  // picture counts at its size, once per address. Only pictures (their size on the wire is their size); a text file read
+  // again from the cache (search.js asking for art/index.json after cards-app.js) is not a second download.
+  const sent = new Set(items.filter((i) => i.transferSize).map((i) => i.url));
   for (const i of items) {
-    const b = i.transferSize || 0;
+    let b = i.transferSize || 0;
+    if (!b && i.statusCode === 200 && i.resourceType === "Image" && !/^data:/.test(i.url) && !sent.has(i.url)) { b = i.resourceSize || 0; sent.add(i.url); }
     if (i.url.startsWith(origin)) own += b;
     else if (/tiles\.openfreemap\.org/.test(i.url)) tiles += b;
     else if (/^image\//.test(i.mimeType || "") || i.resourceType === "Image") photos += b;
