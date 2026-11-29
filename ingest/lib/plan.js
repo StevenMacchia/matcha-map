@@ -90,7 +90,7 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
   hashtagCalls = Math.min(hashtagCalls, hashtagBudget(backlogCount, hashtagCalls));
   const room = Math.max(0, allowance - Math.min(allowance, hashtagCalls));
   const reads = [];
-  let guesses = 0, waitingGuess = 0, waitingBudget = 0;
+  let guesses = 0, waitingGuess = 0, waitingBudget = 0, shopReads = 0;
   const tiers = [0, 0, 0, 0, 0];
   for (const a of wlib.graphOrder(due, idx)) {
     if (!(graphOn && ig(a))) continue;
@@ -98,6 +98,7 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
     if (reads.length >= room) { waitingBudget++; continue; }
     reads.push(a);
     tiers[wlib.readTier(a, idx)]++;
+    if (wlib.isShopCandidate(a)) shopReads++;
   }
   const eligible = accounts.filter(ig);
   const never = eligible.filter((a) => !a.graph_checked_at);
@@ -112,13 +113,15 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
     now, allowance, used, expiring, skip, tags, hashtagCalls, accountCalls: reads.length, room, reads, tiers, idx,
     due: due.length, eligible: eligible.length, waiting: { budget: waitingBudget, guessed: waitingGuess },
     slotRoom, unreadable: accounts.filter((a) => a.status === wlib.UNREADABLE).length,
+    // shop candidates (rung 3): never a backlog, read behind the tier's other accounts; their share of this run's reads and of the daily demand
+    shops: { reads: shopReads, never: never.filter(wlib.isShopCandidate).length, total: eligible.filter(wlib.isShopCandidate).length, readsPerDay: Math.round(eligible.filter(wlib.isShopCandidate).reduce((s, a) => s + 24 / (a.cadence_hours || wlib.cadenceFor(a, now)), 0)) },
     backlog: { count: backlogCount, cap: backlogCount >= BACKLOG_LIMIT ? HASHTAG_SHARE : null, runsNow, runsFresh: runsNeeded },
     firstRead: { accounts: never.length, real: neverReal, guessed: neverGuess, runs: runsNeeded, days: runsNeeded / RUNS_PER_DAY },
     steady: { readsPerDay: Math.round(demand), capacityPerDay: slotRoom * RUNS_PER_DAY },
   };
 }
 
-export const TIER_NAMES = ["proven", "real, first read", "re-read", "hashtag, first read", "guessed"]; // wlib.readTier 0..4; proven = an event on the map, a hit or status watching
+export const TIER_NAMES = ["proven", "real, first read", "re-read", "hashtag, first read", "guessed"]; // wlib.readTier 0..4; proven = an event on the map, a hit or status watching; shop candidates sit last inside their tier
 
 export const hoursToCover = (n, perHour = HOURLY_LIMIT - 20) => n / perHour;
 
@@ -133,10 +136,11 @@ export function formatPlan(p, { limit = 40 } = {}) {
   L.push(`backlog: ${p.backlog.count} never-read accounts; ${p.backlog.runsNow} runs at this run's ${p.room} account reads (${p.backlog.runsFresh} on a fresh slot); hashtag reads ${p.backlog.cap ? `capped at ${p.backlog.cap} calls until the backlog is under ${BACKLOG_LIMIT}` : `back to the full budget (backlog under ${BACKLOG_LIMIT})`}; ${p.unreadable} accounts unreadable by Graph (never retried)`);
   L.push(`never read by Graph: ${p.firstRead.accounts} of ${p.eligible} Instagram accounts; ${p.firstRead.runs} runs = ${p.firstRead.days.toFixed(1)} days (${p.firstRead.real} real, ${p.firstRead.guessed} guessed) at ${RUNS_PER_DAY} runs a day, ${p.slotRoom} account reads a fresh run`);
   L.push(`steady state: cadences ask for about ${p.steady.readsPerDay} reads a day, the cap gives ${p.steady.capacityPerDay}`);
+  if (p.shops) L.push(`shop candidates: ${p.shops.total} on the list (${p.shops.never} never read, not counted as backlog), ${p.shops.reads} of this run's reads, about ${p.shops.readsPerDay} reads a day at their cadences`);
   L.push(`read order by tier: ${TIER_NAMES.map((n, i) => `${p.tiers?.[i] || 0} ${n}`).join(", ")}`);
   L.push("order:");
   const ago = (t) => (t ? `, Graph read ${((new Date(p.now ?? Date.now()) - Date.parse(t)) / 86400000).toFixed(1)} days ago` : "");
-  p.reads.slice(0, limit).forEach((a, i) => L.push(`  ${String(i + 1).padStart(3)}. @${a.handle} (${a.status}${a.guess ? ", guessed" : ""}, ${TIER_NAMES[wlib.readTier(a, p.idx)]}${wlib.eventsOf(a, p.idx) ? ", events on the map" : ""}${ago(a.graph_checked_at)})`));
+  p.reads.slice(0, limit).forEach((a, i) => L.push(`  ${String(i + 1).padStart(3)}. @${a.handle} (${a.status}${a.guess ? ", guessed" : ""}${wlib.isShopCandidate(a) ? `, shop rank ${a.shop_rank ?? 1}` : ""}, ${TIER_NAMES[wlib.readTier(a, p.idx)]}${wlib.eventsOf(a, p.idx) ? ", events on the map" : ""}${ago(a.graph_checked_at)})`));
   if (p.reads.length > limit) L.push(`  ... and ${p.reads.length - limit} more`);
   return L.join("\n");
 }

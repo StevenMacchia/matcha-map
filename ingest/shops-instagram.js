@@ -85,7 +85,7 @@ async function main() {
     for (const [h, p] of due.slice(0, calls)) {
       const k = checked[h]; if (!k) continue;
       let acc = wl.accounts.find((a) => a.platform === "instagram" && a.handle.toLowerCase() === h);
-      if (!acc && !k.error && k.with_matcha > 0) acc = wlib.addCandidate(wl, { handle: h, found_via: "overture", found_from: ownSite(p.website) || "https://docs.overturemaps.org/guides/places/", notes: `${p.city}, ${stateOf(p)} | ${p.name} (${p.tax}); Triangle gap lane, ${k.with_matcha} of ${k.posts} recent posts name matcha` });
+      if (!acc && !k.error && k.with_matcha > 0) acc = wlib.addCandidate(wl, { handle: h, found_via: "overture", found_from: ownSite(p.website) || "https://docs.overturemaps.org/guides/places/", city: p.city, state: stateOf(p), lat: p.lat, lng: p.lng, place_from: "shop", notes: `${p.city}, ${stateOf(p)} | ${p.name} (${p.tax}); Triangle gap lane, ${k.with_matcha} of ${k.posts} recent posts name matcha` });
       if (acc && k.error) (wlib.isInvalidUserId(k.error) ? wlib.markUnreadable : wlib.recordGraphError)(acc, k.error, now);
     }
     wlib.save(wl);
