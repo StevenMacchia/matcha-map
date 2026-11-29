@@ -34,6 +34,8 @@ export function newAccount(o, now = new Date()) {
     first_seen: new Date(now).toISOString(), last_checked: null, last_post_with_popup: null,
     hits: 0, checks: 0, cadence_hours: 72, notes: o.notes || "",
     ...(o.guess ? { guess: true } : {}),
+    // the optional place (rung 2) and the shop read rank (rung 3), when the caller knows them
+    ...Object.fromEntries(["city", "state", "lat", "lng", "place_from", "shop_rank"].filter((k) => o[k] != null && o[k] !== "").map((k) => [k, o[k]])),
   };
 }
 
@@ -184,9 +186,10 @@ export function applyEventRule(accounts, idx, now = new Date()) {
   return { promoted, fast };
 }
 
-// A candidate whose last 25 posts never mention matcha is dropped; returns true when it was.
+// A candidate whose last 25 posts never mention matcha is dropped; returns true when it was. A shop candidate (found_via "shop") is never
+// dropped: recordCheck sends it quiet after SHOP_QUIET_AFTER_READS reads with no dated matcha pop-up.
 export function dropIfNoMatcha(acc, items, hasMatcha, now = new Date()) {
-  if (acc.status !== "candidate" || !items.length || items.some((m) => hasMatcha(m.text))) return false;
+  if (acc.status !== "candidate" || isShopCandidate(acc) || !items.length || items.some((m) => hasMatcha(m.text))) return false;
   acc.status = "dropped";
   acc.notes = "no matcha in last 25 posts";
   acc.dropped_at = new Date(now).toISOString();
@@ -216,6 +219,7 @@ export function recordCheck(acc, { now = new Date(), hitCount = 0, foundCount = 
   } else {
     const since = Date.parse(acc.last_post_with_popup || acc.first_seen);
     if (acc.status === "watching" && n - since > QUIET_AFTER_DAYS * DAY) acc.status = "quiet";
+    else if (acc.status === "candidate" && isShopCandidate(acc)) { if (acc.checks >= SHOP_QUIET_AFTER_READS) acc.status = "quiet"; } // a shop: quiet, never dropped
     else if (acc.status === "candidate" && n - Date.parse(acc.first_seen) > DROP_CANDIDATE_DAYS * DAY) acc.status = "dropped";
   }
   acc.cadence_hours = cadenceFor(acc, n);
@@ -362,14 +366,18 @@ export function readTier(acc, idx = null) {
   if (acc.graph_checked_at) return 2;
   return acc.found_via === "hashtag" ? 3 : 1;
 }
+// Inside a tier, shop candidates (found_via "shop", rung 3) come after every other account of the tier, by shop_rank (0 tier shop or pop-up words,
+// 1 serves, 2 chains): a never-read real brand found by a mention or a search is read before a cafe that merely has matcha on the menu.
+const shopKey = (a) => (isShopCandidate(a) && !(a.hits > 0) ? 1 + (a.shop_rank ?? 1) : 0);
 export function graphOrder(accounts, idx = null) {
   const read = (a) => (a.graph_checked_at ? Date.parse(a.graph_checked_at) : 0);
   const seen = (a) => (a.last_checked ? Date.parse(a.last_checked) : 0);
   const tier = new Map(accounts.map((a) => [a, readTier(a, idx)]));
-  return accounts.slice().sort((a, b) => tier.get(a) - tier.get(b) || read(a) - read(b) || seen(a) - seen(b));
+  return accounts.slice().sort((a, b) => tier.get(a) - tier.get(b) || shopKey(a) - shopKey(b) || read(a) - read(b) || seen(a) - seen(b));
 }
-// Instagram accounts Graph could still read and has never read: the backlog the planner works down.
-export const graphBacklog = (accounts, now = new Date()) => accounts.filter((a) => a.platform === "instagram" && a.status !== "dropped" && !a.graph_checked_at && !graphSkipped(a, now)).length;
+// Instagram accounts Graph could still read and has never read: the backlog the planner works down. Shop candidates are not a backlog (they are a
+// slow drip read behind everything else), so they never shrink the hashtag share (ingest/lib/plan.js hashtagBudget).
+export const graphBacklog = (accounts, now = new Date()) => accounts.filter((a) => a.platform === "instagram" && a.status !== "dropped" && !a.graph_checked_at && !graphSkipped(a, now) && !isShopCandidate(a)).length;
 // The accounts one search step may check: the due ones of a platform in priority order, at most `cap` (one credit each).
 export function pickForSearch(accounts, platform, cap) {
   return prioritize(accounts.filter((a) => a.platform === platform)).slice(0, Math.max(0, cap));
@@ -385,7 +393,8 @@ export function pickForSearch(accounts, platform, cap) {
 export const PLACE_ORIGINS = ["event", "shop", "source", "bio"];
 const r4 = (n) => Math.round(+n * 10000) / 10000;
 const okState = (s) => /^[A-Z]{2}$/.test(String(s || ""));
-const point = (o) => (o && Number.isFinite(+o.lat) && Number.isFinite(+o.lng) ? { lat: r4(o.lat), lng: r4(o.lng) } : null);
+const hasPoint = (o) => !!o && o.lat != null && o.lng != null && Number.isFinite(+o.lat) && Number.isFinite(+o.lng); // +null is 0: a missing point is not a point
+const point = (o) => (hasPoint(o) ? { lat: r4(o.lat), lng: r4(o.lng) } : null);
 // placeIndex({events, shops, sources, findCity}) -> the lookups fillPlaces reads. findCity(name, state) over data/cities.json (ingest/lib/cities.js).
 export function placeIndex({ events = [], shops = [], sources = [], findCity = () => null } = {}) {
   const centre = (city, state) => { const c = findCity(city, state); return c ? point(c) : null; };
@@ -434,3 +443,77 @@ export function fillPlaces(accounts, idx, { home = () => null } = {}) {
   }
   return { filled, points };
 }
+
+// ---- shop handles as candidates (rung 3 of the watch2 lane, 2026-11-29) -----------------------------------------------------------------
+// Every US shop row (data/shops.json) in or within SHOP_RADIUS_KM of a target city (the 15 largest of each state) whose Instagram handle is not on
+// the list joins as a candidate: found_via "shop", found_from the row's own source_url (the shop's site or the public page the row was read from),
+// its city, state, lat, lng (place_from "shop"), notes naming the row. One account per handle (a chain's rows share one): the row in the biggest
+// target city stands for it. Never a row without a source URL, never one whose source, evidence or URL is Yelp (docs/YELP-TERMS.md: nothing from
+// Yelp is written to data; the rule is checked here too). Read order inside the never-read tier: shop_rank 0 = tier "shop", or a name, note or
+// site that mentions pop-ups, collabs, markets or events; 1 = tier "serves"; 2 = a chain (SHOP_CHAIN_ROWS rows or more). Cadence 72 h; after two
+// reads with no dated matcha pop-up a shop candidate goes quiet (168 h), never dropped: it is a real business that may announce one later.
+export const SHOP_RADIUS_KM = 20;
+export const SHOP_TARGET_RANK = 15;
+export const SHOP_CHAIN_ROWS = 11;
+export const SHOP_QUIET_AFTER_READS = 2;
+const POPUP_WORDS = /pop[\s-]?ups?|collab|market|event/i;
+const YELP = /yelp/i;
+const HANDLE_OK = /^[A-Za-z0-9._]{2,30}$/;
+const kmBetween = (a, b) => { const t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t; const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) ** 2; return 2 * 6371 * Math.asin(Math.sqrt(Math.min(1, h))); };
+// A row Yelp touched in any way: its source, how it was confirmed, or a yelp.com URL anywhere on it. Such a row never seeds an account.
+export const yelpTouched = (row) => YELP.test(String(row.source || "")) || YELP.test(String(row.confirmed_via || "")) || YELP.test(String(row.source_url || "")) || YELP.test(String(row.website || ""));
+export const shopRank = (rows) => {
+  if (rows.length >= SHOP_CHAIN_ROWS) return 2;
+  if (rows.some((r) => r.tier === "shop" || POPUP_WORDS.test(`${r.name || ""} ${r.note || ""} ${r.website || ""}`))) return 0;
+  return 1;
+};
+// shopCandidates(shops, {cities, findCity}) -> [{handle, row, rows, rank, target}] in read order; cities: data/cities.json entries.
+export function shopCandidates(shops, { cities = [], findCity = () => null } = {}) {
+  const targets = cities.filter((c) => c.rank_in_state <= SHOP_TARGET_RANK && hasPoint(c));
+  const buckets = new Map();
+  for (const c of targets) { const k = `${Math.floor(c.lat)}|${Math.floor(c.lng)}`; (buckets.get(k) || buckets.set(k, []).get(k)).push(c); }
+  const nearest = (p) => {
+    let best = null, d = Infinity;
+    const la = Math.floor(p.lat), lo = Math.floor(p.lng);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const c of buckets.get(`${la + i}|${lo + j}`) || []) { const k = kmBetween(c, p); if (k <= SHOP_RADIUS_KM && k < d) { best = c; d = k; } }
+    return best;
+  };
+  const tset = new Set(targets);
+  const byHandle = new Map();
+  for (const s of shops) {
+    if (!s || (s.country || "US") !== "US" || !s.instagram || !HANDLE_OK.test(s.instagram) || !s.source_url || yelpTouched(s)) continue;
+    const named = s.city && s.state ? findCity(s.city, s.state, targets) : null;
+    const t = (named && tset.has(named) ? named : null) || (hasPoint(s) ? nearest(s) : null);
+    if (!t) continue;
+    const h = s.instagram.toLowerCase();
+    (byHandle.get(h) || byHandle.set(h, []).get(h)).push({ row: s, target: t });
+  }
+  const out = [];
+  for (const [handle, list] of byHandle) {
+    list.sort((a, b) => b.target.pop - a.target.pop);
+    const rows = list.map((x) => x.row);
+    out.push({ handle, row: list[0].row, target: list[0].target, rows, rank: shopRank(rows) });
+  }
+  // rank first, then the bigger city, then the handle, so two runs give the same order
+  return out.sort((a, b) => a.rank - b.rank || b.target.pop - a.target.pop || a.handle.localeCompare(b.handle));
+}
+// Add every shop candidate not yet on the list (any status, so a dropped or unreadable handle is not re-added). Returns {added, candidates}.
+export function seedShops(wl, shops, { cities = [], findCity = () => null, now = new Date() } = {}) {
+  const have = new Set(wl.accounts.filter((a) => a.platform === "instagram").map((a) => a.handle.toLowerCase()));
+  const cands = shopCandidates(shops, { cities, findCity });
+  let added = 0;
+  for (const c of cands) {
+    if (have.has(c.handle)) continue;
+    const r = c.row;
+    const acc = newAccount({
+      handle: r.instagram, status: "candidate", found_via: "shop", found_from: r.source_url, shop_rank: c.rank,
+      city: r.city, state: r.state, ...(hasPoint(r) ? { lat: Math.round(+r.lat * 10000) / 10000, lng: Math.round(+r.lng * 10000) / 10000 } : {}), place_from: "shop",
+      notes: `shop: ${r.name}, ${r.city}, ${r.state} (tier ${r.tier || "shop"}${c.rows.length > 1 ? `, ${c.rows.length} rows` : ""})`,
+    }, now);
+    wl.accounts.push(acc);
+    have.add(c.handle);
+    added++;
+  }
+  return { added, candidates: cands.length };
+}
+export const isShopCandidate = (acc) => acc.found_via === "shop";

@@ -15,7 +15,7 @@ import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
 import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText } from "./lib/hashtags.js";
-import { findCity } from "./lib/cities.js";
+import { findCity, loadCities } from "./lib/cities.js";
 import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, MIN_RUN_CALLS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
@@ -61,6 +61,10 @@ async function main() {
   wlib.seedFromSources(sources, wl, now); // new Instagram sources join the list as "watching"
   const hostSeed = wlib.seedHosts(wlib.loadHosts(), wl, now); // data/hosts.json: Triangle markets, parks, food halls, districts
   if (hostSeed.added || hostSeed.updated) info(`hosts: ${hostSeed.added} added to the watch list, ${hostSeed.updated} updated (data/hosts.json)`);
+  // Shops in the 15 largest cities of every state whose handle is not on the list join as candidates (found_via shop; ingest/lib/watchlist.js seedShops).
+  const shops0 = (() => { try { return JSON.parse(fs.readFileSync("data/shops.json", "utf8")).shops || []; } catch { return []; } })();
+  const shopSeed = wlib.seedShops(wl, shops0, { cities: loadCities(), findCity, now });
+  if (shopSeed.added) info(`shops: ${shopSeed.added} shop handles in target cities added as candidates (${shopSeed.candidates} qualify in all)`);
   const migrated = wlib.migrateUnreadable(wl.accounts); // an old "Invalid user id" error becomes status "unreadable" (saved with the list on a real run)
   if (migrated) info(`${migrated} accounts with an old "Invalid user id" error are now unreadable: no more Graph reads of them`);
   // One-off: accounts stamped checked while our Graph id was dead (2026-11-26 to 2026-11-29) are due again, and the own-id error is cleared.
@@ -75,7 +79,6 @@ async function main() {
   const evIdx = wlib.eventIndex(events0, sources);
   // city, state, lat, lng on every account the data knows a place for (a host, its latest event, a shop row, its source, its biography): the
   // coverage board assigns accounts to target cities by them. Blanks only, so a run after a merge fills what the other copy lacked.
-  const shops0 = (() => { try { return JSON.parse(fs.readFileSync("data/shops.json", "utf8")).shops || []; } catch { return []; } })();
   const places = wlib.fillPlaces(wl.accounts, wlib.placeIndex({ events: events0, shops: shops0, sources, findCity }), { home: homeFromText });
   if (Object.keys(places.filled).length || places.points) info(`places: ${Object.entries(places.filled).map(([k, n]) => `${n} from ${k}`).join(", ") || "no new city"}; ${places.points} accounts got a point`);
   const rule = wlib.applyEventRule(wl.accounts, evIdx, now);

@@ -22,7 +22,7 @@ export function distKm(a, b) {
   const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * toR) * Math.cos(b.lat * toR) * Math.sin(dg / 2) ** 2;
   return 2 * 6371 * Math.asin(Math.sqrt(Math.min(1, h)));
 }
-const hasPoint = (o) => o && Number.isFinite(+o.lat) && Number.isFinite(+o.lng);
+const hasPoint = (o) => !!o && o.lat != null && o.lng != null && Number.isFinite(+o.lat) && Number.isFinite(+o.lng); // +null is 0: a missing point is not the Gulf of Guinea
 export const targetCities = (cities = loadCities()) => cities.filter((c) => c.rank_in_state <= TARGET_RANK && hasPoint(c));
 
 // A cheap spatial index: points bucketed by whole degrees, so every city scans only the nearby buckets (20 km is well under a degree).
