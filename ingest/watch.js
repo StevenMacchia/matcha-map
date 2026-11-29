@@ -16,7 +16,7 @@ import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
 import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield } from "./lib/hashtags.js";
 import { findCity, loadCities } from "./lib/cities.js";
-import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, MIN_RUN_CALLS } from "./lib/plan.js";
+import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, usageLine, estimate, leavingWithin, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
 import * as wlib from "./lib/watchlist.js";
@@ -28,7 +28,7 @@ import website from "./adapters/website.js";
 import marketspread from "./adapters/marketspread.js";
 import manual from "./adapters/manual.js";
 import { recheckTiktok, recheckInstagram, loadBudget, saveBudget, budgetLine } from "./lib/sites/social-search.js";
-import graph, { creds, createRate } from "./adapters/instagram-graph.js";
+import graph, { creds, createRate, probeUsage, USAGE_CLEAR } from "./adapters/instagram-graph.js";
 import { brandOf } from "./lib/names.js";
 import { buildBrands, writeBrands } from "./lib/enrich/brands.js";
 import { readLock, acquire } from "./lib/runlock.js";
@@ -85,15 +85,21 @@ async function main() {
   if (rule.promoted.length || rule.fast) info(`event rule: ${rule.promoted.length} accounts with an event on the map are now watching${rule.promoted.length ? ` (${rule.promoted.slice(0, 10).map((h) => "@" + h).join(", ")}${rule.promoted.length > 10 ? ", ..." : ""})` : ""}; ${rule.fast} moved to a 24-hour read while an event is upcoming`);
   if (dry) {
     // Plan only: reads the local watch list, hashtag config and rate file; no Meta, Tavily or other network call, nothing written.
-    const rate0 = createRate(), cfg = loadConfig(), pc = pace(rate0.calls(), now.getTime());
+    const rate0 = createRate({ now: () => now.getTime() }), cfg = loadConfig(), pc = pace(rate0.calls(), now.getTime());
     const noWait = env.WATCH_NO_WAIT === "1";
-    const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
+    const last0 = rate0.lastUsage();
+    // The last reading as it would stand at the planned time: less what our calls that left Meta's hour since then took (plan.js estimate),
+    // plus the credit for ours that leave during the run. The real run probes first, so this is an estimate either way.
+    const cost0 = rate0.usageCost() || DEFAULT_COST;
+    const usage0 = last0 ? { ...last0, top: last0.top || "unknown (an older record kept only the highest)", cost: cost0, read: last0.pct, pct: Math.max(0, Math.round(estimate(last0, rate0.calls(), now.getTime(), cost0) * 10) / 10), credit: leavingWithin(rate0.calls(), now.getTime(), USAGE_WAIT_MS) } : null;
+    const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : rate0.usageHold() && (!last0 || last0.pct >= USAGE_CLEAR) ? "hold" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
+    if (skip0 === "cooldown") info(`Instagram Graph: Meta's stop (${rate0.cooldownWhy() || "rate limit"}) holds until ${new Date(rate0.cooldownUntil()).toISOString()}${rate0.usageHold() ? `, then a probe must read under ${USAGE_CLEAR}%` : ""}`);
     const tags = planTags(cfg, rate0, now);
     // Tags not due (fixed ones read within 6 h, rotation ones within the week) are skipped by the harvest; with none due the whole allowance goes to accounts.
     const dueTags = tags.filter((t) => tagDue(cfg, t, now));
     const fixedNow = new Set([...everyWeek(cfg), ...topYield(cfg, now)]), rot = tags.filter((t) => !fixedNow.has(t)).map((t) => [t, stateOfTag(t)]);
     info(`tags: ${everyWeek(cfg).length} fixed (${cfg.general ? "general and Triangle" : "general"}), ${topYield(cfg, now).length} by yield (${topYield(cfg, now).join(", ") || "none"}), ${rot.length} from the state rotation${rot.length ? `: ${rot.map(([t, s]) => `${t} (${s || "?"})`).join(", ")}` : ""}`);
-    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx, skip: skip0 });
+    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx, skip: skip0, usage: usage0 });
     info(formatPlan(p));
     // The caption funnel's account step, replayed over the captions that put hashtag accounts on the list in the last 7 days (their notes).
     const known0 = new Set([...wl.accounts.filter((a) => a.found_via !== "hashtag").map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
@@ -109,7 +115,9 @@ async function main() {
   // `counted` is the pacer over the rate counter: it counts what this run takes, so hashtags and account reads share one allowance, never lets
   // the rolling hour pass 180 calls, and waits (graph() awaits ready()) for the last hourly run's calls to leave the hour.
   const rate = createRate();
-  const counted = createPacer(rate, { start: Date.now(), wait: env.WATCH_NO_WAIT !== "1", daily: env.MATCHA_DAILY_CHILD === "1" });
+  // Before any Graph work the pacer asks Meta for its X-App-Usage reading with one probe call (our own id, fields=id) and sizes the run on it.
+  const igCreds = creds(env);
+  const counted = createPacer(rate, { start: Date.now(), wait: env.WATCH_NO_WAIT !== "1", daily: env.MATCHA_DAILY_CHILD === "1", probe: igCreds ? () => probeUsage(igCreds, rate) : null });
   if (igOn && !noFetch && counted.expiring && !counted.skip && env.WATCH_NO_WAIT !== "1") info(`pacing: ${counted.expiring} calls of the last hourly run leave the 62-minute window within 5 minutes; this run waits ${Math.round(counted.waitMs / 1000)} s for them`);
   if (igOn && !noFetch) await counted.prepare();
   if (counted.skip) info(skipLine(counted));
@@ -167,7 +175,7 @@ async function main() {
       }
       if (wantsGraph) {
         inGraph = true;
-        const got = await graph.fetch(source, ctx);
+        const got = await graph.fetch(wlib.graphHeavy(acc, now) ? source : { ...source, graph_light: true }, ctx);
         inGraph = false;
         if (ctx.rateStopped) { waiting++; continue; }
         facts = got.facts || null;
@@ -187,7 +195,7 @@ async function main() {
     if (wantsGraph && ran) {
       wlib.recordGraph(acc, facts, now);
       if (real && wlib.setAutoName(real, acc)) namesSet++;
-      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now)) { dropped++; notes.set(acc.handle, acc.notes); continue; }
+      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12)) { dropped++; notes.set(acc.handle, acc.notes); continue; }
     }
     if (!real && acc.name) source = { ...source, brand: brandOf({ brand: source.brand, handle: acc.handle, auto_name: acc.name }) };
     else if (real) source = { ...source, brand: brandOf({ brand: real.brand, handle: real.instagram, auto_name: real.auto_name }) };
@@ -230,6 +238,7 @@ async function main() {
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
   info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
+  if (igOn && !noFetch) { counted.finish(); info(usageLine(counted, rate)); }
   // Our own Instagram id is gone: no account was read. Say so loudly and exit non-zero so the daily report lists "watch" under Failures
   // (2026-11-26 to 2026-11-29 this went by as "Failures: none" while no post was read for five days).
   if (ctx.ownIdGone) { warn("Instagram Graph: NO account was read this run, our business id is unreachable (see the line above)"); process.exitCode = 3; }

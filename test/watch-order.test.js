@@ -179,21 +179,22 @@ test("under 40 calls of room, the run skips Graph instead of spending a few call
   assert.ok(MIN_RUN_CALLS === 40);
 });
 
-test("Meta's stop (code 4) sets a 15-minute cooldown that the next runs honour; an X-App-Usage reading of 90% does the same", async () => {
+test("Meta's stop (code 4) holds Graph until the next hourly run, at least 15 minutes; an X-App-Usage reading of 85% does the same (rung 6)", async () => {
   const r = clockRate("cool");
   const http4 = async () => ({ ok: false, status: 400, headers: new Map(), json: async () => ({ error: { code: 4, message: "limit" } }) });
   await assert.rejects(graph("https://graph.facebook.com/x", r.rate, http4), (e) => e instanceof Stop && /code 4/.test(e.message));
-  assert.equal(r.rate.cooldownUntil(), r.clock.t + COOLDOWN_MS);
+  assert.equal(r.rate.cooldownUntil(), Date.parse("2026-11-29T16:24:00Z")); // a minute before the 16:25 run
+  assert.ok(r.rate.cooldownUntil() - r.clock.t >= COOLDOWN_MS);
   const during = await runAt(r, new Date(r.clock.t + 10 * 60000).toISOString());
   assert.deepEqual([during.skip, during.spent], ["cooldown", 0]);
   assert.equal(r.rate.take(), false, "every caller of the counter is held, not only the watch");
-  const after = await runAt(r, new Date(r.clock.t + 6 * 60000).toISOString(), { cap: 5 });
+  const after = await runAt(r, "2026-11-29T16:25:00Z", { cap: 5 });
   assert.deepEqual([after.skip, after.spent], [null, 5]);
-  // 90% app usage: the answer is kept, and the next call is refused
+  // 91% app usage: the answer is kept, and the next call is refused
   const busyHeaders = { get: (k) => (k === "x-app-usage" ? JSON.stringify({ call_count: 91, total_time: 20, total_cputime: 10 }) : null) };
   const http90 = async () => ({ ok: true, status: 200, headers: busyHeaders, json: async () => ({ data: [1] }) });
   assert.deepEqual(await graph("https://graph.facebook.com/y", r.rate, http90), { data: [1] });
-  assert.equal(r.rate.lastUsage().pct, 91);
+  assert.deepEqual([r.rate.lastUsage().pct, r.rate.lastUsage().top], [91, "call_count"]);
   await assert.rejects(graph("https://graph.facebook.com/z", r.rate, http90), (e) => e instanceof Stop && /cooling down/.test(e.message));
 });
 

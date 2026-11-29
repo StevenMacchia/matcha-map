@@ -43,19 +43,41 @@ const HOUR = 3600000, WEEK = 7 * 86400000;
 // Meta's window is a rolling hour, but its count is not ours to the second: on 2026-11-29 at 18:25Z it refused (code 4) the first call after our own
 // counter said the 17:25 run had left the hour. Every count here uses an hour plus a 2-minute guard.
 export const WINDOW_MS = 62 * 60000;
-// After Meta says stop (code 4, 17 or 80002) no run calls Graph for this long (cooldown_until in .cache/ig-rate.json).
+// After Meta says stop (code 4, 17 or 80002, or an app-usage reading of APP_USAGE_STOP) no run calls Graph for at least COOLDOWN_MS, and never
+// before the next hourly run (RUN_MINUTE past the hour) starts: Meta's window is a rolling hour, so 15 minutes put every run of 2026-11-29 from
+// 19:25Z on back into another stop after a handful of calls (cooldown_until in .cache/ig-rate.json).
 export const COOLDOWN_MS = 15 * 60000;
-// Meta's own measure of the app's hourly use, the X-App-Usage header (percent of the limit: call_count, total_time, total_cputime). It counts
-// calls our file cannot see (another checkout, a hand run elsewhere, Meta's own weighting): at APP_USAGE_STOP percent the run stops and cools down.
-export const APP_USAGE_STOP = 90;
-export function appUsage(headers) {
+export const RUN_MINUTE = 25; // the scheduled task runs `npm run watch` at :25 (whole-hour time zones, so :25 local is :25 UTC)
+// The start of the next hourly run strictly after t.
+export function nextRunStart(t) {
+  const d = new Date(t);
+  d.setUTCMinutes(RUN_MINUTE, 0, 0);
+  return d.getTime() > t ? d.getTime() : d.getTime() + HOUR;
+}
+// How long a stop at t holds: until a minute before the next hourly run starts, and at least COOLDOWN_MS.
+export const stopMs = (t) => Math.max(COOLDOWN_MS, nextRunStart(t) - 60000 - t);
+// Meta's own measure of the app's hourly use, the X-App-Usage header: three percentages of the limit, call_count, total_time and total_cputime,
+// over Meta's rolling hour. It counts what our file cannot (calls from elsewhere, and the weight of each call: business_discovery with 25 media and
+// their picture fields is heavy in total_time). On 2026-11-29 23:25Z it read 92% when our file held 124 calls (call_count would be about 62%), so
+// the binding number is the time one. All three are kept; the pacer (ingest/lib/plan.js) plans on the highest.
+export const USAGE_KEYS = ["call_count", "total_time", "total_cputime"];
+export const USAGE_START_MAX = 70; // no Graph work starts at or above this
+export const USAGE_PLAN_MAX = 75; // no new call once a reading this run reaches this
+export const APP_USAGE_STOP = 85; // a reading at or above this: a usage stop (cooldown, then a hold until a probe reads under USAGE_CLEAR)
+export const USAGE_CLEAR = 60;
+export function appUsageAll(headers) {
   try {
     const h = headers?.get?.("x-app-usage");
     if (!h) return null;
     const j = JSON.parse(h);
-    return Math.max(0, ...["call_count", "total_time", "total_cputime"].map((k) => +j[k] || 0));
+    if (!USAGE_KEYS.some((k) => k in j)) return null;
+    return Object.fromEntries(USAGE_KEYS.map((k) => [k, Math.max(0, +j[k] || 0)]));
   } catch { return null; }
 }
+// The highest of the three, and which one it is.
+export const usagePct = (u) => (u ? Math.max(...USAGE_KEYS.map((k) => +u[k] || 0)) : null);
+export const usageTop = (u) => (u ? USAGE_KEYS.reduce((b, k) => ((+u[k] || 0) > (+u[b] || 0) ? k : b), USAGE_KEYS[0]) : null);
+export const appUsage = (headers) => usagePct(appUsageAll(headers));
 export const OFF_LINE = "Instagram Graph: off (set INSTAGRAM_TOKEN and INSTAGRAM_BUSINESS_ID; see docs/INSTAGRAM-SETUP.md)";
 
 // The business id the account was re-linked to, found this run (old id -> current id); creds() returns it from then on.
@@ -76,16 +98,32 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     used(ms = WINDOW_MS) { return (read().calls || []).filter((t) => now() - t < ms).length; },
     // The calls inside the window, oldest first (ingest/lib/plan.js paces a run on them).
     calls(ms = WINDOW_MS) { return (read().calls || []).filter((t) => now() - t < ms).sort((x, y) => x - y); },
+    now,
     // While Meta's stop holds (cooldown_until), no call is taken. -> ms since epoch, or 0.
     cooldownUntil() { const u = +read().cooldown_until || 0; return u > now() ? u : 0; },
-    cooldown(ms = COOLDOWN_MS, why = "") { const o = read(); write({ ...o, cooldown_until: now() + ms, cooldown_why: String(why).slice(0, 120) }); },
-    // Meta's last X-App-Usage reading (percent) and when.
-    noteUsage(pct) { if (pct == null) return; const o = read(); write({ ...o, app_usage: { pct, at: now() } }); },
+    // kind "code" (Meta refused) or "usage" (a reading of APP_USAGE_STOP): a usage stop also holds after cooldown_until until a probe reads under USAGE_CLEAR.
+    cooldown(ms = COOLDOWN_MS, why = "", kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + ms, cooldown_why: String(why).slice(0, 120), cooldown_kind: kind }); },
+    stop(why, kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + stopMs(now()), cooldown_why: String(why).slice(0, 120), cooldown_kind: kind }); },
+    cooldownWhy() { return read().cooldown_why || ""; },
+    usageHold() { return read().cooldown_kind === "usage"; },
+    clearHold() { const { cooldown_until, cooldown_why, cooldown_kind, ...o } = read(); write(o); },
+    // Meta's last X-App-Usage reading: the three percentages, the highest (pct) and which one it is (top), and when.
+    noteUsage(u) {
+      if (u == null) return;
+      if (typeof u === "number") u = { call_count: u, total_time: 0, total_cputime: 0 };
+      const o = read();
+      write({ ...o, app_usage: { ...Object.fromEntries(USAGE_KEYS.map((k) => [k, +u[k] || 0])), pct: usagePct(u), top: usageTop(u), at: now() } });
+    },
     lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
+    // Points of the highest usage number one call adds, learned run by run (ingest/lib/plan.js createPacer finish). null until a run has measured it.
+    usageCost() { return +read().usage_cost?.per_call || null; },
+    setUsageCost(per_call, calls) { const o = read(); write({ ...o, usage_cost: { per_call: Math.round(per_call * 1000) / 1000, calls, at: now() } }); },
     // Take one call from the budget. false = budget spent or a cooldown holds (caller stops). Calls are kept two hours (the window and some).
-    take() {
+    // A usage hold lets only the probe through ({ probe: true }).
+    take({ probe = false } = {}) {
       const o = read();
       if (+o.cooldown_until > now()) return false;
+      if (o.cooldown_kind === "usage" && !probe) return false;
       const calls = (o.calls || []).filter((t) => now() - t < 2 * HOUR);
       if (calls.filter((t) => now() - t < WINDOW_MS).length >= HOURLY_LIMIT) return false;
       calls.push(now());
@@ -175,15 +213,25 @@ export async function findOwnBusinessId(token, rate, http = fetch) {
   } catch { return null; }
 }
 
-export async function graph(url, rate, http) {
-  if (!rate.take()) throw new Stop(rate.cooldownUntil?.() ? `Instagram Graph: cooling down after Meta's stop until ${new Date(rate.cooldownUntil()).toISOString()}` : `Instagram Graph: stopped early, the run's calls are spent or the window is full (counter in .cache/ig-rate.json)`);
+// opts.probe: the pacer's usage probe, the one call a usage hold lets through. opts.onUsage(u): this answer's X-App-Usage reading (or null).
+export async function graph(url, rate, http, opts = {}) {
+  if (!opts.probe) await rate.ready?.(); // the pacer's wait near its usage stop (ingest/lib/plan.js createPacer)
+  if (!rate.take(opts.probe ? { probe: true } : undefined)) {
+    const why = rate.stopWhy?.() || (rate.cooldownUntil?.() ? `Instagram Graph: cooling down after Meta's stop (${rate.cooldownWhy?.() || "rate limit"}) until ${new Date(rate.cooldownUntil()).toISOString()}`
+      : rate.usageHold?.() ? `Instagram Graph: held after an app-usage stop until a probe reads under ${USAGE_CLEAR}%` : `Instagram Graph: stopped early, the run's calls are spent or the window is full (counter in .cache/ig-rate.json)`);
+    throw new Stop(why);
+  }
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
-  const pct = appUsage(r.headers);
-  if (pct != null) rate.noteUsage?.(pct);
+  const u = appUsageAll(r.headers), pct = usagePct(u);
+  if (u) rate.noteUsage?.(u);
+  opts.onUsage?.(u);
   if (!r.ok || j.error) {
     const e = j.error || {};
-    if ([4, 17, 80002].includes(e.code)) { rate.cooldown?.(COOLDOWN_MS, `code ${e.code}`); throw new Stop(`Instagram Graph: Meta rate limit (code ${e.code}); stopping, no Graph call for ${COOLDOWN_MS / 60000} minutes`); }
+    if ([4, 17, 80002].includes(e.code)) {
+      rate.stop?.(`code ${e.code}${u ? `, app usage ${pct}% (${usageTop(u)})` : ""}`, "code");
+      throw new Stop(`Instagram Graph: Meta rate limit (code ${e.code}); stopping, no Graph call until ${rate.cooldownUntil?.() ? new Date(rate.cooldownUntil()).toISOString() : "the next run"}`);
+    }
     const own = ownIdFailure(e, url);
     if (own) {
       const token = /[?&]access_token=([^&]+)/.exec(url)?.[1];
@@ -200,9 +248,16 @@ export async function graph(url, rate, http) {
     err.api = r.status < 500; // Meta answered and said no (personal account, renamed, deleted): not a network blip
     throw err;
   }
-  // Meta says the app is near its limit: this answer is kept, and the cooldown makes the next take() say no, so the run stops before Meta refuses.
-  if (pct != null && pct >= APP_USAGE_STOP) rate.cooldown?.(COOLDOWN_MS, `app usage ${pct}%`);
+  // Meta says the app is near its limit: this answer is kept, and the usage stop makes the next take() say no, so the run stops before Meta refuses.
+  if (pct != null && pct >= APP_USAGE_STOP) rate.stop?.(`app usage ${pct}% (${usageTop(u)})`, "usage");
   return j;
+}
+
+// The cheapest call there is: our own id, fields=id. Its only use is the X-App-Usage header. -> the reading, or null when Meta sent none.
+export async function probeUsage(c, rate, http = fetch) {
+  let got = null;
+  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u) => { got = u; } });
+  return got;
 }
 
 // Hashtag id lookup: one call per tag, cached by the caller (data/hashtags.json ids). -> id or null.
@@ -227,17 +282,23 @@ export async function hashtagEdge(hid, edge, c, rate, { http = fetch, pages = 1,
   return out;
 }
 
+// business_discovery media: the full read (25 posts and their picture fields) for accounts that post pop-ups now, the light read for the rest
+// (ingest/lib/watchlist.js graphHeavy). Measured on 2026-11-29: the full read is what drives total_time, the number that bound us.
+export const MEDIA_FULL = "media.limit(25){caption,permalink,timestamp,media_type,media_url,thumbnail_url}";
+export const MEDIA_LIGHT = "media.limit(12){caption,permalink,timestamp,media_type}";
+
 export default {
   name: "instagram-graph",
   matches: (source) => !!source.instagram,
 
-  // fetch(source, ctx) -> RawItem[]: last 25 media of a public professional account.
+  // fetch(source, ctx) -> RawItem[]: the last 25 media of a public professional account, with their pictures; with source.graph_light the last 12
+  // and only the four light fields (no picture urls, so no image on events from that read and no `recent` row update).
   async fetch(source, ctx) {
     const c = creds(ctx.env || process.env);
     if (!c) { warnOnce("ig", OFF_LINE); return []; }
     if (ctx.fetcher?.noFetch) return [];
     const rate = ctx.rate || createRate();
-    const fields = `business_discovery.username(${source.instagram}){name,profile_picture_url,website,biography,followers_count,media.limit(25){caption,permalink,timestamp,media_type,media_url,thumbnail_url}}`;
+    const fields = `business_discovery.username(${source.instagram}){name,profile_picture_url,website,biography,followers_count,${source.graph_light ? MEDIA_LIGHT : MEDIA_FULL}}`;
     const url = `${BASE}/${c.id}?fields=${encodeURIComponent(fields)}&access_token=${c.token}`;
     try {
       const j = await graph(url, rate, ctx.http || fetch);
