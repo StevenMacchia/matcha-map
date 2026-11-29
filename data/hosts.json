@@ -2831,6 +2831,846 @@
         "Grit Collab"
       ],
       "notes": "Handle and address from https://www.gritcollab.com (no zip shown). Hosts an indoor farmers market per https://www.visitwichita.com/event/indoor-farmers-market-%40-grit-collab/45645/. Event list at /event-list."
+    },
+    {
+      "name": "Smorgasburg",
+      "handle": "smorgasburg",
+      "city": "New York",
+      "state": "NY",
+      "address": null,
+      "website": "https://smorgasburg.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.smorgasburg.com/new-york",
+      "checked": "2026-11-29",
+      "aliases": [],
+      "notes": "Handle from the nav of https://smorgasburg.com/. Roaming outdoor food market with several NYC sites, so no single address; locations at https://www.smorgasburg.com/new-york. No bare Smorgasburg alias: Smorgasburg also runs in Los Angeles and Atlanta, each with its own row."
+    },
+    {
+      "name": "Queens Night Market",
+      "handle": "queensnightmarket",
+      "city": "New York",
+      "state": "NY",
+      "address": null,
+      "website": "https://queensnightmarket.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://queensnightmarket.com/vendors",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Queens Night Market"
+      ],
+      "notes": "Handle from the footer of https://queensnightmarket.com/. Site gives only 'behind the New York Hall of Science, Flushing Meadows Corona Park', no street address; vendors are grouped by category, not date; season returns April 2027."
+    },
+    {
+      "name": "Artists & Fleas",
+      "handle": "artistsandfleas",
+      "city": "New York",
+      "state": "NY",
+      "address": "70 North 7th Street, Brooklyn, NY 11249",
+      "website": "https://www.artistsandfleas.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.artistsandfleas.com/williamsburg/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Artists & Fleas",
+        "Artists and Fleas"
+      ],
+      "notes": "Handle from the footer of https://www.artistsandfleas.com/. Williamsburg address from https://www.artistsandfleas.com/williamsburg/; a Chelsea market is at 88 10th Avenue per the home page. City set to New York (Brooklyn is not a separate city page)."
+    },
+    {
+      "name": "Chelsea Market",
+      "handle": "chelseamarketny",
+      "city": "New York",
+      "state": "NY",
+      "address": "75 9th Avenue, New York, NY 10011",
+      "website": "https://www.chelseamarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.chelseamarket.com/events",
+      "source_url": "https://www.chelseamarket.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Chelsea Market"
+      ],
+      "notes": "Handle and address from https://www.chelseamarket.com/. Dated pop-ups listed at https://www.chelseamarket.com/events."
+    },
+    {
+      "name": "Brooklyn Flea",
+      "handle": "bkflea",
+      "city": "New York",
+      "state": "NY",
+      "address": null,
+      "website": "https://www.brooklynflea.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.brooklynflea.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Brooklyn Flea",
+        "Chelsea Flea"
+      ],
+      "notes": "Handle from https://www.brooklynflea.com/. Site gives only 'Dumbo Archway' for Brooklyn Flea, no street address; weekends through Dec 21; no calendar page. City set to New York (Brooklyn is not a separate city page)."
+    },
+    {
+      "name": "Boston Public Market",
+      "handle": "bostonpublicmarket",
+      "city": "Boston",
+      "state": "MA",
+      "address": "100 Hanover Street, Boston, MA 02108",
+      "website": "https://www.bostonpublicmarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://bostonpublicmarket.org/events/",
+      "source_url": "https://www.bostonpublicmarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Boston Public Market"
+      ],
+      "notes": "Handle and address from https://www.bostonpublicmarket.org/. Events at https://bostonpublicmarket.org/events/, vendors at https://bostonpublicmarket.org/vendors/."
+    },
+    {
+      "name": "SoWa Boston",
+      "handle": "sowaboston",
+      "city": "Boston",
+      "state": "MA",
+      "address": "530 Harrison Ave, Boston, MA 02118",
+      "website": "https://www.sowaboston.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.sowaboston.com/events/list/",
+      "source_url": "https://www.sowaboston.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "SoWa Open Market",
+        "SoWa Boston"
+      ],
+      "notes": "Handle and address from https://www.sowaboston.com/. Events calendar at https://www.sowaboston.com/events/list/; open market page at https://www.sowaboston.com/sowa-open-market/."
+    },
+    {
+      "name": "Time Out Market Boston",
+      "handle": "timeoutmarketboston",
+      "city": "Boston",
+      "state": "MA",
+      "address": "401 Park Drive, Boston, MA 02215",
+      "website": "https://www.timeout.com/time-out-market-boston",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.timeout.com/time-out-market-boston/things-to-do/shows-events",
+      "source_url": "https://www.timeout.com/time-out-market-boston",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Time Out Market Boston"
+      ],
+      "notes": "Handle and address from https://www.timeout.com/time-out-market-boston. Events page at https://www.timeout.com/time-out-market-boston/things-to-do/shows-events."
+    },
+    {
+      "name": "Bow Market",
+      "handle": "bow.market",
+      "city": "Somerville",
+      "state": "MA",
+      "address": "1 Bow Market Way, Somerville, MA 02143",
+      "website": "https://www.bowmarketsomerville.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.bowmarketsomerville.com/menu-calendar",
+      "source_url": "https://www.bowmarketsomerville.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Bow Market"
+      ],
+      "notes": "Handle and address from https://www.bowmarketsomerville.com/. Calendar linked as 'View Full Calendar' at /menu-calendar; hosts a yearly vintage night market."
+    },
+    {
+      "name": "Boston Women's Market",
+      "handle": "bostonwomensmarket",
+      "city": "Boston",
+      "state": "MA",
+      "address": null,
+      "website": "https://www.bostonwomensmarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.bostonwomensmarket.com/events",
+      "source_url": "https://www.bostonwomensmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Boston Women's Market"
+      ],
+      "notes": "Handle from https://www.bostonwomensmarket.com/. Roaming makers market at Boston-area venues, no single address; dates at https://www.bostonwomensmarket.com/events."
+    },
+    {
+      "name": "Smorgasburg LA",
+      "handle": "smorgasburgla",
+      "city": "Los Angeles",
+      "state": "CA",
+      "address": "777 S Alameda St, Los Angeles, CA 90021",
+      "website": "https://la.smorgasburg.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://rowdtla.com/collective/smorgasburg",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Smorgasburg LA"
+      ],
+      "notes": "Handle from the Instagram link on https://smorgasburg.com/. Address 777 S Alameda St from the official la.smorgasburg.com info page as shown in search results and the Row DTLA page. Calendar page at la.smorgasburg.com/calendar was seen in search results only. Schedule: its calendar URL answered 404 on our check, so no schedule is read."
+    },
+    {
+      "name": "Grand Central Market",
+      "handle": "grandcentralmarketla",
+      "city": "Los Angeles",
+      "state": "CA",
+      "address": "317 S Broadway, Los Angeles, CA 90013",
+      "website": "https://www.grandcentralmarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://grandcentralmarket.com/events/",
+      "source_url": "https://www.grandcentralmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Grand Central Market"
+      ],
+      "notes": "Handle and address from the home page; events page at grandcentralmarket.com/events/ and vendor list at grandcentralmarket.com/vendors/."
+    },
+    {
+      "name": "ROW DTLA",
+      "handle": "rowdtla",
+      "city": "Los Angeles",
+      "state": "CA",
+      "address": "777 S Alameda St, Los Angeles, CA 90021",
+      "website": "https://rowdtla.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://rowdtla.com/events?archive=upcoming",
+      "source_url": "https://www.rowdtla.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "ROW DTLA",
+        "Row DTLA"
+      ],
+      "notes": "Handle and address from the home page; upcoming events at rowdtla.com/events and tenant directory at rowdtla.com/collective."
+    },
+    {
+      "name": "Melrose Trading Post",
+      "handle": "melrosetradingpost",
+      "city": "Los Angeles",
+      "state": "CA",
+      "address": "7850 Melrose Ave, Los Angeles, CA 90046",
+      "website": "https://melrosetradingpost.org/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://melrosetradingpost.org/plan-your-visit/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Melrose Trading Post"
+      ],
+      "notes": "Handle and address from the home page (site shows both 90036 and 90046 as zip). Vendor directory at melrosetradingpost.festivalsetup.com/vendors, no dated vendor list."
+    },
+    {
+      "name": "Little Italy Mercato",
+      "handle": "littleitalymercato",
+      "city": "San Diego",
+      "state": "CA",
+      "address": null,
+      "website": "https://www.littleitalysd.com/events/mercato",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.littleitalysd.com/events/mercato",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Little Italy Mercato"
+      ],
+      "notes": "Handle from the footer of the Mercato page; runs on West Date Street Saturdays and Wednesdays. Vendor list at https://sandiegomarkets.com/vendors, not by date."
+    },
+    {
+      "name": "Liberty Public Market",
+      "handle": "libertypublicmarket",
+      "city": "San Diego",
+      "state": "CA",
+      "address": "2820 Historic Decatur Rd, San Diego, CA",
+      "website": "https://libertypublicmarketsd.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://libertypublicmarketsd.com/happenings/",
+      "source_url": "https://libertypublicmarketsd.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Liberty Public Market"
+      ],
+      "notes": "Handle, address and 35 vendor stalls from the home page; dated events at libertypublicmarketsd.com/happenings/. Zip not shown."
+    },
+    {
+      "name": "San Diego Made Markets",
+      "handle": "sdmademarkets",
+      "city": "San Diego",
+      "state": "CA",
+      "address": null,
+      "website": "https://www.sdmademarkets.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.sdmademarkets.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "San Diego Made",
+        "San Diego Made Holiday Market"
+      ],
+      "notes": "Handle from the home page. Holiday market held Nov 28-29, 2026 at NTC Park, Liberty Station; no street address on the page."
+    },
+    {
+      "name": "Ferry Building Marketplace",
+      "handle": "ferrybuilding",
+      "city": "San Francisco",
+      "state": "CA",
+      "address": "One Ferry Building, San Francisco, CA 94111",
+      "website": "https://www.ferrybuildingmarketplace.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.ferrybuildingmarketplace.com/events/",
+      "source_url": "https://www.ferrybuildingmarketplace.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Ferry Building"
+      ],
+      "notes": "Handle and address from the home page of ferrybuildingmarketplace.com; events listed at /events/."
+    },
+    {
+      "name": "Foodwise (Ferry Plaza Farmers Market)",
+      "handle": "foodwise",
+      "city": "San Francisco",
+      "state": "CA",
+      "address": null,
+      "website": "https://foodwise.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://foodwise.org/events/",
+      "source_url": "https://foodwise.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Foodwise",
+        "CUESA",
+        "Ferry Plaza Farmers Market"
+      ],
+      "notes": "Handle from the home page of foodwise.org (formerly CUESA). Market is at 1 Ferry Building; no full street address with zip was shown so address is left null. Events at /events/."
+    },
+    {
+      "name": "Sunset Mercantile",
+      "handle": "sunsetmercantile",
+      "city": "San Francisco",
+      "state": "CA",
+      "address": null,
+      "website": "https://sunsetmercantilesf.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://sunsetmercantilesf.com/calendar-pg/",
+      "source_url": "https://sunsetmercantilesf.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Sunset Mercantile",
+        "Sunset Night Market"
+      ],
+      "notes": "Handle from the site home page; no single address, events run on Irving Street and in Golden Gate Park (sf.gov listing https://www.sf.gov/event-20260227-sunset-night-market). Calendar at /calendar-pg/."
+    },
+    {
+      "name": "Off the Grid",
+      "handle": "offthegridsf",
+      "city": "San Francisco",
+      "state": "CA",
+      "address": null,
+      "website": "https://offthegrid.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://offthegrid.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Fort Mason Night Market"
+      ],
+      "notes": "Site text did not expose an Instagram link, so handle is from web search results. Runs a monthly Friday night market at Fort Mason Center, 2 Marina Blvd, per search listings. Roaming organizer, no address."
+    },
+    {
+      "name": "West Coast Craft",
+      "handle": "westcoastcraft",
+      "city": "San Francisco",
+      "state": "CA",
+      "address": null,
+      "website": "https://www.westcoastcraft.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.westcoastcraft.com/attendee-calendar",
+      "source_url": "https://www.westcoastcraft.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "West Coast Craft"
+      ],
+      "notes": "Handle from the home page; calendar at /attendee-calendar (content not fully read). Roaming craft markets, no single address."
+    },
+    {
+      "name": "Pike Place Market",
+      "handle": "pikeplacepublicmarket",
+      "city": "Seattle",
+      "state": "WA",
+      "address": "85 Pike Street, Seattle, WA 98101",
+      "website": "https://www.pikeplacemarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.pikeplacemarket.org/events/",
+      "source_url": "https://www.pikeplacemarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Pike Place Market"
+      ],
+      "notes": "Handle from the footer of the events page; address from the home page. Events at /events/."
+    },
+    {
+      "name": "Fremont Sunday Market",
+      "handle": "fremontsundaymarket",
+      "city": "Seattle",
+      "state": "WA",
+      "address": "701 N. Northlake Way, Seattle, WA 98103",
+      "website": "https://www.fremontmarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.fremontmarket.com/upcoming-events",
+      "source_url": "https://www.fremontmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Fremont Sunday Market"
+      ],
+      "notes": "Handle and addresses from the home page; this is the Nov to Mar location, the spring and summer location is 3401 Evanston Ave N. Events at /upcoming-events."
+    },
+    {
+      "name": "Seattle Farmers Markets (Neighborhood Farmers Market Alliance)",
+      "handle": "seattlefarmersmkts",
+      "city": "Seattle",
+      "state": "WA",
+      "address": null,
+      "website": "https://www.seattlefarmersmarkets.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.seattlefarmersmarkets.org/our-vendors",
+      "source_url": "https://www.seattlefarmersmarkets.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "University District Farmers Market",
+        "West Seattle Farmers Market"
+      ],
+      "notes": "Handle from the home page. Runs several neighborhood markets (U District, West Seattle, Capitol Hill, Columbia City and more); vendor list at /our-vendors."
+    },
+    {
+      "name": "Chinatown-International District (CID) Seattle",
+      "handle": "cidseattle",
+      "city": "Seattle",
+      "state": "WA",
+      "address": null,
+      "website": "https://www.seattlechinatownid.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.seattlechinatownid.com/local-events",
+      "source_url": "https://www.seattlechinatownid.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "CID Night Market",
+        "Chinatown-ID Night Market"
+      ],
+      "notes": "Handle from the home page; district-wide, no single address. Annual CID Night Market is run by CIDBIA (nwasianweekly.com/2024/09/seattle-cid-night-market-returns). Events at /local-events."
+    },
+    {
+      "name": "Portland Night Market",
+      "handle": "portlandnightmarket",
+      "city": "Portland",
+      "state": "OR",
+      "address": "100 SE Alder Street, Portland, OR 97214",
+      "website": "https://pdxnm.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://pdxnm.com/",
+      "source_url": "https://pdxnm.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Portland Night Market",
+        "PDX Night Market"
+      ],
+      "notes": "Handle, address and dated schedule (Dec 3 to 6, Dec 18 to 19, Feb 12 to 13) from the home page; vendors by category at /vendors, not by date."
+    },
+    {
+      "name": "Portland Saturday Market",
+      "handle": "portlandsaturdaymarket",
+      "city": "Portland",
+      "state": "OR",
+      "address": "2 SW Naito Parkway, Portland, OR 97204",
+      "website": "https://www.portlandsaturdaymarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.portlandsaturdaymarket.com/events",
+      "source_url": "https://www.portlandsaturdaymarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Portland Saturday Market"
+      ],
+      "notes": "Handle and address from the home page; events at /events, vendors at /craft-vendors and /food-vendors-and-partners."
+    },
+    {
+      "name": "White Lotus Market",
+      "handle": "whitelotusmarket",
+      "city": "Portland",
+      "state": "OR",
+      "address": null,
+      "website": "https://whitelotusmarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://whitelotusmarket.org/events",
+      "source_url": "https://whitelotusmarket.org/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "White Lotus Market",
+        "Flock Fridays"
+      ],
+      "notes": "Handle from the home page. Roaming AAPI markets (Gateway Night Market, Summer Market at Fubonn, Mid Autumn Festival, Flock Fridays at 917 SW Alder St) listed at /events."
+    },
+    {
+      "name": "Dallas Farmers Market",
+      "handle": "dallasfarmersmarket",
+      "city": "Dallas",
+      "state": "TX",
+      "address": "920 S. Harwood St., Dallas, TX 75201",
+      "website": "https://dallasfarmersmarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://dallasfarmersmarket.org/dfm-events/",
+      "source_url": "https://dallasfarmersmarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Dallas Farmers Market",
+        "M.A.D.E. Market"
+      ],
+      "notes": "Handle and address from the home page https://dallasfarmersmarket.org/. Dated event calendar at /dfm-events/ and vendor directory at /directory/; no ICS link found."
+    },
+    {
+      "name": "Klyde Warren Park",
+      "handle": "klydewarrenpark",
+      "city": "Dallas",
+      "state": "TX",
+      "address": "2012 Woodall Rodgers Freeway, Dallas, TX 75201",
+      "website": "https://www.klydewarrenpark.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.klydewarrenpark.org/events-programming",
+      "source_url": "https://www.klydewarrenpark.org/events-programming",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Klyde Warren Park",
+        "Klyde Warren"
+      ],
+      "notes": "Handle from the home page; address and dated market listings (Boho Holiday Market, The Night Market, farmers market) from https://www.klydewarrenpark.org/events-programming. Each event has its own ICS link but there is no single feed."
+    },
+    {
+      "name": "Legacy Food Hall",
+      "handle": "legacyfoodhall",
+      "city": "Plano",
+      "state": "TX",
+      "address": "7800 Windrose Avenue, Plano, TX 75024",
+      "website": "https://www.legacyfoodhall.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://legacyfoodhall.com/events/",
+      "source_url": "https://www.legacyfoodhall.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Legacy Food Hall",
+        "Legacy Hall"
+      ],
+      "notes": "Handle and address from the home page https://www.legacyfoodhall.com/. Vendor list at /vendors/ and dated events at /events/. Mostly a food hall with concerts, so a weaker host."
+    },
+    {
+      "name": "Bishop Arts District",
+      "handle": "bishopartsdistrict",
+      "city": "Dallas",
+      "state": "TX",
+      "address": null,
+      "website": "https://www.bishopartsdistrict.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.bishopartsdistrict.com/events",
+      "source_url": "https://www.bishopartsdistrict.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Bishop Arts District",
+        "Bishop Arts",
+        "Bishop Bazaar"
+      ],
+      "notes": "Handle from the district site https://www.bishopartsdistrict.com/. The district runs open-air pop-up markets on West Ninth Street per local listings; dated events at /events. Site had no street address."
+    },
+    {
+      "name": "Texas Farmers' Market at Mueller",
+      "handle": "texasfarmersmarket",
+      "city": "Austin",
+      "state": "TX",
+      "address": "2006 Philomena St, Austin, TX 78723",
+      "website": "https://texasfarmersmarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://texasfarmersmarket.org/mueller-market-vendors",
+      "source_url": "https://texasfarmersmarket.org/mueller",
+      "checked": "2026-11-29",
+      "aliases": [
+        "TFM at Mueller",
+        "Mueller Farmers Market"
+      ],
+      "notes": "Handle from the footer of https://texasfarmersmarket.org/. Address and vendor list from https://texasfarmersmarket.org/mueller and /mueller-market-vendors. Sundays 10am to 2pm."
+    },
+    {
+      "name": "The Front Market",
+      "handle": "thefront.market",
+      "city": "Austin",
+      "state": "TX",
+      "address": null,
+      "website": "https://thefrontmarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://thefrontmarket.com/lineups",
+      "source_url": "https://thefrontmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "The Front Market"
+      ],
+      "notes": "Handle from https://thefrontmarket.com/. Twice-yearly indie maker market at Distribution Hall in East Austin; next dates April 24 and 25, 2027, past lineups at /lineups. Site gives no street address."
+    },
+    {
+      "name": "Greater Austin Asian Chamber of Commerce (Night Market)",
+      "handle": "gaaccaustin",
+      "city": "Austin",
+      "state": "TX",
+      "address": "8001 Centre Park Drive, #160, Austin, TX 78754",
+      "website": "https://www.austinasianchamber.org/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.austinasianchamber.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "GAACC",
+        "Asian Eats ATX",
+        "NightMarket.fun"
+      ],
+      "notes": "Handle and address from https://www.austinasianchamber.org/. With the Lunar Foundation it runs the Austin Asian night market (Nov 14, 2026, Lakeline Park, Cedar Park per https://austin.culturemap.com/news/city-life/nightmarketfun-2026-ruby-ibarra/) and Asian Eats ATX. Events calendar at members.austinasianchamber.org/events. Schedule: its events page answered 403 on our check, so no schedule is read."
+    },
+    {
+      "name": "Ponce City Market",
+      "handle": "poncecitymarket",
+      "city": "Atlanta",
+      "state": "GA",
+      "address": null,
+      "website": "https://poncecitymarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://poncecitymarket.com/events/",
+      "source_url": "https://poncecitymarket.com/events/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Ponce City Market"
+      ],
+      "notes": "Handle from the home page https://poncecitymarket.com/. Dated events at /events/; the page shows ICS export links but they did not return calendar text when requested directly. Street address not shown on the pages read."
+    },
+    {
+      "name": "The Krog District (Krog Street Market)",
+      "handle": "thekrogdistrict",
+      "city": "Atlanta",
+      "state": "GA",
+      "address": "99 Krog Street NE, Atlanta, GA 30307",
+      "website": "https://www.thekrogdistrict.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.thekrogdistrict.com/events",
+      "source_url": "https://www.thekrogdistrict.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Krog Street Market",
+        "The Krog District"
+      ],
+      "notes": "Handle and address from https://www.thekrogdistrict.com/ (krogstreetmarket.com redirects there). Events page at /events."
+    },
+    {
+      "name": "Chefs Market at Pullman Yards",
+      "handle": "chefsmarketatl",
+      "city": "Atlanta",
+      "state": "GA",
+      "address": "225 Rogers St. NE, Atlanta, GA 30317",
+      "website": "https://chefsmarketatl.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://chefsmarketatl.com/",
+      "source_url": "https://chefsmarketatl.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Pullman Yards"
+      ],
+      "notes": "Handle from https://chefsmarketatl.com/; address from the Pullman Yards press release https://prnewswire.com/news-releases/pullman-yards-expands-weekend-chefs-market-atlantas-largest-weekly-food-festival-302149250.html. Site says the Saturday market is paused for the season; Asian Night Market is the fourth Friday. No dated vendor list on the site."
+    },
+    {
+      "name": "Smorgasburg Atlanta",
+      "handle": "smorgasburgatlanta",
+      "city": "Atlanta",
+      "state": "GA",
+      "address": "140 Forsyth St. SW, Atlanta, GA 30303",
+      "website": "https://smorgasburg.com/atlanta",
+      "schedule_kind": "website",
+      "schedule_url": "https://smorgasburg.com/atl-vendors",
+      "source_url": "https://smorgasburg.com/atlanta",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Smorgasburg Atlanta",
+        "Smorgasburg ATL"
+      ],
+      "notes": "Handle and address from https://smorgasburg.com/atlanta and the home page. Vendor list at /atl-vendors; the page said the market is on a winter break between seasons."
+    },
+    {
+      "name": "Wynwood Marketplace",
+      "handle": "wynwood_marketplace",
+      "city": "Miami",
+      "state": "FL",
+      "address": "2250 NW 2nd Ave, Miami, FL",
+      "website": "https://www.wynwood-marketplace.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.wynwood-marketplace.com/upcoming-events/",
+      "source_url": "https://wynwood-marketplace.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Wynwood Marketplace"
+      ],
+      "notes": "Handle and address from the home page of https://wynwood-marketplace.com/. Dated events listed at https://www.wynwood-marketplace.com/upcoming-events/. Address has no zip on the page."
+    },
+    {
+      "name": "Night Market at Miami Worldcenter",
+      "handle": "miamiworldcenter",
+      "city": "Miami",
+      "state": "FL",
+      "address": "850 NE 2nd Avenue, Miami, FL 33132",
+      "website": "https://miamiworldcenter.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://miamiworldcenter.com/events/night-market/",
+      "source_url": "https://miamiworldcenter.com/events/night-market/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Miami Worldcenter Night Market",
+        "Miami Worldcenter"
+      ],
+      "notes": "Handle in the footer and address (The Paseo) from the night market page. Free weekly Friday 5 to 9 PM market of local makers and food vendors; vendors vary by date."
+    },
+    {
+      "name": "Vizcaya Village Night Market",
+      "handle": "vizcaya_museum",
+      "city": "Miami",
+      "state": "FL",
+      "address": "3250 S. Miami Avenue, Miami, FL 33129",
+      "website": "https://vizcaya.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://vizcaya.org/calendar/",
+      "source_url": "https://vizcaya.org/event/night-market-vizcaya-village/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Vizcaya Village Night Market",
+        "Night Market at Vizcaya Village"
+      ],
+      "notes": "Handle is the museum's own account, taken from the event page. Address and monthly free makers and food market from the same page; dates at https://vizcaya.org/calendar/."
+    },
+    {
+      "name": "Lincoln Road Farmers Market",
+      "handle": "lincolnrd",
+      "city": "Miami Beach",
+      "state": "FL",
+      "address": null,
+      "website": "https://lincolnroad.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://lincolnroad.com/events-calendar/",
+      "source_url": "https://lincolnroad.com/events-calendar/farmers-market/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Lincoln Road Farmers Market",
+        "Lincoln Road"
+      ],
+      "notes": "Handle from the header and footer of https://lincolnroad.com/. Sunday market between Washington and Meridian Avenues per the city listing; no single street address, so null. Weaker host: produce focus, no vendor-by-date list."
+    },
+    {
+      "name": "Union Market",
+      "handle": "unionmarketdc",
+      "city": "Washington",
+      "state": "DC",
+      "address": "1309 5th Street NE, Washington, DC 20002",
+      "website": "https://unionmarketdc.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://unionmarketdc.com/events/",
+      "source_url": "https://unionmarketdc.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Union Market District",
+        "Dock5"
+      ],
+      "notes": "Handle in the footer and address under Contact on the home page. Events and pop-ups listed at https://unionmarketdc.com/events/. 40+ local vendors."
+    },
+    {
+      "name": "DowntownDC Holiday Market",
+      "handle": "downtowndcholidaymarket",
+      "city": "Washington",
+      "state": "DC",
+      "address": null,
+      "website": "https://www.downtowndc.org/holiday-market/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtowndc.org/holiday-market/vendors/",
+      "source_url": "https://www.downtowndc.org/holiday-market/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "DowntownDC Holiday Market"
+      ],
+      "notes": "Handle from the holiday market page. On F Street NW between 7th and 9th, no street number. 2026 run Nov 13 to Dec 23; 120+ named vendors at https://www.downtowndc.org/holiday-market/vendors/ (not listed by date)."
+    },
+    {
+      "name": "The Wharf",
+      "handle": "thewharfdc",
+      "city": "Washington",
+      "state": "DC",
+      "address": "760 Maine Ave SW, Washington, DC 20024",
+      "website": "https://www.wharfdc.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.wharfdc.com/upcoming-events/",
+      "source_url": "https://www.wharfdc.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "The Wharf DC",
+        "Wharf DC"
+      ],
+      "notes": "Handle and address from the home page. Dated events (for example Maum Market and a Christmas tree market) at https://www.wharfdc.com/upcoming-events/. Mixed host; markets are occasional."
+    },
+    {
+      "name": "Eastern Market (Capitol Hill)",
+      "handle": "easternmarket_dc",
+      "city": "Washington",
+      "state": "DC",
+      "address": "225 7th Street SE, Washington, DC 20003",
+      "website": "https://easternmarket-dc.org/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "http://www.easternmarket-dc.org/",
+      "checked": "2026-11-29",
+      "aliases": [],
+      "notes": "Handle and address from the home page of easternmarket-dc.org. Vendor pages at https://easternmarket-dc.org/our-outdoor-merchants/ list merchants but not by date."
+    },
+    {
+      "name": "Eastern Market (Detroit)",
+      "handle": "easternmarket",
+      "city": "Detroit",
+      "state": "MI",
+      "address": "2934 Russell St, Detroit, MI 48207",
+      "website": "https://easternmarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://easternmarket.org/events/",
+      "source_url": "https://easternmarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [],
+      "notes": "Handle from the footer of the Who We Are page; address from the home page. Events page at https://easternmarket.org/events/ lists Saturday, holiday and pop-up markets."
+    },
+    {
+      "name": "Detroit Shipping Company",
+      "handle": "detroit_shipping",
+      "city": "Detroit",
+      "state": "MI",
+      "address": "474 Peterboro Street, Detroit, MI 48201",
+      "website": "https://detroitshippingcompany.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://detroitshippingcompany.com/events-calendar/",
+      "source_url": "https://detroitshippingcompany.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Detroit Shipping Company",
+        "Detroit Shipping Co"
+      ],
+      "notes": "Handle and address from the home page; events under /events-calendar/. Container food hall and beer garden with rotating vendors."
+    },
+    {
+      "name": "Downtown Detroit Markets (Decked Out Detroit)",
+      "handle": "deckedoutdet",
+      "city": "Detroit",
+      "state": "MI",
+      "address": null,
+      "website": "https://www.deckedoutdetroit.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.deckedoutdetroit.com/things-to-do",
+      "source_url": "https://www.deckedoutdetroit.com/detroit-markets",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Detroit Markets",
+        "Decked Out Detroit",
+        "Cadillac Lodge"
+      ],
+      "notes": "Handle from the header and footer of the home page. Holiday vendor markets in Cadillac Square, 2026 season Nov 11 to Jan 3 per press coverage; no single address, so null. Events at /things-to-do."
     }
   ]
 }
