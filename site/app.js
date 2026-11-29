@@ -438,7 +438,7 @@
   }
   map.on("style.load", addData);
 
-  var syncQueued = false;
+  var syncQueued = false, PIN_SLICE = 16;
   function scheduleSync() {
     if (syncQueued) return;
     syncQueued = true;
@@ -475,6 +475,10 @@
       if (zin && r.kind === "c" && fresh.length && !calm() && Date.now() > stageUntil) parents.push(map.project(r.marker.getLngLat()));
       leave(r); delete live[id]; gone++;
     });
+    // Before the opening has started the map is not on screen yet: the first pins go on 16 a frame (each is a character
+    // drawn in SVG plus its style and layout, about 4 ms on a slow phone), so building the national view is many short
+    // tasks instead of one of half a second (speed pass, 2026-11-29). The rest wait for the next frame's sync.
+    if (!introStarted && fresh.length > PIN_SLICE) { fresh = fresh.slice(0, PIN_SLICE); scheduleSync(); }
     fresh.forEach(function (x) {
       var src = x[0], id = x[1], f = x[2];
       var fp = f.properties, rec = live[id] = fp.cluster || fp.ct || fp.bc || fp.dg || fp.nt ? makeCluster(src, id, f) : makePin(items[id]);
@@ -1337,7 +1341,7 @@
   function refocus(back) {
     if (!back) { if (pinOpener && document.contains(pinOpener)) pinOpener.focus(); pinOpener = null; return; }
     pinOpener = null;
-    setTimeout(function () { var r = document.querySelector("#list [data-key=\"" + back + "\"]"); if (r) r.focus(); }, 0);
+    setTimeout(function () { flushList(); var r = document.querySelector("#list [data-key=\"" + back + "\"]"); if (r) r.focus(); }, 0);
   }
   imgFallback(document);
   $("sheet-close").addEventListener("click", function () { var back = cardOpener; closeCard(false, "user"); refocus(back); });
@@ -1916,14 +1920,53 @@
     listCount(up.length, past.length, brands.length + (typeof shopsIn !== "undefined" ? shopsIn.length : 0), datesNote);
     if (state.feed && html) html += "<li class=\"feedrow\"><a class=\"feedlink\" href=\"" + esc(state.feed.url) + "\">Get " + esc(state.feed.name) + " pop-ups on your calendar</a></li>";
     var list = $("list");
-    list.innerHTML = html;
-    fillChars(list);
-    if (window.MatchaRsvp) window.MatchaRsvp.hydrateRows(list);
-    if (window.MatchaFeatured) window.MatchaFeatured.paint(list); // Featured picks (site/featured.js, Profitability lane)
+    if (html !== listHTML) fillList(list, html); // the same list again (the map taking over, the opening's settle): no rebuild
     if (stagger && !calm()) {
       var rows = list.children;
       for (var i = 0; i < rows.length && i < 8; i++) animOnce(rows[i], "row-in", i * 30);
     }
+  }
+  // The list goes in by slices (speed pass, 2026-11-29): the first rows at once, the rest in short tasks straight after, so a
+  // phone never spends one long task on the 3,500 nodes of the national list while it shows a screenful (or, sheet down,
+  // only the count). flushList() puts the rest in at once for code that looks a row up right after a render.
+  var listHTML = null, listRest = [], listT = 0, LIST_FIRST = 24, LIST_SLICE = 30;
+  function topItems(html) { // the list's top-level <li>s, in order
+    var out = [], re = /<li\b|<\/li>/g, d = 0, s0 = 0, m;
+    while ((m = re.exec(html))) {
+      if (m[0] === "</li>") { if (--d === 0) out.push(html.slice(s0, re.lastIndex)); }
+      else if (d++ === 0) s0 = m.index;
+    }
+    return out;
+  }
+  function sliceIn(list, parts) {
+    var t = document.createElement("template");
+    t.innerHTML = parts.join("");
+    fillChars(t.content);
+    if (window.MatchaFeatured) window.MatchaFeatured.paint(t.content); // Featured picks (site/featured.js, Profitability lane)
+    list.appendChild(t.content);
+  }
+  function listDone(list) { if (window.MatchaRsvp) window.MatchaRsvp.hydrateRows(list); }
+  function fillList(list, html) {
+    clearTimeout(listT);
+    listHTML = html;
+    var parts = topItems(html);
+    list.textContent = "";
+    sliceIn(list, parts.slice(0, LIST_FIRST));
+    listRest = parts.slice(LIST_FIRST);
+    if (!listRest.length) { listDone(list); return; }
+    (function next() {
+      listT = setTimeout(function () {
+        sliceIn(list, listRest.splice(0, LIST_SLICE));
+        if (listRest.length) next(); else listDone(list);
+      }, 0);
+    })();
+  }
+  function flushList() {
+    if (!listRest.length) return;
+    clearTimeout(listT);
+    var list = $("list");
+    sliceIn(list, listRest.splice(0));
+    listDone(list);
   }
   var NEXT_RANGE = { today: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
   var RANGE_WORDS = { today: "today", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
@@ -1968,6 +2011,7 @@
     var e0 = rows[0].data;
     $("empty").hidden = true;
     var list = $("list");
+    clearTimeout(listT); listRest = []; listHTML = null; // this list is written whole; the usual one is rebuilt after it
     list.innerHTML = headHTML("<span class=\"apl\">Place not posted yet</span> \u00b7 " + esc(cityLine(e0)), rows.length, "ap-head") + "<li class=\"apnote\"><button type=\"button\" class=\"aplink\" data-clear-ap>Show everything in view</button></li>" +
       rowsHTML(rows, true);
     fillChars(list);
@@ -1977,14 +2021,16 @@
   }
   $("list").addEventListener("click", function (ev) {
     if (ev.target.closest("[data-clear-ap]")) { state.apCity = ""; renderList(false); return; }
-    if (ev.target.closest("[data-brands-all]")) { brandsAll = !brandsAll; renderList(false); var ba = document.querySelector("#list [data-brands-all]"); if (ba) ba.focus(); return; }
+    if (ev.target.closest("[data-brands-all]")) { brandsAll = !brandsAll; renderList(false); flushList(); var ba = document.querySelector("#list [data-brands-all]"); if (ba) ba.focus(); return; }
     var ap = ev.target.closest("[data-ap-open]");
-    if (ap) { var k = ap.getAttribute("data-ap-open"); apOpen[k] = !apOpen[k]; renderList(false); var again = document.querySelector("#list [data-ap-open=\"" + k.replace(/"/g, "") + "\"]"); if (again) again.focus(); return; }
+    if (ap) { var k = ap.getAttribute("data-ap-open"); apOpen[k] = !apOpen[k]; renderList(false); flushList(); var again = document.querySelector("#list [data-ap-open=\"" + k.replace(/"/g, "") + "\"]"); if (again) again.focus(); return; }
     var b = ev.target.closest("button[data-key]");
     if (b) flyTo(b.getAttribute("data-key"));
   });
   var moveT;
-  map.on("moveend", function () { clearTimeout(moveT); moveT = setTimeout(function () { renderList(false); }, 80); });
+  // a move that started inside the 80 ms (the opening's settle after its jump, a fly after a tap) ends in a moveend of its
+  // own: the list waits for that one instead of being built twice
+  map.on("moveend", function () { clearTimeout(moveT); moveT = setTimeout(function () { if (!map.isMoving()) renderList(false); }, 80); });
 
   // ---------- filters ----------
   var ink = document.querySelector(".chip-ink");
@@ -2509,8 +2555,8 @@
   function twirl() { var s = $("chasen").querySelector("svg"); if (s) animOnce(s, "twirl"); }
 
   // ---------- opening moment (N7) ----------
-  // First visit in a session: the map settles in (a fade and a slight zoom), the chrome slides down, Mattie hops into
-  // his disc and the pins drop in a wave from the centre out, with one puff of petals. About 1.5 s from the first map
+  // First visit in a session: the map settles in (a fade and a slight zoom), Mattie hops into his disc and the pins drop
+  // in a wave from the centre out, with one puff of petals. About 1.5 s from the first map
   // frame; any tap, key or wheel skips it; sessionStorage keeps it from replaying. Repeat visits and calm mode: a fade.
   var SEEN = "matchamap.opened", rootEl = document.documentElement;
   var firstVisit = params.get("intro") === "1";
@@ -2542,11 +2588,8 @@
     SKIPS.forEach(function (t) { window.addEventListener(t, skipNow, { capture: true, passive: true }); });
     stage(1300, "open");
     Object.keys(live).forEach(function (id) { entrance(live[id], "pop"); });
-    if (!map.isMoving()) {
-      var z = map.getZoom();
-      map.jumpTo({ zoom: z - 0.35 });
-      map.easeTo({ zoom: z, duration: 900, easing: function (t) { return 1 - Math.pow(1 - t, 3); }, essential: false });
-    }
+    // The camera eases in a touch: shell.css scales the map up from .9 as it fades in. It was a map zoom of 0.35 over
+    // 0.9 s, which redrew the map every frame on the main thread while the pins dropped in (speed pass, 2026-11-29).
     introTimers.push(setTimeout(function () {
       var m = hdr.getBoundingClientRect();
       if (window.MatchaFX && m.width) window.MatchaFX.burst(m.left + m.width / 2, m.top + m.height / 2, { n: 9, kind: "petal", spread: 1 });

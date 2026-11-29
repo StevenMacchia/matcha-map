@@ -19,7 +19,7 @@ const SITE = path.join(ROOT, "site");
 // what it measures now with slack (a ratchet: lower the numbers as the home page gets lighter, never raise them), plus the two
 // guards that matter most, own-origin bytes and other sites' photos (the 13 MB regression the perf lane removed).
 export const BUDGETS = {
-  home: { perf: 65, lcpMs: 3000, totalBytes: 5.0 * 1048576, ownBytes: 1.8 * 1048576, photoBytes: 600 * 1024, shopsJsonBytes: 200 * 1024 },
+  home: { perf: 80, lcpMs: 2500, totalBytes: 5.0 * 1048576, ownBytes: 1.8 * 1048576, photoBytes: 600 * 1024, shopsJsonBytes: 200 * 1024 },
   city: { perf: 90, lcpMs: 2500, totalBytes: 600 * 1024 },
   state: { perf: 90, lcpMs: 2500, totalBytes: 400 * 1024 },
   brand: { perf: 90, lcpMs: 2500, totalBytes: 400 * 1024 },

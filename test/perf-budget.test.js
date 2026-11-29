@@ -58,3 +58,16 @@ test("the gate: budgets, the targets exist, and a missed budget is named", () =>
     { url: "https://scontent.cdninstagram.com/a.jpg", transferSize: 900, mimeType: "image/jpeg", resourceType: "Image" }] } } } };
   assert.deepEqual(split(lh, "http://x"), { own: 10, photos: 900, tiles: 600 });
 });
+
+test("the home list goes in by slices and is not rebuilt when it reads the same; the opening does not redraw the map", () => {
+  const app = fs.readFileSync("site/app.js", "utf8");
+  assert.match(app, /if \(html !== listHTML\) fillList\(list, html\)/, "an identical list is not rebuilt");
+  assert.match(app, /function flushList\(\)/);
+  for (const site of [/renderList\(false\); flushList\(\); var ba = /, /renderList\(false\); flushList\(\); var again = /, /setTimeout\(function \(\) \{ flushList\(\); var r = document\.querySelector\("#list \[data-key/])
+    assert.match(app, site, "code that looks a row up right after a render puts the rest of the list in first");
+  assert.match(app, /if \(!introStarted && fresh\.length > PIN_SLICE\)/, "the first pins go on a slice a frame while the map is still hidden");
+  assert.match(app, /if \(!map\.isMoving\(\)\) renderList\(false\)/, "the list waits for a move to end");
+  const intro = app.slice(app.indexOf("function playIntro()"), app.indexOf("function playIntro()") + 1500);
+  assert.doesNotMatch(intro, /easeTo|jumpTo/, "the opening's settle is CSS (shell.css), not a map zoom");
+  assert.match(fs.readFileSync("site/shell.css", "utf8"), /html\.opening:not\(\.open-go\) #map \{ transform: scale\(\.9\); \}/);
+});
