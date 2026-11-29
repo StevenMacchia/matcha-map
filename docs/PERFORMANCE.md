@@ -256,3 +256,5 @@ local), so live should read about 1.6 MB; the live gate after the deploy is the 
 same run. The rest of the own bytes are MapLibre (192 KB), the data the first screen and its list rows read (shops 179 KB,
 events 141 KB, brands 122 KB, pages 52 KB, events-slim 41 KB, art index 35 KB, sources 27 KB), cities.js 67 KB, app.js 55 KB
 and the three font files (66 KB).
+
+Live gate after the rung 3 deploy (main 287320ab1, 2026-11-29 23:45Z, the command center's run, `node tools/perf-gate.js --url https://matchamap.app --only home`): perf 93, FCP 2.0 s, LCP 2.1 s, speed index 5.1 s, TTI 7.1 s, TBT 108 ms, CLS 0.003, transferred 4.35 MB, own origin 1,672 KB, other sites' pictures 0 KB, map tiles 2,768 KB: within every budget. The speed pass ends here at three rungs (c780822cc, da006e13b, dd4a4f66a).
