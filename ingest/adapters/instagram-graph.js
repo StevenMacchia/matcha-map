@@ -40,6 +40,22 @@ export const HASHTAG_LIMIT = 30;
 // the last 20 of the hour's 200 are left for hand runs.
 export const runAllowance = (usedThisHour = 0) => Math.max(0, HOURLY_LIMIT - 20 - usedThisHour);
 const HOUR = 3600000, WEEK = 7 * 86400000;
+// Meta's window is a rolling hour, but its count is not ours to the second: on 2026-11-29 at 18:25Z it refused (code 4) the first call after our own
+// counter said the 17:25 run had left the hour. Every count here uses an hour plus a 2-minute guard.
+export const WINDOW_MS = 62 * 60000;
+// After Meta says stop (code 4, 17 or 80002) no run calls Graph for this long (cooldown_until in .cache/ig-rate.json).
+export const COOLDOWN_MS = 15 * 60000;
+// Meta's own measure of the app's hourly use, the X-App-Usage header (percent of the limit: call_count, total_time, total_cputime). It counts
+// calls our file cannot see (another checkout, a hand run elsewhere, Meta's own weighting): at APP_USAGE_STOP percent the run stops and cools down.
+export const APP_USAGE_STOP = 90;
+export function appUsage(headers) {
+  try {
+    const h = headers?.get?.("x-app-usage");
+    if (!h) return null;
+    const j = JSON.parse(h);
+    return Math.max(0, ...["call_count", "total_time", "total_cputime"].map((k) => +j[k] || 0));
+  } catch { return null; }
+}
 export const OFF_LINE = "Instagram Graph: off (set INSTAGRAM_TOKEN and INSTAGRAM_BUSINESS_ID; see docs/INSTAGRAM-SETUP.md)";
 
 // The business id the account was re-linked to, found this run (old id -> current id); creds() returns it from then on.
@@ -56,14 +72,22 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
   const read = () => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return {}; } };
   const write = (o) => { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(o)); } catch { /* cache only */ } };
   return {
-    used() { return (read().calls || []).filter((t) => now() - t < HOUR).length; },
-    // The calls still inside the rolling hour, oldest first (ingest/lib/plan.js paces a run on them).
-    calls() { return (read().calls || []).filter((t) => now() - t < HOUR).sort((x, y) => x - y); },
-    // Take one call from the budget. false = budget spent (caller stops).
+    // Calls inside the window (an hour plus the guard by default).
+    used(ms = WINDOW_MS) { return (read().calls || []).filter((t) => now() - t < ms).length; },
+    // The calls inside the window, oldest first (ingest/lib/plan.js paces a run on them).
+    calls(ms = WINDOW_MS) { return (read().calls || []).filter((t) => now() - t < ms).sort((x, y) => x - y); },
+    // While Meta's stop holds (cooldown_until), no call is taken. -> ms since epoch, or 0.
+    cooldownUntil() { const u = +read().cooldown_until || 0; return u > now() ? u : 0; },
+    cooldown(ms = COOLDOWN_MS, why = "") { const o = read(); write({ ...o, cooldown_until: now() + ms, cooldown_why: String(why).slice(0, 120) }); },
+    // Meta's last X-App-Usage reading (percent) and when.
+    noteUsage(pct) { if (pct == null) return; const o = read(); write({ ...o, app_usage: { pct, at: now() } }); },
+    lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
+    // Take one call from the budget. false = budget spent or a cooldown holds (caller stops). Calls are kept two hours (the window and some).
     take() {
       const o = read();
-      const calls = (o.calls || []).filter((t) => now() - t < HOUR);
-      if (calls.length >= HOURLY_LIMIT) return false;
+      if (+o.cooldown_until > now()) return false;
+      const calls = (o.calls || []).filter((t) => now() - t < 2 * HOUR);
+      if (calls.filter((t) => now() - t < WINDOW_MS).length >= HOURLY_LIMIT) return false;
       calls.push(now());
       write({ ...o, calls });
       return true;
@@ -152,13 +176,14 @@ export async function findOwnBusinessId(token, rate, http = fetch) {
 }
 
 export async function graph(url, rate, http) {
-  if (rate.ready) await rate.ready(); // the watch's pacer: waits a few minutes for the last run's calls to leave the rolling hour (plan.js createPacer)
-  if (!rate.take()) throw new Stop(`Instagram Graph: stopped early, ${HOURLY_LIMIT} calls this hour used (counter in .cache/ig-rate.json)`);
+  if (!rate.take()) throw new Stop(rate.cooldownUntil?.() ? `Instagram Graph: cooling down after Meta's stop until ${new Date(rate.cooldownUntil()).toISOString()}` : `Instagram Graph: stopped early, the run's calls are spent or the window is full (counter in .cache/ig-rate.json)`);
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
+  const pct = appUsage(r.headers);
+  if (pct != null) rate.noteUsage?.(pct);
   if (!r.ok || j.error) {
     const e = j.error || {};
-    if ([4, 17, 80002].includes(e.code)) throw new Stop(`Instagram Graph: Meta rate limit (code ${e.code}); stopping`);
+    if ([4, 17, 80002].includes(e.code)) { rate.cooldown?.(COOLDOWN_MS, `code ${e.code}`); throw new Stop(`Instagram Graph: Meta rate limit (code ${e.code}); stopping, no Graph call for ${COOLDOWN_MS / 60000} minutes`); }
     const own = ownIdFailure(e, url);
     if (own) {
       const token = /[?&]access_token=([^&]+)/.exec(url)?.[1];
@@ -175,6 +200,8 @@ export async function graph(url, rate, http) {
     err.api = r.status < 500; // Meta answered and said no (personal account, renamed, deleted): not a network blip
     throw err;
   }
+  // Meta says the app is near its limit: this answer is kept, and the cooldown makes the next take() say no, so the run stops before Meta refuses.
+  if (pct != null && pct >= APP_USAGE_STOP) rate.cooldown?.(COOLDOWN_MS, `app usage ${pct}%`);
   return j;
 }
 

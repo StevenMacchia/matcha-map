@@ -15,7 +15,7 @@ import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
 import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine, hostItems } from "./lib/hashtags.js";
-import { planWatch, formatPlan, hashtagBudget, pace, createPacer } from "./lib/plan.js";
+import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, MIN_RUN_CALLS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
 import * as wlib from "./lib/watchlist.js";
@@ -76,10 +76,12 @@ async function main() {
   if (dry) {
     // Plan only: reads the local watch list, hashtag config and rate file; no Meta, Tavily or other network call, nothing written.
     const rate0 = createRate(), cfg = loadConfig(), pc = pace(rate0.calls(), now.getTime());
+    const noWait = env.WATCH_NO_WAIT === "1";
+    const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
     const tags = planTags(cfg, rate0, now);
     // Tags read within HARVEST_GAP_HOURS are skipped by the harvest; with none due the run's whole allowance goes to accounts.
     const dueTags = tags.filter((t) => !cfg.stats?.[t]?.last_run || now - Date.parse(cfg.stats[t].last_run) >= HARVEST_GAP_HOURS * 3600000);
-    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx });
+    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx, skip: skip0 });
     info(formatPlan(p));
     // The caption funnel's account step, replayed over the captions that put hashtag accounts on the list in the last 7 days (their notes).
     const known0 = new Set([...wl.accounts.filter((a) => a.found_via !== "hashtag").map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
@@ -95,9 +97,11 @@ async function main() {
   // `counted` is the pacer over the rate counter: it counts what this run takes, so hashtags and account reads share one allowance, never lets
   // the rolling hour pass 180 calls, and waits (graph() awaits ready()) for the last hourly run's calls to leave the hour.
   const rate = createRate();
-  const counted = createPacer(rate, { start: Date.now(), wait: env.WATCH_NO_WAIT !== "1" });
+  const counted = createPacer(rate, { start: Date.now(), wait: env.WATCH_NO_WAIT !== "1", daily: env.MATCHA_DAILY_CHILD === "1" });
+  if (igOn && !noFetch && counted.expiring && !counted.skip && env.WATCH_NO_WAIT !== "1") info(`pacing: ${counted.expiring} calls of the last hourly run leave the 62-minute window within 5 minutes; this run waits ${Math.round(counted.waitMs / 1000)} s for them`);
+  if (igOn && !noFetch) await counted.prepare();
+  if (counted.skip) info(skipLine(counted));
   const allowance = counted.allowance;
-  if (counted.expiring && env.WATCH_NO_WAIT !== "1") info(`pacing: ${counted.expiring} calls of the last hourly run leave the rolling hour within 5 minutes; this run waits for them instead of losing them`);
   const room = counted.room;
   const ctx = { fetcher, now, env, rate: counted };
   const stat = { instagram: { checked: 0, posts: 0, events: 0, credits: 0 }, tiktok: { checked: 0, posts: 0, events: 0, credits: 0 } };

@@ -5,8 +5,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import * as wl from "../ingest/lib/watchlist.js";
-import { planWatch, pace, createPacer, GUARD_MS, SPARE } from "../ingest/lib/plan.js";
-import { createRate, HOURLY_LIMIT } from "../ingest/adapters/instagram-graph.js";
+import { planWatch, pace, createPacer, GUARD_MS, SPARE, MIN_RUN_CALLS } from "../ingest/lib/plan.js";
+import { createRate, HOURLY_LIMIT, WINDOW_MS, COOLDOWN_MS, graph, Stop } from "../ingest/adapters/instagram-graph.js";
 
 const NOW = new Date("2026-11-29T16:25:00Z");
 const H = 3600000, D = 24 * H;
@@ -115,76 +115,100 @@ test("siteHost: the host without www, null for link-in-bio and social hosts", ()
   for (const u of ["https://linktr.ee/x", "https://www.instagram.com/x", "https://brand.square.site", "", null, "not a url"]) assert.equal(wl.siteHost(u), null, String(u));
 });
 
-// ---- (d) pacing ----------------------------------------------------------------------------------
-const clockRate = (name) => {
+
+// ---- (d) pacing, rung 5: a 62-minute window, one wait up front, a floor of 40, Meta's cooldown, no daily burst ----------------------
+const clockRate = (name, t0 = "2026-11-29T15:25:00Z") => {
   const file = path.join(os.tmpdir(), `ig-pace-${process.pid}-${name}.json`);
   fs.rmSync(file, { force: true });
-  const clock = { t: Date.parse("2026-11-29T15:25:00Z") };
-  return { clock, rate: createRate({ file, now: () => clock.t }) };
+  const clock = { t: Date.parse(t0) };
+  return { clock, rate: createRate({ file, now: () => clock.t }), all: [] };
 };
-// One watch run: spends until the pacer says no, one call every 700 ms (the hourly run spends ~104 calls in two minutes).
-// After every call the rolling hour is measured; returns {spent, maxInHour, waited}.
-async function runOnce({ clock, rate }, { wait = true, cap = Infinity, step = 700 } = {}) {
-  const p = createPacer(rate, { start: clock.t, now: () => clock.t, sleep: async (ms) => { clock.t += ms; }, wait });
-  let maxInHour = 0;
+// One watch run at `at`: prepare, then spend one call every `step` ms until the pacer says no or `cap` is reached. Every call is kept in r.all.
+async function runAt(r, at, { wait = true, daily = false, cap = Infinity, step = 700 } = {}) {
+  r.clock.t = Date.parse(at);
+  const p = createPacer(r.rate, { start: r.clock.t, now: () => r.clock.t, sleep: async (ms) => { r.clock.t += ms; }, wait, daily });
+  await p.prepare();
   while (p.room() && p.spent < cap) {
-    await p.ready();
     if (!p.take()) break;
-    maxInHour = Math.max(maxInHour, rate.used());
-    clock.t += step;
+    r.all.push(r.clock.t);
+    r.clock.t += step;
   }
-  return { spent: p.spent, allowance: p.allowance, maxInHour, waited: p.waited };
+  return { spent: p.spent, allowance: p.allowance, waited: p.waited, skip: p.skip };
 }
+// The most calls any WINDOW_MS window ever held.
+const maxInWindow = (all, ms = WINDOW_MS) => { const a = all.slice().sort((x, y) => x - y); let m = 0, j = 0; for (let i = 0; i < a.length; i++) { while (a[i] - a[j] >= ms) j++; m = Math.max(m, i - j + 1); } return m; };
 
-test("two hourly runs 60 minutes apart each get the whole allowance and never hold more than 180 calls in a rolling hour", async () => {
-  const r = clockRate("two");
-  const first = await runOnce(r);
-  assert.equal(first.spent, HOURLY_LIMIT - SPARE);
-  r.clock.t = Date.parse("2026-11-29T16:25:00Z");
-  const second = await runOnce(r);
-  assert.equal(second.allowance, 180);
-  assert.equal(second.spent, 180);
-  assert.ok(second.waited <= GUARD_MS, `waited ${second.waited}`); // at the same pace the last run's calls leave as fast as this one spends
-  assert.ok(first.maxInHour <= 180 && second.maxInHour <= 180, `${first.maxInHour} / ${second.maxInHour}`);
-  // and a third, an hour on: the pattern holds, no drift
-  r.clock.t = Date.parse("2026-11-29T17:25:00Z");
-  const third = await runOnce(r);
-  assert.deepEqual([third.spent, third.maxInHour <= 180], [180, true]);
-  // a faster run waits for the old calls instead (at most GUARD_MS), and still never passes 180
-  r.clock.t = Date.parse("2026-11-29T18:25:00Z");
-  const fast = await runOnce(r, { step: 50 });
-  assert.equal(fast.spent, 180);
-  assert.ok(fast.waited > 0 && fast.waited <= GUARD_MS, `waited ${fast.waited}`);
-  assert.ok(fast.maxInHour <= 180);
+test("three runs at :25, :00 (the daily run's watch step) and :25 across two hours never hold more than 180 calls in a 62-minute window", async () => {
+  const r = clockRate("three");
+  const a = await runAt(r, "2026-11-29T15:25:00Z");
+  const d = await runAt(r, "2026-11-29T16:00:00Z", { daily: true });
+  const b = await runAt(r, "2026-11-29T16:25:00Z");
+  assert.deepEqual([a.spent, d.skip, d.spent], [180, "daily", 0]); // the daily step reads nothing the :25 run does not read 25 minutes later
+  assert.equal(b.spent, 180); // the :25 run waited for the 15:25 calls to leave the 62-minute window
+  assert.ok(b.waited > 0 && b.waited <= GUARD_MS + 1000, `waited ${b.waited}`);
+  assert.ok(maxInWindow(r.all) <= HOURLY_LIMIT - SPARE, `max ${maxInWindow(r.all)}`);
+  // the next hours: an hourly run with too little room skips, and then the daily step at :00 finds the hour empty and reads; the window never passes 180
+  const later = [];
+  for (const at of ["2026-11-29T17:00:00Z", "2026-11-29T17:25:00Z", "2026-11-29T18:00:00Z", "2026-11-29T18:25:00Z", "2026-11-29T19:25:00Z", "2026-11-29T20:25:00Z"]) later.push(await runAt(r, at, { daily: at.endsWith(":00:00Z") }));
+  assert.ok(maxInWindow(r.all) <= 180, `max ${maxInWindow(r.all)}`);
+  assert.deepEqual(later.map((x) => x.skip || x.spent), ["daily", "busy", 180, "busy", 180, 180]);
 });
 
-test("a hand run 30 minutes before counts in full; the cap still holds", async () => {
-  const r = clockRate("hand");
-  await runOnce(r); // 15:25, 180 calls
-  r.clock.t = Date.parse("2026-11-29T15:55:00Z");
-  const hand = await runOnce(r, { cap: 50 }); // half an hour on, inside the rolling hour: nothing ages out in 5 minutes, it is refused
-  assert.equal(hand.spent, 0);
-  r.clock.t = Date.parse("2026-11-29T16:23:00Z");
-  const hand2 = await runOnce(r, { cap: 50 }); // 58 minutes on: it waits for the first run's calls to leave, then spends
-  assert.equal(hand2.spent, 50);
-  assert.ok(hand2.maxInHour <= 180);
-  r.clock.t = Date.parse("2026-11-29T16:30:00Z");
-  const next = await runOnce(r);
-  assert.equal(next.allowance, 130); // the hand run 5 minutes back counts in full
-  assert.ok(next.maxInHour <= 180);
+test("the 18:25Z case: 104 calls at 17:25 and 96 at 18:10; the run waits for the 17:25 calls to leave the window, then spends 84", async () => {
+  const r = clockRate("1825");
+  await runAt(r, "2026-11-29T17:25:00Z", { cap: 104 });
+  r.clock.t = Date.parse("2026-11-29T18:10:00Z"); // 96 calls at 18:10, as the daily run spent them that day (more than this counter would allow now)
+  for (let i = 0; i < 96; i++) { r.rate.take(); r.all.push(r.clock.t); r.clock.t += 700; }
+  const before = r.all.length;
+  const run = await runAt(r, "2026-11-29T18:25:13Z");
+  assert.equal(run.allowance, 84);
+  assert.ok(run.waited > 0);
+  // the first call comes after the last 17:25 call is 62 minutes old, so no 62-minute window that holds one of this run's calls passes 180
+  // (17:25 and 18:10 together already held 200 inside one window: that was the state Meta refused, before this run)
+  const a = r.all.slice().sort((x, y) => x - y), mine = r.all.slice(before);
+  for (const t of mine) assert.ok(a.filter((x) => x <= t && t - x < WINDOW_MS).length <= 180, new Date(t).toISOString());
 });
 
-test("without the wait (WATCH_NO_WAIT=1) back-to-back runs alternate, as before, and still stay under the cap", async () => {
+test("under 40 calls of room, the run skips Graph instead of spending a few calls into a refusal", async () => {
+  const r = clockRate("floor");
+  await runAt(r, "2026-11-29T15:25:00Z", { cap: 150 });
+  const next = await runAt(r, "2026-11-29T15:55:00Z");
+  assert.deepEqual([next.skip, next.spent, next.allowance], ["busy", 0, 0]);
+  const ok = await runAt(r, "2026-11-29T16:00:00Z", { cap: 10 }); // still busy: the 150 are 35 minutes old
+  assert.equal(ok.skip, "busy");
+  assert.ok(MIN_RUN_CALLS === 40);
+});
+
+test("Meta's stop (code 4) sets a 15-minute cooldown that the next runs honour; an X-App-Usage reading of 90% does the same", async () => {
+  const r = clockRate("cool");
+  const http4 = async () => ({ ok: false, status: 400, headers: new Map(), json: async () => ({ error: { code: 4, message: "limit" } }) });
+  await assert.rejects(graph("https://graph.facebook.com/x", r.rate, http4), (e) => e instanceof Stop && /code 4/.test(e.message));
+  assert.equal(r.rate.cooldownUntil(), r.clock.t + COOLDOWN_MS);
+  const during = await runAt(r, new Date(r.clock.t + 10 * 60000).toISOString());
+  assert.deepEqual([during.skip, during.spent], ["cooldown", 0]);
+  assert.equal(r.rate.take(), false, "every caller of the counter is held, not only the watch");
+  const after = await runAt(r, new Date(r.clock.t + 6 * 60000).toISOString(), { cap: 5 });
+  assert.deepEqual([after.skip, after.spent], [null, 5]);
+  // 90% app usage: the answer is kept, and the next call is refused
+  const busyHeaders = { get: (k) => (k === "x-app-usage" ? JSON.stringify({ call_count: 91, total_time: 20, total_cputime: 10 }) : null) };
+  const http90 = async () => ({ ok: true, status: 200, headers: busyHeaders, json: async () => ({ data: [1] }) });
+  assert.deepEqual(await graph("https://graph.facebook.com/y", r.rate, http90), { data: [1] });
+  assert.equal(r.rate.lastUsage().pct, 91);
+  await assert.rejects(graph("https://graph.facebook.com/z", r.rate, http90), (e) => e instanceof Stop && /cooling down/.test(e.message));
+});
+
+test("without the wait (WATCH_NO_WAIT=1) the whole window counts and nothing sleeps", async () => {
   const r = clockRate("nowait");
-  await runOnce(r, { wait: false, cap: 163 });
-  r.clock.t = Date.parse("2026-11-29T16:25:00Z");
-  const second = await runOnce(r, { wait: false });
-  assert.ok(second.allowance <= 18, String(second.allowance)); // 163 then 17 or 18: the old alternation
-  assert.ok(second.maxInHour <= 180);
+  await runAt(r, "2026-11-29T15:25:00Z", { wait: false, cap: 120 });
+  const second = await runAt(r, "2026-11-29T16:25:00Z", { wait: false });
+  assert.deepEqual([second.allowance, second.waited], [60, 0]);
+  assert.ok(maxInWindow(r.all) <= 180);
 });
 
-test("pace: calls younger than 55 minutes count, older ones are expiring", () => {
+test("pace: calls younger than 57 minutes count, the 57 to 62 minute ones are waited for, older ones are gone", () => {
   const start = Date.parse("2026-11-29T16:25:00Z");
-  const calls = [start - 59 * 60000, start - 58 * 60000, start - 30 * 60000, start - 61 * 60000];
-  assert.deepEqual(pace(calls, start), { used: 3, recent: 1, expiring: 2, allowance: 179 });
+  const calls = [start - 61 * 60000, start - 58 * 60000, start - 30 * 60000, start - 63 * 60000];
+  const p = pace(calls, start);
+  assert.deepEqual([p.used, p.recent, p.expiring, p.allowance], [3, 1, 2, 179]);
+  assert.equal(p.waitMs, 4 * 60000 + 1000); // until the 58-minute-old call is 62 minutes old
 });

@@ -159,7 +159,7 @@ test("adapter fetch with a stubbed http uses business_discovery and maps items",
   assert.deepEqual(items.facts, { name: "Brand Handle", website: "https://brand.example", profile_picture_url: "https://scontent.cdninstagram.com/pp.jpg", followers_count: 1200, biography: "matcha, pop-ups" });
   assert.match(decodeURIComponent(urls[0]), /\/99\?fields=business_discovery\.username\(brandhandle\)\{name,profile_picture_url,website,biography,followers_count,media\.limit\(25\)\{caption,permalink,timestamp,media_type,media_url,thumbnail_url\}\}/);
 });
-test("rate counter stops at 200 calls per hour and expires after an hour", () => {
+test("rate counter stops at 200 calls in a 62-minute window (an hour plus a guard) and frees them after it", () => {
   let t = 1_000_000;
   const file = path.join(os.tmpdir(), `ig-rate-${process.pid}-b.json`);
   fs.rmSync(file, { force: true });
@@ -167,6 +167,8 @@ test("rate counter stops at 200 calls per hour and expires after an hour", () =>
   for (let i = 0; i < 200; i++) assert.ok(r.take());
   assert.ok(!r.take());
   t += 3600001;
+  assert.ok(!r.take(), "an hour is not enough: Meta's count runs a little longer than ours (2026-11-29 18:25Z)");
+  t += 2 * 60000;
   assert.ok(r.take());
   fs.rmSync(file, { force: true });
 });
