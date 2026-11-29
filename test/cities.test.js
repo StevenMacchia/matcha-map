@@ -161,10 +161,10 @@ test("candidateTags: <city>matcha for the top 60 cities (nickname forms), then m
   assert.equal(new Set(tags).size, tags.length);
   assert.ok(tags.indexOf("nycmatcha") < tags.indexOf("bostonmatcha") && tags.indexOf("bostonmatcha") < tags.indexOf("matchaaustin"), "biggest first, <city>matcha before matcha<city>");
   const h = JSON.parse(fs.readFileSync("data/hashtags.json", "utf8"));
-  assert.equal(h.general.length, 8);
-  assert.ok(Array.isArray(h.cities) && h.cities.length > 60);
+  assert.equal(h.general.length, 5, "since 2026-11-29 only the general tags with kept events (matchacart, popupmatcha, matchapopups retired)");
+  assert.ok(Array.isArray(h.cities) && h.cities.length > 60, "the old walk list stays as the junk-rule list of tags we search");
   assert.ok(h.cities.every((t) => !h.general.includes(t)));
-  assert.ok(h.general.length + 22 === 30, "8 general tags and 22 city slots make the weekly 30");
+  assert.ok(h.general.length + 10 === 15, "5 general tags and the 10 Triangle tags are fixed; yield and the state rotation fill the other 15 of the 30");
 });
 
 // ---- B: what derives from the list --------------------------------------------------------------

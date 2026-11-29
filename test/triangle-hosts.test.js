@@ -60,23 +60,25 @@ test("hostItems: a host's matcha pop-up post goes to the brand it names, at the 
   assert.equal(creditFor("so much matcha at @durhamcentralpark today", host), null);
 });
 
-test("week tags: the general tags and the Triangle set every week, then the best-yielding city tags, then the walk; 30 in all", () => {
+test("week tags: the kept general tags and the Triangle set every week, then the best-yielding city tags, then the state rotation; 30 in all", () => {
   const cities = Array.from({ length: 40 }, (_, i) => `c${i}matcha`);
-  const stats = { c30matcha: { runs: 2, kept: 4, accounts: 10 }, c31matcha: { runs: 1, kept: 0, accounts: 3 }, c2matcha: { runs: 3, kept: 0, accounts: 0 } };
+  const stats = { c30matcha: { runs: 2, kept: 4, accounts: 10 }, c31matcha: { runs: 1, kept: 1, accounts: 3 }, c2matcha: { runs: 3, kept: 0, accounts: 0 } };
   const general = ["matchapopup", "matchapopups", "matchacart", "matchaevent", "matchabar", "popupmatcha", "matchafest", "matchamarket"];
   const cfg = { general, cities: [...cities, "raleighmatcha"], cursor: 0, stats, missing: [], ids: {} };
   const tags = weekTags(cfg, new Date("2026-12-01T12:00:00Z"));
   assert.equal(tags.length, WEEK_SLOTS);
-  assert.deepEqual(tags.slice(0, 8), general);
-  assert.deepEqual(tags.slice(8, 18), TRIANGLE); // no cfg.triangle: the built-in set
-  assert.deepEqual(tags.slice(18, 20), ["c30matcha", "c31matcha"]); // by yield; a read tag with no yield is not "top"
+  assert.deepEqual(tags.slice(0, 5), ["matchapopup", "matchaevent", "matchabar", "matchafest", "matchamarket"]); // the three retired general tags are gone whatever the config lists
+  assert.deepEqual(tags.slice(5, 15), TRIANGLE); // no cfg.triangle: the built-in set
+  assert.deepEqual(tags.slice(15, 16), ["c30matcha"]); // by yield: 2 kept events at least; one kept in one read is the rotation's job, a read tag with no yield is not "top"
+  assert.ok(tags.slice(16).every((t) => !cities.includes(t)), "the old walk list is not read: the rest comes from the state rotation");
   assert.equal(tags.filter((t) => t === "raleighmatcha").length, 1);
   assert.ok(TOP_CITIES >= 2);
-  // a week fixed before the Triangle set existed gets it appended
+  // a week list fixed by the old code is ignored and forgotten
   const fixed = { ...cfg, week: { id: 1, tags: [...general, "c0matcha"] } };
   const now = new Date("2026-11-29T23:25:00Z");
-  assert.deepEqual(weekTags(fixed, now).slice(-TRIANGLE.length), TRIANGLE);
-  assert.deepEqual(startWeek(fixed, now).slice(9), TRIANGLE);
+  assert.ok(!weekTags(fixed, now).includes("c0matcha"));
+  startWeek(fixed, now);
+  assert.equal(fixed.week, undefined);
 });
 
 // ---- rung 4: a caption that names a known host but no city -------------------------------------------

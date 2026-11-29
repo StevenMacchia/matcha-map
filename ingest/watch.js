@@ -14,7 +14,7 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield } from "./lib/hashtags.js";
 import { findCity, loadCities } from "./lib/cities.js";
 import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, MIN_RUN_CALLS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
@@ -71,7 +71,7 @@ async function main() {
   const repaired = wlib.repairDeadWindow(wl.accounts);
   if (repaired.stamps || repaired.errors) info(`dead-window repair: ${repaired.stamps} accounts checked without a Graph read between ${wlib.DEAD_WINDOW.join(" and ")} are due again, ${repaired.errors} own-id errors cleared`);
   // Never-read hashtag candidates the caption rules would not propose now (guessed handles, places, common words) are dropped unread.
-  const cfg0 = loadConfig(), queried0 = [...(cfg0.general || []), ...(cfg0.cities || [])];
+  const cfg0 = loadConfig(), queried0 = [...new Set([...(cfg0.general || []), ...(cfg0.cities || []), ...[...rotationPool(loadCities(), loadCoverage()).values()].flatMap((e) => e.tags)])];
   const retired = retireJunk(wl.accounts, { now, queried: queried0 });
   if (retired.length) info(`caption rules: ${retired.length} never-read hashtag candidates dropped unread (${retired.slice(0, 12).map((h) => "@" + h).join(", ")}${retired.length > 12 ? ", ..." : ""})`);
   // Accounts with an event on the map are watching, read every 24 h while one is upcoming.
@@ -89,8 +89,10 @@ async function main() {
     const noWait = env.WATCH_NO_WAIT === "1";
     const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
     const tags = planTags(cfg, rate0, now);
-    // Tags read within HARVEST_GAP_HOURS are skipped by the harvest; with none due the run's whole allowance goes to accounts.
-    const dueTags = tags.filter((t) => !cfg.stats?.[t]?.last_run || now - Date.parse(cfg.stats[t].last_run) >= HARVEST_GAP_HOURS * 3600000);
+    // Tags not due (fixed ones read within 6 h, rotation ones within the week) are skipped by the harvest; with none due the whole allowance goes to accounts.
+    const dueTags = tags.filter((t) => tagDue(cfg, t, now));
+    const fixedNow = new Set([...everyWeek(cfg), ...topYield(cfg, now)]), rot = tags.filter((t) => !fixedNow.has(t)).map((t) => [t, stateOfTag(t)]);
+    info(`tags: ${everyWeek(cfg).length} fixed (${cfg.general ? "general and Triangle" : "general"}), ${topYield(cfg, now).length} by yield (${topYield(cfg, now).join(", ") || "none"}), ${rot.length} from the state rotation${rot.length ? `: ${rot.map(([t, s]) => `${t} (${s || "?"})`).join(", ")}` : ""}`);
     const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx, skip: skip0 });
     info(formatPlan(p));
     // The caption funnel's account step, replayed over the captions that put hashtag accounts on the list in the last 7 days (their notes).
