@@ -296,10 +296,10 @@ test("migrateUnreadable turns stored Invalid user id errors into unreadable, lea
   assert.equal(list[0].unreadable_at, daysAgo(3));
   assert.equal(wl.migrateUnreadable(list), 0);
 });
-test("graphOrder: never Graph-read first (watching before candidate, real before guessed), then oldest Graph read first; graphBacklog counts the unread", () => {
+test("graphOrder: watched and hit accounts first (never read counts as the oldest read), then never-read real brands, guessed last; graphBacklog counts the unread", () => {
   const read = (h, n) => acct({ handle: h, hits: 3, last_checked: daysAgo(n), graph_checked_at: daysAgo(n) });
   const list = [read("r1", 1), read("r9", 9), acct({ handle: "cand", status: "candidate" }), acct({ handle: "guess", status: "candidate", guess: true }), acct({ handle: "watch" })];
-  assert.deepEqual(wl.graphOrder(list).map((a) => a.handle), ["watch", "cand", "guess", "r9", "r1"]);
+  assert.deepEqual(wl.graphOrder(list).map((a) => a.handle), ["watch", "r9", "r1", "cand", "guess"]);
   assert.equal(wl.graphBacklog(list, t0), 3);
   assert.equal(wl.graphBacklog([...list, acct({ handle: "u", status: "unreadable" }), acct({ handle: "d", status: "dropped" }), acct({ handle: "t", platform: "tiktok" })], t0), 3);
 });

@@ -57,6 +57,8 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
   const write = (o) => { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(o)); } catch { /* cache only */ } };
   return {
     used() { return (read().calls || []).filter((t) => now() - t < HOUR).length; },
+    // The calls still inside the rolling hour, oldest first (ingest/lib/plan.js paces a run on them).
+    calls() { return (read().calls || []).filter((t) => now() - t < HOUR).sort((x, y) => x - y); },
     // Take one call from the budget. false = budget spent (caller stops).
     take() {
       const o = read();
@@ -150,6 +152,7 @@ export async function findOwnBusinessId(token, rate, http = fetch) {
 }
 
 export async function graph(url, rate, http) {
+  if (rate.ready) await rate.ready(); // the watch's pacer: waits a few minutes for the last run's calls to leave the rolling hour (plan.js createPacer)
   if (!rate.take()) throw new Stop(`Instagram Graph: stopped early, ${HOURLY_LIMIT} calls this hour used (counter in .cache/ig-rate.json)`);
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));

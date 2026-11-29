@@ -35,9 +35,11 @@ export function newAccount(o, now = new Date()) {
   };
 }
 
-// 24h for watching with a hit in the last 30 days, 72h for watching with none (and candidates), 168h for quiet.
+// 24h for watching with a hit in the last 30 days or an upcoming event on the map (next_event, set by applyEventRule), 72h for watching
+// with neither (and candidates), 168h for quiet.
 export function cadenceFor(acc, now = new Date()) {
   if (acc.status === "quiet" || acc.status === UNREADABLE) return 168;
+  if (acc.status === "watching" && acc.next_event && acc.next_event >= new Date(now).toISOString().slice(0, 10)) return 24;
   if (acc.status === "watching" && acc.last_post_with_popup && new Date(now) - Date.parse(acc.last_post_with_popup) <= RECENT_HIT_DAYS * DAY) return 24;
   return 72;
 }
@@ -104,6 +106,82 @@ export function migrateUnreadable(accounts) {
   }
   return n;
 }
+// The Graph read was dead from 2026-11-26 to 2026-11-29 15:22Z (our business id changed when the account was re-linked; fixed in 49158c910).
+// Accounts graph-skipped in that window were still checked by search or their website, which stamped last_checked and restarted their cadence
+// on no real read (85 watching accounts, among them @amatosweetlover). One-off repair, run with the other migrations: last_checked goes back to
+// graph_checked_at (null when Graph never read it) so the account is due now, and the stored own-id error is cleared. Idempotent: a repaired
+// account has last_checked equal to graph_checked_at, and no later run stamps inside the window. Returns {stamps, errors}.
+export const DEAD_WINDOW = ["2026-11-26T00:00:00Z", "2026-11-29T15:22:00Z"];
+export function repairDeadWindow(accounts, [from, to] = DEAD_WINDOW) {
+  const lo = Date.parse(from), hi = Date.parse(to);
+  let stamps = 0, errors = 0;
+  for (const a of accounts) {
+    if (a.platform !== "instagram") continue;
+    const lc = a.last_checked ? Date.parse(a.last_checked) : NaN, gc = a.graph_checked_at ? Date.parse(a.graph_checked_at) : -Infinity;
+    if (lc >= lo && lc <= hi && lc > gc) { a.last_checked = a.graph_checked_at || null; stamps++; }
+    if (a.graph_error && isOwnIdError(a.graph_error)) { delete a.graph_error; delete a.graph_error_at; errors++; }
+  }
+  return { stamps, errors };
+}
+
+// ---- events on the map ------------------------------------------------------------------------
+// Which accounts have produced an event: data/events.json matched on the event's handle, its source_id (the account's source, the
+// "instagram:<handle>" pseudo-source, or the slug a not-yet-promoted account reads under), or the account's own website when exactly one
+// source with events has that site (Littlefoot Matcha's source has no handle; Graph says @littlefootmatcha's site is littlefootmatcha.com).
+// Events from the hashtag harvest (source "hashtag:<slug>") do not count: their brand is read off a caption, not proven.
+const SHARED_HOST = /(?:^|\.)(?:linktr\.ee|linkin\.bio|lnk\.bio|bio\.link|beacons\.ai|campsite\.bio|taplink\.cc|solo\.to|tap\.bio|hoo\.be|stan\.store|msha\.ke|carrd\.co|instagram\.com|facebook\.com|tiktok\.com|youtube\.com|x\.com|twitter\.com|google\.com|forms\.gle|square\.site|squareup\.com|toasttab\.com|myshopify\.com|wixsite\.com|weebly\.com|godaddysites\.com|eventbrite\.com|lu\.ma|ma\.to)$/;
+export function siteHost(url) {
+  if (!url) return null;
+  try {
+    const h = new URL(/^https?:/i.test(url) ? url : `https://${url}`).hostname.toLowerCase().replace(/^www\./, "");
+    return h && h.includes(".") && !SHARED_HOST.test(h) ? h : null;
+  } catch { return null; }
+}
+// -> {handles, ids, hosts}: Map key -> {next}, next = the first day of the earliest upcoming event (YYYY-MM-DD) or null when all are past.
+export function eventIndex(events = [], sources = []) {
+  const idx = { handles: new Map(), ids: new Map(), hosts: new Map() };
+  const put = (m, k, e) => {
+    if (!k) return;
+    const v = m.get(k) || { next: null }, day = String(e.start || "").slice(0, 10);
+    if (e.status === "upcoming" && day && (!v.next || day < v.next)) v.next = day;
+    m.set(k, v);
+  };
+  for (const e of events) {
+    if (!e || String(e.source_id || "").startsWith("hashtag:")) continue;
+    put(idx.handles, norm(e.handle).toLowerCase(), e);
+    put(idx.ids, e.source_id, e);
+  }
+  const hostCount = new Map();
+  for (const s of sources) { const h = siteHost(s.website); if (h) hostCount.set(h, (hostCount.get(h) || 0) + 1); }
+  for (const s of sources) { const h = siteHost(s.website), v = idx.ids.get(s.id); if (h && v && hostCount.get(h) === 1) idx.hosts.set(h, v); }
+  return idx;
+}
+// The account's events on the map -> {next} | null (no event).
+export function eventsOf(acc, idx) {
+  if (!idx) return null;
+  const h = acc.handle.toLowerCase(), host = siteHost(acc.website);
+  const found = [idx.handles.get(h), acc.source_id && idx.ids.get(acc.source_id), idx.ids.get(`${acc.platform}:${h}`), !acc.source_id && idx.ids.get(slug(h)), host && idx.hosts.get(host)].filter(Boolean);
+  if (!found.length) return null;
+  return { next: found.map((v) => v.next).filter(Boolean).sort()[0] || null };
+}
+// The rule, every run: an Instagram account with an event on the map is "watching" (a candidate or a quiet one is moved up), and while one of
+// its events is upcoming it is read every 24 hours (next_event drives cadenceFor). Unreadable and dropped accounts are left alone.
+// Returns {promoted:[handles], fast} (fast: accounts whose cadence went to 24 h this run).
+export function applyEventRule(accounts, idx, now = new Date()) {
+  const promoted = [];
+  let fast = 0;
+  for (const a of accounts) {
+    if (a.platform !== "instagram" || a.status === "dropped" || a.status === UNREADABLE) continue;
+    const ev = eventsOf(a, idx);
+    if (!ev && !a.next_event) continue;
+    if (ev && a.status !== "watching") { a.status = "watching"; promoted.push(a.handle); }
+    if (ev?.next) a.next_event = ev.next; else delete a.next_event;
+    const c = cadenceFor(a, now);
+    if (c !== a.cadence_hours) { if (c === 24) fast++; a.cadence_hours = c; }
+  }
+  return { promoted, fast };
+}
+
 // A candidate whose last 25 posts never mention matcha is dropped; returns true when it was.
 export function dropIfNoMatcha(acc, items, hasMatcha, now = new Date()) {
   if (acc.status !== "candidate" || !items.length || items.some((m) => hasMatcha(m.text))) return false;
@@ -237,12 +315,24 @@ export function prioritize(accounts) {
   const t = (a) => (a.last_checked ? Date.parse(a.last_checked) : 0);
   return accounts.slice().sort((a, b) => priority(a) - priority(b) || t(a) - t(b));
 }
-// Order of the Graph reads: accounts Graph has never read first (real before guessed, then the usual priority, longest-unchecked first),
-// then the ones read before, longest since their last Graph read first. The hourly budget goes to the backlog before it goes to re-reads.
-export function graphOrder(accounts) {
-  const read = (a) => (a.graph_checked_at ? Date.parse(a.graph_checked_at) : a.last_checked ? Date.parse(a.last_checked) : 0);
-  return accounts.slice().sort((a, b) => !b.graph_checked_at - !a.graph_checked_at
-    || (!a.graph_checked_at ? priority(a) - priority(b) || read(a) - read(b) : read(a) - read(b) || priority(a) - priority(b)));
+// Order of the Graph reads, in tiers, and inside a tier the longest since its last Graph read first (never read counts as longest):
+//  0 proven: an event on the map (idx, see eventIndex), a hit, or status "watching"
+//  1 never read, a real brand: found through a source, a Tavily search, an @mention or by hand
+//  2 read before and still a candidate (its last read had matcha in it, or it would have been dropped)
+//  3 never read, found by the hashtag harvest
+//  4 guessed handles (also capped per run by the caller)
+// Before 2026-11-29 never-read accounts went first, so 85 fresh hashtag handles were read before @amatosweetlover (watching, three hits).
+export function readTier(acc, idx = null) {
+  if ((acc.hits || 0) > 0 || acc.status === "watching" || eventsOf(acc, idx)) return 0;
+  if (acc.guess) return 4;
+  if (acc.graph_checked_at) return 2;
+  return acc.found_via === "hashtag" ? 3 : 1;
+}
+export function graphOrder(accounts, idx = null) {
+  const read = (a) => (a.graph_checked_at ? Date.parse(a.graph_checked_at) : 0);
+  const seen = (a) => (a.last_checked ? Date.parse(a.last_checked) : 0);
+  const tier = new Map(accounts.map((a) => [a, readTier(a, idx)]));
+  return accounts.slice().sort((a, b) => tier.get(a) - tier.get(b) || read(a) - read(b) || seen(a) - seen(b));
 }
 // Instagram accounts Graph could still read and has never read: the backlog the planner works down.
 export const graphBacklog = (accounts, now = new Date()) => accounts.filter((a) => a.platform === "instagram" && a.status !== "dropped" && !a.graph_checked_at && !graphSkipped(a, now)).length;

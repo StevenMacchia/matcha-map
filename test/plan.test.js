@@ -25,12 +25,12 @@ test("a fresh slot with a big backlog: 180 calls, hashtags capped at 30, 150 to 
   assert.equal(p.hashtagCalls + p.accountCalls, 180);
 });
 
-test("order: never-read accounts first, real brands before guessed, guessed capped per run, then re-reads", () => {
+test("order: the watched account with hits first, then never-read real brands, guessed last and capped per run", () => {
   assert.equal(run().reads.filter((a) => a.guess).length, 0); // 150 slots: the hit and 149 of the 150 real brands, no room left for guessed
   const p = run({ tags: [], hashtagCalls: 0 }); // 180 slots: 1 hit + 150 real + 15 guessed
   const names = p.reads.map((a) => a.handle);
-  assert.equal(names[0], "real0"); // "hit" was read before, so it waits behind the never-read backlog
-  assert.equal(names.at(-1), "hit");
+  assert.equal(names[0], "hit"); // read before, but watched with hits: it goes before the never-read backlog (since 2026-11-29)
+  assert.equal(names[1], "real0");
   assert.equal(names.filter((h) => h.startsWith("guess")).length, 15);
   assert.ok(names.indexOf("real149") < names.indexOf("guess0"));
   assert.equal(p.waiting.guessed, 25);
@@ -70,7 +70,8 @@ test("graph off: nothing to read", () => {
 test("formatPlan prints the numbers a person checks", () => {
   const t = formatPlan(run());
   assert.match(t, /180 calls/);
-  assert.match(t, /1\. @real0 \(candidate, first read\)/);
+  assert.match(t, /1\. @hit \(watching, proven, Graph read 24\.5 days ago\)/);
+  assert.match(t, /2\. @real0 \(candidate, real, first read\)/);
   assert.match(t, /never read by Graph/);
 });
 
@@ -78,15 +79,15 @@ test("formatPlan prints the numbers a person checks", () => {
 const day = (n) => new Date(NOW - n * 86400000).toISOString();
 const readAcc = (handle, ago, o = {}) => acc(handle, { status: "watching", hits: 2, last_checked: day(ago), graph_checked_at: day(ago), cadence_hours: 24, ...o });
 
-test("never-read accounts come before accounts with hits, then the longest since their last read", () => {
+test("watched accounts read first, the longest since their Graph read first (never read counts as longest), then never-read candidates", () => {
   const list = [readAcc("hit-3d", 3), readAcc("hit-9d", 9), acc("never-a"), acc("never-b", { status: "watching" }), readAcc("hit-5d", 5)];
   const names = planWatch({ accounts: list, now: NOW }).reads.map((a) => a.handle);
-  assert.deepEqual(names, ["never-b", "never-a", "hit-9d", "hit-5d", "hit-3d"]); // watching before candidate inside the backlog
+  assert.deepEqual(names, ["never-b", "hit-9d", "hit-5d", "hit-3d", "never-a"]);
 });
 
-test("a never-read account whose last_checked is old still goes before one that Graph read", () => {
+test("a watched account Graph read 30 days ago goes before a never-read candidate with an old Tavily check", () => {
   const list = [readAcc("read", 30), acc("tavily-only", { last_checked: day(40) })];
-  assert.equal(planWatch({ accounts: list, now: NOW }).reads[0].handle, "tavily-only");
+  assert.equal(planWatch({ accounts: list, now: NOW }).reads[0].handle, "read");
 });
 
 test("hashtag reads are capped at 30 calls while 50 or more accounts are never read, and get 90 back under 50", () => {

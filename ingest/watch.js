@@ -1,8 +1,10 @@
 // npm run watch: the hourly pass. First the hashtag harvest (ingest/lib/hashtags.js), then every account on data/watchlist.json
 // that is due: past its cadence, or an Instagram account the Graph API has never read.
-// Graph calls per run are capped at HOURLY_LIMIT - 20 (hashtags first, then accounts by priority); accounts past the cap stay
-// due and are not marked checked, and a Meta rate limit ends the Graph reads cleanly.
-// Flags: --all (ignore cadence) | --handle <h> | --dry (plan only, no network) | --promote | --no-fetch | --verbose
+// Graph calls per run are capped at HOURLY_LIMIT - 20 (hashtags first, then accounts in read-tier order, ingest/lib/watchlist.js graphOrder:
+// accounts with events, hits or status watching first); accounts past the cap stay due and are not marked checked, and a Meta rate limit
+// ends the Graph reads cleanly. The pacer (ingest/lib/plan.js createPacer) gives each hourly run the full allowance and waits up to 5 minutes
+// for the last run's calls to leave the rolling hour; WATCH_NO_WAIT=1 turns the wait off.
+// Flags: --all (ignore cadence) | --handle <h> | --dry (plan only, no network; --at <ISO time> plans the run that starts then) | --promote | --no-fetch | --verbose
 // Instagram accounts go through the Graph adapter when the token exists. Otherwise (or as well) the
 // source's own schedule_url is read by its non-Instagram adapter. Events go through the same
 // extractor, geocoder and writer as `npm run ingest`.
@@ -12,8 +14,8 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags } from "./lib/hashtags.js";
-import { planWatch, formatPlan, hashtagBudget } from "./lib/plan.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS } from "./lib/hashtags.js";
+import { planWatch, formatPlan, hashtagBudget, pace, createPacer } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
 import * as wlib from "./lib/watchlist.js";
@@ -25,7 +27,7 @@ import website from "./adapters/website.js";
 import marketspread from "./adapters/marketspread.js";
 import manual from "./adapters/manual.js";
 import { recheckTiktok, recheckInstagram, loadBudget, saveBudget, budgetLine } from "./lib/sites/social-search.js";
-import graph, { creds, createRate, runAllowance } from "./adapters/instagram-graph.js";
+import graph, { creds, createRate } from "./adapters/instagram-graph.js";
 import { brandOf } from "./lib/names.js";
 import { buildBrands, writeBrands } from "./lib/enrich/brands.js";
 import { readLock, acquire } from "./lib/runlock.js";
@@ -40,7 +42,9 @@ async function main() {
   const has = (f) => argv.includes(f);
   const only = argv.includes("--handle") ? wlib.norm(argv[argv.indexOf("--handle") + 1]).toLowerCase() : null;
   const dry = has("--dry"), all = has("--all"), noFetch = has("--no-fetch");
-  const now = new Date(), env = process.env;
+  const env = process.env;
+  const now = dry && has("--at") ? new Date(argv[argv.indexOf("--at") + 1]) : new Date();
+  if (Number.isNaN(now.getTime())) throw new Error("--at needs an ISO time, such as 2026-11-29T18:25:00-05:00");
   // One run at a time in this checkout (ingest/lib/runlock.js): while the daily run holds .cache/daily.lock this hourly pass skips, since the
   // daily run has its own watch step and both write data/watchlist.json and site/data/brands.json. The daily run's own child carries MATCHA_DAILY_CHILD.
   if (!dry && env.MATCHA_DAILY_CHILD !== "1") {
@@ -56,11 +60,20 @@ async function main() {
   wlib.seedFromSources(sources, wl, now); // new Instagram sources join the list as "watching"
   const migrated = wlib.migrateUnreadable(wl.accounts); // an old "Invalid user id" error becomes status "unreadable" (saved with the list on a real run)
   if (migrated) info(`${migrated} accounts with an old "Invalid user id" error are now unreadable: no more Graph reads of them`);
+  // One-off: accounts stamped checked while our Graph id was dead (2026-11-26 to 2026-11-29) are due again, and the own-id error is cleared.
+  const repaired = wlib.repairDeadWindow(wl.accounts);
+  if (repaired.stamps || repaired.errors) info(`dead-window repair: ${repaired.stamps} accounts checked without a Graph read between ${wlib.DEAD_WINDOW.join(" and ")} are due again, ${repaired.errors} own-id errors cleared`);
+  // Accounts with an event on the map are watching, read every 24 h while one is upcoming.
+  const evIdx = wlib.eventIndex(readEvents(), sources);
+  const rule = wlib.applyEventRule(wl.accounts, evIdx, now);
+  if (rule.promoted.length || rule.fast) info(`event rule: ${rule.promoted.length} accounts with an event on the map are now watching${rule.promoted.length ? ` (${rule.promoted.slice(0, 10).map((h) => "@" + h).join(", ")}${rule.promoted.length > 10 ? ", ..." : ""})` : ""}; ${rule.fast} moved to a 24-hour read while an event is upcoming`);
   if (dry) {
     // Plan only: reads the local watch list, hashtag config and rate file; no Meta, Tavily or other network call, nothing written.
-    const rate0 = createRate(), cfg = loadConfig();
+    const rate0 = createRate(), cfg = loadConfig(), pc = pace(rate0.calls(), now.getTime());
     const tags = planTags(cfg, rate0, now);
-    const p = planWatch({ accounts: wl.accounts, now, used: rate0.used(), tags, hashtagCalls: tags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all });
+    // Tags read within HARVEST_GAP_HOURS are skipped by the harvest; with none due the run's whole allowance goes to accounts.
+    const dueTags = tags.filter((t) => !cfg.stats?.[t]?.last_run || now - Date.parse(cfg.stats[t].last_run) >= HARVEST_GAP_HOURS * 3600000);
+    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx });
     info(formatPlan(p));
     info(igOn ? "token: present in the environment" : "token: not in the environment (a real run would skip Graph)");
     return;
@@ -68,13 +81,14 @@ async function main() {
   const fetcher = createFetcher({ noFetch });
   const geocoder = createGeocoder({ noFetch });
 
-  // Graph budget for this run: HOURLY_LIMIT - 20 (runAllowance), less what earlier runs in the same rolling hour already used.
-  // `counted` is the rate counter that also counts what this run takes, so hashtags and account reads share one allowance.
+  // Graph budget for this run: HOURLY_LIMIT - 20 (runAllowance), less what runs that started in the last 55 minutes used (plan.js pace).
+  // `counted` is the pacer over the rate counter: it counts what this run takes, so hashtags and account reads share one allowance, never lets
+  // the rolling hour pass 180 calls, and waits (graph() awaits ready()) for the last hourly run's calls to leave the hour.
   const rate = createRate();
-  const allowance = runAllowance(rate.used());
-  let spent = 0;
-  const counted = { ...rate, take() { const ok = rate.take(); if (ok) spent++; return ok; } };
-  const room = () => spent < allowance;
+  const counted = createPacer(rate, { start: Date.now(), wait: env.WATCH_NO_WAIT !== "1" });
+  const allowance = counted.allowance;
+  if (counted.expiring && env.WATCH_NO_WAIT !== "1") info(`pacing: ${counted.expiring} calls of the last hourly run leave the rolling hour within 5 minutes; this run waits for them instead of losing them`);
+  const room = counted.room;
   const ctx = { fetcher, now, env, rate: counted };
   const stat = { instagram: { checked: 0, posts: 0, events: 0, credits: 0 }, tiktok: { checked: 0, posts: 0, events: 0, credits: 0 } };
   const sourceIds = new Set(sources.map((s) => s.id));
@@ -85,7 +99,7 @@ async function main() {
   if (igOn && !noFetch && !only) {
     // Hashtags take a small share of the run (HASHTAG_SHARE calls) while the never-read backlog is large; accounts get the rest.
     const hashCap = hashtagBudget(wlib.graphBacklog(wl.accounts, now), RUN_CALLS);
-    const h = await harvest({ now, env, rate: counted, room: () => spent < Math.min(allowance, hashCap), wl, sources, events: readEvents(), dry });
+    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < Math.min(allowance, hashCap), wl, sources, events: readEvents(), dry });
     tagStats = h.stats;
     candidates.push(...h.candidates);
     for (const a of h.accounts) wlib.addCandidate(wl, { handle: a.handle, found_via: a.found_via, found_from: a.found_from, notes: a.evidence, guess: a.guess }, now);
@@ -100,7 +114,7 @@ async function main() {
   const budget = loadBudget(undefined, now);
   const caps = { instagram: +(env.WATCH_IG_CAP ?? 60), tiktok: +(env.WATCH_TT_CAP ?? 40) };
   const queue = new Set([...wlib.pickForSearch(due, "instagram", caps.instagram), ...wlib.pickForSearch(due, "tiktok", caps.tiktok)].map((a) => a));
-  const order = new Map(wlib.graphOrder(due).map((a, i) => [a, i])); // Graph reads: never-read accounts first, then the longest since their last read
+  const order = new Map(wlib.graphOrder(due, evIdx).map((a, i) => [a, i])); // Graph reads by tier: events, hits or watching first, longest since their last read first
   due.sort((a, b) => order.get(a) - order.get(b));
   const known = new Set(readEvents().map((e) => e.id));
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
@@ -168,7 +182,7 @@ async function main() {
   saveBudget(budget, undefined, now); // credits are spent even on --dry
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
-  info(`graph: ${spent} of ${allowance} calls this run${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
+  info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
   // Our own Instagram id is gone: no account was read. Say so loudly and exit non-zero so the daily report lists "watch" under Failures
   // (2026-11-26 to 2026-11-29 this went by as "Failures: none" while no post was read for five days).
   if (ctx.ownIdGone) { warn("Instagram Graph: NO account was read this run, our business id is unreachable (see the line above)"); process.exitCode = 3; }
