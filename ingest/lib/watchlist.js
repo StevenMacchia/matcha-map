@@ -517,3 +517,31 @@ export function seedShops(wl, shops, { cities = [], findCity = () => null, now =
   return { added, candidates: cands.length };
 }
 export const isShopCandidate = (acc) => acc.found_via === "shop";
+
+// ---- unreadable hygiene (rung 5 of the watch2 lane, 2026-11-29) ---------------------------------------------------------------------------
+// All 661 unreadable accounts carry the one reason Graph gives, "Invalid user id" (a personal account, or one business_discovery cannot see).
+// They cost nothing: graphSkipped keeps them out of every Graph read, graphOrder's input, the plan's eligible set and so the daily demand
+// (ingest/lib/plan.js). One retry, once, for a handle a public non-Instagram page vouches for: the brand's own row in data/sources.json (hand-read
+// from its site), a data/shops.json row whose handle came off the shop's own site (never Yelp), or a host's row in data/hosts.json. The account
+// goes back to the status it had so the next run reads it once; graph_retried_at says it was tried, and a second "Invalid user id" leaves it
+// unreadable for good. Everything else stays unreadable and out of every order.
+export function vouchedHandles({ sources = [], shops = [], hosts = [] } = {}) {
+  const out = new Set();
+  for (const s of sources) if (s?.instagram) out.add(norm(s.instagram).toLowerCase());
+  for (const r of shops) if (r?.instagram && r.source_url && !yelpTouched(r)) out.add(norm(r.instagram).toLowerCase());
+  for (const h of hosts) if (h?.handle) out.add(norm(h.handle).toLowerCase());
+  return out;
+}
+// retryVouched(accounts, vouched, now) -> the handles given their one retry.
+export function retryVouched(accounts, vouched, now = new Date()) {
+  const out = [];
+  for (const a of accounts) {
+    if (a.platform !== "instagram" || a.status !== UNREADABLE || a.graph_retried_at || !vouched.has(a.handle.toLowerCase())) continue;
+    a.status = a.unreadable_prior || "candidate";
+    delete a.unreadable_prior; delete a.unreadable_at; delete a.graph_error; delete a.graph_error_at;
+    a.graph_retried_at = new Date(now).toISOString();
+    a.cadence_hours = cadenceFor(a, now);
+    out.push(a.handle);
+  }
+  return out;
+}

@@ -44,6 +44,7 @@
           "graph_error_at": { "type": "string", "format": "date-time" },
           "unreadable_prior": { "type": "string" },
           "unreadable_at": { "type": "string", "format": "date-time" },
+          "graph_retried_at": { "type": "string", "format": "date-time", "description": "An unreadable handle that a public page vouched for (its source, a shop's own site, a host) was given its one Graph retry at this time (ingest/lib/watchlist.js retryVouched); a second Invalid user id is final." },
           "dropped_at": { "type": "string", "format": "date-time" },
           "guess": { "type": "boolean", "description": "Handle guessed from a name or a weak hashtag (before 2026-11-29); read last, capped per run." },
           "name": { "type": "string" },
