@@ -14,7 +14,7 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine } from "./lib/hashtags.js";
 import { planWatch, formatPlan, hashtagBudget, pace, createPacer } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
@@ -63,6 +63,10 @@ async function main() {
   // One-off: accounts stamped checked while our Graph id was dead (2026-11-26 to 2026-11-29) are due again, and the own-id error is cleared.
   const repaired = wlib.repairDeadWindow(wl.accounts);
   if (repaired.stamps || repaired.errors) info(`dead-window repair: ${repaired.stamps} accounts checked without a Graph read between ${wlib.DEAD_WINDOW.join(" and ")} are due again, ${repaired.errors} own-id errors cleared`);
+  // Never-read hashtag candidates the caption rules would not propose now (guessed handles, places, common words) are dropped unread.
+  const cfg0 = loadConfig(), queried0 = [...(cfg0.general || []), ...(cfg0.cities || [])];
+  const retired = retireJunk(wl.accounts, { now, queried: queried0 });
+  if (retired.length) info(`caption rules: ${retired.length} never-read hashtag candidates dropped unread (${retired.slice(0, 12).map((h) => "@" + h).join(", ")}${retired.length > 12 ? ", ..." : ""})`);
   // Accounts with an event on the map are watching, read every 24 h while one is upcoming.
   const evIdx = wlib.eventIndex(readEvents(), sources);
   const rule = wlib.applyEventRule(wl.accounts, evIdx, now);
@@ -75,6 +79,10 @@ async function main() {
     const dueTags = tags.filter((t) => !cfg.stats?.[t]?.last_run || now - Date.parse(cfg.stats[t].last_run) >= HARVEST_GAP_HOURS * 3600000);
     const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx });
     info(formatPlan(p));
+    // The caption funnel's account step, replayed over the captions that put hashtag accounts on the list in the last 7 days (their notes).
+    const known0 = new Set([...wl.accounts.filter((a) => a.found_via !== "hashtag").map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
+    const recent = wl.accounts.filter((a) => a.found_via === "hashtag" && a.notes && now - Date.parse(a.first_seen) < 7 * 86400000).map((a) => a.notes.replace(/^retired by the caption rules ([^)]*): /, ""));
+    info(`caption replay over ${recent.length} hashtag finds of the last 7 days (first 160 characters each): ${candidateLine(candidateFunnel(recent, { known: known0, queried: queried0 }))}`);
     info(igOn ? "token: present in the environment" : "token: not in the environment (a real run would skip Graph)");
     return;
   }

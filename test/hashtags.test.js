@@ -198,9 +198,10 @@ test("bare mentions: Meta strips the @, so a token on a list, a brand hashtag or
   // ordinary words are not handles
   assert.equal(attribute("this weekend we are serving coffee and tea at the market, come hungry", { queried: FQ }), null);
 });
-test("a name written as words becomes its letters run together, marked guess; place and generic tags are never brands", () => {
+test("a name written as words names the brand but proposes no account (since 2026-11-29); place and generic tags are never brands", () => {
   const n = attribute("Join Hidden Leaf Pop-Up this weekend", { queried: FQ });
-  assert.deepEqual(n.candidate, { handle: "hiddenleaf", guess: true });
+  assert.deepEqual([n.brand, n.how, n.candidate], ["Hidden Leaf", "name", null]);
+  assert.deepEqual(n.rejects, [{ token: "hiddenleaf", why: "name" }]);
   for (const t of ["madisonwi", "austinmatcha", "matchalatte", "matchagirl", "foodie", "smallbusiness", "texas", "nycmatcha", "matchaaddict", "houstonfoodie"]) assert.ok(isGenericTag(t, FQ), t);
   assert.ok(!isGenericTag("shikisandmatcha", FQ));
 });
@@ -345,10 +346,11 @@ test("harvest: the funnel and every brand to the watch list (hashtag, bare, name
   const f = r.stats.funnel;
   assert.equal(r.stats.tags, 5, "only the free slots are spent");
   assert.equal(f.posts, 60, "the same posts under every tag count once");
-  assert.ok(f.brand >= 45 && f.place >= 20 && f.accounts >= 30, JSON.stringify(f));
+  assert.ok(f.brand >= 45 && f.place >= 20 && f.accounts >= 15, JSON.stringify(f));
   assert.equal(r.accounts.length, f.accounts);
   assert.ok(r.accounts.every((a) => a.found_via === "hashtag" && /^https:\/\/www\.instagram\.com\//.test(a.found_from)));
-  assert.ok(r.accounts.some((a) => a.guess === true), "name guesses are marked");
+  assert.ok(r.accounts.every((a) => a.guess === false), "no guessed handle joins the list any more");
+  assert.ok(f.proposed > f.accounts && Object.keys(f.reasons).length, JSON.stringify(f.reasons));
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));
   assert.equal(saved.stats.matchapopup.accounts, f.accounts, "the first tag gets the accounts");
   assert.equal(saved.cursor, saved.cities.indexOf("c3matcha") + 1, "the walk resumes right after the last tag read");

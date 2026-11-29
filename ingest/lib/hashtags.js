@@ -3,8 +3,10 @@
 //
 // The API returns no username for hashtag media, so a post's brand comes from its caption: an @mention, a brand-looking
 // hashtag, a bare handle (Meta strips the "@" from captions on these edges) or a name before "pop-up". A post with none of
-// those makes no event. Every brand found becomes a watch-list candidate (found_via "hashtag", found_from the permalink), which
-// is the main value of the harvest: business_discovery reads those accounts on the next hourly run.
+// those makes no event. A brand becomes a watch-list candidate (found_via "hashtag", found_from the permalink) only when it is a real
+// handle: an @mention, a bare handle (the @ Meta strips), or a brand-looking hashtag; never a place, a common word, a flavour or a
+// cafe/coffee/matcha compound with no brand in it (junkReason). Since 2026-11-29 a name run together and a weak hashtag only name the
+// brand on the event: 85 such accounts in one hour had been mostly "Invalid user id" or no matcha at all.
 // A post is kept as an event only when its caption yields a dated pop-up on or after today in a US place (an address, "City, ST",
 // a city, a place hashtag such as #austinmatcha or #madisonwi, or the account's own home city). Each kept post is one RawItem under
 // the pseudo-source `hashtag:<brand slug>` (matcha-only, replaced when a real read of the same brand finds the same day, decays
@@ -118,7 +120,8 @@ const MENU_WORD = /latte|bread|cake|foam|recipe|menu|season|flavou?r|lover|girl|
 const STATE_NAMES = { alabama: "AL", alaska: "AK", arizona: "AZ", arkansas: "AR", california: "CA", colorado: "CO", connecticut: "CT", delaware: "DE", florida: "FL", georgia: "GA", hawaii: "HI", idaho: "ID", illinois: "IL", indiana: "IN", iowa: "IA", kansas: "KS", kentucky: "KY", louisiana: "LA", maine: "ME", maryland: "MD", massachusetts: "MA", michigan: "MI", minnesota: "MN", mississippi: "MS", missouri: "MO", montana: "MT", nebraska: "NE", nevada: "NV", newhampshire: "NH", newjersey: "NJ", newmexico: "NM", northcarolina: "NC", northdakota: "ND", ohio: "OH", oklahoma: "OK", oregon: "OR", pennsylvania: "PA", rhodeisland: "RI", southcarolina: "SC", southdakota: "SD", tennessee: "TN", texas: "TX", utah: "UT", vermont: "VT", virginia: "VA", westvirginia: "WV", wisconsin: "WI", wyoming: "WY" };
 // State abbreviations that are also ordinary tags (#in, #me, #or, #hi, #ok); never read as a place.
 const ABBR_SKIP = new Set(["in", "me", "or", "hi", "ok", "oh", "id", "de", "ma", "pa", "co", "al", "ar", "mo", "ms", "mt", "nd", "sd", "la", "wa", "ne", "wv", "ks", "ky"]);
-const BRAND_LOOK = /matcha|cafe|tea|bar|co$|^co(?!ffee|ok|mmunity|ntent)/;
+// "co" only at the end: a leading "co" let #comewithme, #combo, #cofounders and #coupleshoot through as brands.
+const BRAND_LOOK = /matcha|cafe|tea|bar|co$/;
 const NAME_STOP = new Set(["our", "this", "the", "a", "an", "my", "your", "first", "next", "new", "weekend", "matcha", "every", "last", "another", "big", "special", "monthly", "summer", "winter", "spring", "fall", "holiday", "sunday", "saturday", "friday", "monday", "tuesday", "wednesday", "thursday", "join", "visit", "see", "come", "at", "for", "to", "and", "with", "from", "pop", "we", "were", "hey", "hosting"]);
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -203,11 +206,61 @@ export function isGenericTag(tag, queried = []) {
   return GENERIC.has(t) || queried.includes(t) || /^matchapopup/.test(t) || /^popup/.test(t) || !!STATE_NAMES[t] || !!placeOfTag(t);
 }
 
-// A brand-looking hashtag: not generic, and either carries a brand word (matcha, cafe, tea, bar, co) or reappears capitalised in the caption.
-function brandTag(caption, queried) {
+// ---- junk tokens: never a watch-list candidate ---------------------------------------------------
+// Words a junk token is made of: generic business, drink, food and filler words, and places (US cities of 20,000+, nicknames, states,
+// towns abroad). A token made of nothing else (#phillymatchacart, #veganmatcha, cafepackaging, #nationalmatchaday) names no brand.
+const PARTS = new Set(("matcha matchas cafe cafes caffe coffee coffe coffees tea teas chai bar bars shop shops store popup popups pop fest festival " +
+  "cart carts truck trucks stand market markets foodie foodies food foods eats eat drinks drink lover lovers daily latte lattes barista baristas " +
+  "house studio kitchen bakery bakes packaging design designs catering sticker stickers supply supplies event events collab collabs best the my " +
+  "our your new free yes to nice meets through all about vegan organic green cozy cool coolest her his wfh national day days specialty " +
+  "authentic need of in and me with come af sippin habits bubble boba milk couple shoot recap combo macaron macarons founders cofounders co " +
+  "hustle ceramics health consulting lounge spot spots vibes aesthetic love life lifestyle girl girls blog blogger influencer photo photography " +
+  "photographer art artist wedding weddings party parties birthday kids family mom moms local small business biz owned women asian korean " +
+  "japanese filipino vietnamese thai chinese mexican christmas holiday holidays winter summer spring fall weekend weekends morning mornings " +
+  "sunday saturday friday monday january february march april may june july august september october november december time times " +
+  "breakfast brunch dessert desserts sweets sweet treats treat snack snacks bites bite").split(" "));
+// Places abroad and nicknames that came through as handles (#bandra, #mandaluyong, #cebucafe), plus fictional ones (#whoville).
+const ABROAD = new Set(("paris london whoville bandra mandaluyong cochabamba danang manila mnl cebu cotabato legazpi cdo cagayan davao quezon qc " +
+  "makati bgc taguig pasig seoul busan tokyo kyoto osaka uji bangkok bkk mumbai delhi bangalore bengaluru pune hyderabad toronto montreal " +
+  "vancouver calgary winnipeg ottawa yqg yyc yvr yyz sydney melbourne perth brisbane adelaide auckland dubai uae qatar doha singapore sg kl " +
+  "kualalumpur jakarta bali hanoi saigon hochiminh taipei hongkong hk shanghai beijing mexico mexicali cdmx guadalajara monterrey tijuana " +
+  "coacalco philippines ph korea japan vietnam thailand india indonesia malaysia canada australia uk england france italy spain germany " +
+  "brazil colombia peru chile bolivia nz newzealand poland europe asia satx atx phx sea bk").split(" "));
+const BAD = new Set(["coffe", "comewithme", "whoville", "hustle", "ceramics", "health", "consulting", "market", "recap", "combo", "april", "stickers"]);
+let placeParts = null;
+const isPlacePart = (w) => {
+  if (!placeParts) placeParts = new Set([...byName().keys(), ...Object.keys(NICK), ...CLASH, ...HARD, ...ABROAD, ...Object.keys(STATE_NAMES)]);
+  return placeParts.has(w);
+};
+// Can the letters be cut into PARTS (and places, when withPlaces)? Dynamic programming over the cut points.
+function madeOf(s, withPlaces) {
+  const ok = [true];
+  for (let i = 1; i <= s.length; i++) {
+    ok[i] = false;
+    for (let j = Math.max(0, i - 24); j < i && !ok[i]; j++) if (ok[j]) { const w = s.slice(j, i); ok[i] = PARTS.has(w) || (withPlaces && isPlacePart(w)); }
+  }
+  return ok[s.length];
+}
+// junkReason(token) -> "short" | "place" | "generic" | "common" | null. A handle with dots or underscores is judged on its letters.
+export function junkReason(token, queried = []) {
+  const t = String(token || "").toLowerCase().replace(/^[@#]/, "");
+  const l = t.replace(/[^a-z]/g, "");
+  if (l.length < 4) return "short";
+  if (BAD.has(l)) return "common";
+  if (ABROAD.has(l) || CLASH.has(l) || HARD.has(l) || NICK[l] || STATE_NAMES[l] || placeOfTag(l)) return "place";
+  if (GENERIC.has(l) || queried.includes(l) || madeOf(l, false)) return "generic";
+  if (madeOf(l, true)) return "place";
+  return null;
+}
+
+// A brand-looking hashtag: not generic or junk, and either carries a brand word (matcha, cafe, tea, bar, co) or reappears in the caption.
+// rejects: the tags turned down, {token, why}, for the funnel's reasons.
+function brandTag(caption, queried, rejects = []) {
   for (const m of caption.matchAll(/#([A-Za-z0-9_]{3,40})/g)) {
     const t = m[1].toLowerCase();
     if (isGenericTag(t, queried) || MENU_WORD.test(t)) continue;
+    const j = junkReason(t, queried);
+    if (j) { rejects.push({ token: t, why: j }); continue; }
     const word = new RegExp(`(?<![#\\w])${t}(?![\\w])`, "i");
     if (word.test(caption) || (BRAND_LOOK.test(t) && !/^matcha/.test(t))) return t;
   }
@@ -248,10 +301,14 @@ const BEFORE = /^\s*[-–—]?\s*(?:pop[\s-]?ups?|x)\b/i;
 const AFTER = /(?:\b(?:at|from|with|by)|thanks to|thank you)\s+$/i;
 
 // -> {token, why} | null. why: "known" (on the watch list or in sources), "tag" (also a hashtag in this caption), "slot" (in a pop-up slot), "shape" (looks like a handle).
-function bareMention(text, known, hashtags) {
+// A junk token (junkReason) is never a bare mention, unless it is already on a list.
+function bareMention(text, known, hashtags, rejects = []) {
   const toks = [];
   for (const m of text.matchAll(/(?<![\w.@#/+-])([a-z_][a-z0-9._]{2,29})(?![\w@])/g)) {
     const tok = m[1].replace(/[._]+$/, "");
+    if (known.has(tok)) { toks.push({ tok, i: m.index, end: m.index + tok.length }); continue; }
+    const j = handleShape(tok, { allowCo: true }) || hashtags.has(tok) ? junkReason(tok) : null;
+    if (j) { rejects.push({ token: tok, why: j }); continue; }
     toks.push({ tok, i: m.index, end: m.index + tok.length });
   }
   for (const t of toks) if (known.has(t.tok) && t.tok.length >= 4 && !GENERIC.has(t.tok)) return { token: t.tok, why: "known" };
@@ -292,29 +349,75 @@ function weakTag(caption, queried) {
 
 const handleOfName = (name) => String(name).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 30);
 
-// attribute(caption, {known, queried, names}) -> {handle, brand, how, candidate} | null.
+// attribute(caption, {known, queried, names}) -> {handle, brand, how, candidate, rejects} | null.
 // known: lowercase handles from the watch list and sources.json. queried: the hashtags we search (never brands).
-// how: "known mention" | "mention" | "hashtag" | "bare" | "name". candidate = {handle, guess}: the account to put on the watch list; a name
-// written as words becomes its letters run together and is marked guess (a parked guess is dropped, not retried).
+// how: "known mention" | "mention" | "hashtag" | "bare" | "name" | "weak hashtag". candidate = {handle, guess: false}: the account to put on the
+// watch list, or null. Only an @mention, a brand-looking hashtag or a bare handle is a candidate, and never a junk token (junkReason).
+// A name written as words or a weak hashtag names the brand on the event and proposes no account (rejects says so: why "name" / "weak hashtag").
 // handle is set only for an @mention or a bare token that is already on a list; the others are brands without a confirmed account.
+// rejects: [{token, why}] the tokens turned down on the way, for the funnel's reasons.
 export function attribute(caption, { known = new Set(), queried = [], names = new Map() } = {}) {
   const text = String(caption || "");
+  const rejects = [];
   const mentions = [...text.matchAll(/(?<![\w.@/+-])@([A-Za-z0-9][A-Za-z0-9._]{1,28})/g)].map((m) => m[1].replace(/\.+$/, "")).filter((h) => h.length >= 3 && /[a-z]/i.test(h));
   const onList = mentions.find((h) => known.has(h.toLowerCase()));
   const handle = onList || mentions[0];
-  if (handle) return { handle, brand: names.get(handle.toLowerCase()) || prettyHandle(handle), how: onList ? "known mention" : "mention", candidate: { handle, guess: false } };
-  const tag = brandTag(text, queried);
-  if (tag) return { handle: null, brand: names.get(tag) || prettyHandle(tag), how: "hashtag", candidate: { handle: tag, guess: false } };
+  if (handle) {
+    // An explicit @mention is an account someone typed: only a too-short one is turned down (a host such as @durhamfarmersmarket is real).
+    const j = !onList && handle.replace(/[^a-z]/gi, "").length < 4 ? "short" : null;
+    if (j) rejects.push({ token: handle.toLowerCase(), why: j });
+    return { handle, brand: names.get(handle.toLowerCase()) || prettyHandle(handle), how: onList ? "known mention" : "mention", candidate: j ? null : { handle, guess: false }, rejects };
+  }
+  const tag = brandTag(text, queried, rejects);
+  if (tag) return { handle: null, brand: names.get(tag) || prettyHandle(tag), how: "hashtag", candidate: { handle: tag, guess: false }, rejects };
   const hashtags = new Set([...text.matchAll(/#([A-Za-z0-9_]{3,40})/g)].map((m) => m[1].toLowerCase()));
-  const bare = bareMention(text.replace(/#[A-Za-z0-9_]+/g, " "), known, hashtags);
-  if (bare) return { handle: bare.why === "known" ? bare.token : null, brand: names.get(bare.token) || prettyHandle(bare.token), how: "bare", candidate: { handle: bare.token, guess: false } };
+  const bare = bareMention(text.replace(/#[A-Za-z0-9_]+/g, " "), known, hashtags, rejects);
+  if (bare) return { handle: bare.why === "known" ? bare.token : null, brand: names.get(bare.token) || prettyHandle(bare.token), how: "bare", why: bare.why, candidate: { handle: bare.token, guess: false }, rejects };
   const name = nameBeforePopup(text);
   const named = name || nameBeforeVerb(text) || nameWithMatcha(text);
-  if (named) { const h = handleOfName(named); return { handle: null, brand: named, how: "name", candidate: h.length >= 4 ? { handle: h, guess: true } : null }; }
+  if (named) { const h = handleOfName(named); if (h.length >= 4) rejects.push({ token: h, why: "name" }); return { handle: null, brand: named, how: "name", candidate: null, rejects }; }
   const weak = weakTag(text, queried);
-  if (weak) return { handle: null, brand: names.get(weak) || prettyHandle(weak), how: "hashtag", candidate: { handle: weak, guess: true } };
-  return null;
+  if (weak) { rejects.push({ token: weak, why: "weak hashtag" }); return { handle: null, brand: names.get(weak) || prettyHandle(weak), how: "weak hashtag", candidate: null, rejects }; }
+  return rejects.length ? { handle: null, brand: null, how: "none", candidate: null, rejects, none: true } : null;
 }
+
+// The caption funnel's account step over many captions: tokens proposed, candidates kept (new to the list), reasons for the rest.
+// captions: [{caption, handle?}]. -> {proposed, kept, reasons: {why: n}, keptHandles: []}
+export function candidateFunnel(captions, { known = new Set(), queried = [] } = {}) {
+  const out = { proposed: 0, kept: 0, reasons: {}, keptHandles: [] };
+  const seen = new Set(known);
+  const no = (why) => { out.reasons[why] = (out.reasons[why] || 0) + 1; };
+  for (const c of captions) {
+    const a = attribute(c.caption ?? c, { known, queried });
+    if (!a) continue;
+    for (const r of a.rejects || []) { if (known.has(r.token)) continue; out.proposed++; no(r.why); }
+    const h = a.candidate?.handle?.toLowerCase();
+    if (!h) continue;
+    out.proposed++;
+    if (seen.has(h)) { no("already on the list"); continue; }
+    seen.add(h); out.kept++; out.keptHandles.push(h);
+  }
+  return out;
+}
+// One-off cleanup with the other migrations (2026-11-29): a never-read candidate the harvest put on the list that the rules above would not
+// propose (a guessed handle, a junk token, or a caption that now yields it only as a name or a weak hashtag) is dropped, so Graph never
+// spends a call on it. Read accounts and every other status are left alone. Returns the retired handles.
+export function retireJunk(accounts, { now = new Date(), queried = [] } = {}) {
+  const out = [];
+  for (const a of accounts) {
+    if (a.platform !== "instagram" || a.status !== "candidate" || a.found_via !== "hashtag" || a.graph_checked_at) continue;
+    const h = a.handle.toLowerCase();
+    let why = a.guess ? "guessed handle" : junkReason(h, queried);
+    if (!why && a.notes) { const r = attribute(a.notes, { queried }); const turned = r?.rejects?.find((x) => x.token === h); if (turned && r.candidate?.handle?.toLowerCase() !== h) why = turned.why; }
+    if (!why) continue;
+    a.status = "dropped";
+    a.dropped_at = new Date(now).toISOString();
+    a.notes = `retired by the caption rules (${why}): ${a.notes || ""}`.slice(0, 400);
+    out.push(h);
+  }
+  return out;
+}
+export const candidateLine = (f) => `candidates: ${f.proposed} proposed, ${f.kept} kept${Object.keys(f.reasons).length ? `; the rest: ${Object.entries(f.reasons).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${k}`).join(", ")}` : ""}`;
 
 // ---- a US place from a caption ---------------------------------------------------------------
 const EXTRA_CITIES_TEXT = {
@@ -373,7 +476,8 @@ export const pastNote = (caption) => PAST_CUE.test(caption) && !FUTURE_CUE.test(
 export function analyze(post, tag, { known, queried, names, home } = {}) {
   const caption = post.caption || "";
   const matcha = hasMatcha(caption) || /#[a-z]*matcha/i.test(caption); // a matcha hashtag counts: the post sits under one
-  const who = caption ? attribute(caption, { known, queried, names }) : null;
+  const a0 = caption ? attribute(caption, { known, queried, names }) : null;
+  const who = a0 && !a0.none ? a0 : null;
   const place = caption ? usPlace(caption, tag, who ? home?.(who.handle || who.candidate?.handle) || null : null) : null;
   let item = null;
   // A state-only place (#texas) still names the brand for the watch list but makes no event: an event needs a city to sit on.
@@ -389,7 +493,7 @@ export function analyze(post, tag, { known, queried, names, home } = {}) {
     };
     item = { source, raw, how: who.how, placeFrom: place.from };
   }
-  return { matcha, who, place, item };
+  return { matcha, who, place, item, rejects: a0?.rejects || [] };
 }
 
 // One hashtag post -> {source, raw, how, placeFrom} or null (no brand, not matcha, no US place).
@@ -419,7 +523,8 @@ export const funnelLine = (f) => `funnel: ${f.posts} posts, ${f.matcha} matcha, 
 //  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
 //  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
 export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false } = {}) {
-  const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0 };
+  const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {} };
+  const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
   const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
   const c = creds(env);
   if (!c) return { candidates: [], accounts: [], stats };
@@ -472,12 +577,15 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       funnel.posts++;
       const a = analyze({ ...p, image_url: pictureOf(p) }, tag, { known, queried, names, home });
       if (a.matcha) funnel.matcha++;
+      for (const r of a.rejects) if (!known.has(r.token)) { funnel.proposed++; no(r.why); }
       if (a.who) {
         funnel.brand++;
         const h = a.who.candidate?.handle, key = String(h || "").toLowerCase();
+        if (h) funnel.proposed++;
+        if (h && (known.has(key) || added.has(key))) no("already on the list");
         if (h && !known.has(key) && !added.has(key)) {
           added.add(key); fresh++; funnel.accounts++;
-          accounts.push({ handle: h, found_via: "hashtag", found_from: p.permalink, evidence: String(p.caption || "").slice(0, 160), guess: a.who.candidate.guess });
+          accounts.push({ handle: h, found_via: "hashtag", found_from: p.permalink, evidence: String(p.caption || "").slice(0, 160), guess: false });
         }
       }
       if (a.place) funnel.place++;
@@ -503,5 +611,6 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   if (!dry) saveConfig(cfg, file);
   info(`hashtags: ${stats.tags} read, ${stats.skipped} read within ${HARVEST_GAP_HOURS}h, ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
   info(funnelLine(funnel));
+  info(candidateLine({ proposed: funnel.proposed, kept: funnel.accounts, reasons: funnel.reasons }));
   return { candidates, accounts, stats };
 }
