@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T19:25:01.990Z",
+ "updated": "2026-11-29T21:52:02.536Z",
  "accounts": [
   {
    "handle": "rockysmatcha",
@@ -43,7 +43,12 @@
    "bio": "a great cup of matcha for good people everywhere\n——\nEW.Pharmacy # 106\n1F Harajuku Quest, 1-13-14 Jingumae,\nShibuya-ku, Tokyo 150-0001",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "drinkgishiki",
@@ -88,7 +93,12 @@
     }
    ],
    "bio": "⊹ matcha + hojicha from Japan  \n⊹ by @its.angiechen \n⊹ nyc | book us for pop-ups & events!\n⊹ shop below ↓",
-   "next_event": "2026-11-30"
+   "next_event": "2026-11-30",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "unlabeled.coffee",
@@ -133,7 +143,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 34.1042,
+   "lng": -117.7781
   },
   {
    "handle": "yonseimatcha",
@@ -152,7 +167,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "Honolulu",
+   "state": "HI",
+   "place_from": "source",
+   "lat": 21.3243,
+   "lng": -157.8476
   },
   {
    "handle": "yamematchahouse",
@@ -196,7 +216,12 @@
    "bio": "Matcha House from Yame, Fukuoka Japan. \nServing Yame Ichibancha in Hawaii.\n📍University of Hawaii Mānoa M-F 7:30a-2p\n📍 961 Kawaiahao St T-Sun 9:30a-3p",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Honolulu",
+   "state": "HI",
+   "place_from": "event",
+   "lat": 21.3243,
+   "lng": -157.8476
   },
   {
    "handle": "match_a_chicago",
@@ -240,7 +265,12 @@
      "caption": "WINTER HOURS ARE HERE 📍WEST TOWN HOURS UPDATE 💚 Starting Tuesday, Nov 10: open"
     }
    ],
-   "bio": "\"Every Shade Finds Its Match\"\n• 1857 W Chicago Ave (West town)\n• 73 E Jackson Blvd. (The Loop)\n• Lakeview Coming soon."
+   "bio": "\"Every Shade Finds Its Match\"\n• 1857 W Chicago Ave (West town)\n• 73 E Jackson Blvd. (The Loop)\n• Lakeview Coming soon.",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "event",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "janecoffeeandmatcha",
@@ -285,7 +315,12 @@
      "caption": "apple crisp jasmine 🍎 delicate jasmine tea with soft, fragrant floral notes, to"
     }
    ],
-   "bio": "coffee + matcha, made with intention\npop-up concept in the dmv\n11.12 Holiday Bazaar at @ver__studio (Christmas Market)"
+   "bio": "coffee + matcha, made with intention\npop-up concept in the dmv\n11.12 Holiday Bazaar at @ver__studio (Christmas Market)",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.9042,
+   "lng": -77.0165
   },
   {
    "handle": "folake.co",
@@ -329,7 +364,12 @@
      "caption": "A little matcha. A little movement. A major moment. 🍵⚽️ Folaké’s had the pleasu"
     }
    ],
-   "bio": "your next favorite sip.\nmatcha, coffee + good things.\ncoming to downtown fredericksburg, va.\nprivate events + experiences ↓"
+   "bio": "your next favorite sip.\nmatcha, coffee + good things.\ncoming to downtown fredericksburg, va.\nprivate events + experiences ↓",
+   "city": "Fredericksburg",
+   "state": "VA",
+   "place_from": "event",
+   "lat": 38.2993,
+   "lng": -77.4867
   },
   {
    "handle": "afterschoolcoffeehouse",
@@ -374,7 +414,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-11",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Arlington",
+   "state": "VA",
+   "place_from": "event",
+   "lat": 38.8769,
+   "lng": -77.0893
   },
   {
    "handle": "thesen.coffeetea_dtc",
@@ -418,7 +463,12 @@
    "bio": "The Sen DTC: 4940 S Yosemite St, Ste E6B, Greenwood Village\nThe Sen Highland: 2990 N Speer Blvd #1, Denver. \nMatcha, Coffee, Boba",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Denver",
+   "state": "CO",
+   "place_from": "event",
+   "lat": 39.7619,
+   "lng": -104.8811
   },
   {
    "handle": "geummy",
@@ -462,7 +512,12 @@
    "bio": "Exploring Korean ways of caring\nWellness creator + founder life\n@ondo.matcha 🍵\n@weoshclub🌸 \n@theoasis.la 🏝️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "ensohtx",
@@ -506,7 +561,12 @@
    "bio": "handcrafted matcha + tea\n🕰️ mon-sat 8am-6pm, sun 9am-5pm\n🌱 shop our matcha products online\n🍵 718 W 18th St Ste D \n✉️ email for private event inquiries",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.8016,
+   "lng": -95.4103
   },
   {
    "handle": "dallasmatcha",
@@ -550,7 +610,12 @@
    "bio": "🩵✨🍵☁️🌵\na matcha social club based in dtx\nbecome a member ↓",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Dallas",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 32.7933,
+   "lng": -96.7665
   },
   {
    "handle": "333.matcha",
@@ -594,7 +659,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-04",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Dallas",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 32.7933,
+   "lng": -96.7665
   },
   {
    "handle": "bearlyawake_coffee",
@@ -638,7 +708,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2027-01-02",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "notchamatchaofficial",
@@ -682,7 +757,12 @@
    "bio": "Whisked with soul 🩷\n🍑 GA based | 🍵 Pop-ups & sips \n🌱Plant-based friendly & clean ingredients\n📧hi@notchamatchaofficial.com\nBy: @queenvrly",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "oohmamimatcha",
@@ -726,7 +806,12 @@
    "bio": "Pour into You\nFounder-led Matcha Brand\nFarm Direct from Uji Japan to ATL\nPop Ups + Partnerships oohmamimatcha@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7465,
+   "lng": -84.3711
   },
   {
    "handle": "shogunmatcha",
@@ -771,7 +856,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.8543,
+   "lng": -84.3635
   },
   {
    "handle": "thematchafest",
@@ -816,7 +906,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-12",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "fortheloveofmatchacafe",
@@ -861,7 +956,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Oakland",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.8399,
+   "lng": -122.2594
   },
   {
    "handle": "greentimes.matcha",
@@ -905,7 +1005,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Honolulu",
+   "state": "HI",
+   "place_from": "event",
+   "lat": 21.2941,
+   "lng": -157.8239
   },
   {
    "handle": "daylight.matcha",
@@ -950,7 +1055,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-30",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "morethan.matcha",
@@ -995,7 +1105,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "moment.of.tea",
@@ -1039,7 +1154,12 @@
    "bio": "A Japanese-inspired teahouse\n2nd floor, in the heart of Casa de Luz Village\nWed-Thu 12–6 PM | Fri-Sun 12–8 PM",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Austin",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 30.3267,
+   "lng": -97.6896
   },
   {
    "handle": "valematcha",
@@ -1084,7 +1204,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-01",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6173,
+   "lng": -122.3349
   },
   {
    "handle": "isshikimatcha",
@@ -1128,7 +1253,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-31",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "howdyyallcoffee",
@@ -1173,7 +1303,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-30",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6067,
+   "lng": -122.3327
   },
   {
    "handle": "caferevy",
@@ -1217,7 +1352,12 @@
    "bio": "open daily 7am - 4pm\n925 market st tacoma, wa\nspeciality coffee & matcha\n@caferevycart @hostedbycaferevy\nunto Him & thru Him",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6193,
+   "lng": -122.3515
   },
   {
    "handle": "prosperitea.sd",
@@ -1260,7 +1400,12 @@
    "bio": "Bringing you a cultivated tea experience\n🍵Mondays @phogago.sd \n🍵Wed/Thursdays @relicbakery\n🫖 DM or email prosperitea.sd@gmail.com for catering/popups",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 32.815,
+   "lng": -117.1356
   },
   {
    "handle": "bychaeofficial",
@@ -1304,7 +1449,12 @@
      "caption": "1. I didn't build the store on my own. 2 college students did, and they grinded "
     }
    ],
-   "bio": "𝟮𝟮𝟮 𝗡𝗲𝘄𝗯𝘂𝗿𝘆 𝗦𝘁, Mon-Sat 8am- 8pm, Sun 11am - 7pm"
+   "bio": "𝟮𝟮𝟮 𝗡𝗲𝘄𝗯𝘂𝗿𝘆 𝗦𝘁, Mon-Sat 8am- 8pm, Sun 11am - 7pm",
+   "city": "Boston",
+   "state": "MA",
+   "place_from": "shop",
+   "lat": 42.3498,
+   "lng": -71.0811
   },
   {
    "handle": "stonemillmatcha",
@@ -1348,7 +1498,12 @@
    "bio": "Mon - Fri/ 10am-4pm | Sat - Sun / 9am-7pm\nClosed: 11/26 and 12/25",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Francisco",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.7793,
+   "lng": -122.4193
   },
   {
    "handle": "almamatcha",
@@ -1393,7 +1548,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-30",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Fort Lauderdale",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 26.1412,
+   "lng": -80.1467
   },
   {
    "handle": "amatosweetlover",
@@ -1437,7 +1597,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Raleigh",
+   "state": "NC",
+   "place_from": "event",
+   "lat": 35.8304,
+   "lng": -78.6241
   },
   {
    "handle": "cafe86_wa",
@@ -1481,7 +1646,12 @@
    "bio": "Popup/wholesale/catering \n12/5-6th @seattlenightmarkets \nEvery Saturday Nov-Dec @edmondsholidaymarket",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6828,
+   "lng": -122.261
   },
   {
    "handle": "caffeine.depot",
@@ -1526,7 +1696,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-27T03:16:21.817Z",
    "next_event": "2026-12-06",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Francisco",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.7793,
+   "lng": -122.4193
   },
   {
    "handle": "chroma_matcha",
@@ -1545,7 +1720,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "Columbus",
+   "state": "OH",
+   "place_from": "source",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "cozypls",
@@ -1589,7 +1769,12 @@
      "caption": "Have you caught us at the dtfarmersmarket yet?! 🤭💗"
     }
    ],
-   "bio": "Des Moines, Iowa(we travel) \nMobile coffee + matcha cart \nAvailable for events & parties"
+   "bio": "Des Moines, Iowa(we travel) \nMobile coffee + matcha cart \nAvailable for events & parties",
+   "city": "Des Moines",
+   "state": "IA",
+   "place_from": "source",
+   "lat": 41.5726,
+   "lng": -93.6102
   },
   {
    "handle": "dailydosacafe",
@@ -1633,7 +1818,12 @@
     }
    ],
    "bio": "Matcha Cart \nColumbus, Ohio\n- pop ups\n- private events",
-   "next_event": "2026-12-06"
+   "next_event": "2026-12-06",
+   "city": "Columbus",
+   "state": "OH",
+   "place_from": "event",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "duodonutsandmatcha",
@@ -1652,7 +1842,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "Hoboken",
+   "state": "NJ",
+   "place_from": "source",
+   "lat": 40.7453,
+   "lng": -74.0279
   },
   {
    "handle": "findyourexitplan",
@@ -1696,7 +1891,12 @@
    "bio": "A SPARK FOR OTHERS TO BUILD THEIR OWN EXITS\n🍵Fundraising Project + Mobile Vegan Matcha Cart\n💌 Inquiries: findyourexitplan@gmail.com\n📍 RICHMOND, VA",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Richmond",
+   "state": "VA",
+   "place_from": "event",
+   "lat": 37.5314,
+   "lng": -77.476
   },
   {
    "handle": "feinmatcha",
@@ -1739,7 +1939,10 @@
      "caption": "Evanston, we’re back 🍵✨ Find us at The Reform Method Evanston 📍 1508 Sherman A"
     }
    ],
-   "bio": "🌿 home-based. homemade with luv."
+   "bio": "🌿 home-based. homemade with luv.",
+   "city": "Northbrook",
+   "state": "IL",
+   "place_from": "source"
   },
   {
    "handle": "filocaferockville",
@@ -1783,7 +1986,12 @@
      "caption": "A bonding moment with the Filo fam 🤍 The team behind making Filo possible. Beyo"
     }
    ],
-   "bio": "📢 𝙽𝚎𝚡𝚝 𝚙𝚘𝚙 𝚞𝚙:  \n🤎𝙳𝙼𝚅 𝙵𝚒𝚕𝚒𝚙𝚒𝚗𝚘 𝙲𝚊𝚏𝚎 |  𝚁𝚘𝚌𝚔𝚟𝚒𝚕𝚕𝚎, 𝙼𝙳 \n☕𝙵𝚊𝚖𝚒𝚕𝚢-𝚘𝚠𝚗𝚎𝚍 | 𝙲𝚘𝚖𝚏𝚘𝚛𝚝 𝚏𝚘𝚘𝚍 \n🕰️: 𝚃𝚞𝚎𝚆𝚎𝚍𝚂𝚞𝚗 10-5 | 𝚃𝚑𝚞-𝚂𝚊𝚝 10-9 ↓"
+   "bio": "📢 𝙽𝚎𝚡𝚝 𝚙𝚘𝚙 𝚞𝚙:  \n🤎𝙳𝙼𝚅 𝙵𝚒𝚕𝚒𝚙𝚒𝚗𝚘 𝙲𝚊𝚏𝚎 |  𝚁𝚘𝚌𝚔𝚟𝚒𝚕𝚕𝚎, 𝙼𝙳 \n☕𝙵𝚊𝚖𝚒𝚕𝚢-𝚘𝚠𝚗𝚎𝚍 | 𝙲𝚘𝚖𝚏𝚘𝚛𝚝 𝚏𝚘𝚘𝚍 \n🕰️: 𝚃𝚞𝚎𝚆𝚎𝚍𝚂𝚞𝚗 10-5 | 𝚃𝚑𝚞-𝚂𝚊𝚝 10-9 ↓",
+   "city": "North Bethesda",
+   "state": "MD",
+   "place_from": "event",
+   "lat": 39.0407,
+   "lng": -77.1234
   },
   {
    "handle": "framematcha",
@@ -1827,7 +2035,12 @@
    "bio": "Premium Japanese matcha with traceable stories.",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-27T02:16:21.577Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Raleigh",
+   "state": "NC",
+   "place_from": "source",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "freedom.apothecary",
@@ -1871,7 +2084,12 @@
      "caption": "✨ The 2026 Intentional Planner is back to guide your year with clarity and ritua"
     }
    ],
-   "bio": "black woman - founded // @itsmorrisa \nwellness + community\nREOPENING SOON // web-shop always open"
+   "bio": "black woman - founded // @itsmorrisa \nwellness + community\nREOPENING SOON // web-shop always open",
+   "city": "New Orleans",
+   "state": "LA",
+   "place_from": "source",
+   "lat": 30.0534,
+   "lng": -89.9345
   },
   {
    "handle": "drinkgrean",
@@ -1915,7 +2133,12 @@
      "caption": "everyone welcome vincent! our regular turned employee swears by the strawberry j"
     }
    ],
-   "bio": "drink your greans, bc you deserve the best 💚\nspecialty matcha + hojicha • open daily from 9-2"
+   "bio": "drink your greans, bc you deserve the best 💚\nspecialty matcha + hojicha • open daily from 9-2",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "shop",
+   "lat": 47.6621,
+   "lng": -122.3129
   },
   {
    "handle": "thehamicafe",
@@ -1959,7 +2182,12 @@
      "caption": "vadafragrance collab recap !"
     }
    ],
-   "bio": "nashville’s matcha truck \nclosed sundays \nfind hami ↓"
+   "bio": "nashville’s matcha truck \nclosed sundays \nfind hami ↓",
+   "city": "Nashville",
+   "state": "TN",
+   "place_from": "source",
+   "lat": 36.1718,
+   "lng": -86.785
   },
   {
    "handle": "hercafekc",
@@ -2004,7 +2232,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Overland Park",
+   "state": "KS",
+   "place_from": "event",
+   "lat": 38.889,
+   "lng": -94.6906
   },
   {
    "handle": "himoricafe.htx",
@@ -2048,7 +2281,12 @@
    "bio": "☕️ a moment of joy in every cup\n🍵 Next Pop-Up: check pinned post \n📧 info@himoricafe.com\n📥 DM or email for catering, events & collabs",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "homebody.chi",
@@ -2091,7 +2329,12 @@
      "caption": "join us next Sunday, August 30th for a pop-up with the.nariae 🙂‍↕️ we have a su"
     }
    ],
-   "bio": "matcha focused concept\n〰️chicago"
+   "bio": "matcha focused concept\n〰️chicago",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "source",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "janesmatcha",
@@ -2136,7 +2379,12 @@
     }
    ],
    "bio": "🍵 tearoom + ceramics shop \n📍 93 franklin street, jersey city\n✨ tues - fri 7am-4pm\n🍯 sat-sun 9am-5pm\nCLOSED MONDAYS",
-   "next_event": "2027-01-02"
+   "next_event": "2027-01-02",
+   "city": "Jersey City",
+   "state": "NJ",
+   "place_from": "event",
+   "lat": 40.7114,
+   "lng": -74.0648
   },
   {
    "handle": "junbistlouis",
@@ -2179,7 +2427,12 @@
    "bio": "junbi - St. Louis’ first matcha café 🍵\nPrepare Daringly® with our matcha\nComing soon\n6372 Delmar Blvd, University City MO  \nSTLOUIS@JUNBISHOP.COM",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "St. Louis",
+   "state": "MO",
+   "place_from": "event",
+   "lat": 38.6011,
+   "lng": -90.2429
   },
   {
    "handle": "justasipco",
@@ -2223,7 +2476,12 @@
    "bio": "Licensed & Insured Handcrafted Matcha & Espresso Latte Cart ☕️🍵\nBIPOC Women Owned \nNJ | NYC 💕",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Jersey City",
+   "state": "NJ",
+   "place_from": "event",
+   "lat": 40.7114,
+   "lng": -74.0648
   },
   {
    "handle": "ladonna.cafe",
@@ -2267,7 +2525,12 @@
    "bio": "Custom Coffee and Matcha Bar \n☕️pop-ups + private events\n📧info@ladonnacafe.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Hoboken",
+   "state": "NJ",
+   "place_from": "event",
+   "lat": 40.7453,
+   "lng": -74.0279
   },
   {
    "handle": "laborasd",
@@ -2286,7 +2549,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "source",
+   "lat": 32.815,
+   "lng": -117.1356
   },
   {
    "handle": "luannescoffee",
@@ -2330,7 +2598,12 @@
     }
    ],
    "bio": "CLOSED UNTIL DECEMBER 2ND <3\n★ speciality espresso & matcha drinks\n★ house-made syrups\n★ 1607 e cesar chavez st, austin tx",
-   "next_event": "2027-02-01"
+   "next_event": "2027-02-01",
+   "city": "Austin",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 30.2986,
+   "lng": -97.7541
   },
   {
    "handle": "matcha.amor.ct",
@@ -2375,7 +2648,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Fairfield",
+   "state": "CT",
+   "place_from": "event",
+   "lat": 41.355,
+   "lng": -73.3535
   },
   {
    "handle": "matchabeatsclub",
@@ -2419,7 +2697,12 @@
    "bio": "🍵 Matcha • Music • Midday magic \n🟢 For Collab : DM or MBCnycTeam@gmail.com\n⏭️ Next • Stay Tuned",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.7184,
+   "lng": -73.9913
   },
   {
    "handle": "matchaluv.dsm",
@@ -2464,7 +2747,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-06",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "West Des Moines",
+   "state": "IA",
+   "place_from": "event",
+   "lat": 41.5499,
+   "lng": -93.7814
   },
   {
    "handle": "matchamootea",
@@ -2508,7 +2796,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "event",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "drinkmatchapop",
@@ -2551,7 +2844,12 @@
      "caption": "Hawaii’s first luxury mobile matcha bar. 🍵✨ We’re Kanoe & Jesse — the husband a"
     }
    ],
-   "bio": "🍵 the luxury matcha experience your event deserves\nfirst harvest uji matcha - okumidori blend\nweddings•private events•pop-ups\n📍Hawaii | DM us to BOOK"
+   "bio": "🍵 the luxury matcha experience your event deserves\nfirst harvest uji matcha - okumidori blend\nweddings•private events•pop-ups\n📍Hawaii | DM us to BOOK",
+   "city": "Honolulu",
+   "state": "HI",
+   "place_from": "source",
+   "lat": 21.3243,
+   "lng": -157.8476
   },
   {
    "handle": "matcha.sanya",
@@ -2595,7 +2893,12 @@
      "caption": "You can’t rush good tea 🫖! fontainhas_dukaan changed my life with not only thei"
     }
    ],
-   "bio": "🇯🇵: Curating and serving teas est. 2019\n💪: hand whisked in CO.\n🍵: top leaf, single cultivar \n🥛: homemade milks\n👌🏾: #sipintothemood"
+   "bio": "🇯🇵: Curating and serving teas est. 2019\n💪: hand whisked in CO.\n🍵: top leaf, single cultivar \n🥛: homemade milks\n👌🏾: #sipintothemood",
+   "city": "Denver",
+   "state": "CO",
+   "place_from": "source",
+   "lat": 39.7619,
+   "lng": -104.8811
   },
   {
    "handle": "matcha.valley",
@@ -2638,7 +2941,12 @@
      "caption": "Where to find Matcha Valley 💚 As of now, this is it for the rest for 2026! I’ll"
     }
    ],
-   "bio": "modern matcha magic✨\na matcha pop-up & more\nplant-based menu 🌱"
+   "bio": "modern matcha magic✨\na matcha pop-up & more\nplant-based menu 🌱",
+   "city": "Gallatin",
+   "state": "TN",
+   "place_from": "source",
+   "lat": 36.3815,
+   "lng": -86.467
   },
   {
    "handle": "matchaful",
@@ -2682,7 +2990,12 @@
    "bio": "Farm-to-whisk matcha · Ritual Bar Classes & Menu ⤵️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "mellobunbakery",
@@ -2727,7 +3040,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Sacramento",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 38.569,
+   "lng": -121.4266
   },
   {
    "handle": "mizubateaco",
@@ -2771,7 +3089,12 @@
    "bio": "#MatchaMoment ®✨🍵✨\nMizuba Matcha: Your trusted source of pure & organic Japanese Matcha Green Tea",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "event",
+   "lat": 45.537,
+   "lng": -122.65
   },
   {
    "handle": "518muchomatcha",
@@ -2815,7 +3138,12 @@
      "caption": "The wait is over! Introducing PEACH COBBLER as our flavor of the month! 🎉 I am "
     }
    ],
-   "bio": "🍵 518’s Mobile Matcha Bar\n💌 Booking Private events & celebrations"
+   "bio": "🍵 518’s Mobile Matcha Bar\n💌 Booking Private events & celebrations",
+   "city": "Albany",
+   "state": "NY",
+   "place_from": "source",
+   "lat": 42.6657,
+   "lng": -73.7984
   },
   {
    "handle": "mudmobilecoffee",
@@ -2859,7 +3187,12 @@
      "caption": "2XU long beach marathon event recap | we had so much fun at this one 🤎"
     }
    ],
-   "bio": "pøp up style cøffee |📍LA & beyond\nhome base @mudcoffeela"
+   "bio": "pøp up style cøffee |📍LA & beyond\nhome base @mudcoffeela",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "source",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "nakamamatchaco",
@@ -2902,7 +3235,12 @@
      "caption": "Today only, come get some refreshing matcha. . The Watermelon Summer Matcha is m"
     }
    ],
-   "bio": "⋒ crafted in denver, grown in japan\n⋒ coming together through the ritual of matcha \n⋒ pop ups coming back 2027 - mama to be\nnakamamatchaco@gmail.com"
+   "bio": "⋒ crafted in denver, grown in japan\n⋒ coming together through the ritual of matcha \n⋒ pop ups coming back 2027 - mama to be\nnakamamatchaco@gmail.com",
+   "city": "Denver",
+   "state": "CO",
+   "place_from": "source",
+   "lat": 39.7619,
+   "lng": -104.8811
   },
   {
    "handle": "nomu.bos",
@@ -2946,7 +3284,12 @@
    "bio": "🍵nomu; drink (飲む)\n☕️specialty matcha & coffee\n💌 dm for collabs or catering",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Cambridge",
+   "state": "MA",
+   "place_from": "event",
+   "lat": 42.376,
+   "lng": -71.1187
   },
   {
    "handle": "noonhtx",
@@ -2965,7 +3308,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "source",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "pekopeko.orl",
@@ -3008,7 +3356,12 @@
    "bio": "Orlando’s First Croffle Pops\nCloud matchas • Viet coffee\n📍Pop-ups + Catering\nnext events:",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.5549,
+   "lng": -81.209
   },
   {
    "handle": "plenteamatcha",
@@ -3052,7 +3405,12 @@
      "caption": "First Matcha Bar @ 57 Bond Street"
     }
    ],
-   "bio": "By invitation\nSingle-Cultivar\nUji 🇯🇵 Ceremonial Matcha\n@casaciprianinyc @1hotel.centralpark @1hotel.bklynbridge @marrammontauk @fouquets.newyork 📍NYC"
+   "bio": "By invitation\nSingle-Cultivar\nUji 🇯🇵 Ceremonial Matcha\n@casaciprianinyc @1hotel.centralpark @1hotel.bklynbridge @marrammontauk @fouquets.newyork 📍NYC",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "source",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "projectlatte",
@@ -3095,7 +3453,10 @@
      "caption": "ProjectLatte recently brought our Matcha Making Workshop to Oda Cafe for a priva"
     }
    ],
-   "bio": "LEARN. SIP. CREATE\nNYC Experiential Beverage Studio\n🗓️ Workshops | Pop-Ups | Events\n☕ Matcha Making + Latte Art Classes"
+   "bio": "LEARN. SIP. CREATE\nNYC Experiential Beverage Studio\n🗓️ Workshops | Pop-Ups | Events\n☕ Matcha Making + Latte Art Classes",
+   "city": "Staten Island",
+   "state": "NY",
+   "place_from": "source"
   },
   {
    "handle": "ritualgroundscafe",
@@ -3139,7 +3500,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 27.7627,
+   "lng": -82.6441
   },
   {
    "handle": "smlwrldcafe",
@@ -3183,7 +3549,12 @@
    "bio": "DAIRY FREE matcha cafe & slow bar \n📍441 W Canfield St (Shinola Det)\n📍301 S Main St (Shinola Ann Arbor) \n📍109 W 17th St (NYC) inside @reformingpilates",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Detroit",
+   "state": "MI",
+   "place_from": "event",
+   "lat": 42.383,
+   "lng": -83.1022
   },
   {
    "handle": "matchasunday.us",
@@ -3227,7 +3598,12 @@
      "caption": "Quickest matcha I’ve ever made"
     }
    ],
-   "bio": "🍵 Farm-direct 100% premium Japanese matcha\n✨Ceremonial grade • from Japan\n🚨Order now ↓"
+   "bio": "🍵 Farm-direct 100% premium Japanese matcha\n✨Ceremonial grade • from Japan\n🚨Order now ↓",
+   "city": "Hoboken",
+   "state": "NJ",
+   "place_from": "source",
+   "lat": 40.7453,
+   "lng": -74.0279
   },
   {
    "handle": "tealoftshop",
@@ -3271,7 +3647,12 @@
    "bio": "✨ Sip Slow\nElevated matcha for everyday rituals\nCeremonial grade • Cozy tea house\n📍 Mississippi Ave, Portland\nM–F 10–7 • Sat–Sun 10–7",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "event",
+   "lat": 45.537,
+   "lng": -122.65
   },
   {
    "handle": "thematchaeditmiami",
@@ -3316,7 +3697,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-06",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 25.8351,
+   "lng": -80.2232
   },
   {
    "handle": "thepointdavis",
@@ -3335,7 +3721,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "Sacramento",
+   "state": "CA",
+   "place_from": "source",
+   "lat": 38.5677,
+   "lng": -121.4682
   },
   {
    "handle": "theysaythat.bk",
@@ -3379,7 +3770,12 @@
      "caption": "At They Say That, we believe the best meals aren’t just about what’s on the tabl"
     }
    ],
-   "bio": "Thai Cooking\nSeasonal Ingredients\nBushwick, Brooklyn\n615 Wilson ave"
+   "bio": "Thai Cooking\nSeasonal Ingredients\nBushwick, Brooklyn\n615 Wilson ave",
+   "city": "Brooklyn",
+   "state": "NY",
+   "place_from": "source",
+   "lat": 40.6526,
+   "lng": -73.9497
   },
   {
    "handle": "wanyen.slc",
@@ -3423,7 +3819,12 @@
    "bio": "Your new fav Asian inspired Ice cream & Dessert Cafe\nMon-Tues: Closed\nWed-Thurs, Sun: 12–9:00PM\nFri-Sat: 12–10:00PM\n📍378 W Broadway Salt Lake City, UT",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "place_from": "event",
+   "lat": 40.7631,
+   "lng": -111.9019
   },
   {
    "handle": "whiskdtea",
@@ -3466,7 +3867,12 @@
    "bio": "Where Tradition Meets a Modern Twist ⋆\nNorthern Virginia-based\nHandcrafted matcha & specialty drinks\nFor any events & partnership inquiry email us",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.9042,
+   "lng": -77.0165
   },
   {
    "handle": "matelnabakes",
@@ -3554,7 +3960,12 @@
    "bio": "✨ Matcha that brings joy and love to all ✨ \nOwner: @raqisdmvdiary 🥰\nVA and MD (DMV based)📍\n12/05: @novanitemarket ❄️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.8629,
+   "lng": -77.3589
   },
   {
    "handle": "silhouette.coffee",
@@ -3642,7 +4053,12 @@
    "bio": "22nd Nov will be our last day before permanently closed \n📍114 N6 Williamsburg, NYC\n💌 reservation : online order : walk ins",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "bio",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "cravebyhali",
@@ -3741,7 +4157,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.728,
+   "lng": -84.4153
   },
   {
    "handle": "hotelsaintaugustine",
@@ -3785,7 +4206,12 @@
    "bio": "A 71-room hotel in the heart of Houston\nWith @perseidhtx \nPart of The Saint Collection™ @bunkhousehotels",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "harleyandstitch",
@@ -3997,7 +4423,12 @@
    "bio": "📍 San Antonio, TX\n👩🏻 Latina + Veteran Owned @marissasatx \nGovernment Hill | Closed Mondays & Tuesdays\n@pearlmarkets | Saturdays 9a-1p",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Antonio",
+   "state": "TX",
+   "place_from": "shop",
+   "lat": 29.4426,
+   "lng": -98.461
   },
   {
    "handle": "wearealchemycollective",
@@ -4085,7 +4516,12 @@
    "bio": "Leather designer • one-of-one bags made by hand\nBeginner leather workshops in SYD & NYC\n🔨 Next class: NYC • Sun 6 Dec\n🔨 Next class: SYD • Sat 12 Dec",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "citycovestudios",
@@ -4215,7 +4651,12 @@
    "bio": "Kelly ₍ •ᴗ•͈₎ ♡ | Roseville/Sacramento\nMade from scratch with organic sugar\nNo preorders.\nPop-up: 11/29 at 9 AM\nBloom & Brew\n411 18th st, Sacramento",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Roseville",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 38.7703,
+   "lng": -121.3196
   },
   {
    "handle": "mattematchabar",
@@ -4258,7 +4699,12 @@
    "bio": "⊹ @meetusatmellobun pop-up only: SAT - SUN\n⊹ in-house syrups + menu @mellobunbakery \n↓ private events Sacramento and beyond\n💌 mattematchabar@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Sacramento",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 38.5677,
+   "lng": -121.4682
   },
   {
    "handle": "cristalesdelrio",
@@ -4303,7 +4749,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Sacramento",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 38.5836,
+   "lng": -121.4798
   },
   {
    "handle": "teasguru",
@@ -4390,7 +4841,12 @@
    "bio": "For her taste. Her expression. Her world.\nStyle, hospitality + experiences\nAtlanta | Charlotte",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "sistahsweets",
@@ -4435,7 +4891,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-12",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Baltimore",
+   "state": "MD",
+   "place_from": "event",
+   "lat": 39.4028,
+   "lng": -76.7966
   },
   {
    "handle": "newberyst",
@@ -4479,7 +4940,12 @@
      "caption": "Guess what finally arrived at our café?! ☕️💚 The floors ✅ The coffee bar ✅ The "
     }
    ],
-   "bio": "Thai Specialty Coffee Roasters, Boston\n🥐 Weekend pop-up café & salt bread \n📍 10am-1pm at @merai.bar\n☕️ Retail | Wholesale | Workshop"
+   "bio": "Thai Specialty Coffee Roasters, Boston\n🥐 Weekend pop-up café & salt bread \n📍 10am-1pm at @merai.bar\n☕️ Retail | Wholesale | Workshop",
+   "city": "Boston",
+   "state": "MA",
+   "place_from": "bio",
+   "lat": 42.3386,
+   "lng": -71.0183
   },
   {
    "handle": "pie",
@@ -4523,7 +4989,12 @@
    "bio": "your real-life social networking app\ndownload ↓",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "event",
+   "lat": 41.9115,
+   "lng": -87.6775
   },
   {
    "handle": "creamedtx",
@@ -4568,7 +5039,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "searchinghighwithlo",
@@ -4611,7 +5087,12 @@
    "bio": "📍houston hot girl \ntravel, food, and cool things to do ✨\n💌Lauren@searchinghighwithlo.com\n56k on TikTok @searchinghighwithlo",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.768,
+   "lng": -95.3578
   },
   {
    "handle": "camaircases",
@@ -4655,7 +5136,12 @@
    "bio": "by @camillekutz ♡\nLos Angeles, California ★\n40% OFF SITEWIDE CODE BF40↴",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "amanarihouse",
@@ -4699,7 +5185,12 @@
      "caption": "NEXT EVENT 🌸 Join us Saturday October 17th for a morning of Rituals X Sarah Ley"
     }
    ],
-   "bio": "🌸 Elevating Miami Wellness \n👇Get your Ticket👇"
+   "bio": "🌸 Elevating Miami Wellness \n👇Get your Ticket👇",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "caphinmpls",
@@ -4743,7 +5234,12 @@
    "bio": "Minneapolis' first Vietnamese coffee truck & shop \n👩🏻‍💼 Woman & AAPI owned\n📍4503 France Ave S\n📍430 N 1st Ave Suite 140",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Minneapolis",
+   "state": "MN",
+   "place_from": "event",
+   "lat": 44.9212,
+   "lng": -93.3286
   },
   {
    "handle": "joyflowerpotnyc",
@@ -4787,7 +5283,12 @@
    "bio": "By @kels.inthegarden Vietnamese Owned /Flower & Coffee Shop | Wedding | Private Events \nLES / Williamsburg \n917-663-6388 / \n✉️hello@joyflowerpot.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "mysticmoonmarkets",
@@ -4832,7 +5333,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.5646,
+   "lng": -81.3427
   },
   {
    "handle": "sabzmatcha",
@@ -4877,7 +5383,12 @@
      "caption": "We’ll be at the Celestial Market this Saturday 10/10 from 1-6 pm, celebrating 8 "
     }
    ],
-   "bio": "🌱 sabz • adj • green in Dari \n🇦🇫 seattle & america’s 1st Afghan matcha cart\n💌 contact for bookings\n📍 next pop up: 12/5 @bellevue.aveda 11-4pm"
+   "bio": "🌱 sabz • adj • green in Dari \n🇦🇫 seattle & america’s 1st Afghan matcha cart\n💌 contact for bookings\n📍 next pop up: 12/5 @bellevue.aveda 11-4pm",
+   "city": "Bellevue",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6157,
+   "lng": -122.2037
   },
   {
    "handle": "cookbookcourtyard",
@@ -4921,7 +5432,12 @@
    "bio": "📍D.C. area markets & events\n🧺 Visit @shoptinybasket at @unionmarketdc \n💌 hello@cookbookcourtyard.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.9042,
+   "lng": -77.0165
   },
   {
    "handle": "vintagevintagevintage.dc",
@@ -4965,7 +5481,12 @@
    "bio": "Open every day | 1348 4th St NE | DC\nDC’s largest vintage collective of 15 curators of size & gender inclusive clothing & home decor. All sales final.",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington DC",
+   "state": "DC",
+   "place_from": "bio",
+   "lat": 38.9042,
+   "lng": -77.0165
   },
   {
    "handle": "foragercrafts",
@@ -5008,7 +5529,12 @@
    "bio": "a creative studio for gathering and making\nart studio + classes + shop + mobile events \nby the river in frogtown, los angeles\nwe gather wherever we go",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "celeste.matcha.haven",
@@ -5053,7 +5579,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington",
+   "state": "VA",
+   "place_from": "event",
+   "lat": 36.7402,
+   "lng": -81.9422
   },
   {
    "handle": "magnaye.sd",
@@ -5097,7 +5628,12 @@
    "bio": "Coming soon: Magnaye Coffee & Goods\n( mahg • nye • yeh )\nfka @ooocommunity",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 32.815,
+   "lng": -117.1356
   },
   {
    "handle": "potterychicago",
@@ -5141,7 +5677,12 @@
    "bio": "Building Chicago’s Pottery Community🌱\n💌 Blind Dates: @blinddatepottery\n🌙 Independent Study: @claymorechicago \n🌿 Hands-on Classes\n📍 1770 W Berteau Ave",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "bio",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "jiarencafe",
@@ -5186,7 +5727,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Francisco",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.7793,
+   "lng": -122.4193
   },
   {
    "handle": "4bidden4ruit",
@@ -5274,7 +5820,12 @@
      "caption": "We’re all ready for today’s class!! 🎨✨ Don’t forget to sign up ahead of time fo"
     }
    ],
-   "bio": "Matcha, reimagined as a ritual 🍵 Pause • check in • realign One whisk at a time Because caring for your mind is always in style 💚"
+   "bio": "Matcha, reimagined as a ritual 🍵 Pause • check in • realign One whisk at a time Because caring for your mind is always in style 💚",
+   "city": "San Francisco",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.7793,
+   "lng": -122.4193
   },
   {
    "handle": "shesinvited",
@@ -5319,7 +5870,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Minneapolis",
+   "state": "MN",
+   "place_from": "event",
+   "lat": 44.9633,
+   "lng": -93.2683
   },
   {
    "handle": "miamirunclub",
@@ -5363,7 +5919,12 @@
    "bio": "• 🏃‍♀️🏃‍♂️Where Strangers become Familia \n• Powered by @mannythephysio @305wellnessclub \n• 3 runs per week: join our broadcast channel in our bio",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "tastychomps",
@@ -5408,7 +5969,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.4087,
+   "lng": -81.2548
   },
   {
    "handle": "fujiyahawaii",
@@ -5453,7 +6019,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Honolulu",
+   "state": "HI",
+   "place_from": "event",
+   "lat": 21.3243,
+   "lng": -157.8476
   },
   {
    "handle": "cafe_monet_studio",
@@ -5498,7 +6069,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-06",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Austin",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 30.2986,
+   "lng": -97.7541
   },
   {
    "handle": "wynwood_marketplace",
@@ -5542,7 +6118,12 @@
      "caption": "OTRA VEZ NOS TOCÓ REPETIR! 🔴 The SIXTH EDITION of El Parche: Colombia Se Baila "
     }
    ],
-   "bio": "Welcome to the best of Miami in one place – drink, eat, shop & chill ✨"
+   "bio": "Welcome to the best of Miami in one place – drink, eat, shop & chill ✨",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "pipcoffeeclay",
@@ -5586,7 +6167,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-12",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Phoenix",
+   "state": "AZ",
+   "place_from": "event",
+   "lat": 33.5722,
+   "lng": -112.0901
   },
   {
    "handle": "thriftywhiskersvintage",
@@ -5675,7 +6261,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2026-12-19",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.9194,
+   "lng": -84.2821
   },
   {
    "handle": "atlchinatown",
@@ -5719,7 +6310,12 @@
    "bio": "Atlanta’s Original Chinatown since 1988 ✨🐉\nVend at Chinatown Friendsgiving Market (11/28) ⬇️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "kyotocoastmatcha",
@@ -5763,7 +6359,12 @@
    "bio": "📍 Little Italy • 2360 India St\nMon–Sun 9AM–3PM\n📍 Ocean Beach • 5013 Newport Ave\nMon-Sun 9AM–3PM\n📦 Wholesale Available",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 32.7291,
+   "lng": -117.1709
   },
   {
    "handle": "admaritea",
@@ -5807,7 +6408,12 @@
    "bio": "Sharing Modern Tea Culture Since 2007\nFounded by @adrienneaetkin",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 25.85,
+   "lng": -80.1922
   },
   {
    "handle": "saintsaidso",
@@ -5896,7 +6502,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
    "next_event": "2027-01-02",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.9101,
+   "lng": -76.9988
   },
   {
    "handle": "studio.bubby",
@@ -5984,7 +6595,12 @@
    "bio": "Take a trip to Tokyo without the jet lag🇯🇵\n📍934 Third Ave, Brooklyn, NY 11232",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "diablicos.coffee",
@@ -6028,7 +6644,12 @@
      "caption": "see you all this Saturday at citrusmrket 💫 special flavors + a cup bedazzling s"
     }
    ],
-   "bio": "🇺🇸🇵🇦 serving specialty coffee & matcha\n☕️: @cafeunidousa 🍵: @spirittea\n📍: Monday – Friday • 8am - 3pm"
+   "bio": "🇺🇸🇵🇦 serving specialty coffee & matcha\n☕️: @cafeunidousa 🍵: @spirittea\n📍: Monday – Friday • 8am - 3pm",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.4087,
+   "lng": -81.2548
   },
   {
    "handle": "merrimatcha",
@@ -6072,7 +6693,12 @@
    "bio": "🫶🏼 made with love from Wazuka, Japan\n📧 hello@merrimatcha.com\nnow available at @biritesf, @ricemarketdc, & @roseavebakery!",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.9042,
+   "lng": -77.0165
   },
   {
    "handle": "thebookloversmarket",
@@ -6115,7 +6741,12 @@
    ],
    "bio": "🎀Your favorite bookish market is here✨\n📆Dec. 12🎄🎅🏼🦌\n⏰11am-4pm\n📍1125 Providence St. HTX\n📚Curated by:@craftybymyra @prettylittlereads_htx",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Providence",
+   "state": "RI",
+   "place_from": "bio",
+   "lat": 41.8231,
+   "lng": -71.4188
   },
   {
    "handle": "radfestofficial",
@@ -6321,7 +6952,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.5401,
+   "lng": -81.3716
   },
   {
    "handle": "madewithmax",
@@ -6366,7 +7002,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-05",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.5401,
+   "lng": -81.3716
   },
   {
    "handle": "ivanhoe.farmers.market",
@@ -6784,7 +7425,12 @@
    ],
    "bio": "✨ Handcrafted treats, proudly made in Houston, TX\n💌 DM or text to order: 346-907-9628",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "aloha.matcha",
@@ -7200,7 +7846,12 @@
    ],
    "bio": "Hours 💫\nFriday - Monday 10am-5pm\nTuesday - Thursday Closed\n1143 Providence St, Houston, TX 77002\nFind us at @onli.io✨",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "haricotvert",
@@ -7579,7 +8230,12 @@
    ],
    "bio": "Made w/ Organic. Fair Trade. All Natural Ingredients.\n🍵Matcha ☕️ Coffee🧋Boba Tea\n🥐Salt Bread drop Fri-Sun \n📍inside L&L Market\n⏰Open Daily: 11am-8pm",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Nashville",
+   "state": "TN",
+   "place_from": "event",
+   "lat": 36.1718,
+   "lng": -86.785
   },
   {
    "handle": "gemoramatcha",
@@ -7622,7 +8278,12 @@
      "caption": ""
     }
    ],
-   "bio": "🍵 GEMORA MATCHA\n💚 The Green Gem from Japan 🇯🇵\n✨ The Finest Japanese Matcha.\nLaunching Soon."
+   "bio": "🍵 GEMORA MATCHA\n💚 The Green Gem from Japan 🇯🇵\n✨ The Finest Japanese Matcha.\nLaunching Soon.",
+   "city": "Charlottesville",
+   "state": "VA",
+   "place_from": "source",
+   "lat": 38.0377,
+   "lng": -78.4854
   },
   {
    "handle": "iriscoffeelab",
@@ -7666,7 +8327,12 @@
    "bio": "raleigh coffee shop + kitchen / hours: 8-5 daily (kitchen till 2p) / becoming something more / shop: @promethiumcoffee @framematcha @madeleineraleigh",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-27T02:16:21.577Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Raleigh",
+   "state": "NC",
+   "place_from": "source",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "matchahouse.nyc",
@@ -7709,7 +8375,12 @@
    ],
    "bio": "“UMAMI MATCHA” coming soon :)\nin pursuit of perfection, driven by community\nclosed sundays\ntues-fri 8a-6p, mon&sat 9a-6p\n203 e 10th st, ny",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "minsmatcha",
@@ -7753,7 +8424,12 @@
      "caption": "Will be forever grateful for the opportunity to share our story with dailyvitami"
     }
    ],
-   "bio": "Get obsessed with Min’s Matcha ready-to-drink teas--flavored all-natural, lightly-sweetened and universally delicious 💚🍵"
+   "bio": "Get obsessed with Min’s Matcha ready-to-drink teas--flavored all-natural, lightly-sweetened and universally delicious 💚🍵",
+   "city": "Largo",
+   "state": "FL",
+   "place_from": "source",
+   "lat": 27.9087,
+   "lng": -82.7742
   },
   {
    "handle": "nok108matcha",
@@ -7796,7 +8472,12 @@
    ],
    "bio": "𝗠𝗔𝗧𝗖𝗛𝗔 & 𝗗𝗘𝗦𝗦𝗘𝗥𝗧 𝗧𝗥𝗔𝗜𝗟𝗘𝗥 𝗖𝗔𝗙𝗘\n⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ ⁻ \n⠀⠀ ↓ 𝗙𝗜𝗡𝗗 𝗨𝗦 ↓",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Charlottesville",
+   "state": "VA",
+   "place_from": "event",
+   "lat": 38.0377,
+   "lng": -78.4854
   },
   {
    "handle": "SENBIRDTEA",
@@ -7815,7 +8496,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T00:59:42.578Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T00:59:42.578Z"
+   "unreadable_at": "2026-11-23T00:59:42.578Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "source",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "sundayculturehq",
@@ -7858,7 +8544,12 @@
    ],
    "bio": "A VILLAGE FOR CITY GIRLS \nLONDON & NYC — Curated gatherings and escapes for the culturally curious \nEmail: contact@sundayculture.org\nBy @in.my.season",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Brooklyn",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.7028,
+   "lng": -73.9868
   },
   {
    "handle": "thematchamrkt",
@@ -7901,7 +8592,12 @@
    ],
    "bio": "Atlanta's matcha playground ✨\n🍵Matcha cafe experience 11/21🍵\n💫made with @thechasenones",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "theliscoffee",
@@ -7944,7 +8640,12 @@
    ],
    "bio": "☕️ Specialty Coffee, Matcha, and Plant Cart 🌸🇬🇷\n📍 NJ/NYC \n🤍 Available to book for all events\n💌 hello@theliscoffee.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Hoboken",
+   "state": "NJ",
+   "place_from": "event",
+   "lat": 40.7453,
+   "lng": -74.0279
   },
   {
    "handle": "unovatea",
@@ -7988,7 +8689,12 @@
      "caption": "Fall is officially here, and so is your new seasonal obsession. 🍂🤎We’ve been b"
     }
    ],
-   "bio": "Tea, but Better \nMobile Teahouse | NJ/NYC\nWeddings| Private Events |Pop Ups\nvegan • kosher • organic\nWhere to find us ↓"
+   "bio": "Tea, but Better \nMobile Teahouse | NJ/NYC\nWeddings| Private Events |Pop Ups\nvegan • kosher • organic\nWhere to find us ↓",
+   "city": "Jersey City",
+   "state": "NJ",
+   "place_from": "source",
+   "lat": 40.7114,
+   "lng": -74.0648
   },
   {
    "handle": "drinkwakari",
@@ -8032,7 +8738,12 @@
      "caption": "the best is yet to come 👀 next event loadingggggggg"
     }
    ],
-   "bio": "everything, all in good taste \nsingle origin japanese matcha \n📩contact : jacq@drinkwakari.com"
+   "bio": "everything, all in good taste \nsingle origin japanese matcha \n📩contact : jacq@drinkwakari.com",
+   "city": "Brooklyn",
+   "state": "NY",
+   "place_from": "source",
+   "lat": 40.6526,
+   "lng": -73.9497
   },
   {
    "handle": "jinniesmalls",
@@ -8136,7 +8847,12 @@
    ],
    "bio": "Latina owned coffee shop ❦︎\nCafé + matcha + comunidad ☕️\n3024 Houston Ave, 77009\n708 Hogan St, 77009",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "colbysclothesmobile",
@@ -10502,7 +11218,12 @@
    ],
    "bio": "⭐️Ceremonial matcha cart serving first harvest single-origin matcha to Cape Cod & Boston\n🪽Fill out the form below for bookings",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "Boston",
+   "state": "MA",
+   "place_from": "bio",
+   "lat": 42.3386,
+   "lng": -71.0183
   },
   {
    "handle": "rsvpeventspace",
@@ -10545,7 +11266,12 @@
    ],
    "bio": "An intimate gathering space in the heart of Downtown Fullerton.\n- Closing our doors at the end of 2026!\nInquiries through contact form. PLEASE NO DMs",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "Fullerton",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 33.8857,
+   "lng": -117.928
   },
   {
    "handle": "roetheone",
@@ -10849,7 +11575,12 @@
    ],
    "bio": "Where Matcha and Coffee meet Beautiful Chaos in Orlando, FL. 🐈‍⬛🦇❤️‍🔥\n100% vegan.↓🗓️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 28.4087,
+   "lng": -81.2548
   },
   {
    "handle": "tazabarfl",
@@ -10868,7 +11599,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T10:33:15.919Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T10:33:15.919Z"
+   "unreadable_at": "2026-11-23T10:33:15.919Z",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "source",
+   "lat": 28.4087,
+   "lng": -81.2548
   },
   {
    "handle": "ariblogging",
@@ -10955,7 +11691,12 @@
    "hits": 4,
    "checks": 2,
    "cadence_hours": 24,
-   "notes": "q=\"matcha popup Orlando this weekend\"; city=Orlando"
+   "notes": "q=\"matcha popup Orlando this weekend\"; city=Orlando",
+   "city": "Tampa",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 27.9922,
+   "lng": -82.4591
   },
   {
    "handle": "amandaamanyy",
@@ -11158,7 +11899,12 @@
    ],
    "bio": "The Glutes | The Babez\nCommunity + RESULTS \nStrength training for women\nTampa, FL \nLocated @sparkmanwharf \nBook a session ⤵",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "Tampa",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 27.9701,
+   "lng": -82.4797
   },
   {
    "handle": "elliestu20",
@@ -11231,7 +11977,12 @@
    ],
    "bio": "Tampa Bay Matcha and Coffee Pop Up 🍵🌴☕️\nUji matcha • Clean Milks • Housemade Syrups 🍓🍌🫐\nMobile Pop-Up and Private Events 📩🫡",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "Tampa",
+   "state": "FL",
+   "place_from": "source",
+   "lat": 27.9701,
+   "lng": -82.4797
   },
   {
    "handle": "sirenatampa",
@@ -11274,7 +12025,12 @@
    ],
    "bio": "from sea, to city, and everywhere in between\nHOURS…\nMon-Closed | Tue:12-6 | Wed-Sat: 11-6 | Sun: 11-5\nOwner : @sydneyxlane\n3310 W Cypress St Tampa, FL",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "Tampa",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 27.9701,
+   "lng": -82.4797
   },
   {
    "handle": "alessandradileo",
@@ -11323,7 +12079,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T10:33:15.919Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T10:33:15.919Z"
+   "unreadable_at": "2026-11-23T10:33:15.919Z",
+   "city": "Charlotte",
+   "state": "NC",
+   "place_from": "source",
+   "lat": 35.209,
+   "lng": -80.831
   },
   {
    "handle": "thynwin",
@@ -11353,7 +12114,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"matcha popup New Orleans this weekend\"; city=New Orleans"
+   "notes": "q=\"matcha popup New Orleans this weekend\"; city=New Orleans",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.728,
+   "lng": -84.4153
   },
   {
    "handle": "fang.nyc",
@@ -11396,7 +12162,12 @@
    ],
    "bio": "Knitwear-Focused Unisex Label from New York City, Worldwide Shipping.\nHoliday Shop - RSVP link in bio\nDec 4-5, 168 Ludlow",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "bio",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "whoismeag",
@@ -11892,7 +12663,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"matcha pop up Cleveland\"; city=Cleveland"
+   "notes": "q=\"matcha pop up Cleveland\"; city=Cleveland",
+   "city": "Cleveland",
+   "state": "OH",
+   "place_from": "event",
+   "lat": 41.4785,
+   "lng": -81.6794
   },
   {
    "handle": "evefanysens123",
@@ -11907,7 +12683,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"matcha pop up Cleveland\"; city=Cleveland"
+   "notes": "q=\"matcha pop up Cleveland\"; city=Cleveland",
+   "city": "Cleveland",
+   "state": "OH",
+   "place_from": "event",
+   "lat": 41.4785,
+   "lng": -81.6794
   },
   {
    "handle": "cremesociety",
@@ -12025,7 +12806,12 @@
    "bio": "(づ๑•ᴗ•๑)づ🍵\n• 10% OFF SITEWIDE\n• next pop-up: sat 5 dec \n• pre-orders & wholesale available\n• grab your matcha here ⤵",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Cleveland",
+   "state": "OH",
+   "place_from": "event",
+   "lat": 41.4785,
+   "lng": -81.6794
   },
   {
    "handle": "_c",
@@ -12059,7 +12845,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"matcha popup Cleveland this weekend\"; city=Cleveland"
+   "notes": "q=\"matcha popup Cleveland this weekend\"; city=Cleveland",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "event",
+   "lat": 45.5263,
+   "lng": -122.6814
   },
   {
    "handle": "threecupsdeep",
@@ -12186,7 +12977,12 @@
    ],
    "bio": "The Matcha Bar at @shopdearsociety\nNow Open Wed-Sun 10:00-4:00 \n📍114 Southwest Blvd Kansas City, MO 64108",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Kansas City",
+   "state": "MO",
+   "place_from": "shop",
+   "lat": 39.0904,
+   "lng": -94.5854
   },
   {
    "handle": "the.matcha.barx",
@@ -12231,7 +13027,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"matcha pop up St. Louis\"; city=St. Louis"
+   "notes": "q=\"matcha pop up St. Louis\"; city=St. Louis",
+   "city": "Dallas",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 32.7935,
+   "lng": -96.8171
   },
   {
    "handle": "maro.matcha",
@@ -12413,7 +13214,12 @@
    ],
    "bio": "Join us under the redlights!\n📍5 Carter Green Suite 106 Carmel, IN 46032\nGet your founder membership now ⬇️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Carmel",
+   "state": "IN",
+   "place_from": "bio",
+   "lat": 39.9655,
+   "lng": -86.1484
   },
   {
    "handle": "cocos_matcha",
@@ -12680,7 +13486,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T10:33:15.919Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T10:33:15.919Z"
+   "unreadable_at": "2026-11-23T10:33:15.919Z",
+   "city": "Dallas",
+   "state": "TX",
+   "place_from": "source",
+   "lat": 32.7933,
+   "lng": -96.7665
   },
   {
    "handle": "elvnmatcha",
@@ -12990,7 +13801,12 @@
    ],
    "bio": "Tampa Iman 🍉 Tampa Bay\nSupporting local minority-owned businesses\n📩 tampaiman@yahoo.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Tampa",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 27.9701,
+   "lng": -82.4797
   },
   {
    "handle": "paytonmelphy",
@@ -13464,7 +14280,12 @@
    ],
    "bio": "Boston | ceremonial matcha 🍵\nbuilding third-space inspired by home\nfollow 3 jumbos🐘 opening a café from scratch",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Boston",
+   "state": "MA",
+   "place_from": "bio",
+   "lat": 42.3386,
+   "lng": -71.0183
   },
   {
    "handle": "bodyrokredondobeach",
@@ -13762,7 +14583,12 @@
    ],
    "bio": "Premium Japanese organic matcha & green tea from Shizuoka, our founder’s hometown🍵🇯🇵\nBased in SF Bay Area, CA🇺🇸\nSharing the Japanese “ocha” lifestyle💚",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "San Francisco",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 37.7793,
+   "lng": -122.4193
   },
   {
    "handle": "munchingwmunches",
@@ -13805,7 +14631,12 @@
    ],
    "bio": "⋆ munchin & more\n⋆ Currently: Bay Area 🌁\n⋆ Dm or email for collabs!! 😊🤝\n⋆ munchingwmunches@gmail.com 💌",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "San Francisco",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 37.7793,
+   "lng": -122.4193
   },
   {
    "handle": "soulsip.us",
@@ -13889,7 +14720,12 @@
    ],
    "bio": "Latin inspired craft coffee\nLocations📍\n400 San Benito St Suite 104, Hollister\n1759 Technology Dr Ste 10, San Jose",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "San Jose",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 37.296,
+   "lng": -121.8146
   },
   {
    "handle": "matcha_catco",
@@ -13946,7 +14782,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 24,
-   "notes": "q=\"matcha pop up december\""
+   "notes": "q=\"matcha pop up december\"",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 32.815,
+   "lng": -117.1356
   },
   {
    "handle": "koffeekollectivesg",
@@ -14109,7 +14950,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-03",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Raleigh",
+   "state": "NC",
+   "place_from": "shop",
+   "lat": 35.7771,
+   "lng": -78.6396
   },
   {
    "handle": "adventurous_anders",
@@ -14377,7 +15223,12 @@
    ],
    "bio": "📍 Charlotte's go-to for what to do\n🍔 eats, hidden gems & activities\n🏆 Voted Best Creator/IG 2025\n👀 check stories daily\nMore links👇🏻",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Charlotte",
+   "state": "NC",
+   "place_from": "bio",
+   "lat": 35.209,
+   "lng": -80.831
   },
   {
    "handle": "matchamami.au",
@@ -14493,7 +15344,12 @@
    ],
    "bio": "✨ You’ve made it home\nParisian studio, Miami energy 🌿\nHot Yoga • Pilates • Workshops • Cold Plunge\nDowntown 247 SE 1st Street, 33131",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "ninetyfourmatcha",
@@ -14566,7 +15422,12 @@
    "hits": 2,
    "checks": 1,
    "cadence_hours": 24,
-   "notes": "q=\"#matchapopup Atlanta\"; city=Atlanta"
+   "notes": "q=\"#matchapopup Atlanta\"; city=Atlanta",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "event",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "xoxo.lovematcha",
@@ -15541,7 +16402,12 @@
    ],
    "bio": "Open every Wed-Sat 10-5pm. Authentic Japanese confectionery shop in Houston,TX.🇺🇸🇯🇵 (in Daido market) Mochi and Matcha drinks and more! 手作りの日本の和菓子です。",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "whiskdbyfrank",
@@ -15583,7 +16449,12 @@
    ],
    "bio": "handwhiskd 🐱\n📍dfw | veteran-owned 🇵🇭\ndm for inquires\n🗓️ 12/5: Indy Clover Plano\nsee pinned for next pop up",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Plano",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 33.0508,
+   "lng": -96.7479
   },
   {
    "handle": "edc_lasvegas",
@@ -15668,7 +16539,12 @@
    ],
    "bio": "🍜 Your Asian Eats Neighbor \n📍 Columbus, OH\n🧭 HKG 🇭🇰 -> SBN 🇺🇸 -> CMH 🇺🇸 \n⭐️ Founded @beconnectedcolumbus",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Columbus",
+   "state": "OH",
+   "place_from": "bio",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "no.table.manners",
@@ -15770,7 +16646,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"matcha pop up Oakland CA\"; city=Oakland"
+   "notes": "q=\"matcha pop up Oakland CA\"; city=Oakland",
+   "city": "Oakland",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.8399,
+   "lng": -122.2594
   },
   {
    "handle": "hermatchaplace",
@@ -15813,7 +16694,12 @@
    ],
    "bio": "Here for all your matcha cravings + more\nPop ups, Private events, Weddings , Corporate etc!\n📍Columbus\n🌟: Pick Up link in bio \n📧: Inquiries below⤵️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Columbus",
+   "state": "OH",
+   "place_from": "bio",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "nterdex01",
@@ -15856,7 +16742,12 @@
    ],
    "bio": "Your very own Columbus Foodie Ya Boy Dex. Travel content and food content. Email or DM for inquiries NternationalDex@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Columbus",
+   "state": "OH",
+   "place_from": "bio",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "eatwithaysha",
@@ -15899,7 +16790,12 @@
    ],
    "bio": "📍Columbus OH + Occasional trips outside Cbus \n✨ Keeping you hungry through delicious recommendations \n📩DM to collab\nFollow me on TikTok @eatwithaysha",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Columbus",
+   "state": "OH",
+   "place_from": "bio",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "winnwinncafe",
@@ -16196,7 +17092,12 @@
    ],
    "bio": "Pop-up cafe hosted at our friends’ homes in NYC & beyond. Next cafe loading…\n— atourfriends@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "bio",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "nataliekching",
@@ -16269,7 +17170,12 @@
    ],
    "bio": "Matcha pop-up\n📍DALLAS, TX\n🏳️‍🌈🇲🇽🇵🇸\nUpcoming Events⬇️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "DALLAS",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 32.7933,
+   "lng": -96.7665
   },
   {
    "handle": "inv8.hair",
@@ -17796,7 +18702,12 @@
    "bio": "Discover the best of Jackson, MS! 🌟\n📍 Hidden gems, must-see spots & events\n🍴 Foodie finds & local favorites\n🗺️ Your guide to exploring the city",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Jackson",
+   "state": "MS",
+   "place_from": "bio",
+   "lat": 32.3158,
+   "lng": -90.2129
   },
   {
    "handle": "eykkm",
@@ -17988,7 +18899,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "q=\"Washington DC matcha cart OR matcha stand\"; city=Washington DC"
+   "notes": "q=\"Washington DC matcha cart OR matcha stand\"; city=Washington DC",
+   "city": "Washington",
+   "state": "DC",
+   "place_from": "event",
+   "lat": 38.9042,
+   "lng": -77.0165
   },
   {
    "handle": "lumamatchabarep",
@@ -18033,7 +18949,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
    "profile_picture_at": "2026-11-29T17:25:02.094Z",
-   "next_event": "2026-11-29"
+   "next_event": "2026-11-29",
+   "city": "El Paso",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 31.8478,
+   "lng": -106.4311
   },
   {
    "handle": "rushcycle_elpasoeast",
@@ -18121,7 +19042,12 @@
    "bio": "Certified Esthetician & Skin Specialist | Under MD \nEl Paso, TX📍 3624 Joe Battle Suite-113 \nMon-Sat 8:30AM-1:30PM 🗓️\n💖 Habló Español | Booking Link ⬇️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "El Paso",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 31.8478,
+   "lng": -106.4311
   },
   {
    "handle": "heyitsjaaaneelita",
@@ -18180,7 +19106,12 @@
    "bio": "Buena Matcha - The Deserts First Matcha Bar \n73833 El Paseo Dr. Palm Desert CA\n@nekohama Ceremonial A1 Matcha&Houjicha\nOpen Everyday 8am-5pm",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Palm Desert",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 33.7195,
+   "lng": -116.3763
   },
   {
    "handle": "rhythmn_motion",
@@ -18645,7 +19576,12 @@
    ],
    "bio": "NY + LA\nSave Our Planet 🌎 \nNo Single-Use Plastic ♻️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T18:18:26.283Z"
+   "graph_error_at": "2026-11-26T18:18:26.283Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "source",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "nationalmatchaday",
@@ -18982,7 +19918,12 @@
    "bio": "⚡️ | A Ceremony for your soul LA/Miami \n🇯🇵 | Premium Matcha Green Tea 🍵 \n🌱 | Plant based Energy\n⛩ | Wholesale inquiries info@yodhamatcha.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "nyccoffeeshop",
@@ -19102,7 +20043,12 @@
    "bio": "Tea, coffee & pastries — reimagined.\nFind your flow in NYC ↓",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "bio",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "teaandtreats",
@@ -19759,7 +20705,12 @@
    "bio": "ナナズグリーンティー /nana’s green tea\nNo.1 Matcha Cafe from Tokyo, Japan\n📍1250 Broadway, New York, NY 10001",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "bio",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "sohomatcha",
@@ -19885,7 +20836,12 @@
    "bio": "YOUR TEA RITUAL\n🇯🇵 from family-owned Farm, in Uji, Kyoto\n🍵 the finest Japanese Tea and Matcha",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "shop",
+   "lat": 40.7375,
+   "lng": -73.9897
   },
   {
    "handle": "talkedaboutsomeadultstuff",
@@ -20201,7 +21157,12 @@
    "bio": "Balance the Unbalanced\nMon to Fri — 8 - 5\nSat to Sun — 8 - 6",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 34.0581,
+   "lng": -118.2937
   },
   {
    "handle": "matchacore",
@@ -20512,7 +21473,12 @@
    "bio": "Organic coffee roaster, wholesaler & retailer. \nLos Angeles & New York cafe hours: \n7am-5pm Monday - Thursday\n7am-6pm Friday - Sunday",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "likeafriendsaid",
@@ -20599,7 +21565,12 @@
    "bio": "Japanese Green Tea + Matcha cafe in DTLA\nSTORE HOURS:\nMonday:CLOSED\nTuesday-Thursday:11:30-4pm\nFriday & Saturday:11:30-8pm\nSunday:11:30-5pm",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 34.047,
+   "lng": -118.2386
   },
   {
    "handle": "stickers",
@@ -21652,7 +22623,12 @@
    "bio": "Trinkets and Stationery🍮\nHave a special request? DM 💌\nWeekly Drops🍡\nShipping from Miami, FL 📍\nLatina and Women Owned\nEst. 2023",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T18:18:26.283Z",
-   "profile_picture_at": "2026-11-29T17:25:02.094Z"
+   "profile_picture_at": "2026-11-29T17:25:02.094Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "chicagoland",
@@ -22518,7 +23494,12 @@
    ],
    "bio": "livin la vida Matcha Cita! 🍵\nTikTok: MatchaCitaChi 🎞️\nFulton Market {1017 W Lake St}📍",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "shop",
+   "lat": 41.8854,
+   "lng": -87.6529
   },
   {
    "handle": "jeffrey.barista",
@@ -22621,7 +23602,12 @@
    ],
    "bio": "Chicago | New York\nCafé of latte art champion Hiroshi Sawada x Hogsalt. Est. 2015",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "bio",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "logansquarecafe",
@@ -23538,7 +24524,12 @@
    ],
    "bio": "Two best friends. Two families. One love for matcha. \nPop-Ups • Catering • Private Events\n📍 Houston, Texas\n📧 For inquiries: ahrymatcha@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "fressocafe",
@@ -23704,7 +24695,12 @@
    ],
    "bio": "☕️ Specialty Coffee Shop\n•\n📍Memorial - 7am - 11pm / Sat&Sun 9am-11pm \n📍POST Houston 8am - 8pm daily",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "preemosbakeshop",
@@ -23970,7 +24966,12 @@
    ],
    "bio": "Ann•Keh•Lo—Kah•hawa \n🇹🇿Tanzanian Coffee/ Japanese Matcha Bar\n📍 5333 Westheimer Rd Houston, Texas",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "happysipshtx",
@@ -24445,7 +25446,12 @@
    ],
    "bio": "SIP OF MATCHA ♡\n抹茶 matcha\nmatcha & coffee ୨୧\nCross streets 63rd Ave & camelback\n⌂ Phoenix, AZ",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Phoenix",
+   "state": "AZ",
+   "place_from": "bio",
+   "lat": 33.5722,
+   "lng": -112.0901
   },
   {
    "handle": "cafemollie",
@@ -24487,7 +25493,12 @@
    ],
    "bio": "COFFEE • MATCHA • TEA\n6031 N. 16th St. Suite 5, Phoenix, AZ 85016",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Phoenix",
+   "state": "AZ",
+   "place_from": "bio",
+   "lat": 33.5722,
+   "lng": -112.0901
   },
   {
    "handle": "the_grindinaz",
@@ -25464,7 +26475,12 @@
    ],
    "bio": "COFFEE•TEA•BANH MI•DESSERTS\n📍225 N 11th St Philadelphia, PA  19107\nMonday - Sunday 9am - 7pm",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Philadelphia",
+   "state": "PA",
+   "place_from": "bio",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "cadamananacafe",
@@ -25506,7 +26522,12 @@
    ],
    "bio": "Mobile Café in Philadelphia\nLatte • Espresso • Matcha\nBook us for your next event! \n✉️ info@cadamananacafe.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Philadelphia",
+   "state": "PA",
+   "place_from": "bio",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "parisbaguette",
@@ -25544,7 +26565,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Philadelphia",
+   "state": "PA",
+   "place_from": "shop",
+   "lat": 39.9554,
+   "lng": -75.1545
   },
   {
    "handle": "vegandonuts",
@@ -25625,7 +26651,12 @@
    ],
    "bio": "⭐️ Philadelphia’s 1st Vietnamese specialty coffee roaster and cafe :)\n⭐️ James Beard nominated\n⭐️ Wed-Mon | 8AM-4PM | Closed Tuesdays",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Philadelphia",
+   "state": "PA",
+   "place_from": "bio",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "baristalife",
@@ -25847,7 +26878,12 @@
    ],
    "bio": "🍵 Living for matcha & sharing my reviews\n📍Philly-based, sipping around the world",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Philadelphia",
+   "state": "PA",
+   "place_from": "bio",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "camelliacoffeehouse",
@@ -26123,7 +27159,12 @@
    ],
    "bio": "Japan’s most exceptional teas | “revelatory” - NYTimes | 70 Greenpoint Ave | 38 Norman Ave | 4677 Hollywood Blvd LA (inquiries contact@kettl.co)",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 34.1009,
+   "lng": -118.2911
   },
   {
    "handle": "bluestonelane",
@@ -27319,7 +28360,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Dearborn",
+   "state": "MI",
+   "place_from": "event",
+   "lat": 42.3131,
+   "lng": -83.2115
   },
   {
    "handle": "dimamatcha",
@@ -27362,7 +28408,12 @@
    ],
    "bio": "Speciality matcha cart\nPop ups, private events, corporate, and more🍵\nBased in Chicago\nNext pop up: 9/26 @ 1899 2nd St., Highland Park\n💌 inquire below",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "source",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "yayasmatcha_mn",
@@ -27377,7 +28428,12 @@
    "hits": 0,
    "checks": 1,
    "cadence_hours": 72,
-   "notes": "Minneapolis, MN | wave4 midwest sweep: Yaya's Matcha, matcha pop-up brand (TikTok) | evidence: https://www.tiktok.com/@yayasmatcha_mn/photo/7702193758837755149,"
+   "notes": "Minneapolis, MN | wave4 midwest sweep: Yaya's Matcha, matcha pop-up brand (TikTok) | evidence: https://www.tiktok.com/@yayasmatcha_mn/photo/7702193758837755149,",
+   "city": "Minneapolis",
+   "state": "MN",
+   "place_from": "source",
+   "lat": 44.9633,
+   "lng": -93.2683
   },
   {
    "handle": "lattelab.official",
@@ -27420,7 +28476,12 @@
    ],
    "bio": "luxury mobile espresso & matcha cart\nweddings • corporate • private events\nnext pop-up: 11/25 lululemon at briargate pkwy co springs\nInquire Below 💫",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Denver",
+   "state": "CO",
+   "place_from": "source",
+   "lat": 39.7619,
+   "lng": -104.8811
   },
   {
    "handle": "yujomatcha",
@@ -27439,7 +28500,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "source",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "alivecoffeeandmore",
@@ -27483,7 +28549,12 @@
    "bio": "#1 Wellness #Coffee & #Matcha\nSpecialty Organic Elevated drinks \nEvents | Popups | Brand Activation\nCurbside Pickup & Delivery Orders👇",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "next_event": "2026-11-29"
+   "next_event": "2026-11-29",
+   "city": "Tampa",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 27.9701,
+   "lng": -82.4797
   },
   {
    "handle": "centralmatcha",
@@ -27528,7 +28599,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-11-29",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Austin",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 30.2998,
+   "lng": -97.7027
   },
   {
    "handle": "tokicha",
@@ -27547,7 +28623,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Plano",
+   "state": "TX",
+   "place_from": "source",
+   "lat": 33.0508,
+   "lng": -96.7479
   },
   {
    "handle": "pinkmatchabar",
@@ -27589,7 +28670,12 @@
    ],
    "bio": "♡︎ Home Based Barista • Pick up only \n♡︎ Iced matcha \n♡︎ Irving Tx | DFW 75060\n♡︎ Zelle ONLY\n♡︎ Open",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Fort Worth",
+   "state": "TX",
+   "place_from": "source",
+   "lat": 32.782,
+   "lng": -97.3486
   },
   {
    "handle": "saintcloudmatcha",
@@ -27631,7 +28717,12 @@
    ],
    "bio": "matcha & coffee club\nokumidori matcha from uji, Kyoto & Yame, Fukuoka\nexceptional cold brew\nsan antonio pop-up (for now)",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "San Antonio",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.4628,
+   "lng": -98.5246
   },
   {
    "handle": "brew.and.bloom",
@@ -27650,7 +28741,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Fort Worth",
+   "state": "TX",
+   "place_from": "source",
+   "lat": 32.782,
+   "lng": -97.3486
   },
   {
    "handle": "airamatchastudio",
@@ -27669,7 +28765,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "St. Louis",
+   "state": "MO",
+   "place_from": "source",
+   "lat": 38.6357,
+   "lng": -90.2446
   },
   {
    "handle": "drinkmikamatcha",
@@ -27712,7 +28813,12 @@
    ],
    "bio": "a little matcha made by mika 🍵🌸 \n🇵🇭 owned: @mikaelah.jc \n📍DMV \nNext popup: @filocaferockville \nbusiness inquiries: mikaelahjc.business@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Rockville",
+   "state": "MD",
+   "place_from": "event",
+   "lat": 39.0837,
+   "lng": -77.1556
   },
   {
    "handle": "glimpsematchapopup",
@@ -27756,7 +28862,12 @@
    "bio": "🌸 only house-made syrups\n🎀 Nov 13 - Dec 31 \n🫶🏻 thu - sun from 10 am to 6pm\n📍 433 NW 10th Ave Portland OR\n💌glimpsecoffeecart@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "next_event": "2026-11-29"
+   "next_event": "2026-11-29",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "event",
+   "lat": 45.5263,
+   "lng": -122.6814
   },
   {
    "handle": "sondermatchapdx",
@@ -27798,7 +28909,12 @@
    ],
    "bio": "Matcha Pop up in PDX by @thematchagorl \n11/28 @ramenkoku",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "event",
+   "lat": 45.5205,
+   "lng": -122.6617
   },
   {
    "handle": "hojiteastudio",
@@ -27842,7 +28958,12 @@
    "bio": "where tea heritage meets modern creativity\n ↓ upcoming pop-ups\nwhisking in progress…temporary hibernation…",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Beaverton",
+   "state": "OR",
+   "place_from": "event",
+   "lat": 45.4841,
+   "lng": -122.8041
   },
   {
    "handle": "standardmatcha",
@@ -27885,7 +29006,12 @@
    ],
    "bio": "Matcha & Wagashi\nResidency: @orangegoosecoffee \ntuesdays |  11 a m - 5 p m\nfridays     |  6 p m  - 10p m",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6193,
+   "lng": -122.3515
   },
   {
    "handle": "saintcha.co",
@@ -27928,7 +29054,12 @@
    ],
    "bio": "▫️Nov 27 - 29 • @geekcraftexpo | Hanger 30 • Magnuson Park |\n▫️Nov 30 • @solidcore Capitol Hill | 11 AM - 2 PM |\n📨 contact@saintcha.com for collab",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6767,
+   "lng": -122.3168
   },
   {
    "handle": "frolic.cafe",
@@ -27947,7 +29078,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6505,
+   "lng": -122.3508
   },
   {
    "handle": "teesmatcha25",
@@ -27989,7 +29125,12 @@
    ],
    "bio": "📍 Seattle, WA\nMatcha catering for weddings, birthdays , corporate or any private events. \nAAPI Women-owned business\n📧 sip.matcha25@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6193,
+   "lng": -122.3515
   },
   {
    "handle": "latte_syndrome",
@@ -28008,7 +29149,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Oakland",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.8475,
+   "lng": -122.2612
   },
   {
    "handle": "rebelbunnymatcha",
@@ -28085,7 +29231,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Nashville",
+   "state": "TN",
+   "place_from": "event",
+   "lat": 36.1718,
+   "lng": -86.785
   },
   {
    "handle": "fuelpdx",
@@ -28104,7 +29255,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T08:33:15.837Z",
    "unreadable_prior": "candidate",
-   "unreadable_at": "2026-11-23T08:33:15.837Z"
+   "unreadable_at": "2026-11-23T08:33:15.837Z",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "source",
+   "lat": 45.537,
+   "lng": -122.65
   },
   {
    "handle": "caribeandco",
@@ -28148,7 +29304,12 @@
    "bio": "🇯🇲Caribbean-inspired Flavored Syrups \n🍹Use in coffee, cocktails, matcha\n🛒Online, In Stores, on @amazon \n📖 @foodandwine @essence\nShop Our Recipe Book⬇️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "next_event": "2026-12-01"
+   "next_event": "2026-12-01",
+   "city": "Boston",
+   "state": "MA",
+   "place_from": "event",
+   "lat": 42.3386,
+   "lng": -71.0183
   },
   {
    "handle": "dewcaffeinecart",
@@ -28190,7 +29351,12 @@
    ],
    "bio": "Welcome 👋🏾\nThe sweetest sip of your day!\nChic pop-up café ☎️🍵\n📍NYC | Inquiries & Bookings here ↓\n💌Dew.caffeinecart@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "joon.miami",
@@ -28233,7 +29399,12 @@
    ],
    "bio": "Good things take time 🤍\nNow taking pick up orders in Kendall! 🌷\n✉️ Jooncafemiami@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "kaphemuna",
@@ -28277,7 +29448,12 @@
    "bio": "coffee & matcha pop-up\n@imstill.developing (11/28) 11A-4P\n@goldenmakersmarket (12/6) 12-5P\nPRE ORDER CANS: link in bio",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T22:16:22.066Z",
-   "next_event": "2026-12-06"
+   "next_event": "2026-12-06",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 32.815,
+   "lng": -117.1356
   },
   {
    "handle": "partea.nyc",
@@ -28320,7 +29496,12 @@
    ],
    "bio": "taiwan night market, reimagined ⚡️\neat • drink • play\nstreet food • boba • arcade • tcg\n📍 NYC: Union Square\n📍 LA: @partea.la @partea.xp",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "event",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "to.mecafe",
@@ -28364,7 +29545,12 @@
    "bio": "🍃 Farm Direct Matcha & Hojicha from Uji, Kyoto\n🍵Pop-ups in Charlotte,NC\n📍12/2: VSA Study Night UNCC Cone 113 | 5:30pm-7:30pm",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Charlotte",
+   "state": "NC",
+   "place_from": "source",
+   "lat": 35.209,
+   "lng": -80.831
   },
   {
    "handle": "peninsula_town_center",
@@ -29278,7 +30464,12 @@
    ],
    "bio": "Calm is the new caffeine 🍵\nJapanese-farmed matcha & tea\nUpcoming Events:\n11/15 1030-130pm Aubergine, Willy St East\n11/22 1130-130pm\n📍 Madison, WI",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "Madison",
+   "state": "WI",
+   "place_from": "bio",
+   "lat": 43.0878,
+   "lng": -89.4299
   },
   {
    "handle": "barrieontario",
@@ -31375,7 +32566,12 @@
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-26T20:16:20.752Z",
    "next_event": "2026-12-19",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "San Antonio",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.4628,
+   "lng": -98.5246
   },
   {
    "handle": "wolfpointdistilling",
@@ -31874,7 +33070,12 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-23T22:58:48.402Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-23T22:58:48.402Z"
+   "unreadable_at": "2026-11-23T22:58:48.402Z",
+   "city": "Raleigh",
+   "state": "NC",
+   "place_from": "event",
+   "lat": 35.789,
+   "lng": -78.6586
   },
   {
    "handle": "sacred_cacao_ceremony_shamanic_awakening_energy_events",
@@ -32122,7 +33323,12 @@
    ],
    "bio": "🍵 reimagine matcha\n📍 164 Ludlow St, NYC\n🕙 10am-8pm",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T20:16:20.752Z"
+   "graph_error_at": "2026-11-26T20:16:20.752Z",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "bio",
+   "lat": 40.6627,
+   "lng": -73.9387
   },
   {
    "handle": "muji",
@@ -32988,7 +34194,12 @@
    ],
    "bio": "Houston’s fragrance destination 🤍✨We ship nation wide📦\n•Book Our Perfume Cart Experience for Your Event•\nClick below for our Address and Website ⤵️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T00:16:21.534Z"
+   "graph_error_at": "2026-11-27T00:16:21.534Z",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "bestowbakedgoods",
@@ -33158,7 +34369,12 @@
    "bio": "Artisan and craft desserts 🍰\n1881 Lake Pine Drive, Cary location \n2010 S Main St #404, Wake Forest location\n911 N West St Suite 107, Raleigh location",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-27T02:16:21.577Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Cary",
+   "state": "NC",
+   "place_from": "bio",
+   "lat": 35.7813,
+   "lng": -78.8234
   },
   {
    "handle": "brewcoffeebar_nc",
@@ -33202,7 +34418,12 @@
    "bio": "McNeill Pointe & Cary: \nWeekdays 7:30am-6pm\nWeekends 8am-6pm\nLocally owned. Community driven",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-27T02:16:21.577Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Cary",
+   "state": "NC",
+   "place_from": "bio",
+   "lat": 35.7813,
+   "lng": -78.8234
   },
   {
    "handle": "blackwhiteroasters",
@@ -33290,7 +34511,12 @@
    "bio": "You have a story.\nYou have a context.\nMost importantly, you are welcome at White Oak Coffee.\nLocated inside @crosspointecary and Northwest Cary YMCA",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
    "graph_error_at": "2026-11-27T02:16:21.577Z",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "city": "Cary",
+   "state": "NC",
+   "place_from": "bio",
+   "lat": 35.7813,
+   "lng": -78.8234
   },
   {
    "handle": "kinoko_sushi",
@@ -33381,7 +34607,9 @@
    "state": "NC",
    "schedule_url": "https://www.shopvillagedistrict.com/events/",
    "schedule_kind": "website",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "downtownraleighalliance",
@@ -33428,7 +34656,9 @@
    "role": "host",
    "city": "Raleigh",
    "state": "NC",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "durhamfarmersmkt",
@@ -33497,7 +34727,9 @@
    "address": "501 Foster St, Durham, NC 27701",
    "schedule_url": "https://durhamcentralpark.org/?post_type=tribe_events&ical=1&eventDisplay=list",
    "schedule_kind": "ics",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "lat": 35.9779,
+   "lng": -78.8981
   },
   {
    "handle": "boxyardrtp",
@@ -33547,7 +34779,9 @@
    "address": "900 Park Offices Dr, Durham, NC 27713",
    "schedule_url": "https://boxyard.rtp.org/calendar/",
    "schedule_kind": "website",
-   "profile_picture_at": "2026-11-29T19:25:01.990Z"
+   "profile_picture_at": "2026-11-29T19:25:01.990Z",
+   "lat": 35.9779,
+   "lng": -78.8981
   },
   {
    "handle": "melon_matcha",
@@ -33754,7 +34988,12 @@
    ],
    "bio": "CommonWealth is an uncommon San Antonio coffeehouse dedicated to brewing the best coffee while serving the most delicious French-inspired pastries.",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "San Antonio",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.4628,
+   "lng": -98.5246
   },
   {
    "handle": "moka_co",
@@ -34018,7 +35257,12 @@
    ],
    "bio": "UPCOMING POPUP THIS FRIDAY 11/20!\n✦ based in Sacramento, CA\n✦ KARA means \"friend\"\n✦ DM for collabs | catering | events￼\n✦ karacafeusa@gmail.com",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T19:25:02.038Z"
+   "graph_error_at": "2026-11-27T19:25:02.038Z",
+   "city": "Sacramento",
+   "state": "CA",
+   "place_from": "bio",
+   "lat": 38.5677,
+   "lng": -121.4682
   },
   {
    "handle": "freematcha",
@@ -35715,7 +36959,12 @@
    ],
    "bio": "📍Fort Worth, TX\n🍵 Tag us in your drinks ☺️🫶🏽\n🧋Iced Coffee & Matcha Bar\nDM for Events & Birthdays ✨",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T20:25:02.259Z"
+   "graph_error_at": "2026-11-27T20:25:02.259Z",
+   "city": "Fort Worth",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 32.782,
+   "lng": -97.3486
   },
   {
    "handle": "puertorico",
@@ -38539,7 +39788,12 @@
    ],
    "bio": "Bayonne, NJ’s 1st Official Mobile Cafe ☀️\nFilipino-Japanese Specialty Drinks 🇵🇭🇯🇵\nSpecialty Coffee • Matcha • Hojicha\nPop-Ups & Private Events | NJ + NYC",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Bayonne",
+   "state": "NJ",
+   "place_from": "bio",
+   "lat": 40.6625,
+   "lng": -74.1102
   },
   {
    "handle": "tulum",
@@ -39414,7 +40668,12 @@
    ],
    "bio": "Over one million cups served. Follow along as we move into our next chapter ♥️",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T20:25:02.259Z"
+   "graph_error_at": "2026-11-27T20:25:02.259Z",
+   "city": "Portland",
+   "state": "OR",
+   "place_from": "shop",
+   "lat": 45.5194,
+   "lng": -122.681
   },
   {
    "handle": "copenhagenpride",
@@ -39828,7 +41087,12 @@
    ],
    "bio": "memphis matcha slow bar\n★ ceremonial grade always\nyours, mine…..우리\n606 N Main St",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-26T22:16:22.066Z"
+   "graph_error_at": "2026-11-26T22:16:22.066Z",
+   "city": "Memphis",
+   "state": "TN",
+   "place_from": "shop",
+   "lat": 35.1613,
+   "lng": -90.0463
   },
   {
    "handle": "soulcafe",
@@ -39974,7 +41238,12 @@
    ],
    "bio": "Boston matcha pop-up\n4g first-harvest matcha · oat milk · hand-whisked\n📍 we’ll be returning next yr :) \n💌 DM or email for vendor & catering inquiries",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T20:25:02.259Z"
+   "graph_error_at": "2026-11-27T20:25:02.259Z",
+   "city": "Boston",
+   "state": "MA",
+   "place_from": "bio",
+   "lat": 42.3386,
+   "lng": -71.0183
   },
   {
    "handle": "macarons",
@@ -40345,7 +41614,12 @@
    ],
    "bio": "(DAH-meh)\n                                        • You Deserve Better •\nTues - Sat 9-3\nLocated Inside @greyscalebarbers\nFramingham, MA",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T20:25:02.259Z"
+   "graph_error_at": "2026-11-27T20:25:02.259Z",
+   "city": "Framingham",
+   "state": "MA",
+   "place_from": "bio",
+   "lat": 42.3079,
+   "lng": -71.4362
   },
   {
    "handle": "nanthai_herndon",
@@ -42247,7 +43521,12 @@
    ],
    "bio": "Natural Beard Care, Skincare, & Grooming \nU.S. Shipping & Local Order Pickup \nAtlanta, GA",
    "graph_error": "Graph API HTTP 400: Unsupported get request. Object with ID '17841409304705072' does not exist, cannot be loaded due to missing permissions, or does not support",
-   "graph_error_at": "2026-11-27T05:16:21.576Z"
+   "graph_error_at": "2026-11-27T05:16:21.576Z",
+   "city": "Atlanta",
+   "state": "GA",
+   "place_from": "bio",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "charmbar",
@@ -42976,7 +44255,12 @@
      "caption": "buy any 2 items = 1 free bear. please take them, they’re staring at customers 🧸"
     }
    ],
-   "bio": "Matcha café in the heart of Chinatown\n🍦 Soft Serve & Beverages 🍵\n⏰: Mon-Thu 10am-9pm; Fri-Sun 10am-10pm\n📍6650 Corporate Dr suite E-1 Houston, TX 77036"
+   "bio": "Matcha café in the heart of Chinatown\n🍦 Soft Serve & Beverages 🍵\n⏰: Mon-Thu 10am-9pm; Fri-Sun 10am-10pm\n📍6650 Corporate Dr suite E-1 Houston, TX 77036",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "bio",
+   "lat": 29.7857,
+   "lng": -95.3888
   },
   {
    "handle": "trophycoffeeandtea",
@@ -43482,7 +44766,12 @@
      "caption": "Whoever came up with the mochi cheesecakes deserves a forehead kiss 😚 📍 Matcha"
     }
    ],
-   "bio": "Premium Matcha & Gelato 🍵🍨\nOPEN DAILY!\n⏰ Sun-Thurs 11AM—9PM / Fri-Sat 11AM—9:30PM\n📍636 San Antonio Rd., Mountain View, CA"
+   "bio": "Premium Matcha & Gelato 🍵🍨\nOPEN DAILY!\n⏰ Sun-Thurs 11AM—9PM / Fri-Sat 11AM—9:30PM\n📍636 San Antonio Rd., Mountain View, CA",
+   "city": "Mountain View",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 37.402,
+   "lng": -122.1128
   },
   {
    "handle": "rileydoestattoostoo",
@@ -43833,7 +45122,12 @@
      "caption": "good matcha, better company 🍵 💗 #matchainseattle #cafe #explore #seattle #matc"
     }
    ],
-   "bio": "🍵 first harvest matcha from kagoshima, japan \n📍 5200 Roosevelt Way NE, Suite A, Seattle, WA, 98105"
+   "bio": "🍵 first harvest matcha from kagoshima, japan \n📍 5200 Roosevelt Way NE, Suite A, Seattle, WA, 98105",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "shop",
+   "lat": 47.6666,
+   "lng": -122.3171
   },
   {
    "handle": "mecchamatcha_ca",
@@ -43877,7 +45171,12 @@
      "caption": "To everyone who has taken the time to leave a Yelp or Google review: thank you \ud83d"
     }
    ],
-   "bio": "A matcha-centric tea shop specializing in 100% Japanese Premium Ceremonial Grade Matcha since 2018\n📍Artesia, CA\n📍 Long Beach, CA"
+   "bio": "A matcha-centric tea shop specializing in 100% Japanese Premium Ceremonial Grade Matcha since 2018\n📍Artesia, CA\n📍 Long Beach, CA",
+   "city": "Artesia",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 33.8729,
+   "lng": -118.0818
   },
   {
    "handle": "matcha.ren",
@@ -43940,7 +45239,12 @@
      "caption": "Now hiring at Forest. We’re looking for people who bring kindness, presence, and"
     }
    ],
-   "bio": "Berkeley, CA. \nStone-milled matcha grown on a family-owned farm in Uji, Kyoto.\nAll housemade syrups, clean ingredients\nThu 11a-4:30p \nFri-Sun 11a-6p"
+   "bio": "Berkeley, CA. \nStone-milled matcha grown on a family-owned farm in Uji, Kyoto.\nAll housemade syrups, clean ingredients\nThu 11a-4:30p \nFri-Sun 11a-6p",
+   "city": "Berkeley",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 37.8611,
+   "lng": -122.2674
   },
   {
    "handle": "weallwegotsd",
@@ -44086,7 +45390,12 @@
      "caption": "espresso martini! thehackneywashingtonnc vodka mrblackspirits coffee liqueur wil"
     }
    ],
-   "bio": "daylight-to-dusk bar built around seasonality, locality, & rhythm.            morning program 8am-2 pm AND cocktails & dinner tues- sat 4pm-late!"
+   "bio": "daylight-to-dusk bar built around seasonality, locality, & rhythm.            morning program 8am-2 pm AND cocktails & dinner tues- sat 4pm-late!",
+   "city": "Raleigh",
+   "state": "NC",
+   "place_from": "shop",
+   "lat": 35.8075,
+   "lng": -78.6236
   },
   {
    "handle": "bullandbean",
@@ -44175,7 +45484,12 @@
      "caption": "⋆⊱༻Matcha love༺⊰⋆ #matcha #matchalover #cafe #explore #rdu"
     }
    ],
-   "bio": "Asian drinks & boba ‧₊˚ \nSavory snacks & sweet desserts ‧₊˚ \nEveryday: 11am - 9pm"
+   "bio": "Asian drinks & boba ‧₊˚ \nSavory snacks & sweet desserts ‧₊˚ \nEveryday: 11am - 9pm",
+   "city": "Cary",
+   "state": "NC",
+   "place_from": "shop",
+   "lat": 35.7599,
+   "lng": -78.7819
   },
   {
    "handle": "bonjour_banhmi",
@@ -44219,7 +45533,12 @@
      "caption": "🥭 MANGO LOVERS, THIS ONE’S FOR YOU! ✨ Three mango treats. Three ways to fall in"
     }
    ],
-   "bio": "Specializing in delicious Bánh Mì, refreshing Tea, and authentic Vietnamese & Thai dishes! ✨\n📍Morrisville, NC\n☎️(919) 251-8426"
+   "bio": "Specializing in delicious Bánh Mì, refreshing Tea, and authentic Vietnamese & Thai dishes! ✨\n📍Morrisville, NC\n☎️(919) 251-8426",
+   "city": "Morrisville",
+   "state": "NC",
+   "place_from": "shop",
+   "lat": 35.9204,
+   "lng": -78.8108
   },
   {
    "handle": "nutcrackerpopupbar_raleigh",
@@ -44836,7 +46155,12 @@
      "caption": "We do the chopping. You take the scenic route. ↗ Fresh veggies in your bowl, zer"
     }
    ],
-   "bio": "⛰️ fuel for mountain days + everyday life\n🥗 bowls • ☕️ coffee • 🍷 beer + wine\n🐾 dog-friendly patio \n📍3083 S Richmond St, Millcreek"
+   "bio": "⛰️ fuel for mountain days + everyday life\n🥗 bowls • ☕️ coffee • 🍷 beer + wine\n🐾 dog-friendly patio \n📍3083 S Richmond St, Millcreek",
+   "city": "Richmond",
+   "state": "VA",
+   "place_from": "bio",
+   "lat": 37.5314,
+   "lng": -77.476
   },
   {
    "handle": "wix",
@@ -45014,7 +46338,12 @@
      "caption": "A little extra sweetness this Thanksgiving! 🍂🤎 Join us Thanksgiving morning fr"
     }
    ],
-   "bio": "📍10139 Riverside Dr, Toluca Lake\nLA’s newest dessert and coffee concept 🩵\nGelato • Fine Chocolates • Coffee/Matcha\nSu-Th 8:30am-9pm, Fr-Sa 8:30am-10pm"
+   "bio": "📍10139 Riverside Dr, Toluca Lake\nLA’s newest dessert and coffee concept 🩵\nGelato • Fine Chocolates • Coffee/Matcha\nSu-Th 8:30am-9pm, Fr-Sa 8:30am-10pm",
+   "city": "Los Angeles",
+   "state": "CA",
+   "place_from": "shop",
+   "lat": 34.1525,
+   "lng": -118.3521
   },
   {
    "handle": "the_lobby_bar_garden",
@@ -45153,7 +46482,12 @@
      "caption": "Just a friendly reminder to come and pickup your orders today as all locations w"
     }
    ],
-   "bio": "Ube Done Right ✨"
+   "bio": "Ube Done Right ✨",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6828,
+   "lng": -122.261
   },
   {
    "handle": "sweetyscanton",
@@ -45511,7 +46845,12 @@
      "caption": "Sip happens! #uiuc #illinois #uofi #matcha #coffee"
     }
    ],
-   "bio": "We proudly use robots to help make consistently delicious beverages\nInvest in us at:"
+   "bio": "We proudly use robots to help make consistently delicious beverages\nInvest in us at:",
+   "city": "Champaign",
+   "state": "IL",
+   "place_from": "shop",
+   "lat": 40.1102,
+   "lng": -88.2299
   },
   {
    "handle": "yummyfuturebay",
@@ -45555,7 +46894,10 @@
      "caption": "Friday favorites 🍵 #matcha #paloalto #bayarea #tea #paloaltocafe"
     }
    ],
-   "bio": "📍Downtown Palo Alto \ncoffee • matcha • bites\n🤖 made with a little help from robots\nopen from 8am - 10pm daily"
+   "bio": "📍Downtown Palo Alto \ncoffee • matcha • bites\n🤖 made with a little help from robots\nopen from 8am - 10pm daily",
+   "city": "Palo Alto",
+   "state": "CA",
+   "place_from": "bio"
   },
   {
    "handle": "Dark",
@@ -45662,7 +47004,12 @@
      "caption": "11am-2pm Indigo Tea & Coffee Co 644 N Church St Charlotte, NC Community•Music•Cr"
     }
    ],
-   "bio": "@indigo4thward @indigoclt \nCurating delicious experiences one pour at a time. \n644 N Church St \nCharlotte NC 28202"
+   "bio": "@indigo4thward @indigoclt \nCurating delicious experiences one pour at a time. \n644 N Church St \nCharlotte NC 28202",
+   "city": "Charlotte",
+   "state": "NC",
+   "place_from": "bio",
+   "lat": 35.209,
+   "lng": -80.831
   },
   {
    "handle": "norinorihtx",
@@ -45706,7 +47053,12 @@
      "caption": "Happy Thanksgiving from Nori Nori Team! ❤️🦃🍂 We will be closed on Thanksgiving"
     }
    ],
-   "bio": "⏰Mon: Closed\n⏰Tues-Thurs:4pm-10pm\n⏰Fri:4pm-12am\n⏰Sat:12pm-12am\n⏰Sun:12pm-10pm;AYCE OMAKASE\n🍸Happy Hour 🍣Tues-Thurs| 4pm-6pm\n📞Event Inquiry: 8326072727"
+   "bio": "⏰Mon: Closed\n⏰Tues-Thurs:4pm-10pm\n⏰Fri:4pm-12am\n⏰Sat:12pm-12am\n⏰Sun:12pm-10pm;AYCE OMAKASE\n🍸Happy Hour 🍣Tues-Thurs| 4pm-6pm\n📞Event Inquiry: 8326072727",
+   "city": "Houston",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.7053,
+   "lng": -95.5554
   },
   {
    "handle": "boxiparklakenona",
@@ -45750,7 +47102,12 @@
      "caption": "Happy Thanksgiving from all of us at Boxi Park 🦃🍂 We’re closed today so our te"
     }
    ],
-   "bio": "Eat & Drink | Sing & Dance | Bark & Play\n📍Lake Nona Town Center\n👉 𝙊𝙥𝙚𝙣 𝙏𝙝𝙪𝙧𝙨𝙙𝙖𝙮-𝙎𝙪𝙣𝙙𝙖𝙮"
+   "bio": "Eat & Drink | Sing & Dance | Bark & Play\n📍Lake Nona Town Center\n👉 𝙊𝙥𝙚𝙣 𝙏𝙝𝙪𝙧𝙨𝙙𝙖𝙮-𝙎𝙪𝙣𝙙𝙖𝙮",
+   "city": "Orlando",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 28.3732,
+   "lng": -81.2782
   },
   {
    "handle": "h.o.m.e.t.e.a.m",
@@ -45794,7 +47151,12 @@
      "caption": "Something to Hold On To Join us this Friday for a collection of art and merch by"
     }
    ],
-   "bio": "FOR THE TOWN BY THE TOWN \nShoes • Apparel • Community \n📍300 Occidental Ave S Seattle, WA\n🍝 Home of @darkalinos"
+   "bio": "FOR THE TOWN BY THE TOWN \nShoes • Apparel • Community \n📍300 Occidental Ave S Seattle, WA\n🍝 Home of @darkalinos",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6193,
+   "lng": -122.3515
   },
   {
    "handle": "seoul_bowl",
@@ -45838,7 +47200,12 @@
      "caption": "Which one are you choosing?👀✨😋 #seoulbowl #seattleeats #koreanfood #koreanfrie"
     }
    ],
-   "bio": "Now Open in Redmond ✨\nThe new look of KBBQ🔥\nFresh, fast, and full of Seoul 🇰🇷\n📍WA | Order ahead on our website!"
+   "bio": "Now Open in Redmond ✨\nThe new look of KBBQ🔥\nFresh, fast, and full of Seoul 🇰🇷\n📍WA | Order ahead on our website!",
+   "city": "Seattle",
+   "state": "WA",
+   "place_from": "event",
+   "lat": 47.6193,
+   "lng": -122.3515
   },
   {
    "handle": "songbirdcoffeehouse",
@@ -45882,7 +47249,12 @@
      "caption": "You’ve asked us for years to make an Inky Bob Calendar 🫣 and we finally did it!"
     }
    ],
-   "bio": "Women-Owned \n☕️ Everyday 6a - 6p ⏰ \n812 N 3rd St.\nPhoenix, AZ 85004\nTrinket Swap Box, on Sidewalk Joy Map✨\nCheck out our monthly event calendar ⬇️"
+   "bio": "Women-Owned \n☕️ Everyday 6a - 6p ⏰ \n812 N 3rd St.\nPhoenix, AZ 85004\nTrinket Swap Box, on Sidewalk Joy Map✨\nCheck out our monthly event calendar ⬇️",
+   "city": "Phoenix",
+   "state": "AZ",
+   "place_from": "bio",
+   "lat": 33.5722,
+   "lng": -112.0901
   },
   {
    "handle": "cure_nailhouse",
@@ -46314,7 +47686,12 @@
      "caption": "Such a beautiful experience the other day with nya__iman leading us through Pupp"
     }
    ],
-   "bio": "🧘🏽|| Top Rated Puppy Yoga/Pilates in Miami \n⬇️|| Click the link below to see our next class \nNeed a fur-ever puppy? Follow @pomskiesforever"
+   "bio": "🧘🏽|| Top Rated Puppy Yoga/Pilates in Miami \n⬇️|| Click the link below to see our next class \nNeed a fur-ever puppy? Follow @pomskiesforever",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "bio",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "craveclean_",
@@ -46377,7 +47754,12 @@
      "caption": "💓Lucia would appreciate this"
     }
    ],
-   "bio": "Your neighborhood cafe & market\n🗺️ Omaha, NE\n📍Old Market\n📍Aksarben Village"
+   "bio": "Your neighborhood cafe & market\n🗺️ Omaha, NE\n📍Old Market\n📍Aksarben Village",
+   "city": "Omaha",
+   "state": "NE",
+   "place_from": "shop",
+   "lat": 41.2557,
+   "lng": -95.9306
   },
   {
    "handle": "papesh_creative",
@@ -46466,7 +47848,12 @@
      "caption": "🍵+🪑= <333 our newest matcha collab with our sis inthecomfortof_ drops in seatt"
     }
    ],
-   "bio": "neighborhood tea room + matcha cafe\n〰 downtown tacoma: mon - sun 9-4pm 〰\n〰 downtown seattle: mon - fri 9-4pm // sat 10-4pm \ntea room @kkoht_tea"
+   "bio": "neighborhood tea room + matcha cafe\n〰 downtown tacoma: mon - sun 9-4pm 〰\n〰 downtown seattle: mon - fri 9-4pm // sat 10-4pm \ntea room @kkoht_tea",
+   "city": "Tacoma",
+   "state": "WA",
+   "place_from": "shop",
+   "lat": 47.2535,
+   "lng": -122.4384
   },
   {
    "handle": "GROOVY",
@@ -46567,7 +47954,12 @@
      "caption": "🎬 Holiday Movie Nights are taking over Main Street Garden Park! 🎁 Starting nex"
     }
    ],
-   "bio": "Downtown Dallas, Inc., has been the principal advocate, champion & steward of Downtown for 67 years."
+   "bio": "Downtown Dallas, Inc., has been the principal advocate, champion & steward of Downtown for 67 years.",
+   "city": "Dallas",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 32.7879,
+   "lng": -96.7969
   },
   {
    "handle": "culturewavecollective",
@@ -46612,7 +48004,12 @@
     }
    ],
    "bio": "🎨Curating culture through art, food & connection ✨ Immersive experiences inspired by Detroit\n🎟️ Events | Collaborations | Entertainment Join the wave ⬇️",
-   "next_event": "2026-12-12"
+   "next_event": "2026-12-12",
+   "city": "Detroit",
+   "state": "MI",
+   "place_from": "event",
+   "lat": 42.5441,
+   "lng": -83.3822
   },
   {
    "handle": "therootsbooksandmarket",
@@ -46657,7 +48054,12 @@
     }
    ],
    "bio": "Roots Bookstore & Market\nMiami's Black Owned Bookstore\nOpen: Tues. - Sat. 8 am - 6 pm\n@thematcheditmiami Tues. - Sat. 8am - 4pm\n#LLDANNY",
-   "next_event": "2026-12-06"
+   "next_event": "2026-12-06",
+   "city": "Miami",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 25.7752,
+   "lng": -80.2086
   },
   {
    "handle": "whereshewore",
@@ -46746,7 +48148,12 @@
     }
    ],
    "bio": "Coffee Shop everyday 8am-3pm\n📍1004 24th St Balance Coffee Shop | Coffee Trailer Saturdays  @midtownfarmersmarket",
-   "next_event": "2026-11-29"
+   "next_event": "2026-11-29",
+   "city": "Sacramento",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 38.5677,
+   "lng": -121.4682
   },
   {
    "handle": "readtalltales",
@@ -46791,7 +48198,12 @@
     }
    ],
    "bio": "Pop-up bookshop → Brick & mortar \n✷ NOW OPEN\nHome to @numberelevencandles @onaspectrumstudio \nReading parties @discolibreria",
-   "next_event": "2026-11-29"
+   "next_event": "2026-11-29",
+   "city": "San Diego",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 32.7632,
+   "lng": -117.1267
   },
   {
    "handle": "quirk_haus",
@@ -47374,7 +48786,12 @@
     }
    ],
    "bio": "chilled sago desserts made for sharing\n⭐️pop-ups | catering | events\n📍austin, tx\n🎉party with us • calendar ⤵️",
-   "next_event": "2026-12-05"
+   "next_event": "2026-12-05",
+   "city": "Austin",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 30.3087,
+   "lng": -97.7153
   },
   {
    "handle": "magnifico_coffee_roasters",
@@ -47419,7 +48836,12 @@
     }
    ],
    "bio": "☕️ Colombian-Owned Coffee\n🇨🇴 Single-Origin • Roasted Weekly\n📦 Order Online | Ships Nationwide\n🤝 Wholesale: Cafés & Offices\n⏰ Open Daily 7–4 | Chicago",
-   "next_event": "2026-11-29"
+   "next_event": "2026-11-29",
+   "city": "Chicago",
+   "state": "IL",
+   "place_from": "event",
+   "lat": 41.837,
+   "lng": -87.6849
   },
   {
    "handle": "unapologeticallyplussizemarket",
@@ -47507,7 +48929,12 @@
      "caption": "had such a fantastic time crafting with daylily.nightshade & hanging out with th"
     }
    ],
-   "bio": "inclusive social club in phila PA || building community, encouraging creativity & whimsy \nby @madsdeviney \n💌dessertb4dinnerclub@gmail.com"
+   "bio": "inclusive social club in phila PA || building community, encouraging creativity & whimsy \nby @madsdeviney \n💌dessertb4dinnerclub@gmail.com",
+   "city": "Philadelphia",
+   "state": "PA",
+   "place_from": "event",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "momoko_mart_chinatown",
@@ -47765,7 +49192,12 @@
      "caption": "Find numu at the new Boca Market location! Find us every Sunday year round boca."
     }
    ],
-   "bio": "Matcha Trailer \nContact@numumatcha.com\n@redstoneranches Sat, Sun 10am-4pm\n@boca.farmers.market Sundays 9am-1pm\n3701 FAU Boulevard, Boca Raton, FL"
+   "bio": "Matcha Trailer \nContact@numumatcha.com\n@redstoneranches Sat, Sun 10am-4pm\n@boca.farmers.market Sundays 9am-1pm\n3701 FAU Boulevard, Boca Raton, FL",
+   "city": "Coconut Creek",
+   "state": "FL",
+   "place_from": "event",
+   "lat": 26.2837,
+   "lng": -80.1774
   },
   {
    "handle": "rujimatcha",
@@ -49154,7 +50586,12 @@
      "caption": "Pistachio Maples Vibes! #matcha #ceremonialgrade #latte"
     }
    ],
-   "bio": "Bringing matcha to the people since 2014\n🍵 Ceremonial & Culinary Grade Matcha\n📍 Powering cafes nationwide\n🌱 No Crash, No Jitters"
+   "bio": "Bringing matcha to the people since 2014\n🍵 Ceremonial & Culinary Grade Matcha\n📍 Powering cafes nationwide\n🌱 No Crash, No Jitters",
+   "city": "New York",
+   "state": "NY",
+   "place_from": "shop",
+   "lat": 40.7401,
+   "lng": -74.0015
   },
   {
    "handle": "cabanaclub.ph",
@@ -49722,7 +51159,12 @@
      "caption": "AT UMAMI POP-UP! Maple Corn Matcha 🌽🍵 a little sweet, a little salty Come sip,"
     }
    ],
-   "bio": "📍 HTX based   \n💌 Hey, wanna go grab matcha?\n🍵 Next pop-up: View pinned post!"
+   "bio": "📍 HTX based   \n💌 Hey, wanna go grab matcha?\n🍵 Next pop-up: View pinned post!",
+   "city": "Cypress",
+   "state": "TX",
+   "place_from": "event",
+   "lat": 29.9318,
+   "lng": -95.6834
   },
   {
    "handle": "futurocoffee",
@@ -49940,7 +51382,12 @@
      "caption": "Y'all! We're back at it again, this time with a night market just in time for th"
     }
    ],
-   "bio": "Sourcing ethically-produced and unique teas from around the world. Berkeley tea house open everyday\nWholesale and retail shipping all over the country"
+   "bio": "Sourcing ethically-produced and unique teas from around the world. Berkeley tea house open everyday\nWholesale and retail shipping all over the country",
+   "city": "Berkeley",
+   "state": "CA",
+   "place_from": "event",
+   "lat": 37.8708,
+   "lng": -122.2729
   },
   {
    "handle": "spark_by_hilton_summerville",
@@ -50033,7 +51480,9 @@
      "caption": "Rest your heads 😴 We're in for a busy day tomorrow! The best local businesses, "
     }
    ],
-   "bio": "Cool People. Cool Stuff.™\n✨Bringing people together through markets and festivals. \n📍The Triangle\n👇Events and Vendor apps"
+   "bio": "Cool People. Cool Stuff.™\n✨Bringing people together through markets and festivals. \n📍The Triangle\n👇Events and Vendor apps",
+   "lat": 35.9779,
+   "lng": -78.8981
   },
   {
    "handle": "theraleighnightmarket",
@@ -50058,7 +51507,9 @@
    "graph_error": "Graph API HTTP 400: Invalid user id",
    "graph_error_at": "2026-11-29T18:10:13.666Z",
    "unreadable_prior": "watching",
-   "unreadable_at": "2026-11-29T18:10:13.666Z"
+   "unreadable_at": "2026-11-29T18:10:13.666Z",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "visitnorthhills",
@@ -50105,7 +51556,9 @@
      "caption": "Santa flipped the switch, and just like that, the holiday season is here! 🎅🎄✨ "
     }
    ],
-   "bio": "Official IG account of North Hills. In the heart of Raleigh, North Hills is a world of 130+ shops, eateries, hotels, spas, events, movies & bowling."
+   "bio": "Official IG account of North Hills. In the heart of Raleigh, North Hills is a world of 130+ shops, eateries, hotels, spas, events, movies & bowling.",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "lafayettevillage",
@@ -50153,7 +51606,9 @@
      "caption": "Your holiday happy place is waiting! ❤️🎄 #mustdoraleigh #shoplocal #christmastr"
     }
    ],
-   "bio": "SHOP l DINE l EXPLORE\nA French inspired plaza with locally owned + operated restaurants and boutiques!\nFind our shops in our follows ↗️\n📍Raleigh, NC"
+   "bio": "SHOP l DINE l EXPLORE\nA French inspired plaza with locally owned + operated restaurants and boutiques!\nFind our shops in our follows ↗️\n📍Raleigh, NC",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "theblackfarmersmarketnc",
@@ -50198,7 +51653,9 @@
      "caption": "Rooted in Gratitude. Today, we pause to honor the land that nourishes us, the In"
     }
    ],
-   "bio": "Holiday Craft Market: Wed, Dec. 16, 2026 from 6-9 pm @thedurhamhotel \n💫 Powered by people. Fed by farmers"
+   "bio": "Holiday Craft Market: Wed, Dec. 16, 2026 from 6-9 pm @thedurhamhotel \n💫 Powered by people. Fed by farmers",
+   "lat": 35.9779,
+   "lng": -78.8981
   },
   {
    "handle": "durhamfarmersmarket",
@@ -50244,7 +51701,9 @@
      "caption": "Swipe through to see what’s waiting for you at tomorrow’s market! ➡️✨ Find seaso"
     }
    ],
-   "bio": "501 Foster Street, Durham, NC\nOpen Saturdays 8am - 12pm \nWe accept SNAP & offer Double Bucks\nDonate / Volunteer / News ⬇️"
+   "bio": "501 Foster Street, Durham, NC\nOpen Saturdays 8am - 12pm \nWe accept SNAP & offer Double Bucks\nDonate / Volunteer / News ⬇️",
+   "lat": 35.9779,
+   "lng": -78.8981
   },
   {
    "handle": "midtownfarmers",
@@ -50292,7 +51751,9 @@
      "caption": "Pick up your preorders all through winter! ❄️ 🌱Every Saturday, November 7-April"
     }
    ],
-   "bio": "🌱 Producers only market @visitnorthhills \n🧺 Winter Market Hours (pre-order only) 10-12\n⛅️ Rain or Shine"
+   "bio": "🌱 Producers only market @visitnorthhills \n🧺 Winter Market Hours (pre-order only) 10-12\n⛅️ Rain or Shine",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "caryfarmersmkt",
@@ -50340,7 +51801,9 @@
      "caption": "Just a reminder that we are now in our Winter Season, which means we now open at"
     }
    ],
-   "bio": "Saturdays 9am-12pm at the @downtowncarypark\nCary, NC"
+   "bio": "Saturdays 9am-12pm at the @downtowncarypark\nCary, NC",
+   "lat": 35.7813,
+   "lng": -78.8234
   },
   {
    "handle": "durhamfoodhall",
@@ -50388,7 +51851,9 @@
      "caption": "TOP-10 SHOWDOWN IN BULL CITY TONIGHT! #5 Duke takes on #10 Illinois at 7:00 PM, "
     }
    ],
-   "bio": "DFH is a gathering place in the heart of downtown Durham, built for everyday connection, good food, and good drinks. Make it your next local stop📍"
+   "bio": "DFH is a gathering place in the heart of downtown Durham, built for everyday connection, good food, and good drinks. Make it your next local stop📍",
+   "lat": 35.9779,
+   "lng": -78.8981
   },
   {
    "handle": "transfercofoodhall",
@@ -50436,7 +51901,9 @@
      "caption": "Think Pink: Tobacco Woods Dragonfruit Lemonade Sour Tart, fruity, refreshing, an"
     }
    ],
-   "bio": "Raleigh’s Downtown Food Hall, Market & Gathering Place Built Around Food & Its Power To Connect. \n🎵 @transfercoballroom"
+   "bio": "Raleigh’s Downtown Food Hall, Market & Gathering Place Built Around Food & Its Power To Connect. \n🎵 @transfercoballroom",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "carrborofarmersmarket",
@@ -50484,7 +51951,9 @@
      "caption": "✨We are OPEN normal winter hours tomorrow, 9am to noon! The sun will be shining "
     }
    ],
-   "bio": "✨Locally Grown, Nationally Known✨\nYear-Round Market🥕Visit us Sat. 9AM-12PM\nShop w/ SNAP, get Double Bucks\n👇Join our newsletter!"
+   "bio": "✨Locally Grown, Nationally Known✨\nYear-Round Market🥕Visit us Sat. 9AM-12PM\nShop w/ SNAP, get Double Bucks\n👇Join our newsletter!",
+   "lat": 35.9262,
+   "lng": -79.087
   },
   {
    "handle": "downtowncary_nc",
@@ -50531,7 +52000,9 @@
      "caption": "Hosting guests for Thanksgiving? Take them downtown! 🦃 Take a stroll through Do"
     }
    ],
-   "bio": "Showing off the people, places and culture of Downtown Cary, NC.\n#Cary #CaryNC #DowntownCaryNC"
+   "bio": "Showing off the people, places and culture of Downtown Cary, NC.\n#Cary #CaryNC #DowntownCaryNC",
+   "lat": 35.7813,
+   "lng": -78.8234
   }
  ]
 }

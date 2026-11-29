@@ -374,3 +374,63 @@ export const graphBacklog = (accounts, now = new Date()) => accounts.filter((a) 
 export function pickForSearch(accounts, platform, cap) {
   return prioritize(accounts.filter((a) => a.platform === platform)).slice(0, Math.max(0, cap));
 }
+
+// ---- the place of an account (rung 2 of the watch2 lane, 2026-11-29) --------------------------------------------------------------------
+// city, state, lat, lng on an account, so the coverage board (tools/coverage-board.js) can assign it to a target city and the hashtag week can
+// weigh states. Every value comes from a row in data/: a host's city and state are copied from data/hosts.json by seedHosts (its point is then
+// its city's centre); for the others, the account's latest event with a place (data/events.json, matched the way eventIndex matches: handle, source id, "instagram:<handle>", the
+// handle's slug), a shop row with its handle (data/shops.json), its source's home city (data/sources.json), or the home city read off its Graph
+// biography (homeFromText, the same reading the harvest uses). place_from records which. Only blanks are filled, so a hand edit stays; lat/lng
+// for a city-only origin is the city's centre from data/cities.json, the point the writer snaps approximate pins to.
+export const PLACE_ORIGINS = ["event", "shop", "source", "bio"];
+const r4 = (n) => Math.round(+n * 10000) / 10000;
+const okState = (s) => /^[A-Z]{2}$/.test(String(s || ""));
+const point = (o) => (o && Number.isFinite(+o.lat) && Number.isFinite(+o.lng) ? { lat: r4(o.lat), lng: r4(o.lng) } : null);
+// placeIndex({events, shops, sources, findCity}) -> the lookups fillPlaces reads. findCity(name, state) over data/cities.json (ingest/lib/cities.js).
+export function placeIndex({ events = [], shops = [], sources = [], findCity = () => null } = {}) {
+  const centre = (city, state) => { const c = findCity(city, state); return c ? point(c) : null; };
+  const ev = { handles: new Map(), ids: new Map() };
+  const put = (m, k, e) => { if (!k) return; const have = m.get(k); if (!have || String(e.start) > String(have.start)) m.set(k, e); };
+  for (const e of events) {
+    if (!e || String(e.source_id || "").startsWith("hashtag:") || !e.city || !okState(e.state)) continue;
+    put(ev.handles, norm(e.handle).toLowerCase(), e);
+    put(ev.ids, e.source_id, e);
+  }
+  const shop = new Map();
+  for (const s of shops) {
+    if (!s?.instagram || (s.country || "US") !== "US" || !s.city || !okState(s.state)) continue;
+    const h = norm(s.instagram).toLowerCase();
+    if (!shop.has(h)) shop.set(h, s); // the first row of a chain stands for it
+  }
+  const src = new Map(sources.filter((s) => s?.id && s.home_city && okState(s.home_state)).map((s) => [s.id, { city: s.home_city, state: s.home_state }]));
+  return { ev, shop, src, centre };
+}
+// placeOf(acc, idx, home) -> {city, state, lat?, lng?, place_from} | null. home(bio) -> {city, state} | null.
+export function placeOf(acc, idx, home = () => null) {
+  const h = acc.handle.toLowerCase();
+  const withCentre = (p, from) => ({ city: p.city, state: p.state, ...(point(p) || idx.centre(p.city, p.state) || {}), place_from: from });
+  const e = idx.ev.handles.get(h) || (acc.source_id && idx.ev.ids.get(acc.source_id)) || idx.ev.ids.get(`${acc.platform}:${h}`) || (!acc.source_id && idx.ev.ids.get(slug(h)));
+  if (e) return withCentre(e, "event");
+  const s = acc.platform === "instagram" && idx.shop.get(h);
+  if (s) return withCentre(s, "shop");
+  const so = acc.source_id && idx.src.get(acc.source_id);
+  if (so) return withCentre(so, "source");
+  const b = acc.bio ? home(acc.bio) : null;
+  if (b?.city && okState(b.state)) return withCentre(b, "bio");
+  return null;
+}
+// Fill the blanks on every account that is not dropped. Returns {filled: {origin: n}, points: n} (points: accounts that got lat/lng). Idempotent.
+export function fillPlaces(accounts, idx, { home = () => null } = {}) {
+  const filled = {};
+  let points = 0;
+  for (const a of accounts) {
+    if (a.status === "dropped") continue;
+    const had = !!(a.city && okState(a.state)), hadPoint = !!point(a);
+    if (had && hadPoint) continue;
+    const p = had ? { city: a.city, state: a.state, ...(idx.centre(a.city, a.state) || {}) } : placeOf(a, idx, home); // a set place keeps its city; only its point is filled
+    if (!p) continue;
+    if (!had) { a.city = p.city; a.state = p.state; a.place_from = p.place_from; filled[p.place_from] = (filled[p.place_from] || 0) + 1; }
+    if (!hadPoint && point(p)) { a.lat = p.lat; a.lng = p.lng; points++; }
+  }
+  return { filled, points };
+}
