@@ -2,7 +2,7 @@
 // Steps, in order, each its own child process (one crash never stops the run; a failed step is recorded and the next still runs):
 //   pull (tools/sync-checkout.js: a fast-forward to origin/main that first unions or discards what the watch task or a stranded run left dirty), discover, watch, ingest, yelp-leads (once a UTC day), overture (if the adapter exists), deepen (new shops only),
 //   pages (only when yelp-leads, overture or deepen changed the data), seo-gate (the nine SEO rules, tools/seo-gate.js), smoke,
-//   report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
+//   coverage (tools/coverage-board.js: pop-up coverage of the 737 target cities, soft), report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
 //   push, deploy (live smoke after it), notify (a GitHub issue when something failed or nothing new arrived; gh's own login, else the token git holds).
 // Commit, push and deploy need the smoke and the SEO gate to have passed. No step may call a model: every child gets MATCHA_NO_MODEL=1 and no
 // CLAUDE_API_KEY or ANTHROPIC_API_KEY (childEnv below; ingest/lib/env.js and ingest/lib/llm.js honour the flag even with a .env file).
@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { yelpDue, stampYelp, todayUTC } from "./lib/day-gate.js";
 import { acquire, waitFor } from "./lib/runlock.js";
 import { readSiteShops } from "./lib/site-shops.js";
+import { coverageLines, FILE as COVERAGE_FILE } from "../tools/coverage-board.js";
 import { countryOf } from "./lib/country.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,7 +25,7 @@ const CHROME_DEFAULT = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const IDENTITY = ["-c", "user.name=Steven Macchia", "-c", "user.email=64022630+StevenMacchia@users.noreply.github.com"];
 const MODEL_KEYS = ["CLAUDE_API_KEY", "ANTHROPIC_API_KEY"];
 
-export const STEP_NAMES = ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "pages", "seo-gate", "social", "smoke", "perf-gate", "report", "daily-status", "commit", "push", "deploy", "notify"];
+export const STEP_NAMES = ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "notify"];
 // Same arguments as YELP_LEADS in ingest/loop.js (test/daily.test.js checks they match).
 export const YELP_ARGS = ["ingest/shops-keyed.js", "--provider", "yelp", "--limit", "250"];
 const SCRIPTS = {
@@ -38,11 +39,12 @@ const SCRIPTS = {
   smoke: ["tools/smoke.js"],
   "perf-gate": ["tools/perf-gate.js"], // Lighthouse mobile on four page types against the budgets in docs/PERFORMANCE.md; soft
   "seo-gate": ["tools/seo-gate.js"],
+  coverage: ["tools/coverage-board.js"], // pop-up coverage against the 737 target cities -> data/coverage-board.json, read by the report; soft, no model, no network
   "daily-status": ["tools/daily-status.js"], // docs/DAILY.md -> site/data/daily-status.json for the Run health tile on /m/; soft
   social: ["tools/social/outbox.js"], // npm run social; writes tools/brand/outbox/<date>/ and site/social/<date>/
 };
 // Explicit paths only, each only if it exists. Never `git add -A`.
-export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md"];
+export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json"];
 // site/sitemap-1.xml, sitemap-2.xml... exist only once the sitemap passes 45,000 URLs; they are staged by name when present.
 export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "site")) ? fs.readdirSync(path.join(root, "site")).filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => `site/${n}`) : []);
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
@@ -107,6 +109,7 @@ export function renderReport(d) {
     `- Events: ${d.events.total} total, ${d.events.upcoming} upcoming`,
     `- Shops shown: ${d.shopsShown}`,
     `- Cities with an upcoming pop-up: ${d.citiesUpcoming}`,
+    ...coverageLines(d.coverage),
     ...(countryLine(d.countries) ? [countryLine(d.countries)] : []),
     `- Pages: city ${d.pages.city}, brand ${d.pages.brand}, event ${d.pages.event}, weekend ${d.pages.weekend}`,
     `- SEO pace queue: ${paceText(d.pace)}`,
@@ -178,7 +181,7 @@ export function summarize({ events, shops, keyed, today }) {
 export function collect(root, today) {
   const rd = (f, fb) => { try { return JSON.parse(fs.readFileSync(path.join(root, f), "utf8")); } catch { return fb; } };
   const s = summarize({ events: rd("data/events.json", { events: [] }).events || [], shops: (() => { try { return readSiteShops(root).shops || []; } catch { return []; } })(), keyed: rd(".cache/keyed-places.json", {}), today });
-  return { ...s, social: socialSummary(root, today), pace: rd("data/seo-state.json", {}).queue || null, pages: { city: countIndex(path.join(root, "site/city")), brand: countIndex(path.join(root, "site/brand")), event: countIndex(path.join(root, "site/e")), weekend: countIndex(path.join(root, "site/weekend")) } };
+  return { ...s, coverage: rd(COVERAGE_FILE, null), social: socialSummary(root, today), pace: rd("data/seo-state.json", {}).queue || null, pages: { city: countIndex(path.join(root, "site/city")), brand: countIndex(path.join(root, "site/brand")), event: countIndex(path.join(root, "site/e")), weekend: countIndex(path.join(root, "site/weekend")) } };
 }
 
 // ---- processes ---------------------------------------------------------------------------------------------------------------------------
@@ -331,6 +334,13 @@ async function main() {
         const r = await node(SCRIPTS["perf-gate"]);
         const miss = r.out.split(/\r?\n/).filter((l) => /FAIL |perf gate:/.test(l)).map((l) => l.trim().slice(0, 140));
         rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? miss.pop() || "" : `perf-gate FAILED (soft): ${miss.join("; ").slice(0, 400) || r.note}`);
+        break;
+      }
+      case "coverage": {
+        // soft like social: tools/coverage-board.js writes data/coverage-board.json for the report's "Coverage:" line; a failure is recorded as
+        // "coverage FAILED (soft)" and never stops the run, the commit, the push or the deploy
+        const r = await node(SCRIPTS.coverage);
+        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? firstLines(r.out.split(/\r?\n/).filter((l) => /^- Coverage:/.test(l)).join(" "), 1) : `coverage FAILED (soft): ${r.note}`);
         break;
       }
       case "report": reportStep(); break;
