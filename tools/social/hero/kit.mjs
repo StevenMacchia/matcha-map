@@ -86,7 +86,10 @@ function blobOf(img) {
   for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
   return new Blob([u], { type: head.slice(5, head.indexOf(";")) });
 }
-function save(img) {
+async function save(img) {
+  // Inside a claude.ai artifact the viewer saves through the downloads capability; elsewhere a plain download link.
+  const dl = window.claude && window.claude.use ? await window.claude.use("downloads").catch(() => null) : null;
+  if (dl) { try { await dl.save({ filename: img.dataset.file, data: blobOf(img) }); } catch (e) {} return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blobOf(img)); a.download = img.dataset.file;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
@@ -97,7 +100,7 @@ document.querySelectorAll(".post").forEach((post) => {
     await copy(cap.value);
     const file = new File([blobOf(img)], img.dataset.file, { type: "image/png" });
     if (phone && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) {} }
-    else save(img);
+    else await save(img);
     go.classList.add("ok"); go.textContent = "Copied and saved"; done.hidden = false;
   });
   img.addEventListener("click", () => save(img));
@@ -107,8 +110,8 @@ document.querySelectorAll(".mini").forEach((b) => b.addEventListener("click", as
 }));
 document.querySelectorAll(".posted input").forEach((c) => {
   const k = "mm-posted-" + c.dataset.id, post = c.closest(".post");
-  c.checked = localStorage.getItem(k) === "1"; post.classList.toggle("is-posted", c.checked);
-  c.addEventListener("change", () => { localStorage.setItem(k, c.checked ? "1" : "0"); post.classList.toggle("is-posted", c.checked); });
+  try { c.checked = localStorage.getItem(k) === "1"; } catch (e) {} post.classList.toggle("is-posted", c.checked);
+  c.addEventListener("change", () => { try { localStorage.setItem(k, c.checked ? "1" : "0"); } catch (e) {} post.classList.toggle("is-posted", c.checked); });
 });
 </script>
 </body></html>`;
