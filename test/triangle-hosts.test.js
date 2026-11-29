@@ -78,3 +78,20 @@ test("week tags: the general tags and the Triangle set every week, then the best
   assert.deepEqual(weekTags(fixed, now).slice(-TRIANGLE.length), TRIANGLE);
   assert.deepEqual(startWeek(fixed, now).slice(9), TRIANGLE);
 });
+
+// ---- rung 4: a caption that names a known host but no city -------------------------------------------
+test("usPlace: a caption naming a Triangle host (handle or name) takes the host's city, and its address and name when it is one site", async () => {
+  const { usPlace, analyze } = await import("../ingest/lib/hashtags.js");
+  const hosts = hostsFile.hosts;
+  const dcp = usPlace("Matcha pop-up at Durham Central Park this Saturday!", "matchapopup", null, hosts);
+  assert.deepEqual([dcp.from, dcp.city, dcp.state, dcp.venue, dcp.address], ["host", "Durham", "NC", "Durham Central Park", "501 Foster St, Durham, NC 27701"]);
+  assert.equal(usPlace("popping up at transfercofoodhall sunday", "matchapopup", null, hosts).city, "Raleigh"); // bare handle, no city word
+  assert.equal(usPlace("Durham Farmers’ Market this Saturday", "matchapopup", null, hosts).venue, "Durham Farmers' Market"); // curly apostrophe
+  const district = usPlace("matcha at @downtownraleighalliance this weekend", "matchapopup", null, hosts);
+  assert.deepEqual([district.city, district.address, district.venue], ["Raleigh", "", undefined]);
+  assert.equal(usPlace("see you at North Hills", "matchapopup", null, hosts), null); // a shared name is no alias
+  assert.equal(usPlace("Matcha pop-up at the Rose Bowl, Pasadena, CA", "matchapopup", null, hosts).from, "city-state"); // stronger evidence first
+  const a = analyze({ caption: "Kumo Matcha pop-up at Durham Central Park this Saturday 10-2! @kumomatcha", permalink: "https://www.instagram.com/p/X/", timestamp: "2026-11-29T12:00:00+0000" }, "matchapopup", { hosts });
+  assert.deepEqual([a.item.placeFrom, a.item.raw.hints.venue, a.item.raw.hints.address], ["host", "Durham Central Park", "501 Foster St, Durham, NC 27701"]);
+  assert.equal(a.item.source.instagram, "kumomatcha"); // the event is the brand's, not the park's
+});

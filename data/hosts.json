@@ -1,5 +1,5 @@
 {
-  "note": "Triangle (Raleigh-Durham) hosts: markets, parks, food halls and districts that host matcha pop-ups. Hand-kept; no generator writes this file. Each handle was read off the host's own website (source_url) on the checked date, never from Instagram. ingest/lib/watchlist.js seedHosts puts each on data/watchlist.json as watching, cadence 72, role host; a host's matcha pop-up posts and its events page (schedule_url, read by the ics or website adapter) are credited to the brand the post names (ingest/lib/hashtags.js hostItems). address is set only for a single site, so a district's posts are not pinned to one spot. Not sourced on 2026-11-29: Maynard Crossing (maynardcrossing.com is a developer page with a Facebook link only), Morgan Street Food Hall (morganfoodhall.com renders by script; no handle in the page), Fenton (fentonnc.com answers 403).",
+  "note": "Triangle (Raleigh-Durham) hosts: markets, parks, food halls and districts that host matcha pop-ups. Hand-kept; no generator writes this file. Each handle was read off the host's own website (source_url) on the checked date, never from Instagram. ingest/lib/watchlist.js seedHosts puts each on data/watchlist.json as watching, cadence 72, role host; a host's matcha pop-up posts and its events page (schedule_url, read by the ics or website adapter) are credited to the brand the post names (ingest/lib/hashtags.js hostItems). address is set only for a single site, so a district's posts are not pinned to one spot. Not sourced on 2026-11-29: Maynard Crossing (maynardcrossing.com is a developer page with a Facebook link only), Morgan Street Food Hall (morganfoodhall.com renders by script; no handle in the page), Fenton (fentonnc.com answers 403). aliases: the names that spot the host in a caption with no city (ingest/lib/hashtags.js usPlace); left empty where the name is shared elsewhere (North Hills, Black Farmers' Market, Downtown Cary).",
   "hosts": [
     {
       "name": "Durham Central Park",
@@ -11,7 +11,10 @@
       "schedule_kind": "ics",
       "schedule_url": "https://durhamcentralpark.org/?post_type=tribe_events&ical=1&eventDisplay=list",
       "source_url": "https://durhamcentralpark.org/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Durham Central Park"
+      ]
     },
     {
       "name": "Durham Underground Market",
@@ -23,7 +26,10 @@
       "schedule_kind": "website",
       "schedule_url": "https://makrs.com/events",
       "source_url": "https://makrs.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Durham Underground Market"
+      ]
     },
     {
       "name": "Raleigh Night Market",
@@ -35,7 +41,10 @@
       "schedule_kind": null,
       "schedule_url": null,
       "source_url": "https://www.raleighnightmarket.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Raleigh Night Market"
+      ]
     },
     {
       "name": "Boxyard RTP",
@@ -47,7 +56,11 @@
       "schedule_kind": "website",
       "schedule_url": "https://boxyard.rtp.org/calendar/",
       "source_url": "https://boxyard.rtp.org/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Boxyard RTP",
+        "Boxyard"
+      ]
     },
     {
       "name": "North Hills",
@@ -59,7 +72,8 @@
       "schedule_kind": "website",
       "schedule_url": "https://www.visitnorthhills.com/events",
       "source_url": "https://www.visitnorthhills.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": []
     },
     {
       "name": "Lafayette Village",
@@ -71,7 +85,10 @@
       "schedule_kind": "website",
       "schedule_url": "https://lafayettevillageraleigh.com/calendar/",
       "source_url": "https://lafayettevillageraleigh.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Lafayette Village"
+      ]
     },
     {
       "name": "The Village District",
@@ -83,7 +100,10 @@
       "schedule_kind": "website",
       "schedule_url": "https://www.shopvillagedistrict.com/events/",
       "source_url": "https://shopvillagedistrict.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Village District"
+      ]
     },
     {
       "name": "Downtown Raleigh Alliance",
@@ -95,7 +115,10 @@
       "schedule_kind": null,
       "schedule_url": null,
       "source_url": "https://downtownraleigh.org/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Raleigh Alliance"
+      ]
     },
     {
       "name": "Black Farmers' Market",
@@ -107,7 +130,8 @@
       "schedule_kind": null,
       "schedule_url": null,
       "source_url": "https://blackfarmersmkt.org/the-market/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": []
     },
     {
       "name": "Durham Farmers' Market",
@@ -119,7 +143,11 @@
       "schedule_kind": null,
       "schedule_url": null,
       "source_url": "https://durhamfarmersmarket.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Durham Farmers Market",
+        "Durham Farmers' Market"
+      ]
     },
     {
       "name": "Midtown Farmers' Market",
@@ -131,7 +159,11 @@
       "schedule_kind": "website",
       "schedule_url": "https://midtownfarmers.com/category/events/",
       "source_url": "https://midtownfarmers.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Midtown Farmers Market",
+        "Midtown Farmers' Market"
+      ]
     },
     {
       "name": "Cary Downtown Farmers Market",
@@ -143,7 +175,10 @@
       "schedule_kind": "website",
       "schedule_url": "https://www.caryfarmersmarket.com/cdfm-events/",
       "source_url": "https://www.caryfarmersmarket.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Cary Downtown Farmers Market"
+      ]
     },
     {
       "name": "Durham Food Hall",
@@ -155,7 +190,10 @@
       "schedule_kind": "website",
       "schedule_url": "https://durhamfoodhall.com/events/",
       "source_url": "https://durhamfoodhall.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Durham Food Hall"
+      ]
     },
     {
       "name": "Transfer Co. Food Hall",
@@ -167,7 +205,11 @@
       "schedule_kind": "website",
       "schedule_url": "https://transfercofoodhall.com/upcoming-events",
       "source_url": "https://transfercofoodhall.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Transfer Co. Food Hall",
+        "Transfer Co Food Hall"
+      ]
     },
     {
       "name": "Carrboro Farmers' Market",
@@ -179,7 +221,11 @@
       "schedule_kind": "website",
       "schedule_url": "https://carrborofarmersmarket.com/upcoming-events",
       "source_url": "https://carrborofarmersmarket.com/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": [
+        "Carrboro Farmers Market",
+        "Carrboro Farmers' Market"
+      ]
     },
     {
       "name": "Downtown Cary (Chatham Street)",
@@ -191,7 +237,8 @@
       "schedule_kind": "ics",
       "schedule_url": "https://downtowncarync.org/?post_type=tribe_events&ical=1&eventDisplay=list",
       "source_url": "https://downtowncarync.org/",
-      "checked": "2026-11-29"
+      "checked": "2026-11-29",
+      "aliases": []
     }
   ]
 }

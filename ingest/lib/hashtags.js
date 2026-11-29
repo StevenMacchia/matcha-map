@@ -25,7 +25,7 @@ import { STATES } from "./tz.js";
 import { TEXT_CITY_STATE } from "./sites/common.js";
 import { loadCities, findCity, EXTRA_CITIES } from "./cities.js";
 import { prettyHandle } from "./names.js";
-import { slug } from "./watchlist.js";
+import { slug, loadHosts } from "./watchlist.js";
 import { warn, info } from "./log.js";
 
 export const FILE = "data/hashtags.json";
@@ -487,15 +487,30 @@ export function homeFromText(text) {
   return null;
 }
 
-// usPlace(caption, tag, home) -> {city, state, address, from} | null. from: "address" | "city-state" | "city" | "tag" | "tag-state" | "home".
-// Positive US evidence only: a street address, "City, ST", a city we know, a place hashtag (the caption's own, then the one we searched),
-// or the identified account's home city. Winnipeg, Manila and Paris match nothing. "tag-state" has a state and no city.
-export function usPlace(caption, tag = "", home = null) {
+// A known host (data/hosts.json) named in a caption: its @handle (or the bare handle Meta leaves) or one of its aliases. -> the host | null.
+export function hostIn(text, hosts = []) {
+  const t = String(text || "");
+  const esc = (x) => String(x).replace(/[.*+?^${}()|[\]\\]/g, (m) => "\\" + m);
+  for (const h of hosts) {
+    if (new RegExp(`(?<![\\w.])@?${esc(h.handle)}(?![\\w])`, "i").test(t)) return h;
+    if ((h.aliases || []).some((a) => new RegExp(`(?<![\\w])${esc(a).replace(/'/g, "['’]?")}(?![\\w])`, "i").test(t))) return h;
+  }
+  return null;
+}
+
+// usPlace(caption, tag, home, hosts) -> {city, state, address, venue?, from} | null. from: "address" | "city-state" | "city" | "host" | "tag" | "tag-state" | "home".
+// Positive US evidence only: a street address, "City, ST", a city we know, a known host named in the caption (its city, and its address and name
+// when it is one site), a place hashtag (the caption's own, then the one we searched), or the identified account's home city. Winnipeg, Manila and
+// Paris match nothing. "tag-state" has a state and no city.
+export function usPlace(caption, tag = "", home = null, hosts = []) {
   const text = String(caption || "").replace(/\s+/g, " ");
   const a = parseAddress(text);
   if (a?.state && STATE_SET.has(a.state)) return { city: a.city, state: a.state, address: a.address, from: "address" };
   const cs = CITY_ST.exec(text);
   if (cs) return { city: cs[1], state: cs[2], address: a?.address || "", from: "city-state" };
+  // A known host beats a bare city word: "@transfercofoodhall" had no place before 2026-11-29, and "Durham Central Park" gave only Durham.
+  const h = hostIn(text, hosts);
+  if (h) return { city: h.city, state: h.state, address: h.address || a?.address || "", ...(h.address ? { venue: h.name } : {}), from: "host" };
   const c = CITY_RE.exec(text);
   if (c) { const [city, state] = CITIES.get(c[1]); return { city, state, address: a?.address || "", from: "city" }; }
   const tags = [...text.matchAll(/#([A-Za-z]{2,40})(?![A-Za-z0-9_])/g)].map((m) => m[1]).concat(tag ? [String(tag)] : []).map(placeOfTag).filter(Boolean);
@@ -518,12 +533,12 @@ export const pastNote = (caption) => PAST_CUE.test(caption) && !FUTURE_CUE.test(
 
 // What a post says: {matcha, who, place, item}. ctx = {known, queried, names, home}; home(handle) -> {city, state} | null for the account's own city.
 // item is the event to extract ({source, raw, how, placeFrom}) or null (no matcha word, no brand, or no US place).
-export function analyze(post, tag, { known, queried, names, home } = {}) {
+export function analyze(post, tag, { known, queried, names, home, hosts = [] } = {}) {
   const caption = post.caption || "";
   const matcha = hasMatcha(caption) || /#[a-z]*matcha/i.test(caption); // a matcha hashtag counts: the post sits under one
   const a0 = caption ? attribute(caption, { known, queried, names }) : null;
   const who = a0 && !a0.none ? a0 : null;
-  const place = caption ? usPlace(caption, tag, who ? home?.(who.handle || who.candidate?.handle) || null : null) : null;
+  const place = caption ? usPlace(caption, tag, who ? home?.(who.handle || who.candidate?.handle) || null : null, hosts) : null;
   let item = null;
   // A state-only place (#texas) still names the brand for the watch list but makes no event: an event needs a city to sit on.
   if (matcha && post.permalink && who && place && place.city && !pastNote(caption)) {
@@ -534,7 +549,7 @@ export function analyze(post, tag, { known, queried, names, home } = {}) {
     const raw = {
       source_url: post.permalink, text: caption, published_at: post.timestamp, handle: who.handle, media_type: post.media_type || null,
       image_url: post.image_url || null, posts: { instagram: post.permalink }, shortcode: shortcodeOf(post.permalink), hashtag: tag,
-      hints: { city: place.city || undefined, state: place.state }, ...(hasMatcha(caption) ? {} : { tags: "matcha" }),
+      hints: { city: place.city || undefined, state: place.state, ...(place.from === "host" && place.venue ? { venue: place.venue, address: place.address } : {}) }, ...(hasMatcha(caption) ? {} : { tags: "matcha" }),
     };
     item = { source, raw, how: who.how, placeFrom: place.from };
   }
@@ -586,6 +601,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     if (!homes.has(h)) { const home = a.state ? { city: a.city || "", state: a.state } : homeFromText(a.bio); if (home) homes.set(h, home); }
   }
   const home = (handle) => homes.get(String(handle || "").toLowerCase()) || null;
+  const hosts = loadHosts(); // data/hosts.json: a caption naming one of them gets its place
   // Posts already attached to an event of a real source: that brand's own read owns them.
   const owned = new Set(events.filter((e) => !String(e.source_id).startsWith("hashtag:")).map((e) => shortcodeOf(e.posts?.instagram)).filter(Boolean));
   const seen = new Set(), candidates = [], accounts = [], added = new Set();
@@ -620,7 +636,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       if (!sc || seen.has(sc) || owned.has(sc)) continue;
       seen.add(sc);
       funnel.posts++;
-      const a = analyze({ ...p, image_url: pictureOf(p) }, tag, { known, queried, names, home });
+      const a = analyze({ ...p, image_url: pictureOf(p) }, tag, { known, queried, names, home, hosts });
       if (a.matcha) funnel.matcha++;
       for (const r of a.rejects) if (!known.has(r.token)) { funnel.proposed++; no(r.why); }
       if (a.who) {
