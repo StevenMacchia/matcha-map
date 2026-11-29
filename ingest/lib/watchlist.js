@@ -6,6 +6,8 @@ import { readNote, looksLikeHandle } from "./mato-city.js";
 import { displayName, isHandleShaped, cleanHandle } from "./names.js";
 
 export const FILE = "data/watchlist.json";
+// role "host": a market, park, food hall or district that hosts pop-ups; its posts are credited to the brands they name (ingest/lib/hashtags.js hostItems).
+export const HOST = "host";
 const HOUR = 3600000, DAY = 86400000;
 export const QUIET_AFTER_DAYS = 90;      // watching -> quiet after this long with no hit
 export const DROP_CANDIDATE_DAYS = 60;   // candidate with no hit this long -> dropped
@@ -242,9 +244,41 @@ export function seedFromSources(sources, wl = { updated: null, accounts: [] }, n
   return wl;
 }
 
+// Hosts (data/hosts.json, hand-kept): each joins the list as watching, cadence 72, role "host", and its place and events page are copied onto the
+// account every run, so a merge that keeps another copy of data/watchlist.json loses nothing. Returns {added, updated}.
+export const HOSTS_FILE = "data/hosts.json";
+const HOST_FIELDS = ["city", "state", "address", "website", "schedule_url", "schedule_kind"];
+export function loadHosts(file = HOSTS_FILE) { try { return JSON.parse(fs.readFileSync(file, "utf8")).hosts || []; } catch { return []; } }
+export function seedHosts(hosts, wl, now = new Date()) {
+  let added = 0, updated = 0;
+  for (const h of hosts) {
+    if (!h.handle) continue;
+    let a = wl.accounts.find((x) => x.platform === "instagram" && x.handle.toLowerCase() === h.handle.toLowerCase());
+    if (!a) { a = newAccount({ handle: h.handle, status: "watching", found_via: "manual", found_from: h.source_url || h.website || null, notes: `host: ${h.name}` }, now); wl.accounts.push(a); added++; }
+    const before = JSON.stringify(a);
+    a.role = HOST;
+    a.name = a.name || h.name;
+    for (const k of HOST_FIELDS) { if (h[k]) a[k] = h[k]; else if (k !== "website") delete a[k]; }
+    if (a.status === "candidate" || a.status === "quiet" || a.status === "dropped") { a.status = "watching"; delete a.dropped_at; }
+    if (a.status === "watching" && a.cadence_hours > 72) a.cadence_hours = 72;
+    if (!a.notes) a.notes = `host: ${h.name}`;
+    if (JSON.stringify(a) !== before) updated++;
+  }
+  return { added, updated: updated - added };
+}
+
 // A pseudo source for an account that is not in sources.json yet. Its id is the slug of the handle,
 // so events keep the same ids after promotion.
 export function pseudoSource(acc) {
+  if (acc.role === HOST) {
+    // A host reads its own events page too (ics or website adapter); hostItems keeps only the matcha pop-ups that name a brand.
+    const kind = acc.schedule_url ? acc.schedule_kind || "website" : "manual";
+    return {
+      id: acc.source_id || slug(acc.handle), brand: acc.name ? displayName(acc.name) : acc.handle, home_city: acc.city || "", home_state: acc.state || "",
+      website: acc.website || null, instagram: acc.handle, tiktok: null, schedule_url: acc.schedule_url || null, schedule_kind: kind,
+      adapter: kind === "manual" ? "manual" : kind, active: true, kind: "venue", category: "matcha",
+    };
+  }
   const mv = readNote(acc.notes); // found on MATO: read its venue page, events keep the id mato:<slug>
   if (mv && acc.platform === "instagram") {
     return {

@@ -14,7 +14,7 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, weekTags, planTags, HARVEST_GAP_HOURS, retireJunk, candidateFunnel, candidateLine, hostItems } from "./lib/hashtags.js";
 import { planWatch, formatPlan, hashtagBudget, pace, createPacer } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
@@ -58,6 +58,8 @@ async function main() {
   const sources = JSON.parse(fs.readFileSync("data/sources.json", "utf8"));
   const wl = wlib.load();
   wlib.seedFromSources(sources, wl, now); // new Instagram sources join the list as "watching"
+  const hostSeed = wlib.seedHosts(wlib.loadHosts(), wl, now); // data/hosts.json: Triangle markets, parks, food halls, districts
+  if (hostSeed.added || hostSeed.updated) info(`hosts: ${hostSeed.added} added to the watch list, ${hostSeed.updated} updated (data/hosts.json)`);
   const migrated = wlib.migrateUnreadable(wl.accounts); // an old "Invalid user id" error becomes status "unreadable" (saved with the list on a real run)
   if (migrated) info(`${migrated} accounts with an old "Invalid user id" error are now unreadable: no more Graph reads of them`);
   // One-off: accounts stamped checked while our Graph id was dead (2026-11-26 to 2026-11-29) are due again, and the own-id error is cleared.
@@ -125,6 +127,8 @@ async function main() {
   const order = new Map(wlib.graphOrder(due, evIdx).map((a, i) => [a, i])); // Graph reads by tier: events, hits or watching first, longest since their last read first
   due.sort((a, b) => order.get(a) - order.get(b));
   const known = new Set(readEvents().map((e) => e.id));
+  const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
+  const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
   const GUESS_CAP = +(env.WATCH_GUESS_CAP ?? 15); // guessed handles read per run; the rest wait so real brands get the hour's calls
   for (const acc of due) {
@@ -173,6 +177,25 @@ async function main() {
     else if (real) source = { ...source, brand: brandOf({ brand: real.brand, handle: real.instagram, auto_name: real.auto_name }) };
     if (!ran) { notes.set(acc.handle, queue.has(acc) ? "search failed or cap reached" : igOn ? "nothing to check" : "over the search cap or no source"); continue; }
     if (!searchOnly) live.push(source.id); // search snippets are not a full listing: a missing post must not decay its events
+    if (acc.role === wlib.HOST) {
+      // A host (market, park, food hall, district): only its matcha pop-up posts, each credited to the brand its caption names, placed at the host.
+      const hi = hostItems(acc, items, { known: knownHandles, names: nameMap });
+      let found = 0, fresh = 0, popupAt = null;
+      const brands = [];
+      for (const it of hi.items) {
+        const { candidates: cs0, popupAt: pa } = await processItems([it.raw], it.source, { now, handle: it.source.instagram });
+        const cs = cs0.filter((c) => passesWatchRule([c.title, c.description], c));
+        const ids = dedupeCandidates(cs, now).map((c) => c.id);
+        if (!ids.length) continue;
+        found += ids.length; fresh += ids.filter((id) => !known.has(id)).length; brands.push(it.who.brand);
+        if (pa && (!popupAt || Date.parse(pa) > Date.parse(popupAt))) popupAt = pa;
+        candidates.push(...cs);
+        if (it.who.candidate) wlib.addCandidate(wl, { handle: it.who.candidate.handle, found_via: "mention", found_from: `@${acc.handle}`, notes: String(it.raw.text || "").slice(0, 160) }, now);
+      }
+      wlib.recordCheck(acc, { now, hitCount: fresh, foundCount: found, popupAt: found ? popupAt : null });
+      notes.set(acc.handle, `host: ${items.length} items, ${found} dated pop-ups (${brands.join(", ") || "none"}), ${hi.unnamed} matcha posts naming no brand`);
+      continue;
+    }
     // An account that is not a source is written only when a post has a matcha term, pop-up intent and a place.
     const watchOnly = !real && !wlib.readNote(acc.notes);
     if (watchOnly) items = items.filter((r) => hasMatcha(r.text) && hasPopupIntent(r.text));

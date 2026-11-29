@@ -1,0 +1,80 @@
+// Rung 3 of the watcher lane (2026-11-29): Triangle hosts on the watch list, host posts credited to the brand they name, Triangle tags every week.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import * as wl from "../ingest/lib/watchlist.js";
+import { hostItems, creditFor, weekTags, startWeek, TRIANGLE, WEEK_SLOTS, TOP_CITIES } from "../ingest/lib/hashtags.js";
+
+const hostsFile = JSON.parse(fs.readFileSync(new URL("../data/hosts.json", import.meta.url), "utf8"));
+
+test("data/hosts.json: every host has a handle read off its own site, a Triangle city, and a readable events page kind", () => {
+  assert.ok(hostsFile.hosts.length >= 15);
+  for (const h of hostsFile.hosts) {
+    assert.match(h.handle, /^[a-z0-9._]+$/, h.name);
+    assert.ok(/^https?:\/\//.test(h.source_url) && !/instagram\.com|facebook\.com/.test(h.source_url), `${h.name}: ${h.source_url}`);
+    assert.ok(["Raleigh", "Durham", "Cary", "Carrboro", "Chapel Hill"].includes(h.city), h.name);
+    assert.equal(h.state, "NC");
+    assert.ok(h.schedule_kind === null || ["ics", "website"].includes(h.schedule_kind), h.name);
+    assert.equal(!!h.schedule_url, !!h.schedule_kind, h.name);
+  }
+  assert.equal(new Set(hostsFile.hosts.map((h) => h.handle)).size, hostsFile.hosts.length);
+});
+
+test("seedHosts: new hosts join as watching, cadence 72, role host; an existing account gets the role and place; idempotent", () => {
+  const list = { accounts: [{ ...wl.newAccount({ handle: "durhamcentralpark", status: "candidate" }), cadence_hours: 168 }] };
+  const hosts = [
+    { name: "Durham Central Park", handle: "durhamcentralpark", city: "Durham", state: "NC", address: "501 Foster St, Durham, NC 27701", schedule_kind: "ics", schedule_url: "https://example.org/?ical=1", source_url: "https://durhamcentralpark.org/" },
+    { name: "North Hills", handle: "visitnorthhills", city: "Raleigh", state: "NC", address: null, schedule_kind: null, schedule_url: null, source_url: "https://www.visitnorthhills.com/" },
+  ];
+  assert.deepEqual(wl.seedHosts(hosts, list), { added: 1, updated: 1 });
+  const [dcp, nh] = list.accounts;
+  assert.deepEqual([dcp.status, dcp.cadence_hours, dcp.role, dcp.city, dcp.address, dcp.schedule_kind], ["watching", 72, "host", "Durham", "501 Foster St, Durham, NC 27701", "ics"]);
+  assert.deepEqual([nh.status, nh.cadence_hours, nh.role, nh.found_via, nh.found_from, nh.address], ["watching", 72, "host", "manual", "https://www.visitnorthhills.com/", undefined]);
+  assert.deepEqual(wl.seedHosts(hosts, list), { added: 0, updated: 0 });
+  const src = wl.pseudoSource(dcp);
+  assert.deepEqual([src.schedule_kind, src.adapter, src.home_city, src.kind, src.instagram], ["ics", "ics", "Durham", "venue", "durhamcentralpark"]);
+  assert.equal(wl.pseudoSource(nh).adapter, "manual");
+  assert.equal(wl.readTier(nh), 0); // watching: read with the proven accounts
+});
+
+test("hostItems: a host's matcha pop-up post goes to the brand it names, at the host's place; the host's own events and unnamed posts make none", () => {
+  const host = { handle: "durhamcentralpark", name: "Durham Central Park", city: "Durham", state: "NC", address: "501 Foster St, Durham, NC 27701" };
+  const items = [
+    { text: "Matcha pop-up with @kumomatcha this Saturday 10am-2pm at the park! @durhamcentralpark", source_url: "https://www.instagram.com/p/A/" },
+    { text: "Join Hidden Leaf Pop-Up this Saturday, iced matcha all day", source_url: "https://www.instagram.com/p/B/" },
+    { text: "Matcha pop-up at the park this Sunday, come by!", source_url: "https://www.instagram.com/p/C/" }, // no brand named
+    { text: "Durham Central Park Pop-Up Market this Saturday, matcha and more", source_url: "https://www.instagram.com/p/D/" }, // only the host
+    { text: "Movie night this Friday at the pavilion", source_url: "https://www.instagram.com/p/E/" }, // not matcha
+  ];
+  const r = hostItems(host, items, { known: new Set(["durhamcentralpark"]) });
+  assert.equal(r.unnamed, 2);
+  assert.deepEqual(r.items.map((i) => [i.source.id, i.source.brand, i.raw.handle, i.raw.hints.city, i.raw.hints.address]), [
+    ["instagram:kumomatcha", "Kumo Matcha", "kumomatcha", "Durham", "501 Foster St, Durham, NC 27701"],
+    ["instagram:hidden-leaf", "Hidden Leaf", null, "Durham", "501 Foster St, Durham, NC 27701"],
+  ]);
+  assert.deepEqual(r.items[0].who.candidate, { handle: "kumomatcha", guess: false }); // the named brand joins the watch list
+  assert.equal(r.items[1].who.candidate, null);
+  // a district has no address: only the city is set
+  const d = hostItems({ ...host, handle: "downtownraleighalliance", name: "Downtown Raleigh Alliance", city: "Raleigh", address: null }, [items[0]], {});
+  assert.deepEqual([d.items[0].raw.hints.city, d.items[0].raw.hints.address], ["Raleigh", undefined]);
+  assert.equal(creditFor("so much matcha at @durhamcentralpark today", host), null);
+});
+
+test("week tags: the general tags and the Triangle set every week, then the best-yielding city tags, then the walk; 30 in all", () => {
+  const cities = Array.from({ length: 40 }, (_, i) => `c${i}matcha`);
+  const stats = { c30matcha: { runs: 2, kept: 4, accounts: 10 }, c31matcha: { runs: 1, kept: 0, accounts: 3 }, c2matcha: { runs: 3, kept: 0, accounts: 0 } };
+  const general = ["matchapopup", "matchapopups", "matchacart", "matchaevent", "matchabar", "popupmatcha", "matchafest", "matchamarket"];
+  const cfg = { general, cities: [...cities, "raleighmatcha"], cursor: 0, stats, missing: [], ids: {} };
+  const tags = weekTags(cfg, new Date("2026-12-01T12:00:00Z"));
+  assert.equal(tags.length, WEEK_SLOTS);
+  assert.deepEqual(tags.slice(0, 8), general);
+  assert.deepEqual(tags.slice(8, 18), TRIANGLE); // no cfg.triangle: the built-in set
+  assert.deepEqual(tags.slice(18, 20), ["c30matcha", "c31matcha"]); // by yield; a read tag with no yield is not "top"
+  assert.equal(tags.filter((t) => t === "raleighmatcha").length, 1);
+  assert.ok(TOP_CITIES >= 2);
+  // a week fixed before the Triangle set existed gets it appended
+  const fixed = { ...cfg, week: { id: 1, tags: [...general, "c0matcha"] } };
+  const now = new Date("2026-11-29T23:25:00Z");
+  assert.deepEqual(weekTags(fixed, now).slice(-TRIANGLE.length), TRIANGLE);
+  assert.deepEqual(startWeek(fixed, now).slice(9), TRIANGLE);
+});

@@ -273,7 +273,8 @@ test("dates: TOMORROW, SUNDAY reads as a date although 'every single time' is in
 // ---- rotation, missing tags, yield, budget ------------------------------------------------------------
 const GEN = ["matchapopup", "matchapopups", "matchacart", "matchaevent", "matchabar", "popupmatcha", "matchafest", "matchamarket"];
 const cityTags = (n) => Array.from({ length: n }, (_, i) => `c${i}matcha`);
-const rcfg = (o = {}) => ({ general: GEN, cities: cityTags(60), cursor: 0, missing: [], ids: {}, stats: {}, ...o });
+// triangle: [] keeps these rotation tests on the general tags and the walk alone (the Triangle set has its own test in test/triangle-hosts.test.js).
+const rcfg = (o = {}) => ({ general: GEN, triangle: [], cities: cityTags(60), cursor: 0, missing: [], ids: {}, stats: {}, ...o });
 test("rotation: 8 general tags every week, the other 22 slots walk the city tags from where the last week stopped", () => {
   const c = rcfg();
   const w0 = new Date("2026-11-16T12:00:00Z"), w1 = new Date("2026-11-23T12:00:00Z"), w2 = new Date("2026-11-30T12:00:00Z");

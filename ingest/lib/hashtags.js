@@ -19,6 +19,7 @@ import fs from "node:fs";
 import { shortcodeOf, hashtagId, hashtagEdge, creds, Stop } from "../adapters/instagram-graph.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { processItems } from "./pipeline.js";
+import { hasPopupIntent } from "./write.js";
 import { parseAddress, refDate } from "./extract.js";
 import { STATES } from "./tz.js";
 import { TEXT_CITY_STATE } from "./sites/common.js";
@@ -35,8 +36,11 @@ export const MAX_PAGES = 3;
 export const RUN_CALLS = 90;
 // Week 0 of the rotation (a Monday). Weeks advance the city cursor.
 const EPOCH = Date.UTC(2026, 10, 16);
-// 30 unique hashtags a rolling 7 days: the general tags every week, the rest of the slots walk the city tags.
+// 30 unique hashtags a rolling 7 days: the general tags and the Triangle tags (cfg.triangle, Raleigh-Durham, where Steven lives) every week;
+// the rest of the slots go to the other city tags by yield: the TOP_CITIES best-yielding city tags (yieldOf, read at least once, yield above 0)
+// stay in, the remaining slots walk the city list from the cursor (a zero-yield tag is parked at the back after PARK_AFTER reads).
 export const WEEK_SLOTS = 30;
+export const TOP_CITIES = 6;
 // A city tag that yields nothing (no accounts added, no events kept) this many reads in a row goes to the back of the walk.
 export const PARK_AFTER = 2;
 
@@ -53,10 +57,16 @@ export const yieldOf = (cfg, tag) => { const s = cfg.stats?.[tag]; return s && s
 
 const weekId = (now) => Math.floor((new Date(now).getTime() - EPOCH) / WEEK);
 
-// The next week's city tags from a cursor: skips tags known missing and tags already general; wraps once around the list.
+// Tags read every week: the general ones, then the Triangle set (cfg.triangle, this list when the config has none: data/hashtags.json is a state
+// file the hourly run rewrites and merges take main's copy of, so the set must not live there alone). #raleighfoodie is too broad to read.
+export const TRIANGLE = ["raleighmatcha", "matcharaleigh", "durhammatcha", "matchadurham", "raleighpopup", "durhampopup", "trianglematcha", "ncmatcha", "carymatcha", "chapelhillmatcha"];
+export const everyWeek = (cfg) => [...new Set([...(cfg.general || []), ...(cfg.triangle || TRIANGLE)])];
+// The next week's city tags from a cursor: the best-yielding city tags first, then the walk; skips tags known missing and the every-week
+// tags; wraps once around the list.
 function pickCities(cfg, cursor) {
-  const cities = cfg.cities || [], slots = Math.max(0, WEEK_SLOTS - cfg.general.length), skip = new Set([...(cfg.missing || []), ...cfg.general]);
-  const tags = [];
+  const fixed = everyWeek(cfg), cities = cfg.cities || [], slots = Math.max(0, WEEK_SLOTS - fixed.length), skip = new Set([...(cfg.missing || []), ...fixed]);
+  const top = cities.filter((t) => !skip.has(t) && cfg.stats?.[t]?.runs && yieldOf(cfg, t) > 0).sort((a, b) => yieldOf(cfg, b) - yieldOf(cfg, a)).slice(0, Math.min(TOP_CITIES, slots));
+  const tags = top.slice();
   let n = 0, i = cities.length ? ((cursor % cities.length) + cities.length) % cities.length : 0;
   while (tags.length < slots && n < cities.length) { const t = cities[i]; if (!skip.has(t) && !tags.includes(t)) tags.push(t); i = (i + 1) % cities.length; n++; }
   return { tags, cursor: i };
@@ -66,8 +76,9 @@ function pickCities(cfg, cursor) {
 // the week's list is fixed once the harvest starts it (cfg.week). Old shape: cfg.active with rotation lists that swap out the lowest-yield city tags.
 export function weekTags(cfg, now = new Date()) {
   if (cfg.general) {
-    if (cfg.week?.id === weekId(now)) return cfg.week.tags.slice();
-    return cfg.general.concat(pickCities(cfg, cfg.cursor || 0).tags);
+    // A week fixed before the Triangle set existed still gets it: every-week tags missing from the fixed list come after it.
+    if (cfg.week?.id === weekId(now)) return [...new Set([...cfg.week.tags, ...everyWeek(cfg)])];
+    return everyWeek(cfg).concat(pickCities(cfg, cfg.cursor || 0).tags);
   }
   const rot = cfg.rotation || [];
   if (rot.length < 2) return cfg.active.slice();
@@ -85,7 +96,8 @@ export function weekTags(cfg, now = new Date()) {
 export function startWeek(cfg, now = new Date()) {
   if (!cfg.general) return weekTags(cfg, now);
   const w = weekId(now);
-  if (cfg.week?.id !== w) { const p = pickCities(cfg, cfg.cursor || 0); cfg.week = { id: w, tags: cfg.general.concat(p.tags) }; cfg.cursor = p.cursor; }
+  if (cfg.week?.id !== w) { const p = pickCities(cfg, cfg.cursor || 0); cfg.week = { id: w, tags: everyWeek(cfg).concat(p.tags) }; cfg.cursor = p.cursor; }
+  else cfg.week.tags = [...new Set([...cfg.week.tags, ...everyWeek(cfg)])];
   return cfg.week.tags.slice();
 }
 
@@ -381,6 +393,39 @@ export function attribute(caption, { known = new Set(), queried = [], names = ne
   return rejects.length ? { handle: null, brand: null, how: "none", candidate: null, rejects, none: true } : null;
 }
 
+// A host's post (a market, park, food hall or district with role "host" on the watch list): the pop-up brand its caption names, never the
+// host itself. -> attribute() result | null (no brand named, or only the host). host = {handle, name}.
+export function creditFor(text, host, { known = new Set(), names = new Map() } = {}) {
+  const h = String(host.handle || "").toLowerCase();
+  const esc = h.replace(/[.]/g, "\.");
+  const t = String(text || "").replace(new RegExp(`@?${esc}(?![\w.])`, "gi"), " ");
+  const a = attribute(t, { known: new Set([...known].filter((x) => x !== h)), names });
+  if (!a || a.none || !a.brand) return null;
+  const own = [h, letters(host.name)].filter(Boolean);
+  const l = letters(a.candidate?.handle || a.handle || a.brand);
+  if (own.some((o) => o && (l === o || o.includes(l) || l.includes(o)))) return null;
+  return a;
+}
+
+// A host account's posts -> {items: [{source, raw, who}], unnamed}: only the posts with a matcha word and pop-up intent, each under the pseudo-source of
+// the brand the caption names (instagram:<handle>, or the brand's slug when no handle is named) and placed at the host: its city and state, and its
+// street address when it is one site (a park, a market, a food hall; a district has none). A matcha post naming no brand is counted, not kept.
+// host = the watch-list account {handle, name, city, state, address}.
+export function hostItems(host, items, { known = new Set(), names = new Map() } = {}) {
+  const out = [];
+  let unnamed = 0;
+  for (const r of items) {
+    if (!hasMatcha(r.text) || !hasPopupIntent(r.text)) continue;
+    const who = creditFor(r.text, host, { known, names });
+    if (!who) { unnamed++; continue; }
+    const key = String(who.handle || slug(who.brand)).toLowerCase();
+    const source = { id: `instagram:${key}`, brand: who.brand, home_city: host.city || "", home_state: host.state || "", website: null, instagram: who.handle || null, tiktok: null, schedule_url: null, schedule_kind: "manual", adapter: "manual", active: true, kind: "popup", category: "matcha" };
+    const hints = { ...(r.hints || {}), ...(host.city ? { city: host.city } : {}), ...(host.state ? { state: host.state } : {}), ...(host.address ? { address: host.address } : {}) };
+    out.push({ source, raw: { ...r, handle: who.handle || null, hints }, who });
+  }
+  return { items: out, unnamed };
+}
+
 // The caption funnel's account step over many captions: tokens proposed, candidates kept (new to the list), reasons for the rest.
 // captions: [{caption, handle?}]. -> {proposed, kept, reasons: {why: n}, keptHandles: []}
 export function candidateFunnel(captions, { known = new Set(), queried = [] } = {}) {
@@ -604,7 +649,8 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   // City tags the week's budget could not fit stay first in line: the walk resumes at the first one left unread.
   if (cfg.general && cfg.week) {
     const planned = new Set(plan), missing = new Set(cfg.missing);
-    const left = cfg.week.tags.filter((t) => !cfg.general.includes(t) && !planned.has(t) && !missing.has(t));
+    const fixed = new Set(everyWeek(cfg));
+    const left = cfg.week.tags.filter((t) => !fixed.has(t) && !planned.has(t) && !missing.has(t));
     const first = left.length ? cfg.cities.indexOf(left[0]) : -1;
     if (first >= 0) { cfg.cursor = first; cfg.week.tags = cfg.week.tags.filter((t) => !left.includes(t)); }
   }

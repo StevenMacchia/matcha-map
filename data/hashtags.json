@@ -1,5 +1,5 @@
 {
-  "note": "Graph API allows 30 unique hashtags per rolling 7 days, and every ig_hashtag_search counts, a miss too. Each week reads the general tags, then the next city tags from cursor in the cities list (biggest city first, <city>matcha forms before matcha<city>), 30 in all. week fixes this week's list; the walk resumes where the budget stopped. missing = tags Instagram does not have (never asked again). A city tag that yields nothing (no accounts added, no events kept) twice in a row moves to the back of cities. ids caches hashtag ids; stats (runs, posts, kept, accounts) is written by the harvest.",
+  "note": "Graph API allows 30 unique hashtags per rolling 7 days, and every ig_hashtag_search counts, a miss too. Each week reads the general tags and the triangle tags (Raleigh-Durham; ingest/lib/hashtags.js TRIANGLE when this key is missing), the six best-yielding city tags, then the next city tags from cursor in the cities list (biggest city first, <city>matcha forms before matcha<city>), 30 in all. week fixes this week's list; the walk resumes where the budget stopped. missing = tags Instagram does not have (never asked again). A city tag that yields nothing (no accounts added, no events kept) twice in a row moves to the back of cities. ids caches hashtag ids; stats (runs, posts, kept, accounts) is written by the harvest.",
   "active": [],
   "rotation": [],
   "ids": {
@@ -379,6 +379,18 @@
     "popupmatcha",
     "matchafest",
     "matchamarket"
+  ],
+  "triangle": [
+    "raleighmatcha",
+    "matcharaleigh",
+    "durhammatcha",
+    "matchadurham",
+    "raleighpopup",
+    "durhampopup",
+    "trianglematcha",
+    "ncmatcha",
+    "carymatcha",
+    "chapelhillmatcha"
   ],
   "cities": [
     "nycmatcha",
