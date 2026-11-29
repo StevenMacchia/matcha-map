@@ -80,7 +80,7 @@ address rule needs the address, which is in the details. On today's data both ru
 | Page | Performance | Largest paint | Transferred | Also |
 |---|--:|--:|--:|---|
 | city, state, brand | at least 90 | at most 2.5 s | 0.6 / 0.4 / 0.4 MB | |
-| home | at least 60 (ratchet) | at most 9.5 s (ratchet) | at most 5 MB | own origin at most 1.8 MB; other sites' pictures at most 600 KB; `data/shops.json` at most 200 KB |
+| home | at least 65 (ratchet; 60 until the speed pass) | at most 3.0 s (ratchet; 9.5 s until the speed pass) | at most 5 MB | own origin at most 1.8 MB; other sites' pictures at most 600 KB; `data/shops.json` at most 200 KB |
 
 The home page is held below the requested 85 / 2.5 s / 2 MB for two reasons that are not code size. Map tiles: the first view
 at the national zoom is six OpenFreeMap tiles of 0.24 to 0.61 MB each (2.6 to 3.0 MB), served by a third party in the
@@ -121,3 +121,56 @@ SEO stays 100 on all four. Live smoke 43 of 43, card gate 192 of 192, shop gate 
 (tiles, and Lighthouse's model of the page's script; see Budgets); the 9 city pages that fail SEO rule 2 (stale against
 `data/pages-lastmod.json`) fail the same way on `origin/main` before this lane and are the daily run's to regenerate.
 
+
+## Speed pass (2026-11-29)
+
+Goal: the home page at 90 or better on the gate with an estimated largest paint at or under 2.5 s, without changing what the
+page shows. Measured with `npm run gate:perf -- --only home --json <file>` (the gate takes the better of two runs when the
+first misses) and single Lighthouse runs of the same settings. This machine is shared with other sessions: the same build
+moves 10 to 15 points and its blocking time moves 300 to 1,700 ms run to run, so each rung lists every run.
+
+### Why the home page's largest paint read 8 s
+
+The largest paint is the list line ("Pop-ups in view", `#list-count`, 3,528 px² on a 412 px phone); the opening hides
+the map, so no bigger text or picture paints before it. Lighthouse runs the page at full speed and then models a slow phone
+(Lantern). Its largest-paint model keeps every request that had finished, and every script that had run, before the paint
+it saw at full speed. At full speed on a local server the 19 deferred scripts arrived and ran before Chrome drew its first
+frame, so app.js had already fetched the data files and built the list: all of it (scripts, `shops.json`, `events.json`,
+`brands.json`, about 1 MB) sat in front of the list line in the model, and the estimate came to 7.8 to 8.8 s. On a real
+throttled load (4x CPU, 1.6 Mbps, 150 ms) the page already paints the header, the chips and the list line first (1.97 s)
+and the scripts run after; the estimate described a page the slow phone never sees.
+
+### Rung 1: the shell paints before the scripts run
+
+- `index.html` lists its 19 scripts as `<script type="mm/after-paint" src>` (cards-app.js `mm/after-paint-module`). The
+  browser neither fetches nor runs that type. `theme.js` (the one head script) adds them as real scripts, in page order
+  (`async = false`, which runs them in order as `defer` did), once the browser reports its first contentful paint
+  (`PerformanceObserver`, type paint), with a double animation frame where that entry type is missing, at once in a hidden
+  tab, and after 3 s whatever happens.
+- Not preloaded on purpose: a `<link rel=preload>` of the scripts (tried, low priority) kept 362 KB of script in front of
+  the paint in the model (largest paint 2.9 s instead of 1.8 s). Without it the stylesheets and fonts have the connection to
+  themselves until the first paint, and the scripts download straight after; on the throttled load they ran at 4.1 s before
+  this rung, sharing the line with the stylesheets.
+- The opening keeps the map settling in (fade and zoom), Mattie hopping into his disc and the pins dropping in, and no
+  longer hides and slides in the header, the chips and the phone's list sheet: they are on screen from the first paint, which
+  is what a slow phone already saw before the scripts arrived (they then vanished and slid back). Only Mattie (`.mark`)
+  hides until the hop.
+- `pwa.js` registers the service worker at once when the page has already loaded (it now can start after `load`).
+- `test/perf-budget.test.js`: every home page script is `mm/after-paint` except theme.js, cards-app.js is the module,
+  deeplink.js before app.js, and theme.js keeps the order and waits for the paint.
+
+| Run | Perf | FCP | LCP | Speed index | TBT | CLS | Transferred | Own origin |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Before, gate (best of 2) | 51 | 2.4 s | 8.8 s | 4.6 s | 750 ms | 0.002 | 4.21 MB | 1,332 KB |
+| Before, single run | 65 | 1.7 s | 7.9 s | 4.6 s | 317 ms | 0.002 | 4.21 MB | |
+| Rung 1, gate | 69 | 1.8 s | 1.8 s | 4.8 s | 1,681 ms | 0.003 | 4.22 MB | 1,337 KB |
+| Rung 1, single runs | 79, 83 | 1.7 s | 1.8 s | 4.7 to 5.0 s | 462 to 660 ms | 0.003 | 4.22 MB | |
+| Rung 1 with the preloads (dropped) | 76 | 1.8 s | 2.9 s | 4.8 s | 582 ms | 0.001 | 4.22 MB | |
+
+Real-ish load (headless Chrome, 4x CPU, 412 px): first paint with the header, chips, "Brewing" and the list line, the map
+and pins after; nothing shifts (CLS 0.003 at 390 px). Checked at 390 and 1440 px, light and dark. At 1440 px the page's
+CLS is 0.19 before and after this rung (the city index under the list moves down when the rows arrive): not this rung's,
+noted for a later one. One more candidate for the largest paint exists: the map's credit line ("OpenFreeMap © OpenMapTiles",
+5,542 px²) when it paints after the map is shown (seen on the throttled load, not in any Lighthouse run so far).
+
+Ratchet: home performance 60 to 65, largest paint 9.5 s to 3.0 s.

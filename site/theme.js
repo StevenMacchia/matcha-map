@@ -19,3 +19,35 @@ window.mmJSON = function (u, o) {
   l.rel = "stylesheet"; l.href = "vendor/maplibre-gl-4.7.1/maplibre-gl.css";
   document.head.appendChild(l);
 })();
+// The home page's scripts (speed pass, 2026-11-29): index.html lists them as <script type="mm/after-paint" src>, which the
+// browser neither fetches nor runs; this runs them in page order, the way `defer` did, once the first paint is on screen. So the
+// header, the chips, the search box and the list line paint before about a second of script on a phone, and the stylesheets
+// and fonts have the connection to themselves until then. A hidden tab has no paint to wait for.
+(function () {
+  if (!document.querySelector) return;
+  var SEL = 'script[type^="mm/after-paint"]', started = false;
+  function run() {
+    if (started) return;
+    started = true;
+    var ls = document.querySelectorAll(SEL);
+    for (var i = 0; i < ls.length; i++) {
+      var s = document.createElement("script");
+      if (ls[i].type === "mm/after-paint-module") s.type = "module";
+      s.src = ls[i].src;
+      s.async = false; // in order, like defer
+      document.body.appendChild(s);
+    }
+  }
+  function ready() {
+    if (!document.querySelector(SEL)) return;
+    if (document.visibilityState === "hidden" || !window.requestAnimationFrame) { run(); return; }
+    var later = function () { setTimeout(run, 0); };
+    try { // the browser's own word that the first paint is on screen (a frame drawn on the main thread can reach the screen later)
+      if (PerformanceObserver.supportedEntryTypes.indexOf("paint") < 0) throw 0;
+      if (performance.getEntriesByName("first-contentful-paint").length) { later(); return; }
+      new PerformanceObserver(function (l, o) { if (l.getEntriesByName("first-contentful-paint").length) { o.disconnect(); later(); } }).observe({ type: "paint", buffered: true });
+    } catch (e) { requestAnimationFrame(function () { requestAnimationFrame(later); }); }
+    setTimeout(run, 3000); // nothing painted within 3 s (a slow stylesheet): run anyway, as defer would have
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+})();

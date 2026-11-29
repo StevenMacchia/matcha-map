@@ -117,7 +117,8 @@
       w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) offerUpdate(w); });
     });
   }
-  window.addEventListener("load", function () {
+  function onLoad(f) { if (document.readyState === "complete") f(); else window.addEventListener("load", f); } // run after load when theme.js starts the scripts late
+  onLoad(function () {
     navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(watch).catch(function () { /* the site works without it */ });
     navigator.serviceWorker.ready.then(function (reg) { if (reg.active) reg.active.postMessage({ type: "status" }); });
     if (navigator.onLine === false) setOffline(true);

@@ -15,11 +15,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = path.join(ROOT, "site");
 
 // Budgets. Static pages (city, state, brand) are held to the target Steven asked for. The home page carries the map: its tiles
-// are 2.6 to 3 MB of third-party bytes at the national view and Lighthouse's model of its 5,000-node page puts the largest paint at 8 s (docs/PERFORMANCE.md), so it is held to
+// are 2.6 to 3 MB of third-party bytes at the national view and its scripts and 5,000-node list cost about a second of main thread on a phone (docs/PERFORMANCE.md, speed pass), so it is held to
 // what it measures now with slack (a ratchet: lower the numbers as the home page gets lighter, never raise them), plus the two
 // guards that matter most, own-origin bytes and other sites' photos (the 13 MB regression the perf lane removed).
 export const BUDGETS = {
-  home: { perf: 60, lcpMs: 9500, totalBytes: 5.0 * 1048576, ownBytes: 1.8 * 1048576, photoBytes: 600 * 1024, shopsJsonBytes: 200 * 1024 },
+  home: { perf: 65, lcpMs: 3000, totalBytes: 5.0 * 1048576, ownBytes: 1.8 * 1048576, photoBytes: 600 * 1024, shopsJsonBytes: 200 * 1024 },
   city: { perf: 90, lcpMs: 2500, totalBytes: 600 * 1024 },
   state: { perf: 90, lcpMs: 2500, totalBytes: 400 * 1024 },
   brand: { perf: 90, lcpMs: 2500, totalBytes: 400 * 1024 },
