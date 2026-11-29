@@ -1,6 +1,6 @@
 Daily run 2026-11-29: ok, 110 new events
 
-Run: 2026-11-29 17:42 ET / 2026-11-29 22:42 UTC. Total 6m 39s.
+Run: 2026-11-29 17:56 ET / 2026-11-29 22:56 UTC. Total 6m 28s.
 
 - Events: 819 total, 376 upcoming
 - Shops shown: 734
@@ -16,6 +16,6 @@ Run: 2026-11-29 17:42 ET / 2026-11-29 22:42 UTC. Total 6m 39s.
 - Failures: none
 
 Steps:
-- pages: ok 32s
-- seo-gate: ok 6s (seo gate: 9 rules, 0 failed; indexable 2097, noindex 1620, lastmod moved 0, pace queue 0)
-- smoke: ok 360s
+- pages: ok 15s
+- seo-gate: ok 5s (seo gate: 9 rules, 0 failed; indexable 2097, noindex 1620, lastmod moved 0, pace queue 0)
+- smoke: ok 368s
