@@ -169,6 +169,9 @@ async function main() {
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
   info(`graph: ${spent} of ${allowance} calls this run${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
+  // Our own Instagram id is gone: no account was read. Say so loudly and exit non-zero so the daily report lists "watch" under Failures
+  // (2026-11-26 to 2026-11-29 this went by as "Failures: none" while no post was read for five days).
+  if (ctx.ownIdGone) { warn("Instagram Graph: NO account was read this run, our business id is unreachable (see the line above)"); process.exitCode = 3; }
   if (waiting) info(`${waiting} accounts wait for the next hour`);
   info(budgetLine(budget));
   info(`${candidates.length} candidates, ${merged.events.length} events total (+${merged.stats.added} new, ${merged.stats.updated} updated)`);

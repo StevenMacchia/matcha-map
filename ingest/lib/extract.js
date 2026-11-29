@@ -13,6 +13,8 @@ const RE_MD = new RegExp(`\\b${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TI
 const RE_DM = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?:\\s*(-|\\u2013|\\u2014|to|&|and)\\s*(\\d{1,2})(?:st|nd|rd|th)?)?\\s+(?:of\\s+)?${MON}\\b\\.?(?:,?\\s*(20\\d\\d)\\b)?`, "gi");
 const RE_NUM = /(?<![\d/$.:])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?:\s*[-–]\s*(\d{1,2}))?(?![\d/])/g;
 const RE_REL = /\b(today|tonight|tomorrow|this weekend|next weekend|(?:this|next|on)?\s*(?:sun|mon|tues|wednes|thurs|fri|satur)day(?!s))\b/gi;
+// Holidays and sale days that carry a weekday's name: not a relative date.
+const NAMED_DAY = /\b(?:black\s+friday|good\s+friday|cyber\s+monday|giving\s+tuesday|fat\s+tuesday|small\s+business\s+saturday)\b/gi;
 // A date with no year that lands more than this many days ahead of the post is last season's (a July date read in November rolled to next July).
 export const DEFAULT_MAX_AHEAD_DAYS = 150;
 
@@ -81,8 +83,11 @@ export function findDates(text, ref) {
   // Relative words only count when there is no explicit date elsewhere in the text.
   // Recurring talk ("every Saturday", "weekly") is not one dated event.
   if (!found.length && !RECURRING.test(text)) {
+    const named = [...text.matchAll(NAMED_DAY)].map((n) => [n.index, n.index + n[0].length]);
     for (const m of text.matchAll(RE_REL)) {
       if (/every\s*$/i.test(text.slice(Math.max(0, m.index - 8), m.index))) continue;
+      // "Black Friday weekend" names a sale, not the next Friday (2026-11-29: it put a Saikō pop-up on Dec 4 that nobody announced).
+      if (named.some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue;
       const w = m[1].trim().toLowerCase();
       const dow = dowOf(ref);
       let date, kind = "rel";

@@ -47,13 +47,15 @@ export const GRAPH_RETRY_DAYS = 7;
 // again; the by-handle Tavily search still checks it, at the quiet cadence. Before 2026-11-23 these were retried every 7 days (327 calls a week).
 export const UNREADABLE = "unreadable";
 export const isInvalidUserId = (message) => /HTTP 400/.test(String(message)) && /invalid user id/i.test(String(message));
-// An account Graph said no to is not read again for a week; an unreadable one, never.
-export const graphSkipped = (acc, now = new Date()) => acc.status === UNREADABLE || (!!acc.graph_error_at && new Date(now) - Date.parse(acc.graph_error_at) < GRAPH_RETRY_DAYS * DAY);
-export const needsFirstRead = (acc, graphOn) => graphOn && acc.platform === "instagram" && acc.status !== "dropped" && !acc.graph_checked_at && !graphSkipped(acc);
+// "Unsupported get request. Object with ID '<our business id>' does not exist": our id failed, not the account (2026-11-26 to 2026-11-29 stamped 589 accounts with it).
+export const isOwnIdError = (message) => /Object with ID '\d+' does not exist/i.test(String(message));
+// An account Graph said no to is not read again for a week; an unreadable one, never. An own-id failure says nothing about the account.
+export const graphSkipped = (acc, now = new Date()) => acc.status === UNREADABLE || (!!acc.graph_error_at && !isOwnIdError(acc.graph_error) && new Date(now) - Date.parse(acc.graph_error_at) < GRAPH_RETRY_DAYS * DAY);
+export const needsFirstRead = (acc, graphOn, now = new Date()) => graphOn && acc.platform === "instagram" && acc.status !== "dropped" && !acc.graph_checked_at && !graphSkipped(acc, now);
 
 export function isDue(acc, now = new Date(), { graphOn = false } = {}) {
   if (acc.status === "dropped") return false;
-  if (needsFirstRead(acc, graphOn)) return true;
+  if (needsFirstRead(acc, graphOn, now)) return true;
   if (!acc.last_checked) return true;
   return new Date(now) - Date.parse(acc.last_checked) >= (acc.cadence_hours || cadenceFor(acc, now)) * HOUR;
 }

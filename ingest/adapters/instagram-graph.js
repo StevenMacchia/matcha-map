@@ -42,9 +42,13 @@ export const runAllowance = (usedThisHour = 0) => Math.max(0, HOURLY_LIMIT - 20 
 const HOUR = 3600000, WEEK = 7 * 86400000;
 export const OFF_LINE = "Instagram Graph: off (set INSTAGRAM_TOKEN and INSTAGRAM_BUSINESS_ID; see docs/INSTAGRAM-SETUP.md)";
 
+// The business id the account was re-linked to, found this run (old id -> current id); creds() returns it from then on.
+const healed = new Map();
+export const resetHealed = () => healed.clear();
+
 export function creds(env = process.env) {
   const token = env.INSTAGRAM_TOKEN, id = env.INSTAGRAM_BUSINESS_ID || env.INSTAGRAM_USER_ID;
-  return token && id ? { token, id } : null;
+  return token && id ? { token, id: healed.get(id) || id } : null;
 }
 
 // ---- rate counter ---------------------------------------------------------------------------
@@ -120,6 +124,31 @@ export function mapHashtagMedia(json, tag, edge = "recent_media") {
 
 // ---- HTTP ------------------------------------------------------------------------------------
 export class Stop extends Error {}
+// Our own business id is no longer reachable with the token (the Instagram account was re-linked to another Page, which gives it a new id,
+// or the token lost the permission). Nothing is wrong with any watched account, so this stops the run instead of marking them all.
+// Found 2026-11-29: from 2026-11-26 every read said "Object with ID '1784...' does not exist", 589 accounts were stamped with a graph_error
+// and skipped for a week, and no Instagram post was read for five days.
+export class OwnIdStop extends Stop {}
+// Graph says (code 100, subcode 33) that the object at the root of the url does not exist: the id in the url is ours, not an account's.
+export function ownIdFailure(e, url) {
+  if (e?.code !== 100 || e?.error_subcode !== 33) return null;
+  const id = /Object with ID '(\d+)'/.exec(e.message || "")?.[1];
+  return id && String(url).startsWith(`${BASE}/${id}`) ? id : null;
+}
+// Instagram usernames that are the Matcha Map account itself (never another account on the same login, e.g. a personal one).
+export const OWN_HANDLE = /^matcha[._]?map([._]?(app|us))?$/i;
+// Ask Meta which Instagram business account the token's Pages now carry. Returns the id only when exactly one of them is ours.
+export async function findOwnBusinessId(token, rate, http = fetch) {
+  if (!rate.take()) return null;
+  const url = `${BASE}/me/accounts?fields=${encodeURIComponent("name,instagram_business_account{id,username}")}&limit=50&access_token=${token}`;
+  try {
+    const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
+    const j = await r.json().catch(() => ({}));
+    const ours = (j.data || []).map((p) => p.instagram_business_account).filter((a) => a?.id && OWN_HANDLE.test(a.username || ""));
+    return ours.length === 1 ? ours[0].id : null;
+  } catch { return null; }
+}
+
 export async function graph(url, rate, http) {
   if (!rate.take()) throw new Stop(`Instagram Graph: stopped early, ${HOURLY_LIMIT} calls this hour used (counter in .cache/ig-rate.json)`);
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
@@ -127,6 +156,17 @@ export async function graph(url, rate, http) {
   if (!r.ok || j.error) {
     const e = j.error || {};
     if ([4, 17, 80002].includes(e.code)) throw new Stop(`Instagram Graph: Meta rate limit (code ${e.code}); stopping`);
+    const own = ownIdFailure(e, url);
+    if (own) {
+      const token = /[?&]access_token=([^&]+)/.exec(url)?.[1];
+      const now = token && !healed.has(own) ? await findOwnBusinessId(token, rate, http) : null;
+      if (now && now !== own) {
+        healed.set(own, now);
+        warnOnce("ig-own-id", `Instagram Graph: business id ${own} is gone (the account was re-linked); using ${now} for this run. Set INSTAGRAM_BUSINESS_ID=${now} in .env.`);
+        return graph(url.split(own).join(now), rate, http);
+      }
+      throw new OwnIdStop(`Instagram Graph: our business id ${own} is not reachable with this token and no matcha.map account was found on its Pages; no account was read. Set INSTAGRAM_BUSINESS_ID to the Matcha Map account id (GET /me/accounts?fields=instagram_business_account{id,username}) or make a new token.`);
+    }
     const err = new Error(`Graph API HTTP ${r.status}${e.message ? `: ${e.message}` : ""}`);
     err.code = e.code;
     err.api = r.status < 500; // Meta answered and said no (personal account, renamed, deleted): not a network blip
@@ -176,7 +216,7 @@ export default {
       debug("instagram media", source.instagram, items.length);
       return items;
     } catch (e) {
-      if (e instanceof Stop) { ctx.rateStopped = true; warnOnce("ig-stop", e.message); return []; }
+      if (e instanceof Stop) { ctx.rateStopped = true; if (e instanceof OwnIdStop) ctx.ownIdGone = true; warnOnce("ig-stop", e.message); return []; }
       throw e;
     }
   },
