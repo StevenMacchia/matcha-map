@@ -12,7 +12,7 @@ import { loadEnv, parseEnv } from "../ingest/lib/env.js";
 import { llmEnabled, askLlm } from "../ingest/lib/llm.js";
 
 test("the step list and its order", () => {
-  assert.deepEqual(STEP_NAMES, ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "pages", "seo-gate", "social", "smoke", "perf-gate", "report", "daily-status", "commit", "push", "deploy", "notify"]);
+  assert.deepEqual(STEP_NAMES, ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "notify"]);
   assert.deepEqual(parseArgs(["--dry", "--steps", "report,smoke"]), { dry: true, steps: ["report", "smoke"] });
   assert.deepEqual(parseArgs([]), { dry: false, steps: null });
 });
@@ -227,4 +227,21 @@ test("daily-status: a soft step right after report; its failure never blocks com
   assert.match(src, /daily-status FAILED \(soft\)/);
   const soft = D({ steps: [{ name: "daily-status", status: "FAILED (soft)", secs: 1, note: "daily-status FAILED (soft): exit 1" }] });
   assert.equal(needsIssue({ ...soft, newTotal: 3 }), false);
+});
+
+test("coverage: a soft step right before report; its failure never blocks commit, push or deploy; the report carries the Coverage line and the holes", () => {
+  assert.equal(STEP_NAMES.indexOf("coverage"), STEP_NAMES.indexOf("report") - 1);
+  assert.ok(STEP_NAMES.indexOf("coverage") > STEP_NAMES.indexOf("smoke"));
+  assert.ok(COMMIT_PATHS.includes("data/coverage-board.json"), "the board rides in the daily commit");
+  const src = fs.readFileSync(new URL("../ingest/daily.js", import.meta.url), "utf8");
+  assert.match(src, /tools\/coverage-board\.js/);
+  assert.match(src, /coverage FAILED \(soft\)/);
+  for (const name of ["commit", "push", "deploy"]) assert.ok(!/coverageOk/.test(new RegExp(`case "${name}": \\{[\\s\\S]*?\\n      \\}`).exec(src)[0]), name);
+  const soft = D({ steps: [{ name: "coverage", status: "FAILED (soft)", secs: 1, note: "coverage FAILED (soft): exit 1" }] });
+  assert.equal(needsIssue({ ...soft, newTotal: 3 }), false);
+  // no board file: no line; with one: the Coverage line sits right under the cities line, the holes under it
+  assert.ok(!/Coverage:/.test(renderReport(D())));
+  const board = { summary: { target: 737, any_event: 211, upcoming: 181, last30: 158, states: 51, states_any: 36, states_none: ["AK", "WY"] }, holes: [{ name: "Phoenix", state: "AZ", upcoming: 3 }, { name: "Jacksonville", state: "FL", upcoming: 0 }] };
+  const md = renderReport(D({ coverage: board }));
+  assert.match(md, /- Cities with an upcoming pop-up: \d+\n- Coverage: 181 of 737 target cities have an upcoming pop-up \(211 have any, 158 one in the last 30 days; 36 of 51 states covered, none in AK WY\)\n- Biggest holes \(3 or fewer upcoming\): Phoenix, AZ 3, Jacksonville, FL 0\n/);
 });
