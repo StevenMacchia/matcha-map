@@ -85,13 +85,18 @@ async function fitSize(r, shrink) {
   return { ...r, buf: out, width: head.width || r.width, height: head.height || r.height };
 }
 
-// 400 px thumbnail beside the picture (thumbs/<name>); best effort and silent. Skipped when a test injects a shrinker.
+// 400 px thumbnail beside the picture (thumbs/<name>, list rows' fallback and "also nearby") and the pin copy (pins/<name>,
+// short side 224 px: pins and list rows); best effort and silent. Skipped when a test injects a shrinker.
 async function writeThumb(dir, name, r, shrink) {
   if (shrink) return;
   try {
-    const { shrinkBuffer } = await import("../../tools/shrink-images.js");
+    const { shrinkBuffer, openShrinker, pinWidth, pinName, PIN_Q } = await import("../../tools/shrink-images.js");
     const out = await shrinkBuffer(r.buf, r.ext, 400, true);
     if (out) { fs.mkdirSync(path.join(dir, "thumbs"), { recursive: true }); fs.writeFileSync(path.join(dir, "thumbs", name), out); }
+    const s = await openShrinker();
+    let pin = null;
+    try { pin = await s.webp(r.buf, r.ext, { maxW: pinWidth(readHeader(r.buf)), quality: PIN_Q }); } finally { await s.close(); }
+    if (pin) { fs.mkdirSync(path.join(dir, "pins"), { recursive: true }); fs.writeFileSync(path.join(dir, "pins", pinName(name)), pin.buf); }
   } catch (err) { debug("thumb skipped", err.message); }
 }
 
@@ -131,6 +136,7 @@ export function pruneImages(events, dir = IMG_DIR) {
   for (const f of fs.readdirSync(dir)) if (/\.(jpe?g|png|webp)$/i.test(f) && !keep.has(f)) {
     fs.unlinkSync(path.join(dir, f)); n++;
     try { fs.unlinkSync(path.join(dir, "thumbs", f)); } catch { /* none */ }
+    try { fs.unlinkSync(path.join(dir, "pins", f.replace(/\.[^.]+$/, "") + ".webp")); } catch { /* none */ }
   }
   return n;
 }

@@ -41,9 +41,9 @@
   // screen and the visitor has touched the page (full size photos in 40 px pins were 13 MB on the first view). The
   // drawn art sits under it until then. A path on this site loads as before.
   function remote(u) { return /^https:\/\//i.test(u); }
-  // a pin is 40 to 56 px: one of this site's event pictures goes out as its 400 px copy (thumbs/), the full file kept in
-  // data-full for the error handler in app.js, which tries it once if the copy is missing
-  function thumbOf(u) { var m = /^(.*\/img\/events\/|img\/events\/)([^/]+\.(?:jpe?g|png|webp))$/i.exec(u); return m ? m[1] + "thumbs/" + m[2] : ""; }
+  // a pin is 40 to 56 px: one of this site's event pictures goes out as its pin copy (pins/, short side 192 px, npm run
+  // images, always .webp), the full file kept in data-full for the error handler in app.js, which tries it once if the copy is missing
+  function thumbOf(u) { var m = /^(.*\/img\/events\/|img\/events\/)([^/]+\.(?:jpe?g|png|webp))$/i.exec(u); return m ? m[1] + "pins/" + m[2].replace(/\.[^.]+$/, "") + ".webp" : ""; }
   function img(u) {
     var t = remote(u) ? "" : thumbOf(u);
     return "<img " + (remote(u) ? "data-pic" : "src") + "=\"" + esc(t || u) + "\"" + (t ? " data-full=\"" + esc(u) + "\"" : "") + " alt=\"\" loading=\"lazy\" decoding=\"async\"" + (remote(u) ? " fetchpriority=\"low\"" : "") + " referrerpolicy=\"no-referrer\" draggable=\"false\">";

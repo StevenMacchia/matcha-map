@@ -215,3 +215,44 @@ The same gate run: city 99 (LCP 1.9 s), state 100 (1.7 s), brand 99 (1.8 s). Map
 
 Ratchet after rung 2: home performance 65 to 80, largest paint 3.0 s to 2.5 s (the target). Blocking time still moves
 75 to 500 ms run to run on this machine, which is what the 10 points of slack are for.
+
+### Rung 3: the live page's own bytes (pin-sized pictures, an honest local count)
+
+The live gate after rungs 1 and 2 (main c63728105, the command center's run): perf 89, LCP 2.5 s, TBT 33 ms, but own-origin
+bytes 2,328 KB against the 1.8 MB budget, 4.99 MB in all; the local gate read 1,316 KB and 3.99 MB.
+
+What the difference was, from the two Lighthouse request lists side by side:
+
+- Not a different load. Both fetch the same 45 pictures of this site's own; live they weighed 1,039 KB, locally the
+  report showed 175 KB because the service worker had answered 39 of them (it registers within the local run's first
+  second): a response the worker answers reads 0 bytes transferred in the page's list, and the worker's own fetch is not in
+  it. One local run without the worker read 2,211 KB, the live number.
+- The 1 MB was 38 pins on the national view each loading the 400 px copy of its pop-up's picture (`img/events/thumbs/`,
+  20 to 70 KB) for a 40 to 56 px pin; the list rows (68 px) did the same for the five rows near the screen.
+
+What changed:
+
+- `img/events/pins/<name>.webp`: a WebP copy of every event picture whose short side is 192 px (quality 0.75, a logo keeps
+  its transparency), 8 KB on average against 33 KB for the 400 px copy. Pins (`site/pins.js`) and list rows (`site/cards.js`)
+  use it; the card, the lightbox and "also nearby" keep the larger files; a missing copy still falls back to the full file.
+  `npm run images` writes missing copies, the ingest writes one beside each new download's thumbnail
+  (`ingest/lib/images.js` `writeThumb`), and pruning a picture removes its copy. 198 copies, 1.6 MB on disk. Pins and rows
+  look the same at 390 px, 2x (same view side by side, Manhattan at zoom 12).
+- `tools/perf-gate.js` `split()`: a picture the service worker answered counts at its size, once per address, so the local
+  own-origin number is the live one. Only pictures: a text file read again from the cache (search.js asking for
+  `art/index.json` after cards-app.js) is not a second download, and its decoded size (383 KB) would overstate it.
+
+| Run | Perf | LCP | Speed index | TBT | Transferred | Own origin | Own pictures |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Live before (main c63728105, single run) | 83 | 2.6 s | 8.3 s | 211 ms | 5.00 MB | 2,340 KB | 1,039 KB |
+| Local before, no service worker in the run | 92 | 1.8 s | 6.5 s | 42 ms | 4.86 MB | 2,211 KB | 1,029 KB |
+| Rung 3, local, gate, all four pages | 97 | 1.8 s | 3.5 s | 113 ms | 3.86 MB | 1,496 KB | 343 KB |
+| Rung 3, local, gate, home, three more | 93, 96, 96 | 1.8 s | 3.6 s | 222, 119, 120 ms | 3.86 to 3.90 MB | 1,496 KB | |
+
+Own-origin bytes on the corrected count: 1,496 KB on every run (the first all-pages run read 1,887 KB before `split()`
+was limited to pictures, the art index counted twice at its decoded size). Live adds about 130 KB to the local number
+(Cloudflare's compression of the data files is a little lighter than the local server's: events.json 204 KB live, 145 KB
+local), so live should read about 1.6 MB; the live gate after the deploy is the check. City 99, state 99, brand 99 in the
+same run. The rest of the own bytes are MapLibre (192 KB), the data the first screen and its list rows read (shops 179 KB,
+events 141 KB, brands 122 KB, pages 52 KB, events-slim 41 KB, art index 35 KB, sources 27 KB), cities.js 67 KB, app.js 55 KB
+and the three font files (66 KB).

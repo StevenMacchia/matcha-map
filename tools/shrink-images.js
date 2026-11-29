@@ -17,6 +17,12 @@ export const MAX_W = 1200;
 export const OVER = 250 * 1024;
 export const WIDE = 1600;
 export const THUMB_W = 400;
+// Pins (40 to 56 px) and list rows (68 px) show a picture this small: a WebP copy whose short side is PIN_SIDE px (sharp
+// at 3x on a 64 px box) in img/events/pins/<name without its type>.webp. The 400 px thumbs were 0.8 MB of the home page's
+// first view (speed pass, 2026-11-29: 38 pins at 20 to 70 KB each). A logo keeps its transparency.
+export const PIN_SIDE = 192, PIN_Q = 0.75;
+export const pinWidth = (h) => (h && h.width && h.height ? Math.round(h.width * PIN_SIDE / Math.min(h.width, h.height)) : PIN_SIDE);
+export const pinName = (f) => f.replace(/\.[^.]+$/, "") + ".webp";
 const TYPE = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", svg: "image/svg+xml" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -99,17 +105,18 @@ export function needsShrink({ size, width }, entry) {
 export const needsThumb = (hasThumb) => !hasThumb;
 
 export async function run({ dir = path.join(ROOT, "site/img/events"), dry = false } = {}) {
-  const thumbDir = path.join(dir, "thumbs"), indexPath = path.join(dir, "index.json");
+  const thumbDir = path.join(dir, "thumbs"), pinDir = path.join(dir, "pins"), indexPath = path.join(dir, "index.json");
   let index = {};
   try { index = JSON.parse(fs.readFileSync(indexPath, "utf8")); } catch { /* first run */ }
   const files = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f));
   const info = (f) => { const b = fs.readFileSync(path.join(dir, f)); return { b, h: readHeader(b) }; };
   const todo = files.filter((f) => { const { b, h } = info(f); return h && needsShrink({ size: b.length, width: h.width }, index[f]); });
   const thumbTodo = files.filter((f) => needsThumb(fs.existsSync(path.join(thumbDir, f))));
+  const pinTodo = files.filter((f) => needsThumb(fs.existsSync(path.join(pinDir, pinName(f)))));
   const total = () => files.reduce((n, f) => n + fs.statSync(path.join(dir, f)).size, 0);
   const before = total();
-  const r = { files: files.length, todo: todo.length, thumbs: 0, done: 0, before, after: before };
-  if (dry || (!todo.length && !thumbTodo.length)) return r;
+  const r = { files: files.length, todo: todo.length, thumbs: 0, pins: 0, done: 0, before, after: before };
+  if (dry || (!todo.length && !thumbTodo.length && !pinTodo.length)) return r;
   const s = await openShrinker();
   try {
     for (const f of todo) {
@@ -125,8 +132,16 @@ export async function run({ dir = path.join(ROOT, "site/img/events"), dry = fals
       const out = await s.shrink(b, h.ext, THUMB_W, true);
       if (out) { fs.writeFileSync(path.join(thumbDir, f), out); r.thumbs++; }
     }
+    fs.mkdirSync(pinDir, { recursive: true });
+    for (const f of pinTodo) {
+      const { b, h } = info(f);
+      if (!h) continue;
+      const out = await s.webp(b, h.ext, { maxW: pinWidth(h), quality: PIN_Q });
+      if (out) { fs.writeFileSync(path.join(pinDir, pinName(f)), out.buf); r.pins++; }
+    }
   } finally { await s.close(); }
   for (const f of files) if (fs.existsSync(path.join(thumbDir, f))) (index[f] ||= {}).thumb = `thumbs/${f}`;
+  for (const f of files) if (fs.existsSync(path.join(pinDir, pinName(f)))) (index[f] ||= {}).pin = `pins/${pinName(f)}`;
   fs.writeFileSync(indexPath, JSON.stringify(index, null, 1) + "\n");
   r.after = total();
   return r;
@@ -135,5 +150,5 @@ export async function run({ dir = path.join(ROOT, "site/img/events"), dry = fals
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const r = await run({ dry: process.argv.includes("--dry") });
   const mb = (n) => (n / 1048576).toFixed(1) + " MB";
-  console.log(`images: ${r.files} files, ${r.todo} over ${MAX_W} px or ${OVER / 1024} KB, ${r.done} redrawn, ${r.thumbs} thumbs, ${mb(r.before)} -> ${mb(r.after)}`);
+  console.log(`images: ${r.files} files, ${r.todo} over ${MAX_W} px or ${OVER / 1024} KB, ${r.done} redrawn, ${r.thumbs} thumbs, ${r.pins} pin copies, ${mb(r.before)} -> ${mb(r.after)}`);
 }
