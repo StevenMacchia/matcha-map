@@ -70,9 +70,13 @@ export function pseudoFor(acc) {
   };
 }
 
-// The hosts a run may read: [{host, url, source, from}] with one entry per host, sources first.
-// Skipped: hosts another adapter reads through an active source's schedule_url, role "host" accounts, and SKIP_HOST pages.
-export function candidates({ sources = [], watchlist = [] } = {}) {
+export const BEACONS_SITES_FILE = ".cache/beacons-sites.json"; // own-site links the Beacons reader found (beacons.js): {sites: {handle: {url, source_id, brand}}}
+export function readBeaconsSites(file = BEACONS_SITES_FILE) { try { return JSON.parse(fs.readFileSync(file, "utf8")).sites || {}; } catch { return {}; } }
+
+// The hosts a run may read: [{host, url, source, from}] with one entry per host, sources first, then watch-list accounts, then the
+// own-site links read off Beacons pages. Skipped: hosts another adapter reads through an active source's schedule_url, role "host"
+// accounts, and SKIP_HOST pages.
+export function candidates({ sources = [], watchlist = [], beaconsSites = null } = {}) {
   const read = new Set();
   for (const s of sources) if (s.active !== false && s.schedule_url) { const h = hostOf(s.schedule_url); if (h) read.add(h); }
   const out = [], seen = new Set();
@@ -92,6 +96,13 @@ export function candidates({ sources = [], watchlist = [] } = {}) {
     if (s && s.active === false) continue;
     add(u, s || pseudoFor(a), s ? "source" : "watchlist");
   }
+  for (const [handle, rec] of Object.entries(beaconsSites || {})) {
+    const u = siteUrl(rec?.url);
+    if (!u) continue;
+    const s = (rec.source_id && byId.get(rec.source_id)) || null;
+    if (s && s.active === false) continue;
+    add(u, s || pseudoFor({ handle, name: rec.brand || "", website: u }), "beacons");
+  }
   return out;
 }
 
@@ -105,15 +116,15 @@ export function saveState(state, file = STATE_FILE) {
 
 // Which hosts this run reads: the longest-unread first (never read before anything else), at most perRun, in a stable order.
 export function plan(ctx = {}) {
-  const list = candidates({ sources: ctx.sources || [], watchlist: ctx.watchlist || readWatchlist() });
+  const list = candidates({ sources: ctx.sources || [], watchlist: ctx.watchlist || readWatchlist(), beaconsSites: ctx.beaconsSites ?? readBeaconsSites(ctx.beaconsFile) });
   const state = loadState(ctx.stateFile || STATE_FILE);
   const perRun = Math.max(1, +(ctx.perRun ?? ctx.env?.OWNSITES_HOSTS_PER_RUN ?? process.env.OWNSITES_HOSTS_PER_RUN) || HOSTS_PER_RUN);
   const at = (c) => Date.parse(state.hosts[c.host]?.read || "") || 0;
   const batch = list.slice().sort((a, b) => at(a) - at(b) || a.host.localeCompare(b.host)).slice(0, perRun);
-  return { qualify: list.length, batch, perRun, pagesMax: batch.length * (PAGES_PER_HOST + 1), fromSources: list.filter((c) => c.from === "source").length, fromWatchlist: list.filter((c) => c.from === "watchlist").length, neverRead: list.filter((c) => !state.hosts[c.host]).length, state };
+  return { qualify: list.length, batch, perRun, pagesMax: batch.length * (PAGES_PER_HOST + 1), fromSources: list.filter((c) => c.from === "source").length, fromWatchlist: list.filter((c) => c.from === "watchlist").length, fromBeacons: list.filter((c) => c.from === "beacons").length, neverRead: list.filter((c) => !state.hosts[c.host]).length, state };
 }
 export const planLines = (p) => [
-  `ownsites: ${p.qualify} hosts qualify (${p.fromSources} through a source, ${p.fromWatchlist} watch-list only; ${p.neverRead} never read), ${p.batch.length} this run (cap ${p.perRun}), at most ${p.pagesMax} fetches (robots.txt + ${PAGES_PER_HOST} pages a host)`,
+  `ownsites: ${p.qualify} hosts qualify (${p.fromSources} through a source, ${p.fromWatchlist} watch-list only, ${p.fromBeacons} off Beacons pages; ${p.neverRead} never read), ${p.batch.length} this run (cap ${p.perRun}), at most ${p.pagesMax} fetches (robots.txt + ${PAGES_PER_HOST} pages a host)`,
   ...p.batch.map((c) => `  ${c.host.padEnd(40)} ${c.source.brand} (${c.source.id})`),
 ];
 
