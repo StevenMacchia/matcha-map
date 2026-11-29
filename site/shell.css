@@ -177,6 +177,18 @@ body { background: var(--canvas); }
   .toasts { left: 420px; right: 20px; }
 }
 
+/* Instagram disc: beside the moon on a desktop; on a phone the header has no room, so it sits at the right end of the list sheet's grip row */
+.ig-btn { text-decoration: none; }
+.icon-btn svg .dot { fill: currentColor; stroke: none; }
+@media (max-width: 899px) {
+  #ig-btn { display: none; }
+  .grip-row { position: sticky; top: 0; z-index: 3; }
+  .list-grip { padding-right: 60px; }
+  .list-count { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line in the 68 px peek; a long "(14 dates)" tail trims */
+  #ig-sheet { position: absolute; z-index: 4; top: 11px; right: 12px; width: 44px; height: 44px; box-shadow: none; border: 1px solid var(--chipline); }
+}
+@media (min-width: 900px) { #ig-sheet { display: none; } }
+
 /* ---------- the opening (app.js: html.opening, then .open-go; .fadein on repeat visits and in calm mode) ---------- */
 html.opening:not(.open-go) #map, html.fadein:not(.open-go) #map { opacity: 0; }
 html.opening:not(.open-go) #map { transform: scale(1.05); }
