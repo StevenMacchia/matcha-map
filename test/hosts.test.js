@@ -1,4 +1,5 @@
 // Rung 3 of the watcher lane (2026-11-29): Triangle hosts on the watch list, host posts credited to the brand they name, Triangle tags every week.
+// Hosts lane (2026-11-29): hosts in the big gap metros too, so the shape check covers every US city in data/cities.json (was test/triangle-hosts.test.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -6,18 +7,41 @@ import * as wl from "../ingest/lib/watchlist.js";
 import { hostItems, creditFor, weekTags, startWeek, TRIANGLE, WEEK_SLOTS, TOP_CITIES } from "../ingest/lib/hashtags.js";
 
 const hostsFile = JSON.parse(fs.readFileSync(new URL("../data/hosts.json", import.meta.url), "utf8"));
+const citiesFile = JSON.parse(fs.readFileSync(new URL("../data/cities.json", import.meta.url), "utf8"));
+const TRIANGLE_CITIES = ["Raleigh", "Durham", "Cary", "Carrboro", "Chapel Hill"];
 
-test("data/hosts.json: every host has a handle read off its own site, a Triangle city, and a readable events page kind", () => {
+test("data/hosts.json: every host has a handle read off a public page, a listed US city, and a readable events page kind", () => {
   assert.ok(hostsFile.hosts.length >= 15);
+  const known = new Set(citiesFile.cities.map((c) => `${c.name}|${c.state}`));
   for (const h of hostsFile.hosts) {
     assert.match(h.handle, /^[a-z0-9._]+$/, h.name);
-    assert.ok(/^https?:\/\//.test(h.source_url) && !/instagram\.com|facebook\.com/.test(h.source_url), `${h.name}: ${h.source_url}`);
-    assert.ok(["Raleigh", "Durham", "Cary", "Carrboro", "Chapel Hill"].includes(h.city), h.name);
-    assert.equal(h.state, "NC");
+    assert.ok(/^https?:\/\//.test(h.source_url) && !/instagram\.com|facebook\.com|tiktok\.com|yelp\.|google\.com/.test(h.source_url), `${h.name}: ${h.source_url}`);
+    assert.ok(known.has(`${h.city}|${h.state}`), `${h.name}: ${h.city}, ${h.state} is not in data/cities.json`);
     assert.ok(h.schedule_kind === null || ["ics", "website"].includes(h.schedule_kind), h.name);
     assert.equal(!!h.schedule_url, !!h.schedule_kind, h.name);
+    assert.match(h.checked, /^\d{4}-\d{2}-\d{2}$/, h.name);
+    assert.ok(Array.isArray(h.aliases), h.name);
+    assert.ok(!h.website || /^https?:\/\//.test(h.website), h.name);
+    // A host outside the Triangle seed says where each fact came from.
+    if (!(h.state === "NC" && TRIANGLE_CITIES.includes(h.city))) assert.ok(typeof h.notes === "string" && h.notes.length > 20, `${h.name}: notes`);
   }
   assert.equal(new Set(hostsFile.hosts.map((h) => h.handle)).size, hostsFile.hosts.length);
+  // The Triangle seed stays: its tests below and the Triangle tag set lean on it.
+  assert.ok(hostsFile.hosts.filter((h) => h.state === "NC" && TRIANGLE_CITIES.includes(h.city)).length >= 15);
+});
+
+test("data/hosts.json: an alias names one host only, and is never a bare city name (usPlace would place a caption by it)", () => {
+  const cityNames = new Set(citiesFile.cities.map((c) => c.name.toLowerCase()));
+  const seen = new Map();
+  for (const h of hostsFile.hosts) {
+    for (const a of h.aliases) {
+      const k = a.toLowerCase().replace(/[’']/g, "'");
+      assert.ok(a.trim().length >= 4, `${h.name}: alias "${a}"`);
+      assert.ok(!cityNames.has(k), `${h.name}: alias "${a}" is a city name`);
+      assert.ok(!seen.has(k) || seen.get(k) === h.handle, `alias "${a}" on ${seen.get(k)} and ${h.handle}`);
+      seen.set(k, h.handle);
+    }
+  }
 });
 
 test("seedHosts: new hosts join as watching, cadence 72, role host; an existing account gets the role and place; idempotent", () => {
