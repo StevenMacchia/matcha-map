@@ -97,6 +97,9 @@ test("plan: the longest-unread hosts first, never more than the cap, and nothing
   assert.equal(p.neverRead, 2);
   assert.match(own.planLines(p)[0], /4 hosts qualify .*3 this run \(cap 3\), at most 15 fetches/);
   assert.equal(own.plan({ sources: SOURCES, watchlist: WL, stateFile, env: { OWNSITES_HOSTS_PER_RUN: "1" } }).batch.length, 1);
+  // A host read in the last 72 hours waits, however short the batch: rockysmatcha.com (read Nov 24) is not in a Nov 25 plan of 4.
+  assert.deepEqual(own.plan({ sources: SOURCES, watchlist: WL, stateFile, perRun: 4, now: NOW }).batch.map((c) => c.host), ["matelnabakes.com", "onmato.com", "saikomatchahouse.com"]);
+  assert.equal(own.plan({ sources: SOURCES, watchlist: WL, stateFile, perRun: 4, now: NOW, minAgeHours: 0 }).batch.length, 4);
   assert.equal(JSON.parse(fs.readFileSync(stateFile, "utf8")).hosts["matelnabakes.com"], undefined, "a plan writes no state");
 });
 
@@ -119,7 +122,7 @@ test("discover reads the home page and the events page it links, honours robots.
   assert.equal(st.hosts["saikomatchahouse.com"].pages, 2);
   assert.equal(st.hosts["saikomatchahouse.com"].items, 2);
   // The next run passes over the host just read when another is waiting, and a host that answers 404 is still stamped as read.
-  const two = await own.discover({ fetcher, sources: [saiko, { ...saiko, id: "y", website: "https://nothing-here.test/" }], watchlist: [], now: new Date("2026-11-26T15:00:00Z"), stateFile, perRun: 1 });
+  const two = await own.discover({ fetcher, sources: [saiko, { ...saiko, id: "y", website: "https://nothing-here.test/" }], watchlist: [], now: new Date("2026-11-26T15:00:00Z"), stateFile, perRun: 1, minAgeHours: 0 });
   assert.equal(two.stats.hosts, 1);
   assert.equal(JSON.parse(fs.readFileSync(stateFile, "utf8")).hosts["nothing-here.test"].status, 404);
   const closed = await own.discover({ fetcher: { get: async (u) => (/robots/.test(u) ? { ok: true, status: 200, text: "User-agent: *\nDisallow: /\n" } : { ok: true, status: 200, text: PAGE }) }, sources: [saiko], watchlist: [], now: NOW, stateFile: tmpState() });

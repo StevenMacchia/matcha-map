@@ -77,3 +77,38 @@ What `ownsites` keeps grew in four ways, all in `ingest/lib/sites/ownsites.js` a
 - Also fixed from the dry run: one host's HTTP 403 stopped the whole run (33 hosts unread after minsmatcha.com); a blocked host is now skipped and counted (`stats.blocked`) and the run goes on.
 
 Dry run over the cached pages (2026-11-29, before rung 4's rules): 93 hosts, 148 pages, 24 Shopify stores and 4 Square stores among them, 4 event products, 3 hosts with dated items. Rung 5 runs it for real with the new rules and records the yield.
+
+### Rung 5: the real run (2026-11-29 23:15Z, page cache cleared first, every host in one run)
+
+`npm run discover -- --only beacons`, then `OWNSITES_HOSTS_PER_RUN=93 npm run discover -- --only ownsites --verbose`. No Instagram Graph call anywhere in this; no model call. The run's data writes (data/events.json, site/data/events.json, data/decay.json, data/watchlist.json, data/review/2026-11-29.json) were restored afterwards and are not committed; the six review items are copied to the command center's shared notes folder (`ownsites-run-2026-11-29-review-items.json`).
+
+| measure | value |
+|---|---|
+| hosts planned | 93 (57 through a source, 36 watch-list only) |
+| hosts read | 93; 9 skipped (2 robots.txt disallow all, 2 robots.txt 401 or 403, 1 unreachable, 2 blocked with HTTP 403 on the page, 2 unreachable pages) |
+| network fetches | 253 ownsites + 2 beacons (255; the cap is 400) |
+| pages that answered | 238 (157 content pages, the rest robots.txt) |
+| Shopify stores | 36 of 93 hosts; 36 `products.json` reads; 4 event products (3 Blue Willow Teaspot classes and tastings, 1 phone-case event) |
+| Square Online stores | 5, counted and not read |
+| dated items read | 30 raw lines from 7 hosts, 23 extractor candidates |
+| written to data/review/ | 6 (quality rules dropped the rest: pottery classes, tea workshops, phone cases, non-matcha gatherings) |
+| confirmed or likely | 0; all 6 are `unsure` |
+| dated today or later | 1 (Littlefoot Matcha, Dec 3, Greensboro NC: already on the map from the Nov 25 run) |
+| in a state's 15 largest cities | 6 of 6 review items (Washington DC, Greensboro NC), 0 of them new |
+| series leads | 0 (HerCafe's "Every Saturday" line is the `hercafe-overland-park` row already in data/series.json, so it is rightly not proposed) |
+| `npm run ingest` would promote | 0 from this run (the same `promote()` rule over the whole review folder: 985 items, 6 new from other sites, 0 from ownsites or beacons); by city: none |
+
+The ten best readings, all read correctly and none a new event:
+
+1. https://littlefootmatcha.com/pages/find-us: "small business saturday @ north hills saturday november 28th 10am - 2pm 540 st albans dr" (past by a day at run time; it was on the map).
+2. https://littlefootmatcha.com/pages/find-us: "study hall thursday, december 3rd 4-7pm free matcha @ the alumni center" (on the map since Nov 25; unsure because the page prints no city).
+3. https://shopkaleidos.com/pages/events: "KALEIDOS CAFÉ ft. Dimatchai Saturday | Oct 25, 2025 (11am-3pm) Matcha & vintage!" (a dated matcha pop-up, a year old: the brand's events page is not maintained).
+4. https://shopkaleidos.com/pages/events: "KALEIDOS CAFÉ ft. Grafika Coffee & Cha Cha Flowers Saturday | Oct 4, 2025 (11am-3pm)" (same page, same age).
+5. https://wanyenslc.com/events: "SLC Matcha Event Sunday, August 9, 2026 11:00 AM" (past).
+6. https://wanyenslc.com/events: "Thai Spring Market Saturday, April 11, 2026 12:00 PM" (past).
+7. https://motlinkinbio.netlify.app/: "Saturday, November 14 · 10:30 AM The Gratitude Reset A tea ceremony, journaling and sound bath" (a tea-house gathering, past, not a pop-up).
+8. https://www.bluewillowtea.com/products/december-10-organic-matcha-workshop-and-tea-tasting: "December 10 Organic Matcha Workshop and Tea Tasting. From 12:00-2:00 ..." (a class at a tea shop; the quality rule keeps classes off the map).
+9. https://cafemonet.org/austin/events/: "Dec 6 Sun 2:00 pm - 4:00 pm Matcha Set! 12/06 4477 S Lamar Blvd #560, Austin, TX" (a pottery class painting a matcha set; dropped by rule).
+10. https://hercafekc.com/: "Overland Park Farmers Market | 8am-12pm | Every Saturday" (read as a standing day and matched to the series row already held).
+
+**Assessment, yield per fetched page against the other channels here.** Own sites give 30 dated readings and 6 review items for 238 pages (0.13 readings and 0.025 review items a page) and 0 promotable events, against the Nov 23 Eventbrite walk (44 fetches, 95 matcha events read, 0 new), Allevents (39 fetches, 16 dated, 1 promoted, later dropped), the host-venue calendars (45 pages, 1 matcha card, 0 new) and the first own-site run (30 pages, 2 unsure items). The reader itself works: the three shapes on real pages (heading block, venue cards, calendar widget) come back whole, with date, time, title and street, and nothing it read was wrong. What is missing is the schedules: of 93 brand sites only 7 print a dated line at all, and those are stale (2025 pop-ups still on an events page, a summer market, last month's gatherings), which is the recall study's finding again (own websites carried 2 of 44 pop-ups; Instagram carried 24). So this is a cheap, bounded, correct channel that is worth keeping on at a low cadence (now 72 hours between reads of one host, about 30 hosts and 80 fetches a day, no model calls) for the day a brand posts a Saikō-style block, and not worth another rung; the next fetches are better spent where the recall study ranked the readable carriers: local press and newsletters, then host-venue calendars, then ma.to completion.

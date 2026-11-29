@@ -7,8 +7,8 @@
 // eventbrite adapters). Hosts are read once each (the first record wins: sources carry a home city, watch-list accounts do not), role
 // "host" accounts are left to the hosts reader (data/hosts.json, ingest/watch.js), and a watch-list account with no source record gets a
 // pseudo source `ownsites:<handle>` (brand from its profile name), so its finds pass the pseudo-source matcha rule in the writer.
-// Pace: at most HOSTS_PER_RUN hosts a run (OWNSITES_HOSTS_PER_RUN), the longest-unread first; `.cache/ownsites-state.json` keeps the
-// last read per host. Pages read per host: the home page, a Shopify store's /products.json (rung 3, shop-events.js: products whose
+// Pace: at most HOSTS_PER_RUN hosts a run (OWNSITES_HOSTS_PER_RUN), the longest-unread first, none read in the last MIN_AGE_HOURS;
+// `.cache/ownsites-state.json` keeps the last read per host (93 hosts on 2026-11-29 come to about 30 a day, 80 fetches). Pages read per host: the home page, a Shopify store's /products.json (rung 3, shop-events.js: products whose
 // title carries a date and an event word), and up to two same-host pages the home page links as events, upcoming, schedule, calendar,
 // pop-ups or "find us" (at most four content requests plus robots.txt, through the shared site budget). On a store's dedicated events
 // page every dated, timed line counts (readEventsPage); a Square Online store is an empty shell and is only counted.
@@ -32,6 +32,7 @@ export const host = "own sites";
 
 export const STATE_FILE = ".cache/ownsites-state.json";
 export const HOSTS_PER_RUN = 60;        // OWNSITES_HOSTS_PER_RUN overrides
+export const MIN_AGE_HOURS = 72;        // a host read this recently is not read again (rung 5: the real run found only stale schedules, so a daily re-read of every site is not worth 250 fetches)
 export const PAGES_PER_HOST = 4;        // home page, a Shopify store's products.json, and two linked events pages
 export const CAP = 400;                 // network fetches a run, robots.txt included (docs/LANES.md: under 400 pages a run)
 
@@ -130,7 +131,8 @@ export function plan(ctx = {}) {
   const state = loadState(ctx.stateFile || STATE_FILE);
   const perRun = Math.max(1, +(ctx.perRun ?? ctx.env?.OWNSITES_HOSTS_PER_RUN ?? process.env.OWNSITES_HOSTS_PER_RUN) || HOSTS_PER_RUN);
   const at = (c) => Date.parse(state.hosts[c.host]?.read || "") || 0;
-  const batch = list.slice().sort((a, b) => at(a) - at(b) || a.host.localeCompare(b.host)).slice(0, perRun);
+  const fresh = new Date(ctx.now || Date.now()).getTime() - (ctx.minAgeHours ?? MIN_AGE_HOURS) * 3600000;
+  const batch = list.filter((c) => at(c) < fresh).sort((a, b) => at(a) - at(b) || a.host.localeCompare(b.host)).slice(0, perRun);
   return { qualify: list.length, batch, perRun, pagesMax: batch.length * (PAGES_PER_HOST + 1), fromSources: list.filter((c) => c.from === "source").length, fromWatchlist: list.filter((c) => c.from === "watchlist").length, fromBeacons: list.filter((c) => c.from === "beacons").length, neverRead: list.filter((c) => !state.hosts[c.host]).length, state };
 }
 export const planLines = (p) => [
