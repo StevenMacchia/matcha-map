@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import * as os from "../ingest/lib/sites/ownsites.js";
-import { NAMES } from "../ingest/lib/sites/index.js";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import * as own from "../ingest/lib/sites/ownsites.js";
+import { NAMES, SITES } from "../ingest/lib/sites/index.js";
+import { SITE_ORDER } from "../ingest/lib/sites/common.js";
+import { isPseudoId } from "../ingest/lib/write.js";
 
 const NOW = new Date("2026-11-25T15:00:00Z");
 const saiko = { id: "saiko-matcha-house", brand: "Saikō Matcha House", kind: "popup", home_city: "Raleigh", home_state: "NC", website: "https://www.saikomatchahouse.com/", instagram: "saikomatchahouse", active: true };
@@ -14,8 +19,10 @@ const PAGE = `<html><body><header><nav><a href="/">Home</a> <a href="/events">Ev
 <h2>About</h2><p>Founded in 2024. Our spring sale ends Dec 31.</p>
 <footer>Posted Oct 3 on the journal. Copyright 2026</footer></body></html>`;
 
+const tmpState = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), "ownsites-")), "state.json");
+
 test("an Upcoming Events block gives one item per dated line, with the venue line and the brand's handle; dates outside the block are not events", () => {
-  const items = os.readOwnPage(PAGE, saiko, "https://www.saikomatchahouse.com/", NOW);
+  const items = own.readOwnPage(PAGE, saiko, "https://www.saikomatchahouse.com/", NOW);
   assert.equal(items.length, 2);
   assert.match(items[0].text, /Nov 27, 10am-2pm/);
   assert.match(items[0].text, /MODE, The Village District/);
@@ -26,22 +33,74 @@ test("an Upcoming Events block gives one item per dated line, with the venue lin
 });
 
 test("a page with no events heading, or a heading with nothing dated under it, gives nothing", () => {
-  assert.deepEqual(os.readOwnPage("<h1>Shop</h1><p>Order by Nov 30 for holiday delivery</p>", saiko, "https://x.com/", NOW), []);
-  assert.deepEqual(os.readOwnPage("<h2>Upcoming Events</h2><p>Nothing scheduled right now. Follow us for news.</p><h2>About</h2><p>Nov 30 we opened</p>", saiko, "https://x.com/", NOW), []);
+  assert.deepEqual(own.readOwnPage("<h1>Shop</h1><p>Order by Nov 30 for holiday delivery</p>", saiko, "https://x.com/", NOW), []);
+  assert.deepEqual(own.readOwnPage("<h2>Upcoming Events</h2><p>Nothing scheduled right now. Follow us for news.</p><h2>About</h2><p>Nov 30 we opened</p>", saiko, "https://x.com/", NOW), []);
 });
 
-test("which sources are read, and which links lead to an events page", () => {
-  assert.equal(os.ownSiteUrl(saiko), "https://www.saikomatchahouse.com/");
-  assert.equal(os.ownSiteUrl({ ...saiko, schedule_kind: "website", schedule_url: "https://www.saikomatchahouse.com/" }), null);
-  assert.equal(os.ownSiteUrl({ ...saiko, website: "https://linktr.ee/saiko" }), null);
-  assert.equal(os.ownSiteUrl({ ...saiko, website: "https://www.instagram.com/saiko/" }), null);
-  assert.equal(os.ownSiteUrl({ ...saiko, active: false }), null);
-  assert.equal(os.ownSiteUrl({ ...saiko, website: null }), null);
-  assert.deepEqual(os.eventLinks(PAGE, "https://www.saikomatchahouse.com/"), ["https://www.saikomatchahouse.com/events"]);
-  assert.deepEqual(os.eventLinks('<a href="https://other.com/events">Events</a><a href="/logo.png">Events</a>', "https://x.com/"), []);
+test("which sites count as a brand's own, and which links lead to an events page", () => {
+  assert.equal(own.ownSiteUrl(saiko), "https://www.saikomatchahouse.com/");
+  assert.equal(own.ownSiteUrl({ ...saiko, schedule_kind: "website", schedule_url: "https://www.saikomatchahouse.com/" }), null);
+  assert.equal(own.ownSiteUrl({ ...saiko, website: "https://linktr.ee/saiko" }), null);
+  assert.equal(own.ownSiteUrl({ ...saiko, website: "https://www.instagram.com/saiko/" }), null);
+  assert.equal(own.ownSiteUrl({ ...saiko, active: false }), null);
+  assert.equal(own.ownSiteUrl({ ...saiko, website: null }), null);
+  for (const u of ["https://beacons.ai/x", "http://hoo.be/x", "https://forms.gle/abc", "https://maps.app.goo.gl/abc", "https://order.toasttab.com/x", "https://www.eventbrite.com/o/x", "https://venmo.com/u/x", "https://a.co/d/x", "ftp://brand.com/", "not a url"]) assert.equal(own.siteUrl(u), null, u);
+  assert.equal(own.siteUrl("http://www.rockysmatcha.com"), "http://www.rockysmatcha.com/");
+  assert.equal(own.siteUrl("https://caffeine-depot.square.site/"), "https://caffeine-depot.square.site/"); // a Square Online store is the brand's own
+  assert.deepEqual(own.eventLinks(PAGE, "https://www.saikomatchahouse.com/"), ["https://www.saikomatchahouse.com/events"]);
+  assert.deepEqual(own.eventLinks('<a href="https://other.com/events">Events</a><a href="/logo.png">Events</a>', "https://x.com/"), []);
 });
 
-test("discover reads the home page and the events page it links, honours robots.txt, and registers as a site", async () => {
+const WL = [
+  { handle: "rockysmatcha", status: "watching", source_id: "rockys-matcha", website: "http://www.rockysmatcha.com", name: "rocky's matcha" },
+  { handle: "matelnabakes", status: "watching", source_id: null, website: "https://www.matelnabakes.com/bunbarrental", name: "Marris & Melissa | Matelna Bakes 🇵🇭" },
+  { handle: "silhouette.coffee", status: "watching", source_id: null, website: "https://linktr.ee/silhouettecoffee", name: "SILHOUETTE COFFEE" },
+  { handle: "durhamfarmersmarket", status: "watching", source_id: null, website: "https://durhamfarmersmarket.com/", role: "host", city: "Durham", state: "NC" },
+  { handle: "saikomatchahouse", status: "watching", source_id: "saiko-matcha-house", website: "https://www.saikomatchahouse.com/" },
+  { handle: "gone", status: "dropped", source_id: null, website: "https://gonebrand.com/" },
+  { handle: "cand", status: "candidate", source_id: null, website: "https://candbrand.com/" },
+  { handle: "twin", status: "watching", source_id: null, website: "https://www.saikomatchahouse.com/pages/x" },
+];
+const SOURCES = [
+  saiko,
+  { id: "rockys-matcha", brand: "rocky's matcha", home_city: "Los Angeles", home_state: "CA", website: "https://rockysmatcha.com/", instagram: "rockysmatcha", active: true },
+  { id: "read-already", brand: "Read Already", website: "https://readalready.com/", schedule_url: "https://www.readalready.com/events", schedule_kind: "website", active: true },
+  { id: "on-mato", brand: "On Mato", website: "https://onmato.com/", schedule_url: "https://ma.to/venue/on-mato", schedule_kind: "website", adapter: "mato", active: true },
+  { id: "off", brand: "Off", website: "https://offbrand.com/", active: false },
+  { id: "linkpage", brand: "Link Page", website: "https://linktr.ee/linkpage", active: true },
+];
+
+test("candidates: sources and watching accounts with a site of their own, one entry per host, hosts other adapters read and host accounts left out", () => {
+  const list = own.candidates({ sources: SOURCES, watchlist: WL });
+  const hosts = list.map((c) => c.host);
+  assert.deepEqual(hosts, ["saikomatchahouse.com", "rockysmatcha.com", "onmato.com", "matelnabakes.com"]);
+  assert.equal(list[0].source, saiko); // the source record wins over the watch-list copy of the same host
+  assert.equal(list[1].from, "source");
+  const pseudo = list[3];
+  assert.equal(pseudo.from, "watchlist");
+  assert.equal(pseudo.source.id, "ownsites:matelnabakes");
+  assert.equal(pseudo.source.brand, "Matelna Bakes"); // the segment of the profile name that names the brand, emoji gone
+  assert.equal(pseudo.source.instagram, "matelnabakes");
+  assert.ok(isPseudoId(pseudo.source.id) && SITE_ORDER.includes("ownsites"), "ownsites finds are pseudo-source finds for the writer");
+  assert.equal(own.brandName({ handle: "h", name: "Jane | matcha cart" }), "matcha cart");
+  assert.equal(own.brandName({ handle: "h", name: "🍵🍵" }), "h");
+  assert.deepEqual(own.candidates({ sources: [], watchlist: [] }), []);
+});
+
+test("plan: the longest-unread hosts first, never more than the cap, and nothing fetched or written", () => {
+  const stateFile = tmpState();
+  fs.writeFileSync(stateFile, JSON.stringify({ hosts: { "saikomatchahouse.com": { read: "2026-11-20T00:00:00Z" }, "rockysmatcha.com": { read: "2026-11-24T00:00:00Z" } } }));
+  const p = own.plan({ sources: SOURCES, watchlist: WL, stateFile, perRun: 3, now: NOW });
+  assert.equal(p.qualify, 4);
+  assert.deepEqual(p.batch.map((c) => c.host), ["matelnabakes.com", "onmato.com", "saikomatchahouse.com"]); // never read (alphabetical), then the oldest read
+  assert.equal(p.pagesMax, 3 * (own.PAGES_PER_HOST + 1));
+  assert.equal(p.neverRead, 2);
+  assert.match(own.planLines(p)[0], /4 hosts qualify .*3 this run \(cap 3\), at most 12 fetches/);
+  assert.equal(own.plan({ sources: SOURCES, watchlist: WL, stateFile, env: { OWNSITES_HOSTS_PER_RUN: "1" } }).batch.length, 1);
+  assert.equal(JSON.parse(fs.readFileSync(stateFile, "utf8")).hosts["matelnabakes.com"], undefined, "a plan writes no state");
+});
+
+test("discover reads the home page and the events page it links, honours robots.txt, records the read per host, and registers as a site", async () => {
   const pages = {
     "https://www.saikomatchahouse.com/robots.txt": "User-agent: *\nAllow: /\n",
     "https://www.saikomatchahouse.com/": `<a href="/events">Events</a><p>Welcome</p>`,
@@ -49,11 +108,24 @@ test("discover reads the home page and the events page it links, honours robots.
   };
   const asked = [];
   const fetcher = { get: async (u) => { asked.push(u); return pages[u] != null ? { ok: true, status: 200, text: pages[u] } : { ok: false, status: 404, text: "" }; } };
-  const out = await os.discover({ fetcher, sources: [saiko, { ...saiko, id: "x", website: "https://linktr.ee/x" }], now: NOW });
+  const stateFile = tmpState();
+  const out = await own.discover({ fetcher, sources: [saiko, { ...saiko, id: "x", website: "https://linktr.ee/x" }], watchlist: [], now: NOW, stateFile });
   assert.equal(out.items.length, 2);
-  assert.equal(out.stats.sources, 1);
+  assert.equal(out.stats.hosts, 1);
+  assert.equal(out.stats.qualify, 1);
   assert.deepEqual(asked, ["https://www.saikomatchahouse.com/robots.txt", "https://www.saikomatchahouse.com/", "https://www.saikomatchahouse.com/events"]);
-  const closed = await os.discover({ fetcher: { get: async (u) => (/robots/.test(u) ? { ok: true, status: 200, text: "User-agent: *\nDisallow: /\n" } : { ok: true, status: 200, text: PAGE }) }, sources: [saiko], now: NOW });
+  const st = JSON.parse(fs.readFileSync(stateFile, "utf8"));
+  assert.equal(st.hosts["saikomatchahouse.com"].read, NOW.toISOString());
+  assert.equal(st.hosts["saikomatchahouse.com"].pages, 2);
+  assert.equal(st.hosts["saikomatchahouse.com"].items, 2);
+  // The next run passes over the host just read when another is waiting, and a host that answers 404 is still stamped as read.
+  const two = await own.discover({ fetcher, sources: [saiko, { ...saiko, id: "y", website: "https://nothing-here.test/" }], watchlist: [], now: new Date("2026-11-26T15:00:00Z"), stateFile, perRun: 1 });
+  assert.equal(two.stats.hosts, 1);
+  assert.equal(JSON.parse(fs.readFileSync(stateFile, "utf8")).hosts["nothing-here.test"].status, 404);
+  const closed = await own.discover({ fetcher: { get: async (u) => (/robots/.test(u) ? { ok: true, status: 200, text: "User-agent: *\nDisallow: /\n" } : { ok: true, status: 200, text: PAGE }) }, sources: [saiko], watchlist: [], now: NOW, stateFile: tmpState() });
   assert.equal(closed.items.length, 0);
-  assert.ok(NAMES.includes("ownsites"));
+  assert.equal(closed.stats.skippedHosts.length, 1);
+  const none = await own.discover({ fetcher, sources: [], watchlist: [], now: NOW, stateFile: tmpState() });
+  assert.ok(none.stats.skipped);
+  assert.ok(NAMES.includes("ownsites") && SITES.find((s) => s.name === "ownsites").plan, "registered, with a plan for --plan");
 });

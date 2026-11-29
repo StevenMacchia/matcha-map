@@ -2,7 +2,8 @@
 // Every source is a small function returning [{handle, found_via, found_from, evidence}] and is
 // open or official: @mentions and hashtag posts through `npm run watch` (ingest/lib/hashtags.js), Brave Search API (key), public MATO and
 // Luma pages (robots.txt respected), @mentions in captions we already hold (inbox, cache).
-// No scraping behind a login, no cookies, no headless browser. Flags: --dry, --no-fetch, --verbose, --no-<site> (skip one site:
+// No scraping behind a login, no cookies, no headless browser. Flags: --dry, --no-fetch, --plan (print what the sites that plan their hosts,
+// ownsites among them, would read this run, fetching nothing), --verbose, --no-<site> (skip one site:
 // mato, luma, eventbrite, dostuff, meetup, linktree, allevents, social-search) and --only <site> (run just that site; the Graph, Brave and
 // mention steps are skipped), --cities <name,name,...> (names as in data/cities.json, a trailing state allowed: "Phoenix AZ,Mesa,Denver";
 // eventbrite, allevents and meetup ask exactly those cities, leaving their saved cursor and skip list alone; luma and mato have no
@@ -21,7 +22,7 @@ import { crawlCities, searchLabels, resolveCityNames } from "./cities.js";
 import { createGeocoder } from "./geocode.js";
 import { processItems, finalize } from "./pipeline.js";
 import { readEvents } from "./write.js";
-import { runSites, parseFlags, siteOn, summaryLine, dedupeItems, skipDominated, capConfidence, NAMES, REVIEW_ONLY } from "./sites/index.js";
+import { runSites, parseFlags, siteOn, summaryLine, dedupeItems, skipDominated, capConfidence, NAMES, REVIEW_ONLY, SITES } from "./sites/index.js";
 import { pseudoSource } from "./sites/common.js";
 import { matchaPopup } from "./sites/textfind.js";
 import { cityFromText } from "./sites/bluesky.js";
@@ -281,7 +282,19 @@ async function main() {
     info(`--cities: ${only.map((c) => `${c.name} ${c.state}`).join(", ")}`);
     if (!only.length) { console.error("--cities matched no city"); process.exit(2); }
   }
-  const results = await runSites({ fetcher, now, sources, cities, only, searchCities: searchLabels(), env }, flags);
+  // persist: a dry run leaves the sites' own state files (.cache/ownsites-state.json) alone; watchlist: read-only for the own-site reader.
+  const ctx = { fetcher, now, sources, cities, only, searchCities: searchLabels(), env, watchlist: wl.accounts, persist: !dry };
+  if (argv.includes("--plan")) {
+    // A plan fetches nothing and writes nothing: each selected site that plans its hosts prints the hosts and the most fetches the run could make.
+    for (const s of SITES) {
+      if (!siteOn(s.name, flags) || !s.plan) continue;
+      const p = s.plan({ ...ctx, persist: false });
+      for (const line of s.planLines ? s.planLines(p) : [JSON.stringify(p)]) info(line);
+    }
+    info("(plan: nothing fetched, nothing written)");
+    return;
+  }
+  const results = await runSites(ctx, flags);
   for (const r of results) {
     take(r.name, r.candidates); leads.push(...r.leads);
     for (const raw of r.items) list.push({ source: raw.source_hint, raw, site: r.name });
