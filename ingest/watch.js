@@ -67,6 +67,9 @@ async function main() {
   if (shopSeed.added) info(`shops: ${shopSeed.added} shop handles in target cities added as candidates (${shopSeed.candidates} qualify in all)`);
   const migrated = wlib.migrateUnreadable(wl.accounts); // an old "Invalid user id" error becomes status "unreadable" (saved with the list on a real run)
   if (migrated) info(`${migrated} accounts with an old "Invalid user id" error are now unreadable: no more Graph reads of them`);
+  // An unreadable handle a public page vouches for (its source row, a shop's own site, a host) gets one Graph retry; the rest stay unreadable, cost nothing.
+  const retried = wlib.retryVouched(wl.accounts, wlib.vouchedHandles({ sources, shops: shops0, hosts: wlib.loadHosts() }), now);
+  if (retried.length) info(`unreadable: ${retried.length} handles a public page vouches for get one Graph retry (${retried.slice(0, 12).map((h) => "@" + h).join(", ")}${retried.length > 12 ? ", ..." : ""})`);
   // One-off: accounts stamped checked while our Graph id was dead (2026-11-26 to 2026-11-29) are due again, and the own-id error is cleared.
   const repaired = wlib.repairDeadWindow(wl.accounts);
   if (repaired.stamps || repaired.errors) info(`dead-window repair: ${repaired.stamps} accounts checked without a Graph read between ${wlib.DEAD_WINDOW.join(" and ")} are due again, ${repaired.errors} own-id errors cleared`);

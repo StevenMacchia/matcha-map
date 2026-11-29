@@ -48,7 +48,7 @@ export function matchSource(raw, sources, { file = null } = {}) {
   let best = null;
   for (const s of sources) {
     const b = alnum(s.brand);
-    if (b.length < 5) continue;
+    if (b.length < 5 || b === "matcha") continue; // "MATCH | A" reduces to "matcha" and would claim every paste (2026-11-29)
     const inFile = base && slugOf(s.brand) && base.includes(`-${slugOf(s.brand)}-`);
     const inText = head.includes(b);
     if ((inFile || inText) && (!best || b.length > best.len)) best = { source: s, handle: s.instagram || s.tiktok || null, len: b.length };
