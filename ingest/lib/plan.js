@@ -1,10 +1,10 @@
 // Dry planner for `npm run watch -- --dry`: which Instagram accounts the next run would read through the Graph API, in what order,
 // how many calls that costs, and how long the whole list takes at the hourly cap. Pure: no network, no writes.
 import * as wlib from "./watchlist.js";
-import { runAllowance, HOURLY_LIMIT, HASHTAG_LIMIT, WINDOW_MS } from "../adapters/instagram-graph.js";
+import { runAllowance, HOURLY_LIMIT, HASHTAG_LIMIT, WINDOW_MS, USAGE_KEYS, usagePct, usageTop, USAGE_START_MAX, USAGE_PLAN_MAX, APP_USAGE_STOP, USAGE_CLEAR } from "../adapters/instagram-graph.js";
 
 export const RUNS_PER_DAY = 24; // the Windows scheduled task runs `npm run watch` at :25 every hour (the daily run's own watch step takes one slot)
-export const PACING = "hourly at :25; a 62-minute window, capped at 180; the last hourly run's calls leave within 5 minutes and the run waits for them once, up front; under 40 calls the run skips Graph; Meta's stop or 90% app usage cools Graph down for 15 minutes; the daily run's watch step reads no Graph";
+export const PACING = "hourly at :25; a 62-minute window, capped at 180; the last hourly run's calls leave within 5 minutes and the run waits for them once, up front; under 40 calls the run skips Graph; a probe reads Meta's X-App-Usage first: at 70% or more no Graph work, else the run is sized to keep the highest number under 85% and ends its Graph work at a 75% reading; Meta's stop (or an 85% reading) holds Graph until the next hourly run, a usage stop until a probe reads under 60%; the full read (25 posts, pictures) only for watching brands with a recent hit or an upcoming event, 12 posts and four fields for the rest; the daily run's watch step reads no Graph";
 
 // ---- pacing -----------------------------------------------------------------------------------
 // Meta allows HOURLY_LIMIT (200) calls in a rolling hour; we keep SPARE (20) for hand runs, so no window may hold more than 180. A window is
@@ -13,7 +13,7 @@ export const PACING = "hourly at :25; a 62-minute window, capped at 180; the las
 // one starts, about to leave. A run's allowance counts the calls younger than WINDOW_MS - GUARD_MS (57 minutes); the older ones leave within
 // GUARD_MS, and the run waits for them once, up front, before its first call. A run whose allowance would still be under MIN_RUN_CALLS skips its
 // Graph reads with one log line instead of spending a few calls into a refusal. Meta's stop (code 4, 17, 80002) or an X-App-Usage reading of
-// 90% sets a 15-minute cooldown that every run honours. The daily run's own watch step (MATCHA_DAILY_CHILD) reads no Graph when any run called
+// 85% holds Graph until the next hourly run, for every caller of the counter (rung 6 below adds the usage probe and hold). The daily run's own watch step (MATCHA_DAILY_CHILD) reads no Graph when any run called
 // Graph in the last hour: it starts at :00 between two hourly runs, so it would read nothing the :25 run does not read 25 minutes later, and on
 // 11-29 its 96 calls at 18:10Z are what filled the window.
 export const SPARE = 20;
@@ -29,44 +29,183 @@ export function pace(calls = [], start = Date.now()) {
   const waitMs = old.length ? Math.max(0, Math.max(...old) + WINDOW_MS - start + 1000) : 0;
   return { used: live.length, recent, expiring: old.length, waitMs, allowance: runAllowance(recent) };
 }
+// ---- app usage, rung 6 (2026-11-29) ----------------------------------------------------------------
+// From 19:25Z every hourly run was stopped by Meta at 52 to 124 calls of our own count: the bound was X-App-Usage's total_time (92% at 124 calls),
+// the processing time of business_discovery reads, not the call count. So a run asks Meta first: one probe call (our own id, fields=id) reads
+// the header, and the run is sized on the highest of the three numbers. At USAGE_START_MAX (70) or more no Graph work starts; otherwise the
+// run gets floor((APP_USAGE_STOP - highest) / cost) calls, cost being the points one call adds to the highest number (learned from each run's
+// last reading over our calls in the hour before it, DEFAULT_COST until then); a reading of USAGE_PLAN_MAX (75) during the run ends its Graph
+// work, and one of APP_USAGE_STOP (85) is a usage stop that holds until a later probe reads under USAGE_CLEAR (60). Every answer's reading is kept.
+export const DEFAULT_COST = 0.75; // 124 calls to 92% on 2026-11-29 23:25Z, all full reads: 0.74 points a call
+export const MIN_USAGE_CALLS = 10; // fewer than this by usage: skip, the probe was the run's only call
+export const LEARN_MIN_CALLS = 10; // a run this short says little about the cost of a call
+// Our own calls leave Meta's hour while a run spends: a run that starts at :25 finds the last run's calls 53 to 60 minutes old, still in the
+// reading, and they leave as it goes. The pacer counts on that instead of waiting for all of them before it starts (waiting made each run start
+// later than the last, and in the replay of 11-29 the drift reached the wait's ceiling within four hours): the run's room is the reading's room
+// plus our calls that leave Meta's hour (META_WINDOW_MS, an hour and a minute of margin) within USAGE_WAIT_MS, and near USAGE_PLAN_MAX each call
+// waits (ready(), awaited by graph() before it takes a call) until one of ours has left. A probe at USAGE_START_MAX or over waits once, until the
+// reading less what our leaving calls took is USAGE_MARGIN under it, and probes again. The waits of a run together stay within USAGE_WAIT_MS.
+export const META_WINDOW_MS = 61 * 60000;
+export const USAGE_WAIT_MS = 10 * 60000;
+export const USAGE_MARGIN = 5;
+// Our calls in Meta's hour at `at` that leave it within ms.
+export const leavingWithin = (calls, at, ms) => calls.filter((t) => at - t < META_WINDOW_MS && at - t + ms >= META_WINDOW_MS).length;
+// The reading u as it stands at `at`: less cost for each of our calls that left Meta's hour since u was read.
+export const estimate = (u, calls, at, cost) => usagePct(u) - cost * calls.filter((t) => t + META_WINDOW_MS > u.at && t + META_WINDOW_MS <= at).length;
+// ms until the next of our calls leaves Meta's hour, or null.
+const nextLeave = (calls, at) => { const l = calls.filter((t) => t + META_WINDOW_MS > at).map((t) => t + META_WINDOW_MS - at); return l.length ? Math.min(...l) : null; };
+// The wait (<= budget) until the reading pct, less what our leaving calls took, is under bar; null when no wait within the budget gets there.
+export function usageWaitMs(calls, at, pct, cost, bar = USAGE_START_MAX - USAGE_MARGIN, budget = USAGE_WAIT_MS) {
+  const live = calls.filter((t) => at - t < META_WINDOW_MS).sort((x, y) => x - y);
+  for (let i = 0; i < live.length; i++) {
+    const ms = live[i] + META_WINDOW_MS - at + 1000;
+    if (ms > budget) break;
+    if (pct - (i + 1) * cost < bar) return Math.max(0, ms);
+  }
+  return null;
+}
+const clampCost = (c) => Math.min(3, Math.max(0.2, c));
+const fmtUsage = (u) => USAGE_KEYS.map((k) => `${k} ${+u[k] || 0}%`).join(", ");
+const r1 = (x) => Math.round(x * 10) / 10;
+
 // The run's view of the rate counter (ingest/adapters/instagram-graph.js createRate): the same counter with this run's allowance and a call count.
-// await prepare() before the first call: it decides skip ("cooldown" | "daily" | "busy" | null), waits waitMs when that is worth it, and fixes
-// the allowance from the window as it is after the wait. take() also says no whenever the window holds 180, whoever spent them.
-// wait: false (WATCH_NO_WAIT=1) never sleeps: the allowance counts the whole window. daily: this is the daily run's watch step.
-export function createPacer(rate, { start = Date.now(), now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), wait = true, daily = false } = {}) {
+// await prepare() before the first call: it decides skip ("cooldown" | "hold" | "daily" | "busy" | "usage" | null), probes Meta's usage, waits
+// when that is worth it, and fixes the allowance from the window and from the reading. ready() (graph() awaits it) paces calls near
+// USAGE_PLAN_MAX. take() says no whenever the window holds 180, whoever spent them, and once a reading this run reaches USAGE_PLAN_MAX.
+// finish() learns the cost of a call. wait: false (WATCH_NO_WAIT=1) never sleeps: the allowance counts the whole window. daily: this is the
+// daily run's watch step. probe: async () => the X-App-Usage reading or null (instagram-graph.js probeUsage); none: the count alone paces the run.
+export function createPacer(rate, { start = Date.now(), now = () => Date.now(), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), wait = true, daily = false, probe = null } = {}) {
   const p = pace(rate.calls(), start);
   const cap = HOURLY_LIMIT - SPARE;
-  let spent = 0, waited = 0, allowance = 0, skip = null;
+  let spent = 0, waited = 0, allowance = 0, skip = null, first = null, byUsage = null, cost = null, probeError = null, stopped = null, learned = null;
+  let usageWait = 0, credit = 0, paced = 0, probed = false;
+  const nap = async (ms) => { await sleep(ms); waited += ms; };
+  // The latest reading taken by this run (the probe's or an answer's).
+  const lastThisRun = () => { const u = rate.lastUsage?.(); return u && first && u.at >= first.at ? u : null; };
+  const usageStop = () => {
+    const u = lastThisRun();
+    if (u && usagePct(u) >= USAGE_PLAN_MAX && !stopped) stopped = { ...u, pct: usagePct(u) };
+    return !!stopped;
+  };
+  async function readUsage() {
+    if (!probe || probed) return null;
+    probed = true;
+    try {
+      const u = await probe();
+      return u ? { ...u, pct: usagePct(u), top: usageTop(u), at: rate.lastUsage?.()?.at ?? now() } : null;
+    } catch (e) { probeError = e.message; return null; }
+  }
   return {
     ...rate, ...p,
     get allowance() { return allowance; },
     get spent() { return spent; },
     get waited() { return waited; },
     get skip() { return skip; },
+    get first() { return first; },
+    get byUsage() { return byUsage; },
+    get cost() { return cost; },
+    get probeError() { return probeError; },
+    get stopped() { return stopped; },
+    get learned() { return learned; },
+    get usageWait() { return usageWait; },
+    get paced() { return paced; },
+    get credit() { return credit; },
     async prepare() {
       if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
+      if (rate.usageHold?.()) {
+        // A usage stop holds until a probe reads under USAGE_CLEAR. A failed probe keeps it; an answer with no header at all cannot be judged and lifts it.
+        const u = await readUsage();
+        if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; } // the probe itself was refused (code 4) or read APP_USAGE_STOP
+        if ((u && u.pct >= USAGE_CLEAR) || (!u && (probeError || !probe))) { first = u; skip = "hold"; return this; }
+        rate.clearHold();
+        first = u;
+      }
       if (daily && rate.used(HOUR) > 0) { skip = "daily"; return this; }
       const best = wait ? p.allowance : runAllowance(p.used);
       if (best < MIN_RUN_CALLS) { skip = "busy"; return this; }
-      if (wait && p.waitMs > 0) { await sleep(p.waitMs); waited += p.waitMs; }
-      allowance = runAllowance(rate.used());
-      if (allowance < MIN_RUN_CALLS) { skip = "busy"; allowance = 0; }
+      if (!first) first = await readUsage();
+      if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
+      cost = rate.usageCost?.() || DEFAULT_COST;
+      if (first && wait && first.pct >= USAGE_START_MAX) {
+        const ms = usageWaitMs(rate.calls(), now(), first.pct, cost);
+        if (ms != null) {
+          await nap(ms); usageWait = ms;
+          probed = false;
+          first = (await readUsage()) || first;
+          if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
+        }
+      }
+      if (first) {
+        if (first.pct >= USAGE_START_MAX) { skip = "usage"; return this; }
+        credit = wait ? leavingWithin(rate.calls(), now(), Math.max(0, USAGE_WAIT_MS - usageWait)) : 0;
+        byUsage = Math.max(0, Math.floor((APP_USAGE_STOP - first.pct) / cost)) + credit;
+      }
+      // The count wait (rung 5) only when the whole window, counted now, leaves less than the run would spend.
+      const target = Math.min(byUsage ?? Infinity, p.allowance);
+      const left = start + p.waitMs - now();
+      if (wait && left > 0 && runAllowance(rate.used()) < target) await nap(left);
+      allowance = Math.min(runAllowance(rate.used()), byUsage ?? Infinity);
+      if (runAllowance(rate.used()) < MIN_RUN_CALLS) { skip = "busy"; allowance = 0; return this; }
+      if (first && allowance < MIN_USAGE_CALLS) { skip = "usage"; allowance = 0; }
       return this;
     },
-    room: () => spent < allowance,
+    // Before each call: near USAGE_PLAN_MAX, wait for one of our calls to leave Meta's hour (within what is left of USAGE_WAIT_MS); no such
+    // call, or the wait spent: the run's Graph work ends here.
+    async ready() {
+      if (!first || cost == null || stopped || skip) return;
+      for (;;) {
+        const u = lastThisRun() || first, calls = rate.calls(), t = now();
+        const est = estimate(u, calls, t, cost);
+        if (est + cost < USAGE_PLAN_MAX) return;
+        const nl = nextLeave(calls, t);
+        if (!wait || nl == null || usageWait + paced + nl + 1000 > USAGE_WAIT_MS) { stopped = { ...u, pct: r1(est), top: u.top || usageTop(u), estimated: true }; return; }
+        await nap(nl + 1000); paced += nl + 1000;
+      }
+    },
+    room: () => spent < allowance && !usageStop(),
     take() {
-      if (spent >= allowance || rate.used() >= cap) return false;
+      if (spent >= allowance || rate.used() >= cap || usageStop()) return false;
       const ok = rate.take();
       if (ok) spent++;
       return ok;
     },
+    stopWhy: () => (stopped ? `Instagram Graph: app usage ${stopped.estimated ? "near" : "read"} ${stopped.pct}% (${stopped.top}), ${stopped.estimated ? `no room under ${USAGE_PLAN_MAX}% within the run's wait` : `at or over ${USAGE_PLAN_MAX}%`}; no more Graph work this run` : null),
+    // After the run: the points of the highest number one call adds, from the run's last reading over our calls in the hour before it (blended
+    // with what was known). A first-to-last delta would come out low, since our calls leave the hour during a run; anything else that spends on
+    // the token makes this one high, which errs the safe way.
+    finish() {
+      const last = lastThisRun();
+      if (!first || !last || !(last.at > first.at) || spent < LEARN_MIN_CALLS) return null;
+      const inHour = (rate.calls?.(2 * HOUR) || []).filter((t) => t <= last.at && last.at - t < HOUR).length;
+      if (inHour < LEARN_MIN_CALLS) return null;
+      const prev = rate.usageCost?.();
+      const measured = clampCost(usagePct(last) / inHour);
+      const next = clampCost(prev ? (prev + measured) / 2 : measured);
+      rate.setUsageCost?.(next, spent);
+      learned = { measured, next, last, inHour };
+      return learned;
+    },
   };
 }
 export const skipLine = (pc) => ({
-  cooldown: `Instagram Graph: skipped this run, Meta's stop holds until ${new Date(pc.cooldownUntil?.() || 0).toISOString()} (cooldown_until in .cache/ig-rate.json)`,
+  cooldown: `Instagram Graph: skipped this run, Meta's stop (${pc.cooldownWhy?.() || "rate limit"}) holds until ${new Date(pc.cooldownUntil?.() || 0).toISOString()} (cooldown_until in .cache/ig-rate.json)`,
+  hold: `Instagram Graph: skipped this run, held after an app-usage stop: the probe read ${pc.first?.pct}% (${pc.first?.top}), not under ${USAGE_CLEAR}%`,
   daily: "Instagram Graph: skipped in the daily run's watch step, an hourly run called Graph within the hour (it reads the same accounts at :25)",
   busy: `Instagram Graph: skipped this run, ${pc.recent} calls in the last ${(WINDOW_MS - GUARD_MS) / 60000} minutes leave under ${MIN_RUN_CALLS} of the ${HOURLY_LIMIT - SPARE}`,
+  usage: `Instagram Graph: skipped this run, app usage read ${pc.first?.pct}% (${pc.first?.top})${pc.first?.pct >= USAGE_START_MAX ? `, at or over ${USAGE_START_MAX}%${pc.usageWait ? ` after a ${Math.round(pc.usageWait / 1000)} s wait` : ""}` : `, room for under ${MIN_USAGE_CALLS} calls at ${pc.cost} points a call`}`,
 }[pc.skip] || "");
+// One line a run: the last reading, all three numbers, which is highest; how the run was sized on it; what it cost.
+export function usageLine(pc, rate = pc) {
+  const last = rate.lastUsage?.();
+  if (!last && !pc.first) return `app usage: no X-App-Usage reading${pc.probeError ? ` (probe failed: ${pc.probeError})` : ""}; the run was paced on our own count`;
+  const u = last || pc.first;
+  const parts = [`app usage: last reading ${fmtUsage(u)}, highest ${u.top || usageTop(u)} at ${new Date(u.at).toISOString().slice(11, 16)}Z`];
+  if (pc.first) parts.push(`${pc.usageWait ? `waited ${Math.round(pc.usageWait / 1000)} s for our last run's calls to leave Meta's hour, then the ` : ""}probe read ${pc.first.pct}%${pc.byUsage != null ? `, ${pc.byUsage} calls of usage room at ${pc.cost} points a call${pc.credit ? ` (${pc.credit} of them for our calls that leave Meta's hour during the run)` : ""}` : ""}`);
+  if (pc.paced) parts.push(`paced ${Math.round(pc.paced / 1000)} s near ${USAGE_PLAN_MAX}%`);
+  if (pc.stopped) parts.push(`stopped ${pc.stopped.estimated ? "near" : "at"} ${pc.stopped.pct}% after ${pc.spent} calls`);
+  if (pc.learned) parts.push(`this run ${pc.first.pct}% to ${usagePct(pc.learned.last)}% over ${pc.spent} calls; ${usagePct(pc.learned.last)}% over our ${pc.learned.inHour} calls in the hour is ${pc.learned.measured.toFixed(2)} points a call, planning cost now ${pc.learned.next.toFixed(2)}`);
+  return parts.join("; ");
+}
 
 // Until the never-read backlog is under BACKLOG_LIMIT accounts, hashtag reads get HASHTAG_SHARE calls of the run, not their usual 90:
 // the run's calls go to accounts nobody has read yet. Past that the harvest gets its full budget back.
@@ -82,15 +221,19 @@ const runsFor = (real, guessed, room, guessCap) => Math.max(Math.ceil(real / Mat
 // idx: wlib.eventIndex(events, sources), so accounts with an event on the map read first. used: calls the allowance counts (pace().recent);
 // expiring: calls of the last hourly run that leave the window within GUARD_MS (shown, not counted). skip: the pacer's reason to read no Graph
 // this run ("cooldown" | "daily" | "busy"), which makes the allowance 0.
-export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, tags = [], hashtagCalls = 0, graphOn = true, guessCap = 15, all = false, idx = null, skip = null }) {
-  const allowance = skip ? 0 : runAllowance(used);
+// usage: {pct, top, at, cost} from the last X-App-Usage reading (dry run: the real run probes first, and a reading only falls with time, so this is a floor
+// on what the run gets); the allowance is then also floor((APP_USAGE_STOP - pct) / cost).
+export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, tags = [], hashtagCalls = 0, graphOn = true, guessCap = 15, all = false, idx = null, skip = null, usage = null }) {
+  const byUsage = usage && !skip ? Math.max(0, Math.floor((APP_USAGE_STOP - usage.pct) / usage.cost)) + (usage.credit || 0) : null;
+  if (usage && !skip && usage.pct >= USAGE_START_MAX) skip = "usage";
+  const allowance = skip ? 0 : byUsage != null ? Math.min(runAllowance(used), byUsage) : runAllowance(used);
   const ig = (a) => a.platform === "instagram" && a.status !== "dropped" && !wlib.graphSkipped(a, now);
   const due = accounts.filter((a) => (all ? a.status !== "dropped" : wlib.isDue(a, now, { graphOn })));
   const backlogCount = wlib.graphBacklog(accounts, now);
   hashtagCalls = Math.min(hashtagCalls, hashtagBudget(backlogCount, hashtagCalls));
   const room = Math.max(0, allowance - Math.min(allowance, hashtagCalls));
   const reads = [];
-  let guesses = 0, waitingGuess = 0, waitingBudget = 0, shopReads = 0;
+  let guesses = 0, waitingGuess = 0, waitingBudget = 0, shopReads = 0, heavy = 0;
   const tiers = [0, 0, 0, 0, 0];
   for (const a of wlib.graphOrder(due, idx)) {
     if (!(graphOn && ig(a))) continue;
@@ -99,6 +242,7 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
     reads.push(a);
     tiers[wlib.readTier(a, idx)]++;
     if (wlib.isShopCandidate(a)) shopReads++;
+    if (wlib.graphHeavy(a, now)) heavy++;
   }
   const eligible = accounts.filter(ig);
   const never = eligible.filter((a) => !a.graph_checked_at);
@@ -110,7 +254,7 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
   // Steady state: reads a day the cadences ask for (24 h = 1, 72 h = 1/3, 168 h = 1/7) against what the cap allows.
   const demand = eligible.reduce((s, a) => s + 24 / (a.cadence_hours || wlib.cadenceFor(a, now)), 0);
   return {
-    now, allowance, used, expiring, skip, tags, hashtagCalls, accountCalls: reads.length, room, reads, tiers, idx,
+    now, allowance, used, expiring, skip, tags, hashtagCalls, accountCalls: reads.length, room, reads, tiers, idx, usage, byUsage, heavy,
     due: due.length, eligible: eligible.length, waiting: { budget: waitingBudget, guessed: waitingGuess },
     slotRoom, unreadable: accounts.filter((a) => a.status === wlib.UNREADABLE).length,
     // shop candidates (rung 3): never a backlog, read behind the tier's other accounts; their share of this run's reads and of the daily demand
@@ -130,7 +274,9 @@ export function formatPlan(p, { limit = 40 } = {}) {
   L.push(`dry plan (no network, nothing written)`);
   L.push(`Graph budget this run: ${p.allowance} calls (cap ${HOURLY_LIMIT} a ${WINDOW_MS / 60000}-minute window less ${SPARE} spare; ${p.used} used in the last ${(WINDOW_MS - GUARD_MS) / 60000} minutes${p.expiring ? `, ${p.expiring} more leave the window within ${GUARD_MS / 60000} minutes and the run waits for them` : ""}${p.skip ? `; Graph skipped: ${p.skip}` : ""})`);
   L.push(`hashtags: ${p.tags.length} tags in this slot's week list (${HASHTAG_LIMIT} unique per 7 days), up to ${p.hashtagCalls} calls: ${p.tags.slice(0, 12).join(", ")}${p.tags.length > 12 ? ", ..." : ""}`);
-  L.push(`accounts: ${p.accountCalls} Graph reads (1 call each) of ${p.due} due; ${p.waiting.budget} wait for budget, ${p.waiting.guessed} guessed handles wait past the cap`);
+  if (p.usage) L.push(`app usage: last reading ${USAGE_KEYS.every((k) => p.usage[k] == null) ? `${p.usage.read ?? p.usage.pct}%` : USAGE_KEYS.map((k) => `${k} ${+p.usage[k] || 0}%`).join(", ")}, highest ${p.usage.top}${p.usage.read != null ? ` (${p.usage.read}%)` : ""}, ${Math.round((new Date(p.now ?? Date.now()) - p.usage.at) / 60000)} minutes before this plan's time${p.usage.read != null && p.usage.read !== p.usage.pct ? `; about ${p.usage.pct}% by then, after our calls that leave Meta's hour` : ""}; at ${p.usage.cost} points a call that leaves ${p.byUsage ?? 0} calls under ${APP_USAGE_STOP}%${p.usage.credit ? ` (${p.usage.credit} of them for our calls that leave during the run)` : ""}; the real run probes first`);
+  else L.push("app usage: no reading in the last 62 minutes; the run probes first and sizes itself on that");
+  L.push(`accounts: ${p.accountCalls} Graph reads (1 call each) of ${p.due} due, ${p.heavy ?? 0} full (25 posts, pictures) and ${p.accountCalls - (p.heavy ?? 0)} light (12 posts, four fields); ${p.waiting.budget} wait for budget, ${p.waiting.guessed} guessed handles wait past the cap`);
   L.push(`total calls this run: ${Math.min(p.allowance, p.hashtagCalls) + p.accountCalls} of ${p.allowance}`);
   L.push(`pacing: ${PACING}`);
   L.push(`backlog: ${p.backlog.count} never-read accounts; ${p.backlog.runsNow} runs at this run's ${p.room} account reads (${p.backlog.runsFresh} on a fresh slot); hashtag reads ${p.backlog.cap ? `capped at ${p.backlog.cap} calls until the backlog is under ${BACKLOG_LIMIT}` : `back to the full budget (backlog under ${BACKLOG_LIMIT})`}; ${p.unreadable} accounts unreadable by Graph (never retried)`);
@@ -140,7 +286,7 @@ export function formatPlan(p, { limit = 40 } = {}) {
   L.push(`read order by tier: ${TIER_NAMES.map((n, i) => `${p.tiers?.[i] || 0} ${n}`).join(", ")}`);
   L.push("order:");
   const ago = (t) => (t ? `, Graph read ${((new Date(p.now ?? Date.now()) - Date.parse(t)) / 86400000).toFixed(1)} days ago` : "");
-  p.reads.slice(0, limit).forEach((a, i) => L.push(`  ${String(i + 1).padStart(3)}. @${a.handle} (${a.status}${a.guess ? ", guessed" : ""}${wlib.isShopCandidate(a) ? `, shop rank ${a.shop_rank ?? 1}` : ""}, ${TIER_NAMES[wlib.readTier(a, p.idx)]}${wlib.eventsOf(a, p.idx) ? ", events on the map" : ""}${ago(a.graph_checked_at)})`));
+  p.reads.slice(0, limit).forEach((a, i) => L.push(`  ${String(i + 1).padStart(3)}. @${a.handle} (${a.status}${wlib.graphHeavy(a, p.now) ? ", full read" : ""}${a.guess ? ", guessed" : ""}${wlib.isShopCandidate(a) ? `, shop rank ${a.shop_rank ?? 1}` : ""}, ${TIER_NAMES[wlib.readTier(a, p.idx)]}${wlib.eventsOf(a, p.idx) ? ", events on the map" : ""}${ago(a.graph_checked_at)})`));
   if (p.reads.length > limit) L.push(`  ... and ${p.reads.length - limit} more`);
   return L.join("\n");
 }

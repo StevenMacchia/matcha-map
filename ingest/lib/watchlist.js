@@ -48,6 +48,11 @@ export function cadenceFor(acc, now = new Date()) {
   return 72;
 }
 
+// The full Graph read (25 posts with their pictures) only for a watching brand with a hit in the last 30 days or an upcoming event on the map:
+// the accounts whose next post is likely a pop-up and whose pictures the map shows. Candidates, hosts, shop candidates and the other watching
+// accounts get the light read (12 posts, four fields; ingest/adapters/instagram-graph.js MEDIA_LIGHT), which weighs less in Meta's total_time.
+export const graphHeavy = (acc, now = new Date()) => acc.status === "watching" && acc.role !== HOST && cadenceFor(acc, now) === 24;
+
 export const GRAPH_RETRY_DAYS = 7;
 // "unreadable": Graph answered HTTP 400 "Invalid user id" (a personal account, or one the business_discovery edge cannot see). Never read by Graph
 // again; the by-handle Tavily search still checks it, at the quiet cadence. Before 2026-11-23 these were retried every 7 days (327 calls a week).
@@ -188,10 +193,10 @@ export function applyEventRule(accounts, idx, now = new Date()) {
 
 // A candidate whose last 25 posts never mention matcha is dropped; returns true when it was. A shop candidate (found_via "shop") is never
 // dropped: recordCheck sends it quiet after SHOP_QUIET_AFTER_READS reads with no dated matcha pop-up.
-export function dropIfNoMatcha(acc, items, hasMatcha, now = new Date()) {
+export function dropIfNoMatcha(acc, items, hasMatcha, now = new Date(), posts = 25) {
   if (acc.status !== "candidate" || isShopCandidate(acc) || !items.length || items.some((m) => hasMatcha(m.text))) return false;
   acc.status = "dropped";
-  acc.notes = "no matcha in last 25 posts";
+  acc.notes = `no matcha in last ${posts} posts`; // 25 on a full read, 12 on a light one
   acc.dropped_at = new Date(now).toISOString();
   return true;
 }
