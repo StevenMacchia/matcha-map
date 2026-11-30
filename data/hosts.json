@@ -6927,6 +6927,463 @@
         "AREA 22"
       ],
       "notes": "Handle came from a web search snippet for 'Side Street Studio Arts Elgin instagram' (articles point to instagram.com/sidestreetsa); the site homepage text showed no Instagram link. Address and events page from https://www.sidestreetstudioarts.org. It hosts AREA 22, an outdoor artist-vendor fair on Riverside Drive downtown (2026 vendor list on https://www.sidestreetstudioarts.org/area22) and a holiday pop-up; no ICS checked. Occasional events, not weekly."
+    },
+    {
+      "name": "Downtown Lee's Summit Farmers Market",
+      "handle": "downtownls",
+      "city": "Lee's Summit",
+      "state": "MO",
+      "address": "209 SE Green Street, Lee's Summit, MO 64063",
+      "website": "https://downtownls.org/market",
+      "schedule_kind": "ics",
+      "schedule_url": "https://downtownls.org/events/?ical=1",
+      "source_url": "https://downtownls.org/market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Lee's Summit Farmers Market",
+        "Downtown Lee's Summit Main Street",
+        "Green Street Market Lee's Summit"
+      ],
+      "notes": "Handle read from instagram.com/downtownls on https://downtownls.org/market. Address (Green Street Market building, 209 SE Green Street) from the same page; zip 64063 taken from the office address on that page. Farmers market runs Wednesdays and Saturdays Apr 4 to Oct 31, 8am to noon, plus holiday markets Nov 14, Nov 28, Dec 5, Dec 19 (10am to 2pm). The Events Calendar ICS at https://downtownls.org/events/?ical=1 was fetched and returned BEGIN:VCALENDAR with multiple BEGIN:VEVENT blocks."
+    },
+    {
+      "name": "Farmers Market on Broadway (On Broadway Inc)",
+      "handle": "beonbroadway",
+      "city": "Green Bay",
+      "state": "WI",
+      "address": null,
+      "website": "https://downtowngreenbay.com/do/farmers-market-on-broadway",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://downtowngreenbay.com/do/farmers-market-on-broadway",
+      "checked": "2026-11-30",
+      "aliases": [
+        "On Broadway Inc",
+        "Green Bay Broadway Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/beonbroadway link on https://downtowngreenbay.com/do/farmers-market-on-broadway (page footer lists On Broadway, Inc., 340 N. Broadway Suite 165). Market is on Broadway between Walnut and Dousman Streets, Wednesdays 3 to 8pm in season; search results show a 2026 season (started May 20). No address given as a single site and the page only shows 2019 dates, so no schedule URL."
+    },
+    {
+      "name": "Downtown Green Bay (Saturday Farmers Market)",
+      "handle": "downtowngreenbay",
+      "city": "Green Bay",
+      "state": "WI",
+      "address": null,
+      "website": "https://downtowngreenbay.com/do/saturday-farmers-market",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://downtowngreenbay.com/do/saturday-farmers-market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Green Bay Inc",
+        "Green Bay Saturday Farmers Market",
+        "Downtown Green Bay Saturday Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtowngreenbay link on https://downtowngreenbay.com/do/saturday-farmers-market. Association office is 130 E. Walnut St Suite 501 (same page footer); the market itself is a street market on South Washington, Doty and Stuart streets, so address is null. Runs Saturdays 7am to noon in season (last 2026 date reported Oct 31); the page shows only past 2019 dates, no ICS found."
+    },
+    {
+      "name": "Kenosha HarborMarket",
+      "handle": "kenoshaharbormarket",
+      "city": "Kenosha",
+      "state": "WI",
+      "address": null,
+      "website": "https://www.kenoshaharbormarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.kenoshaharbormarket.com/music--events.html",
+      "source_url": "https://www.kenoshaharbormarket.com/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Kenosha HarborMarket",
+        "HarborMarket Kenosha",
+        "Kenosha Harbor Market"
+      ],
+      "notes": "Handle read from the instagram.com/kenoshaharbormarket link on https://www.kenoshaharbormarket.com/. Outdoor summer market is on 2nd Avenue between 54th and 56th Streets (Saturdays); indoor winter season Saturdays 9am to 1pm moves between the Woman's Club, The Stella Hotel & Ballroom and Reuther High School gym, so address is null. The Music & Events page lists dated Saturday markets Nov 14 to Apr 17; site is not Tribe/Squarespace so no ICS."
+    },
+    {
+      "name": "Freight House Farmers Market",
+      "handle": "freighthousefarmersmarket",
+      "city": "Davenport",
+      "state": "IA",
+      "address": "421 W River Drive, Davenport, IA 52801",
+      "website": "https://www.freighthousefarmersmarket.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.freighthousefarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Freight House Farmers Market",
+        "Freight House Farmers' Market Davenport"
+      ],
+      "notes": "Handle read from the instagram.com/freighthousefarmersmarket link on https://www.freighthousefarmersmarket.com (our fetcher found it in the page on 2026-11-30). Address 421 W River Drive and hours (year-round, Saturday 8am to 2pm indoors, Sunday 10am to 2pm) from the about-us page. The /events page has an empty calendar placeholder with no dated events."
+    },
+    {
+      "name": "Village of East Davenport",
+      "handle": "villageofeastdavenport",
+      "city": "Davenport",
+      "state": "IA",
+      "address": null,
+      "website": "https://www.villageofeastdavenport.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.villageofeastdavenport.com/events",
+      "source_url": "https://www.villageofeastdavenport.com/events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Village of East Davenport",
+        "East Village Davenport"
+      ],
+      "notes": "Handle read from the instagram.com/villageofeastdavenport link on https://www.villageofeastdavenport.com/events. A shopping and dining district run by a business association (district, no single address). The events page lists dated 2026 events including Farm Days (Aug 29 to 30), Riverssance Art Fair (Sep 19 to 20), Small Business Saturday (Nov 28) and Christmas in The Village (Dec 11 to 12); mostly festival and arts events rather than weekly markets, so lower confidence."
+    },
+    {
+      "name": "Carmel Farmers Market",
+      "handle": "carmelfarmmrkt",
+      "city": "Carmel",
+      "state": "IN",
+      "address": "2 Carter Green, Carmel, IN 46032",
+      "website": "https://www.carmelfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.carmelfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Carmel Winter Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/carmelfarmmrkt link on https://www.carmelfarmersmarket.com. Summer market at 2 Carter Green (Saturdays May to September, 8 to 11:30am) and winter market at 611 3rd Avenue SW (Saturdays Oct 17 to Mar 27, 9am to noon), both from the same page. No dedicated dated events page on the home page."
+    },
+    {
+      "name": "Carmel Christkindlmarkt",
+      "handle": "carmelchristkindlmarkt",
+      "city": "Carmel",
+      "state": "IN",
+      "address": "10 Carter Green, Carmel, IN 46032",
+      "website": "https://carmelchristkindlmarkt.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://carmelchristkindlmarkt.com/schedule",
+      "source_url": "https://carmelchristkindlmarkt.com/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Carmel Christkindlmarkt",
+        "Christkindlmarkt Carmel"
+      ],
+      "notes": "Handle read from the instagram.com/carmelchristkindlmarkt link on https://carmelchristkindlmarkt.com/; address 10 Carter Green from the same page (zip from the farmers market's Carter Green listing). Seasonal holiday market Nov 21 to Dec 24, 2026 with gift and food vendors. The /schedule page lists dated events through Dec 24 but has no calendar download."
+    },
+    {
+      "name": "Dearborn Summer Market",
+      "handle": "dearbornsummermarket",
+      "city": "Dearborn",
+      "state": "MI",
+      "address": null,
+      "website": "https://dearbornsummermarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://dearbornsummermarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Dearborn Summer Market",
+        "Dearborn Farmers & Artisans Market",
+        "Downtown Dearborn Summer Market"
+      ],
+      "notes": "Handle read from the footer instagram.com/dearbornsummermarket link on https://dearbornsummermarket.com (page also links instagram.com/downtowndearborn). Held at PEACE Park West; the site gives 22100 Michigan Ave while the city page says 22271 W Village Drive, so address is left null. 2026 dates on the site: June 12, July 17, Aug 14, 4 to 8pm; event details are on a Facebook event only, no ICS."
+    },
+    {
+      "name": "Edmond Farmers Market",
+      "handle": "edmond_farmers_market",
+      "city": "Edmond",
+      "state": "OK",
+      "address": "26 W First Street, Edmond, OK 73034",
+      "website": "https://www.edmondok.gov/365/farmers-market",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.edmondok.gov/365/farmers-market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Edmond Farmers Market",
+        "Edmond Farmer's Market"
+      ],
+      "notes": "Handle read from the instagram.com/edmond_farmers_market link on the city page https://www.edmondok.gov/365/farmers-market (a market-specific account, not the city account). Address is Festival Marketplace, 26 W. First Street, from the same page. Outdoor Saturdays Apr 11 to Oct 31 8am to 1pm; indoor winter market Nov 7 to Mar 20 at the senior center. Page has no calendar links."
+    },
+    {
+      "name": "Brockton Farmers Market",
+      "handle": "brocktonfarmersmkt",
+      "city": "Brockton",
+      "state": "MA",
+      "address": "45 School Street, Brockton, MA 02301",
+      "website": "https://brocktonfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://brocktonfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Brockton Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/brocktonfarmersmkt link on https://brocktonfarmersmarket.com. Summer address 45 School Street (winter 1 Massasoit Blvd) from the same page. Farmers and artisan market; the site has no dated events page (winter dates 'details to follow'), so no schedule URL."
+    },
+    {
+      "name": "Kilroy Square Farmers & Artisan Market",
+      "handle": "kilroysquaremarkets",
+      "city": "Quincy",
+      "state": "MA",
+      "address": "25 Cottage Avenue, Quincy, MA 02169",
+      "website": "https://kilroysquaremarkets.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://kilroysquaremarkets.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Kilroy Square Markets",
+        "Kilroy Square Farmers Market",
+        "Kilroy Square Holiday Market"
+      ],
+      "notes": "Address 25 Cottage Avenue and the 2026 schedule (Fridays June 26 to Oct 30; Holiday Market Nov 27-Dec 6) are on https://kilroysquaremarkets.com, managed by the Quincy Chamber of Commerce. The site shows no Instagram link for the market; handle kilroysquaremarkets comes from a web search snippet of a Quincy Chamber event listing (business.thequincychamber.com/events/details/kilroy-square-markets-3139) quoting 'Instagram @kilroysquaremarkets'. No dedicated events page or ICS."
+    },
+    {
+      "name": "AHA! Night New Bedford",
+      "handle": "ahanewbedford",
+      "city": "New Bedford",
+      "state": "MA",
+      "address": null,
+      "website": "https://ahanewbedford.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://ahanewbedford.org/next-aha/",
+      "source_url": "https://ahanewbedford.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "AHA! Night",
+        "AHA Night New Bedford",
+        "AHA! New Bedford"
+      ],
+      "notes": "Handle read from the instagram.com/ahanewbedford link on https://ahanewbedford.org. Monthly downtown New Bedford night (second Thursday) run by AHA! Inc.; no single street address (district event). The Next AHA! page lists 2026 dates (Dec 10 is next) and themed nights such as Made in NB with makers' markets at the Star Store and Fishing Heritage Center. No ICS found."
+    },
+    {
+      "name": "Downtown Albany BID",
+      "handle": "downtownalbany",
+      "city": "Albany",
+      "state": "NY",
+      "address": "21 Lodge Street, Albany, NY 12207",
+      "website": "https://downtownalbany.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://downtownalbany.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Albany BID",
+        "Deck the Hall-bany Holiday Market",
+        "Albany County Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtownalbany link on https://downtownalbany.org; address 21 Lodge Street from the same page. The BID presents the Albany County Farmers Market (Sundays in season, per albany.org farmers market post) and the Deck the Hall-bany Holiday Market & Festival (downtownalbany.org/holidaymarket). Events calendar at /events; no ICS found. Its events page at https://downtownalbany.org/events rendered no dates to our reader on 2026-11-30, so no schedule is given."
+    },
+    {
+      "name": "Sandy Springs Farmers Market at City Springs",
+      "handle": "sandy.springs.farmers.market",
+      "city": "Sandy Springs",
+      "state": "GA",
+      "address": "1 Galambos Way, Sandy Springs, GA 30328",
+      "website": "https://www.sandyspringsga.gov/farmersmarket",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.sandyspringsga.gov/farmersmarket",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Sandy Springs Farmers Market",
+        "Sandy Springs Farmers Market at City Springs"
+      ],
+      "notes": "Handle (a market-specific account, not the city's general account) and address read from https://www.sandyspringsga.gov/farmersmarket. Saturdays 8:30am-12pm at City Springs, April to November, with produce, artisan foods and small-business vendors; 2027 dates listed as coming soon. Vendor services via citysprings.com/farmersmarket-vendorservices. No dated events page fetched, so schedule null."
+    },
+    {
+      "name": "Suffolk Farmers' Market",
+      "handle": "suffolkvafarmersmarket",
+      "city": "Suffolk",
+      "state": "VA",
+      "address": "524 North Main Street, Suffolk, VA 23434",
+      "website": "https://suffolkvafarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://suffolkvafarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [],
+      "notes": "Address 524 North Main St (Suffolk Visitor Center Pavilion) from https://suffolkvafarmersmarket.com and https://www.visitsuffolkva.com/502/Farmers-Markets. The site shows no Instagram link; handle from a web search snippet quoting the city media release 'Instagram.com/suffolkvafarmersmarket'. Saturdays 9am-1pm in season; the site has event pages (thanksgiving-market.html, artisan-gift-fair.html, farmer-fridays.html) but no dated calendar, so schedule null."
+    },
+    {
+      "name": "Farmers Market at Bridgeport",
+      "handle": "bridgeportsuffolk",
+      "city": "Suffolk",
+      "state": "VA",
+      "address": "3832 Bridge Road, Suffolk, VA 23435",
+      "website": "https://bridgeportsuffolk.com/farmersmarket",
+      "schedule_kind": "website",
+      "schedule_url": "https://bridgeportsuffolk.com/farmersmarket",
+      "source_url": "https://bridgeportsuffolk.com/farmersmarket",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Farmers Market at Bridgeport",
+        "Bridgeport Suffolk Holiday Market"
+      ],
+      "notes": "Handle read from the instagram.com/bridgeportsuffolk link on https://bridgeportsuffolk.com/farmersmarket (the Bridgeport community account, which posts market cancellations; no separate market account). Address (overflow lot, 7-Eleven side) and 2026 dates from the same page: summer Saturdays 9am-1pm through Aug 23 and a Holiday Market Dec 5, 4-8pm. Hosted by the Bridgeport Foundation; handmade, farm and artisan vendors."
+    },
+    {
+      "name": "Grandin Village Farmers Market",
+      "handle": "leap4localfood",
+      "city": "Roanoke",
+      "state": "VA",
+      "address": "1319 Grandin Road SW, Roanoke, VA",
+      "website": "https://leapforlocalfood.org/grandin-village-farmers-market/",
+      "schedule_kind": "website",
+      "schedule_url": "https://leapforlocalfood.org/events",
+      "source_url": "https://leapforlocalfood.org/grandin-village-farmers-market/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Grandin Village Farmers Market",
+        "Grandin Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/leap4localfood link on https://leapforlocalfood.org/grandin-village-farmers-market/ (LEAP, the nonprofit that runs the market; account posts weekly vendor lists). Address (lot behind the Roanoke Co+op, 1319 Grandin Rd SW) and hours (Saturdays 8-12 April to October, 9-12 Nov-Dec, 1st and 3rd Saturdays Jan-Mar) from the same page, which points to LEAP's /events page for 2026 events. No ZIP is given on the page."
+    },
+    {
+      "name": "Fayetteville Farmers Market",
+      "handle": "fayettevillefarmersmarket",
+      "city": "Fayetteville",
+      "state": "AR",
+      "address": null,
+      "website": "https://www.fayettevillefarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.fayettevillefarmersmarket.org/events/",
+      "source_url": "https://www.fayettevillefarmersmarket.org",
+      "checked": "2026-11-30",
+      "aliases": [],
+      "notes": "Own site fayettevillefarmersmarket.org (Locally Grown Since 1973) shows no Instagram link; handle from a web search snippet (University of Arkansas sustainability page) giving @fayettevillefarmersmarket. Market is on the Downtown Square, Saturdays 7am-1pm; the events page lists dated special days (Kids Day Market June 18, Pollinator Week June 20). No ICS checked; no single street address on the site."
+    },
+    {
+      "name": "Beaverton Farmers Market",
+      "handle": "beavertonmarket",
+      "city": "Beaverton",
+      "state": "OR",
+      "address": "12375 SW 5th St, Beaverton, OR 97005",
+      "website": "https://www.beavertonfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.beavertonfarmersmarket.com/event-calendar",
+      "source_url": "https://www.beavertonfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Beaverton Farmers Market",
+        "Beaverton Winter Farmers Market"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/beavertonmarket) on https://www.beavertonfarmersmarket.com. Address is the market address listed on the same page (SW Hall Blvd between 3rd and 5th Streets). Saturday market, Feb-Mar 10:00-1:30 and April through Nov 20 8:30-1:30. Site has an event-calendar page (Wix, no ICS) and vendor list/information pages."
+    },
+    {
+      "name": "Beaverton Downtown Association",
+      "handle": "beavertondowntownassociation",
+      "city": "Beaverton",
+      "state": "OR",
+      "address": null,
+      "website": "https://downtownbeaverton.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://downtownbeaverton.org/events/?ical=1",
+      "source_url": "https://downtownbeaverton.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Beaverton Downtown Association"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/beavertondowntownassociation) on https://downtownbeaverton.org. Downtown district, so no street address (site lists only PO Box 311). The Events Calendar ICS at /events/?ical=1 returned a VCALENDAR (The Events Calendar ECPv6.18.5) with the first event DTSTART 2026-11-07; the fetch tool summarised the body so BEGIN:VEVENT was inferred from the event DTSTART rather than quoted. The events page lists a Holiday Makers Market at 1st Street Dining Commons on Nov 28 (10:00-2:00) with a shop-local-makers shopping passport."
+    },
+    {
+      "name": "Downtown Yakima Farmers Market",
+      "handle": "downtownyakimafarmersmarket",
+      "city": "Yakima",
+      "state": "WA",
+      "address": "15 W Yakima Ave, Yakima, WA 98901",
+      "website": "https://downtownyakimafarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://downtownyakimafarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Yakima Farmers Market",
+        "DYFM"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/downtownyakimafarmersmarket) on https://downtownyakimafarmersmarket.com. Address 15 W Yakima Ave is the market location on the same page (footer office is 14 S First St). Run by the Downtown Association of Yakima; Sundays 9am-1pm, May 9 to Oct 17, so seasonal (dormant now). The events list at https://downtownyakimafarmersmarket.com/events/list/ rendered no dated entries to our reader on 2026-11-30 (season over) and /events/?ical=1 returned nothing, so no schedule is given."
+    },
+    {
+      "name": "Renton Farmers Market",
+      "handle": "rentonfarmersmarket",
+      "city": "Renton",
+      "state": "WA",
+      "address": "233 Burnett Ave S, Renton, WA 98057",
+      "website": "https://rentonfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://rentonfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Renton Farmers Market"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/rentonfarmersmarket) on https://rentonfarmersmarket.com. Address (Piazza Park, 233 Burnett Ave South) is on the same page. Tuesdays 3-7 pm, June through September; 2026 season had 91 vendors. Site has a This Season page and vendor map but no dated events page, so no schedule URL."
+    },
+    {
+      "name": "Renton Downtown Partnership",
+      "handle": "renton_downtown_partnership",
+      "city": "Renton",
+      "state": "WA",
+      "address": "241 Williams Ave S, Renton, WA 98057",
+      "website": "https://www.rentondowntown.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.rentondowntown.com/events",
+      "source_url": "https://www.rentondowntown.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Renton Downtown Partnership"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/renton_downtown_partnership) on https://www.rentondowntown.com; office address 241 Williams Ave S is on the same page. Downtown association whose /events page lists dated events including Small Business Saturday (Nov 28, with the new Renton Market at 233 Burnett Ave S), R-ALL Multicultural Festival with an artisan marketplace, and Olde Fashioned Halloween with local vendors. Squarespace per-event ICS exist (?format=ical) but no full-calendar ICS, so website schedule only."
+    },
+    {
+      "name": "Longmont Downtown Development Authority",
+      "handle": "owndowntownlongmont",
+      "city": "Longmont",
+      "state": "CO",
+      "address": null,
+      "website": "https://www.downtownlongmont.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownlongmont.com/events/calendar",
+      "source_url": "https://www.downtownlongmont.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Longmont",
+        "Own Downtown Longmont",
+        "Longmont Downtown Development Authority"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/owndowntownlongmont) on https://www.downtownlongmont.com. District organisation (office 515 Kimbark St #106), so no single-site address. Events calendar at /events/calendar lists dated downtown events (home page showed Locally Made toy making, Cookie Crawl, Longmont Lights Parade, Monday Wine Nights). Weaker vendor-market evidence than the other hosts; the DDA ran a Wednesday farmers market in 2019 per a search listing."
+    },
+    {
+      "name": "Left Hand Brewing Company",
+      "handle": "lefthandbrewing",
+      "city": "Longmont",
+      "state": "CO",
+      "address": "1265 Boston Ave, Longmont, CO 80501",
+      "website": "https://www.lefthandbrewing.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.lefthandbrewing.com/events/longmont-beer-garden",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Left Hand Brewing",
+        "Left Hand Brewing Company",
+        "Bricks and Brews Garden Market"
+      ],
+      "notes": "Handle read from the Instagram link (instagram.com/lefthandbrewing) on https://www.lefthandbrewing.com/events/longmont-beer-garden; address 1265 Boston Ave is on the same page (some event pages say 1245 Boston Ave, the garden). Its own event pages (e.g. lefthandbrewing.com/event/bricks-and-brews-garden-market-8, sunday-sip-and-shop-in-the-garden) describe recurring Bricks and Brews garden markets with 12+ Colorado vendors and a 30+ vendor craft market at Oktoberfest. The Longmont beer garden events list at https://www.lefthandbrewing.com/events/longmont-beer-garden showed no events when read on 2026-11-30 (off season), so no schedule is given."
+    },
+    {
+      "name": "Wibby Brewing",
+      "handle": "wibbybrewing",
+      "city": "Longmont",
+      "state": "CO",
+      "address": "209 Emery St, Longmont, CO 80501",
+      "website": "https://www.wibbybrewing.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.wibbybrewing.com/events",
+      "source_url": "https://www.wibbybrewing.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Wibby Brewing",
+        "Wibby Winter Market"
+      ],
+      "notes": "Own site shows only individual Instagram post links, no profile link, so the handle wibbybrewing comes from a web search result snippet and should be verified by the checker. Address 209 Emery Street is on https://www.wibbybrewing.com. The /events page promotes a Winter Market & Music Series (4-8:30 PM, music nights Dec 16, 22, 23); a Longmont Leader article describes its annual Winter Market with about eleven craft and food vendors."
     }
   ],
   "notFound": [
@@ -6960,6 +7417,12 @@
     "Buckeye, AZ (hosts lane 3, 2026-11-30): Verrado Community Farmers Market (official page returned 403, conflicting listings, no site-confirmed handle), Buckeye farmers market (no own site found); metro covered (Phoenix), Patch feed URL 404. Verrado (verrado.com shows no events or Instagram; verradoway.net handmade market page returned 403 and runs by residents), Buckeye Sundance Park events (city government events, Kids Markets via third party), Buckeye Main Street Coalition (nothing found); no feed found.",
     "Rio Rancho, NM (hosts lane 3, 2026-11-30): Rio Rancho Growers Market (no own site, listing sites only), Rio Rancho Farmers Market (Facebook only); metro covered (Albuquerque), no Rio Rancho feed found. Turtle Mountain Brewing North (handle and address on its site but no vendor events on its own events page), Haymaker and the Rio Rancho Events Center (no vendor market pages found); no feed found.",
     "Sparks, NV (hosts lane 3, 2026-11-30): 39 North Downtown / 39 North Marketplace (site 39northdowntown.com has no Instagram handle and no market page, search gave no handle), Great Basin Brewing Sparks (no vendor events found); feed only (This Is Reno). Victorian Square and Nugget events (organized by Williams LTD, listings only), Sparks Marina and Legends makers markets (nothing found), Kidsmarkets at 39 North Pole Village (third party organizer), 39 North Marketplace (seasonal, no handle per first pass); no feed found.",
-    "South Fulton, GA (hosts lane 3, 2026-11-30): District 4 Community Market at The Village Shops at Cedar Grove (city-run seasonal Thursday market, no site or Instagram handle found), Green 4 Life Farmers Market (undated listing, no own site found); no feed found. Wolf Creek Amphitheater (only a one-off city Juneteenth event), Camp Creek Marketplace (shopping center, no market), Southwest Arts Center holiday market (city department event, no own host account), South Fulton handmade/holiday markets (listing sites only); no feed checked."
+    "South Fulton, GA (hosts lane 3, 2026-11-30): District 4 Community Market at The Village Shops at Cedar Grove (city-run seasonal Thursday market, no site or Instagram handle found), Green 4 Life Farmers Market (undated listing, no own site found); no feed found. Wolf Creek Amphitheater (only a one-off city Juneteenth event), Camp Creek Marketplace (shopping center, no market), Southwest Arts Center holiday market (city department event, no own host account), South Fulton handmade/holiday markets (listing sites only); no feed checked.",
+    "South Bend, IN (hosts lane 3, 2026-11-30): South Bend Farmers Market (own site southbendfarmersmarket.com has no Instagram link and events are Facebook only; search found no handle), Downtown South Bend Inc / Howard Park / Ironhand Vineyard (no vendor-event schedule found); no feed found (visitsouthbend.com/feed is not XML; South Bend Tribune blocked).",
+    "Fishers, IN (hosts lane 3, 2026-11-30): Fishers Farmers Market (run by Fishers Parks; fishersin.gov and fishersparks.com returned 403 or no Instagram handle, search gave none), Nickel Plate District makers market (none found separate from the farmers market); feed only (Current in Carmel covers Fishers).",
+    "Lynn, MA (hosts lane 3, 2026-11-30): Lynn Museum (lynnmuseum.org calendar shows no market events, only a shop), Lynn Farmers Market (run by The Food Project; its site returned 403 and no own Instagram was verifiable), Beyond Walls and Bent Water Brewing (no vendor-market pages found); feed only (The Item of Lynn).",
+    "St. George, UT (hosts lane 3, 2026-11-30): Downtown Farmers Market St. George (Vernon Worthen Park; no own site found, only a jotform vendor application and listings, no Instagram handle in any snippet), Saint George Market (curated pop-up; no current site or schedule found); no feed found (stgeorgeutah.com/feed/ returned 404).",
+    "Yuma, AZ (hosts lane 3, 2026-11-30): Yuma Farmers' Market / Crossroads Mission market on Main St (no site or Instagram found, conflicting schedules), Prison Hill Brewing (no vendor market on any page found), Yuma Main Street / Visit Yuma Ag to Art market (city and tourism pages only); feed only (KYMA News 11).",
+    "Federal Way, WA (hosts lane 3, 2026-11-30): Federal Way Farmers Market (own site federalwayfarmersmarket.com read, city-run, links only to Facebook; no Instagram handle found in site or search snippets), Federal Way Community Center markets (nothing found); feed only (Federal Way Mirror)."
   ]
 }

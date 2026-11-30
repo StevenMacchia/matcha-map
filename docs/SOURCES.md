@@ -574,45 +574,67 @@ The 100 largest target cities that still had no host row after the first hosts l
 <!-- hosts-lane-3:start -->
 ### Hosts lane 3: target cities 101 to 200 (2026-11-30)
 
-The next 100 largest target cities that still had no host row after hosts lane 2, worked in four batches, largest first. 44 hosts in 34 cities joined `data/hosts.json` and 16 feeds in 16 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+The next 100 largest target cities that still had no host row after hosts lane 2, worked in four batches, largest first. 71 hosts in 53 cities joined `data/hosts.json` and 28 feeds in 28 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
+| Albany, NY | Downtown Albany BID (@downtownalbany) | none |
 | Allentown, PA | Allentown Fairgrounds Farmers Market (@allentownfarmersmarket) | none |
 | Ann Arbor, MI | Ann Arbor Farmers Market (@a2market, ics) | Ann Arbor Observer |
 | Arvada, CO | Arvada Farmers Market (@afarmersmarket) | none |
 | Athens, GA | Athens Farmers Market (@athensfarmersmarket) | none |
+| Beaverton, OR | Beaverton Farmers Market (@beavertonmarket, website); Beaverton Downtown Association (@beavertondowntownassociation, ics) | Beaverton Valley Times |
 | Bend, OR | Bend Farmers Market (@bendfarmersmarket); NorthWest Crossing Saturday Farmers Market (@nwxfarmersmarket) | The Source Weekly (Bend) |
 | Boulder, CO | Boulder County Farmers Markets (@bcfm, website); Downtown Boulder Partnership (@downtownboulder, website) | Boulder Weekly Food |
+| Brockton, MA | Brockton Farmers Market (@brocktonfarmersmkt) | none |
 | Cambridge, MA | Charles River Farmers Market (@charlesriverfm); Central Square Farmers Market (@centralsqfarmersmarket) | Cambridge Day |
+| Carmel, IN | Carmel Farmers Market (@carmelfarmmrkt); Carmel Christkindlmarkt (@carmelchristkindlmarkt, website) | Current in Carmel |
 | Columbia, MO | Columbia Farmers Market (@columbiafarmersmarket, ics); North Village Arts District (@northvillageartsdistrictcomo) | none |
 | Concord, NC | Gibson Mill (@gibsonmillconcord); Concord Downtown (Concord Downtown Development Corporation) (@downtownconcordnc) | none |
+| Davenport, IA | Freight House Farmers Market (@freighthousefarmersmarket); Village of East Davenport (@villageofeastdavenport, website) | The Reader (Quad Cities) |
 | Dayton, OH | Dayton Arcade (@arcadedayton, ics) | none |
+| Dearborn, MI | Dearborn Summer Market (@dearbornsummermarket) | none |
+| Edmond, OK | Edmond Farmers Market (@edmond_farmers_market) | Edmond Outlook |
 | Elgin, IL | Side Street Studio Arts (@sidestreetsa, website) | none |
 | Evansville, IN | Downtown Evansville Improvement District (Night Market and Market on Main) (@downtownevansvilleindiana, website) | Evansville Living |
 | Everett, WA | Schack Art Center (@schackartcenter, website) | HeraldNet (Everett) |
+| Fayetteville, AR | Fayetteville Farmers Market (@fayettevillefarmersmarket, website) | Fayetteville Flyer |
+| Federal Way, WA | none | Federal Way Mirror |
 | Goodyear, AZ | Goodyear Ballpark (@goodyearballpark, website) | none |
 | Greeley, CO | Greeley Farmers Market (@greeleyfarmersmarket, website); Greeley Downtown Development Authority (@downtowngreeley, website) | none |
+| Green Bay, WI | Farmers Market on Broadway (On Broadway Inc) (@beonbroadway); Downtown Green Bay (Saturday Farmers Market) (@downtowngreenbay) | none |
 | Gresham, OR | The Original Gresham Farmers' Market (@greshamfarmersmarket) | none |
 | Hartford, CT | Parkville Market (@parkvillemarket, ics); Connecticut's Old State House Farmers Market (@ctoldstatehouse) | CTbites |
 | High Point, NC | High Point Farmers Market (@highpointfarmersmarket) | none |
 | Hillsboro, OR | Hillsboro Markets (@hillsboromarkets) | none |
+| Kenosha, WI | Kenosha HarborMarket (@kenoshaharbormarket, website) | Kenosha.com |
 | Kent, WA | none | Kent Reporter |
 | Lafayette, LA | Historic Lafayette Farmers Market (@historiclafayettefarmersmarket, website); Moncus Park (Lafayette Farmers & Artisans Market) (@moncuspark, website) | The Current (Lafayette) |
 | Lansing, MI | Allen Farmers Market (@allenfarmersmarket) | Lansing City Pulse |
+| Lee's Summit, MO | Downtown Lee's Summit Farmers Market (@downtownls, ics) | none |
+| Longmont, CO | Longmont Downtown Development Authority (@owndowntownlongmont, website); Left Hand Brewing Company (@lefthandbrewing); Wibby Brewing (@wibbybrewing, website) | none |
 | Lowell, MA | Western Avenue Studios (@westernavearts, ics); Lowell Farmers' Market (@lowellfarmersmarketcti, website) | none |
+| Lynn, MA | none | The Item of Lynn |
 | Nampa, ID | Nampa Farmers Market (@nampafm) | none |
+| New Bedford, MA | AHA! Night New Bedford (@ahanewbedford, website) | New Bedford Guide |
 | New Haven, CT | New Haven Night Market (Town Green District / Downtown NHV) (@downtownnhv, website) | New Haven Independent |
 | North Charleston, SC | Commonhouse Aleworks (@commonhousealeworks); Holy City Holiday Market (@holycityholidaymarket, website) | none |
 | Provo, UT | Provo Farmers Market (@provofarmersmarket) | none |
+| Quincy, MA | Kilroy Square Farmers & Artisan Market (@kilroysquaremarkets) | none |
+| Renton, WA | Renton Farmers Market (@rentonfarmersmarket); Renton Downtown Partnership (@renton_downtown_partnership, website) | Renton Reporter |
+| Roanoke, VA | Grandin Village Farmers Market (@leap4localfood, website) | The Roanoker |
 | Rochester, MN | Rochester Downtown Alliance (Thursdays Downtown, Zumbro Sunday Market) (@downtownrochestermn, website) | KTTC |
+| Sandy Springs, GA | Sandy Springs Farmers Market at City Springs (@sandy.springs.farmers.market) | none |
 | Spokane Valley, WA | The Scale House Market (@the_scale_house_market, website) | The Spokesman-Review latest stories |
 | Springfield, IL | Old Capitol Farmers Market (Downtown Springfield Inc) (@downtownspi_inc) | Illinois Times |
+| Suffolk, VA | Suffolk Farmers' Market (@suffolkvafarmersmarket); Farmers Market at Bridgeport (@bridgeportsuffolk, website) | none |
 | Topeka, KS | Topeka Vendor's Market (@topekavendorsmarket, website) | none |
 | Tuscaloosa, AL | Tuscaloosa Farmers Market at the Tuscaloosa River Market (@tuscaloosarivermarket) | Tuscaloosa Thread |
 | West Jordan, UT | West Jordan Community Market (Good4Life Markets) (@westjordan.farmersmarket, website) | none |
 | Westminster, CO | Downtown Westminster (@downtownwestminster) | none |
 | Wilmington, NC | Flytrap Brewing (@flytrapbrewing) | Port City Daily: Brews & Bites |
+| Yakima, WA | Downtown Yakima Farmers Market (@downtownyakimafarmersmarket) | none |
+| Yuma, AZ | none | KYMA News 11 |
 
 #### Not filled (hosts lane 3)
 - Kent, WA (hosts lane 3, 2026-11-30): Kent Farmers Market run by Living Well Kent (kentfarmersmarket.com is real, Sat Jun 13-Oct 17 2026, 24604 104th Ave SE, but neither it nor livingwellkent.org links an Instagram and web search found no handle), Kent Station (no vendor calendar found); feed only (Kent Reporter). Second pass: Kent Downtown Partnership (downtownkentwa.com, instagram kentdowntownpartnership; ICS works but calendar lists only Yeti Scavenger Hunt, Winterfest, cleanup and festivals, no recurring market since the 2021 Inside Out market), Kent Holiday Craft Market and Kent Commons Holiday Bazaar (city/senior center one-offs, no host site), Airways Brewing and other Kent breweries (no vendor-market pages found); no feed found.
@@ -631,6 +653,12 @@ The next 100 largest target cities that still had no host row after hosts lane 2
 - Rio Rancho, NM (hosts lane 3, 2026-11-30): Rio Rancho Growers Market (no own site, listing sites only), Rio Rancho Farmers Market (Facebook only); metro covered (Albuquerque), no Rio Rancho feed found. Turtle Mountain Brewing North (handle and address on its site but no vendor events on its own events page), Haymaker and the Rio Rancho Events Center (no vendor market pages found); no feed found.
 - Sparks, NV (hosts lane 3, 2026-11-30): 39 North Downtown / 39 North Marketplace (site 39northdowntown.com has no Instagram handle and no market page, search gave no handle), Great Basin Brewing Sparks (no vendor events found); feed only (This Is Reno). Victorian Square and Nugget events (organized by Williams LTD, listings only), Sparks Marina and Legends makers markets (nothing found), Kidsmarkets at 39 North Pole Village (third party organizer), 39 North Marketplace (seasonal, no handle per first pass); no feed found.
 - South Fulton, GA (hosts lane 3, 2026-11-30): District 4 Community Market at The Village Shops at Cedar Grove (city-run seasonal Thursday market, no site or Instagram handle found), Green 4 Life Farmers Market (undated listing, no own site found); no feed found. Wolf Creek Amphitheater (only a one-off city Juneteenth event), Camp Creek Marketplace (shopping center, no market), Southwest Arts Center holiday market (city department event, no own host account), South Fulton handmade/holiday markets (listing sites only); no feed checked.
+- South Bend, IN (hosts lane 3, 2026-11-30): South Bend Farmers Market (own site southbendfarmersmarket.com has no Instagram link and events are Facebook only; search found no handle), Downtown South Bend Inc / Howard Park / Ironhand Vineyard (no vendor-event schedule found); no feed found (visitsouthbend.com/feed is not XML; South Bend Tribune blocked).
+- Fishers, IN (hosts lane 3, 2026-11-30): Fishers Farmers Market (run by Fishers Parks; fishersin.gov and fishersparks.com returned 403 or no Instagram handle, search gave none), Nickel Plate District makers market (none found separate from the farmers market); feed only (Current in Carmel covers Fishers).
+- Lynn, MA (hosts lane 3, 2026-11-30): Lynn Museum (lynnmuseum.org calendar shows no market events, only a shop), Lynn Farmers Market (run by The Food Project; its site returned 403 and no own Instagram was verifiable), Beyond Walls and Bent Water Brewing (no vendor-market pages found); feed only (The Item of Lynn).
+- St. George, UT (hosts lane 3, 2026-11-30): Downtown Farmers Market St. George (Vernon Worthen Park; no own site found, only a jotform vendor application and listings, no Instagram handle in any snippet), Saint George Market (curated pop-up; no current site or schedule found); no feed found (stgeorgeutah.com/feed/ returned 404).
+- Yuma, AZ (hosts lane 3, 2026-11-30): Yuma Farmers' Market / Crossroads Mission market on Main St (no site or Instagram found, conflicting schedules), Prison Hill Brewing (no vendor market on any page found), Yuma Main Street / Visit Yuma Ag to Art market (city and tourism pages only); feed only (KYMA News 11).
+- Federal Way, WA (hosts lane 3, 2026-11-30): Federal Way Farmers Market (own site federalwayfarmersmarket.com read, city-run, links only to Facebook; no Instagram handle found in site or search snippets), Federal Way Community Center markets (nothing found); feed only (Federal Way Mirror).
 
 #### Skipped, and why (hosts lane 3)
 - Plaza Growers Market (Allentown, PA): only old LocalHarvest listings, no own site
@@ -724,6 +752,41 @@ The next 100 largest target cities that still had no host row after hosts lane 2
 - Everett Farmers Market (Everett, WA): everettfarmersmarket.com lists only Twitter and Facebook and no search snippet showed an Instagram handle; Sunday market at 2930 Wetmore Ave
 - CitySeed (New Haven, CT): runs the Wooster Square, Edgewood Park, Dixwell Q House and winter farmers markets, but cityseed.org robots.txt disallows our agent, so neither the handle page nor the events page may be read
 - North Charleston Farmers Market (North Charleston, SC): Park Circle Pavilion, Thursdays, on northcharleston.org city pages only, with no Instagram handle
+- South Bend Farmers Market (South Bend, IN): own site read but no Instagram link and search gave no handle.
+- Fishers Farmers Market (Fishers, IN): city/parks pages blocked and no handle found.
+- Downtown Davenport Partnership (Davenport, IA): site shows instagram.com/downtowndavenport but no markets or pop-up vendor events listed.
+- Heard on Hurd (Edmond, OK): organized by Citizens Bank of Edmond, no own site read; skipped.
+- Downtown Dearborn / West Dearborn DDA (Dearborn, MI): handle downtowndearborn seen but market covered by Dearborn Summer Market row.
+- Titletown District Thursday market (Green Bay, WI): no own market page read; not verified.
+- Carmel Arts & Design District (Carmel, IN): no own site or handle found.
+- Linden Avenue Farmers Market (South Bend, IN): city government run, not a host.
+- Lee's Summit feed (Lee's Summit, MO): lstribune.net/feed returned 403; metro covered.
+- Lynn Farmers Market (Lynn, MA): site blocked (403), only third-party listings (MarketSpread, LocalHarvest, Item) so no own source
+- Lynn Museum (Lynn, MA): Instagram lynnmuseum on its site but no market or vendor events on calendar
+- Crafteria / Woodshed (Roanoke, VA): Crafteria rebranded to Woodshed in Dec 2025 and is a retail shop, not a pop-up host; no handle read
+- Virginia Made Saturday Market (Roanoke, VA): season ended Sept 2026, no own site found
+- Mini Makers Market / NWA Makers (Fayetteville, AR): only Experience Fayetteville and MarketSpread listings, no own site read
+- Experience Fayetteville (Fayetteville, AR): tourism bureau, not a host
+- Lark Street BID (Albany, NY): larkstreetbid.org returned HTTP 500, could not read handle
+- Washington Park Farmers Market (Albany, NY): only third-party listings, no own site read
+- Sandy Springs events via City Springs (Sandy Springs, GA): no separate makers market site found
+- Suffolk Division of Tourism (Suffolk, VA): tourism bureau, not a host
+- Bennett's Pasture Farmers Market (Suffolk, VA): only a Facebook link, no own site
+- Quincy Chamber of Commerce (Quincy, MA): site not read; Kilroy Square is the market host
+- Patch Quincy and Patch Sandy Springs feeds: RSS URLs returned 404
+- Times Union, Suffolk News-Herald, Albany.org: feed fetch redirected, blocked (403) or no feed link
+- Rough Draft Atlanta feed (Sandy Springs, GA): valid RSS but no Sandy Springs content, metro coverage only
+- Cardinal News feed (Roanoke, VA): valid RSS but statewide hard news, not food or events
+- Brockton local feed (Brockton, MA): none found, Patch RSS returned 404
+- Beaverton Night Market (Beaverton, OR): city-run event on beavertonoregon.gov with no market-specific handle; only @cityofbeaverton general city account.
+- Legendary Makers Market (Beaverton, OR): search snippet only, no own site read.
+- The Landing farmers market (Renton, WA): only a 2017 listing, outdated.
+- Legacy Square / Renton Market (Renton, WA): city-run, no own site or handle found; covered via Renton Farmers Market and Downtown Partnership.
+- Downtown Association of Yakima (Yakima, WA): site downtownyakima.com not read; the market's own handle used instead.
+- Single Hill Brewing, Bale Breaker (Yakima, WA): not researched; Bale Breaker taproom is in Moxee, outside city.
+- Kayenta Art Village, Tuacahn Saturday Market (St. George, UT): Ivins, different town.
+- Ancestor Square (St. George, UT): farmers market moved out of it; no current vendor calendar found.
+- Longmont Museum markets, Longmont Farmers Market (Longmont, CO): no own handle or site found; Boulder County Farmers Markets not re-added per instructions.
 
 #### Candidates that failed the code check (hosts lane 3)
 - CitySeed (New Haven, CT): robots.txt disallows our agent
