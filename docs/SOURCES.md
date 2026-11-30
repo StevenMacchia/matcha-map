@@ -879,37 +879,62 @@ The next 100 largest target cities that still had no host row after hosts lane 2
 - Flagpole Magazine (Athens, GA): answers HTTP 403
 <!-- hosts-lane-3:end -->
 <!-- hosts-lane-4:start -->
-### Hosts lane 4: target cities 201 to 225 (2026-11-30)
+### Hosts lane 4: target cities 201 to 250 (2026-11-30)
 
-The next 25 largest target cities that still had no host row after hosts lane 3 (populations about 90,000 down to 67,000, many of them suburbs of a metro that already has hosts), worked in batches of 25, largest first. 19 hosts in 13 cities joined `data/hosts.json` and 8 feeds in 8 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+The next 50 largest target cities that still had no host row after hosts lane 3 (populations about 90,000 down to 67,000, many of them suburbs of a metro that already has hosts), worked in batches of 25, largest first. 40 hosts in 26 cities joined `data/hosts.json` and 29 feeds in 26 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
 | Auburn, AL | none | none |
 | Auburn, WA | none | Auburn Reporter |
+| Bethlehem, PA | SteelStacks (ArtsQuest) (@steelstacks_pa, ics); Bethlehem Farmers' Market (Lehigh University) (@bethlehemfarmersmarket, website) | Lehigh Valley Style |
+| Bloomington, IL | none | WGLT Local News |
+| Bloomington, IN | Bloomington Handmade Market (@bloomingtonhandmademarket, website) | The B Square Bulletin; Limestone Post |
 | Bloomington, MN | none | none |
+| Bowling Green, KY | Community Farmers Market (Bowling Green) (@cfmbgky, website); SOKY Center (@sokycenterbg) | SOKY Happenings; WNKY News 40 |
+| Brooklyn Park, MN | none | none |
+| Castle Rock, CO | none | none |
+| Cicero, IL | none | none |
 | Clifton, NJ | City Green Farm Eco-Center (@citygreennj, website) | none |
 | Cranston, RI | Rhode Island Night Market (GC Farmers Market at Garden City Center) (@rinightmarket, website) | none |
 | Danbury, CT | Danbury Farmers' Market (@danburyfarmersmarket, website) | Danbury Daily Voice |
 | Duluth, MN | Bent Paddle Brewing (@bentpaddlebeer, website) | Perfect Duluth Day |
 | Farmington Hills, MI | none | none |
+| Flint, MI | Flint Farmers' Market (@flintfarmersmarket, website) | East Village Magazine; Flintside |
 | Franklin, TN | Factory Farmers Market (@thefactoryfarmersmarket); The Factory at Franklin (@thefactoryatfranklin, ics); Downtown Franklin Association (@downtownfranklintn, ics); Franklin Makers Market (615 Festivals) (@franklinmakersmarket, website) | FranklinIs |
 | Frederick, MD | Downtown Frederick Partnership (@dwntwnfrederick, website); Gravel & Grind (@gravelandgrind, website) | Downtown Frederick Partnership |
 | Gastonia, NC | none | none |
+| Johns Creek, GA | none | none |
+| Jonesboro, AR | none | KAIT 8 |
 | Kennewick, WA | none | none |
+| Lake Charles, LA | none | American Press |
+| Lakeville, MN | Angry Inch Brewing (@angryinchbrewing) | none |
 | Lawrence, MA | Groundwork Lawrence Farmers Markets (@groundworklawrence); Essex Art Center (@essexartcenter, website) | none |
 | Lawton, OK | none | none |
 | Layton, UT | none | none |
+| Loveland, CO | Artworks Center for Contemporary Art (Artworks Loveland) (@artworksloveland, website); Downtown Loveland District (@dtown_loveland, website) | NOCO Style |
+| Lynchburg, VA | Lynchburg Community Market (@lynchburgcommunitymarket, ics); Downtown Lynchburg Association (@downtownlynchburg, ics) | Lynchburg Living |
+| Mableton, GA | Riverside EpiCenter (@riversideepicenter, website) | none |
 | Medford, OR | Rogue Valley Growers & Crafters Market (Medford Thursday Market) (@rvgrowersmarket, website) | Rogue Valley Times |
+| Missoula, MT | Clark Fork River Market (@clarkforkrivermarket, website); Missoula People's Market (@missoulapeoplesmarket, website); Missoula Makers Collective (@mslamakers); Downtown Missoula Partnership (Downtown ToNight) (@missouladowntown, website) | Missoula Current |
 | New Rochelle, NY | New Rochelle Downtown BID (Grand Market) (@newrodowntown) | Talk of the Sound |
 | Ogden, UT | Farmers Market Ogden (@farmersmarketogden, website); The Monarch (Ogden) (@themonarchogden, website) | none |
+| Parma, OH | none | Parma Observer |
+| Plymouth, MN | none | Plymouth Magazine |
 | Queen Creek, AZ | Queen Creek Family Market (@queencreekfamily, website) | none |
+| Racine, WI | Racine Farmers Market on the Lake (@racinefarmersmarket, website) | Racine County Eye |
+| Rapid City, SD | Black Hills Farmers Market (@blackhillsfarmersmarket, website); Hay Camp Brewing Company (@haycampbrewingco, website) | none |
+| Rochester Hills, MI | none | Rochester Media |
 | Sioux City, IA | Sioux City Farmers Market (@siouxcityfm, website) | KCAU Siouxland Proud |
 | South Jordan, UT | Daybreak Farmers Market (Empowered Community Markets) (@daybreakfarmersmarket, website) | none |
 | Springdale, AR | none | none |
 | Troy, MI | none | none |
 | Warner Robins, GA | none | none |
+| Warwick, RI | Warwick Mall (@warwickmall, website) | Warwick Post |
 | Waukegan, IL | none | none |
+| Westland, MI | none | none |
+| Woodbury, MN | none | Woodbury Magazine |
+| Wyoming, MI | Godwin Mercado Farmers Market (@godwinmercadowyoming, ics) | none |
 
 #### Not filled (hosts lane 4)
 - Lawton, OK (hosts lane 4, 2026-11-30): Lawton Farmers Market (year-round Saturdays at 77 SW 4th St, but swokgrowers.org does not resolve and it is otherwise Facebook-only), Open Streets Lawton and downtown vendor events (Google Forms and Jotform only), Lawton Fort Sill Arts Council Hippie Holidays, Craft Harvest Show and Arts for All (annual, no own site), War Pony and other breweries (no vendor evidence); no feed found (KSWO search RSS is HTML, swoknews.com 429, Patch Lawton 404; KLAW 101 is radio entertainment news)
@@ -924,6 +949,18 @@ The next 25 largest target cities that still had no host row after hosts lane 3 
 - Layton, UT (hosts lane 4, 2026-11-30): Layton FEST at Layton Commons Park (city-run on laytoncityutah.gov), Layton Arts and Crafts Markets at Layton Hills Mall (fairsandfestivals.net listing only, organizer not named, no own site), Station Park and Davis County markets (nothing found); no feed found (Davis Journal feed is HTML, Davis Clipper 403, Standard-Examiner and Herald Journal search RSS HTML or 429; Salt Lake metro feeds cover it)
 - Farmington Hills, MI (hosts lane 4, 2026-11-30): Farmington Farmers & Artisans Market (in Farmington, wrong city, and city-run), Michigan Makers Market at The Hawk and the Costick Center holiday market (city events on fhgov.com, one-off juried shows), Odd Vessel Coffee Roasters pop-ups (Farmington, MarketSpread only); no feed found (Hometown Life refused fetches, Patch Farmington certificate error; Detroit metro feeds cover it)
 - Auburn, AL (hosts lane 4, 2026-11-30): The Market at Ag Heritage Park (Auburn University market, Thursdays May 21 to Aug 6, 2026, only the college-wide auburnag handle), Auburn CityMarket at Town Creek Park and SummerNight Art Walk (city-run on auburnal.gov), Rising Gardens Community Market (231 E Drake Ave, 2026 dates Apr 19 and May 17 with an ICS at sustain.auburn.edu/events/2026-04-19/?ical=1, but that is the university sustainability calendar, no own site and no Instagram confirmed on any page read; a search summary mentioned @rising.gardens, unverified), locAL Market (retail shop, no own site); no feed found (The Plainsman feed 404, Opelika-Auburn News redirects to a paywall host, eatdrinkauburn does not resolve)
+- Castle Rock, CO (hosts lane 4, 2026-11-30): Downtown Castle Rock Alliance (handle dtcastlerock but no markets on its calendar), Festival Park Farmers Market (town-run), Douglas County Fairgrounds market (no own site, reported closed), Burly Brewing (events 404), Rockyard Brewing (no events page), Outlets at Castle Rock (Santa events only), Castle Rock Chamber Artfest and WineFest (annual), Mercantile by Farmgirl Foods (no site confirmed); no feed found (Castle Rock News-Press 429, Colorado Community Media 404; Denver metro feeds cover it)
+- Brooklyn Park, MN (hosts lane 4, 2026-11-30): Brooklyn Park Farmers Market, Holiday Market and Summer at the Plaza (city-run), Shingle Creek Center Fair (aggregator listing), Forgotten Star Brewing (Fridley, wrong city), pop-up markets found were in Brooklyn Center; no feed found (CCX Media feed has zero items, Sun Post domain for sale; Racket covers the metro)
+- Westland, MI (hosts lane 4, 2026-11-30): Westland Farmers and Artisans Market (city-run on cityofwestland.com), Westland Shopping Center (handle westlandcenter, Santa photos only), Winter Wonderland Craft Show and gem shows (annual one-offs); no feed found (Westland Patch 404, Hometown Life refuses fetches; Detroit metro feeds cover it)
+- Jonesboro, AR (hosts lane 4, 2026-11-30): Downtown Jonesboro Alliance (handle downtownjonesboro but only the Christmas Parade and JoyFest on its site; Alive After Five Street Market on LocalHarvest only), Judd Hill Farmers Market (MarketSpread only), ASU Regional Farmers Market (no own site with a schedule), Native Brew Works (handle nativebrewworks, run club and trivia only), Gee Street Art and Craft Fair and Lit'L Bita Christmas (annual); feed only (KAIT 8; Jonesboro Sun 429, Jonesboro Right Now zero items, Visit Jonesboro feed is business listings)
+- Cicero, IL (hosts lane 4, 2026-11-30): Cicero Farmers Market (town-run through Friends of the Park), town artisan weekends and Independence Park market (aggregator listings), Seguin Gardens Market (listing only), night market, mercado and makers market searches found nothing, Hawthorne Race Course no vendor events; no feed found (Cicero Independiente feed 404; Chicago metro feeds cover it)
+- Johns Creek, GA (hosts lane 4, 2026-11-30): Six Bridges Brewing (markets on Eventeny, Instagram shared with the Milton taproom), Johns Creek Farmers Market at Newtown Park (city recreation-run), The Art Center (handle itstheartcenter, annual holiday pop-up only), Johns Creek Chamber Medlock Market (2016 to 2022 coverage only); no feed found (Appen Media returns HTML, Johns Creek Post empty; Atlanta metro feeds cover it)
+- Lake Charles, LA (hosts lane 4, 2026-11-30): Charlestown Farmers Market, Meet Me at the Market, Downtown at Sundown and Spring Art Walk (city-run), Cash & Carry Farmers Market and LC Farm & Table Market (listings only), Crying Eagle Brewing (/events 404, brand-wide handle), Rikenjaks Brewing (music and trivia only), downtownlc.org (does not resolve), 1910 Art Space and Panorama Music House (no site found); feed only (American Press; KPLC works but mixes other stations, Visit Lake Charles feeds 404)
+- Woodbury, MN (hosts lane 4, 2026-11-30): Woodbury Farmers Market (St. Paul Growers Association at Red Rock Elementary; the association's Woodbury page shows only a title and image, woodburymn.gov 403), Woodbury Lakes (403 to our fetcher, no market evidence in search), Woodbury craft shows (Holiday Boutique, Fall Bonanza, Spring Craft & Gift Show: listing sites only, seasonal), Third Act Brewery (domain guess did not resolve), The ParT Barn pop-up (Lake Elmo); feed only (Woodbury Magazine; Woodbury Bulletin SSL failure, Patch 404)
+- Parma, OH (hosts lane 4, 2026-11-30): Stearns Homestead farmers market (sells only its own produce, honey and eggs; handle officialstearnsfarm), The Shoppes at Parma (no events or vendor markets), Parma Bazaar (MarketSpread only, address listed as Cleveland), Big Creek Handmade Fest and Seven Hills markets (Parma Heights and Seven Hills, wrong city), Schnitz Ale and German Central (Eventbrite-style listings only); feed only (Parma Observer; Cleveland Scene covers the metro)
+- Bloomington, IL (hosts lane 4, 2026-11-30): Downtown Bloomington Association Farmers' Market (year-round Saturdays and a third-Saturday indoor market at Grossinger Motors Arena per search snippets, but downtownbloomington.org answers 403 Access Denied to our fetcher on every page, so no handle or schedule can be read), Keg Grove Brewing (handle keggrovebrewco shared with its Morris location, brewery parties only), White Oak Brewing (no usable content, annual makers market only), DESTIHL (Normal, wrong city), Visit BN events (no makers markets, no ICS); feed only (WGLT Local News; WGLT index.rss has zero items, Pantagraph behind a token wall)
+- Plymouth, MN (hosts lane 4, 2026-11-30): Plymouth Farmers Market, Plymouth Artisan Market, Hilde Performance Center and Plymouth Creek Center (city-run on plymouthmn.gov, page 403, no market handle), Luce Line Brewing (site 403 to our fetcher; a 2025 Mother's Day vendor event with 16 vendors appears in search snippets only, handle unconfirmed); feed only (Plymouth Magazine; Sun Sailor 429)
+- Rochester Hills, MI (hosts lane 4, 2026-11-30): Rochester Farmers Market, the downtown Makers Market and Kris Kringle Market (Rochester, wrong city), The Village of Rochester Hills (handle thevillageofrochesterhills, holiday and family events only), Yates Cider Mill (rotating weekend food vendors in September and October only, Instagram shared with the Lake Orion location), Meadow Brook Hall (Rochester address, no market events), Rochester Mills (Rochester); feed only (Rochester Media)
 
 #### Skipped, and why (hosts lane 4)
 - Clifton Farmers Market and Downtown Clifton Farmers Market (Clifton, NJ): only LocalHarvest, Macaroni Kid and listing pages, no own site found; Botany Village search found nothing with a site of its own
@@ -988,10 +1025,75 @@ The next 25 largest target cities that still had no host row after hosts lane 3 
 - Williamson Home Page feed (Franklin, TN): redirects to williamsonscene.com/feed/, 429; visitfranklin.com events: 403
 - New Rochelle Council on the Arts (New Rochelle, NY): handle newrochellecouncilonthearts on newrochellearts.org but its ArtsFest Makers Market is an annual October one-off; Wolf & Warrior Brewing: White Plains, wrong city
 - Clifton and South Jordan second pass (NJ, UT): not reached in the second pass; first-pass skips stand
+- Apponaug Brewing (Warwick, RI): apponaugbrewery.com does not resolve; a Sip & Shop appears only on an aggregator
+- Conimicut Village Community Market and Goddard Memorial Park RI Grown market (Warwick, RI): Farm Fresh RI and DEM listings only, no organizer site; Goddard is state-run; Pawtuxet Village Farmers Market is in Cranston
+- Warwick Center for the Arts (Warwick, RI): events page 404, no market found; Proclamation Brewing (298 Kilvert St): own site lists sports watch events only, the female makers market appears on aggregators only (handle proclamationbrewing unused); Love Local Holiday Market is Warwick, NY
+- Warwick Beacon feed (Warwick, RI): 429; Warwick Post written instead
+- Downtown Castle Rock Alliance (Castle Rock, CO): handle dtcastlerock on downtowncastlerock.com but its calendar lists Jazz in the Park and carriage rides, no markets; Festival Park Farmers Market is town-run; Douglas County Fairgrounds market has no own site and one source says it closed
+- Burly Brewing, Rockyard Brewing, Outlets at Castle Rock, Castle Rock Chamber festivals, Mercantile by Farmgirl Foods (Castle Rock, CO): events page 404, no events or Instagram on the brewery page, Santa events only (handle outletscr), annual Artfest and WineFest, no site confirmed
+- Castle Rock News-Press and Colorado Community Media feeds (Castle Rock, CO): 429 and 404; Denver metro feeds cover it
+- Brooklyn Park Farmers Market, city Holiday Market, Summer at the Plaza (Brooklyn Park, MN): city-run; Shingle Creek Center Fair is an aggregator listing; Forgotten Star Brewing is in Fridley; pop-up markets found were in Brooklyn Center
+- CCX Media and Sun Post feeds (Brooklyn Park, MN): XML with zero items; domain for sale
+- Westland Farmers and Artisans Market (Westland, MI): city-run on cityofwestland.com; Westland Shopping Center (handle westlandcenter) lists Santa photos only; Winter Wonderland Craft Show and gem shows are annual one-offs
+- Westland Patch feed (Westland, MI): 404; Detroit metro feeds cover it
+- Downtown Jonesboro Alliance (Jonesboro, AR): handle downtownjonesboro on downtownjonesboro.com but its pages show only the Christmas Parade and JoyFest; Alive After Five Street Market appears only on LocalHarvest; Judd Hill Farmers Market is MarketSpread only; ASU Regional Farmers Market has no own site with a schedule
+- Native Brew Works (Jonesboro, AR): handle nativebrewworks but its events page lists run club, trivia and a tree lighting, no vendor markets; Gee Street Art and Craft Fair, Lit'L Bita Christmas, Brewing HOPE Coffee Festival are annual or have no site
+- Jonesboro Sun, Jonesboro Right Now and Visit Jonesboro feeds (Jonesboro, AR): 429, zero items, and a feed of business listings (not written); KAIT 8 written instead
+- Cicero Farmers Market, town artisan weekends, Independence Park and Seguin Gardens markets (Cicero, IL): town-run or aggregator listings only, no own site; night market, mercado and makers market searches found nothing; Cicero Independiente feed 404
+- Six Bridges Brewing (Johns Creek, GA): own events page lists trivia, bingo and darts; its markets are on Eventeny and its Instagram is the brand-wide account shared with the Milton taproom; Johns Creek Farmers Market at Newtown Park is city recreation-run
+- The Art Center (formerly Johns Creek Arts Center; handle itstheartcenter) and Johns Creek Chamber Medlock Market (Johns Creek, GA): an annual holiday pop-up and 2016 to 2022 coverage only
+- Appen Media, Johns Creek Post feeds (Johns Creek, GA): HTML and empty; Atlanta metro feeds cover it
+- Charlestown Farmers Market, Meet Me at the Market, Downtown at Sundown, Spring Art Walk (Lake Charles, LA): city-run (Historic City Hall / Cultural Affairs); Cash & Carry Farmers Market and LC Farm & Table Market: third-party listings only
+- Crying Eagle Brewing and Rikenjaks Brewing (Lake Charles, LA): /events 404 and brand-wide handle; music, trivia and brunch only (handle rikenjaksbrewing); downtownlc.org does not resolve; 1910 Art Space and Panorama Music House have no site found
+- Visit Lake Charles feeds (Lake Charles, LA): 404; KPLC 7 Arc feed works but mixes other Gray stations' stories, so American Press was written instead
+- Loveland Farmers Market at Fairgrounds Park (Loveland, CO): City of Loveland run; Verboten Brewing, The Foundry and Valentine Flea domains do not resolve; Loveland Aleworks and Grimm Brothers returned an age gate or no content; NOCO Style Holiday Market and Vintage Market Days are a one-off and a franchise
+- Loveland Reporter-Herald feed (Loveland, CO): fetch refused; BizWest works but is business news, not written
+- Woodbury Farmers Market (Woodbury, MN): run by the St. Paul Growers Association at Red Rock Elementary, no own site found, woodburymn.gov 403; Woodbury Lakes, CityPlace and brewery calendars: nothing found on the first pass
+- Lynchburg Market (Lynchburg, VA): lyhmarket.com does not resolve (handle lyhmkt seen only in a snippet); Academy Center of the Arts: working ICS at academycenter.org/events/?ical=1 but only an annual Holiday Makers Market and a one-off flea market, general arts-center handle; lynchburgfarmersmarket.com returned an empty page; Hill City Handmade and Chippy Hippie appear on listings only
+- Cardinal News feed (Lynchburg, VA): valid RSS but statewide news, not written; Lynchburg Living written instead
+- Bloomington Community Farmers' Market and Winter Market (Bloomington, IN): city-run on bloomington.in.gov; People's Market: no own site confirmed; Upland and Fountain Square Mall: no vendor market found
+- Main Street Square (Rapid City, SD): visitrapidcity.com page shows about 150 events a year (Fruhlingsfest street market May 30, 2026, Winter Market Nov 28, 2026) and a vendor application, but its only Instagram link is the tourism bureau's visitrapidcity, so no row pending a handle of its own
+- Hay Camp Brewing, Lost Cabin Beer Co, Art Alley, Rushmore Mall (Rapid City, SD): no vendor or pop-up calendars on own sites; NewsCenter1 feeds 404
+- Flint Handmade (Flint, MI): handle flinthandmade on flinthandmade.org but the site lists no dates and its events link goes to Facebook; its craft markets run inside the Flint Farmers' Market, which carries them
+- Flint Beat feed (Flint, MI): 403; East Village Magazine written instead
+- Bonn Place Brewing, Downtown Bethlehem Association, Rose Garden Farmers Market (Bethlehem, PA): not verified on own sites on the first pass; Lehigh Valley Live feed blocked
+- Parma, OH first pass: nothing found; see the second pass
+- Downtown Bloomington Association Farmers' Market (Bloomington, IL): downtownbloomington.org answers 403 to our fetcher (Access Denied) so no handle or schedule can be read from the site; search snippets show a year-round Saturday market and a third-Saturday indoor market at Grossinger Motors Arena; visitbn.org event page 404
+- Keg Grove and White Oak breweries (Bloomington, IL): no vendor calendar found; WGLT index.rss has 0 items and arts-culture.rss is 404
+- SKY Farmers Market (Bowling Green, KY): skyfarmersmarket.com does not resolve; Bowling Green Farmers Market (1751 Scottsville Rd) is Facebook-only per the tourism bureau; White Squirrel Brewery, Fountain Square and Circus Square Park: no vendor calendar on an own site; Bowling Green Gallery Weekend is on Eventbrite only
+- Metro Health Farm Market at UM Health-West (Wyoming, MI): hospital-run, its page fetches returned 404, no own handle confirmed; TwoGuys Brewing, Kitzingen Brewery, 28 West: no vendor evidence
+- Plymouth Farmers Market (Plymouth, MN): city-run, page 403, no market handle; Luce Line Brewing: no vendor market evidence and no reachable site on the first pass
+- Rochester Farmers Market and the downtown Makers Market (Rochester Hills, MI): in Rochester, wrong city; The Village of Rochester Hills (handle thevillageofrochesterhills) lists holiday and family events only, a pop-up store in 2024 on third-party listings only; Rochester Mills is in Rochester
+- Mableton Farmers Market (Mableton, GA): the Mableton Improvement Coalition's page says it was cancelled for 2023 and is seeking a manager; EPIC Farmers Market at Riverside EpiCenter and Mable House Arts Center markets: a single listing and nothing found
+- Lakeville Farmers Market at the Lakeville Area Arts Center (Lakeville, MN): city-run, no own site or handle; Lakeville Brewing, Red Hand Brewing, Little Lake Brewing: no vendor or pop-up calendar found
+- Missoula Farmers Market (Missoula, MT): missoulafarmersmarket.com refused connections to our fetcher twice on 2026-11-30 and the handle missoulafarmersmarket was only in a search snippet with the facts from Destination Missoula, so no row this lane
+- Missoula Valley Winter Market (Missoula, MT): own site read (Saturdays Nov 14 to Mar 27 at Southgate Mall) but no Instagram handle on the page on the first pass
+- Draught Works, Imagine Nation, Great Burn, Bayern, KettleHouse (Missoula, MT): annual holiday pop-ups or one-off markets in snippets only; Make it Missoula feed fails its TLS check
+- Downtown Racine Corporation / Racine HayMarket (Racine, WI): racinedowntown.com has a working Events Calendar ICS (/?ical=1, 30 events) and HayMarket (every other Thursday 4-7pm at Monument Square, local vendors and makers) but no Instagram link on the site and none found by search on the first pass
+- Racine HarborMarket, Littleport Brewing, Racine Arts Council, Racine Zoo (Racine, WI): HarborMarket became HayMarket; nothing found for the others; Franksville Night Market is outside the city
+- Rose Garden Farmers Market (Bethlehem, PA): Mount Airy Neighborhood Association site (mana18018.org) lists Saturdays May 23 to Oct 10, 2026, 9am-1pm with vendors, crafters and food trucks, but links only Facebook and search found no Instagram handle; no row
+- Bonn Place Brewing (Bethlehem, PA): handle bonnplace on its site (310 Taylor St) but the events page shows one pop-up (Dec 12, 2026) and music nights; Downtown Bethlehem Association site answers 500; southsidebethlehem.org does not resolve; Bethlehem Vintage & Harvest Market is once a year; Saucon Source feed works but covers the Saucon Valley, not Bethlehem, so it was not written
+- Downtown Racine Corporation (Racine, WI): second search for the handle (Downtown Racine Corporation instagram, Racine HayMarket instagram) found none; working ICS at racinedowntown.com/events/?ical=1 noted for a later lane; Littleport Brewing domain does not resolve; Racine Arts Council, RAM, Uncorkt not reached
+- Main Street Square (Rapid City, SD): second search found no handle of its own (mainstreetsquarerc.com does not resolve); Lost Cabin Beer Co not reached; Rapid City Journal and KOTA feeds return a token wall and HTML, Black Hills Pioneer feed redirects to an unrelated host
+- Missoula Valley Winter Market (Missoula, MT): second pass confirmed the site shows no Instagram link and search snippets give no handle; no row. Missoula Farmers Market: handle missoulafarmersmarket appears in a Missoula Underground snippet but the market's own site refused every connection and the facts come from VisitMT, so no row this lane
+- Zootown Arts Community Center, Imagine Nation Brewing, Western Cider (Missoula, MT): no market on the events page (handle zootownarts), taproom closed pending a license transfer, food trucks only (handle westerncider)
+- Flint Handmade, Tenacity Brewing, Factory Two, Downtown Flint (Flint, MI): no dates on the site and events on Facebook (handle flinthandmade), no Instagram and no events page, workshops only (handle factorytwomakersflint), connection refused
+- White Squirrel Brewery and Lost River Cave (Bowling Green, KY): no vendor or pop-up evidence on their sites (handles whitesquirrelbrewery, lostrivercave); downtown makers market organizers appear only on Eventbrite and listing sites; WKU Herald feed 410, Daily News feed is HTML
+- Metro Health Farm Market at UM Health-West (Wyoming, MI): ended in 2026 in favor of Godwin Mercado per search; Rivertown Crossings is in Grandville; 28 West and Lamar Park not fetched
+- Riverviews Artspace, Three Roads Brewing, Hill City Handmade, Blue Ridge Artisan Market (Lynchburg, VA): no market mention and no Instagram link; connection refused; annual, listings only
+- Stearns Homestead, The Shoppes at Parma, Parma Bazaar (Parma, OH): see notFound
+- Lakeville Brewing Co, Panorama of Progress, Lakeville Art Festival (Lakeville, MN): no events or vendor information on the site, annual festivals; Sun Thisweek feed 429
+- South Cobb Arts Alliance and Taste of Mableton (Mableton, GA): artisan markets in Powder Springs and Marietta, annual event on Eventeny
+- Luce Line Brewing (Plymouth, MN): see notFound; Yates Cider Mill and Meadow Brook Hall (Rochester Hills, MI): see notFound
 
 #### Candidates that failed the code check (hosts lane 4)
 - Ashland.news feed (Medford, OR): robots.txt disallows our agent
 - Schnepf Farms and Danbury Farmers' Market ICS exports (/events/?ical=1): answer 200 with an empty body, so the HTML events pages are read instead
+- Missoula Farmers Market own site (Missoula, MT): connection refused on both fetches
+- Downtown Bloomington Association (Bloomington, IL): answers HTTP 403 (Access Denied) to our fetcher
+- Downtown Missoula Partnership ICS (/events/?ical=1): robots.txt disallows our agent, so the HTML events page is read instead
+- Woodbury Lakes, Luce Line Brewing (MN): answer HTTP 403 to fetches
+- Angry Inch Brewing events page (Lakeville, MN): /foodtrucks-events answers 404, so the row has no schedule
 <!-- hosts-lane-4:end -->
 <!-- hosts-lane:end -->
 

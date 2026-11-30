@@ -8202,6 +8202,377 @@
         "Fiesta en la Calle Lawrence"
       ],
       "notes": "Handle read from the instagram.com/essexartcenter link on https://www.essexartcenter.org/holidaymarket and the home page. Address from the calendar page (56 Island Street). Art center that runs a Holiday Artisan Market (dates on the flyer image of /holidaymarket), a spring artisan market and the Fiesta en la Calle street event on Island Street (July 2027), and keeps the Lawrence Arts and Culture Calendar, a dated bilingual events list read by the website adapter; no ICS (Squarespace ?format=ical returns HTML)."
+    },
+    {
+      "name": "Warwick Mall",
+      "handle": "warwickmall",
+      "city": "Warwick",
+      "state": "RI",
+      "address": "400 Bald Hill Road, Warwick, RI 02886",
+      "website": "https://www.warwickmall.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.warwickmall.com/events",
+      "source_url": "https://www.warwickmall.com/events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Warwick Mall",
+        "We Be Jammin' Marketplace",
+        "Magic of The Season Marketplace"
+      ],
+      "notes": "Handle read from the instagram.com/warwickmall link in the footer of https://www.warwickmall.com. Address from the site. The mall hosts We Be Jammin' Events small-business and craft marketplaces with dozens of local vendors through the concourse on listed weekends (2026: Oct 25, Nov 14-15, Nov 28-29, and the Magic of The Season Marketplace Dec 6, 11am-4pm). /events is a dated list read by the website adapter; no ICS."
+    },
+    {
+      "name": "Artworks Center for Contemporary Art (Artworks Loveland)",
+      "handle": "artworksloveland",
+      "city": "Loveland",
+      "state": "CO",
+      "address": "310 N Railroad Ave, Loveland, CO 80537",
+      "website": "https://artworksloveland.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://artworksloveland.org/events",
+      "source_url": "https://artworksloveland.org/events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Artworks Loveland",
+        "Artworks Center for Contemporary Art"
+      ],
+      "notes": "Handle read from the instagram.com/artworksloveland link on https://artworksloveland.org (home and events pages; two researchers missed it because WebFetch summarizes the page). Address from the events page (310 N Railroad Ave). Art center that opens its studios for a Third Saturday Sip + Shop with local artists, a Holiday Sip & Shop and holiday art market, and a gift shop of local makers. /events lists dated exhibitions and events and is read by the website adapter; Squarespace ?format=ical returns HTML."
+    },
+    {
+      "name": "Downtown Loveland District",
+      "handle": "dtown_loveland",
+      "city": "Loveland",
+      "state": "CO",
+      "address": null,
+      "website": "https://www.downtownloveland.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownloveland.org/nightonthetown",
+      "source_url": "https://www.downtownloveland.org/signature-events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Loveland",
+        "Downtown Loveland District",
+        "Loveland Night on the Town",
+        "One Sweet Summer Loveland"
+      ],
+      "notes": "Handle read from the instagram.com/dtown_loveland link in the footer of https://www.downtownloveland.org/events and /nightonthetown. Downtown district (HLBID and DDA, office 201 East 4th Street) that runs Night on the Town on the 2nd Friday of each month along 4th Street, the One Sweet Summer series at The Foundry plaza (May to September) and the Festival of Lights holiday market, with a Become a Vendor page for artist booths and vendor spots; multi-site, so no address. /nightonthetown rendered a few dated lines to the website adapter and /calendar rendered none; no ICS (?format=ical returns HTML)."
+    },
+    {
+      "name": "Bloomington Handmade Market",
+      "handle": "bloomingtonhandmademarket",
+      "city": "Bloomington",
+      "state": "IN",
+      "address": null,
+      "website": "https://bloomingtonhandmademarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://bloomingtonhandmademarket.com",
+      "source_url": "https://bloomingtonhandmademarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Bloomington Handmade Market",
+        "Bloomington Handmade"
+      ],
+      "notes": "Handle read from the instagram.com/bloomingtonhandmademarket link on https://bloomingtonhandmademarket.com. Juried indie craft show held twice a year (a summer fair and the November holiday market, Nov 21-22, 2026, 10am-4pm at the Monroe Convention Center) with 100+ makers (ceramics, jewelry, candles, soap, food) listed on its Summer 2026 and Winter 2026 Makers pages; venue varies, so no address. The home page states the next dates and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Black Hills Farmers Market",
+      "handle": "blackhillsfarmersmarket",
+      "city": "Rapid City",
+      "state": "SD",
+      "address": "245 East Omaha Street, Rapid City, SD",
+      "website": "https://blackhillsfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://blackhillsfarmersmarket.org/calendar",
+      "source_url": "https://blackhillsfarmersmarket.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Black Hills Farmers Market",
+        "BHFM Rapid City"
+      ],
+      "notes": "Handle read from the instagram.com/blackhillsfarmersmarket link on https://blackhillsfarmersmarket.org. Address from the site footer (245 East Omaha Street, Market Park). Year-round market: Saturdays 8am-1pm May to October and 9am-noon November to April, Wednesdays 8am-1pm July to October, with a vendor list page, a 2026 vendor application and a Country Christmas Market (Dec 5, 2026) on /calendar, which lists dated market days and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Flint Farmers' Market",
+      "handle": "flintfarmersmarket",
+      "city": "Flint",
+      "state": "MI",
+      "address": "300 East First St, Flint, MI 48502",
+      "website": "https://www.flintfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.flintfarmersmarket.com",
+      "source_url": "https://www.flintfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Flint Farmers Market",
+        "Flint Farmers' Market"
+      ],
+      "notes": "Handle read from the instagram.com/flintfarmersmarket link on https://www.flintfarmersmarket.com. Address from the same page. Year-round indoor and outdoor market with 50+ vendors (Tuesdays, Thursdays and Saturdays 9am-5pm) that hosts night markets and the Flint Handmade craft markets (Valentine Craft Market listed on the home page); the home page carries the dated events and is read by the website adapter. /events/?ical=1 returns HTML, so no ICS."
+    },
+    {
+      "name": "SteelStacks (ArtsQuest)",
+      "handle": "steelstacks_pa",
+      "city": "Bethlehem",
+      "state": "PA",
+      "address": null,
+      "website": "https://www.artsquest.org/where-we-are/steelstacks/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.artsquest.org/events/?ical=1",
+      "source_url": "https://www.artsquest.org/where-we-are/steelstacks/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "SteelStacks",
+        "ArtsQuest",
+        "Christkindlmarkt Bethlehem",
+        "Bethlehem Christkindlmarkt"
+      ],
+      "notes": "Handle read from the instagram.com/steelstacks_pa link on https://www.artsquest.org/where-we-are/steelstacks/ (ArtsQuest's own account is artsquest_pa). Arts campus run by ArtsQuest that hosts Christkindlmarkt (weekends Nov 13 to Dec 20, 2026), Musikfest and other festivals with vendor applications at /vendor-applications/; ArtsQuest is a multi-site organizer, so no address. The Events Calendar export at /events/?ical=1 parsed to 30 events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Bethlehem Farmers' Market (Lehigh University)",
+      "handle": "bethlehemfarmersmarket",
+      "city": "Bethlehem",
+      "state": "PA",
+      "address": null,
+      "website": "https://sustainability.lehigh.edu/bethlehem-farmers-market",
+      "schedule_kind": "website",
+      "schedule_url": "https://sustainability.lehigh.edu/bethlehem-farmers-market",
+      "source_url": "https://sustainability.lehigh.edu/bethlehem-farmers-market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Bethlehem Farmers Market",
+        "Bethlehem Farmers' Market"
+      ],
+      "notes": "Handle read from the instagram.com/bethlehemfarmersmarket link on https://sustainability.lehigh.edu/bethlehem-farmers-market (the market's own account; the office's is lehighsustainability). Producer-only market of 15+ local vendors with live music at Farrington Square (New and Morton Streets, Southside Bethlehem), Thursdays 10am-2pm, April 23 to November 12, 2026, run by Lehigh University's Office of Sustainability; no street address on the page. The page states the dated season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Community Farmers Market (Bowling Green)",
+      "handle": "cfmbgky",
+      "city": "Bowling Green",
+      "state": "KY",
+      "address": "2319 Nashville Rd, Bowling Green, KY 42101",
+      "website": "http://www.communityfarmersmarketbg.com",
+      "schedule_kind": "website",
+      "schedule_url": "http://www.communityfarmersmarketbg.com",
+      "source_url": "http://www.communityfarmersmarketbg.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Community Farmers Market BG",
+        "CFM BG",
+        "Community Farmers Market Bowling Green"
+      ],
+      "notes": "Handle read from the instagram.com/cfmbgky link on http://www.communityfarmersmarketbg.com. Address from the same page. Year-round producer market, Saturdays 8am-1pm and Tuesdays 2-6pm, with a weekly Vendors page and a Holiday Market (Dec 12, 2026, 8am-1pm) taking vendor applications; the home page carries the dated holiday market and is read by the website adapter. No ICS."
+    },
+    {
+      "name": "SOKY Center",
+      "handle": "sokycenterbg",
+      "city": "Bowling Green",
+      "state": "KY",
+      "address": "636 Center Street, Bowling Green, KY 42101",
+      "website": "https://www.sokybg.org/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.sokybg.org/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "SOKY Center",
+        "SoKY Marketplace",
+        "SOKY Marketplace Farmers Market",
+        "Summer Reading Market Bowling Green"
+      ],
+      "notes": "Handle read from the instagram.com/sokycenterbg link on https://www.sokybg.org/. Address from the same page. Outdoor pavilion that hosts the Summer Reading Market in the warmer months with vendor parking under the pavilion (the tourism bureau lists it Saturdays in June and July, 10am-2pm). The site gives no dates and its events page rendered no dated lines to our reader on 2026-11-30, so no schedule is given."
+    },
+    {
+      "name": "Racine Farmers Market on the Lake",
+      "handle": "racinefarmersmarket",
+      "city": "Racine",
+      "state": "WI",
+      "address": "Festival Park, 5 Fifth Street, Racine, WI 53403",
+      "website": "https://racinefarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://racinefarmersmarket.com/special-days/",
+      "source_url": "https://racinefarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Racine Farmers Market",
+        "Racine Farmers Market on the Lake",
+        "Farmers Market on the Lake"
+      ],
+      "notes": "Handle read from the instagram.com/racinefarmersmarket link on https://racinefarmersmarket.com. Address from the same page (Festival Park, 5 Fifth Street). Saturdays 9am-1pm, May through October (2026 opened May 9), 60+ regional farmers, food producers and artisans with the roster at /list-of-vendors/; /special-days/ lists dated theme days and is read by the website adapter. No ICS."
+    },
+    {
+      "name": "Clark Fork River Market",
+      "handle": "clarkforkrivermarket",
+      "city": "Missoula",
+      "state": "MT",
+      "address": "225 S Pattee St, Missoula, MT 59802",
+      "website": "https://www.clarkforkmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.clarkforkmarket.com/1148-2/",
+      "source_url": "https://www.clarkforkmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Clark Fork Market",
+        "Clark Fork River Market"
+      ],
+      "notes": "Handle read from the instagram.com/clarkforkrivermarket link on https://www.clarkforkmarket.com. Address as the site shows it for the outdoor season (225 S. Pattee St, under the Higgins Street Bridge). Saturdays 8am-1pm May to September and 9am-1pm October to April, with an indoor winter season at 208 Ryman St (The Badlander) Saturdays Nov 14 to Apr 3; vendor directory at /our-vendors/ and the calendar at /1148-2/, which is read by the website adapter. No ICS."
+    },
+    {
+      "name": "Missoula People's Market",
+      "handle": "missoulapeoplesmarket",
+      "city": "Missoula",
+      "state": "MT",
+      "address": null,
+      "website": "https://www.missoulapeoplesmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.missoulapeoplesmarket.org",
+      "source_url": "https://www.missoulapeoplesmarket.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Missoula People's Market",
+        "Missoula Peoples Market",
+        "People's Market Missoula"
+      ],
+      "notes": "Handle read from the instagram.com/missoulapeoplesmarket link on https://www.missoulapeoplesmarket.org. Art and handmade goods market every Saturday 9am-1pm, May 2 to Sept 26, 2026, on East Pine Street between Higgins and Ryman in downtown Missoula (per /find-us; a street block, so no address), with permanent and guest vendor pages. The home page states the dated season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Missoula Makers Collective",
+      "handle": "mslamakers",
+      "city": "Missoula",
+      "state": "MT",
+      "address": null,
+      "website": "https://mslamakers.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://mslamakers.com/missoula-makers-markets",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Missoula Makers Collective",
+        "MSLA Makers",
+        "Missoula Makers Market"
+      ],
+      "notes": "Handle read from the instagram.com/mslamakers link on https://mslamakers.com. Collective that runs the Missoula Makers Market at Downtown ToNight (weekly summer market in Caras Park, Thursdays 5-9pm June through August, 30+ makers a week per missouladowntown.com) and the Missoula Makers Market at Holidays on Higgins, plus a downtown storefront; multi-site, so no address. Its markets page names the series without dates and rendered one dated line to our reader on 2026-11-30, so no schedule is given; the Downtown Missoula Partnership row carries the Downtown ToNight calendar."
+    },
+    {
+      "name": "Downtown Missoula Partnership (Downtown ToNight)",
+      "handle": "missouladowntown",
+      "city": "Missoula",
+      "state": "MT",
+      "address": null,
+      "website": "https://www.missouladowntown.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.missouladowntown.com/events/",
+      "source_url": "https://www.missouladowntown.com/downtown-tonight/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Missoula Partnership",
+        "Downtown ToNight",
+        "Missoula Downtown ToNight"
+      ],
+      "notes": "Handle read from the instagram.com/missouladowntown link on https://www.missouladowntown.com/downtown-tonight/. Downtown association that runs Downtown ToNight in Caras Park, Thursdays June through August (2026 season from June 4), with the Missoula Makers Collective market of 30+ makers each week, food vendors and music, plus Holidays on Higgins; multi-site, so no address. /events/ rendered dated lines to the website adapter; /events/?ical=1 is disallowed by robots.txt, so no ICS."
+    },
+    {
+      "name": "Godwin Mercado Farmers Market",
+      "handle": "godwinmercadowyoming",
+      "city": "Wyoming",
+      "state": "MI",
+      "address": "301 36th St SW, Wyoming, MI 49548",
+      "website": "https://godwinmercado.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://godwinmercado.com/events/?ical=1",
+      "source_url": "https://godwinmercado.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Godwin Mercado",
+        "Godwin Mercado Wyoming"
+      ],
+      "notes": "Handle read from the instagram.com/godwinmercadowyoming link on https://godwinmercado.com. Address from the same page. Sunday farmers market 9am-2pm, May 3 to October 25, 2026, plus winter, book and flea markets and pop-up events, inviting farmers, producers and artisans to apply for market days and pop-ups; city-owned site but with its own domain and handle. The Events Calendar export at /events/?ical=1 parsed to 13 events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Lynchburg Community Market",
+      "handle": "lynchburgcommunitymarket",
+      "city": "Lynchburg",
+      "state": "VA",
+      "address": "1219 Main Street, Lynchburg, VA 24504",
+      "website": "https://lynchburgcommunitymarket.com/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://lynchburgcommunitymarket.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://lynchburgcommunitymarket.com/events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Lynchburg Community Market",
+        "Mistletoe Market Lynchburg"
+      ],
+      "notes": "Handle read from the instagram.com/lynchburgcommunitymarket link in the footer of https://lynchburgcommunitymarket.com/ (the market's own account, not the city's). Address from the site (1219 Main Street). Year-round downtown market, Tuesday to Saturday 7am-2pm with the Saturday Farmers Market 8am-1pm, 53 vendors listed under Artisan Foods, Artists & Crafters, Farmers and Restaurants & Shops, plus the Mistletoe Market (Nov 28 and Dec 5, 2026) and a Harvest Festival; city-affiliated but on its own domain. The Events Calendar list export parsed to 30 events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Downtown Lynchburg Association",
+      "handle": "downtownlynchburg",
+      "city": "Lynchburg",
+      "state": "VA",
+      "address": null,
+      "website": "https://downtownlynchburg.com/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://services.downtownlynchburg.com/calendar/events.ics",
+      "source_url": "https://downtownlynchburg.com/calendar",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Lynchburg Association",
+        "Downtown Lynchburg",
+        "First Fridays Lynchburg"
+      ],
+      "notes": "Handle read from the instagram.com/downtownlynchburg link in the footer of https://downtownlynchburg.com/. Downtown association whose calendar lists First Fridays (first Friday of each month, 5pm), the Makers Market 2026 (Dec 5, 9am) and weekly vendor entries at the Lynchburg Community Market; multi-site, so no address. Its subscribable calendar at services.downtownlynchburg.com/calendar/events.ics (the webcal link on /calendar, fetched over https) parsed to 214 events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Angry Inch Brewing",
+      "handle": "angryinchbrewing",
+      "city": "Lakeville",
+      "state": "MN",
+      "address": "20841 Holyoke Avenue, Lakeville, MN 55044",
+      "website": "https://www.angryinchbrewing.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.angryinchbrewing.com/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Angry Inch Brewing",
+        "Angry Inch Lakeville"
+      ],
+      "notes": "Handle read from the instagram.com/angryinchbrewing link on https://www.angryinchbrewing.com/. Address from the same page (20841 Holyoke Avenue, downtown Lakeville). Taproom whose home page invites visitors to food trucks, pop-ups and classes under a Food Trucks & Events heading; the linked events page answered 404 on 2026-11-30 and no dated vendor calendar was read, so no schedule is given. Thin evidence: the only Lakeville venue found that says on its own site that it hosts pop-ups."
+    },
+    {
+      "name": "Riverside EpiCenter",
+      "handle": "riversideepicenter",
+      "city": "Mableton",
+      "state": "GA",
+      "address": null,
+      "website": "https://riversideepicenter.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://riversideepicenter.com/",
+      "source_url": "https://riversideepicenter.com/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Riverside EpiCenter",
+        "Riverside Epicenter Mableton",
+        "EPIC Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/riversideepicenter link on https://riversideepicenter.com/ (home page). Event venue and food court in Mableton whose site carries a Farmers Market page in its menu and a dated events list (Countdown to Christmas: Holiday Shops & Christmas Tree Lighting, Sat Dec 5, 2026, 11am; Holiday Movie on the Lawn, Dec 11); the home page is read by the website adapter. No street address shown on the home page and no ICS. Thin evidence: the Farmers Market page URL was not found (guess returned 404) and a weekend market schedule appears only in a search snippet."
+    },
+    {
+      "name": "Hay Camp Brewing Company",
+      "handle": "haycampbrewingco",
+      "city": "Rapid City",
+      "state": "SD",
+      "address": "601 Kansas City Street, Rapid City, SD 57701",
+      "website": "https://www.haycampbrewing.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.haycampbrewing.com/upcomingevents",
+      "source_url": "https://www.haycampbrewing.com/upcomingevents",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Hay Camp Brewing",
+        "Hay Camp Brewing Company"
+      ],
+      "notes": "Handle read from the instagram.com/haycampbrewingco link on https://www.haycampbrewing.com. Address from the site. Downtown brewery whose events calendar listed a Night Market in The Showroom (Saturday Oct 24, 2026, 6-9pm) with over a dozen local vendors; one vendor event seen, so the repeat cadence is unconfirmed. /upcomingevents renders dated lines to the website adapter; no ICS (?format=ical returns HTML)."
     }
   ],
   "notFound": [
@@ -8259,6 +8630,18 @@
     "Auburn, WA (hosts lane 4, 2026-11-30): Auburn Farmers Market at Les Gove Park (city-run, Sundays June 7 to Sept 20, 2026, no own handle), Downtown Auburn Cooperative Association (handle destinationdowntownauburn but no markets on its site), Postmark Center for the Arts Holiday Art Market (annual, run by the city's arts program; postmarkart.org does not resolve), Emerald Downs and The Outlet Collection (no recurring vendor market found); feed only (Auburn Reporter)",
     "Layton, UT (hosts lane 4, 2026-11-30): Layton FEST at Layton Commons Park (city-run on laytoncityutah.gov), Layton Arts and Crafts Markets at Layton Hills Mall (fairsandfestivals.net listing only, organizer not named, no own site), Station Park and Davis County markets (nothing found); no feed found (Davis Journal feed is HTML, Davis Clipper 403, Standard-Examiner and Herald Journal search RSS HTML or 429; Salt Lake metro feeds cover it)",
     "Farmington Hills, MI (hosts lane 4, 2026-11-30): Farmington Farmers & Artisans Market (in Farmington, wrong city, and city-run), Michigan Makers Market at The Hawk and the Costick Center holiday market (city events on fhgov.com, one-off juried shows), Odd Vessel Coffee Roasters pop-ups (Farmington, MarketSpread only); no feed found (Hometown Life refused fetches, Patch Farmington certificate error; Detroit metro feeds cover it)",
-    "Auburn, AL (hosts lane 4, 2026-11-30): The Market at Ag Heritage Park (Auburn University market, Thursdays May 21 to Aug 6, 2026, only the college-wide auburnag handle), Auburn CityMarket at Town Creek Park and SummerNight Art Walk (city-run on auburnal.gov), Rising Gardens Community Market (231 E Drake Ave, 2026 dates Apr 19 and May 17 with an ICS at sustain.auburn.edu/events/2026-04-19/?ical=1, but that is the university sustainability calendar, no own site and no Instagram confirmed on any page read; a search summary mentioned @rising.gardens, unverified), locAL Market (retail shop, no own site); no feed found (The Plainsman feed 404, Opelika-Auburn News redirects to a paywall host, eatdrinkauburn does not resolve)"
+    "Auburn, AL (hosts lane 4, 2026-11-30): The Market at Ag Heritage Park (Auburn University market, Thursdays May 21 to Aug 6, 2026, only the college-wide auburnag handle), Auburn CityMarket at Town Creek Park and SummerNight Art Walk (city-run on auburnal.gov), Rising Gardens Community Market (231 E Drake Ave, 2026 dates Apr 19 and May 17 with an ICS at sustain.auburn.edu/events/2026-04-19/?ical=1, but that is the university sustainability calendar, no own site and no Instagram confirmed on any page read; a search summary mentioned @rising.gardens, unverified), locAL Market (retail shop, no own site); no feed found (The Plainsman feed 404, Opelika-Auburn News redirects to a paywall host, eatdrinkauburn does not resolve)",
+    "Castle Rock, CO (hosts lane 4, 2026-11-30): Downtown Castle Rock Alliance (handle dtcastlerock but no markets on its calendar), Festival Park Farmers Market (town-run), Douglas County Fairgrounds market (no own site, reported closed), Burly Brewing (events 404), Rockyard Brewing (no events page), Outlets at Castle Rock (Santa events only), Castle Rock Chamber Artfest and WineFest (annual), Mercantile by Farmgirl Foods (no site confirmed); no feed found (Castle Rock News-Press 429, Colorado Community Media 404; Denver metro feeds cover it)",
+    "Brooklyn Park, MN (hosts lane 4, 2026-11-30): Brooklyn Park Farmers Market, Holiday Market and Summer at the Plaza (city-run), Shingle Creek Center Fair (aggregator listing), Forgotten Star Brewing (Fridley, wrong city), pop-up markets found were in Brooklyn Center; no feed found (CCX Media feed has zero items, Sun Post domain for sale; Racket covers the metro)",
+    "Westland, MI (hosts lane 4, 2026-11-30): Westland Farmers and Artisans Market (city-run on cityofwestland.com), Westland Shopping Center (handle westlandcenter, Santa photos only), Winter Wonderland Craft Show and gem shows (annual one-offs); no feed found (Westland Patch 404, Hometown Life refuses fetches; Detroit metro feeds cover it)",
+    "Jonesboro, AR (hosts lane 4, 2026-11-30): Downtown Jonesboro Alliance (handle downtownjonesboro but only the Christmas Parade and JoyFest on its site; Alive After Five Street Market on LocalHarvest only), Judd Hill Farmers Market (MarketSpread only), ASU Regional Farmers Market (no own site with a schedule), Native Brew Works (handle nativebrewworks, run club and trivia only), Gee Street Art and Craft Fair and Lit'L Bita Christmas (annual); feed only (KAIT 8; Jonesboro Sun 429, Jonesboro Right Now zero items, Visit Jonesboro feed is business listings)",
+    "Cicero, IL (hosts lane 4, 2026-11-30): Cicero Farmers Market (town-run through Friends of the Park), town artisan weekends and Independence Park market (aggregator listings), Seguin Gardens Market (listing only), night market, mercado and makers market searches found nothing, Hawthorne Race Course no vendor events; no feed found (Cicero Independiente feed 404; Chicago metro feeds cover it)",
+    "Johns Creek, GA (hosts lane 4, 2026-11-30): Six Bridges Brewing (markets on Eventeny, Instagram shared with the Milton taproom), Johns Creek Farmers Market at Newtown Park (city recreation-run), The Art Center (handle itstheartcenter, annual holiday pop-up only), Johns Creek Chamber Medlock Market (2016 to 2022 coverage only); no feed found (Appen Media returns HTML, Johns Creek Post empty; Atlanta metro feeds cover it)",
+    "Lake Charles, LA (hosts lane 4, 2026-11-30): Charlestown Farmers Market, Meet Me at the Market, Downtown at Sundown and Spring Art Walk (city-run), Cash & Carry Farmers Market and LC Farm & Table Market (listings only), Crying Eagle Brewing (/events 404, brand-wide handle), Rikenjaks Brewing (music and trivia only), downtownlc.org (does not resolve), 1910 Art Space and Panorama Music House (no site found); feed only (American Press; KPLC works but mixes other stations, Visit Lake Charles feeds 404)",
+    "Woodbury, MN (hosts lane 4, 2026-11-30): Woodbury Farmers Market (St. Paul Growers Association at Red Rock Elementary; the association's Woodbury page shows only a title and image, woodburymn.gov 403), Woodbury Lakes (403 to our fetcher, no market evidence in search), Woodbury craft shows (Holiday Boutique, Fall Bonanza, Spring Craft & Gift Show: listing sites only, seasonal), Third Act Brewery (domain guess did not resolve), The ParT Barn pop-up (Lake Elmo); feed only (Woodbury Magazine; Woodbury Bulletin SSL failure, Patch 404)",
+    "Parma, OH (hosts lane 4, 2026-11-30): Stearns Homestead farmers market (sells only its own produce, honey and eggs; handle officialstearnsfarm), The Shoppes at Parma (no events or vendor markets), Parma Bazaar (MarketSpread only, address listed as Cleveland), Big Creek Handmade Fest and Seven Hills markets (Parma Heights and Seven Hills, wrong city), Schnitz Ale and German Central (Eventbrite-style listings only); feed only (Parma Observer; Cleveland Scene covers the metro)",
+    "Bloomington, IL (hosts lane 4, 2026-11-30): Downtown Bloomington Association Farmers' Market (year-round Saturdays and a third-Saturday indoor market at Grossinger Motors Arena per search snippets, but downtownbloomington.org answers 403 Access Denied to our fetcher on every page, so no handle or schedule can be read), Keg Grove Brewing (handle keggrovebrewco shared with its Morris location, brewery parties only), White Oak Brewing (no usable content, annual makers market only), DESTIHL (Normal, wrong city), Visit BN events (no makers markets, no ICS); feed only (WGLT Local News; WGLT index.rss has zero items, Pantagraph behind a token wall)",
+    "Plymouth, MN (hosts lane 4, 2026-11-30): Plymouth Farmers Market, Plymouth Artisan Market, Hilde Performance Center and Plymouth Creek Center (city-run on plymouthmn.gov, page 403, no market handle), Luce Line Brewing (site 403 to our fetcher; a 2025 Mother's Day vendor event with 16 vendors appears in search snippets only, handle unconfirmed); feed only (Plymouth Magazine; Sun Sailor 429)",
+    "Rochester Hills, MI (hosts lane 4, 2026-11-30): Rochester Farmers Market, the downtown Makers Market and Kris Kringle Market (Rochester, wrong city), The Village of Rochester Hills (handle thevillageofrochesterhills, holiday and family events only), Yates Cider Mill (rotating weekend food vendors in September and October only, Instagram shared with the Lake Orion location), Meadow Brook Hall (Rochester address, no market events), Rochester Mills (Rochester); feed only (Rochester Media)"
   ]
 }
