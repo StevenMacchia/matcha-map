@@ -571,6 +571,85 @@ The 100 largest target cities that still had no host row after the first hosts l
 - Coastal Virginia Magazine redirect from Hampton Roads Magazine: stale
 - Cola Daily 404 or 429; Joliet Patch 404; The Times Weekly 403; Lakewood Sentinel and Colorado Community Media 404; Macon Magazine one item; Totally Boise, Hey Stamford, Meridian Press 404; West Valley Journal and Corridor Business Journal empty; TAPinto Elizabeth 403
 <!-- hosts-lane-2:end -->
+<!-- hosts-lane-3:start -->
+### Hosts lane 3: target cities 101 to 200 (2026-11-30)
+
+The next 100 largest target cities that still had no host row after hosts lane 2, worked in four batches, largest first. 21 hosts in 16 cities joined `data/hosts.json` and 8 feeds in 8 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+
+| City | Hosts added | Feeds added |
+|---|---|---|
+| Allentown, PA | Allentown Fairgrounds Farmers Market (@allentownfarmersmarket) | none |
+| Ann Arbor, MI | Ann Arbor Farmers Market (@a2market, ics) | Ann Arbor Observer |
+| Arvada, CO | Arvada Farmers Market (@afarmersmarket) | none |
+| Athens, GA | Athens Farmers Market (@athensfarmersmarket) | none |
+| Cambridge, MA | Charles River Farmers Market (@charlesriverfm); Central Square Farmers Market (@centralsqfarmersmarket) | Cambridge Day |
+| Columbia, MO | Columbia Farmers Market (@columbiafarmersmarket, ics); North Village Arts District (@northvillageartsdistrictcomo) | none |
+| Dayton, OH | Dayton Arcade (@arcadedayton, ics) | none |
+| Goodyear, AZ | Goodyear Ballpark (@goodyearballpark, website) | none |
+| Hartford, CT | Parkville Market (@parkvillemarket, ics); Connecticut's Old State House Farmers Market (@ctoldstatehouse) | CTbites |
+| High Point, NC | High Point Farmers Market (@highpointfarmersmarket) | none |
+| Kent, WA | none | Kent Reporter |
+| Lafayette, LA | Historic Lafayette Farmers Market (@historiclafayettefarmersmarket, website); Moncus Park (Lafayette Farmers & Artisans Market) (@moncuspark, website) | The Current (Lafayette) |
+| Lowell, MA | Western Avenue Studios (@westernavearts, ics); Lowell Farmers' Market (@lowellfarmersmarketcti, website) | none |
+| Nampa, ID | Nampa Farmers Market (@nampafm) | none |
+| New Haven, CT | none | New Haven Independent |
+| Rochester, MN | Rochester Downtown Alliance (Thursdays Downtown, Zumbro Sunday Market) (@downtownrochestermn, website) | KTTC |
+| Topeka, KS | Topeka Vendor's Market (@topekavendorsmarket, website) | none |
+| Wilmington, NC | Flytrap Brewing (@flytrapbrewing) | Port City Daily: Brews & Bites |
+
+#### Not filled (hosts lane 3)
+- Kent, WA (hosts lane 3, 2026-11-30): Kent Farmers Market run by Living Well Kent (kentfarmersmarket.com is real, Sat Jun 13-Oct 17 2026, 24604 104th Ave SE, but neither it nor livingwellkent.org links an Instagram and web search found no handle), Kent Station (no vendor calendar found); feed only (Kent Reporter).
+- Sterling Heights, MI (hosts lane 3, 2026-11-30): Dodge Park Farmers Market and Patios n Pints (run by the city on sterlingheights.gov, a city government page with no own site or handle), Crafts on the Clinton (one-off Clinton River Watershed Council event); no feed found, metro feed covers it (Detroit).
+- Norman, OK (hosts lane 3, 2026-11-30): Norman Farm Market (at The Well, 210 S James Garner Ave, run by the Cleveland County Health Department; no own website found and no Instagram handle confirmable), Norman Twilight Market (only a MapQuest listing, nothing from an official source); no feed found (normantranscript.com feed returned 429).
+- North Charleston, SC (hosts lane 3, 2026-11-30): North Charleston Farmers Market (Park Circle Pavilion, 4800 Park Circle, Thursdays, only on northcharleston.org city pages with no Instagram handle), Holy City Holiday Market (annual December event, no own site, handle only on a parkcircle.com page); no feed found (Post and Courier and City Paper feeds not confirmed).
+- New Haven, CT (hosts lane 3, 2026-11-30): CitySeed, which runs the Wooster Square, Edgewood Park, Dixwell Q House and winter farmers markets (cityseed.org robots.txt disallows our agent, so neither the handle page nor the events page may be read; nothing written); feed only (New Haven Independent).
+- Broken Arrow, OK (hosts lane 3, 2026-11-30): Rose District Farmers Market (run by the city at 418 S. Main; its page returned 403 and no market-owned site or Instagram handle found, city is a government account), Rose District (no site found); no feed found.
+- Independence, MO (hosts lane 3, 2026-11-30): Independence Uptown Market / Independence Farmers Market (city Parks page lists 211 W. Truman Rd, Saturdays May-Oct, but no Instagram handle on the page and none found by search), Independence Square (no market host site found); metro feed covers it (Kansas City), Patch Independence RSS URL 404.
+- Billings, MT (hosts lane 3, 2026-11-30): Downtown Billings Partnership / ArtWalk (downtownbillings.com returned 403 to fetches, handle unreadable), Yellowstone Valley Farmers' Market (no reachable own site); feed already exists, no better feed found.
+- Las Cruces, NM (hosts lane 3, 2026-11-30): Farmers & Crafts Market of Las Cruces (farmersandcraftsmarketoflascruces.com has Saturday and Wednesday schedule but links no Instagram, only Facebook and Twitter; search found no handle; the Instagram on visitlascruces is the tourism bureau), no dated events page; no feed found.
+
+#### Skipped, and why (hosts lane 3)
+- Plaza Growers Market (Allentown, PA): only old LocalHarvest listings, no own site
+- Courtyard Market at Merchants Square (Allentown, PA): old listing, status unclear, no own site
+- Allentown Night Market (Allentown, PA): one-off listing, no organizer site found
+- Wooster Square, Edgewood Park, Dixwell Q House markets (New Haven, CT): covered by the CitySeed row
+- Creature Comforts Wednesday market (Athens, GA): is the Athens Farmers Market Wednesday market, covered by that row
+- Downtown Culinary Showcase (Athens, GA): found only in a search snippet, no own site
+- The District / discoverthedistrict.com (Columbia, MO): events page only dated to Dec 2025 and lists no markets
+- Gem City Luxe Market and Gem City Market pop-up (Dayton, OH): seen only on WYSO calendar listings, no own site read
+- 2nd Street Market (Dayton, OH): domain 2ndstreetmarket.com did not resolve, site not read
+- Oakwood and Shiloh farmers markets (Dayton, OH): outside Dayton city or no own site read
+- North Village Arts District First Friday (Columbia, MO): covered by the NVAD row
+- Lehigh Valley Wicked Oddities Market (Allentown, PA): one-off listing on a tourism site
+- Daily feeds for Dayton Daily News, Columbia Missourian, Post and Courier, Charleston City Paper, Norman Transcript, lehighvalleylive (Dayton, Columbia, Charleston, Norman, Allentown): not confirmed (429, 404, blocked or off-topic output)
+- Flagpole Magazine feed (Athens, GA): flagpole.com/feed/ answers 403 to our fetcher
+- Downtown Topeka Farmers Market (Topeka, KS): topekafarmersmarket.com has no Instagram link or events page, and a search snippet showed no handle
+- Riverfront Farmers Market (Wilmington, NC): riverfrontfarmersmarket.org has no Instagram link (Facebook only), no events page
+- Historic Downtown Wilmington Marketplace (Wilmington, NC): no own site reachable; handle only seen on WHQR calendar listings from 2022
+- Downtown ILM Market / Waterline Brewing (Wilmington, NC): downtownilm.com fetched empty, no handle or schedule read from an owned site
+- Kerrytown District (Ann Arbor, MI): district association site has handle kerrytowna2 but no market or pop-up schedule; Sunday Artisan Market has no site of its own and runs in the Farmers Market pavilion
+- Hub City Farmers Market (Lafayette, LA): hubcityfarmersmarket.com is an expired domain, no own site
+- Billings Forge Farmers Market (Hartford, CT): no site or Instagram handle found, status unclear
+- Connecticut Regional Market (Hartford, CT): state agriculture department site, weekend wholesale/farmers market with no handle checked
+- 785 Beer Company (Topeka, KS): site not reachable, only Tock listings
+- Monday Farmers Market (Topeka, KS): library program, not a host
+- Capitol Midweek Farmers Market (Topeka, KS): only MarketSpread/LocalHarvest listings, no own site
+- Rochester Farmers Markets (Rochester, MN): own site not read this pass
+- Patch Hartford and Patch Arvada feeds (Hartford, CT / Arvada, CO): feed URLs returned 404; Arvada metro covered by Denver feeds
+- Hartford Courant, Arvada Press, Tulsa and Topeka papers (various): feeds blocked, 404 or rate limited
+- Mill No. 5 Farm Market (Lowell, MA): reported closed after the building sale, status unconfirmed, no own site read
+- Kendall Square Farmers Market (Cambridge, MA): own site connection refused, only a city page listing, no Instagram seen
+- Food Truck Next Sunday market at Goodyear Ballpark (Goodyear, AZ): private producer with only a Jotform application, no own site
+- GSQ night market (Goodyear, AZ): city-run 2025 event, no current schedule or separate host site
+- Goodyear Community Farmers Market (Goodyear, AZ): only old directory listings, no own site
+- Oak Hollow Farmers Market and Mendenhall Station Sunday market (High Point, NC): no own site or handle found
+- Yellowstone Art Museum WinterFair (Billings, MT): annual single event, not a recurring pop-up host
+- Lowell, Goodyear, Nampa, High Point, Las Cruces local news feeds: Patch rss URLs 404, Lowell Sun and Las Cruces Sun-News not fetchable, yourvalley.net feed 404, Idaho Press and High Point Enterprise returned 429; no feed confirmed
+
+#### Candidates that failed the code check (hosts lane 3)
+- CitySeed (New Haven, CT): reject
+- Flagpole Magazine (Athens, GA): reject
+<!-- hosts-lane-3:end -->
 <!-- hosts-lane:end -->
 
 ## Population lane additions (2026-11-23)
