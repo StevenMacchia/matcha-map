@@ -114,6 +114,8 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     // A stop written before rung 7 (cooldown_kind, no halve) counts as one: the first rung-7 run is halved too. Read only (the dry plan calls it);
     // clearHold() and noteCleanRun() write it.
     halve() { return withHalve(read()).halve || null; },
+    // A real run writes a rung-6 stop's halving down before it reads (its time is the stop's reading, which the run's readings replace).
+    fixHalve() { const o = read(), m = withHalve(o); if (m !== o) write(m); },
     // A run that read Graph and ended without a stop: the second in a row lifts the halving.
     noteCleanRun() { const { halve, ...o } = withHalve(read()); if (!halve) return null; const clean = (+halve.clean || 0) + 1; write({ ...o, halve: clean >= CLEAN_RUNS ? null : { ...halve, clean } }); return clean >= CLEAN_RUNS ? null : { ...halve, clean }; },
     cooldownWhy() { return read().cooldown_why || ""; },
@@ -122,16 +124,18 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     // Meta's last X-App-Usage reading: the three percentages, the highest (pct) and which one it is (top), and when.
     // Every reading also goes to usage_log (two hours of them, USAGE_LOG_MAX at most): sent is when the call that carried it was taken, so a run
     // can be replayed answer by answer afterwards (rung 6 kept only the last reading, and the 01:25Z run of 2026-11-30 could not be).
-    noteUsage(u, sent = null) {
+    noteUsage(u, sent = null, seq = null) {
       if (u == null) return;
       if (typeof u === "number") u = { call_count: u, total_time: 0, total_cputime: 0 };
       const o = read(), t = now();
       const nums = Object.fromEntries(USAGE_KEYS.map((k) => [k, +u[k] || 0]));
       const log = [...(o.usage_log || []).filter((x) => t - x.at < 2 * HOUR), { at: t, ...(sent != null ? { sent } : {}), ...nums }].slice(-USAGE_LOG_MAX);
-      write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t, ...(sent != null ? { sent } : {}) }, usage_log: log });
+      write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t, ...(sent != null ? { sent } : {}), ...(seq != null ? { seq } : {}) }, usage_log: log });
     },
     lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
     // The readings of the last ms (default two hours), oldest first: {at, sent, call_count, total_time, total_cputime}.
+    // A running count of the calls taken (seq of a reading: the count when the call that carried it was taken).
+    seq() { return +read().seq || 0; },
     usageLog(ms = 2 * HOUR) { return (read().usage_log || []).filter((x) => now() - x.at < ms); },
     // What the last probe's answer carried: {at, reading (true/false), headers: the names of Meta's usage headers on it}. Names only, no values.
     noteProbe(p) { const o = read(); write({ ...o, probe_last: { at: now(), ...p } }); },
@@ -154,7 +158,7 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
       const calls = (o.calls || []).filter((t) => now() - t < 2 * HOUR);
       if (calls.filter((t) => now() - t < WINDOW_MS).length >= HOURLY_LIMIT) return false;
       calls.push(now());
-      write({ ...o, calls });
+      write({ ...o, calls, seq: (+o.seq || 0) + 1 });
       return true;
     },
     // True if one more unique hashtag fits in the 7-day window (or this one is already counted).
@@ -248,11 +252,11 @@ export async function graph(url, rate, http, opts = {}) {
       : rate.usageHold?.() ? `Instagram Graph: held after an app-usage stop until a probe reads under ${USAGE_CLEAR}%` : `Instagram Graph: stopped early, the run's calls are spent or the window is full (counter in .cache/ig-rate.json)`);
     throw new Stop(why);
   }
-  const sent = rate.now?.() ?? Date.now();
+  const sent = rate.now?.() ?? Date.now(), seq = rate.seq?.() ?? null;
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
   const u = appUsageAll(r.headers), pct = usagePct(u);
-  if (u) rate.noteUsage?.(u, sent);
+  if (u) rate.noteUsage?.(u, sent, seq);
   opts.onUsage?.(u, r.headers);
   if (!r.ok || j.error) {
     const e = j.error || {};
