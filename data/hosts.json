@@ -6326,10 +6326,10 @@
       "notes": "Handle read from the Instagram link on the city market page https://www.a2gov.org/parks-and-recreation/parks-and-places/ann-arbor-farmers-market/ (this is the market's own account, not the city's general account). Address from the same page. Producer-only market Saturdays and Wednesdays (7am-3pm May-Dec; Saturdays Jan-Apr), with Sunday Artisan Market in the pavilion April-December, Wednesday food truck rallies, cooking demos. The page embeds a Trumba calendar whose ICS at https://www.trumba.com/calendars/city-of-ann-arbor-events-parks-and-recreation-farmers-market.ics returned 8 upcoming events to our reader on 2026-11-30."
     },
     {
-      "name": "Historic Lafayette Farmers Market",
+      "name": "Lafayette Farmers Market",
       "handle": "historiclafayettefarmersmarket",
       "city": "Lafayette",
-      "state": "LA",
+      "state": "IN",
       "address": null,
       "website": "https://www.lafayettefarmersmarket.com",
       "schedule_kind": "website",
@@ -6337,9 +6337,10 @@
       "source_url": "https://www.lafayettefarmersmarket.com",
       "checked": "2026-11-30",
       "aliases": [
-        "Historic Lafayette Farmers Market"
+        "Historic Lafayette Farmers Market",
+        "Lafayette Indiana Farmers Market"
       ],
-      "notes": "Handle read from the Instagram link on https://www.lafayettefarmersmarket.com. Street market in Downtown Lafayette (5th Street from Columbia to Ferry, and Main Street 4th to 6th), no single address so null. Saturdays 8am-12:30pm, May-October per the site. The /music page lists a dated 2026 lineup (May 2 to Oct 31) but no ICS."
+      "notes": "Handle read from the instagram.com/historiclafayettefarmersmarket link on https://www.lafayettefarmersmarket.com. Street market in downtown Lafayette, Indiana (5th Street from Columbia to Ferry, and Main Street 4th to 6th), so no single address; Saturdays 8am-12:30pm, May to October, about 120 vendors in 2026 (produce, honey, baked goods, flowers, concessions and crafts) with a vendor directory at /our-vendors/. The /music page lists a dated 2026 lineup (May 2 to Oct 31), read by the website adapter; no ICS. Hosts lane 3 wrote this row under Lafayette, LA; hosts lane 4 (2026-11-30) corrected the state to IN, since the streets and the site are the Indiana market (the Louisiana market is Moncus Park)."
     },
     {
       "name": "Moncus Park (Lafayette Farmers & Artisans Market)",
@@ -9000,6 +9001,317 @@
         "Firetrucker Ankeny"
       ],
       "notes": "Handle read from the instagram.com/firetruckerbrewery link on https://www.firetrucker.com. Address from the site (716 SW 3rd Street, Uptown Ankeny). Taproom whose Squarespace calendar lists guest food vendor nights (Pho Wheels & Sushi, Sat Dec 5, 2026, 5-8pm) with bingo and trivia; a Sip & Shop craft show (Nov 28, 2026) appeared only on a craft listing, not on the calendar, so the vendor evidence is thin. /calendar renders dated lines to the website adapter; ?format=ical returns HTML."
+    },
+    {
+      "name": "Discover St. Charles (St. Charles Market on Main Street)",
+      "handle": "discoverstcharlesmo",
+      "city": "St. Charles",
+      "state": "MO",
+      "address": null,
+      "website": "https://www.discoverstcharles.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://discoverstcharles.com/things-to-do/shopping/farmers-markets/",
+      "source_url": "https://discoverstcharles.com/things-to-do/shopping/farmers-markets/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "St. Charles Market on Main Street",
+        "Discover St. Charles",
+        "Historic Main Street St. Charles"
+      ],
+      "notes": "Handle read from the instagram.com/discoverstcharlesmo link in the footer of https://discoverstcharles.com/things-to-do/shopping/farmers-markets/ and the home page. The account is the Greater St. Charles Convention and Visitors Bureau's, kept because the bureau itself organizes the market (page: Organizer, Greater St. Charles CVB, 230 S. Main Street) and no separate market account exists. Saturday market on Historic Main Street between Clark and Adams Streets, April 25 to November 28, 2026, 7:30am-1pm, with farmers and artisans (breads, coffees, jewelry, crafts) and themed market days (Mother's Day, Halloween, Holiday Market); a street block, so no address. The market page lists the dated season and is read by the website adapter; ?ical=1 returns HTML."
+    },
+    {
+      "name": "Downtown Eau Claire Inc (Downtown Summer Market)",
+      "handle": "downtowneauclaire",
+      "city": "Eau Claire",
+      "state": "WI",
+      "address": null,
+      "website": "https://www.downtowneauclaire.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtowneauclaire.org/event-list",
+      "source_url": "https://www.downtowneauclaire.org/summer-market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Eau Claire Inc",
+        "DECI",
+        "Downtown Summer Market Eau Claire",
+        "Phoenix Park Saturday market"
+      ],
+      "notes": "Handle read from the instagram.com/downtowneauclaire link on https://www.downtowneauclaire.org/summer-market. Downtown association (office 131 S Barstow St, Suite 203) that runs the Downtown Summer Market in Phoenix Park every Saturday 7:30am-1pm, May 23 to October 10, 2026, with booths for downtown businesses and makers alongside Tangled Up in Hue's Artist Market and the farmers market; multi-site, so no address. /event-list is a dated Wix list read by the website adapter; no ICS."
+    },
+    {
+      "name": "Tangled Up in Hue (Artist Market of Eau Claire)",
+      "handle": "tangledupinhue",
+      "city": "Eau Claire",
+      "state": "WI",
+      "address": "505 S Barstow St, Eau Claire, WI",
+      "website": "https://www.tangledupinhue.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.tangledupinhue.com/artist-market/",
+      "source_url": "https://www.tangledupinhue.com/artist-market/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Tangled Up in Hue",
+        "Artist Market of Eau Claire",
+        "Eau Claire Artist Market"
+      ],
+      "notes": "Handle read from the instagram.com/tangledupinhue link on https://www.tangledupinhue.com. Address is the shop (505 S Barstow St, Suite B) from the site; the market itself is in Phoenix Park. Downtown makers shop that runs the juried Artist Market of Eau Claire in Phoenix Park, Saturdays 7:30am-1pm, May 23 to October 10, 2026 (15th season), plus kids' market editions, with vendor registration on the market page; that page carries the season line and is read by the website adapter. No ICS."
+    },
+    {
+      "name": "Downtown Camden (Camden Business Improvement District)",
+      "handle": "mydowntowncamden",
+      "city": "Camden",
+      "state": "NJ",
+      "address": null,
+      "website": "https://mydowntowncamden.com/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://mydowntowncamden.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://mydowntowncamden.com/events-and-programs/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Camden",
+        "Camden Business Improvement District",
+        "Downtown Camden Holiday Market"
+      ],
+      "notes": "Handle read from the instagram.com/mydowntowncamden link on https://mydowntowncamden.com/ and its events page. Downtown events site of the Camden Business Improvement District whose calendar covers Downtown, the Waterfront and the district (concerts, pop-up markets and more per the home page), including the Downtown Camden Holiday Market at the RECtangle Pocket Park; multi-site, so no address. The Events Calendar list export parsed to 10 events (Nov 2026 to Jan 2027) on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Idaho Falls Farmers Market",
+      "handle": "idahofallsfarmersmarket",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "address": "600 Memorial Dr, Idaho Falls, ID",
+      "website": "https://www.idahofallsfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.idahofallsfarmersmarket.org",
+      "source_url": "https://www.idahofallsfarmersmarket.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Idaho Falls Farmers Market",
+        "IF Farmers Market",
+        "Idaho Falls Winter Market"
+      ],
+      "notes": "Handle read from the instagram.com/idahofallsfarmersmarket link on https://www.idahofallsfarmersmarket.org. Address (600 Memorial Dr, downtown greenbelt) from the Downtown Idaho Falls market page. Saturdays 9am-2pm from the first Saturday of May to the last Saturday of October (28 dates), 130+ vendors including handmade crafts and art, with special events and night markets during the season and a winter market on the first Saturday of each month, November to April, at the Bonneville County Fairgrounds. The home page states the season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Idaho Falls Downtown Development Corporation",
+      "handle": "idahofallsdowntown",
+      "city": "Idaho Falls",
+      "state": "ID",
+      "address": null,
+      "website": "https://downtownidahofalls.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownidahofalls.com/events/",
+      "source_url": "https://downtownidahofalls.com/events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Idaho Falls",
+        "Idaho Falls Downtown Development Corporation",
+        "IFDDC"
+      ],
+      "notes": "Handle read from the instagram.com/idahofallsdowntown link on https://downtownidahofalls.com. Downtown association (office 381 Shoup Avenue, Suite 207) whose calendar lists member-run holiday mini markets of local vendors (The Poppy Collective's Candle Workshop & Mini Market, Dec 4, 2026) and promotes the Saturday farmers market; vendor events are occasional, so the evidence is thin; multi-site, so no address. /events/ renders dated lines to the website adapter; no ICS."
+    },
+    {
+      "name": "Pony Express Farmers Market",
+      "handle": "ponyexpressfarmersmarket",
+      "city": "St. Joseph",
+      "state": "MO",
+      "address": null,
+      "website": "https://ponyexpressfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://ponyexpressfarmersmarket.com",
+      "source_url": "https://ponyexpressfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Pony Express Farmers Market",
+        "St. Joseph Pony Express market"
+      ],
+      "notes": "Handle read from the instagram.com/ponyexpressfarmersmarket link in the footer of https://ponyexpressfarmersmarket.com. Grower-only market, Wednesdays and Saturdays 7am-1pm, April 25 to October 31, 2026, in the East Hills Mall parking lot between Dillard's and Woodbine Road, with farmers, bakers, beekeepers, cooks and artisans and a Become a Vendor page; the page gives no street number, so no address. The home page states the dated season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "RIO Lakefront",
+      "handle": "riolakefront",
+      "city": "Gaithersburg",
+      "state": "MD",
+      "address": "9841 Washingtonian Blvd, Gaithersburg, MD 20878",
+      "website": "https://www.riolakefront.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.riolakefront.com/events/",
+      "source_url": "https://www.riolakefront.com/events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "RIO Lakefront",
+        "RIO Washingtonian Center",
+        "Locally Crafted market at RIO"
+      ],
+      "notes": "Handle read from the instagram.com/riolakefront link on https://www.riolakefront.com. Address from the site. Lakefront shopping center whose events calendar carries the Locally Crafted makers markets (spring and fall artisan markets of 50+ makers a day; the 4th annual Indoor Holiday Market, Dec 5-6, 2026, noon-5pm, at the Locally Crafted workshop at 35 Grand Corner Ave) among its seasonal events; the organizer Locally Crafted has no own site (domain parked), so the center carries the row. /events/ renders dated lines to the website adapter; no ICS."
+    },
+    {
+      "name": "Waterloo Urban Farmers Market",
+      "handle": "waterloourbanfarmersmarket",
+      "city": "Waterloo",
+      "state": "IA",
+      "address": "460 Jefferson Street, Waterloo, IA 50701",
+      "website": "https://waterloourbanfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://waterloourbanfarmersmarket.com/calendar-of-events",
+      "source_url": "https://waterloourbanfarmersmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Waterloo Urban Farmers Market",
+        "WUFM Waterloo",
+        "RiverLoop Expo Plaza market"
+      ],
+      "notes": "Handle read from the instagram.com/waterloourbanfarmersmarket link on https://waterloourbanfarmersmarket.com. Address from the site (RiverLoop Expo Plaza, 460 Jefferson Street). Saturdays 8am-noon, May through October, with a vendors page and application and themed market days (Spring Breakout pre-season market, Sweet Corn Day, Pumpkin SurPrize, End of Season Market) on /calendar-of-events, which renders dated lines to the website adapter. No ICS."
+    },
+    {
+      "name": "Main Street Waterloo",
+      "handle": "mainstreetwaterloo",
+      "city": "Waterloo",
+      "state": "IA",
+      "address": null,
+      "website": "https://www.mainstreetwaterloo.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.mainstreetwaterloo.org/calendar",
+      "source_url": "https://www.mainstreetwaterloo.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Main Street Waterloo",
+        "Friday Loo",
+        "Winter Wonderloo"
+      ],
+      "notes": "Handle read from the instagram.com/mainstreetwaterloo link on https://www.mainstreetwaterloo.org/calendar. Downtown association that runs Friday Loo (seasonal Friday evening events with food and merchandise vendors; the 2026 vendor applications appear in search results), the Food Truck Festival, Spooky Loo and Winter Wonderloo; multi-site, so no address. The calendar loads by script and rendered one dated line to our reader on 2026-11-30, so the schedule is thin; no ICS."
+    },
+    {
+      "name": "Ames Main Street (Ames Main Street Farmers' Market)",
+      "handle": "downtownames",
+      "city": "Ames",
+      "state": "IA",
+      "address": null,
+      "website": "https://downtownames.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://downtownames.org/?mec-ical-feed=1",
+      "source_url": "https://downtownames.org/farmersmarket",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Ames Main Street",
+        "Ames Main Street Farmers' Market",
+        "Ames Main Street Farmers Market",
+        "Downtown Ames",
+        "Main Street Cultural District Ames"
+      ],
+      "notes": "Handle read from the instagram.com/downtownames link in the footer of https://downtownames.org/farmersmarket (the Main Street Cultural District's own account). The district (office 304 Main Street) runs the Saturday farmers market on Main Street, May to October, 8am-12:30pm (9am in October), about 130 vendors a season, plus a Small Business Saturday market and holiday markets, Snow Magic and Music Walk; a street market, so no address. The calendar's .ics export at /?mec-ical-feed=1 parsed to 10 events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Lucky Star Market",
+      "handle": "luckystariowa",
+      "city": "Ames",
+      "state": "IA",
+      "address": null,
+      "website": "https://luckystariowa.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://luckystariowa.com",
+      "source_url": "https://luckystariowa.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Lucky Star Market",
+        "Lucky Star Iowa",
+        "Lucky Star Holiday Market",
+        "Beautiful Land Market"
+      ],
+      "notes": "Handle read from the instagram.com/luckystariowa link on https://luckystariowa.com (in the raw page; the researcher's fetch did not show it). Ames makers, vintage and small-batch pop-up market organizer (formerly Beautiful Land Market) with spring and fall Fareway Markets in downtown Ames and an annual Holiday Market (Sat Nov 21, 9am-4pm, and Sun Nov 22, 2026, at Prairie Moon Winery, 3801 W 190th St) with vendor and contact pages; venues vary, so no address. The home page lists the dated market and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Downtown Canton Partnership",
+      "handle": "downtowncantonpartnership",
+      "city": "Canton",
+      "state": "OH",
+      "address": null,
+      "website": "https://www.downtowncanton.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtowncanton.com/events/",
+      "source_url": "https://www.downtowncanton.com/events/farmers-market/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Canton Partnership",
+        "Canton First Friday",
+        "First Friday Canton",
+        "Canton Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtowncantonpartnership link on https://www.downtowncanton.com. Runs Canton First Friday (first Friday of the month, May to October, with a vendor map and room for 15 mobile food vendors a month, vendor application on the site) and the Canton Farmers Market (Saturdays 10am-1pm, June 6 to October 5, 340 4th St NW: local farmers, makers and bakers plus food trucks); multi-site, so no address (office 400 Market Ave N). /events/ renders dated lines to the website adapter; no ICS."
+    },
+    {
+      "name": "Miller Beach Arts & Creative District",
+      "handle": "millerbeacharts",
+      "city": "Gary",
+      "state": "IN",
+      "address": "540 S Lake Street, Gary, IN 46403",
+      "website": "https://millerbeacharts.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://millerbeacharts.org/events/",
+      "source_url": "https://millerbeacharts.org/market/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Miller Beach Arts & Creative District",
+        "Miller Beach Farmers Market",
+        "Marshall J. Gardner Center for the Arts",
+        "Fest in the First"
+      ],
+      "notes": "Handle read from the instagram.com/millerbeacharts link on https://millerbeacharts.org. Address is the Marshall J. Gardner Center for the Arts (540 S Lake Street) from the site; the summer market is at 667 S Lake Street. Runs the Miller Beach Farmers Market (Sundays 11am-1pm, June 7 to September 27, 2026, produce, baked goods, breads, cheeses), a Winter Farmers Market Pop-Up series at the Gardner Center (Dec 13, 2026, noon-2pm) and the Fest in the First street festival. /events/ is a dated list read by the website adapter; no ICS."
+    },
+    {
+      "name": "Haverhill Art Walk (Creative Haverhill)",
+      "handle": "haverhillartwalk",
+      "city": "Haverhill",
+      "state": "MA",
+      "address": null,
+      "website": "https://www.creativehaverhill.org/haverhill-art-walk",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.creativehaverhill.org/haverhill-art-walk",
+      "source_url": "https://www.creativehaverhill.org/haverhill-art-walk",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Haverhill Art Walk",
+        "Alleyway Art Market Haverhill"
+      ],
+      "notes": "Handle read from the instagram.com/haverhillartwalk link in the footer of https://www.creativehaverhill.org/haverhill-art-walk (Creative Haverhill's own account is creativehaverhill). Twice-yearly downtown art walk (June and September; Sept 26, 2026, 2-6pm) with an Alleyway Art Market of 20+ artist vendors and a vendor application; two events a year, so a thin host, kept because Haverhill's farmers market shows no Instagram. The page carries the dated walk and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "7 Locks Brewing",
+      "handle": "7locksbrewing",
+      "city": "Rockville",
+      "state": "MD",
+      "address": "12227 Wilkins Avenue, Rockville, MD 20852",
+      "website": "https://www.7locksbrewing.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.7locksbrewing.com/events/?ical=1",
+      "source_url": "https://www.7locksbrewing.com/events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "7 Locks Brewing",
+        "7Locks Brewing",
+        "7 Locks Brewing Company"
+      ],
+      "notes": "Handle read from the instagram.com/7locksbrewing link on https://www.7locksbrewing.com/events. Address from the site (12227 Wilkins Avenue). Brewery whose events calendar lists a Holiday Kick-Off Artisan Market (Sat Dec 5, 2026, 1-5pm) and rotating food vendors several nights a week (Grubbing Hard BBQ, Square Tacos); the artisan market looks seasonal, so the pop-up evidence is thin. The Events Calendar export at /events/?ical=1 parsed to 30 events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Downtown Jackson (Jackson Downtown Development Corporation)",
+      "handle": "downtownjacksontn",
+      "city": "Jackson",
+      "state": "TN",
+      "address": null,
+      "website": "https://www.downtownjacksontn.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.downtownjacksontn.com/fridays",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Jackson TN",
+        "Jackson Downtown Development Corporation",
+        "JDDC",
+        "First Friday Art Walk Jackson"
+      ],
+      "notes": "Handle read from the instagram.com/downtownjacksontn link on https://www.downtownjacksontn.com/fridays and the home page. Downtown association (office 202 W Lafayette St) that runs the monthly First Friday Art Walk (first Friday, 3-6pm, artists pop up inside downtown storefronts to sell their work, per its First Friday Art Walk post) and Downtown for the Holidays; multi-site, so no address. The events pages render by script and showed no dated lines to our reader on 2026-11-30 (Squarespace ?format=ical is disallowed by robots.txt), so no schedule is given."
     }
   ],
   "notFound": [
@@ -9078,6 +9390,17 @@
     "Gulfport, MS (hosts lane 4, 2026-11-30): Creek and Craft monthly market at Bayou View Park and the Wednesday depot farmers market (known from WLOX stories only, no organizer site), Downtown Gulfport Main Street (Mistletoe & Main Street, Gumbo Fest, Harbor Lights only; Facebook-only social link), Chandeleur Brewing (trivia and specials only), Mississippi Aquarium (educational events only), The Beach Market and Fall Makers Market (tourism listing 404, one-off 2024), Gulfport Premium Outlets, Fishbone Alley, Parlour on Lorraine (nothing on an own site); feed only (WLOX; Sun Herald token wall)",
     "Bayonne, NJ (hosts lane 4, 2026-11-30): Bayonne Farmers' Market (city and UEZ run, announced on bayonnenj.org), Hometown Fair (annual), Bayonne Public Library Halloween market (one-off, government), Bergen Point Boutique pop-ups (no site), 8th Street Station and Bayonne Crossing (no vendor calendar found); feed only (Hudson Reporter, which covers Hudson County; TAPinto 403)",
     "Johnson City, TN (hosts lane 4, 2026-11-30): Johnson City Farmers Market (jcfarmersmarket.com does not resolve, tourism listings only), Yee-Haw Brewing Johnson City (handle yeehawjc, no events), Johnson City Brewing (handle johnsoncitybrewing, markets on the tourism site only), Connect Downtown Johnson City (handle downtownjctn, tree lighting and Candy Land Christmas only), Visit Johnson City listings (Medieval Nights makers market page 404, Holiday Market at Founders Park annual, Fischman Gallery pop-up one day), Mill Spring Makers Faire and Made Around Here Market (Jonesborough, wrong city), JRH Brewing (placeholder page), Willow Tree Coffeehouse (events 404), The Mall at Johnson City (does not resolve); feed only (WJHL)",
-    "Framingham, MA (hosts lane 4, 2026-11-30): Framingham Farmers Market at Centre Common (city-run on framinghamma.gov), Downtown Framingham Inc (handle dtframinghaminc and a working ICS at downtownframinghaminc.org/events/list/?ical=1, but one non-market event; its Public Market Series at Springdale Barrel Room appears only in undated or 2019 listings), Jack's Abby German Christmas Market (annual, Dec 10-13, 2026), Exhibit 'A' Brewing (moved to Williamsburg), Mill Contemporary Art holiday pop-up and Rotary and Humane Society craft fairs (annual), Amazing Things Arts Center (events 404); no feed found (Framingham Source 403, Patch 404; Boston metro feeds cover it)"
+    "Framingham, MA (hosts lane 4, 2026-11-30): Framingham Farmers Market at Centre Common (city-run on framinghamma.gov), Downtown Framingham Inc (handle dtframinghaminc and a working ICS at downtownframinghaminc.org/events/list/?ical=1, but one non-market event; its Public Market Series at Springdale Barrel Room appears only in undated or 2019 listings), Jack's Abby German Christmas Market (annual, Dec 10-13, 2026), Exhibit 'A' Brewing (moved to Williamsburg), Mill Contemporary Art holiday pop-up and Rotary and Humane Society craft fairs (annual), Amazing Things Arts Center (events 404); no feed found (Framingham Source 403, Patch 404; Boston metro feeds cover it)",
+    "St. Cloud, MN (hosts lane 4, 2026-11-30): Granite City Bizarre Bazaar (makers-only craft and pop-culture market series at St. Cloud venues with its own site, Small Business Saturday Nov 28 and Dec 12, 2026 at Iron Street Distillery, but the site links only Facebook and search found no Instagram handle), Beaver Island Brewing (handle beaverislandbrew, no vendor markets), Iron Street Distillery (handle ironstreetdistillery, events schedule loads by script, the Bizarre Bazaar markets are the organizer's), Pantown Brewing (no readable events), St. Cloud Area Farmers Market (domain redirects to a hotel site), Makers' Market at The Regency (one-day annual, listings only), Downtown Council (disbanded) and Downtown Alliance (chamber calendar); feed only (WJON)",
+    "Mount Vernon, NY (hosts lane 4, 2026-11-30): McCutcheon-Mount Vernon farmers market (MarketSpread and USDA listings only), MCFLY Fest and a library wellness fair (one-offs), 914 PopUps and Make Your Market (other Westchester towns); no makers market, brewery, coffee shop, BID or arts council with vendor events found; no feed found (Daily Voice Mount Vernon is the site-wide feed; Daily Voice Yonkers covers Westchester)",
+    "East Orange, NJ (hosts lane 4, 2026-11-30): farmers market at City Hall Plaza (city-run), East Orange Producers Market (directory listing only), Montclair Brewery (Montclair), Newark markets (wrong city), Brick Church Plaza (no vendor events found); no feed found (Essex News Daily redirects to a 404; NYC metro feeds cover it)",
+    "Dothan, AL (hosts lane 4, 2026-11-30): Folklore Brewing & Meadery (handle folklorebrewingdothan, one Fall Craft Fest on its events page, no vendor wording), Wiregrass Museum of Art (annual Winter Artists Market), Art in Public Places (handle art_in_public_places on artinpublicplaces.art, runs the monthly First Friday Art Night where businesses host artist pop-ups, but its own site shows no schedule and the dates are only on visitdothan.com), Poplar Head Farmers Market and Downtown Dothan Redevelopment Authority (no readable site), Landmark Park and the Botanical Gardens (workshops only), Market at Dothan (online), Bells Gallery and The Porch on 231 holiday markets (one-offs); feed only (WDHN; WTVY also works)",
+    "Waukesha, WI (hosts lane 4, 2026-11-30): Waukesha Farmers' Market (70+ vendors Saturdays May to October at Riverfront Plaza per Travel Wisconsin, but waukeshafarmersmarket.com answers HTTP 520 to our fetcher, so nothing could be read from the host), Downtown Waukesha (handle downtownwaukesha, run from City Hall, no vendor events), Raised Grain Brewing (calendar unreadable, pop-up beer gardens in county parks only), Cafe De Arts (events 404), Waukesha County Museum (one Holiday Crafternoon), Burlap & Lace and Roost Mercantile (permanent vendor shops), Expo Center craft fairs and Mama D's in Wales (off-site); no feed found (Patch 404, waukeshanow redirects to jsonline; Milwaukee metro feeds cover it)",
+    "Jacksonville, NC (hosts lane 4, 2026-11-30): Onslow County Farmers Market (county-run), Sturgeon City (classes), The Clove Hitch Beer Co (handle theclovehitchbeerco, annual Oktoberfest with 20+ vendors but no recurring vendor schedule), Antique 2 Chic Vendor Market (bad TLS certificate, Facebook event only), Winterfest Artisan Market (city-run annual); feed only (Visit Jacksonville NC events calendar; WITN is HTML, WCTI 400)",
+    "Passaic, NJ (hosts lane 4, 2026-11-30): City Green Veggie Mobile at City Hall (nonprofit mobile produce market, Fridays June to November, no market site), makers market, pop-up, vendor fair, night market, Main Avenue and BID searches found only Eventbrite pages and markets in other towns; no feed found (Paterson Times covers the area)",
+    "Conway, AR (hosts lane 4, 2026-11-30): Conway Art Walk and Conway Downtown Partnership (chamber pages with the chamber's conwayarkansas Instagram, no recurring markets), Downtown Conway Farmers & Crafts Market at 718 Parkway (listings only), Visit Conway events (HTML calendar of one-off holiday markets, tourism account), Hendrix Village market (2023 only), Blue Canoe Brewing (no vendor evidence), Village at Pickles Gap (annual pop-up, social links only), Bella Rustina Modern Vintage Market (Expo Center, organizer site not found), Night Owl Vendor Market (Cabot); no feed found (Log Cabin Democrat token wall; THV11 and KARK are Little Rock metro news, Arkansas Times covers it)",
+    "Shawnee, KS (hosts lane 4, 2026-11-30): Moonlight Market, Shawnee Farmers Market, April Showers and Holiday Treasures (city-run), downtownshawnee.org (does not resolve), Transport Brewery (pages render near-empty, no Instagram link), Servaes Brewing (domain dead), Old Shawnee Days and the Friends of Shawnee Town craft fair (annual), vintage market found is in Mission; feed only (Johnson County Post; Shawnee Mission Post refused)",
+    "Schenectady, NY (hosts lane 4, 2026-11-30): Schenectady Greenmarket (Sundays year round, indoors at Proctors Dec 6 to Apr 4, 60+ vendors with crafts, but schenectadygreenmarket.com's robots.txt disallows our agent), Downtown Schenectady Improvement Corporation (handle downtown_schenectady, events page is an empty calendar placeholder), Frog Alley Brewing (handle frogalleybrewing, one-time 2024 Winter Village vendor market), Mad Jack Brewing, Proctors, Electric City flea and makers searches, Jay St Collective (shop on social only), Mohawk Harbor (concerts); feed only (NEWS10, listed under Albany; Daily Gazette and Spotlight feeds 404)",
+    "Greenwood, IN (hosts lane 4, 2026-11-30): Greenwood Farmers Market (city-run, page 403), Restore Old Town Greenwood (handle rotgreenwood on otginc.org, Final Friday photo and an Arts in Old Town artisan application but the events calendar is template placeholder text on two reads), Southside Art League (no markets, Facebook only), Take Root Country Store and Greenwood Happy Haunts (vendor events on listing sites only, no own site), SmockTown Brewery, Strange Brew, Planetary Brewing, MashCraft (no vendor evidence; Greenwood Brewing hits are Phoenix); feed only (Daily Journal)"
   ]
 }
