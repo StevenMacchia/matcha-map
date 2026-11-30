@@ -16,7 +16,7 @@ import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
 import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield } from "./lib/hashtags.js";
 import { findCity, loadCities } from "./lib/cities.js";
-import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, usageLine, estimate, leavingWithin, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
+import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, usageLine, estimate, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
 import * as wlib from "./lib/watchlist.js";
@@ -94,7 +94,8 @@ async function main() {
     // The last reading as it would stand at the planned time: less what our calls that left Meta's hour since then took (plan.js estimate),
     // plus the credit for ours that leave during the run. The real run probes first, so this is an estimate either way.
     const cost0 = rate0.usageCost() || DEFAULT_COST;
-    const usage0 = last0 ? { ...last0, top: last0.top || "unknown (an older record kept only the highest)", cost: cost0, read: last0.pct, pct: Math.max(0, Math.round(estimate(last0, rate0.calls(), now.getTime(), cost0) * 10) / 10), credit: leavingWithin(rate0.calls(), now.getTime(), USAGE_WAIT_MS) } : null;
+    const calls2h = rate0.calls(2 * 3600000), est0 = last0 ? estimate(last0, calls2h, now.getTime()) : null;
+    const usage0 = last0 ? { ...last0, top: last0.top || "unknown (an older record kept only the highest)", cost: cost0, read: last0.pct, pct: Math.max(0, Math.round(est0 * 10) / 10), credit: Math.floor((est0 - estimate(last0, calls2h, now.getTime() + USAGE_WAIT_MS)) / cost0), halve: rate0.halve() } : rate0.halve() ? { halve: rate0.halve(), cost: cost0 } : null;
     const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : rate0.usageHold() && (!last0 || last0.pct >= USAGE_CLEAR) ? "hold" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
     if (skip0 === "cooldown") info(`Instagram Graph: Meta's stop (${rate0.cooldownWhy() || "rate limit"}) holds until ${new Date(rate0.cooldownUntil()).toISOString()}${rate0.usageHold() ? `, then a probe must read under ${USAGE_CLEAR}%` : ""}`);
     const tags = planTags(cfg, rate0, now);

@@ -61,11 +61,11 @@ test("the planner sizes the run on the highest number: room to 85% at the cost o
   // 70% over our 61 calls in the hour (the probe and the 60): 1.15 points a call, more than the half point each call added, since the
   // 40% the run started from is charged to our calls too; an unknown spender on the token makes the plan smaller, never larger
   assert.equal(s.rate.usageCost(), 1.148);
-  assert.match(a.line, /this run 40% to 70% over 60 calls; 70% over our 61 calls in the hour is 1\.15 points a call, planning cost now 1\.15/);
+  assert.match(a.line, /this run 40% to 70% over 60 calls; 70% over our 61 calls in Meta's hour is 1\.15 points a call, planning cost now 1\.15 \(the highest of the last day\)/);
   // two hours on (none of our calls in the window): the next run plans on the learned cost, (85 - 50) / 1.148 = 30 calls
   const b = await run(s, "2026-11-29T21:25:00Z", sequence([u(5, 50, 30), ...Array.from({ length: 300 }, (_, i) => u(5, 50 + (i + 1) * 0.3, 30))]));
   assert.deepEqual([b.pc.cost, b.pc.credit, b.pc.allowance, b.pc.spent], [1.148, 0, 30, 30]);
-  assert.equal(s.rate.usageCost(), Math.round(((1.148 + 59 / 31) / 2) * 1000) / 1000); // blended with 59% over 31 calls
+  assert.equal(s.rate.usageCost(), Math.round((59 / 31) * 1000) / 1000); // the high end: 59% over 31 calls, not the mean with 1.148
 });
 
 test("a reading of 75% during the run ends its Graph work; a probe at 70% or more starts none", async () => {
@@ -104,7 +104,8 @@ test("a usage stop (85%) holds Graph until the next hourly run, then until a pro
   const c = await run(s, "2026-11-29T22:25:00Z", sequence([u(20, 55, 40), ...Array.from({ length: 100 }, () => u(20, 56, 40))]));
   assert.equal(s.rate.usageHold(), false);
   // the 19:25 jump (30% to 86% in 10 calls) taught a high cost, capped at 3 points a call
-  assert.deepEqual([c.pc.skip, c.pc.cost, c.pc.allowance], [null, 3, Math.floor((APP_USAGE_STOP - 55) / 3) + c.pc.credit]);
+  // and the 19:25 stop halves the plan (rung 7): 10 calls of room, 5 planned
+  assert.deepEqual([c.pc.skip, c.pc.cost, c.pc.halved?.from, c.pc.allowance], [null, 3, Math.floor((APP_USAGE_STOP - 55) / 3) + c.pc.credit, Math.floor((Math.floor((APP_USAGE_STOP - 55) / 3) + c.pc.credit) / 2)]);
   assert.ok(USAGE_CLEAR === 60 && USAGE_PLAN_MAX === 75);
 });
 

@@ -65,6 +65,8 @@ export const USAGE_START_MAX = 70; // no Graph work starts at or above this
 export const USAGE_PLAN_MAX = 75; // no new call once a reading this run reaches this
 export const APP_USAGE_STOP = 85; // a reading at or above this: a usage stop (cooldown, then a hold until a probe reads under USAGE_CLEAR)
 export const USAGE_CLEAR = 60;
+export const COST_KEEP_MS = 24 * HOUR; // the cost a run plans on is the highest one measured in the last day
+export const CLEAN_RUNS = 2; // after a stop the plan is halved until this many runs in a row end without one
 export const USAGE_LOG_MAX = 600; // readings kept in ig-rate.json usage_log (two hours of runs is about 400)
 // Meta's usage headers, by name: the probe logs which of them its answer carried (on 2026-11-30 00:25Z and 01:25Z it carried no X-App-Usage).
 export const USAGE_HEADERS = ["x-app-usage", "x-business-use-case-usage", "x-ad-account-usage"];
@@ -95,6 +97,7 @@ export function creds(env = process.env) {
 // ---- rate counter ---------------------------------------------------------------------------
 export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now() } = {}) {
   const read = () => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return {}; } };
+  const withHalve = (o) => (!o.halve && o.cooldown_kind ? { ...o, halve: { since: +o.app_usage?.at || now(), clean: 0 } } : o);
   const write = (o) => { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(o)); } catch { /* cache only */ } };
   return {
     // Calls inside the window (an hour plus the guard by default).
@@ -106,10 +109,15 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     cooldownUntil() { const u = +read().cooldown_until || 0; return u > now() ? u : 0; },
     // kind "code" (Meta refused) or "usage" (a reading of APP_USAGE_STOP): a usage stop also holds after cooldown_until until a probe reads under USAGE_CLEAR.
     cooldown(ms = COOLDOWN_MS, why = "", kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + ms, cooldown_why: String(why).slice(0, 120), cooldown_kind: kind }); },
-    stop(why, kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + stopMs(now()), cooldown_why: String(why).slice(0, 120), cooldown_kind: kind }); },
+    // A stop also halves the plan of the runs after it until two runs in a row end without one (halve; ingest/lib/plan.js createPacer).
+    stop(why, kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + stopMs(now()), cooldown_why: String(why).slice(0, 120), cooldown_kind: kind, halve: { since: now(), clean: 0 } }); },
+    // A stop written before rung 7 (cooldown_kind, no halve) counts as one: the first rung-7 run is halved too.
+    halve() { const o = read(), m = withHalve(o); if (m !== o) write(m); return m.halve || null; },
+    // A run that read Graph and ended without a stop: the second in a row lifts the halving.
+    noteCleanRun() { const { halve, ...o } = read(); if (!halve) return null; const clean = (+halve.clean || 0) + 1; write(clean >= CLEAN_RUNS ? o : { ...o, halve: { ...halve, clean } }); return clean >= CLEAN_RUNS ? null : { ...halve, clean }; },
     cooldownWhy() { return read().cooldown_why || ""; },
     usageHold() { return read().cooldown_kind === "usage"; },
-    clearHold() { const { cooldown_until, cooldown_why, cooldown_kind, ...o } = read(); write(o); },
+    clearHold() { const { cooldown_until, cooldown_why, cooldown_kind, ...o } = withHalve(read()); write(o); },
     // Meta's last X-App-Usage reading: the three percentages, the highest (pct) and which one it is (top), and when.
     // Every reading also goes to usage_log (two hours of them, USAGE_LOG_MAX at most): sent is when the call that carried it was taken, so a run
     // can be replayed answer by answer afterwards (rung 6 kept only the last reading, and the 01:25Z run of 2026-11-30 could not be).
@@ -127,9 +135,15 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     // What the last probe's answer carried: {at, reading (true/false), headers: the names of Meta's usage headers on it}. Names only, no values.
     noteProbe(p) { const o = read(); write({ ...o, probe_last: { at: now(), ...p } }); },
     lastProbe() { return read().probe_last || null; },
-    // Points of the highest usage number one call adds, learned run by run (ingest/lib/plan.js createPacer finish). null until a run has measured it.
-    usageCost() { return +read().usage_cost?.per_call || null; },
-    setUsageCost(per_call, calls) { const o = read(); write({ ...o, usage_cost: { per_call: Math.round(per_call * 1000) / 1000, calls, at: now() } }); },
+    // Points of the highest usage number one call adds: the high end of what the runs of the last COST_KEEP_MS measured (ingest/lib/plan.js
+    // createPacer finish), not their mean. null until a run has measured one (a rung-6 file's single per_call stands until then).
+    usageCost() { const c = read().usage_cost || {}; const s = (c.samples || []).filter((x) => now() - x.at < COST_KEEP_MS); return s.length ? Math.max(...s.map((x) => +x.per_call)) : +c.per_call || null; },
+    costSamples() { return ((read().usage_cost || {}).samples || []).filter((x) => now() - x.at < COST_KEEP_MS); },
+    addUsageCost(per_call, calls) {
+      const o = read(), c = o.usage_cost || {};
+      const samples = [...(c.samples || []).filter((x) => now() - x.at < COST_KEEP_MS), { per_call: Math.round(per_call * 1000) / 1000, calls, at: now() }].slice(-48);
+      write({ ...o, usage_cost: { per_call: Math.max(...samples.map((x) => x.per_call)), samples, at: now() } });
+    },
     // Take one call from the budget. false = budget spent or a cooldown holds (caller stops). Calls are kept two hours (the window and some).
     // A usage hold lets only the probe through ({ probe: true }).
     take({ probe = false } = {}) {
