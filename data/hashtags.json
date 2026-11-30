@@ -1,5 +1,5 @@
 {
- "note": "Graph API allows 30 unique hashtags per rolling 7 days, and every ig_hashtag_search counts, a miss too. Each week reads the general tags, then the next city tags from cursor in the cities list (biggest city first, <city>matcha forms before matcha<city>), 30 in all. week fixes this week's list; the walk resumes where the budget stopped. missing = tags Instagram does not have (never asked again). A city tag that yields nothing (no accounts added, no events kept) twice in a row moves to the back of cities. ids caches hashtag ids; stats (runs, posts, kept, accounts) is written by the harvest.",
+ "note": "Graph API allows 30 unique hashtags per rolling 7 days, and every ig_hashtag_search counts, a miss too. Since 2026-11-29 (ingest/lib/hashtags.js, the week block): the general tags with kept events (general; matchacart, popupmatcha and matchapopups are retired in code) and the Triangle set every week, then up to 6 city tags by yield (kept events per read, 2 kept at least), then a state-by-state rotation over the 15 largest cities of every state (metro tags such as dmvmatcha and bayareamatcha, a state tag such as wisconsinmatcha; states with no coverage first, from data/coverage-board.json) fills the rest of the 30, one tag per state per visit, each read at most once a week and parked 8 weeks after two zero-yield reads (stats.parked_until). The accounting is a rolling window over stats.last_run and the rate counter, not a Monday list. missing = tags Instagram does not have (never asked again). ids caches hashtag ids; stats (runs, posts, kept, accounts) is written by the harvest. cities is the old biggest-cities walk, kept only as the junk-rule list of tags we search.",
  "active": [],
  "rotation": [],
  "ids": {
@@ -372,11 +372,8 @@
  "missing": [],
  "general": [
   "matchapopup",
-  "matchapopups",
-  "matchacart",
   "matchaevent",
   "matchabar",
-  "popupmatcha",
   "matchafest",
   "matchamarket"
  ],
@@ -539,41 +536,5 @@
   "newyorkmatcha",
   "philadelphiamatcha",
   "chimatcha"
- ],
- "cursor": 5,
- "week": {
-  "id": 1,
-  "tags": [
-   "matchapopup",
-   "matchapopups",
-   "matchacart",
-   "matchaevent",
-   "matchabar",
-   "popupmatcha",
-   "matchafest",
-   "matchamarket",
-   "nycmatcha",
-   "newyorkmatcha",
-   "lamatcha",
-   "losangelesmatcha",
-   "chimatcha",
-   "chicagomatcha",
-   "htxmatcha",
-   "houstonmatcha",
-   "phoenixmatcha",
-   "phillymatcha",
-   "philadelphiamatcha",
-   "sanantoniomatcha",
-   "raleighmatcha",
-   "matcharaleigh",
-   "durhammatcha",
-   "matchadurham",
-   "raleighpopup",
-   "durhampopup",
-   "trianglematcha",
-   "ncmatcha",
-   "carymatcha",
-   "chapelhillmatcha"
-  ]
- }
+ ]
 }
