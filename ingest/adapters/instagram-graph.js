@@ -65,6 +65,9 @@ export const USAGE_START_MAX = 70; // no Graph work starts at or above this
 export const USAGE_PLAN_MAX = 75; // no new call once a reading this run reaches this
 export const APP_USAGE_STOP = 85; // a reading at or above this: a usage stop (cooldown, then a hold until a probe reads under USAGE_CLEAR)
 export const USAGE_CLEAR = 60;
+export const USAGE_LOG_MAX = 600; // readings kept in ig-rate.json usage_log (two hours of runs is about 400)
+// Meta's usage headers, by name: the probe logs which of them its answer carried (on 2026-11-30 00:25Z and 01:25Z it carried no X-App-Usage).
+export const USAGE_HEADERS = ["x-app-usage", "x-business-use-case-usage", "x-ad-account-usage"];
 export function appUsageAll(headers) {
   try {
     const h = headers?.get?.("x-app-usage");
@@ -108,13 +111,22 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     usageHold() { return read().cooldown_kind === "usage"; },
     clearHold() { const { cooldown_until, cooldown_why, cooldown_kind, ...o } = read(); write(o); },
     // Meta's last X-App-Usage reading: the three percentages, the highest (pct) and which one it is (top), and when.
-    noteUsage(u) {
+    // Every reading also goes to usage_log (two hours of them, USAGE_LOG_MAX at most): sent is when the call that carried it was taken, so a run
+    // can be replayed answer by answer afterwards (rung 6 kept only the last reading, and the 01:25Z run of 2026-11-30 could not be).
+    noteUsage(u, sent = null) {
       if (u == null) return;
       if (typeof u === "number") u = { call_count: u, total_time: 0, total_cputime: 0 };
-      const o = read();
-      write({ ...o, app_usage: { ...Object.fromEntries(USAGE_KEYS.map((k) => [k, +u[k] || 0])), pct: usagePct(u), top: usageTop(u), at: now() } });
+      const o = read(), t = now();
+      const nums = Object.fromEntries(USAGE_KEYS.map((k) => [k, +u[k] || 0]));
+      const log = [...(o.usage_log || []).filter((x) => t - x.at < 2 * HOUR), { at: t, ...(sent != null ? { sent } : {}), ...nums }].slice(-USAGE_LOG_MAX);
+      write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t }, usage_log: log });
     },
     lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
+    // The readings of the last ms (default two hours), oldest first: {at, sent, call_count, total_time, total_cputime}.
+    usageLog(ms = 2 * HOUR) { return (read().usage_log || []).filter((x) => now() - x.at < ms); },
+    // What the last probe's answer carried: {at, reading (true/false), headers: the names of Meta's usage headers on it}. Names only, no values.
+    noteProbe(p) { const o = read(); write({ ...o, probe_last: { at: now(), ...p } }); },
+    lastProbe() { return read().probe_last || null; },
     // Points of the highest usage number one call adds, learned run by run (ingest/lib/plan.js createPacer finish). null until a run has measured it.
     usageCost() { return +read().usage_cost?.per_call || null; },
     setUsageCost(per_call, calls) { const o = read(); write({ ...o, usage_cost: { per_call: Math.round(per_call * 1000) / 1000, calls, at: now() } }); },
@@ -221,11 +233,12 @@ export async function graph(url, rate, http, opts = {}) {
       : rate.usageHold?.() ? `Instagram Graph: held after an app-usage stop until a probe reads under ${USAGE_CLEAR}%` : `Instagram Graph: stopped early, the run's calls are spent or the window is full (counter in .cache/ig-rate.json)`);
     throw new Stop(why);
   }
+  const sent = rate.now?.() ?? Date.now();
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
   const u = appUsageAll(r.headers), pct = usagePct(u);
-  if (u) rate.noteUsage?.(u);
-  opts.onUsage?.(u);
+  if (u) rate.noteUsage?.(u, sent);
+  opts.onUsage?.(u, r.headers);
   if (!r.ok || j.error) {
     const e = j.error || {};
     if ([4, 17, 80002].includes(e.code)) {
@@ -255,8 +268,9 @@ export async function graph(url, rate, http, opts = {}) {
 
 // The cheapest call there is: our own id, fields=id. Its only use is the X-App-Usage header. -> the reading, or null when Meta sent none.
 export async function probeUsage(c, rate, http = fetch) {
-  let got = null;
-  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u) => { got = u; } });
+  let got = null, names = [];
+  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u, h) => { got = u; names = USAGE_HEADERS.filter((k) => h?.get?.(k)); } });
+  rate.noteProbe?.({ reading: !!got, headers: names });
   return got;
 }
 

@@ -35,16 +35,33 @@ export function pace(calls = [], start = Date.now()) {
 // the header, and the run is sized on the highest of the three numbers. At USAGE_START_MAX (70) or more no Graph work starts; otherwise the
 // run gets floor((APP_USAGE_STOP - highest) / cost) calls, cost being the points one call adds to the highest number (learned from each run's
 // last reading over our calls in the hour before it, DEFAULT_COST until then); a reading of USAGE_PLAN_MAX (75) during the run ends its Graph
-// work, and one of APP_USAGE_STOP (85) is a usage stop that holds until a later probe reads under USAGE_CLEAR (60). Every answer's reading is kept.
+// work, and one of APP_USAGE_STOP (85) is a usage stop that holds until a later probe reads under USAGE_CLEAR (60). The last reading is kept (rung 7: every one, usage_log).
 export const DEFAULT_COST = 0.75; // 124 calls to 92% on 2026-11-29 23:25Z, all full reads: 0.74 points a call
 export const MIN_USAGE_CALLS = 10; // fewer than this by usage: skip, the probe was the run's only call
 export const LEARN_MIN_CALLS = 10; // a run this short says little about the cost of a call
 // Our own calls leave Meta's hour while a run spends: a run that starts at :25 finds the last run's calls 53 to 60 minutes old, still in the
 // reading, and they leave as it goes. The pacer counts on that instead of waiting for all of them before it starts (waiting made each run start
 // later than the last, and in the replay of 11-29 the drift reached the wait's ceiling within four hours): the run's room is the reading's room
-// plus our calls that leave Meta's hour (META_WINDOW_MS, an hour and a minute of margin) within USAGE_WAIT_MS, and near USAGE_PLAN_MAX each call
+// plus our calls that leave Meta's hour (META_WINDOW_MS, see rung 7 below) within USAGE_WAIT_MS, and near USAGE_PLAN_MAX each call
 // waits (ready(), awaited by graph() before it takes a call) until one of ours has left. A probe at USAGE_START_MAX or over waits once, until the
 // reading less what our leaving calls took is USAGE_MARGIN under it, and probes again. The waits of a run together stay within USAGE_WAIT_MS.
+// ---- rung 7 (2026-11-30): why 40 calls took the 01:25Z run to 85% ---------------------------------------------------------------------
+// The record is .cache/ig-rate.json and .cache/watch.log; rung 6 kept only the last reading, so the per-answer readings of the run are gone (usage_log
+// keeps them from rung 7 on). What it holds: the 00:25Z run took its probe at 00:25:02, waited 123 s, made 147 calls from 00:27:05 to 00:31:04 and
+// stopped on 85% (call_count 57, total_time 85). The 01:25Z run took its probe at 01:25:02, waited 301 s on the count, made 40 calls in 27 s
+// (01:30:03 to 01:30:30) and stopped on 85% (call_count 63, total_time 85) at 01:30:31. Neither log line has a "probe read" part: both probes came
+// back with no X-App-Usage, and at 01:25Z, under the usage hold, a probe that failed would have kept the hold, so its answer came without the header.
+// With no probe reading rung 6 had no `first`, and everything it built on `first` was off: no usage sizing (the 70 was the count's, 180 less the
+// 00:25Z calls still in our 62 minutes after the wait), no cost learned (usage_cost was never written; DEFAULT_COST stood), no ready() pacing, and
+// no 75% end, since lastThisRun() only took readings at or after `first`. Only graph()'s own check at 85% was left, and that is what stopped both
+// runs. Why 40 calls were enough: Meta still counted the 00:25Z calls at 01:30:31. call_count went from 57% over about 150 of our calls to 63%,
+// which at the same 0.38 points a call is about 166 calls: the 40 new ones and about 126 of the 147, whose youngest was 59 and oldest 63 minutes
+// old. Our calls younger than 63 minutes at 01:30:31 number 168, younger than 60 only 68, so Meta's hour, as its header shows it, ran about 63
+// minutes, not the 61 rung 6 assumed. total_time 85 over those 168 is about 0.5 points a call (0.57 at 00:31Z). Had the probe read, it would have
+// read 75 to 84% at 01:25:02 (148 calls at 0.51 to 0.57, none of them gone yet), and the run would have held. So a cost learned from the mean of a heavy run was
+// not the fault (no cost was learned at all), and readings arriving on only some answers was not either (graph() noted every answer's reading;
+// the 75% end looked at none of them): the probe gave nothing to start from, the 75% end ignored the answers' readings, and the last run's calls
+// stay in Meta's hour longer than we thought. Rung 7 step 3 makes META_WINDOW_MS 64 minutes (63 seen and a minute of margin).
 export const META_WINDOW_MS = 61 * 60000;
 export const USAGE_WAIT_MS = 10 * 60000;
 export const USAGE_MARGIN = 5;
@@ -78,7 +95,7 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
   const p = pace(rate.calls(), start);
   const cap = HOURLY_LIMIT - SPARE;
   let spent = 0, waited = 0, allowance = 0, skip = null, first = null, byUsage = null, cost = null, probeError = null, stopped = null, learned = null;
-  let usageWait = 0, credit = 0, paced = 0, probed = false;
+  let usageWait = 0, credit = 0, paced = 0, probed = false, probeInfo = null;
   const nap = async (ms) => { await sleep(ms); waited += ms; };
   // The latest reading taken by this run (the probe's or an answer's).
   const lastThisRun = () => { const u = rate.lastUsage?.(); return u && first && u.at >= first.at ? u : null; };
@@ -92,6 +109,7 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
     probed = true;
     try {
       const u = await probe();
+      probeInfo = rate.lastProbe?.() || null;
       return u ? { ...u, pct: usagePct(u), top: usageTop(u), at: rate.lastUsage?.()?.at ?? now() } : null;
     } catch (e) { probeError = e.message; return null; }
   }
@@ -110,6 +128,7 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
     get usageWait() { return usageWait; },
     get paced() { return paced; },
     get credit() { return credit; },
+    get probeInfo() { return probeInfo; },
     async prepare() {
       if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
       if (rate.usageHold?.()) {
@@ -197,10 +216,11 @@ export const skipLine = (pc) => ({
 // One line a run: the last reading, all three numbers, which is highest; how the run was sized on it; what it cost.
 export function usageLine(pc, rate = pc) {
   const last = rate.lastUsage?.();
-  if (!last && !pc.first) return `app usage: no X-App-Usage reading${pc.probeError ? ` (probe failed: ${pc.probeError})` : ""}; the run was paced on our own count`;
+  if (!last && !pc.first) return `app usage: no X-App-Usage reading${pc.probeError ? ` (probe failed: ${pc.probeError})` : pc.probeInfo && !pc.probeInfo.reading ? ` (Meta usage headers on the probe's answer: ${pc.probeInfo.headers?.join(", ") || "none"})` : ""}; the run was paced on our own count`;
   const u = last || pc.first;
   const parts = [`app usage: last reading ${fmtUsage(u)}, highest ${u.top || usageTop(u)} at ${new Date(u.at).toISOString().slice(11, 16)}Z`];
   if (pc.first) parts.push(`${pc.usageWait ? `waited ${Math.round(pc.usageWait / 1000)} s for our last run's calls to leave Meta's hour, then the ` : ""}probe read ${pc.first.pct}%${pc.byUsage != null ? `, ${pc.byUsage} calls of usage room at ${pc.cost} points a call${pc.credit ? ` (${pc.credit} of them for our calls that leave Meta's hour during the run)` : ""}` : ""}`);
+  if (!pc.first && pc.probeInfo && !pc.probeInfo.reading) parts.push(`the probe's answer carried no X-App-Usage (Meta usage headers on it: ${pc.probeInfo.headers?.join(", ") || "none"})`);
   if (pc.paced) parts.push(`paced ${Math.round(pc.paced / 1000)} s near ${USAGE_PLAN_MAX}%`);
   if (pc.stopped) parts.push(`stopped ${pc.stopped.estimated ? "near" : "at"} ${pc.stopped.pct}% after ${pc.spent} calls`);
   if (pc.learned) parts.push(`this run ${pc.first.pct}% to ${usagePct(pc.learned.last)}% over ${pc.spent} calls; ${usagePct(pc.learned.last)}% over our ${pc.learned.inHour} calls in the hour is ${pc.learned.measured.toFixed(2)} points a call, planning cost now ${pc.learned.next.toFixed(2)}`);

@@ -131,15 +131,16 @@ test("no X-App-Usage header: the run is paced on our own count, and the log line
   const s = setup("nohdr");
   const a = await run(s, "2026-11-29T19:25:00Z", sequence([null]));
   assert.deepEqual([a.pc.first, a.pc.allowance, a.pc.spent], [null, 179, 179]); // 180 less the probe
-  assert.match(a.line, /no X-App-Usage reading; the run was paced on our own count/);
+  assert.match(a.line, /no X-App-Usage reading \(Meta usage headers on the probe's answer: none\); the run was paced on our own count/);
 });
 
-// A fake Meta: every call adds `weight` points of total_time and half a point of call_count over a rolling hour, and refuses (code 4) at 100.
-function fakeMeta(clock, weightOf = () => 0.74) {
+// A fake Meta: every call adds `weight` points of total_time and half a point of call_count over a rolling window (63 minutes, what its header
+// showed on 2026-11-30, see plan.js rung 7), and refuses (code 4) at 100.
+function fakeMeta(clock, weightOf = () => 0.74, windowMs = 63 * 60000) {
   const log = [];
   let refusals = 0, peak = 0;
   const reading = () => {
-    const live = log.filter((x) => clock.t - x.t < 3600000);
+    const live = log.filter((x) => clock.t - x.t < windowMs);
     return u(Math.round(live.length * 0.5 * 10) / 10, Math.round(live.reduce((s, x) => s + x.w, 0) * 10) / 10, Math.round(live.reduce((s, x) => s + x.w * 0.6, 0) * 10) / 10);
   };
   const http = async (url) => {
