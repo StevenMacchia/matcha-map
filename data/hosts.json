@@ -3671,6 +3671,562 @@
         "Cadillac Lodge"
       ],
       "notes": "Handle from the header and footer of the home page. Holiday vendor markets in Cadillac Square, 2026 season Nov 11 to Jan 3 per press coverage; no single address, so null. Events at /things-to-do."
+    },
+    {
+      "name": "Pearl",
+      "handle": "historicpearl",
+      "city": "San Antonio",
+      "state": "TX",
+      "address": "200 E. Grayson St., San Antonio, TX 78215",
+      "website": "https://www.atpearl.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.atpearl.com/events/",
+      "source_url": "https://www.atpearl.com/events/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Historic Pearl",
+        "Pearl Makers Market",
+        "Pearl San Antonio"
+      ],
+      "notes": "Handle from the instagram.com/historicpearl link in the footer of https://www.atpearl.com/events/; address from the Contact page (atpearl.com/about/contact/). The events page lists dated events; no ICS export found. Mixed-use district on the river with an artisan Makers Market and a weekend farmers market."
+    },
+    {
+      "name": "Downtown Colorado Springs (Downtown Partnership)",
+      "handle": "downtown_cs",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "address": null,
+      "website": "https://www.downtowncs.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.downtowncs.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://www.downtowncs.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Colorado Springs",
+        "Downtown Partnership Colorado Springs"
+      ],
+      "notes": "Handle from the Instagram link on https://www.downtowncs.com/events; the page offers an Export .ics for post_type=tribe_events. The calendar lists dated downtown events including holiday art and gift markets. A district, so no single address."
+    },
+    {
+      "name": "Anaheim Packing District",
+      "handle": "packingdistrict",
+      "city": "Anaheim",
+      "state": "CA",
+      "address": "440 S. Anaheim Blvd, Anaheim, CA 92805",
+      "website": "https://www.anaheimpackingdistrict.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.anaheimpackingdistrict.com/calendar/events",
+      "source_url": "https://www.anaheimpackingdistrict.com/calendar/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Anaheim Packing District",
+        "Anaheim Packing House",
+        "Packing District",
+        "Farmers Park Anaheim",
+        "Makers Hive Market"
+      ],
+      "notes": "Handle from the Instagram link in the header and footer of https://www.anaheimpackingdistrict.com/calendar/events; address from the same page footer. The calendar lists dated events, including the Makers Hive Market holiday edition at Farmers Park (Dec 12, 2026)."
+    },
+    {
+      "name": "Thornton Park District",
+      "handle": "thorntonpark",
+      "city": "Orlando",
+      "state": "FL",
+      "address": null,
+      "website": "https://thorntonparkdistrict.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://thorntonparkdistrict.com/events/list/?ical=1",
+      "source_url": "https://www.thorntonparkdistrict.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Thornton Park District",
+        "TPD Night Market"
+      ],
+      "notes": "Handle from the instagram.com/thorntonpark link on the home page https://www.thorntonparkdistrict.com; the events page (The Events Calendar) offers an Export .ics at /events/list/?ical=1. It lists the recurring TPD Night Market (curated local makers) and a 2nd Thursday Art Walk. A district, so no single address."
+    },
+    {
+      "name": "Reno Public Market",
+      "handle": "renopublicmarket",
+      "city": "Reno",
+      "state": "NV",
+      "address": "299 E Plumb Lane, Reno, NV 89502",
+      "website": "https://www.renopublicmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.renopublicmarket.com/community-events",
+      "source_url": "https://www.renopublicmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Reno Public Market"
+      ],
+      "notes": "Handle and address read on the home page https://www.renopublicmarket.com (instagram.com/renopublicmarket, 299 E Plumb Lane). The community-events page lists dated events (Deck the Halls holiday shopping event Nov 29); food hall and retail space with pop-up shops and artisan vendors."
+    },
+    {
+      "name": "Downtown Chandler",
+      "handle": "discoverchandler",
+      "city": "Chandler",
+      "state": "AZ",
+      "address": null,
+      "website": "https://downtownchandler.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownchandler.org/events/calendar",
+      "source_url": "https://downtownchandler.org/events/farmers-market",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Chandler Farmers Market"
+      ],
+      "notes": "Handle from the instagram.com/discoverchandler link on https://downtownchandler.org/events/farmers-market. District organization that runs the Saturday farmers market (farmers, food vendors, artisans) at Dr. A.J. Chandler Park; events calendar at /events/calendar."
+    },
+    {
+      "name": "Discover Gilbert (Heritage District Farmers Market)",
+      "handle": "discovergilbert",
+      "city": "Gilbert",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.discovergilbert.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.discovergilbert.com/plan/events-calendar/",
+      "source_url": "https://www.discovergilbert.com/events/heritage-district-farmers-market/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Heritage District Farmers Market",
+        "Discover Gilbert",
+        "Gilbert Farmers Market"
+      ],
+      "notes": "Handle (instagram.com/discovergilbert) read on https://www.discovergilbert.com/events/heritage-district-farmers-market/; the town tourism site lists the Saturday market at 92 W Vaughn Ave and an events calendar at /plan/events-calendar/ (no ICS). The handle is the tourism office's, which posts the market and downtown events."
+    },
+    {
+      "name": "Downtown Chula Vista Association",
+      "handle": "downtownchulavista",
+      "city": "Chula Vista",
+      "state": "CA",
+      "address": null,
+      "website": "https://downtownchulavista.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownchulavista.com/events/calendar",
+      "source_url": "https://downtownchulavista.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Chula Vista",
+        "Third Avenue Village"
+      ],
+      "notes": "Handle read from the home page https://downtownchulavista.com (instagram.com/downtownchulavista). The events calendar lists the Sunday Chula Vista Farmers' Market with dates (Nov 29, Dec 6, Dec 13); a district organization, so no single address."
+    },
+    {
+      "name": "Chula Vista Farmers Market",
+      "handle": "chulavistafarmersmarket",
+      "city": "Chula Vista",
+      "state": "CA",
+      "address": null,
+      "website": "https://sandiegomarkets.squarespace.com/sunday-vendors",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://sandiegomarkets.squarespace.com/sunday-vendors",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Chula Vista Farmers Market",
+        "Third Avenue Village Market"
+      ],
+      "notes": "Handle (instagram.com/chulavistafarmersmarket) read on the San Diego Markets Sunday vendors page https://sandiegomarkets.squarespace.com/sunday-vendors, which lists the weekly vendors (producers and makers). No dated events page, so no schedule; the page gives only an office address, so null."
+    },
+    {
+      "name": "St. Pete Saturday Morning Market",
+      "handle": "saturdaymorningmarket.stpete",
+      "city": "St. Petersburg",
+      "state": "FL",
+      "address": null,
+      "website": "https://saturdaymorningmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://saturdaymorningmarket.com/events/",
+      "source_url": "https://saturdaymorningmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Saturday Morning Market",
+        "St. Pete Saturday Morning Market"
+      ],
+      "notes": "Instagram link read from the https://saturdaymorningmarket.com footer. Two seasonal sites (100 1st Ave SE Oct-May; 212 3rd St N Jun-Sep), so address is null; the events page lists dated market Saturdays; juried craft and food vendors, 125+ weekly."
+    },
+    {
+      "name": "YLNI Farmers Market",
+      "handle": "ylnifarmersmarket",
+      "city": "Fort Wayne",
+      "state": "IN",
+      "address": null,
+      "website": "https://www.ylni.org/what-we-do/ylni-farmers-market",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.ylni.org/events/category/farmers-market",
+      "source_url": "https://www.ylni.org/what-we-do/ylni-farmers-market",
+      "checked": "2026-11-29",
+      "aliases": [
+        "YLNI Farmers Market",
+        "Fort Wayne Farmers Market"
+      ],
+      "notes": "Handle read on https://www.ylni.org/what-we-do/ylni-farmers-market. Saturday 9am-1pm, summer outdoors at Barr and Berry downtown, winter indoors at 3811 Illinois Rd, plus a Holiday Market; producer-only, 150+ vendors; the events category page lists dated market days. Two sites, so address is null."
+    },
+    {
+      "name": "Toledo Farmers' Market",
+      "handle": "toledofarmersmarket",
+      "city": "Toledo",
+      "state": "OH",
+      "address": "525 Market St, Toledo, OH 43604",
+      "website": "https://www.toledofarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.toledofarmersmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Toledo Farmers' Market",
+        "Toledo Farmers Market"
+      ],
+      "notes": "Instagram link and the 525 Market St address both read on https://www.toledofarmersmarket.com; Saturday market year round plus a Wednesday market at Westgate. The site has only a harvest calendar, no dated events page, so no schedule."
+    },
+    {
+      "name": "Larkin Square",
+      "handle": "larkinsquare",
+      "city": "Buffalo",
+      "state": "NY",
+      "address": "745 Seneca Street, Buffalo, NY 14210",
+      "website": "https://larkinsquare.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://larkinsquare.com/things-to-do/event-calendar/",
+      "source_url": "https://larkinsquare.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Larkin Square",
+        "Larkinville"
+      ],
+      "notes": "Instagram link and the 745 Seneca Street address read on https://larkinsquare.com/; the event-calendar page lists dated events, including holiday markets at the Larkin Exchange Building."
+    },
+    {
+      "name": "Historic Downtown Glendale",
+      "handle": "historicdowntownglendale",
+      "city": "Glendale",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.visitdowntownglendale.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.visitdowntownglendale.com/events",
+      "source_url": "https://www.visitdowntownglendale.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Historic Downtown Glendale",
+        "Catlin Court",
+        "Glendale Glitters"
+      ],
+      "notes": "Instagram link read on https://www.visitdowntownglendale.com; district (Old Towne and Catlin Court), so no single address. The events page lists dated events such as Glendale Glitters, a Tamale Festival and Christmas Marketplace, and monthly specialty markets."
+    },
+    {
+      "name": "LHUCA (Louise Hopkins Underwood Center for the Arts)",
+      "handle": "lhucalubbock",
+      "city": "Lubbock",
+      "state": "TX",
+      "address": "511 Ave K, Lubbock, TX 79401",
+      "website": "https://lhuca.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://lhuca.org/events/",
+      "source_url": "https://lhuca.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "LHUCA",
+        "First Friday Art Trail"
+      ],
+      "notes": "Instagram link read on https://lhuca.org/; address from its events listings. The events page lists dated events including the monthly First Friday Art Trail with food trucks and vendors."
+    },
+    {
+      "name": "Prescott Market",
+      "handle": "prescottmarketwestoakland",
+      "city": "Oakland",
+      "state": "CA",
+      "address": "1620 18th Street, Oakland, CA 94607",
+      "website": "https://www.prescottmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.prescottmarket.com/events",
+      "source_url": "https://www.prescottmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Prescott Market",
+        "Prescott Night Market"
+      ],
+      "notes": "Handle and address from https://www.prescottmarket.com (Instagram link and footer address). The site has an Events page at /events; West Oakland market hall that runs the Prescott Night Market and holiday pop-up craft faires."
+    },
+    {
+      "name": "Jack London Square",
+      "handle": "jacklondonsq",
+      "city": "Oakland",
+      "state": "CA",
+      "address": null,
+      "website": "https://www.jacklondonsquare.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://jacklondonsquare.com/pages/services",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Jack London Square",
+        "Jack London Sq"
+      ],
+      "notes": "Handle from the site's own text (follow us on Instagram @jacklondonsq) at https://jacklondonsquare.com/pages/services. The /events page lists event pages (tree lighting, Sunday farmers market, festivals); a waterfront district, so no single address. Its events page at https://www.jacklondonsquare.com/events rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "West Oakland Farmers Market",
+      "handle": "westoaklandfarmersmarket",
+      "city": "Oakland",
+      "state": "CA",
+      "address": "1809 Peralta Street, Oakland, CA 94607",
+      "website": "https://www.westoaklandfarmersmarket.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.westoaklandfarmersmarket.org/market",
+      "checked": "2026-11-29",
+      "aliases": [
+        "West Oakland Farmers Market"
+      ],
+      "notes": "Instagram link on https://www.westoaklandfarmersmarket.org/market, address on /visitus. Sundays 10am-2pm year round with 40+ vendors including coffee, bakeries and street food; no dated events page, so no schedule."
+    },
+    {
+      "name": "Modern Makers Mart (Irvine)",
+      "handle": "modern_makers_mart",
+      "city": "Irvine",
+      "state": "CA",
+      "address": "6460 Irvine Blvd, Irvine, CA 92620",
+      "website": "https://www.modernmakersmart.com/irvine",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.modernmakersmart.com/irvine",
+      "source_url": "https://www.modernmakersmart.com/irvine",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Modern Makers Mart"
+      ],
+      "notes": "Handle, the Woodbury Town Center address and the dated market weekends all from https://www.modernmakersmart.com/irvine. A maker market series that also runs in other cities; this row is its Irvine site."
+    },
+    {
+      "name": "Makerhoods Newark",
+      "handle": "newarkmakerhoods",
+      "city": "Newark",
+      "state": "NJ",
+      "address": "145 Court Street, Newark, NJ 07103",
+      "website": "https://www.makerhoods.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.makerhoods.org/upcoming-events",
+      "source_url": "https://www.makerhoods.org/upcoming-events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Makerhoods",
+        "Newark Makerhoods"
+      ],
+      "notes": "Instagram link on https://www.makerhoods.org/upcoming-events; address and the Sunday Makerhoods farmers and maker market listings from the same page (the dates shown were 2025, so the page may lag)."
+    },
+    {
+      "name": "Newark City Parks Foundation",
+      "handle": "newarkcityparks",
+      "city": "Newark",
+      "state": "NJ",
+      "address": null,
+      "website": "https://www.newarkcityparks.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.newarkcityparks.org/contact",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Newark City Parks",
+        "Winter Village at Mulberry Commons"
+      ],
+      "notes": "Handle from the Instagram icon on https://www.newarkcityparks.org/contact. The /events page lists dated Winter Village (Mulberry Commons) and Military Park dates; the home page mentions pop-up shops in Winter Village and vendor permits for five downtown parks. Several parks, so no address. Its events page at https://www.newarkcityparks.org/events rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "4th Street Market",
+      "handle": "4thstreetmarket",
+      "city": "Santa Ana",
+      "state": "CA",
+      "address": "201 East 4th Street, Santa Ana, CA 92701",
+      "website": "https://4thstreetmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://4thstreetmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "4th Street Market",
+        "4th St Market"
+      ],
+      "notes": "Handle and address from https://4thstreetmarket.com. Downtown Santa Ana food hall that hosts weekly, monthly and special events; its calendar page rendered no dated items, so no schedule."
+    },
+    {
+      "name": "DTSA First Saturday ArtWalk",
+      "handle": "dtsantaana",
+      "city": "Santa Ana",
+      "state": "CA",
+      "address": null,
+      "website": "https://dtsaartwalk.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://dtsaartwalk.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "DTSA ArtWalk",
+        "Downtown Santa Ana ArtWalk",
+        "Santa Ana ArtWalk"
+      ],
+      "notes": "Instagram link @dtsantaana on https://dtsaartwalk.org/. Free street festival every first Saturday 5-10pm across downtown Santa Ana with outdoor vendors (vendor application page); no dated list and no ICS. A program of The Frida Cinema."
+    },
+    {
+      "name": "Historic Downtown Special Improvement District (HDSID)",
+      "handle": "hdsid_jc",
+      "city": "Jersey City",
+      "state": "NJ",
+      "address": null,
+      "website": "https://jcdowntown.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.jcdowntown.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "HDSID",
+        "Downtown Jersey City",
+        "Grove Street PATH Plaza"
+      ],
+      "notes": "Handle and events URL from the home page https://www.jcdowntown.org. The events page lists the Happy Holiday Market (Dec 5-6 and 12-13, 2026 at Grove Street PATH Plaza), a Handmade Market and farmers markets; the tribe ICS URL returned HTML, so website schedule. Its events page at https://jcdowntown.org/events/ rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "Riverview Farmers Market",
+      "handle": "riverviewfarmersmarket",
+      "city": "Jersey City",
+      "state": "NJ",
+      "address": "498 Palisade Ave, Jersey City, NJ 07307",
+      "website": "https://www.riverviewfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://riverviewfarmersmarket.org/rfm-events",
+      "source_url": "https://www.riverviewfarmersmarket.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Riverview Farmers Market",
+        "Heights Holiday Market"
+      ],
+      "notes": "Instagram link and the Riverview-Fisk Park address on the home page https://www.riverviewfarmersmarket.org. Sundays 10am-2pm May-Nov; hosts the Heights Holiday Market (Dec 5, 2026, 200+ vendors); events at /rfm-events."
+    },
+    {
+      "name": "City Foundry STL",
+      "handle": "cityfoundrystl",
+      "city": "St. Louis",
+      "state": "MO",
+      "address": "3730 Foundry Way, St. Louis, MO 63110",
+      "website": "https://www.cityfoundrystl.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.cityfoundrystl.com/cf-events",
+      "source_url": "https://www.cityfoundrystl.com/visit",
+      "checked": "2026-11-29",
+      "aliases": [
+        "City Foundry",
+        "City Foundry STL",
+        "May's Night Market"
+      ],
+      "notes": "Instagram link on https://www.cityfoundrystl.com/visit, address from the same page. Food hall that runs May's Night Market (50+ vendors), the Live Art Market and winter markets; events list at /cf-events."
+    },
+    {
+      "name": "Tower Grove Farmers' Market",
+      "handle": "tgfarmersmarket",
+      "city": "St. Louis",
+      "state": "MO",
+      "address": null,
+      "website": "https://tgfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://tgfarmersmarket.com/event-calendar/",
+      "source_url": "https://tgfarmersmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Tower Grove Farmers Market",
+        "Tower Grove Farmers' Market"
+      ],
+      "notes": "Instagram link and event calendar URL on https://tgfarmersmarket.com; markets run in Tower Grove Park and other sites (Francis Park, Richmond Heights), so no single address. Vendor information page on the site."
+    },
+    {
+      "name": "Garver Feed Mill",
+      "handle": "garverfeedmill",
+      "city": "Madison",
+      "state": "WI",
+      "address": "3241 Garver Green, Madison, WI 53704",
+      "website": "https://garverfeedmill.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://garverfeedmill.com/events/",
+      "source_url": "https://garverfeedmill.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Garver Feed Mill",
+        "Sauced Night Market",
+        "Garver Holiday Market"
+      ],
+      "notes": "Instagram link and address on https://garverfeedmill.com/. The /events page lists dated items (Garver Holiday Market Dec 12, Last Minute Market Dec 19, 2026); hosts the Sauced Night Market (40+ vendors), the Dane County Farmers Market winter Saturdays and Garver Flea. No ICS found."
+    },
+    {
+      "name": "Madison Makers Market",
+      "handle": "madisonmakersmarket",
+      "city": "Madison",
+      "state": "WI",
+      "address": null,
+      "website": "https://www.madisonmakersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.madisonmakersmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Madison Makers Market"
+      ],
+      "notes": "Instagram link on the home page https://www.madisonmakersmarket.com. The site names its market series (Holiday Mini Market, Holly Jolly Market, Shop Tenney, Oakstone Markets, Cider Markets) but its calendar page showed no dates or venues, so no schedule; roaming, so no address."
+    },
+    {
+      "name": "East End Market",
+      "handle": "eastendmkt",
+      "city": "Orlando",
+      "state": "FL",
+      "address": "3201 Corrine Drive, Orlando, FL 32803",
+      "website": "https://eastendmkt.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://eastendmkt.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "East End Market",
+        "East End Mkt"
+      ],
+      "notes": "Handle and address from https://eastendmkt.com. Audubon Park market hall with a pop-up vendor consideration form and a merchants page; promotes a First Friday market; no dated events page, so no schedule."
+    },
+    {
+      "name": "Orlando Farmers Market at Lake Eola",
+      "handle": "orlandofarmersmarket",
+      "city": "Orlando",
+      "state": "FL",
+      "address": null,
+      "website": "https://www.orlandofarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.orlandofarmersmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Orlando Farmers Market",
+        "Lake Eola Market",
+        "Luminary Market"
+      ],
+      "notes": "Instagram link and location (Lake Eola Park, Sundays 10am-3pm) on the home page https://www.orlandofarmersmarket.com, with a vendors page; also runs the first-Wednesday Luminary Market at Luminary Green Park. Park corner, so no street address; no dated events page."
+    },
+    {
+      "name": "Hemisfair",
+      "handle": "hemisfair",
+      "city": "San Antonio",
+      "state": "TX",
+      "address": null,
+      "website": "https://hemisfair.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://hemisfair.org/events",
+      "source_url": "https://hemisfair.org/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Hemisfair",
+        "HemisFair Park"
+      ],
+      "notes": "Downtown park district; https://hemisfair.org/events lists dated Holiday Markets (Dec 5, 12, 13, 19, 2026) and a Sunday Brunch Market, with a vendor interest form. Handle from a web search for \"Hemisfair San Antonio instagram\" (the page fetched shows no Instagram link). Several sites in the park, so no address."
     }
+  ],
+  "notFound": [
+    "Bakersfield, CA (hosts lane 2, 2026-11-29): Bako Market (bakomarket.com is parked; the handle shows only in a 23ABC story), Arts Council of Kern vendor fairs (no Instagram handle on kernarts.org or in search), Kern County Vintage Flea (no site); feed only (23ABC).",
+    "North Las Vegas, NV (hosts lane 2, 2026-11-29): On the Ranch market at Craig Ranch (ontheranchmarket.com does not resolve, the city site answers 403), Aliante and Desert Dusk night markets (third-party listings only); feed only (North Las Vegas News).",
+    "Laredo, TX (hosts lane 2, 2026-11-29): El Centro de Laredo Farmers Market and Laredo Main Street (no official site resolves), Laredo Center for the Arts (gallery receptions only, no vendor events), Outlet Shoppes at Laredo (site did not resolve); the Visit Laredo RSS feed's newest item is March 2026, stale; nothing written.",
+    "Port St. Lucie, FL (hosts lane 2, 2026-11-29): Tradition Square neighborhood market (no official site; traditionfl.com does not resolve), PSL Green Market (stale venue page, the organizer has no site), Visit St. Lucie (county tourism board, not a venue); nothing written."
   ]
 }
