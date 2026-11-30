@@ -102,7 +102,7 @@ export function usageDetail(headers, id = null) {
   const app = appHeader(headers), buc = bucUsage(headers, id);
   const names = USAGE_HEADERS.filter((k) => headers?.get?.(k));
   const u = app || buc ? Object.fromEntries(USAGE_KEYS.map((k) => [k, Math.max(app?.[k] || 0, buc?.[k] || 0)])) : null;
-  return { u, regain: buc?.regain || 0, names, from: [app && "x-app-usage", buc && "x-business-use-case-usage"].filter(Boolean), buc };
+  return { u, app, regain: buc?.regain || 0, names, from: [app && "x-app-usage", buc && "x-business-use-case-usage"].filter(Boolean), buc };
 }
 export const appUsageAll = (headers, id = null) => usageDetail(headers, id).u;
 // The business id a Graph url speaks for: the node right after the version (business discovery, the probe), or user_id (hashtag calls).
@@ -164,6 +164,16 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
       write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t, ...(sent != null ? { sent } : {}), ...(seq != null ? { seq } : {}) }, usage_log: log });
     },
     lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
+    // Rung 9: the business-use-case reading is kept apart (buc_usage), since it measures another limit: on 2026-11-30 03:25Z the probe's read 1%
+    // when x-app-usage stood at about 18%. app_usage holds x-app-usage readings only.
+    noteBuc(b, sent = null) {
+      if (!b) return;
+      const o = read(), t = now();
+      const nums = Object.fromEntries(USAGE_KEYS.map((k) => [k, +b[k] || 0]));
+      const log = [...(o.usage_log || []).filter((x) => t - x.at < 2 * HOUR), { at: t, ...(sent != null ? { sent } : {}), ...nums, from: ["x-business-use-case-usage"] }].slice(-USAGE_LOG_MAX);
+      write({ ...o, buc_usage: { ...nums, pct: usagePct(nums), top: usageTop(nums), at: t, ...(b.regain ? { regain: b.regain } : {}) }, usage_log: log });
+    },
+    lastBuc() { const b = read().buc_usage; return b && now() - b.at < WINDOW_MS ? b : null; },
     // The readings of the last ms (default two hours), oldest first: {at, sent, call_count, total_time, total_cputime}.
     // A running count of the calls taken (seq of a reading: the count when the call that carried it was taken).
     seq() { return +read().seq || 0; },
@@ -291,7 +301,9 @@ export async function graph(url, rate, http, opts = {}) {
   const j = await r.json().catch(() => ({}));
   const d = usageDetail(r.headers, urlBusinessId(url)), u = d.u, pct = usagePct(u);
   const regainWhy = d.regain ? `, Meta says access returns in ${Math.round(d.regain / 60000)} min` : "";
-  if (u) rate.noteUsage?.({ ...u, from: d.from }, sent, seq);
+  // x-app-usage is the reading the pacer plans and learns on; the business-use-case one is kept apart (rung 9). Stops look at both (u, pct).
+  if (d.app) rate.noteUsage?.({ ...d.app, from: ["x-app-usage"] }, sent, seq);
+  if (d.buc) rate.noteBuc?.(d.buc, sent);
   rate.noteAnswer?.(callKind(url), d.names);
   opts.onUsage?.(u, r.headers, d);
   if (!r.ok || j.error) {
@@ -323,11 +335,12 @@ export async function graph(url, rate, http, opts = {}) {
   return j;
 }
 
-// The cheapest call there is: our own id, fields=id. Its only use is its usage headers. -> the reading, or null when Meta sent none. The probe's
-// record keeps the shape of a business-use-case header (its types and numbers, whether it was keyed by our id), not the text or the ids.
+// The cheapest call there is: our own id, fields=id. Its only use is its usage headers. -> its x-app-usage reading, or null when it carried none
+// (on 2026-11-30 it carried only x-business-use-case-usage; that one goes to buc_usage, the pacer's separate check). The probe's record keeps
+// the shape of a business-use-case header (its types and numbers, whether it was keyed by our id), not the text or the ids.
 export async function probeUsage(c, rate, http = fetch) {
   let got = null, d = null;
-  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u, h, det) => { got = u; d = det; } });
+  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u, h, det) => { got = det?.app || null; d = det; } });
   rate.noteProbe?.({ reading: !!got, headers: d?.names || [], from: d?.from || [], ...(d?.buc ? { buc: { types: d.buc.types, ours: d.buc.ours, call_count: d.buc.call_count, total_time: d.buc.total_time, total_cputime: d.buc.total_cputime, regain_min: d.buc.regain / 60000 } } : {}) });
   return got;
 }

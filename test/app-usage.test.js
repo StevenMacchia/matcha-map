@@ -267,7 +267,7 @@ test("fixture 01:25Z: with no probe reading the run plans on the 00:31Z reading 
   const r = await run(s, "2026-11-30T01:25:02Z", m.http);
   // nothing of the 00:25Z run has left Meta's hour at 01:25: 85% stands, not under 60, so only the probe is called
   assert.deepEqual([r.pc.skip, r.pc.first.stored, r.pc.first.pct, r.pc.spent, s.rate.used()], ["hold", true, 85, 0, 149]);
-  assert.match(skipLine(r.pc), /held after an app-usage stop: the probe had no reading and the last one \(85% at 00:31Z\) stands at about 85% \(total_time\), not under 60%/);
+  assert.match(skipLine(r.pc), /held after an app-usage stop: the probe had no x-app-usage and the last one \(85% at 00:31Z\) stands at about 85% \(total_time\), not under 60%/);
   assert.deepEqual(s.rate.lastProbe().headers, []);
 });
 
@@ -285,7 +285,7 @@ test("fixture 01:25Z after a code stop: the run waits for the 00:25Z calls to le
   const st = m.stats();
   assert.deepEqual([st.refusals, r.stop], [0, null]);
   assert.ok(st.peak < USAGE_PLAN_MAX, `peak ${st.peak}`);
-  assert.match(r.line, /probe had no reading \(Meta usage headers on its answer: none\), so the run planned on the last reading, 85% at 00:31Z, about [\d.]+% by then/);
+  assert.match(r.line, /probe had no x-app-usage \(usage headers on its answer: none\), so the run planned on the last x-app-usage reading, 85% at 00:31Z, about [\d.]+% by then/);
   assert.match(r.line, /plan halved after the stop at 00:31Z .*1 of 2 runs without a stop/);
 });
 
@@ -382,7 +382,7 @@ test("x-business-use-case-usage: our id's rows, the highest of each number, the 
   assert.equal(urlBusinessId(`https://graph.facebook.com/v21.0/178400/recent_media?user_id=${C.id}&fields=caption`), "178400");
 });
 
-test("fixture 02:25Z: the probe's x-business-use-case-usage is the run's first reading, the account reads' x-app-usage follow, and the log names both", async () => {
+test("fixture 02:25Z: the probe's x-business-use-case-usage is a check apart (rung 9), the account reads' x-app-usage are the readings, and the log names both", async () => {
   const s = setup("f0225", "2026-11-30T02:25:00Z");
   let n = 0;
   const http = async (url) => {
@@ -392,13 +392,14 @@ test("fixture 02:25Z: the probe's x-business-use-case-usage is the run's first r
   };
   const pc = createPacer(s.rate, { start: s.clock.t, now: () => s.clock.t, sleep: async (ms) => { s.clock.t += ms; }, probe: () => probeUsage(C, s.rate, http) });
   await pc.prepare();
-  assert.deepEqual([pc.skip, pc.first.stored, pc.first.pct, pc.first.top], [null, undefined, 6, "total_time"]);
+  // no x-app-usage saved and none on the probe: no starting reading; the business-use-case 6% only caps the plan, at (85 - 6) / 0.75 = 105
+  assert.deepEqual([pc.skip, pc.first, pc.bucFirst.pct, pc.bucRoom, pc.byBuc, pc.allowance], [null, null, 6, 105, true, 105]);
   const p = s.rate.lastProbe();
-  assert.deepEqual([p.reading, p.headers, p.from, p.buc], [true, ["x-business-use-case-usage"], ["x-business-use-case-usage"], { types: ["instagram"], ours: true, call_count: 4, total_time: 6, total_cputime: 1, regain_min: 0 }]);
+  assert.deepEqual([p.reading, p.headers, p.from, p.buc], [false, ["x-business-use-case-usage"], ["x-business-use-case-usage"], { types: ["instagram"], ours: true, call_count: 4, total_time: 6, total_cputime: 1, regain_min: 0 }]);
   for (let i = 0; i < 10; i++) { await graph(`https://graph.facebook.com/v21.0/${C.id}?fields=business_discovery.username(brand${i})`, pc, http); s.clock.t += 600; }
   pc.finish();
   const line = usageLine(pc, s.rate);
-  assert.match(line, /probe read 6%.*the probe's reading came from x-business-use-case-usage; usage headers on the run's answers: discovery: x-app-usage 10/);
+  assert.match(line, /business-use-case check: the probe's x-business-use-case-usage read 6% \(total_time\), room for 105 calls, which lowered the plan; usage headers on the run's answers: discovery: x-app-usage 10/);
   assert.deepEqual(s.rate.answerHeaders().discovery.headers, ["x-app-usage"]);
   assert.deepEqual(s.rate.answerHeaders().probe.headers, ["x-business-use-case-usage"]);
   assert.deepEqual(s.rate.usageLog().map((x) => x.from[0]), ["x-business-use-case-usage", ...Array(10).fill("x-app-usage")]);
@@ -420,4 +421,79 @@ test("estimated_time_to_regain_access: Meta's throttle stops the run and holds a
   await assert.rejects(graph(`https://graph.facebook.com/v21.0/${C.id}?fields=x`, s2.rate, http), Stop);
   assert.equal(s2.rate.cooldownUntil(), Date.parse("2026-11-29T20:50:00Z"));
   assert.match(s2.rate.cooldownWhy(), /code 4, app usage 100% \(call_count\), Meta says access returns in 30 min/);
+});
+
+// ---- rung 9 (2026-11-30): the business-use-case reading is a check apart, never the start ---------------------------------------------
+// The 03:25Z run (.cache/ig-rate.json, .cache/watch.log): the 02:25Z run's 56 calls were 02:25:02 to 02:25:43, its last x-app-usage reading
+// 31% (call_count and total_time) at 02:25:44; the 01:25Z run's 41 calls were still in that reading. At 03:25:02 the probe's answer carried
+// only x-business-use-case-usage, 1% on each number, keyed by an id that is not our business id; rung 8 took that 1% as the start (265 calls of
+// room) while the x-app-usage estimate stood at about 18%. The run waited 162 s, read 89 accounts, and its x-app-usage readings went from 0% at
+// 03:27:47 to call_count 34%, total_time 24% at 03:28:22; the planning cost was 0.32 (02:25Z's measure).
+const RUN_0225 = spread(56, T("02:25:02"), T("02:25:43"));
+const READ_0225 = { ...u(31, 31, 0), at: T("02:25:44"), sent: T("02:25:43") };
+function seed0325(s) {
+  fs.writeFileSync(s.file, JSON.stringify({ calls: [...RUN_0125, ...RUN_0225], app_usage: { ...READ_0225, pct: 31, top: "call_count" }, usage_cost: { per_call: 0.32, samples: [{ per_call: 0.32, calls: 55, at: T("02:26:11") }] }, halve: { since: READ_0130.at, clean: 1 } }));
+}
+// The 03:25Z answers: the probe's carries the business-use-case header only (another id's key), every account read's x-app-usage, rising to
+// 34/24 over 89 reads.
+function meta0325() {
+  let reads = 0;
+  return async (url) => {
+    if (/fields=id&/.test(url)) return answer({ "x-business-use-case-usage": buc([row(1, 1, 1)], "1234567890") });
+    if (/ig_hashtag_search/.test(url)) return answer({ "x-business-use-case-usage": buc([row(1, 1, 1)], "1234567890") }, { data: [] });
+    reads++;
+    return answer({ "x-app-usage": JSON.stringify(u(Math.round((34 * reads) / 89), Math.round((24 * reads) / 89), 0)) }, { business_discovery: { media: { data: [] } } });
+  };
+}
+
+test("fixture 03:25Z: the probe's 1% business-use-case reading does not start the run; the saved x-app-usage reading as it stands (about 18%) does", async () => {
+  const s = setup("f0325", "2026-11-30T03:25:02Z");
+  seed0325(s);
+  const http = meta0325();
+  const pc = createPacer(s.rate, { start: s.clock.t, now: () => s.clock.t, sleep: async (ms) => { s.clock.t += ms; }, probe: () => probeUsage(C, s.rate, http) });
+  await pc.prepare();
+  // 31% x 56 / 96 (the 01:25:02 probe is past the two hours of calls the file keeps; the dry plan printed 18.1 too): the 01:25Z calls in the 02:25:44 reading have left Meta's hour, the 02:25Z ones have not
+  assert.deepEqual([pc.skip, pc.first.stored, pc.first.pct, pc.first.read, pc.cost], [null, true, 18.1, 31, 0.32]);
+  assert.deepEqual([pc.bucFirst.pct, pc.bucRoom], [1, Math.floor(84 / 0.32)]);
+  assert.ok(pc.byUsage <= pc.bucRoom, "the business-use-case room can only lower the plan");
+  assert.ok(Math.abs(pc.waited - 162000) < 2000, `waited ${pc.waited}`); // the count wait, as the real run did
+  assert.deepEqual([pc.halved.from, pc.allowance], [179, 89]);
+  assert.deepEqual(s.rate.lastProbe().buc, { types: ["instagram"], ours: false, call_count: 1, total_time: 1, total_cputime: 1, regain_min: 0 });
+  for (let i = 0; i < 89; i++) { await graph(`https://graph.facebook.com/v21.0/${C.id}?fields=business_discovery.username(brand${i})`, pc, http); s.clock.t += 400; }
+  // a hashtag search that carries only the business-use-case header changes neither the x-app-usage reading nor the cost
+  assert.equal(pc.room(), false);
+  await graph(`https://graph.facebook.com/v21.0/ig_hashtag_search?user_id=${C.id}&q=matcha`, s.rate, http);
+  const L = pc.finish();
+  assert.deepEqual([s.rate.lastUsage().call_count, s.rate.lastUsage().total_time, s.rate.lastBuc().pct], [34, 24, 1]);
+  assert.equal(L.last.call_count, 34, "the cost comes from the x-app-usage reading");
+  assert.equal(L.measured, 34 / L.inHour);
+  assert.ok(L.measured > 0.2 && L.measured < 0.4, `measured ${L.measured}`);
+  assert.equal(s.rate.halve(), null, "the second clean run in a row lifts the halving");
+  const line = usageLine(pc, s.rate);
+  assert.match(line, /probe had no x-app-usage \(usage headers on its answer: x-business-use-case-usage\), so the run planned on the last x-app-usage reading, 31% at 02:25Z, about 18\.1% by then/);
+  assert.match(line, /business-use-case check: the probe's x-business-use-case-usage read 1% \(call_count\), room for 262 calls/);
+  assert.match(line, /this run 18\.1% to 34% over 89 calls/);
+});
+
+test("the business-use-case check only lowers the plan or stops the run", async () => {
+  const both = (app, b) => answer({ "x-app-usage": JSON.stringify(app), "x-business-use-case-usage": buc([b]) });
+  // x-app-usage 60%, business-use-case 1%: the plan is the x-app-usage one, (85 - 60) / 0.75 = 33
+  const s1 = setup("bucraise");
+  const a = await run(s1, "2026-11-29T19:25:00Z", async () => both(u(5, 60), row(1, 1)));
+  assert.deepEqual([a.pc.first.pct, a.pc.bucRoom, a.pc.byBuc, a.pc.allowance], [60, 112, false, 33]);
+  // x-app-usage 10%, business-use-case 50%: the plan is the business-use-case one, (85 - 50) / 0.75 = 46
+  const s2 = setup("buclower");
+  const b = await run(s2, "2026-11-29T19:25:00Z", async () => both(u(5, 10), row(50, 50)));
+  assert.deepEqual([b.pc.first.pct, b.pc.bucRoom, b.pc.byBuc, b.pc.allowance], [10, 46, true, 46]);
+  assert.match(b.line, /room for 46 calls, which lowered the plan/);
+  // business-use-case 72%: no Graph work, and the skip line says which header
+  const s3 = setup("bucgate");
+  const c = await run(s3, "2026-11-29T19:25:00Z", async () => both(u(5, 10), row(72, 30)));
+  assert.deepEqual([c.pc.skip, c.pc.spent], ["usage", 0]);
+  assert.match(skipLine(c.pc), /the business-use-case header read 72% \(call_count\), at or over 70% \(it can only lower the plan or stop the run\)/);
+  // a business-use-case reading of 75% on an answer ends the run's Graph work; the x-app-usage reading alone would not
+  const s4 = setup("bucstop");
+  let n = 0;
+  const d = await run(s4, "2026-11-29T19:25:00Z", async () => (++n === 6 ? both(u(5, 20), row(76, 40)) : both(u(5, 20), row(10, 10))));
+  assert.deepEqual([d.pc.spent, d.pc.stopped?.buc, d.pc.stopped?.pct], [5, true, 76]);
 });
