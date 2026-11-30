@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:42ce152c9009@matchamap-cu7.pages.dev
-DTSTAMP:20261129T131800Z
-LAST-MODIFIED:20261129T131800Z
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261130T182506Z
 DTSTART:20261212T163000Z
 DTEND:20261212T183000Z
 SUMMARY:Matcha Making Workshop Part 2
@@ -20,6 +20,21 @@ DESCRIPTION:Part two of a two-part matcha workshop with Neighbor Matcha at
  onfirmed yet. Check the brand's post before you go.\nMore: https://matcham
  ap.app/e/42ce152c9009/
 URL:https://matchamap.app/e/42ce152c9009/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:22426f6c3888@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261129T162502Z
+DTSTART;VALUE=DATE:20270405
+DTEND;VALUE=DATE:20270406
+SUMMARY:Matchainarizona matcha pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:nexo cafe perfect matcha 4/5\nMenu: banana matcha\, latte\nDeta
+ ils not confirmed yet. Check the brand's post before you go.\nMore: https:
+ //matchamap.app/e/22426f6c3888/
+URL:https://matchamap.app/e/22426f6c3888/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

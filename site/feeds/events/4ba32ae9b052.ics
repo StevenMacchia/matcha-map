@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Prism Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4ba32ae9b052@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261130T182506Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:JoMatcha and Sweet Bloom BouqCakes Pop-Up
+LOCATION:Prism Cafe\, 217 West Latimer Street\, Tulsa\, OK
+DESCRIPTION:Enjoy a calm\, cozy Matcha Monday pop-up at Prism Café\, pairi
+ ng matcha with floral-inspired cupcake creations.\nMenu: cupcake\nLikely\,
+  not fully confirmed.\nMore: https://matchamap.app/e/4ba32ae9b052/
+URL:https://matchamap.app/e/4ba32ae9b052/
+GEO:36.168925;-95.998338
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

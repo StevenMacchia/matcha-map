@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Rocky's Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:76a0bc3d612a@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261129T192501Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Rocky's Matcha pop-up at Bond St
+LOCATION:Los Angeles\, CA
+DESCRIPTION:Join us at skyhighfarmgoods Sky High Market Friday\, December 4
+ th and Saturday\, December 5th\nMenu: hojicha\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/76a0b
+ c3d612a/
+URL:https://matchamap.app/e/76a0bc3d612a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

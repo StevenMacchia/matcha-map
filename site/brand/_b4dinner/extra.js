@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"_b4dinner","upcoming":[],"drinks":[{"slug":"brownie","name":"Brownie","art":"/art/drinks/brownie.svg"},{"slug":"cold-brew","name":"Cold Brew","art":"/art/drinks/cold-brew.svg"}],"price":null,"story":""});
+mmBrandExtra({"v":1,"brand":"_b4dinner","upcoming":[],"drinks":[{"slug":"brownie","name":"Brownie","art":"/art/drinks/brownie.svg"},{"slug":"cold-brew","name":"Cold Brew","art":"/art/drinks/cold-brew.svg"}],"price":null,"story":"inclusive social club in phila PA || building community, encouraging creativity & whimsy by @madsdeviney"});

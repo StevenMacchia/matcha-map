@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Gishiki Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:38865f4979df@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261130T182506Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:Gishiki Matcha pop-up
+LOCATION:New York\, NY
+DESCRIPTION:$59 for the FULL set: matcha and hojicha\, plus every tool you 
+ need to start your ritual\nMenu: hojicha\nPrice: $59\nDetails not confirme
+ d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
+ e/38865f4979df/
+URL:https://matchamap.app/e/38865f4979df/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

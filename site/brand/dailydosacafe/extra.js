@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"dailydosacafe","upcoming":[{"id":"afa1f70c3e03","day":"Sunday, Dec 6","time":"All day","place":"Columbus, OH","url":"/e/afa1f70c3e03/","map":"/?event=afa1f70c3e03"}],"drinks":[],"price":null,"story":"Matcha Cart Columbus, Ohio - pop ups - private events"});

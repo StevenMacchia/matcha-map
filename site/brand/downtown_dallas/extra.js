@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"downtown_dallas","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Downtown Dallas, Inc., has been the principal advocate, champion & steward of Downtown for 67 years."});

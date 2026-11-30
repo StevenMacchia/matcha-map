@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matchatok pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:df09bcecd4c0@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261130T122502Z
+DTSTART:20261219T160000Z
+DTEND:20261219T220000Z
+SUMMARY:Matchatok matcha pop-up
+LOCATION:San Francisco\, CA
+DESCRIPTION:a veryyy quick glimpse into prepping for matcha pop-up weekend\
+ nDetails not confirmed yet. Check the brand's post before you go.\nMore: h
+ ttps://matchamap.app/e/df09bcecd4c0/
+URL:https://matchamap.app/e/df09bcecd4c0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

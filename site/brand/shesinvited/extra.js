@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"shesinvited","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Your community of MPLS-based girlies💁‍♀️ 💗Monthly events to find ur girls, have fun, & feel empowered Join this month’s events 💖👇"});
+mmBrandExtra({"v":1,"brand":"shesinvited","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Your community of MPLS-based girlies💁‍♀️ 💗Monthly events to find ur girls, have fun, & feel empowered 11/29: ALL GIRLS THRIFT & MATCHA DAY👇"});

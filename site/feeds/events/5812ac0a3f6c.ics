@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:More Than Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5812ac0a3f6c@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261129T192501Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:More Than Matcha pop-up
+LOCATION:Los Angeles\, CA
+DESCRIPTION:RUN\, don’t walk!!!\nMenu: latte\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/5812a
+ c0a3f6c/
+URL:https://matchamap.app/e/5812ac0a3f6c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

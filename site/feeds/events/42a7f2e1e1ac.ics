@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:isa matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:42a7f2e1e1ac@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261129T212502Z
+DTSTART;VALUE=DATE:20261130
+DTEND;VALUE=DATE:20261201
+SUMMARY:isa matcha pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:one last little carrot cake date? come sip on your favorite bef
+ ore we say goodbye this weekend!\nMenu: cake\nDetails not confirmed yet. C
+ heck the brand's post before you go.\nMore: https://matchamap.app/e/42a7f2
+ e1e1ac/
+URL:https://matchamap.app/e/42a7f2e1e1ac/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

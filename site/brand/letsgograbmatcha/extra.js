@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"letsgograbmatcha","upcoming":[],"drinks":[],"price":null,"story":"(づ๑•ᴗ•๑)づ🍵 • 10% OFF SITEWIDE • next pop-up: tba • pre-orders & wholesale available • grab your matcha here ⤵"});
+mmBrandExtra({"v":1,"brand":"letsgograbmatcha","upcoming":[],"drinks":[],"price":null,"story":"(づ๑•ᴗ•๑)づ🍵 • 10% OFF SITEWIDE • next pop-up: sat 5 dec • pre-orders & wholesale available • grab your matcha here ⤵"});

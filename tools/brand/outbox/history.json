@@ -1,228 +1,272 @@
 {
- "2026-11-24": {
-  "brands": [
-   "matchaandcreme",
-   "nichosmatchacafe",
-   "sundayculturehq",
-   "theresemoussa"
-  ],
-  "shops": [
-   "brand:web-matcha-creme-tx-dallas-10455-n-central-expy-eec160"
-  ]
- },
- "2026-11-25": {
-  "brands": [
-   "gatodates",
-   "heyneighborhtxcoffeematcha",
-   "laboracafe",
-   "mellobunbakery",
-   "thespiceteaexchangeofportjefferson"
-  ],
-  "shops": [
-   "brand:web-labora-ca-san-diego-8055-clairemont-mesa-blvd-4e7494"
-  ]
- },
- "2026-11-26": {
-  "brands": [
-   "babaloocoffeeclub",
-   "cubeteastudioo",
-   "dreamteanyc",
-   "fortheloveofmatchacafe",
-   "kinka",
-   "longevitynewyork",
-   "pineapplesol",
-   "saikomatchahouse"
-  ],
-  "shops": [
-   "brand:web-babaloo-coffee-club-nc-charlotte-1425-winnifre-3ab2d1",
-   "brand:web-pineapple-sol-nc-cary-302-colonades-way-ste-10-77d683"
-  ],
-  "regions": {
-   "triangle": {
-    "feed": 1,
-    "story": 1
-   }
+  "2026-11-24": {
+    "brands": [
+      "matchaandcreme",
+      "nichosmatchacafe",
+      "sundayculturehq",
+      "theresemoussa"
+    ],
+    "shops": [
+      "brand:web-matcha-creme-tx-dallas-10455-n-central-expy-eec160"
+    ]
   },
-  "feat": {
-   "shop": "brand:web-pineapple-sol-nc-cary-302-colonades-way-ste-10-77d683",
-   "metro": "NC/cary",
-   "city": null
+  "2026-11-25": {
+    "brands": [
+      "gatodates",
+      "heyneighborhtxcoffeematcha",
+      "laboracafe",
+      "mellobunbakery",
+      "thespiceteaexchangeofportjefferson"
+    ],
+    "shops": [
+      "brand:web-labora-ca-san-diego-8055-clairemont-mesa-blvd-4e7494"
+    ]
   },
-  "styles": {
-   "feed": [
-    "editorial",
-    "washi"
-   ],
-   "story": [
-    "neon",
-    "garden"
-   ]
+  "2026-11-26": {
+    "brands": [
+      "babaloocoffeeclub",
+      "cubeteastudioo",
+      "dreamteanyc",
+      "fortheloveofmatchacafe",
+      "kinka",
+      "longevitynewyork",
+      "pineapplesol",
+      "saikomatchahouse"
+    ],
+    "shops": [
+      "brand:web-babaloo-coffee-club-nc-charlotte-1425-winnifre-3ab2d1",
+      "brand:web-pineapple-sol-nc-cary-302-colonades-way-ste-10-77d683"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 1,
+        "story": 1
+      }
+    },
+    "feat": {
+      "shop": "brand:web-pineapple-sol-nc-cary-302-colonades-way-ste-10-77d683",
+      "metro": "NC/cary",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "editorial",
+        "washi"
+      ],
+      "story": [
+        "neon",
+        "garden"
+      ]
+    }
+  },
+  "2026-11-27": {
+    "brands": [
+      "atracafes",
+      "demo.spot",
+      "gardenhousewellness",
+      "glimpsematchapopup",
+      "junbimatcha",
+      "magnaye.sd",
+      "municafe",
+      "portlandmatchacoffee"
+    ],
+    "shops": [
+      "brand:web-atra-cafe-ca-fountain-valley-18120-brookhurst-b041ef",
+      "brand:web-junbi-tx-katy-23015-colonial-parkway-suite-a-1-a1c87a"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-junbi-tx-katy-23015-colonial-parkway-suite-a-1-a1c87a",
+      "metro": "TX/katy",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "confetti",
+        "comic"
+      ],
+      "story": [
+        "washi",
+        "neon"
+      ]
+    }
+  },
+  "2026-11-28": {
+    "brands": [
+      "boxiparklakenona",
+      "kijitorabrooklyn",
+      "latte_syndrome",
+      "longevitycities",
+      "longevitypittsburgh",
+      "matchahouse.nyc",
+      "mngocafe",
+      "northeastteahouse",
+      "sabzmatcha",
+      "setsugekkaeastvillage"
+    ],
+    "shops": [
+      "brand:web-beans-cafe-ca-san-diego-4176-convoy-st-eff204",
+      "brand:web-northeast-tea-house-mn-minneapolis-224-e-henne-822c8f",
+      "osm:node/6916463756",
+      "brand:web-matcha-house-ny-new-york-203-east-10th-street-1f82de",
+      "brand:web-kijitora-ridgewood-ny-ridgewood-279-st-nichola-791f76",
+      "brand:web-kijitora-e14th-ny-new-york-534-east-14th-stree-1ea3c2"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-northeast-tea-house-mn-minneapolis-224-e-henne-822c8f",
+      "metro": "MN/minneapolis",
+      "city": "NY/new-york"
+    },
+    "styles": {
+      "feed": [
+        "sticker",
+        "diner"
+      ],
+      "story": [
+        "editorial",
+        "comic"
+      ]
+    }
+  },
+  "2026-11-29": {
+    "brands": [
+      "cristalesdelrio",
+      "dangomatchaxlittlevscafe",
+      "longevitycitiesmatchawalk",
+      "longevityphiladelphia",
+      "matchamamibar",
+      "matchapandacaferittenhouse",
+      "matsumatcha.usa",
+      "midorimatcha",
+      "nanasgreentea_usa",
+      "readtalltales",
+      "tatyscoffee",
+      "teamaster.la"
+    ],
+    "shops": [
+      "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
+      "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "brand:web-matsu-matcha-ca-los-angeles-547-s-western-ave-13aa5d",
+      "brand:web-midori-matcha-cafe-ca-los-angeles-123-astronau-bf1078",
+      "brand:web-tea-master-matcha-cafe-green-tea-shop-ca-los-a-fcffef",
+      "brand:web-matsu-matcha-ca-los-angeles-107-japanese-villa-6e6466"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
+      "metro": "HI/honolulu",
+      "city": "CA/los-angeles"
+    },
+    "styles": {
+      "feed": [
+        "neon",
+        "washi"
+      ],
+      "story": [
+        "sticker",
+        "frost"
+      ]
+    }
+  },
+  "2026-11-30": {
+    "brands": [
+      "bricesbakery",
+      "centralmatcha",
+      "kettltea",
+      "matchaful",
+      "matchaintulsa",
+      "qatra.coffee",
+      "sweethutbakerycafe"
+    ],
+    "shops": [
+      "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
+      "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
+      "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
+      "brand:web-matchaful-williamsburg-ny-brooklyn-92-berry-st-b5a202",
+      "osm:node/2268954021",
+      "brand:web-kettl-matcha-sen-mon-ten-ny-brooklyn-38-norman-05a9ef",
+      "brand:web-matchaful-clinton-hill-culinary-lab-ny-brookly-fb4266"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
+      "metro": "TX/san-antonio",
+      "city": "NY/brooklyn"
+    },
+    "styles": {
+      "feed": [
+        "neon",
+        "washi"
+      ],
+      "story": [
+        "frost",
+        "comic"
+      ]
+    }
+  },
+  "2026-12-01": {
+    "brands": [
+      "anaheimpubliclibrary",
+      "bobareligion",
+      "eatpoppie",
+      "fstreetcafe",
+      "harazcoffeehousefishtown",
+      "metanoiatoolboxsacredwellnessspace",
+      "morningdripcoffeeanddining",
+      "nichosmatchacafe",
+      "ponderosajointusebranch",
+      "shepherdscoffeeco",
+      "tnecoffeetx"
+    ],
+    "shops": [
+      "brand:web-trung-nguyen-e-coffee-tx-houston-9750-bellaire-f88762",
+      "brand:web-sapa-quan-morning-drip-coffee-dining-ca-westmi-7b4fac",
+      "brand:web-yipbee-boba-coffee-ca-san-diego-9340-clairemon-cf2c20",
+      "brand:web-shepherds-coffee-company-ca-san-diego-2460-imp-5fcc93",
+      "brand:web-pop-pie-co-ca-san-diego-4404-park-blvd-suite-a-bee161",
+      "brand:web-f-street-cafe-ca-san-diego-530-f-st-b26c25"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-sapa-quan-morning-drip-coffee-dining-ca-westmi-7b4fac",
+      "metro": "CA/garden-grove",
+      "city": "CA/san-diego"
+    },
+    "styles": {
+      "feed": [
+        "editorial",
+        "diner"
+      ],
+      "story": [
+        "comic",
+        "washi"
+      ]
+    }
   }
- },
- "2026-11-27": {
-  "brands": [
-   "atracafes",
-   "demo.spot",
-   "gardenhousewellness",
-   "glimpsematchapopup",
-   "junbimatcha",
-   "magnaye.sd",
-   "municafe",
-   "portlandmatchacoffee"
-  ],
-  "shops": [
-   "brand:web-atra-cafe-ca-fountain-valley-18120-brookhurst-b041ef",
-   "brand:web-junbi-tx-katy-23015-colonial-parkway-suite-a-1-a1c87a"
-  ],
-  "regions": {
-   "triangle": {
-    "feed": 0,
-    "story": 0
-   }
-  },
-  "feat": {
-   "shop": "brand:web-junbi-tx-katy-23015-colonial-parkway-suite-a-1-a1c87a",
-   "metro": "TX/katy",
-   "city": null
-  },
-  "styles": {
-   "feed": [
-    "confetti",
-    "comic"
-   ],
-   "story": [
-    "washi",
-    "neon"
-   ]
-  }
- },
- "2026-11-28": {
-  "brands": [
-   "boxiparklakenona",
-   "kijitorabrooklyn",
-   "latte_syndrome",
-   "longevitycities",
-   "longevitypittsburgh",
-   "matchahouse.nyc",
-   "mngocafe",
-   "northeastteahouse",
-   "sabzmatcha",
-   "setsugekkaeastvillage"
-  ],
-  "shops": [
-   "brand:web-beans-cafe-ca-san-diego-4176-convoy-st-eff204",
-   "brand:web-northeast-tea-house-mn-minneapolis-224-e-henne-822c8f",
-   "osm:node/6916463756",
-   "brand:web-matcha-house-ny-new-york-203-east-10th-street-1f82de",
-   "brand:web-kijitora-ridgewood-ny-ridgewood-279-st-nichola-791f76",
-   "brand:web-kijitora-e14th-ny-new-york-534-east-14th-stree-1ea3c2"
-  ],
-  "regions": {
-   "triangle": {
-    "feed": 0,
-    "story": 0
-   }
-  },
-  "feat": {
-   "shop": "brand:web-northeast-tea-house-mn-minneapolis-224-e-henne-822c8f",
-   "metro": "MN/minneapolis",
-   "city": "NY/new-york"
-  },
-  "styles": {
-   "feed": [
-    "sticker",
-    "diner"
-   ],
-   "story": [
-    "editorial",
-    "comic"
-   ]
-  }
- },
- "2026-11-29": {
-  "brands": [
-   "cristalesdelrio",
-   "dangomatchaxlittlevscafe",
-   "longevitycitiesmatchawalk",
-   "longevityphiladelphia",
-   "matchamamibar",
-   "matchapandacaferittenhouse",
-   "matsumatcha.usa",
-   "midorimatcha",
-   "nanasgreentea_usa",
-   "readtalltales",
-   "tatyscoffee",
-   "teamaster.la"
-  ],
-  "shops": [
-   "brand:web-taty-s-specialty-coffee-tea-ca-westminster-642-4e02cb",
-   "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
-   "brand:web-matsu-matcha-ca-los-angeles-547-s-western-ave-13aa5d",
-   "brand:web-midori-matcha-cafe-ca-los-angeles-123-astronau-bf1078",
-   "brand:web-tea-master-matcha-cafe-green-tea-shop-ca-los-a-fcffef",
-   "brand:web-matsu-matcha-ca-los-angeles-107-japanese-villa-6e6466"
-  ],
-  "regions": {
-   "triangle": {
-    "feed": 0,
-    "story": 0
-   }
-  },
-  "feat": {
-   "shop": "brand:web-nana-s-green-tea-hi-honolulu-2250-kalakaua-ave-6980bb",
-   "metro": "HI/honolulu",
-   "city": "CA/los-angeles"
-  },
-  "styles": {
-   "feed": [
-    "neon",
-    "washi"
-   ],
-   "story": [
-    "sticker",
-    "frost"
-   ]
-  }
- },
- "2026-11-30": {
-  "brands": [
-   "bricesbakery",
-   "centralmatcha",
-   "kettltea",
-   "matchaful",
-   "matchaintulsa",
-   "qatra.coffee",
-   "sweethutbakerycafe"
-  ],
-  "shops": [
-   "brand:web-sweet-hut-bakery-cafe-ga-atlanta-935-peachtree-9a6c48",
-   "brand:web-brice-s-coffee-bake-house-ok-tulsa-8929-south-649a1f",
-   "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
-   "brand:web-matchaful-williamsburg-ny-brooklyn-92-berry-st-b5a202",
-   "osm:node/2268954021",
-   "brand:web-kettl-matcha-sen-mon-ten-ny-brooklyn-38-norman-05a9ef",
-   "brand:web-matchaful-clinton-hill-culinary-lab-ny-brookly-fb4266"
-  ],
-  "regions": {
-   "triangle": {
-    "feed": 0,
-    "story": 0
-   }
-  },
-  "feat": {
-   "shop": "brand:web-qatra-specialty-coffee-tx-san-antonio-7302-lou-a1746d",
-   "metro": "TX/san-antonio",
-   "city": "NY/brooklyn"
-  },
-  "styles": {
-   "feed": [
-    "neon",
-    "washi"
-   ],
-   "story": [
-    "frost",
-    "comic"
-   ]
-  }
- }
 }

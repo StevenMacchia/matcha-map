@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"mizubateaco","upcoming":[],"drinks":[],"price":null,"story":"#MatchaMoment ®✨🍵✨ Mizuba Matcha: Your trusted source of pure & organic Japanese Matcha Green Tea"});
+mmBrandExtra({"v":1,"brand":"mizubateaco","upcoming":[{"id":"e89c20765ece","day":"Monday, Nov 30","time":"11:59 PM","place":"Portland, OR","url":"/e/e89c20765ece/","map":"/?event=e89c20765ece"}],"drinks":[],"price":null,"story":"#MatchaMoment ®✨🍵✨ Mizuba Matcha: Your trusted source of pure & organic Japanese Matcha Green Tea"});

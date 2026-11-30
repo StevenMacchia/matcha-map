@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Spark by Hilton Summerville pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0633f4d3fb0d@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261130T182506Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Matcha Making Class: Ugly Christmas Sweater Edition
+LOCATION:Spark by Hilton Summerville\, 220 Holiday Drive\, Summerville\, SC
+DESCRIPTION:It's the most wonderful time of the year… to sip matcha! Join
+  us for a festive twist on our signature Matcha Making Class!\nLikely\, no
+ t fully confirmed.\nMore: https://matchamap.app/e/0633f4d3fb0d/
+URL:https://matchamap.app/e/0633f4d3fb0d/
+GEO:33.042903;-80.154958
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

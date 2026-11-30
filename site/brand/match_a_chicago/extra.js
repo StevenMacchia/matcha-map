@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"match_a_chicago","upcoming":[],"drinks":[],"price":null,"story":"Collective with a permanent West Town cafe; posts collabs and cocktail nights."});
+mmBrandExtra({"v":1,"brand":"match_a_chicago","upcoming":[],"drinks":[],"price":null,"story":"\"Every Shade Finds Its Match\" • 1857 W Chicago Ave (West town) • 73 E Jackson Blvd. (The Loop) • Lakeview Coming soon."});

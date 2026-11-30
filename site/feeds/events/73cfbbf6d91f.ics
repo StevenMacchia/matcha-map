@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Alma Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:73cfbbf6d91f@matchamap-cu7.pages.dev
+DTSTAMP:20261130T182506Z
+LAST-MODIFIED:20261130T182506Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Alma Matcha pop-up at The Atelier
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:Snow crab with matcha mayo. Bluefin tuna and sotosake neat. Och
+ azuke in hojicha dashi. Crispy pork belly. Poached pear with white chocola
+ te hojicha mousse.\nMenu: cookie\, cold foam\, hojicha\, chocolate\, pear 
+ yuzu matcha\, coconut\, cucumber\, watermelon\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/73cfb
+ bf6d91f/
+URL:https://matchamap.app/e/73cfbbf6d91f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

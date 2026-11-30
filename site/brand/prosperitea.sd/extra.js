@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"prosperitea.sd","upcoming":[],"drinks":[{"slug":"strawberry","name":"Strawberry","art":"/art/drinks/strawberry.svg"}],"price":null,"story":"Bringing you a cultivated tea experience 🍵Mondays @phogago.sd 🍵Wed/Thursdays @relicbakery 🫖 DM or email for catering/popups"});
+mmBrandExtra({"v":1,"brand":"prosperitea.sd","upcoming":[],"drinks":[],"price":null,"story":"Bringing you a cultivated tea experience 🍵Mondays @phogago.sd 🍵Wed/Thursdays @relicbakery 🫖 DM or email for catering/popups"});
