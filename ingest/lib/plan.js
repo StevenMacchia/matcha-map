@@ -4,7 +4,7 @@ import * as wlib from "./watchlist.js";
 import { runAllowance, HOURLY_LIMIT, HASHTAG_LIMIT, WINDOW_MS, USAGE_KEYS, usagePct, usageTop, USAGE_START_MAX, USAGE_PLAN_MAX, APP_USAGE_STOP, USAGE_CLEAR, CLEAN_RUNS } from "../adapters/instagram-graph.js";
 
 export const RUNS_PER_DAY = 24; // the Windows scheduled task runs `npm run watch` at :25 every hour (the daily run's own watch step takes one slot)
-export const PACING = "hourly at :25; a 62-minute window, capped at 180; the last hourly run's calls leave within 5 minutes and the run waits for them once, up front; under 40 calls the run skips Graph; a probe reads Meta's X-App-Usage first: at 70% or more no Graph work, else the run is sized to keep the highest number under 85% and ends its Graph work at a 75% reading; Meta's stop (or an 85% reading) holds Graph until the next hourly run, a usage stop until a probe reads under 60%; the cost of a call is the highest measured in the last day, and after a stop the plan is halved until two runs in a row end without one; the full read (25 posts, pictures) only for watching brands with a recent hit or an upcoming event, 12 posts and four fields for the rest; the daily run's watch step reads no Graph";
+export const PACING = "hourly at :25; a 62-minute window, capped at 180; the last hourly run's calls leave within 5 minutes and the run waits for them once, up front; under 40 calls the run skips Graph; a probe reads Meta's usage first (X-App-Usage and X-Business-Use-Case-Usage, the higher of each number; a regain time Meta gives holds Graph at least that long): at 70% or more no Graph work, else the run is sized to keep the highest number under 85% and ends its Graph work at a 75% reading; Meta's stop (or an 85% reading) holds Graph until the next hourly run, a usage stop until a probe reads under 60%; the cost of a call is the highest measured in the last day, and after a stop the plan is halved until two runs in a row end without one; the full read (25 posts, pictures) only for watching brands with a recent hit or an upcoming event, 12 posts and four fields for the rest; the daily run's watch step reads no Graph";
 
 // ---- pacing -----------------------------------------------------------------------------------
 // Meta allows HOURLY_LIMIT (200) calls in a rolling hour; we keep SPARE (20) for hand runs, so no window may hold more than 180. A window is
@@ -111,6 +111,7 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
   const cap = HOURLY_LIMIT - SPARE;
   let spent = 0, waited = 0, allowance = 0, skip = null, first = null, byUsage = null, cost = null, probeError = null, stopped = null, learned = null;
   let usageWait = 0, credit = 0, paced = 0, probed = false, probeInfo = null, halved = null, cleanAfter = undefined;
+  const answers = {};
   const ours = () => rate.calls(2 * HOUR); // a reading's calls can be up to two hours old
   cost = rate.usageCost?.() || DEFAULT_COST;
   let napAt = 0; // when the run last woke from a wait
@@ -167,6 +168,9 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
     get paced() { return paced; },
     get credit() { return credit; },
     get probeInfo() { return probeInfo; },
+    get answers() { return answers; },
+    // Each answer's usage headers, tallied for the run's log line (rung 8), and passed on to the rate file's per-kind record.
+    noteAnswer(kind, names) { const key = `${kind}: ${names.join(" + ") || "none"}`; answers[key] = (answers[key] || 0) + 1; rate.noteAnswer?.(kind, names); },
     get halved() { return halved; },
     get cleanAfter() { return cleanAfter; },
     async prepare() {
@@ -269,6 +273,8 @@ export function usageLine(pc, rate = pc) {
   const parts = [`app usage: last reading ${fmtUsage(u)}, highest ${u.top || usageTop(u)} at ${new Date(u.at).toISOString().slice(11, 16)}Z`];
   if (pc.first) parts.push(`${pc.usageWait ? `waited ${Math.round(pc.usageWait / 1000)} s for our last run's calls to leave Meta's hour, then the ` : ""}${pc.first.stored ? `probe had no reading (Meta usage headers on its answer: ${pc.probeInfo?.headers?.join(", ") || "none"}), so the run planned on the last reading, ${pc.first.read}% at ${new Date(pc.first.readAt).toISOString().slice(11, 16)}Z, about` : "probe read"} ${pc.first.pct}%${pc.first.stored ? " by then" : ""}${pc.byUsage != null ? `, ${pc.byUsage} calls of usage room at ${pc.cost} points a call${pc.credit ? ` (${pc.credit} of them for our calls that leave Meta's hour during the run)` : ""}` : ""}`);
   if (!pc.first && pc.probeInfo && !pc.probeInfo.reading) parts.push(`the probe's answer carried no X-App-Usage (Meta usage headers on it: ${pc.probeInfo.headers?.join(", ") || "none"})`);
+  if (pc.first && !pc.first.stored && pc.probeInfo?.from?.length) parts.push(`the probe's reading came from ${pc.probeInfo.from.join(" and ")}`);
+  if (pc.answers && Object.keys(pc.answers).length) parts.push(`usage headers on the run's answers: ${Object.entries(pc.answers).map(([k, n]) => `${k} ${n}`).join("; ")}`);
   if (pc.paced) parts.push(`paced ${Math.round(pc.paced / 1000)} s near ${USAGE_PLAN_MAX}%`);
   if (pc.stopped) parts.push(`stopped ${pc.stopped.projected ? `by projection at ${pc.stopped.pct}% (last reading ${r1(pc.stopped.read)}%)` : `at ${pc.stopped.pct}%`} after ${pc.spent} calls`);
   if (pc.halved) parts.push(`plan halved after the stop at ${new Date(pc.halved.since).toISOString().slice(11, 16)}Z (${pc.halved.from} to ${Math.floor(pc.halved.from / 2)} calls; ${pc.cleanAfter === undefined ? "this run does not count toward lifting it" : pc.cleanAfter === null ? `lifted: ${CLEAN_RUNS} runs in a row without a stop` : `${pc.cleanAfter.clean} of ${CLEAN_RUNS} runs without a stop`})`);

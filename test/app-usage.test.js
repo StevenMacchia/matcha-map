@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import graphAdapter, { createRate, graph, probeUsage, Stop, appUsageAll, usageTop, usagePct, USAGE_KEYS, nextRunStart, stopMs, COOLDOWN_MS, USAGE_START_MAX, USAGE_PLAN_MAX, APP_USAGE_STOP, USAGE_CLEAR, MEDIA_LIGHT, MEDIA_FULL } from "../ingest/adapters/instagram-graph.js";
+import graphAdapter, { createRate, graph, probeUsage, Stop, appUsageAll, bucUsage, usageDetail, urlBusinessId, usageTop, usagePct, USAGE_KEYS, nextRunStart, stopMs, COOLDOWN_MS, USAGE_START_MAX, USAGE_PLAN_MAX, APP_USAGE_STOP, USAGE_CLEAR, MEDIA_LIGHT, MEDIA_FULL } from "../ingest/adapters/instagram-graph.js";
 import { createPacer, usageLine, skipLine, DEFAULT_COST, planWatch, formatPlan } from "../ingest/lib/plan.js";
 import * as wl from "../ingest/lib/watchlist.js";
 
@@ -353,4 +353,71 @@ test("dry plan: a halving after a stop shows, and the plan is half", () => {
   const p = planWatch({ accounts, now, usage: { ...READ_0130, pct: 18.4, read: 85, top: "total_time", cost: 0.75, credit: 24, halve: { since: READ_0130.at, clean: 0 } } });
   assert.deepEqual([p.full, p.allowance], [112, 56]);
   assert.match(formatPlan(p), /halved: Meta stopped a run at 01:30Z, so this run plans 56 of 112 calls \(0 of 2 runs in a row without a stop so far\)/);
+});
+
+// ---- rung 8 (2026-11-30): X-Business-Use-Case-Usage ---------------------------------------------------------------------------------
+// The 02:25Z probe's answer carried x-business-use-case-usage and no x-app-usage; its account reads carried x-app-usage (call_count 31, total_time
+// 31 at 02:25Z in usage_log). Rung 7 kept header names only, so the text here is Meta's documented shape, not a copy: an object keyed by business
+// id, each an array of {type, call_count, total_cputime, total_time, estimated_time_to_regain_access (minutes)}.
+const buc = (rows, id = C.id) => JSON.stringify({ [id]: rows });
+const row = (call_count, total_time, total_cputime = 0, regain = 0, type = "instagram") => ({ type, call_count, total_cputime, total_time, estimated_time_to_regain_access: regain });
+const hdrs = (h) => ({ get: (k) => h[k] ?? null });
+const answer = (h, body = { id: C.id }) => ({ ok: true, status: 200, headers: hdrs(h), json: async () => body });
+
+test("x-business-use-case-usage: our id's rows, the highest of each number, the regain time; every row when it has no key for our id", () => {
+  const one = bucUsage(hdrs({ "x-business-use-case-usage": buc([row(12, 9, 3)]) }), C.id);
+  assert.deepEqual(one, { call_count: 12, total_time: 9, total_cputime: 3, regain: 0, types: ["instagram"], ours: true });
+  const two = bucUsage(hdrs({ "x-business-use-case-usage": JSON.stringify({ [C.id]: [row(12, 9, 3), row(4, 40, 2, 0, "pages")], "999": [row(99, 99, 99)] }) }), C.id);
+  assert.deepEqual([two.call_count, two.total_time, two.total_cputime, two.types], [12, 40, 3, ["instagram", "pages"]], "the other business's row is not ours");
+  const other = bucUsage(hdrs({ "x-business-use-case-usage": buc([row(20, 30, 1, 7)], "555") }), C.id);
+  assert.deepEqual([other.total_time, other.regain, other.ours], [30, 7 * 60000, false], "no key for our id: every row counts");
+  for (const bad of ["", "not json", "[]", "{}", JSON.stringify({ [C.id]: [{ type: "instagram" }] })]) assert.equal(bucUsage(hdrs({ "x-business-use-case-usage": bad }), C.id), null, bad);
+  // both headers: each number is the higher of the two
+  const d = usageDetail(hdrs({ "x-app-usage": JSON.stringify(u(31, 31, 0)), "x-business-use-case-usage": buc([row(5, 44, 8)]) }), C.id);
+  assert.deepEqual(d.u, u(31, 44, 8));
+  assert.deepEqual([d.names, d.from], [["x-app-usage", "x-business-use-case-usage"], ["x-app-usage", "x-business-use-case-usage"]]);
+  assert.deepEqual(appUsageAll(hdrs({ "x-business-use-case-usage": buc([row(5, 44, 8)]) }), C.id), u(5, 44, 8));
+  assert.equal(urlBusinessId(`https://graph.facebook.com/v21.0/${C.id}?fields=id&access_token=t`), C.id);
+  assert.equal(urlBusinessId(`https://graph.facebook.com/v21.0/ig_hashtag_search?user_id=${C.id}&q=x`), C.id);
+  assert.equal(urlBusinessId(`https://graph.facebook.com/v21.0/178400/recent_media?user_id=${C.id}&fields=caption`), "178400");
+});
+
+test("fixture 02:25Z: the probe's x-business-use-case-usage is the run's first reading, the account reads' x-app-usage follow, and the log names both", async () => {
+  const s = setup("f0225", "2026-11-30T02:25:00Z");
+  let n = 0;
+  const http = async (url) => {
+    n++;
+    if (/fields=id&/.test(url)) return answer({ "x-business-use-case-usage": buc([row(4, 6, 1)]) });
+    return answer({ "x-app-usage": JSON.stringify(u(20 + n * 0.2, 20 + n * 0.2, 0)) }, { business_discovery: { media: { data: [] } } });
+  };
+  const pc = createPacer(s.rate, { start: s.clock.t, now: () => s.clock.t, sleep: async (ms) => { s.clock.t += ms; }, probe: () => probeUsage(C, s.rate, http) });
+  await pc.prepare();
+  assert.deepEqual([pc.skip, pc.first.stored, pc.first.pct, pc.first.top], [null, undefined, 6, "total_time"]);
+  const p = s.rate.lastProbe();
+  assert.deepEqual([p.reading, p.headers, p.from, p.buc], [true, ["x-business-use-case-usage"], ["x-business-use-case-usage"], { types: ["instagram"], ours: true, call_count: 4, total_time: 6, total_cputime: 1, regain_min: 0 }]);
+  for (let i = 0; i < 10; i++) { await graph(`https://graph.facebook.com/v21.0/${C.id}?fields=business_discovery.username(brand${i})`, pc, http); s.clock.t += 600; }
+  pc.finish();
+  const line = usageLine(pc, s.rate);
+  assert.match(line, /probe read 6%.*the probe's reading came from x-business-use-case-usage; usage headers on the run's answers: discovery: x-app-usage 10/);
+  assert.deepEqual(s.rate.answerHeaders().discovery.headers, ["x-app-usage"]);
+  assert.deepEqual(s.rate.answerHeaders().probe.headers, ["x-business-use-case-usage"]);
+  assert.deepEqual(s.rate.usageLog().map((x) => x.from[0]), ["x-business-use-case-usage", ...Array(10).fill("x-app-usage")]);
+});
+
+test("estimated_time_to_regain_access: Meta's throttle stops the run and holds at least that long, past the next hourly run", async () => {
+  const s = setup("regain", "2026-11-29T19:25:00Z");
+  const t0 = s.clock.t;
+  // the third answer says access returns in 90 minutes, with no error
+  const seq3 = [answer({ "x-app-usage": JSON.stringify(u(5, 10)) }), answer({ "x-app-usage": JSON.stringify(u(5, 11)) }), answer({ "x-app-usage": JSON.stringify(u(5, 12)) }), answer({ "x-app-usage": JSON.stringify(u(5, 12)), "x-business-use-case-usage": buc([row(30, 40, 5, 90)]) }), answer({})];
+  let i = 0;
+  const r = await run(s, "2026-11-29T19:25:00Z", async () => seq3[Math.min(i++, seq3.length - 1)], { step: 0 });
+  assert.equal(r.pc.spent, 3);
+  assert.equal(s.rate.cooldownUntil(), t0 + 90 * 60000, "90 minutes, not the 20:24 the stop alone would hold");
+  assert.match(s.rate.cooldownWhy(), /Meta throttles the business use case \(app usage 40%, total_time\), Meta says access returns in 90 min/);
+  // a code 4 with a regain time holds at least as long as Meta says
+  const s2 = setup("regain4", "2026-11-29T20:20:00Z");
+  const http = async () => ({ ok: false, status: 400, headers: hdrs({ "x-business-use-case-usage": buc([row(100, 100, 10, 30)]) }), json: async () => ({ error: { code: 4, message: "Application request limit reached" } }) });
+  await assert.rejects(graph(`https://graph.facebook.com/v21.0/${C.id}?fields=x`, s2.rate, http), Stop);
+  assert.equal(s2.rate.cooldownUntil(), Date.parse("2026-11-29T20:50:00Z"));
+  assert.match(s2.rate.cooldownWhy(), /code 4, app usage 100% \(call_count\), Meta says access returns in 30 min/);
 });

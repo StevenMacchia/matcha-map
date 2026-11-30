@@ -68,17 +68,47 @@ export const USAGE_CLEAR = 60;
 export const COST_KEEP_MS = 24 * HOUR; // the cost a run plans on is the highest one measured in the last day
 export const CLEAN_RUNS = 2; // after a stop the plan is halved until this many runs in a row end without one
 export const USAGE_LOG_MAX = 600; // readings kept in ig-rate.json usage_log (two hours of runs is about 400)
-// Meta's usage headers, by name: the probe logs which of them its answer carried (on 2026-11-30 00:25Z and 01:25Z it carried no X-App-Usage).
+// Meta's usage headers, by name: every answer logs which of them it carried (on 2026-11-30 the probe's carried X-Business-Use-Case-Usage only).
 export const USAGE_HEADERS = ["x-app-usage", "x-business-use-case-usage", "x-ad-account-usage"];
-export function appUsageAll(headers) {
+const appHeader = (headers) => {
   try {
     const h = headers?.get?.("x-app-usage");
     if (!h) return null;
     const j = JSON.parse(h);
-    if (!USAGE_KEYS.some((k) => k in j)) return null;
+    if (!j || !USAGE_KEYS.some((k) => k in j)) return null;
     return Object.fromEntries(USAGE_KEYS.map((k) => [k, Math.max(0, +j[k] || 0)]));
   } catch { return null; }
+};
+// Rung 8 (2026-11-30): X-Business-Use-Case-Usage, Meta's business-use-case limit: a JSON object keyed by business id, each an array of
+// {type, call_count, total_cputime, total_time, estimated_time_to_regain_access (minutes)}. The 02:25Z probe's answer carried this one and no
+// X-App-Usage. Our id's rows (the id in the call's url); when the header has no key for it, every row, since the header only speaks of this
+// token's businesses. -> {call_count, total_time, total_cputime (the highest of the rows), regain (ms, the highest), types, ours} or null.
+export function bucUsage(headers, id = null) {
+  try {
+    const h = headers?.get?.("x-business-use-case-usage");
+    if (!h) return null;
+    const j = JSON.parse(h);
+    if (!j || typeof j !== "object" || Array.isArray(j)) return null;
+    const keys = Object.keys(j), ours = id != null && keys.includes(String(id));
+    const rows = (ours ? [String(id)] : keys).flatMap((k) => (Array.isArray(j[k]) ? j[k] : [])).filter((r) => r && typeof r === "object" && USAGE_KEYS.some((k) => k in r));
+    if (!rows.length) return null;
+    const nums = Object.fromEntries(USAGE_KEYS.map((k) => [k, Math.max(0, ...rows.map((r) => +r[k] || 0))]));
+    return { ...nums, regain: Math.max(0, ...rows.map((r) => +r.estimated_time_to_regain_access || 0)) * 60000, types: [...new Set(rows.map((r) => r.type).filter(Boolean))], ours };
+  } catch { return null; }
 }
+// Everything an answer's headers say: the reading (per number the highest of X-App-Usage and our X-Business-Use-Case-Usage rows), the regain
+// time, and which usage headers were there.
+export function usageDetail(headers, id = null) {
+  const app = appHeader(headers), buc = bucUsage(headers, id);
+  const names = USAGE_HEADERS.filter((k) => headers?.get?.(k));
+  const u = app || buc ? Object.fromEntries(USAGE_KEYS.map((k) => [k, Math.max(app?.[k] || 0, buc?.[k] || 0)])) : null;
+  return { u, regain: buc?.regain || 0, names, from: [app && "x-app-usage", buc && "x-business-use-case-usage"].filter(Boolean), buc };
+}
+export const appUsageAll = (headers, id = null) => usageDetail(headers, id).u;
+// The business id a Graph url speaks for: the node right after the version (business discovery, the probe), or user_id (hashtag calls).
+export const urlBusinessId = (url) => /\/v\d+\.\d+\/(\d+)(?:[/?]|$)/.exec(String(url))?.[1] || /[?&]user_id=(\d+)/.exec(String(url))?.[1] || null;
+// What kind of call a url is, for the per-answer header tally.
+export const callKind = (url) => (/[?&]fields=id(&|$)/.test(url) ? "probe" : /business_discovery/.test(url) ? "discovery" : /ig_hashtag_search/.test(url) ? "hashtag search" : /\/(recent|top)_media/.test(url) ? "hashtag media" : "other");
 // The highest of the three, and which one it is.
 export const usagePct = (u) => (u ? Math.max(...USAGE_KEYS.map((k) => +u[k] || 0)) : null);
 export const usageTop = (u) => (u ? USAGE_KEYS.reduce((b, k) => ((+u[k] || 0) > (+u[b] || 0) ? k : b), USAGE_KEYS[0]) : null);
@@ -110,7 +140,8 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     // kind "code" (Meta refused) or "usage" (a reading of APP_USAGE_STOP): a usage stop also holds after cooldown_until until a probe reads under USAGE_CLEAR.
     cooldown(ms = COOLDOWN_MS, why = "", kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + ms, cooldown_why: String(why).slice(0, 120), cooldown_kind: kind }); },
     // A stop also halves the plan of the runs after it until two runs in a row end without one (halve; ingest/lib/plan.js createPacer).
-    stop(why, kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + stopMs(now()), cooldown_why: String(why).slice(0, 120), cooldown_kind: kind, halve: { since: now(), clean: 0 } }); },
+    // minMs: Meta's estimated_time_to_regain_access, when it said one; the hold is at least that.
+    stop(why, kind = "code", minMs = 0) { const o = read(); write({ ...o, cooldown_until: now() + Math.max(stopMs(now()), minMs),  cooldown_why: String(why).slice(0, 120), cooldown_kind: kind, halve: { since: now(), clean: 0 } }); },
     // A stop written before rung 7 (cooldown_kind, no halve) counts as one: the first rung-7 run is halved too. Read only (the dry plan calls it);
     // clearHold() and noteCleanRun() write it.
     halve() { return withHalve(read()).halve || null; },
@@ -129,7 +160,7 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
       if (typeof u === "number") u = { call_count: u, total_time: 0, total_cputime: 0 };
       const o = read(), t = now();
       const nums = Object.fromEntries(USAGE_KEYS.map((k) => [k, +u[k] || 0]));
-      const log = [...(o.usage_log || []).filter((x) => t - x.at < 2 * HOUR), { at: t, ...(sent != null ? { sent } : {}), ...nums }].slice(-USAGE_LOG_MAX);
+      const log = [...(o.usage_log || []).filter((x) => t - x.at < 2 * HOUR), { at: t, ...(sent != null ? { sent } : {}), ...nums, ...(u.from ? { from: u.from } : {}) }].slice(-USAGE_LOG_MAX);
       write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t, ...(sent != null ? { sent } : {}), ...(seq != null ? { seq } : {}) }, usage_log: log });
     },
     lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
@@ -139,6 +170,9 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     usageLog(ms = 2 * HOUR) { return (read().usage_log || []).filter((x) => now() - x.at < ms); },
     // What the last probe's answer carried: {at, reading (true/false), headers: the names of Meta's usage headers on it}. Names only, no values.
     noteProbe(p) { const o = read(); write({ ...o, probe_last: { at: now(), ...p } }); },
+    // The usage headers the last answer of each kind carried (probe, discovery, hashtag search, hashtag media, other): names only.
+    noteAnswer(kind, names) { const o = read(); write({ ...o, answer_headers: { ...(o.answer_headers || {}), [kind]: { at: now(), headers: names } } }); },
+    answerHeaders() { return read().answer_headers || {}; },
     lastProbe() { return read().probe_last || null; },
     // Points of the highest usage number one call adds: the high end of what the runs of the last COST_KEEP_MS measured (ingest/lib/plan.js
     // createPacer finish), not their mean. null until a run has measured one (a rung-6 file's single per_call stands until then).
@@ -255,13 +289,15 @@ export async function graph(url, rate, http, opts = {}) {
   const sent = rate.now?.() ?? Date.now(), seq = rate.seq?.() ?? null;
   const r = await http(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
   const j = await r.json().catch(() => ({}));
-  const u = appUsageAll(r.headers), pct = usagePct(u);
-  if (u) rate.noteUsage?.(u, sent, seq);
-  opts.onUsage?.(u, r.headers);
+  const d = usageDetail(r.headers, urlBusinessId(url)), u = d.u, pct = usagePct(u);
+  const regainWhy = d.regain ? `, Meta says access returns in ${Math.round(d.regain / 60000)} min` : "";
+  if (u) rate.noteUsage?.({ ...u, from: d.from }, sent, seq);
+  rate.noteAnswer?.(callKind(url), d.names);
+  opts.onUsage?.(u, r.headers, d);
   if (!r.ok || j.error) {
     const e = j.error || {};
     if ([4, 17, 80002].includes(e.code)) {
-      rate.stop?.(`code ${e.code}${u ? `, app usage ${pct}% (${usageTop(u)})` : ""}`, "code");
+      rate.stop?.(`code ${e.code}${u ? `, app usage ${pct}% (${usageTop(u)})` : ""}${regainWhy}`, "code", d.regain);
       throw new Stop(`Instagram Graph: Meta rate limit (code ${e.code}); stopping, no Graph call until ${rate.cooldownUntil?.() ? new Date(rate.cooldownUntil()).toISOString() : "the next run"}`);
     }
     const own = ownIdFailure(e, url);
@@ -281,15 +317,18 @@ export async function graph(url, rate, http, opts = {}) {
     throw err;
   }
   // Meta says the app is near its limit: this answer is kept, and the usage stop makes the next take() say no, so the run stops before Meta refuses.
-  if (pct != null && pct >= APP_USAGE_STOP) rate.stop?.(`app usage ${pct}% (${usageTop(u)})`, "usage");
+  // estimated_time_to_regain_access over 0: Meta is throttling the business now, so the run stops and holds at least that long.
+  if (d.regain > 0) rate.stop?.(`Meta throttles the business use case${u ? ` (app usage ${pct}%, ${usageTop(u)})` : ""}${regainWhy}`, "code", d.regain);
+  else if (pct != null && pct >= APP_USAGE_STOP) rate.stop?.(`app usage ${pct}% (${usageTop(u)})`, "usage");
   return j;
 }
 
-// The cheapest call there is: our own id, fields=id. Its only use is the X-App-Usage header. -> the reading, or null when Meta sent none.
+// The cheapest call there is: our own id, fields=id. Its only use is its usage headers. -> the reading, or null when Meta sent none. The probe's
+// record keeps the shape of a business-use-case header (its types and numbers, whether it was keyed by our id), not the text or the ids.
 export async function probeUsage(c, rate, http = fetch) {
-  let got = null, names = [];
-  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u, h) => { got = u; names = USAGE_HEADERS.filter((k) => h?.get?.(k)); } });
-  rate.noteProbe?.({ reading: !!got, headers: names });
+  let got = null, d = null;
+  await graph(`${BASE}/${c.id}?fields=id&access_token=${c.token}`, rate, http, { probe: true, onUsage: (u, h, det) => { got = u; d = det; } });
+  rate.noteProbe?.({ reading: !!got, headers: d?.names || [], from: d?.from || [], ...(d?.buc ? { buc: { types: d.buc.types, ours: d.buc.ours, call_count: d.buc.call_count, total_time: d.buc.total_time, total_cputime: d.buc.total_cputime, regain_min: d.buc.regain / 60000 } } : {}) });
   return got;
 }
 
