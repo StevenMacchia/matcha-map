@@ -8573,6 +8573,433 @@
         "Hay Camp Brewing Company"
       ],
       "notes": "Handle read from the instagram.com/haycampbrewingco link on https://www.haycampbrewing.com. Address from the site. Downtown brewery whose events calendar listed a Night Market in The Showroom (Saturday Oct 24, 2026, 6-9pm) with over a dozen local vendors; one vendor event seen, so the repeat cadence is unconfirmed. /upcomingevents renders dated lines to the website adapter; no ICS (?format=ical returns HTML)."
+    },
+    {
+      "name": "BisMarket",
+      "handle": "bismarketnd",
+      "city": "Bismarck",
+      "state": "ND",
+      "address": "250 W Sweet Ave, Bismarck, ND",
+      "website": "https://bismarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://bismarket.com",
+      "source_url": "https://bismarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "BisMarket",
+        "Bis Market Bismarck"
+      ],
+      "notes": "Handle read from the instagram.com/bismarketnd link on https://bismarket.com. Address from the same page (250 W Sweet Ave, Kiwanis Park). Nonprofit all-North-Dakota-products market: 2025 had 105 registered vendors (farmers, crafters, bakers, beekeepers, florists, hot food) with a Meet Our Vendors page, summer season June to August, and the site says it hopes to return in 2026; days and hours are not on the site (listings say Saturdays 10am-1pm). The home page carries the dated season note and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Laughing Sun Brewing",
+      "handle": "laughingsunbrewing",
+      "city": "Bismarck",
+      "state": "ND",
+      "address": "1023 E Front Ave, Bismarck, ND 58504",
+      "website": "https://laughingsunbrewing.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://laughingsunbrewing.com/live-music-and-events/",
+      "source_url": "https://laughingsunbrewing.com/live-music-and-events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Laughing Sun Brewing",
+        "Laughing Sun Bismarck"
+      ],
+      "notes": "Handle read from the instagram.com/laughingsunbrewing link on https://laughingsunbrewing.com/. Address from the same site. Brewpub whose events page lists a Market Series at Laughing Sun Brewing: Vendor Market among live music and taproom events, and whose home page names Local Markets as a taproom event type. /live-music-and-events/ rendered dated lines to the website adapter; the ?ical=1 export answers an empty body, so no ICS."
+    },
+    {
+      "name": "Evanston Made",
+      "handle": "evanston_made",
+      "city": "Evanston",
+      "state": "IL",
+      "address": "822 Dempster St, Evanston, IL 60202",
+      "website": "https://evanstonmade.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://evanstonmade.org/upcoming-evanston-made-events/",
+      "source_url": "https://evanstonmade.org/upcoming-evanston-made-events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Evanston Made",
+        "Evanston Made Holiday Market"
+      ],
+      "notes": "Handle read from the instagram.com/evanston_made link on https://evanstonmade.org. Address from the events page (822 Dempster St). Arts nonprofit with a member shop whose events page lists the 6th annual Holiday Market of members' art and handmade goods (Nov 20 to Dec 23, 2026 at 822 Dempster), First Saturdays, a Plein Air Festival with an art market and past Holiday Pop-up and farmers-market pop-ups. The events page rendered dated lines to the website adapter; /events/?ical=1 answers 403, so no ICS."
+    },
+    {
+      "name": "Hope Artiste Village",
+      "handle": "hopeartistevillage",
+      "city": "Pawtucket",
+      "state": "RI",
+      "address": "1005 Main St, Pawtucket, RI 02860",
+      "website": "https://www.hopeartistevillage.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://hopeartistevillage.com/events/",
+      "source_url": "https://www.hopeartistevillage.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Hope Artiste Village",
+        "Hope Events on Main"
+      ],
+      "notes": "Handle read from the instagram.com/hopeartistevillage link on https://www.hopeartistevillage.com. Address from the same site (1005 Main St). Mill complex of artist studios that hosts the indoor farmers market run by Farm Fresh RI (already listed under Providence), an International Market vendor call for Saturdays 11am-3pm, and ticketed tasting events (Hope Events on Main). /events/ rendered dated lines to the website adapter; /events/?ical=1 answers an empty body, so no ICS."
+    },
+    {
+      "name": "Uptown Ankeny Association",
+      "handle": "uptownankeny",
+      "city": "Ankeny",
+      "state": "IA",
+      "address": null,
+      "website": "https://www.uptownankeny.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.uptownankeny.org/farmers-market",
+      "source_url": "https://www.uptownankeny.org/farmers-market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Uptown Ankeny",
+        "Uptown Ankeny Farmers Market",
+        "Ankeny Farmers Market",
+        "Pumpkins & Pints Ankeny"
+      ],
+      "notes": "Handle read from the instagram.com/uptownankeny link on https://www.uptownankeny.org/events2 and the farmers market page. Downtown association (office 601 SW 3rd St) that runs the Uptown Ankeny Farmers Market, Saturdays 8am-noon, May 23 to Sept 26, 2026 at Ankeny Market & Pavilion Park (715 W 1st Street) with produce, baked goods, crafts and prepared-food vendors, a July 2 night market and fall events such as Pumpkins & Pints; multi-site, so no address. /farmers-market lists the dated season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Iowa City Downtown District",
+      "handle": "downtowniowacity",
+      "city": "Iowa City",
+      "state": "IA",
+      "address": null,
+      "website": "https://downtowniowacity.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtowniowacity.com/events/",
+      "source_url": "https://downtowniowacity.com/events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Iowa City Downtown District",
+        "Downtown Iowa City",
+        "Downtown Holiday Pop-Up Market Iowa City",
+        "Black Hawk Mini Park"
+      ],
+      "notes": "Handle read from the instagram.com/downtowniowacity link on https://downtowniowacity.com/events/. Downtown business district whose calendar lists the Downtown Holiday Pop-Up Market at Black Hawk Mini Park (Nov 27 to Dec 23, 2026, daily 11am-7pm, rotating local vendors such as Beno's Flowers, 223 Baby Co, The Honey Den Iowa and Wilson's Orchard), the Iowa City Farmers Market opening day and vendor trunk shows; multi-site, so no address. /events/ rendered dated lines to the website adapter; ?ical=1 answers 403, so no ICS."
+    },
+    {
+      "name": "Public Space One",
+      "handle": "p_s_won",
+      "city": "Iowa City",
+      "state": "IA",
+      "address": "229 N Gilbert St, Iowa City, IA 52245",
+      "website": "https://publicspaceone.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://publicspaceone.com/events",
+      "source_url": "https://publicspaceone.com/events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Public Space One",
+        "PS1 Iowa City",
+        "Art Market at Big Grove"
+      ],
+      "notes": "Handle read from the instagram.com/p_s_won link on https://publicspaceone.com. Address from the site (229 N Gilbert St). Arts nonprofit that organizes an Art Market with local artists at Big Grove's Iowa City taproom (Sat Dec 12, 2026, 11am-3pm, 1225 S Gilbert St; a listing says an earlier one had almost 30 artists); Big Grove itself has a brand-wide handle shared with its other taprooms, so it has no row. /events renders dated lines to the website adapter; Squarespace offers only per-event ical links, so no ICS."
+    },
+    {
+      "name": "Indian Creek Plaza",
+      "handle": "indiancreekplaza",
+      "city": "Caldwell",
+      "state": "ID",
+      "address": "120 S Kimball Ave, Caldwell, ID 83605",
+      "website": "https://indiancreekplaza.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://indiancreekplaza.com/calendar",
+      "source_url": "https://indiancreekplaza.com/calendar",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Indian Creek Plaza",
+        "Farm to Fork Farmers Market Caldwell",
+        "Tuesdays on the Creek",
+        "Caldwell Winter Wonderland market"
+      ],
+      "notes": "Handle read from the instagram.com/indiancreekplaza link on https://indiancreekplaza.com. Address from the site footer (120 S. Kimball). Downtown plaza that hosts the Tuesday Farm to Fork Farmers Market (5-8pm, May to September, 30+ vendors a week), Tuesdays on the Creek with food and craft vendors, a Winter Wonderland market of 60+ local artisans and a Mistletoe Market, with a vendor portal at /be-a-vendor. /calendar renders dated lines to the website adapter; Squarespace offers only per-event ical links, so no ICS."
+    },
+    {
+      "name": "Destination Caldwell",
+      "handle": "destination.caldwell",
+      "city": "Caldwell",
+      "state": "ID",
+      "address": null,
+      "website": "https://www.destinationcaldwell.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.destinationcaldwell.com/events-agenda/",
+      "source_url": "https://www.destinationcaldwell.com/farm-to-fork/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Destination Caldwell",
+        "Caldwell Farm to Fork Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/destination.caldwell link on https://www.destinationcaldwell.com. Downtown destination organization that publishes the Tuesday Farm to Fork Farmers Market (5-8pm, May 19 to Sept 29, 2026, a directory of 92 vendors) and the Winter and Mistletoe Markets, the same markets Indian Creek Plaza hosts (previous row), under its own account; multi-event, so no address. /events-agenda/ rendered dated lines to the website adapter; no ICS."
+    },
+    {
+      "name": "Historic Valley Junction Foundation",
+      "handle": "valleyjunction",
+      "city": "West Des Moines",
+      "state": "IA",
+      "address": "137 5th Street, West Des Moines, IA 50265",
+      "website": "https://valleyjunction.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://valleyjunction.com/upcoming-events/?ical=1",
+      "source_url": "https://valleyjunction.com/farmers-market/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Valley Junction",
+        "Historic Valley Junction",
+        "Valley Junction Farmers Market",
+        "Jingle in the Junction",
+        "Valley Junction Handmade Market"
+      ],
+      "notes": "Handle read from the instagram.com/valleyjunction link on https://valleyjunction.com. Address from the site (foundation office, 137 5th Street, in the district). Historic district foundation that runs the Valley Junction Farmers Market every Thursday 4-8pm, May through September, with 80+ weekly vendors, a Handmade Market on 1st and 3rd Thursdays May to August, and Jingle in the Junction. The Events Calendar export at /upcoming-events/?ical=1 parsed to a VCALENDAR with events on 2026-11-30 and is read by the ics adapter."
+    },
+    {
+      "name": "Swamp Rabbit Cafe & Grocery",
+      "handle": "swamprabbitcafe",
+      "city": "Greenville",
+      "state": "SC",
+      "address": "205 Cedar Lane Rd, Greenville, SC 29611",
+      "website": "https://www.swamprabbitcafe.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.swamprabbitcafe.com/events",
+      "source_url": "https://www.swamprabbitcafe.com/events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Swamp Rabbit Cafe",
+        "Swamp Rabbit Cafe & Grocery",
+        "Swamp Rabbit Holiday Flea"
+      ],
+      "notes": "Handle read from the instagram.com/swamprabbitcafe link on https://www.swamprabbitcafe.com. Address from the site (205 Cedar Lane Rd). Cafe and grocery whose events page lists a Holiday Flea of hand-selected local artisans on Saturdays 10am-3pm (Nov 28, Dec 5, 12 and 19, 2026) and recurring visiting vendors (a seafood truck on Fridays, a vegan food truck on Sundays, a mobile bookstore on first Fridays). /events renders dated lines to the website adapter; no ICS."
+    },
+    {
+      "name": "OMNI Brewing Co. Maple Grove",
+      "handle": "omnimaplegrove",
+      "city": "Maple Grove",
+      "state": "MN",
+      "address": "9462 Deerwood Lane, Maple Grove, MN",
+      "website": "https://www.omnibrewing.com/location/maple-grove",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.omnibrewing.com/location/maple-grove/upcoming-events",
+      "source_url": "https://www.omnibrewing.com/location/maple-grove",
+      "checked": "2026-11-30",
+      "aliases": [
+        "OMNI Brewing Maple Grove",
+        "OMNI Maple Grove"
+      ],
+      "notes": "Handle read from the instagram.com/omnimaplegrove link on https://www.omnibrewing.com (the Maple Grove taproom's own account, not the brewery-wide one). Address from the location page. Taproom whose page says its events include trivia, live music and pop-up shops; the upcoming-events page listed only trivia, music and parties for December 2026, so the evidence is thin. That page renders dated lines to the website adapter; no ICS."
+    },
+    {
+      "name": "Apex Farmers Market",
+      "handle": "apex_farmers_market",
+      "city": "Apex",
+      "state": "NC",
+      "address": null,
+      "website": "https://apexfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.apexfarmersmarket.com/market-schedule",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Apex Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/apex_farmers_market link on https://apexfarmersmarket.com. Every Saturday at The Depot in downtown Apex: April to October 8am-noon, November to March 9am-noon, with vendor lists posted on the schedule page; the only street address on the site is a mailing suite (122 N Salem St STE 201-J), so no address. The schedule page rendered no dated lines to our reader on 2026-11-30 and there is no ICS, so no schedule is given."
+    },
+    {
+      "name": "Appleton Downtown Inc",
+      "handle": "appletondowntown",
+      "city": "Appleton",
+      "state": "WI",
+      "address": null,
+      "website": "https://appletondowntown.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://appletondowntown.org/whats-happening/",
+      "source_url": "https://appletondowntown.org/whats-happening/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Appleton Downtown Inc",
+        "Appleton Downtown",
+        "Downtown Appleton Farm Market",
+        "Light the Night Market Appleton",
+        "Fox Den Mini Market"
+      ],
+      "notes": "Handle read from the instagram.com/appletondowntown link on https://appletondowntown.org. Downtown association (office 333 W College Ave) that runs the Downtown Appleton Farm Market, Saturdays 8am-12:30pm June to mid-October, the indoor Fox Den Mini Market at Fox Commons (10 E College Ave; Dec 12, Jan 30, Feb 20, Mar 27), Light the Night Market (May 21 and Oct 15, 2027) and holiday and artist markets; multi-site, so no address. /whats-happening/ is a long dated list read by the website adapter; no ICS found."
+    },
+    {
+      "name": "Noblesville Main Street",
+      "handle": "noblesvillemainstreet",
+      "city": "Noblesville",
+      "state": "IN",
+      "address": null,
+      "website": "https://www.noblesvillemainstreet.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.noblesvillemainstreet.org/2026-event-calendar",
+      "source_url": "https://www.noblesvillemainstreet.org/farmers-market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Noblesville Main Street",
+        "Noblesville Farmers Market",
+        "Federal Hill Commons market"
+      ],
+      "notes": "Handle read from the instagram.com/noblesvillemainstreet link on https://www.noblesvillemainstreet.org. Main Street organization (office 839 Conner Street) that runs the Noblesville Farmers Market, Saturdays 8am-noon, May 2 to Oct 10, 2026 at Federal Hill Commons with a 78-vendor list, Young Entrepreneur market days (Jun 13, Jul 11, Sep 12), First Fridays and a Holiday Market (Dec 12 at City Hall, 16 S 10th St); multi-site, so no address. /2026-event-calendar renders dated lines to the website adapter; ?ical=1 is disallowed by robots.txt, so no ICS."
+    },
+    {
+      "name": "Noblesville Creates",
+      "handle": "noblesvillecreates",
+      "city": "Noblesville",
+      "state": "IN",
+      "address": "107 S 8th Street, Noblesville, IN 46060",
+      "website": "https://www.noblesvillecreates.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.noblesvillecreates.org/upcoming-events/",
+      "source_url": "https://www.noblesvillecreates.org/upcoming-events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Noblesville Creates",
+        "Nickel Plate Arts"
+      ],
+      "notes": "Handle read from the instagram.com/noblesvillecreates link on https://www.noblesvillecreates.org. Address from the site (107 S 8th Street). Arts center (formerly Nickel Plate Arts) whose calendar lists a Holiday Heritage Market (Nov 7) among exhibits and classes; one market seen, so the evidence is thin. /upcoming-events/ renders dated lines to the website adapter; per-event ICS downloads only, so no feed."
+    },
+    {
+      "name": "Alvarium Beer Company",
+      "handle": "alvariumbeer",
+      "city": "New Britain",
+      "state": "CT",
+      "address": "365 John Downey Dr Suite B, New Britain, CT 06051",
+      "website": "https://alvariumbeer.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://alvariumbeer.com/events/",
+      "source_url": "https://alvariumbeer.com/events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Alvarium Beer Company",
+        "Alvarium Beer",
+        "Holidays at the Hive"
+      ],
+      "notes": "Handle read from the instagram.com/alvariumbeer link on https://alvariumbeer.com. Address from the site (365 John Downey Dr Suite B). Taproom whose events calendar lists Holidays at the Hive, Alvarium's Holiday Vendor Market (Dec 12, 2026), and craft nights with local makers (Maple Hill Makers, Dec 11). /events/ renders dated lines to the website adapter; ?ical=1 is disallowed by robots.txt, so no ICS."
+    },
+    {
+      "name": "New Britain ROOTS (Downtown Market Days)",
+      "handle": "newbritainroots",
+      "city": "New Britain",
+      "state": "CT",
+      "address": null,
+      "website": "https://newbritainroots.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://newbritainroots.org/market",
+      "source_url": "https://newbritainroots.org/market",
+      "checked": "2026-11-30",
+      "aliases": [
+        "New Britain ROOTS",
+        "ROOTS Mobile Market",
+        "Downtown Market Days New Britain"
+      ],
+      "notes": "Handle read from the instagram.com/newbritainroots link on https://newbritainroots.org. Food nonprofit that runs Downtown Market Days, Wednesdays 11am-2pm June to October at Central Park on Main Street, and a mobile market July to November; mostly produce, so a thin pop-up fit; a park block, so no address. /market states the season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Downtown Rogers Farmers Market",
+      "handle": "downtownrogersfarmersmarket",
+      "city": "Rogers",
+      "state": "AR",
+      "address": null,
+      "website": "https://www.downtownrogersfarmersmarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownrogersfarmersmarket.com/",
+      "source_url": "https://www.downtownrogersfarmersmarket.com/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Downtown Rogers Farmers Market",
+        "Rogers Local Food and Art Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtownrogersfarmersmarket link on https://www.downtownrogersfarmersmarket.com/. Saturdays 8am-1pm at Frisco Plaza (downtown) and Wednesdays 4-7:30pm at the Mt. Hebron Park pavilion, with local growers, makers and bakers and handmade goods; two sites, so no address; the site states no season (listings say May to October). The home page carries the market days and is read by the website adapter; vendors are on MarketSpread and there is no ICS."
+    },
+    {
+      "name": "Arlington Heights Farmers Market",
+      "handle": "arlingtonheightsfarmersmarket",
+      "city": "Arlington Heights",
+      "state": "IL",
+      "address": "110 W Fremont St, Arlington Heights, IL 60004",
+      "website": "https://www.arlingtonheightsfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.arlingtonheightsfarmersmarket.org",
+      "source_url": "https://www.arlingtonheightsfarmersmarket.org",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Arlington Heights Farmers Market",
+        "AH Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/arlingtonheightsfarmersmarket link on https://www.arlingtonheightsfarmersmarket.org. Address from the same page (Historical Museum lot, 110 W Fremont St). Saturdays 8am-noon, May 9 to Oct 17, 2026, run by the Arlington Heights Historical Museum with its own site and account; the page banner says closed for the 2026 season and advertises a Winter Market. The home page states the dated season and is read by the website adapter; no ICS."
+    },
+    {
+      "name": "Scranton Public Market",
+      "handle": "scrantonpublicmarket",
+      "city": "Scranton",
+      "state": "PA",
+      "address": "300 Lackawanna Ave, Scranton, PA",
+      "website": "https://scrantonpublicmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://scrantonpublicmarket.com",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Scranton Public Market"
+      ],
+      "notes": "Handle read from the instagram.com/scrantonpublicmarket link on https://scrantonpublicmarket.com. Address from the site (2nd floor of The Marketplace at Steamtown, 300 Lackawanna Ave). Year-round indoor public market of regional makers, bakers and culinary artists with a Meet Our Vendors page; its events page showed an empty upcoming list on 2026-11-30 (First Friday art walks mentioned without dates), so no schedule is given."
+    },
+    {
+      "name": "The Village of West Greenville",
+      "handle": "villagewgvl",
+      "city": "Greenville",
+      "state": "SC",
+      "address": null,
+      "website": "https://villagewgvl.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://villagewgvl.com/our-events",
+      "source_url": "https://villagewgvl.com/our-events",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Village of West Greenville",
+        "The Village WGVL",
+        "VilLive Artisan Market",
+        "Weirdo Market Greenville",
+        "Mill Village Night Market"
+      ],
+      "notes": "Handle read from the instagram.com/villagewgvl link on https://villagewgvl.com/our-events. Arts district association (office 1211 Pendleton Street) whose events page carries a Markets table: the monthly VilLive Artisan Market (Fridays 5-9pm at Pace Yard, 1238 Pendleton St), the first-Saturday Weirdo Market (May to December, 11am-4pm, about 75 vendors, run by Paper Moon Studios at Poe West, 556 Perry Ave), a Mill Village Night Market and a Village Holiday Market; several sites, so no address. /our-events rendered 39 dated lines to the website adapter (dates ran through October 2026 on 2026-11-30); Squarespace offers per-event ical links only."
+    },
+    {
+      "name": "Sweetwater Town Center",
+      "handle": "sweetwaterapex",
+      "city": "Apex",
+      "state": "NC",
+      "address": "1481 Richardson Rd, Apex, NC 27523",
+      "website": "https://sweetwatertowncenter.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://sweetwatertowncenter.com/news-and-events/",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Sweetwater Town Center",
+        "Sweetwater Apex",
+        "Sweetwater Event Lawn"
+      ],
+      "notes": "Handle read from the instagram.com/sweetwaterapex link on https://sweetwatertowncenter.com/. Address from the site (1481 Richardson Rd, Suite 109 is the office). Mixed-use town center whose Event Lawn hosts the MAKRS Market of local makers (Sat Nov 14, 2026, 11am-3pm per its news and events page) and the monthly Apex Underground Market run by the MAKRS Society (whose own @makrs account is shared across the Triangle, so the organizer has no row); the site has a Vendor and Sponsorship page. The events page said no upcoming events on 2026-11-30 and /events/?ical=1 returns HTML, so no schedule is given."
+    },
+    {
+      "name": "Firetrucker Brewery",
+      "handle": "firetruckerbrewery",
+      "city": "Ankeny",
+      "state": "IA",
+      "address": "716 SW 3rd Street, Ankeny, IA 50023",
+      "website": "https://www.firetrucker.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.firetrucker.com/calendar",
+      "source_url": "https://www.firetrucker.com/calendar",
+      "checked": "2026-11-30",
+      "aliases": [
+        "Firetrucker Brewery",
+        "Firetrucker Ankeny"
+      ],
+      "notes": "Handle read from the instagram.com/firetruckerbrewery link on https://www.firetrucker.com. Address from the site (716 SW 3rd Street, Uptown Ankeny). Taproom whose Squarespace calendar lists guest food vendor nights (Pho Wheels & Sushi, Sat Dec 5, 2026, 5-8pm) with bingo and trivia; a Sip & Shop craft show (Nov 28, 2026) appeared only on a craft listing, not on the calendar, so the vendor evidence is thin. /calendar renders dated lines to the website adapter; ?format=ical returns HTML."
     }
   ],
   "notFound": [
@@ -8642,6 +9069,15 @@
     "Parma, OH (hosts lane 4, 2026-11-30): Stearns Homestead farmers market (sells only its own produce, honey and eggs; handle officialstearnsfarm), The Shoppes at Parma (no events or vendor markets), Parma Bazaar (MarketSpread only, address listed as Cleveland), Big Creek Handmade Fest and Seven Hills markets (Parma Heights and Seven Hills, wrong city), Schnitz Ale and German Central (Eventbrite-style listings only); feed only (Parma Observer; Cleveland Scene covers the metro)",
     "Bloomington, IL (hosts lane 4, 2026-11-30): Downtown Bloomington Association Farmers' Market (year-round Saturdays and a third-Saturday indoor market at Grossinger Motors Arena per search snippets, but downtownbloomington.org answers 403 Access Denied to our fetcher on every page, so no handle or schedule can be read), Keg Grove Brewing (handle keggrovebrewco shared with its Morris location, brewery parties only), White Oak Brewing (no usable content, annual makers market only), DESTIHL (Normal, wrong city), Visit BN events (no makers markets, no ICS); feed only (WGLT Local News; WGLT index.rss has zero items, Pantagraph behind a token wall)",
     "Plymouth, MN (hosts lane 4, 2026-11-30): Plymouth Farmers Market, Plymouth Artisan Market, Hilde Performance Center and Plymouth Creek Center (city-run on plymouthmn.gov, page 403, no market handle), Luce Line Brewing (site 403 to our fetcher; a 2025 Mother's Day vendor event with 16 vendors appears in search snippets only, handle unconfirmed); feed only (Plymouth Magazine; Sun Sailor 429)",
-    "Rochester Hills, MI (hosts lane 4, 2026-11-30): Rochester Farmers Market, the downtown Makers Market and Kris Kringle Market (Rochester, wrong city), The Village of Rochester Hills (handle thevillageofrochesterhills, holiday and family events only), Yates Cider Mill (rotating weekend food vendors in September and October only, Instagram shared with the Lake Orion location), Meadow Brook Hall (Rochester address, no market events), Rochester Mills (Rochester); feed only (Rochester Media)"
+    "Rochester Hills, MI (hosts lane 4, 2026-11-30): Rochester Farmers Market, the downtown Makers Market and Kris Kringle Market (Rochester, wrong city), The Village of Rochester Hills (handle thevillageofrochesterhills, holiday and family events only), Yates Cider Mill (rotating weekend food vendors in September and October only, Instagram shared with the Lake Orion location), Meadow Brook Hall (Rochester address, no market events), Rochester Mills (Rochester); feed only (Rochester Media)",
+    "Schaumburg, IL (hosts lane 4, 2026-11-30): Schaumburg Farmers Market (village-run), Township Treasures (township account, first annual), Park District Holiday Market (first-time one-off), Prairie Arts Festival (annual), Woodfield Mall and Streets of Woodfield (sites would not load or do not resolve, no vendor market in search), Trickster Cultural Center (DNS failure), Schaumburg Boomers (events page missing), Mikerphone Brewing sip and shop (Elk Grove Village, wrong city), Olde Schaumburg Centre market (listing only); no feed found (Patch 404, Daily Herald 403, Journal & Topics has no Schaumburg items; Chicago metro feeds cover it)",
+    "Southfield, MI (hosts lane 4, 2026-11-30): Southfield Farmers Market (city-run), Potters Market at the Southfield Pavilion (annual), Made in Michigan festival (Downriver, wrong city), Lathrup Village Makers Mile (wrong city), a mobile coffee vendor on MarketSpread; no feed found (Patch 404; Detroit metro feeds and C&G Newspapers cover it)",
+    "Hammond, IN (hosts lane 4, 2026-11-30): Farmed & Forged Market at Dan Rabin Plaza (run by the Hammond Development Corporation with The Collective, a multi-city organizer whose page renders by script and shows no schedule, handle or address to our reader), Downtown Hammond Farmers Market (MarketSpread 2024 only), 18th Street Brewery Hammond (music and trivia, brand-wide Instagram), Foreign Local Brewery (no vendor evidence), 106 Night Market (student event, no site), Civic Center flea markets (city parks); no feed found (nwi.life 404, NWI Times token wall, Lakeshore Public Media feed has zero items, Patch 404; Chicago metro feeds cover it)",
+    "Rock Hill, SC (hosts lane 4, 2026-11-30): Old Town Market at Fountain Park (run through the city tourism bureau whose only Instagram is visitrockhillsc; its page answers 404), Hoppin' Rock Hill (certificate mismatch; its Hops and Shops market is an Eventeny event by an Indian Trail organizer), Legal Remedy Brewing (no vendor markets or Instagram on its site), Slow Play Brewing and Knowledge Perk (events pages 404), The Pour Market and The Mercantile (no own site), ChristmasVille and The Anchor Vendor Market (annual or no site); no feed found (Rock Hill Herald token wall, CN2 certificate error, Visit Rock Hill feed stale; Charlotte On The Cheap covers the metro)",
+    "Blaine, MN (hosts lane 4, 2026-11-30): Blaine Farmers & Artisans Market and Blaine Indoor Farmers Market (city parks and recreation, a locable.com sign-up form only), Anoka County Growers market at a church (no own site), Invictus Brewing (domain parked, brewery reported closing), Mingle and Jingle, Spring Fling and fall craft fairs (one-offs at the high school and churches), National Sports Center (no vendor events found); no feed found (ABC Newspapers 429; Racket covers the metro)",
+    "Gulfport, MS (hosts lane 4, 2026-11-30): Creek and Craft monthly market at Bayou View Park and the Wednesday depot farmers market (known from WLOX stories only, no organizer site), Downtown Gulfport Main Street (Mistletoe & Main Street, Gumbo Fest, Harbor Lights only; Facebook-only social link), Chandeleur Brewing (trivia and specials only), Mississippi Aquarium (educational events only), The Beach Market and Fall Makers Market (tourism listing 404, one-off 2024), Gulfport Premium Outlets, Fishbone Alley, Parlour on Lorraine (nothing on an own site); feed only (WLOX; Sun Herald token wall)",
+    "Bayonne, NJ (hosts lane 4, 2026-11-30): Bayonne Farmers' Market (city and UEZ run, announced on bayonnenj.org), Hometown Fair (annual), Bayonne Public Library Halloween market (one-off, government), Bergen Point Boutique pop-ups (no site), 8th Street Station and Bayonne Crossing (no vendor calendar found); feed only (Hudson Reporter, which covers Hudson County; TAPinto 403)",
+    "Johnson City, TN (hosts lane 4, 2026-11-30): Johnson City Farmers Market (jcfarmersmarket.com does not resolve, tourism listings only), Yee-Haw Brewing Johnson City (handle yeehawjc, no events), Johnson City Brewing (handle johnsoncitybrewing, markets on the tourism site only), Connect Downtown Johnson City (handle downtownjctn, tree lighting and Candy Land Christmas only), Visit Johnson City listings (Medieval Nights makers market page 404, Holiday Market at Founders Park annual, Fischman Gallery pop-up one day), Mill Spring Makers Faire and Made Around Here Market (Jonesborough, wrong city), JRH Brewing (placeholder page), Willow Tree Coffeehouse (events 404), The Mall at Johnson City (does not resolve); feed only (WJHL)",
+    "Framingham, MA (hosts lane 4, 2026-11-30): Framingham Farmers Market at Centre Common (city-run on framinghamma.gov), Downtown Framingham Inc (handle dtframinghaminc and a working ICS at downtownframinghaminc.org/events/list/?ical=1, but one non-market event; its Public Market Series at Springdale Barrel Room appears only in undated or 2019 listings), Jack's Abby German Christmas Market (annual, Dec 10-13, 2026), Exhibit 'A' Brewing (moved to Williamsburg), Mill Contemporary Art holiday pop-up and Rotary and Humane Society craft fairs (annual), Amazing Things Arts Center (events 404); no feed found (Framingham Source 403, Patch 404; Boston metro feeds cover it)"
   ]
 }
