@@ -97,7 +97,7 @@ export function creds(env = process.env) {
 // ---- rate counter ---------------------------------------------------------------------------
 export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now() } = {}) {
   const read = () => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return {}; } };
-  const withHalve = (o) => (!o.halve && o.cooldown_kind ? { ...o, halve: { since: +o.app_usage?.at || now(), clean: 0 } } : o);
+  const withHalve = (o) => (!("halve" in o) && o.cooldown_kind ? { ...o, halve: { since: +o.app_usage?.at || now(), clean: 0 } } : o);
   const write = (o) => { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(o)); } catch { /* cache only */ } };
   return {
     // Calls inside the window (an hour plus the guard by default).
@@ -111,10 +111,11 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
     cooldown(ms = COOLDOWN_MS, why = "", kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + ms, cooldown_why: String(why).slice(0, 120), cooldown_kind: kind }); },
     // A stop also halves the plan of the runs after it until two runs in a row end without one (halve; ingest/lib/plan.js createPacer).
     stop(why, kind = "code") { const o = read(); write({ ...o, cooldown_until: now() + stopMs(now()), cooldown_why: String(why).slice(0, 120), cooldown_kind: kind, halve: { since: now(), clean: 0 } }); },
-    // A stop written before rung 7 (cooldown_kind, no halve) counts as one: the first rung-7 run is halved too.
-    halve() { const o = read(), m = withHalve(o); if (m !== o) write(m); return m.halve || null; },
+    // A stop written before rung 7 (cooldown_kind, no halve) counts as one: the first rung-7 run is halved too. Read only (the dry plan calls it);
+    // clearHold() and noteCleanRun() write it.
+    halve() { return withHalve(read()).halve || null; },
     // A run that read Graph and ended without a stop: the second in a row lifts the halving.
-    noteCleanRun() { const { halve, ...o } = read(); if (!halve) return null; const clean = (+halve.clean || 0) + 1; write(clean >= CLEAN_RUNS ? o : { ...o, halve: { ...halve, clean } }); return clean >= CLEAN_RUNS ? null : { ...halve, clean }; },
+    noteCleanRun() { const { halve, ...o } = withHalve(read()); if (!halve) return null; const clean = (+halve.clean || 0) + 1; write({ ...o, halve: clean >= CLEAN_RUNS ? null : { ...halve, clean } }); return clean >= CLEAN_RUNS ? null : { ...halve, clean }; },
     cooldownWhy() { return read().cooldown_why || ""; },
     usageHold() { return read().cooldown_kind === "usage"; },
     clearHold() { const { cooldown_until, cooldown_why, cooldown_kind, ...o } = withHalve(read()); write(o); },
@@ -127,7 +128,7 @@ export function createRate({ file = ".cache/ig-rate.json", now = () => Date.now(
       const o = read(), t = now();
       const nums = Object.fromEntries(USAGE_KEYS.map((k) => [k, +u[k] || 0]));
       const log = [...(o.usage_log || []).filter((x) => t - x.at < 2 * HOUR), { at: t, ...(sent != null ? { sent } : {}), ...nums }].slice(-USAGE_LOG_MAX);
-      write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t }, usage_log: log });
+      write({ ...o, app_usage: { ...nums, pct: usagePct(u), top: usageTop(u), at: t, ...(sent != null ? { sent } : {}) }, usage_log: log });
     },
     lastUsage() { const u = read().app_usage; return u && now() - u.at < WINDOW_MS ? u : null; },
     // The readings of the last ms (default two hours), oldest first: {at, sent, call_count, total_time, total_cputime}.

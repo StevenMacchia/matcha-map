@@ -45,7 +45,7 @@ test("all three X-App-Usage numbers are kept in ig-rate.json and the run's log l
   const s = setup("three");
   const r = await run(s, "2026-11-29T19:25:00Z", sequence([u(10, 30, 20), ...Array.from({ length: 200 }, (_, i) => u(10 + i * 0.5, 30 + i * 0.5, 20 + i * 0.25))]));
   const saved = JSON.parse(fs.readFileSync(s.file, "utf8")).app_usage;
-  assert.deepEqual(Object.keys(saved).sort(), ["at", "call_count", "pct", "top", "total_cputime", "total_time"]);
+  assert.deepEqual(Object.keys(saved).sort(), ["at", "call_count", "pct", "sent", "top", "total_cputime", "total_time"]);
   assert.equal(saved.top, "total_time");
   assert.match(r.line, /^app usage: last reading call_count [\d.]+%, total_time [\d.]+%, total_cputime [\d.]+%, highest total_time at \d\d:\d\dZ; probe read 30%/);
 });

@@ -42,7 +42,7 @@ export const LEARN_MIN_CALLS = 10; // a run this short says little about the cos
 // Our own calls leave Meta's hour while a run spends: a run that starts at :25 finds the last run's calls 53 to 60 minutes old, still in the
 // reading, and they leave as it goes. The pacer counts on that instead of waiting for all of them before it starts (waiting made each run start
 // later than the last, and in the replay of 11-29 the drift reached the wait's ceiling within four hours): the run's room is the reading's room
-// plus our calls that leave Meta's hour (META_WINDOW_MS, see rung 7 below) within USAGE_WAIT_MS, and near USAGE_PLAN_MAX each call
+// plus our calls that leave Meta's hour (META_WINDOW_MS, 64 minutes since rung 7) within USAGE_WAIT_MS, and near USAGE_PLAN_MAX each call
 // waits (ready(), awaited by graph() before it takes a call) until one of ours has left. A probe at USAGE_START_MAX or over waits once, until the
 // reading less what our leaving calls took is USAGE_MARGIN under it, and probes again. The waits of a run together stay within USAGE_WAIT_MS.
 // ---- rung 7 (2026-11-30): why 40 calls took the 01:25Z run to 85% ---------------------------------------------------------------------
@@ -61,8 +61,12 @@ export const LEARN_MIN_CALLS = 10; // a run this short says little about the cos
 // read 75 to 84% at 01:25:02 (148 calls at 0.51 to 0.57, none of them gone yet), and the run would have held. So a cost learned from the mean of a heavy run was
 // not the fault (no cost was learned at all), and readings arriving on only some answers was not either (graph() noted every answer's reading;
 // the 75% end looked at none of them): the probe gave nothing to start from, the 75% end ignored the answers' readings, and the last run's calls
-// stay in Meta's hour longer than we thought. Rung 7 step 3 makes META_WINDOW_MS 64 minutes (63 seen and a minute of margin).
-export const META_WINDOW_MS = 61 * 60000;
+// stay in Meta's hour longer than we thought. So META_WINDOW_MS is 64 minutes (63 seen and a minute of margin), and (step 3) a probe with no reading
+// leaves the run the last stored reading, as it stands by estimate(), every reading of the run counts, and the run's Graph work ends at 75% by
+// projection: once the latest reading, as it stands now, plus the cost of our calls taken since the call that carried it (in flight, or answered
+// with no reading) and of the next one would reach USAGE_PLAN_MAX, ready() waits for one of our calls to leave Meta's hour (within the wait
+// budget) or the run stops there, without waiting for a reading over 75. take() checks the same projection for callers that skip ready().
+export const META_WINDOW_MS = 64 * 60000;
 export const USAGE_WAIT_MS = 10 * 60000;
 export const USAGE_MARGIN = 5;
 // Our calls in Meta's hour at `at` that leave it within ms.
@@ -104,9 +108,26 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
   let spent = 0, waited = 0, allowance = 0, skip = null, first = null, byUsage = null, cost = null, probeError = null, stopped = null, learned = null;
   let usageWait = 0, credit = 0, paced = 0, probed = false, probeInfo = null, halved = null, cleanAfter = undefined;
   const ours = () => rate.calls(2 * HOUR); // a reading's calls can be up to two hours old
+  cost = rate.usageCost?.() || DEFAULT_COST;
   const nap = async (ms) => { await sleep(ms); waited += ms; };
-  // The latest reading taken by this run (the probe's or an answer's).
-  const lastThisRun = () => { const u = rate.lastUsage?.(); return u && first && u.at >= first.at ? u : null; };
+  // The latest reading taken by this run (the probe's or an answer's): every reading since the run started counts, whether or not the probe had one
+  // (rung 6 took only those at or after the probe's, so with no probe reading it looked at none, and the 01:25Z run of 2026-11-30 ran to 85%).
+  const lastThisRun = () => { const u = rate.lastUsage?.(); return u && u.at >= start ? u : null; };
+  // No probe reading: the last stored one (rate.lastUsage, the last 62 minutes), as it stands now by estimate(); null when there is none.
+  const stored = () => {
+    const l = rate.lastUsage?.();
+    if (!l) return null;
+    return { ...l, top: l.top || usageTop(l), pct: r1(Math.max(0, estimate(l, ours(), now()))), at: now(), sent: now(), stored: true, read: usagePct(l), readAt: l.at };
+  };
+  // The projection at the next call: the latest reading as it stands now, plus cost for each of our calls taken after the call that carried it
+  // and for the next one.
+  const projection = () => {
+    const u = lastThisRun() || first, calls = ours(), t = now();
+    if (!u || cost == null) return null;
+    const after = calls.filter((x) => x > (u.sent ?? u.at) && x <= t).length;
+    return { u, est: estimate(u, calls, t), after, pct: estimate(u, calls, t) + cost * (after + 1) };
+  };
+  const projStop = (pr) => { if (!stopped) stopped = { ...pr.u, pct: r1(pr.pct), read: usagePct(pr.u), after: pr.after, top: pr.u.top || usageTop(pr.u), projected: true }; };
   const usageStop = () => {
     const u = lastThisRun();
     if (u && usagePct(u) >= USAGE_PLAN_MAX && !stopped) stopped = { ...u, pct: usagePct(u) };
@@ -118,7 +139,7 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
     try {
       const u = await probe();
       probeInfo = rate.lastProbe?.() || null;
-      return u ? { ...u, pct: usagePct(u), top: usageTop(u), at: rate.lastUsage?.()?.at ?? now() } : null;
+      return u ? { ...u, pct: usagePct(u), top: usageTop(u), at: rate.lastUsage?.()?.at ?? now(), sent: rate.lastUsage?.()?.sent } : null;
     } catch (e) { probeError = e.message; return null; }
   }
   return {
@@ -143,7 +164,7 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
       if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
       if (rate.usageHold?.()) {
         // A usage stop holds until a probe reads under USAGE_CLEAR. A failed probe keeps it; an answer with no header at all cannot be judged and lifts it.
-        const u = await readUsage();
+        const u = (await readUsage()) || (probeError ? null : stored());
         if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; } // the probe itself was refused (code 4) or read APP_USAGE_STOP
         if ((u && u.pct >= USAGE_CLEAR) || (!u && (probeError || !probe))) { first = u; skip = "hold"; return this; }
         rate.clearHold();
@@ -152,15 +173,14 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
       if (daily && rate.used(HOUR) > 0) { skip = "daily"; return this; }
       const best = wait ? p.allowance : runAllowance(p.used);
       if (best < MIN_RUN_CALLS) { skip = "busy"; return this; }
-      if (!first) first = await readUsage();
+      if (!first) first = (await readUsage()) || stored();
       if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
-      cost = rate.usageCost?.() || DEFAULT_COST;
       if (first && wait && first.pct >= USAGE_START_MAX) {
         const ms = usageWaitMs(ours(), now(), first);
         if (ms != null) {
           await nap(ms); usageWait = ms;
           probed = false;
-          first = (await readUsage()) || first;
+          first = (await readUsage()) || stored() || first;
           if (rate.cooldownUntil?.()) { skip = "cooldown"; return this; }
         }
       }
@@ -186,24 +206,25 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
     // Before each call: near USAGE_PLAN_MAX, wait for one of our calls to leave Meta's hour (within what is left of USAGE_WAIT_MS); no such
     // call, or the wait spent: the run's Graph work ends here.
     async ready() {
-      if (!first || cost == null || stopped || skip) return;
+      if (stopped || skip) return;
       for (;;) {
-        const u = lastThisRun() || first, calls = ours(), t = now();
-        const est = estimate(u, ours(), t);
-        if (est + cost < USAGE_PLAN_MAX) return;
-        const nl = nextLeave(calls, t);
-        if (!wait || nl == null || usageWait + paced + nl + 1000 > USAGE_WAIT_MS) { stopped = { ...u, pct: r1(est), top: u.top || usageTop(u), estimated: true }; return; }
+        const pr = projection();
+        if (!pr || pr.pct < USAGE_PLAN_MAX) return;
+        const nl = nextLeave(ours(), now());
+        if (!wait || nl == null || usageWait + paced + nl + 1000 > USAGE_WAIT_MS) { projStop(pr); return; }
         await nap(nl + 1000); paced += nl + 1000;
       }
     },
     room: () => spent < allowance && !usageStop(),
     take() {
       if (spent >= allowance || rate.used() >= cap || usageStop()) return false;
+      const pr = projection();
+      if (pr && pr.pct >= USAGE_PLAN_MAX) { projStop(pr); return false; }
       const ok = rate.take();
       if (ok) spent++;
       return ok;
     },
-    stopWhy: () => (stopped ? `Instagram Graph: app usage ${stopped.estimated ? "near" : "read"} ${stopped.pct}% (${stopped.top}), ${stopped.estimated ? `no room under ${USAGE_PLAN_MAX}% within the run's wait` : `at or over ${USAGE_PLAN_MAX}%`}; no more Graph work this run` : null),
+    stopWhy: () => (stopped ? `Instagram Graph: app usage ${stopped.projected ? `projected ${stopped.pct}% (${stopped.top}): the last reading, ${r1(stopped.read)}%, as it stands now, plus ${stopped.after + 1} calls at ${cost} points would reach ${USAGE_PLAN_MAX}%, and no wait within the run's budget gets under it` : `read ${stopped.pct}% (${stopped.top}), at or over ${USAGE_PLAN_MAX}%`}; no more Graph work this run` : null),
     // After the run: the points of the highest number one call adds, from the run's last reading over our calls in the hour before it (blended
     // with what was known). A first-to-last delta would come out low, since our calls leave the hour during a run; anything else that spends on
     // the token makes this one high, which errs the safe way.
@@ -225,10 +246,10 @@ export function createPacer(rate, { start = Date.now(), now = () => Date.now(), 
 }
 export const skipLine = (pc) => ({
   cooldown: `Instagram Graph: skipped this run, Meta's stop (${pc.cooldownWhy?.() || "rate limit"}) holds until ${new Date(pc.cooldownUntil?.() || 0).toISOString()} (cooldown_until in .cache/ig-rate.json)`,
-  hold: `Instagram Graph: skipped this run, held after an app-usage stop: the probe read ${pc.first?.pct}% (${pc.first?.top}), not under ${USAGE_CLEAR}%`,
+  hold: `Instagram Graph: skipped this run, held after an app-usage stop: ${pc.first?.stored ? `the probe had no reading and the last one (${pc.first.read}% at ${new Date(pc.first.readAt).toISOString().slice(11, 16)}Z) stands at about` : "the probe read"} ${pc.first?.pct}% (${pc.first?.top}), not under ${USAGE_CLEAR}%`,
   daily: "Instagram Graph: skipped in the daily run's watch step, an hourly run called Graph within the hour (it reads the same accounts at :25)",
   busy: `Instagram Graph: skipped this run, ${pc.recent} calls in the last ${(WINDOW_MS - GUARD_MS) / 60000} minutes leave under ${MIN_RUN_CALLS} of the ${HOURLY_LIMIT - SPARE}`,
-  usage: `Instagram Graph: skipped this run, app usage read ${pc.first?.pct}% (${pc.first?.top})${pc.first?.pct >= USAGE_START_MAX ? `, at or over ${USAGE_START_MAX}%${pc.usageWait ? ` after a ${Math.round(pc.usageWait / 1000)} s wait` : ""}` : `, room for under ${MIN_USAGE_CALLS} calls at ${pc.cost} points a call`}`,
+  usage: `Instagram Graph: skipped this run, ${pc.first?.stored ? `the probe had no reading and the last one (${pc.first.read}% at ${new Date(pc.first.readAt).toISOString().slice(11, 16)}Z) stands at about` : "app usage read"} ${pc.first?.pct}% (${pc.first?.top})${pc.first?.pct >= USAGE_START_MAX ? `, at or over ${USAGE_START_MAX}%${pc.usageWait ? ` after a ${Math.round(pc.usageWait / 1000)} s wait` : ""}` : `, room for under ${MIN_USAGE_CALLS} calls at ${pc.cost} points a call`}`,
 }[pc.skip] || "");
 // One line a run: the last reading, all three numbers, which is highest; how the run was sized on it; what it cost.
 export function usageLine(pc, rate = pc) {
@@ -236,10 +257,10 @@ export function usageLine(pc, rate = pc) {
   if (!last && !pc.first) return `app usage: no X-App-Usage reading${pc.probeError ? ` (probe failed: ${pc.probeError})` : pc.probeInfo && !pc.probeInfo.reading ? ` (Meta usage headers on the probe's answer: ${pc.probeInfo.headers?.join(", ") || "none"})` : ""}; the run was paced on our own count`;
   const u = last || pc.first;
   const parts = [`app usage: last reading ${fmtUsage(u)}, highest ${u.top || usageTop(u)} at ${new Date(u.at).toISOString().slice(11, 16)}Z`];
-  if (pc.first) parts.push(`${pc.usageWait ? `waited ${Math.round(pc.usageWait / 1000)} s for our last run's calls to leave Meta's hour, then the ` : ""}probe read ${pc.first.pct}%${pc.byUsage != null ? `, ${pc.byUsage} calls of usage room at ${pc.cost} points a call${pc.credit ? ` (${pc.credit} of them for our calls that leave Meta's hour during the run)` : ""}` : ""}`);
+  if (pc.first) parts.push(`${pc.usageWait ? `waited ${Math.round(pc.usageWait / 1000)} s for our last run's calls to leave Meta's hour, then the ` : ""}${pc.first.stored ? `probe had no reading (Meta usage headers on its answer: ${pc.probeInfo?.headers?.join(", ") || "none"}), so the run planned on the last reading, ${pc.first.read}% at ${new Date(pc.first.readAt).toISOString().slice(11, 16)}Z, about` : "probe read"} ${pc.first.pct}%${pc.first.stored ? " by then" : ""}${pc.byUsage != null ? `, ${pc.byUsage} calls of usage room at ${pc.cost} points a call${pc.credit ? ` (${pc.credit} of them for our calls that leave Meta's hour during the run)` : ""}` : ""}`);
   if (!pc.first && pc.probeInfo && !pc.probeInfo.reading) parts.push(`the probe's answer carried no X-App-Usage (Meta usage headers on it: ${pc.probeInfo.headers?.join(", ") || "none"})`);
   if (pc.paced) parts.push(`paced ${Math.round(pc.paced / 1000)} s near ${USAGE_PLAN_MAX}%`);
-  if (pc.stopped) parts.push(`stopped ${pc.stopped.estimated ? "near" : "at"} ${pc.stopped.pct}% after ${pc.spent} calls`);
+  if (pc.stopped) parts.push(`stopped ${pc.stopped.projected ? `by projection at ${pc.stopped.pct}% (last reading ${r1(pc.stopped.read)}%)` : `at ${pc.stopped.pct}%`} after ${pc.spent} calls`);
   if (pc.halved) parts.push(`plan halved after the stop at ${new Date(pc.halved.since).toISOString().slice(11, 16)}Z (${pc.halved.from} to ${Math.floor(pc.halved.from / 2)} calls; ${pc.cleanAfter === undefined ? "this run does not count toward lifting it" : pc.cleanAfter === null ? `lifted: ${CLEAN_RUNS} runs in a row without a stop` : `${pc.cleanAfter.clean} of ${CLEAN_RUNS} runs without a stop`})`);
   if (pc.learned) parts.push(`this run ${pc.first.pct}% to ${usagePct(pc.learned.last)}% over ${pc.spent} calls; ${usagePct(pc.learned.last)}% over our ${pc.learned.inHour} calls in Meta's hour is ${pc.learned.measured.toFixed(2)} points a call, planning cost now ${pc.learned.next.toFixed(2)} (the highest of the last day)`);
   return parts.join("; ");

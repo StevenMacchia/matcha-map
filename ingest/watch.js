@@ -96,7 +96,7 @@ async function main() {
     const cost0 = rate0.usageCost() || DEFAULT_COST;
     const calls2h = rate0.calls(2 * 3600000), est0 = last0 ? estimate(last0, calls2h, now.getTime()) : null;
     const usage0 = last0 ? { ...last0, top: last0.top || "unknown (an older record kept only the highest)", cost: cost0, read: last0.pct, pct: Math.max(0, Math.round(est0 * 10) / 10), credit: Math.floor((est0 - estimate(last0, calls2h, now.getTime() + USAGE_WAIT_MS)) / cost0), halve: rate0.halve() } : rate0.halve() ? { halve: rate0.halve(), cost: cost0 } : null;
-    const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : rate0.usageHold() && (!last0 || last0.pct >= USAGE_CLEAR) ? "hold" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
+    const skip0 = rate0.cooldownUntil() > now.getTime() ? "cooldown" : rate0.usageHold() && (!last0 || est0 >= USAGE_CLEAR) ? "hold" : env.MATCHA_DAILY_CHILD === "1" && rate0.used(3600000) > 0 ? "daily" : (noWait ? 180 - pc.used : pc.allowance) < MIN_RUN_CALLS ? "busy" : null;
     if (skip0 === "cooldown") info(`Instagram Graph: Meta's stop (${rate0.cooldownWhy() || "rate limit"}) holds until ${new Date(rate0.cooldownUntil()).toISOString()}${rate0.usageHold() ? `, then a probe must read under ${USAGE_CLEAR}%` : ""}`);
     const tags = planTags(cfg, rate0, now);
     // Tags not due (fixed ones read within 6 h, rotation ones within the week) are skipped by the harvest; with none due the whole allowance goes to accounts.
