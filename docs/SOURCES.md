@@ -342,7 +342,7 @@ https://www.axios.com/local/columbus/feed.xml: bot check; https://www.axios.com/
 <!-- hosts-lane-2:start -->
 ### Hosts lane 2: the next 100 target cities (2026-11-29)
 
-The 100 largest target cities that still had no host row after the first hosts lane, worked in four batches, largest first. 111 hosts in 65 cities joined `data/hosts.json` and 56 feeds in 47 cities joined `data/feeds.json`, under the same rules and the same code check as above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+The 100 largest target cities that still had no host row after the first hosts lane, worked in four batches, largest first. 149 hosts in 86 cities joined `data/hosts.json` and 77 feeds in 65 cities joined `data/feeds.json`, under the same rules and the same code check as above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
@@ -352,15 +352,22 @@ The 100 largest target cities that still had no host row after the first hosts l
 | Augusta, GA | none | Augusta Magazine |
 | Aurora, IL | Aurora Downtown (@aurora.downtown, ics) | none |
 | Baton Rouge, LA | Perkins Rowe (@perkinsrowebr, website) | 225 Baton Rouge |
+| Bellevue, WA | Bellevue Downtown Association (@bellevuedowntown, website); Bellevue Farmers Market (@bellevuefarmersmrkt) | Bellevue Reporter |
 | Birmingham, AL | The Market at Pepper Place (@pepperplacefarmersmarket, website); Avondale Brewing Company (@avondalebrewing, website) | Bham Now |
+| Boise, ID | none | Idaho Capital Sun |
+| Bridgeport, CT | Downtown Bridgeport Special Services District (Colorful Bridgeport) (@colorfulbridgeport, ics) | Bridgeport Daily Voice |
 | Buffalo, NY | Larkin Square (@larkinsquare, website) | Buffalo Rising |
 | Cape Coral, FL | Cape Coral Farmers Market (@capecoralfarmersmarket); Slipaway Food Truck Park & Marina (@slipawaycapecoral) | Cape Coral Breeze |
+| Cedar Rapids, IA | NewBo City Market (@newbocitymarket, website); Cedar Rapids Downtown Farmers Market (Economic Alliance) (@crmeconomicalliance, website) | none |
 | Chandler, AZ | Downtown Chandler (@discoverchandler, website) | none |
+| Charleston, SC | Charleston City Market (@chascitymarket, website); The Sunday Brunch Farmers Market (Charleston Pour House) (@sundaybrunchfarmersmarket) | Charleston City Paper |
 | Chattanooga, TN | Chattanooga Market (@chattamarket, search) | Chattanooga Times Free Press |
 | Chula Vista, CA | Downtown Chula Vista Association (@downtownchulavista, website); Chula Vista Farmers Market (@chulavistafarmersmarket) | none |
 | Clarksville, TN | Old Glory Distilling Co. (@oldglorydistillingco, website) | Clarksville Online |
 | Colorado Springs, CO | Downtown Colorado Springs (Downtown Partnership) (@downtown_cs, ics) | The Gazette (Colorado Springs) |
+| Columbia, SC | Soda City Market (@sodacitysc); Bullseye Vintage (The Lawn at BullStreet) (@bullseyevintagesc) | SC Daily Gazette |
 | Columbus, GA | Uptown Columbus (@uptowncolumbus); Banks Food Hall (@banksfoodhall, website) | Columbus and the Valley |
+| Denver, CO | none | 303 Magazine |
 | Des Moines, IA | Downtown Farmers' Market (Des Moines) (@dtfarmersmarket); Mainframe Studios (@mainframearts, website) | dsm Magazine; Cityview Des Moines |
 | Eugene, OR | Eugene Saturday Market (@saturdaymarket, website); Lane County Farmers Market (@lanecountyfarmersmarket, website); Downtown Eugene Inc (@dwntwneug); Whiteaker Community Market (@whiteakercommunitymarket, website); 5th Street Public Market (@5thstreetpublicmarket) | Eugene Weekly; Lookout Eugene-Springfield |
 | Fayetteville, NC | Cool Spring Downtown District (@coolspringdowntowndistrict, website) | CityView NC |
@@ -368,51 +375,72 @@ The 100 largest target cities that still had no host row after the first hosts l
 | Fort Lauderdale, FL | Discover Fort Lauderdale Beach (The LOOP) (@discoverftlbeach, ics) | Fort Lauderdale Magazine |
 | Fort Wayne, IN | YLNI Farmers Market (@ylnifarmersmarket, website) | FortWayne.com |
 | Frisco, TX | The Star in Frisco (@thestarinfrisco, website); Rollertown Beerworks (@rollertownbeer) | none |
+| Gainesville, FL | First Magnitude Brewing Company (@fmbrewing, website); Depot Park (@depot.park); 4th Ave Food Park (@4thavefoodpark, website) | none |
 | Garland, TX | Lakewood Brewing Co. (@lakewoodbrewing, ics) | none |
 | Gilbert, AZ | Discover Gilbert (Heritage District Farmers Market) (@discovergilbert, website) | none |
 | Glendale, AZ | Historic Downtown Glendale (@historicdowntownglendale, website) | none |
 | Grand Rapids, MI | Fulton Street Farmers Market (@fultonstmarket, website); Downtown Market Grand Rapids (@dtmarketgr, website); Studio Park (@studioparkgr, website) | none |
+| Hampton, VA | Downtown Hampton Development Partnership (@downtownhamptonva, website); Oozlefinch Beers & Blending (@oozlefinchbeers); The Phoebus Partnership (@phoebuspartnership) | none |
 | Hollywood, FL | Yellow Green Farmers Market (@ygfarmersmarket) | none |
+| Iowa City, IA | none | Little Village |
 | Irvine, CA | Modern Makers Mart (Irvine) (@modern_makers_mart, website) | none |
 | Irving, TX | Toyota Music Factory (@toyotamusicfactory) | none |
-| Jersey City, NJ | Historic Downtown Special Improvement District (HDSID) (@hdsid_jc); Riverview Farmers Market (@riverviewfarmersmarket, website) | Hoboken Girl |
+| Jersey City, NJ | Historic Downtown Special Improvement District (HDSID) (@hdsid_jc); Riverview Farmers Market (@riverviewfarmersmarket, website) | Hoboken Girl; Jersey Digs |
+| Joliet, IL | City Center Partnership Joliet (@jolietccp, website) | none |
+| Kansas City, KS | Boulevard Drive-In (@boulevarddrivein); KC Farm School at Gibbs Road (@kcfarmschool_atgibbsroad, website) | none |
+| Kansas City, MO | none | The Pitch KC; KCUR Food |
 | Knoxville, TN | Nourish Knoxville (Market Square Farmers Market) (@nourishknox, ics); Old City Association (Old City Market) (@oldcityknox, website); Downtown Knoxville Alliance (@downtownknox, website) | none |
+| Lakewood, CO | Belmar (@belmarcolorado, website); 40 West Arts District (@40westarts) | none |
 | Lubbock, TX | LHUCA (Louise Hopkins Underwood Center for the Arts) (@lhucalubbock, website) | EverythingLubbock (KLBK) |
+| Macon, GA | NewTown Macon (@newtownmacon, website); stARTup Studios (The Macon Market) (@startupstudiosmcn) | 13WMAZ News |
 | Madison, WI | Garver Feed Mill (@garverfeedmill, website); Madison Makers Market (@madisonmakersmarket) | Madison365 |
 | McKinney, TX | Chestnut Square (@chestnutsquaremckinney, website); TUPPS Brewery (@tupps_brewery, website); Downtown McKinney (@downtownmckinney, website) | none |
+| Melbourne, FL | none | Space Coast Daily; Space Coast Living |
+| Meridian, ID | Meridian Downtown (@meridiandowntown) | none |
+| Miramar, FL | Miramar Cultural Center (@miramarcultural, website) | none |
 | Mobile, AL | Downtown Mobile Alliance (@downtown_mobile, website); Braided River Brewing Company (@braidedriverbrewing) | none |
 | Montgomery, AL | Common Bond Brewers (@commonbondbrewers, website) | none |
 | Murfreesboro, TN | Main Street Murfreesboro (@mainstreetmurfreesboro, website) | The Murfreesboro Pulse |
+| Naperville, IL | Downtown Naperville Alliance (@downtown_naperville, website); Naperville Farmers Market at 5th Avenue Station (@napervillefarmersmarket) | Positively Naperville |
 | Newark, NJ | Makerhoods Newark (@newarkmakerhoods, website); Newark City Parks Foundation (@newarkcityparks) | none |
 | Newport News, VA | City Center at Oyster Point (@citycenteratoysterpoint, website); Port Warwick (@portwarwick) | none |
 | North Las Vegas, NV | none | North Las Vegas News |
 | Oakland, CA | Prescott Market (@prescottmarketwestoakland, website); Jack London Square (@jacklondonsq); West Oakland Farmers Market (@westoaklandfarmersmarket) | The Oaklandside |
+| Olathe, KS | KC Wine Co (@kcwineco, website) | none |
 | Orlando, FL | Thornton Park District (@thorntonpark, ics); East End Market (@eastendmkt); Orlando Farmers Market at Lake Eola (@orlandofarmersmarket) | Orlando Weekly |
 | Overland Park, KS | Downtown Overland Park Partnership (@downtownop, website) | Johnson County Post |
 | Paterson, NJ | none | Paterson Times |
 | Pembroke Pines, FL | The Shops at Pembroke Gardens (@shoppembrokegardens, ics) | none |
 | Peoria, AZ | Desert West Market (@desertwestmarket, website) | none |
 | Phoenix, AZ | none | Phoenix New Times |
+| Portsmouth, VA | none | WAVY News 10 |
 | Providence, RI | Providence Flea (@providenceflea); Farm Fresh RI (@farmfreshri); WaterFire Arts Center (@waterfireprov, website) | Rhode Island Monthly |
 | Reno, NV | Reno Public Market (@renopublicmarket, website) | This Is Reno |
 | Richmond, VA | Strangeways Brewing (Scott's Addition) (@strangewaysrva, website); Venture Richmond (@venturerichmond, website) | Style Weekly; RVA Magazine |
 | Rochester, NY | Rochester Public Market (@cityofrochesterpublicmarket, website) | CITY Magazine (Rochester) |
+| Rockford, IL | Rockford City Market (@rockfordcitymarket, website) | Rock River Current |
 | Salem, OR | Salem Community Markets (Salem Saturday Market) (@salemcommunitymarkets, search) | Salem Reporter |
 | Salt Lake City, UT | Craft Lake City (@craftlakecity); Downtown Alliance (Downtown SLC) (@downtownslc, website); The Gateway (@atthegateway, ics) | Salt Lake Magazine; SLUG Magazine |
 | San Antonio, TX | Pearl (@historicpearl, website); Hemisfair (@hemisfair, website, search) | Secret San Antonio; San Antonio Magazine |
 | Santa Ana, CA | 4th Street Market (@4thstreetmarket); DTSA First Saturday ArtWalk (@dtsantaana) | Voice of OC |
+| Savannah, GA | Service Brewing Co. (@servicebrewing, ics); Plant Riverside District (@plantriversidedistrict, website); Forsyth Farmers Market (@forsythfarmersmarket) | Connect Savannah |
 | Scottsdale, AZ | Old Town Scottsdale Farmers Market (@oldtownscottsdalefarmersmarket, website) | none |
 | Shreveport, LA | Downtown Shreveport Development Authority (@cooldowntown, website, search); Provenance (@yourprovenance, ics) | none |
 | Sioux Falls, SD | Downtown Sioux Falls (@dtsiouxfalls, ics); Falls Park Farmers Market (@fallsparkfarmersmarket, website) | Sioux Falls Simplified; Pigeon605 |
 | Spokane, WA | Kendall Yards Night Market (@kendall_yards_night_market, website); Spokane Farmers Market (@thespokanefarmersmarket, website); Riverfront Spokane (@riverfrontspokane, website) | Spokesman-Review Food; Visit Spokane Events |
+| Springfield, MA | Springfield Downtown (Springfield Business Improvement District) (@springfielddowntown, ics) | MassLive |
 | Springfield, MO | Farmers Market of the Ozarks (@fmozarks, website); Downtown Springfield Association (@downtownsgf, website) | Visit Springfield MO blog |
 | St. Louis, MO | City Foundry STL (@cityfoundrystl, website); Tower Grove Farmers' Market (@tgfarmersmarket, website) | St. Louis Magazine |
 | St. Petersburg, FL | St. Pete Saturday Morning Market (@saturdaymorningmarket.stpete, website) | St. Pete Catalyst |
+| Stamford, CT | Mill River Park (@millriverpark, ics); Stamford Museum & Nature Center (@stamford_museum_naturecenter, website) | Stamford Daily Voice |
+| Syracuse, NY | Salt City Market (@thesaltcitymarket, website); Downtown Committee of Syracuse (@downtownsyracuse, website); CNY Regional Market (@cnyregionalmarket) | Central Current |
 | Tacoma, WA | Proctor Farmers Market (@proctorfarmersmarket, website); Tacoma Farmers Market (@tacomafarmersmarket) | none |
 | Tallahassee, FL | none | Tallahassee Magazine; Tallahassee Reports |
 | Tempe, AZ | Downtown Tempe Authority (@downtowntempe, website); Tempe Marketplace (@tempemarketplace, website); Culdesac Tempe (@liveculdesac) | none |
+| Thornton, CO | People + Produce Farmers Market at Carpenter Park (@peopleandproduce) | none |
 | Toledo, OH | Toledo Farmers' Market (@toledofarmersmarket) | Toledo City Paper |
 | Vancouver, WA | Vancouver Farmers Market (@vancouverfarmersmarket, ics) | The Columbian |
+| Warren, MI | none | C&G Newspapers |
 | Winston-Salem, NC | The Cobblestone Farmers Market (@cobblestonefarmersmarket); Downtown Winston-Salem Partnership (@downtownwinstonsalem) | Triad City Beat |
 | Worcester, MA | Crompton Collective (@shopcrompton) | This Week in Worcester |
 | Yonkers, NY | Yonkers Downtown Waterfront BID (@yonkersdowntown, website) | Daily Voice Yonkers |
@@ -428,6 +456,11 @@ The 100 largest target cities that still had no host row after the first hosts l
 - Chesapeake, VA (hosts lane 2, 2026-11-29): Waterway Market at Great Bridge Village (no site of its own; the Virginia Tourism listing that gave its handle answers 410), Summit Pointe Second Saturdays (summitpointeva.com does not resolve, no handle in search), Chesapeake City Park farmers market (no official page reachable); Coastal Virginia Magazine feed stale (Sept 2025); nothing written.
 - Surprise, AZ (hosts lane 2, 2026-11-29): Sunday Market on Elm Street (Eventeny listing only, no site or handle of its own), Surprise Farmers Market (site says closed until next season, no address or handle), O.H.S.O. Prasada, State 48, Saddle Mountain and Uptown Alley (no vendor schedule on their sites); yourvalley.net answers 403 and the West Valley View feed 404; nothing written.
 - Paterson, NJ (hosts lane 2, 2026-11-29): Paterson Great Falls (NPS events page 404), Paterson Farmers Market (no site of its own), Art Factory (no official site or market program), Hinchliffe Stadium and Paterson Museum (one-off events only); feed only (Paterson Times).
+- Palm Bay, FL (hosts lane 2, 2026-11-29): Palm Bay Farmers Market at Lynbrook Park and Gather & Grow Market (organizers publish only on Eventeny, no site of their own), Evans Center market (listings only), Intersection Brewing (site does not resolve); palmbayfl.gov answers 403; feeds only (Space Coast Daily and Space Coast Living, Melbourne).
+- Elizabeth, NJ (hosts lane 2, 2026-11-29): Elizabeth Avenue market, Arts Eats & Beats and the Union County farmers market (third-party listings only), Go Elizabeth NJ (tourism bureau, not a host; its events page shows no dated entries), The Mills at Jersey Gardens (no vendor events); TAPinto Elizabeth answers 403; feed only (Jersey Digs, Jersey City).
+- West Valley City, UT (hosts lane 2, 2026-11-29): West Valley Farmers Market at Centennial Park and the West Valley Holiday Marketplace (outside organizer, listings only), Valley Fair Mall (no handle, events page 404), Utah Cultural Celebration Center (handle and address on its site but no market or vendor events); West Valley Journal feed empty; nothing written.
+- Warren, MI (hosts lane 2, 2026-11-29): Warren Farmers Market at City Hall and the Community Center craft show (city pages with no Instagram handle), Kuhnhenn Brewing (handle and address but no pop-up vendors on its events page), Dragonmead (403); feed only (C&G Newspapers).
+- Springfield, MA (hosts lane 2, 2026-11-29): one host written (Springfield Downtown BID, ICS); Springfield Museums (ICS but programs only), White Lion Brewing (no vendor events), MassMutual Center market (no handle), MGM, Tower Square, Make-It Springfield and Stearns Square (unreachable or 403).
 
 #### Skipped, and why (hosts lane 2)
 - Elmwood Village Farmers Market (Buffalo, NY): elmwoodmarket.org answered 500 to our check, so the handle could not be read off a page
@@ -494,6 +527,28 @@ The 100 largest target cities that still had no host row after the first hosts l
 - Downtown Hollywood ArtWalk (Hollywood CRA) (Hollywood, FL): artwalk.market redirects to Facebook; hollywoodcra.org shows no handle; downtownhollywood.com does not resolve
 - Old Town Farmers' Market (Alexandria, VA): the city's market page answers 404; the Del Ray row covers the neighborhood markets
 - Rohrbach's Brewing (Rochester, NY): one vendor fest a year; too thin
+- Legends Outlets, KCK Farmers Market, Downtown Shareholders, Strawberry Hill Museum, Rosedale, Splitlog Coffee (Kansas City, KS): Tanger's shared handle only; no site of its own; holiday parade only; Facebook only; no Instagram; no events or handle
+- Tall Trellis Brew Co, Mahaffie, Olathe Chamber, city farmers market (Olathe, KS): sites answer 403 or 500; the city market is invitation-only with no handle checked
+- Charleston Farmers Market (Marion Square) (Charleston, SC): the city page shows only a Facebook link and search sources disagree on the handle
+- Second Sunday on King, Workshop Charleston, Edmund's Oast, Holy City Brewing, Commonhouse Aleworks (Charleston, SC): connection refused; domain now serves spam; private events only; the two breweries are in North Charleston
+- Mulberry Market, Macon Arts Alliance, Ocmulgee Brewpub, Fall Line, Society Garden (Macon, GA): site unreachable after a 2023 dispute; no markets or vendors; sites unreachable or empty
+- Lakewood Cultural Center Holiday Pop Up Market (Lakewood, CO): the city links only its general @lakewoodcogov account, shared across all city content, so no host handle
+- Colorado Mills, WestFax Brewing, Lakewood Farmers Market, Great Frontier, Heritage Center (Lakewood, CO): no pop-up listings, or sites unreachable
+- The Spring District, Crossroads Bellevue (Bellevue, WA): no market or events page; farmers market page renders by script with no handle visible
+- Naper Settlement, Naperville Artisan Market, Solemn Oath, Park District, Water Street (Naperville, IL): 403 and no handle in search; no Instagram link; no pop-up listings or bot check
+- Joliet Area Historical Museum, Joliet Park District, Chicago Street Farmers Market, Rialto, MyGrain, Louis Joliet Mall (Joliet, IL): handles but no vendor events; no site of its own; unreachable
+- Brewport, Captain's Cove Seaport, Black Rock Farmers Market, Read's Artspace, Bijou Square, Steelpointe (Bridgeport, CT): no pop-ups or events page; nothing dated; no site, handle or vendor events
+- Starland Yard, Two Tides Brewing (Savannah, GA): no Instagram handle on its site or in search and no dated events; page returned no usable content
+- Haile Village Center, Swamp Head, Celebration Pointe, Cypress & Grove, city Downtown Market Series (Gainesville, FL): redirects to an unreadable platform; 521; certificate error; no market dates on its own pages; city account only and the series ended
+- Prairie Street Brewing, River District Association, Rockford Art Deli (Rockford, IL): domains do not resolve; events and vendor pages show no pop-ups hosted
+- City of Thornton events, Chicken N Pickle markets, Denver Premium Outlets (Thornton, CO): government account only; outside organizers; site redirected
+- Armory Square (Syracuse, NY): armorysquare.com redirects to an unrelated page
+- The Vista, BullStreet District, Columbia Craft Brewing, Five Points Association (Columbia, SC): handles on their sites but no dated markets on the pages read
+- Miramar Regional Park, Town Center, Small Business Marketplace (Miramar, FL): third-party listings only
+- Stamford Downtown SSD, Half Full Brewery, Lock City Brewing, Harbor Point (Stamford, CT): handle and ICS but no vendor markets in its events; no markets; site not found; redirects to an apartment site that answers 403
+- Peninsula Town Center, Bull Island Brewing, Buckroe Beach market (Hampton, VA): handle and address but no vendor or market events; no events page; city-run with no handle verified
+- The Village at Meridian, Meridian Main Street Market page (Meridian, ID): events list no vendor markets; the market has no page of its own (MarketSpread only)
+- Lion Bridge Brewing (Cedar Rapids, IA): address and events page but no Instagram handle on the site
 - Visit Laredo RSS (visitlaredo.com/rss): newest item 2026-03-02, stale
 - The Buffalo News search feed (buffalonews.com/search/?f=rss): a search feed of general news, not food coverage; left out
 - Eater Phoenix: already found stale by the first lane; not re-added
@@ -510,6 +565,11 @@ The 100 largest target cities that still had no host row after the first hosts l
 - Rutherford Source: 403
 - KTBS 3 search feed: a search feed of general news, left out
 - Springfield Daily Citizen 401, 417 Magazine 404, SB Magazine is a Santa Barbara title, 318 Forum 404
+- Mainstreet Daily News (Gainesville): 403
+- Northwest Quarterly (Rockford): robots.txt disallows our agent
+- Kansas Reflector: statewide political news, not food or events
+- Coastal Virginia Magazine redirect from Hampton Roads Magazine: stale
+- Cola Daily 404 or 429; Joliet Patch 404; The Times Weekly 403; Lakewood Sentinel and Colorado Community Media 404; Macon Magazine one item; Totally Boise, Hey Stamford, Meridian Press 404; West Valley Journal and Corridor Business Journal empty; TAPinto Elizabeth 403
 <!-- hosts-lane-2:end -->
 <!-- hosts-lane:end -->
 
