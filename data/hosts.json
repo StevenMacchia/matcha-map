@@ -4820,6 +4820,732 @@
         "Mainframe Studios"
       ],
       "notes": "Handle and address from https://mainframestudios.org/connect; its First Friday page describes a free monthly open-studios night (5-8pm) with resident artists and shopping. Events page at /events (embedded calendar). Nonprofit artist studio building; maker open studios rather than a vendor market."
+    },
+    {
+      "name": "Fulton Street Farmers Market",
+      "handle": "fultonstmarket",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "address": "1145 Fulton Street East, Grand Rapids, MI 49503",
+      "website": "https://www.fultonstreetmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.fultonstreetmarket.org/events",
+      "source_url": "https://www.fultonstreetmarket.org/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Fulton Street Farmers Market",
+        "Fulton Street Market"
+      ],
+      "notes": "Handle (instagram.com/fultonstmarket) and address from the header and footer of https://www.fultonstreetmarket.org/events, which lists dated markets (Black Friday Market Nov 27, Winter Holiday Market Dec 13); hosts ART! at the Market, night markets and holiday makers markets. No combined ICS."
+    },
+    {
+      "name": "Downtown Market Grand Rapids",
+      "handle": "dtmarketgr",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "address": "435 Ionia Ave SW, Grand Rapids, MI",
+      "website": "https://downtownmarketgr.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownmarketgr.com/public-events",
+      "source_url": "https://downtownmarketgr.com/public-events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Market Grand Rapids",
+        "Downtown Market GR"
+      ],
+      "notes": "Handle (instagram.com/dtmarketgr) and the street address from https://downtownmarketgr.com/public-events (no ZIP printed on the page). The events page lists dated events (Christkindl Markt Nov 28, vintage and handmade marketplaces, food pop-ups); only per-event ICS links, no combined one."
+    },
+    {
+      "name": "Studio Park",
+      "handle": "studioparkgr",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "address": "123 Ionia Ave SW, Grand Rapids, MI 49503",
+      "website": "https://www.studioparkgr.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.studioparkgr.com/events",
+      "source_url": "https://www.studioparkgr.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Studio Park GR"
+      ],
+      "notes": "Handle and address from the home page https://www.studioparkgr.com. Mixed-use plaza that hosts a seasonal Holiday Market of handcrafted gifts; the /events page lists dated events, mostly concerts and comedy."
+    },
+    {
+      "name": "Desert West Market",
+      "handle": "desertwestmarket",
+      "city": "Peoria",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.desertwestmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.desertwestmarket.com/",
+      "source_url": "https://www.desertwestmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Desert West Market",
+        "Desert West Night Market"
+      ],
+      "notes": "Handle from the instagram.com/desertwestmarket link on https://www.desertwestmarket.com/, which lists the schedule: Saturday summer night markets May to October at Peoria Sports Complex (16101 N 83rd Ave), plus markets in Avondale and Phoenix, so no single address. Local makers, food trucks and artisans."
+    },
+    {
+      "name": "Vancouver Farmers Market",
+      "handle": "vancouverfarmersmarket",
+      "city": "Vancouver",
+      "state": "WA",
+      "address": null,
+      "website": "https://vancouverfarmersmarket.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://vancouverfarmersmarket.org/events/?ical=1",
+      "source_url": "https://vancouverfarmersmarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Vancouver Farmers Market"
+      ],
+      "notes": "Handle from the home page https://vancouverfarmersmarket.org/; the Events Calendar ICS returns a calendar. Runs the downtown market at Esther Short Park year round, an East Vancouver Thursday market and a Holiday Market, so no single address. About 150 vendors including food and crafts."
+    },
+    {
+      "name": "Nourish Knoxville (Market Square Farmers Market)",
+      "handle": "nourishknox",
+      "city": "Knoxville",
+      "state": "TN",
+      "address": null,
+      "website": "https://www.nourishknoxville.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.nourishknoxville.org/events/?ical=1",
+      "source_url": "https://nourishknoxville.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Nourish Knoxville",
+        "Market Square Farmers Market"
+      ],
+      "notes": "Handle from the home page https://nourishknoxville.org; the ICS returns a calendar of market dates. Runs the Market Square Farmers Market (Saturdays, winter markets too) with producer vendors and artisans; only a PO Box shown, so no address."
+    },
+    {
+      "name": "Old City Association (Old City Market)",
+      "handle": "oldcityknox",
+      "city": "Knoxville",
+      "state": "TN",
+      "address": null,
+      "website": "https://oldcityknoxville.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://oldcityknoxville.org/events/",
+      "source_url": "https://oldcityknoxville.org/events/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Old City Knoxville",
+        "Old City Market"
+      ],
+      "notes": "Handle from instagram.com/oldcityknox on https://oldcityknoxville.org/events/, which lists dated events; Old City First Friday and the Old City Market maker market are linked from the site. A district, so no address. ICS attempts returned HTML."
+    },
+    {
+      "name": "Downtown Knoxville Alliance",
+      "handle": "downtownknox",
+      "city": "Knoxville",
+      "state": "TN",
+      "address": null,
+      "website": "https://www.downtownknoxville.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownknoxville.org/events/",
+      "source_url": "https://www.downtownknoxville.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Knoxville Alliance",
+        "Downtown Knox"
+      ],
+      "notes": "Handle from the instagram.com/downtownknox link on https://www.downtownknoxville.org. Events calendar at /events/, plus Winter Farmers Market and First Friday ArtWalk pages; a district, so no address. The ICS endpoint answered 406."
+    },
+    {
+      "name": "The Market at Pepper Place",
+      "handle": "pepperplacefarmersmarket",
+      "city": "Birmingham",
+      "state": "AL",
+      "address": null,
+      "website": "https://pepperplacemarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://pepperplacemarket.com/events/",
+      "source_url": "https://www.pepperplacemarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Pepper Place Market",
+        "Pepper Place Saturday Market",
+        "Market at Pepper Place"
+      ],
+      "notes": "Handle from the instagram.com/pepperplacefarmersmarket link on https://www.pepperplacemarket.com. The events page has a dated calendar (Tomato Day Jul 4, last market Dec 12); Saturday market of farmers, makers and food vendors in the Pepper Place district. No street address on the site."
+    },
+    {
+      "name": "Avondale Brewing Company",
+      "handle": "avondalebrewing",
+      "city": "Birmingham",
+      "state": "AL",
+      "address": "201 41st Street S, Birmingham, AL 35222",
+      "website": "https://www.avondalebrewing.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.avondalebrewing.com/calendar-tickets",
+      "source_url": "https://www.avondalebrewing.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Avondale Brewing",
+        "Avondale Brewery"
+      ],
+      "notes": "Handle from the home page https://www.avondalebrewing.com and address from its calendar page. The calendar lists dated events including an Avondale holiday market on Dec 12; mostly concerts otherwise."
+    },
+    {
+      "name": "Common Bond Brewers",
+      "handle": "commonbondbrewers",
+      "city": "Montgomery",
+      "state": "AL",
+      "address": "424 Bibb Street, Suite 150, Montgomery, AL 36104",
+      "website": "https://commonbondbrewers.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://commonbondbrewers.com/calendar",
+      "source_url": "https://commonbondbrewers.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Common Bond Brewers"
+      ],
+      "notes": "Handle and address from the home page https://commonbondbrewers.com. The calendar page lists dated events including Food Truck Corral and Pop Up Kitchen nights; no maker markets listed."
+    },
+    {
+      "name": "Providence Flea",
+      "handle": "providenceflea",
+      "city": "Providence",
+      "state": "RI",
+      "address": null,
+      "website": "https://www.providenceflea.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.providenceflea.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Providence Flea",
+        "PVD Flea"
+      ],
+      "notes": "Handle from the instagram.com/providenceflea link on https://www.providenceflea.com. Vintage, maker and food flea, indoors at Farm Fresh Market Hall in winter and outdoors in summer, so no single address; the site has only a Facebook events link and a PO Box, so no schedule."
+    },
+    {
+      "name": "Farm Fresh RI",
+      "handle": "farmfreshri",
+      "city": "Providence",
+      "state": "RI",
+      "address": "10 Sims Ave, Providence, RI 02909",
+      "website": "https://www.farmfreshri.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.farmfreshri.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Farm Fresh RI",
+        "Farm Fresh Rhode Island",
+        "Farm Fresh Market Hall"
+      ],
+      "notes": "Handle and address from the home page https://www.farmfreshri.org. Hosts the Winter Farmers Market and the Providence Flea at its Market Hall, 10 Sims Ave, with food vendors; its events pages answered 403 to our fetch, so no schedule."
+    },
+    {
+      "name": "WaterFire Arts Center",
+      "handle": "waterfireprov",
+      "city": "Providence",
+      "state": "RI",
+      "address": "475 Valley Street, Providence, RI 02908",
+      "website": "https://waterfire.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://waterfire.org/waterfire-arts-center/waterfire-arts-center-event-calendar/",
+      "source_url": "https://waterfire.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "WaterFire Arts Center",
+        "WaterFire Providence"
+      ],
+      "notes": "Handle and address from the home page https://waterfire.org. The arts center has an event calendar page and artist and food vendor application pages; hosts markets and flea events."
+    },
+    {
+      "name": "Chattanooga Market",
+      "handle": "chattamarket",
+      "city": "Chattanooga",
+      "state": "TN",
+      "address": null,
+      "website": "https://www.chattanoogamarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.chattanoogamarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Chattanooga Market",
+        "Chattanooga Holiday Market"
+      ],
+      "notes": "Sunday market at the First Horizon Pavilion with artisans, farmers and food, plus holiday markets; /markets links the individual market pages. The site shows no Instagram link, so the handle came from a web search for \"Chattanooga Market instagram\" (embedded-post credits in local news). No address on the site. Its events page at https://www.chattanoogamarket.com/markets rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "Discover Fort Lauderdale Beach (The LOOP)",
+      "handle": "discoverftlbeach",
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "address": null,
+      "website": "https://discoverftlbeach.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://discoverftlbeach.com/events/?ical=1",
+      "source_url": "https://discoverftlbeach.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "The LOOP Fort Lauderdale",
+        "Las Olas Oceanside Park",
+        "LOOP Fort Lauderdale Beach"
+      ],
+      "notes": "Handle from the home page https://discoverftlbeach.com/; the Events Calendar ICS returns a calendar. The LOOP at Las Olas Oceanside Park hosts the Saturday Farmers, Antiques and Artisan Market and the Friday Music & Makers Market with rotating local vendors; a beach district, so no address."
+    },
+    {
+      "name": "Eugene Saturday Market",
+      "handle": "saturdaymarket",
+      "city": "Eugene",
+      "state": "OR",
+      "address": null,
+      "website": "https://eugenesaturdaymarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://eugenesaturdaymarket.org/market-calendar/",
+      "source_url": "https://eugenesaturdaymarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Eugene Saturday Market",
+        "Saturday Market Eugene",
+        "Eugene Holiday Market"
+      ],
+      "notes": "Handle (instagram.com/saturdaymarket) and the market calendar and Holiday Market links read on the home page https://eugenesaturdaymarket.org/. Artisan and food market on the Park Blocks (8th and Oak) April to November, then the Holiday Market at Lane Events Center (Nov 29, Dec 5, 6, 12, 2026); two sites, so no address."
+    },
+    {
+      "name": "Lane County Farmers Market",
+      "handle": "lanecountyfarmersmarket",
+      "city": "Eugene",
+      "state": "OR",
+      "address": "85 E 8th Ave, Eugene, OR 97401",
+      "website": "https://www.lanecountyfarmersmarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.lanecountyfarmersmarket.org/events/",
+      "source_url": "https://www.lanecountyfarmersmarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Lane County Farmers Market"
+      ],
+      "notes": "Handle and the Farmers Market Pavilion location (85 E 8th Ave) read on the home page https://www.lanecountyfarmersmarket.org/. The events page lists dated Saturday markets (Dec 5, 12, 19) with a Tribe Events ICS export."
+    },
+    {
+      "name": "Downtown Eugene Inc",
+      "handle": "dwntwneug",
+      "city": "Eugene",
+      "state": "OR",
+      "address": null,
+      "website": "https://www.downtowneugene.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.downtowneugene.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Eugene"
+      ],
+      "notes": "Handle (instagram.com/dwntwneug) and the calendar link from the home page https://www.downtowneugene.com/. Downtown district organization with a dated event calendar and holiday-season markets; a district, so no address. Its events page at https://www.downtowneugene.com/calendar/downtown-eugene-calendar/ rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "Whiteaker Community Market",
+      "handle": "whiteakercommunitymarket",
+      "city": "Eugene",
+      "state": "OR",
+      "address": null,
+      "website": "https://www.whiteakercommunitymarket.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.whiteakercommunitymarket.com/pop-up-markets",
+      "source_url": "https://www.whiteakercommunitymarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Whiteaker Community Market"
+      ],
+      "notes": "Handle linked on the home page https://www.whiteakercommunitymarket.com/. Sunday market at 1180 West 4th Ave that also runs pop-up and holiday markets at venues such as Oakshire Public House, listed with dates at /pop-up-markets; several sites, so no address."
+    },
+    {
+      "name": "5th Street Public Market",
+      "handle": "5thstreetpublicmarket",
+      "city": "Eugene",
+      "state": "OR",
+      "address": "296 E 5th Ave, Eugene, OR 97401",
+      "website": "https://www.5stmarket.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.5stmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "5th Street Public Market",
+        "5th Street Market"
+      ],
+      "notes": "Handle and address read on the home page https://www.5stmarket.com/. Boutiques, food hall and tasting rooms with seasonal events (Market Fest, holiday events) but no dated events list, so no schedule."
+    },
+    {
+      "name": "Salem Community Markets (Salem Saturday Market)",
+      "handle": "salemcommunitymarkets",
+      "city": "Salem",
+      "state": "OR",
+      "address": null,
+      "website": "https://www.salemcommunitymarkets.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.salemcommunitymarkets.com/saturday-market.html",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Salem Saturday Market",
+        "Salem Community Markets"
+      ],
+      "notes": "Saturday Market at 865 Marion St NE, Saturdays 9-2 March through October, 200+ juried handmade vendors, plus weekday and holiday markets, per https://www.salemcommunitymarkets.com/saturday-market.html; no dated events page. The site shows no Instagram link, so the handle came from a web search for \"Salem Saturday Market instagram\" (results quote posts from the salemcommunitymarkets account). Several market sites, so no address."
+    },
+    {
+      "name": "Downtown Tempe Authority",
+      "handle": "downtowntempe",
+      "city": "Tempe",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.downtowntempe.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtowntempe.com/events",
+      "source_url": "https://www.downtowntempe.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Tempe",
+        "2nd Sundays on Mill"
+      ],
+      "notes": "Handle (instagram.com/downtowntempe) in the home page https://www.downtowntempe.com/. Runs the 2nd Sundays on Mill artisan and maker market on Mill Avenue; the events page lists dated events. A district, so no address."
+    },
+    {
+      "name": "Tempe Marketplace",
+      "handle": "tempemarketplace",
+      "city": "Tempe",
+      "state": "AZ",
+      "address": "2000 E Rio Salado Pkwy, Tempe, AZ 85281",
+      "website": "https://www.tempemarketplace.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.tempemarketplace.com/events",
+      "source_url": "https://www.tempemarketplace.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Tempe Marketplace"
+      ],
+      "notes": "Address and the instagram.com/tempemarketplace link read on https://www.tempemarketplace.com/events, which lists dated events. Outdoor mall that has hosted Makers Hive Market pop-ups."
+    },
+    {
+      "name": "Culdesac Tempe",
+      "handle": "liveculdesac",
+      "city": "Tempe",
+      "state": "AZ",
+      "address": null,
+      "website": "https://culdesac.com/tempe/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://culdesac.com/tempe/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Culdesac",
+        "Culdesac Tempe"
+      ],
+      "notes": "Handle read on https://culdesac.com/tempe/ (instagram.com/liveculdesac). Car-free neighborhood whose page says it holds monthly events with pop-up vendors in its plaza at 2025 E Apache Blvd (no ZIP shown, so no address); no events page or ICS."
+    },
+    {
+      "name": "Downtown Akron Partnership",
+      "handle": "downtownakronpartnership",
+      "city": "Akron",
+      "state": "OH",
+      "address": null,
+      "website": "https://www.downtownakron.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownakron.com/calendar",
+      "source_url": "https://www.downtownakron.com/calendar",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Akron Partnership",
+        "Downtown Akron"
+      ],
+      "notes": "Handle in the calendar page https://www.downtownakron.com/calendar, which lists dated events including the Akron Arts & Crafts Market (Dec 5, John S. Knight Center) and holiday markets at Lock 3. A district, so no address."
+    },
+    {
+      "name": "Summit Artspace",
+      "handle": "summitartspace",
+      "city": "Akron",
+      "state": "OH",
+      "address": "140 E Market Street, Akron, OH 44308",
+      "website": "https://www.summitartspace.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.summitartspace.org/events/",
+      "source_url": "https://www.summitartspace.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Summit Artspace"
+      ],
+      "notes": "Address, handle and the ICS link read on the home page https://www.summitartspace.org/. Nonprofit arts center that partners with Akron Bazaar and Lock 3 on holiday makers markets; its ICS currently lists gallery exhibitions."
+    },
+    {
+      "name": "Old Glory Distilling Co.",
+      "handle": "oldglorydistillingco",
+      "city": "Clarksville",
+      "state": "TN",
+      "address": "451 Alfred Thun Rd, Clarksville, TN 37040",
+      "website": "https://oldglorydistilling.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://oldglorydistilling.com/upcoming-events/",
+      "source_url": "https://www.oldglorydistilling.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Old Glory Distilling",
+        "Old Glory Distilling Co"
+      ],
+      "notes": "Handle, address and the events link read on https://www.oldglorydistilling.com/. Hosts the weekly Thursday Night Market (farmers, makers, live music, roughly April to November); the upcoming-events page is the dated list, no ICS."
+    },
+    {
+      "name": "City Center at Oyster Point",
+      "handle": "citycenteratoysterpoint",
+      "city": "Newport News",
+      "state": "VA",
+      "address": "701 Town Center Drive, Newport News, VA 23606",
+      "website": "https://www.citycenteratoysterpoint.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.citycenteratoysterpoint.com/events",
+      "source_url": "https://www.citycenteratoysterpoint.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "City Center at Oyster Point",
+        "City Center Newport News"
+      ],
+      "notes": "Address and the instagram.com/citycenteratoysterpoint link read on https://www.citycenteratoysterpoint.com/events. Mixed-use town center with a weekly farmers market and a holiday market; the events page is the dated list."
+    },
+    {
+      "name": "Port Warwick",
+      "handle": "portwarwick",
+      "city": "Newport News",
+      "state": "VA",
+      "address": null,
+      "website": "https://portwarwick.com/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://portwarwick.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Port Warwick"
+      ],
+      "notes": "Handle read on https://portwarwick.com/; the site gives only Loftis Blvd at Jefferson Ave (no number), so no address. Neighborhood center that runs the Art and Sculpture Festival and holiday events; no general events list or ICS, so no schedule."
+    },
+    {
+      "name": "Aurora Downtown",
+      "handle": "aurora.downtown",
+      "city": "Aurora",
+      "state": "IL",
+      "address": null,
+      "website": "https://auroradowntown.org/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://auroradowntown.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://auroradowntown.org/events/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Aurora Downtown",
+        "Downtown Aurora"
+      ],
+      "notes": "Handle (instagram.com/aurora.downtown) read on https://auroradowntown.org/events/. Downtown district running First Fridays, the Cocoa Crawl and other dated events on its events calendar. A district, so no address."
+    },
+    {
+      "name": "The Shops at Pembroke Gardens",
+      "handle": "shoppembrokegardens",
+      "city": "Pembroke Pines",
+      "state": "FL",
+      "address": "527 SW 145th Terrace, Pembroke Pines, FL 33027",
+      "website": "https://www.pembrokegardens.com/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.pembrokegardens.com/events/?ical=1",
+      "source_url": "https://www.pembrokegardens.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Pembroke Gardens",
+        "Shops at Pembroke Gardens"
+      ],
+      "notes": "Address and the instagram.com/shoppembrokegardens link read on the home page https://www.pembrokegardens.com/; the ICS returns a calendar with dated events through early 2027 (Wellness Sunday, Thursday Nights in the Gardens). Open-air center that also hosts a Sunday farmers and artisans market at Fountain Plaza."
+    },
+    {
+      "name": "Downtown Fort Collins",
+      "handle": "downtownfoco",
+      "city": "Fort Collins",
+      "state": "CO",
+      "address": null,
+      "website": "https://www.downtownfortcollins.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownfortcollins.com/play/calendar",
+      "source_url": "https://www.downtownfortcollins.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Fort Collins",
+        "Old Town Fort Collins"
+      ],
+      "notes": "Handle linked on https://www.downtownfortcollins.com/events (Downtown Development Authority and business association; office at 19 Old Town Square). The Play > Event Calendar page is the dated list; no ICS. A district, so no address."
+    },
+    {
+      "name": "Main Street Murfreesboro",
+      "handle": "mainstreetmurfreesboro",
+      "city": "Murfreesboro",
+      "state": "TN",
+      "address": null,
+      "website": "https://mainstreetmurfreesboro.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://mainstreetmurfreesboro.org/calendar/",
+      "source_url": "https://mainstreetmurfreesboro.org/saturday-market/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Main Street Murfreesboro",
+        "Murfreesboro Saturday Market"
+      ],
+      "notes": "Handle from the instagram.com/mainstreetmurfreesboro link on https://mainstreetmurfreesboro.org/saturday-market/. Runs the Saturday Market around the Rutherford County Courthouse square (produce, baked goods, artisan crafts, May 2 to Oct 31, 2026); /calendar/ is the dated events calendar, no ICS. The market is on the square, not at the office, so no address."
+    },
+    {
+      "name": "Downtown Shreveport Development Authority",
+      "handle": "cooldowntown",
+      "city": "Shreveport",
+      "state": "LA",
+      "address": null,
+      "website": "https://downtownshreveport.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownshreveport.com/events/",
+      "source_url": "https://downtownshreveport.com/about/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Shreveport",
+        "Shreveport DDA"
+      ],
+      "notes": "Downtown district authority; https://downtownshreveport.com/events/ lists dated events including Shreveport Farmers Market entries. Handle from a web search for \"Downtown Shreveport Development Authority instagram\" (the pages fetched show no Instagram link). A district, so no address."
+    },
+    {
+      "name": "Del Ray Business Association",
+      "handle": "visitdelray",
+      "city": "Alexandria",
+      "state": "VA",
+      "address": null,
+      "website": "https://www.visitdelray.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.visitdelray.com/latest-events/",
+      "source_url": "https://visitdelray.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Del Ray Business Association",
+        "Del Ray Farmers Market",
+        "Art on the Avenue",
+        "Del Ray Vintage & Flea Market"
+      ],
+      "notes": "Handle linked on https://visitdelray.com. The /latest-events/ page lists dated events: the Del Ray Farmers Market (Saturdays at Pat Miller Neighborhood Square), the Vintage & Flea Market, the Gustave Art & Craft Market and Art on the Avenue (Oct 3, 2026). No ICS. A neighborhood association, so no address."
+    },
+    {
+      "name": "Torpedo Factory Art Center",
+      "handle": "torpedofactory",
+      "city": "Alexandria",
+      "state": "VA",
+      "address": "105 N Union St, Alexandria, VA 22314",
+      "website": "https://torpedofactory.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://torpedofactory.org/events/list/?ical=1",
+      "source_url": "https://www.torpedofactory.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Torpedo Factory"
+      ],
+      "notes": "Handle and address from the home page https://www.torpedofactory.org. The /events/ page (The Events Calendar) lists dated shows, open studios and art markets and offers an Export .ics link. Waterfront art center with artist studios and holiday markets."
+    },
+    {
+      "name": "Port City Brewing Company",
+      "handle": "portcitybrew",
+      "city": "Alexandria",
+      "state": "VA",
+      "address": "3950 Wheeler Ave, Alexandria, VA 22304",
+      "website": "https://www.portcitybrewing.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://portcitybrewing.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Port City Brewing"
+      ],
+      "notes": "Handle and address from https://portcitybrewing.com. Events are per-event pages under /event-details/ with no list page or ICS, so no schedule. Taproom that hosts food trucks and vendor events."
+    },
+    {
+      "name": "Yellow Green Farmers Market",
+      "handle": "ygfarmersmarket",
+      "city": "Hollywood",
+      "state": "FL",
+      "address": "3080 Sheridan Street, Hollywood, FL 33021",
+      "website": "https://ygfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://ygfarmersmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Yellow Green Farmers Market",
+        "YG Farmers Market",
+        "Yellow Green Market"
+      ],
+      "notes": "Handle and address from https://ygfarmersmarket.com; open Saturday and Sunday 10am-6:30pm year round with 300+ vendor booths. The /events page lists no dated events in the fetched copy, so no schedule."
+    },
+    {
+      "name": "Farmers Market of the Ozarks",
+      "handle": "fmozarks",
+      "city": "Springfield",
+      "state": "MO",
+      "address": null,
+      "website": "https://loveyourfarmer.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://loveyourfarmer.com/fmo-calendar.html",
+      "source_url": "https://loveyourfarmer.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Farmers Market of the Ozarks",
+        "Farmers Park Springfield"
+      ],
+      "notes": "Handle from the instagram.com/fmozarks link on https://loveyourfarmer.com. Saturdays year round at Farmers Park (2144 E Republic Rd) plus a downtown Saturday market June to October, so no single address; farm goods, handcrafted products and prepared food, with vendor application and Artsy Alley pages. Calendar page at /fmo-calendar.html."
+    },
+    {
+      "name": "Downtown Springfield Association",
+      "handle": "downtownsgf",
+      "city": "Springfield",
+      "state": "MO",
+      "address": null,
+      "website": "https://www.itsalldowntown.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.itsalldowntown.com/calendar",
+      "source_url": "https://www.itsalldowntown.com/calendar/fall-market-at-hold-fast-brewing",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Springfield Association"
+      ],
+      "notes": "Handle from the instagram.com/downtownsgf link in the footer of https://www.itsalldowntown.com/calendar/fall-market-at-hold-fast-brewing. The dated calendar lists holiday markets and pop-ups (Eden Village Christmas Market Dec 5, Sip & Shop at Ozarks Farm Stop, brewery vendor markets). A district, so no address."
+    },
+    {
+      "name": "Provenance",
+      "handle": "yourprovenance",
+      "city": "Shreveport",
+      "state": "LA",
+      "address": "1024 Provenance Place Blvd, Shreveport, LA 71106",
+      "website": "https://yourprovenance.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://yourprovenance.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://yourprovenance.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Provenance Shreveport",
+        "Provenance Town Center"
+      ],
+      "notes": "Handle from the instagram.com/yourprovenance link in the footer of https://yourprovenance.com/events, which lists Thursday Pop-Up Shops & Food Trucks (Dec 3, 10, 17, 2026) and monthly Saturday Town Center markets for farmers, makers and local artists, with a vendor application page; the ICS returns a calendar with those events. Town center address from the same site."
+    },
+    {
+      "name": "Ginger and Baker",
+      "handle": "gingerandbaker",
+      "city": "Fort Collins",
+      "state": "CO",
+      "address": "359 Linden Street, Fort Collins, CO 80524",
+      "website": "https://gingerandbaker.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://gingerandbaker.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Ginger and Baker",
+        "Ginger & Baker"
+      ],
+      "notes": "Handle (instagram.com/gingerandbaker) and the 359 Linden Street address from https://gingerandbaker.com. Its rooftop hosts makers markets listed by Downtown Fort Collins (Fall Market Oct 18, 2026 with local handmade vendors); its own site has no dated market page, so no schedule."
     }
   ],
   "notFound": [
@@ -4830,6 +5556,8 @@
     "Hialeah, FL (hosts lane 2, 2026-11-29): Hialeah Park (no markets or vendors on its site), Leah Arts District (leahartsdistrict.org does not resolve; old news and Eventbrite only), City of Hialeah market pages (no handle or market detail); The New Tropic feed is disallowed by robots.txt; nothing written.",
     "Tallahassee, FL (hosts lane 2, 2026-11-29): Railroad Square Art District (its site links only an unrelated account and lists no vendors), Southside Farmers Market (links only the city-wide account), Downtown Market at Ponce de Leon Park (placeholder site only), Tallahassee Farmers Market (no handle found); feeds only (Tallahassee Magazine, Tallahassee Reports).",
     "Augusta, GA (hosts lane 2, 2026-11-29): The Augusta Market at the River (theaugustamarket.com shows only a Facebook link; its events page says coming soon), Savannah River Brewing (no vendor markets on its events page); feed only (Augusta Magazine).",
-    "Chesapeake, VA (hosts lane 2, 2026-11-29): Waterway Market at Great Bridge Village (no site of its own; the Virginia Tourism listing that gave its handle answers 410), Summit Pointe Second Saturdays (summitpointeva.com does not resolve, no handle in search), Chesapeake City Park farmers market (no official page reachable); Coastal Virginia Magazine feed stale (Sept 2025); nothing written."
+    "Chesapeake, VA (hosts lane 2, 2026-11-29): Waterway Market at Great Bridge Village (no site of its own; the Virginia Tourism listing that gave its handle answers 410), Summit Pointe Second Saturdays (summitpointeva.com does not resolve, no handle in search), Chesapeake City Park farmers market (no official page reachable); Coastal Virginia Magazine feed stale (Sept 2025); nothing written.",
+    "Surprise, AZ (hosts lane 2, 2026-11-29): Sunday Market on Elm Street (Eventeny listing only, no site or handle of its own), Surprise Farmers Market (site says closed until next season, no address or handle), O.H.S.O. Prasada, State 48, Saddle Mountain and Uptown Alley (no vendor schedule on their sites); yourvalley.net answers 403 and the West Valley View feed 404; nothing written.",
+    "Paterson, NJ (hosts lane 2, 2026-11-29): Paterson Great Falls (NPS events page 404), Paterson Farmers Market (no site of its own), Art Factory (no official site or market program), Hinchliffe Stadium and Paterson Museum (one-off events only); feed only (Paterson Times)."
   ]
 }
