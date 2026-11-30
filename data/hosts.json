@@ -5546,6 +5546,650 @@
         "Ginger & Baker"
       ],
       "notes": "Handle (instagram.com/gingerandbaker) and the 359 Linden Street address from https://gingerandbaker.com. Its rooftop hosts makers markets listed by Downtown Fort Collins (Fall Market Oct 18, 2026 with local handmade vendors); its own site has no dated market page, so no schedule."
+    },
+    {
+      "name": "Charleston City Market",
+      "handle": "chascitymarket",
+      "city": "Charleston",
+      "state": "SC",
+      "address": "188 Meeting Street, Charleston, SC 29401",
+      "website": "https://www.thecharlestoncitymarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.thecharlestoncitymarket.com/news-events/",
+      "source_url": "https://www.thecharlestoncitymarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Charleston City Market",
+        "Historic Charleston City Market",
+        "Charleston Night Market"
+      ],
+      "notes": "Handle from the instagram.com/chascitymarket link and the Meeting Street address on the home page https://www.thecharlestoncitymarket.com. Hosts 300+ day-market vendors plus a Friday and Saturday Night Market (6:30-10:30pm) and seasonal events with local vendors; news and events at /news-events/."
+    },
+    {
+      "name": "Springfield Downtown (Springfield Business Improvement District)",
+      "handle": "springfielddowntown",
+      "city": "Springfield",
+      "state": "MA",
+      "address": null,
+      "website": "https://springfielddowntown.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://springfielddowntown.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://springfielddowntown.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Springfield Downtown",
+        "Springfield BID"
+      ],
+      "notes": "Handle shown on the home page https://springfielddowntown.com/; the BID office is at 1331 Main St but the host is a district, so no address. The Events Calendar ICS returns a calendar; events include MRKT, a holiday pop-up shop of local makers with AFTS Gallery and Tower Square (Nov 23, 2026 to Jan 8, 2027)."
+    },
+    {
+      "name": "Bellevue Downtown Association",
+      "handle": "bellevuedowntown",
+      "city": "Bellevue",
+      "state": "WA",
+      "address": null,
+      "website": "https://www.bellevuedowntown.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.bellevuedowntown.com/events/calendar",
+      "source_url": "https://www.bellevuedowntown.com/do/grand-connection-winter-market",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Bellevue Downtown Association",
+        "Downtown Bellevue",
+        "Grand Connection Winter Market"
+      ],
+      "notes": "Handle shown on https://www.bellevuedowntown.com/do/grand-connection-winter-market, a market of about 20 handmade-goods vendor booths (Dec 4, 2026, NE 6th St at 106th Ave NE). The site also has a Pop-up on the Plaza section and an events calendar at /events/calendar. A district, so no address."
+    },
+    {
+      "name": "Bellevue Farmers Market",
+      "handle": "bellevuefarmersmrkt",
+      "city": "Bellevue",
+      "state": "WA",
+      "address": "1717 Bellevue Way NE, Bellevue, WA 98004",
+      "website": "https://www.bellevuefarmersmarket.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.bellevuefarmersmarket.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Bellevue Farmers Market"
+      ],
+      "notes": "Handle and the First Presbyterian Church parking lot address from the home page https://www.bellevuefarmersmarket.org. Thursday market May to October (the 2026 season has ended; 2027 dates to come); calendar page at /calendar, vendors at /meet-our-vendors. Its events page at https://www.bellevuefarmersmarket.org/calendar rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "Belmar",
+      "handle": "belmarcolorado",
+      "city": "Lakewood",
+      "state": "CO",
+      "address": "7450 W Alaska Drive, Lakewood, CO 80226",
+      "website": "https://belmarcolorado.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://belmarcolorado.com/events",
+      "source_url": "https://belmarcolorado.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Belmar Lakewood",
+        "Belmar Colorado"
+      ],
+      "notes": "Handle from the footer Instagram link on https://belmarcolorado.com/; address from its /pop-ups page. Mixed-use town center whose /events page lists dated events (exhibitions, The RINK at Belmar, holiday markets) and which leases pop-up space."
+    },
+    {
+      "name": "Downtown Naperville Alliance",
+      "handle": "downtown_naperville",
+      "city": "Naperville",
+      "state": "IL",
+      "address": null,
+      "website": "https://www.downtownnaperville.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownnaperville.com/events/?_event_type=downtown-naperville",
+      "source_url": "https://www.downtownnaperville.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Naperville",
+        "Downtown Naperville Alliance"
+      ],
+      "notes": "Handle shown on the home page https://www.downtownnaperville.com; the office is at 131 W Jefferson Ave but the host is a district, so no address. The events page lists dated downtown events (Holiday Wine Walk Dec 3, Cookie and Sweets Walk Dec 6). No ICS."
+    },
+    {
+      "name": "City Center Partnership Joliet",
+      "handle": "jolietccp",
+      "city": "Joliet",
+      "state": "IL",
+      "address": null,
+      "website": "https://jolietccp.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://jolietccp.com/events/",
+      "source_url": "https://jolietccp.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "City Center Partnership Joliet",
+        "Chicago Street Market Joliet"
+      ],
+      "notes": "Handle from the instagram.com/jolietccp link on https://jolietccp.com/. The events page lists the Chicago Street Markets the partnership sponsors (Fridays on N Chicago St) plus dated events such as Light Up the Holidays (Nov 27). A district, so no address. No ICS."
+    },
+    {
+      "name": "Downtown Bridgeport Special Services District (Colorful Bridgeport)",
+      "handle": "colorfulbridgeport",
+      "city": "Bridgeport",
+      "state": "CT",
+      "address": null,
+      "website": "https://www.colorfulbridgeport.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.colorfulbridgeport.com/events/list/?ical=1",
+      "source_url": "https://www.colorfulbridgeport.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Colorful Bridgeport",
+        "Downtown Bridgeport",
+        "Bridgeport DSSD"
+      ],
+      "notes": "Handle from the instagram.com/colorfulbridgeport link on https://www.colorfulbridgeport.com/ (infobridgeport.com redirects there). The events page offers an ICS export and lists dated events including the Recollective Holiday Bazaar (50+ dealers, Dec 5); the district runs the Downtown Farmers Market on McLevy Green and an Arcade Winter Market. A district, so no address."
+    },
+    {
+      "name": "NewTown Macon",
+      "handle": "newtownmacon",
+      "city": "Macon",
+      "state": "GA",
+      "address": null,
+      "website": "https://newtownmacon.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://newtownmacon.com/experience/signature-events/",
+      "source_url": "https://newtownmacon.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "NewTown Macon"
+      ],
+      "notes": "Handle shown on the home page https://newtownmacon.com (office 555 Poplar St; a downtown organization, so no address). Runs The Market, a producer and maker market on Poplar Street on the third Sunday of the month (its market page shows older dates); the signature-events page lists its events."
+    },
+    {
+      "name": "Service Brewing Co.",
+      "handle": "servicebrewing",
+      "city": "Savannah",
+      "state": "GA",
+      "address": "574 Indian St, Savannah, GA 31401",
+      "website": "https://servicebrewing.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://servicebrewing.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://servicebrewing.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Service Brewing",
+        "Service Brewing Co"
+      ],
+      "notes": "Handle and address from the home page https://servicebrewing.com. The Events Calendar ICS returns a calendar that includes the Holiday Makers Market (Dec 5, 2026, 60+ local artists and makers) at the brewery."
+    },
+    {
+      "name": "Plant Riverside District",
+      "handle": "plantriversidedistrict",
+      "city": "Savannah",
+      "state": "GA",
+      "address": "400 W River St, Savannah, GA 31401",
+      "website": "https://www.plantriverside.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.plantriverside.com/events/",
+      "source_url": "https://www.plantriverside.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Plant Riverside District",
+        "Plant Riverside"
+      ],
+      "notes": "Handle and address from the home page https://www.plantriverside.com. Riverfront entertainment district with a Happenings page at /events/, a Savannah Christmas Market and a Spring Market with local makers."
+    },
+    {
+      "name": "Forsyth Farmers Market",
+      "handle": "forsythfarmersmarket",
+      "city": "Savannah",
+      "state": "GA",
+      "address": null,
+      "website": "https://forsythfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://forsythfarmersmarket.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Forsyth Farmers Market",
+        "Forsyth Farmers' Market"
+      ],
+      "notes": "Handle from the Instagram link on https://forsythfarmersmarket.com/. Saturdays 9am-1pm at the south end of Forsyth Park (no street address on the page); the site points only to an Eventbrite organizer page for events, so no schedule."
+    },
+    {
+      "name": "First Magnitude Brewing Company",
+      "handle": "fmbrewing",
+      "city": "Gainesville",
+      "state": "FL",
+      "address": "1220 SE Veitch St, Gainesville, FL 32601",
+      "website": "https://www.fmbrewing.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.fmbrewing.com/brewery-events",
+      "source_url": "https://www.fmbrewing.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "First Magnitude Brewing",
+        "First Magnitude"
+      ],
+      "notes": "Handle and address from the home page https://www.fmbrewing.com, which advertises the GLAM Craft Show (Dec 6, artisan makers); /brewery-events is the brewery's events page with market and vendor events."
+    },
+    {
+      "name": "Depot Park",
+      "handle": "depot.park",
+      "city": "Gainesville",
+      "state": "FL",
+      "address": "874 SE 4th St, Gainesville, FL 32601",
+      "website": "https://www.depotpark.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.depotpark.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Depot Park Gainesville"
+      ],
+      "notes": "Handle and address from the home page https://www.depotpark.org, which has an Events and Visiting Food Trucks section and a vendor application page; its events calendar page shows no dated events and points to Facebook, so no schedule."
+    },
+    {
+      "name": "Rockford City Market",
+      "handle": "rockfordcitymarket",
+      "city": "Rockford",
+      "state": "IL",
+      "address": null,
+      "website": "https://www.rockfordcitymarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.rockfordcitymarket.com/eventscalendar",
+      "source_url": "https://www.rockfordcitymarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Rockford City Market"
+      ],
+      "notes": "Handle from the Instagram link on the home page https://www.rockfordcitymarket.com; the market runs on the 100 block of N Water St (no single address). The events calendar lists dated indoor and pop-up markets such as the Merry Market (Nov 28) and ChristKiddo Market (Dec 5, 2026); per-event ICS links only."
+    },
+    {
+      "name": "People + Produce Farmers Market at Carpenter Park",
+      "handle": "peopleandproduce",
+      "city": "Thornton",
+      "state": "CO",
+      "address": "11000 Colorado Blvd, Thornton, CO 80233",
+      "website": "https://peopleandproduce.com/thornton/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://peopleandproduce.com/thornton/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "People + Produce Thornton",
+        "People and Produce Thornton"
+      ],
+      "notes": "Handle and the Carpenter Park Fields address from https://peopleandproduce.com/thornton/. Twice-monthly Thursday evening market with local makers, food stands and a Farm Bar; the 2026 season ended Sept 17 and 2027 dates are not set, so no schedule. The handle is the operator's account, which also runs markets in other cities."
+    },
+    {
+      "name": "Salt City Market",
+      "handle": "thesaltcitymarket",
+      "city": "Syracuse",
+      "state": "NY",
+      "address": "484 S Salina St, Syracuse, NY 13202",
+      "website": "https://saltcitymarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://saltcitymarket.com/events/",
+      "source_url": "https://saltcitymarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Salt City Market"
+      ],
+      "notes": "Handle and address from https://saltcitymarket.com. Food hall whose events page lists dated events including vendor pop-ups (Khadija's Kitchen, Dec 11, 2026) and the Merry Mingle Market (Dec 17); the site also has a /pop-up page. No ICS."
+    },
+    {
+      "name": "Downtown Committee of Syracuse",
+      "handle": "downtownsyracuse",
+      "city": "Syracuse",
+      "state": "NY",
+      "address": null,
+      "website": "https://downtownsyracuse.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownsyracuse.com/calendar",
+      "source_url": "https://downtownsyracuse.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Syracuse",
+        "Downtown Committee of Syracuse"
+      ],
+      "notes": "Handle from the Instagram link on https://downtownsyracuse.com. The calendar lists dated downtown events including holiday markets (Merry Mingle Market Dec 17-18, ART MART at the MOST) and pop-up art sales; a district, so no address."
+    },
+    {
+      "name": "CNY Regional Market",
+      "handle": "cnyregionalmarket",
+      "city": "Syracuse",
+      "state": "NY",
+      "address": "2100 Park St, Syracuse, NY 13208",
+      "website": "https://www.cnyregionalmarket.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.cnyregionalmarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "CNY Regional Market",
+        "Regional Market Syracuse"
+      ],
+      "notes": "Handle from the Instagram link on https://www.cnyregionalmarket.org/; address from its events page. Year-round farmers and flea market with vendor list and become-a-vendor pages; the events page describes event types without dates, so no schedule."
+    },
+    {
+      "name": "Soda City Market",
+      "handle": "sodacitysc",
+      "city": "Columbia",
+      "state": "SC",
+      "address": null,
+      "website": "https://sodacitysc.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.sodacitysc.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Soda City Market",
+        "Soda City"
+      ],
+      "notes": "Handle from the Instagram link on https://www.sodacitysc.com. Saturdays 9-1 year round on the 1300 to 1700 blocks of Main Street with about 200 producer-only vendors a week; street market, so no address; no dated events page."
+    },
+    {
+      "name": "Miramar Cultural Center",
+      "handle": "miramarcultural",
+      "city": "Miramar",
+      "state": "FL",
+      "address": "2400 Civic Center Pl, Miramar, FL 33025",
+      "website": "https://www.miramarculturalcenter.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.miramarculturalcenter.org/Events-directory",
+      "source_url": "https://www.miramarculturalcenter.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Miramar Cultural Center",
+        "MCC Artscape"
+      ],
+      "notes": "Handle and address from the home page https://www.miramarculturalcenter.org. The events directory lists dated events including the MCC Artscape Farmers Market (Dec 5, 2026, artisan and food vendors), which has its own page under Arts-Education."
+    },
+    {
+      "name": "NewBo City Market",
+      "handle": "newbocitymarket",
+      "city": "Cedar Rapids",
+      "state": "IA",
+      "address": "1100 3rd St SE, Cedar Rapids, IA 52401",
+      "website": "https://www.newbocitymarket.org/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.newbocitymarket.org/events",
+      "source_url": "https://www.newbocitymarket.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "NewBo City Market",
+        "NewBo Market"
+      ],
+      "notes": "Handle and address read on the home page https://www.newbocitymarket.org/ (Instagram link in the page, address in the footer). Indoor market hall with shopkeepers, a guest-vendor signup and Food Truck Tuesdays; events at /events. No ICS."
+    },
+    {
+      "name": "Cedar Rapids Downtown Farmers Market (Economic Alliance)",
+      "handle": "crmeconomicalliance",
+      "city": "Cedar Rapids",
+      "state": "IA",
+      "address": null,
+      "website": "https://www.cedarrapids.org/farmersmarket",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.cedarrapids.org/events-calendar/",
+      "source_url": "https://www.cedarrapids.org/farmersmarket",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Cedar Rapids Downtown Farmers Market"
+      ],
+      "notes": "Handle is the Cedar Rapids Metro Economic Alliance account, which runs the market, linked on https://www.cedarrapids.org/farmersmarket. Seasonal Saturday market downtown with about 200 vendors (the 2026 season has ended; dates return in 2027); events calendar at /events-calendar/. Spread over downtown blocks, so no address."
+    },
+    {
+      "name": "Mill River Park",
+      "handle": "millriverpark",
+      "city": "Stamford",
+      "state": "CT",
+      "address": "1010 Washington Blvd, Stamford, CT 06901",
+      "website": "https://millriverpark.org/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://millriverpark.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://millriverpark.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Mill River Park"
+      ],
+      "notes": "Handle and address from the home page https://millriverpark.org/. The calendar-of-events page lists dated park events (skating, carousel, markets and community events) and exposes the Events Calendar iCal feed."
+    },
+    {
+      "name": "Downtown Hampton Development Partnership",
+      "handle": "downtownhamptonva",
+      "city": "Hampton",
+      "state": "VA",
+      "address": null,
+      "website": "https://downtownhampton.com/",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownhampton.com/event-calendar",
+      "source_url": "https://downtownhampton.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Downtown Hampton"
+      ],
+      "notes": "Handle read on the home page https://downtownhampton.com/. The event-calendar page links dated downtown events (Small Business Saturday, Lighted Boat Parade, markets); a district organization, so no address."
+    },
+    {
+      "name": "Meridian Downtown",
+      "handle": "meridiandowntown",
+      "city": "Meridian",
+      "state": "ID",
+      "address": null,
+      "website": "https://www.meridiandowntown.org/",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.meridiandowntown.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Meridian Downtown",
+        "Meridian Main Street Market"
+      ],
+      "notes": "Handle read on the home page https://www.meridiandowntown.org/. Downtown business association behind the Saturday Meridian Main Street Market (April to October on E Broadway Ave); its events link goes to the chamber's page, which answers 403 to our fetch, so no schedule. A district, so no address."
+    },
+    {
+      "name": "KC Wine Co",
+      "handle": "kcwineco",
+      "city": "Olathe",
+      "state": "KS",
+      "address": "13875 S Gardner Road, Olathe, KS 66061",
+      "website": "https://www.kcwineco.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.kcwineco.com/events/upcoming-events",
+      "source_url": "https://www.kcwineco.com/vendors",
+      "checked": "2026-11-29",
+      "aliases": [
+        "KC Wine Co",
+        "KC Wine Company"
+      ],
+      "notes": "Handle from the instagram.com/kcwineco icon in the footer of https://www.kcwineco.com/vendors; address and the event list from /events/upcoming-events (per-event ICS only). Winery and cidery that hosts recurring Sip & Shop local-vendor markets (next listed Feb 13, 2027) and takes vendor requests at /vendors."
+    },
+    {
+      "name": "Oozlefinch Beers & Blending",
+      "handle": "oozlefinchbeers",
+      "city": "Hampton",
+      "state": "VA",
+      "address": "81 Patch Road, Fort Monroe, VA 23651",
+      "website": "https://oozlefinchbeers.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://oozlefinchbeers.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Oozlefinch",
+        "Oozlefinch Beers and Blending",
+        "Harvest Market at Oozlefinch"
+      ],
+      "notes": "Handle (instagram.com/oozlefinchbeers) and address from https://oozlefinchbeers.com. Fort Monroe is inside Hampton; Visit Hampton and fortmonroe.org list the Sunday Harvest Market at Oozlefinch and a Hampton Flea Market there. The brewery's own calendar pages showed no dated events, so no schedule."
+    },
+    {
+      "name": "The Phoebus Partnership",
+      "handle": "phoebuspartnership",
+      "city": "Hampton",
+      "state": "VA",
+      "address": null,
+      "website": "https://phoebusva.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://phoebusva.com/events",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Phoebus Partnership",
+        "Historic Phoebus",
+        "Phoebus ArtWalk"
+      ],
+      "notes": "Instagram link on https://phoebusva.com/events; only a PO Box is given, so no address. Runs the First Friday Phoebus ArtWalk, Fall Festival and the Holiday Illumination and Craft Market with arts and craft vendor applications; the events page lists its events. Its events page at https://phoebusva.com/events rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "Bullseye Vintage (The Lawn at BullStreet)",
+      "handle": "bullseyevintagesc",
+      "city": "Columbia",
+      "state": "SC",
+      "address": null,
+      "website": "https://www.bullseyevintage.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.bullseyevintage.com/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Bullseye Vintage",
+        "Bullseye Vintage Market"
+      ],
+      "notes": "https://www.bullseyevintage.com/ gives instagram.com/bullseyevintagesc, the schedule (every third Sunday, 12-6pm, year round) and vendor applications; held on The Lawn at the BullStreet District (no street address on the site). Vintage and antique vendor market run by the Soda City Market team. Its events page at https://www.bullseyevintage.com/ rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "4th Ave Food Park",
+      "handle": "4thavefoodpark",
+      "city": "Gainesville",
+      "state": "FL",
+      "address": "409 SW 4th Ave, Gainesville, FL 32601",
+      "website": "https://www.4thavefoodpark.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.4thavefoodpark.com/events",
+      "source_url": "https://www.4thavefoodpark.com/market-vendors",
+      "checked": "2026-11-29",
+      "aliases": [
+        "4th Ave Food Park",
+        "Fourth Ave Food Park"
+      ],
+      "notes": "Handle from the instagram.com/4thavefoodpark icon on https://www.4thavefoodpark.com/market-vendors; address from the site's contact page. Food truck park whose events page lists dated pop-up markets (Maker's Market, Women's Makers Market, Vintage and Craft Faire, Eco Market); /market-vendors takes vendor interest forms."
+    },
+    {
+      "name": "Stamford Museum & Nature Center",
+      "handle": "stamford_museum_naturecenter",
+      "city": "Stamford",
+      "state": "CT",
+      "address": "39 Scofieldtown Road, Stamford, CT 06903",
+      "website": "https://www.stamfordmuseum.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.stamfordmuseum.org/events",
+      "source_url": "https://www.stamfordmuseum.org/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Stamford Museum & Nature Center",
+        "Stamford Museum and Nature Center",
+        "Heckscher Farm"
+      ],
+      "notes": "Address and the instagram.com/stamford_museum_naturecenter link on the home page https://www.stamfordmuseum.org/. The events calendar lists Sunday Farm Market dates, a Holiday Artisan Market and the EcoVintage Flea (vendor application on the site); its ICS answered 403, so website schedule."
+    },
+    {
+      "name": "Boulevard Drive-In",
+      "handle": "boulevarddrivein",
+      "city": "Kansas City",
+      "state": "KS",
+      "address": "1051 Merriam Lane, Kansas City, KS 66103",
+      "website": "https://boulevarddrivein.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://boulevarddrivein.com/swap-n-shop",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Boulevard Drive-In",
+        "Boulevard Swap n Shop"
+      ],
+      "notes": "Handle from the instagram.com/boulevarddrivein link on https://boulevarddrivein.com/swap-n-shop; address on its events page. The Swap n Shop is a weekend swap meet (Saturday and Sunday 6am-2pm) with seller spots and food, drink and dessert vendor permits; no dated events page, so no schedule."
+    },
+    {
+      "name": "KC Farm School at Gibbs Road",
+      "handle": "kcfarmschool_atgibbsroad",
+      "city": "Kansas City",
+      "state": "KS",
+      "address": "4223 Gibbs Road, Kansas City, KS 66106",
+      "website": "https://www.kcfarmschool.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.kcfarmschool.org/farm-stop",
+      "source_url": "https://www.kcfarmschool.org/farm-stop",
+      "checked": "2026-11-29",
+      "aliases": [
+        "KC Farm School",
+        "KC Farm School at Gibbs Road"
+      ],
+      "notes": "Handle and address on https://www.kcfarmschool.org/farm-stop (instagram.com/kcfarmschool_atgibbsroad link). The Farm Stop page lists the 2026 monthly farmers markets with partner producers and market vendors (May 20 to Nov 23, ending with a Holiday Market)."
+    },
+    {
+      "name": "The Sunday Brunch Farmers Market (Charleston Pour House)",
+      "handle": "sundaybrunchfarmersmarket",
+      "city": "Charleston",
+      "state": "SC",
+      "address": "1977 Maybank Hwy, Charleston, SC 29412",
+      "website": "https://sundaybrunchfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://sundaybrunchfarmersmarket.com",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Sunday Brunch Farmers Market",
+        "Pour House Farmers Market"
+      ],
+      "notes": "Handle (instagram.com/sundaybrunchfarmersmarket) and the address behind the Pour House on James Island from https://sundaybrunchfarmersmarket.com, which says open year round Sundays 11am-3pm and has an Our Vendors page. No dated events calendar, so no schedule."
+    },
+    {
+      "name": "stARTup Studios (The Macon Market)",
+      "handle": "startupstudiosmcn",
+      "city": "Macon",
+      "state": "GA",
+      "address": "1055 Riverside Drive, Macon, GA 31201",
+      "website": "https://www.startupstudiosmacon.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.startupstudiosmacon.com/vendor-applications/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "stARTup Studios",
+        "The Macon Market",
+        "Macon Market"
+      ],
+      "notes": "Handle from the instagram.com/startupstudiosmcn link on https://www.startupstudiosmacon.com/vendor-applications/, which also gives the address and lists the dated markets (Dec 5-6 and Dec 19-20, 2026). Indoor curated maker and vintage markets twice a month; the market page is /maconmarket/. No ICS. Its events page at https://www.startupstudiosmacon.com/vendor-applications/ rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "40 West Arts District",
+      "handle": "40westarts",
+      "city": "Lakewood",
+      "state": "CO",
+      "address": null,
+      "website": "https://40westarts.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://40westarts.org",
+      "checked": "2026-11-29",
+      "aliases": [
+        "40 West Arts",
+        "40 West Arts District"
+      ],
+      "notes": "Handle from the instagram.com/40westarts link on https://40westarts.org (district office 6501 W Colfax Ave; a district, so no address). Its home page posts announce pop-ups opening across the district and a vendors-wanted call; events calendar at /events. Its events page at https://www.40westarts.org/events rendered no dates to our reader on 2026-11-29, so no schedule is given."
+    },
+    {
+      "name": "Naperville Farmers Market at 5th Avenue Station",
+      "handle": "napervillefarmersmarket",
+      "city": "Naperville",
+      "state": "IL",
+      "address": "200 East 5th Avenue, Naperville, IL 60563",
+      "website": "https://napervillefarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://napervillefarmersmarket.com/events-and-specials/",
+      "checked": "2026-11-29",
+      "aliases": [
+        "Naperville Farmers Market"
+      ],
+      "notes": "Handle from the instagram.com/napervillefarmersmarket link on https://napervillefarmersmarket.com/events-and-specials/; the site also gives the 5th Avenue Station address and an Our Vendors page. The events page shows no dated entries, so no schedule."
     }
   ],
   "notFound": [
@@ -5558,6 +6202,11 @@
     "Augusta, GA (hosts lane 2, 2026-11-29): The Augusta Market at the River (theaugustamarket.com shows only a Facebook link; its events page says coming soon), Savannah River Brewing (no vendor markets on its events page); feed only (Augusta Magazine).",
     "Chesapeake, VA (hosts lane 2, 2026-11-29): Waterway Market at Great Bridge Village (no site of its own; the Virginia Tourism listing that gave its handle answers 410), Summit Pointe Second Saturdays (summitpointeva.com does not resolve, no handle in search), Chesapeake City Park farmers market (no official page reachable); Coastal Virginia Magazine feed stale (Sept 2025); nothing written.",
     "Surprise, AZ (hosts lane 2, 2026-11-29): Sunday Market on Elm Street (Eventeny listing only, no site or handle of its own), Surprise Farmers Market (site says closed until next season, no address or handle), O.H.S.O. Prasada, State 48, Saddle Mountain and Uptown Alley (no vendor schedule on their sites); yourvalley.net answers 403 and the West Valley View feed 404; nothing written.",
-    "Paterson, NJ (hosts lane 2, 2026-11-29): Paterson Great Falls (NPS events page 404), Paterson Farmers Market (no site of its own), Art Factory (no official site or market program), Hinchliffe Stadium and Paterson Museum (one-off events only); feed only (Paterson Times)."
+    "Paterson, NJ (hosts lane 2, 2026-11-29): Paterson Great Falls (NPS events page 404), Paterson Farmers Market (no site of its own), Art Factory (no official site or market program), Hinchliffe Stadium and Paterson Museum (one-off events only); feed only (Paterson Times).",
+    "Palm Bay, FL (hosts lane 2, 2026-11-29): Palm Bay Farmers Market at Lynbrook Park and Gather & Grow Market (organizers publish only on Eventeny, no site of their own), Evans Center market (listings only), Intersection Brewing (site does not resolve); palmbayfl.gov answers 403; feeds only (Space Coast Daily and Space Coast Living, Melbourne).",
+    "Elizabeth, NJ (hosts lane 2, 2026-11-29): Elizabeth Avenue market, Arts Eats & Beats and the Union County farmers market (third-party listings only), Go Elizabeth NJ (tourism bureau, not a host; its events page shows no dated entries), The Mills at Jersey Gardens (no vendor events); TAPinto Elizabeth answers 403; feed only (Jersey Digs, Jersey City).",
+    "West Valley City, UT (hosts lane 2, 2026-11-29): West Valley Farmers Market at Centennial Park and the West Valley Holiday Marketplace (outside organizer, listings only), Valley Fair Mall (no handle, events page 404), Utah Cultural Celebration Center (handle and address on its site but no market or vendor events); West Valley Journal feed empty; nothing written.",
+    "Warren, MI (hosts lane 2, 2026-11-29): Warren Farmers Market at City Hall and the Community Center craft show (city pages with no Instagram handle), Kuhnhenn Brewing (handle and address but no pop-up vendors on its events page), Dragonmead (403); feed only (C&G Newspapers).",
+    "Springfield, MA (hosts lane 2, 2026-11-29): one host written (Springfield Downtown BID, ICS); Springfield Museums (ICS but programs only), White Lion Brewing (no vendor events), MassMutual Center market (no handle), MGM, Tower Square, Make-It Springfield and Stearns Square (unreachable or 403)."
   ]
 }
