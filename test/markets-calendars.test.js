@@ -105,6 +105,7 @@ test("a market whose text names a matcha vendor gives that vendor on that day; a
     ["Matcha Moo at Wicker Park’s Indoor Farmer’s Market", "2026-12-13T10:00:00-06:00", "Matcha Moo"],
   ]);
   assert.equal(out.items[0].hints.venue, "Royal Palms Shuffleboard Club");
+  assert.ok(out.items.every((x) => x.validation === "finder"), "a community calendar validates its events");
   assert.equal(out.items[0].hints.address, "1750 N. Milwaukee Ave, Chicago, IL 60614");
   // the vendor is a known Chicago source: the events are filed under it, and no candidate is proposed
   const known = [{ id: "matcha-moo-tea", brand: "Matcha Moo Tea", instagram: "matchamootea", home_city: "Chicago", home_state: "IL" }];

@@ -25,6 +25,9 @@ import { readEvents } from "../write.js";
 import { tagKinds } from "./textfind.js";
 import { parseIcs, icsTime } from "../../adapters/ics.js";
 
+// Items of a community calendar or a host's own calendar are validated by that finder (validation-gate lane, 2026-12-01: written as
+// validated_by "finder"). The market roster pairing (a vendor list with the page's date lines) and Renegade are not marked.
+export const FINDER = "finder";
 const CAL_KINDS = new Set(["tec", "ics", "citykit"]);
 export const CAL_CAP = 300; // community calendars have their own fetch budget, apart from the market pages
 
@@ -310,8 +313,8 @@ const cityOnly = (c) => String(c || "").replace(/,\s*[A-Z]{2}$/, "").trim() || n
 // A card -> RawItem (the card alone: title, times, blurb, the city of its address). ld: the event page's JSON-LD RawItem, when read, wins.
 export function geodirRaw(card, market, ld = null) {
   const city = slugCity(card.location) || market.city;
-  if (ld) return { ...ld, hints: { ...ld.hints, title: ld.hints?.title || card.title, city: cityOnly(ld.hints?.city) || city, state: ld.hints?.state || market.state } };
-  return { source_url: card.url, text: `${card.title}. ${card.blurb}`.trim(), description: card.blurb || null, image_url: null, tags: null,
+  if (ld) return { ...ld, validation: FINDER, hints: { ...ld.hints, title: ld.hints?.title || card.title, city: cityOnly(ld.hints?.city) || city, state: ld.hints?.state || market.state } };
+  return { validation: FINDER, source_url: card.url, text: `${card.title}. ${card.blurb}`.trim(), description: card.blurb || null, image_url: null, tags: null,
     hints: { title: card.title, start: card.start, end: card.end, venue: null, address: null, city, state: market.state } };
 }
 // The card's own day, for vendorEvents: {y, mo, d, time} from its start and end.
@@ -365,6 +368,7 @@ async function geodir(b, m, now, raws, have, existing, stats) {
     const ld = ldEvents(ev.text).map((x) => ldToRaw(x, c.url, { cityHint: { city, state: m.state } })).find(Boolean);
     const mk = { name: c.title, city: cityOnly(ld?.hints?.city) || city, state: m.state, address: ld?.hints?.address || "" };
     for (const raw of vendorEvents(vendors, [d], mk, vurl)) {
+      raw.validation = FINDER;
       const k = brandDay(raw.organizer.name, raw.hints.start.slice(0, 10));
       if (!have.has(k)) { have.add(k); raws.push(raw); }
     }
@@ -391,7 +395,7 @@ const inWindow = (startIso, endIso, now) => {
 const STATE_RE = /^[A-Z]{2}$/;
 function calRaw({ title, text, url, start, end, allDay, venue, address, city, state, org }, market) {
   return {
-    source_url: url || market.pages[0], text: `${title}. ${text || ""}`.trim().slice(0, 2000), description: (text || "").slice(0, 600) || null, image_url: null, tags: null,
+    validation: FINDER, source_url: url || market.pages[0], text: `${title}. ${text || ""}`.trim().slice(0, 2000), description: (text || "").slice(0, 600) || null, image_url: null, tags: null,
     hints: { title, start, end: allDay ? null : end || null, all_day: !!allDay, venue: venue || null, address: address || null, city: city || market.city, state: STATE_RE.test(state || "") ? state : market.state },
     organizer: { name: brandFor(org, title, market), url: null },
   };
