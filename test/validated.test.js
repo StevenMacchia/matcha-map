@@ -197,3 +197,18 @@ test("the map's slim list and the social outbox use the predicate, not the unsur
     assert.match(fs.readFileSync(f, "utf8"), /from "\.\.\/ingest\/lib\/validated\.js"/, f);
   }
 });
+
+test("the report splits events by the rule, for the Triangle and the metros", async () => {
+  const { report } = await import("../tools/validated-report.js");
+  const cities = [{ name: "Raleigh", state: "NC", lat: 35.78, lng: -78.64, pop: 1 }, { name: "Seattle", state: "WA", lat: 47.6, lng: -122.33, pop: 1 }];
+  const now = new Date("2026-12-01T12:00:00Z");
+  const r = report([
+    ev({ id: "aaaaaaaaaaaa", via: "graph", city: "Raleigh", state: "NC", lat: 35.78, lng: -78.64 }),
+    ev({ id: "bbbbbbbbbbbb", via: "series", city: "Seattle", state: "WA", lat: 47.6, lng: -122.33, start: "2027-01-20T10:00:00-08:00" }),
+    ev({ id: "cccccccccccc", confidence: "unsure", city: "Seattle", state: "WA", lat: 47.61, lng: -122.3, status: "past" }),
+  ], { cities, now, days: 14 });
+  assert.deepEqual([r.scopes.all.total, r.scopes.all.validated, r.scopes.all.unsure, r.scopes.all.projection], [3, 1, 1, 1]);
+  assert.deepEqual([r.scopes["next 14 days"].total, r.scopes["next 14 days"].validated], [1, 1]);
+  assert.deepEqual([r.triangle.upcoming.total, r.triangle.upcoming.validated], [1, 1]);
+  assert.deepEqual([r.metros["Seattle, WA"].upcoming.total, r.metros["Seattle, WA"].upcoming.projection], [1, 1]);
+});
