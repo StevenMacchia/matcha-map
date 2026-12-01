@@ -9312,6 +9312,330 @@
         "First Friday Art Walk Jackson"
       ],
       "notes": "Handle read from the instagram.com/downtownjacksontn link on https://www.downtownjacksontn.com/fridays and the home page. Downtown association (office 202 W Lafayette St) that runs the monthly First Friday Art Walk (first Friday, 3-6pm, artists pop up inside downtown storefronts to sell their work, per its First Friday Art Walk post) and Downtown for the Holidays; multi-site, so no address. The events pages render by script and showed no dated lines to our reader on 2026-11-30 (Squarespace ?format=ical is disallowed by robots.txt), so no schedule is given."
+    },
+    {
+      "name": "Pretoria Fields Brewing",
+      "handle": "pretoriafieldsbrewing",
+      "city": "Albany",
+      "state": "GA",
+      "address": "5626 Walker Ducker Station Rd, Albany, GA 31721",
+      "website": "https://www.pretoriafieldsbrewing.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.pretoriafieldsbrewing.com/events",
+      "source_url": "https://www.pretoriafieldsbrewing.com/events",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Pretoria Fields Brewing",
+        "Pretoria Fields"
+      ],
+      "notes": "Handle read from the instagram.com/pretoriafieldsbrewing link on https://www.pretoriafieldsbrewing.com. Address from the site footer (5626 Walker Ducker Station Rd, Albany, GA 31721; this is Albany, Georgia). Farm brewery whose Schedule page lists vendor events every month or two with a vendor sign-up: Pop-Up Moon Market (Aug 22, 2026), Oktoberfest with local vendors (Oct 23-24, 2026), Christmas at the Farm with local vendors and food trucks (Sun Dec 6, 2026, 12-5pm) and a Georgia-made vendor day; periodic rather than weekly, so the pop-up evidence is moderate. /events renders dated lines to the website adapter (40 on 2026-12-01); the per-event ?format=ical links are Squarespace exports, so no ICS."
+    },
+    {
+      "name": "Janesville Farmers Market",
+      "handle": "jfarmersmarket",
+      "city": "Janesville",
+      "state": "WI",
+      "address": null,
+      "website": "https://janesvillefarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://janesvillefarmersmarket.com/winter-market/",
+      "source_url": "https://janesvillefarmersmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Janesville Farmers Market",
+        "Janesville Winter Market"
+      ],
+      "notes": "Handle read from the instagram.com/jfarmersmarket link on https://janesvillefarmersmarket.com. Saturdays May to October, 8am-1pm, on the Downtown Janesville Town Square with 75+ local growers and makers, and a Winter Market on select Saturdays 9am-1pm at the YMCA of Northern Rock County (200 W Court St; Nov 7, Nov 21, Dec 5, Dec 19, 2026, Jan 9, Feb 6, Mar 6, Apr 3, 2027 per the winter page); two sites, so no address. /winter-market/ renders the dated list to the website adapter (8 lines on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown Janesville Inc",
+      "handle": "downtownjanesville",
+      "city": "Janesville",
+      "state": "WI",
+      "address": null,
+      "website": "https://downtownjanesville.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://downtownjanesville.com/events/?ical=1",
+      "source_url": "https://downtownjanesville.com/event-vendors/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Janesville",
+        "Downtown Janesville Inc",
+        "Janesville Jolly Jingle"
+      ],
+      "notes": "Handle read from the instagram.com/downtownjanesville link on https://downtownjanesville.com. Downtown business improvement district (office 20 S Main St, Suite 11) whose Event Vendors page takes retail and food vendor applications for its events (Music at the Marv, Night on Festival, Janesville Jolly Jingle Dec 4-6, 2026, Flannelfest Feb 27, 2027 with food vendors); festival-style events rather than a weekly market, so the pop-up evidence is moderate; multi-site, so no address. The Events Calendar export at /events/?ical=1 parsed to 4 events on 2026-12-01 and is read by the ics adapter."
+    },
+    {
+      "name": "Madjax Maker Force",
+      "handle": "madjaxmuncie",
+      "city": "Muncie",
+      "state": "IN",
+      "address": "515 E Main St, Muncie, IN 47305",
+      "website": "https://www.madjax.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.madjax.org/events",
+      "source_url": "https://www.madjax.org/events",
+      "checked": "2026-12-01",
+      "aliases": [
+        "MadJax",
+        "Madjax Maker Force",
+        "Madjax Muncie"
+      ],
+      "notes": "Handle read from the instagram.com/madjaxmuncie link on https://www.madjax.org. Address from the contact page (515 E Main St; some listings say 515 E Jackson St). Maker space and coworking building that hosts First Thursday (first Thursday of the month, 5-8pm; Dec 3, 2026) with the Muncie Makers Market vendors and its Maker to Market Accelerator selling on site, Sip Station tea and treats pop-ups (Dec 2 and 3, 2026) and gallery openings. The Muncie Makers Market itself (first Thursdays at Adams and Walnut, third Thursdays at Madjax) has no own site or handle on any page read, so it is covered through this row. /events renders dated lines to the website adapter (40 on 2026-12-01); per-event ?format=ical links are Squarespace exports, so no ICS."
+    },
+    {
+      "name": "Millcreek Common",
+      "handle": "millcreekpublicmarket",
+      "city": "Millcreek",
+      "state": "UT",
+      "address": "1354 E Chambers Ave, Millcreek, UT 84106",
+      "website": "https://millcreekcommon.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://millcreekcommon.org",
+      "source_url": "https://millcreekcommon.org/publicmarket",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Millcreek Common",
+        "Millcreek Public Market",
+        "Utah's Own Holiday Shoppes"
+      ],
+      "notes": "Handle read from the instagram.com/millcreekpublicmarket link on https://millcreekcommon.org (the venue's own account millcreekcommon is linked there too; the market account was kept because it posts the vendors). Address from the site footer (Millcreek Common, 1354 E Chambers Ave; City Hall next door is 1330). City-center plaza whose Millcreek Public Market program runs rotating vendor markets with an application page: Utah's Own Holiday Shoppes (daily Nov 1 to Dec 24, 2026, local farmers, food artisans and makers), a Solstice Celebration (Dec 19), a Friday-evening summer farmers market and maker marts, per the home and /publicmarket pages. The home page renders dated lines to the website adapter (16 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Blue Back Farmers' Market",
+      "handle": "blueback_farmersmarket",
+      "city": "West Hartford",
+      "state": "CT",
+      "address": "50 S Main St, West Hartford, CT",
+      "website": "https://www.bluebackfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.bluebackfarmersmarket.org/events",
+      "source_url": "https://www.bluebackfarmersmarket.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Blue Back Farmers Market",
+        "Blue Back Farmers' Market",
+        "Blueback Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/blueback_farmersmarket link on https://www.bluebackfarmersmarket.org. Address from the site (West Hartford Town Hall parking lot, 50 South Main St). Sundays 10am-1pm, June 14 to October 25, 2026, with full-time farm vendors and weekly guest vendors (bakers, pastry, tortillas, soap, woodcraft) listed per date on the calendar; seasonal. /events renders dated lines to the website adapter (40 on 2026-12-01); per-event ?format=ical links are Squarespace exports, so no ICS."
+    },
+    {
+      "name": "Oneida County Public Market",
+      "handle": "oneidacountymarket",
+      "city": "Utica",
+      "state": "NY",
+      "address": "Union Station, 321 Main Street, Utica, NY",
+      "website": "https://oneidacountypublicmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://oneidacountypublicmarket.com/market-info/",
+      "source_url": "https://oneidacountypublicmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Oneida County Public Market",
+        "Oneida County Market"
+      ],
+      "notes": "Handle read from the instagram.com/oneidacountymarket link in the header and footer of https://oneidacountypublicmarket.com. Address from the site (Union Station, 321 Main Street). Oneida County's year-round indoor market, Saturdays 9am-1pm, with a vendor directory, vendor application and handbook, and online pre-orders; producer-focused. The Market Calendar page at /market-info/ carries the next market date (Nov 28 on 2026-12-01) and is read by the website adapter; /events/?ical=1 is 404, so no ICS."
+    },
+    {
+      "name": "Marietta Square Farmers Market",
+      "handle": "mariettasquarefarmersmarket",
+      "city": "Marietta",
+      "state": "GA",
+      "address": "41 Mill Street, Marietta, GA",
+      "website": "https://www.mariettasquarefarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.mariettasquarefarmersmarket.com/",
+      "source_url": "https://www.mariettasquarefarmersmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Marietta Square Farmers Market",
+        "Marietta Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/mariettasquarefarmersmarket link on https://www.mariettasquarefarmersmarket.com. Address from the site (GPS address 41 Mill St, the Mill Street parking lot off the Square). Year-round Saturdays 9am to noon with an average of 64 vendors a week, all producing their own goods (produce, pasta, baked goods, handmade), with a vendor list and application; closed July 4. The home page renders the hours lines to the website adapter and carries no dated list; no ICS."
+    },
+    {
+      "name": "Marietta Square Artisan Market",
+      "handle": "mariettaartisanmarket",
+      "city": "Marietta",
+      "state": "GA",
+      "address": "Mill Street, Marietta, GA",
+      "website": "https://mariettasquareartisanmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://mariettasquareartisanmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Marietta Square Artisan Market",
+        "Marietta Artisan Market"
+      ],
+      "notes": "Handle read from the instagram.com/Mariettaartisanmarket link on https://mariettasquareartisanmarket.com (written lowercase). Address from the site (on Mill Street, across from the Marietta Square Farmers Market). Juried fine art and craft market every Saturday 9am-1pm year round, $50 a booth per Saturday with an application page; art and craft vendors only, so a food or drink pop-up would be a stretch here and the farmers market row carries the square. The site has no dated page (0 lines to the website reader), so no schedule is given."
+    },
+    {
+      "name": "DWNTWN Muncie (Muncie Downtown Development Partnership)",
+      "handle": "dwntwnmuncie",
+      "city": "Muncie",
+      "state": "IN",
+      "address": null,
+      "website": "https://downtownmuncie.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownmuncie.org",
+      "source_url": "https://downtownmuncie.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "DWNTWN Muncie",
+        "Downtown Muncie",
+        "Muncie Downtown Development Partnership",
+        "First Thursday Muncie"
+      ],
+      "notes": "Handle read from the instagram.com/dwntwnmuncie link on https://downtownmuncie.org. Downtown development partnership (office on W Charles St) that runs First Thursday, the first Thursday of every month 5-8pm (Dec 3, 2026, Jan 7, 2027 and on through the year on its calendar): gallery walks across downtown with local artists and artisans selling, and the Muncie Makers Market's sidewalk vendors at Adams and Walnut; multi-site, so no address. The home page renders the dated First Thursday list to the website adapter (40 lines on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Minnetrista (Farmers Market at Minnetrista)",
+      "handle": "minnetrista",
+      "city": "Muncie",
+      "state": "IN",
+      "address": "1200 North Minnetrista Parkway, Muncie, IN 47303",
+      "website": "https://minnetrista.net",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://minnetrista.net/farmers-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Minnetrista",
+        "Farmers Market at Minnetrista",
+        "Minnetrista Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/minnetrista link on https://minnetrista.net/farmers-market; it is the cultural center's own account (one site, one city), the market has no separate one. Address from the site footer (1200 North Minnetrista Parkway). Outdoor Farmers Market every Saturday 9am-noon May to October with produce, baked goods, artisan crafts and local music, and an Indoor Farmers Market nearly every first and third Saturday November to April (Dec 19, 2026, Jan 2, Feb 20, Mar 6, Mar 20, 2027 per the researcher's read); vendor maps on MarketSpread. The market page renders its dates by script and showed no dated lines to our reader on 2026-12-01, so no schedule is given."
+    },
+    {
+      "name": "Avalon",
+      "handle": "avaloninsider",
+      "city": "Alpharetta",
+      "state": "GA",
+      "address": "400 Avalon Boulevard, Alpharetta, GA 30009",
+      "website": "https://experienceavalon.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://experienceavalon.com/events/",
+      "source_url": "https://experienceavalon.com/events/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Avalon Alpharetta",
+        "Experience Avalon",
+        "Avalon Insider",
+        "Makers Market Local Artist Fair"
+      ],
+      "notes": "Handle read from the instagram.com/AvalonInsider link on https://experienceavalon.com/events/ (written lowercase). Address from the contact page (400 Avalon Boulevard). Mixed-use lifestyle center whose events page lists the Makers Market Local Artist Fair, an outdoor shopping event with local makers held through the year (March to December dates; Dec 12, 2026 per an Explore Georgia listing), plus Avalon on Ice and holiday events; the fair is produced by Makers Market, a retailer with stores in four California towns and at Avalon, whose makersmarket account is brand-wide and so is not listed as a host. The Alpharetta Farmers Market (Saturdays April to November in front of City Hall, run by the Alpharetta Business Association) shows no Instagram handle on any page read. /events/ renders dated lines to the website adapter (34 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Main Street Lorain",
+      "handle": "mainstreetlorain",
+      "city": "Lorain",
+      "state": "OH",
+      "address": null,
+      "website": "https://www.downtownlorain.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownlorain.com/events",
+      "source_url": "https://www.downtownlorain.com/events",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Main Street Lorain",
+        "Downtown Lorain",
+        "Second Saturdays Lorain",
+        "Lorain Second Saturdays"
+      ],
+      "notes": "Handle read from the instagram.com/mainstreetlorain link on https://www.downtownlorain.com. Downtown Lorain main street program (office 642 Broadway) whose events page describes Second Saturdays: the second Saturday of each month, 11am-3pm, themed events along Broadway with local vendors and pop-up shopping (2026 season June to September per Lorain Historical Society listings), plus the Cookie Crawl (Nov 28, 2026) and Mix and Mingle nights; multi-site, so no address. /events renders dated lines to the website adapter (40 on 2026-12-01); per-event ?format=ical links are Squarespace exports, so no ICS."
+    },
+    {
+      "name": "Fairfield Farmers Market",
+      "handle": "fairfieldfarmersmarket",
+      "city": "Fairfield",
+      "state": "CT",
+      "address": "Sherman Green, Fairfield, CT",
+      "website": null,
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.experiencefairfieldct.org/blog/fairfield-farmers-market-begins-10th-season-on-june-8th",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Fairfield Farmers Market",
+        "Sherman Green Farmers Market"
+      ],
+      "notes": "Handle read as text (\"@fairfieldfarmersmarket on Instagram\") in the Town of Fairfield's own announcement on https://www.experiencefairfieldct.org, the town's tourism and economic development site; the market is run by the town Parks and Recreation Department but posts from its own account, which is why it is listed. Every Sunday 10am-2pm, rain or shine, from early June at the Sherman Green gazebo downtown, with 40+ farms and vendors, live music and library story hours; address from the announcement. No market site exists (fairfieldfarmersmarket.org redirects to an unrelated domain), so no website and no schedule page."
+    },
+    {
+      "name": "Old Greenwich Farmers Market (OG Farmers Market)",
+      "handle": "ogfarmersmarket06870",
+      "city": "Greenwich",
+      "state": "CT",
+      "address": "St. Catherine's, 11 Riverside Ave, Riverside, Greenwich, CT",
+      "website": null,
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://greenwichfreepress.com/around-town/mark-national-farmers-market-week-with-a-stop-at-og-farmers-market-on-wednesday-251420/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Old Greenwich Farmers Market",
+        "OG Farmers Market",
+        "OG Farmers Market Riverside"
+      ],
+      "notes": "Handle read from the instagram.com/ogfarmersmarket06870 link inside the Greenwich Free Press story of Aug 4, 2026 (the paper's own account is greenwichfreepress). Address from the story (St. Catherine's church in the Riverside section of Greenwich, 11 Riverside Ave). Weekly Wednesdays 1-5pm through Nov 11, 2026, with CT Grown farm stands and prepared-food vendors (empanadas, breads); not a certified market. Its old domain oldgreenwichfarmersmarket.com now redirects to an unrelated site, so no website and no schedule page. The Saturday Greenwich Farmers Market at the Horseneck lot (greenwichfarmersmarketct.com) shows no Instagram handle anywhere, so it is not listed."
+    },
+    {
+      "name": "The Streets of Indian Lake",
+      "handle": "streetsofindianlake",
+      "city": "Hendersonville",
+      "state": "TN",
+      "address": "300 Indian Lake Boulevard, Hendersonville, TN 37075",
+      "website": "https://streetsofindianlake.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://streetsofindianlake.com/events/",
+      "source_url": "https://streetsofindianlake.com/events/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "The Streets of Indian Lake",
+        "Streets of Indian Lake",
+        "Hendersonville Farmers & Artisan Market",
+        "Holly Jolly Farmers & Artisan Market"
+      ],
+      "notes": "Handle read from the instagram.com/streetsofindianlake link on https://streetsofindianlake.com (contact and events pages). Address from the contact page (300 Indian Lake Boulevard; this is Hendersonville, Tennessee). Open-air shopping center that hosts the Hendersonville Farmers & Artisan Market on Saturdays in summer (about 8:30am-1:30pm, May to September, farmers plus food artisans and craft vendors, per a Pick TN Products listing; the organizer has no site or handle of its own) and Holly Jolly Farmers & Artisan Markets (Saturdays Nov 21 and Dec 12, 2026, 10am-3pm) on its own events page. /events/ renders dated lines to the website adapter (3 on 2026-12-01); /events/?ical=1 returns HTML, so no ICS."
+    },
+    {
+      "name": "InstaGraham Events (Bossier City Farmers Market)",
+      "handle": "instagrahamevents",
+      "city": "Bossier City",
+      "state": "LA",
+      "address": null,
+      "website": "https://www.instagrahamevents.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.instagrahamevents.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "InstaGraham Events",
+        "Bossier City Farmers Market",
+        "Bossier Night Market",
+        "Bossier City Makers Fair",
+        "Barksdale Market"
+      ],
+      "notes": "Handle read from the instagram.com/instagrahamevents link in the header and footer of https://www.instagrahamevents.com. Bossier City market organizer that runs the Bossier City Farmers Market (Saturdays 9am-1pm, April to November, Pierre Bossier Mall parking lot at I-20 and Airline Dr, room for 200 vendors with produce, food trucks, crafts and baked goods, per bossiercityfarmersmarket.com, which links only Facebook), the quarterly Bossier Night Market, the Bossier City Makers Fair, the East Bank Market and the spring and fall Barksdale Market, and also the Shreveport Night Market across the river (left out of the aliases); several sites, so no address. Neither site carries a dated list (the organizer says its calendar is on Facebook), so no schedule is given."
+    },
+    {
+      "name": "Louisiana Boardwalk",
+      "handle": "louisianaboardwalk",
+      "city": "Bossier City",
+      "state": "LA",
+      "address": "540 Boardwalk Boulevard, Bossier City, LA 71111",
+      "website": "https://www.louisianaboardwalk.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.louisianaboardwalk.com/events",
+      "source_url": "https://www.louisianaboardwalk.com/events",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Louisiana Boardwalk",
+        "Louisiana Boardwalk Outlets",
+        "BIG at The Boardwalk"
+      ],
+      "notes": "Handle read from the instagram.com/louisianaboardwalk link on https://www.louisianaboardwalk.com/events. Address from the site footer (540 Boardwalk Boulevard). Riverfront outlet center whose events page lists the Winter Wonderland Christmas Market (Sat Dec 12, 2026, vendors with gifts and holiday goods, food trucks) inside its BIG! at The Boardwalk December weekends (Dec 5 and 19 with crafts) and a Retail Wednesday series; event-driven vendor markets rather than a weekly one, so the pop-up evidence is thin. /events renders dated lines to the website adapter (18 on 2026-12-01); no ICS."
     }
   ],
   "notFound": [
@@ -9401,6 +9725,18 @@
     "Conway, AR (hosts lane 4, 2026-11-30): Conway Art Walk and Conway Downtown Partnership (chamber pages with the chamber's conwayarkansas Instagram, no recurring markets), Downtown Conway Farmers & Crafts Market at 718 Parkway (listings only), Visit Conway events (HTML calendar of one-off holiday markets, tourism account), Hendrix Village market (2023 only), Blue Canoe Brewing (no vendor evidence), Village at Pickles Gap (annual pop-up, social links only), Bella Rustina Modern Vintage Market (Expo Center, organizer site not found), Night Owl Vendor Market (Cabot); no feed found (Log Cabin Democrat token wall; THV11 and KARK are Little Rock metro news, Arkansas Times covers it)",
     "Shawnee, KS (hosts lane 4, 2026-11-30): Moonlight Market, Shawnee Farmers Market, April Showers and Holiday Treasures (city-run), downtownshawnee.org (does not resolve), Transport Brewery (pages render near-empty, no Instagram link), Servaes Brewing (domain dead), Old Shawnee Days and the Friends of Shawnee Town craft fair (annual), vintage market found is in Mission; feed only (Johnson County Post; Shawnee Mission Post refused)",
     "Schenectady, NY (hosts lane 4, 2026-11-30): Schenectady Greenmarket (Sundays year round, indoors at Proctors Dec 6 to Apr 4, 60+ vendors with crafts, but schenectadygreenmarket.com's robots.txt disallows our agent), Downtown Schenectady Improvement Corporation (handle downtown_schenectady, events page is an empty calendar placeholder), Frog Alley Brewing (handle frogalleybrewing, one-time 2024 Winter Village vendor market), Mad Jack Brewing, Proctors, Electric City flea and makers searches, Jay St Collective (shop on social only), Mohawk Harbor (concerts); feed only (NEWS10, listed under Albany; Daily Gazette and Spotlight feeds 404)",
-    "Greenwood, IN (hosts lane 4, 2026-11-30): Greenwood Farmers Market (city-run, page 403), Restore Old Town Greenwood (handle rotgreenwood on otginc.org, Final Friday photo and an Arts in Old Town artisan application but the events calendar is template placeholder text on two reads), Southside Art League (no markets, Facebook only), Take Root Country Store and Greenwood Happy Haunts (vendor events on listing sites only, no own site), SmockTown Brewery, Strange Brew, Planetary Brewing, MashCraft (no vendor evidence; Greenwood Brewing hits are Phoenix); feed only (Daily Journal)"
+    "Greenwood, IN (hosts lane 4, 2026-11-30): Greenwood Farmers Market (city-run, page 403), Restore Old Town Greenwood (handle rotgreenwood on otginc.org, Final Friday photo and an Arts in Old Town artisan application but the events calendar is template placeholder text on two reads), Southside Art League (no markets, Facebook only), Take Root Country Store and Greenwood Happy Haunts (vendor events on listing sites only, no own site), SmockTown Brewery, Strange Brew, Planetary Brewing, MashCraft (no vendor evidence; Greenwood Brewing hits are Phoenix); feed only (Daily Journal)",
+    "Oshkosh, WI (hosts lane 5, 2026-12-01): Oshkosh Saturday Farmers Market (osfmi.com, 165+ vendors Saturdays May 30 to Oct 31, 2026 on N Main St and a winter market on select Saturdays at the Oshkosh Arena, Convention Center and Becket's, with a dated schedule page, but the site links Facebook only and no Instagram handle appears on any page read; the discoveroshkosh account is the tourism bureau), Sawdust Nights (one night market Sept 30, 2026, a pilot by the Sawdust District collaborative), Fifth Ward, Bare Bones and Fox River breweries, the Convention Center, Becket's, The Howard and Menominee Nation Arena (no recurring maker market), city parks events page (farmers market link only, no RSS or ICS); feed only (Oshkosh Herald; the Northwestern is a token wall)",
+    "Eagan, MN (hosts lane 5, 2026-12-01): Eagan Market Fest (Wednesdays June to October at the Festival Grounds and Goat Hill Park, indoors at the Community Center November to April, city-run with only the cityofeagan account), Bald Man Brewing (Wednesday food truck and trivia only), Union 32 Craft House, Eagan Art House, Twin Cities Premium Outlets and Omni Viking Lakes (no vendor markets found; the Viking Lakes winter market has 2022-23 coverage only), Eagan Community Center Holiday Craft and Gift Show (annual, Dec 4-6, 2026, listing only); no feed found (city calendar is HTML only, hometownsource search RSS answers 429; Twin Cities metro feeds cover it)",
+    "Union City, NJ (hosts lane 5, 2026-12-01): Ellsworth Park farmers market at 24th St and Palisade Ave (one undated Hudson Reporter mention naming a WPA-run market, no organizer page or handle), Bergenline flea market and Braddock Park market (North Bergen), Union Farmers Market and Market at Union (Union Township), Main Street Pops, Pacific Flea and Jersey City Night Market (other cities), Musto Cultural Center (exhibits, no vendors), La Placita Food Market (2018 blog only); no feed found (Hudson Reporter, Hudson County View and TAPinto Union City answer 403; NJ.com is statewide)",
+    "Burnsville, MN (hosts lane 5, 2026-12-01): Bricksworth Beer Co at 12257B Nicollet Ave (a Spring Makers Market May 31, 2026 with 14 vendors and a Hot Sauce Market June 28, 2026 on third-party listings only; bricksworth.com is a parked for-sale page and the bricksworthbeer handle appeared only in a news article, not on any page of its own), Trove Brewing (handle trovebrewing on its site but the site shows hours only; a Trove Makers Market exists only as an undated NEMAA snippet), Burnsville farmers market (run by the St. Paul Farmers Market), Burnsville Center Winter Craft Show (annual, listing only), Ames Center, Nicollet Commons Park and the Performing Arts Center (no recurring market); no feed found (city calendar RSS is ice-arena and council entries, Sun Thisweek feed 404 or 429; Twin Cities metro feeds cover it)",
+    "Bellevue, NE (hosts lane 5, 2026-12-01): Bellevue Farmers Market at Washington Park in Olde Towne (city-run, Saturdays late May to September with first-Saturday crafters, no own site or Instagram; bellevue.net failed its certificate check), Bellevue Winter Market by Brazen Belle Bakery at the firefighters' banquet hall (older third-party listings only), Olde Towne Bellevue association, Nebraska Brewing Co, Bellevue Berry Farm and Offutt-area makers markets (nothing with a site of its own found); no feed found (Bellevue Leader redirects to an omaha.com section page; Omaha metro feeds cover it)",
+    "Kenner, LA (hosts lane 5, 2026-12-01): Kenner Market at Veterans Park, 1801 Williams Blvd (Thursdays 1-6pm, run by New South Markets LLC, which has no site; the city page links a Facebook page only), The Market at Kenner City Park, 3800 Loyola Dr (city directory listing under Farmer's Market Hub LLC, no site or handle), Rivertown Farmers Market (old Market Umbrella listings), Rivertown Italian Fest and Lundi Gras (annual city events), Pontchartrain Center, Laketown, Kenner breweries and coffee pop-ups (nothing found); no feed found (city calendar RSS is senior-center and program entries; New Orleans metro feeds cover it)",
+    "Madison, AL (hosts lane 5, 2026-12-01): Madison City Farmers Market at 1088 Hughes Road (producer-only Saturdays April to November with its own site madisoncityfarmersmarket.com, but the raw pages link only Facebook, X and YouTube and no Instagram handle appears on any page read), Madison Street Festival (annual, Oct 3, 2026), Main Street Madison (no vendor calendar; Wassail Fest is a one-off), Tri-City Eventz pop-up market (one listing, Sept 26, 2026), Rocket Republic Brewing (no vendor evidence, taproom reported closed), Blue Pants and Yellowhammer (Huntsville side); feed only (The Madison Record; the city calendar and news flash RSS are city notices)",
+    "Hamilton, OH (hosts lane 5, 2026-12-01): Historic Hamilton Farmers Market at 101 High St (Saturdays May 23 to Oct 3, 2026 on the courthouse square, own site hamiltonshistoricfarmersmarket.com links Facebook only, no Instagram on any page read), Hamilton Flea at Marcum Park (monthly second Saturdays May to September, 50+ vendors, chamber-run since 2021; hamiltonflea.com is a for-sale page, Travel Butler County 403, no handle on any page read), Hamilton Witches Market (monthly courthouse night market, listings only, organizer also runs Covington and Milford editions), Hamilton Market Thursdays (no site), Municipal Brew Works (anniversary parties, music and food trucks, no standing vendor market), Operation Pumpkin (annual); feed only (Journal-News search RSS; city news RSS reset the connection)",
+    "Moore, OK (hosts lane 5, 2026-12-01): Moore Farm Market at Central Park, 700 S Broadway (Saturdays May to September, city and county run, waitlisted, only the cityofmoore account), Spring and Fall Marketplace and Friday Night Bites (city events, same account), Mx7 Multi Vendor Market at 1223 N Broadway (first Saturdays per a stale TravelOK listing, no site or handle), Old Town Day (annual), Brewed Relics Holiday Bazaar (page 404), no Old Town Moore association, taproom, coffee pop-up or library maker market found; feed only (Moore Monthly; city calendar RSS and Moore American RSS 404, KOCO feed is HTML, Norman Transcript is Norman's paper)",
+    "Coon Rapids, MN (hosts lane 5, 2026-12-01): Coon Rapids Farmers Market at the Ice Center lot, 11000 Crooked Lake Blvd NW (Wednesdays 3-6pm June 17 to Oct 7, 2026, run by the Anoka County Growers Association with the city, crafters and cottage bakers recruited, but the association has no site or handle on any page read and the city page lists city accounts only), Alloy Brewing at 2700 Coon Rapids Blvd NW (no vendor events), Riverdale, Bunker Hills, Coon Rapids Dam and Arts Commission markets (nothing found), Eventbrite hits are Fridley, Maple Grove and Victoria; no feed found (hometownsource search RSS answers 429 or returns an empty Coon Rapids section, the city calendar RSS is meetings)",
+    "Westfield, IN (hosts lane 5, 2026-12-01): Westfield Farmers Market at Grand Junction Plaza, 225 S Union St (Thursdays 5-8pm May 7 to Sept 3, 2026, 60+ vendors) and the Westfield Winter Market at West Fork Whiskey Co, 10 E 191st St (Saturdays January to March, up to 50 vendors including a matcha vendor), both city-run under the city's westfieldmarkets account, West Fork Whiskey (own site 404, no own handle on any page read), Grand Junction Brewing (annual Rock the Junction only; gjbrewingco.com does not resolve), Downtown Westfield Association, Urban Vines, Grand Park and library markets (nothing found); no new feed (Current in Westfield and The Reporter are already listed under Carmel and Noblesville; the city calendar RSS has 3 items)",
+    "Council Bluffs, IA (hosts lane 5, 2026-12-01): Farmers Market Council Bluffs at Bayliss Park (Thursdays 4:30-7:30pm May to September, Off-Season Market with OMNI Fresh Finds on second Sundays October to April at the Omni Centre, 300 W Broadway, run by the Council Bluffs Area Chamber of Commerce; the chamber page links only the chamber's cbchamber_712 account and the Facebook page, the CVB page only unleashcb, no market handle on any page read), Hoff Family Arts & Culture Center Fourth Fridays (arts night, hoffcenter.org does not resolve), Full Fledged Brewing (one FMCB pop-up Feb 2025), Saturday Morning Market at The Well Nest (CVB listing only), Bizarre Bazaar and Habitat ReStore pop-ups (occasional), Mid-America Center craft shows (annual); feed only (Daily Nonpareil search RSS; the CVB events RSS is HTML)"
   ]
 }
