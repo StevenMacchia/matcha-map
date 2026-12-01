@@ -1746,7 +1746,7 @@ The next 100 largest target cities that still had no host row after hosts lane 5
 <!-- hosts-lane-7:start -->
 ### Hosts lane 7: target cities 501 to 600 (2026-12-01)
 
-The next 100 largest target cities that still had no host row after hosts lane 6 (populations about 28,821 down to 10,837, small towns across 19 states, heavy on Maine, South Dakota, Nebraska, Mississippi, New Hampshire, West Virginia and Vermont), worked in batches of 25, largest first (3 of 4 batches so far, through Yankton, SD). 27 hosts in 26 cities joined `data/hosts.json` and 32 feeds in 28 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+The next 100 largest target cities that still had no host row after hosts lane 6 (populations about 28,821 down to 10,837, small towns across 19 states, heavy on Maine, South Dakota, Nebraska, Mississippi, New Hampshire, West Virginia and Vermont), worked in batches of 25, largest first. 35 hosts in 34 cities joined `data/hosts.json` and 43 feeds in 39 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
@@ -1755,19 +1755,30 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Ammon, ID | none | none |
 | Auburn, ME | none | none |
 | Augusta, ME | none | Centralmaine.com |
+| Beatrice, NE | none | none |
 | Beckley, WV | none | none |
 | Bedford, NH | none | none |
+| Belgrade, MT | Belgrade Community Coalition (@belgreatmt) | none |
+| Bennington, VT | Bennington Community Market (@benningtonmarket, website) | Bennington Banner |
 | Biddeford, ME | Heart of Biddeford (@heartofbiddeford, website) | none |
+| Boulder City, NV | none | Boulder City Review |
+| Box Elder, SD | none | none |
 | Brandon, MS | none | none |
+| Brandon, SD | Brandon SD Farmers Market (@brandonsdfarmersmarket) | none |
+| Brattleboro, VT | Brattleboro Area Farmers' Market (@brattleborofarmersmarket) | Brattleboro Reformer |
 | Brookings, SD | Brookings Farmers Market (@brookingsfarmersmarket); Downtown at Sundown (@downtownatsundownsd, website) | Brookings Register |
 | Brunswick, ME | Brunswick-Topsham Land Trust (@brunswicktopsham, website) | The Times Record |
+| Clarksburg, WV | none | WBOY |
 | Clinton, MS | none | The Clinton Courier |
 | Colchester, VT | none | none |
 | Columbus, NE | none | Columbus Telegram |
 | Cumberland, MD | Allegany Mountain Fresh Farmers Markets (@alleganycountyfarmersmarket, website) | none |
+| Deming, NM | none | none |
 | Dickinson, ND | none | none |
 | Dodge City, KS | none | none |
 | Elko, NV | none | none |
+| Essex, VT | none | none |
+| Evanston, WY | none | none |
 | Fairmont, WV | Main Street Fairmont (@mainstreetfairmont, website) | none |
 | Fernley, NV | none | none |
 | Frankfort, KY | Franklin County Farmers' Market (@franklincountyfarmersmarket, website) | The State Journal |
@@ -1776,6 +1787,7 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Garden City, KS | Garden City Downtown Vision (@gcdowntown_vision, website) | Western Kansas News |
 | Goffstown, NH | none | none |
 | Gorham, ME | The Rebel Market (@rebelmarketmaine, website) | The Gorham Times |
+| Green River, WY | none | none |
 | Greenbelt, MD | Greenbelt Farmers Market (@greenbelt.farmersmarket, website) | none |
 | Greenville, MS | none | none |
 | Hammond, LA | Hammond Downtown Development District (@downtownhammondla, website) | The Lion's Roar |
@@ -1783,11 +1795,13 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Henderson, KY | none | The Hendersonian |
 | Horn Lake, MS | none | none |
 | Hudson, NH | none | none |
+| Huron, SD | none | Huron Plainsman |
 | Hyattsville, MD | none | Hyattsville Wire |
 | Jamestown, ND | The Arts Center Jamestown (@jamestownarts, website) | The Jamestown Sun |
 | Keene, NH | none | My Keene Now; The Keene Sentinel |
 | La Vista, NE | none | none |
 | Laconia, NH | The Market at Weirs (@themarketatweirs, website) | none |
+| Las Vegas, NM | none | none |
 | Lincoln, RI | none | none |
 | Londonderry, NH | none | none |
 | Los Lunas, NM | none | none |
@@ -1796,6 +1810,8 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Martinsburg, WV | none | none |
 | Mesquite, NV | none | Mesquite Local News |
 | Middletown, DE | none | none |
+| Milford, DE | none | Milford LIVE |
+| Mitchell, SD | Mitchell Main Street & Beyond (@mitchellmainstreet, website) | Mitchell Republic |
 | Moscow, ID | none | none |
 | New Iberia, LA | none | The Daily Iberian |
 | Newport, RI | none | What's Up Newp |
@@ -1805,17 +1821,26 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Oxford, MS | Oxford Community Market (@oxcm) | HottyToddy.com; The Oxford Eagle |
 | Papillion, NE | none | none |
 | Pearl, MS | none | none |
+| Pierre, SD | Capital City Farmers Market (@capcitymarket, website) | none |
 | Portsmouth, NH | none | none |
+| Riverton, WY | none | none |
 | Rock Springs, WY | Downtown Rock Springs (@downtownrswy, website) | SweetwaterNOW |
 | Ruston, LA | Ruston Farmers Market (@rustonfarmersmarket) | Lincoln Parish Journal |
+| Rutland, VT | Vermont Farmers Market (@vermontfarmersmarket, website) | Rutland Herald |
 | Saco, ME | Saco Farmers' Market (@sacofarmersmarket, website) | none |
 | Sanford, ME | Sanford Farmers' Market (@sanfordfarmersmarket, website) | Sanford Springvale News |
 | Scarborough, ME | none | none |
+| Scottsbluff, NE | none | Star-Herald |
 | Sheridan, WY | Downtown Sheridan Association (@downtownsheridanwy, website) | The Sheridan Press |
 | Slidell, LA | none | none |
+| Smyrna, DE | none | none |
 | South Burlington, VT | none | none |
+| South Charleston, WV | none | none |
 | South Portland, ME | none | none |
+| South Sioux City, NE | none | none |
+| Spearfish, SD | none | Black Hills Pioneer |
 | Sunland Park, NM | Ardovino's Desert Crossing (@ardovinosdc, website) | none |
+| Vermillion, SD | Vermillion Area Farmers Market (@vermillionareafarmersmarket, website) | The Volante |
 | Watertown, SD | none | none |
 | Waterville, ME | none | none |
 | Weirton, WV | none | Weirton Daily Times |
@@ -1876,6 +1901,23 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 - Waterville, ME (hosts lane 7, 2026-12-01): Downtown Waterville Farmers' Market (Thursdays, Head of Falls Park in summer and Chace Forum in winter; watervillefarmersmarket.org answers 403 to our agent, so the Instagram link the researcher saw there could not be read, and no other page prints a handle), Made: Maine Makers Market at Ticonic Gallery, 93 Main St (seasonal; the ticonicgalleryandstudios handle sits on an unlabelled icon on a Waterville Creates page), Waterville Food Truck Park (Facebook only); no feed written (Centralmaine.com is listed under Augusta)
 - La Vista, NE (hosts lane 7, 2026-12-01): La Vista Local Market at City Centre (city-run, June 27, July 25 and August 22, 2026, city account only; the city site offers iCalendar and RSS feeds of city events), Last Friday Night Markets (a 2025 listing), Kros Strain Brewing (no vendor series); no feed written (WOWT and KMTV are Omaha)
 - Beckley, WV (hosts lane 7, 2026-12-01): Uptown Farmers' Market (Facebook only under Beckley Events, latest schedule 2025), the Downtown Market at 101 Main St (indoor storefront, no site), Second Saturdays (chamber-run); no handle anywhere; no feed written (The Register-Herald search RSS 429; WOAY is Oak Hill)
+- Deming, NM (hosts lane 7, 2026-12-01): Deming MainStreet (annual events only on its site, no visible handle), a 2021 MainStreet Market at the Luna County Courthouse Park (no later evidence), no farmers market, brewery or makers series found (the Saturday market result is Las Cruces); no feed found (no Deming outlet feed)
+- Clarksburg, WV (hosts lane 7, 2026-12-01): Clarksburg Farmers Market in the Tractor Supply lot on Emily Drive (Saturdays 9am-1pm from May 9, 2026; Facebook page only), First Fridays Downtown Clarksburg at Jackson Square (vendors, Facebook only); the Clarksburg Yard and Premium Outlets markets are Clarksburg, MD; feed only (WBOY)
+- Boulder City, NV (hosts lane 7, 2026-12-01): Green Chefs Farmers Market at the senior center, 813 Arizona St (Fridays per a 2025 listing, no Instagram on any page, 2026 status unknown), Art in the Park, Doodlebug Bazaar and the Beerfest (annual); feed only (Boulder City Review)
+- Huron, SD (hosts lane 7, 2026-12-01): Huron Farmers Market at Campbell Park (Saturdays per directory listings, no site or handle), Vendor Fair (October 3, 2026, annual); feed only (Huron Plainsman)
+- Scottsbluff, NE (hosts lane 7, 2026-12-01): 18th Street Farmers' Market (Saturdays June to September, Facebook only), a 2021 winter market, Downtown Scottsbluff Association (Facebook only), Heirloom Market (Gering); feed only (Star-Herald; the KNEB feed's newest item is August 2026)
+- Milford, DE (hosts lane 7, 2026-12-01): Riverwalk Farmers Market at 1 S Walnut St (Saturdays May 2 to October 31, 2026) and monthly First Fridays, both run by Downtown Milford Inc, whose site renders no readable text and whose Eventeny pages print only Eventeny's and the tourism office's visitcentralde accounts, no DMI handle; Mispillion River Brewing (food trucks only); the Made on Main and Night Bazaar results are Milford, IN and PA; feed only (Milford LIVE)
+- South Sioux City, NE (hosts lane 7, 2026-12-01): Street Eats food trucks (Mondays in 2025, chamber account), South Sioux Farmers Market (directory stub); no feed written (KTIV is Sioux City, IA; the Dakota County Star /feed/ 404)
+- Box Elder, SD (hosts lane 7, 2026-12-01): Summer Community Nights / Family Food Truck Nights (city-run with non-selling booths, 2025 dates only), Salute to Ellsworth (September 12, 2026, annual, city); no feed found (the city RSS is a CivicPlus link, Black Hills Pioneer is Spearfish)
+- Spearfish, SD (hosts lane 7, 2026-12-01): Neighbors 2 Neighbors Farmers Market (Saturdays, July 2026 dates on visitspearfish.com, whose only handle is the tourism office's visitspearfish), Brady Park farmers market (Facebook only), Downtown Friday Nights (under Visit Spearfish), Crow Peak Sip-N-Shop (a 2024 one-off); feed only (Black Hills Pioneer)
+- Smyrna, DE (hosts lane 7, 2026-12-01): Smyrna Farmers Market at Town Hall (a 2019 LandCAN listing only), Asbury Church market (search snippet only), Smyrna at Night (annual festival), Blue Earl Brewing (a 2022 food truck throwdown and a stale 2016 handle); no feed found (the town CivicAlerts page prints no RSS URL)
+- South Charleston, WV (hosts lane 7, 2026-12-01): South Charleston Farmers Market at 4006 MacCorkle Ave SW (vendors, food trucks and events, city-run with the city as site contact; no Instagram handle found, the city's Events Calendar plugin offers an iCal export), Mound Arts & Crafts Fair (annual); no feed written (cityofsouthcharleston.com/feed/ newest item December 2020; WCHS and WOWK are Charleston)
+- Las Vegas, NM (hosts lane 7, 2026-12-01): Tri-County Farmers Market (undated listing, dead site, no handle), MainStreet de Las Vegas (handle mainstreetdelasvegas, but only the annual People's Festival, September 26), the city craft fair (annual, city account); no feed found (Las Vegas Optic /feed/ 429)
+- Beatrice, NE (hosts lane 7, 2026-12-01): Beatrice Farmers Market at 6th and High (Thursdays 4-6:30pm, May 14 to October 8, 2026, on its own site, which links Facebook only), MainStreet Beatrice (handle mainstreetbeatrice, annual events only); no feed found (KWBE 400, Beatrice Daily Sun redirects to a TollBit host)
+- Evanston, WY (hosts lane 7, 2026-12-01): Evanston Farmers Market at Depot Square (Thursdays 3-7pm July to September per the extension directory, which links Facebook only; the city page carries the city's own Instagram), Brew Fest, Cowboy Days craft fair and the county fair (annual); no feed found (uintacountyherald.com /feed/ and /rss 404, search RSS 403)
+- Essex, VT (hosts lane 7, 2026-12-01): EPR Farmers Market at Sand Hill Park (Wednesdays 4-7pm, June 3 to August 19, 2026, run by Essex Parks and Recreation under its essex_parksrec account), Maverick Market at the Essex Experience (2021, the property is for sale), Five Corners Farmers' Market (Essex Junction, 2018 information, Facebook); no feed found (Essex Reporter /feed/ 404 and search RSS 403; VTDigger is statewide)
+- Green River, WY (hosts lane 7, 2026-12-01): Green River Farmers Market at Uinta Drive and Roosevelt (Wednesdays 4-7pm through September 2, 2026, sponsored by the Urban Renewal Agency and Main Street, Facebook event links only, no market Instagram), Wild Sage Market co-op (did not proceed), annual festivals otherwise; no feed found (Green River Star /feed/ 404; SweetwaterNOW is Rock Springs and already listed)
+- Riverton, WY (hosts lane 7, 2026-12-01): Riverton farmers markets on Wednesdays at City Park and Saturdays at City Hall (both Facebook only per every page read), Riverton Downtowners (annual events), Fremont Local Market (a retail store); no feed written (County 10 is Lander)
 
 #### Skipped, and why (hosts lane 7)
 - Wheeling Heritage (Wheeling, WV): handle wheelingheritage on wheelingheritage.org, which runs Handmade Holiday, a one-day juried makers market of about 55 vendors at the Wheeling Artisan Center, 1400 Main Street (December 5, 2026, 10am-3pm, $55 a booth); annual, so no row. Centre Market, 2200 Market St: centremarket.org prints no Instagram and its /events/?ical=1 (13 events) lists shop classes and wine tastings, not vendor markets; Wheeling Farmers Market (a 2021 tourism listing, no handle), Glen Dale Farmers Market (Glen Dale, Wednesdays 3-6pm in 2026), FunFest Fridays at Wheeling Park (a 2022 snippet, parks account)
@@ -1896,6 +1938,10 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 - Waterville Farmers Market (Waterville, ME): watervillefarmersmarket.org answers 403 to our agent although the researcher's fetcher read an Instagram footer link there; left in notFound with that reason, the first candidate for a later pass that can read the site
 - City, parks, tourism or chamber accounts only: Hyattsville Farmers Market (city), Martinsburg Farmers Market (city), La Vista Local Market (city), Colchester Fall Market (town), Gallup ArtsCrawl (visitgallup), Weirton Second Saturdays (visitors bureau), Beckley Second Saturdays (chamber), Aberdeen MD Second Saturdays (town and Main Street, Facebook only), Sunland Park Gateway market (cityofsunlandpark), Whitney Commons Farmer & Artisan Market Sheridan (visitsheridan)
 - Metro, regional and statewide feeds not written: El Paso Matters and KRQE (for Sunland Park and Gallup), East Idaho News (Idaho Falls, for Ammon), Dominion Post (Morgantown, already listed, for Fairmont), ObserverWV (Shepherdstown, for Martinsburg), WOAY (Oak Hill, for Beckley), WOWT and KMTV (Omaha, for La Vista), VTDigger (statewide, for Colchester), Press Herald (Portland, already listed, for Windham, Gorham and Saco), sheridanwyoming.com (a travel guide site; The Sheridan Press was written instead), Carroll County Times (Baltimore Sun, returns HTML)
+- Handles taken from the South Dakota Specialty Producers Association directory (localfoods.sdspecialtyproducers.org), a producer association's market directory treated like an extension directory: Capital City Farmers Market (Pierre), Brandon SD Farmers Market and Vermillion Area Farmers Market; none of the three markets' own pages prints an Instagram link, and the Vermillion listing reads as a few years old, so that row says the account may be quiet
+- Organization and venue accounts kept as hosts this batch because the series is their own: Mitchell Main Street & Beyond (Palace City Farmers Market, newest readable page 2025), Bennington Community Market (a store hosting a weekly farmers market), Belgrade Community Coalition (Belgrade Summer Nights, a five-night block party with vendors known from the Visit Belgrade guide; its own site shows only Holiday Hoopla vendor applications). Left out on the same question: Downtown Milford Inc (no handle, site renders nothing), Essex Parks and Recreation (essex_parksrec), MainStreet Beatrice and MainStreet de Las Vegas (annual events), Downtown Rutland Partnership (downtownrutland, no vendor series of its own), Better Bennington (downtownbennington, annual), Gallatin Valley Farmers Market (Bozeman parent account, for the Belgrade Thursday market), Visit Spearfish (tourism), the chambers of South Sioux City and Vermillion (Street Eats, Thursdays on the Platz)
+- Facebook-only or directory-only markets for a later pass: Clarksburg Farmers Market and First Fridays, Beatrice Farmers Market (own site, 2026 schedule), 18th Street Farmers' Market Scottsbluff, Green Chefs Farmers Market Boulder City, Huron Farmers Market, Brady Park and Neighbors 2 Neighbors markets Spearfish, South Charleston Farmers Market (city, iCal export), Evanston, Green River and Riverton farmers markets, Bennington Farmers' Market at 150 Depot St (site certificate expired)
+- Metro, regional and statewide feeds not written: KTIV (Sioux City, for South Sioux City), Dakota News Now (Sioux Falls, for Brandon), County 10 (Lander, for Riverton), SweetwaterNOW (already listed, for Green River), Rocket-Miner search RSS (wyomingnews.com results, for Green River), Black Hills Pioneer (for Box Elder; written under Spearfish), VTDigger (statewide, for Essex, Rutland, Bennington and Brattleboro), WCHS and WOWK (Charleston, for South Charleston), KNEB (Scottsbluff, newest item August 2026), Mitchell Now (one item, 63 days old), Brandon Valley Journal (newest item 2024), cityofsouthcharleston.com/feed/ (2020), the Box Elder and Brattleboro town feeds (government notices)
 
 #### Candidates that failed the code check (hosts lane 7)
 - Dodge City Daily Globe feed and Garden City Telegram feed: robots.txt disallows our agent
@@ -1912,6 +1958,9 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 - watervillefarmersmarket.org: HTTP 403; ritualmaine.com (apex host): fetch fails, www host answers; elkodaily.com and news-bulletin.com: robots.txt disallows our agent; journal-news.net /feed/, times-news.com, timeswv.com, wvnews.com, register-herald.com, laconiadailysun.com, yankton.net search RSS: HTTP 429; downtownsheridan.org All-in-One Event Calendar export: robots.txt disallows our agent
 - gallupsun.com /feed/, goffstownnews.com /feed/, colchestersun.com /feed/, Patch Aberdeen MD: 404; theaegis.com, cumberlandtimesnews.com: fetch fails; wcbcradio.com/feed/: 0 items; the Press Herald Biddeford-Saco-OOB Courier feed is a comments feed; baltimoresun.com Carroll feed: 403; fairmontstate.edu /feed/: HTML
 - downtownwestminsterfarmersmarket.com home: 0 dated lines, so the row reads /about; mainstreetfairmont.org home renders only board meetings and Festival Cucina, so the row reads the Hometown Market vendor application page; marketatthemeridian.com/in-season: 0 dated lines, so the row reads the home page
+- capjournal.com (Pierre): robots.txt disallows our agent; lasvegasoptic.com, belgrade-news.com, beatricedailysun.com /feed/: HTTP 429; uintacountyherald.com search RSS: 403, /feed/ and /rss: 404; greenriverstar.com /feed/, essexreporter.com /feed/, Dakota County Star /feed/: 404; plainsmannews.com: fetch fails; Mitchell Republic search RSS returns HTML (its /index.rss works)
+- downtownmilford.org: 200 with no readable text and /riverwalk-farmers-market/ 404; belgreatmt.org/vendor-info and /event-hub: 404; localfoods.sdspecialtyproducers.org/listing/vermillion-area-farmers-market/: 404 (the listing is at /vermillion-area-farmer-market/)
+- brattleboroareafarmersmarket.com home: 0 dated lines, so the row has no schedule page; belgreatmt.org/events: 0 dated lines (script calendar), so that row has no schedule page; mitchellmainstreet.com's market page is the 2025 listing, so the row reads the chamber-wide /events/ calendar
 <!-- hosts-lane-7:end -->
 <!-- hosts-lane:end -->
 
