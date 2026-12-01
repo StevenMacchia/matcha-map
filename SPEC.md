@@ -137,6 +137,8 @@ Rules:
 - An event not seen in 14 days from a live source is kept, and its confidence drops one step.
 - Past events are kept 30 days, then dropped from the site file.
 
+What is published (the owner's rule, 2026-12-01: "Should never post ANYWHERE including Triangle for pop up events unless it's validated in Instagram / OCR in the image or event finders"). One predicate, `validated(event)` in `ingest/lib/validated.js`, decides; every publisher uses it: `site/data/events.json` and `events-slim.json` (the map), the city, state, brand, event and weekend pages with their JSON-LD and sitemap, the feeds, the brand extras, the social outbox and the flyers. An event is validated only when it is not `unsure`, names a venue or a street, and its evidence is (a) an Instagram caption read through the Graph API (`via: "graph"`), (b) OCR of that post's image (`graph-ocr`), or (c) an event finder or publisher: ma.to, Eventbrite, Luma, allevents, Meetup and the other listing sites, a host feed or page (`data/feeds.json`, market rosters, a brand's own site or calendar), or a newsletter or brand page read by the sweep or by hand (only when a page that is not a social post backs it). When the ingest gate has written `validated_by` (`caption`, `ocr`, `finder`, `manual`), that field decides the evidence. Not validated: series-rule projections, hashtag sightings, search snippets (TikTok, Instagram, Reddit, Mastodon, Bluesky), model readings, press reads (gnews, roundups), permits, Yelp, and any event whose reader the record cannot name. Every event keeps `via` (the reader, set where the candidate is made and derived for older records) and `validated: true|false` (written by `writeEvents`); `data/events.json` keeps all of them for review, `site/data/events.json` gets only the validated ones. `node tools/validated-report.js` prints what the rule keeps and drops.
+
 ## 4. Adapters
 
 Each adapter is a module at `ingest/adapters/<name>.js`:
@@ -215,7 +217,7 @@ If env `CLAUDE_API_KEY` is set, an optional Claude step (model `claude-sonnet-5-
 
 ## 8. The site
 
-A static page in `site/`. Plain HTML, CSS and JS. No build step to run it. MapLibre GL JS from a pinned CDN version over OpenFreeMap vector tiles, with the required OpenStreetMap attribution. It reads `site/data/events.json`, copied from `data/events.json` by the ingest step.
+A static page in `site/`. Plain HTML, CSS and JS. No build step to run it. MapLibre GL JS from a pinned CDN version over OpenFreeMap vector tiles, with the required OpenStreetMap attribution. It reads `site/data/events.json`, written from `data/events.json` by the ingest step with only the validated events (section 3, "What is published").
 
 Phone first at 390px, then 1440px.
 
@@ -245,7 +247,7 @@ Non-goals:
 
 Open questions:
 
-- Who reviews `unsure` events before they show?
+- Who reviews `unsure` events before they show? (Since 2026-12-01 they do not show at all; they wait in `data/events.json` and `data/review/`.)
 - Do we ask brands to submit events directly?
 - Does the Graph API route get used, or does paste stay the whole story?
 - When does the pipeline run: by hand, or on a schedule?
