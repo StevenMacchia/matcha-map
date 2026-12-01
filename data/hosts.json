@@ -9636,6 +9636,274 @@
         "BIG at The Boardwalk"
       ],
       "notes": "Handle read from the instagram.com/louisianaboardwalk link on https://www.louisianaboardwalk.com/events. Address from the site footer (540 Boardwalk Boulevard). Riverfront outlet center whose events page lists the Winter Wonderland Christmas Market (Sat Dec 12, 2026, vendors with gifts and holiday goods, food trucks) inside its BIG! at The Boardwalk December weekends (Dec 5 and 19 with crafts) and a Retail Wednesday series; event-driven vendor markets rather than a weekly one, so the pop-up evidence is thin. /events renders dated lines to the website adapter (18 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown White Plains BID",
+      "handle": "whiteplains.bid",
+      "city": "White Plains",
+      "state": "NY",
+      "address": null,
+      "website": "https://wpbid.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://wpbid.com/events",
+      "source_url": "https://wpbid.com/events",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown White Plains BID",
+        "White Plains BID",
+        "White Plains Business Improvement District",
+        "Downtown White Plains Holiday Market"
+      ],
+      "notes": "Handle read from the instagram.com/whiteplains.bid link on https://wpbid.com/events. Downtown business improvement district (office 235 Mamaroneck Ave) whose events page names the Downtown White Plains Holiday Market and Winter Village (open-air vendor booths on Court Street and Renaissance Plaza each December, 40 to 60 vendors in past press) alongside Restaurant Month, Oktoberfest and weekly meet-ups; an annual multi-week market rather than a monthly one, so the pop-up evidence is thin; multi-site, so no address. The city's Wednesday farmers market is Facebook-only. /events renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Corvallis Farmers' Market",
+      "handle": "corvallisfarmersmarket",
+      "city": "Corvallis",
+      "state": "OR",
+      "address": "1st & Jackson, Corvallis, OR",
+      "website": "https://locallygrown.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://locallygrown.org/markets/",
+      "source_url": "https://locallygrown.org/markets/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Corvallis Farmers' Market",
+        "Corvallis Farmers Market",
+        "Corvallis Saturday Market",
+        "Corvallis Wednesday Market"
+      ],
+      "notes": "Handle read from the instagram.com/corvallisfarmersmarket link on https://locallygrown.org/markets/ (the organizer, Corvallis-Albany Farmers' Markets, links a separate albanyorfarmersmarket account for its Albany market). Address from the page (1st & Jackson on the riverfront). Saturday market 9am-1pm from April 18, 2026 (the largest of the three area markets) and a Wednesday market 9am-1pm, April to late November; producer-focused with bakers, restaurant and beverage vendors, and an artisan faire alongside. /markets/ renders dated lines to the website adapter (20 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Corvallis Winter Market",
+      "handle": "corvallis.winter.market",
+      "city": "Corvallis",
+      "state": "OR",
+      "address": "Guerber Hall, Benton County Fairgrounds, 110 SW 53rd Street, Corvallis, OR 97333",
+      "website": "https://corvalliswintermarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://corvalliswintermarket.org/",
+      "source_url": "https://corvalliswintermarket.org/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Corvallis Winter Market"
+      ],
+      "notes": "Handle read from the instagram.com/corvallis.winter.market link on https://corvalliswintermarket.org. Address from the site (Guerber Hall at the Benton County Fairgrounds, 110 SW 53rd St). Weekly indoor Saturday market 9am-1pm, Jan 9 to Apr 10, 2027, with a vendor map and vendor profiles page; vendor count not shown. The home page carries the season line read by the website adapter (1 line on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown Bentonville Inc",
+      "handle": "downtownbentonville",
+      "city": "Bentonville",
+      "state": "AR",
+      "address": null,
+      "website": "https://downtownbentonville.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownbentonville.org/events/calendar",
+      "source_url": "https://downtownbentonville.org/events/farmers-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Bentonville Inc",
+        "Downtown Bentonville",
+        "Bentonville Farmers Market",
+        "Bentonville Wednesday Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtownbentonville link on https://downtownbentonville.org/events/farmers-market. Downtown organization (office 111 South Main Street) that runs the producer-only Bentonville Farmers Market around the square (Saturdays 7:30am-1pm, April 11 to October 31, 2026), the Wednesday Farmers Market (May 6 to September 30, 2026) and an indoor winter season at Record Downtown (Nov 7, 2026 to Mar 20, 2027, Saturdays 9am-noon), plus First Friday, a Night Market and the Holiday Market on the Square (Dec 4, 2026); multi-site, so no address. /events/calendar renders dated lines to the website adapter (13 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Bentonville Market",
+      "handle": "bentonvillemarket",
+      "city": "Bentonville",
+      "state": "AR",
+      "address": null,
+      "website": "https://bentonvillemarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://bentonvillemarket.com",
+      "source_url": "https://bentonvillemarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Bentonville Market",
+        "Bentonville Night Market"
+      ],
+      "notes": "Handle read from the instagram.com/bentonvillemarket link on https://bentonvillemarket.com. Maker-market organizer that runs a Night Market (4-9pm) at Bentonville Brewing on SE 14th St and holiday markets at other downtown venues, with a maker application on the site; venues vary, so no address; the home page showed one upcoming event on 2026-12-01 and no vendor counts, so the pop-up evidence is moderate. The home page renders dated lines to the website adapter (3 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Meriden Farmers Market",
+      "handle": "meridenfarmersmarket",
+      "city": "Meriden",
+      "state": "CT",
+      "address": "Meriden Green, Mill Street, Meriden, CT",
+      "website": "https://www.meridenct.gov/visit/meriden-farmers-market",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.meridenct.gov/visit/meriden-farmers-market/",
+      "source_url": "https://www.meridenct.gov/visit/meriden-farmers-market/vendor-information",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Meriden Farmers Market",
+        "Meriden Farmers Market on the Green"
+      ],
+      "notes": "Handle read from the instagram.com/meridenfarmersmarket link on https://www.meridenct.gov/visit/meriden-farmers-market/; the market is run by the city but posts from its own account, which is why it is listed. Address from the page (the Meriden Green on Mill Street between Pratt and State Streets; parking at 134 State St). Saturdays 8:30am-noon, July 11 to October 17, 2026, with farmers, specialty foods, artisanal bakeries, craftsmen and lunch booths; non-food vendors pay $10 a Saturday per the vendor page. The market page carries the season line read by the website adapter (1 line on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Carpe Artista (Smyrna Depot Farmers Market)",
+      "handle": "smyrnadepotfm",
+      "city": "Smyrna",
+      "state": "TN",
+      "address": "98 Front Street, Smyrna, TN 37167",
+      "website": "https://www.carpeartista.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.carpeartista.com/farmers-market/",
+      "source_url": "https://www.carpeartista.com/farmers-market/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Smyrna Depot Farmers Market",
+        "Carpe Artista",
+        "Smyrna Depot Market"
+      ],
+      "notes": "Handle read from the instagram.com/smyrnadepotfm link on https://www.carpeartista.com/farmers-market/. Address from the page (the Old Train Depot, 98 Front Street; this is Smyrna, Tennessee). Arts nonprofit that runs the Smyrna Depot Farmers Market every Saturday 8am-noon, May to mid September (farm and food vendors with artisans, crafters and live music; the page's season headings mix years) and a Fall Market on Saturdays 10am-2pm, October to late November, at Gregory Mills Park. /farmers-market/ renders the season lines to the website adapter (3 on 2026-12-01); the /events/?ical=1 export answered with no events, so no ICS."
+    },
+    {
+      "name": "Great Falls Original Farmers' Market",
+      "handle": "gf_farmers_market",
+      "city": "Great Falls",
+      "state": "MT",
+      "address": null,
+      "website": "https://farmersmarketgf.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://farmersmarketgf.com",
+      "source_url": "https://farmersmarketgf.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Great Falls Original Farmers' Market",
+        "Great Falls Farmers' Market",
+        "Great Falls Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/gf_farmers_market link in the header and footer of https://farmersmarketgf.com. Saturdays 8:30am-1pm from the first Saturday of June through the last Saturday of September in downtown Great Falls (Civic Center Park area; the site gives no street number, so no address), with over a hundred vendors a week per the site; seasonal. The home page carries the season lines read by the website adapter (2 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown Development Association (Grand Forks)",
+      "handle": "downtownforks",
+      "city": "Grand Forks",
+      "state": "ND",
+      "address": null,
+      "website": "https://downtownforks.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://downtownforks.com/townsquare",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Forks",
+        "Grand Forks Downtown Development Association",
+        "Town Square Farmers Market Grand Forks",
+        "Grand Forks Town Square"
+      ],
+      "notes": "Handle read from the instagram.com/downtownforks link on https://downtownforks.com. Downtown development association whose Town Square page names the Town Square Farmers Market it hosts on the square at DeMers Avenue and 3rd Street (Saturdays 9am-1pm, June to late September, handmade goods, baked goods and food trucks per a Visit Grand Forks listing that answered 404 to our fetcher), plus the Downtown Street Fair and the ice rink; the association's account, not a market-only one, and multi-site, so no address. Its event calendar page rendered no dated lines to our reader on 2026-12-01, so no schedule is given."
+    },
+    {
+      "name": "Lenexa Farmers Market",
+      "handle": "lenexafarmersmkt",
+      "city": "Lenexa",
+      "state": "KS",
+      "address": "17201 W 87th St Pkwy, Lenexa, KS 66219",
+      "website": "https://www.lenexa.com/Events-Activities/Farmers-Market",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.lenexa.com/Events-Activities/Farmers-Market",
+      "source_url": "https://www.lenexa.com/Events-Activities/Farmers-Market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Lenexa Farmers Market",
+        "Lenexa Holiday Farmers Market",
+        "Lenexa Winter Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/lenexafarmersmkt link on https://www.lenexa.com/Events-Activities/Farmers-Market (the city's own cityoflenexa account is linked separately); the market is city-run but posts from its own account, which is why it is listed. Address from the page (civic campus parking garage, 17201 W 87th St Pkwy; the holiday and winter markets are inside City Hall next door at 17101). Saturdays 8am-noon April 25 to October 31 and Tuesdays 9am-1pm May 26 to August 25, 2026, then Holiday and Winter Farmers Markets on Nov 21, Dec 19, 2026, Jan 30, Feb 27 and Mar 27, 2027, 10am-1pm; products grown, raised or made within 250 miles, makers included. The page renders the dated list to the website adapter (9 lines on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Lenexa Public Market",
+      "handle": "lenexapublicmkt",
+      "city": "Lenexa",
+      "state": "KS",
+      "address": "8750 Penrose Lane, Lenexa, KS 66219",
+      "website": "https://www.lenexapublicmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.lenexapublicmarket.com/Events/Upcoming-Events",
+      "source_url": "https://www.lenexapublicmarket.com/Events/Upcoming-Events",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Lenexa Public Market"
+      ],
+      "notes": "Handle read from the instagram.com/lenexapublicmkt link on https://www.lenexapublicmarket.com. Address from the site (8750 Penrose Lane). City-owned food hall with resident merchants, a Rotating Table pop-up restaurant program, Wednesday Family Nights 5-8pm and event markets such as the Holiday Kid Makers Market (Dec 5, 2026); outside vendors come through the pop-up program and events rather than a weekly market, so the pop-up evidence is moderate. /Events/Upcoming-Events renders dated lines to the website adapter (17 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Main Street Pops",
+      "handle": "mainstreetpops",
+      "city": "Hoboken",
+      "state": "NJ",
+      "address": null,
+      "website": "https://mainstreetpops.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://mainstreetpops.com/events/",
+      "source_url": "https://mainstreetpops.com/events/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Main Street Pops",
+        "Hoboken Artisan Market",
+        "Hoboken Holiday Market Series"
+      ],
+      "notes": "Handle read from the instagram.com/mainstreetpops link on https://mainstreetpops.com. Hoboken artisan-market organizer: the Hoboken Artisan Market runs monthly Sundays April to December (2026 season, 11am-4pm, 70+ artisan vendors in past press) and the Hoboken Holiday Market Series on Dec 6, 13 and 20, 2026 at 770 Jackson Street Plaza and Birch Hoboken on Newark St; it also runs Fort Lee and Union Township markets, left out of the aliases; venues shift, so no address. /events/ renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "The Youngstown Flea",
+      "handle": "youngstownflea",
+      "city": "Youngstown",
+      "state": "OH",
+      "address": "365 E Boardman Street, Youngstown, OH 44503",
+      "website": "https://youngstownflea.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://youngstownflea.com",
+      "source_url": "https://youngstownflea.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Youngstown Flea",
+        "The Youngstown Flea",
+        "YNG Flea",
+        "HolidayFlea"
+      ],
+      "notes": "Handle read from the instagram.com/youngstownflea link on https://youngstownflea.com. Address from the site (365 E Boardman Street, downtown). Monthly indoor and outdoor Market for Makers, Season Eleven in 2026 with Saturday dates Feb 14, Mar 14, Apr 11, May 9, Jun 13, Jul 4, Aug 8, Sep 5, Oct 3, Nov 7 and a HolidayFlea on Sat Dec 5, 2026, 9am-3pm; vendor counts not on the site. The home page renders the next-market and season lines to the website adapter (5 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Millwork Night Market",
+      "handle": "millworknightmarket",
+      "city": "Dubuque",
+      "state": "IA",
+      "address": "Jackson Street between 7th and 9th Streets, Dubuque, IA",
+      "website": "https://millworknightmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://millworknightmarket.com",
+      "source_url": "https://millworknightmarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Millwork Night Market",
+        "The Millwork Night Market"
+      ],
+      "notes": "Handle read from the instagram.com/millworknightmarket link on https://millworknightmarket.com. Address from the site (Jackson Street between 7th and 9th in the Millwork District, street closed for the market). Second-Thursday evening market, 5-8pm: May 14, Jun 11, Jul 9, Aug 13, Sep 10 and Oct 8, 2026, with food, artists, live music and craft beer; the vendor page is thin. The home page renders the season dates to the website adapter (2 lines on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Dubuque Farmers' Market",
+      "handle": "dubuquefarmersmarket",
+      "city": "Dubuque",
+      "state": "IA",
+      "address": null,
+      "website": "https://dubuquefarmersmarket.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://dubuquefarmersmarket.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Dubuque Farmers' Market",
+        "Dubuque Farmers Market",
+        "Dubuque Saturday Morning Market"
+      ],
+      "notes": "Handle read from the instagram.com/dubuquefarmersmarket link on https://dubuquefarmersmarket.org. Saturday morning market on Iowa Street by City Hall, May to October (7am-noon through September, 8am-noon in October), run by Dubuque Main Street (office 1069 Main Street); travel guides cite 90 to 120+ vendors and food trucks; the site gives no street number, so no address, and the winter market at Kennedy Mall has no own page. The events page is a Wix calendar that rendered no dated lines to our reader on 2026-12-01, so no schedule is given."
     }
   ],
   "notFound": [
@@ -9737,6 +10005,20 @@
     "Moore, OK (hosts lane 5, 2026-12-01): Moore Farm Market at Central Park, 700 S Broadway (Saturdays May to September, city and county run, waitlisted, only the cityofmoore account), Spring and Fall Marketplace and Friday Night Bites (city events, same account), Mx7 Multi Vendor Market at 1223 N Broadway (first Saturdays per a stale TravelOK listing, no site or handle), Old Town Day (annual), Brewed Relics Holiday Bazaar (page 404), no Old Town Moore association, taproom, coffee pop-up or library maker market found; feed only (Moore Monthly; city calendar RSS and Moore American RSS 404, KOCO feed is HTML, Norman Transcript is Norman's paper)",
     "Coon Rapids, MN (hosts lane 5, 2026-12-01): Coon Rapids Farmers Market at the Ice Center lot, 11000 Crooked Lake Blvd NW (Wednesdays 3-6pm June 17 to Oct 7, 2026, run by the Anoka County Growers Association with the city, crafters and cottage bakers recruited, but the association has no site or handle on any page read and the city page lists city accounts only), Alloy Brewing at 2700 Coon Rapids Blvd NW (no vendor events), Riverdale, Bunker Hills, Coon Rapids Dam and Arts Commission markets (nothing found), Eventbrite hits are Fridley, Maple Grove and Victoria; no feed found (hometownsource search RSS answers 429 or returns an empty Coon Rapids section, the city calendar RSS is meetings)",
     "Westfield, IN (hosts lane 5, 2026-12-01): Westfield Farmers Market at Grand Junction Plaza, 225 S Union St (Thursdays 5-8pm May 7 to Sept 3, 2026, 60+ vendors) and the Westfield Winter Market at West Fork Whiskey Co, 10 E 191st St (Saturdays January to March, up to 50 vendors including a matcha vendor), both city-run under the city's westfieldmarkets account, West Fork Whiskey (own site 404, no own handle on any page read), Grand Junction Brewing (annual Rock the Junction only; gjbrewingco.com does not resolve), Downtown Westfield Association, Urban Vines, Grand Park and library markets (nothing found); no new feed (Current in Westfield and The Reporter are already listed under Carmel and Noblesville; the city calendar RSS has 3 items)",
-    "Council Bluffs, IA (hosts lane 5, 2026-12-01): Farmers Market Council Bluffs at Bayliss Park (Thursdays 4:30-7:30pm May to September, Off-Season Market with OMNI Fresh Finds on second Sundays October to April at the Omni Centre, 300 W Broadway, run by the Council Bluffs Area Chamber of Commerce; the chamber page links only the chamber's cbchamber_712 account and the Facebook page, the CVB page only unleashcb, no market handle on any page read), Hoff Family Arts & Culture Center Fourth Fridays (arts night, hoffcenter.org does not resolve), Full Fledged Brewing (one FMCB pop-up Feb 2025), Saturday Morning Market at The Well Nest (CVB listing only), Bizarre Bazaar and Habitat ReStore pop-ups (occasional), Mid-America Center craft shows (annual); feed only (Daily Nonpareil search RSS; the CVB events RSS is HTML)"
+    "Council Bluffs, IA (hosts lane 5, 2026-12-01): Farmers Market Council Bluffs at Bayliss Park (Thursdays 4:30-7:30pm May to September, Off-Season Market with OMNI Fresh Finds on second Sundays October to April at the Omni Centre, 300 W Broadway, run by the Council Bluffs Area Chamber of Commerce; the chamber page links only the chamber's cbchamber_712 account and the Facebook page, the CVB page only unleashcb, no market handle on any page read), Hoff Family Arts & Culture Center Fourth Fridays (arts night, hoffcenter.org does not resolve), Full Fledged Brewing (one FMCB pop-up Feb 2025), Saturday Morning Market at The Well Nest (CVB listing only), Bizarre Bazaar and Habitat ReStore pop-ups (occasional), Mid-America Center craft shows (annual); feed only (Daily Nonpareil search RSS; the CVB events RSS is HTML)",
+    "Herriman, UT (hosts lane 5, 2026-12-01): Summer Sunset Series and Hungry Herriman food truck roundup at J. Lynn Crane Park, 5373 Main Street (monthly summer vendor markets with Good4Life Markets and the Food Truck League, but city-run with only the herrimancity account; Good4Life Markets has no handle on any page read), Towne Days vendor market (one day, June 24, 2026), herriman.gov/marketplace (404), no Herriman brewery or cafe pop-up host found; no feed found (FOX 13 is Salt Lake metro)",
+    "Bristol, CT (hosts lane 5, 2026-12-01): Bristol Farmers Market (Saturdays 10am-1pm mid June to October, run by Bristol Farmers Market Inc., Facebook page only, no site; bristolallheart.com/farmersmarket has no market content), Factory Brewing Collective at 139 Center St (no recurring vendor events), Bristol Bazaar (events held outside Bristol); feed only (The Bristol Edition)",
+    "Vineland, NJ (hosts lane 5, 2026-12-01): The Ave / Main Street Vineland at 603 E Landis Ave (handle mainstreetvineland on theave.biz, but its calendar is annual events only: Vineland Food Truck Festival Sept 13, 2026, Paws on The Ave, Christmas Parade and Olde Fashioned Christmas; no farmers or makers market on the site), Vineland Farmers Market on the 700 block of Landis Ave (LandCAN listing only, no operator site, 2026 status unconfirmed), Vineland Flea Market on S Delsea Dr (no own site, may be closed), Millville Market and Glasstown Brewing (Millville); no feed found (Daily Journal blocked, vinelandcity.org calendar 410)",
+    "Hamden, CT (hosts lane 5, 2026-12-01): Hamden Farmers Market near Town Center Park on Dixwell Ave (MarketSpread listing and undated Patch reports of a Friday 11am-3pm market with about 25 vendors; no operator, site, handle or 2026 schedule found), Eli's Garden of Healing Makers Market (annual, Oct 24, 2026) and Hamden Fest (annual, June 6, 2026), Haven Beer Co and Mikro Beer Bar (no vendor pop-up events); feed only (The Hamden Journal)",
+    "St. Peters, MO (hosts lane 5, 2026-12-01): St. Peters Farmers Market at 850 Jungermann Rd (Saturdays 8am-noon May to September per a MarketSpread listing, Facebook page only, no site), Third Wheel Brewing at 4008 N Service Rd (trivia, bingo and private events, no vendor market), Fort Zumwalt craft shows (annual), Lake St. Louis Farmers and Artisans Market (another city); no feed found (St. Charles Journal feed is HTML; KMOV and the Post-Dispatch are St. Louis metro feeds)",
+    "Blue Springs, MO (hosts lane 5, 2026-12-01): Market on Main by Downtown Blue Springs (Saturday 8am-noon market at the city lot on SW Main St, May to early fall, farmers, makers and bakers, with 2026 vendor applications per Locable posts, but downtownbluesprings.org and the Locable pages answer 403 to our fetcher and no handle appeared in search; the cityofbluesprings account is the city's), Blue Springs Farmers Market at American Legion Post 499 (listings only), East Forty Brewing (live music, no vendor market), Corks and Canvas and Barrels and Crafts Fest (annual); no feed found (The Examiner's feed is disallowed by robots.txt, city calendar RSS 404, KCTV5 is Kansas City metro)",
+    "Springfield, OR (hosts lane 5, 2026-12-01): Springfield Sunday Market at the City Hall library lot, 225 Fifth St (Sundays 9am-2pm June 7 to Oct 25, 2026, about 50 vendors, run by Lane County Farmers Market, whose lanecountyfarmersmarket account is already listed under Eugene and covers this market), Willamalane Spring and Holiday Marketplace at the Bob Keefer Center (two weekends a year under the parks district's willamalane account), Oakshire Commons (brand shared with Eugene and Portland), Plank Town Brewing (handle planktownbrew, no vendor evidence), Monkey Paw and PublicHouse food pods (no own site), 2nd Friday Art Walk (no vendors found); no new feed (Lookout Eugene-Springfield is already listed under Eugene; the Chronicle feed is stale, the city news feed is city notices)",
+    "Owensboro, KY (hosts lane 5, 2026-12-01): Owensboro Regional Farmers Market at 1205 Triplett St (about 90 vendors Saturdays plus summer Tuesday and Thursday evenings from April 18, 2026, producer-only, but no own site and only a Facebook page; the Visit Owensboro listing shows the tourism account), The Lot Food Truck Park at 900 E 4th St (Vintage Vibes Market twice a year, Facebook only, chamber venue page 404), Friday After 5 (weekly riverfront concert with street fair vendors, chamber account only), Kraftucky and Holiday Haul craft shows (annual); feed only (Owensboro Times; the Visit Owensboro ICS is 403, WFIE is Evansville)",
+    "Eagle Mountain, UT (hosts lane 5, 2026-12-01): Eagle Mountain Farmers Market at Cory B. Wride Memorial Park, 5806 N Pony Express Pkwy (Saturdays 9am-1pm June 6 to Oct 10, 2026 with food artisans, handmade businesses and food trucks, and a Christmas Farmers Market Dec 12, 2026 at Rockwell Charter School, with its own site eaglemountainfarmersmarket.org, but the raw pages show no Instagram link and the city page lists only the eaglemountaincity account), Thursday Food Truck Rally (city-run, summer only), ShopFest Utah (annual), Overland Barn food truck rally (2025 only); no feed found (city feed and ICS answer 403; KSL is statewide)",
+    "Kokomo, IN (hosts lane 5, 2026-12-01): Kokomo Downtown Farmers Market at Washington and Mulberry Streets (Saturdays 9am-noon May to September with artisans and hot food vendors; its kokomofarmersmarket handle appears only on a MarketSpread directory listing, kokomofarmersmarket.com does not resolve for our fetcher, and the 2026 season was not confirmed on any page of its own), Brews on Buckeye and Artsapalooza Arts Market (annual), Tin Man and Sun King (no vendor events found); feed only (The Kokomo Lantern; Kokomo Perspective feed 404)",
+    "Manchester, CT (hosts lane 5, 2026-12-01): The Market at 1115 Main at The Firestone Art Studio + Cafe (curated maker pop-up on the second Saturday and Sunday, 10am-3pm, May to October 2026 with 30+ makers, but known only from a Patch calendar entry and an Eventbrite listing; thefirestonect.com and themarket1115.com render by script with no market text and no Instagram link in the raw pages), Eastside Farmers Market on Spruce St (town-run, manchesterctown account only), Urban Lodge Brewing (2022 markets, no current schedule), Downtown Manchester Special Services District (no vendor calendar found); no feed found (Better Manchester's newest item is from 2025, town calendar RSS 404)",
+    "West Allis, WI (hosts lane 5, 2026-12-01): Ope! Brewing Company at 6751 W National Ave (seasonal makers markets such as Summer Ope-stice June 20, 2026 and Solstice in Stallis, but only on Radio Milwaukee calendar listings; opebrewingco.com renders by script with no text or social links for our fetcher), West Allis Farmers Market at 6501 W National Ave (city-run, no own Instagram, the city says it books no makers), West Allis Makers Market by Oniomania (a 2025 date on the city page, organizer handle not found), Christkindlmarket (annual); no feed found (city calendar and news RSS 404; Milwaukee metro feeds cover it)",
+    "Hempstead, NY (hosts lane 5, 2026-12-01): CCE Nassau mobile produce market at Kennedy Memorial Park, 335 Greenwich St (a 2023 extension listing, Wednesdays July to October, no own account or 2026 dates), village site lists board and court dates only with a government account; every other hit (Elmont, East Meadow, Garden City, Farmingdale, Franklin Square, Baldwin, West Hempstead flea market) is a neighboring town; no feed found (LI Herald feed 404; Long Island Press is Nassau-wide)",
+    "Spring Hill, TN (hosts lane 5, 2026-12-01): Hidden Gem Farmers Market at 863 Old Military Rd (20 to 30 Saturday vendors at the Allens' farm per MarketSpread and city calendars, Facebook page only, autumnridgecsa.com shows no market Instagram), Hilltop Farmers Market at the Towhee Club, 3901 Kedron Rd (MarketSpread listing links hill_handr, the farm's own account rather than the market's; hills-handr.com does not resolve and no 2026 dates found), Spring Hill Farmers Market at Harvey Park (old listings only), Abundant Provisions Wellness Market (a permanent vendor shop, not an event); no feed found (Maury County Source and Williamson Source answer 403)"
   ]
 }
