@@ -150,3 +150,35 @@ Each source was read once on 2026-12-01 with the project fetcher (its User-Agent
 | also found and skipped | downtowndurham.com's ICS (`/events/?ical=1`) is disallowed by its robots.txt; Lafayette Village's and Durham Food Hall's ICS links answer 200 with an empty body, so those hosts keep their website schedule pages | 0 |
 
 Tests (fixtures are the real pages, trimmed): `test/shoplocalraleigh.test.js` (the list, the market pages, the Saiko find, and edited copies for a matcha card and a matcha vendor), `test/durhamcentralpark.test.js` (the ICS feed).
+
+### Step 4: the six unreadable Triangle accounts
+
+Checked 2026-12-01 against each business's own website (the raw HTML's Instagram links, read with the project fetcher) or, where the site prints none, a web search for the name; no Instagram or other Meta page was opened.
+
+| handle | what the business's own pages say | done |
+|---|---|---|
+| @saikomatchahouse | saikomatchahouse.com links @saikomatchahouse | right handle; Graph still answers Invalid user id after its one vouched retry (2026-11-29), so it is not a business or creator account. Note on its source row (data/sources.json). Only the brand can switch it; its site's events block is read by the website adapter meanwhile |
+| @durhamfarmersmkt | durhamfarmersmarket.com links @durhamfarmersmarket, which is already on the list as a watching host | wrong handle, from an Overture seed (no row in data/hosts.json, data/sources.json or data/shops.json names it, so nothing re-adds it). The unreadable row costs no Graph call; it can be dropped on the live list with the note "wrong handle, see @durhamfarmersmarket" |
+| @theraleighnightmarket | raleighnightmarket.com links @theraleighnightmarket | right handle; not a business or creator account (Invalid user id, also on its vouched retry). Note on its data/hosts.json row |
+| @cortadoraleigh | cortadoraleigh.com prints nothing without script (and its https host resets the connection); the Teddslist Raleigh story on its opening credits "Instagram: cortadoraleigh" and names cortadoraleigh.com | right handle as far as a public page shows; not a business or creator account. A coffee shop from an Overture seed, no source or host row to note it on |
+| @mogetee.chapelhill | mogeteechapelhill.com links @mogetee.chapelhill | right handle; not a business or creator account. A shop candidate (tier serves); its shop row's note is public text, so the finding is recorded here only |
+| @harvyshappydayz | theharvys.com lists three stores; its "NC: Harvy's Ice Cream and Pizza Cary" entry links @harvysrtp and (919) 367-6358. @harvyshappydayz and (732) 372-7025 belong to the Edison, NJ store | wrong handle for Cary: the shop row (data/shops.json and its source data/shops-zz-overture-triangle.json) now carries @harvysrtp and the Cary phone (site/data/shops/NC.json rebuilt with node ingest/lib/site-shops.js), and @harvysrtp is on data/watchlist.json as a shop candidate (the one row seedShops adds); the old unreadable row stays and costs nothing |
+
+Four of the six are real accounts that Graph's business_discovery cannot read (personal accounts). Only the owner can fix those, by asking each host or brand to switch to a free business or creator account: Saikō Matcha House first (a Triangle matcha pop-up brand with frequent dates), then the Raleigh Night Market (a host).
+
+### What to look for in the next hourly run on main (`.cache/watch.log`)
+
+1. A `priority: N accounts in the Triangle, N in the top-25 metros, 205 of them watching (the fast lane); N cadences changed` line near the top (the first run changes about 230 cadences, later runs few).
+2. `stale candidates: 76 read 4 times or more ...` on the first run, and nothing or a small number after.
+3. `priority fast lane: N due (N Triangle, N metro), read first: N Graph calls`, printed before the `hashtags:` line. On the first run N is large (about 130: the 72-hour accounts last read on Nov 29 and 30 come due at once); after that about 10 to 15 an hour. The handle table at the end lists lane accounts first; Triangle hosts such as @durhamfoodhall, @makrs, @midtownfarmers and @downtowncary_nc should show `next check` 24 hours out (12 for @amatosweetlover, @littlefootmatcha and @shopvillagedistrict, which are active).
+4. No `#carymatcha`, `#chapelhillmatcha` or `#nebraskamatcha` HTTP 400 lines (at most one `marked missing` line each if the state file on main still lacks them), and runs with nothing else to do no longer spend 3 calls.
+5. `graph: X of Y calls this run`: Y (the allowance) is set by the pacer as before; X should be higher than the 3 to 65 of recent quiet hours, because the lane's due accounts now use the room.
+6. In the daily run's discover step: `markets` reads shoplocalraleigh.org (8 fetches or so), and the Saiko Matcha House event at Holidays at the Hollow (Dec 4, 5:00 to 8:30 pm) appears once.
+
+### Accuracy fix (2026-12-01, Steven: "make sure it actually has info backing it up")
+
+Saikō Matcha House showed upcoming pop-ups at the Village District on Dec 5 and Dec 6 (and Nov 29 before that) that neither the Village District events page nor Saikō's own site printed. Cause: the `website` adapter (`ingest/adapters/website.js`, every brand and host page read through a `schedule_url`) sent any line with a date word to the extractor with no post date, so a relative day was read against the day of the run. The Village District's August card ("this Saturday & Sunday") became the coming weekend on every run, the same way the BLACK FRIDAY WEEKEND heading had made Saikō's Dec 4 (dropped earlier by hand). All six upcoming events that came through this adapter on 2026-12-01 were of this kind: Saiko Dec 5 and 6 (Village District's August card), Big Wiss Matcha Dec 5 (its site says only "This weekend"), Central Matcha Dec 5 (two) and Dec 6 (its find-us page lists standing days, "Saturday - Barton Creek Farmers Market", which is a weekly schedule, not a dated pop-up).
+
+Now a page line is read only when it carries an explicit date (a month and day, or a numeric date), and every item from a page carries `noRelative`, so the extractor places no relative day from it. The seven rows (the six above and Saiko's Nov 29) are dropped in `data/overrides.json` with the reason. Test: `test/website-relative.test.js` (the real lines). What stays: Saiko Matcha House at Holidays at the Hollow, Dec 4, 5:00 to 8:30 pm (Shop Local Raleigh's 2026 vendor list, step 3).
+
+Saikō's menu: its site publishes the menu only as a poster image (saikomatchahouse.com/menu). It was read by eye on 2026-12-01 into `data/menus-images.json` (the hand-read store `npm run menus` never overwrites) and merged into `data/menus.json` and `site/data/menus.json`, so its brand card shows the Menu section: five iced matcha lattes ($8.00 to $9.50), two hot ($8.00), a Vietnamese iced coffee and three add-ons, each as printed. The limited-time Franken-Saikō is left out as a Halloween special.
