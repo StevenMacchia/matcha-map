@@ -59,6 +59,9 @@ export function miniMapSvg(c, shops, popups, key, H) {
 }
 
 const day2 = (H, e, tz) => { const k = H.shortDayOf(e, tz); return k; };
+// Every link from a city page into the map says which page sent the visitor (from=city:<slug>), so the page-view counter and the map's
+// tap counter can tell a city page's map opens apart (docs/METRICS.md). tools/seo-lib.js reads the links without the tag, so it moves no lastmod.
+export const toMap = (key, q) => `/?${q}&amp;from=city:${key}`;
 
 function eventCardV2(H, x, it, g) {
   const e = it.e, c = x.c;
@@ -76,7 +79,7 @@ function eventCardV2(H, x, it, g) {
 <p class="pg-when">${H.esc(H.timeText(e, c.tz))}</p>
 <p class="pg-where">${H.esc(place)}</p>
 ${menu}${note}
-<p class="pg-links">${link ? `<a href="${H.esc(link)}" rel="noopener">See the post</a>` : ""}<a class="pg-btn" href="/?event=${encodeURIComponent(e.id)}">See on the map</a></p></div>
+<p class="pg-links">${link ? `<a href="${H.esc(link)}" rel="noopener">See the post</a>` : ""}<a class="pg-btn" href="${toMap(H.esc(x.key), "event=" + encodeURIComponent(e.id))}">See on the map</a></p></div>
 </li>`;
 }
 
@@ -115,12 +118,12 @@ export function cityBodyV2(H, x) {
   }
   const mm = miniMapSvg(c, shown.map((r) => r.s), ups.filter((it) => !H.isApprox(it.e)).map((it) => it.e).slice(0, 24), key, H);
   const map = mm && mm.svg;
-  if (map) b += `<section class="cv-map"><a class="cv-map-a" href="/?city=${H.esc(key)}">${map}<span class="cv-map-cap"><span class="cv-key"><i class="cv-k-s"></i>shop <i class="cv-k-p"></i>pop-up${mm.far ? ` · ${mm.far} farther out` : ""}</span><span class="cv-map-go">Open ${H.esc(c.name)} on the live map</span></span></a></section>\n`;
+  if (map) b += `<section class="cv-map"><a class="cv-map-a" href="${toMap(H.esc(key), "city=" + H.esc(key))}">${map}<span class="cv-map-cap"><span class="cv-key"><i class="cv-k-s"></i>shop <i class="cv-k-p"></i>pop-up${mm.far ? ` · ${mm.far} farther out` : ""}</span><span class="cv-map-go">Open ${H.esc(c.name)} on the live map</span></span></a></section>\n`;
   if (home.length) b += `<section class="cv-sec"><h2>Brands based in ${H.esc(c.name)}</h2>\n<ul class="pg-chips cv-brands">\n${home.map((h) => `<li><span class="cv-init cvt${hashStr(h.name) % 3}" aria-hidden="true">${H.esc(initials(h.name))}</span><a href="/brand/${H.esc(h.slug)}/">${H.esc(h.name)}</a>${h.instagram ? ` <a class="pg-dim" href="https://www.instagram.com/${H.esc(h.instagram)}/" rel="noopener">@${H.esc(h.instagram)}</a>` : ""}${H.followersText(h.followers) ? ` <span class="pg-dim">${H.followersText(h.followers)}</span>` : ""}</li>`).join("\n")}\n</ul></section>\n`;
   b += nearby.length
-    ? `<section class="cv-sec"><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul class="cv-rows">\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : `/?event=${encodeURIComponent(e.id)}`; return `<li><strong>${H.esc(it.brand)}</strong> <span class="pg-dim">${H.esc(H.shortDayOf(e, c.tz))} · ${H.esc(where)} · ${H.esc(H.miText(dd))}</span> <a href="${href}">Details</a></li>`; }).join("\n")}\n</ul></section>\n`
+    ? `<section class="cv-sec"><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul class="cv-rows">\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : toMap(H.esc(key), "event=" + encodeURIComponent(e.id)); return `<li><strong>${H.esc(it.brand)}</strong> <span class="pg-dim">${H.esc(H.shortDayOf(e, c.tz))} · ${H.esc(where)} · ${H.esc(H.miText(dd))}</span> <a href="${href}">Details</a></li>`; }).join("\n")}\n</ul></section>\n`
     : `<section class="cv-sec"><h2>Pop-ups near ${H.esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${H.NEARBY_MI} miles.</p></section>\n`;
   b += faqHtml + ctaHtml + nearbyCitiesHtml + (indexable ? howHtml : "");
-  b += `<a class="cv-sticky" href="/?city=${H.esc(key)}">Open the map</a>\n`;
+  b += `<a class="cv-sticky" href="${toMap(H.esc(key), "city=" + H.esc(key))}">Open the map</a>\n`;
   return b;
 }
