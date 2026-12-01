@@ -11070,6 +11070,131 @@
         "Leavenworth Farmers' Market"
       ],
       "notes": "Handle read from the instagram.com/lvfarmersmarket link on https://leavenworthfarmersmarket.com (this is Leavenworth, Kansas). Address as the site prints it (Haymarket Square at 7th and Cherokee St; the city page says 649 Cherokee Street). Producer-only market, not city-run: Saturdays May 2 to October 31 and Wednesdays May 27 to September 30, 8am-noon per the city visitors page, vendors within 50 miles selling what they grow or make, with a new vendor section on the site. The home page renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Anne Springs Close Greenway",
+      "handle": "ascgreenway",
+      "city": "Fort Mill",
+      "state": "SC",
+      "address": "2570 Lake Haigler Drive, Fort Mill, SC 29715",
+      "website": "https://www.ascgreenway.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.ascgreenway.org/events/signature-events/artisan-markets/",
+      "source_url": "https://www.ascgreenway.org/events/signature-events/artisan-markets/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Anne Springs Close Greenway",
+        "Greenway Artisan Market",
+        "Greenway Gateway"
+      ],
+      "notes": "Handle read from the instagram.com/ascgreenway link on https://www.ascgreenway.org (the Greenway's own account, shared across its programs). Address from the site (Greenway Gateway, 2570 Lake Haigler Drive). Nature preserve whose Artisan Markets page lists three juried markets a year on the Gateway lawn with an online vendor application ($12 fee, $75 or $100 booth): Winter Holiday Market Saturday December 5, 2026, noon-5pm, Spring March 27, 2027 and Fall October 2, 2027 (2026 editions March 28 and October 3), about 70 vendors each; three dates a year, so the pop-up evidence is moderate. The artisan markets page renders dated lines to the website adapter (18 on 2026-12-01); the Events Calendar export was not probed as a separate ICS, so no ICS."
+    },
+    {
+      "name": "Kearney Area Farmers Market",
+      "handle": "kafmnebraska",
+      "city": "Kearney",
+      "state": "NE",
+      "address": "4700 2nd Ave, Kearney, NE 68847",
+      "website": null,
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://cms-wip.unl.edu/ianr/extension/food/buy-fresh/kearney-area-farmers-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Kearney Area Farmers Market",
+        "Kearney Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/kafmnebraska link on the Buy Fresh Buy Local Nebraska directory page of UNL Extension (https://cms-wip.unl.edu/ianr/extension/food/buy-fresh/kearney-area-farmers-market); the market has no site of its own. Address from that listing (Hilltop Mall West parking lot, 4700 2nd Ave). Saturdays 8am-noon, May 2 to October 24, with Wednesdays added in June per a CFRA story, local farmers, producers and artisans, 50+ vendors at peak per AARP, contact kafmnebraska@gmail.com. No dated events page of its own, so no schedule."
+    },
+    {
+      "name": "Helena Farmers' Market",
+      "handle": "helenafarmersmarket",
+      "city": "Helena",
+      "state": "MT",
+      "address": null,
+      "website": "https://www.helenafarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.helenafarmersmarket.com/",
+      "source_url": "https://www.helenamt.com/business/helena-farmers-market/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Helena Farmers Market",
+        "Helena Farmers' Market"
+      ],
+      "notes": "Handle read from the instagram.com/helenafarmersmarket link on the Helena Area visitor directory listing https://www.helenamt.com/business/helena-farmers-market/ (the market's own site links Facebook only). Street market on Fuller Avenue between Neil and Lawrence next to Women's Park, so no address (mailing address P.O. Box 938): Saturdays 9am-1pm from the last Saturday of April to the last Saturday of October, the longest-running market in Montana (52nd season in 2025) with 350+ rotating Montana vendors over a season and a Become a Vendor page, plus a Tuesday East Helena market at Main Street Park, 3-6pm. The home page renders dated lines to the website adapter (8 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Hardin County Farmers Market",
+      "handle": "hardincountyfarmersmarket",
+      "city": "Elizabethtown",
+      "state": "KY",
+      "address": "200 Peterson Drive, Elizabethtown, KY 42701",
+      "website": "https://hardincountyfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://hardincountyfarmersmarket.com/calendar",
+      "source_url": "https://hardincountyfarmersmarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Hardin County Farmers Market",
+        "Hardin County Farmers' Market"
+      ],
+      "notes": "Handle read from the instagram.com/hardincountyfarmersmarket link on https://hardincountyfarmersmarket.com. Address from the site (200 Peterson Drive). Market of 46+ years with about 30 vendors per a 2023 Kentucky Department of Agriculture item: Saturdays April to October 8am-noon, Wednesdays May to September 9am-noon and monthly Winter Markets November to March, with Our Farmers and Vendors pages. /calendar renders dated lines to the website adapter (2 on 2026-12-01; the home page renders none); no ICS."
+    },
+    {
+      "name": "Derry Homegrown Farm & Artisan Market",
+      "handle": "derryhomegrown",
+      "city": "Derry",
+      "state": "NH",
+      "address": "1 West Broadway, Derry, NH 03038",
+      "website": "https://derryhomegrown.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://derryhomegrown.org",
+      "source_url": "https://derryhomegrown.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Derry Homegrown",
+        "Derry Homegrown Farm & Artisan Market",
+        "Derry Homegrown Farm and Artisan Market"
+      ],
+      "notes": "Handle read from the instagram.com/derryhomegrown link on https://derryhomegrown.org. Address from the site (1 West Broadway, downtown Derry). Volunteer-run 501(c)(3) farm and artisan market: Wednesdays 3-7pm from the first Wednesday in June to the last Wednesday in September (2024 ran June 5 to September 25), with produce, meat, eggs, maple, breads and handmade soaps and a Vendors page. The home page renders dated lines to the website adapter (1 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown Salisbury",
+      "handle": "downtownsalisburymd",
+      "city": "Salisbury",
+      "state": "MD",
+      "address": null,
+      "website": "https://www.downtownsby.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownsby.com/events/downtown-live",
+      "source_url": "https://www.downtownsby.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Salisbury",
+        "Downtown Salisbury MD",
+        "3rd Friday Salisbury",
+        "Third Friday Salisbury"
+      ],
+      "notes": "Handle read from the instagram.com/downtownsalisburymd link on https://www.downtownsby.com (Maryland Main Street and Arts & Entertainment District; office 115 S Division Street). Runs 3rd Friday, a monthly art and entertainment street event on the third Friday, April to December, 5-8pm, with street vendors, food trucks and local artists (artists set up at no fee per the city page; sbybiz.org posts monthly vendor RSVPs for artisans and cottage food vendors) and a summer Downtown Live concert series with food vendors; 3rd Friday's own site 3rdfridaysby.com prints no Instagram, so the district account is recorded; street events, so no address. /events/downtown-live renders dated lines to the website adapter (3 on 2026-12-01); /events/?ical=1 returns HTML, so no ICS."
+    },
+    {
+      "name": "The MAX",
+      "handle": "msartsorg",
+      "city": "Meridian",
+      "state": "MS",
+      "address": "2155 Front Street, Meridian, MS",
+      "website": "https://www.msarts.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.msarts.org/events/",
+      "source_url": "https://meridianstar.com/?p=9545",
+      "checked": "2026-12-01",
+      "aliases": [
+        "The MAX Meridian",
+        "Mississippi Arts + Entertainment Experience",
+        "Earth's Bounty",
+        "Earths Bounty"
+      ],
+      "notes": "Handle read from the instagram.com/msartsorg link on https://www.msarts.org (the museum's own account). Address from the site (2155 Front Street). The Mississippi Arts + Entertainment Experience museum, whose courtyard became the home of Earth's Bounty in April 2025 per the Meridian Star (August 2024): a farmers market and festival on the first Saturday of the month, April to November, 8am-noon, chaired by Maureen Lofton, plus the twice-a-year Night Market the museum runs with Earth's Bounty (art, craft, food trucks and farm vendors, 5-8pm; a Merry Night Market edition listed for November 19, 2026). Earth's Bounty has no site or account of its own. /events/ renders dated lines to the website adapter (13 on 2026-12-01, mostly exhibitions and talks); the Modern Events Calendar offers an RSS at /events/feed/ but no ICS."
     }
   ],
   "notFound": [
@@ -11231,6 +11356,24 @@
     "Bartlesville, OK (hosts lane 6, 2026-12-01): Bartlesville Area Farmers Market at Frank Phillips Park, Frank Phillips Blvd and Keeler Ave (Saturdays May through October 8-11:30am, run by the Bartlesville Area Farmers Market Association; bartlesvillefarmersmarket.com prints no Instagram link and search found none), Market in the Ville, 219 SE Frank Phillips Blvd (year-round indoor market whose only Instagram is a beef producer's), After-Market Market, 311 S Dewey (second Saturdays May to September 2024 under the tourism account visitbville, no 2026 evidence), Makers Market on 2nd Street, Washington Park Mall Indoor Farmer's Market and Farm Hippie Farmers Market (listings only), Price Tower (no recurring vendor program); no feed found (bartlesvillemonthly.com /feed/ 404, bartlesvilleradio.com 429, Examiner-Enterprise 404)",
     "Vestavia Hills, AL (hosts lane 6, 2026-12-01): Vestavia Hills Farmers Market at Scout Square, 1032 Montgomery Hwy (Wednesdays 9am-1pm spring to mid-September, about 25 vendors with crafts, run for the Vestavia Hills United Methodist Church food pantry; no site or own Instagram), Mudtown Makers Market in Cahaba Heights (2024 spring pop-up by the Vestavia Hills Arts Council and Cahaba Heights Local, no handle), VHBC Makers Market & Craft Fair (annual), Cahaba Brewing markets (Birmingham), Murphree's Market and Andy's Farmers Market (retail produce stands); no feed found (vestaviavoice.com /feed/ 404; Bham Now is listed under Birmingham)",
     "Benton, AR (hosts lane 6, 2026-12-01): Benton Farmers Market, 125 W Ashley Street (Saturdays 8am-noon, April to July per the city page; city-run with a Facebook page, the city page links only the parks and city accounts), Third Thursday Street Festival downtown (third Thursdays April to September with vendors, food trucks and a beer garden; host and account not found), Craftin' It Up and Amplify Festival (annual); feed only (MySaline; bentonar.gov/events 404, The Saline Courier has no RSS)",
-    "Clovis, NM (hosts lane 6, 2026-12-01): Clovis MainStreet at 621A Main Street (runs a Maker's Market with Curry County per undated vendor agreements, $25 a booth, and a 2017 story describes monthly Second Saturdays, but clovismainstreet.org shows only a Christmas Light Parade and prints no Instagram; no 2026 schedule), the Clovis farmers market (seasonal July to October Saturdays and Tuesdays per old listings that disagree on the site, no site or Instagram, no 2024-2026 source), no brewery or coffee pop-up found; feed only (Eastern New Mexico News; KRQE is Albuquerque)"
+    "Clovis, NM (hosts lane 6, 2026-12-01): Clovis MainStreet at 621A Main Street (runs a Maker's Market with Curry County per undated vendor agreements, $25 a booth, and a 2017 story describes monthly Second Saturdays, but clovismainstreet.org shows only a Christmas Light Parade and prints no Instagram; no 2026 schedule), the Clovis farmers market (seasonal July to October Saturdays and Tuesdays per old listings that disagree on the site, no site or Instagram, no 2024-2026 source), no brewery or coffee pop-up found; feed only (Eastern New Mexico News; KRQE is Albuquerque)",
+    "Muskogee, OK (hosts lane 6, 2026-12-01): Muskogee Farmers Market at the Civic Center pavilion, 425 W Okmulgee Avenue (Saturdays about 8am-noon April to October plus Wednesdays mid-May to mid-August per a 2025 Visit Muskogee listing; muskogeefarmersmarket.com links Facebook only and search found no Instagram), Depot Green / All Aboard Thursday in the Depot District, 837 E Okmulgee (third Thursdays of April, May, June, September and October with street vendors, food trucks and vendor applications, run by Muskogee Parks & Recreation under its department account muskogeeparks, updates on a Facebook page), Muskogee Brewing Company (music only), Papilion Garden & Crafts Market at Honor Heights Park (run ended May 2, 2026), Queen City + Co. (one 2023 pop-up), Red Shed and Grand flea markets (no schedule or handle); no feed found (Muskogee Phoenix is Lee, muskogeenow.com's newest item is March 2024; KJRH is Tulsa)",
+    "Coventry, RI (hosts lane 6, 2026-12-01): Community Roots Farmers Market at TLC Coventry, 2501 Nooseneck Hill Road (Saturdays 2-4pm May to October, 2026 season from May 16, moving to Coventry Gardens on Tiogue Ave in November and December as the Merry Market; Facebook page only, no site or Instagram), Coventry Farmers Market at the Paine House Museum, 7 Station St (2021 state inventory; the town page answers 404), Parks and Recreation Winter Wonderland Craft Fair and the library's Artisan Fair (annual), Soul Sanctuary holiday market (December 12, 2026) and the Polish National Alliance bazaar (November 21, 2026), no brewery or cidery found; no feed found (WPRI is Providence)",
+    "Norristown, PA (hosts lane 6, 2026-12-01): Norristown Farmers Market at 15 E Main St (Montco Hunger Solutions; a 2015 Patch story says Thursdays 11am-3:30pm, directories rely on 2023 USDA data; no site, Instagram or 2026 schedule), Five Saints Distilling, 129 E Main St (handle fivesaintsdistilling in its footer, but it sells at farmers markets rather than hosting them), Von C Brewing, 1210 Stanbridge St (rotating food trucks and a calendar page with no vendor market and no Instagram link in the raw page), Elmwood Park Zoo (nothing found), St. Sophia Food & Craft Fair (annual); no feed found (Times Herald 403, montco.today 403; WHYY and PhillyVoice are Philadelphia)",
+    "Butte-Silver Bow, MT (hosts lane 6, 2026-12-01): Butte Farmers Market on West Park Street in Uptown Butte (Saturdays 8am-1pm, May 16 to October 10, 2026, 22 markets, run by Mainstreet Uptown Butte with $25-$50 weekly vendor spaces for Montana-made goods; mainstreetbutte.org prints only a Facebook link and search found no Instagram for the market or for Mainstreet Uptown Butte), Headframe Spirits, 21 S Montana St (handle headframespirits in its footer, no vendor market), Quarry Brewing (no vendor evidence), Little Red Truck's Vintage and Artisan Market at Front Street Station (2023, 60+ vendors, no 2026 dates), Summer Market & Cruise Night at Clark Park (August 12, 2026, one-off); feed only (KXLF; Montana Standard 429, Montana Free Press is statewide)",
+    "Opelika, AL (hosts lane 6, 2026-12-01): Opelika Main Street (opelikamainstreet.org, handle downtownopelika in the footer, but its events are annual: Coffee Crawl April 11, 2026, Holiday Pub Crawl December 12, Christmas in a Railroad Town, Spring Open House, and its events page answers 404), Food Truck Friday (Opelika Chamber, about the third Friday monthly with 20+ food vendors on N Railroad Ave, chamber account only), Lunch at the Chamber (Mondays 11am-2pm with rotating food trucks and pop-up vendors through November 30, 2026, chamber account only), O Grows Farmers Market, 1103 Glenn St (Auburn University program, Facebook only), Parkway Farmers Market (retail produce stand), Red Clay Brewing, 704 N Railroad Ave (annual Fall Bash and food-truck nights only), On the Tracks craft fair (October 9, 2026); feed only (Opelika Observer; WSFA is Montgomery, WTVM is Columbus)",
+    "North Providence, RI (hosts lane 6, 2026-12-01): North Providence Farmers Market (the town page says it has been suspended since 2017), Providence Brewing Company taproom at 1920 Mineral Spring Ave (listed closed), North Providence Union Free Public Library Holiday Bazaar (December 5, 2026) and the Fall Festival at Notte Park (September 20, 2026), both annual; every other market found is Providence's; no feed found (the town site's feed is government notices, valleybreeze.com/feed 404; Rhode Island Monthly is listed under Providence, WPRI is Providence)",
+    "Lewiston, ID (hosts lane 6, 2026-12-01): Slow Down Market in the lot beside The Storm Cellar, 835 Main St (downtown flea and farmers market Saturdays 10am-2pm April to October, 2025 season April 5 to October 25, started by Storm Cellar co-owner Caleb Warner and other Main Street business owners per a 2024 Lewiston Tribune item; the slowdownmkt handle appears only on a MarketSpread listing, there is no own site and the 2026 season is unconfirmed), Lewiston Farmers Market at 2120 Thain Grade (Saturdays 8am-noon June to late September, 50+ vendors; Facebook page only), Clarkston Farmers Market and Thursday Night Market and Riverport Brewing (Clarkston, Washington), Beautiful Downtown Lewiston (old LocalHarvest text only); no feed found (Daily Fly's robots.txt disallows our agent, KLEW's Arc feed returns HTML, Lewiston Tribune search RSS 403)",
+    "College Park, MD (hosts lane 6, 2026-12-01): Hollywood Farmers Market at the Hollywood Shopping Center, 9801 Rhode Island Ave (every Saturday 10am-2pm, resident-started in 2013, produce and craft vendors with a vendor inquiry form; hollywoodmarket.org prints no social links at all and search found no Instagram, though a 2024 county directory lists one), College Park Farmers Market at 5211 Paint Branch Pkwy (Saturdays 8am, April 25 to November 21, 2026; Facebook page only), Downtown College Park Farmers Market at the City Hall lot, 4500 Knox Road (Sundays, managed by KSM Marketing LLC; no site or Instagram found), UMD Farmers Market at Tawes Plaza (Wednesdays 11am-3pm in spring and fall under UMD Dining), The Hall CP and the Discovery District (no recurring vendor markets found); feed only (College Park Here & Now; The Diamondback's robots.txt disallows our agent)",
+    "Chester, PA (hosts lane 6, 2026-12-01): Philadelphia Union small business market at the WSFS Bank Sportsplex (a 2024 promo page only; team-wide account), Winter Market Pop Up at the Boys & Girls Club of Chester, 201 E 7th Street (December 5, 2026, one-off), Roots Country Market (a November 1, 2026 listing with no detail), Chester Riverfront Ramble (annual, 2015 listings), searches for a Chester farmers market or Chester Made return West Chester, Chester County, Chester NJ and Chester SC; no feed found (Delaware County Daily Times 403)",
+    "Leawood, KS (hosts lane 6, 2026-12-01): Park Place Farmers' Market on 116th Place between Ash and Rosewood (Saturdays 7:30am-noon May to October in 2022 listings, about 20 vendors, farmersmarket@parkplaceleawood.com; parkplacefarmersmarket.com does not resolve, Facebook page only, and the Park Place development's own site and account parkplaceleawood list Santa events only), KC Organics farmers market at Barkley Square, 11551 Ash Street (Wednesdays 10am-2pm May to October; no site or Instagram), Chick Events tented shopping events at Town Center Plaza (May 3-4, 2026, twice a year), Hawthorne Plaza holiday market (November 14, 2026) and Handmade Holidays (one-offs); no new feed (Johnson County Post is listed under Overland Park and Shawnee; KCTV5 is Kansas City)",
+    "Dover, NH (hosts lane 6, 2026-12-01): Dover Farmers' Market (Wednesdays June to October, 3:30-6:30pm, at Nebi Park per a 2026 listing, run by Seacoast Eat Local, whose seacoasteatlocal account is shared with its Portsmouth, Exeter and Durham markets), Dover Main Street (dovermainstreet.org, handle dovermainstreet; monthly First Friday / Shop Local Late with shops open late and art pop-ups, no vendor market on its site), Garrison City Beerworks, 455 Central Ave (handle garrisoncity; taproom and private events only), Cochecho Arts Festival (annual, July 10 to August 14, 2026, no vendor booths), Apple Harvest Day (October 3, 2026) and the Dover Witches Market (annual, October); no feed found (Seacoast Current is a regional Seacoast site)",
+    "Gillette, WY (hosts lane 6, 2026-12-01): Gillette Saturday Farmers Market (founded 2010 by the Campbell County Master Gardeners, summer at the Gillette College Tech Center lot, 819 Country Club Rd, Saturdays roughly May to October, winter inside the Tech Center; the Wyoming Extension directory references Facebook only, no site or Instagram), Downtown Gillette Farmers Market at 118 S Gillette Ave (a LocalHarvest listing last updated January 2025, 25+ vendors, no site or handle), Gillette Main Street, 314 S Gillette Ave (3rd Street Plaza events, Downtown Yard Sale July 18, 2026, Brews & Cruise September 12, Oktoberfest September 26, Winter Walk December 3; the raw site shows Facebook only and search found no Instagram), Gillette Brewing Company (closed), Big Lost Meadery, 105 Warren Ave (handle biglostmead, taproom only), CAM-PLEX, 1635 Reata Drive (handle camplex_events, craft fairs and an annual Christmas Farmers Market, no recurring series); feed only (County 17)",
+    "Florence, KY (hosts lane 6, 2026-12-01): Boone County Farmers Market, 1961 Burlington Pike (Burlington, not Florence; UK Extension run, May 9 to October 31, 2026, only the extension office account boonekyext), Biscuits & Jam Farmers Market at 112 Fairgrounds Circle (directory listing only, site parked), Triple Crown Market at 642 Mt Zion Rd (twice-a-year craft market, March 28, 2026, no handle), Holiday Market at the Crescent Event Center (December 3, 2026) and the Ultimate Holiday Craft Expo at the Hilton Cincinnati Airport (December 6, 2026), annual, Florence Y'alls ballpark (handle florenceyallsbaseball; a Halloween vendor event only), Florence Mall (handle florencemall; no pop-up market found), Brew Practitioners and Boone County Distilling (no vendor market); no new feed (LINK nky is listed under Covington; the Northern Kentucky Tribune is regional)",
+    "Rochester, NH (hosts lane 6, 2026-12-01): Rochester Farmers Market at the Rochester Common ballfield (Tuesdays 3-6pm June to fall, city-run; rochesternhfarmersmarket.com answers 521 and the only Instagram on the city news site is the city's rochester_nh), Rochester Downtown Farmers' Market at 60 Wakefield St (stale Foraged listing), Rochester Main Street, 39 South Main Street (15 annual events including the Kids Summer Series June 28 to August 19, 2026 with vendors, the Halloween Spooktacular with vendor sign-up and the Festival of Trees December 3-5; the site shows Facebook only), Eleventh Artisan and Craft Fair (November 21, 2026), Shop 'Til You Drop craft fair and Long Acre Farms Artisan Market (August 2, 2026), annual; no feed found (the city's Rochester Post is a government news site; Seacoast Current is regional)",
+    "Nicholasville, KY (hosts lane 6, 2026-12-01): Nicholasville Farmers Market at 717 N Main St (Saturdays 9am-1pm late April to October; Facebook only on MarketSpread, the listed site does not resolve, no Instagram), The Oaks event venue at 205 W Oak Street (handle theoaks_ky on theoaksky.com, which hosted a Downtown Nicholasville Makers Market and a December 14, 2024 Christmas market per a MarketSpread listing, but the site itself is a Venue 1920 booking page with no market schedule or 2026 dates), Downtown Days (September 11-13, 2026) and the St. Nich Christmas Festival (annual, city account), Downtown Nicholasville Markets and Events (Facebook page only); feed only (Jessamine Journal)",
+    "Eagle, ID (hosts lane 6, 2026-12-01): Eagle Saturday Market at Heritage Park, 185 E State St (city-run handmade, produce and food market since 2002, Saturdays May 2 to September 26, 2026, 9am-1pm, about 37 vendors a week and 54 for the December 5, 2026 Eagle Country Christmas, applications in February 2027; its MarketSpread listing links the city Parks and Recreation department account eagleparksandrecreation and the city page links the city's cityofeagleid, neither a market account), Eagle Fun Days (annual), Eagle Island State Park (no vendor events found); no feed found (KIVI is Boise and already listed)",
+    "Sherwood, AR (hosts lane 6, 2026-12-01): Sherwood Farmers Market at Sherwood Forest, 1111 W Maryland Ave (Tuesdays 4-7pm with 13 vendors per a 2017 Arkansas Leader article; no current evidence, site or handle), Keep Sherwood Beautiful evening market (2012 article, defunct-looking), City of Sherwood Winter Fest and Christmas market at City Hall Park (annual, city account), DREAM Community Marketplace (October 10, 2026, one-off), The Greens at North Hills fireworks and food trucks (July 2026, one-off), Flyway Brewing's pop-up market (North Little Rock); no feed found (The Arkansas Leader is Jacksonville's weekly)",
+    "Bella Vista, AR (hosts lane 6, 2026-12-01): Bella Vista Farmers & Makers Market at 10 Sugar Creek Center (Sundays 7:30am-1pm, May 3 to October 4, 2026 and April 11 to October 3, 2027, more than 35 handmade or home-grown vendors a week with a weekly vendor map and a vendor application at bvfm.org/apply, run by Bella Vista Farmers & Makers Market LLC with the city as presenting sponsor; bvfm.org prints no Instagram link in its raw pages, the bv_farmers_makers_market handle appears only on its MarketSpread listing and search found no account; the city market page answers 404), no brewery or coffee pop-up found; no feed found (the Weekly Vista is an Arkansas Democrat-Gazette paper)"
   ]
 }
