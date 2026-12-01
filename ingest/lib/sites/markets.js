@@ -29,7 +29,7 @@ import { parseIcs, icsTime } from "../../adapters/ics.js";
 // validated_by "finder"). The market roster pairing (a vendor list with the page's date lines) and Renegade are not marked.
 export const FINDER = "finder";
 const CAL_KINDS = new Set(["tec", "ics", "citykit"]);
-export const CAL_CAP = 300; // community calendars have their own fetch budget, apart from the market pages
+export const CAL_CAP = 400; // community calendars have their own fetch budget, apart from the market pages
 
 export const name = "markets";
 export const host = "smorgasburg.com";
@@ -161,6 +161,53 @@ export const MARKETS = [
   { id: "365-things-houston", kind: "tec", name: "365 Things to Do in Houston", city: "Houston", state: "TX", address: "", pages: ["https://365thingsinhouston.com"] },
   { id: "phoenix-bites", kind: "tec", name: "Phoenix Bites", city: "Phoenix", state: "AZ", address: "", pages: ["https://phoenixbites.com"] },
   { id: "downtown-dallas", kind: "tec", name: "Downtown Dallas Inc", city: "Dallas", state: "TX", address: "", pages: ["https://downtowndallas.com"] },
+  // Batch 2 (2026-12-01): the rest of the host calendar sweep, and the CityKit districts it turned up.
+  { id: "little-italy-sd", kind: "citykit", name: "Little Italy Association", city: "San Diego", state: "CA", address: "", pages: ["https://www.littleitalysd.com/events/mercato"] },
+  { id: "downtown-chula-vista", kind: "citykit", name: "Downtown Chula Vista Association", city: "Chula Vista", state: "CA", address: "", pages: ["https://downtownchulavista.com/events/calendar"] },
+  { id: "bellevue-downtown", kind: "citykit", name: "Bellevue Downtown Association", city: "Bellevue", state: "WA", address: "", pages: ["https://www.bellevuedowntown.com/events/calendar"] },
+  { id: "downtown-boulder", kind: "citykit", name: "Downtown Boulder Partnership", city: "Boulder", state: "CO", address: "", pages: ["https://boulderdowntown.com/events/event-calendar"] },
+  { id: "downtown-fort-collins", kind: "citykit", name: "Downtown Fort Collins", city: "Fort Collins", state: "CO", address: "", pages: ["https://www.downtownfortcollins.com/play/calendar"] },
+  { id: "downtown-longmont", kind: "citykit", name: "Longmont Downtown Development Authority", city: "Longmont", state: "CO", address: "", pages: ["https://www.downtownlongmont.com/events/calendar"] },
+  { id: "downtown-rochester-mn", kind: "citykit", name: "Rochester Downtown Alliance", city: "Rochester", state: "MN", address: "", pages: ["https://www.downtownrochestermn.com/what-to-do/calendar"] },
+  { id: "downtown-green-bay", kind: "citykit", name: "On Broadway Inc", city: "Green Bay", state: "WI", address: "", pages: ["https://downtowngreenbay.com/"] },
+  { id: "downtown-bentonville", kind: "citykit", name: "Downtown Bentonville Inc", city: "Bentonville", state: "AR", address: "", pages: ["https://downtownbentonville.org/events/calendar"] },
+{ id: "downtown-lee-s-summit-farmers-market", kind: "tec", name: "Downtown Lee's Summit Farmers Market", city: "Lee's Summit", state: "MO", address: "", pages: ["https://downtownls.org"] },
+  { id: "aha-night-new-bedford", kind: "tec", name: "AHA! Night New Bedford", city: "New Bedford", state: "MA", address: "", pages: ["https://ahanewbedford.org"] },
+  { id: "beaverton-downtown-association", kind: "tec", name: "Beaverton Downtown Association", city: "Beaverton", state: "OR", address: "", pages: ["https://downtownbeaverton.org"] },
+  { id: "downtown-yakima-farmers-market", kind: "tec", name: "Downtown Yakima Farmers Market", city: "Yakima", state: "WA", address: "", pages: ["https://downtownyakimafarmersmarket.com"] },
+  { id: "downtown-lawrence-inc", kind: "tec", name: "Downtown Lawrence Inc", city: "Lawrence", state: "KS", address: "", pages: ["https://downtownlawrence.com"] },
+  { id: "champaign-center-partnership", kind: "tec", name: "Champaign Center Partnership", city: "Champaign", state: "IL", address: "", pages: ["https://champaigncenter.com"] },
+  { id: "goggleworks-center-for-the-arts", kind: "tec", name: "GoggleWorks Center for the Arts", city: "Reading", state: "PA", address: "", pages: ["https://goggleworks.org"] },
+  { id: "river-arts-district-asheville", kind: "tec", name: "River Arts District Asheville", city: "Asheville", state: "NC", address: "", pages: ["https://www.riverartsdistrict.com"] },
+  { id: "asap-asheville-city-market", kind: "tec", name: "ASAP Asheville City Market", city: "Asheville", state: "NC", address: "", pages: ["https://asapconnections.org"] },
+  { id: "viva-fall-river", kind: "tec", name: "Viva Fall River", city: "Fall River", state: "MA", address: "", pages: ["https://www.vivafallriver.com"] },
+  { id: "santa-fe-railyard", kind: "tec", name: "Santa Fe Railyard", city: "Santa Fe", state: "NM", address: "", pages: ["https://santaferailyard.org"] },
+  { id: "santa-fe-farmers-market-institute", kind: "tec", name: "Santa Fe Farmers' Market Institute", city: "Santa Fe", state: "NM", address: "", pages: ["https://farmersmarketinstitute.org"] },
+  { id: "kirkland-downtown-association", kind: "tec", name: "Kirkland Downtown Association", city: "Kirkland", state: "WA", address: "", pages: ["https://kirklanddowntown.org"] },
+  { id: "danbury-farmers-market", kind: "tec", name: "Danbury Farmers' Market", city: "Danbury", state: "CT", address: "", pages: ["https://danburyfarmersmarket.org"] },
+  { id: "downtown-franklin-association", kind: "tec", name: "Downtown Franklin Association", city: "Franklin", state: "TN", address: "", pages: ["https://downtownfranklintn.com"] },
+  { id: "steelstacks", kind: "tec", name: "SteelStacks", city: "Bethlehem", state: "PA", address: "", pages: ["https://www.artsquest.org"] },
+  { id: "downtown-missoula-partnership", kind: "tec", name: "Downtown Missoula Partnership", city: "Missoula", state: "MT", address: "", pages: ["https://www.missouladowntown.com"] },
+  { id: "godwin-mercado-farmers-market", kind: "tec", name: "Godwin Mercado Farmers Market", city: "Wyoming", state: "MI", address: "", pages: ["https://godwinmercado.com"] },
+  { id: "lynchburg-community-market", kind: "tec", name: "Lynchburg Community Market", city: "Lynchburg", state: "VA", address: "", pages: ["https://lynchburgcommunitymarket.com"] },
+  { id: "laughing-sun-brewing", kind: "tec", name: "Laughing Sun Brewing", city: "Bismarck", state: "ND", address: "", pages: ["https://laughingsunbrewing.com"] },
+  { id: "evanston-made", kind: "tec", name: "Evanston Made", city: "Evanston", state: "IL", address: "", pages: ["https://evanstonmade.org"] },
+  { id: "hope-artiste-village", kind: "tec", name: "Hope Artiste Village", city: "Pawtucket", state: "RI", address: "", pages: ["https://hopeartistevillage.com"] },
+  { id: "iowa-city-downtown-district", kind: "tec", name: "Iowa City Downtown District", city: "Iowa City", state: "IA", address: "", pages: ["https://downtowniowacity.com"] },
+  { id: "historic-valley-junction-foundation", kind: "tec", name: "Historic Valley Junction Foundation", city: "West Des Moines", state: "IA", address: "", pages: ["https://valleyjunction.com"] },
+  { id: "downtown-camden", kind: "tec", name: "Downtown Camden", city: "Camden", state: "NJ", address: "", pages: ["https://mydowntowncamden.com"] },
+  { id: "7-locks-brewing", kind: "tec", name: "7 Locks Brewing", city: "Rockville", state: "MD", address: "", pages: ["https://www.7locksbrewing.com"] },
+  { id: "downtown-janesville-inc", kind: "tec", name: "Downtown Janesville Inc", city: "Janesville", state: "WI", address: "", pages: ["https://downtownjanesville.com"] },
+  { id: "carpe-artista", kind: "tec", name: "Carpe Artista", city: "Smyrna", state: "TN", address: "", pages: ["https://www.carpeartista.com"] },
+  { id: "coeur-d-alene-downtown-association", kind: "tec", name: "Coeur d'Alene Downtown Association", city: "Coeur d'Alene", state: "ID", address: "", pages: ["https://cdadowntown.com"] },
+  { id: "downtown-joplin-alliance", kind: "tec", name: "Downtown Joplin Alliance", city: "Joplin", state: "MO", address: "", pages: ["https://www.downtownjoplin.com"] },
+  { id: "downtown-hattiesburg-association", kind: "tec", name: "Downtown Hattiesburg Association", city: "Hattiesburg", state: "MS", address: "", pages: ["https://downtownhattiesburg.com"] },
+  { id: "downtown-fond-du-lac-partnership", kind: "tec", name: "Downtown Fond du Lac Partnership", city: "Fond du Lac", state: "WI", address: "", pages: ["https://downtownfdl.com"] },
+  { id: "historic-city-farmers-market", kind: "tec", name: "Historic City Farmers Market", city: "Hagerstown", state: "MD", address: "", pages: ["https://www.mainstreethagerstown.org"] },
+  { id: "anne-springs-close-greenway", kind: "tec", name: "Anne Springs Close Greenway", city: "Fort Mill", state: "SC", address: "", pages: ["https://www.ascgreenway.org"] },
+  { id: "garden-city-downtown-vision", kind: "tec", name: "Garden City Downtown Vision", city: "Garden City", state: "KS", address: "", pages: ["https://www.gcdowntown.com"] },
+  { id: "brunswick-topsham-land-trust", kind: "tec", name: "Brunswick-Topsham Land Trust", city: "Brunswick", state: "ME", address: "", pages: ["https://btlt.org"] },
+  { id: "discover-downtown-westbrook", kind: "tec", name: "Discover Downtown Westbrook", city: "Westbrook", state: "ME", address: "", pages: ["https://www.downtownwestbrook.com"] },
   { id: "shop-local-raleigh", kind: "geodir", name: "Shop Local Raleigh", city: "Raleigh", state: "NC", address: "", pages: ["https://shoplocalraleigh.org/events/", "https://shoplocalraleigh.org/events/category/pop-up-market-1/"] },
 ];
 

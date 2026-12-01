@@ -20,7 +20,7 @@ Rules every kind follows:
 - The brand is the event's organizer when it is not the calendar's own organization, else the title (or the vendor). A vendor or title that is a known source's brand in the same state is credited to that source (Matcha Moo at a Chicago market goes to Matcha Moo Tea, @matchamootea), so no duplicate candidate is made.
 - Days our data already holds for the brand in that city are skipped (`knownOnDay`, which now passes over generic first words: "Matcha Moo" and "Matcha Mama" are different brands).
 - Every item of a `tec`, `ics`, `citykit` or `geodir` calendar carries `validation: "finder"` (written as `validated_by: "finder"` by the validation gate); the market roster pairing and Renegade are not marked.
-- Each calendar has its own small fetch budget (at most 10), so a 403 from one district's site does not stop the others; all calendars together take at most `CAL_CAP` (300) fetches a run, apart from the market pages' own 300.
+- Each calendar has its own small fetch budget (at most 10), so a 403 from one district's site does not stop the others; all calendars together take at most `CAL_CAP` (400) fetches a run (about 290 when no page is cached: robots.txt and one search per `tec` calendar, robots.txt, the sitemap and the matcha pages per `citykit` district), apart from the market pages' own 300.
 
 Tests: `test/markets-calendars.test.js`, with real answers and pages in `test/fixtures/calendars/` (Downtown Columbus and Choose Chicago and Ponce City Market search answers, a Downtown Raleigh sitemap excerpt, RiNo and Downtown Raleigh event pages).
 
@@ -59,6 +59,12 @@ Other metros wired from the host sweep: Raleigh, Cary, Durham (Lafayette Village
 - Squarespace event lists (about a fifth of the host calendars): server-rendered HTML, but robots.txt on every Squarespace site disallows `?format=json` and `?format=ical`, so only the HTML list could be read.
 - EventOn, Modern Events Calendar, Wix events, GrowthZone chamber calendars, Simpleview tourism calendars: no reader; most are script-drawn.
 - CultureMap event detail pages printed a matcha pop-up (Oishii at the Lower Greenville Underground Market, Dallas); a reader for them is a candidate.
+
+## Batch 2 (2026-12-01): the rest of the host calendar sweep
+
+The sweep of all 708 host rows finished: 37 more Events Calendar sites (downtown associations, farmers markets, arts districts and breweries in about 35 smaller cities, from Lee's Summit and Asheville to Santa Fe, Kirkland and Iowa City) and 9 more CityKit districts: Little Italy (San Diego), Downtown Chula Vista, Bellevue Downtown, Downtown Boulder, Downtown Fort Collins, Longmont, Rochester MN, On Broadway (Green Bay) and Downtown Bentonville. Downtown Akron runs CityKit but its sitemap lists no `/do/` pages, so it is not wired. Total now: 109 `tec`, 23 `citykit`.
+
+Read on 2026-12-01: no matcha event beyond batch 1's (the new districts' sitemaps name no matcha event yet). Host pages with a matcha vendor on a roster but no dated block (read by the host's own `website` row, not here): Falls Park Farmers Market, Sioux Falls (Third Day Matcha); Chula Vista Farmers Market (Suerte Coffee, "specialty coffee and matcha drinks"); White Lotus Market, Portland (Fuel Matcha); Mill City Farmers Market, Minneapolis.
 
 ### Leads for a person (not written to data)
 
