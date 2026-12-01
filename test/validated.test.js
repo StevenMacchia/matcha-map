@@ -156,3 +156,44 @@ test("older records get via from their fields when read; a merge keeps the held 
   const { events: e2 } = mergeEvents([held], [{ ...fresh, via: "website" }], { now });
   assert.equal(e2[0].via, "website");
 });
+
+test("validated_by from the ingest gate decides the evidence when present; derivation only when it is absent", () => {
+  for (const [by, cls] of [["caption", "caption"], ["ocr", "image"], ["finder", "finder"], ["manual", "finder"]]) {
+    const e = ev({ validated_by: by, source_id: "hashtag:x", image_url: null }); // the gate's call wins over a hashtag-looking record
+    assert.equal(validated(e), true, by);
+    assert.equal(evidenceClass(e), cls);
+  }
+  assert.equal(whyNot(ev({ validated_by: "tiktok" })), "unknown-evidence");
+  assert.equal(whyNot(ev({ validated_by: "caption", confidence: "unsure" })), "unsure");
+  assert.equal(whyNot(ev({ validated_by: "caption", venue: "", address: "" })), "no-place");
+  assert.equal(whyNot(ev({ validated_by: null, source_id: "hashtag:x" })), "hashtag-only"); // null is absent: derive
+  assert.equal(validated(ev({ validated_by: undefined })), true);
+});
+
+test("writeEvents marks every event in data/events.json and publishes only the validated ones", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { writeEvents } = await import("../ingest/lib/write.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "validated-"));
+  const dataPath = path.join(dir, "data", "events.json"), sitePath = path.join(dir, "site", "data", "events.json");
+  const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure" });
+  writeEvents([good, bad, shaky], { dataPath, sitePath, now: new Date("2026-12-01T12:00:00Z") });
+  const data = JSON.parse(fs.readFileSync(dataPath, "utf8")).events, site = JSON.parse(fs.readFileSync(sitePath, "utf8")).events;
+  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["bbbbbbbbbbbb", false], ["cccccccccccc", false]]);
+  assert.deepEqual(site.map((e) => e.id), ["aaaaaaaaaaaa"]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("the map's slim list and the social outbox use the predicate, not the unsure rule", async () => {
+  const fs = await import("node:fs");
+  const { slimData } = await import("../tools/slim-events.js");
+  const s = slimData({ generated: "x", events: [ev({ id: "aaaaaaaaaaaa", via: "graph" }), ev({ id: "bbbbbbbbbbbb", via: "series" })] });
+  assert.deepEqual(s.events.map((e) => e.id), ["aaaaaaaaaaaa"]);
+  const plan = fs.readFileSync("tools/social/plan.js", "utf8");
+  assert.match(plan, /validated\(e\)/);
+  assert.doesNotMatch(plan, /confidence !== "unsure"/);
+  for (const f of ["tools/gen-pages.js", "tools/gen-event-pages.js", "tools/gen-weekend.js", "tools/gen-feeds.js", "tools/gen-brand-extras.js", "tools/flyers.js", "tools/slim-events.js"]) {
+    assert.match(fs.readFileSync(f, "utf8"), /from "\.\.\/ingest\/lib\/validated\.js"/, f);
+  }
+});

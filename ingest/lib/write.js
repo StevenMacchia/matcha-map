@@ -11,7 +11,7 @@ import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
-import { readerOf } from "./validated.js";
+import { readerOf, markValidated } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -254,13 +254,16 @@ export function snapApprox(events, lookup = findCity) {
   return { events: out, moved };
 }
 
-// Write data/events.json and copy to site/data/events.json.
+// Write data/events.json (every event, each with validated: true|false, for review and the posting kit) and site/data/events.json,
+// the published copy the map and every page generator read: only the validated events (ingest/lib/validated.js).
 export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json" } = {}) {
-  events = snapApprox(applyCityOverrides(events).events).events;
-  const body = JSON.stringify({ generated: new Date(now).toISOString(), events }, null, 2) + "\n";
-  for (const p of [dataPath, sitePath]) {
+  events = markValidated(snapApprox(applyCityOverrides(events).events).events);
+  const generated = new Date(now).toISOString();
+  const body = JSON.stringify({ generated, events }, null, 2) + "\n";
+  const published = JSON.stringify({ generated, events: events.filter((e) => e.validated) }, null, 2) + "\n";
+  for (const [p, text] of [[dataPath, body], [sitePath, published]]) {
     fs.mkdirSync(path.dirname(p), { recursive: true });
-    fs.writeFileSync(p, body);
+    fs.writeFileSync(p, text);
   }
   // Brands layer: copy sources.json next to events.json so the site needs no hand copy.
   const srcFrom = path.join(path.dirname(dataPath), "sources.json");
