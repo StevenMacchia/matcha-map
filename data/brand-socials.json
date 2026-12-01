@@ -1,0 +1,5932 @@
+{
+ "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
+ "updated": "2026-12-01T23:10:55.739Z",
+ "brands": [
+  {
+   "id": "333-matcha",
+   "brand": "333Matcha",
+   "source_id": "333-matcha",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "333.matcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "addventures-matcha-meetup",
+   "brand": "Matcha + Meetup (ADDVentures)",
+   "source_id": "addventures-matcha-meetup",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "eventbrite": {
+     "value": "https://www.eventbrite.com/o/105305487311",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "after-school-coffee-house",
+   "brand": "After School Coffee House",
+   "source_id": "after-school-coffee-house",
+   "city": "Arlington",
+   "state": "VA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "afterschoolcoffeehouse",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "afterschoolcoffeehouse",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/AfterSchoolCoffeeHouse",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "aira-matcha-studio",
+   "brand": "Aira Matcha Studio",
+   "source_id": "aira-matcha-studio",
+   "city": "St. Louis",
+   "state": "MO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "airamatchastudio",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "alive-coffee-matcha-fl",
+   "brand": "Alive Coffee Matcha & More",
+   "source_id": "alive-coffee-matcha-fl",
+   "city": "Tampa",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "alivecoffeeandmore",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Alivecoffeeandmore",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "alma-matcha",
+   "brand": "Alma Matcha",
+   "source_id": "alma-matcha",
+   "city": "Fort Lauderdale",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "almamatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.almamatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "aloha-matcha-hawaii",
+   "brand": "Aloha Matcha Hawaii",
+   "source_id": "aloha-matcha-hawaii",
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "amaretto-stl",
+   "brand": "Amaretto STL",
+   "source_id": "amaretto-stl",
+   "city": "Ballwin",
+   "state": "MO",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "amato-raleigh",
+   "brand": "amato",
+   "source_id": "amato-raleigh",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "amatosweetlover",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "amatosweetlover",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "aoko-matcha",
+   "brand": "Aoko Matcha",
+   "source_id": "aoko-matcha",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "aura-and-lattes",
+   "brand": "Aura and Lattes",
+   "source_id": "aura-and-lattes",
+   "city": "Baltimore",
+   "state": "MD",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "avo-and-ocha",
+   "brand": "Avo & Ocha",
+   "source_id": "avo-and-ocha",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "balancedaf-wellness",
+   "brand": "BalancedAF Wellness (Matcha MayFest)",
+   "source_id": "balancedaf-wellness",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "bearly-awake-cafe",
+   "brand": "Bearly Awake Cafe",
+   "source_id": "bearly-awake-cafe",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "bearlyawake_coffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "big-wiss-matcha",
+   "brand": "Big Wiss Matcha",
+   "source_id": "big-wiss-matcha",
+   "city": "Dearborn",
+   "state": "MI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "whatatastematcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://bigwissmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "blind-tiger-ybor-matcha",
+   "brand": "Blind Tiger Coffee Roasters (Matcha & Mimosa Sundays)",
+   "source_id": "blind-tiger-ybor-matcha",
+   "city": "Tampa",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "bloom-market-hey-daisy",
+   "brand": "Bloom Market (Hey Daisy Studio)",
+   "source_id": "bloom-market-hey-daisy",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "heydaisystudio",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "bonsai-dallas",
+   "brand": "Bonsai",
+   "source_id": "bonsai-dallas",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "brew-and-bloom",
+   "brand": "Brew & Bloom",
+   "source_id": "brew-and-bloom",
+   "city": "Fort Worth",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "brew.and.bloom",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "brue-coffee-charlotte",
+   "brand": "Brü",
+   "source_id": "brue-coffee-charlotte",
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "buji-bevs",
+   "brand": "BUJI BEVS",
+   "source_id": "buji-bevs",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "buji-matcha",
+   "brand": "BUJI Matcha",
+   "source_id": "buji-matcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "but-first-matcha",
+   "brand": "But First, Matcha",
+   "source_id": "but-first-matcha",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "cafilmlab",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "bychae",
+   "brand": "byChae",
+   "source_id": "bychae",
+   "city": "Boston",
+   "state": "MA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "bychaeofficial",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://bychae.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "cafe-86",
+   "brand": "Cafe 86",
+   "source_id": "cafe-86",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "cafe86_wa",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.cafe86wa.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "cafe-revy",
+   "brand": "Cafe Revy",
+   "source_id": "cafe-revy",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "caferevy",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://caferevy.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "cafecito-jax",
+   "brand": "Cafecito Jax",
+   "source_id": "cafecito-jax",
+   "city": "Jacksonville",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "caffeine-depot",
+   "brand": "Caffeine Depot",
+   "source_id": "caffeine-depot",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "caffeine.depot",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://caffeine-depot.square.site",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "caffeine.depot",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "caribe-and-co",
+   "brand": "Caribe & Co.",
+   "source_id": "caribe-and-co",
+   "city": "Boston",
+   "state": "MA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "caribeandco",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "caribeandco",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    },
+    "website": {
+     "value": "https://www.caribeandco.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "celeste-matcha-haven",
+   "brand": "Celeste Matcha Haven",
+   "source_id": "celeste-matcha-haven",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "celeste.matcha.haven",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/celestematchahaven",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "central-matcha",
+   "brand": "Central Matcha",
+   "source_id": "central-matcha",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "centralmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://centralmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "cere-tea",
+   "brand": "Cere Tea",
+   "source_id": "cere-tea",
+   "city": "Burlingame",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "ceremony-nashville",
+   "brand": "Ceremony",
+   "source_id": "ceremony-nashville",
+   "city": "Nashville",
+   "state": "TN",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "cha-cha-matcha",
+   "brand": "Cha Cha Matcha",
+   "source_id": "cha-cha-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "chachamatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://chachamatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "chai-and-cha",
+   "brand": "Chai & Cha",
+   "source_id": "chai-and-cha",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "chalant-matcha",
+   "brand": "Chalant Matcha",
+   "source_id": "chalant-matcha",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "chawan-collective",
+   "brand": "Chawan Collective",
+   "source_id": "chawan-collective",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "chawancollective",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "chicago-matcha-club",
+   "brand": "Chicago Matcha Club",
+   "source_id": "chicago-matcha-club",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "chroma-matcha",
+   "brand": "CHROMA Matcha",
+   "source_id": "chroma-matcha",
+   "city": "Columbus",
+   "state": "OH",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "chroma_matcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "cinsei",
+   "brand": "CinSei",
+   "source_id": "cinsei",
+   "city": "Cincinnati",
+   "state": "OH",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://cinsei.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "cozy-pls",
+   "brand": "Cozy, Pls",
+   "source_id": "cozy-pls",
+   "city": "Des Moines",
+   "state": "IA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "cozypls",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://cozypls.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "daily-dosa-cafe",
+   "brand": "Daily Dosa Cafe Matcha Pop-Up",
+   "source_id": "daily-dosa-cafe",
+   "city": "Columbus",
+   "state": "OH",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "dailydosacafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "dallas-matcha-club",
+   "brand": "Dallas Matcha Club",
+   "source_id": "dallas-matcha-club",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "dallasmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/dallasmatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "id": "damo-tea-house",
+   "brand": "Damo Tea House",
+   "source_id": "damo-tea-house",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "dangomatcha",
+   "brand": "DangoMatcha",
+   "source_id": "dangomatcha",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {},
+   "leads": [
+    {
+     "kind": "eventbrite_event",
+     "url": "https://www.eventbrite.com/e/dangomatcha-x-little-vs-cafe-journaling-night-tickets-2005203329136",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": "daylight-matcha",
+   "brand": "Daylight Matcha",
+   "source_id": "daylight-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "daylight.matcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://daylightmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "dew-caffeine",
+   "brand": "Dew Caffeine (NYC Pop-Ups)",
+   "source_id": "dew-caffeine",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "dewcaffeinecart",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "dima-matcha",
+   "brand": "Dima Matcha",
+   "source_id": "dima-matcha",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "dimamatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "dimatchai",
+   "brand": "dimatchai",
+   "source_id": "dimatchai",
+   "city": "Falls Church",
+   "state": "VA",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://dimatchai.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "dov-and-company",
+   "brand": "Dov and Company",
+   "source_id": "dov-and-company",
+   "city": "Arlington",
+   "state": "VA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "dream-tea-nyc",
+   "brand": "Dream Tea NYC",
+   "source_id": "dream-tea-nyc",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "eventbrite": {
+     "value": "https://www.eventbrite.com/o/dream-tea-nyc-115792355101",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "duo-donuts-matcha",
+   "brand": "Duo Donuts and Matcha",
+   "source_id": "duo-donuts-matcha",
+   "city": "Hoboken",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "duodonutsandmatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "earth-grounds",
+   "brand": "Earth Grounds",
+   "source_id": "earth-grounds",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "eat-bubbles-nashville",
+   "brand": "Eat Bubbles",
+   "source_id": "eat-bubbles-nashville",
+   "city": "Nashville",
+   "state": "TN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "eatbubbles.co",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://eatbubbles.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "eatbubbles.co",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   },
+   "also": [
+    {
+     "channel": "website",
+     "value": "https://vote.nashvillescene.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "elvn-matcha",
+   "brand": "Elvn Matcha",
+   "source_id": "elvn-matcha",
+   "city": "Richardson",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "enid-coffee",
+   "brand": "Enid Coffee",
+   "source_id": "enid-coffee",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "enso-matcha-houston",
+   "brand": "enso matcha",
+   "source_id": "enso-matcha-houston",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "ensohtx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://ensohtx.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "era-matcha",
+   "brand": "Era Matcha",
+   "source_id": "era-matcha",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "exit-plan-matcha",
+   "brand": "The Exit Plan",
+   "source_id": "exit-plan-matcha",
+   "city": "Richmond",
+   "state": "VA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "findyourexitplan",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://findyourexitplan.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "fein-matcha",
+   "brand": "Fein Matcha",
+   "source_id": "fein-matcha",
+   "city": "Northbrook",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "feinmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "filo-cafe",
+   "brand": "Filo Cafe",
+   "source_id": "filo-cafe",
+   "city": "North Bethesda",
+   "state": "MD",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "filocaferockville",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/filocafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "filocaferockville",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "folake",
+   "brand": "FOLAKE Coffee + Matcha Cart",
+   "source_id": "folake",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "folake.co",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "folake.co",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "for-the-love-of-matcha",
+   "brand": "For the Love of Matcha",
+   "source_id": "for-the-love-of-matcha",
+   "city": "Oakland",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "fortheloveofmatchacafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://4theloveofmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "frame-matcha",
+   "brand": "Frame Matcha",
+   "source_id": "frame-matcha",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "framematcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://www.framematcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "freedom-apothecary",
+   "brand": "Freedom Apothecary",
+   "source_id": "freedom-apothecary",
+   "city": "New Orleans",
+   "state": "LA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "freedom.apothecary",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "freedom.apothecary",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/freedomapothecary.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "frolic-cafe-seattle",
+   "brand": "Frolic Cafe",
+   "source_id": "frolic-cafe-seattle",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "frolic.cafe",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "fuel-matcha-pdx",
+   "brand": "Fuel Matcha",
+   "source_id": "fuel-matcha-pdx",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "gemora-matcha",
+   "brand": "Gemora Matcha",
+   "source_id": "gemora-matcha",
+   "city": "Charlottesville",
+   "state": "VA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "gemoramatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "https://www.gemoramatcha.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "gishiki-matcha",
+   "brand": "Gishiki Matcha",
+   "source_id": "gishiki-matcha",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "drinkgishiki",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "drinkgishiki",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "website": {
+     "value": "http://drinkgishiki.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/gishikicalendar",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "id": "glimpse-matcha-popup",
+   "brand": "Glimpse Matcha",
+   "source_id": "glimpse-matcha-popup",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "glimpsematchapopup",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "glimpsematchapopup",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/glimpsematchapopup",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "grean-matcha",
+   "brand": "Grean Matcha",
+   "source_id": "grean-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "drinkgrean",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://drinkgrean.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "drinkgrean",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "green-bean-matcha",
+   "brand": "Green Bean Matcha",
+   "source_id": "green-bean-matcha",
+   "city": "Tampa",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "greenbeanmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "greenbeanmatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "green-times-matcha",
+   "brand": "Green Times Matcha",
+   "source_id": "green-times-matcha",
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "greentimes.matcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "habibtea-raleigh",
+   "brand": "HabibTea",
+   "source_id": "habibtea-raleigh",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "hami-cafe",
+   "brand": "Hami Cafe",
+   "source_id": "hami-cafe",
+   "city": "Nashville",
+   "state": "TN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "thehamicafe",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://thehamicafe.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "hawa-cafe",
+   "brand": "Hawa Cafe",
+   "source_id": "hawa-cafe",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "hercafe-kc",
+   "brand": "HerCafe",
+   "source_id": "hercafe-kc",
+   "city": "Kansas City",
+   "state": "MO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "hercafekc",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.hercafekc.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "himori-cafe",
+   "brand": "Himori Cafe",
+   "source_id": "himori-cafe",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "himoricafe.htx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "himoricafe.htx",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://beacons.ai/himoricafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "hojitea-studio",
+   "brand": "Hojitea Studio",
+   "source_id": "hojitea-studio",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "hojiteastudio",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/thehojiteastudio",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "holy-city-matcha",
+   "brand": "Holy City Matcha",
+   "source_id": "holy-city-matcha",
+   "city": "Charleston",
+   "state": "SC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "homebody-chi",
+   "brand": "Homebody",
+   "source_id": "homebody-chi",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "homebody.chi",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "homies-nc",
+   "brand": "Homies",
+   "source_id": "homies-nc",
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "homies.nc",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "horai-and-co",
+   "brand": "Horai & Co",
+   "source_id": "horai-and-co",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "hoshi-matcha",
+   "brand": "Hoshi Matcha",
+   "source_id": "hoshi-matcha",
+   "city": "Colorado Springs",
+   "state": "CO",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "howdy-yall-coffee",
+   "brand": "Howdy Y'all Coffee",
+   "source_id": "howdy-yall-coffee",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "howdyyallcoffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://howdyyallcoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "hyiro-matcha",
+   "brand": "Hyiro (Hyori) Matcha",
+   "source_id": "hyiro-matcha",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "ig:_b4dinner",
+   "brand": "Dessert Before Dinner ❀",
+   "source_id": null,
+   "city": "Philadelphia",
+   "state": "PA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "_b4dinner",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/madseidel",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:4bidden4ruit",
+   "brand": "Forbidden Fruit | Creative Wellness",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "4bidden4ruit",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.4bidden4ruit.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:admaritea",
+   "brand": "Admari | Modern Tea Merchants",
+   "source_id": null,
+   "city": "Miami",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "admaritea",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.admaritea.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:ahrymatcha",
+   "brand": "ahrymatcha",
+   "source_id": null,
+   "city": "Houston",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "ahrymatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:amanarihouse",
+   "brand": "Amanari House",
+   "source_id": null,
+   "city": "Miami",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "amanarihouse",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:atlchinatown",
+   "brand": "Atlanta Chinatown • 亞特蘭大中國城",
+   "source_id": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "atlchinatown",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:balancemeoutnow",
+   "brand": "Balance Me Out",
+   "source_id": null,
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "balancemeoutnow",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.balancemeoutnow.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:bestowbakedgoods",
+   "brand": "Bestow Baked Goods",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "bestowbakedgoods",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/bestowbakedgoods",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:blackwhiteroasters",
+   "brand": "Black & White Coffee Roasters",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "blackwhiteroasters",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/blackwhiteroasters",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:bluewillowteaspot",
+   "brand": "Blue Willow Teaspot",
+   "source_id": null,
+   "city": "Berkeley",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "bluewillowteaspot",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.bluewillowtea.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:boxiparklakenona",
+   "brand": "Boxi Park",
+   "source_id": null,
+   "city": "Orlando",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "boxiparklakenona",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Boxiparklakenona",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:brewcoffeebar_nc",
+   "brand": "BREW",
+   "source_id": null,
+   "city": "Cary",
+   "state": "NC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "brewcoffeebar_nc",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:cafe_86",
+   "brand": "Cafe 86",
+   "source_id": null,
+   "city": "Seattle",
+   "state": "WA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cafe_86",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://www.cafe-86.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:cafe_monet_studio",
+   "brand": "Cafe Monet Art & Clay Studio",
+   "source_id": null,
+   "city": "Austin",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cafe_monet_studio",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://cafemonet.org",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:cafeluneir",
+   "brand": "Luneir Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cafeluneir",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:camaircases",
+   "brand": "AIRBRUSH PHONE CASES ☆",
+   "source_id": null,
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "camaircases",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://camaircases.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:caphinmpls",
+   "brand": "Caphin Minneapolis",
+   "source_id": null,
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "caphinmpls",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://caphinmpls.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:christinessago",
+   "brand": "Christine’s Sago | ATX",
+   "source_id": null,
+   "city": "Austin",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "christinessago",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/christinessagoatx",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:citycovestudios",
+   "brand": "City Cove Studios | Creative Studio | Fredericksburg",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "citycovestudios",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/hellocitycovestudios",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:cocoaandcreamla",
+   "brand": "Cocoa + Cream",
+   "source_id": null,
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cocoaandcreamla",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://cocoaandcreamla.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:commonwealth_coffeehouse",
+   "brand": "CommonWealth Coffeehouse",
+   "source_id": null,
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "commonwealth_coffeehouse",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.coffeecw.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:connectbythepark",
+   "brand": "CONNECT Alabang Town Center",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "connectbythepark",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:cookbookcourtyard",
+   "brand": "Cookbook Courtyard | DC Events & Food Community",
+   "source_id": null,
+   "city": "Washington",
+   "state": "DC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cookbookcourtyard",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/cookbookcourtyard",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:creamedtx",
+   "brand": "Creamed | HTX",
+   "source_id": null,
+   "city": "Houston",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "creamedtx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:cremesatx",
+   "brand": "Crème Coffee & Social | San Antonio",
+   "source_id": null,
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cremesatx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linkin.bio/cremesatx",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:cristalesdelrio",
+   "brand": "CristalesDelRío LLC",
+   "source_id": null,
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "cristalesdelrio",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://cristalessdelrio.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:culturewavecollective",
+   "brand": "Culture Wave Collective",
+   "source_id": null,
+   "city": "Detroit",
+   "state": "MI",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "culturewavecollective",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/CultureWaveCollective",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:diablicos.coffee",
+   "brand": "Diablicos Coffee",
+   "source_id": null,
+   "city": "Orlando",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "diablicos.coffee",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://diablicos.coffee",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:downtown_dallas",
+   "brand": "Downtown Dallas, Inc.",
+   "source_id": null,
+   "city": "Dallas",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "downtown_dallas",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://sprout.link",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:drink.phe",
+   "brand": "Phê | Vietnamese Coffee & Sweets",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "drink.phe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:foragercrafts",
+   "brand": "Forager Crafts",
+   "source_id": null,
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "foragercrafts",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:frescacafe",
+   "brand": "FRESCA Cafè and Gelato",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "frescacafe",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "https://frescacafe.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:fujiyahawaii",
+   "brand": "FUJIYA HAWAIʻI | MOCHI in HONOLULU 🍡",
+   "source_id": null,
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "fujiyahawaii",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.fujiyahawaii.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:goodfolks_happyhour",
+   "brand": "Good Folks Happy Hour",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "goodfolks_happyhour",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   },
+   "leads": [
+    {
+     "kind": "eventbrite_event",
+     "url": "https://goodfolksontherooftop.eventbrite.com/",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ig:h.o.m.e.t.e.a.m",
+   "brand": "The Hometeam",
+   "source_id": null,
+   "city": "Seattle",
+   "state": "WA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "h.o.m.e.t.e.a.m",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://hometeamsea.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:healthily.ph",
+   "brand": "Healthily",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "healthily.ph",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:hotelsaintaugustine",
+   "brand": "Hotel Saint Augustine",
+   "source_id": null,
+   "city": "Houston",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "hotelsaintaugustine",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.bunkhousehotels.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:houstonforthegirls",
+   "brand": "Houston Market | Local Events in Houston ✨",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "houstonforthegirls",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/houstonisforthegirlsmarket",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:indigoclt",
+   "brand": "Indigo Tea & Coffee Co.",
+   "source_id": null,
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "indigoclt",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:inv8.hair",
+   "brand": "(in • nov • ate) | CHICAGO BARBERSHOP",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "inv8.hair",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://inv8hair.co",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:jaide.atelier",
+   "brand": "JAIDE",
+   "source_id": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "jaide.atelier",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linkin.bio/jaide-atelier",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:jamchamatcha",
+   "brand": "JamCha - Weekend Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "jamchamatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:japanvillagebrooklyn",
+   "brand": "Japan Village",
+   "source_id": null,
+   "city": "New York",
+   "state": "NY",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "japanvillagebrooklyn",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/japanvillagebrooklyn",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:jessnajem",
+   "brand": "JESSNAJEM | Australian Leather Studio",
+   "source_id": null,
+   "city": "New York",
+   "state": "NY",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "jessnajem",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.jessnajem.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:jiarencafe",
+   "brand": "Jiaren Cafe: Coffee, Boba & Events",
+   "source_id": null,
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "jiarencafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/jiarencafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:joyflowerpotnyc",
+   "brand": "J O Y  F L O W E R  P O T",
+   "source_id": null,
+   "city": "New York",
+   "state": "NY",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "joyflowerpotnyc",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://joyflowerpot.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:justatasteoftiff",
+   "brand": "tiff as tea chen",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "justatasteoftiff",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:kinoko_sushi",
+   "brand": "Kinoko-JP",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "kinoko_sushi",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:kinsco.cafe",
+   "brand": "Kinsco",
+   "source_id": null,
+   "city": "Chicago",
+   "state": "IL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "kinsco.cafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/kinsco",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:kyotocoastmatcha",
+   "brand": "Kyoto Coast Matcha",
+   "source_id": null,
+   "city": "San Diego",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "kyotocoastmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://kyotocoastmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:kyrumatcha",
+   "brand": "Kyru",
+   "source_id": null,
+   "city": "Washington",
+   "state": "DC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "kyrumatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/kyrumatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:lasantacura.tx",
+   "brand": "La Santa Cura",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "lasantacura.tx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.sacurrent.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:letsgograbmatcha",
+   "brand": "let’s go grab matcha! ୧ ‧₊˚ 🍵 ⋅ᰔᩚ",
+   "source_id": null,
+   "city": "Cleveland",
+   "state": "OH",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "letsgograbmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:lionpetalmarket",
+   "brand": "Lion Petal Market",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "lionpetalmarket",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:littlefootmatcha",
+   "brand": "Littlefoot Matcha",
+   "source_id": null,
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "littlefootmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://littlefootmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:littlehauscafe",
+   "brand": "LITTLEHAUS",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "littlehauscafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:lumamatchabarep",
+   "brand": "Luma Matcha Bar El Paso",
+   "source_id": null,
+   "city": "El Paso",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "lumamatchabarep",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://glamfetti.com.mx",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:madewithmax",
+   "brand": "Maxine",
+   "source_id": null,
+   "city": "Orlando",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "madewithmax",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.weddingchicks.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:magnaye.sd",
+   "brand": "magnaye",
+   "source_id": null,
+   "city": "San Diego",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "magnaye.sd",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://magnayesd.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:magnifico_coffee_roasters",
+   "brand": "Magnifico Coffee Roasters & Coffee Shop",
+   "source_id": null,
+   "city": "Chicago",
+   "state": "IL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "magnifico_coffee_roasters",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://magnificocoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:matchachachatx",
+   "brand": "Matcha Cha Cha",
+   "source_id": null,
+   "city": "DALLAS",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "matchachachatx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Matchachachatx",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:matchapleasecafe",
+   "brand": "Matcha Please",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "matchapleasecafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:matchasnobs",
+   "brand": "matcha snobs",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "matchasnobs",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://matchasnobs.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:matelnabakes",
+   "brand": "Marris & Melissa | Matelna Bakes 🇵🇭",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "matelnabakes",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.matelnabakes.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:mattematchabar",
+   "brand": "matte matcha bar || Sacramento & Elk Grove",
+   "source_id": null,
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "mattematchabar",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:miamirunclub",
+   "brand": "Miami Run Club",
+   "source_id": null,
+   "city": "Miami",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "miamirunclub",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:minimomatcha",
+   "brand": "minimomatcha",
+   "source_id": null,
+   "city": "Austin",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "minimomatcha",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:moodymatcharitual",
+   "brand": "Moody Matcha Ritual",
+   "source_id": null,
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "moodymatcharitual",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.jiarencafe.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:mylaimatcha",
+   "brand": "Mylai Matcha Chicago",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "mylaimatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/MylaiMatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:mysticmoonmarkets",
+   "brand": "mystic moon  ☆  orlando art + vintage markets",
+   "source_id": null,
+   "city": "Orlando",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "mysticmoonmarkets",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/mysticmoonmarkets",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:naru.boston",
+   "brand": "Naru | Boston Ceremonial Matcha Pop-Ups",
+   "source_id": null,
+   "city": "Boston",
+   "state": "MA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "naru.boston",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   },
+   "leads": [
+    {
+     "kind": "lead",
+     "url": "https://partiful.com/e/1YQ8fpgVDX4liChhWIVT?c=sRFGpkyU",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ig:newberyst",
+   "brand": "Newbery Street Coffee Roasters",
+   "source_id": null,
+   "city": "Boston",
+   "state": "MA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "newberyst",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://beacons.ai/newberyst",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:norinorihtx",
+   "brand": "NoriNori HTX",
+   "source_id": null,
+   "city": "Houston",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "norinorihtx",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:nterdex01",
+   "brand": "International Dex",
+   "source_id": null,
+   "city": "Columbus",
+   "state": "OH",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "nterdex01",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   },
+   "leads": [
+    {
+     "kind": "eventbrite_event",
+     "url": "https://ebtweekend26.eventbrite.com/",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "ig:numumatcha",
+   "brand": "numu matcha",
+   "source_id": null,
+   "city": "Coconut Creek",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "numumatcha",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:ohchamatcha.kl",
+   "brand": "Oh Cha Matcha (OCMC)",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "ohchamatcha.kl",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/ohchamatcha.kl",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:oohyou.co",
+   "brand": "OOHYOU | Matcha & Hojicha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "oohyou.co",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:ooika.co",
+   "brand": "Ooika · Fresh Ground Matcha",
+   "source_id": null,
+   "city": "Lawrenceville",
+   "state": "NJ",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "ooika.co",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://ooika.co",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:osssocafe",
+   "brand": "OSSSO Cafe Artisan",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "osssocafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:ourimatcha",
+   "brand": "Ouri Matcha Bar",
+   "source_id": null,
+   "city": "Memphis",
+   "state": "TN",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "ourimatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://ourimatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:paulandjack_nc",
+   "brand": "Paul & Jack",
+   "source_id": null,
+   "city": "Cary",
+   "state": "NC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "paulandjack_nc",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/pnj_bakery",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:pie",
+   "brand": "pie",
+   "source_id": null,
+   "city": "Chicago",
+   "state": "IL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "pie",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:pipcoffeeclay",
+   "brand": "PIP coffee+clay",
+   "source_id": null,
+   "city": "Phoenix",
+   "state": "AZ",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "pipcoffeeclay",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:posterncoffee",
+   "brand": "Postern Coffee",
+   "source_id": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "posterncoffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://posterncoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:potterychicago",
+   "brand": "PotteryChicago",
+   "source_id": null,
+   "city": "Chicago",
+   "state": "IL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "potterychicago",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.thepotteryloop.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:readtalltales",
+   "brand": "books ✷ gifts ✷ gatherings",
+   "source_id": null,
+   "city": "San Diego",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "readtalltales",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/readtalltales",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:rubykissescosmetics",
+   "brand": "Ruby Kisses",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "rubykissescosmetics",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/rubykissescosmetics_official",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:sabzmatcha",
+   "brand": "Sabz Matcha",
+   "source_id": null,
+   "city": "Bellevue",
+   "state": "WA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sabzmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Sabzmatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:saintsaidso",
+   "brand": "Saint Spicer",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "saintsaidso",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/saintsaidso",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:sakumatchaco",
+   "brand": "Saku Matcha Co.",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sakumatchaco",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:searchinghighwithlo",
+   "brand": "Lauren Washington | Food+Travel Creator",
+   "source_id": null,
+   "city": "Houston",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "searchinghighwithlo",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "searchinghighwithlo",
+     "from": "graph:bio",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:seathai_nyc",
+   "brand": "SEA South East Asian Cuisine Experience",
+   "source_id": null,
+   "city": "New York",
+   "state": "NY",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "seathai_nyc",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://seausathai.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:seoul_bowl",
+   "brand": "SEOUL BOWL 서울보울",
+   "source_id": null,
+   "city": "Seattle",
+   "state": "WA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "seoul_bowl",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:shesinvited",
+   "brand": "SHE’S INVITED—Twin Cities Community💌",
+   "source_id": null,
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "shesinvited",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/shesinvited",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:silhouette.coffee",
+   "brand": "SILHOUETTE COFFEE",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "silhouette.coffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/silhouettecoffee",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:sipmiramatcha",
+   "brand": "Míra Matcha",
+   "source_id": null,
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sipmiramatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://miramatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:sistahsweets",
+   "brand": "Sistahs’Sweets Cupcakes🧁",
+   "source_id": null,
+   "city": "Baltimore",
+   "state": "MD",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sistahsweets",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.sistahsweets.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:snobbyorlando",
+   "brand": "SNOBBY | Matcha & Coffee Orlando",
+   "source_id": null,
+   "city": "Orlando",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "snobbyorlando",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:songbirdcoffeehouse",
+   "brand": "Songbird Coffee  & Tea House ☕",
+   "source_id": null,
+   "city": "Phoenix",
+   "state": "AZ",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "songbirdcoffeehouse",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/songbirdcoffeehouse",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:studio.bubby",
+   "brand": "studio bubby | by sofia",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "studio.bubby",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://beacons.ai/studiobubby",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:sugarflourandmilk",
+   "brand": "sugarflourandmilk",
+   "source_id": null,
+   "city": "Roseville",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sugarflourandmilk",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:sunspirecafe",
+   "brand": "Sunspire Cafe™ | Premium Mobile Espresso & Matcha Bar",
+   "source_id": null,
+   "city": "Bayonne",
+   "state": "NJ",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sunspirecafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/sunspirecafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:tastychomps",
+   "brand": "Ricky Ly",
+   "source_id": null,
+   "city": "Orlando",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "tastychomps",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/tastychompin",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:thaiyo.cafe",
+   "brand": "Thaiyo Cafe",
+   "source_id": null,
+   "city": "San Diego",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "thaiyo.cafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://thaiyo.square.site",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:thepeoplesmatcha",
+   "brand": "The People’s Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "thepeoplesmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/thepeoplesmatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:therootsbooksandmarket",
+   "brand": "Roots Bookstore & Market",
+   "source_id": null,
+   "city": "Miami",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "therootsbooksandmarket",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://bookshop.org",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:thriftywhiskersvintage",
+   "brand": "Thrifty Whiskers | Accessible Art for All",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "thriftywhiskersvintage",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://thriftywhiskersvintage.my.canva.site",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:umami.matchahtx",
+   "brand": "Umami Matcha HTX",
+   "source_id": null,
+   "city": "Cypress",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "umami.matchahtx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:unapologeticallyplussizemarket",
+   "brand": "📍MPLS, MN Plus Sized Market",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "unapologeticallyplussizemarket",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/unapologeticallyplussizemarket",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:vintagevintagevintage.dc",
+   "brand": "VINTAGE VINTAGE VINTAGE | Washington, D.C.",
+   "source_id": null,
+   "city": "Washington DC",
+   "state": "DC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "vintagevintagevintage.dc",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/vintagevintagevintagedc",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:wearealchemycollective",
+   "brand": "Alchemy Collective | Fitness Retreats Worldwide",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "wearealchemycollective",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Alchemy.dc",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ig:whereshewore",
+   "brand": "Hannah Swenson",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "whereshewore",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    }
+   },
+   "leads": [
+    {
+     "kind": "eventbrite_event",
+     "url": "https://www.eventbrite.com/e/secondhand-personal-styling-shopping-tickets-2004437793398",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "id": "ig:whiteoakcoffee",
+   "brand": "White Oak Coffee",
+   "source_id": null,
+   "city": "Cary",
+   "state": "NC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "whiteoakcoffee",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://whiteoakcoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "ig:winnwinncafe",
+   "brand": "Winn Winn",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "winnwinncafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/winnwinncafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "infinery-matcha",
+   "brand": "Infinery Matcha",
+   "source_id": "infinery-matcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "infinerymatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "iris-coffee-lab",
+   "brand": "Iris Coffee Lab",
+   "source_id": "iris-coffee-lab",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "iriscoffeelab",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "https://www.iriscoffeelab.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "isa-matcha",
+   "brand": "isa matcha",
+   "source_id": "isa-matcha",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "isamatcha.co",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://onli.io",
+     "from": "graph:bio",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "isshiki-matcha",
+   "brand": "Isshiki Matcha",
+   "source_id": "isshiki-matcha",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "isshikimatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.isshikimatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "isshikimatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "izumi-matcha",
+   "brand": "Izumi Matcha",
+   "source_id": "izumi-matcha",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "jane-coffee-and-matcha",
+   "brand": "Jane Coffee and Matcha",
+   "source_id": "jane-coffee-and-matcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "janecoffeeandmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "janecoffeeandmatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "website": {
+     "value": "https://shopkaleidos.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "janes-matcha-jc",
+   "brand": "Jane's Matcha (Jersey City)",
+   "source_id": "janes-matcha-jc",
+   "city": "Jersey City",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "janesmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://janesmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "joon-miami",
+   "brand": "Joon (Persian matcha and coffee)",
+   "source_id": "joon-miami",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "joon.miami",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "josun-matcha",
+   "brand": "Josun Matcha",
+   "source_id": "josun-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "junbi-st-louis",
+   "brand": "Junbi St. Louis",
+   "source_id": "junbi-st-louis",
+   "city": "St. Louis",
+   "state": "MO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "junbistlouis",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.junbishop.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "just-a-sip",
+   "brand": "Just a Sip",
+   "source_id": "just-a-sip",
+   "city": "Jersey City",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "justasipco",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "jyuuni-matcha",
+   "brand": "Jyuuni Matcha",
+   "source_id": "jyuuni-matcha",
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "kaphe-muna",
+   "brand": "Kaphé Muna",
+   "source_id": "kaphe-muna",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source-inactive",
+   "channels": {
+    "instagram": {
+     "value": "kaphemuna",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "kimi-matcha",
+   "brand": "Kimi Matcha",
+   "source_id": "kimi-matcha",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "kinka-nyc",
+   "brand": "KinKa",
+   "source_id": "kinka-nyc",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "kinka_nyc",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "koicha-dfw",
+   "brand": "Koicha",
+   "source_id": "koicha-dfw",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "kyoto-coast-matcha",
+   "brand": "Kyoto Coast Matcha",
+   "source_id": "kyoto-coast-matcha",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "kyru-matcha",
+   "brand": "Kyru Matcha",
+   "source_id": "kyru-matcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "la-donna-cafe",
+   "brand": "La Donna Cafe",
+   "source_id": "la-donna-cafe",
+   "city": "Hoboken",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "ladonna.cafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.ladonnacafe.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "labora",
+   "brand": "Labora",
+   "source_id": "labora",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "laborasd",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "website": {
+     "value": "http://www.laboracafe.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "laborasd",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "latte-syndrome",
+   "brand": "Latte Syndrome",
+   "source_id": "latte-syndrome",
+   "city": "Oakland",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "latte_syndrome",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "lattelab-denver",
+   "brand": "LATTE lab.",
+   "source_id": "lattelab-denver",
+   "city": "Denver",
+   "state": "CO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "lattelab.official",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://lattelab.netlify.app",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "le-matcha",
+   "brand": "Le Matcha",
+   "source_id": "le-matcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "little-house-lattes",
+   "brand": "Little House Lattes",
+   "source_id": "little-house-lattes",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "little-matcha",
+   "brand": "Little Matcha",
+   "source_id": "little-matcha",
+   "city": "Covington",
+   "state": "KY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "littlefoot-matcha",
+   "brand": "Littlefoot Matcha",
+   "source_id": "littlefoot-matcha",
+   "city": "Greensboro",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://littlefootmatcha.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "luannes-coffee-matcha",
+   "brand": "Luanne's Coffee & Matcha",
+   "source_id": "luannes-coffee-matcha",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "luannescoffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "lucky-maeves-matcha",
+   "brand": "Lucky Maeve's Matcha",
+   "source_id": "lucky-maeves-matcha",
+   "city": "Noblesville",
+   "state": "IN",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "luz-and-leaf",
+   "brand": "Luz & Leaf",
+   "source_id": "luz-and-leaf",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "makers-mart-sacramento",
+   "brand": "Makers Mart",
+   "source_id": "makers-mart-sacramento",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://sacmakersmart.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "mandarine-matcha",
+   "brand": "Mandarine Matcha",
+   "source_id": "mandarine-matcha",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://mandarinematcha.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "mandarinematcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "maru-matcha",
+   "brand": "MARU",
+   "source_id": "maru-matcha",
+   "city": "Boston",
+   "state": "MA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "match-a-chicago",
+   "brand": "MATCH | A",
+   "source_id": "match-a-chicago",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "match_a_chicago",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "match_a_chicago",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "matcha-amor-ct",
+   "brand": "Matcha Amor",
+   "source_id": "matcha-amor-ct",
+   "city": "Fairfield",
+   "state": "CT",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matcha.amor.ct",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/matcha.amor.ct",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "matcha-beats-club",
+   "brand": "Matcha Beats Club",
+   "source_id": "matcha-beats-club",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matchabeatsclub",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/tm45uatr",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/8fxxh71b",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "matcha-boy",
+   "brand": "Matcha Boy",
+   "source_id": "matcha-boy",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-cha-cha-dallas",
+   "brand": "Matcha Cha Cha",
+   "source_id": "matcha-cha-cha-dallas",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-cita",
+   "brand": "Matcha Cita",
+   "source_id": "matcha-cita",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "matchacitachi",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "matcha-dna",
+   "brand": "Matcha DNA",
+   "source_id": "matcha-dna",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-fest",
+   "brand": "Matcha Fest",
+   "source_id": "matcha-fest",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "thematchafest",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://matchafest.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "matcha-garden-tampa",
+   "brand": "Matcha Garden",
+   "source_id": "matcha-garden-tampa",
+   "city": "Tampa",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://www.zola.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "matcha-house-nyc",
+   "brand": "Matcha House",
+   "source_id": "matcha-house-nyc",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matchahouse.nyc",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://matchahousenyc.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "matcha-luv-dsm",
+   "brand": "Matcha LUV",
+   "source_id": "matcha-luv-dsm",
+   "city": "West Des Moines",
+   "state": "IA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matchaluv.dsm",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "matchaluv.dsm",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "matcha-mamas-greensboro",
+   "brand": "Matcha Mamas",
+   "source_id": "matcha-mamas-greensboro",
+   "city": "Greensboro",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-mamiii",
+   "brand": "Matcha Mamiii",
+   "source_id": "matcha-mamiii",
+   "city": "Tampa",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-maven",
+   "brand": "Matcha Maven",
+   "source_id": "matcha-maven",
+   "city": "Miami Beach",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-moo-tea",
+   "brand": "Matcha Moo Tea",
+   "source_id": "matcha-moo-tea",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matchamootea",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "matcha-pop-hawaii",
+   "brand": "Matcha Pop",
+   "source_id": "matcha-pop-hawaii",
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "drinkmatchapop",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "matcha-reserve",
+   "brand": "Matcha Reserve",
+   "source_id": "matcha-reserve",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-rouge",
+   "brand": "Matcha Rouge",
+   "source_id": "matcha-rouge",
+   "city": "Baton Rouge",
+   "state": "LA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matcha-sanya",
+   "brand": "MatchaSanya",
+   "source_id": "matcha-sanya",
+   "city": "Denver",
+   "state": "CO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matcha.sanya",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://www.matchasanya.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "matcha-valley",
+   "brand": "Matcha Valley",
+   "source_id": "matcha-valley",
+   "city": "Gallatin",
+   "state": "TN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matcha.valley",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "matchafe",
+   "brand": "matchafe",
+   "source_id": "matchafe",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matchaful",
+   "brand": "Matchaful",
+   "source_id": "matchaful",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matchaful",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://matchaful.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "matchame",
+   "brand": "MatchaMe",
+   "source_id": "matchame",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "matchee-houston",
+   "brand": "Matchee",
+   "source_id": "matchee-houston",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "mazay-ka-matcha",
+   "brand": "Mazay ka Matcha",
+   "source_id": "mazay-ka-matcha",
+   "city": "Morrisville",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "mellobun-matte-matcha",
+   "brand": "Mellobun Cafe x Matte Matcha Bar",
+   "source_id": "mellobun-matte-matcha",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "mellobunbakery",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://mellobunbakery.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "mellobunbakery",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "merri-matcha",
+   "brand": "Merri Matcha",
+   "source_id": "merri-matcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "merrimatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "merrimatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    },
+    "website": {
+     "value": "https://merrimatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "middle-child-matcha",
+   "brand": "Middle Child Matcha",
+   "source_id": "middle-child-matcha",
+   "city": "Phoenix",
+   "state": "AZ",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "midori-matcha",
+   "brand": "Midori Matcha",
+   "source_id": "midori-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "mika-matcha",
+   "brand": "Mika Matcha",
+   "source_id": "mika-matcha",
+   "city": "Rockville",
+   "state": "MD",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "drinkmikamatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "milk-and-maple",
+   "brand": "Milk and Maple",
+   "source_id": "milk-and-maple",
+   "city": "Tucson",
+   "state": "AZ",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "mins-matcha",
+   "brand": "Min's Matcha",
+   "source_id": "mins-matcha",
+   "city": "Largo",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "minsmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://www.minsmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "mira-matcha",
+   "brand": "Mira Matcha",
+   "source_id": "mira-matcha",
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "sipmiramatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "mizuba-tea-co",
+   "brand": "Mizuba Tea Co.",
+   "source_id": "mizuba-tea-co",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "mizubateaco",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://mizubatea.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "mizubateaco",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "mo-matcha-dallas",
+   "brand": "Mō Matcha",
+   "source_id": "mo-matcha-dallas",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "moment-of-tea",
+   "brand": "Moment of Tea",
+   "source_id": "moment-of-tea",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "moment.of.tea",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://motlinkinbio.netlify.app",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "monday-is-fineday",
+   "brand": "Monday is Fineday",
+   "source_id": "monday-is-fineday",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "mono-matcha",
+   "brand": "Mono Matcha",
+   "source_id": "mono-matcha",
+   "city": "Boston",
+   "state": "MA",
+   "status": "source",
+   "channels": {
+    "website": {
+     "value": "https://waitlister.me",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "mood-up-coffee-matcha",
+   "brand": "Mood Up Coffee + Matcha",
+   "source_id": "mood-up-coffee-matcha",
+   "city": "Greensboro",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "moonbee-matcha",
+   "brand": "Moonbee Matcha",
+   "source_id": "moonbee-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "more-than-matcha",
+   "brand": "More Than Matcha",
+   "source_id": "more-than-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "morethan.matcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://morethanmatcha.co",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "mori-matcha",
+   "brand": "Mori Matcha",
+   "source_id": "mori-matcha",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "mucho-matcha",
+   "brand": "Mucho Matcha",
+   "source_id": "mucho-matcha",
+   "city": "Albany",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "518muchomatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "https://518muchomatcha.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Muchomatcha",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "mud-mobile-coffee",
+   "brand": "MUD Mobile Coffee",
+   "source_id": "mud-mobile-coffee",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "mudmobilecoffee",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://mudmobilecoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "mudmobilecoffee",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "muni-cafe",
+   "brand": "Muni Cafe",
+   "source_id": "muni-cafe",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "muracha",
+   "brand": "Muracha",
+   "source_id": "muracha",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "nakama-matcha",
+   "brand": "Nakama Matcha",
+   "source_id": "nakama-matcha",
+   "city": "Denver",
+   "state": "CO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "nakamamatchaco",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "natures-press",
+   "brand": "Natures Press",
+   "source_id": "natures-press",
+   "city": "Grand Prairie",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "neighbor-matcha",
+   "brand": "Neighbor Matcha",
+   "source_id": "neighbor-matcha",
+   "city": "Phoenix",
+   "state": "AZ",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "nichos-matcha-cafe",
+   "brand": "Nicho's Matcha Cafe",
+   "source_id": "nichos-matcha-cafe",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "nok108-matcha",
+   "brand": "NOK108",
+   "source_id": "nok108-matcha",
+   "city": "Charlottesville",
+   "state": "VA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "nok108matcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://nok108.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "nomu-boston",
+   "brand": "Nomu",
+   "source_id": "nomu-boston",
+   "city": "Cambridge",
+   "state": "MA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "nomu.bos",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "noon-htx",
+   "brand": "NOON",
+   "source_id": "noon-htx",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "noonhtx",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "noonhtx",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "notcha-matcha",
+   "brand": "Notcha Matcha",
+   "source_id": "notcha-matcha",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "notchamatchaofficial",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://notchamatchaofficial.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ondo-matcha",
+   "brand": "ONDO Matcha",
+   "source_id": "ondo-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "geummy",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://ondomatcha.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "geummy",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "oohmami-matcha",
+   "brand": "Oohmami Matcha",
+   "source_id": "oohmami-matcha",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "oohmamimatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.oohmamimatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ouri-matcha",
+   "brand": "Ouri Matcha",
+   "source_id": "ouri-matcha",
+   "city": "Memphis",
+   "state": "TN",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "partea-nyc",
+   "brand": "Partea NYC",
+   "source_id": "partea-nyc",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "partea.nyc",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://www.partea-nyc.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "peko-peko",
+   "brand": "Peko Peko",
+   "source_id": "peko-peko",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "pekopeko.orl",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "pekopeko.orl",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "pink-matcha-bar",
+   "brand": "Pink Matcha Bar",
+   "source_id": "pink-matcha-bar",
+   "city": "Fort Worth",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "pinkmatchabar",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "plentea-matcha",
+   "brand": "Plentea Matcha",
+   "source_id": "plentea-matcha",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "plenteamatcha",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/plenteamatcha",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "plenteamatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "portland-matcha-and-coffee",
+   "brand": "Portland Matcha & Coffee",
+   "source_id": "portland-matcha-and-coffee",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "project-latte",
+   "brand": "Project Latte",
+   "source_id": "project-latte",
+   "city": "Staten Island",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "projectlatte",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://hoo.be/projectlatte",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/ProjectLatte",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "id": "project-matcha",
+   "brand": "Project Matcha",
+   "source_id": "project-matcha",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "prosperitea-sd",
+   "brand": "Prosperitea",
+   "source_id": "prosperitea-sd",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "prosperitea.sd",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "ratio-matcha",
+   "brand": "Ratio Matcha",
+   "source_id": "ratio-matcha",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "ritual-grounds",
+   "brand": "Ritual Grounds",
+   "source_id": "ritual-grounds",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "ritualgroundscafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "rockys-matcha",
+   "brand": "Rocky's Matcha",
+   "source_id": "rockys-matcha",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "rockysmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "rockysmatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "website": {
+     "value": "http://www.rockysmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "rockysmatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "rodeo-matcha",
+   "brand": "Rodeo Matcha",
+   "source_id": "rodeo-matcha",
+   "city": "Bayside",
+   "state": "WI",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "ruma-latte",
+   "brand": "Ruma Latte",
+   "source_id": "ruma-latte",
+   "city": "Tustin",
+   "state": "CA",
+   "status": "source-inactive",
+   "channels": {},
+   "leads": [
+    {
+     "kind": "lead",
+     "url": "https://partiful.com/e/nnm0LnUGXYTuJyROlZPm",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   ]
+  },
+  {
+   "id": "saiko-matcha-house",
+   "brand": "Saikō Matcha House",
+   "source_id": "saiko-matcha-house",
+   "city": "Raleigh",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "saikomatchahouse",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    },
+    "website": {
+     "value": "https://www.saikomatchahouse.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "saint-cloud-matcha",
+   "brand": "Saint Cloud Matcha",
+   "source_id": "saint-cloud-matcha",
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "saintcloudmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "saint-matcha-cafe",
+   "brand": "Saint Matcha Cafe",
+   "source_id": "saint-matcha-cafe",
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "saintcha-matcha",
+   "brand": "Saintcha Matcha",
+   "source_id": "saintcha-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "saintcha.co",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://saintcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "senbird-tea",
+   "brand": "Senbird Tea",
+   "source_id": "senbird-tea",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "senbirdtea",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "shogun-matcha",
+   "brand": "Shogun Matcha",
+   "source_id": "shogun-matcha",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "shogunmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://shogunuji.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "sip-and-sparkle",
+   "brand": "Sip & Sparkle",
+   "source_id": "sip-and-sparkle",
+   "city": "Greer",
+   "state": "SC",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "sml-wrld-cafe",
+   "brand": "Sml Wrld Cafe",
+   "source_id": "sml-wrld-cafe",
+   "city": "Detroit",
+   "state": "MI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "smlwrldcafe",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "smlwrldcafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "sonder-matcha-pdx",
+   "brand": "Sonder Matcha",
+   "source_id": "sonder-matcha-pdx",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "sondermatchapdx",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "st-noir-cafe",
+   "brand": "St. Noir Cafe",
+   "source_id": "st-noir-cafe",
+   "city": "New Orleans",
+   "state": "LA",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "stnoircafe",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "standard-matcha-seattle",
+   "brand": "Standard Matcha",
+   "source_id": "standard-matcha-seattle",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "standardmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.standardmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "stolen-hours",
+   "brand": "Stolen Hours",
+   "source_id": "stolen-hours",
+   "city": "Sterling",
+   "state": "VA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "stonemill-matcha",
+   "brand": "Stonemill Matcha",
+   "source_id": "stonemill-matcha",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "stonemillmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "stonemillmatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/stonemillmatchasf",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "sunday-culture",
+   "brand": "Sunday Culture",
+   "source_id": "sunday-culture",
+   "city": "Brooklyn",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "sundayculturehq",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "sundayculturehq",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/8e96gm37",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/Sundayculture",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "sunday-morning-matcha",
+   "brand": "Sunday Morning Matcha",
+   "source_id": "sunday-morning-matcha",
+   "city": "Hoboken",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "matchasunday.us",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/matchasunday",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "tala-matcha",
+   "brand": "Tala Matcha",
+   "source_id": "tala-matcha",
+   "city": "Tulsa",
+   "state": "OK",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "tata-matcha",
+   "brand": "Tata Matcha",
+   "source_id": "tata-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "tazabar-orlando",
+   "brand": "Orlando Pop Up Coffee + Matcha (Taza Bar)",
+   "source_id": "tazabar-orlando",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "tazabarfl",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "tea-loft",
+   "brand": "Tea Loft",
+   "source_id": "tea-loft",
+   "city": "Portland",
+   "state": "OR",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "tealoftshop",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://www.tealoftshop.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "tealoftshop",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "tees-matcha",
+   "brand": "Tee's Matcha",
+   "source_id": "tees-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "teesmatcha25",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "tenzo-matcha",
+   "brand": "Tenzo Matcha",
+   "source_id": "tenzo-matcha",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "mato": {
+     "value": "gather_les",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "thaiyo-cafe",
+   "brand": "Thaiyo Cafe",
+   "source_id": "thaiyo-cafe",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "the-dang-spot",
+   "brand": "The Dang Spot",
+   "source_id": "the-dang-spot",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "the-matcha-box",
+   "brand": "The Matcha Box",
+   "source_id": "the-matcha-box",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "the-matcha-edit",
+   "brand": "The Matcha Edit",
+   "source_id": "the-matcha-edit",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "thematchaeditmiami",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "http://thematchaedit.net",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "the-matcha-market-atl",
+   "brand": "The Matcha Market (The Artchive)",
+   "source_id": "the-matcha-market-atl",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "thematchamrkt",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "the-point-davis",
+   "brand": "The Point",
+   "source_id": "the-point-davis",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "thepointdavis",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "the-sen-tea-coffee-house",
+   "brand": "The Sen Tea and Coffee House",
+   "source_id": "the-sen-tea-coffee-house",
+   "city": "Denver",
+   "state": "CO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "thesen.coffeetea_dtc",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/thesencoffeetea",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "thesen.coffeetea_dtc",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "thelis-coffee",
+   "brand": "Thelis Coffee",
+   "source_id": "thelis-coffee",
+   "city": "Hoboken",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "theliscoffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "thelis.coffee",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "website": {
+     "value": "https://www.theliscoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "they-say-that",
+   "brand": "They Say That",
+   "source_id": "they-say-that",
+   "city": "Brooklyn",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "theysaythat.bk",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "theysaythat.bk",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "to-me-cafe-charlotte",
+   "brand": "TO:ME Cafe (Matcha Bar Pop Up)",
+   "source_id": "to-me-cafe-charlotte",
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "to.mecafe",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "tiktok": {
+     "value": "to.mecafe",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "tokicha",
+   "brand": "Tokicha",
+   "source_id": "tokicha",
+   "city": "Plano",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "tokicha",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "tsukime-matcha",
+   "brand": "Tsukime Matcha Bar",
+   "source_id": "tsukime-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "tt:emkari_cafe",
+   "brand": "emkari_cafe",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "tiktok": {
+     "value": "emkari_cafe",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "tt:lovelyyszvintage",
+   "brand": "lovelyyszvintage",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "tiktok": {
+     "value": "lovelyyszvintage",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "tt:momokomart",
+   "brand": "momokomart",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "tiktok": {
+     "value": "momokomart",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "tt:mrs.stript",
+   "brand": "mrs.stript",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "tiktok": {
+     "value": "mrs.stript",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "tt:popuppvd",
+   "brand": "popuppvd",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "tiktok": {
+     "value": "popuppvd",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "twelve-matcha",
+   "brand": "12 Matcha",
+   "source_id": "twelve-matcha",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "uma-matcha-fl",
+   "brand": "Uma Matcha",
+   "source_id": "uma-matcha-fl",
+   "city": "St. Petersburg",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "unity-matcha",
+   "brand": "Unity Matcha",
+   "source_id": "unity-matcha",
+   "city": "Richardson",
+   "state": "TX",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "unlabeled-coffee",
+   "brand": "UNLABELED Coffee and Matcha",
+   "source_id": "unlabeled-coffee",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "unlabeled.coffee",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "unlabeled.coffee",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "unova-tea",
+   "brand": "Unova Tea",
+   "source_id": "unova-tea",
+   "city": "Jersey City",
+   "state": "NJ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "unovatea",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "https://unovatea.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/unovatea",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "vale-matcha",
+   "brand": "Vale Matcha",
+   "source_id": "vale-matcha",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "valematcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "valematcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "valematcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/valematcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "vivid-minds-cafe",
+   "brand": "Vivid Minds Cafe",
+   "source_id": "vivid-minds-cafe",
+   "city": "Denver",
+   "state": "CO",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "wakari-tea",
+   "brand": "Wakari Tea",
+   "source_id": "wakari-tea",
+   "city": "Brooklyn",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "drinkwakari",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "website": {
+     "value": "http://drinkwakari.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "wanyen-slc",
+   "brand": "WanYen",
+   "source_id": "wanyen-slc",
+   "city": "Salt Lake City",
+   "state": "UT",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "wanyen.slc",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://www.wanyenslc.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "wanyen.slc",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "whisk-and-bloom",
+   "brand": "Whisk & Bloom",
+   "source_id": "whisk-and-bloom",
+   "city": "Nashville",
+   "state": "TN",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "whiskd-tea",
+   "brand": "whisk'd",
+   "source_id": "whiskd-tea",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "whiskdtea",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "whiskdtea",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "wild-orchard",
+   "brand": "Wild Orchard",
+   "source_id": "wild-orchard",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "wmatcha-club-new-york",
+   "brand": "The WMatcha Club New York",
+   "source_id": "wmatcha-club-new-york",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "yame-matcha-house",
+   "brand": "Yame Matcha House",
+   "source_id": "yame-matcha-house",
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "yamematchahouse",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "website": {
+     "value": "https://yamematchahouse.com",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "yamematchahouse",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/yamematchahouse",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   }
+  },
+  {
+   "id": "yayas-matcha-mn",
+   "brand": "Yaya's Matcha",
+   "source_id": "yayas-matcha-mn",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {
+    "tiktok": {
+     "value": "yayasmatcha_mn",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  },
+  {
+   "id": "yoko-matcha",
+   "brand": "Yoko Matcha",
+   "source_id": "yoko-matcha",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {}
+  },
+  {
+   "id": "yonsei-matcha",
+   "brand": "Yonsei Matcha",
+   "source_id": "yonsei-matcha",
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "yonseimatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    },
+    "mato": {
+     "value": "yonseimatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-22"
+    }
+   }
+  },
+  {
+   "id": "yujo-matcha",
+   "brand": "Yujo Matcha",
+   "source_id": "yujo-matcha",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "yujomatcha",
+     "from": "data/sources.json",
+     "checked": "2026-11-23"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { classify, textUrls, bioTiktok, build, groupBrands, setChannel, coverage } from "../ingest/lib/brand-socials.js";
+
+// The small JSON Schema checker of test/schema.test.js, plus additionalProperties given as a schema.
+function check(schema, v, root, at, errs) {
+  if (schema.$ref) return check(root.$defs[schema.$ref.split("/").pop()], v, root, at, errs);
+  if (schema.enum && !schema.enum.includes(v)) errs.push(`${at}: not in enum`);
+  if (schema.type) {
+    const types = [].concat(schema.type);
+    const t = v === null ? "null" : Array.isArray(v) ? "array" : Number.isInteger(v) ? "integer" : typeof v;
+    if (!types.includes(t) && !(t === "integer" && types.includes("number"))) { errs.push(`${at}: type ${t}, wanted ${types}`); return; }
+  }
+  if (typeof v === "string" && schema.pattern && !new RegExp(schema.pattern).test(v)) errs.push(`${at}: pattern`);
+  if (typeof v === "string" && schema.minLength && v.length < schema.minLength) errs.push(`${at}: too short`);
+  if (Array.isArray(v) && schema.items) v.forEach((x, i) => check(schema.items, x, root, `${at}[${i}]`, errs));
+  if (v && typeof v === "object" && !Array.isArray(v)) {
+    for (const k of schema.required || []) if (!(k in v)) errs.push(`${at}: missing ${k}`);
+    for (const [k, x] of Object.entries(v)) {
+      if (schema.properties?.[k]) check(schema.properties[k], x, root, `${at}.${k}`, errs);
+      else if (schema.additionalProperties === false) errs.push(`${at}: extra key ${k}`);
+      else if (schema.additionalProperties && typeof schema.additionalProperties === "object") check(schema.additionalProperties, x, root, `${at}.${k}`, errs);
+    }
+  }
+}
+
+test("data/brand-socials.json matches its schema", () => {
+  const schema = JSON.parse(fs.readFileSync("data/schema/brand-socials.schema.json", "utf8"));
+  const data = JSON.parse(fs.readFileSync("data/brand-socials.json", "utf8"));
+  const errs = [];
+  check(schema, data, schema, "$", errs);
+  assert.deepEqual(errs.slice(0, 10), []);
+  const ids = data.brands.map((b) => b.id);
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+});
+
+test("every source row has a record", () => {
+  const sources = JSON.parse(fs.readFileSync("data/sources.json", "utf8"));
+  const ids = new Set(JSON.parse(fs.readFileSync("data/brand-socials.json", "utf8")).brands.map((b) => b.id));
+  assert.deepEqual(sources.filter((s) => !ids.has(s.id)).map((s) => s.id), []);
+});
+
+test("classify: channels and finder pages", () => {
+  assert.deepEqual(classify("https://www.instagram.com/RockysMatcha/"), { channel: "instagram", value: "rockysmatcha", url: "https://www.instagram.com/rockysmatcha/" });
+  assert.equal(classify("https://instagram.com/p/abc123"), null);
+  assert.equal(classify("https://www.tiktok.com/@dallas.matcha?lang=en").value, "dallas.matcha");
+  assert.equal(classify("https://ma.to/venue/rockysmatcha").channel, "mato");
+  assert.equal(classify("https://ma.to/event/matcha-pop-up-14-dec-2026").channel, "mato_event");
+  assert.equal(classify("https://luma.com/dallasmatcha").channel, "luma_page");
+  assert.equal(classify("https://lu.ma/discover"), null);
+  assert.deepEqual(classify("https://www.eventbrite.com/o/dream-tea-nyc-115792355101").value, "https://www.eventbrite.com/o/dream-tea-nyc-115792355101");
+  assert.equal(classify("https://www.eventbrite.com/e/matcha-night-tickets-1234567890").channel, "eventbrite_event");
+  assert.equal(classify("https://goodfolks.eventbrite.com").channel, "eventbrite_event");
+  assert.equal(classify("https://matchaletter.substack.com/p/hello").value, "https://matchaletter.substack.com");
+  assert.equal(classify("https://linktr.ee/celestematchahaven%23544837542").value, "https://linktr.ee/celestematchahaven");
+  assert.equal(classify("https://www.rockysmatcha.com/pages/events").value, "https://www.rockysmatcha.com");
+  assert.equal(classify("https://maps.app.goo.gl/xyz"), null);
+  assert.equal(classify("https://partiful.com/e/abc").channel, "lead");
+});
+
+test("bio parsing: urls without emails, tiktok only next to the platform word", () => {
+  assert.deepEqual(textUrls("hello@gmail.com | order at sip.ma/menu ✨ linktr.ee/abc"), ["sip.ma/menu", "linktr.ee/abc"]);
+  assert.equal(bioTiktok("56k on TikTok @searchinghighwithlo"), "searchinghighwithlo");
+  assert.equal(bioTiktok("TT: @matcha.co"), "matcha.co");
+  assert.equal(bioTiktok("collab with @friend on tiktok"), null);
+});
+
+const SRC = [{ id: "rocky", brand: "Rocky", home_city: "LA", home_state: "CA", instagram: "rockysmatcha", tiktok: null, website: "https://www.rockysmatcha.com", schedule_url: "https://ma.to/venue/rockysmatcha", active: true, added: "2026-11-22", verified: "2026-11-22" }];
+const ACC = [
+  { handle: "rockysmatcha", platform: "instagram", source_id: "rocky", status: "watching", hits: 3, graph_checked_at: "2026-11-30T10:00:00Z", website: "http://rockysmatcha.com", bio: "TikTok @rockys" },
+  { handle: "newbrand", platform: "instagram", source_id: null, status: "watching", hits: 0, graph_checked_at: "2026-11-29T10:00:00Z", name: "New Brand", website: "https://linktr.ee/newbrand", bio: "" },
+  { handle: "hostmarket", platform: "instagram", source_id: null, status: "watching", role: "host", hits: 4 },
+  { handle: "idle", platform: "instagram", source_id: null, status: "candidate", hits: 0 },
+];
+
+test("groupBrands: sources, proven accounts, no hosts or idle candidates", () => {
+  assert.deepEqual(groupBrands(SRC, ACC).map((g) => g.id), ["ig:newbrand", "rocky"]);
+});
+
+test("build: Graph fields, hand-kept rows, and a read pass's finds survive a rebuild", () => {
+  const first = build({ sources: SRC, accounts: ACC, now: new Date("2026-12-01T00:00:00Z") });
+  const r = first.brands.find((b) => b.id === "rocky");
+  assert.equal(r.channels.instagram.from, "graph:username");
+  assert.equal(r.channels.website.from, "graph:website", "same site as the hand-kept row, Graph proof wins");
+  assert.equal(r.channels.tiktok.value, "rockys");
+  assert.equal(r.channels.mato.from, "data/sources.json");
+  assert.equal(first.brands.find((b) => b.id === "ig:newbrand").channels.link_in_bio.value, "https://linktr.ee/newbrand");
+  // a read pass proves the venue page and finds a Luma calendar
+  setChannel(r, "mato", "rockysmatcha", "https://ma.to/venue/rockysmatcha", "2026-12-01");
+  setChannel(r, "luma", "https://luma.com/rocky", "https://www.rockysmatcha.com", "2026-12-01", { ics: "https://api.lu.ma/ics/get?entity=calendar&id=cal-x" });
+  r.misses = { eventbrite: { checked: "2026-12-01", where: ["https://www.rockysmatcha.com"] } };
+  // the watch reads a new website: the next build picks it up without losing the finds
+  const acc2 = ACC.map((a) => (a.handle === "rockysmatcha" ? { ...a, website: "https://rockys.shop", graph_checked_at: "2026-12-02T10:00:00Z" } : a));
+  const again = build({ sources: SRC, accounts: acc2, prev: first, now: new Date("2026-12-02T12:00:00Z") }).brands.find((b) => b.id === "rocky");
+  assert.equal(again.channels.mato.from, "https://ma.to/venue/rockysmatcha");
+  assert.equal(again.channels.luma.ics, "https://api.lu.ma/ics/get?entity=calendar&id=cal-x");
+  assert.deepEqual(again.misses.eventbrite.where, ["https://www.rockysmatcha.com"]);
+  assert.ok(again.also.some((x) => x.channel === "website" && x.value === "https://rockys.shop" && x.checked === "2026-12-02"));
+  assert.equal(coverage({ brands: [again] }).anyFinder, 1);
+});
