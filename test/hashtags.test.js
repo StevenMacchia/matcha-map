@@ -7,6 +7,7 @@ import { attribute, usPlace, postToItem, settle, weekTags, planTags, harvest, is
 import { findDates } from "../ingest/lib/extract.js";
 import { processItems } from "../ingest/lib/pipeline.js";
 import { createRate, shortcodeOf } from "../ingest/adapters/instagram-graph.js";
+import { DEAD_TAGS, TRIANGLE, everyWeek, loadConfig, fillRotation } from "../ingest/lib/hashtags.js";
 
 const fx = (n) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${n}`, import.meta.url), "utf8"));
 const now = new Date("2026-11-22T12:00:00Z");
@@ -331,7 +332,7 @@ test("harvest: a tag Instagram does not have is recorded missing, counts toward 
   await harvest({ now, env, http, rate, file, wl: { accounts: [] }, sources: [], pool });
   assert.equal(searches, 2);
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));
-  assert.deepEqual(saved.missing.sort(), ["gone1", "gone2matcha"]);
+  assert.deepEqual(saved.missing.filter((t) => !DEAD_TAGS.has(t)).sort(), ["gone1", "gone2matcha"]);
   assert.equal(rate.hashtagsCounted().length, 2, "a miss counts until a live run shows otherwise");
   await harvest({ now: new Date(now.getTime() + 8 * 24 * 3600000), env, http, rate, file, wl: { accounts: [] }, sources: [], pool });
   assert.equal(searches, 2, "no second search for a missing tag");
@@ -362,4 +363,35 @@ test("harvest: the funnel and every brand to the watch list (hashtag, bare, name
   assert.equal(saved.cursor, undefined, "no walk cursor any more: the window is rolling");
   assert.equal(saved.week, undefined);
   assert.equal(Object.values(saved.stats).filter((s) => s.last_run).length, 5, "every tag read holds a slot by its last_run");
+});
+
+// ---- capture lane, step 2 (2026-12-01): tags Instagram answers "does not exist" for ---------------------------------------------------
+test("dead tags: carymatcha, chapelhillmatcha and nebraskamatcha are missing whatever the config says, hold no slot and are never rotated in", () => {
+  assert.deepEqual([...DEAD_TAGS].sort(), ["carymatcha", "chapelhillmatcha", "nebraskamatcha"]);
+  assert.ok(!TRIANGLE.includes("carymatcha") && !TRIANGLE.includes("chapelhillmatcha"));
+  const file = tmp("hashtags.json");
+  fs.writeFileSync(file, JSON.stringify(rcfg({ triangle: ["raleighmatcha", "carymatcha", "chapelhillmatcha"] })));
+  const c = loadConfig(file);
+  for (const t of DEAD_TAGS) assert.ok(c.missing.includes(t), t);
+  assert.deepEqual(everyWeek(c).filter((t) => /cary|chapelhill|raleigh/.test(t)), ["raleighmatcha"]);
+  const pool = new Map([["NE", { tags: ["nebraskamatcha", "omahamatcha"], need: 0, pop: 1 }]]);
+  assert.deepEqual(fillRotation({ stats: {}, missing: [] }, 2, { now, pool }), ["omahamatcha"]);
+});
+test("harvest: an HTTP 400 'does not exist' on the tag search marks the tag missing and counts it; it is not searched again", async () => {
+  const file = tmp("hashtags.json");
+  fs.writeFileSync(file, JSON.stringify(rcfg({ general: ["deadtag"], cities: [] })));
+  const rate = createRate({ file: tmp("rate.json"), now: () => now.getTime() });
+  let searches = 0;
+  const http = async (u) => {
+    if (/ig_hashtag_search/.test(u)) { searches++; return { ok: false, status: 400, headers: new Headers(), json: async () => ({ error: { message: "The requested resource does not exist", type: "OAuthException", code: 803 } }) }; }
+    return { ok: true, status: 200, headers: new Headers(), json: async () => ({ data: [] }) };
+  };
+  const pool = new Map();
+  await harvest({ now, env, http, rate, file, wl: { accounts: [] }, sources: [], pool });
+  assert.equal(searches, 1);
+  const saved = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.ok(saved.missing.includes("deadtag"));
+  assert.ok(rate.hashtagsCounted().includes("deadtag"), "Meta counts the search, so the 30 a week does too");
+  await harvest({ now: new Date(now.getTime() + 3600000), env, http, rate, file, wl: { accounts: [] }, sources: [], pool });
+  assert.equal(searches, 1, "the next hourly run does not search it again");
 });

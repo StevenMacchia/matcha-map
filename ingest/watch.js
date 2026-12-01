@@ -88,6 +88,8 @@ async function main() {
   const rule = wlib.applyEventRule(wl.accounts, evIdx, now);
   // The priority fast lane (capture lane, 2026-12-01): accounts in the Triangle or a top-25 metro (data/coverage-board.json rank_us) get
   // acc.priority; the watching ones are read every 24 h (12 h while active) and before the hashtags.
+  const stale = wlib.demoteStale(wl.accounts);
+  if (stale) info(`stale candidates: ${stale} read ${wlib.STALE_CANDIDATE_CHECKS} times or more with no hit move to a weekly read (168 h)`);
   const prio = wlib.markPriority(wl.accounts, wlib.priorityPlaces(loadCoverage()), now);
   info(`priority: ${prio.triangle} accounts in the Triangle, ${prio.metro} in the top-${wlib.PRIORITY_RANK_US} metros, ${prio.fast} of them watching (the fast lane)${prio.changed ? `; ${prio.changed} cadences changed` : ""}`);
   if (rule.promoted.length || rule.fast) info(`event rule: ${rule.promoted.length} accounts with an event on the map are now watching${rule.promoted.length ? ` (${rule.promoted.slice(0, 10).map((h) => "@" + h).join(", ")}${rule.promoted.length > 10 ? ", ..." : ""})` : ""}; ${rule.fast} moved to a 24-hour read while an event is upcoming`);

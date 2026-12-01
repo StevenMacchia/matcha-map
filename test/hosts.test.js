@@ -92,9 +92,10 @@ test("week tags: the kept general tags and the Triangle set every week, then the
   const tags = weekTags(cfg, new Date("2026-12-01T12:00:00Z"));
   assert.equal(tags.length, WEEK_SLOTS);
   assert.deepEqual(tags.slice(0, 5), ["matchapopup", "matchaevent", "matchabar", "matchafest", "matchamarket"]); // the three retired general tags are gone whatever the config lists
-  assert.deepEqual(tags.slice(5, 15), TRIANGLE); // no cfg.triangle: the built-in set
-  assert.deepEqual(tags.slice(15, 16), ["c30matcha"]); // by yield: 2 kept events at least; one kept in one read is the rotation's job, a read tag with no yield is not "top"
-  assert.ok(tags.slice(16).every((t) => !cities.includes(t)), "the old walk list is not read: the rest comes from the state rotation");
+  const T = TRIANGLE.length;
+  assert.deepEqual(tags.slice(5, 5 + T), TRIANGLE); // no cfg.triangle: the built-in set
+  assert.deepEqual(tags.slice(5 + T, 6 + T), ["c30matcha"]); // by yield: 2 kept events at least; one kept in one read is the rotation's job, a read tag with no yield is not "top"
+  assert.ok(tags.slice(6 + T).every((t) => !cities.includes(t)), "the old walk list is not read: the rest comes from the state rotation");
   assert.equal(tags.filter((t) => t === "raleighmatcha").length, 1);
   assert.ok(TOP_CITIES >= 2);
   // a week list fixed by the old code is ignored and forgotten
