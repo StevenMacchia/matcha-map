@@ -59,6 +59,9 @@ export function findDates(text, ref) {
     if (d2 && validMD(mo, d2) && d2 > d1) {
       if (isList(sep) || d2 - d1 > 6) dates.push({ y, mo, d: d2, inferred: !yr });
       else for (let d = d1 + 1; d <= d2; d++) dates.push({ y, mo, d, inferred: !yr });
+      // A range of three days or more ("Dec 1-6", "Dec 1 - 12") names a span, not each day a pop-up is there (docs/VALIDATION.md):
+      // its days are marked so the publish gate holds them for a person. Two days ("Dec 5-6") and lists ("Dec 5 & 7") name each day.
+      if (!isList(sep) && d2 - d1 >= 2) for (const x of dates) x.range = true;
     }
     return { dates };
   };
@@ -221,7 +224,7 @@ export function extract(raw, ctx = {}) {
   // When: hints give an exact start; otherwise read dates and times from text.
   const slots = [];
   if (hints.start) {
-    slots.push({ start: hints.start, end: hints.end || null, all_day: !!hints.all_day, explicit: true, timed: !hints.all_day, rel: false });
+    slots.push({ start: hints.start, end: hints.end || null, all_day: !!hints.all_day, explicit: true, timed: !hints.all_day, rel: false, from: "hint", quote: null, range: false });
   } else {
     const dates = findDates(text, ref);
     const globalTime = dates.length === 1 ? findTime(text) : null;
@@ -234,9 +237,10 @@ export function extract(raw, ctx = {}) {
         if (d.inferred && cmpDays(d, ref) > (raw.maxAheadDays || DEFAULT_MAX_AHEAD_DAYS)) continue;
         const rel = ["rel", "weekday", "weekend"].includes(g.kind);
         // A relative word ("tomorrow", "this Saturday") resolves against the post date (raw.published_at). Without a trusted post date
-        // (raw.noRelative) it is not used; and a relative day that resolves before today is a past post, never an event.
-        if (rel && (raw.noRelative || cmpDays(d, today) < 0)) continue;
-        const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend" };
+        // (raw.noRelative, or no raw.published_at at all: a paste or a page read against the day of the run) it is not used; and a
+        // relative day that resolves before today is a past post, never an event.
+        if (rel && (raw.noRelative || !raw.published_at || cmpDays(d, today) < 0)) continue;
+        const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend", from: rel ? "relative" : "explicit", quote: text.slice(g.start, g.end), range: !!d.range };
         if (t) {
           slots.push({ ...base, start: zonedIso(tz, d.y, d.mo, d.d, t.start.h, t.start.mi), end: t.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null, all_day: false });
         } else {
@@ -267,6 +271,9 @@ export function extract(raw, ctx = {}) {
       city: city || "", state: country === "US" ? state || "" : null, country, zip: addr?.zip || null,
       source_url: raw.source_url, confidence: conf, extracted_by: "rule",
       cityInferred, hasAddress: hasAddr, timed: s.timed,
+      // Where the date came from, for the publish gate (ingest/lib/validate.js): "hint" (a finder's structured start), "explicit"
+      // (a month and day or a numeric date printed in the text), "relative" (a weekday or "tomorrow" read against the post date).
+      date_from: s.from, date_quote: s.quote, range: s.range,
     });
   }
   return out;

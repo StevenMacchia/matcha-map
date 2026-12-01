@@ -11,6 +11,7 @@ import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
+import { isValidation } from "./validate.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -39,7 +40,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -57,7 +58,16 @@ export function clean(e) {
   o.menu = (Array.isArray(o.menu) ? o.menu : []).slice(0, 8);
   o.series = o.series && typeof o.series === "object" && o.series.id ? o.series : null; // a recurring pop-up's record (ingest/lib/series.js)
   o.evidence = [...new Set((Array.isArray(o.evidence) ? o.evidence : []).filter((u) => String(u || "").startsWith("http")))].slice(0, 8);
+  o.validated_by = isValidation(o.validated_by) ? o.validated_by : null; // what prints the date (ingest/lib/validate.js)
   return o;
+}
+
+// The validation a merged record keeps: a fresh reading of the same page decides (its text is what the page says now); a validation
+// from another page stands when the fresh reading has none.
+export function keptValidation(prev, c) {
+  if (isValidation(c.validated_by)) return c.validated_by;
+  const p = prev?.validated_by;
+  return isValidation(p) && p.url !== String(c.source_url || "").split("#")[0] ? p : null;
 }
 
 // MATO finds: the slug is nearly always the brand's own handle, so they are pop-ups, unless the title says class, workshop, meetup, tasting, 101 or club.
@@ -187,6 +197,7 @@ export function mergeEvents(existing, candidates, { now = new Date(), liveSource
     seenThisRun.add(id);
     const merged = { ...(prev || {}), ...c, id, first_seen: prev ? prev.first_seen : nowIso, last_seen: nowIso };
     if (prev) carryRich(merged, prev, c);
+    if (prev) merged.validated_by = keptValidation(prev, c);
     if (prev && prev.status === "cancelled") merged.status = "cancelled";
     byId.set(id, clean(merged));
     delete newDecay[id];

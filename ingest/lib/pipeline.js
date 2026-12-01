@@ -4,6 +4,7 @@ import { endedOccurrences, readSeries } from "./series.js";
 import { extract, richFields } from "./extract.js";
 import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
+import { validationFor } from "./validate.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS } from "./write.js";
 
@@ -12,7 +13,14 @@ const CONF = ["unsure", "likely", "confirmed"];
 // One RawItem -> geocode-ready candidates for a source.
 export async function itemToCandidates(raw, source, now, handle) {
   let cands = extract(raw, { source, now });
+  const ruleDays = new Set(cands.map((c) => String(c.start).slice(0, 10)));
   cands = await improve(cands, raw, { now });
+  // validated_by (ingest/lib/validate.js, docs/VALIDATION.md): what prints this date, or the reason it is held for a person.
+  // A day the model added that the rules did not read is held.
+  cands = cands.map((c) => {
+    const d = ruleDays.has(String(c.start).slice(0, 10)) ? c : { ...c, date_from: "model", range: false };
+    return { ...d, ...validationFor(raw, source, d) };
+  });
   const rich = richFields(raw, source);
   const mato = isMatoSource(source.id, source);
   // Rule readings of the text win; a quote-checked model reading (llm.js) fills what they left empty.

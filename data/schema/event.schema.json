@@ -441,6 +441,39 @@
               "type": "boolean"
             }
           }
+        },
+        "validated_by": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "What prints this event's date (ingest/lib/validate.js, docs/VALIDATION.md): kind caption (the brand's or a host's own post caption), ocr (the date read from the post image), finder (an event finder or calendar: ma.to, Luma, Eventbrite, an ICS feed, a host's own schedule page, a community calendar, a markets reader) or manual (hand-entered with a cited source); url, the page that prints it; source, the adapter, site or file that read it (legacy: classified once from the stored fields when the gate shipped); quote, the date as printed, when the rules read it from text. A published event always has one; the writer holds an event without one in data/review/.",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "url"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "caption",
+                "ocr",
+                "finder",
+                "manual"
+              ]
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https?://"
+            },
+            "source": {
+              "type": "string"
+            },
+            "quote": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
         }
       }
     }

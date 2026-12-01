@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { promote, normStart } from "./review.js";
 import { eventId } from "./write.js";
 import { brunchy, PSEUDO_ID } from "./quality.js";
+import { HOLD } from "./validate.js";
 
 export const SERIES_PATH = "data/series.json";
 export const HORIZON_DAYS = 42;      // six weeks ahead by default
@@ -78,6 +79,9 @@ export function seriesItemsOf(s, now = new Date(), overrides = readOverrides()) 
       description: s.description || null, menu: s.menu || [], price: s.price || null, hours: s.hours || null, pay: s.pay || null,
       image_url: s.image_url || null, posts: s.posts || null, kind: s.kind || null,
       confidence: s.confidence || "likely", extracted_by: "manual",
+      // A date made from the weekly rule is never validated by itself (docs/VALIDATION.md): it publishes only by merging into an event a
+      // source printed for that day (seriesCandidates flags it), otherwise it is held.
+      validated_by: null, hold: HOLD.series,
       notes: "series " + s.id + ": " + ruleText(s) + (s.until ? ", until " + s.until : "") + "; " + (s.rule_source || "source states the rule"),
     };
   });

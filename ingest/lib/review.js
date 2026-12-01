@@ -11,6 +11,7 @@ import { judge } from "./quality.js";
 import { kmBetween } from "./geocode.js";
 import { tzFor, zonedIso, STATES } from "./tz.js";
 import { slugify } from "./sites/common.js";
+import { isValidation, makeValidation, FINDER_SITES } from "./validate.js";
 
 export const REVIEW_DIR = "data/review";
 export const KEEP_DAYS = 14; // dated run files older than this are removed; sweep files are never touched
@@ -18,7 +19,7 @@ export const SAME_KM = 0.3;
 export const PROMOTE = new Set(["confirmed", "likely"]);
 const CONF = ["unsure", "likely", "confirmed"];
 
-export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "evidence", "hours", "pay", "notes"];
+export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "evidence", "hours", "pay", "notes", "validated_by"];
 
 const isUrl = (u) => /^https?:\/\//.test(u || "");
 export const arr = (x) => (Array.isArray(x) ? x : x === undefined || x === null || x === "" ? [] : [x]);
@@ -108,7 +109,21 @@ export function mergeInto(e, c) {
   if (e.all_day && c.all_day === false && String(c.start).slice(0, 10) === String(e.start).slice(0, 10)) { o.start = c.start; o.all_day = false; }
   o.menu = (o.menu || []).slice(0, 8);
   o.confidence = CONF[Math.max(CONF.indexOf(e.confidence), CONF.indexOf(c.confidence))];
+  if (!isValidation(e.validated_by) && isValidation(c.validated_by)) o.validated_by = c.validated_by; // the found item's page prints this date
   return o;
+}
+
+// What validates a review item (docs/VALIDATION.md). An item that carries validated_by keeps it (null included: a series projection or
+// a held candidate). A hand-written file (sweep-*, a wave file: any file that is not a dated run file) is a manual entry with its cited
+// URL. A run-file item the crawler found on an event site ("found by mato") is a finder listing. Anything else has none.
+export function itemValidation(i, source_url) {
+  if ("validated_by" in i) return isValidation(i.validated_by) ? i.validated_by : null;
+  if (!isUrl(source_url)) return null;
+  const file = String(i._file || "");
+  if (file && !/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) return makeValidation("manual", source_url, { source: file.replace(/\.json$/, "") });
+  const site = /\bfound by ([a-z]+)/.exec(String(i.notes || ""))?.[1];
+  if (site && FINDER_SITES.has(site)) return makeValidation("finder", source_url, { source: site });
+  return null;
 }
 
 // The source an item belongs to: its source_id, else the source whose Instagram handle it names, else review:<brand slug>.
@@ -141,8 +156,9 @@ export function toCandidate(i, sources = []) {
     posts: i.posts || null, menu: arr(i.menu).length ? arr(i.menu).map((m) => String(m).toLowerCase().slice(0, 40)).slice(0, 8) : [], price: i.price || null,
     description: i.description ? String(i.description).slice(0, 200) : null, image_url: i.image_url || null,
     evidence: [...new Set([source_url, ...arr(i.evidence)].filter(isUrl))], hours: i.hours || null, pay: i.pay || null,
-    keepCoords: ll,
+    keepCoords: ll, validated_by: itemValidation(i, source_url),
   };
+  if (!c.validated_by) c.hold = i.hold || "no validator for this item (a crawler find with no event finder behind it)";
   if (c.end && Date.parse(c.end) < Date.parse(c.start)) c.end = null;
   return c;
 }
