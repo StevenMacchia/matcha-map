@@ -2,6 +2,51 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
+      "id": "post-20261201-nichos",
+      "title": "Pop-up today: Nicho’s Matcha, Tue 1 Dec, Nakagawa, Bothell",
+      "kind": "popup",
+      "date": "2026-12-01",
+      "collab": [
+        "nichosmatchacafe"
+      ],
+      "tag": [
+        "nichosmatchacafe"
+      ],
+      "location": "Nakagawa Japanese Restaurant, Bothell",
+      "alt": "Poster: Nicho’s Matcha pop-up today, 1 December, 11am to 6pm, Nakagawa, Bothell WA, with Matcha Map’s cup mascot walking.",
+      "caption": "Nicho’s Matcha Cafe is at Nakagawa Japanese Restaurant in Bothell today, Tuesday December 1, 11am–6pm (1427 228th St SE #D6, Bothell, WA 98021). They take over the dining room every Tuesday.\n\nOn their menu: the signature matcha latte, hojicha lattes, mont blanc matcha, the usucha (a matcha americano) and their new cloud matcha.\n\nTimes can change, so check @nichosmatchacafe before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matchabothell #bothellfood #popupshop #supportsmallbusiness"
+    },
+    {
+      "id": "post-20261201-stonemill",
+      "title": "Featured shop: Stonemill Matcha, San Francisco",
+      "kind": "shop",
+      "date": "2026-12-01",
+      "collab": [
+        "stonemillmatcha"
+      ],
+      "tag": [
+        "stonemillmatcha"
+      ],
+      "location": "Stonemill Matcha, San Francisco",
+      "alt": "The Stonemill Matcha logo, ‘San Francisco’ and ‘561 Valencia St’ above a photo from Stonemill Matcha: a hand holding out a matcha latte with leaf art in a speckled ceramic cup over a stone counter. A drawing of an iced hojicha latte crosses the edge of the photo.",
+      "caption": "Stonemill Matcha on Valencia St in the Mission. Open every day at 561 Valencia St, San Francisco: weekdays 10am–4pm, weekends 9am–7pm, and dine-in orders close 30 minutes before closing.\n\nOn their menu: matcha lattes (plain, ginger or rose), hojicha lattes, a strawberry latte, sparkling matcha, hand whisked first crop matcha with small yuzu meringues, and a kitchen with katsu sandos and matchazuke.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @stonemillmatcha (stonemillmatcha-us.com)\n\n#matcha #matchapopup #matchamap #matchasanfrancisco #sanfranciscofood #matchalatte #cafehopping"
+    },
+    {
+      "id": "post-20261201-chicago",
+      "title": "City feature: Chicago",
+      "kind": "city",
+      "date": "2026-12-01",
+      "collab": [],
+      "tag": [
+        "matchacitachi",
+        "matchaenchicago",
+        "noblefat"
+      ],
+      "location": "Chicago, Illinois",
+      "alt": "The Matcha Map map of Chicago, from Lincoln Square and Logan Square down through the Loop to Chinatown and Brighton Park, with Lake Michigan on the right, dotted with matcha shop and pop-up pins, with the word Chicago.",
+      "caption": "Chicago has 58 places on the map that pour matcha, from Lincoln Square down to Chinatown. Most are cafés with it on the menu.\n\nMatcha shops: @matchacitachi @matchaenchicago @noblefat\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchachicago #chicagofood #matchalover #localeats"
+    },
+    {
       "id": "post-7-amato",
       "title": "Pop-up today: amatō, Sun 29 Nov, Maynard Crossing",
       "collab": [
