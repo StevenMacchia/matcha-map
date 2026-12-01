@@ -66,6 +66,20 @@ test("bio parsing: urls without emails, tiktok only next to the platform word", 
   assert.equal(bioTiktok("collab with @friend on tiktok"), null);
 });
 
+test("finder adapters mark their items validation: finder", async () => {
+  const { default: eventbrite } = await import("../ingest/adapters/eventbrite.js");
+  const { default: luma } = await import("../ingest/adapters/luma.js");
+  const now = new Date("2026-12-01T12:00:00Z");
+  const ebHtml = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { upcomingEvents: [{ name: "Matcha pop-up", url: "https://www.eventbrite.com/e/x-123456789", start_date: "2026-12-05", start_time: "10:00", timezone: "America/Chicago", primary_venue: { name: "Cafe", address: { city: "Dallas", region: "TX" } } }] } })}</script>`;
+  const lumaHtml = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { initialData: { data: { upcoming: { entries: [{ event: { name: "Matcha social", start_at: "2026-12-06T16:00:00Z", timezone: "America/Chicago", url: "abc12345", geo_address_info: { city: "Dallas", region_short: "TX" } } }] } } } } } })}</script>`;
+  const fetcher = { get: async (u) => ({ ok: true, status: 200, text: /eventbrite/.test(u) ? ebHtml : lumaHtml }) };
+  const eb = await eventbrite.fetch({ id: "x", kind: "popup", schedule_url: "https://www.eventbrite.com/o/x-123456789" }, { fetcher, now });
+  const lu = await luma.fetch({ id: "y", kind: "popup", schedule_url: "https://luma.com/y" }, { fetcher, now });
+  assert.equal(eb.length, 1);
+  assert.equal(lu.length, 1);
+  assert.ok([...eb, ...lu].every((r) => r.validation === "finder"));
+});
+
 const SRC = [{ id: "rocky", brand: "Rocky", home_city: "LA", home_state: "CA", instagram: "rockysmatcha", tiktok: null, website: "https://www.rockysmatcha.com", schedule_url: "https://ma.to/venue/rockysmatcha", active: true, added: "2026-11-22", verified: "2026-11-22" }];
 const ACC = [
   { handle: "rockysmatcha", platform: "instagram", source_id: "rocky", status: "watching", hits: 3, graph_checked_at: "2026-11-30T10:00:00Z", website: "http://rockysmatcha.com", bio: "TikTok @rockys" },
