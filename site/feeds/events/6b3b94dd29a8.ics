@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Thewoodlandstx pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6b3b94dd29a8@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Thewoodlandstx matcha pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:We are back on December 5th at solidcore The Woodlands\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/6b3b94dd29a8/
+URL:https://matchamap.app/e/6b3b94dd29a8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

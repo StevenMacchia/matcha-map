@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:d1cb755cd5ba@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Central Matcha pop-up
@@ -21,26 +21,43 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:7dedff0e9ca1@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+UID:8f4e2cc3ee02@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T180004Z
+DTSTART:20261205T153000Z
+DTEND:20261205T173000Z
+SUMMARY:Miles & Matcha
+LOCATION:Austin\, TX
+DESCRIPTION:5-mile run in 10–12 min/mile pace groups and a Hot Girl Walk 
+ group. Check-in is at 9:30 AM\, and all fitness levels are welcome.\nDetai
+ ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
+ /matchamap.app/e/8f4e2cc3ee02/
+URL:https://matchamap.app/e/8f4e2cc3ee02/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:514a8adbdbb5@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261205T180000Z
 DTEND:20261205T210000Z
 SUMMARY:P Thai's Pop-Up Market
-LOCATION:P Thai's\, Austin\, TX
+LOCATION:P Thai’s Khao Man Gai & Noodles\, Austin\, TX
 DESCRIPTION:P Thai’s Pop-Up Market brings together Stir serving hand-whis
  ked matcha and Vietnamese coffee\, Kat’s Hand Baked and Bakecation by Gl
- o with fresh artisanal baked goods\, and Christine’s Sago with…\nLikel
- y\, not fully confirmed.\nMore: https://matchamap.app/e/7dedff0e9ca1/
-URL:https://matchamap.app/e/7dedff0e9ca1/
+ o with fresh artisanal baked goods\, and Christine’s Sago with…\nMenu:
+  strawberry yuzu cake\, black sesame\, roll cake\, coconut\, mango\nLikely
+ \, not fully confirmed.\nMore: https://matchamap.app/e/514a8adbdbb5/
+URL:https://matchamap.app/e/514a8adbdbb5/
 GEO:30.308747;-97.715322
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:69a125250524@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T180003Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T180004Z
 DTSTART:20261206T000000Z
 DTEND:20261206T020000Z
 SUMMARY:Matcha Bowl & Whisk Holder Workshop
@@ -55,28 +72,28 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:cd6d451cf76d@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+UID:ef7eb173f428@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261206T160000Z
 DTEND:20261206T200000Z
 SUMMARY:Central Matcha at Texas Farmers' Market at Mueller
-LOCATION:Texas Farmers' Market at Mueller\, 2006 Philomena St\, Austin\, TX
-  78723\, Austin\, TX
+LOCATION:Mueller\, 2006 Philomena St\, Austin\, TX
 DESCRIPTION:Austin's Central Matcha serves whisked ceremonial-grade matcha 
  from a market stand at the Sunday Mueller farmers market. Expect matcha sh
  ots and iced lattes made to order\, plus tins and kits to take h\nMenu: ma
- tcha shot\, iced matcha latte\, ceremonial-grade matcha lattes\nLikely\, n
- ot fully confirmed.\nMore: https://matchamap.app/e/cd6d451cf76d/
-URL:https://matchamap.app/e/cd6d451cf76d/
+ tcha shot\, iced matcha latte\, ceremonial-grade matcha lattes\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/ef7eb173f428/
+URL:https://matchamap.app/e/ef7eb173f428/
 GEO:30.299843;-97.702653
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e80bdc32cf0b@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T180003Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T180004Z
 DTSTART:20261213T000000Z
 DTEND:20261213T020000Z
 SUMMARY:Matcha Bowl & Whisk Holder Workshop
@@ -92,8 +109,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:94d6fbf20396@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261213T160000Z
 DTEND:20261213T200000Z
 SUMMARY:Central Matcha at Texas Farmers' Market at Mueller
@@ -111,8 +128,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0d1476a6d255@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261220T160000Z
 DTEND:20261220T200000Z
 SUMMARY:Central Matcha at Texas Farmers' Market at Mueller
@@ -130,8 +147,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ed61ad4bc54a@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261227T160000Z
 DTEND:20261227T200000Z
 SUMMARY:Central Matcha at Texas Farmers' Market at Mueller
@@ -149,8 +166,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:558b04e798b5@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20270103T160000Z
 DTEND:20270103T200000Z
 SUMMARY:Central Matcha at Texas Farmers' Market at Mueller
@@ -168,8 +185,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e5cdf41f17e5@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20270110T160000Z
 DTEND:20270110T200000Z
 SUMMARY:Central Matcha at Texas Farmers' Market at Mueller
@@ -187,8 +204,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8fdccd95ec58@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261129T172502Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Luanne's Coffee & Matcha pop-up
@@ -202,7 +219,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:739788416f80@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
+DTSTAMP:20261201T182512Z
 LAST-MODIFIED:20261123T230054Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323

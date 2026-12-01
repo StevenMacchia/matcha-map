@@ -7,17 +7,20 @@ X-WR-CALNAME:Matcha Map: Newnan\, GA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:001bac4bc821@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T122502Z
-DTSTART:20261130T220000Z
-DTEND:20261201T010000Z
-SUMMARY:Crunch Newnan matcha pop-up at Crunch
-LOCATION:Newnan\, GA
-DESCRIPTION:BEATS\, BREWS & GAINS!\nDetails not confirmed yet. Check the br
- and's post before you go.\nMore: https://matchamap.app/e/001bac4bc821/
-URL:https://matchamap.app/e/001bac4bc821/
-STATUS:TENTATIVE
+UID:c63cc78bbb0c@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Flavor & Flow: The Remix / Coffee & Matcha Fest
+LOCATION:Coweta County Fairgrounds & Conference Center\, 275 Pine Road\, Ne
+ wnan\, GA
+DESCRIPTION:Flavor & Flow: The Remix is a FREE 90s/Y2K Coffee & Matcha Fest
+  with local brands\, food trucks\, music\, giveaways & more!\nLikely\, not
+  fully confirmed.\nMore: https://matchamap.app/e/c63cc78bbb0c/
+URL:https://matchamap.app/e/c63cc78bbb0c/
+GEO:33.336040;-84.789673
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

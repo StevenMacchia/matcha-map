@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cafe 86 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5af3dba4915c@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Cafe 86 pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Only TWO days left to catch us at the Edmonds Holiday Market!\n
+ Details not confirmed yet. Check the brand's post before you go.\nMore: ht
+ tps://matchamap.app/e/5af3dba4915c/
+URL:https://matchamap.app/e/5af3dba4915c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

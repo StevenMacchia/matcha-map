@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"shesinvited","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Your community of MPLS-based girlies💁‍♀️ 💗Monthly events to find ur girls, have fun, & feel empowered 11/29: ALL GIRLS THRIFT & MATCHA DAY👇"});
+mmBrandExtra({"v":1,"brand":"shesinvited","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Your community of MPLS-based girlies💁‍♀️ 💗Monthly events to find ur girls, have fun, & feel empowered 12/6 Dolly Parton-Inspired Cowgirl Xmas Party"});

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"matchaful","upcoming":[],"drinks":[{"slug":"chocolate","name":"Chocolate","art":"/art/drinks/chocolate.svg"}],"price":null,"story":"Farm-to-whisk matcha · Ritual Bar Classes & Menu ⤵️"});
+mmBrandExtra(null);

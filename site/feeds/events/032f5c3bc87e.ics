@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Celeste Matcha Haven pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:032f5c3bc87e@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T180004Z
+DTSTART:20261206T160000Z
+DTEND:20261206T200000Z
+SUMMARY:Celeste Matcha Pop-Up at Faherty
+LOCATION:Washington\, VA
+DESCRIPTION:Celeste Matcha Haven brings its Holiday Matcha Menu to Faherty 
+ Mosaic.\nMenu: strawberry\, vanilla\, cookie\, latte\nDetails not confirme
+ d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
+ e/032f5c3bc87e/
+URL:https://matchamap.app/e/032f5c3bc87e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

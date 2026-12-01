@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Lobby Bar & Garden pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1a0db8889222@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Chelsea New Year Pop-Up Shop | Matcha Tasting\, Treats & Local Make
+ rs
+LOCATION:The Lobby Bar & Garden\, 518 West 27th Street\, New York\, NY
+DESCRIPTION:Shop fashion\, handmade jewelry\, flowers\, and art from local 
+ makers at our last Chelsea pop-up of 2026.\nLikely\, not fully confirmed.\
+ nMore: https://matchamap.app/e/1a0db8889222/
+URL:https://matchamap.app/e/1a0db8889222/
+GEO:40.750452;-74.003391
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

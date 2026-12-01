@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:9b0831582f08@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
+DTSTAMP:20261201T182512Z
 LAST-MODIFIED:20261123T203316Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
@@ -23,8 +23,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a71bba436c86@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261129T212502Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261203
 SUMMARY:Joon (Persian matcha and coffee) pop-up
@@ -38,8 +38,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:b91746053805@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261205T153000Z
 DTEND:20261205T180000Z
 SUMMARY:Pilates & Matcha: with The Ethereal x JETSET Pilates
@@ -52,8 +52,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f305c9affc63@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261129T192501Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261130T212501Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:The Matcha Edit pop-up at The Anime Edit
@@ -67,8 +67,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2142362d821d@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T180003Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T180004Z
 DTSTART:20261206T190000Z
 DTEND:20261207T000000Z
 SUMMARY:The Anime Edit Con 2026
@@ -83,40 +83,40 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4e582cf60260@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261129T192501Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261130T212501Z
 DTSTART:20261206T190000Z
 DTEND:20261207T000000Z
 SUMMARY:The Matcha Edit pop-up
 LOCATION:6610 NW 15th Ave\, Miami\, FL
-DESCRIPTION:Liberty City got its own anime con and No Chrono is DJing the o
- pening\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/4e582
- cf60260/
+DESCRIPTION:Liberty City\, who are you pulling up as? Drop your cosplay in 
+ the comments\, tag your con crew\, and grab your tickets through the link 
+ in bio.\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/4e58
+ 2cf60260/
 URL:https://matchamap.app/e/4e582cf60260/
 GEO:25.835086;-80.223210
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:fd2ac6014d82@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261124T181706Z
+UID:b0cea107b5c1@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
-SUMMARY:Wynwood matcha pop-up
+SUMMARY:Matcha Fest pop-up at MatchaFest Miami
 LOCATION:Miami\, FL
-DESCRIPTION:i can’t wait to try every flavor of matcha ever at matchafest
- !! mark ur calendars for december 12 at wynwood marketplace\nDetails not c
- onfirmed yet. Check the brand's post before you go.\nMore: https://matcham
- ap.app/e/fd2ac6014d82/
-URL:https://matchamap.app/e/fd2ac6014d82/
+DESCRIPTION:lotusbiscoffus IS COMING TO MIAMI!\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/b0cea
+ 107b5c1/
+URL:https://matchamap.app/e/b0cea107b5c1/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:010bb3a38a8b@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T122502Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261130T192501Z
 DTSTART:20261212T170000Z
 DTEND:20261212T220000Z
 SUMMARY:Yelp matcha pop-up at Wynwood Marketplace
@@ -129,24 +129,40 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:b0cea107b5c1@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+UID:277b1a8e75d7@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
 DTSTART:20261212T170000Z
 DTEND:20261212T220000Z
-SUMMARY:Matcha Fest pop-up at MatchaFest Miami
-LOCATION:Miami\, FL
-DESCRIPTION:califiafarms is coming to MatchaFest Miami\nMenu: iced matcha l
- atte\nDetails not confirmed yet. Check the brand's post before you go.\nMo
- re: https://matchamap.app/e/b0cea107b5c1/
-URL:https://matchamap.app/e/b0cea107b5c1/
-STATUS:TENTATIVE
+SUMMARY:Keicoffeeand Matcha pop-up at Wynwood Marketplace
+LOCATION:Wynwood Marketplace\, 2250 NW 2nd Ave\, Miami\, FL
+DESCRIPTION:Kei Coffee & Matcha will be popping up at Matcha Fest\nLikely\,
+  not fully confirmed.\nMore: https://matchamap.app/e/277b1a8e75d7/
+URL:https://matchamap.app/e/277b1a8e75d7/
+GEO:25.799277;-80.199124
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:431237426a40@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Wynwood matcha pop-up at Wynwood Marketplace
+LOCATION:Wynwood Marketplace\, 2250 NW 2nd Ave\, Miami\, FL
+DESCRIPTION:i can’t wait to try every flavor of matcha ever at matchafest
+ !! mark ur calendars for december 12 at wynwood marketplace\nLikely\, not 
+ fully confirmed.\nMore: https://matchamap.app/e/431237426a40/
+URL:https://matchamap.app/e/431237426a40/
+GEO:25.799277;-80.199124
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:088b19048bf8@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261129T212502Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Joon (Persian matcha and coffee) pop-up

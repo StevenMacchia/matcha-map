@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:45b499260876@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART:20261212T160000Z
+DTEND:20261212T200000Z
+SUMMARY:Event matcha pop-up at Eden On Wheels
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:December is looking festive at Eden On Wheels\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/45b499260876/
+URL:https://matchamap.app/e/45b499260876/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

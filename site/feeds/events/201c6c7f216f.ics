@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caribe & Co. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:201c6c7f216f@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Caribe & Co. pop-up
+LOCATION:Boston\, MA
+DESCRIPTION:EPISODE 1: Christmas in the Caribbean Cafe Series - Jamaican Bl
+ ack Cake/Christmas Cake Latte\nMenu: cake\, latte\, brown sugar\, cherry\,
+  espresso cold foam\, vanilla\, chocolate\nDetails not confirmed yet. Chec
+ k the brand's post before you go.\nMore: https://matchamap.app/e/201c6c7f2
+ 16f/
+URL:https://matchamap.app/e/201c6c7f216f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

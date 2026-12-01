@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7896f357e6a3@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Equinox: Matcha & Move Class w/ Noble Fat Matcha Bar
+LOCATION:2355 North Lincoln Avenue\, Chicago\, IL
+DESCRIPTION:Bring friends for an upbeat group fitness classes and midday ma
+ tcha pick me up! Noble Fat Matcha Bar x Equinox Group Fitness!\nLikely\, n
+ ot fully confirmed.\nMore: https://matchamap.app/e/7896f357e6a3/
+URL:https://matchamap.app/e/7896f357e6a3/
+GEO:41.924983;-87.647819
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

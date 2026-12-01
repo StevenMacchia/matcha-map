@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:91ef4639fdab@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261205T170000Z
 DTEND:20261205T190000Z
 SUMMARY:Matcha Tasting & Matcha Making Experience at Dov & Company in Arlin
@@ -26,9 +26,9 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:d4afa987f93c@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+UID:113dac5ba552@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261211T160000Z
 DTEND:20261211T180000Z
 SUMMARY:After School Coffee House pop-up
@@ -37,15 +37,31 @@ DESCRIPTION:In celebration of Jones Road Beauty’s arrival in Washington\,
   DC\, After School Coffee House is bringing a touch of seasonal indulgence
   to their Georgetown grand opening.\nMenu: chocolate\nDetails not confirme
  d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
- e/d4afa987f93c/
-URL:https://matchamap.app/e/d4afa987f93c/
+ e/113dac5ba552/
+URL:https://matchamap.app/e/113dac5ba552/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:0001653c8057@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART:20261212T150000Z
+DTEND:20261212T200000Z
+SUMMARY:Little Saigon Social
+LOCATION:Arlington\, VA
+DESCRIPTION:Little Saigon Social is a gathering celebrating Vietnamese cult
+ ure\, nostalgic flavors\, small businesses and the community in DC.\nPrice
+ : free\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/0001653c8057/
+URL:https://matchamap.app/e/0001653c8057/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3d55751f22a6@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261212T150000Z
 DTEND:20261212T200000Z
 SUMMARY:After School Coffee House pop-up
@@ -60,9 +76,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:8e516037be45@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:Jones Road Georgetown Opening
+LOCATION:Arlington\, VA
+DESCRIPTION:Jones Road Beauty marks its Washington\, DC arrival with a Geor
+ getown grand opening at 3207 M St NW.\nMenu: chocolate\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/8e516037be45/
+URL:https://matchamap.app/e/8e516037be45/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:ddc69ea15f3d@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261213T170000Z
 DTEND:20261213T190000Z
 SUMMARY:After School Coffee House pop-up

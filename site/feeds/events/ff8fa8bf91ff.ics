@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boho Gal pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ff8fa8bf91ff@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Love Matcha Workshop
+LOCATION:Boho Gal\, 714 Moreland Ave\, Atlanta\, GA
+DESCRIPTION:An intimate two-hour experience centered around matcha\, self-l
+ ove\, and meaningful connection.\nLikely\, not fully confirmed.\nMore: htt
+ ps://matchamap.app/e/ff8fa8bf91ff/
+URL:https://matchamap.app/e/ff8fa8bf91ff/
+GEO:33.734816;-84.348818
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
