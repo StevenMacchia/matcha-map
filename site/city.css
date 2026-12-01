@@ -55,6 +55,8 @@ html[data-tpl="2"] .pg-main h2 { margin-top: 28px; }
 .cv-acts { margin: 0; }
 .cv-go { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 8px 16px; border-radius: var(--pill); background: var(--accent); border: 2px solid var(--deep); color: var(--accent-ink); font-weight: 800; text-decoration: none; }
 .cv-go:hover { background: var(--edge); }
+/* the shop on the live map: a plain link under Directions */
+.cv-tomap { display: block; padding: 10px 0 0; text-align: center; color: var(--deep); font-weight: 800; }
 
 /* the drawn map */
 .cv-map { margin: 26px 0 0; }
@@ -62,6 +64,10 @@ html[data-tpl="2"] .pg-main h2 { margin-top: 28px; }
 .cv-mapsvg { display: block; width: 100%; height: auto; max-height: 340px; }
 .cv-map-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; padding: 10px 14px; background: var(--panel); border-top: 2px solid var(--line); font-size: 14px; font-weight: 700; }
 .cv-map-go { color: var(--deep); font-weight: 800; }
+/* each dot links to its shop or pop-up on the live map */
+.cv-mapsvg a { cursor: pointer; }
+.cv-mapsvg a:hover g, .cv-mapsvg a:focus-visible g { filter: brightness(.9); }
+.cv-mapsvg a:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
 .cv-key i { display: inline-block; width: 11px; height: 11px; margin: 0 4px 0 8px; vertical-align: -1px; }
 .cv-key .cv-k-s { border-radius: 50%; background: #8CBF7A; border: 2px solid #3E6B33; box-sizing: border-box; }
 .cv-key .cv-k-p { border-radius: 3px; background: #F6B7C7; border: 2px solid #D98CA2; box-sizing: border-box; transform: rotate(45deg) scale(.85); }
