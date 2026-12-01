@@ -18,7 +18,7 @@ export const SAME_KM = 0.3;
 export const PROMOTE = new Set(["confirmed", "likely"]);
 const CONF = ["unsure", "likely", "confirmed"];
 
-export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "evidence", "hours", "pay", "notes"];
+export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "via", "evidence", "hours", "pay", "notes"];
 
 const isUrl = (u) => /^https?:\/\//.test(u || "");
 export const arr = (x) => (Array.isArray(x) ? x : x === undefined || x === null || x === "" ? [] : [x]);
@@ -30,6 +30,7 @@ export function toItem(c, site = null) {
   for (const k of ITEM_FIELDS) if (!empty(c[k])) o[k] = c[k];
   if (o.posts && Object.values(o.posts).every((v) => !v)) delete o.posts;
   o.evidence = [...new Set([c.source_url, ...arr(c.evidence)].filter(isUrl))];
+  if (site) o.via = site; // the reader (ingest/lib/validated.js) travels with the item to promotion
   const why = [site && `found by ${site}`, c.cityInferred && "city inferred from the source", c.approx && "pin at the city centre", c.llm_brand && `model read brand: ${c.llm_brand}`, c.drop && `dropped: ${c.drop}`].filter(Boolean);
   if (why.length) o.notes = [o.notes, ...why].filter(Boolean).join("; ");
   return o;
@@ -138,6 +139,7 @@ export function toCandidate(i, sources = []) {
     all_day: typeof i.all_day === "boolean" ? i.all_day : when.all_day, venue: i.venue || "", address: i.address || "", city: i.city || "", state, zip: i.zip || null,
     lat: ll ? i.lat : null, lng: ll ? i.lng : null, geocode_source: ll ? i.geocode_source || "manual" : null, approx: !!i.approx,
     confidence: CONF.includes(i.confidence) ? i.confidence : "unsure", extracted_by: ["rule", "llm", "manual", "sweep"].includes(i.extracted_by) ? i.extracted_by : "manual",
+    via: i.via || (/(?:^|; )found by ([\w-]+)/.exec(String(i.notes || "")) || [])[1] || "manual", // the reader (ingest/lib/validated.js): the crawler that wrote the item, else a hand item
     posts: i.posts || null, menu: arr(i.menu).length ? arr(i.menu).map((m) => String(m).toLowerCase().slice(0, 40)).slice(0, 8) : [], price: i.price || null,
     description: i.description ? String(i.description).slice(0, 200) : null, image_url: i.image_url || null,
     evidence: [...new Set([source_url, ...arr(i.evidence)].filter(isUrl))], hours: i.hours || null, pay: i.pay || null,
@@ -164,7 +166,7 @@ export function promote(items, existing = [], { sources = [], now = new Date() }
     if (held) { drop(held[1].trim()); continue; }
     const c = toCandidate(i, sources);
     if (c.drop) { drop(c.drop); continue; }
-    if (isSweep(i)) c.extracted_by = "sweep";
+    if (isSweep(i)) { c.extracted_by = "sweep"; c.via = "sweep"; }
     if (Date.parse(c.end || c.start) < new Date(now).getTime() - 86400000) { stats.past++; continue; }
     const q = judge(c);
     if (!q.keep) { drop(q.reason); continue; }

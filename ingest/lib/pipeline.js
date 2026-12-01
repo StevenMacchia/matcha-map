@@ -6,6 +6,7 @@ import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS } from "./write.js";
+import { readerOf, readerOfRaw } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
@@ -17,7 +18,9 @@ export async function itemToCandidates(raw, source, now, handle) {
   const mato = isMatoSource(source.id, source);
   // Rule readings of the text win; a quote-checked model reading (llm.js) fills what they left empty.
   const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || null, hours: rich.hours || c.hours || null, menu: rich.menu.length ? rich.menu : c.llm_menu || [] });
-  return cands.map((c) => ({ ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null }));
+  // via: the reader of this reading (ingest/lib/validated.js), from the raw item when it knows (Graph media, a paste), else from the fields.
+  const viaRaw = readerOfRaw(raw, source);
+  return cands.map((c) => { const o = { ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null }; o.via = viaRaw || readerOf(o); return o; });
 }
 
 // processItems(items, source, {now, handle}) -> { candidates, popupAt }.
@@ -68,6 +71,8 @@ export function dropSuperseded(existing, final) {
 // Geocode, merge with data/events.json, and (unless dry) write. Returns {merged, final}.
 export async function finalize(candidates, { now, geocoder, fetcher = null, liveSourceIds = [], dry = false, sourceIds = null }) {
   const final = [];
+  // A discovery site's find (ingest/lib/discover.js tags it _site) was read by that site, whatever source it was filed under.
+  for (const c of candidates) if (c._site) c.via = c._site;
   // keepCoords: a review item that came with its own pin (a sweep worker read it off the venue page) is not geocoded again.
   for (const c of dedupeCandidates(candidates, now)) final.push(c.keepCoords && c.lat != null ? c : await geocoder.geocode(c));
   if (!dry) geocoder.save();

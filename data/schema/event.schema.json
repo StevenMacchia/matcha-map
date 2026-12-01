@@ -227,6 +227,13 @@
           ],
           "description": "sweep: promoted from a hand-researched data/review/sweep-*.json file."
         },
+        "via": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The reader that produced the reading: graph (an Instagram caption read through the Graph API), graph-ocr (that post's image, no reader yet), a finder or publisher (mato, luma, eventbrite, allevents, meetup, dostuff, ics, website, marketspread, markets, feeds, ownsites ...), sweep, manual or paste (read by hand), series (projected from a rule), hashtag, social-search; null when the record cannot tell. Set where the candidate is made (ingest/lib/pipeline.js, review.js, series.js) and derived for older records (ingest/lib/validated.js readerOf). Not in required: records written before it lack it until their next write."
+        },
         "image": {
           "description": "The post or page photo, with credit; null when the source gives none.",
           "anyOf": [

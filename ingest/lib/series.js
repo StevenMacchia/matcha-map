@@ -77,7 +77,7 @@ export function seriesItemsOf(s, now = new Date(), overrides = readOverrides()) 
       lat: s.lat ?? null, lng: s.lng ?? null, source_url: s.source_url, evidence: s.evidence || [s.source_url],
       description: s.description || null, menu: s.menu || [], price: s.price || null, hours: s.hours || null, pay: s.pay || null,
       image_url: s.image_url || null, posts: s.posts || null, kind: s.kind || null,
-      confidence: s.confidence || "likely", extracted_by: "manual",
+      confidence: s.confidence || "likely", extracted_by: "manual", via: "series", // a date projected from the rule, not a fresh post (ingest/lib/validated.js)
       notes: "series " + s.id + ": " + ruleText(s) + (s.until ? ", until " + s.until : "") + "; " + (s.rule_source || "source states the rule"),
     };
   });
