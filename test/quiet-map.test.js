@@ -63,6 +63,37 @@ test("quiet map: a visitor whose stored choices predate the version gets the def
   assert.deepEqual(plain(run({ "matchamap.filterv": "1", "matchamap.serves": "1" }).out.on()), [true, false]);
 });
 
+test("quiet map: the Show menu leads with pop-ups, matcha places and one cafés switch; the rest folds under More filters", () => {
+  const HTML = fs.readFileSync(new URL("../site/index.html", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const pop = HTML.slice(HTML.indexOf('<div id="show-pop"'), HTML.indexOf('<div class="toasts">'));
+  const more = pop.indexOf('<details class="sp-more" id="sp-more">');
+  assert.ok(more > 0, "a More filters fold");
+  assert.doesNotMatch(pop.slice(more - 30, more + 60), /\bopen\b/, "closed by default");
+  assert.match(pop, /<summary>More filters<\/summary>/);
+  const top = pop.slice(0, more);
+  assert.match(top, /<p class="sp-fixed">Pop-ups<span class="sp-q">always on<\/span><\/p>/, "pop-ups as a plain line, not a box");
+  assert.match(top, /id="show-shops" role="switch"><span>Matcha places<\/span>/);
+  assert.match(top, /id="show-serves" role="switch"><span>Also show cafés with matcha on the menu<\/span>/);
+  assert.equal((top.match(/type="checkbox"/g) || []).length, 2, "two switches above the fold");
+  assert.match(top, /id="sp-place"[^>]*>Next visit</, "Next visit stays");
+  const fold = pop.slice(more);
+  assert.match(fold, /id="show-un"/, "Unconfirmed is still reachable");
+  for (const k of ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"]) assert.match(fold, new RegExp('data-kind="' + k + '"'), k);
+  for (const c of ["matcha", "coffee", "boba", "bakery", "dessert", "other"]) assert.match(fold, new RegExp('data-cat="' + c + '"'), c);
+  assert.doesNotMatch(HTML, /id="show-po"|Pop-up brands only/, "the old switch is gone");
+  assert.doesNotMatch(APP, /show\.po\b|"show-po"/);
+  // the More choices are saved only when one of them is touched, and the fold opens when one differs from the default
+  assert.match(APP, /if \(t\.id === "show-un" \|\| k \|\| c\) \{ try \{ localStorage\.setItem\(SHOW_KEY,/);
+  assert.match(APP, /\$\("sp-more"\)\.open = moreDiff\(\) > 0;/);
+});
+
+test("quiet map: a city view with hidden cafés says so in one line whose Show turns them on for the visit", () => {
+  assert.match(APP, /if \(!servesOn && metro\) \{/);
+  assert.match(APP, /svIn \+ " café" \+ \(svIn === 1 \? "" : "s"\) \+ " with matcha on the menu<\/span>/);
+  const h = APP.slice(APP.indexOf('if (ev.target.closest("[data-sv-show]"))'));
+  assert.match(h, /^if \(ev\.target\.closest\("\[data-sv-show\]"\)\) \{ servesOn = true; syncShow\(\); stage\(700\); refreshEvents\(true\); return; \}/, "on for the visit, nothing written");
+});
+
 test("quiet map: no storage at all still gives the default", () => {
   const { out } = run({}, { noStorage: true });
   assert.deepEqual(plain(out.on()), [true, false]);

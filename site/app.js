@@ -1457,8 +1457,8 @@
   // matcha), each remembered on its own key. The default for everyone (Steven, 2026-12-01: "Default for EVERYONE should
   // be just matcha popups and DEDICATED matcha places"): FILTER_DEFAULT. FILTER_V versions the stored choices: a visitor
   // whose choices predate it (another value or none) starts once from the default, their old keys dropped, and what
-  // they turn on after that is kept. OLD_KEYS are dead keys, removed on every load.
-  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves", OLD_KEYS = [];
+  // they turn on after that is kept.
+  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves";
   var FILTER_DEFAULT = { popups: true, shops: true, serves: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] };
   var shopsOn = FILTER_DEFAULT.shops, servesOn = FILTER_DEFAULT.serves;
   try {
@@ -1466,7 +1466,6 @@
       [SHOPS_KEY, SERVES_KEY, "matchamap.show2"].forEach(function (k) { localStorage.removeItem(k); });
       localStorage.setItem(FILTER_V_KEY, FILTER_V);
     }
-    OLD_KEYS.forEach(function (k) { localStorage.removeItem(k); });
     var sk = localStorage.getItem(SHOPS_KEY), vk = localStorage.getItem(SERVES_KEY);
     if (sk === "0" || sk === "1") shopsOn = sk === "1";
     if (vk === "0" || vk === "1") servesOn = vk === "1";
@@ -1489,33 +1488,36 @@
   // ---------- what counts: kind and category (data/KINDS.md) ----------
   var KINDS = ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"], CATS = ["matcha", "coffee", "boba", "bakery", "dessert", "other"];
   var KIND_WORD = { cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand" };
-  // Default (FILTER_DEFAULT): category matcha, every kind but hosts and venues and tea brands, unconfirmed off.
-  // "Pop-up brands only" keeps kind popup.
+  // Default (FILTER_DEFAULT): category matcha, every kind but hosts and venues and tea brands, unconfirmed off. The
+  // kinds, drinks and Unconfirmed sit under the Show menu's closed "More filters" (2026-12-01, so the rest can still be
+  // found), saved together under SHOW_KEY. The old "Pop-up brands only" switch is gone: the Kinds boxes do the same.
+  var SHOW_KEY = "matchamap.show2";
   function freshShow() {
-    var s = { po: false, un: FILTER_DEFAULT.unconfirmed, k: {}, c: {} };
+    var s = { un: FILTER_DEFAULT.unconfirmed, k: {}, c: {} };
     FILTER_DEFAULT.kinds.forEach(function (k) { s.k[k] = true; });
     FILTER_DEFAULT.drinks.forEach(function (c) { s.c[c] = true; });
     return s;
   }
   var show = freshShow();
   try {
-    var sv = JSON.parse(localStorage.getItem("matchamap.show2") || "null");
+    var sv = JSON.parse(localStorage.getItem(SHOW_KEY) || "null");
     if (sv && Array.isArray(sv.k) && Array.isArray(sv.c)) {
-      show = { po: !!sv.po, un: sv.un === true, k: {}, c: {} };
+      show = { un: sv.un === true, k: {}, c: {} };
       sv.k.forEach(function (k) { if (KINDS.indexOf(k) >= 0) show.k[k] = true; });
       sv.c.forEach(function (c) { if (CATS.indexOf(c) >= 0) show.c[c] = true; });
     }
   } catch (e) { /* ignore */ }
   function unplaced(e) { return e.confidence === "unsure" && !e.venue && !e.address; }
-  function passesShow(o) {
-    var k = o.kind || "popup";
-    return (show.po ? k === "popup" : !!show.k[k]) && !!show.c[o.category || "matcha"];
-  }
-  // How many choices differ from the default (the badge number).
-  function showDiff() {
-    var d = freshShow(), n = (show.po ? 1 : 0) + (!!show.un !== d.un ? 1 : 0) + (shopsOn !== FILTER_DEFAULT.shops ? 1 : 0) + (servesOn !== FILTER_DEFAULT.serves ? 1 : 0);
-    if (!show.po) KINDS.forEach(function (k) { if (!!show.k[k] !== !!d.k[k]) n++; });
+  function passesShow(o) { return !!show.k[o.kind || "popup"] && !!show.c[o.category || "matcha"]; }
+  // How many choices differ from the default: the badge number, and moreDiff() for the ones under More filters.
+  function moreDiff() {
+    var d = freshShow(), n = !!show.un !== d.un ? 1 : 0;
+    KINDS.forEach(function (k) { if (!!show.k[k] !== !!d.k[k]) n++; });
     CATS.forEach(function (c) { if (!!show.c[c] !== !!d.c[c]) n++; });
+    return n;
+  }
+  function showDiff() {
+    var n = moreDiff() + (shopsOn !== FILTER_DEFAULT.shops ? 1 : 0) + (servesOn !== FILTER_DEFAULT.serves ? 1 : 0);
     return n;
   }
   function kindWord(o) { return KIND_WORD[o.kind] ? "<span class=\"kindword\">" + KIND_WORD[o.kind] + "</span>" : ""; }
@@ -1924,6 +1926,13 @@
       var cap = 80, more = shopsIn.length - cap;
       html += headHTML(shopsWords(shopsIn), 0, "shophead") + rowsHTML(shopsIn.slice(0, cap)) + (more > 0 ? "<li class=\"shopnote\">+" + more + " more · zoom in</li>" : "");
     }
+    // Cafés with matcha on the menu are off by default (2026-12-01). A city view says how many it holds in one line whose
+    // Show turns them on for this visit (the Show menu's switch is the saved choice); never the whole block.
+    if (!servesOn && metro) {
+      var svIn = 0;
+      state.shops.forEach(function (it) { if (it.serves && inView(it.ll)) svIn++; });
+      if (svIn) html += "<li class=\"svnote\"><span>" + svIn + " café" + (svIn === 1 ? "" : "s") + " with matcha on the menu</span><span aria-hidden=\"true\"> · </span><button type=\"button\" class=\"linkbtn\" data-sv-show aria-label=\"Show " + svIn + " café" + (svIn === 1 ? "" : "s") + " with matcha on the menu\">Show</button></li>";
+    }
     // Brands last, never above a shop (2026-11-23): most followed first, three rows until "Show all".
     if (brands.length) {
       var MC = window.MatchaCards, bs = MC && MC.brandSection && MC.brandSection(brands, { open: brandsAll, row: function (it) { return rowHTML(it); } });
@@ -2041,6 +2050,7 @@
   $("list").addEventListener("click", function (ev) {
     if (ev.target.closest("[data-clear-ap]")) { state.apCity = ""; renderList(false); return; }
     if (ev.target.closest("[data-brands-all]")) { brandsAll = !brandsAll; renderList(false); flushList(); var ba = document.querySelector("#list [data-brands-all]"); if (ba) ba.focus(); return; }
+    if (ev.target.closest("[data-sv-show]")) { servesOn = true; syncShow(); stage(700); refreshEvents(true); return; } // for this visit, not saved
     var ap = ev.target.closest("[data-ap-open]");
     if (ap) { var k = ap.getAttribute("data-ap-open"); apOpen[k] = !apOpen[k]; renderList(false); flushList(); var again = document.querySelector("#list [data-ap-open=\"" + k.replace(/"/g, "") + "\"]"); if (again) again.focus(); return; }
     var b = ev.target.closest("button[data-key]");
@@ -2445,11 +2455,10 @@
   // ---------- show: which kinds and categories ----------
   var showBtn = $("show-btn"), showPop = $("show-pop");
   function syncShow() {
-    $("show-po").checked = show.po;
     $("show-un").checked = !!show.un;
     $("show-shops").checked = shopsOn;
     $("show-serves").checked = servesOn;
-    showPop.querySelectorAll("[data-kind]").forEach(function (i) { i.checked = !!show.k[i.getAttribute("data-kind")]; i.disabled = show.po; i.parentNode.classList.toggle("off", show.po); });
+    showPop.querySelectorAll("[data-kind]").forEach(function (i) { i.checked = !!show.k[i.getAttribute("data-kind")]; });
     showPop.querySelectorAll("[data-cat]").forEach(function (i) { i.checked = !!show.c[i.getAttribute("data-cat")]; });
     var n = showDiff(), badge = $("show-n");
     badge.hidden = n === 0;
@@ -2461,7 +2470,8 @@
     showPop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) + "px";
     showPop.style.top = (r.bottom + 6) + "px";
   }
-  function openShow() { syncPlaceRow(); showPop.hidden = false; showBtn.setAttribute("aria-expanded", "true"); placeShow(); animOnce(showPop, "pop-in"); }
+  // More filters opens closed, unless a choice inside it differs from the default (so the visitor sees why)
+  function openShow() { syncPlaceRow(); $("sp-more").open = moreDiff() > 0; showPop.hidden = false; showBtn.setAttribute("aria-expanded", "true"); placeShow(); animOnce(showPop, "pop-in"); }
   function closeShow(back) {
     if (showPop.hidden) return;
     showPop.hidden = true; showBtn.setAttribute("aria-expanded", "false");
@@ -2472,18 +2482,18 @@
   $("show-reset").addEventListener("click", function () {
     show = freshShow();
     shopsOn = FILTER_DEFAULT.shops; servesOn = FILTER_DEFAULT.serves;
-    try { localStorage.removeItem("matchamap.show2"); localStorage.removeItem(SHOPS_KEY); localStorage.removeItem(SERVES_KEY); } catch (e) { /* ignore */ }
+    try { localStorage.removeItem(SHOW_KEY); localStorage.removeItem(SHOPS_KEY); localStorage.removeItem(SERVES_KEY); } catch (e) { /* ignore */ }
     syncShow(); closeCard(true); refreshEvents(true);
   });
   showPop.addEventListener("change", function (ev) {
     var t = ev.target, k = t.getAttribute("data-kind"), c = t.getAttribute("data-cat");
-    if (t.id === "show-po") show.po = t.checked;
-    if (t.id === "show-un") show.un = t.checked;
     if (t.id === "show-shops") { shopsOn = t.checked; try { localStorage.setItem(SHOPS_KEY, shopsOn ? "1" : "0"); } catch (e) { /* ignore */ } }
     if (t.id === "show-serves") { servesOn = t.checked; try { localStorage.setItem(SERVES_KEY, servesOn ? "1" : "0"); } catch (e) { /* ignore */ } }
+    if (t.id === "show-un") show.un = t.checked;
     if (k) { if (t.checked) show.k[k] = true; else delete show.k[k]; }
     if (c) { if (t.checked) show.c[c] = true; else delete show.c[c]; }
-    try { localStorage.setItem("matchamap.show2", JSON.stringify({ po: show.po, un: !!show.un, k: Object.keys(show.k), c: Object.keys(show.c) })); } catch (e) { /* ignore */ }
+    // the More filters choices are saved only once one of them is touched, so the default can move under a visitor who never did
+    if (t.id === "show-un" || k || c) { try { localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, k: Object.keys(show.k), c: Object.keys(show.c) })); } catch (e) { /* ignore */ } }
     syncShow();
     closeCard(true);
     refreshEvents(true);
@@ -2647,7 +2657,6 @@
     if (past && !state.recent) { state.recent = true; dates = true; }
     if (!passesShow(e)) {
       var k = e.kind || "popup";
-      if (show.po && k !== "popup") show.po = false;
       show.k[k] = true; show.c[e.category || "matcha"] = true; kinds = true;
     }
     if (ev && !show.un && unplaced(e)) { show.un = true; kinds = true; }
@@ -2655,7 +2664,7 @@
     var what = dates && kinds ? "every date and kind" : dates ? (past ? "recent pop-ups" : "every date") : "every kind";
     oops("Showing " + what + " for this link.", ["Undo", function () {
       state.chip = was.chip; state.day = was.day; state.recent = was.recent; state.only = was.only;
-      var sv = JSON.parse(was.show); show.po = sv.po; show.un = sv.un; show.k = sv.k; show.c = sv.c;
+      var sv = JSON.parse(was.show); show.un = sv.un; show.k = sv.k; show.c = sv.c;
       syncChips(); syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
   }

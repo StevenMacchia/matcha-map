@@ -91,7 +91,7 @@ test("serves: the list row says Matcha on the menu where the row shows its kind,
 test("serves: the Show switch sits under Storefronts, is off by default and is saved on its own key", () => {
   const i = HTML.indexOf('id="show-shops"'), j = HTML.indexOf('id="show-serves"');
   assert.ok(i > 0 && j > i, "under the Storefronts switch");
-  assert.match(HTML, /<label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Matcha on the menu<\/span><\/label>/);
+  assert.match(HTML, /<label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Also show cafés with matcha on the menu<\/span><\/label>/);
   const fresh = run({});
   assert.deepEqual(fresh.keys, ["matchamap.shops", "matchamap.serves"]);
   assert.deepEqual(fresh.on(), [true, false], "matcha places on, matcha on the menu off by default");

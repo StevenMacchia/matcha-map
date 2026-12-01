@@ -81,13 +81,15 @@
 <div id="show-pop" class="show-pop" role="group" aria-label="What to show" hidden>
   <p class="sp-h" id="sp-map">On the map</p>
   <div role="group" aria-labelledby="sp-map">
-  <label class="sw"><input type="checkbox" id="show-shops" role="switch"><span>Storefronts</span></label>
-  <label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Matcha on the menu</span></label>
-  <label class="sw"><input type="checkbox" id="show-po" role="switch"><span>Pop-up brands only</span></label>
-  <label class="sw"><input type="checkbox" id="show-un" role="switch"><span>Unconfirmed</span></label>
+  <p class="sp-fixed">Pop-ups<span class="sp-q">always on</span></p>
+  <label class="sw"><input type="checkbox" id="show-shops" role="switch"><span>Matcha places</span></label>
+  <label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Also show cafés with matcha on the menu</span></label>
   </div>
   <p class="sp-h" id="sp-place" hidden>Next visit</p>
   <div class="sp-place" id="sp-place-row" role="group" aria-labelledby="sp-place" hidden><span id="sp-place-l"></span><button type="button" id="place-forget" class="linkbtn">Forget</button></div>
+  <details class="sp-more" id="sp-more">
+  <summary>More filters</summary>
+  <label class="sw"><input type="checkbox" id="show-un" role="switch"><span>Unconfirmed</span></label>
   <p class="sp-h" id="sp-kind">Kinds</p>
   <div role="group" aria-labelledby="sp-kind">
   <label><input type="checkbox" data-kind="popup"><span>Pop-ups</span></label>
@@ -106,6 +108,7 @@
   <label><input type="checkbox" data-cat="dessert"><span>Dessert</span></label>
   <label><input type="checkbox" data-cat="other"><span>Other</span></label>
   </div>
+  </details>
   <p class="sp-foot"><button type="button" id="show-reset" class="linkbtn">Reset</button></p>
 </div>
 <div class="toasts">
