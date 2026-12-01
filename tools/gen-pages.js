@@ -230,12 +230,13 @@ export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stri
 // ---- html ----
 // The follow line under every page's footer: our own Instagram, a few words, a plain link (seo-lib hashes plain pages without it, so adding it moved no lastmod).
 export const FOLLOW_HTML = `<p class="pg-follow">Follow <a href="${INSTAGRAM_URL}" rel="noopener">@${INSTAGRAM_HANDLE}</a> on Instagram for <span>new pop-ups.</span></p>`;
-export const CITY_CSS_V = 3; // bump when site/city.css changes (the file is cached)
+export const CITY_CSS_V = 4; // bump when site/city.css changes (the file is cached)
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; manifest-src 'self'; connect-src 'self' https://cloudflareinsights.com";
 
 // image: a page's own share card (a city card from `npm run weekend`); the site card otherwise.
 // seo: the page's data summary for the gate ("u1 s0 b2 n3"), written on <html> as data-seo (docs/SEO-RULES.md, rule 1).
-export function shell({ title, desc, canonical, ld = [], body, image, noindex = false, seo = "", tpl2 = false, foot = "" }) {
+// mapHref: where the header's "Open the map" goes; "/" unless a page says (a city page sends it to its own city, tagged, docs/METRICS.md).
+export function shell({ title, desc, canonical, ld = [], body, image, noindex = false, seo = "", tpl2 = false, foot = "", mapHref = "/" }) {
   const og = image || `${SITE_URL}/og.png`;
   return `<!doctype html>
 <html lang="en" class="pg"${seo ? ` data-seo="${esc(seo)}"` : ""}${tpl2 ? ' data-tpl="2"' : ""}>
@@ -271,7 +272,7 @@ ${noindex ? "" : `<meta name="twitter:title" content="${esc(title)}">
 ${tpl2 ? `<link rel="stylesheet" href="/city.css?v=${CITY_CSS_V}">\n` : ""}${ld.map(ldScript).join("\n")}
 </head>
 <body class="pg">
-<header class="pg-top" data-boiler><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="/">Open the map</a></header>
+<header class="pg-top" data-boiler><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="${mapHref}">Open the map</a></header>
 <main class="pg-main">
 ${body}
 </main>
@@ -628,7 +629,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
     const v2 = cityBodyV2(H, { c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED, eventArt: d.eventArt, art: d.artIndex });
-    html = shell({ ...args, body: v2, tpl2: true });
+    html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}` });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys) };

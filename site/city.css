@@ -9,6 +9,8 @@ html[data-tpl="2"] .pg-main { padding-bottom: 88px; }
 .cv-hero .pg-intro { color: var(--muted); font-weight: 700; }
 .cv-hero .pg-sub { line-height: 1.4; margin: 12px 0 8px; }
 .cv-hero .pg-sub .pg-btn { background: var(--accent); border-color: var(--deep); color: var(--accent-ink); font-weight: 800; }
+/* the one way into the map at the top of the page: a full finger-sized button, the same look as Directions */
+.cv-hero .pg-sub .pg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 22px; font-size: 16px; }
 .cv-hero-art { margin: 0 -18px; line-height: 0; }
 .cv-sky { width: 100%; height: auto; max-height: 190px; display: block; }
 @media (min-width: 760px) { .cv-hero { grid-template-columns: 1.15fr 1fr; padding: 26px 0 0 28px; gap: 8px; } .cv-hero-art { margin: 0; align-self: end; } .cv-sky { max-height: none; } }

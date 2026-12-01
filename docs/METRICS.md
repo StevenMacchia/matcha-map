@@ -11,7 +11,7 @@ Branch `claude/lane-metrics-962e28`, not deployed. Dashboard at `/m/` (noindex, 
 
 ## City pages to the map
 
-Every link from a city page into the map carries `from=city:<slug>` (`/?city=raleigh-nc&from=city:raleigh-nc`, `/?event=<id>&from=...`, `/?shop=<id>&from=...`; built by `toMap()` in `tools/city-v2.js`). Without the tag a map open from a city page is a plain home view with referrer `(this site)`, indistinguishable from any other.
+Every link from a city page into the map carries `from=city:<slug>` (`/?city=raleigh-nc&from=city:raleigh-nc`, `/?event=<id>&from=...`, `/?shop=<id>&from=...`; built by `toMap()` in `tools/city-v2.js`; the header's "Open the map" on a city page goes to `/?city=<slug>&from=city:<slug>` too). `test/city-map-links.test.js` checks every committed city page. Without the tag a map open from a city page is a plain home view with referrer `(this site)`, indistinguishable from any other.
 
 - **Page view row**: when the URL has `from` in exactly that shape (`city:` and a slug of lowercase letters, digits and hyphens, at most 60), the row gets one more field, `f`. Any other value is dropped, so the field never holds text a visitor typed. Rows without the tag are unchanged.
 - **Tap row**: `site/metrics.js` reads the same tag from the map's URL once at load and sends it as `f` with every tap of that visit; `/api/ev` keeps it only in the same shape and stores it as `f` on the tap row.
