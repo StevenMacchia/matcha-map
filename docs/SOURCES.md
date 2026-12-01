@@ -1746,25 +1746,36 @@ The next 100 largest target cities that still had no host row after hosts lane 5
 <!-- hosts-lane-7:start -->
 ### Hosts lane 7: target cities 501 to 600 (2026-12-01)
 
-The next 100 largest target cities that still had no host row after hosts lane 6 (populations about 28,821 down to 10,837, small towns across 19 states, heavy on Maine, South Dakota, Nebraska, Mississippi, New Hampshire, West Virginia and Vermont), worked in batches of 25, largest first (2 of 4 batches so far, through Westbrook, ME). 17 hosts in 16 cities joined `data/hosts.json` and 25 feeds in 21 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+The next 100 largest target cities that still had no host row after hosts lane 6 (populations about 28,821 down to 10,837, small towns across 19 states, heavy on Maine, South Dakota, Nebraska, Mississippi, New Hampshire, West Virginia and Vermont), worked in batches of 25, largest first (3 of 4 batches so far, through Yankton, SD). 27 hosts in 26 cities joined `data/hosts.json` and 32 feeds in 28 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
+| Aberdeen, MD | none | none |
 | Aberdeen, SD | none | Hub City Radio; Aberdeen Insider |
+| Ammon, ID | none | none |
 | Auburn, ME | none | none |
+| Augusta, ME | none | Centralmaine.com |
+| Beckley, WV | none | none |
 | Bedford, NH | none | none |
 | Biddeford, ME | Heart of Biddeford (@heartofbiddeford, website) | none |
 | Brandon, MS | none | none |
 | Brookings, SD | Brookings Farmers Market (@brookingsfarmersmarket); Downtown at Sundown (@downtownatsundownsd, website) | Brookings Register |
 | Brunswick, ME | Brunswick-Topsham Land Trust (@brunswicktopsham, website) | The Times Record |
 | Clinton, MS | none | The Clinton Courier |
+| Colchester, VT | none | none |
 | Columbus, NE | none | Columbus Telegram |
+| Cumberland, MD | Allegany Mountain Fresh Farmers Markets (@alleganycountyfarmersmarket, website) | none |
 | Dickinson, ND | none | none |
 | Dodge City, KS | none | none |
+| Elko, NV | none | none |
+| Fairmont, WV | Main Street Fairmont (@mainstreetfairmont, website) | none |
 | Fernley, NV | none | none |
 | Frankfort, KY | Franklin County Farmers' Market (@franklincountyfarmersmarket, website) | The State Journal |
 | Fremont, NE | none | none |
+| Gallup, NM | none | none |
 | Garden City, KS | Garden City Downtown Vision (@gcdowntown_vision, website) | Western Kansas News |
+| Goffstown, NH | none | none |
+| Gorham, ME | The Rebel Market (@rebelmarketmaine, website) | The Gorham Times |
 | Greenbelt, MD | Greenbelt Farmers Market (@greenbelt.farmersmarket, website) | none |
 | Greenville, MS | none | none |
 | Hammond, LA | Hammond Downtown Development District (@downtownhammondla, website) | The Lion's Roar |
@@ -1772,11 +1783,17 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Henderson, KY | none | The Hendersonian |
 | Horn Lake, MS | none | none |
 | Hudson, NH | none | none |
+| Hyattsville, MD | none | Hyattsville Wire |
+| Jamestown, ND | The Arts Center Jamestown (@jamestownarts, website) | The Jamestown Sun |
 | Keene, NH | none | My Keene Now; The Keene Sentinel |
+| La Vista, NE | none | none |
+| Laconia, NH | The Market at Weirs (@themarketatweirs, website) | none |
 | Lincoln, RI | none | none |
 | Londonderry, NH | none | none |
+| Los Lunas, NM | none | none |
 | Madison, MS | none | none |
 | Mandan, ND | none | none |
+| Martinsburg, WV | none | none |
 | Mesquite, NV | none | Mesquite Local News |
 | Middletown, DE | none | none |
 | Moscow, ID | none | none |
@@ -1791,15 +1808,23 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 | Portsmouth, NH | none | none |
 | Rock Springs, WY | Downtown Rock Springs (@downtownrswy, website) | SweetwaterNOW |
 | Ruston, LA | Ruston Farmers Market (@rustonfarmersmarket) | Lincoln Parish Journal |
+| Saco, ME | Saco Farmers' Market (@sacofarmersmarket, website) | none |
 | Sanford, ME | Sanford Farmers' Market (@sanfordfarmersmarket, website) | Sanford Springvale News |
 | Scarborough, ME | none | none |
+| Sheridan, WY | Downtown Sheridan Association (@downtownsheridanwy, website) | The Sheridan Press |
 | Slidell, LA | none | none |
 | South Burlington, VT | none | none |
 | South Portland, ME | none | none |
+| Sunland Park, NM | Ardovino's Desert Crossing (@ardovinosdc, website) | none |
 | Watertown, SD | none | none |
+| Waterville, ME | none | none |
+| Weirton, WV | none | Weirton Daily Times |
 | Westbrook, ME | Discover Downtown Westbrook (@downtownwestbrook, website) | none |
+| Westminster, MD | Downtown Westminster Farmers' Market (@westminsterfrmsmrkt, website) | none |
 | Wheeling, WV | Public Market (@publicmarketwv, website) | Weelunk; The Intelligencer |
 | Williston, ND | Williston Downtowners Association (@willistondt, website) | KEYZ Radio |
+| Windham, ME | none | none |
+| Yankton, SD | Market at the Meridian (@marketatthemeridian, website) | WNAX |
 
 #### Not filled (hosts lane 7)
 - Pearl, MS (hosts lane 7, 2026-12-01): Doris Berry Farmers Market at 3615 1/2 Hwy 80 East (a family-run produce stand open daily, single operator, no handle; the city's page answers 404), FoodeesFest at the Outlets of Mississippi (traveling festival, October 2-4, 2026) and Vintage Market Days at the Clyde Muse Center (franchise show, October 9-11, 2026), both annual; no city market, night market or brewery series found, and the atpearl.com markets are the Pearl in San Antonio; no feed found (no Pearl-based outlet, Patch answers 404)
@@ -1836,6 +1861,21 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 - Portsmouth, NH (hosts lane 7, 2026-12-01): Portsmouth Farmers' Market at the Municipal Complex lot, 1 Junkins Avenue (Saturdays 8am-noon, May 2 to October 31, 2026, run by Seacoast Eat Local, whose seacoasteatlocal account is shared with its Dover, Exeter and Durham markets, as lane 6 found for Dover), Form + Function Artisan Fair and Night Market at 3S Artspace, 319 Vaughan Street (annual, November 14-15), a 2023 Great Rhythm pop-up (one date); no feed found (seacoastonline.com Arc path and /feed/ 404, fosters.com /feed/ 404, Patch unverified)
 - North Platte, NE (hosts lane 7, 2026-12-01): North Platte Farmers Market at Parkade Plaza (Tuesdays, Thursdays and Saturdays June to October per a LocalHarvest listing last updated January 2025; no operator page or handle), Original Farmer's Market at 1501 S Dewey (page answers 403), Triple Bee Flea Market and Pals Brewing's festival (weak or annual); feed only (North Platte Bulletin; KNOP and the Telegraph unverified)
 - South Burlington, VT (hosts lane 7, 2026-12-01): South Burlington Farmers Market at 1223 Airport Drive on the airport recreation path (first season in 2026, Fridays 5-7pm on June 12, 26, July 10, 24, August 7, 21, September 4 and 18, run by Recreation and Parks, whose sbrecdept account is the department's), SB Nite Out food trucks at Veterans Memorial Park (parks account), FleaNearMe Thrift Market at the DoubleTree (October 3, 2026, promoter one-off), Illuminate Vermont (annual); the Burlington Winter Farmers Market is Burlington; no feed written (VTDigger is statewide, Seven Days is Burlington and already listed)
+- Hyattsville, MD (hosts lane 7, 2026-12-01): Hyattsville Farmers Market (city-run, no 2026 information found, city account only), SoHy Co-op (handle sohy_coop in a 2021 story snippet only, no 2026 market evidence), Hyattsville Winter Market (search snippet only); Denizens Brewing and Maryland Meadworks are in Riverdale Park and Brentwood; feed only (Hyattsville Wire)
+- Elko, NV (hosts lane 7, 2026-12-01): Elko Farmers Market at Sherman Station (Saturdays June to September per directories, no operator page or handle), Elko Downtown Business Association market (stale, elkodowntown.org answers 403), Food Truck Fridays and Beats and Bites (food truck series with no handle); no feed found (elkodaily.com robots.txt disallows our agent and /feed/ answers 429)
+- Gallup, NM (hosts lane 7, 2026-12-01): ArtsCrawl downtown (second Saturdays through October 10, 2026, posted under the tourism office's visitgallup account), Gallup Farmers' Market (conflicting addresses in directories, no site or handle); no feed found (the Gallup Independent has closed, gallupsun.com /feed/ 404; KRQE is Albuquerque)
+- Ammon, ID (hosts lane 7, 2026-12-01): Nights in Ammon market at McCowin Park (Idaho Falls Farmers Market's Wednesday evening market, 2023-24 dates only, no handle of its own), Ammon Arts artisan market (a 2019 Facebook-only listing); no feed written (East Idaho News and Local News 8 are Idaho Falls, the latter already listed)
+- Los Lunas, NM (hosts lane 7, 2026-12-01): Los Lunas Farmers' Market at 3447 Lambros Circle (Tuesdays 4-7pm per the ShareNM listing; Facebook page only, no site or Instagram); no night market or makers market found; no feed found (news-bulletin.com robots.txt disallows our agent)
+- Windham, ME (hosts lane 7, 2026-12-01): Windham Farmers' Market on Turning Leaf Drive (Saturdays per snippets; no site or handle, the mainefarmersmarkets.org page answers 404); no brewery or makers series found; no feed written (the Press Herald is Portland and already listed)
+- Augusta, ME (hosts lane 7, 2026-12-01): Augusta Farmers' Market at Mill Park (Tuesdays; its Instagram link goes to a single post, no profile handle), Ritual Market (shopritualmaine on ritualmaine.com, but a roaming Kennebec Valley organizer: Augusta Waterfront Park May 10, 2026, then Winthrop, Gardiner and other towns, so no row), Maine Night Treasures at Mill Park (August 8, 2026, one snippet); feed only (Centralmaine.com, the Kennebec Journal)
+- Martinsburg, WV (hosts lane 7, 2026-12-01): Martinsburg Farmers Market at the Roundhouse (Saturdays, city-run, no handle found; the city site answers 403), Amani Brewing at 654 Ropp Drive (handle amanibrewing on amani-co.com, but the only vendor event on the readable page is a Black Friday vendor afternoon, November 27, 2026; the researcher's 'several markets a year' could not be read, so no row), Main Street Martinsburg (handle mainstreetmartinsburg_ on its site, annual festivals only); no feed found (The Journal /feed/ 429; ObserverWV is Shepherdstown)
+- Goffstown, NH (hosts lane 7, 2026-12-01): no farmers market or recurring vendor series found; Goffstown Main Street Program (handle goffstownmainstreet on goffstownmainstreet.org, events are the Pumpkin Regatta, Shop Small Saturday, Friday Night Lights and First Night, all annual); no feed found (goffstownnews.com /feed/ 404, Patch unverified)
+- Aberdeen, MD (hosts lane 7, 2026-12-01): Second Saturdays Farmers Market at Festival Park (run by the town with Aberdeen Main Street, no 2026 confirmation, Main Street site links Facebook only; aberdeenmd.gov and aberdeenmainstreetmd.com unreadable); no feed found (Patch 404, The Aegis fails to connect)
+- Weirton, WV (hosts lane 7, 2026-12-01): Second Saturdays at the Weirton Event Center (run by the Top of West Virginia visitors bureau, season ended September 12, 2026, no handle on the pages read), Weirton Food Truck Festival (annual, Facebook only), Weirton farmers market (stale directory listings); feed only (Weirton Daily Times)
+- Colchester, VT (hosts lane 7, 2026-12-01): Colchester Fall Market (annual, run by the town at 80 Dick Mazza Dr, town account), Wednesday farmers market at Burnham Library (no presence of its own); no feed found (Colchester Sun /feed/ 404; VTDigger is statewide)
+- Waterville, ME (hosts lane 7, 2026-12-01): Downtown Waterville Farmers' Market (Thursdays, Head of Falls Park in summer and Chace Forum in winter; watervillefarmersmarket.org answers 403 to our agent, so the Instagram link the researcher saw there could not be read, and no other page prints a handle), Made: Maine Makers Market at Ticonic Gallery, 93 Main St (seasonal; the ticonicgalleryandstudios handle sits on an unlabelled icon on a Waterville Creates page), Waterville Food Truck Park (Facebook only); no feed written (Centralmaine.com is listed under Augusta)
+- La Vista, NE (hosts lane 7, 2026-12-01): La Vista Local Market at City Centre (city-run, June 27, July 25 and August 22, 2026, city account only; the city site offers iCalendar and RSS feeds of city events), Last Friday Night Markets (a 2025 listing), Kros Strain Brewing (no vendor series); no feed written (WOWT and KMTV are Omaha)
+- Beckley, WV (hosts lane 7, 2026-12-01): Uptown Farmers' Market (Facebook only under Beckley Events, latest schedule 2025), the Downtown Market at 101 Main St (indoor storefront, no site), Second Saturdays (chamber-run); no handle anywhere; no feed written (The Register-Herald search RSS 429; WOAY is Oak Hill)
 
 #### Skipped, and why (hosts lane 7)
 - Wheeling Heritage (Wheeling, WV): handle wheelingheritage on wheelingheritage.org, which runs Handmade Holiday, a one-day juried makers market of about 55 vendors at the Wheeling Artisan Center, 1400 Main Street (December 5, 2026, 10am-3pm, $55 a booth); annual, so no row. Centre Market, 2200 Market St: centremarket.org prints no Instagram and its /events/?ical=1 (13 events) lists shop classes and wine tastings, not vendor markets; Wheeling Farmers Market (a 2021 tourism listing, no handle), Glen Dale Farmers Market (Glen Dale, Wednesdays 3-6pm in 2026), FunFest Fridays at Wheeling Park (a 2022 snippet, parks account)
@@ -1852,6 +1892,10 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 - Downtown at Sundown (Brookings) is written although it is a concert series, because its own site puts local retail and food vendors on every night and takes vendor applications; the Aberdeen Downtown Association concerts (lane 7 batch 1) had no vendor line and were not
 - Greenbelt Online feed (Greenbelt, MD): parses but its newest item is 61 days old, just over the 60-day rule; Greenbelt News Review /feed/ carries one 2025 item; both left out, so Greenbelt has a host and no feed
 - Metro, regional and statewide feeds not written: KFYR and KX News (Bismarck, for Mandan), Dakota News Now (Sioux Falls, for Brookings), Press Herald and WMTW (Portland, for Scarborough, Biddeford, Westbrook and Auburn; the Press Herald is already listed), Sun Journal (Lewiston, already listed, for Auburn), VTDigger (statewide, for South Burlington), Central Nebraska Today (Kearney, for Hastings), WOWT and KMTV (Omaha, for Papillion), 103GBF-style regional stations; the Rock Springs Rocket-Miner search RSS returns the wyomingnews.com results already listed under Cheyenne
+- Organization and venue accounts kept as hosts this batch because the market is their own recurring series: Downtown Sheridan Association (3rd Thursday Street Festival), Main Street Fairmont (Hometown Markets), The Arts Center Jamestown (Downtown Arts Market), Ardovino's Desert Crossing (its Saturday farmers market), Allegany Farmers Market Association (three markets), The Rebel Market (three shows at one Gorham farm). Left out: Ritual Market (shopritualmaine, Augusta), a roaming Kennebec Valley organizer with one Augusta date a year; Amani Brewing (amanibrewing, Martinsburg), one Black Friday vendor afternoon on its readable page; Main Street Martinsburg (mainstreetmartinsburg_) and Goffstown Main Street Program (goffstownmainstreet), annual events only
+- Waterville Farmers Market (Waterville, ME): watervillefarmersmarket.org answers 403 to our agent although the researcher's fetcher read an Instagram footer link there; left in notFound with that reason, the first candidate for a later pass that can read the site
+- City, parks, tourism or chamber accounts only: Hyattsville Farmers Market (city), Martinsburg Farmers Market (city), La Vista Local Market (city), Colchester Fall Market (town), Gallup ArtsCrawl (visitgallup), Weirton Second Saturdays (visitors bureau), Beckley Second Saturdays (chamber), Aberdeen MD Second Saturdays (town and Main Street, Facebook only), Sunland Park Gateway market (cityofsunlandpark), Whitney Commons Farmer & Artisan Market Sheridan (visitsheridan)
+- Metro, regional and statewide feeds not written: El Paso Matters and KRQE (for Sunland Park and Gallup), East Idaho News (Idaho Falls, for Ammon), Dominion Post (Morgantown, already listed, for Fairmont), ObserverWV (Shepherdstown, for Martinsburg), WOAY (Oak Hill, for Beckley), WOWT and KMTV (Omaha, for La Vista), VTDigger (statewide, for Colchester), Press Herald (Portland, already listed, for Windham, Gorham and Saco), sheridanwyoming.com (a travel guide site; The Sheridan Press was written instead), Carroll County Times (Baltimore Sun, returns HTML)
 
 #### Candidates that failed the code check (hosts lane 7)
 - Dodge City Daily Globe feed and Garden City Telegram feed: robots.txt disallows our agent
@@ -1865,6 +1909,9 @@ The next 100 largest target cities that still had no host row after hosts lane 6
 - fernleyreporter.com/rss/articles: HTTP 403; hastingstribune.com and hammondstar.com search RSS: HTTP 429; thepublicopinion.com (Watertown): robots.txt disallows our agent; watertownpublicopinion.com, valleybreeze.com /feed, seacoastonline.com (Arc path and /feed/), fosters.com: 404; sarpycountynews.com, mandannews.com, theothersideofvermont.com: fetch fails
 - journaltribune.com feed (Biddeford): newest item September 2019; rustondailyleader.com /feed/: one item from March 2026; downtownwestbrook.com/feed/: HTTP 500
 - brunswickdowntown.org (two pages): connect timeout on two fetches; keenefarmersmarket.com: a consent stub with no content; brookingsfarmersmarket.com home and /events, rustonfarmersmarket.org home: 0 dated lines to our reader, so those rows have no schedule page; heartofbiddeford.org/downtown-events/: 0 dated lines, so the row reads the home page widget; the Locable .ics export on downtownrs.com and the Squarespace ?format=ical exports on hammondddd.squarespace.com were not written
+- watervillefarmersmarket.org: HTTP 403; ritualmaine.com (apex host): fetch fails, www host answers; elkodaily.com and news-bulletin.com: robots.txt disallows our agent; journal-news.net /feed/, times-news.com, timeswv.com, wvnews.com, register-herald.com, laconiadailysun.com, yankton.net search RSS: HTTP 429; downtownsheridan.org All-in-One Event Calendar export: robots.txt disallows our agent
+- gallupsun.com /feed/, goffstownnews.com /feed/, colchestersun.com /feed/, Patch Aberdeen MD: 404; theaegis.com, cumberlandtimesnews.com: fetch fails; wcbcradio.com/feed/: 0 items; the Press Herald Biddeford-Saco-OOB Courier feed is a comments feed; baltimoresun.com Carroll feed: 403; fairmontstate.edu /feed/: HTML
+- downtownwestminsterfarmersmarket.com home: 0 dated lines, so the row reads /about; mainstreetfairmont.org home renders only board meetings and Festival Cucina, so the row reads the Hometown Market vendor application page; marketatthemeridian.com/in-season: 0 dated lines, so the row reads the home page
 <!-- hosts-lane-7:end -->
 <!-- hosts-lane:end -->
 
