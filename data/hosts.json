@@ -11525,6 +11525,195 @@
         "Wheeling Public Market"
       ],
       "notes": "Handle read from the instagram.com/publicmarketwv link on https://thepublicmarket.org. Address from the site footer (1401 Main Street, inside the Robert C. Byrd Intermodal Transportation Center). Year-round local-food market house run with Grow Ohio Valley, Monday to Friday 9am-6pm and Saturday 9am-4pm, with a kitchen, partner farms and local vendors, a Be a Producer page and an Events page of in-store series (Snackable Stories on various Saturdays in 2026); a permanent market rather than a pop-up series, so the pop-up evidence is thin. /events renders dated lines to the website adapter (1 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Greenbelt Farmers Market",
+      "handle": "greenbelt.farmersmarket",
+      "city": "Greenbelt",
+      "state": "MD",
+      "address": "25 Crescent Road, Greenbelt, MD 20770",
+      "website": "https://greenbeltfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://greenbeltfarmersmarket.org",
+      "source_url": "https://greenbeltfarmersmarket.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Greenbelt Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/greenbelt.farmersmarket link on https://greenbeltfarmersmarket.org (the page also links its vendors' accounts). Address from the site (parking lot behind the Greenbelt Municipal Building, Roosevelt Center, Old Greenbelt, 25 Crescent Road, Greenbelt, MD 20770). Sundays 10am-2pm from the second Sunday in May to the Sunday before Thanksgiving, closed Labor Day weekend, plus a Special Holiday Market in early December; produce, baked goods, soaps, flowers and prepared food with a 2026 vendor list and application checklist. The home page renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Brookings Farmers Market",
+      "handle": "brookingsfarmersmarket",
+      "city": "Brookings",
+      "state": "SD",
+      "address": null,
+      "website": "https://www.brookingsfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.brookingsfarmersmarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Brookings Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/brookingsfarmersmarket link on https://www.brookingsfarmersmarket.com (also labelled 'Brookings Farmers Market on Instagram' on the Visit Brookings listing). A program of the Brookings Regional Growth Alliance: every Saturday 9am-noon, May to October, on the 300 block of 6th Ave between the library and the courthouse, and first and third Saturdays 9am-noon, November to April, at 606 5th St inside the 5th St Gym; two sites, so no address. Become a Vendor page and 2026 sponsors on the site. The home and /events pages render no dated lines to the website adapter, so no schedule page is set."
+    },
+    {
+      "name": "Downtown at Sundown",
+      "handle": "downtownatsundownsd",
+      "city": "Brookings",
+      "state": "SD",
+      "address": null,
+      "website": "https://downtownatsundown.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownatsundown.org",
+      "source_url": "https://downtownatsundown.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown at Sundown Brookings",
+        "Downtown at Sundown SD"
+      ],
+      "notes": "Handle read from the instagram.com/downtownatsundownsd link on https://downtownatsundown.org. Five-week free outdoor music series on Main Avenue in downtown Brookings organized by the Brookings Regional Growth Alliance (chamber office 415 8th Street South), with local retail and food vendors from 5:30pm each night and vendor information on the site; 2026 dates July 30, August 6, 13, 20 and 27; a concert series with vendors rather than a market, so the pop-up evidence is moderate; a street event, so no address. The home page renders dated lines to the website adapter (5 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown Rock Springs",
+      "handle": "downtownrswy",
+      "city": "Rock Springs",
+      "state": "WY",
+      "address": null,
+      "website": "https://www.downtownrs.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownrs.com/main-street-market/",
+      "source_url": "https://www.downtownrs.com/main-street-market/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Rock Springs",
+        "Rock Springs Main Street Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtownrswy link on https://www.downtownrs.com/main-street-market/ (also labelled Instagram on the event page /events/548278/). Main Street and Urban Renewal Agency (office 603 South Main Street) that runs the Main Street Market, the oldest farmers market in Rock Springs: every Thursday 4-7pm, July 16 to August 27, 2026, in Bunning Park at J and Evans St (new for 2026), with 30+ local and regional vendors of produce, bath and body products, handmade crafts and baked goods, $50 table and $150 truck vendor fees and a printed 2026 vendor list; the organization's account rather than a market account; a park and street organization, so no address. /main-street-market/ renders dated lines to the website adapter (2 on 2026-12-01); the per-event .ics export was not written."
+    },
+    {
+      "name": "Brunswick-Topsham Land Trust",
+      "handle": "brunswicktopsham",
+      "city": "Brunswick",
+      "state": "ME",
+      "address": null,
+      "website": "https://btlt.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://btlt.org/farmers-market",
+      "source_url": "https://btlt.org/farmers-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Brunswick-Topsham Land Trust",
+        "BTLT Farmers Market",
+        "BTLT Saturday Farmers Market",
+        "Crystal Spring Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/brunswicktopsham link ('Follow on Instagram') on https://btlt.org/farmers-market. Land trust whose BTLT Saturday Farmers Market at Crystal Spring Farm, 277 Pleasant Hill Road, has run since 1999 and is one of the largest in Maine: Saturdays 8:30am-12:30pm, May 2 to November 7, 2026, rain or shine, with a Meet the Vendors list and a POP Club; the trust's account rather than a market account, kept because the market is its own weekly series; the trust's other sites (Dionne Farm) mean no address. /farmers-market renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Hammond Downtown Development District",
+      "handle": "downtownhammondla",
+      "city": "Hammond",
+      "state": "LA",
+      "address": null,
+      "website": "https://hammondddd.squarespace.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://hammondddd.squarespace.com/farmers-market",
+      "source_url": "https://hammondddd.squarespace.com/farmers-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Hammond Downtown Development District",
+        "Hammond DDD",
+        "Hammond Farmers & Artisans Market",
+        "Hammond Farmers and Artisans Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtownhammondla link on https://hammondddd.squarespace.com/farmers-market (the district's site lives on that Squarespace subdomain; no other domain was found). Downtown development district (office 2 West Thomas St) whose Farmers Market Committee runs the Hammond Farmers & Artisans Market every Saturday 8am-noon at the Downtown Pavilion, 213 SW Railroad Ave (the all-events page says Railroad Park, 106 NW Railroad Ave), with produce, pantry goods and handcrafted wares, a vendor list, a $20 vendor application (closed on 2026-12-01) and an Artist/Pop-Up Vendor Opportunities section; the district's account rather than a market account; the district also runs downtown events, so no address. /farmers-market renders dated lines to the website adapter (1 on 2026-12-01); the per-event ?format=ical links are Squarespace exports, so no ICS."
+    },
+    {
+      "name": "Prairie Loft",
+      "handle": "prairieloft",
+      "city": "Hastings",
+      "state": "NE",
+      "address": null,
+      "website": "https://www.prairieloft.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://highlandparkmarket.org",
+      "source_url": "https://www.prairieloft.org/adventure-log/farmers-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Prairie Loft",
+        "Highland Park Farmers Market Hastings"
+      ],
+      "notes": "Handle read from the instagram.com/prairieloft link on https://www.prairieloft.org. Nonprofit outdoor and agricultural learning center at 4705 DLD Road that became market manager of the Highland Park Farmers Market in May 2026 (Adventure Log post of May 13): the market has run at 14th and Hastings Ave behind the Hastings Museum since 2009, Saturdays 8am-noon from May 16 through October, with a 2026 vendor list and map and a Become a Vendor page on highlandparkmarket.org, which itself prints only a Facebook link; the manager's account rather than a market account, and two sites, so no address. highlandparkmarket.org renders dated lines to the website adapter (1 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Sanford Farmers' Market",
+      "handle": "sanfordfarmersmarket",
+      "city": "Sanford",
+      "state": "ME",
+      "address": null,
+      "website": "https://sanfordfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://sanfordfarmersmarket.org/directions",
+      "source_url": "https://sanfordfarmersmarket.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Sanford Maine Farmers Market",
+        "Sanford ME Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/sanfordfarmersmarket link on https://sanfordfarmersmarket.org (home and /directions). Saturday market 8am-noon with a vendors page, a 2026 application, Power of Produce kids vouchers and Vouchers for Veterans in September; the site prints no street address (the 2026 Maine Senior FarmShare list puts it in Central Park at Main, Washington and School Streets), so none is set. /directions renders dated lines to the website adapter (2 on 2026-12-01); no ICS. Sanford, FL and Sanford, NC have markets of the same name, so the aliases carry the state."
+    },
+    {
+      "name": "Heart of Biddeford",
+      "handle": "heartofbiddeford",
+      "city": "Biddeford",
+      "state": "ME",
+      "address": null,
+      "website": "https://heartofbiddeford.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://heartofbiddeford.org",
+      "source_url": "https://sacobaynews.com/heart-of-biddeford-announces-th-anniversary-of-music-in-the-park-series.htm",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Heart of Biddeford",
+        "Biddeford Public Market"
+      ],
+      "notes": "Handle read from the instagram.com/heartofbiddeford link on https://heartofbiddeford.org. Main Street program that runs the Biddeford Public Market from 4:30pm each Wednesday, June 24 to August 5, 2026, at Mechanics Park (Main and Water Streets) ahead of its Music in the Park concerts at 6-7:30pm, with fresh produce and handmade goods per Saco Bay News (June 22, 2026), plus River Jam on August 15, 2026 with vendors and food trucks and a Holiday Stroll; the organization's account rather than a market account; multi-site, so no address. The home page's event widget renders dated lines to the website adapter (10 on 2026-12-01); /downtown-events/ renders none; no ICS."
+    },
+    {
+      "name": "Ruston Farmers Market",
+      "handle": "rustonfarmersmarket",
+      "city": "Ruston",
+      "state": "LA",
+      "address": "220 East Mississippi Ave, Ruston, LA 71270",
+      "website": "https://rustonfarmersmarket.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://rustonfarmersmarket.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Ruston Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/rustonfarmersmarket link on https://rustonfarmersmarket.org. Address from the site (220 East Mississippi Ave, Ruston, LA 71270). Producers-only market and the Drew Jones Teaching Kitchen, programs of North Louisiana Farm Fresh, in-person Saturdays 9am-1pm year-round with an online store; the Lincoln Parish Journal (February 19, 2026) counts two decades of operation and the market also runs occasional night markets. The home page renders no dated lines to the website adapter, so no schedule page is set."
+    },
+    {
+      "name": "Discover Downtown Westbrook",
+      "handle": "downtownwestbrook",
+      "city": "Westbrook",
+      "state": "ME",
+      "address": null,
+      "website": "https://www.downtownwestbrook.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.downtownwestbrook.com/westbrook-common",
+      "source_url": "https://www.downtownwestbrook.com/westbrook-common",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Discover Downtown Westbrook",
+        "Westbrook Handmade",
+        "Westbrook Common"
+      ],
+      "notes": "Handle read from the instagram.com/downtownwestbrook link on https://www.downtownwestbrook.com. Main Street America program (PO Box 269) that programs Westbrook Common at 1 Westbrook Common: the 207 Music Series on Saturday evenings June 27 to August 29, 2026, each with a local vendor market 4-7pm, the Westbrook Handmade Markets on Saturdays July 11 to August 29, 2026, 4-7pm (Bangor Daily News, June 17, 2026), the Thrift Westbrook Market (June 27) and the Dana Warp Holiday Art Walk + Market with 60+ vendors on December 5, 2026; the organization's account rather than a market account; multi-site, so no address. /westbrook-common renders dated lines to the website adapter (3 on 2026-12-01); the site's /feed/ answers 500 and there is no ICS."
     }
   ],
   "notFound": [
@@ -11738,6 +11927,21 @@
     "Brandon, MS (hosts lane 7, 2026-12-01): Genuine MS Farmers Market at the Brandon Amphitheater, 8190 Rock Way (Saturdays 8am-noon through October 2026, run by the Mississippi Department of Agriculture, whose msdeptofag account is the department's), City of Brandon Farmers Market (a 2023 guidelines PDF only, city account), Hometown Holiday Market at City Hall (November 21-22, 2025, annual, no 2026 edition found), Brandonplatz, CelticFest and Jubilee Days (annual); no feed found (brandonms.org/feed/ carries city notices; no local paper feed)",
     "Hudson, NH (hosts lane 7, 2026-12-01): no farmers market in Hudson, NH on any source (LocalHarvest lists only Merrimack, Derry, Nashua and Lowell); Sunny Side Up Market at Uproar Strength on Derry Road (one August 15, 2026 Craft Map listing, fetch 429), Hudson Old Home Days (August 6-9, 2026, annual), school craft fairs (annual); Spyglass Brewing's makers market is Nashua; no feed found (hudsonlitchfieldnews.com fails to connect, Patch 404)",
     "Dickinson, ND (hosts lane 7, 2026-12-01): Winter Farmers' Market at T-Rex Plaza (Saturdays November to April, 10am-2pm or 3pm, a visitdickinson.com tourism listing naming no organizer), Roughrider Home Growers Market in the Prairie Hills Mall lot (July to October, Tuesdays 4-7pm and Saturdays 10am-1pm per LocalHarvest, Facebook page only), Spring Street Market on First Avenue West (May 16, 2026, one-off), Pride of Dakota Showcase (September 11-12, 2026, annual); no handle on any page; no feed found (The Dickinson Press /feed/ 404, KVRR 429 and Fargo, KX News is Bismarck)",
-    "Middletown, DE (hosts lane 7, 2026-12-01): Middletown Farmers Market at the Appoquinimink Library, 204 E Main Street (Saturdays 10am-1pm, May 2 to October 17, 2026 per the state list; the town's event page offers an ICS export but names only a Facebook page, no Instagram), Crooked Hammock Brewery's Backyard Block Party Vendor Village (April 25, 2026, one-off), Dutch Country Farmers Market at 701 N Broad Street (permanent indoor market), Olde-Tyme Peach Festival (annual, August 15, 2026); no feed found (the town's home-page-news RSS carries undated notices; no Middletown Transcript feed)"
+    "Middletown, DE (hosts lane 7, 2026-12-01): Middletown Farmers Market at the Appoquinimink Library, 204 E Main Street (Saturdays 10am-1pm, May 2 to October 17, 2026 per the state list; the town's event page offers an ICS export but names only a Facebook page, no Instagram), Crooked Hammock Brewery's Backyard Block Party Vendor Village (April 25, 2026, one-off), Dutch Country Farmers Market at 701 N Broad Street (permanent indoor market), Olde-Tyme Peach Festival (annual, August 15, 2026); no feed found (the town's home-page-news RSS carries undated notices; no Middletown Transcript feed)",
+    "Fernley, NV (hosts lane 7, 2026-12-01): Fernley Poolside Farmers Market at the community pool, 300 Cottonwood Ln (Saturdays 8am-noon, June 1 to September 28, 2026 per the state Senior Farmers Market list; Facebook page only), an older Thursday market in the Big R lot at 465 E Main Street (undated LocalHarvest listing); no brewery, night market, food truck rally or makers market found, the Lyon County Fair is in Yerington and the chamber and city events are annual; no feed found (fernleyreporter.com/rss/articles answers 403)",
+    "Papillion, NE (hosts lane 7, 2026-12-01): Papillion Farmers Market at City Park (Wednesdays 5-8pm, July 1 to September 16, 2026, run by Papillion Recreation and posted under the city's accounts, no market handle), Friday Night Bites and Lights food trucks at Papillion Landing (2022 listings, 2026 unconfirmed), Papillion Days, the Children's Market in the Park and the Winter Wonderland Christkindl Market (Papillion Community Foundation, annual, Eventeny pages with no handle); no feed found (no Papillion outlet; sarpycountynews.com fails to connect; WOWT and KMTV are Omaha)",
+    "Auburn, ME (hosts lane 7, 2026-12-01): Auburn Farmers Market (city recreation posts from 2018 to 2021 for a Tuesday market at Rolly's Diner lot, 87 Mill Street, and an indoor market at the Senior Community Center; no 2026 evidence, city account only), Auburn Public Library Homestead Goods and Farmers Market (April 5, 2024, cancelled, one-off), Blues and Brews, the Lobster Festival, the Great Falls Balloon Festival and school craft fairs (annual); the 2026 'City Market' results are Auburn, Alabama; no feed written (the Sun Journal is Lewiston and already listed)",
+    "Columbus, NE (hosts lane 7, 2026-12-01): Columbus Farmers Market at Frankfort Square, 14th Street and 26th Avenue (Saturdays 7:30am-noon per a 2025 directory listing; no operator page or handle), Trackside District and Columbus Creative District events (Beats and Eats concerts with food trucks, Columbus Days August 9 and Fall for the Arts September 19, 2026; the Locable event pages answer 403), Dusters Restaurant and Gottberg Brewery at 2804 13th St (no vendor events), Platte County Fair, Ribfest and Lemon Days (annual); feed only (Columbus Telegram)",
+    "Mandan, ND (hosts lane 7, 2026-12-01): Mandan Market Nights at Dykshoorn Park, 511 West Main Street (2025 dates only in tourism snippets, run by the Mandan Progress Organization, no handle; visitmandan.com and the ND Tourism listing answer 404), Mandan Farmers Market (directory listings only), Dialectic Brewing (handle dialecticbrewingco on an ND Tourism page but no vendor events found); no feed written (KFYR and KX News are Bismarck and already listed or regional; mandannews.com fails to connect)",
+    "Newport, RI (hosts lane 7, 2026-12-01): Aquidneck Growers Market (Wednesdays on Memorial Boulevard between Edgar and Chapel and Saturdays at the Newport County YMCA in Middletown, run by Aquidneck Community Table, whose actlocalri account covers all of its markets and programs, so no market-specific handle), Food Truck Friday at Newport Craft (the foodtrucksin handle is the regional organizer's), Juicy Market x Newport Vineyards Vines & Finds (third Tuesdays May to October 2026 at 909 East Main Road, Middletown, not Newport, no handle); feed only (What's Up Newp)",
+    "Scarborough, ME (hosts lane 7, 2026-12-01): Scarborough Farmers' Market in the Town Hall lot, 259 US Route 1 (Sundays 9am-1pm, June to October, on the 2026 state list; MarketSpread listing only, no site or Instagram), Allagash Bungalow at 10 Market St (hosted Caravan Artist Market dates, but the allagashbrewing account is company-wide and Caravan's own 2026 dates are in Portland); no feed found (no Scarborough-based outlet; the Press Herald is Portland and already listed, WMTW is Portland)",
+    "Bedford, NH (hosts lane 7, 2026-12-01): Bedford Farmers' Market (Tuesdays 3-6pm, mid-May to mid-October per state and Hippo listings, with conflicting locations and no confirmed 2026 page; Facebook page only, bedfordfarmersmarket.com not fetched and bedfordfarmersmarketnh.org does not resolve), The Craftworkers' Guild seasonal shops at the Kendall House behind the library (Harvest Shop September 17 to October 12, 2026 and other seasonal shops, no handle), Bedford Event Center craft fairs and Bedford Handmade (annual, no handle); the Bower Center makers market is Bedford, VA; no feed found (Patch unverified, The Cabinet 404 and regional)",
+    "Mesquite, NV (hosts lane 7, 2026-12-01): Mesquite Community Market at the Welcome Center, 460 Sandhill Blvd (city-run, last dates March 2023, city accounts only, no Instagram), Mesquite Spring Festival at the Recreation Center (April 18, 2026, annual, city), Mesquite Fine Arts Center bazaar (annual), Food Truck Saturday (2021, Facebook only); feed only (Mesquite Local News)",
+    "Lincoln, RI (hosts lane 7, 2026-12-01): Lincoln Farmers Market at Chase Farm Park, 667 Great Road (Saturdays 9am-1pm, June 27 to October 3, 2026, run by the town's Parks and Recreation department, whose page lists no Instagram), Food Trucks and Concerts at Chase Farm (June 13, July 11, August 1, September 5 and October 24, 2026, run by PVD Food Truck Events, whose foodtrucksin account is a regional platform's); no feed found (The Valley Breeze /feed 404, Patch unverified)",
+    "Watertown, SD (hosts lane 7, 2026-12-01): Watertown Farmers Market in the Runnings lot, 1701 9th Ave SE (Saturdays 8am-noon May to October per the SD Specialty Producers directory, Facebook page only), Occasionally Yours Boutique spring and fall markets at the Codington County Extension Complex (promoter show twice a year; the only handle on the listing is the tourism office's visitwatertownsd); no feed found (thepublicopinion.com robots.txt disallows our agent, watertownpublicopinion.com /feed/ 404)",
+    "Keene, NH (hosts lane 7, 2026-12-01): Farmers' Market of Keene on Gilbo Avenue (Saturdays 9am-1pm in 2024 listings, a 2026 snippet for May 30; keenefarmersmarket.com serves only a consent stub with no handle), Keene Artisan Market on the bike path at 71 Railroad Street (September 5, 2026, one-off with the Keene Music Festival; the page's only handle is stayworkplay), Brewbakers and Nova Arts holiday market (annual); feeds only (My Keene Now, The Keene Sentinel)",
+    "Portsmouth, NH (hosts lane 7, 2026-12-01): Portsmouth Farmers' Market at the Municipal Complex lot, 1 Junkins Avenue (Saturdays 8am-noon, May 2 to October 31, 2026, run by Seacoast Eat Local, whose seacoasteatlocal account is shared with its Dover, Exeter and Durham markets, as lane 6 found for Dover), Form + Function Artisan Fair and Night Market at 3S Artspace, 319 Vaughan Street (annual, November 14-15), a 2023 Great Rhythm pop-up (one date); no feed found (seacoastonline.com Arc path and /feed/ 404, fosters.com /feed/ 404, Patch unverified)",
+    "North Platte, NE (hosts lane 7, 2026-12-01): North Platte Farmers Market at Parkade Plaza (Tuesdays, Thursdays and Saturdays June to October per a LocalHarvest listing last updated January 2025; no operator page or handle), Original Farmer's Market at 1501 S Dewey (page answers 403), Triple Bee Flea Market and Pals Brewing's festival (weak or annual); feed only (North Platte Bulletin; KNOP and the Telegraph unverified)",
+    "South Burlington, VT (hosts lane 7, 2026-12-01): South Burlington Farmers Market at 1223 Airport Drive on the airport recreation path (first season in 2026, Fridays 5-7pm on June 12, 26, July 10, 24, August 7, 21, September 4 and 18, run by Recreation and Parks, whose sbrecdept account is the department's), SB Nite Out food trucks at Veterans Memorial Park (parks account), FleaNearMe Thrift Market at the DoubleTree (October 3, 2026, promoter one-off), Illuminate Vermont (annual); the Burlington Winter Farmers Market is Burlington; no feed written (VTDigger is statewide, Seven Days is Burlington and already listed)"
   ]
 }
