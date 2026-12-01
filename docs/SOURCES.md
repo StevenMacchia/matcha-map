@@ -1254,26 +1254,36 @@ The next 100 largest target cities that still had no host row after hosts lane 3
 <!-- hosts-lane-5:start -->
 ### Hosts lane 5: target cities 301 to 400 (2026-12-01)
 
-The next 100 largest target cities that still had no host row after hosts lane 4 (populations about 67,275 down to 58,987, mostly suburbs and small regional cities), worked in batches of 25, largest first. 33 hosts in 24 cities joined `data/hosts.json` and 26 feeds in 23 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them. So far 50 of the 100 cities are done; the block is regenerated after each batch.
+The next 100 largest target cities that still had no host row after hosts lane 4 (populations about 67,275 down to 52,625, mostly suburbs and small regional cities), worked in batches of 25, largest first. 52 hosts in 40 cities joined `data/hosts.json` and 37 feeds in 33 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them. So far 75 of the 100 cities are done; the block is regenerated after each batch.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
 | Albany, GA | Pretoria Fields Brewing (@pretoriafieldsbrewing, website) | Albany Herald; WALB |
+| Albany, OR | Albany Farmers' Market (@albanyorfarmersmarket, website); Calapooia Brewing (@calapooiabrewing, website) | none |
 | Alpharetta, GA | Avalon (@avaloninsider, website) | none |
+| Bartlett, TN | none | none |
 | Bellevue, NE | none | none |
 | Bentonville, AR | Downtown Bentonville Inc (@downtownbentonville, website); Bentonville Market (@bentonvillemarket, website) | none |
 | Blue Springs, MO | none | none |
 | Bossier City, LA | InstaGraham Events (Bossier City Farmers Market) (@instagrahamevents); Louisiana Boardwalk (@louisianaboardwalk, website) | Bossier Press-Tribune |
+| Bowie, MD | none | none |
+| Bozeman, MT | Downtown Bozeman Partnership (Bozeman Farmers' Market) (@downtownbozeman, website) | Bozeman Daily Chronicle |
 | Bristol, CT | none | The Bristol Edition |
 | Burnsville, MN | none | none |
+| Carson City, NV | Carson Farmers Market (@carsonfarmersmarket, website) | Carson Now |
+| Casper, WY | David Street Station (@davidstreetstation) | Oil City News |
+| Coeur d'Alene, ID | Coeur d'Alene Downtown Association (5th Street Farmers Market) (@downtowncoeurdalene, website); Silver Lake Mall (@silverlakecda, website) | none |
 | Coon Rapids, MN | none | none |
 | Corvallis, OR | Corvallis Farmers' Market (@corvallisfarmersmarket, website); Corvallis Winter Market (@corvallis.winter.market, website) | The Corvallis Advocate |
 | Council Bluffs, IA | none | Daily Nonpareil |
+| Decatur, AL | MC/DF Market (Morgan County-Decatur Farmers Market) (@mcdfmarket, website) | Decatur Daily; Now Decatur |
 | Dubuque, IA | Millwork Night Market (@millworknightmarket, website); Dubuque Farmers' Market (@dubuquefarmersmarket) | Telegraph Herald |
 | Eagan, MN | none | none |
 | Eagle Mountain, UT | none | none |
+| Elyria, OH | Elyria Community Partnership (@elyriacp, website) | none |
 | Fairfield, CT | Fairfield Farmers Market (@fairfieldfarmersmarket) | none |
 | Grand Forks, ND | Downtown Development Association (Grand Forks) (@downtownforks) | Dakota Student |
+| Grand Island, NE | none | none |
 | Great Falls, MT | Great Falls Original Farmers' Market (@gf_farmers_market, website) | KRTV |
 | Greenwich, CT | Old Greenwich Farmers Market (OG Farmers Market) (@ogfarmersmarket06870) | Greenwich Free Press |
 | Hamden, CT | none | The Hamden Journal |
@@ -1283,23 +1293,38 @@ The next 100 largest target cities that still had no host row after hosts lane 4
 | Herriman, UT | none | none |
 | Hoboken, NJ | Main Street Pops (@mainstreetpops, website) | none |
 | Janesville, WI | Janesville Farmers Market (@jfarmersmarket, website); Downtown Janesville Inc (@downtownjanesville, ics) | none |
+| Joplin, MO | Downtown Joplin Alliance (Joplin Empire Market) (@joplinempiremarket, ics) | none |
 | Kenner, LA | none | none |
+| Kettering, OH | Eudora Brewing Company (@eudorabrewingcompany, website) | none |
+| Kingsport, TN | Kingsport Farmers Market (@kingsportfarmersmarket, website) | none |
 | Kokomo, IN | none | The Kokomo Lantern |
+| Lancaster, PA | Southern Market Lancaster (@southernmarketlancaster, website); Creatively Lancaster (@creativelylancaster, website) | WGAL |
 | Lenexa, KS | Lenexa Farmers Market (@lenexafarmersmkt, website); Lenexa Public Market (@lenexapublicmkt, website) | none |
 | Lorain, OH | Main Street Lorain (@mainstreetlorain, website) | none |
 | Madison, AL | none | The Madison Record |
 | Manchester, CT | none | none |
+| Manhattan, KS | none | Manhattan Mercury |
 | Marietta, GA | Marietta Square Farmers Market (@mariettasquarefarmersmarket, website); Marietta Square Artisan Market (@mariettaartisanmarket) | Marietta Daily Journal |
 | Meriden, CT | Meriden Farmers Market (@meridenfarmersmarket, website) | none |
+| Midwest City, OK | none | none |
 | Millcreek, UT | Millcreek Common (@millcreekpublicmarket, website) | none |
 | Moore, OK | none | Moore Monthly |
 | Muncie, IN | Madjax Maker Force (@madjaxmuncie, website); DWNTWN Muncie (Muncie Downtown Development Partnership) (@dwntwnmuncie, website); Minnetrista (Farmers Market at Minnetrista) (@minnetrista) | Muncie Journal |
+| New Brunswick, NJ | Rutgers Community Farmers Market (@rutgersfarmersmarket, website) | New Brunswick Today |
 | Oshkosh, WI | none | Oshkosh Herald |
 | Owensboro, KY | none | Owensboro Times |
+| Perth Amboy, NJ | Shop the Slip (@shoptheslip.nj) | Perth Amboy Now |
+| Pocatello, ID | none | none |
 | Smyrna, TN | Carpe Artista (Smyrna Depot Farmers Market) (@smyrnadepotfm, website) | none |
+| Southaven, MS | none | DeSoto County News |
 | Spring Hill, TN | none | none |
+| Springfield, OH | none | Springfield News-Sun |
 | Springfield, OR | none | none |
 | St. Peters, MO | none | none |
+| Summerville, SC | Summerville DREAM (Summerville Farmers Market) (@summervilledream, website) | none |
+| Taylorsville, UT | Taylorsville Farmers Market (@taylorsville.farmersmarket, website) | none |
+| Tigard, OR | Tigard Farmers Market (@tigardfarmersmarket, website) | none |
+| Twin Falls, ID | none | none |
 | Union City, NJ | none | none |
 | Utica, NY | Oneida County Public Market (@oneidacountymarket, website) | WKTV; Utica Phoenix |
 | Vineland, NJ | none | none |
@@ -1336,6 +1361,15 @@ The next 100 largest target cities that still had no host row after hosts lane 4
 - West Allis, WI (hosts lane 5, 2026-12-01): Ope! Brewing Company at 6751 W National Ave (seasonal makers markets such as Summer Ope-stice June 20, 2026 and Solstice in Stallis, but only on Radio Milwaukee calendar listings; opebrewingco.com renders by script with no text or social links for our fetcher), West Allis Farmers Market at 6501 W National Ave (city-run, no own Instagram, the city says it books no makers), West Allis Makers Market by Oniomania (a 2025 date on the city page, organizer handle not found), Christkindlmarket (annual); no feed found (city calendar and news RSS 404; Milwaukee metro feeds cover it)
 - Hempstead, NY (hosts lane 5, 2026-12-01): CCE Nassau mobile produce market at Kennedy Memorial Park, 335 Greenwich St (a 2023 extension listing, Wednesdays July to October, no own account or 2026 dates), village site lists board and court dates only with a government account; every other hit (Elmont, East Meadow, Garden City, Farmingdale, Franklin Square, Baldwin, West Hempstead flea market) is a neighboring town; no feed found (LI Herald feed 404; Long Island Press is Nassau-wide)
 - Spring Hill, TN (hosts lane 5, 2026-12-01): Hidden Gem Farmers Market at 863 Old Military Rd (20 to 30 Saturday vendors at the Allens' farm per MarketSpread and city calendars, Facebook page only, autumnridgecsa.com shows no market Instagram), Hilltop Farmers Market at the Towhee Club, 3901 Kedron Rd (MarketSpread listing links hill_handr, the farm's own account rather than the market's; hills-handr.com does not resolve and no 2026 dates found), Spring Hill Farmers Market at Harvey Park (old listings only), Abundant Provisions Wellness Market (a permanent vendor shop, not an event); no feed found (Maury County Source and Williamson Source answer 403)
+- Midwest City, OK (hosts lane 5, 2026-12-01): Mid Del Farmers' Market (dormant: its LocallyGrown page says it is not open, mdfma.org does not resolve, no Instagram), Mid-America Street Fest at Town Center Plaza (annual, Oct 3, 2026), Roughtail Brewing (moved to Oklahoma City), Midtown and Scissortail Park markets (Oklahoma City); no feed found (KOCO is Oklahoma City metro)
+- Bowie, MD (hosts lane 5, 2026-12-01): Bowie Farmers Market at the Bowie High School lot, 15200 Annapolis Road (Sundays, about 50 vendors per a 2026 Patch listing, Facebook page only, no own site), Old Town Bowie Farmers Market on Railroad Ave (city-run, 2024 listings, only the cityofbowie account), City of Bowie holiday craft markets (annual), BJ's Brewhouse (chain), no food hall or makers market found; no feed found (Bowie Sun and Patch Bowie 404, city events calendar is HTML)
+- Pocatello, ID (hosts lane 5, 2026-12-01): Portneuf Valley Farmers Market (pvfm.info, Saturdays May to October at the Old Town pavilion with a dated page, but the raw pages show no Instagram link and search found no handle), Pocatello Food Truck Roundup on Mondays at Lookout Point (Facebook only per news), Gate City Brewfest and First Friday Art Walk (annual or no vendor page), The Martlet and Portneuf Valley Brewing (no vendor events), Chubbuck markets (another city); no feed found (East Idaho News feed 403, Idaho State Journal token wall)
+- Springfield, OH (hosts lane 5, 2026-12-01): Springfield Farmers' Market at 117 S Fountain Ave (Saturdays June to September, run by the Greater Springfield Partnership whose only linked account is the partnership's greaterspringfield, a chamber account), Mother Stewart's Brewing (The Market at Mother's in old press only; the site answers 403 and 429 to our fetcher), MarketFest (last seen 2023), Hasting Farm Festival kids market (annual), Springfield Antique Show and Flea Market (county fairgrounds promoter); feed only (Springfield News-Sun search RSS; the Arc feed is gone)
+- Southaven, MS (hosts lane 5, 2026-12-01): Southaven Farmers Market on Stateline Rd W (April to October, city-run with no own account, homegrown and homemade food only), Snowden Vendor Market at 5960 Getwell Rd Ste 126 (an August 2025 chamber ribbon-cutting listing only; its page answers 403), Hernando and Olive Branch markets (other cities), no brewery or makers market found; feed only (DeSoto County News; Action News 5 and the Daily Memphian are Memphis feeds)
+- Bartlett, TN (hosts lane 5, 2026-12-01): Bartlett Station Farmers Market at W.J. Freeman Park, 2629 Bartlett Blvd (Saturdays 8am-noon, May 23 to Sept 26, 2026, farmers, artisans and producers, with its own site bartlettstationfarmersmarket.org, but its Instagram icon links to the bare Instagram home page and no handle appears on any page read or in search), City Food Truck Friday at Freeman Park (city-run, third-party listings only), The Venue at Bartlett Station (event venue), no brewery or makers market found, chamber event pages stale since 2016; no feed found (Action News 5 is a Memphis station)
+- Twin Falls, ID (hosts lane 5, 2026-12-01): Market on Main at 100-164 Main Ave N (Saturday street market 9am-2pm in summer with food trucks, crafters, makers and bakers and a vendor application on tfmarketonmain.com, but the raw pages show no Instagram link and search found no handle; a Facebook page exists), Twin Falls Farmers Market (30+ vendors Saturdays May to October per tourism listings, no own site, location differs between sources), Koto Brewing, Milner's Gate and 2nd South Market food hall (no vendor events read), Food Truck Friday (2023 article only); no feed found (Times-News redirects to a token wall)
+- Manhattan, KS (hosts lane 5, 2026-12-01): Downtown Farmers' Market of Manhattan at 3rd and Leavenworth (Saturdays 8am-1pm April to October since 1979, 30 to 50 vendors, no Instagram on the Downtown Manhattan Inc page or in search), Downtown Manhattan Inc (working Events Calendar ICS at downtownmhk.com/events/month/?ical=1 with 10 events and a Holiday Market by Which Craft at Manhattan Town Center Nov 27-29, 2026, but only Facebook and X accounts), Aggieville Business Association (handle aggieville on its site, but its events are a parade, golf classic and trick-or-treat, no vendor market), Aggieville Brewing and Manhattan Brewing (pop-up mentions in 2023-2025 articles only), Old Town Farm & Art Market (Wichita); feed only (Manhattan Mercury search RSS)
+- Grand Island, NE (hosts lane 5, 2026-12-01): Grand Island Area Farmers Market at 1607 S Locust Street (Saturdays 8am-noon from May 23, 2026 with 50+ vendors including makers and food trucks and a dated 2026 schedule on farmersmarketgi.com, but the raw pages show no Instagram link and search found no handle; a radio story says the market is on Facebook and Instagram), Railside Plaza (concert series), Conestoga Mall and Ace Hardware markets (no schedule or vendors found); no feed found (The Independent redirects to a token wall)
 
 #### Skipped, and why (hosts lane 5)
 - Makers Market (Alpharetta, GA): makersmarket.us is a handmade-goods retailer with stores in Napa, San Jose, Lafayette and Mill Valley, CA and at Avalon, so its makersmarket account is brand-wide; its monthly Local Artist Fair is covered through the Avalon row
@@ -1378,6 +1412,22 @@ The next 100 largest target cities that still had no host row after hosts lane 4
 - 4th Street Farmers Market (Grand Forks, ND): five Thursdays in summer, produce only; Half Brothers Brewing: music and community events, no vendor market; Grand Forks Herald and KVRR feeds 404; Dakota Student (UND) written
 - Smyrna Market Village and Smyrna Handmade Market: Smyrna, Georgia, wrong state; SIMA Bites Brews & Blues: annual; Rutherford Source feed 403, WGNS feed 404 (Smyrna, TN)
 - Spring Hill TN, Hempstead NY, Hamden CT, Bristol CT, Herriman UT, Vineland NJ, St. Peters MO, Blue Springs MO, Kokomo IN, Manchester CT, West Allis WI candidates: see notFound; Long Island Press, FOX 13, KMOV, St. Louis Post-Dispatch, KCTV5, KSL, WTNH, 14 News, 5NEWS: metro or statewide feeds, not written
+- Wyoming Food for Thought Project (Casper, WY): handles wyfood4thought and wyfftp on its site, runs the downtown Tuesday farmers market and a winter makers market at 420 W 1st St, but every dated listing found is 2019 to 2022, so no row; Casper Mountain Makers Market: no site or handle; Sunrise Craft Fair: annual; Bull Horn, Black Tooth and Oil City Beer: one-off vendor days
+- Brewery Arts Center (Carson City, NV): handle breweryartscentercarsoncity but only annual Holiday Bazaar and Cinco de Mayo markets, and breweryartscenter.org failed to fetch; Capital City Brewfest: annual; Nevada Appeal feed 403
+- Lancaster Central Market (Lancaster, PA): city-run standing market; Bravery Brewing markets: Lancaster, California; Whistle Stop Night Market: Ephrata, 2018; Shops at Rockvale makers market: outside the city; LNP feed 429
+- Downtown Decatur (Decatur, AL): handle decaturdowntown on decaturdowntown.org but its home page shows no market or vendor program (River Clay Fine Arts Festival and Christmas Open House are annual); Vintage Market Days at Point Mallard: touring promoter; Cross-Eyed Owl Brewing: no vendor events page; WAFF is a Huntsville station, not written
+- 406 Flea (Bozeman, MT): monthly traveling vintage and maker pop-up with no own site or handle on any page read (KBZK story and Visit Montana listing only); handMADE Montana MADE fairs: twice a year, Polson-based organizer; Hidden Gem Market: occasional; KBZK feed is HTML
+- Starry Nights at Centennial Plaza (Taylorsville, UT): city concert series with Food Truck League trucks, city pages answer 403, no own account; Good4Life Markets account: multi-city operator, the market-specific account was written instead; Valley Journals feed is a Cloudflare challenge, city RSS is Access Denied
+- New Brunswick City Center (New Brunswick, NJ): handle nbcitycenter on newbrunswick.com but only a Spring Festival and Bazaar (Apr 18, 2026) and a Winter Wonderland Bazaar (Dec 3, 2026) a year; Cook's Market at Rutgers Gardens: North Brunswick; Harvest Moon Brewery: no vendor events page; TAPinto 403, Patch 404
+- Kootenai County Farmers' Market Wednesday mini-market at Riverstone (Coeur d'Alene, ID): tourism listings only, operator site does not resolve, no handle; CDA Flea Market: not read on an own site; Coeur d'Alene Press feed is HTML and its search RSS 429; Spokesman-Review is Spokane's paper, not written
+- Tap & Table (Tigard, OR): taphouse with rotating food carts, chamber listing only, site 403; Tigard Street Fair: annual; Bull Mountain Farmers Market: listing only; OregonLive and KGW are Portland metro feeds, Tigard city calendar RSS 403
+- Albany Downtown Association Craft Brew Smackdown (Albany, OR): annual fundraiser, no handle found; Albany First Friday: no vendor market; Albany Democrat-Herald search RSS answered 429 to our fetch, so it was not written; Albany Visitors calendar is HTML
+- Downtown Kingsport Association (Kingsport, TN): handle downtownkingsport on its site but its calendar is Shop Late Fridays, ribbon cuttings and an annual holiday market, no vendor series; Bays Mountain Brewery: no vendor events; WJHL feed had 0 items, Times News feed and city ICS are HTML
+- Market at Town & Country Shopping Center (Kettering, OH): Kettering Noon Optimists market last listed October 2024 and the organizer domain now serves unrelated content; Kettering Summer Flea Market and Holiday Arts & Craft Show: city-run, annual (page 403); City of Kettering news feed is city notices, WDTN had 0 items, Dayton Daily News feed is HTML
+- Third Thursday Artisan Market (Joplin, MO): run by the Downtown Joplin Alliance with no separate handle, covered through the Joplin Empire Market row; Joplin Globe search RSS 429
+- Elyria Farmers Market (Elyria, OH): city-run, city pages 404, no own Instagram; Unplugged Brewing: Third Thursday sponsor only; Elyria Apple Festival: annual; Chronicle-Telegram feed 404 and its search RSS is an HTML notice
+- Cane Bay Farmers Market and Summers Corner Farmers Market (Summerville, SC): monthly markets at Berkeley Preparatory Academy and Rollings Middle School with no handle on any page read (Summers Corner is developer-run); Barnyard Farmers Market: Patch listing only; Coastal Coffee Roasters winter market: single listing; Live 5 News feed has 0 items, Journal Scene search RSS 429, What's Up Summerville events is HTML
+- Twin Falls ID, Bartlett TN, Grand Island NE, Pocatello ID, Manhattan KS, Bowie MD, Midwest City OK, Springfield OH, Southaven MS candidates: see notFound; KOCO, Action News 5, Daily Memphian, East Idaho News: metro feeds or 403, not written
 
 #### Candidates that failed the code check (hosts lane 5)
 - Janesville Gazette search RSS (Janesville, WI): HTTP 429 on our fetch
@@ -1396,6 +1446,13 @@ The next 100 largest target cities that still had no host row after hosts lane 4
 - Dubuque Farmers Market events page (Dubuque, IA): Wix calendar, 0 dated lines, so the row has no schedule
 - thefirestonect.com, themarket1115.com (Manchester, CT) and opebrewingco.com (West Allis, WI): render by script, no text or social links to our fetcher
 - eaglemountain.gov feed and ICS (Eagle Mountain, UT): HTTP 403; Visit Owensboro ICS: HTTP 403; Lane County Farmers Market ICS: no response
+- breweryartscenter.org (Carson City, NV): fetch failed; motherstewartsbrewing.com (Springfield, OH): HTTP 429
+- davidstreetstation.com/events (Casper, WY): renders no dated lines off season, so the row has no schedule; /craft-vendor 404
+- kingsportfarmersmarket.org (Kingsport, TN): home page renders no dated lines (closed for the season), so the city market page is the schedule
+- Downtown Bozeman, Decatur Downtown, Kingsport city and Lane County Farmers Market ?ical=1 exports: return HTML, so events pages are read instead
+- Downtown Joplin /events/?ical=1 (Joplin, MO): parsed to 1 event, kept as the ICS schedule
+- East Idaho News feed (Pocatello, ID): HTTP 403; Albany Democrat-Herald, Joplin Globe, Journal Scene and Coeur d'Alene Press search RSS: HTTP 429; Times-News (Twin Falls) and Grand Island Independent: TollBit token wall; Valley Journals (Taylorsville): Cloudflare challenge
+- cityofelyria.org market pages (Elyria, OH): HTTP 404; taylorsvilleut.gov pages: HTTP 403
 <!-- hosts-lane-5:end -->
 <!-- hosts-lane:end -->
 
