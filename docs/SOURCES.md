@@ -1515,6 +1515,70 @@ The next 100 largest target cities that still had no host row after hosts lane 4
 - Downtown Minot, Niagara Falls USA and City of Wentzville ?ical=1 exports: return HTML; Visit Minot and seeroswell.com ICS exports work but are tourism bureaus, not hosts
 - mainstreetenid.org/first-fridays (Enid, OK) and davidstreetstation.com/events: no dated lines, so those rows have no schedule
 <!-- hosts-lane-5:end -->
+<!-- hosts-lane-6:start -->
+### Hosts lane 6: target cities 401 to 425 (2026-12-01)
+
+The next 25 largest target cities that still had no host row after hosts lane 5 (populations about 46,316 down to 40,923, small regional cities and suburbs across 17 states), worked in batches of 25, largest first. 23 hosts in 17 cities joined `data/hosts.json` and 18 feeds in 16 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+
+| City | Hosts added | Feeds added |
+|---|---|---|
+| Alexandria, LA | Alexandria Farmers Market (@alexandriafarmersmarket, website) | KALB |
+| Altoona, PA | none | WTAJ; Altoona Mirror |
+| Blacksburg, VA | Blacksburg Farmers Market (@blacksburgfarmersmkt, website) | NRVNews |
+| Cedar Falls, IA | none | none |
+| Charlottesville, VA | Farmers Market at Ix (@farmersmarketatix, website); IX Art Park (@ixartpark) | Charlottesville Tomorrow |
+| Concord, NH | Concord Arts Market (@concordartsmarket, website) | Concord Monitor |
+| Covington, KY | Covington Farmers Market (@covingtonfarmersmarket, website) | LINK nky |
+| Farmington, NM | none | Tri-City Record |
+| Florence, AL | First Fridays Florence (@firstfridaysflorence, website) | none |
+| Florence, SC | City Center Farmers Market (@citycenterfarmersmarket) | WBTW |
+| Fond du Lac, WI | Downtown Fond du Lac Partnership (@downtownfdl, ics) | KFIZ |
+| Greer, SC | Greer Farmers Market (@greerfarmersmarket, website) | none |
+| Hagerstown, MD | Historic City Farmers Market (@historic_city_farmers_market, website); Main Street Hagerstown (@downtownhagerstown, ics) | LocalNews1.org |
+| Hobbs, NM | none | Hobbs News-Sun |
+| Huntington, WV | The Wild Ramp (@thewildramp) | WSAZ; WOWK |
+| Marion, IA | none | none |
+| Owasso, OK | Owasso Farmers and Artisan Market (@owassofarmandartisanmarket) | none |
+| Post Falls, ID | none | none |
+| Salina, KS | Salina Downtown Inc (@salinadowntown) | KSAL News |
+| State College, PA | State College Farmers Market (@statecollegefarmersmarket); North Atherton Farmers Market (@northathertonfarmersmarket); Pop Up Ave (@popupave, website); Downtown State College Improvement District (@downtownstatecollege, website) | Onward State |
+| Sumter, SC | Sumter Farmers Market (@sumterfarmers, website) | none |
+| West Fargo, ND | SheyWest (@sheywestnd, website) | none |
+| Wilkes-Barre, PA | none | Times Leader |
+| Woonsocket, RI | none | none |
+| York, PA | Central Market York (@centralmarketyork); Downtown Inc York (@downtownyorkpa, website) | FOX43 |
+
+#### Not filled (hosts lane 6)
+- Farmington, NM (hosts lane 6, 2026-12-01): Farmington Growers Market at the Farmington Museum and Visitor Center, 3041 E Main (Saturdays 8am-noon and Tuesdays 4:30-8pm, listed on farmingtonnm.org, the visitors bureau site, whose only account is the bureau's visit_farmington; no market handle on any page read), Downtown Makers Market at Orchard Park, 101 N Orchard (Thursdays 3pm to dusk, June 4 to September 24, 2026, run by the Northwest New Mexico Arts Council with the city, $8 drop-in vendor fee, but no Instagram on the city event page and no arts council handle found), Moonlight Market and Starry Night Handmade Market (city event pages, no dates or handle), Rambler Taproom, Three Rivers Brewery and Juniper Coffee Eatery (no vendor market evidence); feed only (Tri-City Record; KOB is Albuquerque)
+- Post Falls, ID (hosts lane 6, 2026-12-01): River City Market & Music at The Landings and Falls Park, 305 N Spokane St (Wednesdays 5:30-8:30pm for six weeks, July 29 to August 19, 2026, 50-60+ vendors, run by the Post Falls Chamber with a Facebook page only), Post Falls Brewing at 112 N Spokane St (handle post_falls_brewing_co on postfallsbrewing.com but rotating food trucks only, no vendor pop-ups), Downdraft Brewing and Selkirk Abbey Brewing (food trucks only), older library, Lions and Garden Plaza markets (no current evidence); no feed found (cdapress.com 403, postfallspress.com fails its certificate check)
+- Wilkes-Barre, PA (hosts lane 6, 2026-12-01): Wilkes-Barre City Farmers Market on Public Square (Thursdays 10am-3pm, June 18 to November 12, 2026, dozens of vendors, city-run and posted under the city's account, no dedicated Instagram; the city's market page answers 404), Downtown Wilkes-Barre (handle downtownwilkesbarre on downtownwilkesbarre.org, but its calendar renders no vendor series or dated events to our reader and its Holiday Market is a one-off), Valley Farm Market at Wyoming Valley Mall (Wilkes-Barre Township, Fridays April to October 2026, Discover NEPA listing only, no Instagram), Valentine's Craft Show and the Brewsterhout Rooftop Party (one-offs); feed only (Times Leader; Citizens' Voice /feed/ 403, Discover NEPA and NEPA Scene already listed under Scranton)
+- Woonsocket, RI (hosts lane 6, 2026-12-01): Farm Fresh Woonsocket Market at Thundermist Health Center, 25 John A Cummings Way (Tuesdays 3-6pm, July 7 to October 27, 2026 per the Farm Fresh RI guide, run by Thundermist with Farm Fresh RI, no market-specific account and the Thundermist event page 404), Stadium Theatre Makers Market at 28 Monument Square (November 14, 2026, the theatre's first, one-off; stadium_theatre is a performing arts venue account), a 2014 downtown craft market by River Island Park (likely defunct), Global Market at the Museum of Work and Culture (appears annual), Main Street Holiday Stroll and Autumnfest (annual); no feed found (Valley Breeze 429 again; WPRI is Providence)
+- Altoona, PA (hosts lane 6, 2026-12-01): Altoona Farmers Market at Heritage Plaza on 11th Ave (Thursdays 11am-2pm May to October per the Altoona Mirror, June 2026; operator not named, no site or Instagram found), Center City Market at 1306 11th Ave (seven-business food court and retail hall opened April 2025, permanent retail, no site or handle), Blair Creators Festival (annual, May 2, 2026), ArtsAltoona seasonal art market and Christkindl Market (annual, no handle found), Blooms on the Block vendor event (August 1, 2026, one-off), Levity Brewing and Iron Pint (no vendor market evidence), the 2016 Downtown Night Market (no evidence it still runs); feeds only (WTAJ, Altoona Mirror)
+- Marion, IA (hosts lane 6, 2026-12-01): Uptown Marion Market at 1070 7th Ave and City Square Park (2026 dates June 13, July 11, August 8 and September 26, 8am-noon, 40+ vendors, run by the Marion Chamber and Uptown Marion Main Street, but marioncc.org links only the chamber's marioniachamber account), Marion Farmers Market at Taube Park (2010 reference, no site or handle), Marion Winter Market at the American Legion and the Made in Iowa markets (event pages only, no handle), Marion Arts Festival (annual, May 16, 2026); no feed found (The Gazette /feed/ 404, mariontimes.com does not resolve; KCRG is Cedar Rapids)
+- Cedar Falls, IA (hosts lane 6, 2026-12-01): Cedar Falls Farmers Market at Overman Park, 316 W 3rd St (Saturdays 8:30am-noon, May 2 to October 31, 2026 per the KHAK guide and the UNI local food guide, with a Square site that prints no social links and a Facebook page; search found no Instagram), College Hill Farmers Market on College Street (older listings only, no site or handle), Community Main Street (communitymainstreet.org shows an Instagram icon with the placeholder @handlehere; Artapalooza and the District Street Party are annual), The Pear Fair (annual, September 26, 2026), Paha Cider and SingleSpeed Brewing (no recurring vendor pop-ups found); no feed found (KWWL 404 and 429, wcfcourier.com /feed/ 404)
+- Hobbs, NM (hosts lane 6, 2026-12-01): Hobbs Farmers Market at Green Meadows Park, 4300 N Lovington Hwy (Saturdays 9am-1pm, June 13 to October 31, 2026 per a SENM Events listing; older listings say Del Norte Park; no organizer, site or Instagram found), Hobbs Downtown Night Market at Shipp Street Plaza, 130 W Broadway (a 2026 festival guide lists May 30 and June 27; no organizer, site or handle, and the Hobbs MainStreet page could not be found), Drylands Brewing taproom (no vendor series), Hobbs Chamber of Commerce (chamber account, parades only); feed only (Hobbs News-Sun; the Lea County Tribune feed's newest item is March 2025)
+
+#### Skipped, and why (hosts lane 6)
+- Eastern Divide Brewing Company (Blacksburg, VA): handle easterndivide on easterndivide.com, but the only vendor event found was one Arts NRV Market date on a third-party listing and the site's calendar page answers 404; no row
+- Penn Market (York, PA): the 1866 market house at 380 W Market St (Tuesday, Friday and Saturday year-round) has a site at pennmarket.com that fails its TLS handshake for our fetcher, and no Instagram handle appeared on the Downtown Inc story or in search; New Eastern Market at 201 Memory Lane: no Instagram found; Stewartstown Night Market at Aviator Brew Hub: Stewartstown, not York
+- Koerber Beer Company (Huntington, WV): Pints & Provisions Market on the final Sunday of the month April to October with 20+ vendors per the Huntington CVB listing, but the brewery is at 650 Brady Street, Barboursville, not in the target city; First Saturday Art Market at WestEdge Factory, 1040 Vernon St (monthly first Saturdays 11am-4pm, Facebook page only); UFI Community Market (third Saturdays May to October, no Instagram); Pullman Square Farmers' Market (old listing only)
+- Charlottesville City Market (Charlottesville, VA): city-run Saturday market at 100 E Water Street (April to November 9am-1pm, 70+ vendors, holiday market November 28 to December 19) whose city page links only the cvilleparksandrec account; the cvillecitymarkets handle appears only on a MarketSpread listing and in no search result, so no row; Morehouse Makers Market at 1575 Avon Street Extended (recurrence unclear, no handle); Craft Cville (2018 listing)
+- Intown Concord (Concord, NH): handle intownconcord on intownconcord.org, but its events live on a members site that answers 403 and its vendor events are annual (Market Days Festival in June, Midnight Merriment, Winter Festival) or First Friday food trucks; no row. Downtown Concord Winter Farmers' Market at 7 Eagle Square (Saturdays 9am-noon, November 7, 2026 to April 24, 2027, 35+ vendors): dcwfm.squarespace.com's Instagram link is the Squarespace placeholder and search found no handle, Facebook only
+- Florence Downtown Development Corporation (Florence, SC): handle downtownflosc on florencedowntown.com, but Florence After 5 is a ticketed block party on the last Friday April to September with no vendor roster and its events page renders no dated lines; no row. Pee Dee State Farmers Market at 2513 W Lucas St: a state Department of Agriculture facility with no dedicated Instagram found
+- Hub City Brewery (Hagerstown, MD): handle hubcitybrewery on hubcitybrewery.com; its lot hosts the Historic City Farmers Market, which is listed under its own account, so no separate row
+- Metro and regional feeds the researchers found were not written because the outlet is in another city: KOB 4 (Albuquerque, for Farmington), WDBJ7 (Roanoke, for Blacksburg), WAFF (Huntsville, for Florence AL), KCRG (Cedar Rapids, for Marion), WPRI (Providence, for Woonsocket), WIS (Columbia, for Sumter), NHPR and InDepthNH (statewide, for Concord)
+- Boalsburg Farmers Market (State College, PA): handle boalsburg_farmers_market on boalsburgfarmersmarket.com (Tuesdays 2-6pm, about 35 vendors, summer at the PA Military Museum lot and winter at the Boalsburg Fire Company Hall), but Boalsburg is its own village, not State College; The Rivet Winter Market and the State College Winter Craft Market: annual
+
+#### Candidates that failed the code check (hosts lane 6)
+- Owasso Reporter feed (Owasso, OK): HTTP 429 on two fetches
+- KWWL feed (Cedar Falls, IA): Arc path 404, search RSS 429
+- StateCollege.com feed (State College, PA): robots.txt disallows our agent
+- Lea County Tribune feed (Hobbs, NM): newest item March 2025
+- West Fargo Pioneer and Greer Citizen feeds: /feed/ returns a page with no items (Forum) and fails TLS (Greer Citizen)
+- Daily Progress (Charlottesville), Courier (Cedar Falls), Valley Breeze (Woonsocket), Herald-Dispatch (Huntington), The Item (Sumter), Salina Post feeds: 404, 429 or token wall
+- pennmarket.com (York, PA): TLS handshake failure; easterndivide.com/calendar and salinadowntown.org/farm-art-market: 404; members.intownconcord.org/events: 403; marketcentralva.org: does not resolve
+- cityofalexandriala.com /events/?ical=1 (Alexandria, LA): returns HTML, so the event page is read instead; Blacksburg, Owasso, State College, North Atherton, Central Market York, City Center Farmers Market pages: 0 dated lines to our reader, so those rows have no schedule
+<!-- hosts-lane-6:end -->
 <!-- hosts-lane:end -->
 
 ## Population lane additions (2026-11-23)

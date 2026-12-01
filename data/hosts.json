@@ -10477,6 +10477,407 @@
         "Recreation Park Farmers Market Binghamton"
       ],
       "notes": "Handle read from the instagram.com/bingfarmmarket link on https://marketsofbroome.com/binghamton-farmers-market/ (the Markets of Broome network site run with Cornell Cooperative Extension; this market has its own account, the Broome County Regional Farmers Market at 840 Upper Front Street does not). Address from the page (Recreation Park on the Beethoven St side of the West Side; no street number). Sundays 11am-2pm, June 7 to October 25, 2026, with local farm and food vendors; seasonal and farm-focused, so the pop-up evidence is moderate. The market page renders the season lines to the website adapter (5 on 2026-12-01); the network feed's newest item is from 2025, so no feed."
+    },
+    {
+      "name": "Greer Farmers Market",
+      "handle": "greerfarmersmarket",
+      "city": "Greer",
+      "state": "SC",
+      "address": "Greer City Park, 301 E Poinsett St, Greer, SC 29651",
+      "website": "https://greerfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://greerfarmersmarket.com",
+      "source_url": "https://greerfarmersmarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Greer Farmers Market",
+        "Greer Christmas Festival"
+      ],
+      "notes": "Handle read from the instagram.com/greerfarmersmarket link on https://greerfarmersmarket.com. Address from the site (Greer City Park, 301 E Poinsett St). Non-profit Sunday market: Sundays April 26 to October 4, 2026 (no market July 5), 11am-2pm, plus a Christmas Festival December 5-6, 2026, 10am-1pm, at the park; about 40 vendors per a search summary; vendor applications open in January at /resources/. The home page renders dated lines to the website adapter (2 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Salina Downtown Inc",
+      "handle": "salinadowntown",
+      "city": "Salina",
+      "state": "KS",
+      "address": null,
+      "website": "https://salinadowntown.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://salinapost.com/posts/6311bfab-152f-4a97-99ad-9c8eccb07c98",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Salina Downtown Inc",
+        "Farm & Art Market Downtown",
+        "Farm and Art Market Downtown"
+      ],
+      "notes": "Handle read from the instagram.com/salinadowntown link on https://salinadowntown.org. Downtown association (office 134 S Santa Fe, Suite 120) that runs the Farm & Art Market Downtown, a Saturday morning farm and maker market in its third season per the Salina Post story (May 2026): opened Saturday May 16, 2026 at 7:30am with 22 vendors, temporarily at the northwest corner of Santa Fe and Ash while the City Lights Pavilion is built; 2025 ran Saturdays 7:30-11am through October 17. The market has no account of its own and posts under the association's; multi-site, so no address. salinadowntown.org is a Wix page with no dated event lines and no market page our fetcher could find (/farm-art-market 404), so no schedule."
+    },
+    {
+      "name": "Blacksburg Farmers Market",
+      "handle": "blacksburgfarmersmkt",
+      "city": "Blacksburg",
+      "state": "VA",
+      "address": "Market Square Park, Roanoke Street and Draper Road, Blacksburg, VA",
+      "website": "https://blacksburgfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://blacksburgfarmersmarket.com/events",
+      "source_url": "https://blacksburgfarmersmarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Blacksburg Farmers Market",
+        "Blacksburg Farmers' Market",
+        "Blacksburg Vintage Market"
+      ],
+      "notes": "Handle read from the instagram.com/blacksburgfarmersmkt link on https://blacksburgfarmersmarket.com. Address from the site (Market Square Park at Roanoke Street and Draper Road; no street number printed). Run by Friends of the Farmers Market for the town: Saturdays 8am-2pm and Wednesdays 2-6pm with 35 listed vendors inside a 50-mile radius, extra craft vendors for a Holiday Market in November and December, and the Blacksburg Vintage Market on the second and fourth Sundays April to November, 10am-5pm, at the same park (vintage vinyl, clothing, housewares). The events page says it hosts special pop-up events but renders only one dated line to the website adapter (2026-12-01); no ICS."
+    },
+    {
+      "name": "Central Market York",
+      "handle": "centralmarketyork",
+      "city": "York",
+      "state": "PA",
+      "address": "34 W Philadelphia St, York, PA 17401",
+      "website": "https://www.centralmarketyork.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.centralmarketyork.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Central Market York",
+        "York Central Market",
+        "Central Market House"
+      ],
+      "notes": "Handle read from the instagram.com/centralmarketyork link on https://www.centralmarketyork.com. Address from the site (34 W Philadelphia St). Historic market house in the Market District with 50+ stands (specialty foods, baked goods, beverages, dining), open Tuesday, Thursday and Saturday with core hours 9am-2pm plus First Fridays 5-9pm, with a Become a Vendor page and a vendor blog that adds new stands through 2026; permanent stalls rather than rotating pop-ups, so the pop-up evidence is moderate. /events rendered no dated lines to the website adapter on 2026-12-01, so no schedule."
+    },
+    {
+      "name": "Downtown Inc York",
+      "handle": "downtownyorkpa",
+      "city": "York",
+      "state": "PA",
+      "address": null,
+      "website": "https://downtownyorkpa.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownyorkpa.com/downtown-calendar/",
+      "source_url": "https://downtownyorkpa.com/first-friday/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Inc York",
+        "Downtown York First Friday",
+        "York First Friday",
+        "WeCo First Friday"
+      ],
+      "notes": "Handle read from the instagram.com/downtownyorkpa link on https://downtownyorkpa.com. Downtown district association that runs First Friday on the first Friday of every month, 5-9pm, across the Market, Royal Square and WeCo districts (next December 4, 2026) with a 2026 First Friday vendor application (food vendors need a City of York temporary food permit; May is reserved for Give Local York non-profits, October for the Halloween Pet Parade), plus a WeCo Third Friday series; multi-site, so no address. /downtown-calendar/ renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "The Wild Ramp",
+      "handle": "thewildramp",
+      "city": "Huntington",
+      "state": "WV",
+      "address": "555 14th Street W, Huntington, WV 25704",
+      "website": "https://wildramp.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://wildramp.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Wild Ramp",
+        "The Wild Ramp"
+      ],
+      "notes": "Handle read from the instagram.com/thewildramp link on https://wildramp.org. Address from the site (555 14th Street W). Non-profit year-round local food and artisan market in the Central City district selling for 130+ producer members within about 250 miles; retail hours Monday to Friday 9am-6pm, Saturday 9am-5pm, Sunday 11am-4pm. A permanent producer market rather than a pop-up calendar, so the pop-up evidence is moderate; its /events page renders only the store hours as dated lines, so no schedule."
+    },
+    {
+      "name": "Farmers Market at Ix",
+      "handle": "farmersmarketatix",
+      "city": "Charlottesville",
+      "state": "VA",
+      "address": "522 2nd St SE, Charlottesville, VA 22902",
+      "website": null,
+      "schedule_kind": "website",
+      "schedule_url": "https://sapphire-cobalt-3btr.squarespace.com/markets",
+      "source_url": "https://sapphire-cobalt-3btr.squarespace.com/markets",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Farmers Market at Ix",
+        "Ix Farmers Market",
+        "Market Central Charlottesville"
+      ],
+      "notes": "Handle read as the text @farmersmarketatix and an instagram.com/farmersmarketatix link on the Market Central markets page (https://sapphire-cobalt-3btr.squarespace.com/markets, the non-profit operator's site, which has no domain of its own that our fetcher could resolve; marketcentralva.org does not resolve). Address from the IX Art Park site (522 2nd St SE). Producer-only Saturday farmers market at IX Art Park run by Market Central, year-round (about 8am-noon April to October, 9am-1pm in winter per the CVB listing), SNAP and Fresh Match accepted, participating vendors posted weekly on Instagram per the page. The same page announces Market Central's Starr Hill Farmers Market (Sundays from May 17, 2026 at the Jefferson School City Center) and renders dated lines to the website adapter (2 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "IX Art Park",
+      "handle": "ixartpark",
+      "city": "Charlottesville",
+      "state": "VA",
+      "address": "522 2nd St SE, Charlottesville, VA 22902",
+      "website": "https://www.ixartpark.org",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.ixartpark.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "IX Art Park",
+        "Ix Art Park"
+      ],
+      "notes": "Handle read from the instagram.com/ixartpark link on https://www.ixartpark.org. Address from the site (522 2nd St SE, Suite D). Non-profit arts park open year-round that is the venue of the Saturday Farmers Market at Ix and runs the monthly 1st Friday Art Mix at IX (6pm to midnight); the site lists no makers market of its own, so the pop-up evidence rests on the Saturday market it hosts. No dated events page for our reader, so no schedule."
+    },
+    {
+      "name": "Concord Arts Market",
+      "handle": "concordartsmarket",
+      "city": "Concord",
+      "state": "NH",
+      "address": null,
+      "website": "https://concordartsmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://concordartsmarket.org",
+      "source_url": "https://concordartsmarket.org",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Concord Arts Market",
+        "Arts in the Park Concord",
+        "Winter Giftopolis"
+      ],
+      "notes": "Handle read from the instagram.com/concordartsmarket link on https://concordartsmarket.org. Juried arts and makers market founded in 2008, managed by Jessica Livingston since 2024: Arts in the Park monthly at Rollins Park with 60+ artists and makers (second Saturdays June to October, 10am-3pm, per a listing), a Popup Holiday Shop (opens November 20 at 10 N State St) and Winter Giftopolis at Eagle Square; venues vary by event, so no address. The home page renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Owasso Farmers and Artisan Market",
+      "handle": "owassofarmandartisanmarket",
+      "city": "Owasso",
+      "state": "OK",
+      "address": "109 N Main St, Owasso, OK 74055",
+      "website": "https://www.owassofarmerandartisanmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.owassofarmerandartisanmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Owasso Farmers and Artisan Market",
+        "Owasso Farmer and Artisan Market",
+        "Owasso Farmer & Artisan Market",
+        "Owasso Farmers Market",
+        "Hot Mess Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/owassofarmandartisanmarket link on https://www.owassofarmerandartisanmarket.com (the footer also links thehotmessmarket, the market's older name; the current account was kept). Address from the site (Redbud Festival Park, 109 N Main St). Privately run 501(c)(3) market in partnership with the City of Owasso, formerly the Hot Mess Farmers Market: Saturdays 8am-noon May to late August per the MarketSpread listing (2025 season May 3 to August 30), 50+ vendors with artisans alongside growers, SNAP accepted from May 23, 2026, vendor application on the site; the site says the next season is announced in late January with applications in February. No page renders dated lines to the website adapter (2026-12-01), so no schedule."
+    },
+    {
+      "name": "First Fridays Florence",
+      "handle": "firstfridaysflorence",
+      "city": "Florence",
+      "state": "AL",
+      "address": null,
+      "website": "https://downtownflorencealliance.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownflorencealliance.com/firstfridays",
+      "source_url": "https://downtownflorencealliance.com/firstfridays",
+      "checked": "2026-12-01",
+      "aliases": [
+        "First Fridays Florence",
+        "Downtown Florence Alliance"
+      ],
+      "notes": "Handle read from the instagram.com/firstfridaysflorence link on https://downtownflorencealliance.com (the Downtown Florence Alliance's site; this is Florence, Alabama). Monthly arts and crafts makers market on Court Street in historic downtown Florence run by the Alliance: 2026 dates May 1, June 5, July 3, August 7, September 4, October 2 and November 6, 5:30-8:30pm (to 9pm in summer), booth applications via Jotform; WAFF reported about 110 vendors in 2025. Street market with no single address printed as the venue (the page's 301 N Pine Street is the Alliance office). /firstfridays renders dated lines to the website adapter (8 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Covington Farmers Market",
+      "handle": "covingtonfarmersmarket",
+      "city": "Covington",
+      "state": "KY",
+      "address": null,
+      "website": "https://www.greatneighborhoods.org/covington-farmers-market/",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.greatneighborhoods.org/covington-farmers-market/",
+      "source_url": "https://www.covingtonky.gov/news/2021/07/02/farmers-market-expands-to-tuesdays",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Covington Farmers Market"
+      ],
+      "notes": "Handle read as the text @covingtonfarmersmarket in a City of Covington news release (July 2021), which says the account posts weekly market maps and menus; the market's own page on its operator's site (Center for Great Neighborhoods, a non-profit) and the April 30, 2026 city release print no handle but say to follow the market on Instagram. Kentucky Proud producer market managed by Allison Wendling: outdoor season Saturdays 9am-1pm, May 2 to October 31, 2026, on Washington Street between W 6th and W Pike Streets with 30+ vendors, and an indoor winter season at Braxton Brewing Co (27 W 7th St) per earlier city releases; two sites, so no address. The operator's market page renders dated lines to the website adapter (2 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown Fond du Lac Partnership",
+      "handle": "downtownfdl",
+      "city": "Fond du Lac",
+      "state": "WI",
+      "address": null,
+      "website": "https://downtownfdl.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://downtownfdl.com/events/?ical=1",
+      "source_url": "https://downtownfdl.com/farmers-market/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown Fond du Lac Partnership",
+        "Downtown FDL",
+        "Downtown Fond du Lac Farmers Market",
+        "Fond du Lac Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/downtownfdl link on https://downtownfdl.com (the farmers market itself has a Facebook page only). Downtown association that runs the Downtown Fond du Lac Farmers Market, Saturdays 8am-noon, May 16 to October 31, 2026, on Main Street with 80+ vendors (SSM Health presenting sponsor), a Winter Market and a Thursday Downtown Night Market (2026 date to be announced); multi-site, so no address. The Events Calendar export at /events/?ical=1 parsed to 10 events on 2026-12-01 and is read by the ics adapter."
+    },
+    {
+      "name": "Historic City Farmers Market",
+      "handle": "historic_city_farmers_market",
+      "city": "Hagerstown",
+      "state": "MD",
+      "address": "25 W Church Street, Hagerstown, MD",
+      "website": null,
+      "schedule_kind": "website",
+      "schedule_url": "https://www.mainstreethagerstown.org/farmersmarket",
+      "source_url": "https://hagerstownmd.org/162/Historic-City-Farmers-Market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Historic City Farmers Market",
+        "Hagerstown City Farmers Market",
+        "Historic City Farmer's Market"
+      ],
+      "notes": "Handle read from the instagram.com/historic_city_farmers_market link on the City of Hagerstown page https://hagerstownmd.org/162/Historic-City-Farmers-Market (the same page's text spells it historiccityfarmersmarket; the link target was kept). Address from the city page (25 W Church Street, the Hub City Brewery lot). City-run market with its own account, vendor program handled by Main Street Hagerstown: Sundays 11am-3pm, May 31 to September 27, 2026, about 14 vendors in September (jams, jewelry, bakeries, produce, honey, crafts); the season is over until spring 2027. Main Street Hagerstown's market page renders dated lines to the website adapter (4 on 2026-12-01); the market has no site of its own."
+    },
+    {
+      "name": "Main Street Hagerstown",
+      "handle": "downtownhagerstown",
+      "city": "Hagerstown",
+      "state": "MD",
+      "address": null,
+      "website": "https://www.mainstreethagerstown.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.mainstreethagerstown.org/events/?ical=1",
+      "source_url": "https://www.mainstreethagerstown.org/farmersmarket",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Main Street Hagerstown",
+        "Downtown Hagerstown"
+      ],
+      "notes": "Handle read from the instagram.com/downtownhagerstown link on https://www.mainstreethagerstown.org. Downtown association whose site carries the Historic City Farmers Market vendor application and schedule (Sundays 11am-3pm, May 31 to September 27, 2026) and the downtown event calendar (Tinsel & Twinkle Parade, Holiday Cookie Crawl, an October 24, 2026 to February 28, 2027 series); multi-site, so no address. The Events Calendar export at /events/?ical=1 parsed to 30 events on 2026-12-01 and is read by the ics adapter."
+    },
+    {
+      "name": "Alexandria Farmers Market",
+      "handle": "alexandriafarmersmarket",
+      "city": "Alexandria",
+      "state": "LA",
+      "address": null,
+      "website": null,
+      "schedule_kind": "website",
+      "schedule_url": "https://www.cityofalexandriala.com/?p=35223",
+      "source_url": "https://www.cityofalexandriala.com/?p=35223",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Alexandria Farmers Market"
+      ],
+      "notes": "Handle read as the text 'Follow us on Facebook and Instagram @alexandriafarmersmarket' on the City of Alexandria event page https://www.cityofalexandriala.com/?p=35223 (this is Alexandria, Louisiana). City-run weekly market with its own account: Tuesdays 3-6pm year-round for farmers, ranchers and agricultural artisans of Central Louisiana; tourism listings place it at 2727 Jackson Street but the city page prints no address, so none is set. The city page renders dated lines to the website adapter (3 on 2026-12-01, a weekly recurrence from 2025); the per-event ICS is a stale 2023 series and /events/?ical=1 returns HTML, so no ICS."
+    },
+    {
+      "name": "Sumter Farmers Market",
+      "handle": "sumterfarmers",
+      "city": "Sumter",
+      "state": "SC",
+      "address": "University of South Carolina Sumter, Sumter, SC 29150",
+      "website": "https://www.sumterfarmersmarket.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.sumterfarmersmarket.com",
+      "source_url": "https://www.sumterfarmersmarket.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Sumter Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/sumterfarmers link on https://www.sumterfarmersmarket.com. Address as the site prints it (University of South Carolina Sumter campus; third-party listings say 200 Miller Road). Non-profit founded in 2017: Fridays noon-5pm, March 20 to November 20, 2026, with farmers, bakers, food trucks and artisans (vendors with brick-and-mortar stores excluded), a $15 weekly space fee and a Google Forms application. The home page renders dated lines to the website adapter (4 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "State College Farmers Market",
+      "handle": "statecollegefarmersmarket",
+      "city": "State College",
+      "state": "PA",
+      "address": null,
+      "website": "https://www.statecollegefarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.statecollegefarmersmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "State College Farmers Market",
+        "Downtown State College Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/statecollegefarmersmarket link on https://www.statecollegefarmersmarket.com. Producer-only downtown market on Locust Lane between College and Beaver Avenues (no street number printed, so no address): Fridays 11:30am-5:30pm, May through the end of November, Centre County producers only, vendor application on the site; the Downtown State College Improvement District sponsors music there. No page renders dated lines to the website adapter (2026-12-01), so no schedule."
+    },
+    {
+      "name": "North Atherton Farmers Market",
+      "handle": "northathertonfarmersmarket",
+      "city": "State College",
+      "state": "PA",
+      "address": null,
+      "website": "https://www.northathertonfarmersmarket.com",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.northathertonfarmersmarket.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "North Atherton Farmers Market"
+      ],
+      "notes": "Handle read from the instagram.com/northathertonfarmersmarket link on https://www.northathertonfarmersmarket.com. Board-run producer market in the Home Depot lot on North Atherton Street (State College postal address, Patton Township; no number printed, so no address): Saturdays 10am-2pm, May 16 to November 14, 2026, per the StateCollege.com market guide, with a vendor page, 2026 vendor paperwork and a vendor map on the site. No page renders dated lines to the website adapter (2026-12-01), so no schedule."
+    },
+    {
+      "name": "Pop Up Ave",
+      "handle": "popupave",
+      "city": "State College",
+      "state": "PA",
+      "address": null,
+      "website": "https://www.popupave.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.popupave.com",
+      "source_url": "https://www.popupave.com/",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Pop Up Ave",
+        "Popup Ave"
+      ],
+      "notes": "Handle read from the instagram.com/popupave link on https://www.popupave.com. Curated outdoor maker and vintage market on South Allen Street downtown (previously Fraser Street) with dozens of vendors, food and a beer garden, held about twice a year (spring and fall, with a recent winter edition): the 2026 spring edition was May 2 and the site shows September 12 marked canceled; semiannual rather than monthly, so the pop-up evidence is moderate; street market, so no address. The home page renders dated lines to the website adapter (1 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "Downtown State College Improvement District",
+      "handle": "downtownstatecollege",
+      "city": "State College",
+      "state": "PA",
+      "address": null,
+      "website": "https://downtownstatecollege.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtownstatecollege.com/all-events/",
+      "source_url": "https://downtownstatecollege.com",
+      "checked": "2026-12-01",
+      "aliases": [
+        "Downtown State College Improvement District",
+        "Downtown State College"
+      ],
+      "notes": "Handle read from the instagram.com/downtownstatecollege link on https://downtownstatecollege.com. Downtown improvement district with its own event calendar: monthly First Friday (next December 4, 2026, 5-8pm, closing the 2026 season), Live After 5, Fall Fest and Sips & Sounds; it sponsors Pop Up Ave and music at the Friday farmers market but prints no vendor roster of its own, so the pop-up evidence is moderate; multi-site, so no address. /all-events/ renders dated lines to the website adapter (22 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "SheyWest",
+      "handle": "sheywestnd",
+      "city": "West Fargo",
+      "state": "ND",
+      "address": "225 40th Ave W, West Fargo, ND",
+      "website": "https://www.sheywest.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.sheywest.com/pages/sheyenne-market",
+      "source_url": "https://www.sheywest.com/pages/sheyenne-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "SheyWest",
+        "Sheyenne Market"
+      ],
+      "notes": "Handle read from the instagram.com/sheywestnd link on https://www.sheywest.com (the venue's account; the Sheyenne Market itself has a Facebook page only). Address from the site (225 40th Ave W). Garden center that runs the Sheyenne Market, a curated farmers and makers market on the second Saturday of the month July to September, 11am-5pm, with live music, food trucks and 20+ vendors per the market page and the Fargo 2026 market list (dates to be announced), vendors by email to market@sheywest.com, plus periodic spring artisan markets. The market page renders only store hours as dated lines to the website adapter (3 on 2026-12-01); no ICS."
+    },
+    {
+      "name": "City Center Farmers Market",
+      "handle": "citycenterfarmersmarket",
+      "city": "Florence",
+      "state": "SC",
+      "address": "200 Sanborn Street, Florence, SC 29501",
+      "website": "https://www.cityofflorencesc.gov/city-center-market",
+      "schedule_kind": null,
+      "schedule_url": null,
+      "source_url": "https://www.cityofflorencesc.gov/resources/city-center-market",
+      "checked": "2026-12-01",
+      "aliases": [
+        "City Center Farmers Market",
+        "City Center Market Florence",
+        "City Center Gift Market"
+      ],
+      "notes": "Handle read from the instagram.com/citycenterfarmersmarket link on the City of Florence market pages (https://www.cityofflorencesc.gov/city-center-market; the city's own cityofflorencesc account is linked there too; this is Florence, South Carolina). Address from the city page (200 Sanborn Street). City-run market with its own account, open every Saturday year-round 9am-1pm for vendors who grow, make or produce in South Carolina ($10 a day or $100 per 13 days, with artisan, farmer, food truck and non-profit application forms), plus the City Center Gift Market, Jam Fest (40+ vendors), Tent or Treat and Bee City Takeover events. The calendar and events pages render no dated lines to the website adapter (2026-12-01), so no schedule."
     }
   ],
   "notFound": [
@@ -10614,6 +11015,14 @@
     "Niagara Falls, NY (hosts lane 5, 2026-12-01): LiveNF Makers Market at the Convention Center, 101 Old Falls St (handle live_nf on livenf.com, but a two-day holiday market once a year, Dec 5-6, 2026, 50+ vendors), Niagara Falls City Market at 15th Street and Pine Avenue (city-run produce market Monday, Wednesday and Friday, no own site or Instagram), every other Niagara Falls market found is the Ontario city, no brewery or food hall vendor pop-ups found; no feed found (Niagara Gazette search RSS 429, Niagara Falls Reporter 404; WGRZ and WIVB are Buffalo stations)",
     "Olive Branch, MS (hosts lane 5, 2026-12-01): City of Olive Branch Farmers Market at City Hall, 9200 Pigeon Roost Road (Saturdays 8am-noon June to September, 46+ vendors in 2025 with farm, cottage food and artisan vendors, city-run with only the cityofolivebranch account on its page), Mississippi Ale House (no vendor market), Old Towne food trucks and monthly market (unconfirmed), no brewery or coffee pop-up found; no new feed (DeSoto County News is listed under Southaven; the city calendar and news flash RSS are city notices)",
     "Roswell, NM (hosts lane 5, 2026-12-01): MainStreet Roswell Farmers Market on the Chaves County Courthouse lawn (seasonal Saturday mornings with farmer and artisan agreements and a vendor map on mainstreetroswell.org, plus a Winter Market and Light Parade Dec 5, 2026 with a vendor application, but the raw pages show no Instagram link and search found no handle), no brewery, coffee or makers market host found; no feed found (Roswell Daily Record feed 403; KRQE is Albuquerque; the seeroswell.com ICS is the tourism bureau's)",
-    "Monroe, LA (hosts lane 5, 2026-12-01): Downtown RiverMarket at 316 S Grand Street (city-run spring and fall Saturday market 9am-1pm with local artisans and food trucks per a KEDM story of May 2026; a search summary of a monroela.us page says to follow downtown_monroe, but monroela.us answers 403 to our fetcher and the handle appeared on no page read, so it is unverified), Monroe Farmers' Market at 1212 Washington St (farmer-run produce stand, tourism listing only), West Monroe's 7th Square market (West Monroe), monroedowntown.com (Monroe, Georgia); feed only (KNOE; The News-Star is a token wall, the city calendar and ULM feeds answer 403)"
+    "Monroe, LA (hosts lane 5, 2026-12-01): Downtown RiverMarket at 316 S Grand Street (city-run spring and fall Saturday market 9am-1pm with local artisans and food trucks per a KEDM story of May 2026; a search summary of a monroela.us page says to follow downtown_monroe, but monroela.us answers 403 to our fetcher and the handle appeared on no page read, so it is unverified), Monroe Farmers' Market at 1212 Washington St (farmer-run produce stand, tourism listing only), West Monroe's 7th Square market (West Monroe), monroedowntown.com (Monroe, Georgia); feed only (KNOE; The News-Star is a token wall, the city calendar and ULM feeds answer 403)",
+    "Farmington, NM (hosts lane 6, 2026-12-01): Farmington Growers Market at the Farmington Museum and Visitor Center, 3041 E Main (Saturdays 8am-noon and Tuesdays 4:30-8pm, listed on farmingtonnm.org, the visitors bureau site, whose only account is the bureau's visit_farmington; no market handle on any page read), Downtown Makers Market at Orchard Park, 101 N Orchard (Thursdays 3pm to dusk, June 4 to September 24, 2026, run by the Northwest New Mexico Arts Council with the city, $8 drop-in vendor fee, but no Instagram on the city event page and no arts council handle found), Moonlight Market and Starry Night Handmade Market (city event pages, no dates or handle), Rambler Taproom, Three Rivers Brewery and Juniper Coffee Eatery (no vendor market evidence); feed only (Tri-City Record; KOB is Albuquerque)",
+    "Post Falls, ID (hosts lane 6, 2026-12-01): River City Market & Music at The Landings and Falls Park, 305 N Spokane St (Wednesdays 5:30-8:30pm for six weeks, July 29 to August 19, 2026, 50-60+ vendors, run by the Post Falls Chamber with a Facebook page only), Post Falls Brewing at 112 N Spokane St (handle post_falls_brewing_co on postfallsbrewing.com but rotating food trucks only, no vendor pop-ups), Downdraft Brewing and Selkirk Abbey Brewing (food trucks only), older library, Lions and Garden Plaza markets (no current evidence); no feed found (cdapress.com 403, postfallspress.com fails its certificate check)",
+    "Wilkes-Barre, PA (hosts lane 6, 2026-12-01): Wilkes-Barre City Farmers Market on Public Square (Thursdays 10am-3pm, June 18 to November 12, 2026, dozens of vendors, city-run and posted under the city's account, no dedicated Instagram; the city's market page answers 404), Downtown Wilkes-Barre (handle downtownwilkesbarre on downtownwilkesbarre.org, but its calendar renders no vendor series or dated events to our reader and its Holiday Market is a one-off), Valley Farm Market at Wyoming Valley Mall (Wilkes-Barre Township, Fridays April to October 2026, Discover NEPA listing only, no Instagram), Valentine's Craft Show and the Brewsterhout Rooftop Party (one-offs); feed only (Times Leader; Citizens' Voice /feed/ 403, Discover NEPA and NEPA Scene already listed under Scranton)",
+    "Woonsocket, RI (hosts lane 6, 2026-12-01): Farm Fresh Woonsocket Market at Thundermist Health Center, 25 John A Cummings Way (Tuesdays 3-6pm, July 7 to October 27, 2026 per the Farm Fresh RI guide, run by Thundermist with Farm Fresh RI, no market-specific account and the Thundermist event page 404), Stadium Theatre Makers Market at 28 Monument Square (November 14, 2026, the theatre's first, one-off; stadium_theatre is a performing arts venue account), a 2014 downtown craft market by River Island Park (likely defunct), Global Market at the Museum of Work and Culture (appears annual), Main Street Holiday Stroll and Autumnfest (annual); no feed found (Valley Breeze 429 again; WPRI is Providence)",
+    "Altoona, PA (hosts lane 6, 2026-12-01): Altoona Farmers Market at Heritage Plaza on 11th Ave (Thursdays 11am-2pm May to October per the Altoona Mirror, June 2026; operator not named, no site or Instagram found), Center City Market at 1306 11th Ave (seven-business food court and retail hall opened April 2025, permanent retail, no site or handle), Blair Creators Festival (annual, May 2, 2026), ArtsAltoona seasonal art market and Christkindl Market (annual, no handle found), Blooms on the Block vendor event (August 1, 2026, one-off), Levity Brewing and Iron Pint (no vendor market evidence), the 2016 Downtown Night Market (no evidence it still runs); feeds only (WTAJ, Altoona Mirror)",
+    "Marion, IA (hosts lane 6, 2026-12-01): Uptown Marion Market at 1070 7th Ave and City Square Park (2026 dates June 13, July 11, August 8 and September 26, 8am-noon, 40+ vendors, run by the Marion Chamber and Uptown Marion Main Street, but marioncc.org links only the chamber's marioniachamber account), Marion Farmers Market at Taube Park (2010 reference, no site or handle), Marion Winter Market at the American Legion and the Made in Iowa markets (event pages only, no handle), Marion Arts Festival (annual, May 16, 2026); no feed found (The Gazette /feed/ 404, mariontimes.com does not resolve; KCRG is Cedar Rapids)",
+    "Cedar Falls, IA (hosts lane 6, 2026-12-01): Cedar Falls Farmers Market at Overman Park, 316 W 3rd St (Saturdays 8:30am-noon, May 2 to October 31, 2026 per the KHAK guide and the UNI local food guide, with a Square site that prints no social links and a Facebook page; search found no Instagram), College Hill Farmers Market on College Street (older listings only, no site or handle), Community Main Street (communitymainstreet.org shows an Instagram icon with the placeholder @handlehere; Artapalooza and the District Street Party are annual), The Pear Fair (annual, September 26, 2026), Paha Cider and SingleSpeed Brewing (no recurring vendor pop-ups found); no feed found (KWWL 404 and 429, wcfcourier.com /feed/ 404)",
+    "Hobbs, NM (hosts lane 6, 2026-12-01): Hobbs Farmers Market at Green Meadows Park, 4300 N Lovington Hwy (Saturdays 9am-1pm, June 13 to October 31, 2026 per a SENM Events listing; older listings say Del Norte Park; no organizer, site or Instagram found), Hobbs Downtown Night Market at Shipp Street Plaza, 130 W Broadway (a 2026 festival guide lists May 30 and June 27; no organizer, site or handle, and the Hobbs MainStreet page could not be found), Drylands Brewing taproom (no vendor series), Hobbs Chamber of Commerce (chamber account, parades only); feed only (Hobbs News-Sun; the Lea County Tribune feed's newest item is March 2025)"
   ]
 }
