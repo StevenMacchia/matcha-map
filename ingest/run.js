@@ -116,7 +116,7 @@ async function main() {
     const rv = promote(readReview(), readEvents(), { sources, now });
     candidates.push(...rv.candidates);
     const d = Object.entries(rv.stats.dropped).map(([k, n]) => `${k} ${n}`).join(", ") || "none";
-    info(`review: ${rv.stats.read} items, ${rv.stats.promoted} new, ${rv.stats.merged} merged into events held, ${rv.stats.duplicates} duplicates, ${rv.stats.unsure} left for a human (${rv.stats.hedged} hedged in notes), ${rv.stats.past} past, dropped: ${d}`);
+    info(`review: ${rv.stats.read} items, ${rv.stats.promoted} new, ${rv.stats.merged} merged into events held, ${rv.stats.duplicates} duplicates, ${rv.stats.unsure} left for a human (${rv.stats.hedged} hedged in notes), ${rv.stats.held} held (not validated), ${rv.stats.past} past, dropped: ${d}`);
   }
 
   // 2c. Recurring pop-ups: data/series.json -> dated occurrences flagged `series` (ingest/lib/series.js, docs/SERIES.md). --no-series skips it.
@@ -137,6 +137,8 @@ async function main() {
   const up = merged.events.filter((e) => e.status === "upcoming");
   const located = up.filter((e) => typeof e.lat === "number");
   info(`\n${rows.length} lines, ${candidates.length} candidates, ${merged.events.length} events total (+${merged.stats.added} new, ${merged.stats.updated} updated, ${merged.stats.decayed} decayed, ${merged.stats.dropped} dropped), ${up.length} upcoming, ${located.length} upcoming with coordinates`);
+  // The publish gate (docs/VALIDATION.md): what was held for a person instead of published, by reason.
+  info(`gate: ${merged.stats.held} held in data/review (not validated)${merged.stats.held ? ": " + Object.entries(merged.stats.heldWhy).map(([k, n]) => `${n} ${k}`).join("; ") : ""}`);
 
   if (dry) {
     for (const e of merged.events) info(`${e.start}  ${pad(e.confidence, 9)} ${pad(e.brand, 24)} ${e.venue || e.address} | ${e.city}, ${e.state} | ${e.lat},${e.lng} ${e.geocode_source}`);

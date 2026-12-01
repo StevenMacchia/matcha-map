@@ -71,7 +71,7 @@ test("status and 30-day expiry", () => {
 test("output is sorted by start and has only schema keys", () => {
   const r = mergeEvents([], [cand({ start: "2026-12-20T10:00:00-08:00", end: null, venue: "B" }), cand({ venue: "A" })], { now });
   assert.deepEqual(r.events.map((e) => e.venue), ["A", "B"]);
-  assert.equal(Object.keys(r.events[0]).length, 39); // validated_by is the 39th (docs/VALIDATION.md)
+  assert.equal(Object.keys(r.events[0]).length, 38); // an unvalidated candidate has no validated_by, validated_from or validated_quote (docs/VALIDATION.md)
 });
 
 test("robots rules: longest match wins, wildcards", () => {

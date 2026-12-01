@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { extract } from "../ingest/lib/extract.js";
 import { itemToCandidates } from "../ingest/lib/pipeline.js";
-import { validationFor, kindFor, HOLD, isValidation } from "../ingest/lib/validate.js";
+import { validationFor, kindFor, HOLD, isValidated } from "../ingest/lib/validate.js";
 import { mergeEvents, clean, keptValidation } from "../ingest/lib/write.js";
 import { toCandidate, itemValidation } from "../ingest/lib/review.js";
 import { seriesItemsOf } from "../ingest/lib/series.js";
@@ -43,19 +43,21 @@ test("a range of three days or more is marked; two days and lists are not", () =
 
 test("a brand's own post is a caption validation, with the post URL and the printed date", async () => {
   const [c] = await one(post("Catch us Dec 6 at @themarket, 10am-2pm"), BRAND);
-  assert.deepEqual(c.validated_by, { kind: "caption", url: "https://www.instagram.com/p/DgYwg_KmI-X/", source: "post", quote: "Dec 6" });
+  assert.equal(c.validated_by, "caption");
+  assert.equal(c.validated_from, "https://www.instagram.com/p/DgYwg_KmI-X/");
+  assert.equal(c.validated_quote, "Dec 6");
   assert.equal(c.hold, null);
   // a relative day in the brand's own post is placed against the post's own date: still the caption
   const [r] = await one(post("In honor of our next mom & daughter pop-up this Friday at 242 W Baseline Rd, Glendora, CA"), BRAND);
-  assert.equal(r.validated_by.kind, "caption");
+  assert.equal(r.validated_by, "caption");
 });
 
 test("a hashtag post counts only with an explicit date and a printed place", async () => {
   const [ok] = await one(post("We’re so excited to be joining Vegan Night this December 5th! 4502 N 1st Ave, Tucson, AZ", { hints: { city: "Tucson", state: "AZ" } }), HASHTAG);
-  assert.equal(ok.validated_by.kind, "caption");
-  assert.equal(ok.validated_by.source, "hashtag");
+  assert.equal(ok.validated_by, "caption");
+  assert.equal(ok.validated_quote, "December 5th");
   const [rel] = await one(post("In honor of our next mom & daughter pop-up this Friday at 242 W Baseline Rd, Glendora, CA", { hints: { city: "Glendora", state: "CA" } }), { ...HASHTAG, id: "hashtag:glendora" });
-  assert.equal(rel.validated_by, null);
+  assert.equal("validated_by" in rel, false, "absent means not validated");
   assert.equal(rel.hold, HOLD.hashtagDate);
   const [noPlace] = await one(post("We are back on December 5th", { hints: { city: "Houston", state: "TX" } }), { ...HASHTAG, id: "hashtag:thewoodlandstx", home_city: "Houston", home_state: "TX" });
   assert.equal(noPlace.hold, HOLD.hashtagPlace);
@@ -64,7 +66,7 @@ test("a hashtag post counts only with an explicit date and a printed place", asy
 test("one post spread over a range is held", async () => {
   const cs = await one(post("Alma Matcha at The Atelier, Dec 1-6. 12 days. 12 reasons to come together"), { ...BRAND, id: "alma-matcha", home_city: "Fort Lauderdale", home_state: "FL" });
   assert.equal(cs.length, 6);
-  for (const c of cs) { assert.equal(c.validated_by, null); assert.equal(c.hold, HOLD.range); }
+  for (const c of cs) { assert.equal(isValidated(c), false); assert.equal(c.hold, HOLD.range); }
 });
 
 test("finders, pages and pastes by source kind", () => {
@@ -79,36 +81,122 @@ test("finders, pages and pastes by source kind", () => {
   assert.equal(kindFor({ source_url: "https://www.instagram.com/p/abc/", validation: "ocr", ocr_text: "DEC 6" }, BRAND).kind, "ocr");
   // a search snippet's post date is the search engine's: a relative day there is held
   assert.equal(validationFor({ source_url: "https://www.instagram.com/p/abc/", published_at: POSTED }, { id: "instagram:abc" }, { date_from: "relative" }).hold, HOLD.relative);
-  assert.equal(validationFor({ source_url: "https://www.instagram.com/p/abc/", published_at: POSTED }, { id: "instagram:abc" }, { date_from: "explicit", date_quote: "Dec 6" }).validated_by.kind, "caption");
+  assert.equal(validationFor({ source_url: "https://www.instagram.com/p/abc/", published_at: POSTED }, { id: "instagram:abc" }, { date_from: "explicit", date_quote: "Dec 6" }).validated_by, "caption");
   assert.equal(validationFor({ source_url: "not a url" }, { id: "mato:x" }, { date_from: "hint" }).hold, HOLD.noUrl);
   assert.equal(validationFor({ source_url: "https://x.example/a", published_at: POSTED, media_type: "IMAGE" }, BRAND, { date_from: "model" }).hold, HOLD.model);
 });
 
-test("the writer keeps validated_by, cleans a malformed one, and a fresh reading of the same page decides", () => {
-  const v = { kind: "caption", url: "https://www.instagram.com/p/a/", source: "post", quote: "Dec 6" };
-  assert.deepEqual(clean({ validated_by: v }).validated_by, v);
-  assert.equal(clean({ validated_by: { kind: "hashtag", url: "https://x" } }).validated_by, null);
-  assert.equal(clean({}).validated_by, null);
-  assert.equal(isValidation(v), true);
+test("the writer keeps validated_by, drops a malformed one, and a fresh reading of the same page decides", () => {
+  const v = { validated_by: "caption", validated_from: "https://www.instagram.com/p/a/", validated_quote: "Dec 6" };
+  const pick = (e) => ({ validated_by: e.validated_by, validated_from: e.validated_from, validated_quote: e.validated_quote });
+  assert.deepEqual(pick(clean(v)), v);
+  for (const bad of [{ validated_by: "hashtag", validated_from: "https://x" }, { validated_by: "caption" }, { validated_by: "caption", validated_from: "nope" }, {}]) {
+    const o = clean(bad);
+    for (const k of ["validated_by", "validated_from", "validated_quote"]) assert.equal(k in o, false, JSON.stringify(bad) + " " + k);
+  }
+  assert.equal(isValidated(v), true);
   const base = { brand: "B", source_id: "b", title: "B pop-up", start: "2026-12-06T10:00:00-05:00", tz: "America/New_York", venue: "V", city: "Raleigh", state: "NC", confidence: "likely", extracted_by: "rule", source_url: "https://www.instagram.com/p/a/" };
-  const first = mergeEvents([], [{ ...base, validated_by: v }], { now: NOW }).events;
-  assert.deepEqual(first[0].validated_by, v);
+  const first = mergeEvents([], [{ ...base, ...v }], { now: NOW }).events;
+  assert.deepEqual(pick(first[0]), v);
   // same page read again with nothing printed: the fresh reading wins
-  assert.equal(mergeEvents(first, [{ ...base, validated_by: null }], { now: NOW }).events[0].validated_by, null);
+  assert.equal("validated_by" in mergeEvents(first, [{ ...base, hold: HOLD.relative }], { now: NOW }).events[0], false);
   // another page with nothing printed: the first page's validation stands
-  assert.deepEqual(keptValidation(first[0], { source_url: "https://www.instagram.com/p/b/", validated_by: null }), v);
+  assert.deepEqual(keptValidation(first[0], { source_url: "https://www.instagram.com/p/b/" }), v);
 });
 
 test("review items: hand-written files are manual, finder run files are finders, series projections carry none", () => {
   const url = "https://letitsimmernewsletter.substack.com/p/x";
-  assert.deepEqual(itemValidation({ _file: "sweep-texas.json" }, url), { kind: "manual", url, source: "sweep-texas" });
-  assert.deepEqual(itemValidation({ _file: "2026-11-30.json", notes: "found by mato" }, "https://ma.to/event/a"), { kind: "finder", url: "https://ma.to/event/a", source: "mato" });
-  assert.equal(itemValidation({ _file: "2026-11-30.json", notes: "found by brave" }, url), null);
+  assert.deepEqual(itemValidation({ _file: "sweep-texas.json" }, url), { validated_by: "manual", validated_from: url });
+  assert.deepEqual(itemValidation({ _file: "2026-11-30.json", notes: "found by mato" }, "https://ma.to/event/a"), { validated_by: "finder", validated_from: "https://ma.to/event/a" });
+  assert.deepEqual(itemValidation({ _file: "2026-11-30.json", notes: "found by brave" }, url), {});
+  assert.deepEqual(itemValidation({ _file: "sweep-texas.json", hold: HOLD.range }, url), {}, "a held item stays held");
   const c = toCandidate({ brand: "B", state: "NC", city: "Raleigh", start: "2026-12-06", source_url: url, confidence: "likely", _file: "2026-11-30.json", notes: "found by brave" });
-  assert.equal(c.validated_by, null);
+  assert.equal(isValidated(c), false);
   assert.ok(c.hold);
   const s = { id: "s1", brand: "B", source_id: "b", title: "B at the market", weekdays: [6], tz: "America/New_York", city: "Raleigh", state: "NC", source_url: url, until: "2026-12-20" };
   const items = seriesItemsOf(s, NOW, {});
   assert.ok(items.length > 0);
-  for (const i of items) { assert.equal(i.validated_by, null); assert.equal(i.hold, HOLD.series); assert.equal(toCandidate(i).validated_by, null); }
+  for (const i of items) { assert.equal(i.hold, HOLD.series); assert.equal(isValidated(toCandidate(i)), false); }
+});
+
+// ---- rung 2: the publish gate ------------------------------------------------------------------------------------------------
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { writeEvents, readEvents } from "../ingest/lib/write.js";
+import { gateEvents, legacyValidation, spreadPosts, descriptionDates } from "../ingest/lib/validate.js";
+import { promote, readReview, unsureTable } from "../ingest/lib/review.js";
+
+const ev = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-matcha", kind: "popup", category: "matcha", title: "Some Matcha pop-up", start: "2026-12-06T10:00:00-05:00", end: null, tz: "America/New_York", all_day: false, venue: "The Market", address: "", city: "Raleigh", state: "NC", country: "US", confidence: "likely", status: "upcoming", extracted_by: "rule", source_url: "https://www.instagram.com/p/abc/", first_seen: "2026-11-30T12:00:00Z", last_seen: "2026-11-30T12:00:00Z", ...o });
+
+test("the gate publishes only validated events and holds the rest with the reason", () => {
+  const ok = ev({ id: "a", validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/" });
+  const g = gateEvents([ok, ev({ id: "b", hold: HOLD.range }), ev({ id: "c" }), ev({ id: "old", start: "2026-11-01T10:00:00-05:00" })], { now: NOW });
+  assert.deepEqual(g.publish.map((e) => e.id), ["a"]);
+  assert.deepEqual(g.held.map((h) => [h.event.id, h.reason]), [["b", HOLD.range], ["c", HOLD.noValidator]], "a past unvalidated event is dropped, not reviewed");
+});
+
+test("writeEvents writes validated events only and puts the held ones in the review folder", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gate-"));
+  const dataPath = path.join(dir, "data", "events.json"), sitePath = path.join(dir, "site", "events.json");
+  writeEvents([ev({ id: "a", validated_by: "finder", validated_from: "https://ma.to/event/a" }), ev({ id: "b", hold: HOLD.hashtagDate, source_id: "hashtag:x" })], { now: NOW, dataPath, sitePath });
+  const out = JSON.parse(fs.readFileSync(dataPath, "utf8")).events;
+  assert.deepEqual(out.map((e) => e.id), ["a"]);
+  assert.equal(out[0].validated_by, "finder");
+  assert.equal("hold" in out[0], false);
+  const items = readReview(path.join(dir, "data", "review"));
+  assert.equal(items.length, 1);
+  assert.equal(items[0].hold, HOLD.hashtagDate);
+  assert.match(items[0].notes, /held: hashtag post with no printed date \(id b\)/);
+  // a held item is never promoted, and a person sees it in the review table whatever its confidence
+  const r = promote(items, [], { now: NOW });
+  assert.equal(r.candidates.length, 0);
+  assert.equal(r.stats.held, 1);
+  assert.equal(unsureTable(items, new Map()).rows.length, 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("legacy events: classified from stored fields; hashtag finds need the date in the stored first line", () => {
+  // real first caption lines (data/events.json, 2026-12-01)
+  const vegan = ev({ id: "f02c99dd6540", source_id: "hashtag:tucsonvegan", start: "2026-12-05T00:00:00-07:00", tz: "America/Phoenix", all_day: true, address: "4502 N 1st Ave", venue: "", description: "We’re so excited to be joining Vegan Night this December 5th!" });
+  assert.deepEqual(legacyValidation(vegan), { validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/", validated_quote: "December 5th" });
+  assert.equal(descriptionDates(vegan), "December 5th");
+  const glendora = ev({ source_id: "hashtag:glendora", start: "2026-12-04T18:00:00-08:00", address: "242 W Baseline Rd", description: "In honor of our next mom & daughter pop-up this Friday, here’s a little photo dump from our last one" });
+  assert.equal(legacyValidation(glendora).hold, HOLD.hashtagDate);
+  const woodlands = ev({ source_id: "hashtag:thewoodlandstx", start: "2026-12-05T00:00:00-06:00", venue: "", description: "We are back on December 5th at solidcore The Woodlands" });
+  assert.equal(legacyValidation(woodlands).hold, HOLD.hashtagPlace);
+  // a date in the first line that is another day does not validate this one
+  assert.equal(legacyValidation({ ...vegan, start: "2026-12-12T00:00:00-07:00" }).hold, HOLD.hashtagDate);
+  assert.equal(legacyValidation(ev({ series: { id: "s", projected: true } })).hold, HOLD.series);
+  assert.equal(legacyValidation(ev({ source_id: "mato:x", source_url: "https://ma.to/event/x" })).validated_by, "finder");
+  assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://letitsimmernewsletter.substack.com/p/x" })).validated_by, "manual");
+  assert.equal(legacyValidation(ev()).validated_by, "caption");
+  assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://www.shopvillagedistrict.com/events/" }), { source: { adapter: "website", schedule_kind: "website" } }).validated_by, "finder");
+  assert.equal(legacyValidation(ev({ source_id: "bluesky:x", source_url: "https://bsky.app/p/1" })).hold, HOLD.noValidator);
+  // a hand validation in data/overrides.json wins
+  assert.equal(legacyValidation(glendora, { overrides: { e1: { validated_by: "manual", validated_from: "https://example.com/flyer", why: "read the flyer" } } }).validated_by, "manual");
+});
+
+test("legacy events: one post that made 3+ all-day events on consecutive days is held (Alma Matcha, reel DgIjIFBuX9u)", () => {
+  const reel = "https://www.instagram.com/reel/DgIjIFBuX9u/";
+  const alma = ["01", "02", "03", "04", "05", "06"].map((d) => ev({ id: "alma" + d, source_id: "alma-matcha", source_url: reel, all_day: true, start: `2026-12-${d}T00:00:00-05:00`, description: "12 days. 12 reasons to come together" }));
+  const saturdays = ["05", "12", "19"].map((d) => ev({ id: "sat" + d, source_url: "https://www.instagram.com/p/sats/", all_day: true, start: `2026-12-${d}T00:00:00-05:00` }));
+  const spread = spreadPosts([...alma, ...saturdays]);
+  assert.deepEqual([...spread], [reel]);
+  for (const e of alma) assert.equal(legacyValidation(e, { spread }).hold, HOLD.range);
+  for (const e of saturdays) assert.equal(legacyValidation(e, { spread }).validated_by, "caption", "a post that lists several dates gives several events");
+});
+
+test("readEvents applies the legacy rule to rows stored without validated_by, and keeps stored ones", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "legacy-"));
+  const p = path.join(dir, "events.json");
+  const stored = { validated_by: "manual", validated_from: "https://example.com/a" };
+  fs.writeFileSync(p, JSON.stringify({ events: [ev({ id: "x" }), ev({ id: "y", source_id: "hashtag:y", description: "come by!" }), ev({ id: "z", ...stored })] }));
+  const got = Object.fromEntries(readEvents(p).map((e) => [e.id, e]));
+  assert.equal(got.x.validated_by, "caption");
+  assert.equal(got.y.hold, HOLD.hashtagDate);
+  assert.equal("validated_by" in got.y, false);
+  assert.equal(got.z.validated_by, "manual");
+  assert.equal(got.z.validated_from, "https://example.com/a");
+  fs.rmSync(dir, { recursive: true, force: true });
 });

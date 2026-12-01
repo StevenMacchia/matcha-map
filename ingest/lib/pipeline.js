@@ -4,9 +4,9 @@ import { endedOccurrences, readSeries } from "./series.js";
 import { extract, richFields } from "./extract.js";
 import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
-import { validationFor } from "./validate.js";
+import { validationFor, gateEvents } from "./validate.js";
 import { SITE_ORDER } from "./sites/common.js";
-import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS } from "./write.js";
+import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS, holdForReview } from "./write.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
@@ -85,6 +85,13 @@ export async function finalize(candidates, { now, geocoder, fetcher = null, live
   let decay = {};
   try { decay = JSON.parse(fs.readFileSync("data/decay.json", "utf8")); } catch { /* first run */ }
   const merged = mergeEvents(existing, final, { now, liveSourceIds, decay, sourceIds });
+  // The publish gate (ingest/lib/validate.js): only validated events go on; held upcoming ones go to the review folder with the reason.
+  const gate = gateEvents(merged.events, { now });
+  merged.events = gate.publish;
+  merged.held = gate.held;
+  merged.stats.held = gate.held.length;
+  merged.stats.heldWhy = gate.held.reduce((m, h) => ({ ...m, [h.reason]: (m[h.reason] || 0) + 1 }), {});
+  if (!dry) holdForReview(gate.held, { now });
   if (!dry) {
     if (fetcher) {
       merged.images = await downloadImages(merged.events, { fetcher });

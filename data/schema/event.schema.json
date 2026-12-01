@@ -443,37 +443,23 @@
           }
         },
         "validated_by": {
-          "type": [
-            "object",
-            "null"
+          "enum": [
+            "caption",
+            "ocr",
+            "finder",
+            "manual"
           ],
-          "description": "What prints this event's date (ingest/lib/validate.js, docs/VALIDATION.md): kind caption (the brand's or a host's own post caption), ocr (the date read from the post image), finder (an event finder or calendar: ma.to, Luma, Eventbrite, an ICS feed, a host's own schedule page, a community calendar, a markets reader) or manual (hand-entered with a cited source); url, the page that prints it; source, the adapter, site or file that read it (legacy: classified once from the stored fields when the gate shipped); quote, the date as printed, when the rules read it from text. A published event always has one; the writer holds an event without one in data/review/.",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "url"
-          ],
-          "properties": {
-            "kind": {
-              "enum": [
-                "caption",
-                "ocr",
-                "finder",
-                "manual"
-              ]
-            },
-            "url": {
-              "type": "string",
-              "pattern": "^https?://"
-            },
-            "source": {
-              "type": "string"
-            },
-            "quote": {
-              "type": "string",
-              "maxLength": 80
-            }
-          }
+          "description": "What prints this event's date (ingest/lib/validate.js, docs/VALIDATION.md): caption (the brand's or a host's own post caption), ocr (the date read from the post image), finder (an event finder or calendar: ma.to, Luma, Eventbrite, an ICS feed, a host's own schedule page, a community calendar, a markets reader) or manual (hand-entered with a cited source). Absent means not validated: the writer holds such an event in data/review/ and never writes it here."
+        },
+        "validated_from": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "The URL that prints the date (the post, the listing, the page or the cited source); always set with validated_by."
+        },
+        "validated_quote": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "The date as printed, when the rules read it from text (\"Dec 6\", \"12/5\"); absent for a finder's structured date, an OCR reading and the one-off classification of events held before the gate."
         }
       }
     }

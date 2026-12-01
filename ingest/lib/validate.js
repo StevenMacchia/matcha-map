@@ -7,9 +7,15 @@
 //   manual   hand-entered (a sweep file, a paste) with a cited source URL
 // Never from a series projection, a hashtag sighting with no printed date, a relative day with no trusted post date, a date range
 // spread over days the post does not name, or a source that does not print this date. Pure functions; no network.
-import { SOCIAL_POST } from "./extract.js";
+//
+// On an event (contract with the trust lane, 2026-12-01): validated_by is exactly one of KINDS and is absent when the event is not
+// validated; validated_from is the URL that prints the date; validated_quote, when the rules read the date from text, is the date as
+// printed. The trust lane owns everything downstream (its validated(event) predicate, the publishers); this side writes the fields
+// and keeps anything unvalidated out of data/events.json (write.js gateEvents).
+import { SOCIAL_POST, findDates, refDate } from "./extract.js";
 
 export const KINDS = ["caption", "ocr", "finder", "manual"];
+export const VFIELDS = ["validated_by", "validated_from", "validated_quote"];
 // Event sites and calendars (pseudo-source prefixes, ingest/lib/sites): their listing prints the date.
 export const FINDER_SITES = new Set(["mato", "luma", "eventbrite", "ticketmaster", "dostuff", "meetup", "allevents", "markets", "feeds", "linktree", "ownsites", "beacons", "permits", "roundups"]);
 // Posts found by a web search (instagram:<handle>, tiktok:<handle>): the snippet is the caption, but the post date is a search
@@ -18,7 +24,6 @@ export const POST_SITES = new Set(["instagram", "tiktok"]);
 // Adapters that read a finder or a calendar for a source in data/sources.json.
 const FINDER_ADAPTERS = new Set(["mato", "luma", "eventbrite", "ics", "website", "marketspread"]);
 const FINDER_HOST = /(^|\.)(ma\.to|luma\.com|lu\.ma|eventbrite\.com|marketspread\.com)$/i;
-// A range of three days or more ("Dec 1-6") names its ends, not each day a pop-up is there.
 export const HOLD = {
   series: "series projection (a weekly rule, not a dated post)",
   relative: "relative day with no trusted post date",
@@ -35,15 +40,19 @@ const hostOf = (u) => { try { return new URL(u).host.replace(/^www\./, ""); } ca
 export const prefixOf = (id) => { const m = /^([a-z]+):/.exec(String(id || "")); return m ? m[1] : null; };
 const quoteOf = (q) => (q ? String(q).replace(/\s+/g, " ").trim().slice(0, 80) : null);
 
-// A well-formed validated_by: {kind, url, source?, quote?}.
-export function isValidation(v) {
-  return !!v && typeof v === "object" && KINDS.includes(v.kind) && isUrl(v.url);
-}
-export function makeValidation(kind, url, { source = null, quote = null } = {}) {
-  const v = { kind, url: String(url).split("#")[0] };
-  if (source) v.source = source;
-  if (quote) v.quote = quoteOf(quote);
+export const isValidated = (e) => !!e && KINDS.includes(e.validated_by) && isUrl(e.validated_from);
+export function makeValidation(kind, url, quote = null) {
+  const v = { validated_by: kind, validated_from: String(url).split("#")[0] };
+  if (quote) v.validated_quote = quoteOf(quote);
   return v;
+}
+// The validation fields of e ({} when it is not validated).
+export const validationOf = (e) => (isValidated(e) ? Object.fromEntries(VFIELDS.filter((k) => e[k] != null).map((k) => [k, e[k]])) : {});
+// e with its validation fields replaced by those of v (none when v is not validated).
+export function withValidation(e, v = {}) {
+  const o = { ...e };
+  for (const k of VFIELDS) delete o[k];
+  return { ...o, ...validationOf(v) };
 }
 
 // The kind a fresh RawItem is validated by, before the date checks: adapters may set raw.validation; otherwise by source kind.
@@ -60,18 +69,99 @@ export function kindFor(raw = {}, source = {}) {
   return { kind: null, from: null };
 }
 
-// validationFor(raw, source, candidate) -> {validated_by, hold}. hold is null when the candidate is validated, else the reason.
+// validationFor(raw, source, candidate) -> {validated_by, validated_from, validated_quote?, hold: null} when validated, else {hold: reason}.
 // candidate.date_from ("hint" | "explicit" | "relative" | "model"), candidate.range and candidate.date_quote come from extract.js.
 export function validationFor(raw = {}, source = {}, c = {}) {
   const { kind, from } = kindFor(raw, source);
-  const no = (why) => ({ validated_by: null, hold: why });
+  const no = (why) => ({ hold: why });
   if (!kind) return no(HOLD.noValidator);
-  const url = raw.validation_url || raw.source_url;
-  if (!isUrl(url)) return no(HOLD.noUrl);
+  if (!isUrl(raw.source_url)) return no(HOLD.noUrl);
   if (c.date_from === "model") return no(HOLD.model);
   if (c.range) return no(HOLD.range);
   if (c.date_from === "relative" && (!raw.published_at || raw.noRelative || from === "hashtag" || String(from).startsWith("search:"))) return no(from === "hashtag" ? HOLD.hashtagDate : HOLD.relative);
   if (from === "hashtag" && !(String(c.venue || "").trim() || String(c.address || "").trim())) return no(HOLD.hashtagPlace);
-  const quote = kind === "ocr" ? null : c.date_quote;
-  return { validated_by: makeValidation(kind, url, { source: from, quote }), hold: null };
+  return { ...makeValidation(kind, raw.source_url, kind === "ocr" ? null : c.date_quote), hold: null };
+}
+
+// ---- events held before the gate (legacy) --------------------------------------------------------------------------------
+// An event stored before validated_by existed has no caption text left to re-read (captions are not kept), so it is classified once
+// from its stored fields, on every read until a fresh reading or the writer stores the result:
+//   a projected series date                                   held (series)
+//   a hashtag find or a search-found post                     caption only when its first caption line (description) prints a date
+//                                                             that is this day, and, for a hashtag, a venue or street is on record;
+//                                                             else held
+//   one post that made 3+ all-day events on consecutive days  held (range): the Alma Matcha reel that became Dec 1 to 13
+//   the brand's or a host's own post (Graph, paste)           caption
+//   an event site or finder, a finder adapter's page          finder
+//   a hand entry (manual, sweep) with a cited URL             manual
+//   anything else                                             held (no validator)
+// data/overrides.json may validate an event by hand: {"<id>": {"validated_by": "manual", "validated_from": "<url>", "why": "..."}}.
+export const LEGACY_SPREAD_DAYS = 3;
+const dayOf = (e) => String(e.start || "").slice(0, 10);
+const ymdOf = (d) => `${d.y}-${String(d.mo).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
+const postUrl = (e) => (SOCIAL_POST.test(String(e.source_url || "")) ? String(e.source_url).split(/[?#]/)[0] : null);
+
+// Does the stored first caption line print this event's day? ref: the day the event was first seen (the year a date with none rolls to).
+export function descriptionDates(e) {
+  const text = String(e.description || "");
+  if (!text) return null;
+  const ref = refDate(e.first_seen || e.start, e.tz || "America/New_York");
+  const hit = findDates(text, ref).find((g) => !["rel", "weekday", "weekend"].includes(g.kind) && g.dates.some((d) => ymdOf(d) === dayOf(e) && !d.range));
+  return hit ? text.slice(hit.start, hit.end) : null;
+}
+
+// Post URLs that made LEGACY_SPREAD_DAYS or more all-day events on consecutive days (one post spread over a range).
+export function spreadPosts(events) {
+  const byUrl = new Map();
+  for (const e of events) { const u = postUrl(e); if (u && e.all_day) (byUrl.get(u) || byUrl.set(u, new Set()).get(u)).add(dayOf(e)); }
+  const out = new Set();
+  for (const [u, days] of byUrl) {
+    const ds = [...days].sort();
+    let run = 1;
+    for (let i = 1; i < ds.length; i++) {
+      run = Date.parse(ds[i]) - Date.parse(ds[i - 1]) === 86400000 ? run + 1 : 1;
+      if (run >= LEGACY_SPREAD_DAYS) { out.add(u); break; }
+    }
+  }
+  return out;
+}
+
+// One stored event -> validation fields, or {hold}. source: its data/sources.json row; spread: spreadPosts(all events).
+export function legacyValidation(e, { source = null, spread = new Set(), overrides = {} } = {}) {
+  const ov = overrides[e.id];
+  if (ov && isValidated(ov)) return makeValidation(ov.validated_by, ov.validated_from, ov.validated_quote);
+  const no = (why) => ({ hold: why });
+  if (e.series?.projected) return no(HOLD.series);
+  const prefix = prefixOf(e.source_id);
+  const post = postUrl(e);
+  const url = post || (isUrl(e.source_url) ? e.source_url : (e.evidence || []).find(isUrl));
+  if (!url) return no(HOLD.noUrl);
+  if (prefix === "hashtag" || (prefix && POST_SITES.has(prefix))) {
+    const q = descriptionDates(e);
+    if (!q) return no(prefix === "hashtag" ? HOLD.hashtagDate : HOLD.relative);
+    if (prefix === "hashtag" && !(String(e.venue || "").trim() || String(e.address || "").trim())) return no(HOLD.hashtagPlace);
+    return makeValidation("caption", url, q);
+  }
+  if (post && spread.has(post)) return no(HOLD.range);
+  if (prefix && FINDER_SITES.has(prefix)) return makeValidation("finder", url);
+  if (["manual", "sweep"].includes(e.extracted_by)) return makeValidation("manual", url);
+  if (post) return makeValidation("caption", url);
+  if (prefix === "review") return makeValidation("manual", url);
+  const s = source || {};
+  if (FINDER_ADAPTERS.has(s.adapter) || ["ics", "website", "eventbrite"].includes(s.schedule_kind) || FINDER_HOST.test(hostOf(url))) return makeValidation("finder", url);
+  return no(HOLD.noValidator);
+}
+
+// ---- the publish gate ------------------------------------------------------------------------------------------------------
+// gateEvents(events) -> {publish, held: [{event, reason}]}. Only a validated event is published; past events that are not validated
+// are dropped without a review entry (nobody can go to them).
+export function gateEvents(events, { now = new Date() } = {}) {
+  const publish = [], held = [];
+  for (const e of events) {
+    if (isValidated(e)) { const o = { ...e }; delete o.hold; publish.push(o); continue; }
+    const end = Date.parse(e.end || e.start) + (e.end ? 0 : 86400000);
+    if (Number.isFinite(end) && end < new Date(now).getTime()) continue;
+    held.push({ event: e, reason: e.hold || HOLD.noValidator });
+  }
+  return { publish, held };
 }

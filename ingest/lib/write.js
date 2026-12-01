@@ -11,7 +11,8 @@ import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
-import { isValidation } from "./validate.js";
+import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
+import { toItem, writeReview } from "./review.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -40,7 +41,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "hold"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -58,16 +59,19 @@ export function clean(e) {
   o.menu = (Array.isArray(o.menu) ? o.menu : []).slice(0, 8);
   o.series = o.series && typeof o.series === "object" && o.series.id ? o.series : null; // a recurring pop-up's record (ingest/lib/series.js)
   o.evidence = [...new Set((Array.isArray(o.evidence) ? o.evidence : []).filter((u) => String(u || "").startsWith("http")))].slice(0, 8);
-  o.validated_by = isValidation(o.validated_by) ? o.validated_by : null; // what prints the date (ingest/lib/validate.js)
-  return o;
+  // What prints the date (ingest/lib/validate.js): validated_by is one of caption, ocr, finder, manual with validated_from its URL; all
+  // three keys are absent when the event is not validated (the trust lane's contract: absent means not validated).
+  // hold: why an unvalidated event is held for a person; never on a validated one, and never written to data/events.json (gateEvents).
+  const v = withValidation(o, o);
+  if (isValidated(v) || !v.hold) delete v.hold;
+  return v;
 }
 
 // The validation a merged record keeps: a fresh reading of the same page decides (its text is what the page says now); a validation
 // from another page stands when the fresh reading has none.
 export function keptValidation(prev, c) {
-  if (isValidation(c.validated_by)) return c.validated_by;
-  const p = prev?.validated_by;
-  return isValidation(p) && p.url !== String(c.source_url || "").split("#")[0] ? p : null;
+  if (isValidated(c)) return validationOf(c);
+  return isValidated(prev) && prev.validated_from !== String(c.source_url || "").split("#")[0] ? validationOf(prev) : {};
 }
 
 // MATO finds: the slug is nearly always the brand's own handle, so they are pop-ups, unless the title says class, workshop, meetup, tasting, 101 or club.
@@ -197,7 +201,7 @@ export function mergeEvents(existing, candidates, { now = new Date(), liveSource
     seenThisRun.add(id);
     const merged = { ...(prev || {}), ...c, id, first_seen: prev ? prev.first_seen : nowIso, last_seen: nowIso };
     if (prev) carryRich(merged, prev, c);
-    if (prev) merged.validated_by = keptValidation(prev, c);
+    if (prev) { const v = keptValidation(prev, c); for (const k of VFIELDS) delete merged[k]; Object.assign(merged, v); }
     if (prev && prev.status === "cancelled") merged.status = "cancelled";
     byId.set(id, clean(merged));
     delete newDecay[id];
@@ -262,9 +266,20 @@ export function snapApprox(events, lookup = findCity) {
   return { events: out, moved };
 }
 
-// Write data/events.json and copy to site/data/events.json.
-export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json" } = {}) {
-  events = snapApprox(applyCityOverrides(events).events).events;
+// Held events (gateEvents) -> today's review file, each with its reason and id in notes ("held: <reason> (id <id>)") and in hold.
+// review.js promote never publishes an item with a hold; a person settles it (data/review/settled.json) or validates it by hand.
+export function holdForReview(held, { now = new Date(), dir = "data/review" } = {}) {
+  if (!held.length) return null;
+  const items = held.map(({ event: e, reason }) => { const i = toItem(e); return { ...i, hold: reason, notes: [i.notes, `held: ${reason} (id ${e.id})`].filter(Boolean).join("; ") }; });
+  return writeReview(items, { now, dir });
+}
+
+// Write data/events.json and copy to site/data/events.json. The publish gate (ingest/lib/validate.js, docs/VALIDATION.md): only a
+// validated event is written; an unvalidated upcoming one goes to the review folder beside dataPath instead (reviewDir; null: nowhere).
+export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json", reviewDir = path.join(path.dirname(dataPath), "review") } = {}) {
+  const gate = gateEvents(events, { now });
+  if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
+  events = snapApprox(applyCityOverrides(gate.publish).events).events;
   const body = JSON.stringify({ generated: new Date(now).toISOString(), events }, null, 2) + "\n";
   for (const p of [dataPath, sitePath]) {
     fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -283,5 +298,14 @@ export function readEvents(dataPath = "data/events.json") {
   let sources = [];
   try { sources = JSON.parse(fs.readFileSync(path.join(path.dirname(dataPath), "sources.json"), "utf8")); } catch { /* none */ }
   const byId = new Map(sources.map((s) => [s.id, s]));
-  return events.map((e) => migrateEvent(e, byId.get(e.source_id) || null));
+  // An event stored before the gate has no validated_by: it is classified from its stored fields (validate.js legacyValidation), the
+  // rule every run applies until the writer stores the result (main's data is gated on its next run).
+  let overrides = {};
+  try { overrides = JSON.parse(fs.readFileSync(path.join(path.dirname(dataPath), "overrides.json"), "utf8")); } catch { /* none */ }
+  const spread = spreadPosts(events);
+  return events.map((e) => {
+    const src = byId.get(e.source_id) || null;
+    const legacy = isValidated(e) ? {} : legacyValidation(e, { source: src, spread, overrides });
+    return migrateEvent({ ...e, ...legacy }, src);
+  });
 }
