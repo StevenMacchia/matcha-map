@@ -105,3 +105,26 @@ test("planWatch: fast-lane reads come before the hashtags, which get what is lef
   assert.match(text, /priority fast lane \(Triangle and top-25 metros, watching\): 30 reads first, before the hashtags \(30 Triangle, 0 metro\) of 30 due; 30 accounts in the lane \(30 Triangle, 0 metro\), cadences 30 at 24 h, about 30 reads a day/);
   assert.match(text, /@tri\d+ \(watching, priority triangle, 24 h/);
 });
+
+test("stale candidates: 4 reads or more and no hit move to a weekly read; the drop rule is unchanged; a hit or a shop's quiet rule still wins", () => {
+  const stale = acc("stale", { status: "candidate", checks: 4, first_seen: "2026-11-22T00:00:00Z" });
+  const three = acc("three", { status: "candidate", checks: 3 });
+  const hit = acc("hit", { status: "candidate", checks: 6, hits: 1 });
+  const watching = acc("w", { checks: 9 });
+  assert.equal(wl.isStaleCandidate(stale), true);
+  assert.deepEqual([stale, three, hit, watching].map((a) => wl.cadenceFor(a, NOW)), [168, 72, 72, 72]);
+  assert.equal(wl.demoteStale([stale, three, hit, watching]), 1);
+  assert.equal(stale.cadence_hours, 168);
+  assert.equal(wl.demoteStale([stale]), 0, "idempotent");
+  assert.ok(!wl.isDue({ ...stale, last_checked: iso(NOW - 100 * H) }, NOW));
+  assert.ok(wl.isDue({ ...stale, last_checked: iso(NOW - 169 * H) }, NOW));
+  // a fifth read with nothing keeps it weekly; past 60 days the drop rule takes it as before
+  wl.recordCheck(stale, { now: NOW });
+  assert.deepEqual([stale.status, stale.cadence_hours], ["candidate", 168]);
+  wl.recordCheck(stale, { now: new Date("2027-01-25T00:00:00Z") });
+  assert.equal(stale.status, "dropped");
+  // a candidate that finds a pop-up is watching and off the weekly read
+  const back = acc("back", { status: "candidate", checks: 5 });
+  wl.recordCheck(back, { now: NOW, hitCount: 1, foundCount: 1, popupAt: iso(NOW - H) });
+  assert.deepEqual([back.status, back.cadence_hours], ["watching", 24]);
+});

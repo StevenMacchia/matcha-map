@@ -22,7 +22,7 @@ test("the general set keeps only the tags with kept events; the three that gave 
   assert.deepEqual([...RETIRED_GENERAL].sort(), ["matchacart", "matchapopups", "popupmatcha"]);
   assert.deepEqual(generalTags(cfg()), GENERAL);
   assert.deepEqual(generalTags({}), GENERAL);
-  assert.equal(everyWeek(cfg()).length, 15);
+  assert.equal(everyWeek(cfg()).length, 13); // 5 general + 8 Triangle (carymatcha and chapelhillmatcha do not exist, 2026-12-01)
   const live = JSON.parse(fs.readFileSync(new URL("../data/hashtags.json", import.meta.url), "utf8"));
   assert.deepEqual(live.general, GENERAL);
   assert.ok(!("week" in live) && !("cursor" in live));
@@ -97,13 +97,14 @@ test("the rotation reaches every state within about eight weeks, no-coverage sta
     const inWindow = Object.keys(c.stats).filter((t) => now - Date.parse(c.stats[t].last_run) < 7 * DAY);
     assert.ok(new Set([...everyWeek(c), ...inWindow]).size <= WEEK_SLOTS, `week ${w}: ${new Set([...everyWeek(c), ...inWindow]).size} unique in the window`);
   }
-  assert.equal(weeks[0].length, 15, "15 slots a week with no yield tags");
+  const slots = WEEK_SLOTS - everyWeek(c).length;
+  assert.equal(weeks[0].length, slots, `${slots} slots a week with no yield tags`);
   // Omaha, Southaven, Nashua and Wilmington sit within 20 km of a neighbouring state's target city, so the fixture board leaves 10 states with no event
   const need0 = [...pool].filter(([, e]) => e.need === 0).map(([s]) => s).sort();
   assert.ok(need0.length >= 10 && need0.every((s) => NO_COVER.includes(s)));
   assert.deepEqual(weeks[0].slice(0, need0.length).map((t) => stateOfTag(t, pool)).sort(), need0, "the first week visits the states with no coverage first");
   assert.ok(weeks[0].slice(0, need0.length).every((t) => t === stateTag(stateOfTag(t, pool))), "a state with no coverage reads its state tag first");
-  assert.equal(new Set(weeks[0].map((t) => stateOfTag(t, pool))).size, 15, "one tag per state in the first visit");
+  assert.equal(new Set(weeks[0].map((t) => stateOfTag(t, pool))).size, slots, "one tag per state in the first visit");
   assert.equal(reached.size, 51, `${reached.size} states reached`);
   assert.ok(Math.max(...reached.values()) <= 4, `every state reached by week ${Math.max(...reached.values()) + 1}`);
   assert.ok(weeks.every((ws) => new Set(ws).size === ws.length));

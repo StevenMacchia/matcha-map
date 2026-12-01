@@ -39,6 +39,16 @@ export function newAccount(o, now = new Date()) {
   };
 }
 
+// A candidate read STALE_CANDIDATE_CHECKS times with no hit is read weekly (168h) until the drop rule (DROP_CANDIDATE_DAYS, recordCheck) takes
+// it, which is unchanged (capture lane, 2026-12-01: 76 such candidates were on 72h, about 25 reads a day for nothing).
+export const STALE_CANDIDATE_CHECKS = 4;
+export const isStaleCandidate = (acc) => acc.status === "candidate" && (acc.checks || 0) >= STALE_CANDIDATE_CHECKS && !(acc.hits > 0);
+// Every run: the stale candidates whose stored cadence is not weekly yet move to 168h. Returns how many moved.
+export function demoteStale(accounts) {
+  let n = 0;
+  for (const a of accounts) if (isStaleCandidate(a) && a.cadence_hours !== 168) { a.cadence_hours = 168; n++; }
+  return n;
+}
 // A watching account that is producing: a hit in the last 30 days or an upcoming event on the map (next_event, set by applyEventRule).
 export const isActive = (acc, now = new Date()) => acc.status === "watching" && (
   (!!acc.next_event && acc.next_event >= new Date(now).toISOString().slice(0, 10)) ||
@@ -48,7 +58,7 @@ export const isActive = (acc, now = new Date()) => acc.status === "watching" && 
 // quiet. The priority fast lane (acc.priority, set by markPriority: the Triangle or a top-25 metro): a watching account is read every 24h, and
 // every 12h while it is active.
 export function cadenceFor(acc, now = new Date()) {
-  if (acc.status === "quiet" || acc.status === UNREADABLE) return 168;
+  if (acc.status === "quiet" || acc.status === UNREADABLE || isStaleCandidate(acc)) return 168;
   if (acc.status === "watching" && acc.priority) return isActive(acc, now) ? PRIORITY_ACTIVE_HOURS : 24;
   if (isActive(acc, now)) return 24;
   return 72;

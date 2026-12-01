@@ -55,10 +55,16 @@ export const PARK_WEEKS = 8;
 export const ROTATION_GAP_HOURS = 7 * 24;
 export const GENERAL = ["matchapopup", "matchaevent", "matchabar", "matchafest", "matchamarket"];
 export const RETIRED_GENERAL = new Set(["matchacart", "popupmatcha", "matchapopups"]); // 6 weekly reads each, 0 kept events (595 posts between them)
-export const TRIANGLE = ["raleighmatcha", "matcharaleigh", "durhammatcha", "matchadurham", "raleighpopup", "durhampopup", "trianglematcha", "ncmatcha", "carymatcha", "chapelhillmatcha"];
+export const TRIANGLE = ["raleighmatcha", "matcharaleigh", "durhammatcha", "matchadurham", "raleighpopup", "durhampopup", "trianglematcha", "ncmatcha"];
+// Tags Instagram does not have: ig_hashtag_search answered HTTP 400 "The requested resource does not exist" for these on every hourly run up to
+// 2026-12-01 (3 calls an hour, about 72 a day; the error came before the tag was stamped, so it was due again each hour). They join cfg.missing
+// whatever data/hashtags.json says (a state file merges may take another copy of), and the harvest now marks such a 400 missing itself.
+export const DEAD_TAGS = new Set(["carymatcha", "chapelhillmatcha", "nebraskamatcha"]);
+export const isDeadTagError = (e) => !!e?.api && /HTTP 400/.test(String(e.message)) && /requested resource does not exist/i.test(String(e.message));
 // The general set: the config's list less the retired tags, else GENERAL. data/hashtags.json is a state file merges take main's copy of, so the trim lives here.
 export const generalTags = (cfg) => (cfg.general || GENERAL).filter((t) => !RETIRED_GENERAL.has(t));
-export const everyWeek = (cfg) => [...new Set([...generalTags(cfg), ...(cfg.triangle || TRIANGLE)])];
+// A missing tag is never read, so it holds no slot of the 30.
+export const everyWeek = (cfg) => { const miss = new Set([...(cfg.missing || []), ...DEAD_TAGS]); return [...new Set([...generalTags(cfg), ...(cfg.triangle || TRIANGLE)])].filter((t) => !miss.has(t)); };
 const weekId = (now) => Math.floor((new Date(now).getTime() - Date.UTC(2026, 10, 16)) / WEEK);
 const readWithin = (cfg, tag, now, ms) => { const l = cfg.stats?.[tag]?.last_run; return !!l && new Date(now) - Date.parse(l) < ms; };
 // How soon a tag may be read again: the fixed and yield tags every HARVEST_GAP_HOURS, a rotation tag once a week.
@@ -117,7 +123,7 @@ export function loadCoverage(file = "data/coverage-board.json") {
 }
 export const resetCoverage = () => { coverageCache = undefined; };
 // A tag the rotation may still read: not fixed, missing or parked, and not read within the week.
-const eligible = (cfg, t, now, skip) => !skip.has(t) && !(cfg.missing || []).includes(t) && !isParked(cfg, t, now) && !readWithin(cfg, t, now, ROTATION_GAP_HOURS * HOUR);
+const eligible = (cfg, t, now, skip) => !skip.has(t) && !(cfg.missing || []).includes(t) && !DEAD_TAGS.has(t) && !isParked(cfg, t, now) && !readWithin(cfg, t, now, ROTATION_GAP_HOURS * HOUR);
 // The states in visiting order: the longest since any of its rotation tags was read first (never read first), then by need, then by population.
 export function stateOrder(pool, cfg, now = new Date()) {
   const last = (e) => Math.max(0, ...e.tags.map((t) => (cfg.stats?.[t]?.last_run ? Date.parse(cfg.stats[t].last_run) : 0)));
@@ -195,7 +201,9 @@ export function recordYield(cfg, tag, { kept = 0, accounts = 0 }, now = new Date
 export function loadConfig(file = FILE) {
   let c = {};
   try { c = JSON.parse(fs.readFileSync(file, "utf8")); } catch { warn("data/hashtags.json missing or invalid"); }
-  return { note: "", active: [], rotation: [], ids: {}, stats: {}, missing: [], ...c };
+  const cfg = { note: "", active: [], rotation: [], ids: {}, stats: {}, missing: [], ...c };
+  for (const t of DEAD_TAGS) if (!cfg.missing.includes(t)) cfg.missing.push(t);
+  return cfg;
 }
 export function saveConfig(cfg, file = FILE) { fs.writeFileSync(file, JSON.stringify(cfg, null, 2) + "\n"); }
 
@@ -687,7 +695,12 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     let posts = [];
     try {
       if (!cfg.ids[tag]) {
-        const hid = await hashtagId(tag, c, rate, http);
+        let hid;
+        try { hid = await hashtagId(tag, c, rate, http); } catch (e) {
+          // Meta answered: the search counts against the 30 a week whatever it said. "Does not exist" is a missing tag, never asked again.
+          if (e?.api) { rate.hashtagUsed(tag); st.last_run = new Date(now).toISOString(); if (isDeadTagError(e)) { markMissing(cfg, tag); warn(`#${tag}: ${e.message}; marked missing, never searched again`); continue; } }
+          throw e;
+        }
         rate.hashtagUsed(tag);
         st.last_run = new Date(now).toISOString();
         if (!hid) { markMissing(cfg, tag); continue; }
