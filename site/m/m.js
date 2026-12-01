@@ -110,6 +110,17 @@
     if (!hrs || !hrs.some(function (x) { return !x.none; })) return card("Visitors per hour", [el("p", { cls: "empty", text: !hrs ? "Hourly numbers are not available." : "No data yet. Hourly counting starts with the first page view after this update." })], "wide", sm);
     return card("Visitors per hour", [hourLine(hrs), legend(), el("p", { cls: "note", text: busiest(hrs) + (hrs.some(function (x) { return x.none; }) ? " Shaded hours have no data: they are from before hourly counting began." : "") })], "wide", sm);
   }
+  // City pages to the map: map opens tagged from=city:<slug> by a city page's links, per page, and what those visitors did on the map
+  function fromCityCard(w, sm) {
+    var f = w.fromCity;
+    if (!f) return card("City pages to the map", [el("p", { cls: "empty", text: "Not counted in this window yet." })], "wide", sm);
+    var tap = function (k) { return sum(f.features, function (x) { return x.name === k ? x.count : 0; }); };
+    var pct = f.cityViews ? " (" + Math.round((100 * f.mapOpens) / f.cityViews) + " per 100 city page views)" : "";
+    return card("City pages to the map", [
+      el("p", { cls: "note", text: fmt(f.cityViews) + " city page views, " + fmt(f.mapOpens) + " map opens from a city page" + pct + ". In those map visits: " + fmt(tap("pin_tap")) + " pin taps, " + fmt(tap("card_open")) + " cards opened, " + fmt(tap("directions")) + " Directions." }),
+      rank(f.pages.map(function (x) { return { name: x.name.replace(/^city:/, ""), count: x.count }; }))
+    ], "wide", sm);
+  }
   function legend() { return el("div", { cls: "legend" }, [el("span", {}, [el("i"), document.createTextNode("People")]), el("span", {}, [el("i", { cls: "b" }), document.createTextNode("Bots")])]); }
 
   function render(d, win) {
@@ -142,6 +153,7 @@
       card("Visitors by US state", [bars(w.states.slice(0, 15).map(function (x) { return { label: x.name, count: x.count }; }))], "", sm),
       card("Visitors by country", [bars((w.countries || []).slice(0, 12).map(function (x) { return { label: countryName(x.name), count: x.count }; }))], "", sm),
       card("How people use the site", [bars(feats)], "wide", sm),
+      fromCityCard(w, sm),
       card("Top clicked cards", [rank(w.clicked)], "", sm),
       card("RSVPs, top pop-ups", [rank(w.rsvp.top)], "", d.sampleRsvp ? { t: "sample", s: 1 } : null),
       card("Pages people view", [bars(w.groups.map(function (x) { return { label: x.name, count: x.count }; }), "pink")], "", sm),
