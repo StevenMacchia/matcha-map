@@ -2,18 +2,20 @@
 // report what the publish gate keeps and what it holds, by kind and by reason. Without --write nothing is written; with --write the
 // gated data/events.json, site/data/events.json and today's review file are written (the one-off migration, docs/VALIDATION.md).
 
-import { readEvents, writeEvents, computeStatus } from "../ingest/lib/write.js";
+import { readEvents, writeEvents, computeStatus, keepEvent } from "../ingest/lib/write.js";
 import { gateEvents } from "../ingest/lib/validate.js";
 
 const write = process.argv.includes("--write");
 const now = new Date();
-const events = readEvents();
+// the writer's own drops first (data/overrides.json, the noise rules), as mergeEvents applies them
+const all = readEvents();
+const events = all.filter((e) => keepEvent(e));
 const up = (e) => computeStatus(e, now) === "upcoming";
 const g = gateEvents(events, { now });
 const count = (xs, f) => Object.entries(xs.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
 const pub = g.publish.filter(up);
 const held = g.held.filter((h) => up(h.event));
-console.log(`events ${events.length}, upcoming ${events.filter(up).length}`);
+console.log(`events ${all.length} (${all.length - events.length} dropped by data/overrides.json or the noise rules), ${events.length} kept, upcoming ${events.filter(up).length}`);
 console.log(`published upcoming ${pub.length}: ${count(pub, (e) => e.validated_by).map(([k, n]) => `${n} ${k}`).join(", ")}`);
 console.log(`held upcoming ${held.length}:`);
 for (const [k, n] of count(held, (h) => h.reason)) console.log(`  ${n}  ${k}`);

@@ -23,6 +23,10 @@ export const FINDER_SITES = new Set(["mato", "luma", "eventbrite", "ticketmaster
 export const POST_SITES = new Set(["instagram", "tiktok"]);
 // Adapters that read a finder or a calendar for a source in data/sources.json.
 const FINDER_ADAPTERS = new Set(["mato", "luma", "eventbrite", "ics", "website", "marketspread"]);
+// Brand and host page readers that read page text (no structured date, no post date). A date from them is a finder's only when the
+// line printed it; a stored event they made before 2026-12-01 may be a relative day read against the run day.
+export const PAGE_SITES = new Set(["ownsites", "linktree", "beacons"]);
+const isPageSource = (s = {}) => s.adapter === "website" || (!s.adapter && s.schedule_kind === "website");
 const FINDER_HOST = /(^|\.)(ma\.to|luma\.com|lu\.ma|eventbrite\.com|marketspread\.com)$/i;
 export const HOLD = {
   series: "series projection (a weekly rule, not a dated post)",
@@ -32,6 +36,8 @@ export const HOLD = {
   hashtagPlace: "hashtag post with no printed place",
   model: "date read by the model, not printed where the rules read it",
   noUrl: "no evidence URL",
+  pageFlag: "page item without the explicit-date reader's noRelative flag",
+  pageLegacy: "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
   noValidator: "no validator for this source (not a post caption, an event finder or a cited hand entry)",
 };
 
@@ -78,6 +84,10 @@ export function validationFor(raw = {}, source = {}, c = {}) {
   if (!isUrl(raw.source_url)) return no(HOLD.noUrl);
   if (c.date_from === "model") return no(HOLD.model);
   if (c.range) return no(HOLD.range);
+  // A finder's date read from text must be printed (a month and day or a numeric date), never a relative word; a brand's or host's
+  // page read by the website adapter counts only with the adapter's noRelative flag (it keeps explicit-date lines only).
+  if (kind === "finder" && c.date_from === "relative") return no(HOLD.relative);
+  if (from === "website" && !raw.noRelative && c.date_from !== "hint") return no(HOLD.pageFlag);
   if (c.date_from === "relative" && (!raw.published_at || raw.noRelative || from === "hashtag" || String(from).startsWith("search:"))) return no(from === "hashtag" ? HOLD.hashtagDate : HOLD.relative);
   if (from === "hashtag" && !(String(c.venue || "").trim() || String(c.address || "").trim())) return no(HOLD.hashtagPlace);
   return { ...makeValidation(kind, raw.source_url, kind === "ocr" ? null : c.date_quote), hold: null };
@@ -92,6 +102,9 @@ export function validationFor(raw = {}, source = {}, c = {}) {
 //                                                             else held
 //   one post that made 3+ all-day events on consecutive days  held (range): the Alma Matcha reel that became Dec 1 to 13
 //   the brand's or a host's own post (Graph, paste)           caption
+//   a brand's or host's web page read before the 2026-12-01   held: the page reader then read relative days against the run day,
+//   explicit-date fix (website adapter, ownsites, linktree,   and a stored event keeps no marker of it; a fresh read of the page
+//   beacons)                                                  (explicit dates only, noRelative) validates it again
 //   an event site or finder, a finder adapter's page          finder
 //   a hand entry (manual, sweep) with a cited URL             manual
 //   anything else                                             held (no validator)
@@ -143,11 +156,13 @@ export function legacyValidation(e, { source = null, spread = new Set(), overrid
     return makeValidation("caption", url, q);
   }
   if (post && spread.has(post)) return no(HOLD.range);
+  if (prefix && PAGE_SITES.has(prefix)) return no(HOLD.pageLegacy);
   if (prefix && FINDER_SITES.has(prefix)) return makeValidation("finder", url);
   if (["manual", "sweep"].includes(e.extracted_by)) return makeValidation("manual", url);
   if (post) return makeValidation("caption", url);
   if (prefix === "review") return makeValidation("manual", url);
   const s = source || {};
+  if (isPageSource(s) && !FINDER_HOST.test(hostOf(url))) return no(HOLD.pageLegacy);
   if (FINDER_ADAPTERS.has(s.adapter) || ["ics", "website", "eventbrite"].includes(s.schedule_kind) || FINDER_HOST.test(hostOf(url))) return makeValidation("finder", url);
   return no(HOLD.noValidator);
 }

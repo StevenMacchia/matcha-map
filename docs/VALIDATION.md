@@ -27,6 +27,16 @@ The trust lane owns everything downstream: its `validated(event)` predicate, the
 
 An adapter may set `raw.validation` to one of the four. A new site reader with a new pseudo-source prefix must be added to `FINDER_SITES`, or its items are held.
 
+### When a brand's or host's own web page is a finder
+
+A page has no post date, so a relative word on it ("this weekend", "Saturday - Barton Creek Farmers Market") cannot be placed; before 2026-12-01 the website adapter read such lines against the day of the run and put Saiko, Big Wiss and Central Matcha on days nobody announced (docs/DISCOVERY-YIELD.md, "Accuracy fix"). Since capture commit 8e4980559 the adapter (`ingest/adapters/website.js`) keeps only page lines that print an explicit date (a month and day, or a numeric date) and sets `noRelative` on every item. The decision, in `validationFor`:
+
+- an item from a website-adapter source is `finder` only when it carries `noRelative` and its date was read as printed (`date_from` "explicit"); without the flag it is held ("page item without the explicit-date reader's noRelative flag");
+- any finder whose date was read from text as a relative word is held, whatever its post date (`relative day`);
+- a finder's structured start (ma.to JSON-LD, Luma, Eventbrite, an ICS feed: `date_from` "hint") is the listing's own date.
+
+`validated_quote` on a page finder is the line's date as printed ("Nov 28th"), so a person can check it against `validated_from`.
+
 ## What is held
 
 A held candidate gets no validation fields and a `hold` reason. The writer never writes it to `data/events.json`; an upcoming one goes to today's review file (`data/review/<date>.json`) with `hold` set and `held: <reason> (id <event id>)` in its notes. Review promote never publishes an item with a hold, and `npm run review` lists held items with the unsure ones. A past unvalidated event is dropped with no review entry.
@@ -49,6 +59,7 @@ Captions are not stored, so an event written before `validated_by` existed canno
 1. A projected series date: held.
 2. A hashtag find or a search-found post: `caption` only when its stored first caption line (`description`) prints a date that is this event's day (not a range day), and, for a hashtag find, a venue or street is on record. Otherwise held.
 3. One post that made three or more all-day events on consecutive days: held as a range spread (Alma Matcha's reel `DgIjIFBuX9u` became Dec 1 to 13).
+3b. A web-page reading from before the explicit-date fix (a website-adapter source whose stored URL is not a post or a finder host, or an `ownsites:`, `linktree:` or `beacons:` find): held as unproven. A stored event keeps no marker of whether its date was relative, so none is trusted; the daily run reads the page again and a line that prints the date comes back validated (a fresh reading of the same id replaces the held one). On 2026-12-01 this rule matched four upcoming events (Big Wiss Dec 5, Central Matcha Dec 5 twice and Dec 6), the same rows the capture lane had dropped in `data/overrides.json`; the accuracy-audit lane checks the rest by hand.
 4. An event-site pseudo-source: `finder`. A hand entry (`extracted_by` manual or sweep) with a URL: `manual`. A post: `caption`. A `review:` find: `manual`. A source read by a finder adapter: `finder`.
 5. Anything else: held.
 

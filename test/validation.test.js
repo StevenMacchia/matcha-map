@@ -171,7 +171,8 @@ test("legacy events: classified from stored fields; hashtag finds need the date 
   assert.equal(legacyValidation(ev({ source_id: "mato:x", source_url: "https://ma.to/event/x" })).validated_by, "finder");
   assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://letitsimmernewsletter.substack.com/p/x" })).validated_by, "manual");
   assert.equal(legacyValidation(ev()).validated_by, "caption");
-  assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://www.shopvillagedistrict.com/events/" }), { source: { adapter: "website", schedule_kind: "website" } }).validated_by, "finder");
+  assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://www.shopvillagedistrict.com/events/" }), { source: { adapter: "website", schedule_kind: "website" } }).hold, HOLD.pageLegacy, "a page reading from before the explicit-date fix");
+  assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://ma.to/venue/x" }), { source: { adapter: "mato", schedule_kind: "website" } }).validated_by, "finder");
   assert.equal(legacyValidation(ev({ source_id: "bluesky:x", source_url: "https://bsky.app/p/1" })).hold, HOLD.noValidator);
   // a hand validation in data/overrides.json wins
   assert.equal(legacyValidation(glendora, { overrides: { e1: { validated_by: "manual", validated_from: "https://example.com/flyer", why: "read the flyer" } } }).validated_by, "manual");
@@ -199,4 +200,38 @@ test("readEvents applies the legacy rule to rows stored without validated_by, an
   assert.equal(got.z.validated_by, "manual");
   assert.equal(got.z.validated_from, "https://example.com/a");
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+// ---- web pages (trust lane, 2026-12-01): a page is a finder only when the line printed the date and the item has noRelative ----
+import website from "../ingest/adapters/website.js";
+
+test("a brand's or host's page: finder only for a printed date on an item with noRelative", async () => {
+  const SAIKO = { id: "saiko-matcha", brand: "Saiko Matcha", home_city: "Raleigh", home_state: "NC", schedule_kind: "website", adapter: "website", schedule_url: "https://saikomatchahouse.com/" };
+  // the real lines of Saikō's own home page (test/website-relative.test.js), read through the adapter
+  const html = `<html><body>${["BLACK FRIDAY WEEKEND", "Nov 27", "10AM-2PM", "MODE @ The Village District", "Nov 28th", "11AM - 3PM", "Maeve @ The Village District"].map((l) => `<p>${l}</p>`).join("")}</body></html>`;
+  const items = await website.fetch(SAIKO, { now: new Date("2026-11-20T12:00:00Z"), fetcher: { get: async () => ({ ok: true, status: 200, text: html }) } });
+  assert.ok(items.length > 0 && items.every((i) => i.noRelative === true));
+  const cs = (await Promise.all(items.map((i) => itemToCandidates(i, SAIKO, new Date("2026-11-20T12:00:00Z"), null)))).flat();
+  assert.ok(cs.length > 0);
+  for (const c of cs) { assert.equal(c.validated_by, "finder"); assert.equal(c.validated_from, "https://saikomatchahouse.com/"); assert.ok(c.validated_quote); }
+  // the same line from a page item without the flag (not the explicit-date reader) is held
+  assert.equal(validationFor({ source_url: "https://saikomatchahouse.com/", text: "MODE Nov 28th" }, SAIKO, { date_from: "explicit", date_quote: "Nov 28th" }).hold, HOLD.pageFlag);
+  // a finder never validates a relative word
+  assert.equal(validationFor({ source_url: "https://ma.to/event/a", published_at: POSTED }, { id: "mato:a" }, { date_from: "relative" }).hold, HOLD.relative);
+});
+
+test("legacy page readings from before the explicit-date fix are held; the page's next read validates them again", () => {
+  const SRC = { adapter: "website", schedule_kind: "website" };
+  // Central Matcha's find-us page: "Saturday - Barton Creek Farmers Market ..." became Dec 5 and Dec 6 (docs/DISCOVERY-YIELD.md)
+  const central = ev({ id: "central-dec5", source_id: "central-matcha", source_url: "https://centralmatcha.com/pages/find-us", all_day: true, start: "2026-12-05T00:00:00-06:00" });
+  assert.equal(legacyValidation(central, { source: SRC }).hold, HOLD.pageLegacy);
+  assert.equal(legacyValidation({ ...central, extracted_by: "sweep" }, { source: SRC }).validated_by, "manual", "a hand entry cites the page itself");
+  assert.equal(legacyValidation({ ...central, source_url: "https://www.instagram.com/p/x/" }, { source: SRC }).validated_by, "caption", "the source's own Graph post");
+  assert.equal(legacyValidation({ ...central, source_url: "https://ma.to/venue/central" }, { source: { adapter: "mato", schedule_kind: "website" } }).validated_by, "finder");
+  assert.equal(legacyValidation(ev({ source_id: "ownsites:x", source_url: "https://brand.example/events" })).hold, HOLD.pageLegacy);
+  // the page read again: a fresh, validated reading of the same id replaces the held one
+  const fresh = { ...central, validated_by: "finder", validated_from: "https://centralmatcha.com/pages/find-us", validated_quote: "Dec 5" };
+  const m = mergeEvents([{ ...central, ...legacyValidation(central, { source: SRC }) }], [fresh], { now: NOW }).events[0];
+  assert.equal(m.validated_by, "finder");
+  assert.equal("hold" in m, false);
 });
