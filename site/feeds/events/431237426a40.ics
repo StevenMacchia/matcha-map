@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wynwood pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:431237426a40@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Wynwood matcha pop-up at Wynwood Marketplace
+LOCATION:Wynwood Marketplace\, 2250 NW 2nd Ave\, Miami\, FL
+DESCRIPTION:i can’t wait to try every flavor of matcha ever at matchafest
+ !! mark ur calendars for december 12 at wynwood marketplace\nLikely\, not 
+ fully confirmed.\nMore: https://matchamap.app/e/431237426a40/
+URL:https://matchamap.app/e/431237426a40/
+GEO:25.799277;-80.199124
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mellobun Cafe x Matte Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d01c7b240800@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART:20261205T170000Z
+DTEND:20261205T210000Z
+SUMMARY:Mellobun Cafe at Ever After Wine
+LOCATION:Sacramento\, CA
+DESCRIPTION:Mellobun Cafe brings its mobile matcha and pastry cafe to Ever 
+ After Wine Bar & Shop in Elk Grove.\nMenu: pastry\, hojicha\, cookie\nDeta
+ ils not confirmed yet. Check the brand's post before you go.\nMore: https:
+ //matchamap.app/e/d01c7b240800/
+URL:https://matchamap.app/e/d01c7b240800/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Coweta County Fairgrounds & Conference Center pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c63cc78bbb0c@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Flavor & Flow: The Remix / Coffee & Matcha Fest
+LOCATION:Coweta County Fairgrounds & Conference Center\, 275 Pine Road\, Ne
+ wnan\, GA
+DESCRIPTION:Flavor & Flow: The Remix is a FREE 90s/Y2K Coffee & Matcha Fest
+  with local brands\, food trucks\, music\, giveaways & more!\nLikely\, not
+  fully confirmed.\nMore: https://matchamap.app/e/c63cc78bbb0c/
+URL:https://matchamap.app/e/c63cc78bbb0c/
+GEO:33.336040;-84.789673
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

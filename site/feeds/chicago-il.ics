@@ -7,25 +7,8 @@ X-WR-CALNAME:Matcha Map: Chicago\, IL
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:26327257a9b3@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261129T192501Z
-DTSTART;VALUE=DATE:20261130
-DTEND;VALUE=DATE:20261201
-SUMMARY:Matcha Moo Tea pop-up
-LOCATION:Chicago\, IL
-DESCRIPTION:a little treat after thanksgiving our november sourdough drop i
- s here and we’re bringing back some of y’all’s favorite!\nMenu: chil
- i oil\, scallions\, cheddar\, brown sugar\, cookies\nDetails not confirmed
-  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
- /26327257a9b3/
-URL:https://matchamap.app/e/26327257a9b3/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:5c1c93bd13bd@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
+DTSTAMP:20261201T182512Z
 LAST-MODIFIED:20261130T122502Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
@@ -42,8 +25,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0d9558359ba6@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
-LAST-MODIFIED:20261130T182506Z
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
 DTSTART:20261205T180000Z
 DTEND:20261205T230000Z
 SUMMARY:Kinsco x Little Matcha Club
@@ -58,7 +41,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:6f2dc3028fab@matchamap-cu7.pages.dev
-DTSTAMP:20261130T182506Z
+DTSTAMP:20261201T182512Z
 LAST-MODIFIED:20261130T122502Z
 DTSTART:20261206T170000Z
 DTEND:20261207T000000Z
@@ -70,6 +53,37 @@ DESCRIPTION:A MATCHA MOMENT IS WAITING FOR YOU.\nMenu: iced matcha latte\,
  chamap.app/e/6f2dc3028fab/
 URL:https://matchamap.app/e/6f2dc3028fab/
 GEO:41.799329;-87.592170
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:7896f357e6a3@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Equinox: Matcha & Move Class w/ Noble Fat Matcha Bar
+LOCATION:2355 North Lincoln Avenue\, Chicago\, IL
+DESCRIPTION:Bring friends for an upbeat group fitness classes and midday ma
+ tcha pick me up! Noble Fat Matcha Bar x Equinox Group Fitness!\nLikely\, n
+ ot fully confirmed.\nMore: https://matchamap.app/e/7896f357e6a3/
+URL:https://matchamap.app/e/7896f357e6a3/
+GEO:41.924983;-87.647819
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:a794025a7eb2@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART:20261213T180000Z
+DTEND:20261214T010000Z
+SUMMARY:CA Film Lab Winter Mercado
+LOCATION:Chicago\, IL
+DESCRIPTION:CA Film Lab hosts its annual Winter Mercado\, a public market f
+ or local creative vendors.\nDetails not confirmed yet. Check the brand's p
+ ost before you go.\nMore: https://matchamap.app/e/a794025a7eb2/
+URL:https://matchamap.app/e/a794025a7eb2/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

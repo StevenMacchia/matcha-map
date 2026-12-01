@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mínimo pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8f4e2cc3ee02@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T180004Z
+DTSTART:20261205T153000Z
+DTEND:20261205T173000Z
+SUMMARY:Miles & Matcha
+LOCATION:Austin\, TX
+DESCRIPTION:5-mile run in 10–12 min/mile pace groups and a Hot Girl Walk 
+ group. Check-in is at 9:30 AM\, and all fitness levels are welcome.\nDetai
+ ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
+ /matchamap.app/e/8f4e2cc3ee02/
+URL:https://matchamap.app/e/8f4e2cc3ee02/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

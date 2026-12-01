@@ -268,5 +268,46 @@
         "washi"
       ]
     }
+  },
+  "2026-12-02": {
+    "brands": [
+      "backyardbrewpa",
+      "bakery1908usa",
+      "criterioncoffeepasadena",
+      "gatodates",
+      "hellocakegirl",
+      "michellesamper",
+      "organicajuicebarx",
+      "sweetgarden_japanesecheesecake"
+    ],
+    "shops": [
+      "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-a729e2",
+      "brand:web-bakery-1908-fl-orlando-2021-e-colonial-dr-243351",
+      "brand:web-backyard-brew-nc-charlotte-1218-east-blvd-82350a",
+      "brand:web-organica-juice-bar-ca-montebello-1505-w-beverl-77a7bd",
+      "brand:web-criterion-coffee-ca-pasadena-39-n-arroyo-pkwy-b19db8",
+      "brand:web-cake-girl-ca-la-2100-e-1st-street-d4990b"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-backyard-brew-nc-charlotte-1218-east-blvd-82350a",
+      "metro": "NC/charlotte",
+      "city": "CA/pasadena"
+    },
+    "styles": {
+      "feed": [
+        "neon",
+        "washi"
+      ],
+      "story": [
+        "confetti",
+        "frost"
+      ]
+    }
   }
 }

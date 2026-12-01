@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Uncertified Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:50eb0736bdef@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART:20261220T150000Z
+DTEND:20261220T200000Z
+SUMMARY:Uncertified Cafe matcha pop-up
+LOCATION:124 23rd Street\, Brooklyn\, NY
+DESCRIPTION:The Brooklyn Coquito Matcha is exactly what you need to put you
+  in the festive spirit .\nLikely\, not fully confirmed.\nMore: https://mat
+ chamap.app/e/50eb0736bdef/
+URL:https://matchamap.app/e/50eb0736bdef/
+GEO:40.662540;-73.998670
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

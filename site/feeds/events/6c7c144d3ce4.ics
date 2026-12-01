@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6c7c144d3ce4@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART:20261205T150000Z
+DTEND:20261205T190000Z
+SUMMARY:Matcha House pop-up at Gilbert Regional Park
+LOCATION:Gilbert Regional Park\, Chandler\, AZ
+DESCRIPTION:Matcha House is popping up all weekend! Come sip\, shop\, and s
+ ay hi\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/6c7c14
+ 4d3ce4/
+URL:https://matchamap.app/e/6c7c144d3ce4/
+GEO:33.254841;-111.724555
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

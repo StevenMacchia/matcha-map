@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vale Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:274370caf82b@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261130T202501Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:Vale Matcha pop-up
+LOCATION:2000 Terry Ave\, Seattle\, WA
+DESCRIPTION:Two more weeks until the Lemon-Huckleberry Matcha Sour leaves t
+ he menu forever Stop by Pioneer Square before December 1st to taste it\, a
+ nd swipe to slide three to get a sneak peek of what we’re…\nMenu: latt
+ e\, cookie\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/274370caf82b/
+URL:https://matchamap.app/e/274370caf82b/
+GEO:47.617271;-122.334857
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

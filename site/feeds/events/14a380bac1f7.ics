@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:14a380bac1f7@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART:20261202T223000Z
+DTEND:20261203T000000Z
+SUMMARY:Event matcha pop-up
+LOCATION:Boston\, MA
+DESCRIPTION:Matcha\, networking\, and meaningful connections!\nDetails not 
+ confirmed yet. Check the brand's post before you go.\nMore: https://matcha
+ map.app/e/14a380bac1f7/
+URL:https://matchamap.app/e/14a380bac1f7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Celeste Matcha Haven pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d9ec39927f14@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART:20261206T160000Z
+DTEND:20261206T200000Z
+SUMMARY:Celeste Matcha Haven pop-up at Faherty
+LOCATION:Faherty\, Washington\, DC
+DESCRIPTION:One more stop this weekend. Celeste is popping up at Faherty! S
+ tay tuned for the menu.\nDetails not confirmed yet. Check the brand's post
+  before you go.\nMore: https://matchamap.app/e/d9ec39927f14/
+URL:https://matchamap.app/e/d9ec39927f14/
+GEO:38.905291;-77.064730
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

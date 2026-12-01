@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RELEASE | Drop-in Dance Studio pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f661d5af62d6@matchamap-cu7.pages.dev
+DTSTAMP:20261201T182512Z
+LAST-MODIFIED:20261201T182512Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Pilates + Matcha: A Holiday Mat Class
+LOCATION:RELEASE | Drop-in Dance Studio\, 3155 Bermuda Street\, Ferndale\, 
+ MI
+DESCRIPTION:Start off the Christmas holiday season with a mat Pilates class
+  followed by a refreshing matcha treat!\nLikely\, not fully confirmed.\nMo
+ re: https://matchamap.app/e/f661d5af62d6/
+URL:https://matchamap.app/e/f661d5af62d6/
+GEO:42.472601;-83.133394
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
