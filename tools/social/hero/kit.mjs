@@ -11,7 +11,13 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const b64 = (f) => fs.readFileSync(path.join(HERE, f)).toString("base64");
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const { posts } = JSON.parse(fs.readFileSync(path.join(HERE, "captions.json"), "utf8"));
+// Newest morning first (ties keep captions.json order). The page carries every image inline, so it stops adding
+// posts once it would pass MAX_MB (the claude.ai artifact limit is 16 MB); older posts stay in captions.json.
+const MAX_MB = Number(process.env.KIT_MAX_MB || 13.5);
+const all = JSON.parse(fs.readFileSync(path.join(HERE, "captions.json"), "utf8")).posts
+  .map((p, i) => ({ p, i })).sort((a, b) => (b.p.date || "").localeCompare(a.p.date || "") || a.i - b.i).map(({ p }) => p);
+const posts = []; let bytes = 1.2e6; // fonts, avatar and markup
+for (const p of all) { const sz = fs.statSync(path.join(HERE, "out", p.id + ".png")).size * 1.37; if (bytes + sz > MAX_MB * 1e6) break; bytes += sz; posts.push(p); }
 
 const line = (label, value, shown = value) => value ? `<div class="x"><span class="k">${label}</span><span class="v">${esc(shown)}</span><button class="mini" data-copy="${esc(value)}">Copy</button></div>` : "";
 const items = posts.map((p, i) => {
@@ -116,4 +122,4 @@ document.querySelectorAll(".posted input").forEach((c) => {
 </script>
 </body></html>`;
 fs.writeFileSync(path.join(HERE, "kit.html"), html);
-console.log(`kit.html: ${posts.length} posts, ${(html.length / 1e6).toFixed(1)} MB`);
+console.log(`kit.html: ${posts.length} of ${all.length} posts, ${(html.length / 1e6).toFixed(1)} MB` + (posts.length < all.length ? ` (oldest ${all.length - posts.length} left off to stay under ${MAX_MB} MB)` : ""));

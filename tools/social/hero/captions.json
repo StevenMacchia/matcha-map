@@ -1,5 +1,5 @@
 {
-  "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la).",
+  "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
       "id": "post-7-amato",
@@ -12,7 +12,9 @@
       ],
       "location": "Maynard Crossing, Cary",
       "alt": "Poster: amatō pop-up today, Sunday 29 November, 10:30am to 3pm, Maynard Crossing, Cary NC, with Matcha Map's cup mascot.",
-      "caption": "amatō is popping up today, Sunday November 29, 10:30am–3pm at Maynard Crossing in Cary (1283 NW Maynard Rd). Matcha and hōjicha drinks and Japanese inspired desserts, last day of their Thanksgiving weekend pop-up.\n\nTimes can change, so check @amatosweetlover before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #supportsmallbusiness #weekendplans"
+      "caption": "amatō is popping up today, Sunday November 29, 10:30am–3pm at Maynard Crossing in Cary (1283 NW Maynard Rd). Matcha and hōjicha drinks and Japanese inspired desserts, last day of their Thanksgiving weekend pop-up.\n\nTimes can change, so check @amatosweetlover before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #supportsmallbusiness #weekendplans",
+      "date": "2026-11-29",
+      "kind": "popup"
     },
     {
       "id": "post-8-nanas",
@@ -25,7 +27,9 @@
       ],
       "location": "Nana's Green Tea, Honolulu",
       "alt": "Photo from Nana's Green Tea: matcha drinks and desserts on a table dusted with matcha, a matcha parfait, a roll cake, a hot matcha latte and a bowl with mochi. Below it, the nana's green tea logo, 'Honolulu', '2250 Kalākaua Ave' and a drawing of an iced matcha latte.",
-      "caption": "Nana's Green Tea on Kalākaua Ave in Honolulu. The matcha cafe from Tokyo, open every day 11am–9:45pm at 2250 Kalākaua Ave, lower level.\n\nOn their menu: matcha lattes, matcha floats with mochi, matcha frappes and a warabimochi parfait.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @nanasgreentea_usa (nanasgreenteausa.com)\n\n#matcha #matchapopup #matchamap #matchahonolulu #honolulufood #matchalatte #cafehopping"
+      "caption": "Nana's Green Tea on Kalākaua Ave in Honolulu. The matcha cafe from Tokyo, open every day 11am–9:45pm at 2250 Kalākaua Ave, lower level.\n\nOn their menu: matcha lattes, matcha floats with mochi, matcha frappes and a warabimochi parfait.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @nanasgreentea_usa (nanasgreenteausa.com)\n\n#matcha #matchapopup #matchamap #matchahonolulu #honolulufood #matchalatte #cafehopping",
+      "date": "2026-11-29",
+      "kind": "shop"
     },
     {
       "id": "post-9-la",
@@ -42,7 +46,9 @@
       ],
       "location": "Los Angeles, California",
       "alt": "The Matcha Map map of central Los Angeles, from Sawtelle and Culver City across Hollywood and Koreatown to Little Tokyo, dotted with matcha shop and pop-up pins, with the words Los Angeles.",
-      "caption": "Los Angeles has 96 places on the map that pour matcha: 15 matcha shops and 81 cafés with it on the menu.\n\nMatcha shops: @cafe_matcha @chitchatla @junbimatcha @kettltea @matsumatcha.usa @midorimatcha @teamaster.la\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchalosangeles #losangelesfood #cafehopping #matchalatte"
+      "caption": "Los Angeles has 96 places on the map that pour matcha: 15 matcha shops and 81 cafés with it on the menu.\n\nMatcha shops: @cafe_matcha @chitchatla @junbimatcha @kettltea @matsumatcha.usa @midorimatcha @teamaster.la\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchalosangeles #losangelesfood #cafehopping #matchalatte",
+      "date": "2026-11-29",
+      "kind": "city"
     },
     {
       "id": "post-0-hello",
@@ -51,7 +57,9 @@
       "tag": [],
       "location": "New York, New York",
       "alt": "The Matcha Map map over Manhattan, Brooklyn and Jersey City, dense with matcha shop and pop-up pins, with Mattie the matcha cup waving. Text: Hello from Matcha Map. Every matcha near you. matchamap.app",
-      "caption": "Hi, we're Matcha Map. We put every matcha spot we could find on one map: over 3,900 matcha shops and cafés around the US, plus the pop-ups coming up and when and where they are.\n\nIt's at matchamap.app, link in bio. If your favorite spot or pop-up isn't on there yet, leave it in the comments.\n\nThat's NYC on the map right now.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanyc #nycfood #matchalatte #matchalover"
+      "caption": "Hi, we're Matcha Map. We put every matcha spot we could find on one map: over 3,900 matcha shops and cafés around the US, plus the pop-ups coming up and when and where they are.\n\nIt's at matchamap.app, link in bio. If your favorite spot or pop-up isn't on there yet, leave it in the comments.\n\nThat's NYC on the map right now.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanyc #nycfood #matchalatte #matchalover",
+      "date": "2026-11-28",
+      "kind": "hello"
     },
     {
       "id": "post-6-saiko",
@@ -64,7 +72,9 @@
       ],
       "location": "The Village District, Raleigh",
       "alt": "Poster: Saikō Matcha House Raleigh pop-up, Saturday 28, 11am to 3pm, Maeve, The Village District. Beside it, Saikō's photo of a hand holding an iced matcha latte in a Saikō cup.",
-      "caption": "Saikō Matcha House is popping up Saturday, November 28, 11am–3pm at Maeve in The Village District, Raleigh (2068 Clark Ave).\n\nA Raleigh-born pop-up pouring ceremonial first-harvest matcha with house-made syrups. Every matcha pop-up near you is on matchamap.app\n\nPhoto and logo: @saikomatchahouse (saikomatchahouse.com)\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #icedmatcha #supportsmallbusiness"
+      "caption": "Saikō Matcha House is popping up Saturday, November 28, 11am–3pm at Maeve in The Village District, Raleigh (2068 Clark Ave).\n\nA Raleigh-born pop-up pouring ceremonial first-harvest matcha with house-made syrups. Every matcha pop-up near you is on matchamap.app\n\nPhoto and logo: @saikomatchahouse (saikomatchahouse.com)\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #icedmatcha #supportsmallbusiness",
+      "date": "2026-11-28",
+      "kind": "popup"
     },
     {
       "id": "post-1-shop",
@@ -77,7 +87,9 @@
       ],
       "location": "Jane's Matcha, Jersey City",
       "alt": "Photo from Jane's Matcha: an iced matcha latte, a bamboo whisk, a sieve and a pouch of matcha on a wooden counter. Below it, the Jane's logo, 'Jersey City', '93 Franklin St' and a drawing of an iced matcha latte.",
-      "caption": "Jane's Matcha in Jersey City. A matcha tearoom at 93 Franklin Street, open Tuesday to Friday 7am–4pm and weekends 9am–5pm.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @janesmatcha (janesmatcha.com)\n\n#matcha #matchapopup #matchamap #matchajerseycity #jerseycityfood #icedmatcha #matchalatte"
+      "caption": "Jane's Matcha in Jersey City. A matcha tearoom at 93 Franklin Street, open Tuesday to Friday 7am–4pm and weekends 9am–5pm.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @janesmatcha (janesmatcha.com)\n\n#matcha #matchapopup #matchamap #matchajerseycity #jerseycityfood #icedmatcha #matchalatte",
+      "date": "2026-11-27",
+      "kind": "shop"
     },
     {
       "id": "post-2-popup",
@@ -90,7 +102,9 @@
       ],
       "location": "North Hills, Raleigh",
       "alt": "Poster: Littlefoot Matcha pop-up, Saturday 28 November, 10am to 2pm, North Hills, Raleigh, with Matcha Map's cup mascot.",
-      "caption": "Littlefoot Matcha is popping up at North Hills this Saturday, November 28, 10am–2pm, for Small Business Saturday. 540 St Albans Dr, Raleigh.\n\nMore pop-ups this weekend on matchamap.app\n\nLogo: @littlefootmatcha\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #supportsmallbusiness #shopsmall"
+      "caption": "Littlefoot Matcha is popping up at North Hills this Saturday, November 28, 10am–2pm, for Small Business Saturday. 540 St Albans Dr, Raleigh.\n\nMore pop-ups this weekend on matchamap.app\n\nLogo: @littlefootmatcha\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #supportsmallbusiness #shopsmall",
+      "date": "2026-11-27",
+      "kind": "popup"
     },
     {
       "id": "post-3-weekend",
@@ -103,7 +117,9 @@
       ],
       "location": "Raleigh, North Carolina",
       "alt": "Listing of matcha pop-ups around Raleigh this weekend: Saikō Matcha House, amatō and Littlefoot Matcha, Friday 27 to Sunday 29 November, beside a strip of the Matcha Map map.",
-      "caption": "Matcha pop-ups around Raleigh this weekend:\n\nFriday 27\n10am–2pm  @saikomatchahouse at MODE, The Village District\n12–4pm  @amatosweetlover at Maynard Crossing, Cary\n\nSaturday 28\n10am–2pm  @littlefootmatcha at North Hills\n10:30am–3pm  @amatosweetlover at Maynard Crossing, Cary\n11am–3pm  @saikomatchahouse at Maeve, The Village District\n\nSunday 29\n10:30am–3pm  @amatosweetlover at Maynard Crossing, Cary\n\nTimes can change, so check each account before you go. All of them are on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #weekendplans #popupshop"
+      "caption": "Matcha pop-ups around Raleigh this weekend:\n\nFriday 27\n10am–2pm  @saikomatchahouse at MODE, The Village District\n12–4pm  @amatosweetlover at Maynard Crossing, Cary\n\nSaturday 28\n10am–2pm  @littlefootmatcha at North Hills\n10:30am–3pm  @amatosweetlover at Maynard Crossing, Cary\n11am–3pm  @saikomatchahouse at Maeve, The Village District\n\nSunday 29\n10:30am–3pm  @amatosweetlover at Maynard Crossing, Cary\n\nTimes can change, so check each account before you go. All of them are on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #weekendplans #popupshop",
+      "date": "2026-11-27",
+      "kind": "weekend"
     },
     {
       "id": "post-4-city",
@@ -121,7 +137,9 @@
       ],
       "location": "Seattle, Washington",
       "alt": "The Matcha Map map of central Seattle, from Belltown to Capitol Hill and the International District, dotted with matcha shop and pop-up pins, with the word Seattle.",
-      "caption": "Seattle has 38 places on the map that pour matcha: 13 matcha shops and 25 cafés with it on the menu.\n\nMatcha shops: @shopatulea @drinkgrean @junbimatcha @itsmatchamagic @minasmatchacafe @nanasgreentea_usa @taz_matcha @vale_now\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #matchalatte #cafehopping"
+      "caption": "Seattle has 38 places on the map that pour matcha: 13 matcha shops and 25 cafés with it on the menu.\n\nMatcha shops: @shopatulea @drinkgrean @junbimatcha @itsmatchamagic @minasmatchacafe @nanasgreentea_usa @taz_matcha @vale_now\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #matchalatte #cafehopping",
+      "date": "2026-11-27",
+      "kind": "city"
     },
     {
       "id": "post-5-new",
@@ -134,7 +152,9 @@
       ],
       "location": "The Bean Flower, Durham",
       "alt": "New on the map: The Bean Flower logo, Durham, 4015 University Dr, with drawings of a matcha milk tea with boba and a matcha limeade.",
-      "caption": "New on the map: @thebeanflower in Durham. A boba and dessert café at 4015 University Dr, pouring a matcha milk tea and a matcha limeade. Open Wednesday to Sunday, 11am–8pm.\n\nLogo: @thebeanflower. Drink drawings by Matcha Map, from their menu.\n\n#matcha #matchapopup #matchamap #matchadurham #durhamfood #matchadrinks #localeats"
+      "caption": "New on the map: @thebeanflower in Durham. A boba and dessert café at 4015 University Dr, pouring a matcha milk tea and a matcha limeade. Open Wednesday to Sunday, 11am–8pm.\n\nLogo: @thebeanflower. Drink drawings by Matcha Map, from their menu.\n\n#matcha #matchapopup #matchamap #matchadurham #durhamfood #matchadrinks #localeats",
+      "date": "2026-11-27",
+      "kind": "new"
     }
   ]
 }
