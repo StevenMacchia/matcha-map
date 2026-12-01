@@ -114,3 +114,47 @@ main > p.cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; 
   .cafes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
   .brands ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
 }
+
+/* ---------------------------------------------------------------- polish and motion (round 2)
+   Mattie waves beside today's line; the map in the door drifts slowly and leans in on hover; the day numbers and rows rise into place as
+   they scroll in; drinks tip on hover. All motion is under prefers-reduced-motion: no-preference or behind html.rv (reveal.js). */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-spring: cubic-bezier(.34, 1.5, .64, 1); }
+.todayline { display: grid; grid-template-columns: 1fr 64px; column-gap: 10px; align-items: end; }
+.today-mattie { width: 64px; height: 64px; transform-origin: 50% 90%; }
+.door .frame { display: block; overflow: hidden; border-radius: 12px; line-height: 0; }
+.door img { border-radius: 0; transition: transform 1.4s var(--ease-out); }
+.door:hover img { transform: scale(1.04); }
+.door .btn { transition: background-color .25s ease, transform .25s var(--ease-out); }
+.door .btn::after { content: "→"; display: inline-block; margin-left: .5em; transition: transform .3s var(--ease-out); }
+.door:hover .btn::after, .door:focus-visible .btn::after { transform: translateX(5px); }
+.door:active .btn { transform: scale(.98); }
+.ev .t { transition: color .25s ease; }
+.ev:hover .t { color: var(--deep); }
+.cafe .drink { transition: transform .5s var(--ease-spring); transform-origin: 50% 85%; }
+.cafe:hover .drink { transform: rotate(-8deg) translateY(-2px); }
+.shop .logo { transition: transform .5s var(--ease-out); }
+.go a { text-decoration-color: var(--accent); }
+.go a:hover { text-decoration-color: var(--deep); }
+.faq summary { list-style: none; position: relative; padding-right: 28px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 8px; font-size: 22px; line-height: 1; color: var(--deep); transition: transform .3s var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--deep); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .crumb, h1, .lead, .todayline p, .door { animation: rise .8s var(--ease-out) both; }
+  h1 { animation-delay: .06s; } .lead { animation-delay: .16s; } .todayline p { animation-delay: .28s; } .door { animation-delay: .4s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .today-mattie { animation: pop .8s .6s var(--ease-spring) both, wave 1.3s 1.5s ease-in-out 2; }
+  @keyframes pop { from { opacity: 0; transform: translateY(26px) scale(.5); } to { opacity: 1; transform: none; } }
+  @keyframes wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(8deg); } }
+  .door img { animation: drift 30s ease-in-out infinite alternate; }
+  .door:hover img { animation-play-state: paused; }
+  @keyframes drift { from { transform: scale(1.1) translate(1.5%, 1%); } to { transform: scale(1.02) translate(-1%, -.5%); } }
+  .rv h3.day .n { display: inline-block; transform: translateY(14px); opacity: 0; transition: transform .7s .1s var(--ease-spring), opacity .5s .1s ease; }
+  .rv h3.day.in .n { transform: none; opacity: 1; }
+}
+@media (min-width: 960px) {
+  .todayline { grid-template-columns: 1fr 84px; }
+  .today-mattie { width: 84px; height: 84px; }
+}
