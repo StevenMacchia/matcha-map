@@ -1516,22 +1516,27 @@ The next 100 largest target cities that still had no host row after hosts lane 4
 - mainstreetenid.org/first-fridays (Enid, OK) and davidstreetstation.com/events: no dated lines, so those rows have no schedule
 <!-- hosts-lane-5:end -->
 <!-- hosts-lane-6:start -->
-### Hosts lane 6: target cities 401 to 475 (2026-12-01)
+### Hosts lane 6: target cities 401 to 500 (2026-12-01)
 
-The next 75 largest target cities that still had no host row after hosts lane 5 (populations about 46,316 down to 33,274, small regional cities and suburbs across 25 states), worked in batches of 25, largest first. 41 hosts in 33 cities joined `data/hosts.json` and 40 feeds in 35 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
+The next 100 largest target cities that still had no host row after hosts lane 5 (populations about 46,316 down to 28,834, small regional cities and suburbs across 26 states), worked in batches of 25, largest first. 54 hosts in 43 cities joined `data/hosts.json` and 52 feeds in 45 cities joined `data/feeds.json`, under the same rules and the same code check as the lanes above (source page, events page and feed answered 200 with robots.txt allowing our agent; the handle appeared on a non-Instagram page unless marked search; an ICS returned a VCALENDAR with events; a feed parsed with an item under 60 days old). An events page that rendered no dates to the website reader was written with no schedule, and the row's notes say so. A suburb's row names a host inside the suburb itself; the metro's core-city hosts were already listed. Cities with no host sourced are listed in `data/hosts.json` under `notFound` so the next lane does not redo them.
 
 | City | Hosts added | Feeds added |
 |---|---|---|
+| Alamogordo, NM | Alamogordo MainStreet (@alamogordomainstreet, website); Desert Trails Vendor Village (@deserttrailsvendorvillage) | none |
 | Alexandria, LA | Alexandria Farmers Market (@alexandriafarmersmarket, website) | KALB |
 | Altoona, PA | none | WTAJ; Altoona Mirror |
 | Annapolis, MD | none | Eye On Annapolis |
+| Bangor, ME | Downtown Bangor Partnership (@downtownbangor, website) | Bangor Daily News |
 | Bartlesville, OK | none | none |
 | Bella Vista, AR | none | none |
 | Benton, AR | none | MySaline |
 | Bettendorf, IA | none | none |
+| Bixby, OK | none | none |
 | Blacksburg, VA | Blacksburg Farmers Market (@blacksburgfarmersmkt, website) | NRVNews |
 | Butte-Silver Bow, MT | none | KXLF |
+| Carlsbad, NM | Carlsbad MainStreet (@carlsbadmainstreet, website) | Carlsbad Current-Argus |
 | Cedar Falls, IA | none | none |
+| Central, LA | none | none |
 | Charlottesville, VA | Farmers Market at Ix (@farmersmarketatix, website); IX Art Park (@ixartpark) | Charlottesville Tomorrow |
 | Chester, PA | none | none |
 | Clovis, NM | none | Eastern New Mexico News |
@@ -1545,6 +1550,7 @@ The next 75 largest target cities that still had no host row after hosts lane 5 
 | Dover, NH | none | none |
 | Eagle, ID | none | none |
 | Elizabethtown, KY | Hardin County Farmers Market (@hardincountyfarmersmarket, website) | none |
+| Fairbanks, AK | none | KTVF |
 | Farmington, NM | none | Tri-City Record |
 | Florence, AL | First Fridays Florence (@firstfridaysflorence, website) | none |
 | Florence, KY | none | none |
@@ -1559,25 +1565,40 @@ The next 75 largest target cities that still had no host row after hosts lane 5 
 | Helena, MT | Helena Farmers' Market (@helenafarmersmarket, website) | KTVH |
 | Hilton Head Island, SC | Hilton Head Community Market (@hhicommunitymarket, website); The Shops at Sea Pines Center (@seapinescenter, website) | Local Life |
 | Hobbs, NM | none | Hobbs News-Sun |
+| Hopkinsville, KY | none | Hoptown Chronicle |
 | Hot Springs, AR | Hot Springs Farmers' Market (@hotspringsfarmersmarket, website) | none |
+| Houma, LA | none | Houma Times |
 | Huntington, WV | The Wild Ramp (@thewildramp) | WSAZ; WOWK |
 | Hutchinson, KS | Reno County Farmers Market (@rcfmks, website); Third Thursday Downtown Hutchinson (@thirdthursdayks, website) | none |
+| Independence, KY | none | none |
+| Jeffersontown, KY | none | none |
+| Johnston, RI | none | none |
+| Juneau, AK | Juneau Arts & Humanities Council (@juneau_arts_council, website) | KTOO; Juneau Empire |
+| Kalispell, MT | Downtown Kalispell Association (@downtownkalispell, website) | Flathead Beacon |
 | Kearney, NE | Kearney Area Farmers Market (@kafmnebraska) | none |
 | Keizer, OR | none | none |
+| Kuna, ID | Farmers Alley Market of Kuna (@farmersalleymarketofkuna, website) | none |
 | Lake Oswego, OR | none | Lake Oswego Review |
+| Laramie, WY | Laramie Farmers Market (@laramiefarmersmarket); Laramie Local Market (@laramielocalmarket, website) | none |
+| Laurel, MD | none | The Laurel Independent |
 | Leavenworth, KS | Leavenworth Farmers Market (@lvfarmersmarket, website) | none |
 | Leawood, KS | none | none |
 | Lewiston, ID | none | none |
 | Lewiston, ME | none | Sun Journal |
 | Marion, IA | none | none |
 | Meridian, MS | The MAX (@msartsorg, website) | The Meridian Star; WTOK |
+| Merrimack, NH | none | none |
+| Morgantown, WV | Morgantown Farmers Market (@morgantownmkt, website); WV Moonlight Market (@wvmoonlightmarket, website) | The Dominion Post |
 | Muskogee, OK | none | none |
 | Myrtle Beach, SC | none | WMBF; WFXB |
+| Newark, DE | none | none |
 | Nicholasville, KY | none | Jessamine Journal |
 | Norristown, PA | none | none |
 | North Providence, RI | none | none |
 | Opelika, AL | none | Opelika Observer |
 | Owasso, OK | Owasso Farmers and Artisan Market (@owassofarmandartisanmarket) | none |
+| Paragould, AR | none | none |
+| Parkersburg, WV | Downtown PKB (@downtown_pkb, website) | WTAP; Parkersburg News and Sentinel |
 | Phenix City, AL | none | none |
 | Pine Bluff, AR | none | Deltaplex News |
 | Post Falls, ID | none | none |
@@ -1585,15 +1606,19 @@ The next 75 largest target cities that still had no host row after hosts lane 5 
 | Rexburg, ID | Rexburg Farmers Market (@rexburgfarmersmarket, website) | none |
 | Richmond, KY | none | none |
 | Rochester, NH | none | none |
+| Salem, NH | Salem NH Farmers Market (@salemnhfarmersmarket, website) | none |
 | Salina, KS | Salina Downtown Inc (@salinadowntown) | KSAL News |
 | Salisbury, MD | Downtown Salisbury (@downtownsalisburymd, website) | WBOC; WMDT |
+| Shawnee, OK | none | none |
 | Sherwood, AR | none | none |
+| South Kingstown, RI | none | none |
 | Spartanburg, SC | Hub City Farmers' Market (@hubcityfm, website) | WSPA |
 | State College, PA | State College Farmers Market (@statecollegefarmersmarket); North Atherton Farmers Market (@northathertonfarmersmarket); Pop Up Ave (@popupave, website); Downtown State College Improvement District (@downtownstatecollege, website) | Onward State |
 | Sumter, SC | Sumter Farmers Market (@sumterfarmers, website) | none |
 | Tupelo, MS | Downtown Tupelo Main Street Association (@downtowntupelo, website) | WTVA |
 | Vestavia Hills, AL | none | none |
 | West Fargo, ND | SheyWest (@sheywestnd, website) | none |
+| West Warwick, RI | none | none |
 | Wilkes-Barre, PA | none | Times Leader |
 | Woonsocket, RI | none | none |
 | York, PA | Central Market York (@centralmarketyork); Downtown Inc York (@downtownyorkpa, website) | FOX43 |
@@ -1641,6 +1666,21 @@ The next 75 largest target cities that still had no host row after hosts lane 5 
 - Eagle, ID (hosts lane 6, 2026-12-01): Eagle Saturday Market at Heritage Park, 185 E State St (city-run handmade, produce and food market since 2002, Saturdays May 2 to September 26, 2026, 9am-1pm, about 37 vendors a week and 54 for the December 5, 2026 Eagle Country Christmas, applications in February 2027; its MarketSpread listing links the city Parks and Recreation department account eagleparksandrecreation and the city page links the city's cityofeagleid, neither a market account), Eagle Fun Days (annual), Eagle Island State Park (no vendor events found); no feed found (KIVI is Boise and already listed)
 - Sherwood, AR (hosts lane 6, 2026-12-01): Sherwood Farmers Market at Sherwood Forest, 1111 W Maryland Ave (Tuesdays 4-7pm with 13 vendors per a 2017 Arkansas Leader article; no current evidence, site or handle), Keep Sherwood Beautiful evening market (2012 article, defunct-looking), City of Sherwood Winter Fest and Christmas market at City Hall Park (annual, city account), DREAM Community Marketplace (October 10, 2026, one-off), The Greens at North Hills fireworks and food trucks (July 2026, one-off), Flyway Brewing's pop-up market (North Little Rock); no feed found (The Arkansas Leader is Jacksonville's weekly)
 - Bella Vista, AR (hosts lane 6, 2026-12-01): Bella Vista Farmers & Makers Market at 10 Sugar Creek Center (Sundays 7:30am-1pm, May 3 to October 4, 2026 and April 11 to October 3, 2027, more than 35 handmade or home-grown vendors a week with a weekly vendor map and a vendor application at bvfm.org/apply, run by Bella Vista Farmers & Makers Market LLC with the city as presenting sponsor; bvfm.org prints no Instagram link in its raw pages, the bv_farmers_makers_market handle appears only on its MarketSpread listing and search found no account; the city market page answers 404), no brewery or coffee pop-up found; no feed found (the Weekly Vista is an Arkansas Democrat-Gazette paper)
+- South Kingstown, RI (hosts lane 6, 2026-12-01): South Kingstown Farmers Market at 25 West Independence Way, Kingston (Saturdays 8:30am-12:30pm year-round, outdoors May to October and indoors November to April, since 1982, 2026-27 vendor applications open; southkingstownfarmersmarket.org prints only a Facebook link and no Instagram), Whalers Brewing Company, 1174 Kingstown Road, Wakefield (Field of Artisans summer Tuesday taproom pop-ups in past years; whalersbrewing.com times out for our fetcher, no handle on any page read), Fayerweather Craft Guild monthly craft fair in Kingston (undated), Marina Park Tuesday market (old listings), Peacedale Fall Arts and Eats Market (October 17, 2026) and Ocean State Artisans Holiday Market (November 27-28, 2026), one-offs; no feed found (The Independent search RSS 429)
+- Shawnee, OK (hosts lane 6, 2026-12-01): 177 Farmer's Market off Highway 177 in the Phelps Equipment Rental lot (Saturdays 9am-2pm late spring to early fall with food trucks; Facebook only per visitshawnee.com), Pottawatomie County Farmers Cooperative Market, 2321 N Broadway (Saturdays 8am-2pm and Wednesdays May to October per directories; no site or Instagram), Crow's Market on Main (Facebook only), Monks' Marketplace (no schedule or Instagram), Farmers Market at OneSixty and Country Gals Farmers' Market (directory only), Wanderlust Market and the Shawnee Craft Festival at the Heart of Oklahoma Expo Center (past one-offs); the visitshawnee account is the tourism bureau's; no feed found (the News-Star's robots.txt disallows our agent)
+- Fairbanks, AK (hosts lane 6, 2026-12-01): Tanana Valley Farmers Market at 2600 College Road (Wednesdays 11am-4pm and Saturdays 9am-4pm, May 16 to September 19, 2026, with a vendor directory; tvfmarket.com prints no Instagram link on its home, contact or events pages and search found no account), Downtown Market at Golden Heart Plaza on 1st Avenue (third Thursdays May 21 to August 20, 2026, 4-8pm, presented by Golden Heart Consulting per Explore Fairbanks; no own site or Instagram), Handmade Holiday Market (Fairbanks Arts, November 28, 2026) and the Fairbanks Holiday Marketplace (November 13-15, 2026, 175+ vendors), annual, Hello Spring Small Business Market (June 13, 2026, one-off), Mill and Maker Market, Southside Community Farmers Market, Winter Farmers Market at Goldstream Valley and Vintage Faire Market (tourism listings only); feed only (KTVF; the Daily News-Miner search RSS 429, Alaska's News Source is Anchorage)
+- Bixby, OK (hosts lane 6, 2026-12-01): Bixby Farmers Market at Charley Young Event Park, 50 W Dawes Ave (first and third Saturdays after a 2024 relaunch with about 20 vendors per Fox 23 and News On 6; bixbyfarmersmarket.com does not resolve, the chamber listing names only the bixbymetrochamber account and the contact is a city employee), no Main Street vendor calendar, brewery or pop-up host found in two passes; no feed found (bixbybreeze.com does not resolve)
+- Houma, LA (hosts lane 6, 2026-12-01): Downtown Houma Makers Market at the Terrebonne Parish Main Library, 151 Library Drive (Tuesdays 2:30-5:30pm in spring March to May and fall September to December 16 plus special Saturdays, Louisiana-made goods only, run by the library; Facebook page only, the terrebonnelibrary account is library-wide), Market at the Marina at the Downtown Houma Marina, 8226 E Park Ave (first Saturdays 8am-noon, Terrebonne General Health System with Houma Downtown Development; no own Instagram found, explorehouma is the tourism account), Craftin' Cajuns Craft Show at the Houma Civic Center (periodic, no own account); feed only (Houma Times; Houma Today is Gannett)
+- West Warwick, RI (hosts lane 6, 2026-12-01): West Warwick Farmers Market (Wednesdays 3-6pm, early July to the end of October 2025, at the West Warwick Public Library, 1043 Main St, per RI DEM, run with Thundermist Health Center; no market-specific Instagram), The Old Mill Vintage Marketplace & Flea, 3 Bridal Ave (indoor weekend vintage and handmade flea in the Centreville Mill, Saturday and Sunday 10am-4pm year-round; no site, Facebook only), Hope & Main Makers Markets (Warren), Rhode Island Christmas Festival at the Civic Center (annual); no feed found (Warwick Beacon /feed/ 404, Kent County Daily Times search RSS 429; Warwick Post is listed under Warwick)
+- Hopkinsville, KY (hosts lane 6, 2026-12-01): Hopkinsville-Christian County Downtown Farmers Market at the Founders Square pavilion, 110 W 9th Street (city-run, Saturdays 8am-noon through the end of September per WKDZ, about 10 vendors on opening day; Facebook is its only social page, hopkinsville.us does not resolve for our fetcher), Hoptown Makers' Market at The Silo, 110 John Rives Rd (curated artisan market twice a year, April 12, 2026 and a fall edition, $3 admission; Facebook event only), Underground Hoptown Art pop-ups (no handle), Hoptown Summer Salute (September 11-12, 2026) and Holiday Hooplah (annual), Hopkinsville Black Market collective (no schedule or handle); the visit_hopkinsville account is the tourism bureau's; feed only (Hoptown Chronicle; WKDZ 403, Kentucky New Era search RSS 429)
+- Paragould, AR (hosts lane 6, 2026-12-01): Paragould Farmers' Market (Saturdays 8am-noon, May to September per a 2024 listing, at the Community Pavilion, 201 E Court, or on W Emerson St per other listings, run through the Paragould Regional Chamber of Commerce, whose page links only Facebook and whose paragouldchamber account is the chamber's), Main Street Paragould (Downtown After Hours concert series, Art and Stroll, Holiday Traditions; no Instagram found and no vendor market), Get Downtown Festival and Loose Caboose Festival (annual), Paragould Holiday Market (Patch listing, no recurring schedule); no feed found (Paragould Daily Press search RSS 429)
+- Newark, DE (hosts lane 6, 2026-12-01): Co-op Farmers Market at the Newark Shopping Center, 230 E Main St (Sundays 9:30am-2pm, May 3 to November 22, 2026, run by Newark Natural Foods Co-op; the state listing gives Facebook only, no site or Instagram found), Downtown Newark Partnership, 220 S Main St (enjoydowntownnewark.com answers 403 to our fetcher; its events are annual festivals), Glasgow Park Farmers' Market, 2275 Pulaski Hwy (Thursdays 3-7pm, no Instagram), Newark Farmers Market on Kirkwood Hwy (a produce store), Newark Nite (annual); no feed found (Newark Post search RSS 429; Delaware LIVE is statewide)
+- Johnston, RI (hosts lane 6, 2026-12-01): Johnston Farmers Market at Memorial Park, 1583 Hartford Ave (Mondays 2-8pm July to October per an undated LandCAN listing; no site or Instagram), Food Trucks at Johnston Memorial Park (June 11, July 9 and October 12, 2026, 75+ trucks, run by PVD Food Truck Events, a regional multi-venue organizer), African Alliance of RI pop-up market at Memorial Park (2024 only), Johnston Apple Festival (September 19-20, 2026, annual), Salisbury Farm and Heywood Farm Stand (farm stands); no feed found (GoLocalProv 403, ABC6 404; WPRI is Providence)
+- Laurel, MD (hosts lane 6, 2026-12-01): Laurel Farmers Market at the Quill Lot, 378 Main St (Thursdays 3-7pm May to September, city-run with $25 and $50 vendor fees; a Facebook group only, no Instagram), Laurel Board of Trade, 383 Main St (runs the annual Main Street Festival, May 2, 2026, and stopped running the farmers market in 2018), miXt Food Hall's first and third Saturday makers pop-up (3809 Rhode Island Ave, Brentwood, not Laurel), Pop-Up Farmer's Market at the North Laurel Community Center (a Howard County health program); feed only (The Laurel Independent; WBAL is Baltimore)
+- Independence, KY (hosts lane 6, 2026-12-01): Independence Farmers' Market at the Kenton County Courthouse pavilion, 5272 Madison Pike (Saturdays 8:30am-1pm, first Saturday in May to last Saturday in October, since 2008, city-run; 41051.com shows the SKFarmersMarket Facebook page and only the city's 41051com account), Boone County Distilling, 10601 Toebben Dr (one undated outdoor event with food trucks and vendors, site did not respond); no new feed (LINK nky is listed under Covington; the Northern Kentucky Tribune is regional, WLWT and FOX19 are Cincinnati)
+- Central, LA (hosts lane 6, 2026-12-01): no recurring vendor market found in two passes; the city's economic development events page lists only annual events (Krewe de Centrale Mardi Gras Ball, Festival of Two Rivers, Christmas in Central parade, July 4th), Baker's Fresh Market is in Baker and the Zachary farmers market in Zachary, and every 'Central Louisiana' result is the Alexandria region; no feed found (Central City News /feed/ 429, WBRZ /feed/ 404)
+- Jeffersontown, KY (hosts lane 6, 2026-12-01): Jeffersontown Farmers Market at 10434 Watterson Trail (city-run, Saturdays 8am-12:30pm late April to late October per the city magazine; Facebook page only, no site, search found no Instagram, the city's account is cityofjeffersontownky), Jeffersontown Gaslight Festival (annual, September 2026, 350+ vendors), Gray Street Farmers Market (Louisville); no feed found (jtownmagazine.com does not resolve; the Towne Post feed is a multi-city network)
+- Merrimack, NH (hosts lane 6, 2026-12-01): Merrimack Valley Farmers' Market at 708 Milford Rd (every Thursday 3-7pm, May 28 to November 5, 2026, with growers, makers and artisans, 2026 vendors listed by the NH Department of Agriculture; merrimackvalleymarket.com's only Instagram link is the Squarespace placeholder and search found no account), the older Merrimack Farmers' Market on Daniel Webster Hwy (LocalHarvest listing, no 2026 confirmation), the Anheuser-Busch Biergarten food truck festivals and December vendor market (brand-wide accounts), Able Ebenezer Brewing (no events), Gate City Charter School Winter Artisan Market (December 6, 2026), Knights of Columbus and Thorntons Ferry craft fairs (annual), Merrimack Premium Outlets (no pop-up evidence); no feed found (cabinet.com and merrimackjournal.com /feed/ 404)
 
 #### Skipped, and why (hosts lane 6)
 - Eastern Divide Brewing Company (Blacksburg, VA): handle easterndivide on easterndivide.com, but the only vendor event found was one Arts NRV Market date on a third-party listing and the site's calendar page answers 404; no row
@@ -1668,6 +1708,16 @@ The next 75 largest target cities that still had no host row after hosts lane 5 
 - Garrison City Beerworks (garrisoncity, Dover NH), Headframe Spirits (headframespirits, Butte), Big Lost Meadery (biglostmead, Gillette), Five Saints Distilling (fivesaintsdistilling, Norristown), Florence Y'alls (florenceyallsbaseball) and Florence Mall (florencemall): handles on their own sites but no vendor pop-up series
 - Seacoast Eat Local (Dover NH): runs the Dover, Portsmouth, Exeter and Durham farmers markets from one seacoasteatlocal account, so no row for Dover; Boone County Farmers Market (Burlington, not Florence KY); Koerber-style out-of-city venues this batch: Clarkston WA markets (for Lewiston ID)
 - Metro and regional feeds not written because the outlet is in another city or statewide: KJRH (Tulsa, for Muskogee), WSOC (Charlotte, for Fort Mill), WPRI (Providence, for Coventry and North Providence), WHYY and PhillyVoice (Philadelphia, for Norristown), Montana Free Press (statewide), WSFA and WTVM (for Opelika), WOWT (Omaha, for Kearney), Seacoast Current (regional, for Dover and Rochester NH), Northern Kentucky Tribune (regional, for Florence KY), KCTV5 (Kansas City, for Leawood), The Arkansas Leader (Jacksonville, for Sherwood), KIVI (Boise, for Eagle, already listed), The Public's Radio and Rhode Island Monthly (statewide); the Town of Fort Mill and Town of North Providence CivicPlus and WordPress feeds are government notices
+- Laramie Main Street Alliance (Laramie, WY): handle downtownlaramie on laramiemainstreet.org, runs the Friday farmers market, which is listed under its own account; its calendar renders no dated lines, so no second row
+- Downtown Juneau / Juneau Downtown Business Association (Juneau, AK): handle downtownjuneau on downtownjuneau.org, but its 2025 Fresh Air Markets page answers 404 and the markets are the Arts & Humanities Council's, which is listed; Juneau Public Market and the Indigenous Artists and Vendors Holiday Market (Thanksgiving weekend, annual); Salt & Soil Marketplace (online market, no Instagram); Alaskan Brewing and Barnaby Brewing (no vendor evidence)
+- Tanana Valley Farmers Market (Fairbanks, AK), South Kingstown Farmers Market, Merrimack Valley Farmers' Market, Hopkinsville Downtown Farmers Market, Co-op Farmers Market (Newark, DE): real weekly markets with their own sites and no Instagram on any page we may use; with batch 3's Bella Vista, Slow Down, Butte, Muskogee and Hollywood markets, the candidates for a pass that sources handles another way
+- Downtown Houma Makers Market (Houma, LA): the library's shared terrebonnelibrary account; Market at the Marina: no own account found (a Linktree was not opened)
+- Nurvis Purvis Brewing Co, 1602 N Canal St (Carlsbad, NM): Winter Makers Market and vendor calls on Ticket Tailor only, no site or handle; the Carlsbad Downtown Farmers Market on findhomegrown is an unreliable duplicate of the MainStreet market
+- Handcrafted Cooperative Summer Night Market (Morgantown, WV): tourism listing at the same Spruce Street venue as the Moonlight Market, no handle; Handmade Market in the Wharf District (April 25, 2026, annual); Main Street Morgantown / Morgantown Partnership (no handle or vendor calendar seen, /events/?ical=1 returns HTML)
+- Parkersburg Farmers Market at 3rd and Market Street (Tuesdays and Fridays 10am-2pm May to October, first Saturdays in winter at the WVU downtown campus) and Point Park Marketplace, 113 Ann St (year-round indoor market Thursday to Saturday): directory listings only, no site or handle; Meet Me on Market's own account was not found, so the series is covered through Downtown PKB
+- Alamogordo Farmers Market at Alameda Park, 100 Washington Ave and the Otero County Farmers' and Craft Market, 2900 N White Sands Blvd (Alamogordo, NM): no site or Instagram; 4th Friday pop-up vendor evenings at Griggs Sports Complex (host unclear)
+- Holiday Shoppes at Tuscan Village and Vintage @ The Village (Salem, NH): seasonal events under a shopping-center brand account from a 2022 story, tuscanvillage.com fails its certificate check; Kuna Farmers Market at City Park (2019 listing) and the Kuna first-Saturday flea market (2021 listing): stale
+- Metro, regional and statewide feeds not written: Alaska's News Source (Anchorage, for Fairbanks), Juneau Independent (a second Juneau outlet, left out in favour of KTOO and the Juneau Empire), WBOY, WDTV, WV News and WV MetroNews (Clarksburg or statewide, for Morgantown), Delaware LIVE (statewide, for Newark), WPRI (Providence, for Johnston and West Warwick), WBAL (Baltimore, for Laurel), Northern Kentucky Tribune, WLWT and FOX19 (for Independence), Towne Post Network (multi-city, for Jeffersontown), Explore Houma (tourism), Alaska Daily News-Miner and Laramie Boomerang (429); the Laurel Independent's publisher feed at streetcarsuburbs.news duplicates laurelindependent.com and was not written
 
 #### Candidates that failed the code check (hosts lane 6)
 - Owasso Reporter feed (Owasso, OK): HTTP 429 on two fetches
@@ -1687,6 +1737,11 @@ The next 75 largest target cities that still had no host row after hosts lane 5 
 - Montana Standard, Georgetown-style Lee and CNHI search feeds (The News-Enterprise for Elizabethtown, Derry News, Kearney Hub): HTTP 429 or 404
 - Delaware County Daily Times and Norristown Times Herald (MediaNews): HTTP 403; Fort Mill Times widget feed: timeout; muskogeenow.com: newest item March 2024
 - opelikamainstreet.org/events/ and parkplaceleawood.com/events (404); rochesternhfarmersmarket.com (521); voncbrewing.com: 0 dated lines; hardincountyfarmersmarket.com home: 0 dated lines, so the row reads /calendar; downtownsby.com/events/?ical=1 returns HTML
+- downtownbangor.com/events/?ical=1 (Bangor, ME): returns no VCALENDAR, so the Markets & Pop Ups page is read instead; the per-event ICS links are malformed
+- Daily News-Miner (Fairbanks), Laramie Boomerang, Kentucky New Era, Paragould Daily Press, Newark Post, The Daily Athenaeum, The Independent (South Kingstown), Kent County Daily Times, Central City News: HTTP 429 on the search RSS or /feed/
+- Shawnee News-Star: robots.txt disallows our agent; Daily Inter Lake, Kuna Melba News, Warwick Beacon, cabinet.com, merrimackjournal.com, WBRZ: /feed/ 404; Alamogordo Town News and Salem Observer: feeds with no items; bixbybreeze.com and jtownmagazine.com: do not resolve; WKDZ: 403
+- enjoydowntownnewark.com (Newark, DE): HTTP 403; hopkinsville.us: does not resolve; whalersbrewing.com (South Kingstown): connect timeout; tuscanvillage.com: certificate error
+- laramiemainstreet.org/farmersmarket and /calendar, tvfmarket.com, southkingstownfarmersmarket.org: 0 dated lines to our reader; Desert Trails Vendor Village and Laramie Farmers Market rows have no schedule page
 <!-- hosts-lane-6:end -->
 <!-- hosts-lane:end -->
 
