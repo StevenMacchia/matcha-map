@@ -1,0 +1,152 @@
+/* A. Editorial: the hero posts brought to a page (docs/SOCIAL-DESIGN.md on social/posting-kit). Fraunces for display, Instrument Sans
+   for text, the five colours, a real map crop as the hero, the schedule set like a poster listing, shops like a city guide. */
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(../assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+
+:root { --matcha: #3E6B35; --cream: #FBF5E9; --ink: #2A1D16; --usucha: #DCE8C6; --hojicha: #B4622D;
+  --soft: rgba(42, 29, 22, .68); --rule: rgba(42, 29, 22, .18); --col: 1104px; --pad: 16px; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.5 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--matcha); }
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+.disp, h1 .city, h2, h3, h4, summary { font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; font-variation-settings: "SOFT" 60, "WONK" 0; }
+
+/* the column: every block but the hero sits on it */
+.top, main > :not(.hero), .foot { max-width: var(--col); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.sig { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.sig svg { width: 38px; height: 38px; }
+.sig span { font: 500 21px/1 "Fraunces", serif; font-variation-settings: "SOFT" 100; letter-spacing: -.01em; }
+.topmap { font-weight: 600; font-size: 15px; color: var(--matcha); }
+
+/* hero: the live map of Raleigh, one line of type set on a Cream wash at its foot */
+.hero { display: block; position: relative; line-height: 0; }
+.hero img { display: block; width: 100%; height: 440px; object-fit: cover; object-position: 50% 20%; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(rgba(251,245,233,0), rgba(251,245,233,.9) 62%, var(--cream)); pointer-events: none; }
+.intro { position: relative; margin-top: -136px; }
+.crumb { font-size: 13px; color: var(--soft); margin-bottom: 10px; }
+.crumb a { color: var(--soft); }
+h1 { font-weight: 400; line-height: 1; }
+h1 .k { display: block; font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin-bottom: 8px; }
+h1 .city { display: block; font-style: italic; font-weight: 400; font-size: 64px; line-height: .95; letter-spacing: -.025em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.lead { margin-top: 18px; font-size: 18px; line-height: 1.4; font-weight: 500; max-width: 34em; }
+.next { margin-top: 8px; color: var(--soft); }
+.door { margin-top: 20px; }
+.door a { display: inline-block; padding: 13px 22px; background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: .01em; }
+.door a:hover { background: var(--ink); color: var(--cream); }
+
+/* sections: a hairline of Ink and a serif head */
+/* the rule runs the width of the text, not the padded box */
+main > section { margin-top: 56px; padding-top: 18px; background: linear-gradient(var(--ink), var(--ink)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 2px no-repeat; }
+main > section.wk { background-image: linear-gradient(var(--rule), var(--rule)); background-size: calc(100% - 2 * var(--pad)) 1px; margin-top: 44px; }
+main > section.brands h2, main > section.near h2, main > section.faq h2, main > section.cities h2, main > section.how h2 { font-size: 24px; }
+h2 { font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 10px; }
+.wk h2 { font-size: 22px; }
+.wk p { max-width: 40em; }
+.dim { color: var(--soft); font-size: 15px; }
+
+/* the schedule, set like a poster listing: day / time / brand / place */
+.sched .dim { margin-bottom: 8px; }
+.day { padding: 20px 0 6px; border-top: 1px solid var(--rule); margin-top: 18px; }
+.day h3 { font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 6px; }
+.day h3 .wd { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.day h3 .dt { color: var(--matcha); }
+.ev { padding: 14px 0; display: grid; grid-template-columns: 1fr; gap: 2px; }
+.ev + .ev { border-top: 1px solid var(--rule); }
+.ev .t { font: 500 22px/1.15 "Fraunces", serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; }
+.ev h4 { font: 600 19px/1.3 "Instrument Sans", sans-serif; }
+.ev .where { font-size: 16px; }
+.ev .where span { color: var(--soft); }
+.ev .menu { font-size: 15px; color: var(--soft); }
+.ev .note { font-size: 14px; font-style: italic; color: var(--hojicha); margin-top: 2px; }
+.go { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 15px; font-weight: 500; }
+.go a { color: var(--matcha); }
+.pic { margin-top: 12px; }
+.pic img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 38%; }
+.pic figcaption, .feature figcaption { font-size: 12px; color: var(--soft); margin-top: 6px; letter-spacing: .02em; }
+
+/* shops, like a good city guide: the matcha shop first and large, the cafés that pour it after */
+h3.tier { font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin: 22px 0 14px; }
+.feature { display: grid; gap: 18px; }
+.feature img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.feature .logo { width: 132px; height: auto; aspect-ratio: auto; margin-bottom: 14px; }
+.feature h4 { font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; }
+.feature h4 a { text-decoration: none; }
+.feature .addr { margin-top: 8px; font-size: 18px; }
+.feature .hours { font-size: 16px; }
+.feature .aside { font-size: 15px; color: var(--soft); font-style: italic; margin-top: 2px; }
+.mi { font: 600 12px/1 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); vertical-align: .35em; margin-left: 4px; white-space: nowrap; }
+.tierhead { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 44px; border-top: 1px solid var(--rule); }
+.tierhead h3.tier { margin-bottom: 6px; }
+.tierhead .drink { width: 76px; height: auto; margin: -38px 0 -6px; }
+.cafe { padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+.cafes .cafe:first-child { border-top: 0; }
+.cafe h4 { font-weight: 500; font-size: 22px; line-height: 1.15; letter-spacing: -.01em; }
+.cafe h4 a { text-decoration: none; }
+.cafe .addr { font-size: 16px; margin-top: 2px; }
+.cafe .hours { font-size: 14px; color: var(--soft); }
+.pour { font-size: 15px; margin-top: 4px; }
+.pour span { font: 600 11px/1 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin-right: 4px; }
+.shops > .dim { margin-top: 14px; }
+.shops > .dim a { color: var(--matcha); font-weight: 500; }
+
+/* brands, nearby, questions, the rest */
+.brands li, .near li { padding: 11px 0; border-top: 1px solid var(--rule); }
+.brands li > a:first-child { font: 500 19px/1.2 "Fraunces", serif; text-decoration: none; }
+.brands .ig, .brands .f { font-size: 14px; color: var(--soft); margin-left: 6px; white-space: nowrap; }
+.near li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.near strong { font-weight: 600; }
+.near span { color: var(--soft); font-size: 15px; }
+.near a { color: var(--matcha); font-size: 15px; font-weight: 500; margin-left: auto; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; padding: 14px 32px 14px 0; position: relative; font-weight: 500; font-size: 20px; line-height: 1.25; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 2px; top: 10px; font: 300 26px/1 "Fraunces", serif; color: var(--matcha); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 0 16px; max-width: 42em; }
+main > p.cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; font-size: 15px; }
+.cta a { color: var(--matcha); }
+.cities ul { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.cities li span { color: var(--soft); font-size: 14px; }
+.cities p { margin-top: 10px; }
+.cities a, .how a { color: var(--matcha); }
+.how p { max-width: 62ch; color: var(--soft); font-size: 16px; }
+.how .credit { margin-top: 10px; font-size: 14px; }
+.foot { margin-top: 56px; padding-top: 18px; padding-bottom: 40px; background: linear-gradient(var(--rule), var(--rule)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 1px no-repeat; font-size: 14px; color: var(--soft); }
+.foot p + p { margin-top: 4px; }
+
+@media (min-width: 760px) {
+  :root { --pad: 40px; }
+  .top { padding-top: 18px; padding-bottom: 18px; }
+  .hero img { height: 600px; object-position: 50% 50%; }
+  .hero::after { height: 45%; }
+  .intro { margin-top: -176px; }
+  h1 .k { font-size: 15px; }
+  h1 .city { font-size: 132px; }
+  .lead { font-size: 21px; margin-top: 26px; }
+  main > section { margin-top: 88px; }
+  h2 { font-size: 46px; margin-bottom: 14px; }
+  .wk h2 { font-size: 28px; }
+  main > section.brands h2, main > section.near h2, main > section.faq h2, main > section.cities h2, main > section.how h2 { font-size: 32px; }
+  main > section.brands, main > section.near, main > section.faq, main > section.cities, main > section.how { margin-top: 64px; }
+  .day { display: grid; grid-template-columns: 280px 1fr; column-gap: 40px; padding-top: 26px; }
+  .day.withpic { grid-template-columns: 280px 1fr 240px; }
+  .day h3 { font-size: 40px; }
+  .day h3 .wd, .day h3 .dt { display: block; }
+  .ev { grid-template-columns: 190px 1fr; column-gap: 24px; padding: 16px 0; }
+  .ev .t { font-size: 26px; grid-row: span 2; }
+  .ev .go { grid-column: 2; }
+  .pic { margin-top: 0; }
+  .pic img { height: 380px; }
+  .feature { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .feature h4 { font-size: 52px; }
+  .tierhead .drink { width: 96px; margin-top: -48px; }
+  .cafes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .cafes .cafe:nth-child(2) { border-top: 0; }
+  .brands ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+}

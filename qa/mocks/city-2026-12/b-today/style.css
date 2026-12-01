@@ -1,0 +1,116 @@
+/* B. Today first: a calm utility page in the site's own type (M PLUS Rounded 1c) and tokens (site/style.css :root). What is on today and
+   this weekend comes first, in large type; the map door sits beside it; the matcha shop, then the cafés. No cards, pills or shadows. */
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 500; font-display: swap; src: url(../assets/fonts/mplus-rounded-1c-latin-500.woff2) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 700; font-display: swap; src: url(../assets/fonts/mplus-rounded-1c-latin-700.woff2) format("woff2"); }
+@font-face { font-family: "M PLUS Rounded 1c"; font-weight: 800; font-display: swap; src: url(../assets/fonts/mplus-rounded-1c-latin-800.woff2) format("woff2"); }
+
+:root { --canvas: #FBF6EA; --panel: #FFFDF7; --ink: #3B2E27; --muted: #6B5A4F; --deep: #3E6B33; --accent: #8CBF7A; --line: #DCE7D0; --foam: #E6F2DC;
+  --font: "M PLUS Rounded 1c", ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 500 16px/1.5 var(--font); }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; text-decoration-color: var(--accent); }
+a:hover { color: var(--deep); }
+h1, h2, h3, h4, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+.top, main, .foot { max-width: 1080px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; padding-bottom: 8px; }
+.home { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 18px; }
+.home svg { width: 34px; height: 34px; }
+.topmap { font-weight: 700; font-size: 15px; color: var(--deep); }
+.crumb { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+.crumb a { color: var(--muted); }
+h1 { font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.lead { margin-top: 8px; color: var(--muted); font-size: 15px; max-width: 40em; }
+
+/* now: today and the weekend, in large type */
+.now { margin-top: 22px; }
+.todayline { font-size: 21px; line-height: 1.35; font-weight: 700; padding: 16px 0 18px; border-top: 3px solid var(--ink); }
+.todayline .k { display: block; font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin-bottom: 4px; }
+.wk { padding-top: 14px; border-top: 1px solid var(--line); }
+.wk h2 { font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); }
+.wk p { font-size: 15px; color: var(--muted); margin-top: 2px; }
+.up { margin-top: 18px; }
+.up h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
+.up .dim { margin-top: 10px; }
+h3.day { display: flex; align-items: baseline; gap: 10px; margin-top: 20px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); font-size: 17px; font-weight: 800; }
+h3.day .n { font-size: 40px; line-height: 1; color: var(--deep); min-width: 30px; }
+.ev { padding: 14px 0 16px; }
+.ev + .ev { border-top: 1px solid var(--line); }
+.ev .t { font-size: 27px; line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.ev h4 { font-size: 21px; font-weight: 700; margin-top: 4px; }
+.ev .where { font-size: 18px; }
+.ev .menu { font-size: 15px; color: var(--muted); }
+.ev .note { font-size: 14px; color: var(--muted); margin-top: 4px; padding-left: 10px; border-left: 3px solid #F6B7C7; }
+.go { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; font-size: 15px; font-weight: 700; }
+.go a:first-child { color: var(--deep); }
+.dim { font-size: 14px; color: var(--muted); }
+
+/* the door into the map: a real crop of it and one plain button */
+.door { display: block; margin: 0 0 26px; text-decoration: none; }
+.door img { display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 12px; }
+.door .btn { display: block; margin-top: 10px; padding: 14px 18px; border-radius: 10px; background: var(--deep); color: #FFFDF7; font-weight: 800; font-size: 17px; text-align: center; }
+.door:hover .btn { background: var(--ink); }
+.door .cap { display: block; margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* the places */
+main > section { margin-top: 48px; }
+.places > h2, .brands h2, .near h2, .faq h2, .cities h2, .how h2 { font-size: 22px; font-weight: 800; letter-spacing: -.01em; padding-bottom: 8px; border-bottom: 2px solid var(--ink); }
+h3.tier { font-size: 13px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--deep); margin-top: 22px; }
+.tiernote { font-size: 14px; color: var(--muted); }
+.shop { padding: 14px 0 6px; }
+.shop .logo { width: 128px; height: auto; display: block; margin-bottom: 10px; }
+.shop h4 { font-size: 24px; font-weight: 800; }
+.today { font-size: 16px; font-weight: 700; color: var(--deep); }
+.today span { color: var(--muted); font-weight: 500; }
+.addr { font-size: 15px; }
+.hours, .pour { font-size: 13px; color: var(--muted); }
+.cafes { margin-top: 8px; }
+.cafe { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.cafe .drink { width: 52px; height: auto; }
+.cafe h4 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+.cafe h4 a, .shop h4 a { text-decoration: none; }
+.cafe .today { font-size: 15px; }
+.cafe .go, .shop .go { font-size: 14px; margin-top: 4px; }
+.places > .dim { margin-top: 10px; }
+
+.brands li, .near li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.brands li > a:first-child { font-weight: 700; text-decoration: none; }
+.brands .ig, .brands .f, .near span { color: var(--muted); font-size: 14px; }
+.near li { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.near a { margin-left: auto; color: var(--deep); font-weight: 700; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 12px 0; font-weight: 700; cursor: pointer; }
+.faq details p { padding-bottom: 12px; color: var(--muted); }
+main > p.cta { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 700; font-size: 15px; }
+.cta a { color: var(--deep); }
+.cities ul { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px; }
+.cities li span { color: var(--muted); font-size: 13px; }
+.cities p { margin-top: 8px; }
+.cities a { color: var(--deep); font-weight: 700; }
+.how p { margin-top: 10px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+.how .credit { font-size: 13px; }
+.foot { margin-top: 40px; padding-top: 16px; padding-bottom: 40px; color: var(--muted); font-size: 13px; }
+
+@media (min-width: 960px) {
+  .top { padding-top: 18px; }
+  h1 { font-size: 38px; }
+  .lead { font-size: 17px; }
+  .now { display: grid; grid-template-columns: 1fr 440px; column-gap: 56px; align-items: start; margin-top: 28px; }
+  .todayline { grid-column: 1; grid-row: 1; font-size: 26px; }
+  .wk { grid-column: 1; grid-row: 2; }
+  .up { grid-column: 1; grid-row: 3; }
+  .door { grid-column: 2; grid-row: 1 / span 3; position: sticky; top: 24px; margin: 0; }
+  .door img { height: auto; aspect-ratio: 1; }
+  .up h2 { font-size: 28px; }
+  .ev { display: grid; grid-template-columns: 228px 1fr; column-gap: 20px; }
+  .ev .t { grid-row: span 6; font-size: 26px; white-space: nowrap; }
+  main > section { margin-top: 72px; }
+  .places > h2 { font-size: 28px; }
+  .shop { display: grid; grid-template-columns: 200px 1fr; column-gap: 24px; align-items: start; padding-bottom: 18px; }
+  .shop .logo { grid-row: span 5; width: 170px; margin-top: 8px; }
+  .shop h4 { font-size: 34px; }
+  .cafes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .brands ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+}

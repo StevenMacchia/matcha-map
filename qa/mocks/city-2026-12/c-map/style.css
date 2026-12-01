@@ -1,0 +1,142 @@
+/* C. The map as the page: the city walked from downtown out on real crops of the live map, each place numbered on its crop and the
+   list beside it as the key. Fraunces and Instrument Sans, the five colours. On a phone each crop runs full width with its list under it. */
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/fraunces.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(../assets/fonts/fraunces-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(../assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+
+:root { --matcha: #3E6B35; --cream: #FBF5E9; --ink: #2A1D16; --usucha: #DCE8C6; --hojicha: #B4622D;
+  --soft: rgba(42, 29, 22, .68); --rule: rgba(42, 29, 22, .18); --pad: 16px; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.5 "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--matcha); }
+h1, h2, h3, h4, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1 .city, h2, h3, h4, summary { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 60, "WONK" 0; }
+
+.top, main, .foot { max-width: 1280px; margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.top { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; padding-bottom: 12px; }
+.sig { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.sig svg { width: 38px; height: 38px; }
+.sig span { font: 500 21px/1 "Fraunces", serif; font-variation-settings: "SOFT" 100; }
+.topmap { font-weight: 600; font-size: 15px; color: var(--matcha); }
+.crumb { font-size: 13px; color: var(--soft); margin: 4px 0 18px; }
+.crumb a { color: var(--soft); }
+
+.opening { padding-bottom: 4px; }
+h1 { font-weight: 400; line-height: 1; }
+h1 .k { display: block; font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin-bottom: 8px; }
+h1 .city { display: block; font-style: italic; font-size: 58px; line-height: .95; letter-spacing: -.025em; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.lead { margin-top: 16px; font-size: 18px; line-height: 1.4; font-weight: 500; max-width: 34em; }
+.next { margin-top: 6px; color: var(--soft); }
+.door { margin-top: 18px; }
+.door a { display: inline-block; padding: 13px 22px; background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; }
+.door a:hover { background: var(--ink); color: var(--cream); }
+
+.overview { display: block; position: relative; margin: 24px calc(-1 * var(--pad)) 0; line-height: 0; }
+.overview img { display: block; width: 100%; height: auto; }
+.o640 { display: none; }
+main > section { margin-top: 40px; padding-top: 16px; border-top: 2px solid var(--ink); }
+h2 { font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 8px; }
+.dim { color: var(--soft); font-size: 15px; }
+
+/* the key: the week's pop-ups, each with its place's number */
+.key .wk { padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.key .wk h2 { font-size: 22px; }
+.key .up { margin-top: 18px; }
+.key h3 { font-style: italic; font-weight: 400; font-size: 26px; margin-top: 22px; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border: 1.5px solid var(--ink); border-radius: 50%;
+  background: var(--cream); font: 600 13px/1 "Instrument Sans", sans-serif; font-variant-numeric: tabular-nums; }
+.num.ev { background: var(--matcha); border-color: var(--matcha); color: var(--cream); }
+.key .ev { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.key h3 + ul .ev:first-child { border-top: 0; }
+.key .line { font-size: 18px; }
+.key .t { font: 500 20px/1.2 "Fraunces", serif; margin-right: 6px; }
+.key .line strong { font-weight: 600; }
+.key .where { font-size: 16px; }
+.key .menu { font-size: 15px; color: var(--soft); }
+.note { font-size: 14px; font-style: italic; color: var(--hojicha); }
+.go { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px; font-size: 15px; font-weight: 500; }
+.go a { color: var(--matcha); }
+
+/* the walk: crop, then its places */
+.walk > .dim { margin-bottom: 18px; }
+.band { margin-top: 28px; }
+.crop { position: relative; margin: 0 calc(-1 * var(--pad)); line-height: 0; }
+.crop img { display: block; width: 100%; height: auto; }
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marks line { stroke: var(--ink); stroke-width: 1.5; }
+.marks circle { fill: var(--cream); stroke: var(--ink); stroke-width: 1.5; }
+.marks text { font: 600 13px "Instrument Sans", sans-serif; fill: var(--ink); text-anchor: middle; }
+.marks .ev circle { fill: var(--matcha); stroke: var(--matcha); }
+.marks .ev text { fill: var(--cream); }
+.marks .ev line { stroke: var(--matcha); }
+.m760 { display: none; }
+.list { padding-top: 14px; }
+.list h3 { font-weight: 500; font-size: 26px; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 6px; }
+.pl { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.list ul .pl:first-child { border-top: 0; }
+.pl .k { font: 600 11px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin-bottom: 2px; }
+.pl h4 { font-weight: 500; font-size: 21px; line-height: 1.15; }
+.pl.core h4 { font-size: 30px; }
+.pl h4 a { text-decoration: none; }
+.mi { font: 600 12px/1 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--matcha); margin-left: 4px; white-space: nowrap; }
+.pl .addr { font-size: 16px; }
+.pl .hours { font-size: 14px; color: var(--soft); }
+.pour { font-size: 15px; }
+.pour span { font: 600 11px/1 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin-right: 4px; }
+.also { font: 600 12px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--ink); }
+.walk .credit { margin-top: 20px; font-size: 13px; color: var(--soft); }
+.walk .credit a { color: var(--matcha); font-weight: 500; font-size: 15px; }
+
+.brands li, .near li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.brands li > a:first-child { font: 500 19px/1.2 "Fraunces", serif; text-decoration: none; }
+.brands .ig, .brands .f { font-size: 14px; color: var(--soft); margin-left: 6px; white-space: nowrap; }
+.near li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.near strong { font-weight: 600; }
+.near span { color: var(--soft); font-size: 15px; }
+.near a { color: var(--matcha); font-size: 15px; font-weight: 500; margin-left: auto; }
+.brands h2, .near h2, .faq h2, .cities h2, .how h2 { font-size: 24px; }
+.faq details { border-top: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; padding: 13px 30px 13px 0; position: relative; font-weight: 500; font-size: 19px; line-height: 1.25; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 2px; top: 9px; font: 300 26px/1 "Fraunces", serif; color: var(--matcha); }
+.faq details p { padding: 0 0 14px; max-width: 42em; }
+main > p.cta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 600; font-size: 15px; }
+.cta a, .cities a, .how a { color: var(--matcha); }
+.cities ul { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.cities li span { color: var(--soft); font-size: 14px; }
+.cities p { margin-top: 10px; }
+.how p { max-width: 62ch; color: var(--soft); font-size: 16px; }
+.how .credit { margin-top: 10px; font-size: 14px; }
+.foot { margin-top: 48px; padding-top: 16px; padding-bottom: 40px; font-size: 14px; color: var(--soft); }
+
+@media (min-width: 900px) {
+  :root { --pad: 40px; }
+  .top { padding-top: 18px; padding-bottom: 18px; }
+  .opening { display: grid; grid-template-columns: 1fr 640px; column-gap: 56px; align-items: start; }
+  .opening .crumb { grid-column: 1 / -1; }
+  .opening h1, .opening .lead, .opening .next, .opening .door { grid-column: 1; }
+  .opening h1 { margin-top: 28px; }
+  .overview { grid-column: 2; grid-row: 2 / span 5; margin: 0; }
+  .o390 { display: none; } .o640 { display: block; }
+  h1 .k { font-size: 15px; }
+  h1 .city { font-size: 88px; }
+  .lead { font-size: 20px; }
+  main > section { margin-top: 72px; }
+  h2 { font-size: 44px; }
+  .key { display: grid; grid-template-columns: 1fr 2fr; column-gap: 56px; }
+  .key .wk { border-bottom: 0; padding-bottom: 0; }
+  .key .wk h2 { font-size: 26px; }
+  .key .up { margin-top: 0; }
+  .key .up h2 { font-size: 26px; }
+  .walk > h2, .walk > .dim { max-width: none; }
+  .band { display: grid; grid-template-columns: 760px 1fr; column-gap: 40px; align-items: start; margin-top: 4px; }
+  .crop { margin: 0; position: sticky; top: 16px; }
+  .m390 { display: none; } .m760 { display: block; }
+  .list { padding-top: 4px; }
+  .list h3 { font-size: 30px; }
+  .brands ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
+  .brands h2, .near h2, .faq h2, .cities h2, .how h2 { font-size: 32px; }
+}
