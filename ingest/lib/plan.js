@@ -323,12 +323,18 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
   const due = accounts.filter((a) => (all ? a.status !== "dropped" : wlib.isDue(a, now, { graphOn })));
   const backlogCount = wlib.graphBacklog(accounts, now);
   hashtagCalls = Math.min(hashtagCalls, hashtagBudget(backlogCount, hashtagCalls));
+  const share = hashtagCalls; // the harvest share of a slot, before this run's fast lane takes its reads
+  // The priority fast lane (watchlist.js fastLane) reads first, before the hashtags (ingest/watch.js); the hashtags then get their share of what is
+  // left, and the rest of the accounts what is left after that. The allowance is the pacer's either way: this orders the run, it adds no call.
+  const order = wlib.graphOrder(due, idx).filter((a) => graphOn && ig(a));
+  const fastDue = order.filter(wlib.fastLane);
+  const fastReads = Math.min(allowance, fastDue.filter((a) => !a.guess).length);
+  hashtagCalls = Math.min(hashtagCalls, Math.max(0, allowance - fastReads));
   const room = Math.max(0, allowance - Math.min(allowance, hashtagCalls));
   const reads = [];
   let guesses = 0, waitingGuess = 0, waitingBudget = 0, shopReads = 0, heavy = 0;
   const tiers = [0, 0, 0, 0, 0];
-  for (const a of wlib.graphOrder(due, idx)) {
-    if (!(graphOn && ig(a))) continue;
+  for (const a of order) {
     if (a.guess) { if (guesses >= guessCap) { waitingGuess++; continue; } guesses++; }
     if (reads.length >= room) { waitingBudget++; continue; }
     reads.push(a);
@@ -339,12 +345,17 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
   const eligible = accounts.filter(ig);
   const never = eligible.filter((a) => !a.graph_checked_at);
   // Coverage is figured for a full slot: the pacer gives every hourly run the whole allowance (calls from a run 55+ minutes back do not count).
-  const slotRoom = Math.max(1, runAllowance(0) - Math.min(runAllowance(0), hashtagCalls));
+  const slotRoom = Math.max(1, runAllowance(0) - Math.min(runAllowance(0), share));
   const neverGuess = never.filter((a) => a.guess).length, neverReal = never.length - neverGuess;
   const runsNeeded = runsFor(neverReal, neverGuess, slotRoom, guessCap);
   const runsNow = runsFor(neverReal, neverGuess, Math.max(1, room), guessCap); // at the allowance this run actually has
   // Steady state: reads a day the cadences ask for (24 h = 1, 72 h = 1/3, 168 h = 1/7) against what the cap allows.
-  const demand = eligible.reduce((s, a) => s + 24 / (a.cadence_hours || wlib.cadenceFor(a, now)), 0);
+  const perDay = (list) => list.reduce((s, a) => s + 24 / (a.cadence_hours || wlib.cadenceFor(a, now)), 0);
+  const demand = perDay(eligible);
+  const fastAll = eligible.filter(wlib.fastLane);
+  const fastIn = reads.filter(wlib.fastLane);
+  const kinds = (list) => ({ triangle: list.filter((a) => a.priority === "triangle").length, metro: list.filter((a) => a.priority === "metro").length });
+  const cad = (list) => list.reduce((m, a) => { const c = a.cadence_hours || wlib.cadenceFor(a, now); m[c] = (m[c] || 0) + 1; return m; }, {});
   return {
     now, allowance, full, used, expiring, skip, tags, hashtagCalls, accountCalls: reads.length, room, reads, tiers, idx, usage, byUsage, heavy,
     due: due.length, eligible: eligible.length, waiting: { budget: waitingBudget, guessed: waitingGuess },
@@ -354,6 +365,8 @@ export function planWatch({ accounts, now = new Date(), used = 0, expiring = 0, 
     backlog: { count: backlogCount, cap: backlogCount >= BACKLOG_LIMIT ? HASHTAG_SHARE : null, runsNow, runsFresh: runsNeeded },
     firstRead: { accounts: never.length, real: neverReal, guessed: neverGuess, runs: runsNeeded, days: runsNeeded / RUNS_PER_DAY },
     steady: { readsPerDay: Math.round(demand), capacityPerDay: slotRoom * RUNS_PER_DAY },
+    // the fast lane: this run's reads of it (all ahead of the hashtags and every other account), the due ones, and the whole lane's daily reads
+    fast: { reads: fastIn.length, readsKinds: kinds(fastIn), due: fastDue.length, waiting: fastDue.length - fastIn.length, accounts: fastAll.length, kinds: kinds(fastAll), cadence: cad(fastAll), readsPerDay: Math.round(perDay(fastAll) * 10) / 10 },
   };
 }
 
@@ -370,6 +383,7 @@ export function formatPlan(p, { limit = 40 } = {}) {
   else L.push("app usage: no reading in the last 62 minutes; the run probes first and sizes itself on that");
   if (p.usage?.halve && !p.skip) L.push(`halved: Meta stopped a run at ${new Date(p.usage.halve.since).toISOString().slice(11, 16)}Z, so this run plans ${p.allowance} of ${p.full} calls (${p.usage.halve.clean || 0} of ${CLEAN_RUNS} runs in a row without a stop so far)`);
   L.push(`accounts: ${p.accountCalls} Graph reads (1 call each) of ${p.due} due, ${p.heavy ?? 0} full (25 posts, pictures) and ${p.accountCalls - (p.heavy ?? 0)} light (12 posts, four fields); ${p.waiting.budget} wait for budget, ${p.waiting.guessed} guessed handles wait past the cap`);
+  if (p.fast) L.push(`priority fast lane (Triangle and top-${wlib.PRIORITY_RANK_US} metros, watching): ${p.fast.reads} reads first, before the hashtags (${p.fast.readsKinds.triangle} Triangle, ${p.fast.readsKinds.metro} metro) of ${p.fast.due} due${p.fast.waiting ? `, ${p.fast.waiting} wait for budget` : ""}; ${p.fast.accounts} accounts in the lane (${p.fast.kinds.triangle} Triangle, ${p.fast.kinds.metro} metro), cadences ${Object.entries(p.fast.cadence).sort(([a], [b]) => a - b).map(([c, n]) => `${n} at ${c} h`).join(", ") || "none"}, about ${p.fast.readsPerDay} reads a day`);
   L.push(`total calls this run: ${Math.min(p.allowance, p.hashtagCalls) + p.accountCalls} of ${p.allowance}`);
   L.push(`pacing: ${PACING}`);
   L.push(`backlog: ${p.backlog.count} never-read accounts; ${p.backlog.runsNow} runs at this run's ${p.room} account reads (${p.backlog.runsFresh} on a fresh slot); hashtag reads ${p.backlog.cap ? `capped at ${p.backlog.cap} calls until the backlog is under ${BACKLOG_LIMIT}` : `back to the full budget (backlog under ${BACKLOG_LIMIT})`}; ${p.unreadable} accounts unreadable by Graph (never retried)`);
@@ -379,7 +393,7 @@ export function formatPlan(p, { limit = 40 } = {}) {
   L.push(`read order by tier: ${TIER_NAMES.map((n, i) => `${p.tiers?.[i] || 0} ${n}`).join(", ")}`);
   L.push("order:");
   const ago = (t) => (t ? `, Graph read ${((new Date(p.now ?? Date.now()) - Date.parse(t)) / 86400000).toFixed(1)} days ago` : "");
-  p.reads.slice(0, limit).forEach((a, i) => L.push(`  ${String(i + 1).padStart(3)}. @${a.handle} (${a.status}${wlib.graphHeavy(a, p.now) ? ", full read" : ""}${a.guess ? ", guessed" : ""}${wlib.isShopCandidate(a) ? `, shop rank ${a.shop_rank ?? 1}` : ""}, ${TIER_NAMES[wlib.readTier(a, p.idx)]}${wlib.eventsOf(a, p.idx) ? ", events on the map" : ""}${ago(a.graph_checked_at)})`));
+  p.reads.slice(0, limit).forEach((a, i) => L.push(`  ${String(i + 1).padStart(3)}. @${a.handle} (${a.status}${wlib.fastLane(a) ? `, priority ${a.priority}, ${a.cadence_hours} h` : ""}${wlib.graphHeavy(a, p.now) ? ", full read" : ""}${a.guess ? ", guessed" : ""}${wlib.isShopCandidate(a) ? `, shop rank ${a.shop_rank ?? 1}` : ""}, ${TIER_NAMES[wlib.readTier(a, p.idx)]}${wlib.eventsOf(a, p.idx) ? ", events on the map" : ""}${ago(a.graph_checked_at)})`));
   if (p.reads.length > limit) L.push(`  ... and ${p.reads.length - limit} more`);
   return L.join("\n");
 }

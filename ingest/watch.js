@@ -1,10 +1,11 @@
-// npm run watch: the hourly pass. First the hashtag harvest (ingest/lib/hashtags.js), then every account on data/watchlist.json
-// that is due: past its cadence, or an Instagram account the Graph API has never read.
-// Graph calls per run are capped at HOURLY_LIMIT - 20 (hashtags first, then accounts in read-tier order, ingest/lib/watchlist.js graphOrder:
-// accounts with events, hits or status watching first); accounts past the cap stay due and are not marked checked, and a Meta rate limit
+// npm run watch: the hourly pass. First the priority fast lane (due watching accounts in the Triangle and the top-25 metros, ingest/lib/watchlist.js
+// fastLane), then the hashtag harvest (ingest/lib/hashtags.js), then every other account on data/watchlist.json that is due: past its cadence,
+// or an Instagram account the Graph API has never read.
+// Graph calls per run are capped at HOURLY_LIMIT - 20 (the fast lane first, then hashtags, then accounts in read-tier order, ingest/lib/watchlist.js
+// graphOrder: accounts with events, hits or status watching first); accounts past the cap stay due and are not marked checked, and a Meta rate limit
 // ends the Graph reads cleanly. The pacer (ingest/lib/plan.js createPacer) gives each hourly run the full allowance and waits up to 5 minutes
 // for the last run's calls to leave the rolling hour; WATCH_NO_WAIT=1 turns the wait off.
-// Flags: --all (ignore cadence) | --handle <h> | --dry (plan only, no network; --at <ISO time> plans the run that starts then) | --promote | --no-fetch | --verbose
+// Flags: --all (ignore cadence) | --handle <h> | --dry or --plan (plan only, no network, no Graph call; --at <ISO time> plans the run that starts then) | --promote | --no-fetch | --verbose
 // Instagram accounts go through the Graph adapter when the token exists. Otherwise (or as well) the
 // source's own schedule_url is read by its non-Instagram adapter. Events go through the same
 // extractor, geocoder and writer as `npm run ingest`.
@@ -42,7 +43,7 @@ async function main() {
   setVerbose(argv.includes("--verbose"));
   const has = (f) => argv.includes(f);
   const only = argv.includes("--handle") ? wlib.norm(argv[argv.indexOf("--handle") + 1]).toLowerCase() : null;
-  const dry = has("--dry"), all = has("--all"), noFetch = has("--no-fetch");
+  const dry = has("--dry") || has("--plan"), all = has("--all"), noFetch = has("--no-fetch");
   const env = process.env;
   const now = dry && has("--at") ? new Date(argv[argv.indexOf("--at") + 1]) : new Date();
   if (Number.isNaN(now.getTime())) throw new Error("--at needs an ISO time, such as 2026-11-29T18:25:00-05:00");
@@ -85,6 +86,10 @@ async function main() {
   const places = wlib.fillPlaces(wl.accounts, wlib.placeIndex({ events: events0, shops: shops0, sources, findCity }), { home: homeFromText });
   if (Object.keys(places.filled).length || places.points) info(`places: ${Object.entries(places.filled).map(([k, n]) => `${n} from ${k}`).join(", ") || "no new city"}; ${places.points} accounts got a point`);
   const rule = wlib.applyEventRule(wl.accounts, evIdx, now);
+  // The priority fast lane (capture lane, 2026-12-01): accounts in the Triangle or a top-25 metro (data/coverage-board.json rank_us) get
+  // acc.priority; the watching ones are read every 24 h (12 h while active) and before the hashtags.
+  const prio = wlib.markPriority(wl.accounts, wlib.priorityPlaces(loadCoverage()), now);
+  info(`priority: ${prio.triangle} accounts in the Triangle, ${prio.metro} in the top-${wlib.PRIORITY_RANK_US} metros, ${prio.fast} of them watching (the fast lane)${prio.changed ? `; ${prio.changed} cadences changed` : ""}`);
   if (rule.promoted.length || rule.fast) info(`event rule: ${rule.promoted.length} accounts with an event on the map are now watching${rule.promoted.length ? ` (${rule.promoted.slice(0, 10).map((h) => "@" + h).join(", ")}${rule.promoted.length > 10 ? ", ..." : ""})` : ""}; ${rule.fast} moved to a 24-hour read while an event is upcoming`);
   if (dry) {
     // Plan only: reads the local watch list, hashtag config and rate file; no Meta, Tavily or other network call, nothing written.
@@ -131,41 +136,30 @@ async function main() {
   const stat = { instagram: { checked: 0, posts: 0, events: 0, credits: 0 }, tiktok: { checked: 0, posts: 0, events: 0, credits: 0 } };
   const sourceIds = new Set(sources.map((s) => s.id));
 
-  // Step 1: hashtag posts become events and their brands join the watch list, so the account reads below pick them up.
   const candidates = [], live = [], notes = new Map();
   let tagStats = null;
-  if (igOn && !noFetch && !only) {
-    // Hashtags take a small share of the run (HASHTAG_SHARE calls) while the never-read backlog is large; accounts get the rest.
-    const hashCap = hashtagBudget(wlib.graphBacklog(wl.accounts, now), RUN_CALLS);
-    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < Math.min(allowance, hashCap), wl, sources, events: readEvents(), dry });
-    tagStats = h.stats;
-    candidates.push(...h.candidates);
-    for (const a of h.accounts) wlib.addCandidate(wl, { handle: a.handle, found_via: a.found_via, found_from: a.found_from, notes: a.evidence, guess: a.guess }, now);
-  }
-
-  const due = wl.accounts.filter((a) => (only ? a.handle.toLowerCase() === only : all ? a.status !== "dropped" : wlib.isDue(a, now, { graphOn: igOn })));
-  if (only && !due.length) warn(`no account "${only}" on the watch list`);
-  info(`${due.length} of ${wl.accounts.length} accounts to check`);
+  const isDueNow = (a) => (only ? a.handle.toLowerCase() === only : all ? a.status !== "dropped" : wlib.isDue(a, now, { graphOn: igOn }));
+  const due0 = wl.accounts.filter(isDueNow);
+  if (only && !due0.length) warn(`no account "${only}" on the watch list`);
 
   // Search checks cost one Tavily credit each. Caps per step (env WATCH_IG_CAP / WATCH_TT_CAP, default 60 / 40), highest priority first:
   // accounts with a hit, then watching, then candidates, oldest last_checked first. Accounts past the cap stay due for the next run.
+  // Picked from the accounts due at the start of the run (the hashtag finds of this run are read by Graph, not searched).
   const budget = loadBudget(undefined, now);
   const caps = { instagram: +(env.WATCH_IG_CAP ?? 60), tiktok: +(env.WATCH_TT_CAP ?? 40) };
-  const queue = new Set([...wlib.pickForSearch(due, "instagram", caps.instagram), ...wlib.pickForSearch(due, "tiktok", caps.tiktok)].map((a) => a));
-  const order = new Map(wlib.graphOrder(due, evIdx).map((a, i) => [a, i])); // Graph reads by tier: events, hits or watching first, longest since their last read first
-  due.sort((a, b) => order.get(a) - order.get(b));
+  const queue = new Set([...wlib.pickForSearch(due0, "instagram", caps.instagram), ...wlib.pickForSearch(due0, "tiktok", caps.tiktok)].map((a) => a));
   const known = new Set(readEvents().map((e) => e.id));
   const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
   const GUESS_CAP = +(env.WATCH_GUESS_CAP ?? 15); // guessed handles read per run; the rest wait so real brands get the hour's calls
-  for (const acc of due) {
+  async function check(acc) {
     const real = sources.find((s) => s.id === acc.source_id);
     let source = real || wlib.pseudoSource(acc);
     let wantsGraph = acc.platform === "instagram" && igOn && !noFetch && !wlib.graphSkipped(acc, now);
-    if (wantsGraph && acc.guess) { if (guessReads >= GUESS_CAP) { waiting++; continue; } guessReads++; }
+    if (wantsGraph && acc.guess) { if (guessReads >= GUESS_CAP) { waiting++; return; } guessReads++; }
     // Past the Graph budget, or Meta said stop: the account stays due and is not marked checked.
-    if (wantsGraph && (ctx.rateStopped || !room())) { waiting++; continue; }
+    if (wantsGraph && (ctx.rateStopped || !room())) { waiting++; return; }
     let items = [], ran = false, searchOnly = false, facts = null;
     try {
       const search = !noFetch && queue.has(acc) && (acc.platform === "tiktok" || acc.platform === "instagram");
@@ -181,7 +175,7 @@ async function main() {
         inGraph = true;
         const got = await graph.fetch(wlib.graphHeavy(acc, now) ? source : { ...source, graph_light: true }, ctx);
         inGraph = false;
-        if (ctx.rateStopped) { waiting++; continue; }
+        if (ctx.rateStopped) { waiting++; return; }
         facts = got.facts || null;
         items = items.concat(got);
         ran = true; searchOnly = false;
@@ -191,19 +185,19 @@ async function main() {
     } catch (e) {
       // Meta answered no for this account (personal, deleted, renamed): remember it and leave Graph alone for a week.
       // "Invalid user id" (HTTP 400): the business_discovery edge cannot read this account, so it is marked unreadable and never retried by Graph.
-      if (inGraph && e.api && wlib.isInvalidUserId(e.message) && !acc.guess) { wlib.markUnreadable(acc, e.message, now); unreadable++; notes.set(acc.handle, `unreadable by Graph: ${e.message}`); inGraph = false; continue; }
-      if (inGraph && e.api) { wlib.recordGraphError(acc, e.message, now); graphErrors++; if (acc.guess) { acc.status = "dropped"; acc.dropped_at = new Date(now).toISOString(); acc.notes = "guessed handle, Graph does not know it"; } notes.set(acc.handle, `graph error: ${e.message}`); inGraph = false; continue; }
+      if (inGraph && e.api && wlib.isInvalidUserId(e.message) && !acc.guess) { wlib.markUnreadable(acc, e.message, now); unreadable++; notes.set(acc.handle, `unreadable by Graph: ${e.message}`); inGraph = false; return; }
+      if (inGraph && e.api) { wlib.recordGraphError(acc, e.message, now); graphErrors++; if (acc.guess) { acc.status = "dropped"; acc.dropped_at = new Date(now).toISOString(); acc.notes = "guessed handle, Graph does not know it"; } notes.set(acc.handle, `graph error: ${e.message}`); inGraph = false; return; }
       inGraph = false;
-      warn(`${acc.handle}: ${e.message}`); notes.set(acc.handle, `failed: ${e.message}`); continue;
+      warn(`${acc.handle}: ${e.message}`); notes.set(acc.handle, `failed: ${e.message}`); return;
     }
     if (wantsGraph && ran) {
       wlib.recordGraph(acc, facts, now);
       if (real && wlib.setAutoName(real, acc)) namesSet++;
-      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12)) { dropped++; notes.set(acc.handle, acc.notes); continue; }
+      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12)) { dropped++; notes.set(acc.handle, acc.notes); return; }
     }
     if (!real && acc.name) source = { ...source, brand: brandOf({ brand: source.brand, handle: acc.handle, auto_name: acc.name }) };
     else if (real) source = { ...source, brand: brandOf({ brand: real.brand, handle: real.instagram, auto_name: real.auto_name }) };
-    if (!ran) { notes.set(acc.handle, queue.has(acc) ? "search failed or cap reached" : igOn ? "nothing to check" : "over the search cap or no source"); continue; }
+    if (!ran) { notes.set(acc.handle, queue.has(acc) ? "search failed or cap reached" : igOn ? "nothing to check" : "over the search cap or no source"); return; }
     if (!searchOnly) live.push(source.id); // search snippets are not a full listing: a missing post must not decay its events
     if (acc.role === wlib.HOST) {
       // A host (market, park, food hall, district): only its matcha pop-up posts, each credited to the brand its caption names, placed at the host.
@@ -222,7 +216,7 @@ async function main() {
       }
       wlib.recordCheck(acc, { now, hitCount: fresh, foundCount: found, popupAt: found ? popupAt : null });
       notes.set(acc.handle, `host: ${items.length} items, ${found} dated pop-ups (${brands.join(", ") || "none"}), ${hi.unnamed} matcha posts naming no brand`);
-      continue;
+      return;
     }
     // An account that is not a source is written only when a post has a matcha term, pop-up intent and a place.
     const watchOnly = !real && !wlib.readNote(acc.notes);
@@ -237,6 +231,33 @@ async function main() {
     wlib.recordCheck(acc, { now, hitCount: fresh, foundCount: ids.size, popupAt: ids.size ? popupAt : null });
     notes.set(acc.handle, `${items.length} items, ${ids.size} dated`);
   }
+
+  // Step 1: the priority fast lane, before anything else spends the run's calls: due watching accounts in the Triangle and the top-25 metros,
+  // in read order (graphOrder). Same allowance, same pacer: this only puts them first.
+  const fast = only ? [] : wlib.graphOrder(due0.filter(wlib.fastLane), evIdx);
+  const done = new Set(fast);
+  for (const acc of fast) await check(acc);
+  const fastSpent = counted.spent;
+  if (fast.length) info(`priority fast lane: ${fast.length} due (${fast.filter((a) => a.priority === "triangle").length} Triangle, ${fast.filter((a) => a.priority === "metro").length} metro), read first: ${fastSpent} Graph calls`);
+
+  // Step 2: hashtag posts become events and their brands join the watch list, so the account reads below pick them up.
+  if (igOn && !noFetch && !only && !ctx.rateStopped && room()) {
+    // Hashtags take a small share of the run (HASHTAG_SHARE calls) while the never-read backlog is large; accounts get the rest. The share is
+    // counted from where the fast lane left off, so the fast lane does not shrink it; the allowance caps both.
+    const hashCap = hashtagBudget(wlib.graphBacklog(wl.accounts, now), RUN_CALLS);
+    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < Math.min(allowance, fastSpent + hashCap), wl, sources, events: readEvents(), dry });
+    tagStats = h.stats;
+    candidates.push(...h.candidates);
+    for (const a of h.accounts) if (wlib.addCandidate(wl, { handle: a.handle, found_via: a.found_via, found_from: a.found_from, notes: a.evidence, guess: a.guess }, now)) knownHandles.add(a.handle.toLowerCase());
+  }
+
+  // Step 3: every other due account, in read tier order (graphOrder: events, hits or watching first, longest since their last read first).
+  const rest = wl.accounts.filter((a) => !done.has(a) && isDueNow(a));
+  const order = new Map(wlib.graphOrder(rest, evIdx).map((a, k) => [a, k]));
+  rest.sort((a, b) => order.get(a) - order.get(b));
+  const due = [...fast, ...rest];
+  info(`${due.length} of ${wl.accounts.length} accounts to check`);
+  for (const acc of rest) await check(acc);
 
   saveBudget(budget, undefined, now); // credits are spent even on --dry
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });

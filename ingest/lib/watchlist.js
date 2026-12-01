@@ -39,19 +39,63 @@ export function newAccount(o, now = new Date()) {
   };
 }
 
-// 24h for watching with a hit in the last 30 days or an upcoming event on the map (next_event, set by applyEventRule), 72h for watching
-// with neither (and candidates), 168h for quiet.
+// A watching account that is producing: a hit in the last 30 days or an upcoming event on the map (next_event, set by applyEventRule).
+export const isActive = (acc, now = new Date()) => acc.status === "watching" && (
+  (!!acc.next_event && acc.next_event >= new Date(now).toISOString().slice(0, 10)) ||
+  (!!acc.last_post_with_popup && new Date(now) - Date.parse(acc.last_post_with_popup) <= RECENT_HIT_DAYS * DAY));
+
+// 24h for watching with a hit in the last 30 days or an upcoming event on the map, 72h for watching with neither (and candidates), 168h for
+// quiet. The priority fast lane (acc.priority, set by markPriority: the Triangle or a top-25 metro): a watching account is read every 24h, and
+// every 12h while it is active.
 export function cadenceFor(acc, now = new Date()) {
   if (acc.status === "quiet" || acc.status === UNREADABLE) return 168;
-  if (acc.status === "watching" && acc.next_event && acc.next_event >= new Date(now).toISOString().slice(0, 10)) return 24;
-  if (acc.status === "watching" && acc.last_post_with_popup && new Date(now) - Date.parse(acc.last_post_with_popup) <= RECENT_HIT_DAYS * DAY) return 24;
+  if (acc.status === "watching" && acc.priority) return isActive(acc, now) ? PRIORITY_ACTIVE_HOURS : 24;
+  if (isActive(acc, now)) return 24;
   return 72;
 }
 
 // The full Graph read (25 posts with their pictures) only for a watching brand with a hit in the last 30 days or an upcoming event on the map:
 // the accounts whose next post is likely a pop-up and whose pictures the map shows. Candidates, hosts, shop candidates and the other watching
 // accounts get the light read (12 posts, four fields; ingest/adapters/instagram-graph.js MEDIA_LIGHT), which weighs less in Meta's total_time.
-export const graphHeavy = (acc, now = new Date()) => acc.status === "watching" && acc.role !== HOST && cadenceFor(acc, now) === 24;
+// A priority account that is not active stays on the light read: the fast lane reads it more often, not heavier.
+export const graphHeavy = (acc, now = new Date()) => acc.role !== HOST && isActive(acc, now);
+
+// ---- the priority fast lane (capture lane, 2026-12-01) -------------------------------------------------------------------------------------
+// Steven, 2026-12-01: catch more pop-ups every day in the major cities and the Triangle. The priority set is every account whose city and state
+// (the row's own fields, filled by seedHosts and fillPlaces; nothing guessed) are a Triangle town (TRIANGLE_CITIES, the same list as
+// tools/social/plan.js REGIONS.triangle) or a coverage-board city with rank_us PRIORITY_RANK_US or better (data/coverage-board.json). Its watching
+// accounts (hosts, markets and brands) are the fast lane: cadence 24h (PRIORITY_ACTIVE_HOURS while active), and graphOrder reads them first;
+// ingest/watch.js reads the due ones before the hashtag harvest. It reorders and re-cadences; the run's allowance is the pacer's, unchanged.
+export const PRIORITY_RANK_US = 25;
+export const PRIORITY_ACTIVE_HOURS = 12;
+export const TRIANGLE_STATE = "NC";
+export const TRIANGLE_CITIES = ["Raleigh", "Durham", "Chapel Hill", "Cary", "Apex", "Morrisville", "Carrboro", "Wake Forest", "Holly Springs"];
+const placeKey = (city, state) => `${String(city || "").trim().toLowerCase()}|${String(state || "").trim().toUpperCase()}`;
+// priorityPlaces(board) -> Map "city|ST" -> "triangle" | "metro". board: data/coverage-board.json ({cities: [{name, state, rank_us}]}) or null.
+export function priorityPlaces(board = null, { rank = PRIORITY_RANK_US } = {}) {
+  const out = new Map();
+  for (const c of board?.cities || []) if (c.rank_us != null && c.rank_us <= rank) out.set(placeKey(c.name, c.state), "metro");
+  for (const c of TRIANGLE_CITIES) out.set(placeKey(c, TRIANGLE_STATE), "triangle"); // Raleigh and Durham are not top 25; Triangle wins either way
+  return out;
+}
+// Instagram rows only: a TikTok row is checked by a Tavily search, and the fast lane must not spend search credits.
+export const priorityOf = (acc, places) => (acc.platform === "instagram" && acc.city && acc.state ? places.get(placeKey(acc.city, acc.state)) || null : null);
+export const fastLane = (acc) => !!acc.priority && acc.status === "watching";
+// Every run: acc.priority set from the row's place (removed when the place is not in the set), and the cadence of every account in the set (or
+// just out of it) recomputed. Returns {triangle, metro, fast, changed}: priority accounts by kind, watching ones among them, cadences changed.
+export function markPriority(accounts, places, now = new Date()) {
+  const n = { triangle: 0, metro: 0, fast: 0, changed: 0 };
+  for (const a of accounts) {
+    if (a.status === "dropped") continue;
+    const p = priorityOf(a, places), had = a.priority || null;
+    if (p) a.priority = p; else delete a.priority;
+    if (!p && !had) continue;
+    if (p) { n[p]++; if (fastLane(a)) n.fast++; }
+    const c = cadenceFor(a, now);
+    if (c !== a.cadence_hours) { a.cadence_hours = c; n.changed++; }
+  }
+  return n;
+}
 
 export const GRAPH_RETRY_DAYS = 7;
 // "unreadable": Graph answered HTTP 400 "Invalid user id" (a personal account, or one the business_discovery edge cannot see). Never read by Graph
@@ -365,6 +409,7 @@ export function prioritize(accounts) {
 //  3 never read, found by the hashtag harvest
 //  4 guessed handles (also capped per run by the caller)
 // Before 2026-11-29 never-read accounts went first, so 85 fresh hashtag handles were read before @amatosweetlover (watching, three hits).
+// Ahead of every tier: the priority fast lane (fastLane: watching accounts in the Triangle or a top-25 metro, 2026-12-01).
 export function readTier(acc, idx = null) {
   if ((acc.hits || 0) > 0 || acc.status === "watching" || eventsOf(acc, idx)) return 0;
   if (acc.guess) return 4;
@@ -378,7 +423,8 @@ export function graphOrder(accounts, idx = null) {
   const read = (a) => (a.graph_checked_at ? Date.parse(a.graph_checked_at) : 0);
   const seen = (a) => (a.last_checked ? Date.parse(a.last_checked) : 0);
   const tier = new Map(accounts.map((a) => [a, readTier(a, idx)]));
-  return accounts.slice().sort((a, b) => tier.get(a) - tier.get(b) || shopKey(a) - shopKey(b) || read(a) - read(b) || seen(a) - seen(b));
+  const lane = (a) => (fastLane(a) ? 0 : 1);
+  return accounts.slice().sort((a, b) => lane(a) - lane(b) || tier.get(a) - tier.get(b) || shopKey(a) - shopKey(b) || read(a) - read(b) || seen(a) - seen(b));
 }
 // Instagram accounts Graph could still read and has never read: the backlog the planner works down. Shop candidates are not a backlog (they are a
 // slow drip read behind everything else), so they never shrink the hashtag share (ingest/lib/plan.js hashtagBudget).
