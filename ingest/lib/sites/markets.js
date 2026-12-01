@@ -63,6 +63,10 @@ export const MARKETS = [
   { id: "pearl-farmers", name: "Portland Farmers Market at the Pearl District", city: "Portland", state: "OR", address: "327 NW 10th Ave, Portland, OR 97209", pages: ["https://www.portlandfarmersmarket.org/"] },
   { id: "temescal-farmers", name: "Temescal Farmers Market", city: "Oakland", state: "CA", address: "5300 Claremont Ave, Oakland, CA 94618", pages: ["https://www.agriculturalinstitute.org/"] },
   { id: "grant-park-market", name: "Grant Park Market", city: "Atlanta", state: "GA", address: "", pages: ["https://www.grantparkmarket.org/"] },
+  // Capture lane (2026-12-01): Shop Local Raleigh's community events calendar (members and the public post events, a "Pop-up Market" category among
+  // them), a GeoDirectory list read by geodirCards below: the soonest 20 upcoming events, then the pop-up market category. Its own markets (Jolly
+  // Raleigh Holiday Market) print a vendor list on a page the event's JSON-LD names (sameAs); a matcha vendor there gets that market's day.
+  { id: "shop-local-raleigh", kind: "geodir", name: "Shop Local Raleigh", city: "Raleigh", state: "NC", address: "", pages: ["https://shoplocalraleigh.org/events/", "https://shoplocalraleigh.org/events/category/pop-up-market-1/"] },
 ];
 
 const FOLLOW = /(vendor|maker|food|eat|shop|exhibitor|artist|directory|market-guide|holiday|events?|calendar|whats-on|happenings)/i;
@@ -179,6 +183,99 @@ export function vendorEvents(vendors, dates, market, url) {
   return out;
 }
 
+// ---- GeoDirectory event lists (Shop Local Raleigh, capture lane 2026-12-01) ---------------------------------------------------------------
+// Page shape (shoplocalraleigh.org/events/, read 2026-12-01; robots.txt allows /events/): one <li class="geodir-post ..."> per event, soonest
+// first, 20 a page: <h2 class="geodir-entry-title"><a href="<event page>">title</a></h2>, <meta itemprop="startDate" content="2026-12-03T19:00:00-5:00">
+// (a one-digit offset hour) and endDate, a blurb in .geodir-field-post_content. The event page's address is /events/<location>/<category>/<slug>/
+// (location raleigh-nc, raleigh-1, cary; category pop-up-market-1, art, networking ...).
+const fixOffset = (v) => String(v || "").replace(/([+-])(\d):(\d\d)$/, (_, sg, h, mi) => `${sg}0${h}:${mi}`);
+const stripTags = (h) => decode(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+export function geodirCards(html) {
+  const out = [];
+  for (const part of String(html).split(/<li class="geodir-post\b/).slice(1)) {
+    const a = /<h2 class="geodir-entry-title[^"]*">\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(part);
+    const st = /itemprop="startDate" content="([^"]+)"/.exec(part);
+    if (!a || !st) continue;
+    const en = /itemprop="endDate" content="([^"]+)"/.exec(part);
+    const b = /geodir-field-post_content"[^>]*>([\s\S]*?)(?:<a [^>]*gd-read-more|<\/div>)/.exec(part);
+    const url = decode(a[1]);
+    let seg = [];
+    try { seg = new URL(url).pathname.split("/").filter(Boolean); } catch { /* not a url */ }
+    out.push({ title: stripTags(a[2]), url, start: fixOffset(st[1]), end: en ? fixOffset(en[1]) : null, blurb: stripTags(b?.[1]), location: seg[1] || null, category: seg[2] || null });
+  }
+  return out;
+}
+// "raleigh-nc", "raleigh-1", "chapel-hill" -> "Raleigh", "Chapel Hill"; null for none.
+export const slugCity = (slug) => {
+  const w = String(slug || "").toLowerCase().replace(/-(?:nc|\d+)$/, "").split("-").filter(Boolean);
+  return w.length ? w.map((x) => x[0].toUpperCase() + x.slice(1)).join(" ") : null;
+};
+// The site writes "Raleigh, NC" as the JSON-LD addressLocality: the city alone.
+const cityOnly = (c) => String(c || "").replace(/,\s*[A-Z]{2}$/, "").trim() || null;
+// A card -> RawItem (the card alone: title, times, blurb, the city of its address). ld: the event page's JSON-LD RawItem, when read, wins.
+export function geodirRaw(card, market, ld = null) {
+  const city = slugCity(card.location) || market.city;
+  if (ld) return { ...ld, hints: { ...ld.hints, title: ld.hints?.title || card.title, city: cityOnly(ld.hints?.city) || city, state: ld.hints?.state || market.state } };
+  return { source_url: card.url, text: `${card.title}. ${card.blurb}`.trim(), description: card.blurb || null, image_url: null, tags: null,
+    hints: { title: card.title, start: card.start, end: card.end, venue: null, address: null, city, state: market.state } };
+}
+// The card's own day, for vendorEvents: {y, mo, d, time} from its start and end.
+export function cardDay(card) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(card.start || ""), e = /T(\d{2}):(\d{2})/.exec(card.end || "");
+  if (!m) return null;
+  const allDay = m[4] === "00" && m[5] === "00" && !e;
+  return { y: +m[1], mo: +m[2], d: +m[3], time: allDay ? null : { start: { h: +m[4], mi: +m[5] }, end: e ? { h: +e[1], mi: +e[2] } : null } };
+}
+// The vendor page of a market event: the first same-host page its JSON-LD names in sameAs.
+export function vendorPageOf(html, url) {
+  let host = null;
+  try { host = new URL(url).host; } catch { return null; }
+  for (const ld of ldEvents(html)) for (const u of [].concat(ld.sameAs || [])) { try { const x = new URL(u); if (x.host === host && x.href !== url) return x.href; } catch { /* skip */ } }
+  return null;
+}
+export const GEODIR_MARKET_PAGES = 3; // pop-up market events whose vendor page is read in one run
+// A market card: its category or title says pop-up or market, or its blurb names vendors (whole words: "marketing" is not a market).
+const MARKET_WORDS = new RegExp("\\b(?:pop-?ups?|markets?|vendors)\\b", "i");
+async function geodir(b, m, now, raws, have, existing, stats) {
+  const cards = [], seen = new Set();
+  for (const url of m.pages) {
+    const r = await b.get(url);
+    if (!r.ok) continue;
+    for (const c of geodirCards(r.text)) if (!seen.has(c.url)) { seen.add(c.url); cards.push(c); }
+  }
+  let markets = 0;
+  for (const c of cards) {
+    if (Date.parse(c.end || c.start) < now.getTime() - DAY || b.st.stopped || b.left() <= 0) continue;
+    stats.cards++;
+    const day = String(c.start).slice(0, 10), city = slugCity(c.location) || m.city;
+    if (hasMatcha(c.title, c.blurb)) {
+      if (knownOnDay(existing, c.title, city, day)) { stats.cardsKnown++; continue; }
+      const ev = await b.get(c.url);
+      const ld = ev.ok ? ldEvents(ev.text).map((x) => ldToRaw(x, c.url, { cityHint: { city, state: m.state } })).find(Boolean) : null;
+      const k = brandDay(c.title, day);
+      if (!have.has(k)) { have.add(k); raws.push(geodirRaw(c, m, ld)); }
+      continue;
+    }
+    // A pop-up market: matcha vendors on its own vendor page get this market's day, and only this one.
+    if (markets >= GEODIR_MARKET_PAGES || !MARKET_WORDS.test(`${c.category} ${c.title} ${c.blurb}`)) continue;
+    const ev = await b.get(c.url);
+    if (!ev.ok) continue;
+    markets++;
+    const vurl = vendorPageOf(ev.text, c.url), d = cardDay(c);
+    if (!vurl || !d) continue;
+    const vp = await b.get(vurl);
+    if (!vp.ok) continue;
+    const vendors = rosterVendors(htmlToLines(vp.text));
+    stats.vendors += vendors.length;
+    const ld = ldEvents(ev.text).map((x) => ldToRaw(x, c.url, { cityHint: { city, state: m.state } })).find(Boolean);
+    const mk = { name: c.title, city: cityOnly(ld?.hints?.city) || city, state: m.state, address: ld?.hints?.address || "" };
+    for (const raw of vendorEvents(vendors, [d], mk, vurl)) {
+      const k = brandDay(raw.organizer.name, raw.hints.start.slice(0, 10));
+      if (!have.has(k)) { have.add(k); raws.push(raw); }
+    }
+  }
+}
+
 // ---- Renegade Craft Fair: one page per fair (/event/<slug>/) with dated rows, the venue, and a vendor grid ----------------------
 // Page shape (read 2026-11-22): rows "11/20/2026 5:00 pm | 11/20/2026 8:00 pm | America/Los_Angeles" (one per fair day), a venue block
 // "Hangar 30 @ Magnuson Park | 6310 NE 74th St. | Seattle, WA 98115", and <h4 class="artist-title"> per vendor. Every fair has its own
@@ -256,6 +353,7 @@ export async function discover(ctx) {
     if (!g.ok) { stats.skippedHosts.push(`${first.host}: ${g.reason}`); continue; }
     stats.markets++;
     if (m.id === "renegade") { await renegade(b, m, first.host, now, raws, have, stats); continue; }
+    if (m.kind === "geodir") { await geodir(b, m, now, raws, have, existing, stats); continue; }
     let todo = [...m.pages], done = 0;
     const seen = new Set();
     while (todo.length && done < 6 && !b.st.stopped && b.left() > 0) {
