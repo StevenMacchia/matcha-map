@@ -80,6 +80,29 @@ test("finder adapters mark their items validation: finder", async () => {
   assert.ok([...eb, ...lu].every((r) => r.validation === "finder"));
 });
 
+test("page readers: ma.to venue, Luma calendar and event, Eventbrite organizer", async () => {
+  const { pageHandles, lumaInfo, ebOrganizerInfo, sameName, textHandles } = await import("../ingest/lib/brand-socials.js");
+  const venue = `<a href="https://www.instagram.com/mato_at_ma.to/">MATO</a><a href="https://www.instagram.com/rockysmatcha/">IG</a><a href="https://www.tiktok.com/@rockysmatcha">TT</a>`;
+  assert.deepEqual(pageHandles(venue), { instagram: ["rockysmatcha"], tiktok: ["rockysmatcha"] });
+  const nd = (o) => `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify(o)}</script>`;
+  const cal = { api_id: "cal-abc", slug: "dallasmatcha", name: "Dallas Matcha Club", instagram_handle: "dallasmatcha", tiktok_handle: "dallas.matcha" };
+  const c = lumaInfo(nd({ props: { pageProps: { initialData: { data: { calendar: cal } } } } }));
+  assert.equal(c.kind, "calendar");
+  assert.equal(c.calendar.ics, "https://api.lu.ma/ics/get?entity=calendar&id=cal-abc");
+  assert.equal(c.calendar.tiktok, "dallas.matcha");
+  assert.equal(lumaInfo(nd({ props: { pageProps: { initialData: { data: { calendar: cal, event: { name: "x" } } } } } })).kind, "event");
+  const org = ebOrganizerInfo(nd({ props: { pageProps: { organizer: { id: "1", name: "Dream Tea NYC", bio: "<p>Follow @dreamteanyc for pop-ups</p>", socials: { website: "https://www.dreamteanyc.com" }, profilePageUrl: "https://www.eventbrite.com/o/dream-tea-nyc-115792355101" } } } }));
+  assert.deepEqual(org.instagram, ["dreamteanyc"]);
+  assert.equal(org.website, "https://www.dreamteanyc.com");
+  assert.ok(sameName("The People's Matcha", "the peoples matcha"));
+  assert.ok(!sameName("Matcha", "Matcha Cafe"));
+  assert.deepEqual(textHandles("email hi@shop.com or DM @kyrumatcha."), ["kyrumatcha"]);
+  const { handleFits, classify: cl } = await import("../ingest/lib/brand-socials.js");
+  assert.ok(handleFits("matchacitachi", "Matcha Cita") && handleFits("cin.sei", "CinSei") && handleFits("heydaisystudio", "Bloom Market (Hey Daisy Studio)"));
+  assert.ok(!handleFits("zola", "Matcha Garden") && !handleFits("cafilmlab", "But First, Matcha") && !handleFits("gather_les", "Tenzo Matcha"));
+  assert.equal(cl("https://assets.flodesk.com/universal.js"), null);
+});
+
 const SRC = [{ id: "rocky", brand: "Rocky", home_city: "LA", home_state: "CA", instagram: "rockysmatcha", tiktok: null, website: "https://www.rockysmatcha.com", schedule_url: "https://ma.to/venue/rockysmatcha", active: true, added: "2026-11-22", verified: "2026-11-22" }];
 const ACC = [
   { handle: "rockysmatcha", platform: "instagram", source_id: "rocky", status: "watching", hits: 3, graph_checked_at: "2026-11-30T10:00:00Z", website: "http://rockysmatcha.com", bio: "TikTok @rockys" },

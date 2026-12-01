@@ -42,6 +42,7 @@ export function classify(raw) {
   if (!/^https?:$/.test(u.protocol)) return null;
   const h = u.hostname.replace(/^www\./, "").toLowerCase();
   if (!/\.[a-z]{2,}$/.test(h)) return null;
+  if (/^(assets|cdn|static|js|fonts|img|images|media|scripts?)\d*\./.test(h)) return null; // a script or an image a page loads, not a link
   const seg = u.pathname.split("/").filter(Boolean);
   if (/(^|\.)instagram\.com$/.test(h)) {
     const s = (seg[0] || "").replace(/^@/, "");
@@ -188,8 +189,11 @@ export function setChannel(rec, channel, value, from, checked, extra = {}) {
 // website or bio the hourly watch read shows up on the next build without a Graph call.
 export function build({ sources = [], accounts = [], prev = null, now = new Date() } = {}) {
   const prevById = new Map((prev?.brands || []).map((b) => [b.id, b]));
+  // A source row with no handle whose record a read pass gave one (a finder or site page printed it) groups with that account, so the
+  // watch-list record ig:<handle> folds into the source's record instead of standing beside it.
+  const proven = (s) => { const v = prevById.get(s.id)?.channels?.instagram; return !s.instagram && keepFound(v) ? { ...s, instagram: v.value } : s; };
   const brands = [];
-  for (const g of groupBrands(sources, accounts)) {
+  for (const g of groupBrands(sources.map(proven), accounts)) {
     const s = g.source;
     const old = prevById.get(g.id);
     const ig = g.accounts.find((a) => a.platform === "instagram" && (!s?.instagram || lc(a.handle) === lc(s.instagram))) || g.accounts.find((a) => a.platform === "instagram");
@@ -267,6 +271,90 @@ export function coverage(file) {
   }
   out.anyFinder = file.brands.filter((b) => FINDERS.some((f) => b.channels[f])).length;
   return out;
+}
+
+// ---- Page readers for the read pass (pure: html in, facts out) ----
+
+// Instagram accounts that belong to a platform or a site builder, not to the brand (ma.to prints its own account on every venue page).
+const IG_PLATFORM = /^(mato_at_ma\.to|eventbrite|luma|lumahq|joinluma|partiful|posh\.vip|shopify|squarespace|wix|wixstudio|linktree_|linktr\.ee|beacons\.ai|toasttab|square|squareup|instagram|meta|facebook|godaddy|weebly|bigcartel|hotplate\.app|yelp)$/i;
+export const ownHandle = (h) => !!h && !IG_PLATFORM.test(h);
+
+// Distinct Instagram and TikTok accounts a page links (platform accounts left out).
+export function pageHandles(html) {
+  const ig = new Set(), tt = new Set();
+  for (const c of linksToChannels(pageLinks(html))) {
+    if (c.channel === "instagram" && ownHandle(c.value)) ig.add(c.value);
+    if (c.channel === "tiktok") tt.add(c.value);
+  }
+  return { instagram: [...ig], tiktok: [...tt] };
+}
+
+// Handles printed as text ("@name", "instagram.com/name") in a bio or a description.
+export function textHandles(text) {
+  const t = String(text || "").replace(/<[^>]+>/g, " ").replace(/\S+@\S+\.\S+/g, " ");
+  const out = new Set();
+  for (const m of t.matchAll(/(?:^|[\s(,;:])@([a-z0-9._]{2,30})\b/gi)) out.add(m[1].replace(/\.+$/, "").toLowerCase());
+  for (const m of t.matchAll(/instagram\.com\/([a-z0-9._]{2,30})/gi)) out.add(m[1].replace(/\.+$/, "").toLowerCase());
+  return [...out].filter(ownHandle);
+}
+
+const nextData = (html) => { const m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(String(html || "")); if (!m) return null; try { return JSON.parse(m[1]); } catch { return null; } };
+
+// A Luma page -> {kind: "calendar"|"event", calendar: {api_id, slug, name, instagram, tiktok, website, url, ics}} or null.
+export function lumaInfo(html) {
+  const d = nextData(html)?.props?.pageProps?.initialData?.data;
+  const cal = d?.calendar;
+  if (!cal?.api_id) return null;
+  const slug = cal.slug || cal.api_id;
+  return {
+    kind: d.event ? "event" : "calendar",
+    calendar: {
+      api_id: cal.api_id, slug, name: cal.name || null,
+      instagram: cal.instagram_handle ? lc(cal.instagram_handle).replace(/^@/, "") : null,
+      tiktok: cal.tiktok_handle ? lc(cal.tiktok_handle).replace(/^@/, "") : null,
+      website: cal.website || null,
+      url: `https://luma.com/${slug}`,
+      ics: `https://api.lu.ma/ics/get?entity=calendar&id=${cal.api_id}`,
+    },
+  };
+}
+
+// An Eventbrite organizer page -> {id, name, url, website, instagram:[...]} or null. Its social block and bio are the brand's own words.
+export function ebOrganizerInfo(html) {
+  const o = nextData(html)?.props?.pageProps?.organizer;
+  if (!o?.profilePageUrl) return null;
+  const s = o.socials || {};
+  const ig = new Set(textHandles(o.bio || ""));
+  for (const v of Object.values(s)) { const c = classify(v); if (c?.channel === "instagram" && ownHandle(c.value)) ig.add(c.value); }
+  if (s.instagram && !/\//.test(s.instagram)) ig.add(lc(s.instagram).replace(/^@/, ""));
+  const web = classify(s.website || "");
+  return { id: String(o.id || ""), name: o.name || null, url: o.profilePageUrl.replace(/[?#].*$/, ""), website: web?.channel === "website" ? web.value : null, instagram: [...ig] };
+}
+
+// JSON-LD organizer url on an Eventbrite event page or a MATO event page, or null.
+export function ldOrganizerUrl(lds, pattern) {
+  for (const ld of lds || []) for (const o of [].concat(ld?.organizer || [])) if (o?.url && pattern.test(o.url)) return o.url.replace(/[?#].*$/, "");
+  return null;
+}
+
+// Brand names that are the same once case, punctuation, "the" and a trailing "matcha", "co", "cafe" are set aside.
+export function sameName(a, b) {
+  const n = (x) => lc(x).normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").replace(/\b(the|llc|inc|co|company)\b/g, " ").replace(/\s+/g, "").trim();
+  const x = n(a), y = n(b);
+  return x.length >= 4 && x === y;
+}
+
+// A handle a page offers for a brand that has none yet is taken only when it carries a distinctive word of the brand's name: a page
+// also links its venue, a registry or its partners (Matcha Garden's Graph website is a zola.com registry page that links @zola, and
+// But First, Matcha's ma.to slug is the venue cafilmlab). The site's own domain is no help there, so it is not used.
+const GENERIC = new Set(["matcha", "cafe", "coffee", "market", "markets", "house", "studio", "shop", "club", "tea", "teas", "the", "and", "company", "kitchen", "bakery", "bar", "collective", "pop", "popup", "nyc", "atx", "htx", "first"]);
+export function handleFits(handle, brand) {
+  const sq = (x) => lc(x).normalize("NFKD").replace(/[^a-z0-9]+/g, "");
+  const h = sq(handle);
+  if (!h) return false;
+  const words = lc(brand).normalize("NFKD").replace(/['’]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !GENERIC.has(w));
+  const whole = sq(brand);
+  return words.some((w) => h.includes(w)) || (whole.length >= 5 && (h.includes(whole) || whole.includes(h)));
 }
 
 export function load(file = FILE) { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return null; } }
