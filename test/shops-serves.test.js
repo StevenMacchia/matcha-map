@@ -25,7 +25,7 @@ function block() {
 function run(saved) {
   const store = { ...saved };
   const ctx = {
-    localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
+    localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
     state: { shops: [{ serves: false, name: "A" }, { serves: true, name: "B" }, { serves: false, name: "C" }] },
   };
   vm.runInNewContext(block() + "\nthis.out = { visible: visibleShops, words: shopsWords, on: function () { return [shopsOn, servesOn]; }, keys: [SHOPS_KEY, SERVES_KEY] };", ctx);
@@ -88,25 +88,26 @@ test("serves: the list row says Matcha on the menu where the row shows its kind,
   assert.match(css, /\.mk-sv \.m-o, \.mk-sv \.m-l \{ stroke: var\(--sv-o\); stroke-width: 1\.4; \}/);
 });
 
-test("serves: the Show switch sits under Storefronts, is on by default and is saved on its own key", () => {
+test("serves: the Show switch sits under Storefronts, is off by default and is saved on its own key", () => {
   const i = HTML.indexOf('id="show-shops"'), j = HTML.indexOf('id="show-serves"');
   assert.ok(i > 0 && j > i, "under the Storefronts switch");
   assert.match(HTML, /<label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Matcha on the menu<\/span><\/label>/);
   const fresh = run({});
   assert.deepEqual(fresh.keys, ["matchamap.shops", "matchamap.serves"]);
-  assert.deepEqual(fresh.on(), [true, true], "both on by default");
-  assert.equal(fresh.visible().length, 3);
-  const off = run({ "matchamap.serves": "0" });
-  assert.deepEqual(off.on(), [true, false]);
-  assert.deepEqual(off.visible().map((x) => x.name), ["A", "C"], "serves pins and rows go");
-  assert.deepEqual(run({ "matchamap.shops": "0" }).visible().map((x) => x.name), ["B"], "Storefronts off leaves the serves shops");
-  assert.deepEqual(run({ "matchamap.shops": "0", "matchamap.serves": "0" }).visible().length, 0);
-  assert.deepEqual(run({ "matchamap.serves": "1" }).on(), [true, true]);
-  // the change handler writes it, Reset turns it back on, and the badge counts it
+  assert.deepEqual(fresh.on(), [true, false], "matcha places on, matcha on the menu off by default");
+  assert.deepEqual(fresh.visible().map((x) => x.name), ["A", "C"], "no serves pins or rows by default");
+  const V = { "matchamap.filterv": "2" }; // choices stored under the current version are kept
+  const on = run({ ...V, "matchamap.serves": "1" });
+  assert.deepEqual(on.on(), [true, true]);
+  assert.equal(on.visible().length, 3, "turned on, the serves shops come back");
+  assert.deepEqual(run({ ...V, "matchamap.shops": "0", "matchamap.serves": "1" }).visible().map((x) => x.name), ["B"], "Storefronts off leaves the serves shops");
+  assert.deepEqual(run({ ...V, "matchamap.shops": "0" }).visible().length, 0);
+  assert.deepEqual(run({ "matchamap.serves": "1" }).on(), [true, false], "a choice stored before the version goes back to the default");
+  // the change handler writes it, Reset goes back to the default, and the badge counts it
   assert.match(APP, /if \(t\.id === "show-serves"\) \{ servesOn = t\.checked; try \{ localStorage\.setItem\(SERVES_KEY, servesOn \? "1" : "0"\); \}/);
-  assert.match(APP, /shopsOn = true; servesOn = true;/);
-  assert.match(APP, /localStorage\.setItem\(SERVES_KEY, "1"\)/);
-  assert.match(APP, /\(servesOn \? 0 : 1\)/);
+  assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; servesOn = FILTER_DEFAULT\.serves;/);
+  assert.match(APP, /localStorage\.removeItem\(SERVES_KEY\)/);
+  assert.match(APP, /\(servesOn !== FILTER_DEFAULT\.serves \? 1 : 0\)/);
   assert.match(APP, /\$\("show-serves"\)\.checked = servesOn;/);
 });
 

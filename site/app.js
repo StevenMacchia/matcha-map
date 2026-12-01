@@ -1454,10 +1454,23 @@
     return any ? list.filter(function (it) { return !(it.kind === "s" && under[it.key]); }) : list;
   }
   // Storefronts switch and the "Matcha on the menu" switch (shops with tier "serves": coffee and tea shops that serve
-  // matcha): both on by default, each remembered on its own key.
-  var SHOPS_KEY = "matchamap.shops", shopsOn = true, SERVES_KEY = "matchamap.serves", servesOn = true;
-  try { if (localStorage.getItem(SHOPS_KEY) === "0") shopsOn = false; } catch (e) { /* ignore */ }
-  try { if (localStorage.getItem(SERVES_KEY) === "0") servesOn = false; } catch (e) { /* ignore */ }
+  // matcha), each remembered on its own key. The default for everyone (Steven, 2026-12-01: "Default for EVERYONE should
+  // be just matcha popups and DEDICATED matcha places"): FILTER_DEFAULT. FILTER_V versions the stored choices: a visitor
+  // whose choices predate it (another value or none) starts once from the default, their old keys dropped, and what
+  // they turn on after that is kept. OLD_KEYS are dead keys, removed on every load.
+  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves", OLD_KEYS = [];
+  var FILTER_DEFAULT = { popups: true, shops: true, serves: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] };
+  var shopsOn = FILTER_DEFAULT.shops, servesOn = FILTER_DEFAULT.serves;
+  try {
+    if (localStorage.getItem(FILTER_V_KEY) !== FILTER_V) {
+      [SHOPS_KEY, SERVES_KEY, "matchamap.show2"].forEach(function (k) { localStorage.removeItem(k); });
+      localStorage.setItem(FILTER_V_KEY, FILTER_V);
+    }
+    OLD_KEYS.forEach(function (k) { localStorage.removeItem(k); });
+    var sk = localStorage.getItem(SHOPS_KEY), vk = localStorage.getItem(SERVES_KEY);
+    if (sk === "0" || sk === "1") shopsOn = sk === "1";
+    if (vk === "0" || vk === "1") servesOn = vk === "1";
+  } catch (e) { /* no storage: the default */ }
   function visibleShops() {
     if (shopsOn && servesOn) return state.shops;
     if (!shopsOn && !servesOn) return [];
@@ -1476,13 +1489,19 @@
   // ---------- what counts: kind and category (data/KINDS.md) ----------
   var KINDS = ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"], CATS = ["matcha", "coffee", "boba", "bakery", "dessert", "other"];
   var KIND_WORD = { cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand" };
-  // Default: category matcha, every kind on. "Pop-up brands only" keeps kind popup.
-  var show = { po: false, un: true, k: {}, c: { matcha: true } };
-  KINDS.forEach(function (k) { show.k[k] = true; });
+  // Default (FILTER_DEFAULT): category matcha, every kind but hosts and venues and tea brands, unconfirmed off.
+  // "Pop-up brands only" keeps kind popup.
+  function freshShow() {
+    var s = { po: false, un: FILTER_DEFAULT.unconfirmed, k: {}, c: {} };
+    FILTER_DEFAULT.kinds.forEach(function (k) { s.k[k] = true; });
+    FILTER_DEFAULT.drinks.forEach(function (c) { s.c[c] = true; });
+    return s;
+  }
+  var show = freshShow();
   try {
     var sv = JSON.parse(localStorage.getItem("matchamap.show2") || "null");
     if (sv && Array.isArray(sv.k) && Array.isArray(sv.c)) {
-      show = { po: !!sv.po, un: sv.un !== false, k: {}, c: {} };
+      show = { po: !!sv.po, un: sv.un === true, k: {}, c: {} };
       sv.k.forEach(function (k) { if (KINDS.indexOf(k) >= 0) show.k[k] = true; });
       sv.c.forEach(function (c) { if (CATS.indexOf(c) >= 0) show.c[c] = true; });
     }
@@ -1494,9 +1513,9 @@
   }
   // How many choices differ from the default (the badge number).
   function showDiff() {
-    var n = (show.po ? 1 : 0) + (show.un ? 0 : 1) + (shopsOn ? 0 : 1) + (servesOn ? 0 : 1);
-    if (!show.po) KINDS.forEach(function (k) { if (!show.k[k]) n++; });
-    CATS.forEach(function (c) { if (!!show.c[c] !== (c === "matcha")) n++; });
+    var d = freshShow(), n = (show.po ? 1 : 0) + (!!show.un !== d.un ? 1 : 0) + (shopsOn !== FILTER_DEFAULT.shops ? 1 : 0) + (servesOn !== FILTER_DEFAULT.serves ? 1 : 0);
+    if (!show.po) KINDS.forEach(function (k) { if (!!show.k[k] !== !!d.k[k]) n++; });
+    CATS.forEach(function (c) { if (!!show.c[c] !== !!d.c[c]) n++; });
     return n;
   }
   function kindWord(o) { return KIND_WORD[o.kind] ? "<span class=\"kindword\">" + KIND_WORD[o.kind] + "</span>" : ""; }
@@ -2449,12 +2468,11 @@
     if (back) showBtn.focus();
   }
   showBtn.addEventListener("click", function () { if (showPop.hidden) openShow(); else closeShow(); });
-  // Reset: every kind, matcha only, storefronts on (the defaults).
+  // Reset: back to FILTER_DEFAULT (pop-ups and matcha places).
   $("show-reset").addEventListener("click", function () {
-    show = { po: false, un: true, k: {}, c: { matcha: true } };
-    KINDS.forEach(function (k) { show.k[k] = true; });
-    shopsOn = true; servesOn = true;
-    try { localStorage.removeItem("matchamap.show2"); localStorage.setItem(SHOPS_KEY, "1"); localStorage.setItem(SERVES_KEY, "1"); } catch (e) { /* ignore */ }
+    show = freshShow();
+    shopsOn = FILTER_DEFAULT.shops; servesOn = FILTER_DEFAULT.serves;
+    try { localStorage.removeItem("matchamap.show2"); localStorage.removeItem(SHOPS_KEY); localStorage.removeItem(SERVES_KEY); } catch (e) { /* ignore */ }
     syncShow(); closeCard(true); refreshEvents(true);
   });
   showPop.addEventListener("change", function (ev) {
