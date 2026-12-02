@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- d04: tall photo right (two thirds of the width, full height), the brand name set vertically down the left column, city and street under it,
+     signature bottom left. Featured shop: Stonemill Matcha, 561 Valencia St, San Francisco CA 94110
+     (data/shops.json brand:web-stonemill-matcha-ca-san-francisco-561-valencia-e199bb: hours Mo-Fr 10:00-16:00, Sa-Su 09:00-19:00, instagram stonemillmatcha).
+     Their own photo of a hand holding out a matcha latte with leaf art (assets/stonemill-photo.jpg, 1000x1500, from stonemillmatcha-us.com, credited in
+     credits.json) as a hard-edged 696x1350 rectangle, natural colour. No logo, no drawing: the name is the type. Words on the image: 8
+     (Featured shop, Stonemill, San Francisco, 561 Valencia St). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 384px; top: 0; width: 696px; height: 1350px; object-fit: cover; object-position: 50% 50%; display: block; }
+  .kicker { left: 72px; top: 76px; width: 300px; color: var(--matcha); }
+  .vert { left: 72px; top: 230px; font-size: 150px; line-height: 1; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .city { left: 72px; top: 980px; font: 500 40px/1.25 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--ink); white-space: nowrap; }
+  .addr { left: 72px; top: 1040px; color: var(--matcha); font-stretch: 80%; white-space: nowrap; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/stonemill-photo.jpg" alt="">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <p class="disp it vert" data-blk>Stonemill</p>
+  <p class="city" data-blk>San Francisco</p>
+  <p class="label addr" data-blk>561 Valencia St</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

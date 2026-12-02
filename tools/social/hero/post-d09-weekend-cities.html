@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- d09: weekend roundup as a grid of city rows: city in Fraunces italic left, brand and venue in the middle, day and time right, a rule over each row;
+     Mattie walks in bottom right, so the signature is the name alone. Weekend of Saturday 5 and Sunday 6 December 2026, the matcha pop-ups
+     data/events.json holds with confidence confirmed, a venue and an end time, one row per city: Honolulu, Mochi & Matcha Fest at JCCH (749f6b4f6df4,
+     Green Times Matcha, Sat 9am-1pm); Portland, Glimpse Matcha storefront, Pearl District (a879867d14a2, Sat 10am-6pm; no confirmed Sunday row);
+     Cary, amatō at Maynard Crossing (0266997cf033 Sat and 9fd5e7a10b36 Sun, 10:30am-3pm); Chicago, Kinsco x Little Matcha Club at Experience 113
+     (0d9558359ba6, Sat 12-5pm); Richardson, Dallas Matcha Club at La Souq (3e8aec84ccfb, Sun 3-5pm). Left off: classes and workshops, rows without a
+     venue or end time, and brands whose row does not say matcha. Words on the image: 4 (This weekend, 5–6 December); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .head { left: 64px; top: 124px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 340px; width: 936px; }
+  .row { display: grid; grid-template-columns: 270px 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 14px 0 16px; }
+  .c { font: italic 400 64px/1.05 "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; color: var(--ink); }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--ink); opacity: .78; }
+  .t { font: 600 40px/1.2 "Instrument Sans", sans-serif; color: var(--matcha); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .mattie { left: 820px; top: 1124px; width: 200px; height: 200px; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>This weekend</p>
+  <p class="disp it head" data-blk>5–6 December</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="c">Honolulu</span><div><div class="b">Mochi &amp; Matcha Fest</div><div class="v">JCCH, 2454 S Beretania St</div></div><span class="t">Sat 9–1</span></div>
+    <div class="row"><span class="c">Portland</span><div><div class="b">Glimpse Matcha</div><div class="v">Pearl District storefront</div></div><span class="t">Sat 10–6</span></div>
+    <div class="row"><span class="c">Cary</span><div><div class="b">amatō</div><div class="v">Maynard Crossing</div></div><span class="t">Sat, Sun 10:30–3</span></div>
+    <div class="row"><span class="c">Chicago</span><div><div class="b">Kinsco x Little Matcha Club</div><div class="v">Experience 113</div></div><span class="t">Sat 12–5</span></div>
+    <div class="row"><span class="c">Richardson</span><div><div class="b">Dallas Matcha Club</div><div class="v">La Souq</div></div><span class="t">Sun 3–5</span></div>
+  </div>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk2" width="64" height="64"/></svg>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+</div></body></html>

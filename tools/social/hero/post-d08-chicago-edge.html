@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- d08: the live map full bleed with a Cream wash down the LEFT edge, the city word set vertically in that wash, label above it, signature bottom left.
+     City: Chicago. Map: assets/map-chicago.png (matchamap.app at 41.895,-87.655 z11.8, 78 pins in view, app chrome hidden with build.mjs MAP_ONLY,
+     credited in credits.json), nothing redrawn or recoloured; the wash is Cream, 96% at the edge fading to 0 by 560 px, as the design doc allows for an edge
+     that carries type. Words on the image: 3 (City feature, Chicago). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 0; width: 560px; height: 1350px;
+          background: linear-gradient(to right, rgba(251,245,233,.96) 0%, rgba(251,245,233,.88) 40%, rgba(251,245,233,0) 100%); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .city { left: 60px; top: 150px; font-size: 230px; line-height: 1; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-chicago.png" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>City feature</p>
+  <p class="disp it city" data-blk>Chicago</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

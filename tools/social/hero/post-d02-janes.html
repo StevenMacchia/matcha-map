@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- d02: quiet Usucha page, the brand's logo as the large lockup hero, city word under it, a rule, then hours and address in two columns;
+     the drink drawing crosses the rule. Featured shop: Jane's Matcha, 93 Franklin St, Jersey City NJ 07307
+     (data/shops.json brand:web-jane-s-matcha-nj-jersey-city-93-franklin-stree-fe2e24: hours Tu-Fr 07:00-16:00, Sa-Su 09:00-17:00, instagram janesmatcha).
+     Their own green wordmark (assets/janes-logo.png, from janesmatcha.com, credited in credits.json) at the 200 px lockup height; the drink engine's
+     iced matcha latte, the drink in their own photo, is the one drawing. No photo: a pattern for a shop with a clean logo and no usable photo.
+     Words on the image: 6 (Featured shop, Jersey City, Hours, Address); the hours and the address are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .logo { left: 72px; top: 290px; height: 200px; width: auto; display: block; }
+  .city { left: 66px; top: 620px; font-size: 132px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .rule { left: 72px; top: 900px; width: 936px; color: var(--ink); }
+  .drink { left: 730px; top: 620px; width: 280px; height: 286px; }
+  .h { top: 944px; color: var(--matcha); }
+  .h1 { left: 72px; } .h2 { left: 552px; }
+  .col { top: 1004px; width: 456px; }
+  .c1 { left: 72px; } .c2 { left: 552px; }
+  .col p { margin: 0; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/janes-logo.png" alt="Jane's Matcha" data-blk>
+  <p class="disp it city" data-blk>Jersey City</p>
+  <div class="rule"></div>
+  <div class="drink"><!--drink:Iced Matcha Latte--></div>
+  <p class="label h h1" data-blk>Hours</p>
+  <p class="label h h2" data-blk>Address</p>
+  <div class="col c1" data-blk><p>Tue–Fri 7am–4pm</p><p>Sat–Sun 9am–5pm</p></div>
+  <div class="col c2" data-blk><p>93 Franklin St</p><p>Jersey City, NJ 07307</p></div>
+</div></body></html>

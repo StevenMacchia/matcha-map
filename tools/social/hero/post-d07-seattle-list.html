@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- d07: city feature as a list: the live map crop sits at 16% opacity on Cream as texture behind the city word and eight rows of matcha shops,
+     name left, street right, a rule over each row; signature top right. City: Seattle. Map: assets/map-seattle.png (matchamap.app at 47.613,-122.322 z13.3,
+     app chrome hidden, credited in credits.json), not redrawn, only faded as the design doc allows for texture. The rows are data/shops.json, city Seattle,
+     tier shop, one row per brand, eight of the ten brands (Matcha Cafe Maiko and Matcha Man Ice Cream & Taiyaki left off for the eight-row cap; second
+     locations of Atulea, Matcha Magic and Vale left off): Atulea 1715 12th Ave; Grean Matcha 4524 University Way NE; Junbi Matcha 722 E Pike St;
+     Matcha Magic 1530 11th Ave; Mina's Matcha 5200 Roosevelt Way NE; Nana's Green Tea 1007 Stewart St; Taz Matcha 1514 4th Ave; Vale Matcha & Coffee 2000 Terry Ave.
+     Words on the image: 6 (Matcha shops on the map, Seattle); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; opacity: .16; }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .city { left: 60px; top: 130px; font-size: 200px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 400px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 16px 0 18px; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-seattle.png" alt="">
+  <p class="label kicker" data-blk>Matcha shops on the map</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Seattle</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Atulea</span><span class="v">1715 12th Ave</span></div>
+    <div class="row"><span class="b">Grean Matcha</span><span class="v">4524 University Way NE</span></div>
+    <div class="row"><span class="b">Junbi Matcha</span><span class="v">722 E Pike St</span></div>
+    <div class="row"><span class="b">Matcha Magic</span><span class="v">1530 11th Ave</span></div>
+    <div class="row"><span class="b">Mina's Matcha</span><span class="v">5200 Roosevelt Way NE</span></div>
+    <div class="row"><span class="b">Nana's Green Tea</span><span class="v">1007 Stewart St</span></div>
+    <div class="row"><span class="b">Taz Matcha</span><span class="v">1514 4th Ave</span></div>
+    <div class="row"><span class="b">Vale Matcha &amp; Coffee</span><span class="v">2000 Terry Ave</span></div>
+  </div>
+</div></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- d06: pop-up poster in type only on a Matcha field: the brand's single-colour logo set in Cream top left, the date numeral huge in Usucha at the top
+     right, day and month stacked under it, a rule, time, venue, city; signature bottom right in Cream.
+     Pop-up: Littlefoot Matcha at the Shop Local Market, SouthPark Mall, 5622 Carnegie Blvd, Charlotte NC 28209, Saturday 12 December 2026, 11am-4pm
+     (data/events.json 3ddc3fb6f82e, confidence confirmed, source littlefootmatcha.com/pages/find-us). Littlefoot's own near-black wordmark
+     (assets/littlefoot-logo.svg, credited in credits.json) is a single-colour logo, so it is set in Cream to sit on the field, as the design doc allows;
+     its shape is unchanged. No photo, no drawing besides the signature. Words on the image: 9 (Pop-up, Saturday, 12, December, 11am–4pm, SouthPark Mall, Charlotte, NC). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--matcha); color: var(--cream); }
+  .logo { left: 72px; top: 80px; width: 300px; height: 85px; background: var(--cream);
+          -webkit-mask: url(assets/littlefoot-logo.svg) no-repeat left center / contain; mask: url(assets/littlefoot-logo.svg) no-repeat left center / contain; }
+  .kicker { right: 72px; top: 104px; color: var(--usucha); }
+  .num { right: 56px; top: 200px; font-size: 560px; line-height: 0.8; color: var(--usucha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.05em; white-space: nowrap; }
+  .day { left: 66px; top: 690px; font-size: 132px; line-height: 1; white-space: nowrap; }
+  .mon { left: 72px; top: 836px; font-size: 96px; line-height: 1; color: var(--usucha); white-space: nowrap; }
+  .rule { left: 72px; top: 968px; width: 936px; color: var(--cream); opacity: .6; }
+  .time { left: 66px; top: 996px; font-size: 132px; line-height: 1; white-space: nowrap; letter-spacing: -0.035em; }
+  .venue { left: 72px; top: 1146px; font-size: 72px; line-height: 1.05; white-space: nowrap; }
+  .city { left: 72px; top: 1240px; color: var(--usucha); white-space: nowrap; }
+  .sig { right: 72px; top: 1262px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <div class="logo" role="img" aria-label="Littlefoot Matcha" data-blk></div>
+  <p class="label kicker" data-blk>Pop-up</p>
+  <p class="disp num" data-blk>12</p>
+  <p class="disp it day" data-blk>Saturday</p>
+  <p class="disp it mon" data-blk>December</p>
+  <div class="rule"></div>
+  <p class="disp time" data-blk>11am–4pm</p>
+  <p class="disp it venue" data-blk>SouthPark Mall</p>
+  <p class="label city" data-blk>Charlotte, NC</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- d10: "new on the map" on an Ink field with the pin count: the brand's own off-white logo top left at the 200 px lockup height, city word beside it,
+     the count of places on the live map as the big numeral in Usucha, a drink drawing bottom right, signature top right in Cream.
+     New on the map: Rikyu Matcha Café, 121 Lytton Ave, Palo Alto CA 94301 (data/shops.json brand:web-rikyu-matcha-cafe-ca-palo-alto-121-lytton-aven-9e94f8,
+     first read 2026-12-01, hours Mo-Sa 08:00-17:00, Su 09:00-16:00, instagram rikyupaloalto; rikyucafe.com shows the same address and "8am–5pm", "9am–4pm").
+     Logo: their own (assets/rikyu-logo.webp, fetched from rikyucafe.com 2026-12-02, credited in credits.json), its own off-white, so it sits on Ink as on
+     their site's header. The numeral is the live map's own count: 4,201 rows in https://matchamap.app/data/shops.json on 2026-12-02 (Rikyu among them).
+     The drink engine's iced matcha latte, the drink named in their homepage photo caption ("Yuzu Chicken Sando with an iced Matcha Latte"), is the one drawing.
+     Words on the image: 8 (New on the map, Palo Alto, 4,201, places). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--ink); color: var(--cream); }
+  .kicker { left: 72px; top: 76px; color: var(--usucha); }
+  .sig { right: 72px; top: 60px; color: var(--cream); }
+  .logo { left: 72px; top: 230px; height: 200px; width: auto; display: block; }
+  .city { left: 366px; top: 256px; font-size: 150px; line-height: 1; white-space: nowrap; }
+  .num { left: 56px; top: 700px; font-size: 320px; line-height: 0.8; color: var(--usucha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.04em; white-space: nowrap; }
+  .places { left: 72px; top: 990px; font-size: 72px; line-height: 1.05; white-space: nowrap; }
+  .drink { left: 740px; top: 1020px; width: 280px; height: 286px; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>New on the map</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/rikyu-logo.webp" alt="rikyu" data-blk>
+  <p class="disp it city" data-blk>Palo Alto</p>
+  <p class="disp num" data-blk>4,201</p>
+  <p class="disp it places" data-blk>places</p>
+  <div class="drink"><!--drink:Iced Matcha Latte--></div>
+</div></body></html>

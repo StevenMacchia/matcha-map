@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- d01: full-bleed photo, type in an Ink wash at the bottom edge, signature bottom right.
+     Featured shop: Songbird, 1020 E Whitaker Mill Rd, Raleigh NC 27608 (data/shops.json brand:web-songbird-nc-raleigh-1020-e-whitaker-mill-rd-e190b0:
+     website songbird.bar, instagram songbird.nc). The brand's own night photo of its corner (assets/songbird-photo.jpg, from songbird.bar, credited in
+     credits.json) runs full bleed, natural colour; the only wash is Ink at the bottom edge, 55% fading to 0 inside 300 px, where the type sits.
+     No logo, no drawing: a pattern for a shop with a strong photo. Words on the image: 5 (Featured shop, Songbird, Raleigh, NC). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 0; top: 0; width: 1080px; height: 1350px; object-fit: cover; object-position: 62% 50%; display: block; }
+  .wash { left: 0; top: 1050px; width: 1080px; height: 300px; background: linear-gradient(rgba(42,29,22,0), rgba(42,29,22,.55)); }
+  .kicker { left: 72px; top: 1092px; color: var(--cream); }
+  .city { right: 72px; top: 1092px; color: var(--cream); text-align: right; white-space: nowrap; }
+  .name { left: 66px; top: 1140px; font-size: 150px; line-height: 1; color: var(--cream); white-space: nowrap; }
+  .sig { right: 72px; top: 1262px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/songbird-photo.jpg" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <p class="label city" data-blk>Raleigh, NC</p>
+  <p class="disp it name" data-blk>Songbird</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
