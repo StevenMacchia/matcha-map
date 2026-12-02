@@ -17,7 +17,8 @@
    "image_credit": "Photo: 12 Matcha website",
    "source_url": "https://www.12matcha.com/store",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matcha House",
@@ -34,7 +35,8 @@
    "image_credit": null,
    "source_url": "https://matchahousenyc.com/",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kettl",
@@ -51,7 +53,8 @@
    "image_credit": null,
    "source_url": "https://kettl.co/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kettl Matcha Sen Mon Ten",
@@ -69,7 +72,8 @@
    "source_url": "https://kettl.co/pages/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Reservations through Resy per the shop's page."
+   "notes": "Reservations through Resy per the shop's page.",
+   "chain": false
   },
   {
    "name": "Sorate Soho Teahouse",
@@ -86,7 +90,8 @@
    "image_credit": null,
    "source_url": "https://sorate.co/pages/soho-teahouse",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Sorate Flatiron Teahouse",
@@ -103,7 +108,8 @@
    "image_credit": null,
    "source_url": "https://sorate.co/pages/flatiron-teahouse",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Isshiki Matcha",
@@ -120,7 +126,8 @@
    "image_credit": null,
    "source_url": "https://isshikimatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Isshiki Matcha at LOULOU",
@@ -138,7 +145,8 @@
    "source_url": "https://isshikimatcha.com/pages/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Chelsea counter inside LOULOU."
+   "notes": "Chelsea counter inside LOULOU.",
+   "chain": false
   },
   {
    "name": "Isshiki Matcha at Ace Hotel",
@@ -156,7 +164,8 @@
    "source_url": "https://isshikimatcha.com/pages/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Counter inside Ace Hotel New York."
+   "notes": "Counter inside Ace Hotel New York.",
+   "chain": false
   },
   {
    "name": "Matcha Cafe Maiko",
@@ -174,7 +183,8 @@
    "source_url": "https://www.matchacafe-maiko.com/store/index.html?country=usa&region=ny&target=ny-ny",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Site says call the store for current hours.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "name": "Nana's Green Tea",
@@ -191,7 +201,8 @@
    "image_credit": null,
    "source_url": "https://www.nanasgreenteaus.com/blank-3",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": true
   },
   {
    "name": "Cha Cha Matcha NoMad",
@@ -208,7 +219,8 @@
    "image_credit": null,
    "source_url": "https://chachamatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Cha Cha Matcha NoHo",
@@ -225,7 +237,8 @@
    "image_credit": null,
    "source_url": "https://chachamatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Cha Cha Matcha Madison",
@@ -242,7 +255,8 @@
    "image_credit": null,
    "source_url": "https://chachamatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Cha Cha Matcha Moynihan",
@@ -259,7 +273,8 @@
    "image_credit": null,
    "source_url": "https://chachamatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Cha Cha Matcha Flatiron",
@@ -276,7 +291,8 @@
    "image_credit": null,
    "source_url": "https://chachamatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Cha Cha Matcha Dumbo",
@@ -293,7 +309,8 @@
    "image_credit": null,
    "source_url": "https://chachamatcha.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful SoHo",
@@ -310,7 +327,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Nolita",
@@ -327,7 +345,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful West Village",
@@ -344,7 +363,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Midtown East (inside Clean Market)",
@@ -361,7 +381,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Brookfield Place (inside Clean Market)",
@@ -378,7 +399,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Clinton Hill Culinary Lab",
@@ -395,7 +417,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Williamsburg",
@@ -412,7 +435,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Park Avenue South",
@@ -429,7 +453,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matchaful Tribeca",
@@ -446,7 +471,8 @@
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kijitora",
@@ -463,7 +489,8 @@
    "image_credit": null,
    "source_url": "https://www.kijitorabrooklyn.com/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kijitora mini",
@@ -480,7 +507,8 @@
    "image_credit": null,
    "source_url": "https://www.kijitorabrooklyn.com/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kijitora East",
@@ -497,7 +525,8 @@
    "image_credit": null,
    "source_url": "https://www.kijitorabrooklyn.com/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kijitora E14th",
@@ -514,7 +543,8 @@
    "image_credit": null,
    "source_url": "https://www.kijitorabrooklyn.com/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kijitora Ridgewood",
@@ -531,7 +561,8 @@
    "image_credit": null,
    "source_url": "https://www.kijitorabrooklyn.com/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Nippon Cha Williamsburg",
@@ -548,7 +579,8 @@
    "image_credit": "Photo: Nippon Cha website",
    "source_url": "https://nipponcha.us/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Nippon Cha Bayside",
@@ -565,7 +597,8 @@
    "image_credit": "Photo: Nippon Cha website",
    "source_url": "https://nipponcha.us/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Aoko Matcha Chinatown",
@@ -582,7 +615,8 @@
    "image_credit": null,
    "source_url": "https://www.aokomatcha.com/location",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Aoko Matcha West Village",
@@ -599,7 +633,8 @@
    "image_credit": null,
    "source_url": "https://www.aokomatcha.com/location",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Aoko Matcha FiDi",
@@ -616,7 +651,8 @@
    "image_credit": null,
    "source_url": "https://www.aokomatcha.com/location",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Aoko Matcha Park Slope",
@@ -633,7 +669,8 @@
    "image_credit": null,
    "source_url": "https://www.aokomatcha.com/location",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Aoko Matcha Bayside",
@@ -650,7 +687,8 @@
    "image_credit": null,
    "source_url": "https://www.aokomatcha.com/location",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   }
  ]
 }

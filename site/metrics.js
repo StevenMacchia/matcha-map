@@ -47,6 +47,8 @@
   // the nudge appearing, and a tap on Show while it was up (counted as Not now, labelled "show")
   document.addEventListener("mm:nudge", function () { send("nudge_shown"); });
   document.addEventListener("mm:nudge-show-btn", function () { send("nudge_not_now", "show"); });
+  // the sparse-view rule (app.js) turning cafés with matcha on the menu on, once each time it does
+  document.addEventListener("mm:serves-auto", function () { send("serves_auto"); });
   var form = $("alerts-form");
   if (form) form.addEventListener("submit", function () { send("alerts_signup"); });
 

@@ -1,0 +1,39 @@
+{
+ "about": "Hand-kept chain names for tools/mark-chains.js (Steven, 2026-12-01: cafés with matcha on the menu, but not chain cafés). A shop row is a chain when its normalised name equals one of `chains` or starts with it and a space, or when its normalised name has 8 or more rows in data/shops.json. `not_chains` lists normalised names the count rule must never flag (a common name shared by unrelated shops). Names are normalised the way the script's header says, so write them as they appear on the sign.",
+ "chains": [
+  "Starbucks",
+  "Dunkin'",
+  "Peet's Coffee",
+  "Dutch Bros",
+  "Caribou Coffee",
+  "Tim Hortons",
+  "7 Brew",
+  "Scooter's Coffee",
+  "The Coffee Bean & Tea Leaf",
+  "Gong cha",
+  "Kung Fu Tea",
+  "Sharetea",
+  "Chatime",
+  "Tiger Sugar",
+  "Happy Lemon",
+  "Teaspoon",
+  "Ding Tea",
+  "Matcha Cafe Maiko",
+  "Premium Matcha Cafe Maiko",
+  "Kyo Matcha",
+  "KyoMatcha",
+  "Kyoto Matcha",
+  "Junbi",
+  "Nana's Green Tea"
+ ],
+ "not_chains": [],
+ "reasons": {
+  "Matcha Cafe Maiko": "Franchise: its own store page invites owners to open a store; about 30 US rows (dedicated-shops lane, 2026-12-01)",
+  "Premium Matcha Cafe Maiko": "The same Matcha Cafe Maiko franchise under its longer sign name",
+  "Kyo Matcha": "Franchise: its own site calls it an international chain and recruits franchise partners",
+  "KyoMatcha": "Kyo Matcha written as one word (the Dinkytown row)",
+  "Kyoto Matcha": "Same franchise as Kyo Matcha (kyotomatcha.us: international chain seeking franchise partners)",
+  "Junbi": "Multi-city chain: about 18 locations in 8 states, and its own site offers franchising",
+  "Nana's Green Tea": "Multi-city chain: a Japanese matcha cafe chain with US stores in several states"
+ }
+}

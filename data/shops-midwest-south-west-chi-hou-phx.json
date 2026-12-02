@@ -18,7 +18,8 @@
    "source_url": "https://www.matchacitachi.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "West Loop (Fulton Market) store. The Lincoln Park store at 705 W Belden is no longer on the shop's own site, so it is not written here. Image is the site logo, the only og:image."
+   "notes": "West Loop (Fulton Market) store. The Lincoln Park store at 705 W Belden is no longer on the shop's own site, so it is not written here. Image is the site logo, the only og:image.",
+   "chain": false
   },
   {
    "name": "Noble Fat",
@@ -36,7 +37,8 @@
    "source_url": "https://www.noblefat.com/cafe-menu-1",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Lincoln Park Japanese green tea cafe; the same business also sells matcha wholesale and at farmers markets. Hours not printed on its site."
+   "notes": "Lincoln Park Japanese green tea cafe; the same business also sells matcha wholesale and at farmers markets. Hours not printed on its site.",
+   "chain": false
   },
   {
    "name": "Premium Matcha Cafe Maiko",
@@ -54,7 +56,8 @@
    "source_url": "https://www.matchaaz.com/about",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Matcha Cafe Maiko franchise store near ASU. The Maiko corporate store list also names this store (phone 480-318-3896 there, which differs from the store's own site).",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "name": "Matcha Magic (ASU Tempe)",
@@ -72,7 +75,8 @@
    "source_url": "https://www.itsmatchamagic.com/location/asutempe/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Matcha-centric cafe chain founded in Bellevue WA; this is its Tempe store. Hours not printed in the text of its location page. Image is the site logo."
+   "notes": "Matcha-centric cafe chain founded in Bellevue WA; this is its Tempe store. Hours not printed in the text of its location page. Image is the site logo.",
+   "chain": false
   },
   {
    "name": "Matcha Darlin' Cafe",
@@ -90,7 +94,8 @@
    "source_url": "https://www.matchadarlin.com/contact",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Site lists the Tempe cafe at 43 E Broadway and a separate trailer in Queen Creek (a trailer is not written as a shop). Hours not on the site."
+   "notes": "Site lists the Tempe cafe at 43 E Broadway and a separate trailer in Queen Creek (a trailer is not written as a shop). Hours not on the site.",
+   "chain": false
   },
   {
    "name": "Matcha Mia (Eldridge)",
@@ -108,7 +113,8 @@
    "source_url": "https://www.hellomatchamia.com/",
    "read": "2026-11-23",
    "confirmed_via": "press+site",
-   "notes": "Matcha-led cafe with a Pilates studio. Address and zip come from a Houston Courier list and directory listings; its own site printed the hours, the menu and 46 mentions of matcha but no street address (the contact page has a placeholder phone)."
+   "notes": "Matcha-led cafe with a Pilates studio. Address and zip come from a Houston Courier list and directory listings; its own site printed the hours, the menu and 46 mentions of matcha but no street address (the contact page has a placeholder phone).",
+   "chain": false
   }
  ]
 }

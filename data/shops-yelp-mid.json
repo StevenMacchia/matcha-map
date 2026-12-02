@@ -18,7 +18,8 @@
    "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=ga&target=ga-atlanta",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Hours not printed; the store page says to call for current hours.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "name": "Matcha Cafe Maiko",
@@ -36,7 +37,8 @@
    "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=ga&target=ga-duluth",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Hours not printed; the store page says to call for current hours.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "name": "Matcha Cafe Maiko",
@@ -54,7 +56,8 @@
    "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=mi&target=mi-troy",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Hours not printed; the store page says to call for current hours.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "name": "Ouri Matcha",
@@ -72,7 +75,8 @@
    "source_url": "https://www.ourimatcha.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Matcha bar; site lists Monday as closed."
+   "notes": "Matcha bar; site lists Monday as closed.",
+   "chain": false
   },
   {
    "name": "Yame Matcha House (Kaka'ako)",
@@ -90,7 +94,8 @@
    "source_url": "https://yamematchahouse.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Matcha house sourcing Yame (Fukuoka) first-harvest matcha."
+   "notes": "Matcha house sourcing Yame (Fukuoka) first-harvest matcha.",
+   "chain": false
   },
   {
    "name": "Yame Matcha House (UH Manoa)",
@@ -108,7 +113,8 @@
    "source_url": "https://yamematchahouse.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Location on the University of Hawaii Manoa campus."
+   "notes": "Location on the University of Hawaii Manoa campus.",
+   "chain": false
   }
  ]
 }

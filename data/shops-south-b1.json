@@ -19,7 +19,8 @@
    "city": "Atlanta",
    "state": "GA",
    "source_url": "https://matchacafeatl.com/",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "tier": "shop",
@@ -38,7 +39,8 @@
    "city": "Charlotte",
    "state": "NC",
    "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=nc&target=nc-charlotte",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "tier": "shop",
@@ -57,7 +59,8 @@
    "city": "Orlando",
    "state": "FL",
    "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=fl&target=fl-millenia",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "tier": "shop",
@@ -77,7 +80,8 @@
    "state": "FL",
    "source_url": "https://enter.saikocafe.com/orlando",
    "confirmed_via": "own-site",
-   "note": "Matcha, hojicha and coffee counter inside Orlando Racket Sports"
+   "note": "Matcha, hojicha and coffee counter inside Orlando Racket Sports",
+   "chain": false
   },
   {
    "tier": "shop",
@@ -95,7 +99,8 @@
    "address": "400 Craighead St",
    "city": "Nashville",
    "state": "TN",
-   "source_url": "https://mottcha.co/contact"
+   "source_url": "https://mottcha.co/contact",
+   "chain": false
   },
   {
    "tier": "shop",
@@ -114,7 +119,8 @@
    "city": "Fort Lauderdale",
    "state": "FL",
    "source_url": "https://www.almamatcha.com/locations",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "tier": "shop",
@@ -133,7 +139,8 @@
    "city": "South Miami",
    "state": "FL",
    "source_url": "https://honeyveil.com/",
-   "confirmed_via": "press+site"
+   "confirmed_via": "press+site",
+   "chain": false
   },
   {
    "tier": "shop",
@@ -152,7 +159,8 @@
    "city": "Miami",
    "state": "FL",
    "source_url": "https://www.healcafemia.com/",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "zip": "33602",
@@ -186,7 +194,8 @@
      "price": null
     }
    ],
-   "note": "Coffee house in Tampa Heights with a three-drink matcha menu"
+   "note": "Coffee house in Tampa Heights with a three-drink matcha menu",
+   "chain": false
   }
  ]
 }

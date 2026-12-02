@@ -104,10 +104,10 @@ test("serves: the Show switch sits under Storefronts, is off by default and is s
   assert.deepEqual(run({ ...V, "matchamap.shops": "0" }).visible().length, 0);
   assert.deepEqual(run({ "matchamap.serves": "1" }).on(), [true, false], "a choice stored before the version goes back to the default");
   // the change handler writes it, Reset goes back to the default, and the badge counts it
-  assert.match(APP, /if \(t\.id === "show-serves"\) \{ servesOn = t\.checked; try \{ localStorage\.setItem\(SERVES_KEY, servesOn \? "1" : "0"\); \}/);
-  assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; servesOn = FILTER_DEFAULT\.serves;/);
+  assert.match(APP, /if \(t\.id === "show-serves"\) \{ pickServes\(t\.checked\); try \{ localStorage\.setItem\(SERVES_KEY, servesOn \? "1" : "0"\); \}/);
+  assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; pickServes\(null\);/);
   assert.match(APP, /localStorage\.removeItem\(SERVES_KEY\)/);
-  assert.match(APP, /\(servesOn !== FILTER_DEFAULT\.serves \? 1 : 0\)/);
+  assert.match(APP, /\(servesPick !== null && servesPick !== FILTER_DEFAULT\.serves \? 1 : 0\)/);
   assert.match(APP, /\$\("show-serves"\)\.checked = servesOn;/);
 });
 

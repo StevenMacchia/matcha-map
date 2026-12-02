@@ -17,7 +17,8 @@
    "image_credit": null,
    "source_url": "https://teamastermatcha.com/pages/contact",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matcha Mori",
@@ -34,7 +35,8 @@
    "image_credit": null,
    "source_url": "https://matcha-mori.pages.dev/",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Matcha Town",
@@ -51,7 +53,8 @@
    "image_credit": null,
    "source_url": "https://sf-matcha-town.pages.dev/contact.html",
    "read": "2026-11-23",
-   "notes": "Held: its only site is a template-built page on a pages.dev host; shown only once a better page confirms the shop. Matcha gelato, drinks and cakes. Own site is a small pages.dev page."
+   "notes": "Held: its only site is a template-built page on a pages.dev host; shown only once a better page confirms the shop. Matcha gelato, drinks and cakes. Own site is a small pages.dev page.",
+   "chain": false
   },
   {
    "name": "Kiss of Matcha",
@@ -68,7 +71,8 @@
    "image_credit": "Photo: Kiss of Matcha website",
    "source_url": "https://www.kissofmatcha.com/s/store-locator",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kiss of Matcha",
@@ -85,7 +89,8 @@
    "image_credit": "Photo: Kiss of Matcha website",
    "source_url": "https://www.kissofmatcha.com/s/store-locator",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "Kiss of Matcha",
@@ -103,7 +108,8 @@
    "source_url": "https://www.kissofmatcha.com/s/store-locator",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Third SF store on the chain's own locator (not in the lead list)."
+   "notes": "Third SF store on the chain's own locator (not in the lead list).",
+   "chain": false
   },
   {
    "name": "Junbi Matcha & Tea",
@@ -120,7 +126,8 @@
    "image_credit": "Photo: Junbi Matcha & Tea website",
    "source_url": "https://junbishop.com/pages/locations",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": true
   },
   {
    "name": "Matcha Cafe Maiko",
@@ -138,7 +145,8 @@
    "source_url": "https://www.matchacafe-maiko.com/store/index.html?country=usa&region=ca&target=ca-escondido",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Chain store page says to call for current hours. Listed elsewhere as KOKONUT - Matcha Cafe Maiko.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   }
  ]
 }

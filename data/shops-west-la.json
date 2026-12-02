@@ -17,7 +17,8 @@
       "image_credit": null,
       "read": "2026-11-23",
       "source_url": "https://chachamatcha.com/pages/location/venice",
-      "confirmed_via": "own-site"
+      "confirmed_via": "own-site",
+      "chain": false
     },
     {
       "name": "Cha Cha Matcha",
@@ -35,7 +36,8 @@
       "read": "2026-11-23",
       "source_url": "https://chachamatcha.com/pages/location/we-ho",
       "confirmed_via": "own-site",
-      "notes": "West Hollywood store."
+      "notes": "West Hollywood store.",
+      "chain": false
     },
     {
       "name": "Cha Cha Matcha",
@@ -53,7 +55,8 @@
       "read": "2026-11-23",
       "source_url": "https://chachamatcha.com/pages/location/century-city",
       "confirmed_via": "own-site",
-      "notes": "Century City."
+      "notes": "Century City.",
+      "chain": false
     },
     {
       "name": "Cha Cha Matcha",
@@ -70,7 +73,8 @@
       "image_credit": null,
       "read": "2026-11-23",
       "source_url": "https://chachamatcha.com/pages/location/beverly-hills",
-      "confirmed_via": "own-site"
+      "confirmed_via": "own-site",
+      "chain": false
     },
     {
       "name": "Kettl",
@@ -88,7 +92,8 @@
       "read": "2026-11-23",
       "source_url": "https://kettl.co/pages/locations",
       "confirmed_via": "own-site",
-      "notes": "Kettl Los Feliz, the Los Angeles flagship."
+      "notes": "Kettl Los Feliz, the Los Angeles flagship.",
+      "chain": false
     },
     {
       "name": "Nana's Green Tea",
@@ -106,7 +111,8 @@
       "read": "2026-11-23",
       "source_url": "https://nanasgreenteausa.com/pages/pasadena",
       "confirmed_via": "own-site",
-      "notes": "Company-run US flagship; full food menu as well as matcha."
+      "notes": "Company-run US flagship; full food menu as well as matcha.",
+      "chain": true
     },
     {
       "name": "Cafe Matcha",
@@ -123,7 +129,8 @@
       "image_credit": null,
       "read": "2026-11-23",
       "source_url": "https://cafe-matcha.com/",
-      "confirmed_via": "own-site"
+      "confirmed_via": "own-site",
+      "chain": false
     },
     {
       "name": "Cafe Matcha",
@@ -141,7 +148,8 @@
       "read": "2026-11-23",
       "source_url": "https://cafe-matcha.com/",
       "confirmed_via": "own-site",
-      "notes": "Melrose Place store; hours not printed on the site."
+      "notes": "Melrose Place store; hours not printed on the site.",
+      "chain": false
     },
     {
       "name": "Meccha Matcha",
@@ -158,7 +166,8 @@
       "image_credit": null,
       "read": "2026-11-23",
       "source_url": "https://www.mecchamatcha.com/locations",
-      "confirmed_via": "own-site"
+      "confirmed_via": "own-site",
+      "chain": false
     },
     {
       "name": "Meccha Matcha",
@@ -176,7 +185,8 @@
       "read": "2026-11-23",
       "source_url": "https://www.mecchamatcha.com/locations",
       "confirmed_via": "own-site",
-      "notes": "Newly opened; the site prints only soft-opening hours (daily 08:00-20:00), so hours are left null. The phone is the site-wide number."
+      "notes": "Newly opened; the site prints only soft-opening hours (daily 08:00-20:00), so hours are left null. The phone is the site-wide number.",
+      "chain": false
     },
     {
       "name": "Midori Matcha Cafe",
@@ -194,7 +204,8 @@
       "read": "2026-11-23",
       "source_url": "https://www.timeout.com/los-angeles/restaurants/midori-matcha",
       "confirmed_via": "press+site",
-      "notes": "Little Tokyo (Weller Court). The shop's site names the Little Tokyo cafe but prints no address or hours; the address is from Time Out."
+      "notes": "Little Tokyo (Weller Court). The shop's site names the Little Tokyo cafe but prints no address or hours; the address is from Time Out.",
+      "chain": false
     }
   ]
 }
