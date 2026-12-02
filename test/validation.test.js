@@ -433,3 +433,31 @@ test("ocr menus: the picture's drinks are the menu when the caption lists none; 
   const [c] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market!", { ocr_menu: ["A Very Long Drink Name That Goes On And On Past Forty", 7, " Hojicha Latte "] }), BRAND, NOW, "somematcha");
   assert.deepEqual(c.menu, ["hojicha latte"], "only names in the menu shape");
 });
+
+// ---- round 4 ------------------------------------------------------------------------------------------------------------------
+import { notPopup, NOT_POPUP_WORDS } from "../ingest/lib/quality.js";
+
+test("cause 14: classes, fitness sessions and social events from finders are held; a vendor serving the public is a pop-up", () => {
+  // real titles of rows the accuracy-audit lane dropped (docs/ACCURACY.md, claude/accuracy-audit-6eae5f, rung 3)
+  const notPopups = ["Peppermint Matcha Workshop at Ponderosa Branch", "Whisk & Bloom: The Art of Matcha Class ($24.99)", "Matcha 101 'Whisk & Sip'",
+    "The Art of Matcha I A Founder- Led Tasting at LEEV", "Winter Japanese Tea Ceremony at KansoAn (Hokka Nichi Bei Kai) 12/13/2026", "Pilates & Matcha",
+    "December 2026 Spicy Sculpt with Goldies x Energi", "Mats & Matcha", "SELF-CARE SOCIAL: YOGA + MATCHA", "Matcha & Mahjong",
+    "Matcha & Matches: A Friendship Speed Dating Experience", "Matcha Mornings - Founder + Investor Meetup", "Worship Night: Matcha + Mercy",
+    "LA Dog Moms Holiday Brunch & Social", "Littlefoot Matcha: Matcha & Make at The Dollhouse by Busy Vintage", "Littlefoot Matcha study hall at the UNCG Alumni Center",
+    "MERRY MATCHA MAKINGG", "Movement & Matcha at Kinfolk Coffee: The Biweekly Flow"];
+  for (const title of notPopups) assert.ok(notPopup({ title }), title);
+  // a fitness session stays one with a vendor market added (its real descriptions)
+  assert.equal(notPopup({ title: "The Pilates Social: Holiday Edition", description: "A women-only holiday morning of mat Pilates, B12 shots, a coffee and matcha bar, gifting and a vendor market." }), "pilates");
+  assert.equal(notPopup({ title: "Miles & Matcha", description: "5-mile run in 10–12 min/mile pace groups and a Hot Girl Walk group." }), "run club");
+  // pop-ups the audit kept
+  assert.equal(notPopup({ title: "Chelsea New Year Pop-Up Shop | Matcha Tasting, Treats & Local Makers" }), null, "a pop-up shop of makers");
+  assert.equal(notPopup({ title: "Design Matcha Demo", description: "making matcha for everyone who stops by" }), null);
+  assert.equal(notPopup({ title: "Holiday market", description: "Matcha tasting booth from Kettl among 40 vendors" }), null);
+  assert.equal(notPopup({ title: "Dream Tea NYC at FAD Market" }), null);
+  // the gate holds it (finder), a caption post is not judged by it, and a hand validation releases it
+  const cls = ev({ id: "cls1", title: "Matcha Making Class: Ugly Christmas Sweater Edition", source_id: "eventbrite:x", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x" });
+  assert.match(gateEvents([cls], { now: NOW }).held[0].reason, /not a pop-up \(class\)/);
+  assert.equal(gateEvents([{ ...cls, validated_by: "caption" }], { now: NOW }).publish.length, 1);
+  assert.equal(gateEvents([cls], { now: NOW, overrides: { cls1: { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x", why: "a market stall, checked" } } }).publish.length, 1);
+  assert.ok(NOT_POPUP_WORDS.length > 10, "one list");
+});

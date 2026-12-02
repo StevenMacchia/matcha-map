@@ -13,6 +13,7 @@
 // printed. The trust lane owns everything downstream (its validated(event) predicate, the publishers); this side writes the fields
 // and keeps anything unvalidated out of data/events.json (write.js gateEvents).
 import { SOCIAL_POST, findDates, refDate, postTimeOf } from "./extract.js";
+import { notPopup } from "./quality.js";
 
 export const KINDS = ["caption", "ocr", "finder", "manual"];
 export const VFIELDS = ["validated_by", "validated_from", "validated_quote"];
@@ -40,6 +41,7 @@ export const HOLD = {
   ocrUnchecked: "date read from the picture without passing the OCR checks",
   pageFlag: "page item without the explicit-date reader's noRelative flag",
   captionNoDate: "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
+  notPopup: "a class, fitness session or social event, not a pop-up",
   pageLegacy: "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
   noValidator: "no validator for this source (not a post caption, an event finder or a cited hand entry)",
 };
@@ -233,6 +235,10 @@ export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
     const e0 = isValidated(e00) || e00.hold ? e00 : { ...e00, ...legacyValidation(e00, { spread }) };
     const hand = handValidation(overrides[e0.id]);
     const e = hand ? withValidation(e0, hand) : e0;
+    // A finder or hand-entered listing that is a class, a fitness session or a social event (quality.js NOT_POPUP_WORDS, accuracy-audit
+    // cause 14) is held for a person, validated or not: the date is printed, but it is not a pop-up. A hand validation still releases it.
+    const np = !hand && isValidated(e) && ["finder", "manual"].includes(e.validated_by) ? notPopup(e) : null;
+    if (np) { held.push({ event: e, reason: `${HOLD.notPopup} (${np})` }); continue; }
     if (isValidated(e)) { const o = { ...e }; delete o.hold; publish.push(o); continue; }
     const end = Date.parse(e.end || e.start) + (e.end ? 0 : 86400000);
     if (Number.isFinite(end) && end < new Date(now).getTime()) continue;
