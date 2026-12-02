@@ -1,6 +1,6 @@
 {
  "_about": "Menus read by local OCR from the menu picture on a brand's or shop's own site (ingest/menus-ocr.js, docs/OCR-MENUS.md). sites: shown (merged into data/menus.json) and review (held for a person: lines read under 88%). checked: every host read, with the outcome, so a rerun skips it (--recheck reads them again).",
- "generated": "2026-12-02T00:46:46.823Z",
+ "generated": "2026-12-02T01:16:15.999Z",
  "sites": {
   "40lbscoffee.com": {
    "status": "shown",
@@ -7125,6 +7125,10 @@
   "tropicalexpresswa.com": "2026-12-02 none: pictures read: 0 items pass the check",
   "truleyourscafe.com": "2026-12-02 none: pictures read: 0 items pass the check",
   "tealiciousdd.com": "2026-12-02 none: pictures read: 0 items pass the check",
-  "swankyscoop.com": "2026-12-02 none: pictures read: 0 items pass the check"
+  "swankyscoop.com": "2026-12-02 none: pictures read: 0 items pass the check",
+  "thaiyo.square.site": "2026-12-01 none: no menu page",
+  "tiktok.com": "2026-12-01 none: no pictures on the menu page",
+  "caffeine-depot.square.site": "2026-12-01 none: no pictures on the menu page",
+  "docs.google.com": "2026-12-01 none: no menu page"
  }
 }
