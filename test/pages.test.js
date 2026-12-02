@@ -24,7 +24,7 @@ const cities = [
 // 2026-11-25 is a Wednesday; the weekend is Nov 28 and 29.
 const NOW = new Date("2026-11-25T15:00:00Z");
 let n = 0;
-const ev = (o) => ({ id: "aaaaaa" + String(++n).padStart(6, "0"), brand: "Moonbee", source_id: "moonbee", handle: "moonbeematcha", title: "Moonbee pop-up", start: "2026-11-28T11:00:00-05:00", end: "2026-11-28T15:00:00-05:00", tz: "America/New_York", all_day: false, venue: "Books & Co", address: "1 Main St", city: "Raleigh", state: "NC", lat: 35.8, lng: -78.6, approx: false, confidence: "likely", status: "upcoming", menu: ["strawberry matcha"], posts: { instagram: "https://www.instagram.com/p/XYZ/" }, ...o });
+const ev = (o) => ({ id: "aaaaaa" + String(++n).padStart(6, "0"), brand: "Moonbee", source_id: "moonbee", handle: "moonbeematcha", title: "Moonbee pop-up", start: "2026-11-28T11:00:00-05:00", end: "2026-11-28T15:00:00-05:00", tz: "America/New_York", all_day: false, venue: "Books & Co", address: "1 Main St", city: "Raleigh", state: "NC", lat: 35.8, lng: -78.6, approx: false, confidence: "likely", status: "upcoming", menu: ["strawberry matcha"], posts: { instagram: "https://www.instagram.com/p/XYZ/" }, via: "mato", ...o }); // via: read from an event finder, so validated() lists it (ingest/lib/validated.js)
 const data = (events, extra = {}) => ({
   now: NOW, generated: "2026-11-25T14:00:00Z", cities, events,
   sources: [{ id: "moonbee", brand: "Moonbee", instagram: "moonbeematcha", home_city: "Tinyville", home_state: "NC", kind: "popup", website: "https://moonbee.example" }],
@@ -156,13 +156,26 @@ test("events are grouped by day in the event's own time zone, with the weekend c
 });
 
 test("approximate events say the place is not posted and never print an address", () => {
-  const out = buildSite(data([ev({ approx: true, venue: "", address: "", geocode_source: "none", confidence: "unsure" })]));
+  // validated (a finder named the venue) but placed only roughly on the map
+  const out = buildSite(data([ev({ approx: true, address: "", geocode_source: "none" })]));
   const h = page(out, "city/nc/raleigh/index.html");
   assert.match(h, /Place not posted yet/);
-  assert.match(h, /not confirmed/);
+  assert.doesNotMatch(h, /1 Main St/);
   const ld = ldOf(h).find((x) => x["@type"] === "Event");
   assert.equal(ld.location.name, "Raleigh, NC");
   assert.equal(ld.location.address.streetAddress, undefined);
+});
+
+test("a pop-up that is not validated is left off the city page: no listing, no count, no Event markup (owner's rule, 2026-12-01)", () => {
+  for (const o of [{ confidence: "unsure" }, { via: "hashtag" }, { via: "social-search" }, { venue: "", address: "" }, { via: null, source_id: "" }]) {
+    const out = buildSite(data([ev({ venue: "Ghost Hall", ...o })]));
+    const h = page(out, "city/nc/raleigh/index.html");
+    assert.doesNotMatch(h, /Ghost Hall/, JSON.stringify(o));
+    assert.ok(!ldOf(h).some((x) => x["@type"] === "Event"), JSON.stringify(o));
+    assert.doesNotMatch(h, /1 upcoming matcha pop-up/, JSON.stringify(o));
+  }
+  const ok = page(buildSite(data([ev({ venue: "Ghost Hall" })])), "city/nc/raleigh/index.html");
+  assert.match(ok, /Ghost Hall/); assert.match(ok, /1 upcoming matcha pop-up/);
 });
 
 test("an empty city says so honestly and still links the map", () => {

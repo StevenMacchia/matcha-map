@@ -8,9 +8,13 @@ import assert from "node:assert/strict";
 import { loadData, buildSite } from "../tools/gen-pages.js";
 import { buildSite as buildBaseline } from "../tools/fixtures/city-baseline/gen-pages.js";
 import { seoParts, isTpl2 } from "../tools/seo-lib.js";
+import { validated } from "../ingest/lib/validated.js";
 
 const data = loadData({ now: new Date() });
 data.now = new Date(Date.parse(JSON.stringify(data.generated).slice(1, -1)) || Date.now());
+// Since 2026-12-01 the city pages and state hubs carry only validated pop-ups (the owner's rule, ingest/lib/validated.js): a data rule,
+// not a template change, so the baseline is handed the same validated events and the comparison stays about the template.
+data.events = data.events.filter(validated);
 // prevPages is empty so the result does not depend on the stamps stored in the repo; the migration test below supplies its own
 const before = buildBaseline({ ...data, prevPages: {}, v2: null });
 const after = buildSite({ ...data, prevPages: {}, v2: true });
