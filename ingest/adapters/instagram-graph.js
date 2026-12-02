@@ -31,6 +31,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { UA } from "../lib/fetch.js";
 import { warnOnce, debug } from "../lib/log.js";
+import { createPostOcr } from "../lib/ocr.js";
 
 export const VERSION = "v21.0";
 export const BASE = `https://graph.facebook.com/${VERSION}`;
@@ -389,6 +390,12 @@ export default {
       const j = await graph(url, rate, ctx.http || fetch);
       const items = mapBusinessDiscovery(j, source.instagram);
       items.facts = mapAccountFacts(j);
+      // The full read's pictures: a pop-up post that names no date in its caption has its picture read for one (ingest/lib/ocr.js
+      // createPostOcr; raw.ocr_text, raw.validation "ocr"). No Graph call: the picture comes from the media_url this answer carries, read in
+      // memory and never kept. The light read has no picture fields. WATCH_OCR=0 turns it off; ctx.imageHttp stands in for fetch in tests.
+      if (!source.graph_light && (ctx.env || process.env).WATCH_OCR !== "0") {
+        try { ctx.postOcr ||= createPostOcr({ http: ctx.imageHttp || fetch }); await ctx.postOcr.apply(items, source); } catch (e) { debug("post ocr", source.instagram, e.message); }
+      }
       debug("instagram media", source.instagram, items.length);
       return items;
     } catch (e) {
