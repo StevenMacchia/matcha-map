@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:10:17.339Z",
+ "generated": "2026-12-02T04:14:36.562Z",
  "attribution": "© OpenStreetMap contributors, ODbL",
  "shops": [
   {
@@ -104361,71 +104361,6 @@
    "fetched": "2026-11-26T04:08:37.576Z"
   },
   {
-   "id": "brand:web-the-alley-dtc-co-greenwood-village-4940-s-yose-1f6ea7",
-   "name": "The Alley Dtc",
-   "address": "4940 S Yosemite St Ste E6b",
-   "city": "Greenwood Village",
-   "state": "CO",
-   "country": "US",
-   "zip": "80111",
-   "website": "http://www.the-alley.ca",
-   "instagram": "thealley.ca",
-   "phone": "+17203534648",
-   "opening_hours": null,
-   "menu_url": "http://www.the-alley.ca/images/menu/TA_Menu_2026-03_English.pdf",
-   "image_url": "http://www.the-alley.ca/images/attachment_blank.png",
-   "image_credit": "Photo: The Alley Dtc website",
-   "tier": "serves",
-   "menu_matcha": [
-    {
-     "name": "Deerioca Matcha",
-     "price": null
-    },
-    {
-     "name": "Matcha Latte",
-     "price": null
-    },
-    {
-     "name": "Deerioca au Matcha",
-     "price": null
-    },
-    {
-     "name": "Latte au Matcha",
-     "price": null
-    }
-   ],
-   "note": null,
-   "overture_id": "5d996f00-6d04-4cea-97ec-81d2e5ce0c58",
-   "lat": 39.625208,
-   "lng": -104.88343,
-   "overture_sources": [
-    {
-     "dataset": "BrightQuery",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "94625714"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "d2c150a8-2886-40ab-bfd9-1a11ef28d3ab"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "http://www.the-alley.ca/",
-   "read": "2026-11-25",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
    "id": "brand:web-the-coffea-shop-co-rocky-ford-209-n-main-st-59856f",
    "name": "The Coffea Shop",
    "address": "209 N Main St",
@@ -178549,6 +178484,173 @@
    "geocode_source": "nominatim",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Gotcha Matcha Latte",
+      "price": "$7",
+      "note": null
+     },
+     {
+      "name": "Watermelon Refresher",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Soda",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Soda",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "White Vanilla Grapefruit",
+      "price": "$5",
+      "note": null
+     },
+     {
+      "name": "Tamarind Refresher",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Pink Drink",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Caramel Matchiato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Matchiato",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Matcha Strawberry Lemonade",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Strawberry Cheesecake",
+      "price": "$8",
+      "note": null
+     },
+     {
+      "name": "Pina Colada Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blueberry Matcha",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Dubai Chocolate Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Cloud",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cloud",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Thai Tea Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cinnamon Roll",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cookie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Vanilla Chai Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cheese Danish",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Spicy Ginger Chai",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Americano",
+      "price": "$4.00",
+      "note": null
+     },
+     {
+      "name": "Cappuccino",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Flat White",
+      "price": "$6",
+      "note": null
+     }
+    ],
+    "source_url": "https://www.gotchamatcha.co/menu-1",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
+  },
+  {
+   "id": "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+   "name": "Gotcha Matcha & Espresso Three Wells Fargo",
+   "address": "401 S Tryon Street Suite 140",
+   "city": "Charlotte",
+   "state": "NC",
+   "country": "US",
+   "zip": "28202",
+   "website": "https://www.gotchamatcha.co/",
+   "instagram": "gotchamatchaclt",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://www.gotchamatcha.co/menu-1",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.gotchamatcha.co/about-3",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "lat": 35.224283,
+   "lng": -80.84617,
+   "geocode_source": "nominatim",
+   "osm_url": null,
+   "fetched": "2026-12-02T04:14:36.562Z",
    "menu": {
     "items": [
      {

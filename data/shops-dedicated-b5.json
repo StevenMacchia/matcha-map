@@ -1,0 +1,26 @@
+{
+ "generated": "2026-12-02T04:14:35.852Z",
+ "group": "dedicated-b5",
+ "note": "Dedicated matcha places (tier shop): each one presents itself on its own website as a matcha cafe, bar or shop, or leads its own menu with matcha. Every field read from the shop's own site.",
+ "shops": [
+  {
+   "name": "Gotcha Matcha & Espresso Three Wells Fargo",
+   "address": "401 S Tryon Street Suite 140",
+   "city": "Charlotte",
+   "state": "NC",
+   "zip": "28202",
+   "website": "https://www.gotchamatcha.co/",
+   "instagram": "gotchamatchaclt",
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://www.gotchamatcha.co/menu-1",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "source_url": "https://www.gotchamatcha.co/about-3",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "notes": "Dedicated: \"Site titled 'Gotcha Matcha'; legal name Gotcha Matcha & Espresso; matcha-and-espresso cafe\" (https://www.gotchamatcha.co/about-3). Second Uptown location, listed on own Locations page as '401 S Tryon Street (Three Wells Fargo) Suite 140, Charlotte N.C 28202'. Instagram handle from own site link. Own site prints no hours; schema phone 646-342-4707 is a NY number so left null. Axios Jan 2026 reports it opened (read for lead only). Menu page is image-only, so evidence is name/brand, not a text menu."
+  }
+ ]
+}
