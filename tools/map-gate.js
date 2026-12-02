@@ -156,7 +156,9 @@ export async function runMapGate(cdp, base, opts = {}) {
             if (t.v2) {
               row.note = `opening view (v2): ${r.pins} markers on screen, ${t.pins} pins in all holding ${t.covered} of ${t.places} places, ${t.dots} soft dots`;
               if (!(t.places > 0) || t.covered < t.places) row.fails.push("a place is left out of the pins: " + row.note);
-              if (r.pins < 100) row.fails.push("the opening view draws only " + r.pins + " markers (v2 expects at least 100): " + row.note);
+              // floor moved for the owner's default of 2026-12-01 (pop-ups and dedicated matcha places only, brand ring pins off): 60 at phone width, 80 at 800, 100 wide
+              const floor = W < 500 ? 60 : W < 1000 ? 80 : 100;
+              if (r.pins < floor) row.fails.push("the opening view draws only " + r.pins + " markers (v2 expects at least " + floor + "): " + row.note);
             } else if (!(t.covered >= t.cities) || !(t.cities > 0)) row.fails.push("the city pins leave out a city: " + row.note);
           }
         }

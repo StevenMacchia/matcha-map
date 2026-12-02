@@ -1294,6 +1294,7 @@
     // is still up threw inside Popup.addTo (live, 2026-11-23). It waits for the real map; the stand-in hands the listener over.
     if (wide.matches && map.isPre) { map.once("load", function () { showCard(key, focusIt); }); return; }
     finishClose();
+    if (nudgeEl) dropNudge(); // a card opening puts the nudge away (it has been seen)
     openKey = key;
     setSelected(key);
     pushStep("card");
@@ -1460,12 +1461,13 @@
   // be just matcha popups and DEDICATED matcha places"): FILTER_DEFAULT. FILTER_V versions the stored choices: a visitor
   // whose choices predate it (another value or none) starts once from the default, their old keys dropped, and what
   // they turn on after that is kept.
-  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves";
+  // NUDGE_KEY (the one-time Mattie nudge to the filters) rides the same version: a new default brings the nudge back once.
+  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves", NUDGE_KEY = "matchamap.nudge";
   var FILTER_DEFAULT = { popups: true, shops: true, serves: false, brandPins: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] };
   var shopsOn = FILTER_DEFAULT.shops, servesOn = FILTER_DEFAULT.serves;
   try {
     if (localStorage.getItem(FILTER_V_KEY) !== FILTER_V) {
-      [SHOPS_KEY, SERVES_KEY, "matchamap.show2"].forEach(function (k) { localStorage.removeItem(k); });
+      [SHOPS_KEY, SERVES_KEY, "matchamap.show2", NUDGE_KEY].forEach(function (k) { localStorage.removeItem(k); });
       localStorage.setItem(FILTER_V_KEY, FILTER_V);
     }
     var sk = localStorage.getItem(SHOPS_KEY), vk = localStorage.getItem(SERVES_KEY);
@@ -2483,7 +2485,7 @@
     showPop.hidden = true; showBtn.setAttribute("aria-expanded", "false");
     if (back) showBtn.focus();
   }
-  showBtn.addEventListener("click", function () { if (showPop.hidden) openShow(); else closeShow(); });
+  showBtn.addEventListener("click", function () { if (nudgeEl) dropNudge("show"); if (showPop.hidden) openShow(); else closeShow(); });
   // Reset: back to FILTER_DEFAULT (pop-ups and matcha places).
   $("show-reset").addEventListener("click", function () {
     show = freshShow();
@@ -2513,6 +2515,59 @@
   window.addEventListener("resize", function () { if (!showPop.hidden) placeShow(); });
   document.querySelectorAll(".filters, .frow1").forEach(function (f) { f.addEventListener("scroll", function () { closeShow(); }); });
   syncShow();
+
+  // ---------- the one-time nudge to the filters (Steven, 2026-12-01) ----------
+  // "a small pop up in the lower part of the map ... the mascot pointing to the filters showing people how to filter for
+  // more". A low card, never a modal: Mattie points toward Show, one line, "Show cafés" (on for this visit) and "Not now".
+  // Once per visitor: NUDGE_KEY is set when it shows, and rides FILTER_V (a new default brings it back once). It waits
+  // until the map has settled a few seconds on a city view that holds cafés the default hides, and never comes over an
+  // open card, the Show menu, the open list, a tour or a link to one item. A tap on Show also puts it away. metrics.js
+  // counts shown (mm:nudge), Show cafés and Not now. ?nudge=1 shows it at once, for review screenshots.
+  var nudgeEl = null, nudgeT = 0, NUDGE_WAIT = 3500, nudgeForce = params.get("nudge") === "1";
+  var nudgeOff = !!(params.get("event") || params.get("shop") || params.get("brand") || params.get("plan"));
+  function nudgeSeen() { try { return localStorage.getItem(NUDGE_KEY) === "1"; } catch (e) { return true; } } // no storage: it could not stay away, so never
+  function hiddenCafes() {
+    if (servesOn || !state.shops.length || (!state.userLoc && map.getZoom() < 8)) return 0;
+    var n = 0;
+    state.shops.forEach(function (it) { if (it.serves && inView(it.ll)) n++; });
+    return n;
+  }
+  function nudgeBlocked() {
+    return !!(nudgeEl || nudgeOff || openKey || tour || (!introDone && !nudgeForce) || !showPop.hidden || state.view === "list" || document.body.classList.contains("show-list")) || (!nudgeForce && nudgeSeen());
+  }
+  function tryNudge() {
+    if (nudgeBlocked()) return;
+    var n = hiddenCafes();
+    if (n) showNudge(n);
+  }
+  function showNudge(n) {
+    try { localStorage.setItem(NUDGE_KEY, "1"); } catch (e) { /* shown once anyway */ }
+    var el = document.createElement("aside");
+    el.className = "nudge" + (calm() ? "" : " nudge-in");
+    el.setAttribute("aria-label", "More on the map");
+    el.innerHTML = "<span class=\"nudge-m\" data-char=\"m-point\" aria-hidden=\"true\"></span><p class=\"nudge-t\">Want more? " + n + " café" + (n === 1 ? " here serves" : "s here serve") + " matcha.</p>" +
+      "<span class=\"nudge-a\"><button type=\"button\" class=\"nudge-go\">Show cafés</button><button type=\"button\" class=\"linkbtn nudge-no\">Not now</button></span>";
+    fillChars(el);
+    el.querySelector(".nudge-go").addEventListener("click", function () { dropNudge(); servesOn = true; syncShow(); stage(700); refreshEvents(true); }); // for this visit, not saved
+    el.querySelector(".nudge-no").addEventListener("click", function () { dropNudge(); });
+    $("map-panel").appendChild(el);
+    nudgeEl = el;
+    document.body.classList.add("nudging");
+    announce("nudge", { n: n });
+  }
+  // how: "show" when a tap on Show put it away (metrics.js counts that as Not now)
+  function dropNudge(how) {
+    if (!nudgeEl) return;
+    if (how === "show") announce("nudge-show-btn");
+    nudgeEl.remove(); nudgeEl = null;
+    document.body.classList.remove("nudging");
+  }
+  map.on("idle", function () {
+    clearTimeout(nudgeT);
+    if (nudgeBlocked()) return;
+    nudgeT = setTimeout(tryNudge, nudgeForce ? 300 : NUDGE_WAIT);
+  });
+  map.on("movestart", function () { clearTimeout(nudgeT); });
 
   // ---------- about ----------
   var about = $("about"), aboutOpener = null;
@@ -3002,6 +3057,7 @@
       refreshEvents(false);
       if (pendingShop && items[pendingShop]) { rememberSoon("link", items[pendingShop].name); flyTo(pendingShop); }
       pendingShop = "";
+      if (nudgeForce) tryNudge(); // ?nudge=1 (review screenshots): at once, not after the map settles
       if (window.MatchaPics && window.MatchaPics.whenOpen) window.MatchaPics.whenOpen(loadShopPhotos);
     }).catch(function () { /* the storefront layer is optional */ });
   }
