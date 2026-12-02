@@ -286,6 +286,10 @@ async function main() {
   wlib.save(wl, { now });
   if (namesSet) fs.writeFileSync("data/sources.json", JSON.stringify(sources, null, 2) + "\n");
   info("wrote data/watchlist.json");
+  // Brand socials (docs/BRAND-SOCIALS.md): the records follow the profile fields this run stored. No Graph call; only brands that are new
+  // or whose Graph website or bio changed are read (own site, link-in-bio, finder pages) and a finder they prove is wired. Soft.
+  try { const { refresh } = await import("../tools/brand-socials.js"); info((await refresh({ now, noFetch })).line); }
+  catch (e) { warn(`brand-socials refresh skipped: ${e.message}`); }
   // Brand facts for the cards (site/data/brands.json). Card enrichment from review sites is off for good (docs, terms note).
   const brandData = buildBrands(wl, sources, now);
   writeBrands(brandData);

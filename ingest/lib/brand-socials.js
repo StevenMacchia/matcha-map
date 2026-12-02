@@ -257,6 +257,22 @@ export function addFound(rec, c, from, checked) {
   if (!rec.leads.some((l) => l.url === c.url)) rec.leads.push({ kind: c.channel, url: c.url, from, checked });
 }
 
+// Which records a rebuild changed in a way a read pass should look at: a record that is new (a new handle on the watch list, a new source
+// row), or whose channels from the Graph profile (website, bio links, a TikTok named in the bio) differ from what the old file held.
+// Pure. -> [id]
+export function changedIds(prev, next) {
+  const old = new Map((prev?.brands || []).map((b) => [b.id, b]));
+  const byHandle = new Map((prev?.brands || []).filter((b) => b.channels?.instagram).map((b) => [b.channels.instagram.value, b]));
+  const sig = (b) => JSON.stringify([...Object.entries(b.channels || {}).filter(([, v]) => /^graph:(website|bio)$/.test(v.from)).map(([k, v]) => `${k}=${lc(v.value)}`),
+    ...(b.also || []).filter((x) => /^graph:(website|bio)$/.test(x.from)).map((x) => `${x.channel}=${lc(x.value)}`), ...(b.leads || []).filter((l) => /^graph:/.test(l.from)).map((l) => l.url)].sort());
+  const out = [];
+  for (const b of next.brands) {
+    const o = old.get(b.id) || (b.channels.instagram && byHandle.get(b.channels.instagram.value));
+    if (!o || sig(o) !== sig(b)) out.push(b.id);
+  }
+  return out;
+}
+
 // Coverage per channel: {channel: {records, page, graph, hand}} plus totals.
 export function coverage(file) {
   const out = { records: file.brands.length, channels: {} };

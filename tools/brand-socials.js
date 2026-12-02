@@ -50,7 +50,8 @@ export async function readPass(data, { fetcher, now = new Date(), only = null, e
   const dead = new Set(); // hosts that answered 429
   const stats = { pages: 0, robots: 0, failed: 0, found: {} };
   const bump = (k) => { stats.found[k] = (stats.found[k] || 0) + 1; };
-  const recs = data.brands.filter((b) => !only || b.id === only);
+  const pick = only == null ? null : new Set([].concat(only instanceof Set ? [...only] : only));
+  const recs = data.brands.filter((b) => !pick || pick.has(b.id));
   const seen = new Map(); // url -> result (one fetch a url a run)
   async function get(rec, url) {
     const host = new URL(url).host;
@@ -244,7 +245,7 @@ export async function newKind(brand, handle) {
 // "@Venue Name, City, ST" (MATO location names) -> {city, state} or null.
 const placeOf = (venue) => { const m = /,\s*([^,]+),\s*([A-Z]{2})\s*$/.exec(String(venue || "")); return m ? { city: m[1].trim(), state: m[2] } : null; };
 
-export async function wire(data, { fetcher, now = new Date(), apply = false, log = console.log } = {}) {
+export async function wire(data, { fetcher, now = new Date(), apply = false, only = null, log = console.log } = {}) {
   const adapters = { eventbrite: (await import("../ingest/adapters/eventbrite.js")).default, luma: (await import("../ingest/adapters/luma.js")).default, mato: (await import("../ingest/adapters/mato.js")).default };
   const sources = JSON.parse(fs.readFileSync("data/sources.json", "utf8"));
   const accounts = JSON.parse(fs.readFileSync("data/watchlist.json", "utf8")).accounts || [];
@@ -255,6 +256,7 @@ export async function wire(data, { fetcher, now = new Date(), apply = false, log
   const rows = [];
   const today = new Date(now).toISOString().slice(0, 10);
   for (const b of data.brands) {
+    if (only && !only.has(b.id)) continue;
     const fins = FINDERS.filter((f) => proofOk(b.channels[f]));
     if (!fins.length) continue;
     const src = b.source_id ? byId.get(b.source_id) : null;
@@ -322,7 +324,37 @@ export async function wire(data, { fetcher, now = new Date(), apply = false, log
   return rows;
 }
 
+// ---- refresh: keep the records current from what the hourly watch read ----
+// ingest/watch.js calls this after it saves data/watchlist.json (never on --dry). No Graph call: it rebuilds from the watch list's stored
+// profile fields (website, bio, place) and the sources, then reads (project fetcher, no Instagram page) only the brands that are new or
+// whose Graph website or bio changed, at most REFRESH_MAX a run (the rest wait for the next hour, since they stay "changed" against the
+// file until they are read), and wires any finder that read proves. --no-fetch: rebuild only.
+export const REFRESH_MAX = 15;
+export async function refresh({ now = new Date(), noFetch = false, max = REFRESH_MAX, file = FILE, log = () => {} } = {}) {
+  const { changedIds } = await import("../ingest/lib/brand-socials.js");
+  const prev = load(file);
+  const data = rebuild({ now, file, write: false });
+  const changed = prev ? changedIds(prev, data) : [];
+  if (noFetch || !changed.length) {
+    // nothing to read: write only when a record moved (a name, a place, a hand-kept field), never for the timestamp alone
+    if (JSON.stringify(prev?.brands) !== JSON.stringify(data.brands)) save(data, file);
+    return { changed: changed.length, read: 0, wired: [], line: `brand-socials: ${data.brands.length} brands, ${changed.length} changed${noFetch && changed.length ? " (not read: --no-fetch)" : ""}` };
+  }
+  const { createFetcher } = await import("../ingest/lib/fetch.js");
+  const fetcher = createFetcher();
+  const batch = new Set(changed.slice(0, max));
+  const before = new Map(data.brands.filter((b) => batch.has(b.id)).map((b) => [b.id, FINDERS.filter((f) => b.channels[f]).join(",")]));
+  await readPass(data, { fetcher, now, only: batch, events: false, log });
+  save(data, file);
+  // Wire only the brands whose finders this read changed (a new finder, or a first one).
+  const fresh = new Set([...batch].filter((id) => { const b = data.brands.find((x) => x.id === id); return b && FINDERS.some((f) => b.channels[f]) && FINDERS.filter((f) => b.channels[f]).join(",") !== before.get(id); }));
+  const wired = fresh.size ? (await wire(data, { fetcher, now, apply: true, only: fresh, log })).filter((r) => /^(set|new row)/.test(r.action)) : [];
+  if (wired.length) rebuild({ now, file }); // fold the new rows' watch-list records into them
+  return { changed: changed.length, read: batch.size, wired: wired.map((r) => `${r.id}: ${r.action}`), line: `brand-socials: ${data.brands.length} brands, ${changed.length} changed, ${batch.size} read, ${wired.length} wired${wired.length ? ` (${wired.map((r) => r.action).join("; ")})` : ""}` };
+}
+
 if (process.argv[1] && process.argv[1].replace(/\\/g, "/").endsWith("tools/brand-socials.js")) {
+  if (flags.has("--refresh")) { const r = await refresh({ noFetch: flags.has("--no-fetch"), log: console.log }); console.log(r.line); for (const w of r.wired) console.log(`  ${w}`); process.exit(0); }
   if (flags.has("--report")) { for (const l of report(load())) console.log(l); }
   else if (flags.has("--wire")) {
     const { createFetcher } = await import("../ingest/lib/fetch.js");

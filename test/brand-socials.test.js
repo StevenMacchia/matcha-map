@@ -136,3 +136,13 @@ test("build: Graph fields, hand-kept rows, and a read pass's finds survive a reb
   assert.ok(again.also.some((x) => x.channel === "website" && x.value === "https://rockys.shop" && x.checked === "2026-12-02"));
   assert.equal(coverage({ brands: [again] }).anyFinder, 1);
 });
+
+test("changedIds: a new Graph website or bio link and a new watching account need a read; a quiet hour needs none", async () => {
+  const { changedIds } = await import("../ingest/lib/brand-socials.js");
+  const t0 = new Date("2026-12-01T00:00:00Z");
+  const prev = build({ sources: SRC, accounts: ACC, now: t0 });
+  assert.deepEqual(changedIds(prev, build({ sources: SRC, accounts: ACC.map((a) => ({ ...a, graph_checked_at: a.graph_checked_at && "2026-12-02T09:00:00Z" })), prev, now: t0 })), [], "a re-read with the same fields");
+  const moved = ACC.map((a) => (a.handle === "newbrand" ? { ...a, bio: "dates at ma.to/venue/newbrand", graph_checked_at: "2026-12-02T09:00:00Z" } : a));
+  const added = [...moved, { handle: "freshmatcha", platform: "instagram", source_id: null, status: "watching", hits: 1, graph_checked_at: "2026-12-02T09:00:00Z" }];
+  assert.deepEqual(changedIds(prev, build({ sources: SRC, accounts: added, prev, now: t0 })).sort(), ["ig:freshmatcha", "ig:newbrand"]);
+});

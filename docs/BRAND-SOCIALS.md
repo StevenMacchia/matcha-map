@@ -72,6 +72,17 @@ Not wired for want of a listed home city (Graph place empty or a town `data/citi
 - **But First, Matcha** (`but-first-matcha`) reads `https://ma.to/venue/cafilmlab`, and **Tenzo Matcha** (`tenzo-matcha`) reads `https://ma.to/venue/gather_les`. Both venue pages link the host venue's Instagram account (@cafilmlab, @gather_les), not the brand's, so the hand-kept slug is the venue that hosted the brand once. They are left as they are; the venue's other matcha events would come in under the brand's name.
 - **Eat Bubbles Nashville**: its Graph website is a Nashville Scene voting page; the hand-kept eatbubbles.com stays the site.
 
+## Keeping it current (rung 4)
+
+The hourly watch (`ingest/watch.js`) calls `refresh()` from `tools/brand-socials.js` right after it saves `data/watchlist.json` (never on `--dry`; soft, a failure is one warning line). It makes no Graph call:
+
+1. Rebuild from the sources and the profile fields the watch just stored (website, bio, place). A new source row or a new watching (or event-producing) account gets its record here.
+2. `changedIds` picks the records that are new or whose Graph-derived channels moved (a new website, a new link or TikTok in the bio). A quiet hour is zero, and the file is not rewritten for a timestamp alone.
+3. At most `REFRESH_MAX` (15) of those are read, through the project fetcher, never an Instagram page: own site, link-in-bio page, the finder pages they link, the ma.to venue at the handle. The rest stay "changed" against the file and are read the next hour.
+4. A brand whose finders that read changed is wired (`wire`, limited to those brands): a set schedule or a new source row, by the rules above.
+
+`node tools/brand-socials.js --refresh [--no-fetch]` runs the same step by hand. The daily commit carries `data/brand-socials.json` (`COMMIT_PATHS` in `ingest/daily.js`); `tools/sync-checkout.js` unions it like any other data file. A full read pass (`--read`, about 6 minutes, nothing from Graph) is worth a re-run now and then, since it also re-checks brands whose Graph fields never moved and reads the finder pages of events new to the map.
+
 ## Coverage
 
 Rung 2 (2026-12-01, first read pass: 373 pages read, 50 closed by robots.txt, 157 failed, no 429), 357 brands (Mira Matcha's watch-list record folded into its source row once its ma.to page gave the handle):
