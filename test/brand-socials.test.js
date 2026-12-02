@@ -35,10 +35,18 @@ test("data/brand-socials.json matches its schema", () => {
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
 });
 
-test("every source row has a record", () => {
+// The builder makes a record for every source row on every run (the hourly watch calls refresh(), so the committed file catches up within
+// the hour after a merge brings new rows). This checks the builder over today's data, with the committed file as the previous state, so a
+// merge that adds source rows cannot make it fail; and that the rebuild keeps every page proof the file holds.
+test("every source row has a record after a rebuild, and the rebuild keeps the file's page proofs", () => {
   const sources = JSON.parse(fs.readFileSync("data/sources.json", "utf8"));
-  const ids = new Set(JSON.parse(fs.readFileSync("data/brand-socials.json", "utf8")).brands.map((b) => b.id));
+  const accounts = JSON.parse(fs.readFileSync("data/watchlist.json", "utf8")).accounts;
+  const file = JSON.parse(fs.readFileSync("data/brand-socials.json", "utf8"));
+  const next = build({ sources, accounts, prev: file });
+  const ids = new Set(next.brands.map((b) => b.id));
   assert.deepEqual(sources.filter((s) => !ids.has(s.id)).map((s) => s.id), []);
+  const proofs = (d) => d.brands.reduce((n, b) => n + Object.values(b.channels).filter((v) => /^https?:/.test(v.from)).length, 0);
+  assert.ok(proofs(next) >= proofs(file) - 5, `page proofs ${proofs(file)} -> ${proofs(next)}`);
 });
 
 test("classify: channels and finder pages", () => {
@@ -101,6 +109,11 @@ test("page readers: ma.to venue, Luma calendar and event, Eventbrite organizer",
   assert.ok(handleFits("matchacitachi", "Matcha Cita") && handleFits("cin.sei", "CinSei") && handleFits("heydaisystudio", "Bloom Market (Hey Daisy Studio)"));
   assert.ok(!handleFits("zola", "Matcha Garden") && !handleFits("cafilmlab", "But First, Matcha") && !handleFits("gather_les", "Tenzo Matcha"));
   assert.equal(cl("https://assets.flodesk.com/universal.js"), null);
+  const { fitsBrand } = await import("../ingest/lib/brand-socials.js");
+  assert.ok(fitsBrand("4bidden4ruit4", "Forbidden Fruit | Creative Wellness", "4bidden4ruit"));
+  assert.ok(fitsBrand("https://flow.page/namimatcha", "Nami Matcha", "namimatcha"));
+  assert.ok(!fitsBrand("getflowcode", "Nami Matcha", "namimatcha") && !fitsBrand("wix", "Notcha Matcha", "notchamatcha") && !fitsBrand("sanantoniocurrent", "La Santa Cura", "lasantacura.tx"));
+  assert.equal(cl("https://flow.page"), null, "a link-in-bio platform's home page is no one's page");
 });
 
 const SRC = [{ id: "rocky", brand: "Rocky", home_city: "LA", home_state: "CA", instagram: "rockysmatcha", tiktok: null, website: "https://www.rockysmatcha.com", schedule_url: "https://ma.to/venue/rockysmatcha", active: true, added: "2026-11-22", verified: "2026-11-22" }];

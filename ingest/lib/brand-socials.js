@@ -26,7 +26,7 @@ const lc = (s) => String(s || "").trim().toLowerCase();
 export const same = (a, b) => { const n = (x) => lc(x).replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, ""); return n(a) === n(b); };
 
 // Link-in-bio hosts (a page of links, not a site of the brand's own).
-const LINK_IN_BIO = /(^|\.)(linktr\.ee|beacons\.ai|linkin\.bio|hoo\.be|bio\.site|lnk\.bio|tap\.bio|campsite\.bio|stan\.store|komi\.io|milkshake\.app|solo\.to|snipfeed\.co|linkfly\.to|msha\.ke|link\.me|allmylinks\.com|linkpop\.com|withkoji\.com|later\.com|flowcode\.com|direct\.me|bento\.me|carrd\.co|taplink\.cc|linkr\.bio|biolinky\.co|shor\.by|lynx\.bio)$/i;
+const LINK_IN_BIO = /(^|\.)(linktr\.ee|beacons\.ai|linkin\.bio|hoo\.be|bio\.site|lnk\.bio|tap\.bio|campsite\.bio|stan\.store|komi\.io|milkshake\.app|solo\.to|snipfeed\.co|linkfly\.to|msha\.ke|link\.me|allmylinks\.com|linkpop\.com|withkoji\.com|later\.com|flow\.page|direct\.me|bento\.me|carrd\.co|taplink\.cc|linkr\.bio|biolinky\.co|shor\.by|lynx\.bio)$/i;
 // Hosts that are neither the brand's own site nor a channel we keep (social, marketplaces, ordering, payment, forms, maps, shorteners).
 const NOT_OWN = /(^|\.)(instagram\.com|facebook\.com|fb\.com|fb\.me|threads\.net|threads\.com|youtube\.com|youtu\.be|x\.com|twitter\.com|pinterest\.com|snapchat\.com|spotify\.com|discord\.gg|discord\.com|twitch\.tv|linkedin\.com|tiktok\.com|partiful\.com|posh\.vip|eventeny\.com|sweatpals\.com|meetup\.com|allevents\.in|marketspread\.com|amazon\.com|a\.co|etsy\.com|shop\.app|shopmy\.us|hotplate\.com|toasttab\.com|doordash\.com|ubereats\.com|grubhub\.com|squareup\.com|square\.link|sevenrooms\.com|opentable\.com|resy\.com|calendly\.com|venmo\.com|cash\.app|paypal\.com|paypal\.me|zelle\.com|ko-fi\.com|patreon\.com|gofundme\.com|forms\.gle|docs\.google\.com|google\.com|goo\.gl|maps\.app\.goo\.gl|g\.page|tally\.so|jotform\.com|typeform\.com|tinyurl\.com|bit\.ly|wa\.me|t\.me|getpie\.app|getpie\.at|apple\.com|yelp\.com|crowdwork\.com|tockhq\.com|exploretock\.com|wixsite\.com)$/i;
 const NEWSLETTER = /(^|\.)(substack\.com|mailchi\.mp|list-manage\.com|beehiiv\.com|buttondown\.email|buttondown\.com|kit\.com|convertkit\.com|ck\.page|flodesk\.com|mailerlite\.com|eepurl\.com|tinyletter\.com|ghost\.io)$/i;
@@ -232,9 +232,17 @@ export function build({ sources = [], accounts = [], prev = null, now = new Date
       if (mv && /^https:\/\/ma\.to\//.test(a.found_from || "")) setChannel(rec, "mato", mv[1], a.found_from, day(a.first_seen));
     }
     // Keep what earlier read passes proved, and their misses and page log.
+    // A handle or link-in-bio page that an own page offered is re-checked on every build (the rule may have tightened since that read):
+    // it stays only when it is the handle we already hold or it fits the brand (fitsBrand). Finder pages (ma.to, Luma, Eventbrite) name
+    // the brand's own account, so their proofs are not re-checked.
+    const stillFits = (ch, value, from) => {
+      if (!["instagram", "tiktok", "link_in_bio"].includes(ch) || /^https:\/\/(ma\.to|luma\.com|www\.eventbrite\.)/.test(from)) return true;
+      if (ch === "instagram" && rec.channels.instagram && same(rec.channels.instagram.value, value)) return true;
+      return fitsBrand(value, rec.brand, rec.channels.instagram?.value);
+    };
     if (old) {
-      for (const [ch, v] of Object.entries(old.channels || {})) if (keepFound(v)) setChannel(rec, ch, v.value, v.from, v.checked, v.ics ? { ics: v.ics } : {});
-      for (const x of old.also || []) if (/^https?:/.test(x.from || "")) setChannel(rec, x.channel, x.value, x.from, x.checked);
+      for (const [ch, v] of Object.entries(old.channels || {})) if (keepFound(v) && stillFits(ch, v.value, v.from)) setChannel(rec, ch, v.value, v.from, v.checked, v.ics ? { ics: v.ics } : {});
+      for (const x of old.also || []) if (/^https?:/.test(x.from || "") && stillFits(x.channel, x.value, x.from)) setChannel(rec, x.channel, x.value, x.from, x.checked);
       if (old.misses) rec.misses = old.misses;
       if (old.leads?.length) rec.leads = old.leads;
       if (old.read) rec.read = old.read;
@@ -372,6 +380,16 @@ export function handleFits(handle, brand) {
   const words = lc(brand).normalize("NFKD").replace(/['’]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !GENERIC.has(w));
   const whole = sq(brand);
   return words.some((w) => h.includes(w)) || (whole.length >= 5 && (h.includes(whole) || whole.includes(h)));
+}
+
+// Does a handle or link-in-bio page a page offers belong to this brand? Yes when it fits the brand's name (handleFits) or carries the
+// brand's Instagram handle (TikTok @4bidden4ruit4 for Instagram @4bidden4ruit). A site that is not the brand's own (a news site, a
+// registry, a shop that stocks it, a link-in-bio platform's home page) links its own accounts, and those fit neither.
+export function fitsBrand(value, brand, igHandle = null) {
+  const v = lc(value).replace(/\/+$/, "").split("/").pop();
+  if (!v || !ownHandle(v)) return false;
+  const sq = (x) => lc(x).replace(/[^a-z0-9]+/g, "");
+  return handleFits(v, brand) || (!!igHandle && sq(igHandle).length >= 4 && (sq(v).includes(sq(igHandle)) || sq(igHandle).includes(sq(v))));
 }
 
 export function load(file = FILE) { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return null; } }

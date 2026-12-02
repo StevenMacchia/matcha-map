@@ -17,7 +17,7 @@
 //      ma.to venue; a page that prints a brand's handle (or its site) gives that brand the finder.
 // Every finder looked for and not found is written to `misses` with the pages read. Stops reading a host after its first HTTP 429.
 import fs from "node:fs";
-import { build, coverage, load, save, CHANNELS, FINDERS, FILE, classify, linksToChannels, pageLinks, pageHandles, lumaInfo, ebOrganizerInfo, ldOrganizerUrl, sameName, setChannel, same, handleFits } from "../ingest/lib/brand-socials.js";
+import { build, coverage, load, save, CHANNELS, FINDERS, FILE, classify, linksToChannels, pageLinks, pageHandles, lumaInfo, ebOrganizerInfo, ldOrganizerUrl, sameName, setChannel, same, handleFits, fitsBrand } from "../ingest/lib/brand-socials.js";
 
 const argv = process.argv.slice(2);
 const flags = new Set(argv.filter((a) => a.startsWith("--")));
@@ -81,10 +81,11 @@ export async function readPass(data, { fetcher, now = new Date(), only = null, e
       const own = handleOf(rec);
       if (own && hs.instagram.includes(own)) set(rec, "instagram", own, url);
       else if (!own && hs.instagram.length === 1 && handleFits(hs.instagram[0], rec.brand)) set(rec, "instagram", hs.instagram[0], url);
-      if (hs.tiktok.length === 1) set(rec, "tiktok", hs.tiktok[0], url);
-      else if (rec.channels.tiktok && hs.tiktok.includes(rec.channels.tiktok.value)) set(rec, "tiktok", rec.channels.tiktok.value, url);
+      if (rec.channels.tiktok && hs.tiktok.includes(rec.channels.tiktok.value)) set(rec, "tiktok", rec.channels.tiktok.value, url);
+      else if (hs.tiktok.length === 1 && fitsBrand(hs.tiktok[0], rec.brand, handleOf(rec))) set(rec, "tiktok", hs.tiktok[0], url);
       for (const c of linksToChannels(pageLinks(r.text))) {
-        if (["eventbrite", "mato", "newsletter", "link_in_bio"].includes(c.channel)) set(rec, c.channel, c.value, url);
+        if (c.channel === "link_in_bio") { if (fitsBrand(c.value, rec.brand, handleOf(rec))) set(rec, c.channel, c.value, url); }
+        else if (["eventbrite", "mato", "newsletter"].includes(c.channel)) set(rec, c.channel, c.value, url);
         else if (["luma_page", "eventbrite_event", "mato_event", "lead"].includes(c.channel)) lead(rec, c.channel, c.url, url);
       }
     }

@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-02T00:14:52.623Z",
+ "updated": "2026-12-02T00:22:00.662Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -2289,20 +2289,6 @@
      "checked": "2026-11-30"
     }
    },
-   "also": [
-    {
-     "channel": "link_in_bio",
-     "value": "https://later.com/link-in-bio",
-     "from": "https://linkin.bio/cremesatx",
-     "checked": "2026-12-01"
-    },
-    {
-     "channel": "link_in_bio",
-     "value": "https://later-frontend-assets.later.com/img--lib--linkPreview.png",
-     "from": "https://linkin.bio/cremesatx",
-     "checked": "2026-12-01"
-    }
-   ],
    "misses": {
     "eventbrite": {
      "checked": "2026-12-01",
@@ -5531,11 +5517,6 @@
      "value": "https://www.sacurrent.com",
      "from": "graph:website",
      "checked": "2026-11-30"
-    },
-    "tiktok": {
-     "value": "sanantoniocurrent",
-     "from": "https://www.sacurrent.com",
-     "checked": "2026-12-01"
     }
    },
    "misses": {
@@ -7723,20 +7704,6 @@
      "checked": "2026-11-30"
     }
    },
-   "also": [
-    {
-     "channel": "link_in_bio",
-     "value": "https://later.com/link-in-bio",
-     "from": "https://linkin.bio/jaide-atelier",
-     "checked": "2026-12-01"
-    },
-    {
-     "channel": "link_in_bio",
-     "value": "https://later-frontend-assets.later.com/img--lib--linkPreview.png",
-     "from": "https://linkin.bio/jaide-atelier",
-     "checked": "2026-12-01"
-    }
-   ],
    "misses": {
     "eventbrite": {
      "checked": "2026-12-01",
@@ -7784,11 +7751,6 @@
      "value": "https://shopkaleidos.com",
      "from": "graph:website",
      "checked": "2026-11-30"
-    },
-    "tiktok": {
-     "value": "shopkaleidos",
-     "from": "https://shopkaleidos.com",
-     "checked": "2026-12-01"
     }
    },
    "misses": {
@@ -9570,11 +9532,6 @@
      "value": "http://matchafest.com",
      "from": "graph:website",
      "checked": "2026-11-30"
-    },
-    "tiktok": {
-     "value": "lemonhearted",
-     "from": "http://matchafest.com",
-     "checked": "2026-12-01"
     }
    },
    "misses": {
@@ -9620,11 +9577,6 @@
      "value": "https://www.zola.com",
      "from": "data/sources.json",
      "checked": "2026-11-23"
-    },
-    "tiktok": {
-     "value": "zola",
-     "from": "https://www.zola.com",
-     "checked": "2026-12-01"
     }
    },
    "misses": {
@@ -11320,6 +11272,94 @@
    }
   },
   {
+   "id": "nami-matcha",
+   "brand": "Nami Matcha",
+   "source_id": "nami-matcha",
+   "city": "Mount Prospect",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "namimatcha",
+     "from": "https://namimatcha.com",
+     "checked": "2026-12-02"
+    },
+    "website": {
+     "value": "https://namimatcha.com",
+     "from": "data/sources.json",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://flow.page/namimatcha",
+     "from": "https://flow.page/namimatcha",
+     "checked": "2026-12-02"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-02",
+     "where": [
+      "https://namimatcha.com 200",
+      "https://flow.page 200",
+      "https://flow.page/namimatcha 200",
+      "https://www.eventbrite.com/e/pop-up-event-luma-coffee-x-nami-matcha-tickets-1995894517229 200",
+      "https://www.eventbrite.com/o/luma-coffee-lounge-121595219790 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-02",
+     "where": [
+      "https://namimatcha.com 200",
+      "https://flow.page 200",
+      "https://flow.page/namimatcha 200",
+      "https://www.eventbrite.com/e/pop-up-event-luma-coffee-x-nami-matcha-tickets-1995894517229 200",
+      "https://www.eventbrite.com/o/luma-coffee-lounge-121595219790 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-02",
+     "where": [
+      "https://ma.to/venue/namimatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/namimatcha": {
+     "status": 404,
+     "checked": "2026-12-02"
+    },
+    "https://namimatcha.com": {
+     "status": 200,
+     "checked": "2026-12-02"
+    },
+    "https://flow.page": {
+     "status": 200,
+     "checked": "2026-12-02"
+    },
+    "https://flow.page/namimatcha": {
+     "status": 200,
+     "checked": "2026-12-02"
+    },
+    "https://www.eventbrite.com/e/pop-up-event-luma-coffee-x-nami-matcha-tickets-1995894517229": {
+     "status": 200,
+     "checked": "2026-12-02"
+    },
+    "https://www.eventbrite.com/o/luma-coffee-lounge-121595219790": {
+     "status": 200,
+     "checked": "2026-12-02"
+    }
+   },
+   "leads": [
+    {
+     "kind": "eventbrite_event",
+     "url": "https://www.eventbrite.com/e/pop-up-event-luma-coffee-x-nami-matcha-tickets-1995894517229",
+     "from": "https://flow.page/namimatcha",
+     "checked": "2026-12-02",
+     "result": "organizer https://www.eventbrite.com/o/luma-coffee-lounge-121595219790 (Luma Coffee Lounge) does not name the brand"
+    }
+   ]
+  },
+  {
    "id": "natures-press",
    "brand": "Natures Press",
    "source_id": "natures-press",
@@ -11643,11 +11683,6 @@
      "value": "http://notchamatchaofficial.com",
      "from": "graph:website",
      "checked": "2026-11-30"
-    },
-    "tiktok": {
-     "value": "wix",
-     "from": "http://notchamatchaofficial.com",
-     "checked": "2026-12-01"
     }
    },
    "misses": {
@@ -12226,26 +12261,6 @@
      "from": "data/sources.json",
      "checked": "2026-11-22",
      "result": "calendar https://luma.com/ProjectLatte"
-    }
-   ],
-   "also": [
-    {
-     "channel": "link_in_bio",
-     "value": "https://hoo.be/projectlatte/share.png",
-     "from": "https://hoo.be/projectlatte",
-     "checked": "2026-12-01"
-    },
-    {
-     "channel": "link_in_bio",
-     "value": "https://hoo.be/signup",
-     "from": "https://hoo.be/projectlatte",
-     "checked": "2026-12-01"
-    },
-    {
-     "channel": "link_in_bio",
-     "value": "https://hoo.be/careers",
-     "from": "https://hoo.be/projectlatte",
-     "checked": "2026-12-01"
     }
    ],
    "misses": {
@@ -15247,5 +15262,5 @@
    }
   }
  ],
- "read_at": "2026-12-01T23:22:23.490Z"
+ "read_at": "2026-12-02T00:22:00.662Z"
 }
