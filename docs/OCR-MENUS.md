@@ -188,3 +188,30 @@ The two dates that differ from the event are what the flyers print, not misreads
 The 37 dated pictures came from Eventbrite (19), ma.to (17, Instagram copies) and allevents (1, the picture an event listed on ma.to also carries). Brands post their drinks on separate menu slides or in captions much more than on the flyer a finder shows, so finder flyers give dates, not menus; the Graph read's menu-slide reason (rung 4) is the better source of event menus.
 
 Two rules came out of this sample: a printed year more than a year before or two after the post's is a misread (a "12/05/26" flyer read as 2086; now dropped), and an event menu needs three names or more (Dream Tea NYC's tin labels "A Custom Tea Blend for Tea Time" gave "tea blend, tea time"; now refused).
+
+## Round 4: hashtag posts and the place a picture prints (2026-12-01)
+
+Code: `hashtagOcrReason`, `placeFromReading` and `PLACE_ONLY` in `ingest/lib/ocr.js`; in `ingest/lib/hashtags.js` the harvest's item path only (after `analyze` makes an item, before `processItems`), plus the reader's setup and close around the tag loop; tag planning, the 30-a-week accounting and `recordYield` are untouched. Tests: `test/ocr-hashtags.test.js`.
+
+- **No Graph call is added.** The harvest's `recent_media` and `top_media` reads already return `media_url`; the picture is fetched from that address, read in memory and dropped. The test runs one harvest with the reader on and one with it off and counts the same Graph calls.
+- **Which posts.** Only posts the harvest already keeps as items (a matcha post with a brand and a US place, not a recap). A video post has no picture in hashtag media (no thumbnail field: asking for one fails the whole call), so only photos and carousels (the first picture) are read.
+  - Caption names no explicit date: date, place and drinks are read; `raw.validation = "ocr"` and `raw.ocr` only when the date comes from the picture.
+  - Caption names a date but its place came from a hashtag or the account's home: the place the picture prints (`PLACE_ONLY`); no validation.
+  - Caption names both and points at a menu it does not list: the drinks (`MENU_ONLY`).
+- **Caps.** The harvest has its own share: 10 pictures and 60 s a run (`HASHTAG_OCR`), on top of the account reads' 15 and 120 s. `WATCH_OCR=0` or `postOcr: null` turns it off. Its counts come back on the harvest's result as `stats.ocr` (`considered`, `read`, `dated`, `places`, `menus`, ...); `ingest/watch.js` does not print them yet.
+- **`raw.ocr_place`** (account posts and hashtag posts alike): when the caption prints no street address, the first trusted row of the picture that is a street address (the extractor's `parseAddress`, on a capitalised copy of an all-caps row), a Utah-style grid address ("125 W 7200 S"), a "City, ST 12345" line, or a venue line led by @, "at", "location:" or "where:"; the row after joins when it carries the city and state, and a row ends at its ZIP. Never a time ("at 5pm"), never a row read under 80%. It is the line as the picture prints it; nothing is looked up.
+- Fixture: `test/fixtures/ocr/ponderosa-peppermint-matcha.jpg`, the Ponderosa Joint-Use Library's "Peppermint Matcha Workshop" flyer as allevents.in lists it. Through a whole harvest: `ocr.dates` has 2026-12-01 ("Tuesday, December 1st at 5:00pm"), `ocr_place` "240 E. Orangewood Ave., Anaheim, CA 92802", the same Graph calls as with the reader off.
+
+### The 34 held hashtag rows (validation-gate's list, 2026-12-01)
+
+31 held for no printed date and 3 for no printed place, from 27 posts (some posts made two rows). Read from their shortcodes (an Instagram media id carries its creation time) and their URLs, at 2026-12-02 01:37Z:
+
+| | Posts | Rows |
+|---|--:|--:|
+| Reels (video: no picture in hashtag media, cannot be read) | 14 | 17 |
+| Photo posts (readable) | 13 | 17 |
+| ... within `recent_media`'s 24 h window | 1 | 2 |
+| ... within 48 h | 8 | 11 |
+| ... caption reads like a flyer (a workshop, "December is looking festive at ...", "popping up at Matcha Fest", "we are back on December 5th at ...") | 8 | 11 |
+
+So on the next harvest of their tags, 1 post (Matcha House, 2 rows) is surely in the window; the others come back only if `top_media` still carries them. The step's real yield is ahead: every new photo post the harvest keeps is read the first time it is seen, so a flyer that prints its date no longer becomes a held row.
