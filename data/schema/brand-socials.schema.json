@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "brand-socials.schema.json",
+  "title": "Brand socials",
+  "description": "data/brand-socials.json: one record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js (docs/BRAND-SOCIALS.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["note", "updated", "brands"],
+  "properties": {
+    "note": { "type": "string" },
+    "updated": { "type": "string" },
+    "read_at": { "type": ["string", "null"], "description": "When the last read pass (tools/brand-socials.js --read) finished." },
+    "brands": { "type": "array", "items": { "$ref": "#/$defs/brand" } }
+  },
+  "$defs": {
+    "proof": {
+      "type": "string",
+      "description": "Where the channel is printed: an http(s) URL of a public page, graph:website / graph:bio / graph:username (the account's Instagram Graph profile fields as the watch last read them), or data/sources.json / data/watchlist.json (a row an earlier lane checked by hand).",
+      "pattern": "^(https?://|graph:(website|bio|username)$|data/(sources|watchlist)\\.json$)"
+    },
+    "day": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "from", "checked"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1, "description": "A handle (instagram, tiktok, mato slug) or a URL (website, link_in_bio, eventbrite organizer page, luma calendar page, newsletter)." },
+        "from": { "$ref": "#/$defs/proof" },
+        "checked": { "$ref": "#/$defs/day" },
+        "ics": { "type": "string", "description": "luma only: the calendar's public ICS feed." },
+        "name": { "type": "string", "description": "The name the finder page gives the organizer, calendar or venue." }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "brand", "source_id", "city", "state", "status", "channels"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^([a-z0-9]+(-[a-z0-9]+)*|(ig|tt):[a-z0-9._]+)$", "description": "The data/sources.json id, or ig:<handle> / tt:<handle> for a watch-list account with no source row." },
+        "brand": { "type": "string", "minLength": 1 },
+        "source_id": { "type": ["string", "null"] },
+        "city": { "type": ["string", "null"] },
+        "state": { "type": ["string", "null"] },
+        "status": { "type": "string", "description": "source, source-inactive, or the watch-list status of the account (watching, candidate, unreadable, dropped)." },
+        "channels": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "instagram": { "$ref": "#/$defs/channel" },
+            "tiktok": { "$ref": "#/$defs/channel" },
+            "website": { "$ref": "#/$defs/channel" },
+            "link_in_bio": { "$ref": "#/$defs/channel" },
+            "eventbrite": { "$ref": "#/$defs/channel" },
+            "luma": { "$ref": "#/$defs/channel" },
+            "mato": { "$ref": "#/$defs/channel" },
+            "newsletter": { "$ref": "#/$defs/channel" }
+          }
+        },
+        "also": {
+          "type": "array",
+          "description": "A second value for a channel (another site, another handle a page links): kept, never silently dropped.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["channel", "value", "from", "checked"],
+            "properties": {
+              "channel": { "enum": ["instagram", "tiktok", "website", "link_in_bio", "eventbrite", "luma", "mato", "newsletter"] },
+              "value": { "type": "string" },
+              "from": { "$ref": "#/$defs/proof" },
+              "checked": { "$ref": "#/$defs/day" }
+            }
+          }
+        },
+        "leads": {
+          "type": "array",
+          "description": "Finder pages not yet resolved to an organizer, calendar or venue (an Eventbrite event, a Luma page, a MATO event) and other ticket links (Partiful, Posh).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "url", "from"],
+            "properties": {
+              "kind": { "enum": ["eventbrite_event", "luma_page", "mato_event", "lead"] },
+              "url": { "type": "string" },
+              "from": { "$ref": "#/$defs/proof" },
+              "checked": { "$ref": "#/$defs/day" },
+              "result": { "type": "string" }
+            }
+          }
+        },
+        "misses": {
+          "type": "object",
+          "description": "Finder looked for and not found: channel -> {checked, where[]} (the pages read, or the reason none could be).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["checked", "where"],
+            "properties": { "checked": { "$ref": "#/$defs/day" }, "where": { "type": "array", "items": { "type": "string" } } }
+          }
+        },
+        "read": {
+          "type": "object",
+          "description": "Pages the read pass fetched for this brand: url -> {status, checked} (status is the HTTP code, 0 for no answer, or 'robots' when robots.txt closes it).",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "checked"],
+            "properties": { "status": { "type": ["integer", "string"] }, "checked": { "$ref": "#/$defs/day" } }
+          }
+        }
+      }
+    }
+  }
+}

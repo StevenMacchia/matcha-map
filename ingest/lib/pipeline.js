@@ -4,17 +4,28 @@ import { endedOccurrences, readSeries } from "./series.js";
 import { extract, richFields } from "./extract.js";
 import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
+import { validationFor, gateEvents } from "./validate.js";
 import { SITE_ORDER } from "./sites/common.js";
-import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS } from "./write.js";
+import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS, holdForReview, readOverridesFile } from "./write.js";
 import { readerOf, readerOfRaw } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
 // One RawItem -> geocode-ready candidates for a source.
-export async function itemToCandidates(raw, source, now, handle) {
+export async function itemToCandidates(raw0, source, now, handle) {
+  // A post whose picture was read (ocr-menus lane, ingest/lib/ocr.js: raw.validation "ocr", raw.ocr_text the trusted lines of the
+  // picture) is read with its caption and those lines together; validate.js marks a date "ocr" only when raw.ocr.dates holds its day.
+  const raw = raw0.validation === "ocr" && raw0.ocr_text ? { ...raw0, text: [raw0.text, raw0.ocr_text].filter(Boolean).join("\n") } : raw0;
   let cands = extract(raw, { source, now });
+  const ruleDays = new Set(cands.map((c) => String(c.start).slice(0, 10)));
   cands = await improve(cands, raw, { now });
-  const rich = richFields(raw, source);
+  // validated_by (ingest/lib/validate.js, docs/VALIDATION.md): what prints this date, or the reason it is held for a person.
+  // A day the model added that the rules did not read is held.
+  cands = cands.map((c) => {
+    const d = ruleDays.has(String(c.start).slice(0, 10)) ? c : { ...c, date_from: "model", range: false };
+    return { ...d, ...validationFor(raw0, source, d) }; // the item as posted: its caption alone, the picture text in raw0.ocr_text
+  });
+  const rich = richFields(raw0, source); // card fields from the caption as posted (the OCR lane hands menus over separately)
   const mato = isMatoSource(source.id, source);
   // Rule readings of the text win; a quote-checked model reading (llm.js) fills what they left empty.
   const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || null, hours: rich.hours || c.hours || null, menu: rich.menu.length ? rich.menu : c.llm_menu || [] });
@@ -82,6 +93,13 @@ export async function finalize(candidates, { now, geocoder, fetcher = null, live
   let decay = {};
   try { decay = JSON.parse(fs.readFileSync("data/decay.json", "utf8")); } catch { /* first run */ }
   const merged = mergeEvents(existing, final, { now, liveSourceIds, decay, sourceIds });
+  // The publish gate (ingest/lib/validate.js): only validated events go on; held upcoming ones go to the review folder with the reason.
+  const gate = gateEvents(merged.events, { now, overrides: readOverridesFile() });
+  merged.events = gate.publish;
+  merged.held = gate.held;
+  merged.stats.held = gate.held.length;
+  merged.stats.heldWhy = gate.held.reduce((m, h) => ({ ...m, [h.reason]: (m[h.reason] || 0) + 1 }), {});
+  if (!dry) holdForReview(gate.held, { now });
   if (!dry) {
     if (fetcher) {
       merged.images = await downloadImages(merged.events, { fetcher });

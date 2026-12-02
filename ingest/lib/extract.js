@@ -15,6 +15,26 @@ const RE_NUM = /(?<![\d/$.:])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?:\s*[-–
 const RE_REL = /\b(today|tonight|tomorrow|this weekend|next weekend|(?:this|next|on)?\s*(?:sun|mon|tues|wednes|thurs|fri|satur)day(?!s))\b/gi;
 // Holidays and sale days that carry a weekday's name: not a relative date.
 const NAMED_DAY = /\b(?:black\s+friday|good\s+friday|cyber\s+monday|giving\s+tuesday|fat\s+tuesday|small\s+business\s+saturday)\b/gi;
+// A weekday range ("Tuesday to Friday", "Wed-Sat", "Mon thru Fri") and a weekday right after "hours": a schedule. ("open Saturday" alone
+// stays a date: a pop-up says that too.)
+const WD_NAME = "(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?\\.?";
+const WEEKDAY_RANGE = new RegExp(`\\b${WD_NAME}\\s*(?:-|\\u2013|\\u2014|to|through|thru)\\s*${WD_NAME}(?![a-z])`, "gi");
+const OPEN_HOURS = new RegExp(`\\bhours?\\s*[:\\-]?\\s*${WD_NAME}(?![a-z])`, "gi");
+// A numeric "m/d" that is a recipe measure or a rating, not a date (accuracy-audit, 2026-12-01: Caribe & Co's and More Than Matcha's
+// recipe reels became Jan 2, Jan 4, Jan 8 and Mar 4 from 1/2, 1/4, 1/8 and 3/4; "nexo cafe perfect matcha 4/5" became April 5).
+const FRACTIONS = new Set(["1/2", "1/3", "2/3", "1/4", "3/4", "1/8", "3/8", "5/8", "7/8"]);
+const UNIT_AFTER = /^\s*(?:cups?|c\.?(?![a-z])|tsp|tbsp|teaspoons?|tablespoons?|oz|ounces?|fl\.?\s*oz|ml|l(?![a-z])|liters?|shots?|scoops?|pumps?|lbs?|pounds?|g(?![a-z])|grams?|kg|inch(?:es)?|in\.(?![a-z])|stars?|out of|rating|⭐|★)/i;
+const RATING_BEFORE = /\b(?:rate[sd]?|rating|ratings|score[sd]?|scored|perfect|overall|verdict|review|taste|tastes|flavou?r|sweetness|texture|honestly|solid|easily|would give|i give|gave it)\b[^.!?\n\d]{0,24}$/i;
+const DATE_CONTEXT_BEFORE = new RegExp(`(?:\\b${WD_NAME}|\\bon|\\bdate|\\bdates|\\bthrough|\\buntil|\\bthru|\\bfrom|\\bopen)[\\s,:]*$`, "i");
+export function notNumericDate(text, m) {
+  const md = `${+m[1]}/${+m[2]}`;
+  const after = text.slice(m.index + m[0].length, m.index + m[0].length + 14);
+  const before = text.slice(Math.max(0, m.index - 40), m.index);
+  if (UNIT_AFTER.test(after)) return true;
+  if (!m[3] && (+m[2] === 5 || +m[2] === 10) && +m[1] <= +m[2] && (RATING_BEFORE.test(before) || /^\s*(?:\/|stars?|⭐|★)/.test(after))) return true;
+  if (!m[3] && !m[4] && FRACTIONS.has(md) && !DATE_CONTEXT_BEFORE.test(before) && !/^\s*(?:@|at\s|\d{1,2}(?::\d\d)?\s*(?:am|pm))/i.test(after)) return true;
+  return false;
+}
 // A date with no year that lands more than this many days ahead of the post is last season's (a July date read in November rolled to next July).
 export const DEFAULT_MAX_AHEAD_DAYS = 150;
 
@@ -59,6 +79,9 @@ export function findDates(text, ref) {
     if (d2 && validMD(mo, d2) && d2 > d1) {
       if (isList(sep) || d2 - d1 > 6) dates.push({ y, mo, d: d2, inferred: !yr });
       else for (let d = d1 + 1; d <= d2; d++) dates.push({ y, mo, d, inferred: !yr });
+      // A range of three days or more ("Dec 1-6", "Dec 1 - 12") names a span, not each day a pop-up is there (docs/VALIDATION.md):
+      // its days are marked so the publish gate holds them for a person. Two days ("Dec 5-6") and lists ("Dec 5 & 7") name each day.
+      if (!isList(sep) && d2 - d1 >= 2) for (const x of dates) x.range = true;
     }
     return { dates };
   };
@@ -76,6 +99,7 @@ export function findDates(text, ref) {
     if (!free(m.index, m.index + m[0].length)) continue;
     const mo = +m[1], d = +m[2];
     if (!validMD(mo, d)) continue;
+    if (notNumericDate(text, m)) continue;
     let yr = m[3] ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : null;
     const r = make(mo, d, "-", m[4] ? +m[4] : null, yr);
     if (r) push(m, r.dates, "num");
@@ -84,10 +108,14 @@ export function findDates(text, ref) {
   // Recurring talk ("every Saturday", "weekly") is not one dated event.
   if (!found.length && !RECURRING.test(text)) {
     const named = [...text.matchAll(NAMED_DAY)].map((n) => [n.index, n.index + n[0].length]);
+    // Opening hours are a schedule, never a date (accuracy-audit, 2026-12-01): "open Tuesday to Friday 7am–4pm and weekends 9am–5pm"
+    // put Jane's Matcha on Tue Dec 1 and Fri Dec 4, "Opened Wednesday-SAT 11-4.00pm!" put Bearly Awake on Wed Dec 2.
+    const hours = [...text.matchAll(WEEKDAY_RANGE), ...text.matchAll(OPEN_HOURS)].map((n) => [n.index, n.index + n[0].length]);
     for (const m of text.matchAll(RE_REL)) {
       if (/every\s*$/i.test(text.slice(Math.max(0, m.index - 8), m.index))) continue;
       // "Black Friday weekend" names a sale, not the next Friday (2026-11-29: it put a Saikō pop-up on Dec 4 that nobody announced).
       if (named.some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue;
+      if (hours.some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue;
       const w = m[1].trim().toLowerCase();
       const dow = dowOf(ref);
       let date, kind = "rel";
@@ -178,10 +206,68 @@ function findVenue(text, own) {
     const h = m[1].replace(/\.+$/, "");
     if (!ownSet.has(h.toLowerCase())) return { venue: "@" + h, kind: "mention" };
   }
-  const at = /\bat\s+((?:[A-Z][\w'&.-]*)(?:\s+(?:&\s+)?[A-Z][\w'&.-]*){0,3})/.exec(text);
+  const at = new RegExp(RE_AT.source).exec(text);
   if (at && !NOT_VENUE.test(at[1]) && !/^\d/.test(at[1])) return { venue: at[1].replace(/[.,]$/, ""), kind: "at" };
   return null;
 }
+
+// Every place a text names, with its position: @mentions that are not the source's own, "at Capitalized Words", street addresses.
+// A month or weekday word ends the name: "at Village District Dec 5" is Village District.
+const RE_AT = new RegExp(`\\bat\\s+((?:[A-Z][\\w'&.-]*)(?:\\s+(?:&\\s+)?(?!${MON}\\b|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\\b)[A-Z][\\w'&.-]*){0,3})`, "g");
+function placesIn(text, own) {
+  const ownSet = new Set((own || []).filter(Boolean).map((h) => h.toLowerCase()));
+  const out = [];
+  for (const m of text.matchAll(/(?<![\w.])@([A-Za-z0-9._]{2,30})/g)) {
+    const h = m[1].replace(/\.+$/, "");
+    if (!ownSet.has(h.toLowerCase())) out.push({ venue: "@" + h, index: m.index, end: m.index + m[0].length, key: h.toLowerCase() });
+  }
+  for (const m of text.matchAll(RE_AT)) {
+    if (NOT_VENUE.test(m[1]) || /^\d/.test(m[1])) continue;
+    const v = m[1].replace(/[.,]$/, "");
+    out.push({ venue: v, index: m.index, end: m.index + m[0].length, key: v.toLowerCase().replace(/[^a-z0-9]+/g, "") });
+  }
+  for (const m of text.matchAll(new RegExp(RE_ADDR.source, "g"))) out.push({ addr: parseAddress(text.slice(m.index)), index: m.index, end: m.index + m[0].length, key: m[0].toLowerCase().replace(/[^a-z0-9]+/g, "") });
+  return out;
+}
+
+// A post with several stops ("an indoor session at Nail Serenity on Thursday December 3 ... followed by three dates at Maynard Crossing:
+// Friday December 4, Saturday December 5, Sunday December 6"): each date takes the place nearest to it, before or after, up to the
+// neighbouring dates; a date with none takes the previous date's (a list under one place). accuracy-audit, 2026-12-01: amatō, Shōgun,
+// Celeste, Mellobun and Caribe gave every date the first stop.
+function placeNear(text, places, g, prevEnd, nextStart) {
+  const lo = Math.max(prevEnd, g.start - 80), hi = Math.min(nextStart, g.end + 140);
+  let best = null, bestDist = Infinity;
+  for (const p of places) {
+    if (p.index >= g.end && p.end <= hi) { const d = p.index - g.end; if (d < bestDist) { best = p; bestDist = d; } }
+    else if (p.end <= g.start && p.index >= lo) { const d = g.start - p.end; if (d < bestDist) { best = p; bestDist = d; } }
+  }
+  if (!best) return null;
+  // The venue and the street of the side the nearest place sits on.
+  const side = best.index >= g.end ? text.slice(g.end, hi) : text.slice(lo, g.start);
+  const inSide = places.filter((p) => (best.index >= g.end ? p.index >= g.end && p.end <= hi : p.end <= g.start && p.index >= lo));
+  const v = best.venue ? best : (best.index >= g.end ? inSide.find((p) => p.venue) : [...inSide].reverse().find((p) => p.venue));
+  return { venue: v ? v.venue : "", addr: best.addr || parseAddress(side) };
+}
+
+// The time an Instagram post was made, from its shortcode (the media id's high bits are milliseconds since 2011-08-24): the upload time,
+// hours before a scheduled post goes out, so it gives a year-less date its year (accuracy-audit, 2026-12-01: posts with no timestamp
+// were read against the day of the run and rolled into 2027) but never places a relative day. null when the URL is not a post.
+const SHORTCODE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+export function postTimeOf(url) {
+  const m = /instagram\.com\/(?:[A-Za-z0-9_.]+\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]{8,12})(?:[/?#]|$)/.exec(String(url || ""));
+  if (!m) return null;
+  let n = 0n;
+  for (const ch of m[1]) n = n * 64n + BigInt(SHORTCODE.indexOf(ch));
+  const ms = Number(n >> 23n) + 1314220021721;
+  return Number.isFinite(ms) && ms > Date.UTC(2012, 0, 1) && ms < Date.now() + 86400000 ? new Date(ms).toISOString() : null;
+}
+
+// A post about a sale, a giveaway or a drink leaving the menu, with no pop-up words, announces no event (accuracy-audit, 2026-12-01:
+// "Take 25% off ... until 11:59 p.m. ET today", "Our biggest sale yet is here", "MATCHAFEST GA TICKETS GIVEAWAY!", "until the
+// Lemon-Huckleberry Matcha Sour leaves the menu"). The pop-up words are write.js POPUP_INTENT's.
+const NOT_AN_EVENT = /\b\d{1,2}\s?%\s*off\b|\bsale\b|\bgiveaway\b|\bwinners?\b|\bleaves? the menu\b|\blast day to (?:order|get|grab)\b|\bpre-?orders? (?:close|end)/i;
+const POPUP_WORDS = /pop[\s-]?ups?\b|\bmarket\b|\bvendors?\b|\bbooth\b|\bstand\b|\bcart\b|catch us|find us|we['’]?ll be at|\bserving\b|come by|this weekend at/i;
+export const notAnEventPost = (text) => NOT_AN_EVENT.test(text) && !POPUP_WORDS.test(text);
 
 const CONF = ["unsure", "likely", "confirmed"];
 const capConf = (c, max) => (CONF.indexOf(c) > CONF.indexOf(max) ? max : c);
@@ -201,9 +287,11 @@ export function extract(raw, ctx = {}) {
   const homeTz = (country !== "US" && sourceTz(source, country)) || tzFor({ state: source.home_state, city: source.home_city }) || "America/New_York";
   const text = String(raw.text || "").replace(/\s+/g, " ").trim();
   const hints = raw.hints || {};
-  const ref = refDate(raw.published_at || now, homeTz);
+  // The post's day: its timestamp, else (a pasted or searched post) the time its shortcode carries, for the year of a year-less date only.
+  const ref = refDate(raw.published_at || postTimeOf(raw.source_url) || now, homeTz);
   const today = refDate(now, homeTz);
   const own = [source.instagram, source.tiktok];
+  if (!hints.start && notAnEventPost(text)) return [];
 
   // Where: hints win, then text.
   let place = hints.venue ? splitPlace(hints.venue) : { venue: null, city: null, state: null };
@@ -217,26 +305,34 @@ export function extract(raw, ctx = {}) {
   if (country !== "US") state = null; // outside the US the admin-1 region is not a state
   if (!city || (!state && country === "US")) { city = source.home_city || null; state = country === "US" ? source.home_state || null : null; cityInferred = true; }
   const tz = hints.tz || (country !== "US" ? homeTz : tzFor({ city, state }) || homeTz);
+  const postAddr = addr, postVenue = venue, postCity = city, postState = state;
 
   // When: hints give an exact start; otherwise read dates and times from text.
   const slots = [];
   if (hints.start) {
-    slots.push({ start: hints.start, end: hints.end || null, all_day: !!hints.all_day, explicit: true, timed: !hints.all_day, rel: false });
+    slots.push({ start: hints.start, end: hints.end || null, all_day: !!hints.all_day, explicit: true, timed: !hints.all_day, rel: false, from: "hint", quote: null, range: false });
   } else {
     const dates = findDates(text, ref);
     const globalTime = dates.length === 1 ? findTime(text) : null;
+    // Several dates and more than one place in the text (no place hint): each date reads its own place (placeNear).
+    const places = !hints.venue && !hints.address && dates.length > 1 ? placesIn(text, own) : [];
+    const multi = new Set(places.map((p) => p.key)).size > 1;
+    let carry = null;
     dates.forEach((g, i) => {
       const after = text.slice(g.end, dates[i + 1] ? dates[i + 1].start : g.end + 140);
       const before = text.slice(Math.max(i ? dates[i - 1].end : 0, g.start - 50), g.start);
       const t = findTime(after) || findTime(before) || globalTime;
+      let near = null;
+      if (multi) { near = placeNear(text, places, g, i ? dates[i - 1].end : 0, dates[i + 1] ? dates[i + 1].start : text.length) || carry || { venue: "", addr: null }; carry = near.venue || near.addr ? near : carry; }
       for (const d of g.dates) {
         // Stale-page guard: a year-less date far ahead is more likely last season's.
         if (d.inferred && cmpDays(d, ref) > (raw.maxAheadDays || DEFAULT_MAX_AHEAD_DAYS)) continue;
         const rel = ["rel", "weekday", "weekend"].includes(g.kind);
         // A relative word ("tomorrow", "this Saturday") resolves against the post date (raw.published_at). Without a trusted post date
-        // (raw.noRelative) it is not used; and a relative day that resolves before today is a past post, never an event.
-        if (rel && (raw.noRelative || cmpDays(d, today) < 0)) continue;
-        const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend" };
+        // (raw.noRelative, or no raw.published_at at all: a paste or a page read against the day of the run) it is not used; and a
+        // relative day that resolves before today is a past post, never an event.
+        if (rel && (raw.noRelative || !raw.published_at || cmpDays(d, today) < 0)) continue;
+        const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend", from: rel ? "relative" : "explicit", quote: text.slice(g.start, g.end), range: !!d.range, place: near };
         if (t) {
           slots.push({ ...base, start: zonedIso(tz, d.y, d.mo, d.d, t.start.h, t.start.mi), end: t.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null, all_day: false });
         } else {
@@ -252,13 +348,20 @@ export function extract(raw, ctx = {}) {
   for (const s of slots) {
     if (seen.has(s.start)) continue;
     seen.add(s.start);
+    // A multi-stop post: this date's own place (its street's city and state when it prints them), else the post's.
+    const addr = s.place ? s.place.addr : postAddr;
+    const venue = s.place ? s.place.venue : postVenue;
+    const ownCity = !!(s.place?.addr?.city && s.place.addr.state);
+    const city = ownCity ? s.place.addr.city : postCity;
+    const state = ownCity ? s.place.addr.state : postState;
+    const ci = ownCity ? false : cityInferred;
     const hasAddr = !!(addr && addr.address);
     let conf;
-    if (s.explicit && s.timed && hasAddr && !cityInferred) conf = "confirmed";
-    else if (s.explicit && (s.timed || hasAddr || (venue && !cityInferred))) conf = "likely";
+    if (s.explicit && s.timed && hasAddr && !ci) conf = "confirmed";
+    else if (s.explicit && (s.timed || hasAddr || (venue && !ci))) conf = "likely";
     else conf = "unsure";
     if (s.rel) conf = capConf(conf, s.weak ? "unsure" : "likely");
-    if (!hasAddr && cityInferred && !(hints.start && venue)) conf = "unsure";
+    if (!hasAddr && ci && !(hints.start && venue)) conf = "unsure";
     const title = hints.title || (venue ? `${source.brand || "Matcha"} pop-up at ${venue.replace(/^@/, "")}` : `${source.brand || "Matcha"} pop-up`);
     out.push({
       title: title.slice(0, 120),
@@ -266,7 +369,10 @@ export function extract(raw, ctx = {}) {
       venue: venue || "", address: addr?.address || "",
       city: city || "", state: country === "US" ? state || "" : null, country, zip: addr?.zip || null,
       source_url: raw.source_url, confidence: conf, extracted_by: "rule",
-      cityInferred, hasAddress: hasAddr, timed: s.timed,
+      cityInferred: ci, hasAddress: hasAddr, timed: s.timed,
+      // Where the date came from, for the publish gate (ingest/lib/validate.js): "hint" (a finder's structured start), "explicit"
+      // (a month and day or a numeric date printed in the text), "relative" (a weekday or "tomorrow" read against the post date).
+      date_from: s.from, date_quote: s.quote, range: s.range,
     });
   }
   return out;

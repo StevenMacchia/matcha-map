@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { SOCIAL_POST, postsFrom } from "./extract.js";
+import { SOCIAL_POST, postsFrom, postTimeOf } from "./extract.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { PLACEHOLDER_VENUE, tidyCity } from "./names.js";
@@ -11,6 +11,8 @@ import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
+import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
+import { toItem, writeReview } from "./review.js";
 import { readerOf, markValidated } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
@@ -40,7 +42,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "hold"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -58,7 +60,19 @@ export function clean(e) {
   o.menu = (Array.isArray(o.menu) ? o.menu : []).slice(0, 8);
   o.series = o.series && typeof o.series === "object" && o.series.id ? o.series : null; // a recurring pop-up's record (ingest/lib/series.js)
   o.evidence = [...new Set((Array.isArray(o.evidence) ? o.evidence : []).filter((u) => String(u || "").startsWith("http")))].slice(0, 8);
-  return o;
+  // What prints the date (ingest/lib/validate.js): validated_by is one of caption, ocr, finder, manual with validated_from its URL; all
+  // three keys are absent when the event is not validated (the trust lane's contract: absent means not validated).
+  // hold: why an unvalidated event is held for a person; never on a validated one, and never written to data/events.json (gateEvents).
+  const v = withValidation(o, o);
+  if (isValidated(v) || !v.hold) delete v.hold;
+  return v;
+}
+
+// The validation a merged record keeps: a fresh reading of the same page decides (its text is what the page says now); a validation
+// from another page stands when the fresh reading has none.
+export function keptValidation(prev, c) {
+  if (isValidated(c)) return validationOf(c);
+  return isValidated(prev) && prev.validated_from !== String(c.source_url || "").split("#")[0] ? validationOf(prev) : {};
 }
 
 // MATO finds: the slug is nearly always the brand's own handle, so they are pop-ups, unless the title says class, workshop, meetup, tasting, 101 or club.
@@ -136,7 +150,12 @@ export const NETWORKING = /^\s*matcha\s*\+\s*meetup\b/i;
 export function keepEvent(e, { sourceIds = null } = {}) {
   if (dropped(e.id)) return false;
   if (NETWORKING.test(String(e.title || ""))) return false; // the "Matcha + Meetup" networking series is not a pop-up (docs/LANES.md)
-  if (STALE_YEAR.test(String(e.source_url || "")) && e.extracted_by === "rule" && e.first_seen && Date.parse(e.start) - Date.parse(e.first_seen) > 150 * 86400000) return false; // a caption date with no year rolled to next year // the "Matcha + Meetup" networking series is not a pop-up (docs/LANES.md)
+  // A caption date with no year rolled to next year: more than 150 days after the post was made (its shortcode's time; accuracy-audit,
+  // 2026-12-01: Tea Pulse NYC's Mar 12, 2026 post showed Mar 7, 2027), or, when the URL carries none, after the day we first saw it.
+  if (STALE_YEAR.test(String(e.source_url || "")) && e.extracted_by === "rule") {
+    const from = postTimeOf(e.source_url) || e.first_seen;
+    if (from && Date.parse(e.start) - Date.parse(from) > 150 * 86400000) return false;
+  }
   if (!keepMatoEvent(e)) return false;
   // Site and web finds (pseudo sources) must name matcha as the point: hotel, craft-class and generic listings go (ingest/lib/quality.js).
   if (isPseudoId(e.source_id) && !judge(e).keep) return false;
@@ -150,6 +169,8 @@ export function keepEvent(e, { sourceIds = null } = {}) {
 }
 
 const SITE_LISTING = /^(eventbrite|allevents|meetup):/;
+// One event per page: the page's own date is the event's date.
+export const EVENT_PAGE = /^https?:\/\/(?:www\.)?(?:eventbrite\.[a-z.]+\/e\/|ma\.to\/event\/|(?:luma\.com|lu\.ma)\/(?!calendar|user|discover|explore)[\w-]+\/?$|meetup\.com\/[^/]+\/events\/\d+|allevents\.in\/[^/]+\/[^/]+\/\d+)/i;
 // Soften what is probably wrong without dropping it: a placeholder venue ("Cafe of the day") is blanked and the event marked
 // unsure; a listing whose only matcha word sits inside a long run of vendor names is an organizer event, unsure.
 export function tidy(e) {
@@ -190,14 +211,21 @@ export function mergeEvents(existing, candidates, { now = new Date(), liveSource
     seenThisRun.add(id);
     const merged = { ...(prev || {}), ...c, id, first_seen: prev ? prev.first_seen : nowIso, last_seen: nowIso, via: c.via || prev?.via || null };
     if (prev) carryRich(merged, prev, c);
+    if (prev) { const v = keptValidation(prev, c); for (const k of VFIELDS) delete merged[k]; Object.assign(merged, v); }
     if (prev && prev.status === "cancelled") merged.status = "cancelled";
     byId.set(id, clean(merged));
     delete newDecay[id];
     if (prev) stats.updated++; else stats.added++;
   }
 
+  // An event page read this run (one event per URL: an Eventbrite, Luma, ma.to, Meetup or AllEvents event) that no longer prints a held
+  // row's day: the listing moved, and the old row goes at once (accuracy-audit, 2026-12-01: "Matcha & Movement with Tea" now prints
+  // Tuesday, December 22, the row said Dec 15; the id holds the day, so a moved date was a second row).
+  const pageDays = new Map();
+  for (const id of seenThisRun) { const e = byId.get(id); if (e && EVENT_PAGE.test(String(e.source_url || ""))) (pageDays.get(e.source_url) || pageDays.set(e.source_url, new Set()).get(e.source_url)).add(String(e.start).slice(0, 10)); }
   const out = [];
   for (const [id, e0] of byId) {
+    if (!seenThisRun.has(id) && pageDays.has(e0.source_url) && !pageDays.get(e0.source_url).has(String(e0.start).slice(0, 10)) && Date.parse(e0.start) >= nowMs - DAY) { stats.moved = (stats.moved || 0) + 1; delete newDecay[id]; continue; }
     const e = { ...e0 };
     // Unseen for 14+ days from a live source: one step down per 14 days.
     if (!seenThisRun.has(id) && live.has(e.source_id) && e.extracted_by !== "manual") {
@@ -254,10 +282,27 @@ export function snapApprox(events, lookup = findCity) {
   return { events: out, moved };
 }
 
-// Write data/events.json (every event, each with validated: true|false, for review and the posting kit) and site/data/events.json,
-// the published copy the map and every page generator read: only the validated events (ingest/lib/validated.js).
-export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json" } = {}) {
-  events = markValidated(snapApprox(applyCityOverrides(events).events).events);
+// data/overrides.json as an object ({} when missing or broken).
+export function readOverridesFile(p = "data/overrides.json") {
+  try { const o = JSON.parse(fs.readFileSync(p, "utf8")); return o && typeof o === "object" ? o : {}; } catch { return {}; }
+}
+
+// Held events (gateEvents) -> today's review file, each with its reason and id in notes ("held: <reason> (id <id>)") and in hold.
+// review.js promote never publishes an item with a hold; a person settles it (data/review/settled.json) or validates it by hand.
+export function holdForReview(held, { now = new Date(), dir = "data/review" } = {}) {
+  if (!held.length) return null;
+  const items = held.map(({ event: e, reason }) => { const i = toItem(e); return { ...i, hold: reason, notes: [i.notes, `held: ${reason} (id ${e.id})`].filter(Boolean).join("; ") }; });
+  return writeReview(items, { now, dir });
+}
+
+// Write data/events.json and site/data/events.json. First the publish gate (ingest/lib/validate.js, docs/VALIDATION.md): only an event
+// with validated_by is written; an unvalidated upcoming one goes to the review folder beside dataPath instead (reviewDir; null: nowhere).
+// Then the trust lane's predicate (ingest/lib/validated.js): data/events.json keeps every gated event with validated: true|false, and
+// site/data/events.json, the published copy the map and every page generator read, only the validated ones.
+export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json", reviewDir = path.join(path.dirname(dataPath), "review") } = {}) {
+  const gate = gateEvents(events, { now, overrides: readOverridesFile(path.join(path.dirname(dataPath), "overrides.json")) });
+  if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
+  events = markValidated(snapApprox(applyCityOverrides(gate.publish).events).events);
   const generated = new Date(now).toISOString();
   const body = JSON.stringify({ generated, events }, null, 2) + "\n";
   const published = JSON.stringify({ generated, events: events.filter((e) => e.validated) }, null, 2) + "\n";
@@ -278,5 +323,13 @@ export function readEvents(dataPath = "data/events.json") {
   let sources = [];
   try { sources = JSON.parse(fs.readFileSync(path.join(path.dirname(dataPath), "sources.json"), "utf8")); } catch { /* none */ }
   const byId = new Map(sources.map((s) => [s.id, s]));
-  return events.map((e) => migrateEvent(e, byId.get(e.source_id) || null));
+  // An event stored before the gate has no validated_by: it is classified from its stored fields (validate.js legacyValidation), the
+  // rule every run applies until the writer stores the result (main's data is gated on its next run). Hand validations in
+  // data/overrides.json are applied by the gate (gateEvents), like drops.
+  const spread = spreadPosts(events);
+  return events.map((e) => {
+    const src = byId.get(e.source_id) || null;
+    const legacy = isValidated(e) ? {} : legacyValidation(e, { source: src, spread });
+    return migrateEvent({ ...e, ...legacy }, src);
+  });
 }

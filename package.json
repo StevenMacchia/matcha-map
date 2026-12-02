@@ -14,6 +14,7 @@
     "shops": "node ingest/shops.js",
     "menus": "node ingest/menus.js",
     "ocr:accuracy": "node tools/ocr-accuracy.js",
+    "menus:ocr": "node ingest/menus-ocr.js",
     "shops:images": "node ingest/shops-images.js",
     "shops:deepen": "node ingest/shops-deepen.js",
     "shops:fill": "node ingest/shops-fill.js",
