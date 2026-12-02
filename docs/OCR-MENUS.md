@@ -215,3 +215,11 @@ Code: `hashtagOcrReason`, `placeFromReading` and `PLACE_ONLY` in `ingest/lib/ocr
 | ... caption reads like a flyer (a workshop, "December is looking festive at ...", "popping up at Matcha Fest", "we are back on December 5th at ...") | 8 | 11 |
 
 So on the next harvest of their tags, 1 post (Matcha House, 2 rows) is surely in the window; the others come back only if `top_media` still carries them. The step's real yield is ahead: every new photo post the harvest keeps is read the first time it is seen, so a flyer that prints its date no longer becomes a held row.
+
+## Next
+
+- Live numbers: the hourly watch log's `post pictures (OCR): ...` line (account posts). The hashtag harvest's counts are on its result as `stats.ocr` and are not printed yet; one line beside the `hashtags:` line would show them.
+- Reels cannot be read from hashtag media (no thumbnail field; asking for one fails the call). 14 of the 27 posts behind the 34 held hashtag rows are reels.
+- Event menus: `raw.ocr_menu` and `data/menus-events.json` wait on the pipeline and the event writer (validation-gate). No finder flyer printed a drink list on 2026-12-01; menu slides on brand posts are the likelier source.
+- Shop cards: the 43 shop menus read in rung 3 show after `npm run menus` in the main checkout.
+- Weak spots worth a rule if they show up again: dense boards with an M and an L price per drink (Matcha Cafe Maiko), script fonts, a stray date next to a two-digit year ("2/05" beside "12/05/26").
