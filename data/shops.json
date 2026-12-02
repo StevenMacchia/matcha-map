@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T12:22:56.574Z",
+ "generated": "2026-12-02T12:39:11.131Z",
  "attribution": "© OpenStreetMap contributors, ODbL",
  "shops": [
   {
@@ -18713,6 +18713,36 @@
    "geocode_source": "overture",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z",
+   "chain": false
+  },
+  {
+   "id": "brand:web-gozen-kamicha-az-chandler-2095-n-alma-school-r-8e7c94",
+   "name": "Gozen Kamicha",
+   "address": "2095 N Alma School Rd Ste 12",
+   "city": "Chandler",
+   "state": "AZ",
+   "country": "US",
+   "zip": "85224",
+   "website": "https://www.gozenkamichaphoenix.com/",
+   "instagram": "gozenkamicha_phoenix",
+   "phone": "480-956-2866",
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.gozenkamichaphoenix.com/contact-us",
+   "read": "2026-12-02",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "lat": 33.336398,
+   "lng": -111.858986,
+   "geocode_source": "manual",
+   "osm_url": null,
+   "fetched": "2026-12-02T12:39:11.131Z",
    "chain": false
   },
   {
@@ -243042,7 +243072,7 @@
    "source": "osm",
    "osm_url": "https://www.openstreetmap.org/node/5311051241",
    "fetched": "2026-11-22T20:30:14.907Z",
-   "verified": false,
+   "verified": true,
    "chain": false,
    "tier": "shop",
    "confirmed_via": "public-page",
