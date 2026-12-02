@@ -32,3 +32,18 @@ test("an audited drop is removed by the writer's keep rule", () => {
   assert.equal(overrides["74fb3332ed4c"]?.drop, true);
   assert.equal(keepEvent({ id: "74fb3332ed4c", title: "Matchaful pop-up", state: "NY", source_id: "matchaful", source_url: "https://www.instagram.com/reel/Dga0PsFJCdI/" }), false);
 });
+
+test("class kind (2026-12-02): the audit's class, fitness and social drops are hand kinds now; the other drops stay", () => {
+  const CLASSY = /a ticketed class or workshop|a fitness class \(pilates|a social, brunch, game-night or networking event/;
+  const kinds = Object.entries(overrides).filter(([, v]) => v && v.kind === "class");
+  assert.equal(kinds.length, 84, "the 84 rung-3 drops (40 classes, 30 fitness, 14 social)");
+  for (const [k, v] of kinds) {
+    assert.ok(!("drop" in v), k);
+    assert.match(v.why, CLASSY, k);
+    assert.equal(keepEvent({ id: k, title: "x", source_id: "some-matcha", source_url: "https://x.example", state: "NY" }), true, k);
+  }
+  const drops = Object.entries(overrides).filter(([, v]) => v && v.drop === true);
+  assert.ok(drops.every(([, v]) => !CLASSY.test(v.why)), "no class-like rung-3 drop left");
+  // not open to the public, brunch listings, the Matcha + Meetup series, fake dates and projections stay dropped
+  for (const id of ["8f07696f79cb", "b036de5da0fa", "539dec8897e6", "56e9a6d7fc57", "9b0831582f08"]) assert.equal(overrides[id]?.drop, true, id);
+});
