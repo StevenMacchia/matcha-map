@@ -50,13 +50,26 @@
       "instagram": null,
       "phone": null,
       "opening_hours": null,
-      "menu_url": null,
+      "menu_url": "https://www.atly.com/location/KatteaBobaHouse",
       "image_url": null,
       "image_credit": null,
       "source_url": "https://www.atly.com/location/KatteaBobaHouse",
-      "read": "2026-12-01",
-      "notes": "Held: no own website or handle found; address from third-party listings (Atly, MapQuest). Matcha and matcha latte listed there.",
-      "chain": false
+      "read": "2026-12-02",
+      "notes": "Boba house that serves matcha (tier serves, not dedicated). Steven asked for it 2026-12-01; live 2026-12-02 under the public-listing rule. Address from Atly (MapQuest agrees, 60169). Atly tags Matcha and Matcha Latte; a review line there: \"I found their strawberry matcha to be amazing.\" No own website or handle found.",
+      "chain": false,
+      "confirmed_via": "public-page",
+      "tier": "serves",
+      "menu_matcha": [
+        {
+          "name": "Matcha Latte",
+          "price": null
+        },
+        {
+          "name": "Strawberry Matcha",
+          "price": null
+        }
+      ],
+      "note": "Menu mentions matcha: matcha latte and strawberry matcha (Atly)"
     },
     {
       "name": "Cafe Blessing",
@@ -66,15 +79,24 @@
       "zip": "60173",
       "website": null,
       "instagram": null,
-      "phone": null,
+      "phone": "+1 224 340 5378",
       "opening_hours": null,
-      "menu_url": null,
+      "menu_url": "https://www.atly.com/location/CafeBlessing",
       "image_url": null,
       "image_credit": null,
       "source_url": "https://www.atly.com/location/CafeBlessing",
-      "read": "2026-12-01",
-      "notes": "Held: no own website or handle found; address from third-party listings (Atly, Crema). Matcha drinks mentioned in reviews there.",
-      "chain": false
+      "read": "2026-12-02",
+      "notes": "Cafe that serves matcha (tier serves, not dedicated). Steven asked for it 2026-12-01; live 2026-12-02 under the public-listing rule. Address and phone from Atly; a review line there: \"The Cafe's matcha drinks are rich, smooth, and not overly sweet.\" Atly prints no drink names. No own website or handle found.",
+      "chain": false,
+      "confirmed_via": "public-page",
+      "tier": "serves",
+      "menu_matcha": [
+        {
+          "name": "Matcha drinks",
+          "price": null
+        }
+      ],
+      "note": "Menu mentions matcha: matcha drinks (Atly)"
     }
   ]
 }

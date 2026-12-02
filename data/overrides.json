@@ -1541,5 +1541,65 @@
     "all_day": false,
     "why": "Dream Tea NYC at Time Out Market, Dumbo, Dec 14: stored ending at its 11 AM start; the Eventbrite page prints \"Monday, December 14-Sunday, December 20, 11 AM-6 PM\", so 11 AM to 6 PM on this day",
     "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788"
+  },
+  "1857 w chicago ave chicago il": {
+    "lat": 41.8957611,
+    "lng": -87.6743404,
+    "why": "MATCH | A, 1857 W Chicago Ave, Chicago: coordinates of the shop's own OpenStreetMap node 14148951959 (ig-only lane, 2026-12-02; Nominatim refused requests that day)"
+  },
+  "108 madison st new york ny": {
+    "lat": 40.712189,
+    "lng": -73.995036,
+    "why": "Matcha 108, 108 Madison St, New York: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 108 MADISON ST, NEW YORK, NY, 10002; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "1807 chestnut st philadelphia pa": {
+    "lat": 39.951736,
+    "lng": -75.170484,
+    "why": "KYN, 1807 Chestnut St, Philadelphia: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 1807 CHESTNUT ST, PHILADELPHIA, PA, 19103; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "1140 garnet ave san diego ca": {
+    "lat": 32.797993,
+    "lng": -117.24927,
+    "why": "12 Hrs Matcha Cafe, 1140 Garnet Ave, San Diego: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 1140 GARNET AVE, SAN DIEGO, CA, 92109; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "1050 garnet ave suite a san diego ca": {
+    "lat": 32.797631,
+    "lng": -117.250922,
+    "why": "Andreane, 1050 Garnet Ave, Suite A, San Diego: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 1050 GARNET AVE, SAN DIEGO, CA, 92109; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "304 ne 28th ave portland or": {
+    "lat": 45.525095,
+    "lng": -122.637143,
+    "why": "Yunomi Matcha, 304 NE 28th Ave, Portland: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 304 NE 28TH AVE, PORTLAND, OR, 97232; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "718 w 18th st houston tx": {
+    "lat": 29.801692,
+    "lng": -95.410541,
+    "why": "Enso, 718 W 18th St, Houston: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 718 W 18TH ST, HOUSTON, TX, 77008; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "3145 peachtree rd ne ste 121 atlanta ga": {
+    "lat": 33.840224,
+    "lng": -84.377554,
+    "why": "The Postcard, 3145 Peachtree Rd NE, Ste 121, Atlanta: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 3145 PEACHTREE ST, ATLANTA, GA, 30305 (the Peachtree Road corridor; the Peachtree Dr NE match was rejected as another street); ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "4131 el camino real palo alto ca": {
+    "lat": 37.413065,
+    "lng": -122.125257,
+    "why": "Ryokucha Cafe, 4131 El Camino Real, Palo Alto: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 4131 EL CAMINO REAL, PALO ALTO, CA, 94306; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "180 e 3rd ave unit 100a san mateo ca": {
+    "lat": 37.564784,
+    "lng": -122.323325,
+    "why": "Izumi Matcha, 180 E 3rd Ave Unit 100A, San Mateo: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 180 E 3RD AVE, SAN MATEO, CA, 94401; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "1143 taraval st san francisco ca": {
+    "lat": 37.742878,
+    "lng": -122.4783,
+    "why": "Moriwa Matcha, 1143 Taraval St, San Francisco: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 1143 TARAVAL ST, SAN FRANCISCO, CA, 94116; ig-only lane 2026-12-02, Nominatim refused requests that day"
+  },
+  "3875 venture dr unit a10 duluth ga": {
+    "lat": 33.951676,
+    "lng": -84.138472,
+    "why": "Fujiissa, 3875 Venture Dr Unit A10, Duluth: US Census Bureau geocoder (public, geocoding.geo.census.gov), matched 3875 VENTURE DR NW, DULUTH, GA, 30096; ig-only lane 2026-12-02, Nominatim refused requests that day"
   }
 }
