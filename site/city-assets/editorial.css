@@ -197,3 +197,25 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
   .ed h1 .city { font-size: clamp(72px, 8.4vw, 116px); }
   .ed .pg-lead { font-size: 21px; margin-top: 24px; }
 }
+
+/* ---- motion on load (the scroll reveals and the smooth questions are in motion.css). Only transform and opacity move, and only when
+   the reader's system allows motion; with reduced motion, or before any of it runs, the page is the finished still. ---- */
+.ed .hero-map img { transform-origin: 58% 42%; }
+.ed .hero-mattie .m-arm-r { transform-box: view-box; transform-origin: 52px 38px; }
+@media (prefers-reduced-motion: no-preference) {
+  /* the map drifts, slowly, the whole time the page is open */
+  .ed .hero-map img { animation: ed-drift 34s ease-in-out infinite alternate; }
+  @keyframes ed-drift { from { transform: scale(1.08) translate(1.2%, .8%); } to { transform: scale(1.01) translate(-.6%, -.4%); } }
+  /* the type rises into place line by line */
+  .ed .intro .pg-crumb, .ed h1 .k, .ed h1 .city, .ed .intro .pg-lead, .ed .intro .pg-intro, .ed .door, .ed .lede .dim { animation: ed-rise .9s var(--ease-out) both; }
+  .ed .intro .pg-crumb { animation-delay: .05s; } .ed h1 .k { animation-delay: .12s; } .ed h1 .city { animation-delay: .2s; animation-duration: 1.1s; }
+  .ed .intro .pg-lead { animation-delay: .38s; } .ed .intro .pg-intro { animation-delay: .46s; } .ed .door { animation-delay: .54s; } .ed .lede .dim { animation-delay: .6s; }
+  @keyframes ed-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  /* Mattie pops up at the map's edge and waves */
+  .ed .hero-mattie { animation: ed-pop .8s .75s var(--ease-spring) both; }
+  .ed .hero-mattie .m-arm-r { animation: ed-wave .42s 1.55s ease-in-out 6 alternate both; }
+  @keyframes ed-pop { from { opacity: 0; transform: translateY(34px) scale(.6); } to { opacity: 1; transform: none; } }
+  @keyframes ed-wave { from { transform: rotate(0deg); } to { transform: rotate(-24deg); } }
+  /* and waves again when the map is hovered */
+  .ed .hero:hover .hero-mattie .m-arm-r { animation: ed-wave .42s ease-in-out 4 alternate; }
+}
