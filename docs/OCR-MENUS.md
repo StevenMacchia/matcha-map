@@ -73,3 +73,18 @@ All three passes matter: Ponderosa's "Tuesday, December 1st" (read "December ist
 
 What this means for the pipeline: a date the reader returns has been right every time it was checked (17 of 17, every one whose row printed a weekday agreed with it), so `raw.validation = "ocr"` can carry a date; about a third of printed dates are not read, so OCR adds dates and never replaces a caption's date.
 
+
+## Post pictures inside the watch's Graph read (rung 2)
+
+Code: `createPostOcr` and `postOcrReason` in `ingest/lib/ocr.js`, called from `ingest/adapters/instagram-graph.js` `fetch` after the business_discovery answer is mapped. Tests: `test/ocr-posts.test.js`.
+
+- Only the full read (`MEDIA_FULL`, 25 posts with `media_url` and `thumbnail_url`) is used; the light read carries no picture fields and is never read. The Graph request, its fields, the planner, the pacing and the usage logic are unchanged: the picture is fetched from the `media_url` that answer already carries (a CDN address, not a Graph call), read in memory, and dropped. The test counts requests: one Graph call per account, as before.
+- A post's picture is read when the post is 30 days old or less, has a picture, its caption names no explicit date (a month and day or `12/6`; "this Saturday" does not count), the caption reads as a pop-up or points at the picture (`FLYER_HINT`: pop-up, market, booth, find us, see you at, details on the flyer, save the date, this weekend, ...) and is not a recap (`RECAP`: thank you for coming, yesterday, last weekend, ...). Newest first.
+- Caps per watch run: 15 pictures, 120 s of download and reading together, 3 pictures per account. A flyer takes 3.7 s on average (grey 0.5 to 2 s, all three passes up to 19 s), so a full run of reads adds about a minute to the hourly run. The reader is opened on the first picture and closed 4 s after the last one. `WATCH_OCR=0` turns the step off.
+- When a date passes the checks, the item gets `raw.ocr_text` (the rows read at 80% or better, date rows from any pass included, digit slips fixed), `raw.validation = "ocr"` and `raw.ocr = { dates: ["YYYY-MM-DD"], rows, weekday, passes }` (for the log and the review queue; the years of year-less dates follow the post's day, like the extractor). Nothing is set when no date passes. The validation-gate lane reads `raw.validation` and `raw.ocr_text` and writes `validated_by: "ocr"`; this lane does not write event fields.
+- Counts for the run log are on `ctx.postOcr.stats` (`considered`, `read`, `dated`, `failed`, `capped`, `unavailable`, `ms`). `ingest/watch.js` does not print them yet.
+- A checkout without `tesseract.js` installed (main before `npm install`) counts the posts as `unavailable` and reads nothing; the import of `ingest/lib/ocr.js` itself needs no OCR package.
+
+Fixture: `test/fixtures/ocr/slc-matcha-event-date.jpg`, a 640 px crop (date, goods, place) of the "SLC Matcha Event" flyer Long An Market and Yummy Tummy published on their own events page (wanyenslc.com/events), not a Meta picture. Through the adapter with a recorded Graph answer it gives `ocr_text` "August 9th, 2026 / Matcha - Foods - Bakery - Jewelry - Local goods / Long An Market / 125W 7200S. Midvale. UT 84047" and `ocr.dates ["2026-08-09"]` in one grey pass (0.5 s).
+
+Not run from this worktree: no watch, no Graph call. The first real numbers (posts considered, read, dated per run) come from the main checkout's hourly run once `npm install` has put tesseract.js there.

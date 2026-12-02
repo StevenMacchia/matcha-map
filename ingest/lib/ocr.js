@@ -9,7 +9,9 @@
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { findDates } from "./extract.js";
+import { findDates, refDate } from "./extract.js";
+import { tzFor } from "./tz.js";
+import { debug } from "./log.js";
 import { FLAVORS, ITEMS } from "./menu-terms.js";
 import { UA } from "./fetch.js";
 
@@ -464,4 +466,81 @@ export function trustedText(reading, minConf = LINE_CONF, ref = null) {
   // A date row another pass read whole joins the text, so the extractor sees the date this module checked.
   if (ref && reading?.byPass) for (const d of datesFromReading(reading, ref)) if (!rows.includes(d.row)) rows.push(d.row);
   return rows.join("\n");
+}
+
+// ---- post pictures inside the Graph read (rung 2) ---------------------------------------------------------------------------------------------
+// The full business_discovery read (ingest/adapters/instagram-graph.js MEDIA_FULL) already returns each post's media_url (a video's
+// thumbnail_url). A post whose caption announces a pop-up but names no explicit date often prints the date on the picture. That picture is read
+// here in memory (never saved, never shown) and the text that passes the checks goes to the extractor as raw.ocr_text, with
+// raw.validation = "ocr" when the date comes from the picture. No Graph call is made here: the picture is fetched from the address Graph
+// already gave, and the light read (no picture fields) is never read. The run's time and picture caps hold however many accounts are read.
+export const POST_OCR = {
+  runMs: 120000, // OCR time a whole watch run may spend (download plus reading)
+  perRun: 15, // pictures read in one run
+  perAccount: 3, // pictures read from one account's posts, newest first
+  maxAgeDays: 30, // older posts are history
+  idleMs: 4000, // the reader is closed this long after its last picture (a live worker keeps the process running)
+};
+// Caption words that say "this post is about a pop-up" or point at the picture for details. A superset of ingest/lib/write.js POPUP_INTENT.
+export const FLYER_HINT = /pop[\s-]?ups?\b|popping up|\bmarkets?\b|\bvendors?\b|\bbooth\b|\bstand\b|\bcart\b|\bfair\b|\bbazaar\b|\bfest(?:ival)?\b|catch us|find us|come (?:see|find|visit|say hi to) us|we['’]?ll be (?:at|there|back|popping)|we['’]?re (?:back|popping|coming|heading)|see you (?:at|there|this|next|on|soon)|\bserving\b|\bslinging\b|\bpouring\b|(?:swing|stop|come) by|\bjoin us\b|save the date|mark your calendars?|(?:details|info|dates?|times?|location) (?:on|in|below|above)|(?:see|check(?: out)?) (?:the )?(?:flyer|poster|graphic|pic|photo|image|slide)|\bflyer\b|upcoming|this (?:weekend|week|sat(?:urday)?|sun(?:day)?|fri(?:day)?)|next (?:weekend|week)|tomorrow|tonight/i;
+// A recap of a past day: the picture is of that day, not of a date to come.
+export const RECAP = /thank(?:s| you)(?: so much)? (?:to )?(?:everyone|all|y['’]?all|for (?:coming|stopping|a |an |such|the support))|what a (?:day|weekend|turnout|night)|\byesterday\b|last (?:night|weekend|week)|\brecap\b|sold out (?:today|yesterday|in)/i;
+const EXPLICIT = ["md", "dm", "num"];
+
+// Why a post's picture is read, or null. now: Date; ref: {y,mo,d} the post's day.
+export function postOcrReason(item, { now = new Date(), ref = null, maxAgeDays = POST_OCR.maxAgeDays } = {}) {
+  if (!item?.image_url || !item.published_at) return null;
+  const age = now.getTime() - Date.parse(item.published_at);
+  if (!(age >= -86400000 && age <= maxAgeDays * 86400000)) return null;
+  const cap = String(item.text || "");
+  if (findDates(cap, ref || refDate(item.published_at, "America/New_York")).some((g) => EXPLICIT.includes(g.kind))) return null; // the caption says when
+  if (RECAP.test(cap) || !FLYER_HINT.test(cap)) return null;
+  return "pop-up post, no date in the caption";
+}
+
+// createPostOcr({ limits, http, now, makeOcr }) -> { apply(items, source), stats, close() }. One per watch run (ctx.postOcr).
+export function createPostOcr({ limits = {}, http = fetch, now = () => new Date(), makeOcr = createOcr } = {}) {
+  const L = { ...POST_OCR, ...limits };
+  const stats = { considered: 0, read: 0, dated: 0, menus: 0, failed: 0, capped: 0, unavailable: 0, ms: 0 };
+  let ocr = null, opening = null, timer = null;
+  const open = async () => { if (ocr) return ocr; opening ||= makeOcr().then((o) => { ocr = o; opening = null; return o; }); return opening; };
+  const close = async () => { clearTimeout(timer); timer = null; const o = ocr || (opening && (await opening)); ocr = null; opening = null; if (o) await o.close(); };
+  const idle = () => { clearTimeout(timer); timer = setTimeout(() => { close().catch(() => {}); }, L.idleMs); };
+  return {
+    stats,
+    close,
+    // items: RawItem[] from mapBusinessDiscovery (changed in place). source: the source row (its home city and state give the date's zone).
+    async apply(items, source = {}) {
+      const at = now();
+      const tz = tzFor({ state: source.home_state, city: source.home_city }) || "America/New_York";
+      const picks = items.map((it) => ({ it, ref: it.published_at ? refDate(it.published_at, tz) : null }))
+        .filter((x) => postOcrReason(x.it, { now: at, ref: x.ref, maxAgeDays: L.maxAgeDays }))
+        .sort((a, b) => String(b.it.published_at).localeCompare(String(a.it.published_at)));
+      stats.considered += picks.length;
+      if (!picks.length) return items;
+      if (!ocrAvailable()) { stats.unavailable += picks.length; return items; }
+      for (const { it, ref } of picks.slice(0, L.perAccount)) {
+        if (stats.read >= L.perRun || stats.ms >= L.runMs) { stats.capped++; continue; }
+        const t0 = Date.now();
+        try {
+          // A Graph media_url: the address an official API handed us (robots.txt does not apply); read into memory only.
+          const g = await getImage(it.image_url, { robots: false, http, timeoutMs: 15000 });
+          if (!g.ok) { stats.failed++; continue; }
+          const o = await open();
+          const r = await o.read(g.bytes, { passes: FLYER_PASSES, until: (x) => datesFromReading(x, ref).length > 0 });
+          stats.read++;
+          const dates = datesFromReading(r, ref);
+          if (dates.length) {
+            it.ocr_text = trustedText(r, LINE_CONF, ref);
+            it.validation = "ocr";
+            it.ocr = { dates: [...new Set(dates.flatMap((d) => d.dates.map((x) => `${x.y}-${String(x.mo).padStart(2, "0")}-${String(x.d).padStart(2, "0")}`)))], rows: dates.map((d) => d.row), weekday: dates.some((d) => d.weekday), passes: r.passes };
+            stats.dated++;
+          }
+          debug("post ocr", source.instagram || source.id, it.source_url, dates.length ? `dated ${it.ocr.dates.join(",")}` : "no date", `${r.ms} ms`);
+        } catch (e) { stats.failed++; debug("post ocr failed", it.source_url, e.message); } finally { stats.ms += Date.now() - t0; }
+      }
+      idle();
+      return items;
+    },
+  };
 }
