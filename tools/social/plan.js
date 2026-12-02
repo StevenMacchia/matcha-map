@@ -15,6 +15,7 @@ import { assignStyles, activeStyles } from "./styles.js";
 import { dayKey, addDays, loadCities, makeCityLocator, weekendWindow, inWindow } from "../gen-pages.js";
 import { readSiteShops } from "../../ingest/lib/site-shops.js";
 import { validated } from "../../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
+import { isClass } from "../../ingest/lib/classday.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const HISTORY_FILE = path.join(ROOT, "tools", "brand", "outbox", "history.json");
@@ -151,7 +152,8 @@ function view(e, ctx) {
     series: e.series && Array.isArray(e.series.weekdays) ? weekdayRule(e.series.weekdays) : null, kind: e.kind,
   };
 }
-const eligible = (e) => e && e.status !== "cancelled" && OK_KINDS.has(e.kind) && e.category === "matcha" && validated(e) && e.start && e.city && e.state;
+// A class (kind "class", data/KINDS.md) is never in the kit: the kit is made ahead of its day, and a class shows only on its own day.
+const eligible = (e) => e && e.status !== "cancelled" && !isClass(e) && OK_KINDS.has(e.kind) && e.category === "matcha" && validated(e) && e.start && e.city && e.state;
 
 function cityLink(v, data) {
   const c = v.cityObj;

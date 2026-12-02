@@ -6,8 +6,9 @@
 import fs from "node:fs";
 import { hasMatcha } from "../adapters/mato.js";
 
-// The event kind of a class, workshop, tasting, fitness session or social event (data/KINDS.md). One value, everywhere.
-export const CLASS_KIND = "class";
+// The event kind of a class, workshop, tasting, fitness session or social event (data/KINDS.md). One value, everywhere: classday.js.
+import { CLASS_KIND } from "./classday.js";
+export { CLASS_KIND };
 
 // Matcha as an object (a bowl, a whisk) is not matcha as the point of the event: "Matcha Bowl Pottery Class" is a pottery class.
 export const MATCHA_OBJECT = /\bmatcha[\s-]+(?:bowls?|whisks?|chawan|tea ?sets?|sets?|cups?|mugs?|scoops?|ceramics?)\b|\bcomment\s+["“']?matcha["”']?/gi;

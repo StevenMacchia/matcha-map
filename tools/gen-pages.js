@@ -15,7 +15,7 @@ import { cityBodyEditorial } from "./city-editorial.js";
 import { mattieInline } from "./city-assets.js";
 import { drinkSvg, whatTheyPour, cleanDrink } from "./social/drinks.js";
 import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
-import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
+import { publishedNow } from "../ingest/lib/classday.js"; // the one rule for what is published: validated(), and a class only on its day (docs/DAILY-RUN.md, data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const LIMITS = { files: 20000, bytes: 45 * 1024 * 1024 }; // 2026-11-27: the new city look weighs 29.6 MB for all pages (was 24.0); Cloudflare Pages caps files, not total bytes
@@ -1041,7 +1041,7 @@ export function loadData({ root = ROOT, now = new Date() } = {}) {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
   const ev = read("site/data/events.json");
   return {
-    now, generated: ev.generated, events: ev.events.filter(validated),
+    now, generated: ev.generated, events: ev.events.filter((e) => publishedNow(e, now)),
     cities: loadCities(root), sources: read("data/sources.json"),
     prevPages: (() => { try { return read("data/pages-lastmod.json"); } catch { return {}; } })(),
     shops: readSiteShops(root).shops || [], // every field: site/data/shops.json is the slim file now

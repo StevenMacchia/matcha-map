@@ -213,7 +213,8 @@ test("the map's slim list and the social outbox use the predicate, not the unsur
   assert.match(plan, /validated\(e\)/);
   assert.doesNotMatch(plan, /confidence !== "unsure"/);
   for (const f of ["tools/gen-pages.js", "tools/gen-event-pages.js", "tools/gen-weekend.js", "tools/gen-feeds.js", "tools/gen-brand-extras.js", "tools/flyers.js", "tools/slim-events.js"]) {
-    assert.match(fs.readFileSync(f, "utf8"), /from "\.\.\/ingest\/lib\/validated\.js"/, f);
+    // classday.js publishedNow is validated() plus the class day rule (data/KINDS.md)
+    assert.match(fs.readFileSync(f, "utf8"), /from "\.\.\/ingest\/lib\/(?:validated|classday)\.js"/, f);
   }
 });
 

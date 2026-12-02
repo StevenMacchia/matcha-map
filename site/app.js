@@ -2933,7 +2933,10 @@
       var g = new Date(data.generated);
       $("updated").textContent = "Last updated " + MONTHS[g.getMonth()] + " " + g.getDate() + ", " + g.getFullYear() + ".";
     }
-    state.events = (data.events || []).filter(function (e) { return e.lat != null && e.lng != null; }).map(function (e) {
+    // A class (data/KINDS.md) is on the map only on its own day, by the visitor's clock now (site/classday.js; the data file is
+    // cached up to 600 s, so the page decides, not the generator). A page left open past midnight picks it up on its next load.
+    var CD = window.MatchaClassDay;
+    state.events = (data.events || []).filter(function (e) { return e.lat != null && e.lng != null && (CD ? CD.shown(e) : e.kind !== "class"); }).map(function (e) {
       e.status = liveStatus(e);
       var it = { kind: "e", key: "e:" + e.id, ll: [e.lat, e.lng], data: e, past: e.status === "past", name: e.brand, approx: isApprox(e) };
       items[it.key] = it;

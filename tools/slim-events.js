@@ -25,6 +25,8 @@ export function slimEvent(e) {
   return o;
 }
 
+// A class (kind "class", data/KINDS.md) stays in with its kind: this file is cached up to 600 s, so the map decides with the
+// visitor's clock whether it is on its day (site/classday.js), not this generator.
 export function slimData(data) {
   return { generated: data.generated, slim: true, events: (data.events || []).filter(validated).map(slimEvent) };
 }

@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isUpcoming, handleSlug, eventHandle, dayKey, dayLabel, timeText, isApprox } from "./gen-pages.js";
 import { drinkLookup, drinkSlug, drinkName } from "../site/search.js";
-import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
+import { publishedNow } from "../ingest/lib/classday.js"; // the one rule for what is published: validated(), and a class only on its day (docs/DAILY-RUN.md, data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -76,7 +76,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const ev = read("site/data/events.json");
   const art = fs.existsSync(path.join(site, "art", "index.json")) ? read("site/art/index.json") : null;
   const brands = fs.existsSync(path.join(site, "data", "brands.json")) ? read("site/data/brands.json").brands : [];
-  const out = buildExtras({ events: ev.events.filter(validated), sources: read("data/sources.json"), brands, art, now,
+  const out = buildExtras({ events: ev.events.filter((e) => publishedNow(e, now)), sources: read("data/sources.json"), brands, art, now,
     hasPage: (slug) => fs.existsSync(path.join(site, "brand", slug, "index.html")) });
   // Every brand page asks for extra.js (a script, because the page CSP has no connect-src): a brand with extras gets
   // extra.json plus extra.js calling mmBrandExtra(<that object>); any other brand page gets a stub so the request never 404s.

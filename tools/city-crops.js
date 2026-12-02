@@ -22,7 +22,7 @@ import crypto from "node:crypto";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
-import { validated } from "../ingest/lib/validated.js";
+import { publishedNow } from "../ingest/lib/classday.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -83,7 +83,7 @@ export function loadInputs(root = ROOT, now = Date.now()) {
   const cj = read("data/cities.json"), cities = (Array.isArray(cj) ? cj : cj.cities).filter((c) => c.slug && c.state && isFinite(c.lat));
   // every field of every shop (the slim site/data/shops.json carries no "verified"), as tools/gen-pages.js reads them
   const shops = (readSiteShops(root).shops || []).filter((s) => isFinite(s.lat) && isFinite(s.lng)).map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, ok: !!s.verified && !(s.chain && s.tier !== "shop"), chain: !!s.chain && s.tier !== "shop" }));
-  const events = (read("site/data/events.json").events || []).filter((e) => e.status !== "past" && isFinite(e.lat) && isFinite(e.lng) && !e.approx && Date.parse(e.end || e.start) >= now - 864e5).map((e) => ({ id: e.id, lat: e.lat, lng: e.lng, ok: validated(e) }));
+  const events = (read("site/data/events.json").events || []).filter((e) => e.status !== "past" && isFinite(e.lat) && isFinite(e.lng) && !e.approx && Date.parse(e.end || e.start) >= now - 864e5).map((e) => ({ id: e.id, lat: e.lat, lng: e.lng, ok: publishedNow(e, now) }));
   return { cities, shops, events };
 }
 const readManifest = (root = ROOT) => { try { return JSON.parse(fs.readFileSync(path.join(root, MANIFEST), "utf8")); } catch { return {}; } };
