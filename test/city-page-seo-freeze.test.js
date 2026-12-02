@@ -17,8 +17,8 @@ const after = buildSite({ ...data, prevPages: {}, v2: true });
 const cityFiles = [...before.files.keys()].filter((p) => /^city\/.+\/index\.html$/.test(p));
 const stateFiles = [...before.files.keys()].filter((p) => /^state\/[a-z]{2}\/index\.html$/.test(p));
 
-// links the new look may add: the live map at this city or event, and Directions
-const NEW_LINK = /^(\/\?(city|event)=|https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=)/;
+// links the new look may add: the live map at this city, event or shop (2026-12-01: shop cards and mini-map dots), and Directions
+const NEW_LINK = /^(\/\?(city|event|shop)=|https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=)/;
 
 test("every city page is in the new look and nothing else moved", () => {
   assert.ok(cityFiles.length > 2000, `city pages: ${cityFiles.length}`);

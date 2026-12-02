@@ -11,6 +11,7 @@ import { FOLLOW_HTML, esc, ldScript, eventLd, isUpcoming, isApprox, timeText, da
 export { weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR }; // the window rule lives in gen-pages.js (city pages link here too)
 import { cityCardHtml, renderCards, MAX_OG_BYTES } from "./gen-og.js";
 import { drinkLookup, drinkSlug, drinkName, slugify } from "../site/search.js";
+import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'";
@@ -231,7 +232,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const art = fs.existsSync(path.join(site, "art", "index.json")) ? read("site/art/index.json") : null;
   const arts = eventArtSizes(path.join(site, "art", "events"));
   const out = buildWeekend({
-    events: ev.events, cities: loadCities(root), sources: read("data/sources.json"), art, now,
+    events: ev.events.filter(validated), cities: loadCities(root), sources: read("data/sources.json"), art, now,
     hasArt: (id) => arts.get(id) || false,
     hasFile: (p) => fs.existsSync(path.join(root, p)),
     hasOg: (n) => fs.existsSync(path.join(site, "og", n)),

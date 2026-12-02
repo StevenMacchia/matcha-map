@@ -124,6 +124,9 @@ const tokens = (t) => t.replace(UPDATED_RE, `$1 ${UPDATED}`).replace(WIN_RE, WIN
 const decode = (s) => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 export const textOf = (h) => decode(String(h).replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const all = (re, s) => [...s.matchAll(re)];
+// A city page's links into the map carry from=city:<slug> (tools/city-v2.js, docs/METRICS.md): a counting tag on a link that already
+// existed, not a new link, so it is read without the tag and moves no lastmod.
+export const untag = (href) => String(href).replace(/([?&])from=city:[a-z0-9-]+(&|$)/, (m, a, b) => (b ? a : "")).replace(/[?&]$/, "");
 export function seoParts(html) {
   const main = (/<main[^>]*>([\s\S]*?)<\/main>/.exec(html) || [, ""])[1];
   const head = (/<head>([\s\S]*?)<\/head>/.exec(html) || [, ""])[1];
@@ -140,7 +143,7 @@ export function seoParts(html) {
     lead: pTag("pg-lead"), intro: pTag("pg-intro"),
     ld: all(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, html).map((m) => m[1]),
     faq: all(/<details[^>]*>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g, main).map((m) => [textOf(m[1]), textOf(m[2])]),
-    hrefs: [...new Set(all(/<a\s[^>]*?href="([^"]*)"/g, main).map((m) => decode(m[1])))].sort(),
+    hrefs: [...new Set(all(/<a\s[^>]*?href="([^"]*)"/g, main).map((m) => untag(decode(m[1]))))].sort(),
     text: textOf(main),
     words: textOf(main) ? textOf(main).split(" ").length : 0,
   };
@@ -148,9 +151,12 @@ export function seoParts(html) {
 export const isTpl2 = (html) => /<html[^>]*\sdata-tpl="2"/.test(html);
 // A page in the new look is hashed by what it says, not by how it is drawn, so a redesign moves no lastmod: the same view as the plain
 // template's page would give once its look is set aside. (The plain page itself is still hashed whole, as before.)
+// Links into the live map added to the new look after its freeze (2026-12-01: a shop card's "See on the map", the mini map's dots) carry
+// data-tomap and are set aside the same way, so adding them moved no lastmod.
+const TOMAP_RE = /<a\s[^>]*\bdata-tomap\b[^>]*>[\s\S]*?<\/a>/g;
 export const hashInput = (html) => {
   if (!isTpl2(html)) return tokens(asBefore(html));
-  const { words, ...v } = seoParts(html);
+  const { words, ...v } = seoParts(html.replace(TOMAP_RE, ""));
   return tokens(JSON.stringify(v));
 };
 export const hash12 = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 12);

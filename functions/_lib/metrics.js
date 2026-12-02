@@ -9,6 +9,10 @@ export const ROW_TTL = 40 * 86400, VISITOR_TTL = 2 * 86400, STATES = /^[A-Z]{2}$
 export const FEATURES = ["map_move", "zoom_in", "zoom_out", "pin_tap", "card_open", "going", "directions", "calendar", "share", "near_me", "search", "date_filter", "list_tap", "promote", "report", "alerts_signup", "theme_toggle"];
 
 export const dayOf = (d = new Date()) => d.toISOString().slice(0, 10);
+// Where a map visit came from, when one of our own pages says so: every link from a city page into the map carries ?from=city:<slug>
+// (tools/city-v2.js). Only that exact shape is kept, so the field can never hold anything a visitor typed.
+export const ENTRY = /^city:[a-z0-9-]{1,60}$/;
+export const entryOf = (v) => (typeof v === "string" && ENTRY.test(v) ? v : "");
 export function visitorClass(request) {
   const cf = request.cf || {}, ua = request.headers.get("user-agent") || "";
   if (cf.verifiedBotCategory) return "bot";
@@ -54,12 +58,15 @@ export async function recordPageview(kv, request, env, now = new Date()) {
   let fresh = false;
   try { if (!(await kv.get(vk))) { fresh = true; await kv.put(vk, "1", { expirationTtl: VISITOR_TTL }); } } catch { /* count the view anyway */ }
   const md = { c: cls === "bot" ? "b" : "h", s: regionOf(request), n: countryOf(request), v: deviceOf(request.headers.get("user-agent") || ""), g: pathGroup(url.pathname), p: url.pathname.slice(0, 90), r: refHost(request), u: fresh ? 1 : 0, h: now.getUTCHours() };
+  const f = entryOf(url.searchParams.get("from")); if (f) md.f = f; // only on a map open from a city page; every other row is as before
   await kv.put(`mp:${day}:${rand()}`, "1", { expirationTtl: ROW_TTL, metadata: md });
   return md;
 }
-export async function recordFeature(kv, k, v, cls, now = new Date()) {
+export async function recordFeature(kv, k, v, cls, now = new Date(), from = "") {
   if (!FEATURES.includes(k)) return false;
-  await kv.put(`mf:${dayOf(now)}:${rand()}`, "1", { expirationTtl: ROW_TTL, metadata: { k, v: String(v || "").slice(0, 60), c: cls === "bot" ? "b" : "h", h: now.getUTCHours() } });
+  const md = { k, v: String(v || "").slice(0, 60), c: cls === "bot" ? "b" : "h", h: now.getUTCHours() };
+  const f = entryOf(from); if (f) md.f = f; // the tap came from a map visit that a city page opened
+  await kv.put(`mf:${dayOf(now)}:${rand()}`, "1", { expirationTtl: ROW_TTL, metadata: md });
   return true;
 }
 
@@ -69,9 +76,10 @@ export async function listAll(kv, prefix) {
   return out;
 }
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
-// Folds a day's rows into counters: { views:{human,bot}, visitors:{human,bot}, state:{}, group:{}, path:{}, ref:{}, device:{}, feature:{}, item:{} } (humans only except views/visitors).
+// Folds a day's rows into counters: { views:{human,bot}, visitors:{human,bot}, state:{}, group:{}, path:{}, ref:{}, device:{}, feature:{}, item:{}, entry:{}, entryFeature:{} } (humans only except views/visitors).
+// entry: map opens per city page (from=city:<slug>); entryFeature: feature taps made in a map visit that a city page opened.
 export function rollup(pageRows, featureRows) {
-  const d = { views: { human: 0, bot: 0 }, visitors: { human: 0, bot: 0 }, state: {}, country: {}, group: {}, path: {}, ref: {}, device: {}, feature: {}, item: {}, botref: {} };
+  const d = { views: { human: 0, bot: 0 }, visitors: { human: 0, bot: 0 }, state: {}, country: {}, group: {}, path: {}, ref: {}, device: {}, feature: {}, item: {}, botref: {}, entry: {}, entryFeature: {} };
   for (const r of pageRows) {
     const m = r.metadata; if (!m) continue;
     const c = m.c === "b" ? "bot" : "human";
@@ -80,10 +88,12 @@ export function rollup(pageRows, featureRows) {
     // a US row counts under its state and under US; any other row counts under its country only. Rows from before "n" existed carry one mixed code in "s".
     if (m.n ? m.n === "US" : US_STATES.has(m.s)) { bump(d.state, m.s); bump(d.country, "US"); } else bump(d.country, m.n || m.s);
     bump(d.group, m.g); bump(d.path, m.p); bump(d.ref, m.r); bump(d.device, m.v);
+    if (m.f) bump(d.entry, m.f);
   }
   for (const r of featureRows) {
     const m = r.metadata; if (!m || m.c === "b") continue;
     bump(d.feature, m.k);
+    if (m.f) bump(d.entryFeature, m.k);
     if (m.k === "card_open" && m.v) bump(d.item, m.v);
   }
   return d;
@@ -151,7 +161,7 @@ export function summarize(perDay, { names = {}, rsvp = { rows: [] }, windows = [
   const series = perDay.map(({ day, counts: c }) => ({ day, human: c.views.human, bot: c.views.bot, humanVisitors: c.visitors.human, botVisitors: c.visitors.bot }));
   const out = { series, windows: {} };
   for (const w of windows) {
-    const is24 = w === 24, days = is24 ? [{ day: String(last24.since).slice(0, 10), counts: last24.counts }] : perDay.slice(-w), agg = { state: {}, country: {}, group: {}, path: {}, ref: {}, device: {}, feature: {}, item: {} };
+    const is24 = w === 24, days = is24 ? [{ day: String(last24.since).slice(0, 10), counts: last24.counts }] : perDay.slice(-w), agg = { state: {}, country: {}, group: {}, path: {}, ref: {}, device: {}, feature: {}, item: {}, entry: {}, entryFeature: {} };
     let views = { human: 0, bot: 0 }, visitors = { human: 0, bot: 0 };
     for (const { counts: rolled } of days) {
       const c = geoSplit(rolled);
@@ -164,6 +174,8 @@ export function summarize(perDay, { names = {}, rsvp = { rows: [] }, windows = [
       views, visitors, states: top(agg.state, 60), countries: top(agg.country, 40), groups: top(agg.group, 10), paths: top(agg.path, 12), referrers: top(agg.ref, 10), devices: top(agg.device, 5),
       features: FEATURES.map((k) => ({ name: k, count: agg.feature[k] || 0 })),
       clicked: top(agg.item, 15).map((x) => ({ ...x, label: names[x.name] || x.name.replace(/^[es]:/, "") })),
+      // city page to map: city page views, map opens from a city page (all, and per page), and the taps made in those map visits
+      fromCity: { cityViews: agg.group.city || 0, mapOpens: Object.values(agg.entry).reduce((a, b) => a + b, 0), pages: top(agg.entry, 15), features: FEATURES.map((k) => ({ name: k, count: agg.entryFeature[k] || 0 })) },
       rsvp: { total: rows.length, perDay: days.map((d) => ({ day: d.day, count: perDayR[d.day] || 0 })), top: top(perEvent, 10).map((x) => ({ count: x.count, id: x.name, label: names["e:" + x.name] || x.name })) },
     };
   }

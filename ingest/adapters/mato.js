@@ -85,7 +85,8 @@ export default {
       const r = await ctx.fetcher.get(url);
       if (!r.ok) { debug("mato event failed", url, r.status); continue; }
       const raw = eventToRaw(jsonLd(r.text).find((x) => x["@type"] === "Event"), url, venueImage);
-      if (raw && (!needsMatchaFilter(source) || rawHasMatcha(raw, source))) items.push(raw);
+      // The event page's JSON-LD prints the date: validated by the finder (validation-gate lane).
+      if (raw && (!needsMatchaFilter(source) || rawHasMatcha(raw, source))) items.push({ ...raw, validation: "finder" });
     }
     return items;
   },

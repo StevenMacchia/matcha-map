@@ -2,6 +2,7 @@
 // A screenshot of one map view for review: headless Chrome over the DevTools protocol, waiting until the pins and the list
 // are on the page (Chrome's own --screenshot with a virtual-time budget often fires before the markers exist). Without
 // --url it serves site/ itself on a free port. The view comes from the app's ?at=lat,lng,zoom parameter; motion is off.
+// --scale <n>: device pixels per CSS pixel (default 1), so --size 540x675 --scale 2 writes a 1080x1350 shot with sharp labels.
 // Needs Chrome (CHROME_PATH, or the usual install paths). Prints the pin and row counts; exit 1 when no pin appeared.
 import fs from "node:fs";
 import os from "node:os";
@@ -10,7 +11,7 @@ import http from "node:http";
 import { spawn } from "node:child_process";
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const AT = arg("--at"), OUT = arg("--out"), SIZE = arg("--size", "1440x900"), URL_ARG = arg("--url"), WAIT = +arg("--wait", 15000), DARK = process.argv.includes("--dark"), CLICK = arg("--click"), LIST = process.argv.includes("--list"), OPEN = arg("--open");
+const AT = arg("--at"), OUT = arg("--out"), SIZE = arg("--size", "1440x900"), URL_ARG = arg("--url"), WAIT = +arg("--wait", 15000), DARK = process.argv.includes("--dark"), CLICK = arg("--click"), LIST = process.argv.includes("--list"), OPEN = arg("--open"), SCALE = +arg("--scale", 1) || 1;
 if (!AT || !OUT) { console.error("usage: node tools/view-shot.js --at lat,lng,zoom --out file.png [--size WxH] [--url base] [--wait ms] [--dark] [--click \"label text\"] [--list] [--open b:<id>]"); process.exit(2); }
 const [W, H] = SIZE.split("x").map(Number);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -69,7 +70,7 @@ try {
   const { sessionId: sid } = await cdp.send("Target.attachToTarget", { targetId, flatten: true });
   const s = (m, p) => cdp.send(m, p, sid);
   await Promise.all([s("Page.enable"), s("Runtime.enable")]);
-  await s("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: W < 500 });
+  await s("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: SCALE, mobile: W < 500 });
   if (DARK) await s("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
   await s("Page.navigate", { url: `${base}/?at=${AT}${process.argv.includes("--motion") ? "" : "&motion=reduce"}` }); // --motion: leave the motion on (tools/frame-time.js)
   const probe = async () => (await s("Runtime.evaluate", { expression: PROBE, returnByValue: true })).result.value;
