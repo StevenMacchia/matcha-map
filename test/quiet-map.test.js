@@ -140,7 +140,7 @@ test("quiet map: every link the site issues still parses", () => {
   assert.equal(DL.parse("?brand=@FiloCafeRockville").brand, "filocaferockville");
   // ?at= is read by app.js (viewParam) and ?from= by metrics.js; neither depends on the layers
   assert.match(APP, /var at = viewParam\(params\.get\("at"\)\);/);
-  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8");
+  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(M, /if \(!\/\^city:\[a-z0-9-\]\{1,60\}\$\/\.test\(from\)\) from = "";/);
   // a link to an event or brand the default hides (a host, a tea brand, an unconfirmed pop-up) widens for that visit
   assert.match(APP, /if \(dl\.event && items\["e:" \+ dl\.event\]\) \{ widenFor\("e:" \+ dl\.event\);/);
@@ -169,7 +169,7 @@ test("quiet map: the one-time Mattie nudge is short, remembered with the filters
   assert.match(APP, /showBtn\.addEventListener\("click", function \(\) \{ if \(nudgeEl\) dropNudge\("show"\);/);
   assert.match(APP, /if \(nudgeEl\) dropNudge\(\); \/\/ a card opening/);
   // counted: shown, Show cafés, Not now (a tap on Show counts as Not now, labelled "show"), and the server takes the names
-  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8");
+  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(M, /document\.addEventListener\("mm:nudge", function \(\) \{ send\("nudge_shown"\); \}\);/);
   assert.match(M, /if \(t\.closest\("\.nudge-go"\)\) return send\("nudge_show_cafes"\);/);
   assert.match(M, /if \(t\.closest\("\.nudge-no"\)\) return send\("nudge_not_now"\);/);
@@ -179,7 +179,7 @@ test("quiet map: the one-time Mattie nudge is short, remembered with the filters
   // CSP: no inline style attribute or script in what it builds; motion only under no-preference, off in calm mode
   const built = APP.slice(APP.indexOf("  function showNudge(n) {"), APP.indexOf("  // how: \"show\" when a tap on Show"));
   assert.doesNotMatch(built, /style=|<script|onclick/i);
-  const CSS = fs.readFileSync(new URL("../site/shell.css", import.meta.url), "utf8");
+  const CSS = fs.readFileSync(new URL("../site/shell.css", import.meta.url), "utf8").replace(/\r\n/g, "\n"); // a fresh checkout may be CRLF
   assert.match(CSS, /@media \(prefers-reduced-motion: no-preference\) \{\n  \.nudge\.nudge-in \{ animation:/);
   assert.match(CSS, /html\.rm \.nudge, html\.rm \.nudge-m \{ animation: none !important; \}/);
   assert.match(APP, /el\.className = "nudge" \+ \(calm\(\) \? "" : " nudge-in"\);/);
