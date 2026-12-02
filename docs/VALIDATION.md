@@ -120,3 +120,7 @@ The kept row is the validated one and, among those, the finder's (a richness bon
 ## Time overrides
 
 `data/overrides.json` may also correct a stored event's time by id, the way a city override renames its city: `{"<id>": {"start": "2026-12-12T11:00:00-05:00", "end": "2026-12-12T14:00:00-05:00", "all_day": false, "why": "...", "validated_from": "<the page that prints the time>"}}`. `write.js applyTimeOverrides` applies it in `writeEvents` only with a `why` and an http(s) `validated_from`, and only to the fields the entry gives; a start that does not parse or an end at or before the start is ignored. The id stays the one stored. For the accuracy-audit lane's rows saved all-day although the finder prints a time (Japan House, Muracha, the Chelsea pop-up shop, Flavor & Flow) and the Dream Tea rows whose end equals their start.
+
+## The place a post's picture prints
+
+`raw.ocr_place` (ocr-menus lane, commit 0e43c17e9): the trusted line of a post's picture that prints a street, a grid address, a "City, ST 12345" line or an @/at/location: venue, set when the caption prints no street. `pipeline.js ocrPlaceHints` turns it into the extractor's place hints only when the caption read gives no venue and no street, and the text is read again; the caption's own place always wins. A hashtag post whose caption (or picture) prints its date then has a printed place, and leaves the "hashtag post with no printed place" hold. A time is never a venue ("at 5pm").

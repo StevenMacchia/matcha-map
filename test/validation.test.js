@@ -528,3 +528,23 @@ test("time overrides: start, end and all_day by id, only with a why and a valida
   assert.equal(JSON.parse(fs.readFileSync(dataPath, "utf8")).events[0].start, "2026-12-12T11:00:00-05:00");
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+import { ocrPlaceHints } from "../ingest/lib/pipeline.js";
+
+test("ocr place: the picture's place line is the place only when the caption gives none, and releases a hashtag post", async () => {
+  // the ocr-menus lane's fixture (commit 0e43c17e9): the Ponderosa flyer prints "240 E. Orangewood Ave., Anaheim, CA 92802"
+  assert.deepEqual(ocrPlaceHints("240 E. Orangewood Ave., Anaheim, CA 92802"), { address: "240 E. Orangewood Ave", city: "Anaheim", state: "CA" });
+  assert.deepEqual(ocrPlaceHints("125 W 7200 S, Midvale, UT 84047"), { address: "125 W 7200 S", city: "Midvale", state: "UT" });
+  assert.deepEqual(ocrPlaceHints("Location: Day to Day Collective"), { venue: "Day to Day Collective" });
+  assert.equal(ocrPlaceHints("at 5pm"), null);
+  const TAG = { ...HASHTAG, id: "hashtag:anaheimmatcha", home_city: "Anaheim", home_state: "CA" };
+  const item = post("Peppermint matcha pop-up December 1st, all the details on the flyer!", { hints: { city: "Anaheim", state: "CA" }, ocr_place: "240 E. Orangewood Ave., Anaheim, CA 92802" });
+  const [held] = await itemToCandidates({ ...item, ocr_place: undefined }, TAG, new Date("2026-11-30T20:00:00Z"), "x");
+  assert.equal(held.hold, HOLD.hashtagPlace, "without the picture's place");
+  const [c] = await itemToCandidates(item, TAG, new Date("2026-11-30T20:00:00Z"), "x");
+  assert.equal(c.address, "240 E. Orangewood Ave");
+  assert.equal(c.validated_by, "caption", "the caption's date, the picture's printed place");
+  // a caption that prints its own place keeps it
+  const [own] = await itemToCandidates(post("Pop-up December 1st at 93 Franklin Street, Jersey City, NJ", { hints: { city: "Jersey City", state: "NJ" }, ocr_place: "240 E. Orangewood Ave., Anaheim, CA 92802" }), { ...TAG, home_city: "Jersey City", home_state: "NJ" }, new Date("2026-11-30T20:00:00Z"), "x");
+  assert.equal(own.address, "93 Franklin Street");
+});
