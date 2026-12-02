@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PotteryChicago pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:40a361e5caac@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:PotteryChicago pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:Chicago keeps this time of year busy. Holidays\, travel\, and e
+ verything in between\, but don’t worry\, there’s always room for potte
+ ry.\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/40a361e5caac/
+URL:https://matchamap.app/e/40a361e5caac/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

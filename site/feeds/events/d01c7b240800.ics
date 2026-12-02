@@ -8,18 +8,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:d01c7b240800@matchamap-cu7.pages.dev
-DTSTAMP:20261201T182512Z
-LAST-MODIFIED:20261201T182512Z
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
 DTSTART:20261205T170000Z
 DTEND:20261205T210000Z
 SUMMARY:Mellobun Cafe at Ever After Wine
-LOCATION:Sacramento\, CA
+LOCATION:Ever After Wine Bar & Shop\, 9639 E Stockton Blvd\, Elk Grove\, CA
 DESCRIPTION:Mellobun Cafe brings its mobile matcha and pastry cafe to Ever 
- After Wine Bar & Shop in Elk Grove.\nMenu: pastry\, hojicha\, cookie\nDeta
- ils not confirmed yet. Check the brand's post before you go.\nMore: https:
- //matchamap.app/e/d01c7b240800/
+ After Wine Bar & Shop in Elk Grove.\nMenu: pastry\, hojicha\, cookie\nMore
+ : https://matchamap.app/e/d01c7b240800/
 URL:https://matchamap.app/e/d01c7b240800/
-STATUS:TENTATIVE
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Infinery Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ab2dbe2cc192@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261203
+SUMMARY:Infinery Matcha pop-up
+LOCATION:Washington\, DC
+DESCRIPTION:The first of our winter specials! Next flavor will be posted to
+ morrow. Come see us at novanitemarket this Saturday from 5pm to 10pm in Fr
+ ederick\, MD\nDetails not confirmed yet. Check the brand's post before you
+  go.\nMore: https://matchamap.app/e/ab2dbe2cc192/
+URL:https://matchamap.app/e/ab2dbe2cc192/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

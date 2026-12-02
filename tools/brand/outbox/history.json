@@ -309,5 +309,42 @@
         "frost"
       ]
     }
+  },
+  "2026-12-03": {
+    "brands": [
+      "almamatcha",
+      "chahousecary",
+      "emkari_cafe",
+      "miramatcha",
+      "momohousenc",
+      "prosperitea.sd",
+      "thaiyoandfriends",
+      "thematchaeditmiami"
+    ],
+    "shops": [
+      "brand:web-momo-house-nc-raleigh-3001-hillsborough-st-108-5e4e1c",
+      "brand:web-cha-house-cary-nc-cary-1319-kildaire-farm-rd-89a1e7"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 1,
+        "story": 1
+      }
+    },
+    "feat": {
+      "shop": "brand:web-cha-house-cary-nc-cary-1319-kildaire-farm-rd-89a1e7",
+      "metro": "NC/cary",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "garden",
+        "confetti"
+      ],
+      "story": [
+        "comic",
+        "diner"
+      ]
+    }
   }
 }

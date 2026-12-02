@@ -8,19 +8,19 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:e6c14c5ba8ab@matchamap-cu7.pages.dev
-DTSTAMP:20261201T182512Z
-LAST-MODIFIED:20261201T182512Z
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
 DTSTART:20261212T160000Z
 DTEND:20261212T210000Z
-SUMMARY:Jane Coffee and Matcha pop-up
-LOCATION:Washington\, DC
+SUMMARY:Ver Studio Holiday Bazaar
+LOCATION:Ver Studio\, 5169 Macarthur Blvd\, Washington\, DC
 DESCRIPTION:The 2nd Annual Ver Studio Holiday Bazaar brings a curated colle
  ction of independent brands\, local makers and artisans to a festive indoo
- r-outdoor shopping experience in the Palisades.\nDetails not confirmed yet
- . Check the brand's post before you go.\nMore: https://matchamap.app/e/e6c
- 14c5ba8ab/
+ r-outdoor shopping experience in the Palisades.\nLikely\, not fully confir
+ med.\nMore: https://matchamap.app/e/e6c14c5ba8ab/
 URL:https://matchamap.app/e/e6c14c5ba8ab/
-STATUS:TENTATIVE
+GEO:38.926417;-77.102517
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

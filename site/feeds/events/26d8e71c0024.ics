@@ -8,20 +8,20 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:26d8e71c0024@matchamap-cu7.pages.dev
-DTSTAMP:20261201T182512Z
-LAST-MODIFIED:20261201T180004Z
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
 DTSTART:20261205T150000Z
 DTEND:20261205T210000Z
 SUMMARY:Celeste Matcha Pop-Up at Sephora
-LOCATION:Washington\, VA
+LOCATION:Sephora Old Town Alexandria\, 810 King St\, Alexandria\, VA
 DESCRIPTION:Celeste Matcha Haven hosts its holiday pop-up at Sephora Old To
  wn Alexandria. Sip Celeste matcha and shop Sephora favorites.\nMenu: merry
   strawberry blush\, salted vanilla sugar cookie\, blue marshmallow blizzar
- d\, candy cane double matcha\, holiday brown butter latte\nDetails not con
- firmed yet. Check the brand's post before you go.\nMore: https://matchamap
- .app/e/26d8e71c0024/
+ d\, candy cane double matcha\, holiday brown butter latte\nMore: https://m
+ atchamap.app/e/26d8e71c0024/
 URL:https://matchamap.app/e/26d8e71c0024/
-STATUS:TENTATIVE
+GEO:38.805047;-77.048616
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

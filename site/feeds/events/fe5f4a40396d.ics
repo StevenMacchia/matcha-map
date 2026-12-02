@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fe5f4a40396d@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Pie pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:sweat\, snacks\, swag bags that's the whole Saturday plan.\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/fe5f4a40396d/
+URL:https://matchamap.app/e/fe5f4a40396d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

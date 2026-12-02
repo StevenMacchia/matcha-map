@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Matcha Edit pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:28639a3a7b71@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261203T170000Z
+DTEND:20261203T190000Z
+SUMMARY:The Matcha Edit pop-up at Feria Clandestina
+LOCATION:Feria Clandestina\, 7700 Biscayne Blvd\, Miami\, FL
+DESCRIPTION:Miami\, we’ll be at Feria Clandestina pouring matcha December
+  3–5 Come find The Matcha Edit at the Gold Dust Hotel and grab a cup bef
+ ore you walk the fair.\nLikely\, not fully confirmed.\nMore: https://match
+ amap.app/e/28639a3a7b71/
+URL:https://matchamap.app/e/28639a3a7b71/
+GEO:25.846168;-80.185133
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

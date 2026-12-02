@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Japan Village pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:efb02d670183@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261212T160000Z
+DTEND:20261212T223000Z
+SUMMARY:Japan Village pop-up
+LOCATION:New York\, NY
+DESCRIPTION:The Holiday Craft Fair returns for this holiday season!\nDetail
+ s not confirmed yet. Check the brand's post before you go.\nMore: https://
+ matchamap.app/e/efb02d670183/
+URL:https://matchamap.app/e/efb02d670183/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

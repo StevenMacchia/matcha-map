@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sistahs’Sweets Cupcakes🧁 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:109be26bb2b9@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261212T170000Z
+DTEND:20261212T230000Z
+SUMMARY:Sistahs’Sweets Cupcakes🧁 pop-up
+LOCATION:4770 Owings Mills Blvd\, Baltimore\, MD
+DESCRIPTION:2nd LOCATION?!\nMenu: gourmet cupcakes\, iced matcha lattes\, c
+ ookie flavor of the week\nLikely\, not fully confirmed.\nMore: https://mat
+ chamap.app/e/109be26bb2b9/
+URL:https://matchamap.app/e/109be26bb2b9/
+GEO:39.402802;-76.796642
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

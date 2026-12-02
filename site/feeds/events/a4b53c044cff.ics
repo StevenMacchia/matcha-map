@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a4b53c044cff@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Downtown Dallas\, Inc. pop-up at Thompson Dallas
+LOCATION:Thompson Dallas\, Dallas\, TX
+DESCRIPTION:Here’s your Downtown Dallas Weekly Round-Up: November 15–21
+ \nPrice: $10–295\nDetails not confirmed yet. Check the brand's post befo
+ re you go.\nMore: https://matchamap.app/e/a4b53c044cff/
+URL:https://matchamap.app/e/a4b53c044cff/
+GEO:32.781593;-96.800357
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

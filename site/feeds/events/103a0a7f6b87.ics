@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:103a0a7f6b87@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up at VVV
+LOCATION:Washington\, DC
+DESCRIPTION:Looking for a jacket that will look amazing on literally everyo
+ ne?! keesh_creations_ is popping up at VVV December 5th & 6th! Stop by to 
+ shop their collection of reworked vintage workwear!\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /103a0a7f6b87/
+URL:https://matchamap.app/e/103a0a7f6b87/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

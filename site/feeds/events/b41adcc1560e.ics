@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cookbook Courtyard | DC Events & Food Community pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b41adcc1560e@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:Cookbook Courtyard | DC Events & Food Community pop-up at Union Mar
+ ket Tiny Basket
+LOCATION:Washington\, DC
+DESCRIPTION:Last year’s Cookie Swap was such a BLAST! This year\, we’re
+  taking the festivities to THE ROW at unionmarketdc right by our new pop u
+ p grocery shoptinybasket !\nMenu: cookie\, chocolate\nPrice: $35\nDetails 
+ not confirmed yet. Check the brand's post before you go.\nMore: https://ma
+ tchamap.app/e/b41adcc1560e/
+URL:https://matchamap.app/e/b41adcc1560e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

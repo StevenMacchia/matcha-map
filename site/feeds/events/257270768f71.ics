@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nobu Hotel Atlanta pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:257270768f71@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261205T160000Z
+DTEND:20261205T190000Z
+SUMMARY:Shogun Matcha pop-up at Nobu Hotel Atlanta
+LOCATION:Nobu Hotel Atlanta\, 3520 Peachtree Rd\, Atlanta\, GA
+DESCRIPTION:Shogun Matcha pours hand-whisked matcha from Uji in the lobby o
+ f Nobu Hotel Atlanta in Buckhead\, with art on display in the lobby. Walk-
+ ins welcome\; the hotel's own post lists these as upcoming matcha\nMenu: m
+ atcha latte\, new yorker matcha latte\, geisha blend\, hojicha\nLikely\, n
+ ot fully confirmed.\nMore: https://matchamap.app/e/257270768f71/
+URL:https://matchamap.app/e/257270768f71/
+GEO:33.854307;-84.363451
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

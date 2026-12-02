@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b37469e9ff41@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Downtown Dallas\, Inc. pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:A little mountain-town magic\, right in the middle of Downtown 
+ Dallas!\nPrice: from $20\nDetails not confirmed yet. Check the brand's pos
+ t before you go.\nMore: https://matchamap.app/e/b37469e9ff41/
+URL:https://matchamap.app/e/b37469e9ff41/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

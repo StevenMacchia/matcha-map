@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lauren Washington | Food+Travel Creator pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:46c482faea68@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Lauren Washington | Food+Travel Creator pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:Houston girls' night idea a 1-mile glowing garden trail at hous
+ tonbotanic\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/46c482faea68/
+URL:https://matchamap.app/e/46c482faea68/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

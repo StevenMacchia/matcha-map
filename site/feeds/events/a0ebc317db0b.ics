@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:mystic moon  ☆  orlando art + vintage markets pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a0ebc317db0b@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:mystic moon  ☆  orlando art + vintage markets pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:you’re invited to the ivanhoe village farmers market this hol
+ iday season!\nPrice: free\nDetails not confirmed yet. Check the brand's po
+ st before you go.\nMore: https://matchamap.app/e/a0ebc317db0b/
+URL:https://matchamap.app/e/a0ebc317db0b/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

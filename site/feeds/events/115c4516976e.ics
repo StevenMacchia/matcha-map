@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NoriNori HTX pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:115c4516976e@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261225T220000Z
+DTEND:20261226T040000Z
+SUMMARY:NoriNori HTX pop-up at Nori Nori
+LOCATION:Houston\, TX
+DESCRIPTION:It’s that time of the year again! Come spend the holiday seas
+ on with us at Nori Nori! From now until December 25th\, buy a $100 Nori Gi
+ ft Card & receive a bonus $20 on us as our Christmas gift!\nPrice: $20–1
+ 00\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/115c4516976e/
+URL:https://matchamap.app/e/115c4516976e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0d61b16aa464@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Downtown Dallas\, Inc. pop-up at Main Street Garden
+LOCATION:Main Street Garden\, Dallas\, TX
+DESCRIPTION:THIS FRIDAY\, City Rink returns to Downtown Dallas!\nPrice: $9
+ –65\nDetails not confirmed yet. Check the brand's post before you go.\nM
+ ore: https://matchamap.app/e/0d61b16aa464/
+URL:https://matchamap.app/e/0d61b16aa464/
+GEO:32.781208;-96.794833
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

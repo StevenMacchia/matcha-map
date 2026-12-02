@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Celeste Matcha Haven pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1a8b5eafbbf8@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261213T170000Z
+DTEND:20261213T220000Z
+SUMMARY:Celeste Matcha Haven pop-up at Chanel
+LOCATION:Chanel\, Washington\, DC
+DESCRIPTION:Hello December\nDetails not confirmed yet. Check the brand's po
+ st before you go.\nMore: https://matchamap.app/e/1a8b5eafbbf8/
+URL:https://matchamap.app/e/1a8b5eafbbf8/
+GEO:38.901037;-77.024965
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

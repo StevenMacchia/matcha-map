@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"cocoaandcreamla","upcoming":[],"drinks":[{"slug":"gelato","name":"Gelato","art":"/art/drinks/gelato.svg"},{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"}],"price":null,"story":"📍10139 Riverside Dr, Toluca Lake LA’s newest dessert and coffee concept 🩵 Gelato • Fine Chocolates • Coffee/Matcha Su-Th 8:30am-9pm, Fr-Sa 8:30am-10pm"});

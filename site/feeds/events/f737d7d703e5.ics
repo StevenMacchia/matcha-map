@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CommonWealth Coffeehouse pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f737d7d703e5@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261219T150000Z
+DTEND:20261219T210000Z
+SUMMARY:CommonWealth Coffeehouse pop-up at Commonwealth Coffeehouse
+LOCATION:Commonwealth Coffeehouse\, 20079 Stone Oak Pkwy Unit 3100\, San An
+ tonio\, TX
+DESCRIPTION:Stone Oak Market Days is happening RIGHT NOW!\nLikely\, not ful
+ ly confirmed.\nMore: https://matchamap.app/e/f737d7d703e5/
+URL:https://matchamap.app/e/f737d7d703e5/
+GEO:29.642465;-98.488022
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

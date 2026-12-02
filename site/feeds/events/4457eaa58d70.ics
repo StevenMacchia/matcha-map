@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Matcha Edit pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4457eaa58d70@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261206T190000Z
+DTEND:20261207T000000Z
+SUMMARY:The Matcha Edit pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:Liberty City\, who are you pulling up as? Drop your cosplay in 
+ the comments\, tag your con crew\, and grab your tickets through the link 
+ in bio.\nDetails not confirmed yet. Check the brand's post before you go.\
+ nMore: https://matchamap.app/e/4457eaa58d70/
+URL:https://matchamap.app/e/4457eaa58d70/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

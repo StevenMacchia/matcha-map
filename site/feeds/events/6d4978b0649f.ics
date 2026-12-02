@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6d4978b0649f@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261202T170000Z
+DTEND:20261202T200000Z
+SUMMARY:Downtown Dallas\, Inc. pop-up at Cafe Herrera
+LOCATION:Dallas\, TX
+DESCRIPTION:Here’s your Downtown Dallas Weekly Round-Up: November 29–De
+ cember 5\nMenu: cookie\nPrice: from $115\nDetails not confirmed yet. Check
+  the brand's post before you go.\nMore: https://matchamap.app/e/6d4978b064
+ 9f/
+URL:https://matchamap.app/e/6d4978b0649f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

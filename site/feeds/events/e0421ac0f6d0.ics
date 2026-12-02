@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Magnaye pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e0421ac0f6d0@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261206T180000Z
+DTEND:20261207T000000Z
+SUMMARY:TAO OF CLAY Holiday Market
+LOCATION:TAO OF CLAY\, 1012 Sicard St\, San Diego\, CA
+DESCRIPTION:‘Tis the season. We’re pouring our full espresso & matcha m
+ enu at taoofclaysd’s Holiday Market Sunday 12/6 alongside a lineup of be
+ autiful ceramicists\, makers\, and artists.\nMenu: vanilla\nMore: https://
+ matchamap.app/e/e0421ac0f6d0/
+URL:https://matchamap.app/e/e0421ac0f6d0/
+GEO:32.695589;-117.139023
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

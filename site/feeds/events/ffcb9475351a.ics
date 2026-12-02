@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Miami Run Club pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ffcb9475351a@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261206T140000Z
+DTEND:20261206T160000Z
+SUMMARY:Miami Run Club pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:The inaugural Gymshark Run Club event is going down December 6 
+ at 9 AM!\nDetails not confirmed yet. Check the brand's post before you go.
+ \nMore: https://matchamap.app/e/ffcb9475351a/
+URL:https://matchamap.app/e/ffcb9475351a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

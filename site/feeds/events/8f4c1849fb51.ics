@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Japan Village pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8f4c1849fb51@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261226T220000Z
+DTEND:20261227T020000Z
+SUMMARY:Japan Village pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Omakase Fuyusugi is bringing a little something special to Japa
+ n Village this winter!\nDetails not confirmed yet. Check the brand's post 
+ before you go.\nMore: https://matchamap.app/e/8f4c1849fb51/
+URL:https://matchamap.app/e/8f4c1849fb51/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

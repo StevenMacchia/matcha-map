@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"hotelsaintaugustine","upcoming":[{"id":"c5e496588317","day":"Tuesday, Dec 8","time":"All day","place":"Hotel Saint Augustine, Houston","url":"/e/c5e496588317/","map":"/?event=c5e496588317"}],"drinks":[],"price":{"min":0,"max":95,"text":"Free to $95"},"story":"A 71-room hotel in the heart of Houston With @perseidhtx Part of The Saint Collection™ @bunkhousehotels"});

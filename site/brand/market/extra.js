@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"market","upcoming":[{"id":"b5f59baa4a46","day":"Sunday, Dec 6","time":"11 AM–3 PM","place":"San Diego, CA","url":"/e/b5f59baa4a46/","map":"/?event=b5f59baa4a46"}],"drinks":[{"slug":"cherry-vanilla-matcha","name":"Cherry Vanilla Matcha","art":"/art/drinks/cherry-vanilla-matcha.svg"}],"price":null,"story":"Chinatown Market is a Los Angeles-based streetwear brand known for graphic apparel, unexpected collaborations and a playful approach to design. Explore new arri"});
+mmBrandExtra(null);

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Strawmatcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1acae6d08f6d@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T162502Z
+DTSTART:20261206T180000Z
+DTEND:20261206T230000Z
+SUMMARY:Strawmatcha Bar matcha pop-up at POST Houston
+LOCATION:POST Houston\, 401 Franklin St\, Houston\, TX
+DESCRIPTION:Christmas shopping with a strawberry matcha in hand\nMenu: stra
+ wberry matcha\nPrice: free\nLikely\, not fully confirmed.\nMore: https://m
+ atchamap.app/e/1acae6d08f6d/
+URL:https://matchamap.app/e/1acae6d08f6d/
+GEO:29.766223;-95.365000
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

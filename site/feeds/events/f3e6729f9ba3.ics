@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f3e6729f9ba3@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Downtown Dallas\, Inc. pop-up at Omni Dallas
+LOCATION:Omni Dallas\, 18 Main Street\, Dallas\, TX
+DESCRIPTION:Here’s your Downtown Dallas Weekly Round-Up: November 22–28
+ \nPrice: from $18\nLikely\, not fully confirmed.\nMore: https://matchamap.
+ app/e/f3e6729f9ba3/
+URL:https://matchamap.app/e/f3e6729f9ba3/
+GEO:32.782277;-96.791475
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9ec700b9da76@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Downtown Dallas\, Inc. pop-up at The French Room
+LOCATION:Dallas\, TX
+DESCRIPTION:Here’s your Downtown Dallas Weekly Round-Up: November 22–28
+ \nPrice: from $18\nDetails not confirmed yet. Check the brand's post befor
+ e you go.\nMore: https://matchamap.app/e/9ec700b9da76/
+URL:https://matchamap.app/e/9ec700b9da76/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"the-peoples-matcha","upcoming":[{"id":"f06026a1b8d6","day":"Saturday, Dec 19","time":"8 AM–2 PM","place":"SOLÈNE Lagree Studio, Fremont","url":"/e/f06026a1b8d6/","map":"/?event=f06026a1b8d6"}],"drinks":[],"price":null,"story":""});

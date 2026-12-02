@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"whatatastematcha","upcoming":[{"id":"ce483b068a9a","day":"Saturday, Dec 5","time":"All day","place":"Dearborn, MI","url":"/e/ce483b068a9a/","map":"/?event=ce483b068a9a"}],"drinks":[],"price":null,"story":"what a taste matcha by big wiss DM for catering inquires ❤️"});
+mmBrandExtra(null);

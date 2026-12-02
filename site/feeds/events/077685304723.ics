@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Moo Tea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:077685304723@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART:20261227T160000Z
+DTEND:20270411T230000Z
+SUMMARY:Matcha Moo at Wicker Park’s Indoor Farmer’s Market
+LOCATION:Royal Palms Shuffleboard Club\, 1750 N. Milwaukee Ave\, Chicago\, 
+ IL
+DESCRIPTION:The Wicker Park Indoor Farmers Market returns to Royal Palms Sh
+ uffleboard Club for its second winter season\, inviting Chicagoans to stoc
+ k up on local goods and enjoy free\, family-friendly…\nMenu: kombucha\, 
+ lemon\nPrice: free\nMore: https://matchamap.app/e/077685304723/
+URL:https://matchamap.app/e/077685304723/
+GEO:41.913152;-87.681969
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

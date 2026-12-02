@@ -7,25 +7,25 @@ X-WR-CALNAME:Matcha Map: Sacramento\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:d01c7b240800@matchamap-cu7.pages.dev
-DTSTAMP:20261201T182512Z
-LAST-MODIFIED:20261201T182512Z
-DTSTART:20261205T170000Z
-DTEND:20261205T210000Z
-SUMMARY:Mellobun Cafe at Ever After Wine
+UID:09422adcdef2@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Balance Me Out pop-up
 LOCATION:Sacramento\, CA
-DESCRIPTION:Mellobun Cafe brings its mobile matcha and pastry cafe to Ever 
- After Wine Bar & Shop in Elk Grove.\nMenu: pastry\, hojicha\, cookie\nDeta
- ils not confirmed yet. Check the brand's post before you go.\nMore: https:
- //matchamap.app/e/d01c7b240800/
-URL:https://matchamap.app/e/d01c7b240800/
+DESCRIPTION:December to Remember balancecoffeeshop\nMenu: banana\, chocolat
+ e\, coconut\, croissant\, blueberry\, lemon\, cake\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 09422adcdef2/
+URL:https://matchamap.app/e/09422adcdef2/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:66e3d4aaa321@matchamap-cu7.pages.dev
-DTSTAMP:20261201T182512Z
-LAST-MODIFIED:20261201T182512Z
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
 DTSTART:20261206T170000Z
 DTEND:20261206T210000Z
 SUMMARY:Mellobun Cafe at Evolution of Cuts
@@ -39,9 +39,25 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:ccbf79e7fc7a@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Balance Me Out pop-up
+LOCATION:Sacramento\, CA
+DESCRIPTION:December to Remember balancecoffeeshop\nMenu: banana\, chocolat
+ e\, coconut\, croissant\, blueberry\, lemon\, cake\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ ccbf79e7fc7a/
+URL:https://matchamap.app/e/ccbf79e7fc7a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:a85478b4d03f@matchamap-cu7.pages.dev
-DTSTAMP:20261201T182512Z
-LAST-MODIFIED:20261201T182512Z
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
 DTSTART:20261212T190000Z
 DTEND:20261213T010000Z
 SUMMARY:Matte Matcha Bar at Makers Mart holiday craft fair
@@ -50,10 +66,59 @@ LOCATION:Scottish Rite Masonic Center (Makers Mart)\, 6151 H Street\, Sacra
 DESCRIPTION:Sacramento's holiday craft fair with 70+ artisans\, a DJ and a 
  raffle. Matte Matcha Bar\, the mobile matcha cafe\, serves specialty match
  a drinks alongside Mellobun's pastries. Admission is a $5 suggeste\nMenu: 
- specialty matcha drinks\nMore: https://matchamap.app/e/a85478b4d03f/
+ specialty matcha drinks\, hojicha\, cookie\, pastry\, latte\nMore: https:/
+ /matchamap.app/e/a85478b4d03f/
 URL:https://matchamap.app/e/a85478b4d03f/
 GEO:38.569003;-121.426618
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:2dc1ae940c35@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Balance Me Out pop-up
+LOCATION:Sacramento\, CA
+DESCRIPTION:December to Remember balancecoffeeshop\nMenu: banana\, chocolat
+ e\, coconut\, croissant\, blueberry\, lemon\, cake\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 2dc1ae940c35/
+URL:https://matchamap.app/e/2dc1ae940c35/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:b22747e432f3@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Balance Me Out pop-up
+LOCATION:Sacramento\, CA
+DESCRIPTION:December to Remember balancecoffeeshop\nMenu: banana\, chocolat
+ e\, coconut\, croissant\, blueberry\, lemon\, cake\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ b22747e432f3/
+URL:https://matchamap.app/e/b22747e432f3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:37281c4a0797@matchamap-cu7.pages.dev
+DTSTAMP:20261202T183148Z
+LAST-MODIFIED:20261202T183148Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Balance Me Out pop-up
+LOCATION:Sacramento\, CA
+DESCRIPTION:December to Remember balancecoffeeshop\nMenu: banana\, chocolat
+ e\, coconut\, croissant\, blueberry\, lemon\, cake\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 37281c4a0797/
+URL:https://matchamap.app/e/37281c4a0797/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR
