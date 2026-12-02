@@ -235,7 +235,7 @@ export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stri
 // The follow line under every page's footer: our own Instagram, a few words, a plain link (seo-lib hashes plain pages without it, so adding it moved no lastmod).
 export const FOLLOW_HTML = `<p class="pg-follow">Follow <a href="${INSTAGRAM_URL}" rel="noopener">@${INSTAGRAM_HANDLE}</a> on Instagram for <span>new pop-ups.</span></p>`;
 export const CITY_CSS_V = 4; // bump when site/city.css changes (the file is cached)
-export const EDITORIAL_V = 2; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
+export const EDITORIAL_V = 3; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; manifest-src 'self'; connect-src 'self' https://cloudflareinsights.com";
 
 // image: a page's own share card (a city card from `npm run weekend`); the site card otherwise.

@@ -48,16 +48,26 @@ function hoursOf(H, s) {
   const rules = H.parseOpeningHours(s.opening_hours);
   return rules ? H.hoursText(rules) : String(s.opening_hours || "").trim().slice(0, 120);
 }
-// the drinks on its menu as the drink engine reads them (tools/social/drinks.js cleanDrink): menu furniture, prices, "NEW" and
-// non-matcha lines (Coffee, Espresso) dropped, each name once
-function drinksOf(H, s) {
+// The drinks on its menu, as a reader would write them: the drink engine's cleaning first (tools/social/drinks.js cleanDrink: menu
+// furniture, prices, "NEW", non-matcha lines such as Coffee), then only what reads as one drink's name. A menu line that is a section
+// ("Matcha & Teas"), a run ("Seltzer, lavender, matcha"), a choice ("latte or matcha"), a how-to or a note ("available iced") is left
+// out rather than shown as scraped text, and so is one with signs in it ("Matcha ↗", "Pistachio + Matcha") or a size first ("16oz
+// iced matcha"). A name set in capitals is shown in title case (the same words). Each name once (a plural counts as the same), at
+// most three; none left, no line at all.
+const titleCase = (n) => (n === n.toUpperCase() ? n.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase()) : n);
+export function drinkNames(raw, clean = (n) => n) {
   const seen = new Set(), out = [];
-  for (const m of Array.isArray(s.menu_matcha) ? s.menu_matcha : []) {
-    const n = m && typeof m.name === "string" ? H.cleanDrink(m.name) : "";
-    if (n && !seen.has(n.toLowerCase())) { seen.add(n.toLowerCase()); out.push(n); }
+  for (const r of raw) {
+    const n = titleCase(clean(String(r || "")).replace(/\s+/g, " ").trim());
+    if (!n || n.length > 30 || !/^\p{Lu}[\p{L}\p{M}0-9 '’.-]*$/u.test(n) || /\s(or|and|with)\s/i.test(n) || /^(how|what|our|order|menu|available|ask|add)\b/i.test(n)) continue;
+    const k = n.toLowerCase().replace(/s\b/g, "");
+    if (seen.has(k)) continue;
+    seen.add(k); out.push(n);
+    if (out.length === 3) break;
   }
   return out;
 }
+const drinksOf = (H, s) => drinkNames((Array.isArray(s.menu_matcha) ? s.menu_matcha : []).map((m) => (m && typeof m.name === "string" ? m.name : "")), H.cleanDrink);
 function shopGo(H, x, s) {
   const dir = isFinite(s.lat) && isFinite(s.lng) ? `<a href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lng}" rel="noopener">Directions</a>` : "";
   const h = shopHref(H, x.key, s), map = h ? `<a href="${h}" data-tomap data-boiler>See on the map</a>` : "";
@@ -77,7 +87,7 @@ function featureShop(H, x, { s, km: dd }) {
 ${pic}<div class="ftext" data-rv>
 ${r.logo ? `<img class="logo" src="/img/shops/${H.esc(r.logo)}" alt="" width="132" height="132" loading="lazy" decoding="async">` : ""}<h4>${shopName(H, s)} ${miles(H, dd)}</h4>
 <p class="addr">${H.esc(s.address || "")}</p>
-${hours ? `<p class="hours">Hours: ${H.esc(hours)}</p>\n` : ""}${drinks.length ? `<p class="pour"><span>What they pour</span> ${H.esc(drinks.slice(0, 4).join(", "))}</p>\n` : ""}${shopGo(H, x, s)}
+${hours ? `<p class="hours">Hours: ${H.esc(hours)}</p>\n` : ""}${drinks.length ? `<p class="pour"><span>What they pour</span> ${H.esc(drinks.join(", "))}</p>\n` : ""}${shopGo(H, x, s)}
 </div>
 </article>`;
 }
@@ -87,7 +97,7 @@ function cafeRow(H, x, { s, km: dd }) {
   return `<li class="cafe">
 ${first ? `<img class="drink" src="${first}" alt="" width="64" height="65" loading="lazy" decoding="async">\n` : ""}<h4>${shopName(H, s)} ${miles(H, dd)}</h4>
 <p class="addr">${H.esc(s.address || "")}</p>
-${hours ? `<p class="hours">Hours: ${H.esc(hours)}</p>\n` : ""}${drinks.length ? `<p class="pour"><span>What they pour</span> ${H.esc(drinks.slice(0, 4).join(", "))}</p>\n` : ""}${shopGo(H, x, s)}
+${hours ? `<p class="hours">Hours: ${H.esc(hours)}</p>\n` : ""}${drinks.length ? `<p class="pour"><span>What they pour</span> ${H.esc(drinks.join(", "))}</p>\n` : ""}${shopGo(H, x, s)}
 </li>`;
 }
 

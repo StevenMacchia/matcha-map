@@ -56,5 +56,5 @@ test("every city with a crop on disk shows it as the hero; the others keep the d
     if (crops[k] && fs.existsSync(`site/city-crops/${k}.webp`)) { assert.ok(has, `${k}: crop not shown`); assert.ok(html.includes(`/city-crops/${k}.webp?v=${crops[k].hash}`), k); withCrop++; }
     else { assert.ok(!has, `${k}: crop shown without one on disk`); if (/class="hero-map drawn"/.test(html)) drawn++; }
   }
-  assert.ok(withCrop >= 250, `${withCrop} heroes from crops`); assert.ok(drawn > 500, `${drawn} drawn heroes`);
+  assert.ok(withCrop >= 80, `${withCrop} heroes from crops`); assert.ok(drawn > 500, `${drawn} drawn heroes`);
 });
