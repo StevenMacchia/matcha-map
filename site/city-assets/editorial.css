@@ -1,0 +1,199 @@
+/* City pages, direction A: Editorial (tools/city-editorial.js; mock qa/mocks/city-2026-12/a-editorial). Fraunces for display,
+   Instrument Sans for text, the five colours of the social design, a real crop of the live map as the hero, the pop-ups set like a
+   poster listing, the shops like a city guide. Light only. The motion is in motion.css and at the end of this file. */
+@font-face { font-family: "Fraunces"; src: url(/city-assets/fonts/fraunces.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Fraunces"; src: url(/city-assets/fonts/fraunces-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; src: url(/city-assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* unicode-range: each font names exactly the characters it carries (Latin), so a letter it lacks, such as the o with a macron in
+   "Saikō", comes whole from the next font rather than built from a combining mark the font cannot place */
+
+:root { --matcha: #3E6B35; --cream: #FBF5E9; --ink: #2A1D16; --usucha: #DCE8C6; --hojicha: #B4622D;
+  --soft: rgba(42, 29, 22, .68); --rule: rgba(42, 29, 22, .18); --col: 1104px; --pad: 18px; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.5 "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.ed a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: rgba(42, 29, 22, .35); }
+.ed a:hover { color: var(--matcha); text-decoration-color: currentColor; }
+.ed h1, .ed h2, .ed h3, .ed h4, .ed p, .ed ul, .ed figure { margin: 0; }
+.ed ul { padding: 0; list-style: none; }
+.ed h1 .city, .ed h2, .ed h3, .ed h4, .ed summary { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-optical-sizing: auto; }
+
+/* the column: every block but the hero sits on it */
+.ed .top, .ed main > :not(.lede), .ed .foot, .ed .intro { max-width: var(--col); margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+.ed .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+.ed .sig { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.ed .sig svg { width: 38px; height: 38px; }
+.ed .sig span { font: 500 21px/1 "Fraunces", Georgia, serif; letter-spacing: -.01em; }
+.ed .topmap { font-weight: 600; font-size: 15px; color: var(--matcha); text-decoration: none; }
+.ed .topmap::after { content: " \2192"; }
+
+/* the lede: the live map of the city, then the city's name set large on a Cream wash at its foot */
+.ed .lede { position: relative; }
+.ed .hero { position: relative; line-height: 0; }
+.ed .hero-map { display: block; position: relative; overflow: hidden; }
+.ed .hero-map img { display: block; width: 100%; height: 480px; object-fit: cover; object-position: 50% 44%; }
+.ed .hero:not(.is-drawn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(rgba(251, 245, 233, 0), rgba(251, 245, 233, .9) 62%, var(--cream)); pointer-events: none; }
+.ed .hero.is-drawn { max-width: var(--col); margin: 4px auto 0; padding: 0 var(--pad); }
+.ed .hero-map.drawn svg { display: block; width: 100%; height: auto; max-height: 360px; }
+.ed .hero-mattie { position: absolute; z-index: 2; right: 14px; bottom: 74px; width: 78px; height: 78px; transform-origin: 50% 90%; }
+.ed .hero.is-drawn .hero-mattie { bottom: -28px; right: calc(var(--pad) + 6px); }
+.ed .lede.nomap .hero-mattie { position: static; display: block; width: 72px; height: 72px; margin: 8px 0 6px; }
+.ed .intro { position: relative; z-index: 1; margin-top: -96px; }
+.ed .hero.is-drawn + .intro, .ed .lede.nomap .intro { margin-top: 22px; }
+.ed .pg-crumb { font-size: 13px; color: var(--soft); margin-bottom: 10px; }
+.ed .pg-crumb a { color: var(--soft); }
+.ed h1 { font-weight: 400; line-height: 1; }
+.ed h1 .k { display: block; font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin-bottom: 8px; }
+.ed h1 .city { display: block; font-style: italic; font-weight: 400; font-size: clamp(46px, 14vw, 64px); line-height: .98; letter-spacing: -.025em; overflow-wrap: break-word; }
+.ed .pg-lead { margin-top: 16px; font-size: 18px; line-height: 1.42; font-weight: 500; max-width: 34em; }
+.ed .pg-intro { margin-top: 8px; color: var(--soft); max-width: 40em; }
+.ed .door { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ed .door .upd { color: var(--soft); font-size: 15px; }
+.ed .door .pg-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: .01em; }
+.ed .door .pg-btn:hover { background: var(--ink); color: var(--cream); }
+.ed .door .pg-btn::after { content: "\2192"; display: inline-block; margin-left: .55em; transition: transform .3s var(--ease-out, ease); }
+.ed .door .pg-btn:hover::after, .ed .door .pg-btn:focus-visible::after { transform: translateX(5px); }
+.ed .lede .dim { margin-top: 12px; }
+
+/* sections: a hairline of Ink and a serif head */
+.ed main > section:not(.lede) { margin-top: 56px; padding-top: 18px; background: linear-gradient(var(--ink), var(--ink)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 2px no-repeat; }
+.ed main > section.pg-wk { margin-top: 40px; background-image: linear-gradient(var(--rule), var(--rule)); background-size: calc(100% - 2 * var(--pad)) 1px; }
+.ed h2 { font-weight: 500; font-size: 30px; line-height: 1.1; letter-spacing: -.015em; margin-bottom: 10px; }
+.ed .pg-wk h2 { font-size: 22px; }
+.ed .pg-wk p { max-width: 40em; }
+.ed .pg-wk a, .ed .cities a, .ed .pg-how a, .ed .shops > .dim a { color: var(--matcha); }
+.ed .dim { color: var(--soft); font-size: 15px; }
+.ed .brands h2, .ed .near h2, .ed .pg-faq h2, .ed .cities h2, .ed .pg-how h2 { font-size: 24px; }
+
+/* the schedule, set like a poster listing: day / time / brand / place */
+.ed .sched > .dim { margin-bottom: 8px; }
+.ed .day { padding: 20px 0 6px; border-top: 1px solid var(--rule); margin-top: 18px; }
+.ed .day h3 { font-weight: 400; font-size: 30px; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 6px; }
+.ed .day h3 .wd { font-style: italic; }
+.ed .day h3 .dt { color: var(--matcha); }
+.ed .ev { padding: 14px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.ed .ev + .ev { border-top: 1px solid var(--rule); }
+.ed .ev .t { font: 500 22px/1.15 "Fraunces", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; transition: color .25s ease; }
+.ed .ev:hover .t { color: var(--matcha); }
+.ed .ev h4 { font: 600 19px/1.3 "Instrument Sans", sans-serif; }
+.ed .ev h4 a { text-decoration: none; }
+.ed .ev h4 a:hover { text-decoration: underline; }
+.ed .ev .where { font-size: 16px; }
+.ed .ev .where span { color: var(--soft); }
+.ed .ev .menu { font-size: 15px; color: var(--soft); }
+.ed .ev .note { font-size: 14px; font-style: italic; color: var(--hojicha); margin-top: 2px; }
+.ed .go { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 15px; font-weight: 500; }
+.ed .go a { color: var(--matcha); text-decoration-color: rgba(62, 107, 53, .4); padding: 4px 0; }
+.ed .pic { margin-top: 12px; overflow: hidden; }
+.ed .pic img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 40%; transition: transform 1.2s var(--ease-out, ease); }
+.ed .pic:hover img { transform: scale(1.035); }
+.ed figcaption { font-size: 12px; line-height: 1.4; color: var(--soft); margin-top: 6px; letter-spacing: .02em; }
+
+/* shops, like a good city guide: the matcha shop first and large, the cafés that pour it after */
+.ed h3.tier { font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin: 22px 0 14px; }
+.ed h3.tier2 { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.ed .feature { display: grid; gap: 16px; padding-bottom: 22px; }
+.ed .feature + .feature { padding-top: 22px; border-top: 1px solid var(--rule); }
+.ed .feature figure { overflow: hidden; }
+.ed .feature figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 1.2s var(--ease-out, ease); }
+.ed .feature figure:hover img { transform: scale(1.035); }
+.ed .feature .logo { display: block; width: auto; max-width: 132px; height: auto; max-height: 64px; margin-bottom: 14px; object-fit: contain; object-position: left center; }
+.ed .feature h4 { font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; }
+.ed .feature h4 a { text-decoration: none; }
+.ed .feature h4 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.ed .feature .addr { margin-top: 8px; font-size: 18px; }
+.ed .feature .hours { font-size: 16px; }
+.ed .mi { font: 600 12px/1 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); vertical-align: .35em; margin-left: 4px; white-space: nowrap; }
+.ed .cafes { margin-top: 4px; }
+.ed .cafe { display: grid; grid-template-columns: minmax(0, 1fr) 64px; column-gap: 14px; padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+.ed .cafes .cafe:first-child { border-top: 0; }
+.ed .cafe > :not(.drink) { grid-column: 1; }
+.ed .cafe .drink { grid-column: 2; grid-row: 1 / span 5; width: 64px; height: auto; align-self: start; margin-top: 2px; transform-origin: 50% 85%; transition: transform .5s var(--ease-spring, ease); }
+.ed .cafe:hover .drink { transform: rotate(-7deg) translateY(-3px); }
+.ed .cafe h4 { font-weight: 500; font-size: 22px; line-height: 1.15; letter-spacing: -.01em; }
+.ed .cafe h4 a { text-decoration: none; }
+.ed .cafe h4 a:hover { text-decoration: underline; }
+.ed .cafe .addr { font-size: 16px; margin-top: 2px; }
+.ed .cafe .hours, .ed .feature .hours { color: var(--soft); }
+.ed .cafe .hours { font-size: 14px; }
+.ed .pour { font-size: 15px; margin-top: 4px; }
+.ed .pour span { font: 600 11px/1 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin-right: 4px; }
+.ed .shops > .dim { margin-top: 14px; }
+
+/* brands, nearby, questions, the rest */
+.ed .brands li, .ed .near li { padding: 11px 0; border-top: 1px solid var(--rule); }
+.ed .brands li > a:first-child { font: 500 19px/1.2 "Fraunces", Georgia, serif; text-decoration: none; }
+.ed .brands li > a:first-child:hover { text-decoration: underline; }
+.ed .brands .ig, .ed .brands .f { font-size: 14px; color: var(--soft); margin-left: 6px; white-space: nowrap; }
+.ed .near li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.ed .near strong { font-weight: 600; }
+.ed .near span { color: var(--soft); font-size: 15px; }
+.ed .near a { color: var(--matcha); font-size: 15px; font-weight: 500; margin-left: auto; }
+.ed .pg-faq details { border-top: 1px solid var(--rule); }
+.ed .pg-faq summary { list-style: none; cursor: pointer; padding: 14px 34px 14px 0; position: relative; font-weight: 500; font-size: 20px; line-height: 1.25; }
+.ed .pg-faq summary::-webkit-details-marker { display: none; }
+.ed .pg-faq summary::after { content: "+"; position: absolute; right: 2px; top: 10px; font: 400 26px/1 "Fraunces", Georgia, serif; color: var(--matcha); transition: transform .3s var(--ease-out, ease); }
+.ed .pg-faq details[open] summary::after { transform: rotate(45deg); }
+.ed .pg-faq summary:hover { color: var(--matcha); }
+.ed .pg-faq details p { padding: 0 0 16px; max-width: 42em; }
+.ed main > p.pg-cta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 6px 24px; font-weight: 600; font-size: 15px; }
+.ed .pg-cta a { color: var(--matcha); padding: 4px 0; }
+.ed .cities ul { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.ed .cities .pg-dim { color: var(--soft); font-size: 14px; }
+.ed .cities .pg-sub { margin-top: 10px; }
+.ed .pg-how p { max-width: 62ch; color: var(--soft); font-size: 16px; }
+.ed .pg-how p + p { margin-top: 10px; }
+.ed .pg-how .pg-credit { font-size: 14px; }
+.ed .foot { margin-top: 56px; padding-top: 18px; padding-bottom: 96px; background: linear-gradient(var(--rule), var(--rule)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 1px no-repeat; font-size: 14px; color: var(--soft); }
+.ed .foot p + p { margin-top: 4px; }
+.ed .foot a { color: var(--matcha); }
+
+/* the phone's door to the map, kept in reach while the page scrolls */
+.ed .cv-sticky { display: none; }
+@media (max-width: 720px) {
+  .ed .cv-sticky { display: flex; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 20; align-items: center; justify-content: center; min-height: 48px; padding: 10px 26px; background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; box-shadow: 0 6px 20px rgba(42, 29, 22, .25); }
+}
+
+@media (min-width: 760px) {
+  :root { --pad: 40px; }
+  .ed .top { padding-top: 18px; padding-bottom: 18px; }
+  .ed main > section:not(.lede) { margin-top: 88px; }
+  .ed main > section.pg-wk { margin-top: 56px; }
+  .ed main > section.brands, .ed main > section.near, .ed main > section.pg-faq, .ed main > section.cities, .ed main > section.pg-how { margin-top: 64px; }
+  .ed h2 { font-size: 46px; margin-bottom: 14px; }
+  .ed .pg-wk h2 { font-size: 28px; }
+  .ed .brands h2, .ed .near h2, .ed .pg-faq h2, .ed .cities h2, .ed .pg-how h2 { font-size: 32px; }
+  .ed .day { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; padding-top: 26px; }
+  .ed .day.withpic { grid-template-columns: 220px minmax(0, 1fr) 220px; }
+  .ed .day h3 { font-size: 40px; }
+  .ed .day h3 .wd, .ed .day h3 .dt { display: block; }
+  .ed .ev { grid-template-columns: 168px minmax(0, 1fr); column-gap: 24px; padding: 16px 0; }
+  .ed .ev .t { font-size: 23px; grid-row: span 2; }
+  .ed .ev .go { grid-column: 2; }
+  .ed .pic { margin-top: 0; }
+  .ed .pic img { height: 340px; }
+  .ed .feature { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .ed .feature.nopic { grid-template-columns: minmax(0, 1fr); }
+  .ed .feature h4 { font-size: 52px; }
+  .ed .cafes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
+  .ed .cafes .cafe:nth-child(2) { border-top: 0; }
+  .ed .cafe { grid-template-columns: minmax(0, 1fr) 72px; }
+  .ed .cafe .drink { width: 72px; }
+  .ed h3.tier2 { margin-top: 72px; }
+  .ed .brands ul { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; }
+  .ed .foot { padding-bottom: 40px; }
+}
+/* desktop: the type on the left, the map standing beside it as a portrait plate, Mattie waving from its edge */
+@media (min-width: 900px) {
+  .ed .lede:not(.nomap) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); column-gap: 56px; align-items: center; max-width: var(--col); margin: 8px auto 0; padding: 0 var(--pad); }
+  .ed .lede:not(.nomap) .intro { grid-column: 1; grid-row: 1; margin: 0; padding: 0 0 6px; max-width: none; }
+  .ed .lede .hero { grid-column: 2; grid-row: 1; }
+  .ed .hero:not(.is-drawn)::after { display: none; }
+  .ed .hero-map img { height: auto; aspect-ratio: 4 / 5; max-height: 620px; object-position: 50% 50%; }
+  .ed .hero.is-drawn { margin: 0; padding: 0; }
+  .ed .hero.is-drawn + .intro { margin-top: 0; }
+  .ed .hero-mattie, .ed .hero.is-drawn .hero-mattie { left: -62px; right: auto; bottom: 22px; width: 120px; height: 120px; }
+  .ed h1 .city { font-size: clamp(72px, 8.4vw, 116px); }
+  .ed .pg-lead { font-size: 21px; margin-top: 24px; }
+}

@@ -85,6 +85,31 @@ test("migration: a page stored under the plain template keeps its lastmod when i
   assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
 });
 
+// The editorial look (direction A, 2026-12-01) changed some of the template's own words, on purpose. Everything above still holds
+// (head, H1, H2s, lead, intro, JSON-LD, questions, links, at least as many words); these are the words that moved:
+//   - the shop tiers "Shop" / "Serves" became "The matcha shop" (or "The matcha shops") and "Also pours matcha" ("Pours matcha"
+//     when the city has no dedicated shop); "Other" is gone (untiered places sit with the cafés)
+//   - the day label on each event card ("Fri Dec 4") is dropped: the day heading above the cards already says it
+//   - the drawn mini map's caption ("shop", "pop-up", "N farther out") is gone with the mini map on cities that have a live-map crop
+// and a change of look alone moves no lastmod: a page keeps its date while its content sections hash as before.
+test("the editorial template's own words, and a change of look alone moves no lastmod", () => {
+  let tiers = 0;
+  for (const p of cityFiles.slice(0, 600)) {
+    const h = after.files.get(p);
+    assert.ok(!/class="cv-pill"/.test(h), `${p}: a per-card day label`);
+    assert.ok(!/<h3 class="pg-day">(Shop|Serves|Other)<\/h3>/.test(h), `${p}: an old tier heading`);
+    const t = [...h.matchAll(/<h3 class="tier[^"]*">([^<]+)<\/h3>/g)].map((m) => m[1]);
+    for (const w of t) assert.ok(["The matcha shop", "The matcha shops", "Also pours matcha", "Pours matcha"].includes(w), `${p}: ${w}`);
+    if (t.includes("Also pours matcha")) assert.ok(t[0].startsWith("The matcha shop"), `${p}: cafés before the matcha shop`);
+    tiers += t.length;
+  }
+  assert.ok(tiers > 100, `${tiers} tier headings`);
+  // the same content, stored under the old look's hashes (sections from the plain template), keeps every date in the new look
+  const old = Object.fromEntries(Object.entries(after.lastmods).map(([k, v]) => [k, ["0123456789ab", "2020-01-01", v[2]].filter((x) => x !== undefined)]));
+  const next = buildSite({ ...data, prevPages: old, v2: true });
+  assert.deepEqual(Object.keys(old).filter((k) => /^city\//.test(k) && next.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
+});
+
 // ---- world pages (international lane, rung 3): the US generator is untouched, and what a search engine reads from a world page is frozen too ----
 import fs from "node:fs";
 import { SITE_URL } from "../tools/site-url.js";

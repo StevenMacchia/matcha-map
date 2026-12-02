@@ -30,16 +30,31 @@ test("every link from a city page into the map is tagged with that page and open
   assert.deepEqual(bad.slice(0, 10), []);
 });
 
-test("each shop card has See on the map, each mini-map dot is a link, and the header's Open the map goes to this city", () => {
+test("each shop has See on the map, the hero opens this city on the map (the crop, or every dot of the drawn map), and so does the header", () => {
   const bad = [];
   for (const { slug, html } of pages) {
-    const cards = (html.match(/<li class="cv-shop">/g) || []).length, links = (html.match(/<a class="cv-tomap" href="\/\?shop=/g) || []).length;
-    if (cards !== links) bad.push(`${slug}: ${cards} shop cards, ${links} links`);
+    const shops = (html.match(/<(?:li class="cafe"|article class="feature)/g) || []).length, links = (html.match(/<a href="\/\?shop=[^"]*" data-tomap data-boiler>See on the map<\/a>/g) || []).length;
+    if (shops !== links) bad.push(`${slug}: ${shops} shops, ${links} links`);
     const svg = (/<svg class="cv-mapsvg"[\s\S]*?<\/svg>/.exec(html) || [""])[0];
     const dots = (svg.match(/<g transform="translate\(/g) || []).length, linked = (svg.match(/<a href="\/\?(?:shop|event)=[^"]*" data-tomap aria-label=/g) || []).length;
     if (dots !== linked) bad.push(`${slug}: ${dots} dots, ${linked} linked`);
-    if (!html.includes(`<a class="pg-map" href="/?city=${slug}&amp;from=city:${slug}">Open the map</a>`)) bad.push(`${slug}: header button`);
+    const crop = /<a class="hero-map" href="\/\?city=([^&"]+)&amp;from=city:\1"[^>]*><img src="\/city-crops\/[a-z]{2}\/[a-z0-9-]+\.webp\?v=[0-9a-f]{10}"/.exec(html);
+    if (crop && crop[1] !== slug) bad.push(`${slug}: hero crop opens ${crop[1]}`);
+    if (!crop && svg && !linked && !/class="hero-map drawn"/.test(html)) bad.push(`${slug}: hero`);
+    if (!html.includes(`<a class="topmap" href="/?city=${slug}&amp;from=city:${slug}">Open the map</a>`)) bad.push(`${slug}: header button`);
     if (bad.length > 10) break;
   }
   assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("every city with a crop on disk shows it as the hero; the others keep the drawn map", () => {
+  const crops = JSON.parse(fs.readFileSync("data/city-crops.json", "utf8"));
+  let withCrop = 0, drawn = 0;
+  for (const { slug, html } of pages) {
+    const [st] = slug.match(/[a-z]{2}$/), city = slug.slice(0, -3), k = `${st}/${city}`;
+    const has = /<a class="hero-map"[^>]*><img src="\/city-crops\//.test(html);
+    if (crops[k] && fs.existsSync(`site/city-crops/${k}.webp`)) { assert.ok(has, `${k}: crop not shown`); assert.ok(html.includes(`/city-crops/${k}.webp?v=${crops[k].hash}`), k); withCrop++; }
+    else { assert.ok(!has, `${k}: crop shown without one on disk`); if (/class="hero-map drawn"/.test(html)) drawn++; }
+  }
+  assert.ok(withCrop >= 250, `${withCrop} heroes from crops`); assert.ok(drawn > 500, `${drawn} drawn heroes`);
 });

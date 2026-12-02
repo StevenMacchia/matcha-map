@@ -1,13 +1,10 @@
-// The city page's look (rung 1 of the city-page redesign, 2026-11-27): a hero with a drawn skyline and Mattie, event cards with their
-// drawn scene, shop cards with drink cartoons, a drawn mini-map of the city's pins, compact rows, collapsible questions. Everything
-// here is layout and art: every word, link and structured-data block a search engine reads is produced by gen-pages.js from the same
-// data as before and is frozen by test/city-page-seo-freeze.test.js. Styles: site/city.css. No photos, no map library, no new hosts.
-import { drinkSlug } from "../site/cards.js";
+// Shared drawings for the city pages' neighbours: the drawn skylines on the state hubs, the drawn mini map (world pages, and city pages
+// whose live-map crop is not taken yet, tools/city-editorial.js), and toMap(), the tagged link into the map. The city page itself is
+// tools/city-editorial.js (direction A, 2026-12-01). No photos, no map library, no new hosts.
 
 const hashStr = (s) => { let h = 5381; s = String(s); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h; };
 const rngOf = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const f1 = (n) => Math.round(n * 10) / 10;
-const initials = (name) => { const w = String(name).replace(/[^A-Za-z0-9 ]+/g, " ").trim().split(/\s+/).filter(Boolean); return ((w[0] || "?")[0] + (w[1] ? w[1][0] : "")).toUpperCase(); };
 
 // Skylines: 24 shared drawings (small town, mid-size, big city; eight each), picked by a hash of the city's name, so they cache across pages
 // instead of weighing every page. Pure drawing, no data claims. Mattie stands on top of the picture in the page itself.
@@ -68,82 +65,6 @@ export function miniMapSvg(c, shops, popups, key, H, link, area) {
   return { svg: s + `</svg>`, far: every.length - pts.length };
 }
 
-const day2 = (H, e, tz) => { const k = H.shortDayOf(e, tz); return k; };
 // Every link from a city page into the map says which page sent the visitor (from=city:<slug>), so the page-view counter and the map's
 // tap counter can tell a city page's map opens apart (docs/METRICS.md). tools/seo-lib.js reads the links without the tag, so it moves no lastmod.
 export const toMap = (key, q) => `/?${q}&amp;from=city:${key}`;
-
-function eventCardV2(H, x, it, g) {
-  const e = it.e, c = x.c;
-  const place = H.isApprox(e) || !e.venue ? "Place not posted yet" : e.venue + (e.address ? ` · ${e.address}` : "");
-  const menu = Array.isArray(e.menu) && e.menu.length ? `<p class="pg-menu">Menu: ${H.esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
-  const link = H.eventLink(e);
-  const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
-  const head = it.handle ? `<a href="/brand/${H.esc(it.handle)}/">${H.esc(it.brand)}</a>` : H.esc(it.brand);
-  const art = x.eventArt && x.eventArt.get && x.eventArt.get(e.id);
-  const pic = art ? `<img src="/art/events/${H.esc(e.id)}.svg" alt="" ${art.width ? `width="${art.width}" height="${art.height}"` : 'width="320" height="200"'} loading="lazy" decoding="async">` : `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-happy"/></svg>`;
-  return `<li class="cv-ev">
-<div class="cv-ev-art${art ? "" : " cv-ev-mattie"}">${pic}</div>
-<div class="cv-ev-body"><span class="cv-pill">${H.esc(day2(H, e, c.tz))}</span>
-<h3>${head}</h3>
-<p class="pg-when">${H.esc(H.timeText(e, c.tz))}</p>
-<p class="pg-where">${H.esc(place)}</p>
-${menu}${note}
-<p class="pg-links">${link ? `<a href="${H.esc(link)}" rel="noopener">See the post</a>` : ""}<a class="pg-btn" href="${toMap(H.esc(x.key), "event=" + encodeURIComponent(e.id))}">See on the map</a></p></div>
-</li>`;
-}
-
-// The shop's own logo (docs/IMAGES.md) over its initials tile: the initials stay in the markup and the logo is an <img class="pg-logo" alt=""> that tools/seo-lib.js sets aside, so a page's words, links and lastmod do not move.
-const ownLogoTag = (H, s) => { const f = H.ownLogo && H.ownLogo(s.id); return f ? `<img class="pg-logo" src="/img/shops/${H.esc(f)}" alt="" width="48" height="48" loading="lazy" decoding="async">` : ""; };
-// The shop on the live map (?shop=<id>, site/deeplink.js), for ids the app can open; a plain link under Directions, set aside from the
-// SEO hash like the dots (data-tomap) and from the word count (data-boiler).
-const SHOP_ID = /^(?:osm:(?:node|way|relation)\/\d{1,15}|brand:[a-z0-9._-]{1,60})$/i;
-const shopHref = (H, x, s) => (SHOP_ID.test(String(s.id || "")) ? toMap(H.esc(x.key), "shop=" + H.esc(s.id)) : "");
-const toShop = (H, x, s) => { const h = shopHref(H, x, s); return h ? `<a class="cv-tomap" href="${h}" data-tomap data-boiler>See on the map</a>` : ""; };
-function shopCardV2(H, x, { s, km: dd }) {
-  const w = H.safeUrl(s.website);
-  const rules = H.parseOpeningHours(s.opening_hours);
-  const hours = rules ? H.hoursText(rules) : String(s.opening_hours || "").trim().slice(0, 120);
-  const items = (Array.isArray(s.menu_matcha) ? s.menu_matcha : []).filter((m) => m && typeof m.name === "string" && m.name.trim());
-  // top three drinks, the ones with a drawing first
-  const withArt = items.map((m) => ({ m, slug: x.art ? drinkSlug(m.name, x.art) : "" }));
-  const pick = [...withArt.filter((i) => i.slug), ...withArt.filter((i) => !i.slug)].slice(0, 3);
-  const pour = pick.length ? `<div class="cv-pour"><span class="cv-pour-h">What they pour</span><ul>${pick.map(({ m, slug }) => `<li>${slug ? `<img src="/art/${H.esc(x.art.drinks[slug].file)}" alt="" width="44" height="44" loading="lazy" decoding="async">` : `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-pour"/></svg>`}<span>${H.esc(m.name)}</span></li>`).join("")}</ul></div>` : "";
-  const go = isFinite(s.lat) && isFinite(s.lng) ? `<a class="cv-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${s.lat},${s.lng}" rel="noopener">Directions</a>` : "";
-  return `<li class="cv-shop">
-<div class="cv-shop-head"><span class="cv-init cvt${hashStr(s.name) % 3}" aria-hidden="true">${H.esc(initials(s.name))}${ownLogoTag(H, s)}</span><div class="cv-shop-id"><strong>${w ? `<a href="${H.esc(w)}" rel="noopener">${H.esc(s.name)}</a>` : H.esc(s.name)}</strong> <span class="pg-dim">${Math.round(dd / H.KM_PER_MI)} mi</span><br>${H.esc(s.address || "")}</div></div>
-${hours ? `<p class="cv-hours"><span class="pg-dim">Hours: ${H.esc(hours)}</span></p>` : ""}
-${pour}${go || toShop(H, x, s) ? `<p class="cv-acts">${go}${toShop(H, x, s)}</p>` : ""}
-</li>`;
-}
-
-// x: everything cityPage holds. Returns the page body (inside <main>). Text nodes and links match the plain template one for one.
-export function cityBodyV2(H, x) {
-  const { c, key, label, lead, intro, indexable, ups, groups, wk, sh, shown, home, nearby, near3, faqHtml, credited, crumb, mapLinkHtml, ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, nearbyN } = x;
-  let b = `${crumb}\n<section class="cv-hero"><div class="cv-hero-text"><h1>Matcha pop-ups in ${H.esc(label)}</h1>\n<p class="pg-lead">${H.esc(lead)}</p>\n${intro ? `<p class="pg-intro">${H.esc(intro)}</p>\n` : ""}<p class="pg-sub" data-boiler>${indexable && !ups.length ? `Updated ${x.UPDATED}. ` : ""}${mapLinkHtml}</p>\n${!ups.length ? `<p class="pg-dim" data-boiler>Dates come from each brand's own posts, so check the post before you go.</p>\n` : ""}</div><div class="cv-hero-art">${skylineHtml(c.name, c.pop || 0)}</div></section>\n`;
-  if (wk.length) b += weekendHtml;
-  if (ups.length) {
-    b += `<section class="cv-sec"><h2>Upcoming pop-ups</h2>\n<p class="pg-dim" data-boiler>Dates come from each brand's own posts, so check the post before you go.</p>\n`;
-    for (const g of groups) b += `<h3 class="pg-day">${H.esc(g.label)}</h3>\n<ul class="cv-evs">\n${g.items.map((it) => eventCardV2(H, x, it, g)).join("\n")}\n</ul>\n`;
-    b += `</section>\n`;
-  }
-  if (sh.length) {
-    const tiers = [...new Set(shown.map(({ s }) => String(s.tier || "")))].sort((p, q) => (p === "") - (q === "") || p.localeCompare(q));
-    b += `<section class="cv-sec"><h2>Matcha cafes and shops in ${H.esc(c.name)}</h2>\n${tiers.map((t) => `<h3 class="pg-day">${H.esc(t ? t.charAt(0).toUpperCase() + t.slice(1) : "Other")}</h3>\n<ul class="cv-shops">\n${shown.filter(({ s }) => String(s.tier || "") === t).map((r) => shopCardV2(H, x, r)).join("\n")}\n</ul>`).join("\n")}${sh.length > shown.length ? `<p class="pg-dim">The nearest ${shown.length} of ${sh.length}.</p>` : ""}</section>\n`;
-  }
-  const brandOf = new Map(ups.map((it) => [it.e.id, it.brand]));
-  const dotLink = (o, k) => {
-    if (k === "s") { const href = shopHref(H, x, o); return href ? { href, label: `${o.name} on the map` } : null; }
-    return /^[a-z0-9]{6,32}$/i.test(String(o.id || "")) ? { href: toMap(H.esc(key), "event=" + encodeURIComponent(o.id)), label: `${brandOf.get(o.id) || "Pop-up"}, ${H.shortDayOf(o, c.tz)}, on the map` } : null;
-  };
-  const mm = miniMapSvg(c, shown.map((r) => r.s), ups.filter((it) => !H.isApprox(it.e)).map((it) => it.e).slice(0, 24), key, H, dotLink, { href: toMap(H.esc(key), "city=" + H.esc(key)), label: `Open ${c.name} on the live map` });
-  const map = mm && mm.svg;
-  if (map) b += `<section class="cv-map"><div class="cv-map-a">${map}<span class="cv-map-cap"><span class="cv-key"><i class="cv-k-s"></i>shop <i class="cv-k-p"></i>pop-up${mm.far ? ` · ${mm.far} farther out` : ""}</span><a class="cv-map-go" href="${toMap(H.esc(key), "city=" + H.esc(key))}">Open ${H.esc(c.name)} on the live map</a></span></div></section>\n`;
-  if (home.length) b += `<section class="cv-sec"><h2>Brands based in ${H.esc(c.name)}</h2>\n<ul class="pg-chips cv-brands">\n${home.map((h) => `<li><span class="cv-init cvt${hashStr(h.name) % 3}" aria-hidden="true">${H.esc(initials(h.name))}</span><a href="/brand/${H.esc(h.slug)}/">${H.esc(h.name)}</a>${h.instagram ? ` <a class="pg-dim" href="https://www.instagram.com/${H.esc(h.instagram)}/" rel="noopener">@${H.esc(h.instagram)}</a>` : ""}${H.followersText(h.followers) ? ` <span class="pg-dim">${H.followersText(h.followers)}</span>` : ""}</li>`).join("\n")}\n</ul></section>\n`;
-  b += nearby.length
-    ? `<section class="cv-sec"><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul class="cv-rows">\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : toMap(H.esc(key), "event=" + encodeURIComponent(e.id)); return `<li><strong>${H.esc(it.brand)}</strong> <span class="pg-dim">${H.esc(H.shortDayOf(e, c.tz))} · ${H.esc(where)} · ${H.esc(H.miText(dd))}</span> <a href="${href}">Details</a></li>`; }).join("\n")}\n</ul></section>\n`
-    : `<section class="cv-sec"><h2>Pop-ups near ${H.esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${H.NEARBY_MI} miles.</p></section>\n`;
-  b += faqHtml + ctaHtml + nearbyCitiesHtml + (indexable ? howHtml : "");
-  b += `<a class="cv-sticky" href="${toMap(H.esc(key), "city=" + H.esc(key))}">Open the map</a>\n`;
-  return b;
-}
