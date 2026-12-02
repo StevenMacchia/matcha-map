@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- City feature: New York. The hero is a real crop of the live map (matchamap.app at 40.728,-73.972 z12.1, 42 pins in view,
+     assets/map-newyork.png, Midtown down through the Village, SoHo and Tribeca to FiDi, across the river to Dumbo, Clinton Hill,
+     Williamsburg, Ridgewood and Park Slope, Jersey City and Hoboken on the left), app chrome hidden with build.mjs MAP_ONLY,
+     nothing redrawn or recoloured. One line of type over a Cream wash at the bottom edge, as the Chicago and Los Angeles posts.
+     The shop names in the caption are pins on this crop (data/shops.json, tier shop). Words on the image: 2. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 920px; width: 1080px; height: 430px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.86) 45%, rgba(251,245,233,.96) 100%); }
+  .city { left: 60px; top: 1060px; font-size: 180px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .sig { right: 72px; top: 1250px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-newyork.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>New York</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

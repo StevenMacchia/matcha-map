@@ -2,6 +2,47 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
+      "id": "post-20261202-glimpse",
+      "title": "Pop-up Thursday: Glimpse Matcha, Thu 3 Dec, Pearl District, Portland",
+      "kind": "popup",
+      "date": "2026-12-02",
+      "collab": [
+        "glimpsematchapopup"
+      ],
+      "tag": [
+        "glimpsematchapopup"
+      ],
+      "location": "Glimpse Matcha, 433 NW 10th Ave, Portland",
+      "alt": "Poster on a cream page: Glimpse Matcha pop-up Thursday, a large green 3 and December, 10am to 6pm, Pearl District, Portland OR, with Matcha Map’s cup mascot holding a whisk.",
+      "caption": "Glimpse Matcha has a holiday storefront in the Pearl District, and it’s open Thursday December 3, 10am–6pm (433 NW 10th Ave, Portland, OR 97209). It’s one of downtown Portland’s PDX Pop-Up Shops and runs Thursday to Sunday, 10am–6pm, through December 31.\n\nOn the menu: a banana matcha einspanner and matcha tiramisu, plus ube tiramisu and a sujeonggwa cold brew.\n\nTimes can change, so check @glimpsematchapopup before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matchaportland #portlandfood #matchadrinks #shopsmall"
+    },
+    {
+      "id": "post-20261202-songbird",
+      "title": "Featured shop: Songbird, Raleigh",
+      "kind": "shop",
+      "date": "2026-12-02",
+      "collab": [
+        "songbird.nc"
+      ],
+      "tag": [
+        "songbird.nc"
+      ],
+      "location": "Songbird, Raleigh",
+      "alt": "Songbird’s logo, a red bird beside the words song bird raleigh nc, over the address 1020 E Whitaker Mill Rd on a cream page. Below, their photo of the corner at night: a bird drawn in white line on dark brick, a round wall light and a pink neon bird sign. A drawing of an iced matcha latte crosses the edge of the photo.",
+      "caption": "Songbird is a daylight-to-dusk bar on Whitaker Mill Rd in Raleigh, and mornings there are coffee, cold-pressed juice and matcha. 1020 E Whitaker Mill Rd, Raleigh, NC 27608. Open every day 8am–2pm, then again Tuesday to Thursday 4pm–10pm and Friday and Saturday 4pm–11pm. Brunch is Saturday and Sunday 10am–2pm.\n\nThe matcha is Frame Matcha, a Raleigh brand: a matcha latte with Ran-Lew whole milk, and a rose matcha soda on the seasonal list.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @songbird.nc (songbird.bar)\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #matchalatte #localeats"
+    },
+    {
+      "id": "post-20261202-newyork",
+      "title": "City feature: New York",
+      "kind": "city",
+      "date": "2026-12-02",
+      "collab": [],
+      "tag": [],
+      "location": "New York, New York",
+      "alt": "A crop of the Matcha Map live map of New York: Manhattan from Midtown down to the Financial District and across the East River to Brooklyn, with green cup pins for Matchaful, Isshiki, Moka Matcha, Kettl, Kijitora, Aoko Matcha, Cha Cha Matcha Dumbo and more, Jersey City and Hoboken to the left. New York is set large at the bottom over a cream fade, with the Matcha Map mascot and name.",
+      "caption": "New York on the map this morning, from Midtown down to FiDi and over the river to Brooklyn. Every pin here is a matcha shop: Matchaful, Cha Cha Matcha, Aoko Matcha, Isshiki, Kettl, Kijitora, Moka Matcha, Matchabar, Sorate and more, with Jane’s Matcha across the river in Jersey City.\n\nTap any pin on matchamap.app to see the shop.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #cafehopping #matchalover"
+    },
+    {
       "id": "post-20261201-nichos",
       "title": "Pop-up today: Nicho’s Matcha, Tue 1 Dec, Nakagawa, Bothell",
       "kind": "popup",
