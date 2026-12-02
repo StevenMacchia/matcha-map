@@ -27,6 +27,8 @@ function run(saved, opts) {
   return { store, out: ctx.out };
 }
 const plain = (x) => JSON.parse(JSON.stringify(x));
+// the two helpers every change of the cafés layer goes through (the visitor's pick, else the sparse-view rule)
+const SERVES_FNS = (APP.match(/  function servesNow\(\) \{[^\n]*\n  function pickServes\(v\) \{[^\n]*\n/) || [""])[0];
 
 test("quiet map: the default state is pop-ups and matcha places, nothing else", () => {
   const { out } = run({});
@@ -99,7 +101,92 @@ test("quiet map: a city view with hidden cafés says so in one line whose Show t
   assert.match(APP, /if \(!servesOn && metro\) \{/);
   assert.match(APP, /svIn \+ " café" \+ \(svIn === 1 \? "" : "s"\) \+ " with matcha on the menu<\/span>/);
   const h = APP.slice(APP.indexOf('if (ev.target.closest("[data-sv-show]"))'));
-  assert.match(h, /^if \(ev\.target\.closest\("\[data-sv-show\]"\)\) \{ servesOn = true; syncShow\(\); stage\(700\); refreshEvents\(true\); return; \}/, "on for the visit, nothing written");
+  assert.match(h, /^if \(ev\.target\.closest\("\[data-sv-show\]"\)\) \{ pickServes\(true\); syncShow\(\); stage\(700\); refreshEvents\(true\); return; \}/, "on for the visit, nothing written");
+});
+
+test("quiet map: a sparse city view shows the cafés by itself, and the visitor's own choice wins both ways", () => {
+  const a = APP.indexOf("  // Sparse views (Steven, 2026-12-01"), b = APP.indexOf("  function renderList(stagger) {");
+  assert.ok(a > 0 && b > a, "the rule sits just before renderList");
+  assert.ok(SERVES_FNS, "servesNow and pickServes are where the test expects them");
+  const sim = (stored) => {
+    const store = { "matchamap.filterv": "2", ...(stored || {}) }, said = [];
+    const ctx = {
+      localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
+      state: { shops: [], brands: [], chip: "any", day: "", userLoc: null }, items: {}, openKey: null, z: 11,
+      announce: (n) => said.push(n),
+    };
+    ctx.map = { getZoom: () => ctx.z };
+    ctx.inView = (ll) => ll[0] === 1; // ll [1, n] is in view, [0, n] is not
+    vm.runInNewContext(block() + APP.slice(a, b) + "\nthis.go = function () { return autoServes(); }; this.on = function () { return servesOn; }; this.pick = function (v) { pickServes(v); }; this.diff = showDiff;", ctx);
+    const place = (core, cafes, out) => {
+      ctx.state.shops = [];
+      for (let i = 0; i < core; i++) ctx.state.shops.push({ key: "s:c" + i, ll: [1, i], serves: false });
+      for (let i = 0; i < cafes; i++) ctx.state.shops.push({ key: "s:v" + i, ll: [1, i], serves: true });
+      for (let i = 0; i < (out || 0); i++) ctx.state.shops.push({ key: "s:o" + i, ll: [0, i], serves: false });
+      ctx.state.shops.forEach((it) => { ctx.items[it.key] = it; });
+    };
+    return { ctx, said, store, place };
+  };
+  // two dedicated places and five cafés in view (ten more places out of view do not count): the cafés come on, counted once
+  const t = sim();
+  t.place(2, 5, 10);
+  assert.equal(t.ctx.go(), true);
+  assert.equal(t.ctx.on(), true);
+  assert.deepEqual(t.said, ["serves-auto"]);
+  assert.equal(t.ctx.diff(), 0, "the rule is not a change of the visitor's, so no badge");
+  assert.deepEqual(Object.keys(t.store), ["matchamap.filterv"], "nothing is saved");
+  assert.equal(t.ctx.go(), false, "the same view again changes nothing and counts nothing");
+  // three or more dedicated places: back to the default
+  t.place(3, 5);
+  assert.equal(t.ctx.go(), true);
+  assert.equal(t.ctx.on(), false);
+  assert.deepEqual(t.said, ["serves-auto"], "turning off is not counted");
+  // no cafés to show, the whole-country view, and an open café card
+  t.place(0, 0);
+  assert.equal(t.ctx.go(), false, "an empty view has nothing to turn on");
+  t.place(1, 4); t.ctx.z = 5;
+  assert.equal(t.ctx.go(), false, "never at the whole-country view");
+  t.ctx.z = 11; t.ctx.go();
+  assert.equal(t.ctx.on(), true);
+  t.ctx.openKey = "s:v0"; t.place(4, 4);
+  assert.equal(t.ctx.go(), false, "the café whose card is open stays");
+  assert.equal(t.ctx.on(), true);
+  t.ctx.openKey = null; t.ctx.go();
+  assert.equal(t.ctx.on(), false);
+  // the visitor's own choice wins: Hide (or the switch off) on a sparse view, Show on a dense one
+  const h = sim();
+  h.place(1, 5); h.ctx.pick(false);
+  assert.equal(h.ctx.go(), false); assert.equal(h.ctx.on(), false); assert.deepEqual(h.said, []);
+  const sh = sim();
+  sh.place(6, 5); sh.ctx.pick(true); sh.ctx.go();
+  assert.equal(sh.ctx.on(), true);
+  // a stored choice from the Show menu's switch is theirs too, both ways
+  const off = sim({ "matchamap.serves": "0" });
+  off.place(1, 5);
+  assert.equal(off.ctx.go(), false); assert.equal(off.ctx.on(), false);
+  const on = sim({ "matchamap.serves": "1" });
+  on.place(6, 5); on.ctx.go();
+  assert.equal(on.ctx.on(), true);
+  // Reset hands it back to the rule
+  on.ctx.pick(null); on.ctx.go();
+  assert.equal(on.ctx.on(), false);
+});
+
+test("quiet map: the sparse-view rule says so in the list, the menu follows it, and it is counted", async () => {
+  assert.match(APP, /if \(autoServes\(\)\) \{ syncShow\(\); stage\(700\); setSources\(\); \}/, "every list build checks the rule first");
+  assert.match(APP, /if \(servesOn && servesAuto && servesPick === null && metro\) html \+= "<li class=\\"svnote\\"><span>Showing cafés too: few dedicated matcha places here<\/span>/);
+  assert.match(APP, /data-sv-hide[^\n]*>Hide<\/button><\/li>"/);
+  assert.match(APP, /if \(ev\.target\.closest\("\[data-sv-hide\]"\)\) \{ pickServes\(false\); syncShow\(\); refreshEvents\(false\); return; \}/, "Hide is the visitor's choice for the visit, nothing written");
+  assert.match(APP, /\$\("show-serves"\)\.checked = servesOn;/, "the switch shows what the map draws");
+  assert.match(APP, /if \(t\.id === "show-serves"\) \{ pickServes\(t\.checked\);/);
+  assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; pickServes\(null\);/, "Reset gives the choice back to the rule");
+  assert.doesNotMatch(APP, /[{;] servesOn = (true|false|t\.checked|was\.serves|FILTER_DEFAULT\.serves);/, "every change goes through pickServes");
+  // the nudge never comes on a view the rule already turned on (hiddenCafes is 0 while servesOn)
+  assert.match(APP, /function hiddenCafes\(\) \{\n    if \(servesOn \|\|/);
+  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  assert.match(M, /document\.addEventListener\("mm:serves-auto", function \(\) \{ send\("serves_auto"\); \}\);/);
+  const { FEATURES } = await import("../functions/_lib/metrics.js");
+  assert.ok(FEATURES.includes("serves_auto"));
 });
 
 test("quiet map: a link, search or Also nearby to a café on a layer that is off turns it on for the visit only", () => {
@@ -108,12 +195,12 @@ test("quiet map: a link, search or Also nearby to a café on a layer that is off
   const run2 = (shopsOn, servesOn, it) => {
     const calls = [], store = {};
     const ctx = {
-      shopsOn, servesOn, calls,
+      shopsOn, servesOn, servesPick: null, servesAuto: false, FILTER_DEFAULT: { serves: false }, calls,
       localStorage: { setItem: (k, v) => { store[k] = v; }, getItem: () => null, removeItem() {} },
       visibleShops: () => [], syncShow: () => calls.push("sync"), refreshEvents: () => calls.push("refresh"), stage() {},
       oops: (text, act) => { ctx.toast = text; ctx.undo = act[1]; },
     };
-    vm.runInNewContext(APP.slice(a, b) + "\nthis.go = function (it) { widenShop(it); return [shopsOn, servesOn]; }; this.now = function () { return [shopsOn, servesOn]; };", ctx);
+    vm.runInNewContext(SERVES_FNS + APP.slice(a, b) + "\nthis.go = function (it) { widenShop(it); return [shopsOn, servesOn]; }; this.now = function () { return [shopsOn, servesOn]; };", ctx);
     return { ctx, store, after: [...ctx.go(it)] };
   };
   const cafe = run2(true, false, { serves: true });
@@ -165,7 +252,7 @@ test("quiet map: the one-time Mattie nudge is short, remembered with the filters
   assert.match(APP, /return !!\(nudgeEl \|\| nudgeOff \|\| openKey \|\| tour \|\| \(!introDone && !nudgeForce\) \|\| !showPop\.hidden \|\| state\.view === "list" \|\| document\.body\.classList\.contains\("show-list"\)\) \|\| \(!nudgeForce && nudgeSeen\(\)\);/);
   assert.match(APP, /var nudgeOff = !!\(params\.get\("event"\) \|\| params\.get\("shop"\) \|\| params\.get\("brand"\) \|\| params\.get\("plan"\)\);/);
   // Show cafés is for this visit; a tap on Show or a card opening puts it away
-  assert.match(APP, /\.nudge-go"\)\.addEventListener\("click", function \(\) \{ dropNudge\(\); servesOn = true; syncShow\(\); stage\(700\); refreshEvents\(true\); \}\);/);
+  assert.match(APP, /\.nudge-go"\)\.addEventListener\("click", function \(\) \{ dropNudge\(\); pickServes\(true\); syncShow\(\); stage\(700\); refreshEvents\(true\); \}\);/);
   assert.match(APP, /showBtn\.addEventListener\("click", function \(\) \{ if \(nudgeEl\) dropNudge\("show"\);/);
   assert.match(APP, /if \(nudgeEl\) dropNudge\(\); \/\/ a card opening/);
   // counted: shown, Show cafés, Not now (a tap on Show counts as Not now, labelled "show"), and the server takes the names
