@@ -46,11 +46,13 @@ test("multiple dates in one caption", () => {
   assert.equal(r.length, 2);
   assert.equal(r[1].start, "2026-12-13T12:00:00-08:00");
 });
-test("relative words resolve against now", () => {
-  assert.equal(ex("tomorrow 10am")[0].start, "2026-11-23T10:00:00-08:00");
-  assert.equal(ex("this Saturday 11-3pm")[0].start, "2026-11-28T11:00:00-08:00");
-  assert.equal(ex("next Saturday")[0].start.slice(0, 10), "2026-12-05");
-  assert.equal(ex("this weekend")[0].start.slice(0, 10), "2026-11-22");
+test("relative words resolve against the post date; with none (a paste, a page) they place nothing", () => {
+  const p = { published_at: now };
+  assert.equal(ex("tomorrow 10am", p)[0].start, "2026-11-23T10:00:00-08:00");
+  assert.equal(ex("this Saturday 11-3pm", p)[0].start, "2026-11-28T11:00:00-08:00");
+  assert.equal(ex("next Saturday", p)[0].start.slice(0, 10), "2026-12-05");
+  assert.equal(ex("this weekend", p)[0].start.slice(0, 10), "2026-11-22");
+  for (const t of ["tomorrow 10am", "this Saturday 11-3pm", "next Saturday", "this weekend"]) assert.equal(ex(t).length, 0, t);
 });
 test("relative words resolve against published_at when given", () => {
   const [e] = ex("tomorrow 10am", { published_at: "2026-12-01T18:00:00Z" });

@@ -759,7 +759,7 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 .show-pop .sp-more { margin-top: 6px; border-top: 1px solid var(--line); }
 .show-pop .sp-more > summary { padding: 12px 10px; font-size: 15px; font-weight: 800; color: var(--deep); cursor: pointer; border-radius: 14px; }
 .show-pop .sp-more > summary:hover { background: var(--foam); }
-.list li.svnote { display: flex; align-items: center; flex-wrap: wrap; margin: 4px 2px 6px; padding: 0 14px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.list li.svnote { display: flex; align-items: center; flex-wrap: wrap; gap: 0 5px; margin: 4px 2px 6px; padding: 0 14px; color: var(--muted); font-size: 14px; font-weight: 700; }
 .list li.svnote .linkbtn { min-height: 40px; padding: 0 4px; }
 /* a phone the height of a 390x844 one fits the whole list, Reset included, with the "Matcha on the menu" switch added */
 @media (max-height: 900px) { .show-pop label { min-height: 40px; } .show-pop .sp-h { margin-top: 8px; } }

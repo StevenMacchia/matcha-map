@@ -141,3 +141,75 @@ test("discover reads a tec calendar through the fetcher and keeps only new match
   const again = await discover({ fetcher, now, sources: [], existing: [{ brand: "Kumo Tea", city: "Columbus", start: "2026-12-19T13:00:00-05:00" }], markets: [columbus] });
   assert.equal(again.items.length, 0);
 });
+
+test("a market's dated vendor list gives a matcha vendor that day and hours only (millcityfarmersmarket.org, read 2026-12-01)", async () => {
+  const { dayRosters } = await import("../ingest/lib/sites/markets.js");
+  const { htmlToLines } = await import("../ingest/lib/html.js");
+  const b = dayRosters(htmlToLines(fx("dayroster-millcity.html")), now);
+  assert.equal(b.length, 1);
+  assert.equal(b[0].heading, "SATURDAY\u2019S VENDORS 12/5");
+  assert.deepEqual(b[0].vendors, [{ name: "Caphin Minneapolis", note: "pandan, ube, matcha & more" }]);
+  assert.deepEqual(b[0].days.map((d) => [d.y, d.mo, d.d, d.time.start.h, d.time.end.h]), [[2026, 12, 5, 9, 13]]);
+  const mill = { id: "mill-city", kind: "dayroster", name: "Mill City Farmers Market", city: "Minneapolis", state: "MN", address: "750 S 2nd St., Minneapolis, MN 55401", pages: ["https://www.millcityfarmersmarket.org/weekly-vendor-list"] };
+  const fetcher = { noFetch: false, async get(url) {
+    if (url.endsWith("/robots.txt")) return { ok: true, status: 200, text: "User-agent: *\nDisallow: /wp-admin/\n" };
+    if (url === mill.pages[0]) return { ok: true, status: 200, text: fx("dayroster-millcity.html") };
+    return { ok: false, status: 404, text: "" };
+  } };
+  const out = await discover({ fetcher, now, sources: [], existing: [], markets: [mill] });
+  assert.equal(out.items.length, 1);
+  assert.equal(out.items[0].hints.start, "2026-12-05T09:00:00-06:00");
+  assert.equal(out.items[0].hints.end, "2026-12-05T13:00:00-06:00");
+  assert.equal(out.items[0].hints.address, "750 S 2nd St., Minneapolis, MN 55401");
+  assert.equal(out.items[0].validation, "finder");
+  assert.match(out.items[0].text, /pandan, ube, matcha/);
+});
+
+test("weekend blocks each give their own days; a season roster under a list of dates gives nothing (White Lotus, Falls Park)", async () => {
+  const { dayRosters } = await import("../ingest/lib/sites/markets.js");
+  const { htmlToLines } = await import("../ingest/lib/html.js");
+  const wl = dayRosters(htmlToLines(fx("dayroster-whitelotus.html")), new Date("2026-06-01T12:00:00Z"));
+  assert.deepEqual(wl.map((b) => [b.heading, b.vendors.map((v) => v.name), b.days.map((d) => `${d.mo}-${d.d}`)]), [
+    ["Weekend 3 \u2014 June 20 & 21, 2026", ["Fuel Matcha"], ["6-20", "6-21"]],
+    ["Weekend 4 \u2014 June 27 & 28, 2026", ["Fuel Matcha"], ["6-27", "6-28"]],
+  ]);
+  assert.deepEqual(dayRosters(htmlToLines(fx("dayroster-whitelotus.html")), now), [], "past weekends give nothing");
+  assert.deepEqual(dayRosters(htmlToLines(fx("dayroster-fallspark.html")), now), []);
+});
+
+test("Localist search answers: a matcha title, or a pop-up sentence naming matcha with its @handle; a body-only mention without a pop-up gives nothing (UT Dallas, Visit Plano)", async () => {
+  const { localistRaws, localistSearchUrl } = await import("../ingest/lib/sites/markets.js");
+  assert.equal(localistSearchUrl("https://calendar.utdallas.edu/"), "https://calendar.utdallas.edu/api/2/events?keyword=matcha&days=180&pp=50");
+  const utd = { id: "utd", kind: "localist", name: "UT Dallas Comet Calendar", city: "Richardson", state: "TX", pages: ["https://calendar.utdallas.edu"] };
+  const plano = { id: "plano", kind: "localist", name: "Visit Plano", city: "Plano", state: "TX", pages: ["https://events.visitplano.com"] };
+  const u = localistRaws(JSON.parse(fx("localist-utdallas-matcha.json")), utd, new Date("2025-11-01T12:00:00Z"));
+  assert.equal(u.length, 1);
+  assert.equal(u[0].hints.title, "Matcha Pop-Up at Chess Plaza");
+  assert.equal(u[0].hints.start, "2025-11-10T12:00:00-06:00");
+  assert.equal(u[0].hints.venue, "Chess Plaza");
+  assert.equal(u[0].hints.address, "800 West Campbell Road, Richardson, TX 75080");
+  assert.equal(localistRaws(JSON.parse(fx("localist-utdallas-matcha.json")), utd, now).length, 0, "past");
+  const p = localistRaws(JSON.parse(fx("localist-visitplano-matcha.json")), plano, new Date("2026-02-01T12:00:00Z"));
+  const kept = p.flatMap(matchaOnly);
+  assert.deepEqual(kept.map((x) => [x.hints.title, x.handle]), [["Albion Fit - Cha Cha Cup Pop-Up", "chachacup"]]);
+  assert.equal(kept[0].hints.address, "7601 Windrose Avenue, Plano, TX 75024");
+});
+
+test("a Localist calendar is read through its tag query and its 21-day list pages (robots.txt disallows the full-text search), each event once", async () => {
+  const { localistListUrl } = await import("../ingest/lib/sites/markets.js");
+  const utd = { id: "utd", kind: "localist", name: "UT Dallas Comet Calendar", city: "Richardson", state: "TX", pages: ["https://calendar.utdallas.edu"] };
+  const answer = JSON.parse(fx("localist-utdallas-matcha.json"));
+  const asked = [];
+  const fetcher = { noFetch: false, async get(url) {
+    asked.push(url);
+    if (url.endsWith("/robots.txt")) return { ok: true, status: 200, text: "User-agent: *\nDisallow: /*/search\n" };
+    if (url.includes("keyword=matcha")) return { ok: true, status: 200, text: JSON.stringify(answer) };
+    if (url.includes("/api/2/events?days=21")) return { ok: true, status: 200, text: JSON.stringify({ ...answer, page: { current: 1, total: 1 } }) };
+    return { ok: false, status: 404, text: "" };
+  } };
+  const out = await discover({ fetcher, now: new Date("2025-11-01T12:00:00Z"), sources: [], existing: [], markets: [utd] });
+  assert.equal(out.items.length, 1, "the tag answer and the list page carry the same event: kept once");
+  assert.equal(out.items[0].validation, "finder");
+  assert.ok(asked.includes(localistListUrl("https://calendar.utdallas.edu", 1)));
+  assert.ok(!asked.some((u) => u.includes("/search")));
+});

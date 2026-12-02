@@ -290,8 +290,9 @@ test("review: normStart reads dates with or without a time or an offset", () => 
 });
 test("promote: confirmed and likely only; hedged notes stay; missing fields tolerated; sweep items marked", () => {
   const items = [
-    { ...toItem(cand()), _file: "2026-11-22.json" },
+    { ...toItem(cand(), "mato"), _file: "2026-11-22.json" },
     { ...toItem(cand({ brand: "Unsure Co", confidence: "unsure" })), _file: "2026-11-22.json" },
+    { ...toItem(cand({ brand: "Snippet Co" }), "brave"), _file: "2026-11-22.json" }, // a run-file find with no finder behind it: held (docs/VALIDATION.md)
     { brand: "Central Matcha", start: "2026-12-06", city: "Austin", state: "TX", address: "2209 S 1st St", confidence: "likely", evidence: ["https://centralmatcha.com/pages/find-us"], notes: "Saturday farmers market", _file: "sweep-texas.json" },
     { brand: "Weekly Co", start: "2026-12-06T09:00", city: "Austin", state: "TX", confidence: "likely", evidence: ["https://x.example"], notes: "sample date of a weekly residency", _file: "sweep-texas.json" },
     { brand: "Class Co", title: "Matcha Whisking Class", start: "2026-12-06T09:00", city: "Austin", state: "TX", confidence: "confirmed", evidence: ["https://y.example"], _file: "sweep-texas.json" },
@@ -300,6 +301,7 @@ test("promote: confirmed and likely only; hedged notes stay; missing fields tole
   ];
   const { candidates, stats } = promote(items, [], { now });
   assert.equal(stats.promoted, 3);
+  assert.equal(stats.held, 1);
   assert.equal(stats.unsure, 2);
   assert.equal(stats.hedged, 1);
   assert.deepEqual(stats.dropped, { "no state": 1, hotel: 1 });

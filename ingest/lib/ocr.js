@@ -9,7 +9,7 @@
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { findDates, refDate } from "./extract.js";
+import { findDates, refDate, menuFromText } from "./extract.js";
 import { tzFor } from "./tz.js";
 import { debug } from "./log.js";
 import { FLAVORS, ITEMS } from "./menu-terms.js";
@@ -223,7 +223,7 @@ const INGREDIENT_END = /\b(?:syrup|pur[eé]e|drizzle|filling|powder|paste|sauce|
 const CONNECTOR_END = /\s(?:with|w\/|and|&|of|or|a|an|the|in|on|for|to|de|la|y)$/i;
 const MILK_WORDS = /\b(?:oat|soy|almond|coconut|macadamia|whole|skim|lactose|dairy|2%)\b/gi;
 // A food or drink noun that ends a complete name: "O-Matcha" + "Cappuccino" stay two items, "Classic Cowgirl" + "Matcha Latte" make one.
-const NOUN_END = /(?:latte|lattes|tea|matcha|lemonade|soda|chai|frapp[eé]|float|cake|cookie|roll|mochi|parfait|ice|cream|coffee|americano|cortado|espresso|cappuccino|macchiato|matchiato|refresher|brew|cloud|boba|danish|croissant|tonic|milk|scone|shot|water|special)$/i;
+export const NOUN_END = /(?:latte|lattes|tea|matcha|lemonade|soda|chai|frapp[eé]|float|cake|cookie|roll|mochi|parfait|ice|cream|coffee|americano|cortado|espresso|cappuccino|macchiato|matchiato|refresher|brew|cloud|boba|danish|croissant|tonic|milk|scone|shot|water|special)$/i;
 
 // A token that is decoration the reader turned into letters: "ee", "oo", "(YY)", "1 J", "000", "4", a lone capital.
 const junkToken = (w) => {
@@ -325,7 +325,9 @@ export function menuFromReading(reading, { minConf = LINE_CONF } = {}) {
   const under = (a, b) => b.b.y0 > a.b.y0 && b.b.y0 - a.b.y1 < 1.6 * a.b.h && b.b.h < 0.8 * a.b.h && b.b.x0 < a.b.x1 && b.b.x1 > a.b.x0;
   names = names.filter((b) => !names.some((a) => a !== b && under(a, b)));
   // 2. Two-line names.
-  const tight =(a, b) => b.b.y0 > a.b.y0 && b.b.y0 - a.b.y1 < 0.75 * a.b.h && (Math.abs(b.b.x0 - a.b.x0) < 1.2 * a.b.h || Math.abs(b.b.cx - a.b.cx) < 1.5 * a.b.h) && b.b.h / a.b.h > 0.75 && b.b.h / a.b.h < 1.33;
+  // The gap is measured from the first line's baseline (its top plus its type size): a box bottom sits lower when the line has a descender
+  // ("Classic Cowgirl" stacked as tight as "Banana Bread" but its box ended 15 px lower).
+  const tight = (a, b) => b.b.y0 > a.b.y0 && b.b.y0 - (a.b.y0 + a.b.h) < 0.9 * a.b.h && (Math.abs(b.b.x0 - a.b.x0) < 1.2 * a.b.h || Math.abs(b.b.cx - a.b.cx) < 1.5 * a.b.h) && b.b.h / a.b.h > 0.75 && b.b.h / a.b.h < 1.33;
   names.sort((a, b) => a.b.y0 - b.b.y0);
   const merged = new Set();
   for (const a of names) {
@@ -335,6 +337,10 @@ export function menuFromReading(reading, { minConf = LINE_CONF } = {}) {
     const b = below[0];
     if (names.some((z) => z !== a && tight(z, a)) || names.some((z) => z !== b && tight(b, z))) continue; // a list of three or more
     if (NOUN_END.test(a.name) && !CONNECTOR_END.test(a.name)) continue;
+    // A list that prints a price on each row is one item a row ("Cherry Almond +$.75" over "Butterscotch +$.75" on Redhawks' board).
+    const rowPriced = (x) => prices.some((p) => Math.abs(p.b.cy - x.b.cy) < 0.6 * x.b.h) || L0.some((l) => l !== x.line && priceShape(l.text) && Math.abs((l.box.y0 + l.box.y1) / 2 - x.b.cy) < 0.6 * x.b.h);
+    if (rowPriced(a) || rowPriced(b)) continue;
+    if (/^\s*[+•·*▪◦‣–-]\s/.test(b.line.text)) continue; // a bullet starts a new item ("+ Cherry Almond" / "+ Butterscotch")
     const name = `${a.name} ${b.name}`;
     if (name.length > 48) continue;
     a.name = name; a.prices = b.prices; a.conf = Math.min(a.conf, b.conf);
@@ -361,6 +367,11 @@ export function menuFromReading(reading, { minConf = LINE_CONF } = {}) {
       const between = (o) => o !== n && o.b.cy > n.b.y0 + h && o.b.cy < p.b.cy - 0.5 * h && o.b.x0 < p.b.x1 && o.b.x1 > n.b.x0;
       const beside = (o) => o !== n && o.b.x0 >= n.b.x1 && o.b.x1 <= p.b.x0 + h && o.b.y1 > n.b.y0 && o.b.y0 < p.b.y1;
       if (names.some((o) => between(o) || beside(o))) continue;
+      // A price belongs to the text on its own row when another line there sits between it and the name, or in the name's column
+      // (Redhawks: "Dirty Latte" took the "$6.5" printed beside "MATCHA*" under it; "Mac Lemonade" the "$3.5" beside "CATALYTE").
+      // (Only item-like lines: a capital first and no comma. Saikō prints its price beside the name's lower-case description.)
+      const rowText = (l) => l !== p.line && l !== n.line && /\p{L}{3}/u.test(l.text) && /^[^\p{Ll}]*\p{Lu}/u.test(l.text) && !l.text.includes(",") && Math.abs((l.box.y0 + l.box.y1) / 2 - p.b.cy) < 0.5 * p.b.h;
+      if (L0.some((l) => rowText(l) && ((l.box.x0 >= n.b.x1 - 2 && l.box.x1 <= p.b.x0 + 2) || (l.box.x0 < n.b.x1 && l.box.x1 > n.b.x0)))) continue;
       const crossRow = Math.abs(dy) > 0.6 * h;
       // A one-word name takes a price on its own row only (Zen Cha's headings "Purposeful", "Minimal" sit over a row of prices).
       if (crossRow && n.name.split(" ").length < 2) continue;
@@ -379,7 +390,8 @@ export function menuFromReading(reading, { minConf = LINE_CONF } = {}) {
   const val = (s) => +String(s).replace(/^from /, "").replace(/[^\d.]/g, "");
   const vals = names.flatMap((n) => n.prices.filter((x) => !/^\+/.test(x)).map(val)).filter((v) => v > 0).sort((a, b) => a - b);
   const med = vals[Math.floor(vals.length / 2)] || 0;
-  if (vals.length >= 3) for (const n of names) n.prices = n.prices.filter((x) => /^\+/.test(x) || (val(x) <= 5 * med && val(x) >= med / 5));
+  // An add-on ("+") over three times the median is a misread too ("+$2.00" read "+$52.00" on 40lbs Coffee's board).
+  if (vals.length >= 3) for (const n of names) n.prices = n.prices.filter((x) => (/^\+/.test(x) ? val(x) <= 3 * med : val(x) <= 5 * med && val(x) >= med / 5));
   // 4. Keep.
   const nh = names.map((n) => n.b.h).sort((a, b) => a - b);
   const medH = nh[Math.floor(nh.length / 2)] || 0;
@@ -455,7 +467,9 @@ export function datesFromReading(reading, ref, opts = {}) {
       checked = true;
       return days.includes(dow);
     });
-    if (ok.length) out.push({ row: text, dates: ok.flatMap((g) => g.dates), conf: r.conf, weekday: checked });
+    // A printed year more than a year before or two after the post's is a misread ("2026" read "2086" on an Eventbrite flyer).
+    const dates = ok.flatMap((g) => g.dates).filter((d) => d.inferred || (d.y >= ref.y - 1 && d.y <= ref.y + 2));
+    if (dates.length) out.push({ row: text, dates, conf: r.conf, weekday: checked });
   }
   return out;
 }
@@ -493,9 +507,25 @@ export function postOcrReason(item, { now = new Date(), ref = null, maxAgeDays =
   const age = now.getTime() - Date.parse(item.published_at);
   if (!(age >= -86400000 && age <= maxAgeDays * 86400000)) return null;
   const cap = String(item.text || "");
-  if (findDates(cap, ref || refDate(item.published_at, "America/New_York")).some((g) => EXPLICIT.includes(g.kind))) return null; // the caption says when
   if (RECAP.test(cap) || !FLYER_HINT.test(cap)) return null;
-  return "pop-up post, no date in the caption";
+  // The caption says when: the picture is read only for the drinks, when the caption points at a menu and lists none itself (rung 4).
+  if (findDates(cap, ref || refDate(item.published_at, "America/New_York")).some((g) => EXPLICIT.includes(g.kind))) return MENU_HINT.test(cap) && !menuFromText(cap).length ? MENU_ONLY : null;
+  return DATE_AND_MENU;
+}
+export const DATE_AND_MENU = "pop-up post, no date in the caption";
+export const MENU_ONLY = "pop-up post that points at a menu it does not list";
+// Caption words that point at a menu: "menu", "drinks", "flavors", "what we're serving", "swipe".
+export const MENU_HINT = /\bmenus?\b|\bdrinks?\b|\bflavou?rs?\b|\bspecials?\b|\blineup\b|what we['’]?(?:re| will be| ll be) (?:serving|pouring|making|bringing)|\bswipe\b/i;
+
+// The drinks and food a pop-up flyer prints, in the event schema's menu shape: lower case, at most 8, each at most 40 characters. Only names
+// that pass menuFromReading's checks; three or more of them, read at MENU_CONF on average, one a matcha, tea or drink word. -> string[] ([] when not).
+export function eventMenuFromReading(reading) {
+  const m = menuFromReading(reading);
+  // Three names or more: two read off product labels ("Tea Blend", "Tea Time" on Dream Tea NYC's tins) are not a pop-up's drinks.
+  if (m.items.length < 3 || m.conf < MENU_CONF) return [];
+  const names = [...new Set(m.items.map((x) => x.name.toLowerCase().replace(/\s+/g, " ").trim()).filter((n) => n.length <= 40))];
+  if (!names.some((n) => /matcha|hojicha|houjicha|latte|tea\b|chai|lemonade|soda|tonic|cold brew|coffee|boba|float/.test(n))) return [];
+  return names.slice(0, 8);
 }
 
 // createPostOcr({ limits, http, now, makeOcr }) -> { apply(items, source), stats, close() }. One per watch run (ctx.postOcr).
@@ -514,12 +544,12 @@ export function createPostOcr({ limits = {}, http = fetch, now = () => new Date(
       const at = now();
       const tz = tzFor({ state: source.home_state, city: source.home_city }) || "America/New_York";
       const picks = items.map((it) => ({ it, ref: it.published_at ? refDate(it.published_at, tz) : null }))
-        .filter((x) => postOcrReason(x.it, { now: at, ref: x.ref, maxAgeDays: L.maxAgeDays }))
+        .map((x) => ({ ...x, reason: postOcrReason(x.it, { now: at, ref: x.ref, maxAgeDays: L.maxAgeDays }) })).filter((x) => x.reason)
         .sort((a, b) => String(b.it.published_at).localeCompare(String(a.it.published_at)));
       stats.considered += picks.length;
       if (!picks.length) return items;
       if (!ocrAvailable()) { stats.unavailable += picks.length; return items; }
-      for (const { it, ref } of picks.slice(0, L.perAccount)) {
+      for (const { it, ref, reason } of picks.slice(0, L.perAccount)) {
         if (stats.read >= L.perRun || stats.ms >= L.runMs) { stats.capped++; continue; }
         const t0 = Date.now();
         try {
@@ -527,16 +557,20 @@ export function createPostOcr({ limits = {}, http = fetch, now = () => new Date(
           const g = await getImage(it.image_url, { robots: false, http, timeoutMs: 15000 });
           if (!g.ok) { stats.failed++; continue; }
           const o = await open();
-          const r = await o.read(g.bytes, { passes: FLYER_PASSES, until: (x) => datesFromReading(x, ref).length > 0 });
+          const menuOnly = reason === MENU_ONLY;
+          const r = await o.read(g.bytes, menuOnly ? { passes: MENU_PASSES, until: (x) => eventMenuFromReading(x).length > 0 } : { passes: FLYER_PASSES, until: (x) => datesFromReading(x, ref).length > 0 });
           stats.read++;
-          const dates = datesFromReading(r, ref);
+          // Rung 4: the drinks the picture prints become the event's menu (raw.ocr_menu); the evidence is the post itself (raw.source_url).
+          const menu = eventMenuFromReading(r);
+          if (menu.length) { it.ocr_menu = menu; stats.menus++; }
+          const dates = menuOnly ? [] : datesFromReading(r, ref);
           if (dates.length) {
             it.ocr_text = trustedText(r, LINE_CONF, ref);
             it.validation = "ocr";
             it.ocr = { dates: [...new Set(dates.flatMap((d) => d.dates.map((x) => `${x.y}-${String(x.mo).padStart(2, "0")}-${String(x.d).padStart(2, "0")}`)))], rows: dates.map((d) => d.row), weekday: dates.some((d) => d.weekday), passes: r.passes };
             stats.dated++;
           }
-          debug("post ocr", source.instagram || source.id, it.source_url, dates.length ? `dated ${it.ocr.dates.join(",")}` : "no date", `${r.ms} ms`);
+          debug("post ocr", source.instagram || source.id, it.source_url, dates.length ? `dated ${it.ocr.dates.join(",")}` : menuOnly ? "menu only" : "no date", menu.length ? `menu ${menu.join(", ")}` : "", `${r.ms} ms`);
         } catch (e) { stats.failed++; debug("post ocr failed", it.source_url, e.message); } finally { stats.ms += Date.now() - t0; }
       }
       idle();

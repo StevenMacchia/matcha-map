@@ -30,7 +30,8 @@ const plain = (x) => JSON.parse(JSON.stringify(x));
 
 test("quiet map: the default state is pop-ups and matcha places, nothing else", () => {
   const { out } = run({});
-  assert.deepEqual(plain(out.def), { popups: true, shops: true, serves: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] });
+  assert.deepEqual(plain(out.def), { popups: true, shops: true, serves: false, brandPins: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] });
+  assert.equal(!!out.show().b, false, "brand pins off the map by default");
   assert.deepEqual(plain(out.on()), [true, false], "matcha places on, cafés with matcha on the menu off");
   assert.deepEqual(plain(out.visible()).map((s) => s.name), ["Core"]);
   assert.equal(out.diff(), 0, "the default counts as nothing changed");
@@ -78,12 +79,19 @@ test("quiet map: the Show menu leads with pop-ups, matcha places and one cafés 
   assert.match(top, /id="sp-place"[^>]*>Next visit</, "Next visit stays");
   const fold = pop.slice(more);
   assert.match(fold, /id="show-un"/, "Unconfirmed is still reachable");
+  assert.match(fold, /id="show-br" role="switch"><span>Pop-up brands on the map<\/span>/, "brand pins are still reachable");
+  // brand pins leave the map's layers only; the list's "Brands near here" keeps every brand
+  assert.match(APP, /function mapBrands\(\) \{ return show\.b \? visibleBrands\(\) : \[\]; \}/);
+  assert.equal((APP.match(/concat\(visibleShops\(\), mapBrands\(\)\)\)/g) || []).length, 2, "both tier builders");
+  assert.match(APP, /var brands = visibleBrands\(\)\.filter\(function \(it\) \{ return inView\(it\.ll\); \}\);/);
+  assert.match(APP, /if \(it\.kind === "b"\) widenBrandPins\(true\);/, "a brand row or card brings its pin");
+  assert.match(APP, /if \(it && it\.kind === "b"\) widenBrandPins\(false\);/, "a ?brand= link brings its pin");
   for (const k of ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"]) assert.match(fold, new RegExp('data-kind="' + k + '"'), k);
   for (const c of ["matcha", "coffee", "boba", "bakery", "dessert", "other"]) assert.match(fold, new RegExp('data-cat="' + c + '"'), c);
   assert.doesNotMatch(HTML, /id="show-po"|Pop-up brands only/, "the old switch is gone");
   assert.doesNotMatch(APP, /show\.po\b|"show-po"/);
   // the More choices are saved only when one of them is touched, and the fold opens when one differs from the default
-  assert.match(APP, /if \(t\.id === "show-un" \|\| k \|\| c\) \{ try \{ localStorage\.setItem\(SHOW_KEY,/);
+  assert.match(APP, /if \(t\.id === "show-un" \|\| t\.id === "show-br" \|\| k \|\| c\) \{ try \{ localStorage\.setItem\(SHOW_KEY, JSON\.stringify\(\{ un: !!show\.un, b: !!show\.b,/);
   assert.match(APP, /\$\("sp-more"\)\.open = moreDiff\(\) > 0;/);
 });
 

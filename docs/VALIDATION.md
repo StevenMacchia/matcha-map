@@ -1,0 +1,100 @@
+# Validation: what may be published
+
+Owner rule (Steven, 2026-12-01): an event is published only when a public source prints its date. Never from a series projection or a hashtag sighting alone. Every event that is validated shows by default, unsure ones included.
+
+Code: `ingest/lib/validate.js` (the rules), `ingest/lib/extract.js` (where each date came from), `ingest/lib/pipeline.js` (sets the validation on every candidate), `ingest/lib/write.js` (the gate, the legacy rule), `ingest/lib/review.js` (review items). Tests: `test/validation.test.js`.
+
+## The fields
+
+The contract with the trust lane (2026-12-01):
+
+| field | what |
+|---|---|
+| `validated_by` | exactly one of `caption`, `ocr`, `finder`, `manual`. **Absent means not validated.** |
+| `validated_from` | the URL that prints the date: the post, the listing, the page or the cited source. Always set with `validated_by`. The `evidence` array keeps every URL as before. |
+| `validated_quote` | the date as printed ("Dec 6", "December 5th", "12/5") when the rules read it from text. Absent for a finder's structured date, an OCR reading, and events classified by the legacy rule (except a hashtag find, whose quote is its first caption line's date). |
+
+How the two sides fit in `writeEvents` (since the merge of main, 2026-12-01): the gate runs first, so `data/events.json` holds only events with `validated_by` (an unvalidated upcoming one goes to `data/review/`); then the trust lane's `markValidated` writes `validated: true|false` on each, and `site/data/events.json` gets only `validated: true`. Its predicate also fails an `unsure` event and one with no venue or street even when `validated_by` is set, so a gated event can be in `data/events.json` with `validated: false`. A row that reaches the gate with neither `validated_by` nor a `hold` is classified there by the legacy rule below. Both sides carry `via` (the reader, the trust lane's field) unchanged.
+
+The trust lane owns everything downstream: its `validated(event)` predicate, the `validated` flag, and every publisher (`tools/slim-events.js`, `gen-pages.js`, `gen-event-pages.js`, `gen-weekend.js`, `gen-feeds.js`, `tools/social/plan.js`). This side writes the three fields and keeps anything unvalidated out of `data/events.json`.
+
+## The kinds
+
+| kind | when | set by |
+|---|---|---|
+| `caption` | the brand's or a host's own post prints the date: a Graph read of the account, a pasted caption, a TikTok video title. A relative day ("this Saturday") counts here only because the post's own timestamp places it. A hashtag post counts only when its caption prints an explicit date and a place (a venue or a street). A post found by a web search (`instagram:`, `tiktok:` pseudo-sources) counts only with an explicit date (the snippet's post date is a search engine's). | default by source kind (pipeline) |
+| `ocr` | the date read from the post image, only for a day in `raw.ocr.dates` (the dates that passed the OCR lane's checks); `validated_quote` is that date as the picture's row prints it | the ocr-menus lane (`ingest/lib/ocr.js` createPostOcr, commit 63caf55e3) sets `raw.validation = "ocr"`, `raw.ocr_text` (the picture's trusted lines) and `raw.ocr` (`dates`, `rows`) on a full-read Graph item whose caption names no date. The pipeline reads the caption and `raw.ocr_text` together for dates and place; card text (description, menu) stays the caption's. Another date of the same item is judged as the caption's if the caption names that day, and held otherwise ("date read from the picture without passing the OCR checks") |
+| `finder` | an event finder or calendar prints it: ma.to, Luma, Eventbrite, Ticketmaster, DoStuff, Meetup, AllEvents, an ICS feed, a host's or brand's own schedule page (the website adapter, explicit dates only), a community calendar or markets reader (`markets:`, `feeds:`, `permits:`, `roundups:`), a brand's link page (`linktree:`, `beacons:`, `ownsites:`) | pseudo-source prefix (`FINDER_SITES`) or the source's adapter (mato, luma, eventbrite, ics, website, marketspread) |
+| `manual` | hand-entered with a cited URL: a sweep or wave file in `data/review/`, a paste of a page that is not a post | review promote, the manual adapter |
+
+An adapter may set `raw.validation` to one of the four. A new site reader with a new pseudo-source prefix must be added to `FINDER_SITES`, or its items are held.
+
+### When a brand's or host's own web page is a finder
+
+A page has no post date, so a relative word on it ("this weekend", "Saturday - Barton Creek Farmers Market") cannot be placed; before 2026-12-01 the website adapter read such lines against the day of the run and put Saiko, Big Wiss and Central Matcha on days nobody announced (docs/DISCOVERY-YIELD.md, "Accuracy fix"). Since capture commit 8e4980559 the adapter (`ingest/adapters/website.js`) keeps only page lines that print an explicit date (a month and day, or a numeric date) and sets `noRelative` on every item. The decision, in `validationFor`:
+
+- an item from a website-adapter source is `finder` only when it carries `noRelative` and its date was read as printed (`date_from` "explicit"); without the flag it is held ("page item without the explicit-date reader's noRelative flag");
+- any finder whose date was read from text as a relative word is held, whatever its post date (`relative day`);
+- a finder's structured start (ma.to JSON-LD, Luma, Eventbrite, an ICS feed: `date_from` "hint") is the listing's own date.
+
+`validated_quote` on a page finder is the line's date as printed ("Nov 28th"), so a person can check it against `validated_from`.
+
+## What is held
+
+A held candidate gets no validation fields and a `hold` reason. The writer never writes it to `data/events.json`; an upcoming one goes to today's review file (`data/review/<date>.json`) with `hold` set and `held: <reason> (id <event id>)` in its notes. Review promote never publishes an item with a hold, and `npm run review` lists held items with the unsure ones. A past unvalidated event is dropped with no review entry.
+
+| reason | the case |
+|---|---|
+| series projection | a date made from a weekly rule (`data/series.json`). A series date publishes only when it merges into an event a source printed for that day. |
+| relative day with no trusted post date | a page, a paste or a search snippet saying "this weekend". The extractor no longer places a relative day at all when the item has no `published_at` (before, it read it against the day of the run). |
+| one post spread over days it does not name | a range of three days or more ("Dec 1-6", "Dec 1 - 12"): it names a span, not each day a pop-up is there. Two days ("Dec 5-6") and lists ("Dec 5 & 12", "Dec 5, 12, 19") name each day and publish. |
+| hashtag post with no printed date | a hashtag find whose date is a relative word |
+| hashtag post with no printed place | a hashtag find with a date but no venue or street in its caption (a city from the tag or the account's home is not printed) |
+| date read by the model | a day the model added that the rules did not read (`ingest/lib/llm.js`, off without a key) |
+| no evidence URL | nothing to cite |
+| pasted text of a social post | a caption pasted into data/inbox, `--paste` or a self-serve submission with an Instagram or TikTok link: it was not read from the post, so the trust lane's rule holds it (a pasted page that is not a post is `manual`) |
+| no validator for this source | `bluesky:`, `mastodon:`, `reddit:`, `gnews:`, `yelpevents:`, or a crawler find with no finder behind it |
+
+## Events stored before the gate (the legacy rule)
+
+Captions are not stored, so an event written before `validated_by` existed cannot be re-read. `readEvents` classifies it from its stored fields on every read, until the writer stores the result (main's data is gated on its next run, with no migration step):
+
+1. A date carrying a series record that the rules did not read from a dated post (`extracted_by` other than rule or llm): held as a series projection. Before the gate, series.js flagged a projected date "listed" once it had been written (on the next run it was a held event), and sweep files listed dates worked out from weekly schedules ("Tuesdays at Nakagawa" in a newsletter); the accuracy-audit lane found 96 such rows and none printed by its source. Since the gate, a series date counts as listed only when the held event on it is validated by a source of its own.
+2. A hashtag find or a search-found post: `caption` only when its stored first caption line (`description`) prints a date that is this event's day (not a range day), and, for a hashtag find, a venue or street is on record. Otherwise held.
+3. One post that made three or more all-day events on consecutive days: held as a range spread (Alma Matcha's reel `DgIjIFBuX9u` became Dec 1 to 13).
+3b. A web-page reading from before the explicit-date fix (a website-adapter source whose stored URL is not a post or a finder host, or an `ownsites:`, `linktree:` or `beacons:` find): held as unproven. A stored event keeps no marker of whether its date was relative, so none is trusted; the daily run reads the page again and a line that prints the date comes back validated (a fresh reading of the same id replaces the held one). On 2026-12-01 this rule matched four upcoming events (Big Wiss Dec 5, Central Matcha Dec 5 twice and Dec 6), the same rows the capture lane had dropped in `data/overrides.json`; the accuracy-audit lane checks the rest by hand.
+4. An event-site pseudo-source: `finder`. A hand entry (`extracted_by` manual or sweep) is named by what it cites: a post is `caption`, an event site (ma.to, Luma, Eventbrite, AllEvents, Meetup, Ticketmaster) or the brand's own website is `finder`, anything else (a newsletter, a news guide) is `manual`. A post: `caption`. A `review:` find: `manual`. A source read by a finder adapter: `finder`.
+5. Anything else: held.
+
+## Hand validations
+
+`data/overrides.json` (the accuracy-audit lane's file) validates an event a person checked: `{"<id>": {"validated_by": "caption"|"ocr"|"finder"|"manual", "validated_from": "<url>", "why": "..."}}`. The gate applies it the way the writer applies a drop: it sets `validated_by` and `validated_from` on that id and releases it from the held set (`validate.js handValidation`, `gateEvents`). Only the four words and an http(s) URL count; any other value or key in the entry is ignored, and an entry with `drop: true` still removes the event first. A held event already moved to the review folder is released by the id in its notes (`held: <reason> (id <id>)`) when review promote next reads it.
+
+### Checked against the audit ledger (2026-12-01)
+
+The accuracy-audit lane hand-checked 418 upcoming events (`accuracy-ledger-2026-12-01.json` in the session notes): 190 kept with a `validated_by`, 147 dropped, 81 unchecked. Against the gate on the same data (386 of the ledger ids present):
+
+- kept rows: 160 agree, 9 agree that the event is validated but name another kind (a brand's post the audit confirmed on a finder), 12 are held by the gate: hashtag and search finds whose stored first caption line prints no date (8) and the four GATO x More Than Matcha series dates the audit confirmed on Westfield's holiday page. A stored event keeps no caption, so these come back only by hand validation.
+- dropped rows the gate publishes: 35, none for a missing validation: wrong place (9), not a matcha pop-up (6), not a pop-up post (6), fractions read as dates (6), old posts re-dated (4), a date not on the source (3), opening hours (1). The audit's drops remove them; the code causes are rung 4.
+
+`node tools/validation-report.js` prints what the gate keeps and holds on the current data, by kind and reason (`--list` lists the held events; `--write` writes the gated files).
+
+## Merges
+
+A fresh reading of the same page decides: if it no longer validates, the event loses its validation. A validation from another page stands when a fresh reading has none. A duplicate folded into another (`ingest/lib/dedupe.js`) and a review item merged into an event (`review.js mergeInto`) give their validation to a record that has none.
+
+## Dates the extractor no longer invents (accuracy-audit causes, 2026-12-01)
+
+The accuracy-audit lane traced its 147 drops to code causes (`docs/ACCURACY.md` on its branch). Each one closed here has a test in `test/validation.test.js` made from the text the audit quoted.
+
+| cause | fix | where |
+|---|---|---|
+| 1. standing weekly schedules published as dated events (96) | a projected series date is never published; a stored date carrying a series record counts as a projection unless the rules read it from a post; a written projection no longer makes its date "listed" | `validate.js` legacyValidation, `series.js` seriesCandidates |
+| 2. every date of a multi-stop post took the first stop (16) | with several dates and more than one place in the text, each date takes the place nearest to it (before or after, up to the neighbouring dates); a date with none takes the previous date's; one named place still serves every date. An "at Capitalized Words" venue now ends at a month or weekday word ("at Village District Dec 5" was "Village District Dec") | `extract.js` placesIn, placeNear |
+| 3. recipe measures and ratings read as dates (7) | a numeric m/d followed by a unit (cup, tsp, oz, shot, stars) or "out of" is not a date; x/5 or x/10 after a rating word ("perfect matcha 4/5") is not; 1/2, 1/3, 2/3, 1/4, 3/4 and the eighths need a date context (a weekday, "on", "from", a time after) | `extract.js` notNumericDate |
+| 4. old posts re-dated into 2027 (5) | a post with no timestamp takes its year from its shortcode's time (the upload time; it never places a relative day, since a scheduled post goes out hours later); the writer's stale-year check measures from that time, else from first seen | `extract.js` postTimeOf, `write.js` keepEvent |
+| 5. sales, giveaways, menu deadlines as events (8) | a caption with a sale, a percent off, a giveaway, winners, a drink leaving the menu or a pre-order deadline, and no pop-up words, gives no event | `extract.js` notAnEventPost |
+| 6. opening hours as events (3) | a weekday range ("Tuesday to Friday", "Wednesday-SAT") and a weekday right after "hours" are a schedule, never a date ("open Saturday" alone stays a date) | `extract.js` findDates |
+| 8. a moved listing kept its old date (3) | an event page (Eventbrite /e/, ma.to /event/, a Luma event, Meetup, AllEvents) read this run that no longer prints a held row's day removes that row at once | `write.js` mergeEvents (stats.moved) |
+
+Not closed here (other lanes' files): 7, ma.to's metro city (`ingest/lib/mato-city.js`); 10, hashtag words as brands and a brand's own post taken twice (`ingest/lib/hashtags.js`); 11, a foreign street read as a US city. Cause 9 (no caption kept) is helped by `validated_quote`, the date as printed; the stored rows of causes 2, 3, 4 and 8 from before these fixes cannot be told apart from their stored fields and are removed by the audit's drops.

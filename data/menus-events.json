@@ -1,0 +1,475 @@
+{
+ "_about": "What the finder pages' pictures (ma.to, Eventbrite) of upcoming events print, read by local OCR (ingest/menus-events.js, docs/OCR-MENUS.md). By event id: dates (the explicit dates the picture prints, checked) and date_agrees (one of them is the event's day); menu (the drinks it prints, in the event schema's menu shape) with menu_evidence (the picture and the finder page). event_menu_empty: the event had no menu when this was read; the event writer applies menu only then.",
+ "generated": "2026-12-02T01:31:10.119Z",
+ "today": "2026-12-01",
+ "events": {
+  "8881f59edc88": {
+   "title": "Peppermint Matcha Workshop at Ponderosa Branch",
+   "brand": "Ponderosa Joint-Use Branch",
+   "start": "2026-12-01T17:00:00-08:00",
+   "source_url": "https://www.eventbrite.com/e/peppermint-matcha-workshop-at-ponderosa-branch-tickets-2005110837491",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198366011%2F1722867558233%2F1%2Foriginal.20261120-013908?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=b83c069e0bf1d82efa172c3165860f28",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-01"
+   ],
+   "date_agrees": true
+  },
+  "a032f5f3206a": {
+   "title": "The Manifestation Club Gratitude Walk",
+   "brand": "Michelle Samper",
+   "start": "2026-12-02T17:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/the-manifestation-club-gratitude-walk-tickets-2004737668332",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197948678%2F3018183658652%2F1%2Foriginal.20261113-212704?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.488&fp-y=0.221&s=7cfba0e9dee265b0390139f1897aa04d",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-02"
+   ],
+   "date_agrees": true
+  },
+  "ad18f7388ca1": {
+   "title": "POPPISmas x Pilates: Matcha & Mingle",
+   "brand": "Pilates by Siren Curves MAT STUDIO",
+   "start": "2026-12-04T00:00:00-08:00",
+   "source_url": "https://www.eventbrite.com/e/poppismas-x-pilates-matcha-mingle-tickets-2005105551681",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198355506%2F164096185479%2F1%2Foriginal.20261119-221225?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.503&fp-y=0.167&s=fe99fde625f6448afdb0a77eccfff5c3",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-04"
+   ],
+   "date_agrees": true
+  },
+  "6d53f0b347a7": {
+   "title": "JETSET On The Mat x  VERVE",
+   "brand": "VERVE Columbia",
+   "start": "2026-12-04T09:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/jetset-on-the-mat-x-verve-tickets-2005296792688",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198545233%2F3017679014700%2F1%2Foriginal.20261123-171149?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.497&fp-y=0.191&s=b9ed4fc71a30c775a3d5bae1cc9dcc73",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-04"
+   ],
+   "date_agrees": true
+  },
+  "db2c6235e7fd": {
+   "title": "amatō Pop-Up at Maynard Crossing",
+   "brand": "Amato",
+   "start": "2026-12-04T09:00:00-05:00",
+   "source_url": "https://ma.to/event/amato-pop-up-at-maynard-crossing-04-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/e60d6e85774f0de12807341968f8b0ac9089208442cd2ec6b0fba9e701da78a1-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "93c43f078e7b": {
+   "title": "MoonchildLand: First Friday",
+   "brand": "Mira Matcha",
+   "start": "2026-12-04T17:00:00-06:00",
+   "source_url": "https://ma.to/event/moonchildland-first-friday-04-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/55cccbd48ae306281b5fdfd3f7ca9ea7116dc4aa76fc845072a151b6556f2455-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "899e8d13e316": {
+   "title": "TRÈS MATCHA! TRÈS FLEUR!",
+   "brand": "Matcha event",
+   "start": "2026-12-05T00:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/tres-matcha-tres-fleur-tickets-2005415634146",
+   "image_url": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198632546%252F3020577119413%252F1%252Foriginal.20261124-192203%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.25%26fp-y%3D0.115%26s%3Ddb002fbd56d9af0db7431cb9a15cb098&w=1880&q=75",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-05"
+   ],
+   "date_agrees": true
+  },
+  "26d8e71c0024": {
+   "title": "Celeste Matcha Pop-Up at Sephora",
+   "brand": "Celeste Matcha Haven",
+   "start": "2026-12-05T10:00:00-05:00",
+   "source_url": "https://ma.to/event/celeste-matcha-pop-up-at-sephora-05-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/f2093183999a00334d9a69b199c19287a0fbde2a67e73c9ab961af73f930fa57-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-05"
+   ],
+   "date_agrees": true
+  },
+  "0266997cf033": {
+   "title": "amatō Pop-Up at Maynard Crossing",
+   "brand": "Amato",
+   "start": "2026-12-05T10:30:00-05:00",
+   "source_url": "https://ma.to/event/amato-pop-up-at-maynard-crossing-05-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/e60d6e85774f0de12807341968f8b0ac9089208442cd2ec6b0fba9e701da78a1-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "0d9558359ba6": {
+   "title": "Kinsco x Little Matcha Club",
+   "brand": "Kinsco",
+   "start": "2026-12-05T12:00:00-06:00",
+   "source_url": "https://ma.to/event/kinsco-x-little-matcha-club-05-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/b2f139494c34789ddb5101cdd8588a0de808220505dcd4560451171498c43c44-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-05",
+    "2026-02-05"
+   ],
+   "date_agrees": true
+  },
+  "d326866419b2": {
+   "title": "GIFTS OF GRACE : A FAITH FILLED CHRISTMAS GIVEAWAY/SWAP PARTY",
+   "brand": "Matcha event",
+   "start": "2026-12-05T10:00:00-08:00",
+   "source_url": "https://www.eventbrite.com/e/gifts-of-grace-a-faith-filled-christmas-giveawayswap-party-tickets-2004982646067",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198210017%2F214593672713%2F1%2Foriginal.20261118-012357?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.469&fp-y=0.025&s=98dbd8097f19338aefd7f926a16354fd",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-05"
+   ],
+   "date_agrees": true
+  },
+  "dcff41e4fa74": {
+   "title": "Très Matcha! Très Fleur! (1 PM)",
+   "brand": "Ricky Ly",
+   "start": "2026-12-05T13:00:00-05:00",
+   "source_url": "https://ma.to/event/tres-matcha-tres-fleur-1-pm-05-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/e012392246ce5ae62c5f057a6682fa0aa1505ce356caf629a6358eb9b201f59b-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-05"
+   ],
+   "date_agrees": true
+  },
+  "749f6b4f6df4": {
+   "title": "Mochi & Matcha Fest",
+   "brand": "Green Times Matcha",
+   "start": "2026-12-05T09:00:00-10:00",
+   "source_url": "https://ma.to/event/mochi-matcha-fest-05-dec-2026",
+   "image_url": "https://cdn-az.allevents.in/events1/banners/270ea0a48d18fa789053c4b149b170569a4ad26b1f8858af8023179eb5bd0a87-rimg-w1080-h1350-dcb8c8a8-gmir.jpg?v=1794979098",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-05"
+   ],
+   "date_agrees": true
+  },
+  "f38213be4726": {
+   "title": "Aveda x Sabz Matcha",
+   "brand": "Sabz Matcha",
+   "start": "2026-12-05T11:00:00-08:00",
+   "source_url": "https://ma.to/event/aveda-x-sabz-matcha-05-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/3f46b734b887d915bee0b293ea7d23e9a01fdc58cd8307acb302cae0b9615a91-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2027-11-20",
+    "2026-11-22",
+    "2026-11-28",
+    "2026-12-05"
+   ],
+   "date_agrees": true
+  },
+  "c5771fa18607": {
+   "title": "Pink Pilates + Matcha & Social Hour",
+   "brand": "Matcha event",
+   "start": "2026-12-06T00:00:00-06:00",
+   "source_url": "https://www.eventbrite.com/e/pink-pilates-matcha-social-hour-tickets-2004530912921",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197512273%2F2013060034983%2F1%2Foriginal.20261107-233836?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.452&fp-y=0.241&s=b74939e8bbfdeb19f81aad7aa2e9214c",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "4caecc92c722": {
+   "title": "A Very Merry Crafting Affair",
+   "brand": "The Ayer",
+   "start": "2026-12-06T00:00:00-08:00",
+   "source_url": "https://www.eventbrite.com/e/a-very-merry-crafting-affair-tickets-2005485377751",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198707443%2F3014509025022%2F1%2Foriginal.20261125-211047?crop=focalpoint&fit=crop&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.939&fp-y=0.243&s=a048de2f2acd0b33fc9a484551a0b42b",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "554c8af7cba5": {
+   "title": "SanHa Launch at Rose Ave Bakery",
+   "brand": "whisk'd",
+   "start": "2026-12-06T09:00:00-05:00",
+   "source_url": "https://ma.to/event/sanha-launch-at-rose-ave-bakery-06-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/9cf7c88cdb02a00f605798a8d1bb5161971de2defe338296f3ce401df6e677d7-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "9fd5e7a10b36": {
+   "title": "amatō Pop-Up at Maynard Crossing",
+   "brand": "Amato",
+   "start": "2026-12-06T10:30:00-05:00",
+   "source_url": "https://ma.to/event/amato-pop-up-at-maynard-crossing-06-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/e60d6e85774f0de12807341968f8b0ac9089208442cd2ec6b0fba9e701da78a1-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "8f19fb53fba0": {
+   "title": "Movement & Matcha at Kinfolk Coffee: The Biweekly Flow",
+   "brand": "Maroon, Inc.",
+   "start": "2026-12-06T10:00:00-06:00",
+   "source_url": "https://www.eventbrite.com/e/movement-matcha-at-kinfolk-coffee-the-biweekly-flow-tickets-1998672546389",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1191702942%2F1625285361143%2F1%2Foriginal.20260823-165740?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.515&fp-y=0.197&s=f779e21c1333656dca7c21aba5645af4",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-08-30"
+   ],
+   "date_agrees": false
+  },
+  "823e59891f86": {
+   "title": "The Royal Sonesta Holiday Vintage Popup",
+   "brand": "The Royal Sonesta Capitol Hill",
+   "start": "2026-12-06T12:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/the-royal-sonesta-holiday-vintage-popup-tickets-2004670148378",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198190665%2F1954396796833%2F1%2Foriginal.20261117-202547?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.379&fp-y=0.481&s=8bde29fa6fa10662d7916de98d9f11ab",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "801365779da3": {
+   "title": "A Very Merry Crafting Affair",
+   "brand": "Vale Matcha",
+   "start": "2026-12-06T10:00:00-08:00",
+   "source_url": "https://ma.to/event/a-very-merry-crafting-affair-06-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/b68d7f708b94959691cac9b52f06202f4bf1da6784d69a1843cdb63b173eecbb-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "739ed546ab41": {
+   "title": "Tats & Totes Holiday Art Market",
+   "brand": "Caffeine Depot",
+   "start": "2026-12-06T11:00:00-08:00",
+   "source_url": "https://ma.to/event/tats-totes-holiday-art-market-06-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/24362a5bc021929de8ff897f8e3a2e1c80bdbc3db29fdbfbfb106994869e19bb-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-06"
+   ],
+   "date_agrees": true
+  },
+  "cee586ca7c02": {
+   "title": "MERRY MATCHA MAKINGG",
+   "brand": "Cure Nailhouse",
+   "start": "2026-12-09T00:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/merry-matcha-makingg-tickets-2005516578072",
+   "image_url": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198761351%252F3003345935585%252F1%252Foriginal.20261126-224232%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.461%26fp-y%3D0.306%26s%3De357ade2976793ae849de616064ead1d&w=1880&q=75",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-09"
+   ],
+   "date_agrees": true
+  },
+  "a7aa80da0c13": {
+   "title": "Organic Matcha Workshop",
+   "brand": "Blue Willow Teaspot",
+   "start": "2026-12-10T15:00:00-08:00",
+   "source_url": "https://ma.to/event/organic-matcha-workshop-10-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/4518723c3e8e347c6d6e929d135cc51c8d6db077fdc94535011e6cfa863d2784-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-10"
+   ],
+   "date_agrees": true
+  },
+  "047fc01a7448": {
+   "title": "Jones Road Georgetown Grand Opening",
+   "brand": "After School Coffee House",
+   "start": "2026-12-11T11:00:00-05:00",
+   "source_url": "https://ma.to/event/jones-road-georgetown-grand-opening-11-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/c630816496fee9fa5b9f7191daee840c6b579191cc01cfbb3db8aaec2e18ecdf-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-11",
+    "2026-12-13",
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "113dac5ba552": {
+   "title": "After School Coffee House pop-up",
+   "brand": "After School Coffee House",
+   "start": "2026-12-11T11:00:00-05:00",
+   "source_url": "https://ma.to/event/jones-road-georgetown-grand-opening-11-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/c630816496fee9fa5b9f7191daee840c6b579191cc01cfbb3db8aaec2e18ecdf-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-11",
+    "2026-12-13",
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "53da81869171": {
+   "title": "Bliss’d & Whisk’d",
+   "brand": "Momoko Mart @ Chinatown",
+   "start": "2026-12-12T00:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198835143%2F3019223936981%2F1%2Foriginal.20261128-184714?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.528&fp-y=0.906&s=03cfc738cbbffc6aff974ed5e6ff9dd0",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "6d61a8ba1dfd": {
+   "title": "Matcha Latte & Latte Candle Making Class",
+   "brand": "Matcha event",
+   "start": "2026-12-12T00:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/matcha-latte-latte-candle-making-class-tickets-2005270875168",
+   "image_url": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1198526149%252F3009667486841%252F1%252Foriginal.20261123-120053%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.089%26fp-y%3D0.886%26s%3Ddd6a53dbe2785f05eddc1d9b0d6c681f&w=940&q=75",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "16c8d9e0fbd8": {
+   "title": "The R&B Cafe: Holiday Edition",
+   "brand": "Culture Wave Collective",
+   "start": "2026-12-12T11:00:00-05:00",
+   "source_url": "https://ma.to/event/the-rb-cafe-holiday-edition-12-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/6e1932ded82549e2b6893b4785f48c4083ebf96c215eb09f193ded6a88416d0b-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "8e516037be45": {
+   "title": "Jones Road Georgetown Opening",
+   "brand": "After School Coffee House",
+   "start": "2026-12-12T11:00:00-05:00",
+   "source_url": "https://ma.to/event/jones-road-georgetown-grand-opening-12-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/c630816496fee9fa5b9f7191daee840c6b579191cc01cfbb3db8aaec2e18ecdf-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-11",
+    "2026-12-13",
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "e6c14c5ba8ab": {
+   "title": "Jane Coffee and Matcha pop-up",
+   "brand": "Jane Coffee and Matcha",
+   "start": "2026-12-12T11:00:00-05:00",
+   "source_url": "https://ma.to/event/ver-studio-holiday-bazaar-12-dec-2026",
+   "image_url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/1c23656fa9f5695bd92e60bf659fc40ab2c86da545374c8c44101301bc4ac26f-original.webp",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "ca70d3bd5dcf": {
+   "title": "Live Music Saturday at Fresh Cups",
+   "brand": "Fay",
+   "start": "2026-12-12T10:00:00-08:00",
+   "source_url": "https://www.eventbrite.com/e/live-music-saturday-at-fresh-cups-tickets-2004565880510",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1197565637%2F3020743257294%2F1%2Foriginal.20261109-034901?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.446&fp-y=0.498&s=8439624f70c73d9adc679096e3534a50",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-12"
+   ],
+   "date_agrees": true
+  },
+  "c8bfa7fb4908": {
+   "title": "Winter Japanese Tea Ceremony at KansoAn (Hokka Nichi Bei Kai) 12/13/2026",
+   "brand": "Nichi Bei Kai Cultural Center",
+   "start": "2026-12-13T11:00:00-08:00",
+   "source_url": "https://www.eventbrite.com/e/winter-japanese-tea-ceremony-at-kansoan-hokka-nichi-bei-kai-12132026-tickets-2003185062446",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1195568791%2F5218741248%2F1%2Foriginal.20261011-231803?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=5c26cbbb271bef71397903d71cb2d812",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-13"
+   ],
+   "date_agrees": true
+  },
+  "11ec11fcbe7a": {
+   "title": "Matcha and Mingle: HOLIDAY EDITION",
+   "brand": "Tammy's Little Cafe",
+   "start": "2026-12-18T00:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/matcha-and-mingle-holiday-edition-tickets-2005491297457",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198718097%2F3003382173487%2F1%2Foriginal.20261126-012300?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.775&fp-y=0.866&s=259ddc733aac0deb6ed07ef2e26f2dfd",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-18"
+   ],
+   "date_agrees": true
+  },
+  "1a0db8889222": {
+   "title": "Chelsea New Year Pop-Up Shop | Matcha Tasting, Treats & Local Makers",
+   "brand": "The Lobby Bar & Garden",
+   "start": "2026-12-27T00:00:00-05:00",
+   "source_url": "https://www.eventbrite.com/e/chelsea-new-year-pop-up-shop-matcha-tasting-treats-local-makers-tickets-2004774934797",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198914216%2F1930336273943%2F1%2Foriginal.20261130-143722?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.585&fp-y=0.154&s=3b9f116d14abc6ba4b0fef0050aae5fa",
+   "read": "2026-12-01",
+   "dates": [
+    "2026-12-27"
+   ],
+   "date_agrees": true
+  },
+  "1592600cd51b": {
+   "title": "GOOD COMPANY: A Day of Rest",
+   "brand": "Wonderful World Coffee and Tea",
+   "start": "2027-05-15T00:00:00-04:00",
+   "source_url": "https://www.eventbrite.com/e/good-company-a-day-of-rest-tickets-2002637500674",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1194736949%2F2210789097043%2F1%2Foriginal.20260930-161559?crop=focalpoint&fit=crop&w=512&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.506&fp-y=0.787&s=4e3905666bfe4c3ebdc3330938cf5bcd",
+   "read": "2026-12-01",
+   "dates": [
+    "2027-10-10"
+   ],
+   "date_agrees": false
+  },
+  "c63cc78bbb0c": {
+   "title": "Flavor & Flow: The Remix / Coffee & Matcha Fest",
+   "brand": "Coweta County Fairgrounds & Conference Center",
+   "start": "2027-08-14T00:00:00-04:00",
+   "source_url": "https://www.eventbrite.com/e/flavor-flow-the-remix-coffee-matcha-fest-tickets-1999705740701",
+   "image_url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1192591391%2F321525782229%2F1%2Foriginal.20260903-162723?crop=focalpoint&fit=crop&h=200&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=1879d82b7d2de57dca8d6bd48891c25c",
+   "read": "2026-12-01",
+   "dates": [
+    "2027-08-14"
+   ],
+   "date_agrees": true
+  }
+ }
+}

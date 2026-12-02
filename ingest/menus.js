@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import { createFetcher } from "./lib/fetch.js";
 import { attachMenus } from "./lib/shops/menus.js";
 import { buildSiteShops } from "./lib/site-shops.js";
+import { mergeOcr, OUT as OCR_OUT } from "./menus-ocr.js";
 
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
@@ -185,7 +186,7 @@ export async function readSite(f, site, now = new Date().toISOString().slice(0, 
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const f = createFetcher({ cacheDir: opt("--cache", ".cache") });
-  const out = {};
+  let out = {};
   for (const site of SITES) {
     if (opt("--only") && site.host !== opt("--only")) continue;
     let m = null;
@@ -196,6 +197,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // Menus read by eye from a published image or PDF live in data/menus-images.json (each with the image URL and date); never overwritten here.
   const img = fs.existsSync("data/menus-images.json") ? JSON.parse(fs.readFileSync("data/menus-images.json", "utf8")).menus : {};
   for (const [h, m] of Object.entries(img)) if (!out[h]) out[h] = m;
+  // Menus read by local OCR from a picture on the site (ingest/menus-ocr.js, data/menus-ocr.json): the shown ones, under both of the above.
+  if (fs.existsSync(OCR_OUT)) out = mergeOcr(out, JSON.parse(fs.readFileSync(OCR_OUT, "utf8")).sites);
   const file = opt("--out", "data/menus.json");
   if (!flag("--dry")) fs.writeFileSync(file, JSON.stringify({ generated: new Date().toISOString(), menus: out }, null, 1) + "\n");
   if (!flag("--dry") && !opt("--out")) {
