@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -25,7 +26,7 @@ export function slimEvent(e) {
 }
 
 export function slimData(data) {
-  return { generated: data.generated, slim: true, events: (data.events || []).map(slimEvent) };
+  return { generated: data.generated, slim: true, events: (data.events || []).filter(validated).map(slimEvent) };
 }
 
 export function writeSlim(siteDir = path.join(root, "site")) {

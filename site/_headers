@@ -46,6 +46,18 @@
 /fonts/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+# The city pages' own assets (tools/city-assets.js). Their CSS and JS links carry ?v=, bumped with CITY_CSS_V in tools/gen-pages.js;
+# a font that changes gets a new file name, so the fonts never change in place.
+/city-assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+/city-assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+# The city heroes' map crops (tools/city-crops.js), retaken when a city's pins move; the page links each with ?v=<its hash>.
+/city-crops/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

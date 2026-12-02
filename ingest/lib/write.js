@@ -13,6 +13,7 @@ import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
 import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
+import { readerOf, markValidated } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -41,7 +42,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "hold"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "hold"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -101,6 +102,8 @@ export function migrateEvent(e, source = null) {
   else { m.kind = source?.kind || e.kind || "popup"; m.category = source?.category || e.category || "matcha"; }
   // approx: drawn at the city's centre because no place was found (the geocoder's last resort); false for anything geocoded.
   m.approx = m.geocode_source === "none" && m.lat != null;
+  // via: the reader of the reading (ingest/lib/validated.js); a record from before the field existed gets it from its fields, or null.
+  m.via = e.via || readerOf(m);
   return clean(m);
 }
 
@@ -206,7 +209,7 @@ export function mergeEvents(existing, candidates, { now = new Date(), liveSource
       if (CONF.indexOf(c.confidence) <= CONF.indexOf(cur.confidence)) continue;
     }
     seenThisRun.add(id);
-    const merged = { ...(prev || {}), ...c, id, first_seen: prev ? prev.first_seen : nowIso, last_seen: nowIso };
+    const merged = { ...(prev || {}), ...c, id, first_seen: prev ? prev.first_seen : nowIso, last_seen: nowIso, via: c.via || prev?.via || null };
     if (prev) carryRich(merged, prev, c);
     if (prev) { const v = keptValidation(prev, c); for (const k of VFIELDS) delete merged[k]; Object.assign(merged, v); }
     if (prev && prev.status === "cancelled") merged.status = "cancelled";
@@ -292,16 +295,20 @@ export function holdForReview(held, { now = new Date(), dir = "data/review" } = 
   return writeReview(items, { now, dir });
 }
 
-// Write data/events.json and copy to site/data/events.json. The publish gate (ingest/lib/validate.js, docs/VALIDATION.md): only a
-// validated event is written; an unvalidated upcoming one goes to the review folder beside dataPath instead (reviewDir; null: nowhere).
+// Write data/events.json and site/data/events.json. First the publish gate (ingest/lib/validate.js, docs/VALIDATION.md): only an event
+// with validated_by is written; an unvalidated upcoming one goes to the review folder beside dataPath instead (reviewDir; null: nowhere).
+// Then the trust lane's predicate (ingest/lib/validated.js): data/events.json keeps every gated event with validated: true|false, and
+// site/data/events.json, the published copy the map and every page generator read, only the validated ones.
 export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json", reviewDir = path.join(path.dirname(dataPath), "review") } = {}) {
   const gate = gateEvents(events, { now, overrides: readOverridesFile(path.join(path.dirname(dataPath), "overrides.json")) });
   if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
-  events = snapApprox(applyCityOverrides(gate.publish).events).events;
-  const body = JSON.stringify({ generated: new Date(now).toISOString(), events }, null, 2) + "\n";
-  for (const p of [dataPath, sitePath]) {
+  events = markValidated(snapApprox(applyCityOverrides(gate.publish).events).events);
+  const generated = new Date(now).toISOString();
+  const body = JSON.stringify({ generated, events }, null, 2) + "\n";
+  const published = JSON.stringify({ generated, events: events.filter((e) => e.validated) }, null, 2) + "\n";
+  for (const [p, text] of [[dataPath, body], [sitePath, published]]) {
     fs.mkdirSync(path.dirname(p), { recursive: true });
-    fs.writeFileSync(p, body);
+    fs.writeFileSync(p, text);
   }
   // Brands layer: copy sources.json next to events.json so the site needs no hand copy.
   const srcFrom = path.join(path.dirname(dataPath), "sources.json");

@@ -36,6 +36,7 @@ export const HOLD = {
   hashtagPlace: "hashtag post with no printed place",
   model: "date read by the model, not printed where the rules read it",
   noUrl: "no evidence URL",
+  paste: "pasted text of a social post (not read from the post itself: a submitter could type anything)",
   ocrUnchecked: "date read from the picture without passing the OCR checks",
   pageFlag: "page item without the explicit-date reader's noRelative flag",
   pageLegacy: "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
@@ -69,7 +70,9 @@ export function kindFor(raw = {}, source = {}) {
   if (prefix === "hashtag") return { kind: "caption", from: "hashtag" };
   if (prefix && POST_SITES.has(prefix)) return { kind: "caption", from: `search:${prefix}` };
   if (prefix && FINDER_SITES.has(prefix)) return { kind: "finder", from: prefix };
-  if (SOCIAL_POST.test(String(raw.source_url || "")) || raw.media_type || raw.shortcode) return { kind: "caption", from: raw.manual ? "paste" : "post" };
+  // A pasted caption (data/inbox, --paste, a self-serve submission) of a social post was not read from the post: held (trust lane's rule).
+  if (raw.manual && SOCIAL_POST.test(String(raw.source_url || "")) && !raw.media_type) return { kind: null, from: "paste" };
+  if (SOCIAL_POST.test(String(raw.source_url || "")) || raw.media_type || raw.shortcode) return { kind: "caption", from: "post" };
   if (raw.hints?.start && !raw.manual) return { kind: "finder", from: source.adapter || prefix || "listing" };
   if (FINDER_ADAPTERS.has(source.adapter) || ["ics", "website", "eventbrite"].includes(source.schedule_kind) || FINDER_HOST.test(hostOf(source.schedule_url))) return { kind: "finder", from: source.adapter || source.schedule_kind };
   if (raw.manual) return { kind: "manual", from: "paste" };
@@ -108,7 +111,7 @@ export function validationFor(raw = {}, source = {}, c = {}) {
   }
   const { kind, from } = kindFor(raw, source);
   const no = (why) => ({ hold: why });
-  if (!kind) return no(HOLD.noValidator);
+  if (!kind) return no(from === "paste" ? HOLD.paste : HOLD.noValidator);
   if (!isUrl(raw.source_url)) return no(HOLD.noUrl);
   if (c.date_from === "model") return no(HOLD.model);
   if (c.range) return no(HOLD.range);
@@ -215,7 +218,11 @@ export function handValidation(ov) {
 // dropped without a review entry (nobody can go to them).
 export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
   const publish = [], held = [];
-  for (const e0 of events) {
+  // A row that arrives with neither a validation nor a hold (written before the gate and passed in without readEvents) is classified
+  // here by the legacy rule, so no caller can lose a validated event or slip an unvalidated one through.
+  const spread = spreadPosts(events);
+  for (const e00 of events) {
+    const e0 = isValidated(e00) || e00.hold ? e00 : { ...e00, ...legacyValidation(e00, { spread }) };
     const hand = handValidation(overrides[e0.id]);
     const e = hand ? withValidation(e0, hand) : e0;
     if (isValidated(e)) { const o = { ...e }; delete o.hold; publish.push(o); continue; }

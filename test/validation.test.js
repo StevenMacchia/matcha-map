@@ -75,7 +75,8 @@ test("finders, pages and pastes by source kind", () => {
   assert.equal(kindFor({ source_url: "https://example.com/events" }, { id: "saiko", schedule_kind: "website", adapter: "website" }).kind, "finder");
   assert.equal(kindFor({ source_url: "https://example.com/cal.ics" }, { id: "x", schedule_kind: "ics" }).kind, "finder");
   assert.equal(kindFor({ source_url: "https://www.instagram.com/p/abc/", media_type: "IMAGE" }, { id: "saiko", schedule_kind: "website", adapter: "website" }).kind, "caption", "a Graph post of a website source is its caption");
-  assert.equal(kindFor({ source_url: "https://www.instagram.com/p/abc/", manual: true }, BRAND).kind, "caption");
+  assert.equal(kindFor({ source_url: "https://www.instagram.com/p/abc/", manual: true }, BRAND).kind, null, "a pasted caption was not read from the post");
+  assert.equal(validationFor({ source_url: "https://www.instagram.com/p/abc/", manual: true }, BRAND, { date_from: "explicit", date_quote: "Dec 6" }).hold, HOLD.paste);
   assert.equal(kindFor({ source_url: "https://news.example/a", manual: true }, BRAND).kind, "manual");
   assert.equal(kindFor({ source_url: "https://bsky.app/x" }, { id: "bluesky:x" }).kind, null);
   assert.equal(kindFor({ source_url: "https://www.instagram.com/p/abc/", validation: "ocr", ocr_text: "DEC 6" }, BRAND).kind, "ocr");
@@ -131,9 +132,10 @@ const ev = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-match
 
 test("the gate publishes only validated events and holds the rest with the reason", () => {
   const ok = ev({ id: "a", validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/" });
-  const g = gateEvents([ok, ev({ id: "b", hold: HOLD.range }), ev({ id: "c" }), ev({ id: "old", start: "2026-11-01T10:00:00-05:00" })], { now: NOW });
-  assert.deepEqual(g.publish.map((e) => e.id), ["a"]);
-  assert.deepEqual(g.held.map((h) => [h.event.id, h.reason]), [["b", HOLD.range], ["c", HOLD.noValidator]], "a past unvalidated event is dropped, not reviewed");
+  // c arrives with neither a validation nor a hold: the legacy rule classifies it (the brand's own post: caption)
+  const g = gateEvents([ok, ev({ id: "b", hold: HOLD.range }), ev({ id: "c" }), ev({ id: "d", source_id: "bluesky:x", source_url: "https://bsky.app/p/1" }), ev({ id: "old", hold: HOLD.range, start: "2026-11-01T10:00:00-05:00" })], { now: NOW });
+  assert.deepEqual(g.publish.map((e) => [e.id, e.validated_by]), [["a", "caption"], ["c", "caption"]]);
+  assert.deepEqual(g.held.map((h) => [h.event.id, h.reason]), [["b", HOLD.range], ["d", HOLD.noValidator]], "a past unvalidated event is dropped, not reviewed");
 });
 
 test("writeEvents writes validated events only and puts the held ones in the review folder", () => {
@@ -369,7 +371,7 @@ test("cause 5: a sale, a giveaway or a drink leaving the menu, with no pop-up wo
 
 test("cause 8: an event page that no longer prints a held row's day removes that row", () => {
   const url = "https://www.eventbrite.com/e/matcha-movement-with-tea-tickets-1";
-  const old = { ...ev({ id: "74b5fa2190b2", source_id: "eventbrite:metanoia", source_url: url, start: "2026-12-15T12:00:00-07:00", tz: "America/Phoenix", city: "Mesa", state: "AZ" }), validated_by: "finder", validated_from: url };
+  const old = { ...ev({ id: "old-dec15", source_id: "eventbrite:metanoia", source_url: url, start: "2026-12-15T12:00:00-07:00", tz: "America/Phoenix", city: "Mesa", state: "AZ" }), validated_by: "finder", validated_from: url };
   const moved = { ...ev({ id: "new-dec22", source_id: "eventbrite:metanoia", source_url: url, start: "2026-12-22T12:00:00-07:00", tz: "America/Phoenix", city: "Mesa", state: "AZ" }), validated_by: "finder", validated_from: url };
   const r = mergeEvents([{ ...old, title: "Matcha & Movement with Tea" }], [{ ...moved, title: "Matcha & Movement with Tea" }], { now: NOW });
   assert.deepEqual(r.events.map((e) => e.start.slice(0, 10)), ["2026-12-22"]);

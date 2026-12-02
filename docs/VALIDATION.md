@@ -14,6 +14,8 @@ The contract with the trust lane (2026-12-01):
 | `validated_from` | the URL that prints the date: the post, the listing, the page or the cited source. Always set with `validated_by`. The `evidence` array keeps every URL as before. |
 | `validated_quote` | the date as printed ("Dec 6", "December 5th", "12/5") when the rules read it from text. Absent for a finder's structured date, an OCR reading, and events classified by the legacy rule (except a hashtag find, whose quote is its first caption line's date). |
 
+How the two sides fit in `writeEvents` (since the merge of main, 2026-12-01): the gate runs first, so `data/events.json` holds only events with `validated_by` (an unvalidated upcoming one goes to `data/review/`); then the trust lane's `markValidated` writes `validated: true|false` on each, and `site/data/events.json` gets only `validated: true`. Its predicate also fails an `unsure` event and one with no venue or street even when `validated_by` is set, so a gated event can be in `data/events.json` with `validated: false`. A row that reaches the gate with neither `validated_by` nor a `hold` is classified there by the legacy rule below. Both sides carry `via` (the reader, the trust lane's field) unchanged.
+
 The trust lane owns everything downstream: its `validated(event)` predicate, the `validated` flag, and every publisher (`tools/slim-events.js`, `gen-pages.js`, `gen-event-pages.js`, `gen-weekend.js`, `gen-feeds.js`, `tools/social/plan.js`). This side writes the three fields and keeps anything unvalidated out of `data/events.json`.
 
 ## The kinds
@@ -50,6 +52,7 @@ A held candidate gets no validation fields and a `hold` reason. The writer never
 | hashtag post with no printed place | a hashtag find with a date but no venue or street in its caption (a city from the tag or the account's home is not printed) |
 | date read by the model | a day the model added that the rules did not read (`ingest/lib/llm.js`, off without a key) |
 | no evidence URL | nothing to cite |
+| pasted text of a social post | a caption pasted into data/inbox, `--paste` or a self-serve submission with an Instagram or TikTok link: it was not read from the post, so the trust lane's rule holds it (a pasted page that is not a post is `manual`) |
 | no validator for this source | `bluesky:`, `mastodon:`, `reddit:`, `gnews:`, `yelpevents:`, or a crawler find with no finder behind it |
 
 ## Events stored before the gate (the legacy rule)

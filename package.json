@@ -13,6 +13,7 @@
     "review": "node ingest/review.js",
     "shops": "node ingest/shops.js",
     "menus": "node ingest/menus.js",
+    "ocr:accuracy": "node tools/ocr-accuracy.js",
     "shops:images": "node ingest/shops-images.js",
     "shops:deepen": "node ingest/shops-deepen.js",
     "shops:fill": "node ingest/shops-fill.js",
@@ -72,6 +73,9 @@
     "wrangler": "^4.166.0"
   },
   "dependencies": {
-    "pdfjs-dist": "^4.10.38"
+    "@tesseract.js-data/eng": "^1.0.0",
+    "pdfjs-dist": "^4.10.38",
+    "sharp": "^0.35.5",
+    "tesseract.js": "^7.0.0"
   }
 }

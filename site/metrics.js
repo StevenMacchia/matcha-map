@@ -1,16 +1,19 @@
 // Feature-use beacon (docs/METRICS.md). Sends { k, v } to /api/ev with navigator.sendBeacon: no cookie, no id, no text the visitor typed.
+// A map visit opened from a city page (?from=city:<slug>) adds f: that tag, so taps can be split by where the visitor came in.
 // Sends nothing when Do Not Track or Global Privacy Control is on. Repeats of the same tap are throttled.
 (function () {
   "use strict";
   var nav = navigator;
   if (nav.doNotTrack === "1" || window.doNotTrack === "1" || nav.globalPrivacyControl === true || !nav.sendBeacon) return;
   var last = {}, sent = 0, GAP = { map_move: 8000, zoom_in: 4000, zoom_out: 4000 };
+  var from = ""; try { from = new URLSearchParams(location.search).get("from") || ""; } catch (e) { /* no tag */ }
+  if (!/^city:[a-z0-9-]{1,60}$/.test(from)) from = "";
   function send(k, v) {
     var now = Date.now(), key = k + (k === "card_open" ? v : ""), gap = GAP[k] || 1500;
     if (last[key] && now - last[key] < gap) return;
     if (sent >= 80) return;
     last[key] = now; sent++;
-    try { nav.sendBeacon("/api/ev", new Blob([JSON.stringify({ k: k, v: v || "" })], { type: "application/json" })); } catch (e) { /* counting never breaks a page */ }
+    try { nav.sendBeacon("/api/ev", new Blob([JSON.stringify(from ? { k: k, v: v || "", f: from } : { k: k, v: v || "" })], { type: "application/json" })); } catch (e) { /* counting never breaks a page */ }
   }
   window.mmMetric = send;
   var $ = function (id) { return document.getElementById(id); };

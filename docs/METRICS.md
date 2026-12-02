@@ -4,10 +4,21 @@ Branch `claude/lane-metrics-962e28`, not deployed. Dashboard at `/m/` (noindex, 
 
 ## What is counted
 
-- **Page views** (`functions/_middleware.js` -> `functions/_lib/metrics.js`): every GET that answers 200 with HTML, except `/api/*` and `/m/*`. Per view: day, path (first 90 chars), path group (home, city, state, brand, event, weekend, other), US state from `request.cf.regionCode` (country code outside the US, `??` unknown), device class (mobile, tablet, desktop), referrer host (`direct`, `(this site)`, or the host), visitor class.
+- **Page views** (`functions/_middleware.js` -> `functions/_lib/metrics.js`): every GET that answers 200 with HTML, except `/api/*` and `/m/*`. Per view: day, path (first 90 chars), path group (home, city, state, brand, event, weekend, other), US state from `request.cf.regionCode` (country code outside the US, `??` unknown), device class (mobile, tablet, desktop), referrer host (`direct`, `(this site)`, or the host), visitor class, and on a map open from a city page that page's tag (below).
 - **Bot or human**: bot when `request.cf.verifiedBotCategory` is set, the user agent is empty, or it matches the crawler list (`BOT_UA`: bot, crawl, spider, slurp, facebookexternalhit, preview, headless, lighthouse, python-requests, curl and similar). Everything else is human. Bots are counted as views and visitors, and left out of every other chart.
 - **Unique visitors per day**: a row `mv:<day>:<salted SHA-256 of address + user agent + day>` with a two-day TTL. First sight of the hash that day marks the view `u:1`. The address is never stored, the hash cannot be turned back, and it changes every day, so nobody can be followed across days.
 - **Feature taps** (`site/metrics.js` -> `POST /api/ev`): map moved, zoom in/out, pin tap, card opened (event or shop id), I'm going, Directions, Calendar, Share, Near me, search, date filter, list tap, Promote, Report, alerts sign-up, theme toggle. No identifiers. Nothing is sent when `navigator.doNotTrack` is "1" or `globalPrivacyControl` is true.
+
+## City pages to the map
+
+Every link from a city page into the map carries `from=city:<slug>` (`/?city=raleigh-nc&from=city:raleigh-nc`, `/?event=<id>&from=...`, `/?shop=<id>&from=...`; built by `toMap()` in `tools/city-v2.js`; the header's "Open the map" on a city page goes to `/?city=<slug>&from=city:<slug>` too). `test/city-map-links.test.js` checks every committed city page. Without the tag a map open from a city page is a plain home view with referrer `(this site)`, indistinguishable from any other.
+
+- **Page view row**: when the URL has `from` in exactly that shape (`city:` and a slug of lowercase letters, digits and hyphens, at most 60), the row gets one more field, `f`. Any other value is dropped, so the field never holds text a visitor typed. Rows without the tag are unchanged.
+- **Tap row**: `site/metrics.js` reads the same tag from the map's URL once at load and sends it as `f` with every tap of that visit; `/api/ev` keeps it only in the same shape and stores it as `f` on the tap row.
+- **Rollup**: `entry` (human map opens per tag) and `entryFeature` (human taps made in a tagged visit, per feature). Days rolled up before this existed have neither and read as zero.
+- **Read it**: `GET /api/metrics`, `windows["24" | "7" | "30"].fromCity`: `cityViews` (human views of city pages, the same number as the `city` path group), `mapOpens` (human map opens from a city page), `pages` (top 15 tags by map opens), `features` (every feature with its count in those visits: `pin_tap`, `card_open`, `directions` and the rest). The dashboard at `/m/` shows it as "City pages to the map": the two counts, map opens per 100 city page views, pin taps, cards opened and Directions in those visits, and the pages that send the most.
+
+It says which of our own pages linked the visitor to the map, nothing about the visitor: no new identifier, nothing kept beyond the row's 40 days. A reload of a tagged map URL counts again, like any page view. A visitor with Do Not Track or Global Privacy Control sends no taps (the view is still counted, as before). City page links still count as the same links for the SEO hash (`untag()` in `tools/seo-lib.js`), so adding the tag moved no lastmod.
 
 ## Why one row per event
 

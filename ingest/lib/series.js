@@ -78,7 +78,7 @@ export function seriesItemsOf(s, now = new Date(), overrides = readOverrides()) 
       lat: s.lat ?? null, lng: s.lng ?? null, source_url: s.source_url, evidence: s.evidence || [s.source_url],
       description: s.description || null, menu: s.menu || [], price: s.price || null, hours: s.hours || null, pay: s.pay || null,
       image_url: s.image_url || null, posts: s.posts || null, kind: s.kind || null,
-      confidence: s.confidence || "likely", extracted_by: "manual",
+      confidence: s.confidence || "likely", extracted_by: "manual", via: "series", // a date projected from the rule, not a fresh post (ingest/lib/validated.js)
       // A date made from the weekly rule is never validated by itself (docs/VALIDATION.md): it publishes only by merging into an event a
       // source printed for that day (seriesCandidates flags it), otherwise it is held.
       hold: HOLD.series,
