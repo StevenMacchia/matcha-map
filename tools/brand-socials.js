@@ -234,6 +234,15 @@ export const FINDER_ROW = {
 };
 const proofOk = (ch) => ch && (/^https?:/.test(ch.from) || ch.from === "data/sources.json" || /^graph:/.test(ch.from));
 const slugId = (h) => String(h).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+// The kind a new row gets. A brand whose name or handle says matcha is a pop-up brand: every event it lists is its pop-up. Anything else
+// on the watch list (a hotel, a run club, a downtown association, a café that also pours matcha) is a venue: its finder lists every
+// event it hosts, and a venue row keeps only the ones that say matcha (needsMatchaFilter in ingest/adapters/mato.js).
+export async function newKind(brand, handle) {
+  const { hasMatcha, slugHasMatcha } = await import("../ingest/adapters/mato.js");
+  return hasMatcha(brand) || slugHasMatcha(handle || "") ? "popup" : "venue";
+}
+// "@Venue Name, City, ST" (MATO location names) -> {city, state} or null.
+const placeOf = (venue) => { const m = /,\s*([^,]+),\s*([A-Z]{2})\s*$/.exec(String(venue || "")); return m ? { city: m[1].trim(), state: m[2] } : null; };
 
 export async function wire(data, { fetcher, now = new Date(), apply = false, log = console.log } = {}) {
   const adapters = { eventbrite: (await import("../ingest/adapters/eventbrite.js")).default, luma: (await import("../ingest/adapters/luma.js")).default, mato: (await import("../ingest/adapters/mato.js")).default };
@@ -251,16 +260,17 @@ export async function wire(data, { fetcher, now = new Date(), apply = false, log
     const src = b.source_id ? byId.get(b.source_id) : null;
     const acc = accounts.find((a) => a.platform === "instagram" && b.channels.instagram && lc(a.handle) === b.channels.instagram.value);
     const tried = [];
+    const kind = src?.kind || await newKind(b.brand, b.channels.instagram?.value || b.id);
     for (const f of fins) {
       const row = FINDER_ROW[f](b.channels[f].value);
-      const probe = { id: src?.id || `brand:${b.id}`, brand: b.brand, kind: src?.kind || "popup", home_city: src?.home_city || b.city || "", home_state: src?.home_state || b.state || "", instagram: b.channels.instagram?.value || null, ...row };
+      const probe = { id: src?.id || `brand:${b.id}`, brand: b.brand, kind, home_city: src?.home_city || b.city || "", home_state: src?.home_state || b.state || "", instagram: b.channels.instagram?.value || null, ...row };
       let items = [], err = null;
       try { items = await adapters[f].fetch(probe, { fetcher, now, env: {} }); } catch (e) { err = e.message; }
       const up = items.filter((r) => r.hints?.start && Date.parse(r.hints.start) >= now.getTime() - 6 * 3600e3);
       const fresh = up.filter((r) => !onMap.has(r.source_url) && !onMapDay.has(`${probe.instagram || ""}|${String(r.hints.start).slice(0, 10)}`));
-      const state = up.map((r) => r.hints?.state).find((x) => /^[A-Z]{2}$/.test(x || "")) || null;
-      const city = up.map((r) => r.hints?.city).find(Boolean) || null;
-      tried.push({ f, row, upcoming: up.length, fresh: fresh.length, err, state, city, sample: up.slice(0, 2).map((r) => `${String(r.hints.start).slice(0, 16)} ${r.hints.title || r.text.slice(0, 50)}`) });
+      const places = items.map((r) => (r.hints?.state ? { city: r.hints.city, state: r.hints.state } : placeOf(r.hints?.venue))).filter((p) => p && /^[A-Z]{2}$/.test(p.state || ""));
+      tried.push({ f, row, kind, upcoming: up.length, fresh: fresh.length, validated: up.filter((r) => r.validation === "finder").length, err, state: places[0]?.state || null, city: places[0]?.city || null, sample: up.slice(0, 3).map((r) => `${String(r.hints.start).slice(0, 16)} ${r.hints.title || r.text.slice(0, 60)}${fresh.includes(r) ? " (new)" : ""}`) });
+      log(`  ${b.id}: ${f} ${err ? "ERR " + err : `${up.length} upcoming, ${fresh.length} new`}`);
     }
     tried.sort((x, y) => y.upcoming - x.upcoming || FINDERS.indexOf(y.f) - FINDERS.indexOf(x.f));
     const best = tried[0];
@@ -268,25 +278,37 @@ export async function wire(data, { fetcher, now = new Date(), apply = false, log
     if (src) {
       const curIsFinder = !!src.schedule_url && tried.some((t) => same(t.row.schedule_url, src.schedule_url));
       const idle = !src.schedule_url || src.adapter === "manual" || ["manual", "none"].includes(src.schedule_kind);
+      // A row that reads one Luma event page (the adapter then falls back to whichever calendar id the page names first) moves to the
+      // calendar the read pass proved for the brand.
+      const lumaEvent = !curIsFinder && classify(src.schedule_url || "")?.channel === "luma_page" && tried.find((t) => t.f === "luma" && !t.err);
       if (curIsFinder) action = "already wired";
+      else if (lumaEvent) { action = "set luma (calendar, was an event page)"; if (apply) Object.assign(src, lumaEvent.row, { notes: `${src.notes} Schedule moved from the event page ${src.schedule_url} to its calendar ${lumaEvent.row.schedule_url} (calendar prints @${b.channels.instagram?.value}), ${today}, brand-socials lane.`.trim() }); }
       else if (idle) action = best.err ? "none (finder failed)" : `set ${best.f}`;
       else action = `keeps ${src.adapter} (${src.schedule_url})`;
       if (action.startsWith("set") && apply) Object.assign(src, best.row, { notes: `${src.notes} Schedule: ${best.f} finder (${best.row.schedule_url}), proven on ${b.channels[best.f].from}, wired ${today} by the brand-socials lane.`.trim() });
     } else {
-      const state = (acc?.state && /^[A-Z]{2}$/.test(acc.state) ? acc.state : null) || best.state || b.state;
-      const city = acc?.city || best.city || b.city || "";
-      if (best.upcoming < 1) action = "no row (no upcoming event)";
-      else if (!state || !/^[A-Z]{2}$/.test(state)) action = "no row (no state)";
+      // Home city: the first of (Graph profile place, the finder's events, the record) that is a listed city (data/cities.json), since a
+      // source's home city must be one the site knows (test/cities.test.js).
+      const { findCity } = await import("../ingest/lib/cities.js");
+      const placeFrom = [[acc?.city, acc?.state, "its Graph profile place"], [best.city, best.state, "the finder's events"], [b.city, b.state, "its record"]]
+        .map(([c, s, w]) => { const hit = c && /^[A-Z]{2}$/.test(s || "") ? findCity(c, s) : null; return hit && hit.state === s ? { city: hit.name, state: s, w } : null; }).find(Boolean);
+      const state = placeFrom?.state || null, city = placeFrom?.city || "";
+      // Every proven finder is wired, with or without an event today (the daily discover and the watch read it from now on).
+      if (best.err) action = `no row (finder failed: ${best.err})`;
+      else if (!placeFrom) action = "no row (no listed home city)";
       else {
         let id = slugId(b.channels.instagram?.value || b.id.replace(/^(ig|tt):/, ""));
         if (byId.has(id)) id = `${id}-ig`;
-        action = `new row ${id} (${best.f})`;
+        action = `new row ${id} (${best.f}, ${kind})`;
         if (apply) {
+          const { displayName } = await import("../ingest/lib/names.js");
           const row = {
-            id, brand: b.brand, kind: "popup", category: "matcha", kind_note: null, home_city: city, home_state: state,
+            id, brand: displayName(b.brand), kind, category: "matcha",
+            kind_note: kind === "venue" ? "Watch-list account whose finder lists every event it hosts; only its matcha events are kept." : null,
+            home_city: city, home_state: state,
             website: b.channels.website?.value || null, instagram: b.channels.instagram?.value || null, tiktok: b.channels.tiktok?.value || null,
             ...best.row, active: true,
-            notes: `Watch-list brand with an event finder: ${best.f} ${best.row.schedule_url} (proven on ${b.channels[best.f].from}); ${best.upcoming} upcoming dated events on ${today}. City and state from ${acc?.state ? "its Graph profile place" : "the finder's events"}. Added by the brand-socials lane.`,
+            notes: `Watch-list brand with an event finder: ${best.f} ${best.row.schedule_url} (proven on ${b.channels[best.f].from}); ${best.upcoming} upcoming dated events on ${today}. City and state from ${placeFrom.w}. Added by the brand-socials lane (data/brand-socials.json).`,
             added: today, verified: today,
           };
           sources.push(row);
@@ -307,8 +329,10 @@ if (process.argv[1] && process.argv[1].replace(/\\/g, "/").endsWith("tools/brand
     const rows = await wire(load(), { fetcher: createFetcher(), apply: flags.has("--apply") });
     fs.writeFileSync(opt("--out") || ".cache/brand-socials-wire.json", JSON.stringify(rows, null, 1));
     for (const r of rows) console.log(`${r.id.padEnd(30)} ${r.action.padEnd(36)} ${r.tried.map((t) => `${t.f}: ${t.err ? "ERR " + t.err : `${t.upcoming} upcoming, ${t.fresh} new`}`).join("; ")}`);
-    const sum = (k) => rows.reduce((n, r) => n + (r.tried[0]?.[k] || 0), 0);
-    console.log(`wire: ${rows.length} brands with a finder; best finder gives ${sum("upcoming")} upcoming dated events, ${sum("fresh")} not on the map`);
+    const sum = (k, rs = rows) => rs.reduce((n, r) => n + (r.tried[0]?.[k] || 0), 0);
+    const by = (re) => rows.filter((r) => re.test(r.action));
+    console.log(`wire: ${rows.length} brands with a finder; best finder gives ${sum("upcoming")} upcoming dated events (${sum("validated")} marked validation: finder), ${sum("fresh")} not on the map`);
+    for (const [label, re] of [["already wired", /^already/], ["set on a source row", /^set/], ["new source row", /^new row/], ["kept another schedule", /^keeps/], ["not wired", /^(no row|none)/]]) { const rs = by(re); console.log(`  ${label.padEnd(22)} ${String(rs.length).padStart(3)} brands, ${sum("upcoming", rs)} upcoming, ${sum("fresh", rs)} new`); }
     process.exit(0);
   }
   else if (flags.has("--read")) {

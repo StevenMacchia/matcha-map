@@ -195,7 +195,8 @@ export function build({ sources = [], accounts = [], prev = null, now = new Date
   const brands = [];
   for (const g of groupBrands(sources.map(proven), accounts)) {
     const s = g.source;
-    const old = prevById.get(g.id);
+    // A watch-list record that just got a source row (ig:<handle> -> the row's id) keeps what read passes found under its old id.
+    const old = prevById.get(g.id) || g.accounts.map((a) => prevById.get(`${a.platform === "tiktok" ? "tt" : "ig"}:${lc(a.handle)}`)).find(Boolean);
     const ig = g.accounts.find((a) => a.platform === "instagram" && (!s?.instagram || lc(a.handle) === lc(s.instagram))) || g.accounts.find((a) => a.platform === "instagram");
     const rec = {
       id: g.id,

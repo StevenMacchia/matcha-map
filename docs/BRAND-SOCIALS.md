@@ -38,6 +38,40 @@ What counts:
 - A Luma calendar the brand links (or whose `instagram_handle` is the brand's) is its calendar; its ICS is `https://api.lu.ma/ics/get?entity=calendar&id=<cal-id>`. A Luma event counts only when its calendar prints the brand's handle.
 - An Eventbrite organizer counts when its page prints the brand's handle or its site, or when the brand's own page linked the event and the organizer has the brand's name.
 
+## Wiring the finders onto data/sources.json
+
+`node tools/brand-socials.js --wire [--apply]` takes every brand whose record holds a finder (proven by a page, or hand-kept on its source row) and runs one fetch and a dry parse per finder through the real adapter (`ingest/adapters/eventbrite.js`, `luma.js`, `mato.js`; every item they return carries `validation: "finder"`). It counts the upcoming dated events and how many of those are not on the map (no event with the same source URL, nor one on the same day under the same handle). With `--apply`:
+
+- A source row with no schedule (manual or none) gets the finder with the most upcoming events. A row that already reads a finder or its own site keeps it. A row that read a single Luma event page moves to the calendar the read pass proved (the adapter otherwise falls back to whichever calendar id the event page names first).
+- A watch-list brand with no source row gets a new row, with or without an event today, when a home city that `data/cities.json` lists can be found (its Graph profile place, then the finder's events). Its kind is `popup` when its name or handle says matcha, else `venue` (a hotel, a run club, a downtown association, a café that also pours matcha), so the adapter keeps only its matcha events (`needsMatchaFilter`). `seedFromSources` in the next watch links the watch-list account to the new row, so the hourly watch and the daily ingest read the finder with no extra Graph call.
+
+### Rung 3 (2026-12-01)
+
+115 brands with a finder, one dry parse each: 53 upcoming dated events today, all marked `validation: "finder"`, 9 of them not on the map.
+
+| finder (the best one per brand) | brands | upcoming | new to the map |
+|---|---|---|---|
+| ma.to venue | 108 | 47 | 9 |
+| Luma calendar (ICS) | 4 | 2 | 0 |
+| Eventbrite organizer | 3 | 4 | 0 |
+
+| action | brands | upcoming | new |
+|---|---|---|---|
+| already wired | 45 | 22 | 0 |
+| set on a source row (4 ma.to; Matcha Beats Club and Sunday Culture moved from an event page to their calendar) | 6 | 2 | 0 |
+| new source row (48 `venue`, 5 `popup`: kyotocoastmatcha, kyrumatcha, minimomatcha, moodymatcharitual, sabzmatcha) | 53 | 24 | 7 |
+| kept its own site (Cha Cha Matcha reads chachamatcha.com; its ma.to venue is empty today) | 1 | 0 | 0 |
+| not wired: no listed home city | 10 | 5 | 2 |
+
+The seven new events on new rows: Momoko Mart x Bearly Awake Pop-Up (atlchinatown, Dec 13), Cookie Swap at The Row (cookbookcourtyard, Dec 12), Café Magnaye Pop-Up and the Tao of Clay Holiday Market (magnaye.sd, Dec 6), Sustainability Stroll (mysticmoonmarkets, Dec 12), BYOB Glaze Social (potterychicago, Dec 10), Merry Matcha Bowls Workshop (songbirdcoffeehouse, Dec 11). They reach the map on the next daily ingest, through the validation gate.
+
+Not wired for want of a listed home city (Graph place empty or a town `data/cities.json` does not list, and the finder's events name none): bluewillowteaspot, 4bidden4ruit, drink.phe, goodfolks_happyhour (Eventbrite), lionpetalmarket (The Wag Holiday Market, Dec 5, new), saintsaidso, studio.bubby, thriftywhiskersvintage, unapologeticallyplussizemarket, whereshewore (Local Love Holiday Market, Dec 6, new). A person who knows the city can add the row by hand; the record has the finder.
+
+### For a person to check
+
+- **But First, Matcha** (`but-first-matcha`) reads `https://ma.to/venue/cafilmlab`, and **Tenzo Matcha** (`tenzo-matcha`) reads `https://ma.to/venue/gather_les`. Both venue pages link the host venue's Instagram account (@cafilmlab, @gather_les), not the brand's, so the hand-kept slug is the venue that hosted the brand once. They are left as they are; the venue's other matcha events would come in under the brand's name.
+- **Eat Bubbles Nashville**: its Graph website is a Nashville Scene voting page; the hand-kept eatbubbles.com stays the site.
+
 ## Coverage
 
 Rung 2 (2026-12-01, first read pass: 373 pages read, 50 closed by robots.txt, 157 failed, no 429), 357 brands (Mira Matcha's watch-list record folded into its source row once its ma.to page gave the handle):

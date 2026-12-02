@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-01T23:22:48.852Z",
+ "updated": "2026-12-02T00:14:52.623Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -69,6 +69,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "admaritea",
+   "brand": "Admari | Modern Tea Merchants",
+   "source_id": "admaritea",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "admaritea",
+     "from": "https://ma.to/venue/admaritea",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.admaritea.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "admaritea",
+     "from": "https://ma.to/venue/admaritea",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.admaritea.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.admaritea.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/admaritea": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.admaritea.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -297,6 +346,46 @@
    }
   },
   {
+   "id": "amanarihouse",
+   "brand": "Amanari House",
+   "source_id": "amanarihouse",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "amanarihouse",
+     "from": "https://ma.to/venue/amanarihouse",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "amanarihouse",
+     "from": "https://ma.to/venue/amanarihouse",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/amanarihouse": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "amaretto-stl",
    "brand": "Amaretto STL",
    "source_id": "amaretto-stl",
@@ -395,6 +484,46 @@
    }
   },
   {
+   "id": "atlchinatown",
+   "brand": "Atlanta Chinatown • 亞特蘭大中國城",
+   "source_id": "atlchinatown",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "atlchinatown",
+     "from": "https://ma.to/venue/atlchinatown",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "atlchinatown",
+     "from": "https://ma.to/venue/atlchinatown",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/atlchinatown": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "aura-and-lattes",
    "brand": "Aura and Lattes",
    "source_id": "aura-and-lattes",
@@ -453,6 +582,55 @@
    }
   },
   {
+   "id": "b4dinner",
+   "brand": "Dessert Before Dinner ❀",
+   "source_id": "b4dinner",
+   "city": "Philadelphia",
+   "state": "PA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "_b4dinner",
+     "from": "https://ma.to/venue/_b4dinner",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "_b4dinner",
+     "from": "https://ma.to/venue/_b4dinner",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/madseidel",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/madseidel robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/madseidel robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/_b4dinner": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/madseidel": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "balancedaf-wellness",
    "brand": "BalancedAF Wellness (Matcha MayFest)",
    "source_id": "balancedaf-wellness",
@@ -478,6 +656,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "balancemeoutnow",
+   "brand": "Balance Me Out",
+   "source_id": "balancemeoutnow",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "balancemeoutnow",
+     "from": "https://ma.to/venue/balancemeoutnow",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.balancemeoutnow.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "balancemeoutnow",
+     "from": "https://ma.to/venue/balancemeoutnow",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.balancemeoutnow.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.balancemeoutnow.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/balancemeoutnow": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.balancemeoutnow.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -667,6 +894,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "boxiparklakenona",
+   "brand": "Boxi Park",
+   "source_id": "boxiparklakenona",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "boxiparklakenona",
+     "from": "https://ma.to/venue/boxiparklakenona",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "boxiparklakenona",
+     "from": "https://ma.to/venue/boxiparklakenona",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Boxiparklakenona",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/Boxiparklakenona robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/Boxiparklakenona robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/boxiparklakenona": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/Boxiparklakenona": {
+     "status": "robots",
+     "checked": "2026-12-01"
     }
    }
   },
@@ -939,6 +1215,55 @@
    }
   },
   {
+   "id": "cafe-monet-studio",
+   "brand": "Cafe Monet Art & Clay Studio",
+   "source_id": "cafe-monet-studio",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "cafe_monet_studio",
+     "from": "https://ma.to/venue/cafe_monet_studio",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://cafemonet.org",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "cafe_monet_studio",
+     "from": "https://ma.to/venue/cafe_monet_studio",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://cafemonet.org 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://cafemonet.org 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/cafe_monet_studio": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://cafemonet.org": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "cafe-revy",
    "brand": "Cafe Revy",
    "source_id": "cafe-revy",
@@ -1067,6 +1392,114 @@
    }
   },
   {
+   "id": "camaircases",
+   "brand": "AIRBRUSH PHONE CASES ☆",
+   "source_id": "camaircases",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "camaircases",
+     "from": "https://ma.to/venue/camaircases",
+     "checked": "2026-12-01"
+    },
+    "tiktok": {
+     "value": "camaircases",
+     "from": "http://camaircases.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://camaircases.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "camaircases",
+     "from": "https://ma.to/venue/camaircases",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://camaircases.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://camaircases.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/camaircases": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://camaircases.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "caphinmpls",
+   "brand": "Caphin Minneapolis",
+   "source_id": "caphinmpls",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "caphinmpls",
+     "from": "https://ma.to/venue/caphinmpls",
+     "checked": "2026-12-01"
+    },
+    "tiktok": {
+     "value": "caphinmpls",
+     "from": "https://caphinmpls.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://caphinmpls.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "caphinmpls",
+     "from": "https://ma.to/venue/caphinmpls",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://caphinmpls.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://caphinmpls.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/caphinmpls": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://caphinmpls.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "caribe-and-co",
    "brand": "Caribe & Co.",
    "source_id": "caribe-and-co",
@@ -1134,15 +1567,15 @@
      "from": "https://ma.to/venue/celeste.matcha.haven",
      "checked": "2026-12-01"
     },
-    "link_in_bio": {
-     "value": "https://linktr.ee/celestematchahaven",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
     "mato": {
      "value": "celeste.matcha.haven",
      "from": "https://ma.to/venue/celeste.matcha.haven",
      "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/celestematchahaven",
+     "from": "graph:website",
+     "checked": "2026-11-30"
     }
    },
    "misses": {
@@ -1456,6 +1889,55 @@
    }
   },
   {
+   "id": "christinessago",
+   "brand": "Christine’s Sago | ATX",
+   "source_id": "christinessago",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "christinessago",
+     "from": "https://ma.to/venue/christinessago",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "christinessago",
+     "from": "https://ma.to/venue/christinessago",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/christinessagoatx",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/christinessagoatx robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/christinessagoatx robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/christinessago": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/christinessagoatx": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "chroma-matcha",
    "brand": "CHROMA Matcha",
    "source_id": "chroma-matcha",
@@ -1542,6 +2024,158 @@
    }
   },
   {
+   "id": "cocoaandcreamla",
+   "brand": "Cocoa + Cream",
+   "source_id": "cocoaandcreamla",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "cocoaandcreamla",
+     "from": "https://ma.to/venue/cocoaandcreamla",
+     "checked": "2026-12-01"
+    },
+    "tiktok": {
+     "value": "cocoaandcreamla",
+     "from": "http://cocoaandcreamla.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://cocoaandcreamla.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "cocoaandcreamla",
+     "from": "https://ma.to/venue/cocoaandcreamla",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://cocoaandcreamla.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://cocoaandcreamla.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/cocoaandcreamla": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://cocoaandcreamla.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "commonwealth-coffeehouse",
+   "brand": "CommonWealth Coffeehouse",
+   "source_id": "commonwealth-coffeehouse",
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "commonwealth_coffeehouse",
+     "from": "https://ma.to/venue/commonwealth_coffeehouse",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.coffeecw.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "commonwealth_coffeehouse",
+     "from": "https://ma.to/venue/commonwealth_coffeehouse",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.coffeecw.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.coffeecw.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/commonwealth_coffeehouse": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.coffeecw.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "cookbookcourtyard",
+   "brand": "Cookbook Courtyard | DC Events & Food Community",
+   "source_id": "cookbookcourtyard",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "cookbookcourtyard",
+     "from": "https://ma.to/venue/cookbookcourtyard",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "cookbookcourtyard",
+     "from": "https://ma.to/venue/cookbookcourtyard",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/cookbookcourtyard",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/cookbookcourtyard robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/cookbookcourtyard robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/cookbookcourtyard": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/cookbookcourtyard": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "cozy-pls",
    "brand": "Cozy, Pls",
    "source_id": "cozy-pls",
@@ -1587,6 +2221,158 @@
     },
     "http://cozypls.com": {
      "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "creamedtx",
+   "brand": "Creamed | HTX",
+   "source_id": "creamedtx",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "creamedtx",
+     "from": "https://ma.to/venue/creamedtx",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "creamedtx",
+     "from": "https://ma.to/venue/creamedtx",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/creamedtx": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "cremesatx",
+   "brand": "Crème Coffee & Social | San Antonio",
+   "source_id": "cremesatx",
+   "city": "San Antonio",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "cremesatx",
+     "from": "https://ma.to/venue/cremesatx",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "cremesatx",
+     "from": "https://ma.to/venue/cremesatx",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linkin.bio/cremesatx",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "also": [
+    {
+     "channel": "link_in_bio",
+     "value": "https://later.com/link-in-bio",
+     "from": "https://linkin.bio/cremesatx",
+     "checked": "2026-12-01"
+    },
+    {
+     "channel": "link_in_bio",
+     "value": "https://later-frontend-assets.later.com/img--lib--linkPreview.png",
+     "from": "https://linkin.bio/cremesatx",
+     "checked": "2026-12-01"
+    }
+   ],
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linkin.bio/cremesatx 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linkin.bio/cremesatx 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/cremesatx": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linkin.bio/cremesatx": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "culturewavecollective",
+   "brand": "Culture Wave Collective",
+   "source_id": "culturewavecollective",
+   "city": "Detroit",
+   "state": "MI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "culturewavecollective",
+     "from": "https://ma.to/venue/culturewavecollective",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "culturewavecollective",
+     "from": "https://ma.to/venue/culturewavecollective",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/CultureWaveCollective",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/CultureWaveCollective robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/CultureWaveCollective robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/culturewavecollective": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/CultureWaveCollective": {
+     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -1862,6 +2648,55 @@
    }
   },
   {
+   "id": "diablicos-coffee",
+   "brand": "Diablicos Coffee",
+   "source_id": "diablicos-coffee",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "diablicos.coffee",
+     "from": "https://ma.to/venue/diablicos.coffee",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://diablicos.coffee",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "diablicos.coffee",
+     "from": "https://ma.to/venue/diablicos.coffee",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://diablicos.coffee 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://diablicos.coffee 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/diablicos.coffee": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://diablicos.coffee": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "dima-matcha",
    "brand": "Dima Matcha",
    "source_id": "dima-matcha",
@@ -1969,6 +2804,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "downtown-dallas",
+   "brand": "Downtown Dallas, Inc.",
+   "source_id": "downtown-dallas",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "downtown_dallas",
+     "from": "https://ma.to/venue/downtown_dallas",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://sprout.link",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "downtown_dallas",
+     "from": "https://ma.to/venue/downtown_dallas",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://sprout.link 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://sprout.link 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/downtown_dallas": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://sprout.link": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -2512,6 +3396,46 @@
    }
   },
   {
+   "id": "foragercrafts",
+   "brand": "Forager Crafts",
+   "source_id": "foragercrafts",
+   "city": "Los Angeles",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "foragercrafts",
+     "from": "https://ma.to/venue/foragercrafts",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "foragercrafts",
+     "from": "https://ma.to/venue/foragercrafts",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/foragercrafts": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "frame-matcha",
    "brand": "Frame Matcha",
    "source_id": "frame-matcha",
@@ -2677,6 +3601,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "fujiyahawaii",
+   "brand": "FUJIYA HAWAIʻI | MOCHI in HONOLULU 🍡",
+   "source_id": "fujiyahawaii",
+   "city": "Honolulu",
+   "state": "HI",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "fujiyahawaii",
+     "from": "https://ma.to/venue/fujiyahawaii",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.fujiyahawaii.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "fujiyahawaii",
+     "from": "https://ma.to/venue/fujiyahawaii",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.fujiyahawaii.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.fujiyahawaii.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/fujiyahawaii": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.fujiyahawaii.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -2995,6 +3968,55 @@
    "read": {
     "https://ma.to/venue/greentimes.matcha": {
      "status": 404,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "h-o-m-e-t-e-a-m",
+   "brand": "The Hometeam",
+   "source_id": "h-o-m-e-t-e-a-m",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "h.o.m.e.t.e.a.m",
+     "from": "https://ma.to/venue/h.o.m.e.t.e.a.m",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://hometeamsea.com",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "h.o.m.e.t.e.a.m",
+     "from": "https://ma.to/venue/h.o.m.e.t.e.a.m",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://hometeamsea.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://hometeamsea.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/h.o.m.e.t.e.a.m": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://hometeamsea.com": {
+     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -3431,6 +4453,55 @@
    }
   },
   {
+   "id": "hotelsaintaugustine",
+   "brand": "Hotel Saint Augustine",
+   "source_id": "hotelsaintaugustine",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "hotelsaintaugustine",
+     "from": "https://ma.to/venue/hotelsaintaugustine",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.bunkhousehotels.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "hotelsaintaugustine",
+     "from": "https://ma.to/venue/hotelsaintaugustine",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.bunkhousehotels.com 403"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.bunkhousehotels.com 403"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/hotelsaintaugustine": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.bunkhousehotels.com": {
+     "status": 403,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "howdy-yall-coffee",
    "brand": "Howdy Y'all Coffee",
    "source_id": "howdy-yall-coffee",
@@ -3510,55 +4581,6 @@
    }
   },
   {
-   "id": "ig:_b4dinner",
-   "brand": "Dessert Before Dinner ❀",
-   "source_id": null,
-   "city": "Philadelphia",
-   "state": "PA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "_b4dinner",
-     "from": "https://ma.to/venue/_b4dinner",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/madseidel",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "_b4dinner",
-     "from": "https://ma.to/venue/_b4dinner",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/madseidel robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/madseidel robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/_b4dinner": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/madseidel": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:4bidden4ruit",
    "brand": "Forbidden Fruit | Creative Wellness",
    "source_id": null,
@@ -3613,55 +4635,6 @@
    }
   },
   {
-   "id": "ig:admaritea",
-   "brand": "Admari | Modern Tea Merchants",
-   "source_id": null,
-   "city": "Miami",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "admaritea",
-     "from": "https://ma.to/venue/admaritea",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.admaritea.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "admaritea",
-     "from": "https://ma.to/venue/admaritea",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.admaritea.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.admaritea.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/admaritea": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.admaritea.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:ahrymatcha",
    "brand": "ahrymatcha",
    "source_id": null,
@@ -3698,135 +4671,6 @@
    "read": {
     "https://ma.to/venue/ahrymatcha": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:amanarihouse",
-   "brand": "Amanari House",
-   "source_id": null,
-   "city": "Miami",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "amanarihouse",
-     "from": "https://ma.to/venue/amanarihouse",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "amanarihouse",
-     "from": "https://ma.to/venue/amanarihouse",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/amanarihouse": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:atlchinatown",
-   "brand": "Atlanta Chinatown • 亞特蘭大中國城",
-   "source_id": null,
-   "city": "Atlanta",
-   "state": "GA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "atlchinatown",
-     "from": "https://ma.to/venue/atlchinatown",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "atlchinatown",
-     "from": "https://ma.to/venue/atlchinatown",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/atlchinatown": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:balancemeoutnow",
-   "brand": "Balance Me Out",
-   "source_id": null,
-   "city": "Sacramento",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "balancemeoutnow",
-     "from": "https://ma.to/venue/balancemeoutnow",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.balancemeoutnow.com",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "balancemeoutnow",
-     "from": "https://ma.to/venue/balancemeoutnow",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.balancemeoutnow.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.balancemeoutnow.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/balancemeoutnow": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.balancemeoutnow.com": {
-     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -3981,55 +4825,6 @@
    }
   },
   {
-   "id": "ig:boxiparklakenona",
-   "brand": "Boxi Park",
-   "source_id": null,
-   "city": "Orlando",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "boxiparklakenona",
-     "from": "https://ma.to/venue/boxiparklakenona",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/Boxiparklakenona",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "boxiparklakenona",
-     "from": "https://ma.to/venue/boxiparklakenona",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/Boxiparklakenona robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/Boxiparklakenona robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/boxiparklakenona": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/Boxiparklakenona": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:brewcoffeebar_nc",
    "brand": "BREW",
    "source_id": null,
@@ -4121,55 +4916,6 @@
    }
   },
   {
-   "id": "ig:cafe_monet_studio",
-   "brand": "Cafe Monet Art & Clay Studio",
-   "source_id": null,
-   "city": "Austin",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "cafe_monet_studio",
-     "from": "https://ma.to/venue/cafe_monet_studio",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://cafemonet.org",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "cafe_monet_studio",
-     "from": "https://ma.to/venue/cafe_monet_studio",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://cafemonet.org 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://cafemonet.org 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/cafe_monet_studio": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://cafemonet.org": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:cafeluneir",
    "brand": "Luneir Matcha",
    "source_id": null,
@@ -4206,163 +4952,6 @@
    "read": {
     "https://ma.to/venue/cafeluneir": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:camaircases",
-   "brand": "AIRBRUSH PHONE CASES ☆",
-   "source_id": null,
-   "city": "Los Angeles",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "camaircases",
-     "from": "https://ma.to/venue/camaircases",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://camaircases.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "camaircases",
-     "from": "https://ma.to/venue/camaircases",
-     "checked": "2026-12-01"
-    },
-    "tiktok": {
-     "value": "camaircases",
-     "from": "http://camaircases.com",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://camaircases.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://camaircases.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/camaircases": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://camaircases.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:caphinmpls",
-   "brand": "Caphin Minneapolis",
-   "source_id": null,
-   "city": "Minneapolis",
-   "state": "MN",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "caphinmpls",
-     "from": "https://ma.to/venue/caphinmpls",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://caphinmpls.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "caphinmpls",
-     "from": "https://ma.to/venue/caphinmpls",
-     "checked": "2026-12-01"
-    },
-    "tiktok": {
-     "value": "caphinmpls",
-     "from": "https://caphinmpls.com",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://caphinmpls.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://caphinmpls.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/caphinmpls": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://caphinmpls.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:christinessago",
-   "brand": "Christine’s Sago | ATX",
-   "source_id": null,
-   "city": "Austin",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "christinessago",
-     "from": "https://ma.to/venue/christinessago",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/christinessagoatx",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "christinessago",
-     "from": "https://ma.to/venue/christinessago",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/christinessagoatx robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/christinessagoatx robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/christinessago": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/christinessagoatx": {
-     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -4418,109 +5007,6 @@
    }
   },
   {
-   "id": "ig:cocoaandcreamla",
-   "brand": "Cocoa + Cream",
-   "source_id": null,
-   "city": "Los Angeles",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "cocoaandcreamla",
-     "from": "https://ma.to/venue/cocoaandcreamla",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://cocoaandcreamla.com",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "cocoaandcreamla",
-     "from": "https://ma.to/venue/cocoaandcreamla",
-     "checked": "2026-12-01"
-    },
-    "tiktok": {
-     "value": "cocoaandcreamla",
-     "from": "http://cocoaandcreamla.com",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://cocoaandcreamla.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://cocoaandcreamla.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/cocoaandcreamla": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://cocoaandcreamla.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:commonwealth_coffeehouse",
-   "brand": "CommonWealth Coffeehouse",
-   "source_id": null,
-   "city": "San Antonio",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "commonwealth_coffeehouse",
-     "from": "https://ma.to/venue/commonwealth_coffeehouse",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.coffeecw.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "commonwealth_coffeehouse",
-     "from": "https://ma.to/venue/commonwealth_coffeehouse",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.coffeecw.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.coffeecw.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/commonwealth_coffeehouse": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.coffeecw.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:connectbythepark",
    "brand": "CONNECT Alabang Town Center",
    "source_id": null,
@@ -4557,158 +5043,6 @@
    "read": {
     "https://ma.to/venue/connectbythepark": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:cookbookcourtyard",
-   "brand": "Cookbook Courtyard | DC Events & Food Community",
-   "source_id": null,
-   "city": "Washington",
-   "state": "DC",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "cookbookcourtyard",
-     "from": "https://ma.to/venue/cookbookcourtyard",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/cookbookcourtyard",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "cookbookcourtyard",
-     "from": "https://ma.to/venue/cookbookcourtyard",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/cookbookcourtyard robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/cookbookcourtyard robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/cookbookcourtyard": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/cookbookcourtyard": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:creamedtx",
-   "brand": "Creamed | HTX",
-   "source_id": null,
-   "city": "Houston",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "creamedtx",
-     "from": "https://ma.to/venue/creamedtx",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "creamedtx",
-     "from": "https://ma.to/venue/creamedtx",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/creamedtx": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:cremesatx",
-   "brand": "Crème Coffee & Social | San Antonio",
-   "source_id": null,
-   "city": "San Antonio",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "cremesatx",
-     "from": "https://ma.to/venue/cremesatx",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linkin.bio/cremesatx",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "cremesatx",
-     "from": "https://ma.to/venue/cremesatx",
-     "checked": "2026-12-01"
-    }
-   },
-   "also": [
-    {
-     "channel": "link_in_bio",
-     "value": "https://later.com/link-in-bio",
-     "from": "https://linkin.bio/cremesatx",
-     "checked": "2026-12-01"
-    },
-    {
-     "channel": "link_in_bio",
-     "value": "https://later-frontend-assets.later.com/img--lib--linkPreview.png",
-     "from": "https://linkin.bio/cremesatx",
-     "checked": "2026-12-01"
-    }
-   ],
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linkin.bio/cremesatx 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linkin.bio/cremesatx 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/cremesatx": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linkin.bio/cremesatx": {
-     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -4764,153 +5098,6 @@
    }
   },
   {
-   "id": "ig:culturewavecollective",
-   "brand": "Culture Wave Collective",
-   "source_id": null,
-   "city": "Detroit",
-   "state": "MI",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "culturewavecollective",
-     "from": "https://ma.to/venue/culturewavecollective",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/CultureWaveCollective",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "culturewavecollective",
-     "from": "https://ma.to/venue/culturewavecollective",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/CultureWaveCollective robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/CultureWaveCollective robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/culturewavecollective": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/CultureWaveCollective": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:diablicos.coffee",
-   "brand": "Diablicos Coffee",
-   "source_id": null,
-   "city": "Orlando",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "diablicos.coffee",
-     "from": "https://ma.to/venue/diablicos.coffee",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://diablicos.coffee",
-     "from": "graph:website",
-     "checked": "2026-11-29"
-    },
-    "mato": {
-     "value": "diablicos.coffee",
-     "from": "https://ma.to/venue/diablicos.coffee",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://diablicos.coffee 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://diablicos.coffee 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/diablicos.coffee": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://diablicos.coffee": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:downtown_dallas",
-   "brand": "Downtown Dallas, Inc.",
-   "source_id": null,
-   "city": "Dallas",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "downtown_dallas",
-     "from": "https://ma.to/venue/downtown_dallas",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://sprout.link",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "downtown_dallas",
-     "from": "https://ma.to/venue/downtown_dallas",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://sprout.link 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://sprout.link 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/downtown_dallas": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://sprout.link": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:drink.phe",
    "brand": "Phê | Vietnamese Coffee & Sweets",
    "source_id": null,
@@ -4945,46 +5132,6 @@
    },
    "read": {
     "https://ma.to/venue/drink.phe": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:foragercrafts",
-   "brand": "Forager Crafts",
-   "source_id": null,
-   "city": "Los Angeles",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "foragercrafts",
-     "from": "https://ma.to/venue/foragercrafts",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "foragercrafts",
-     "from": "https://ma.to/venue/foragercrafts",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/foragercrafts": {
      "status": 200,
      "checked": "2026-12-01"
     }
@@ -5036,55 +5183,6 @@
     },
     "https://frescacafe.com": {
      "status": 0,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:fujiyahawaii",
-   "brand": "FUJIYA HAWAIʻI | MOCHI in HONOLULU 🍡",
-   "source_id": null,
-   "city": "Honolulu",
-   "state": "HI",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "fujiyahawaii",
-     "from": "https://ma.to/venue/fujiyahawaii",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.fujiyahawaii.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "fujiyahawaii",
-     "from": "https://ma.to/venue/fujiyahawaii",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.fujiyahawaii.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.fujiyahawaii.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/fujiyahawaii": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.fujiyahawaii.com": {
-     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -5148,55 +5246,6 @@
    }
   },
   {
-   "id": "ig:h.o.m.e.t.e.a.m",
-   "brand": "The Hometeam",
-   "source_id": null,
-   "city": "Seattle",
-   "state": "WA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "h.o.m.e.t.e.a.m",
-     "from": "https://ma.to/venue/h.o.m.e.t.e.a.m",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://hometeamsea.com",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "h.o.m.e.t.e.a.m",
-     "from": "https://ma.to/venue/h.o.m.e.t.e.a.m",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://hometeamsea.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://hometeamsea.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/h.o.m.e.t.e.a.m": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://hometeamsea.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:healthily.ph",
    "brand": "Healthily",
    "source_id": null,
@@ -5233,55 +5282,6 @@
    "read": {
     "https://ma.to/venue/healthily.ph": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:hotelsaintaugustine",
-   "brand": "Hotel Saint Augustine",
-   "source_id": null,
-   "city": "Houston",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "hotelsaintaugustine",
-     "from": "https://ma.to/venue/hotelsaintaugustine",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.bunkhousehotels.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "hotelsaintaugustine",
-     "from": "https://ma.to/venue/hotelsaintaugustine",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.bunkhousehotels.com 403"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.bunkhousehotels.com 403"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/hotelsaintaugustine": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.bunkhousehotels.com": {
-     "status": 403,
      "checked": "2026-12-01"
     }
    }
@@ -5332,46 +5332,6 @@
     },
     "https://linktr.ee/houstonisforthegirlsmarket": {
      "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:indigoclt",
-   "brand": "Indigo Tea & Coffee Co.",
-   "source_id": null,
-   "city": "Charlotte",
-   "state": "NC",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "indigoclt",
-     "from": "https://ma.to/venue/indigoclt",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "indigoclt",
-     "from": "https://ma.to/venue/indigoclt",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/indigoclt": {
-     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -5432,69 +5392,6 @@
    }
   },
   {
-   "id": "ig:jaide.atelier",
-   "brand": "JAIDE",
-   "source_id": null,
-   "city": "Atlanta",
-   "state": "GA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "jaide.atelier",
-     "from": "https://ma.to/venue/jaide.atelier",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linkin.bio/jaide-atelier",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "jaide.atelier",
-     "from": "https://ma.to/venue/jaide.atelier",
-     "checked": "2026-12-01"
-    }
-   },
-   "also": [
-    {
-     "channel": "link_in_bio",
-     "value": "https://later.com/link-in-bio",
-     "from": "https://linkin.bio/jaide-atelier",
-     "checked": "2026-12-01"
-    },
-    {
-     "channel": "link_in_bio",
-     "value": "https://later-frontend-assets.later.com/img--lib--linkPreview.png",
-     "from": "https://linkin.bio/jaide-atelier",
-     "checked": "2026-12-01"
-    }
-   ],
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linkin.bio/jaide-atelier 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linkin.bio/jaide-atelier 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/jaide.atelier": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linkin.bio/jaide-atelier": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:jamchamatcha",
    "brand": "JamCha - Weekend Matcha",
    "source_id": null,
@@ -5531,207 +5428,6 @@
    "read": {
     "https://ma.to/venue/jamchamatcha": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:japanvillagebrooklyn",
-   "brand": "Japan Village",
-   "source_id": null,
-   "city": "New York",
-   "state": "NY",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "japanvillagebrooklyn",
-     "from": "https://ma.to/venue/japanvillagebrooklyn",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/japanvillagebrooklyn",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "japanvillagebrooklyn",
-     "from": "https://ma.to/venue/japanvillagebrooklyn",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/japanvillagebrooklyn robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/japanvillagebrooklyn robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/japanvillagebrooklyn": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/japanvillagebrooklyn": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:jessnajem",
-   "brand": "JESSNAJEM | Australian Leather Studio",
-   "source_id": null,
-   "city": "New York",
-   "state": "NY",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "jessnajem",
-     "from": "https://ma.to/venue/jessnajem",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.jessnajem.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "jessnajem",
-     "from": "https://ma.to/venue/jessnajem",
-     "checked": "2026-12-01"
-    },
-    "tiktok": {
-     "value": "jessnajem",
-     "from": "https://www.jessnajem.com",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.jessnajem.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.jessnajem.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/jessnajem": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.jessnajem.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:jiarencafe",
-   "brand": "Jiaren Cafe: Coffee, Boba & Events",
-   "source_id": null,
-   "city": "San Francisco",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "jiarencafe",
-     "from": "https://ma.to/venue/jiarencafe",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/jiarencafe",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "jiarencafe",
-     "from": "https://ma.to/venue/jiarencafe",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/jiarencafe robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/jiarencafe robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/jiarencafe": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/jiarencafe": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:joyflowerpotnyc",
-   "brand": "J O Y  F L O W E R  P O T",
-   "source_id": null,
-   "city": "New York",
-   "state": "NY",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "joyflowerpotnyc",
-     "from": "https://ma.to/venue/joyflowerpotnyc",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://joyflowerpot.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "joyflowerpotnyc",
-     "from": "https://ma.to/venue/joyflowerpotnyc",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://joyflowerpot.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://joyflowerpot.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/joyflowerpotnyc": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://joyflowerpot.com": {
-     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -5814,158 +5510,6 @@
    "read": {
     "https://ma.to/venue/kinoko_sushi": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:kinsco.cafe",
-   "brand": "Kinsco",
-   "source_id": null,
-   "city": "Chicago",
-   "state": "IL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "kinsco.cafe",
-     "from": "https://ma.to/venue/kinsco.cafe",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/kinsco",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "kinsco.cafe",
-     "from": "https://ma.to/venue/kinsco.cafe",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/kinsco robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/kinsco robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/kinsco.cafe": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/kinsco": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:kyotocoastmatcha",
-   "brand": "Kyoto Coast Matcha",
-   "source_id": null,
-   "city": "San Diego",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "kyotocoastmatcha",
-     "from": "https://ma.to/venue/kyotocoastmatcha",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://kyotocoastmatcha.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "kyotocoastmatcha",
-     "from": "https://ma.to/venue/kyotocoastmatcha",
-     "checked": "2026-12-01"
-    },
-    "tiktok": {
-     "value": "kyotocoastmatcha",
-     "from": "https://kyotocoastmatcha.com",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://kyotocoastmatcha.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://kyotocoastmatcha.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/kyotocoastmatcha": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://kyotocoastmatcha.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:kyrumatcha",
-   "brand": "Kyru",
-   "source_id": null,
-   "city": "Washington",
-   "state": "DC",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "kyrumatcha",
-     "from": "https://ma.to/venue/kyrumatcha",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/kyrumatcha",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "kyrumatcha",
-     "from": "https://ma.to/venue/kyrumatcha",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/kyrumatcha robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/kyrumatcha robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/kyrumatcha": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/kyrumatcha": {
-     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -6303,104 +5847,6 @@
    }
   },
   {
-   "id": "ig:magnaye.sd",
-   "brand": "magnaye",
-   "source_id": null,
-   "city": "San Diego",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "magnaye.sd",
-     "from": "https://ma.to/venue/magnaye.sd",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://magnayesd.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "magnaye.sd",
-     "from": "https://ma.to/venue/magnaye.sd",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://magnayesd.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://magnayesd.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/magnaye.sd": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://magnayesd.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:magnifico_coffee_roasters",
-   "brand": "Magnifico Coffee Roasters & Coffee Shop",
-   "source_id": null,
-   "city": "Chicago",
-   "state": "IL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "magnifico_coffee_roasters",
-     "from": "https://ma.to/venue/magnifico_coffee_roasters",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://magnificocoffee.com",
-     "from": "graph:website",
-     "checked": "2026-11-29"
-    },
-    "mato": {
-     "value": "magnifico_coffee_roasters",
-     "from": "https://ma.to/venue/magnifico_coffee_roasters",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://magnificocoffee.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://magnificocoffee.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/magnifico_coffee_roasters": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://magnificocoffee.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:matchachachatx",
    "brand": "Matcha Cha Cha",
    "source_id": null,
@@ -6638,135 +6084,6 @@
    }
   },
   {
-   "id": "ig:miamirunclub",
-   "brand": "Miami Run Club",
-   "source_id": null,
-   "city": "Miami",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "miamirunclub",
-     "from": "https://ma.to/venue/miamirunclub",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "miamirunclub",
-     "from": "https://ma.to/venue/miamirunclub",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/miamirunclub": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:minimomatcha",
-   "brand": "minimomatcha",
-   "source_id": null,
-   "city": "Austin",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "minimomatcha",
-     "from": "https://ma.to/venue/minimomatcha",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "minimomatcha",
-     "from": "https://ma.to/venue/minimomatcha",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/minimomatcha": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:moodymatcharitual",
-   "brand": "Moody Matcha Ritual",
-   "source_id": null,
-   "city": "San Francisco",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "moodymatcharitual",
-     "from": "https://ma.to/venue/moodymatcharitual",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.jiarencafe.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "moodymatcharitual",
-     "from": "https://ma.to/venue/moodymatcharitual",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.jiarencafe.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.jiarencafe.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/moodymatcharitual": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.jiarencafe.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:mylaimatcha",
    "brand": "Mylai Matcha Chicago",
    "source_id": null,
@@ -6811,55 +6128,6 @@
      "checked": "2026-12-01"
     },
     "https://linktr.ee/MylaiMatcha": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:mysticmoonmarkets",
-   "brand": "mystic moon  ☆  orlando art + vintage markets",
-   "source_id": null,
-   "city": "Orlando",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "mysticmoonmarkets",
-     "from": "https://ma.to/venue/mysticmoonmarkets",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/mysticmoonmarkets",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "mysticmoonmarkets",
-     "from": "https://ma.to/venue/mysticmoonmarkets",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/mysticmoonmarkets robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/mysticmoonmarkets robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/mysticmoonmarkets": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/mysticmoonmarkets": {
      "status": "robots",
      "checked": "2026-12-01"
     }
@@ -6911,95 +6179,6 @@
    "read": {
     "https://ma.to/venue/naru.boston": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:newberyst",
-   "brand": "Newbery Street Coffee Roasters",
-   "source_id": null,
-   "city": "Boston",
-   "state": "MA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "newberyst",
-     "from": "https://ma.to/venue/newberyst",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://beacons.ai/newberyst",
-     "from": "graph:website",
-     "checked": "2026-11-29"
-    },
-    "mato": {
-     "value": "newberyst",
-     "from": "https://ma.to/venue/newberyst",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://beacons.ai/newberyst 403"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://beacons.ai/newberyst 403"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/newberyst": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://beacons.ai/newberyst": {
-     "status": 403,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:norinorihtx",
-   "brand": "NoriNori HTX",
-   "source_id": null,
-   "city": "Houston",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "norinorihtx",
-     "from": "https://ma.to/venue/norinorihtx",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "norinorihtx",
-     "from": "https://ma.to/venue/norinorihtx",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/norinorihtx": {
-     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -7388,228 +6567,6 @@
    }
   },
   {
-   "id": "ig:pie",
-   "brand": "pie",
-   "source_id": null,
-   "city": "Chicago",
-   "state": "IL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "pie",
-     "from": "graph:username",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "pie",
-     "from": "https://ma.to/venue/pie",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   }
-  },
-  {
-   "id": "ig:pipcoffeeclay",
-   "brand": "PIP coffee+clay",
-   "source_id": null,
-   "city": "Phoenix",
-   "state": "AZ",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "pipcoffeeclay",
-     "from": "https://ma.to/venue/pipcoffeeclay",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "pipcoffeeclay",
-     "from": "https://ma.to/venue/pipcoffeeclay",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/pipcoffeeclay": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:posterncoffee",
-   "brand": "Postern Coffee",
-   "source_id": null,
-   "city": "Atlanta",
-   "state": "GA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "posterncoffee",
-     "from": "https://ma.to/venue/posterncoffee",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://posterncoffee.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "posterncoffee",
-     "from": "https://ma.to/venue/posterncoffee",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://posterncoffee.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://posterncoffee.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/posterncoffee": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "http://posterncoffee.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:potterychicago",
-   "brand": "PotteryChicago",
-   "source_id": null,
-   "city": "Chicago",
-   "state": "IL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "potterychicago",
-     "from": "https://ma.to/venue/potterychicago",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://www.thepotteryloop.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "potterychicago",
-     "from": "https://ma.to/venue/potterychicago",
-     "checked": "2026-12-01"
-    },
-    "tiktok": {
-     "value": "potterychicago",
-     "from": "https://www.thepotteryloop.com",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.thepotteryloop.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://www.thepotteryloop.com 200"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/potterychicago": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://www.thepotteryloop.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:readtalltales",
-   "brand": "books ✷ gifts ✷ gatherings",
-   "source_id": null,
-   "city": "San Diego",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "readtalltales",
-     "from": "graph:username",
-     "checked": "2026-11-29"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/readtalltales",
-     "from": "graph:website",
-     "checked": "2026-11-29"
-    },
-    "mato": {
-     "value": "readtalltales",
-     "from": "https://ma.to/venue/readtalltales",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/readtalltales robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/readtalltales robots"
-     ]
-    }
-   },
-   "read": {
-    "https://linktr.ee/readtalltales": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:rubykissescosmetics",
    "brand": "Ruby Kisses",
    "source_id": null,
@@ -7654,51 +6611,6 @@
      "checked": "2026-12-01"
     },
     "https://linktr.ee/rubykissescosmetics_official": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:sabzmatcha",
-   "brand": "Sabz Matcha",
-   "source_id": null,
-   "city": "Bellevue",
-   "state": "WA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "sabzmatcha",
-     "from": "graph:username",
-     "checked": "2026-11-30"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/Sabzmatcha",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "sabzmatcha",
-     "from": "https://ma.to/venue/sabzmatcha",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/Sabzmatcha robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/Sabzmatcha robots"
-     ]
-    }
-   },
-   "read": {
-    "https://linktr.ee/Sabzmatcha": {
      "status": "robots",
      "checked": "2026-12-01"
     }
@@ -7795,45 +6707,6 @@
    }
   },
   {
-   "id": "ig:searchinghighwithlo",
-   "brand": "Lauren Washington | Food+Travel Creator",
-   "source_id": null,
-   "city": "Houston",
-   "state": "TX",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "searchinghighwithlo",
-     "from": "graph:username",
-     "checked": "2026-11-30"
-    },
-    "tiktok": {
-     "value": "searchinghighwithlo",
-     "from": "graph:bio",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "searchinghighwithlo",
-     "from": "https://ma.to/venue/searchinghighwithlo",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   }
-  },
-  {
    "id": "ig:seathai_nyc",
    "brand": "SEA South East Asian Cuisine Experience",
    "source_id": null,
@@ -7879,85 +6752,6 @@
     },
     "https://seausathai.com": {
      "status": 403,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:seoul_bowl",
-   "brand": "SEOUL BOWL 서울보울",
-   "source_id": null,
-   "city": "Seattle",
-   "state": "WA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "seoul_bowl",
-     "from": "graph:username",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "seoul_bowl",
-     "from": "https://ma.to/venue/seoul_bowl",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "no page to read"
-     ]
-    }
-   }
-  },
-  {
-   "id": "ig:shesinvited",
-   "brand": "SHE’S INVITED—Twin Cities Community💌",
-   "source_id": null,
-   "city": "Minneapolis",
-   "state": "MN",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "shesinvited",
-     "from": "graph:username",
-     "checked": "2026-11-30"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/shesinvited",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "shesinvited",
-     "from": "https://ma.to/venue/shesinvited",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/shesinvited robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/shesinvited robots"
-     ]
-    }
-   },
-   "read": {
-    "https://linktr.ee/shesinvited": {
-     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -8013,51 +6807,6 @@
    }
   },
   {
-   "id": "ig:sistahsweets",
-   "brand": "Sistahs’Sweets Cupcakes🧁",
-   "source_id": null,
-   "city": "Baltimore",
-   "state": "MD",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "sistahsweets",
-     "from": "http://www.sistahsweets.com",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "http://www.sistahsweets.com",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "sistahsweets",
-     "from": "https://ma.to/venue/sistahsweets",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://www.sistahsweets.com 200"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "http://www.sistahsweets.com 200"
-     ]
-    }
-   },
-   "read": {
-    "http://www.sistahsweets.com": {
-     "status": 200,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:snobbyorlando",
    "brand": "SNOBBY | Matcha & Coffee Orlando",
    "source_id": null,
@@ -8094,55 +6843,6 @@
    "read": {
     "https://ma.to/venue/snobbyorlando": {
      "status": 404,
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:songbirdcoffeehouse",
-   "brand": "Songbird Coffee  & Tea House ☕",
-   "source_id": null,
-   "city": "Phoenix",
-   "state": "AZ",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "songbirdcoffeehouse",
-     "from": "https://ma.to/venue/songbirdcoffeehouse",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/songbirdcoffeehouse",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "songbirdcoffeehouse",
-     "from": "https://ma.to/venue/songbirdcoffeehouse",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/songbirdcoffeehouse robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/songbirdcoffeehouse robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/songbirdcoffeehouse": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/songbirdcoffeehouse": {
-     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -8288,51 +6988,6 @@
    }
   },
   {
-   "id": "ig:tastychomps",
-   "brand": "Ricky Ly",
-   "source_id": null,
-   "city": "Orlando",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "tastychomps",
-     "from": "graph:username",
-     "checked": "2026-11-30"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/tastychompin",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "tastychomps",
-     "from": "https://ma.to/venue/tastychomps",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/tastychompin robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/tastychompin robots"
-     ]
-    }
-   },
-   "read": {
-    "https://linktr.ee/tastychompin": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
    "id": "ig:thaiyo.cafe",
    "brand": "Thaiyo Cafe",
    "source_id": null,
@@ -8428,51 +7083,6 @@
     },
     "https://linktr.ee/thepeoplesmatcha": {
      "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:therootsbooksandmarket",
-   "brand": "Roots Bookstore & Market",
-   "source_id": null,
-   "city": "Miami",
-   "state": "FL",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "therootsbooksandmarket",
-     "from": "graph:username",
-     "checked": "2026-12-01"
-    },
-    "website": {
-     "value": "https://bookshop.org",
-     "from": "graph:website",
-     "checked": "2026-12-01"
-    },
-    "mato": {
-     "value": "therootsbooksandmarket",
-     "from": "https://ma.to/venue/therootsbooksandmarket",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://bookshop.org 403"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://bookshop.org 403"
-     ]
-    }
-   },
-   "read": {
-    "https://bookshop.org": {
-     "status": 403,
      "checked": "2026-12-01"
     }
    }
@@ -8611,55 +7221,6 @@
      "checked": "2026-12-01"
     },
     "https://linktr.ee/unapologeticallyplussizemarket": {
-     "status": "robots",
-     "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:vintagevintagevintage.dc",
-   "brand": "VINTAGE VINTAGE VINTAGE | Washington, D.C.",
-   "source_id": null,
-   "city": "Washington DC",
-   "state": "DC",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "vintagevintagevintage.dc",
-     "from": "https://ma.to/venue/vintagevintagevintage.dc",
-     "checked": "2026-12-01"
-    },
-    "link_in_bio": {
-     "value": "https://linktr.ee/vintagevintagevintagedc",
-     "from": "graph:website",
-     "checked": "2026-11-30"
-    },
-    "mato": {
-     "value": "vintagevintagevintage.dc",
-     "from": "https://ma.to/venue/vintagevintagevintage.dc",
-     "checked": "2026-12-01"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/vintagevintagevintagedc robots"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-01",
-     "where": [
-      "https://linktr.ee/vintagevintagevintagedc robots"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/vintagevintagevintage.dc": {
-     "status": 200,
-     "checked": "2026-12-01"
-    },
-    "https://linktr.ee/vintagevintagevintagedc": {
      "status": "robots",
      "checked": "2026-12-01"
     }
@@ -8870,6 +7431,46 @@
     },
     "https://linktr.ee/winnwinncafe": {
      "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "indigoclt",
+   "brand": "Indigo Tea & Coffee Co.",
+   "source_id": "indigoclt",
+   "city": "Charlotte",
+   "state": "NC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "indigoclt",
+     "from": "https://ma.to/venue/indigoclt",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "indigoclt",
+     "from": "https://ma.to/venue/indigoclt",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/indigoclt": {
+     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -9099,6 +7700,69 @@
    }
   },
   {
+   "id": "jaide-atelier",
+   "brand": "Jaide",
+   "source_id": "jaide-atelier",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "jaide.atelier",
+     "from": "https://ma.to/venue/jaide.atelier",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "jaide.atelier",
+     "from": "https://ma.to/venue/jaide.atelier",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linkin.bio/jaide-atelier",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "also": [
+    {
+     "channel": "link_in_bio",
+     "value": "https://later.com/link-in-bio",
+     "from": "https://linkin.bio/jaide-atelier",
+     "checked": "2026-12-01"
+    },
+    {
+     "channel": "link_in_bio",
+     "value": "https://later-frontend-assets.later.com/img--lib--linkPreview.png",
+     "from": "https://linkin.bio/jaide-atelier",
+     "checked": "2026-12-01"
+    }
+   ],
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linkin.bio/jaide-atelier 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linkin.bio/jaide-atelier 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/jaide.atelier": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linkin.bio/jaide-atelier": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "jane-coffee-and-matcha",
    "brand": "Jane Coffee and Matcha",
    "source_id": "jane-coffee-and-matcha",
@@ -9203,6 +7867,158 @@
    }
   },
   {
+   "id": "japanvillagebrooklyn",
+   "brand": "Japan Village",
+   "source_id": "japanvillagebrooklyn",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "japanvillagebrooklyn",
+     "from": "https://ma.to/venue/japanvillagebrooklyn",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "japanvillagebrooklyn",
+     "from": "https://ma.to/venue/japanvillagebrooklyn",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/japanvillagebrooklyn",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/japanvillagebrooklyn robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/japanvillagebrooklyn robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/japanvillagebrooklyn": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/japanvillagebrooklyn": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "jessnajem",
+   "brand": "JESSNAJEM | Australian Leather Studio",
+   "source_id": "jessnajem",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "jessnajem",
+     "from": "https://ma.to/venue/jessnajem",
+     "checked": "2026-12-01"
+    },
+    "tiktok": {
+     "value": "jessnajem",
+     "from": "https://www.jessnajem.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.jessnajem.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "jessnajem",
+     "from": "https://ma.to/venue/jessnajem",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.jessnajem.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.jessnajem.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/jessnajem": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.jessnajem.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "jiarencafe",
+   "brand": "Jiaren Cafe: Coffee, Boba & Events",
+   "source_id": "jiarencafe",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "jiarencafe",
+     "from": "https://ma.to/venue/jiarencafe",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "jiarencafe",
+     "from": "https://ma.to/venue/jiarencafe",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/jiarencafe",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/jiarencafe robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/jiarencafe robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/jiarencafe": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/jiarencafe": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "joon-miami",
    "brand": "Joon (Persian matcha and coffee)",
    "source_id": "joon-miami",
@@ -9269,6 +8085,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "joyflowerpotnyc",
+   "brand": "J O Y  F L O W E R  P O T",
+   "source_id": "joyflowerpotnyc",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "joyflowerpotnyc",
+     "from": "https://ma.to/venue/joyflowerpotnyc",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://joyflowerpot.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "joyflowerpotnyc",
+     "from": "https://ma.to/venue/joyflowerpotnyc",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://joyflowerpot.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://joyflowerpot.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/joyflowerpotnyc": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://joyflowerpot.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -9503,6 +8368,55 @@
    }
   },
   {
+   "id": "kinsco-cafe",
+   "brand": "Kinsco",
+   "source_id": "kinsco-cafe",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "kinsco.cafe",
+     "from": "https://ma.to/venue/kinsco.cafe",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "kinsco.cafe",
+     "from": "https://ma.to/venue/kinsco.cafe",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/kinsco",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/kinsco robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/kinsco robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/kinsco.cafe": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/kinsco": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "koicha-dfw",
    "brand": "Koicha",
    "source_id": "koicha-dfw",
@@ -9561,6 +8475,60 @@
    }
   },
   {
+   "id": "kyotocoastmatcha",
+   "brand": "Kyoto Coast Matcha",
+   "source_id": "kyotocoastmatcha",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "kyotocoastmatcha",
+     "from": "https://ma.to/venue/kyotocoastmatcha",
+     "checked": "2026-12-01"
+    },
+    "tiktok": {
+     "value": "kyotocoastmatcha",
+     "from": "https://kyotocoastmatcha.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://kyotocoastmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "kyotocoastmatcha",
+     "from": "https://ma.to/venue/kyotocoastmatcha",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://kyotocoastmatcha.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://kyotocoastmatcha.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/kyotocoastmatcha": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://kyotocoastmatcha.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "kyru-matcha",
    "brand": "Kyru Matcha",
    "source_id": "kyru-matcha",
@@ -9586,6 +8554,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "kyrumatcha",
+   "brand": "Kyru",
+   "source_id": "kyrumatcha",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "kyrumatcha",
+     "from": "https://ma.to/venue/kyrumatcha",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "kyrumatcha",
+     "from": "https://ma.to/venue/kyrumatcha",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/kyrumatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/kyrumatcha robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/kyrumatcha robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/kyrumatcha": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/kyrumatcha": {
+     "status": "robots",
+     "checked": "2026-12-01"
     }
    }
   },
@@ -10013,6 +9030,104 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "magnaye-sd",
+   "brand": "Magnaye",
+   "source_id": "magnaye-sd",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "magnaye.sd",
+     "from": "https://ma.to/venue/magnaye.sd",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://magnayesd.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "magnaye.sd",
+     "from": "https://ma.to/venue/magnaye.sd",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://magnayesd.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://magnayesd.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/magnaye.sd": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://magnayesd.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "magnifico-coffee-roasters",
+   "brand": "Magnifico Coffee Roasters & Coffee Shop",
+   "source_id": "magnifico-coffee-roasters",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "magnifico_coffee_roasters",
+     "from": "https://ma.to/venue/magnifico_coffee_roasters",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://magnificocoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "magnifico_coffee_roasters",
+     "from": "https://ma.to/venue/magnifico_coffee_roasters",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://magnificocoffee.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://magnificocoffee.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/magnifico_coffee_roasters": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://magnificocoffee.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -11227,6 +10342,46 @@
    }
   },
   {
+   "id": "miamirunclub",
+   "brand": "Miami Run Club",
+   "source_id": "miamirunclub",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "miamirunclub",
+     "from": "https://ma.to/venue/miamirunclub",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "miamirunclub",
+     "from": "https://ma.to/venue/miamirunclub",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/miamirunclub": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "middle-child-matcha",
    "brand": "Middle Child Matcha",
    "source_id": "middle-child-matcha",
@@ -11351,6 +10506,46 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "minimomatcha",
+   "brand": "Minimo Matcha",
+   "source_id": "minimomatcha",
+   "city": "Austin",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "minimomatcha",
+     "from": "https://ma.to/venue/minimomatcha",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "minimomatcha",
+     "from": "https://ma.to/venue/minimomatcha",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/minimomatcha": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -11705,6 +10900,55 @@
    }
   },
   {
+   "id": "moodymatcharitual",
+   "brand": "Moody Matcha Ritual",
+   "source_id": "moodymatcharitual",
+   "city": "San Francisco",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "moodymatcharitual",
+     "from": "https://ma.to/venue/moodymatcharitual",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.jiarencafe.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "moodymatcharitual",
+     "from": "https://ma.to/venue/moodymatcharitual",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.jiarencafe.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.jiarencafe.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/moodymatcharitual": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.jiarencafe.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "moonbee-matcha",
    "brand": "Moonbee Matcha",
    "source_id": "moonbee-matcha",
@@ -11986,6 +11230,55 @@
    }
   },
   {
+   "id": "mysticmoonmarkets",
+   "brand": "mystic moon  ☆  orlando art + vintage markets",
+   "source_id": "mysticmoonmarkets",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "mysticmoonmarkets",
+     "from": "https://ma.to/venue/mysticmoonmarkets",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "mysticmoonmarkets",
+     "from": "https://ma.to/venue/mysticmoonmarkets",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/mysticmoonmarkets",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/mysticmoonmarkets robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/mysticmoonmarkets robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/mysticmoonmarkets": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/mysticmoonmarkets": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "nakama-matcha",
    "brand": "Nakama Matcha",
    "source_id": "nakama-matcha",
@@ -12081,6 +11374,55 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "newberyst",
+   "brand": "Newbery Street Coffee Roasters",
+   "source_id": "newberyst",
+   "city": "Boston",
+   "state": "MA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "newberyst",
+     "from": "https://ma.to/venue/newberyst",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "newberyst",
+     "from": "https://ma.to/venue/newberyst",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://beacons.ai/newberyst",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://beacons.ai/newberyst 403"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://beacons.ai/newberyst 403"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/newberyst": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://beacons.ai/newberyst": {
+     "status": 403,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -12239,6 +11581,46 @@
    },
    "read": {
     "https://ma.to/venue/noonhtx": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "norinorihtx",
+   "brand": "NoriNori HTX",
+   "source_id": "norinorihtx",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "norinorihtx",
+     "from": "https://ma.to/venue/norinorihtx",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "norinorihtx",
+     "from": "https://ma.to/venue/norinorihtx",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/norinorihtx": {
      "status": 200,
      "checked": "2026-12-01"
     }
@@ -12440,15 +11822,15 @@
      "from": "https://ma.to/venue/partea.nyc",
      "checked": "2026-12-01"
     },
-    "website": {
-     "value": "http://www.partea-nyc.com",
-     "from": "graph:website",
-     "checked": "2026-11-29"
-    },
     "mato": {
      "value": "partea.nyc",
      "from": "https://ma.to/venue/partea.nyc",
      "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://www.partea-nyc.com",
+     "from": "graph:website",
+     "checked": "2026-11-29"
     }
    },
    "misses": {
@@ -12517,6 +11899,40 @@
    }
   },
   {
+   "id": "pie",
+   "brand": "Pie",
+   "source_id": "pie",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "pie",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "pie",
+     "from": "https://ma.to/venue/pie",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   }
+  },
+  {
    "id": "pink-matcha-bar",
    "brand": "Pink Matcha Bar",
    "source_id": "pink-matcha-bar",
@@ -12553,6 +11969,46 @@
    "read": {
     "https://ma.to/venue/pinkmatchabar": {
      "status": 404,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "pipcoffeeclay",
+   "brand": "PIP coffee+clay",
+   "source_id": "pipcoffeeclay",
+   "city": "Phoenix",
+   "state": "AZ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "pipcoffeeclay",
+     "from": "https://ma.to/venue/pipcoffeeclay",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "pipcoffeeclay",
+     "from": "https://ma.to/venue/pipcoffeeclay",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/pipcoffeeclay": {
+     "status": 200,
      "checked": "2026-12-01"
     }
    }
@@ -12632,6 +12088,109 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "posterncoffee",
+   "brand": "Postern Coffee",
+   "source_id": "posterncoffee",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "posterncoffee",
+     "from": "https://ma.to/venue/posterncoffee",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://posterncoffee.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "posterncoffee",
+     "from": "https://ma.to/venue/posterncoffee",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://posterncoffee.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://posterncoffee.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/posterncoffee": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "http://posterncoffee.com": {
+     "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "potterychicago",
+   "brand": "PotteryChicago",
+   "source_id": "potterychicago",
+   "city": "Chicago",
+   "state": "IL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "potterychicago",
+     "from": "https://ma.to/venue/potterychicago",
+     "checked": "2026-12-01"
+    },
+    "tiktok": {
+     "value": "potterychicago",
+     "from": "https://www.thepotteryloop.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://www.thepotteryloop.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "potterychicago",
+     "from": "https://ma.to/venue/potterychicago",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.thepotteryloop.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://www.thepotteryloop.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/potterychicago": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://www.thepotteryloop.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -12819,6 +12378,51 @@
    }
   },
   {
+   "id": "readtalltales",
+   "brand": "books ✷ gifts ✷ gatherings",
+   "source_id": "readtalltales",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "readtalltales",
+     "from": "graph:username",
+     "checked": "2026-11-29"
+    },
+    "mato": {
+     "value": "readtalltales",
+     "from": "https://ma.to/venue/readtalltales",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/readtalltales",
+     "from": "graph:website",
+     "checked": "2026-11-29"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/readtalltales robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/readtalltales robots"
+     ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/readtalltales": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
    "id": "ritual-grounds",
    "brand": "Ritual Grounds",
    "source_id": "ritual-grounds",
@@ -12977,6 +12581,51 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "sabzmatcha",
+   "brand": "Sabz Matcha",
+   "source_id": "sabzmatcha",
+   "city": "Bellevue",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "sabzmatcha",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "sabzmatcha",
+     "from": "https://ma.to/venue/sabzmatcha",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Sabzmatcha",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/Sabzmatcha robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/Sabzmatcha robots"
+     ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/Sabzmatcha": {
+     "status": "robots",
+     "checked": "2026-12-01"
     }
    }
   },
@@ -13161,6 +12810,45 @@
    }
   },
   {
+   "id": "searchinghighwithlo",
+   "brand": "Lauren Washington | Food+Travel Creator",
+   "source_id": "searchinghighwithlo",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "searchinghighwithlo",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "tiktok": {
+     "value": "searchinghighwithlo",
+     "from": "graph:bio",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "searchinghighwithlo",
+     "from": "https://ma.to/venue/searchinghighwithlo",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   }
+  },
+  {
    "id": "senbird-tea",
    "brand": "Senbird Tea",
    "source_id": "senbird-tea",
@@ -13197,6 +12885,85 @@
    "read": {
     "https://ma.to/venue/senbirdtea": {
      "status": 404,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "seoul-bowl",
+   "brand": "SEOUL BOWL 서울보울",
+   "source_id": "seoul-bowl",
+   "city": "Seattle",
+   "state": "WA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "seoul_bowl",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "seoul_bowl",
+     "from": "https://ma.to/venue/seoul_bowl",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   }
+  },
+  {
+   "id": "shesinvited",
+   "brand": "SHE’S INVITED—Twin Cities Community💌",
+   "source_id": "shesinvited",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "shesinvited",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "shesinvited",
+     "from": "https://ma.to/venue/shesinvited",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/shesinvited",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/shesinvited robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/shesinvited robots"
+     ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/shesinvited": {
+     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -13277,6 +13044,51 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "sistahsweets",
+   "brand": "Sistahs’Sweets Cupcakes🧁",
+   "source_id": "sistahsweets",
+   "city": "Baltimore",
+   "state": "MD",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "sistahsweets",
+     "from": "http://www.sistahsweets.com",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "http://www.sistahsweets.com",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "sistahsweets",
+     "from": "https://ma.to/venue/sistahsweets",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://www.sistahsweets.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "http://www.sistahsweets.com 200"
+     ]
+    }
+   },
+   "read": {
+    "http://www.sistahsweets.com": {
+     "status": 200,
+     "checked": "2026-12-01"
     }
    }
   },
@@ -13363,6 +13175,55 @@
    "read": {
     "https://ma.to/venue/sondermatchapdx": {
      "status": 404,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "songbirdcoffeehouse",
+   "brand": "Songbird Coffee  & Tea House ☕",
+   "source_id": "songbirdcoffeehouse",
+   "city": "Phoenix",
+   "state": "AZ",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "songbirdcoffeehouse",
+     "from": "https://ma.to/venue/songbirdcoffeehouse",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "songbirdcoffeehouse",
+     "from": "https://ma.to/venue/songbirdcoffeehouse",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/songbirdcoffeehouse",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/songbirdcoffeehouse robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/songbirdcoffeehouse robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/songbirdcoffeehouse": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/songbirdcoffeehouse": {
+     "status": "robots",
      "checked": "2026-12-01"
     }
    }
@@ -13682,6 +13543,51 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "tastychomps",
+   "brand": "Ricky Ly",
+   "source_id": "tastychomps",
+   "city": "Orlando",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "tastychomps",
+     "from": "graph:username",
+     "checked": "2026-11-30"
+    },
+    "mato": {
+     "value": "tastychomps",
+     "from": "https://ma.to/venue/tastychomps",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/tastychompin",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/tastychompin robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/tastychompin robots"
+     ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/tastychompin": {
+     "status": "robots",
+     "checked": "2026-12-01"
     }
    }
   },
@@ -14199,6 +14105,51 @@
     },
     "https://www.theliscoffee.com": {
      "status": 200,
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "therootsbooksandmarket",
+   "brand": "Roots Bookstore & Market",
+   "source_id": "therootsbooksandmarket",
+   "city": "Miami",
+   "state": "FL",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "therootsbooksandmarket",
+     "from": "graph:username",
+     "checked": "2026-12-01"
+    },
+    "website": {
+     "value": "https://bookshop.org",
+     "from": "graph:website",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "therootsbooksandmarket",
+     "from": "https://ma.to/venue/therootsbooksandmarket",
+     "checked": "2026-12-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://bookshop.org 403"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://bookshop.org 403"
+     ]
+    }
+   },
+   "read": {
+    "https://bookshop.org": {
+     "status": 403,
      "checked": "2026-12-01"
     }
    }
@@ -14776,6 +14727,55 @@
      "checked": "2026-12-01"
     },
     "https://linktr.ee/valematcha": {
+     "status": "robots",
+     "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "vintagevintagevintage-dc",
+   "brand": "VINTAGE VINTAGE VINTAGE | Washington, D.C.",
+   "source_id": "vintagevintagevintage-dc",
+   "city": "Washington",
+   "state": "DC",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "vintagevintagevintage.dc",
+     "from": "https://ma.to/venue/vintagevintagevintage.dc",
+     "checked": "2026-12-01"
+    },
+    "mato": {
+     "value": "vintagevintagevintage.dc",
+     "from": "https://ma.to/venue/vintagevintagevintage.dc",
+     "checked": "2026-12-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/vintagevintagevintagedc",
+     "from": "graph:website",
+     "checked": "2026-11-30"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/vintagevintagevintagedc robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-01",
+     "where": [
+      "https://linktr.ee/vintagevintagevintagedc robots"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/vintagevintagevintage.dc": {
+     "status": 200,
+     "checked": "2026-12-01"
+    },
+    "https://linktr.ee/vintagevintagevintagedc": {
      "status": "robots",
      "checked": "2026-12-01"
     }
