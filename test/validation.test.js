@@ -496,3 +496,35 @@ test("cause 15: one event read from several sources is one row; the finder row i
   assert.equal(isDuplicate(a, { ...a, id: "x", start: "2026-12-05T18:00:00-05:00", venue: "Smorgasburg", address: "90 Kent Ave", city: "Brooklyn" }), false);
   assert.equal(isDuplicate({ ...a, id: "y", brand: "Kettl", source_id: "kettl" }, a), false, "two matcha brands at one market are two pop-ups");
 });
+
+import { applyTimeOverrides } from "../ingest/lib/write.js";
+
+test("time overrides: start, end and all_day by id, only with a why and a validated_from", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "time-"));
+  const p = path.join(dir, "overrides.json");
+  const murachaUrl = "https://www.eventbrite.com/e/muracha";
+  // Muracha at Bella Cucina was saved all-day; its Eventbrite JSON-LD prints 11 AM to 2 PM. Dream Tea at Columbus Circle ends when it starts.
+  const muracha = ev({ id: "c49ef320b364", start: "2026-12-12T00:00:00-05:00", all_day: true, end: null, validated_by: "finder", validated_from: murachaUrl });
+  const dream = ev({ id: "e9404d7e248f", start: "2026-12-03T11:00:00-05:00", end: "2026-12-03T11:00:00-05:00", all_day: false, validated_by: "finder", validated_from: "https://www.eventbrite.com/e/dream" });
+  fs.writeFileSync(p, JSON.stringify({
+    c49ef320b364: { start: "2026-12-12T11:00:00-05:00", end: "2026-12-12T14:00:00-05:00", all_day: false, why: "Eventbrite JSON-LD prints 11 AM to 2 PM", validated_from: murachaUrl },
+    e9404d7e248f: { end: "2026-12-03T13:00:00-05:00", why: "Eventbrite JSON-LD prints 11 AM to 1 PM", validated_from: "https://www.eventbrite.com/e/dream" },
+    nowhy: { start: "2026-12-05T09:00:00-05:00", validated_from: "https://x.example" },
+    nourl: { start: "2026-12-05T09:00:00-05:00", why: "said so" },
+    badend: { end: "2026-12-05T08:00:00-05:00", why: "x", validated_from: "https://x.example" },
+  }));
+  const rows = [muracha, dream, ev({ id: "nowhy" }), ev({ id: "nourl" }), ev({ id: "badend", start: "2026-12-05T10:00:00-05:00", end: null })];
+  const r = applyTimeOverrides(rows, p);
+  const by = Object.fromEntries(r.events.map((e) => [e.id, e]));
+  assert.deepEqual([by.c49ef320b364.start, by.c49ef320b364.end, by.c49ef320b364.all_day], ["2026-12-12T11:00:00-05:00", "2026-12-12T14:00:00-05:00", false]);
+  assert.equal(by.e9404d7e248f.end, "2026-12-03T13:00:00-05:00");
+  assert.equal(by.nowhy.start, rows[2].start, "no why: ignored");
+  assert.equal(by.nourl.start, rows[3].start, "no validated_from: ignored");
+  assert.equal(by.badend.end, null, "an end before the start is ignored");
+  assert.equal(r.retimed, 2);
+  // writeEvents applies them (from the overrides beside the data file)
+  const dataPath = path.join(dir, "events.json");
+  writeEvents([muracha], { now: NOW, dataPath, sitePath: path.join(dir, "site", "events.json"), reviewDir: null });
+  assert.equal(JSON.parse(fs.readFileSync(dataPath, "utf8")).events[0].start, "2026-12-12T11:00:00-05:00");
+  fs.rmSync(dir, { recursive: true, force: true });
+});

@@ -269,6 +269,29 @@ export function applyCityOverrides(events, overridesPath = "data/overrides.json"
   return { events: out, renamed };
 }
 
+// data/overrides.json entries with a time set a stored event's start, end and all_day by id: {"<id>": {"start": "2026-12-12T11:00:00-05:00",
+// "end": "2026-12-12T14:00:00-05:00", "all_day": false, "why": "...", "validated_from": "<the page that prints the time>"}}. Applied only
+// with a why and an http(s) validated_from, and only to the fields given; a start that does not parse, or an end before the start, is
+// ignored. (accuracy-audit: finder rows saved all-day though the page prints a time, Dream Tea rows whose end equals their start.)
+export function applyTimeOverrides(events, overridesPath = "data/overrides.json") {
+  let o = {}; try { o = JSON.parse(fs.readFileSync(overridesPath, "utf8")); } catch { return { events, retimed: 0 }; }
+  let retimed = 0;
+  const out = events.map((e) => {
+    const ov = o[e.id];
+    if (!ov || typeof ov !== "object" || !String(ov.why || "").trim() || !/^https?:\/\//i.test(String(ov.validated_from || ""))) return e;
+    if (!("start" in ov) && !("end" in ov) && !("all_day" in ov)) return e;
+    const m = { ...e };
+    if ("start" in ov && typeof ov.start === "string" && Number.isFinite(Date.parse(ov.start))) m.start = ov.start;
+    if ("end" in ov && (ov.end === null || (typeof ov.end === "string" && Number.isFinite(Date.parse(ov.end))))) m.end = ov.end;
+    if ("all_day" in ov && typeof ov.all_day === "boolean") m.all_day = ov.all_day;
+    if (m.end && Date.parse(m.end) <= Date.parse(m.start)) m.end = e.end && Date.parse(e.end) > Date.parse(m.start) ? e.end : null;
+    if (m.start === e.start && m.end === e.end && m.all_day === e.all_day) return e;
+    retimed++;
+    return m;
+  });
+  return { events: out, retimed };
+}
+
 // An event drawn at its city's centre (approx, geocode_source "none") follows that centre when the city file moves it
 // (San Francisco's Census point was 44 miles out to sea until tools/gen-cities.js gave it a land point).
 export function snapApprox(events, lookup = findCity) {
@@ -303,7 +326,8 @@ export function holdForReview(held, { now = new Date(), dir = "data/review" } = 
 export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json", reviewDir = path.join(path.dirname(dataPath), "review") } = {}) {
   const gate = gateEvents(events, { now, overrides: readOverridesFile(path.join(path.dirname(dataPath), "overrides.json")) });
   if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
-  events = markValidated(snapApprox(applyCityOverrides(gate.publish).events).events);
+  const ovPath = path.join(path.dirname(dataPath), "overrides.json");
+  events = markValidated(snapApprox(applyTimeOverrides(applyCityOverrides(gate.publish, ovPath).events, ovPath).events).events);
   const generated = new Date(now).toISOString();
   const body = JSON.stringify({ generated, events }, null, 2) + "\n";
   const published = JSON.stringify({ generated, events: events.filter((e) => e.validated) }, null, 2) + "\n";
