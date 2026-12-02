@@ -194,3 +194,22 @@ test("Localist search answers: a matcha title, or a pop-up sentence naming match
   assert.deepEqual(kept.map((x) => [x.hints.title, x.handle]), [["Albion Fit - Cha Cha Cup Pop-Up", "chachacup"]]);
   assert.equal(kept[0].hints.address, "7601 Windrose Avenue, Plano, TX 75024");
 });
+
+test("a Localist calendar is read through its tag query and its 21-day list pages (robots.txt disallows the full-text search), each event once", async () => {
+  const { localistListUrl } = await import("../ingest/lib/sites/markets.js");
+  const utd = { id: "utd", kind: "localist", name: "UT Dallas Comet Calendar", city: "Richardson", state: "TX", pages: ["https://calendar.utdallas.edu"] };
+  const answer = JSON.parse(fx("localist-utdallas-matcha.json"));
+  const asked = [];
+  const fetcher = { noFetch: false, async get(url) {
+    asked.push(url);
+    if (url.endsWith("/robots.txt")) return { ok: true, status: 200, text: "User-agent: *\nDisallow: /*/search\n" };
+    if (url.includes("keyword=matcha")) return { ok: true, status: 200, text: JSON.stringify(answer) };
+    if (url.includes("/api/2/events?days=21")) return { ok: true, status: 200, text: JSON.stringify({ ...answer, page: { current: 1, total: 1 } }) };
+    return { ok: false, status: 404, text: "" };
+  } };
+  const out = await discover({ fetcher, now: new Date("2025-11-01T12:00:00Z"), sources: [], existing: [], markets: [utd] });
+  assert.equal(out.items.length, 1, "the tag answer and the list page carry the same event: kept once");
+  assert.equal(out.items[0].validation, "finder");
+  assert.ok(asked.includes(localistListUrl("https://calendar.utdallas.edu", 1)));
+  assert.ok(!asked.some((u) => u.includes("/search")));
+});
