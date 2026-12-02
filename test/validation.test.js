@@ -293,3 +293,24 @@ test("hand entries are named by what they cite", () => {
   assert.equal(legacyValidation(ev({ extracted_by: "manual", source_url: "https://littlefootmatcha.com/pages/find-us" }), { source: { website: "https://littlefootmatcha.com/" } }).validated_by, "finder", "the brand's own site");
   assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://www.kqed.org/arts/x" })).validated_by, "manual");
 });
+
+// ---- OCR (ocr-menus lane, commit 63caf55e3: raw.validation "ocr", raw.ocr_text, raw.ocr {dates, rows}) --------------------------
+// The shapes of its SLC flyer fixture (test/ocr-posts.test.js on that branch): the caption names no date, the picture prints it.
+test("ocr: a date the picture printed is validated by ocr with the printed row; a caption date is judged as a caption", async () => {
+  const at = new Date("2026-07-20T20:00:00Z");
+  const SLC = { id: "brandhandle", brand: "Brand", home_city: "Salt Lake City", home_state: "UT", instagram: "brandhandle", schedule_kind: "manual", adapter: "manual" };
+  const flyer = { source_url: "https://www.instagram.com/p/DSLC1/", text: "Our first SLC matcha pop-up with Long An Market! All the details on the flyer", published_at: "2026-07-20T18:00:00+0000", media_type: "IMAGE",
+    validation: "ocr", ocr_text: "MATCHA POP-UP\nSaturday, August 9th, 2026\nLong An Market", ocr: { dates: ["2026-08-09"], rows: ["Saturday, August 9th, 2026"], weekday: true, passes: ["grey"] } };
+  const [c] = await itemToCandidates(flyer, SLC, at, "brandhandle");
+  assert.equal(c.start.slice(0, 10), "2026-08-09");
+  assert.equal(c.validated_by, "ocr");
+  assert.equal(c.validated_from, "https://www.instagram.com/p/DSLC1/");
+  assert.equal(c.validated_quote, "August 9th, 2026");
+  assert.equal(c.description, "Our first SLC matcha pop-up with Long An Market! All the details on the flyer", "card text stays the caption");
+  // a date that is not among the picture's dates is not ocr: here the caption prints it, so it is the caption's
+  const [d] = await itemToCandidates({ ...flyer, text: "Pop-up Aug 16 at Long An Market", ocr_text: "Long An Market", ocr: { dates: ["2026-08-09"], rows: [] } }, SLC, at, "brandhandle");
+  assert.equal(d.start.slice(0, 10), "2026-08-16");
+  assert.equal(d.validated_by, "caption");
+  // a day from picture text that did not pass the OCR checks (not in raw.ocr.dates) and is not in the caption is held
+  assert.equal(validationFor({ ...flyer, ocr: { dates: [] } }, SLC, { start: "2026-08-09T00:00:00-06:00", date_from: "explicit", date_quote: "August 9th, 2026" }).hold, HOLD.ocrUnchecked);
+});

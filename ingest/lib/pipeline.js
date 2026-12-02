@@ -11,7 +11,10 @@ import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, w
 const CONF = ["unsure", "likely", "confirmed"];
 
 // One RawItem -> geocode-ready candidates for a source.
-export async function itemToCandidates(raw, source, now, handle) {
+export async function itemToCandidates(raw0, source, now, handle) {
+  // A post whose picture was read (ocr-menus lane, ingest/lib/ocr.js: raw.validation "ocr", raw.ocr_text the trusted lines of the
+  // picture) is read with its caption and those lines together; validate.js marks a date "ocr" only when raw.ocr.dates holds its day.
+  const raw = raw0.validation === "ocr" && raw0.ocr_text ? { ...raw0, text: [raw0.text, raw0.ocr_text].filter(Boolean).join("\n") } : raw0;
   let cands = extract(raw, { source, now });
   const ruleDays = new Set(cands.map((c) => String(c.start).slice(0, 10)));
   cands = await improve(cands, raw, { now });
@@ -19,9 +22,9 @@ export async function itemToCandidates(raw, source, now, handle) {
   // A day the model added that the rules did not read is held.
   cands = cands.map((c) => {
     const d = ruleDays.has(String(c.start).slice(0, 10)) ? c : { ...c, date_from: "model", range: false };
-    return { ...d, ...validationFor(raw, source, d) };
+    return { ...d, ...validationFor(raw0, source, d) }; // the item as posted: its caption alone, the picture text in raw0.ocr_text
   });
-  const rich = richFields(raw, source);
+  const rich = richFields(raw0, source); // card fields from the caption as posted (the OCR lane hands menus over separately)
   const mato = isMatoSource(source.id, source);
   // Rule readings of the text win; a quote-checked model reading (llm.js) fills what they left empty.
   const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || null, hours: rich.hours || c.hours || null, menu: rich.menu.length ? rich.menu : c.llm_menu || [] });

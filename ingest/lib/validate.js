@@ -36,6 +36,7 @@ export const HOLD = {
   hashtagPlace: "hashtag post with no printed place",
   model: "date read by the model, not printed where the rules read it",
   noUrl: "no evidence URL",
+  ocrUnchecked: "date read from the picture without passing the OCR checks",
   pageFlag: "page item without the explicit-date reader's noRelative flag",
   pageLegacy: "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
   noValidator: "no validator for this source (not a post caption, an event finder or a cited hand entry)",
@@ -75,9 +76,36 @@ export function kindFor(raw = {}, source = {}) {
   return { kind: null, from: null };
 }
 
+// The picture's row that prints day (raw.ocr.rows, else the lines of raw.ocr_text), as printed.
+function ocrRow(raw, day, tz) {
+  const ref = refDate(raw.published_at || Date.now(), tz || "America/New_York");
+  const rows = [...(Array.isArray(raw.ocr?.rows) ? raw.ocr.rows : []), ...String(raw.ocr_text || "").split("\n")];
+  for (const r of rows) {
+    const g = findDates(String(r), ref).find((x) => x.dates.some((d) => ymdOf(d) === day));
+    if (g) return String(r).slice(g.start, g.end);
+  }
+  return null;
+}
+
 // validationFor(raw, source, candidate) -> {validated_by, validated_from, validated_quote?, hold: null} when validated, else {hold: reason}.
 // candidate.date_from ("hint" | "explicit" | "relative" | "model"), candidate.range and candidate.date_quote come from extract.js.
 export function validationFor(raw = {}, source = {}, c = {}) {
+  // OCR (ocr-menus lane): "ocr" only for a day the picture printed (raw.ocr.dates, "YYYY-MM-DD"), quoting the printed row; any other
+  // date of the item was read from the caption and is judged as a caption.
+  if (raw.validation === "ocr") {
+    const day = String(c.start || "").slice(0, 10);
+    const dates = Array.isArray(raw.ocr?.dates) ? raw.ocr.dates : [];
+    if (!dates.includes(day) || !raw.ocr_text) {
+      // raw.text here is the caption alone (the pipeline passes the item as posted): a day it does not name came from picture text
+      // that did not pass the OCR checks
+      const ref = refDate(raw.published_at || Date.now(), c.tz || "America/New_York");
+      if (!findDates(String(raw.text || ""), ref).some((g) => g.dates.some((d) => ymdOf(d) === day))) return { hold: HOLD.ocrUnchecked };
+      return validationFor({ ...raw, validation: undefined }, source, c);
+    }
+    if (!isUrl(raw.source_url)) return { hold: HOLD.noUrl };
+    if (c.range) return { hold: HOLD.range };
+    return { ...makeValidation("ocr", raw.source_url, ocrRow(raw, day, c.tz)), hold: null };
+  }
   const { kind, from } = kindFor(raw, source);
   const no = (why) => ({ hold: why });
   if (!kind) return no(HOLD.noValidator);
