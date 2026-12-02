@@ -174,8 +174,6 @@ test("legacy events: classified from stored fields; hashtag finds need the date 
   assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://www.shopvillagedistrict.com/events/" }), { source: { adapter: "website", schedule_kind: "website" } }).hold, HOLD.pageLegacy, "a page reading from before the explicit-date fix");
   assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://ma.to/venue/x" }), { source: { adapter: "mato", schedule_kind: "website" } }).validated_by, "finder");
   assert.equal(legacyValidation(ev({ source_id: "bluesky:x", source_url: "https://bsky.app/p/1" })).hold, HOLD.noValidator);
-  // a hand validation in data/overrides.json wins
-  assert.equal(legacyValidation(glendora, { overrides: { e1: { validated_by: "manual", validated_from: "https://example.com/flyer", why: "read the flyer" } } }).validated_by, "manual");
 });
 
 test("legacy events: one post that made 3+ all-day events on consecutive days is held (Alma Matcha, reel DgIjIFBuX9u)", () => {
@@ -234,4 +232,64 @@ test("legacy page readings from before the explicit-date fix are held; the page'
   const m = mergeEvents([{ ...central, ...legacyValidation(central, { source: SRC }) }], [fresh], { now: NOW }).events[0];
   assert.equal(m.validated_by, "finder");
   assert.equal("hold" in m, false);
+});
+
+// ---- rung 3: hand validations, series, hand-entry kinds ---------------------------------------------------------------------
+import { seriesCandidates } from "../ingest/lib/series.js";
+import { handValidation } from "../ingest/lib/validate.js";
+
+test("a hand validation in data/overrides.json sets the fields on that id and releases it; anything else is ignored", () => {
+  const ovs = {
+    a: { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgETgM-D2KL/", why: "caption prints Dec 6, checked by hand", validated_quote: "ignored" },
+    b: { validated_by: "hashtag", validated_from: "https://x.example" },
+    c: { validated_by: "finder", validated_from: "not a url" },
+    d: { drop: true, why: "a drop is not a validation" },
+  };
+  assert.deepEqual(handValidation(ovs.a), { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgETgM-D2KL/" });
+  for (const k of ["b", "c", "d"]) assert.equal(handValidation(ovs[k]), null, k);
+  const g = gateEvents(["a", "b", "c", "d"].map((id) => ev({ id, source_id: "hashtag:x", hold: HOLD.hashtagDate })), { now: NOW, overrides: ovs });
+  assert.deepEqual(g.publish.map((e) => [e.id, e.validated_by, "hold" in e]), [["a", "caption", false]]);
+  assert.deepEqual(g.held.map((h) => h.event.id), ["b", "c", "d"]);
+});
+
+test("writeEvents reads the hand validations beside the data file", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "hand-"));
+  const dataPath = path.join(dir, "data", "events.json");
+  fs.mkdirSync(path.dirname(dataPath), { recursive: true });
+  fs.writeFileSync(path.join(dir, "data", "overrides.json"), JSON.stringify({ h1: { validated_by: "finder", validated_from: "https://ma.to/event/x", why: "listed on ma.to" } }));
+  writeEvents([ev({ id: "h1", hold: HOLD.relative }), ev({ id: "h2", hold: HOLD.relative })], { now: NOW, dataPath, sitePath: path.join(dir, "site", "events.json") });
+  const out = JSON.parse(fs.readFileSync(dataPath, "utf8")).events;
+  assert.deepEqual(out.map((e) => [e.id, e.validated_by, e.validated_from]), [["h1", "finder", "https://ma.to/event/x"]]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("a held review item validated by hand is released by its id", () => {
+  const item = { brand: "Friends' Matcha", start: "2026-12-06T11:00", city: "San Diego", state: "CA", source_url: "https://www.instagram.com/p/DgETgM-D2KL/", confidence: "likely", hold: HOLD.hashtagDate, notes: `held: ${HOLD.hashtagDate} (id 56fe399aee68)`, _file: "2026-12-01.json" };
+  assert.equal(promote([item], [], { now: NOW, overrides: {} }).stats.held, 1);
+  const r = promote([item], [], { now: NOW, overrides: { "56fe399aee68": { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgETgM-D2KL/" } } });
+  assert.equal(r.candidates.length, 1);
+  assert.equal(r.candidates[0].validated_by, "caption");
+  assert.equal(r.stats.released, 1);
+});
+
+test("series: a stored date with a series record is a projection unless the rules read it from a post; a written projection is not 'listed'", () => {
+  // Let it Simmer's "Tuesdays at Nakagawa" became dated rows through a sweep file and through series.js (accuracy-audit, 2026-12-01)
+  const s = { id: "nichos-nakagawa-tuesdays", projected: false };
+  assert.equal(legacyValidation(ev({ extracted_by: "sweep", series: s, source_url: "https://letitsimmernewsletter.substack.com/p/x" })).hold, HOLD.series);
+  assert.equal(legacyValidation(ev({ extracted_by: "manual", series: s, source_url: "https://letitsimmernewsletter.substack.com/p/x" })).hold, HOLD.series);
+  assert.equal(legacyValidation(ev({ extracted_by: "rule", series: s })).validated_by, "caption", "a dated post the series flagged");
+  const base = { id: "t-sat", brand: "Test Matcha", source_id: "test-matcha", title: "Test Matcha at the Market", weekdays: [6], start_time: "09:00", end_time: "13:00", tz: "America/Chicago", until: "2026-12-12", extend: false, venue: "Town Market", address: "1 Main St", city: "Austin", state: "TX", source_url: "https://example.com/find-us" };
+  const written = { id: "w1", brand: "Test Matcha", source_id: "test-matcha", start: "2026-12-05T09:00:00-06:00", tz: "America/Chicago", venue: "Town Market", address: "1 Main St", city: "Austin", state: "TX", hold: HOLD.series };
+  const r = seriesCandidates([base], [written], { sources: [], now: NOW });
+  const c = r.candidates.find((x) => x.id === "w1");
+  assert.ok(c, "it still merges into the held row");
+  assert.equal(c.series.projected, true, "an unvalidated held row does not make the date listed");
+  assert.equal(isValidated(c), false);
+});
+
+test("hand entries are named by what they cite", () => {
+  assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://www.instagram.com/p/Df7dbZiG7Qz" })).validated_by, "caption");
+  assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788" })).validated_by, "finder");
+  assert.equal(legacyValidation(ev({ extracted_by: "manual", source_url: "https://littlefootmatcha.com/pages/find-us" }), { source: { website: "https://littlefootmatcha.com/" } }).validated_by, "finder", "the brand's own site");
+  assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://www.kqed.org/arts/x" })).validated_by, "manual");
 });

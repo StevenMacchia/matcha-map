@@ -56,14 +56,23 @@ A held candidate gets no validation fields and a `hold` reason. The writer never
 
 Captions are not stored, so an event written before `validated_by` existed cannot be re-read. `readEvents` classifies it from its stored fields on every read, until the writer stores the result (main's data is gated on its next run, with no migration step):
 
-1. A projected series date: held.
+1. A date carrying a series record that the rules did not read from a dated post (`extracted_by` other than rule or llm): held as a series projection. Before the gate, series.js flagged a projected date "listed" once it had been written (on the next run it was a held event), and sweep files listed dates worked out from weekly schedules ("Tuesdays at Nakagawa" in a newsletter); the accuracy-audit lane found 96 such rows and none printed by its source. Since the gate, a series date counts as listed only when the held event on it is validated by a source of its own.
 2. A hashtag find or a search-found post: `caption` only when its stored first caption line (`description`) prints a date that is this event's day (not a range day), and, for a hashtag find, a venue or street is on record. Otherwise held.
 3. One post that made three or more all-day events on consecutive days: held as a range spread (Alma Matcha's reel `DgIjIFBuX9u` became Dec 1 to 13).
 3b. A web-page reading from before the explicit-date fix (a website-adapter source whose stored URL is not a post or a finder host, or an `ownsites:`, `linktree:` or `beacons:` find): held as unproven. A stored event keeps no marker of whether its date was relative, so none is trusted; the daily run reads the page again and a line that prints the date comes back validated (a fresh reading of the same id replaces the held one). On 2026-12-01 this rule matched four upcoming events (Big Wiss Dec 5, Central Matcha Dec 5 twice and Dec 6), the same rows the capture lane had dropped in `data/overrides.json`; the accuracy-audit lane checks the rest by hand.
-4. An event-site pseudo-source: `finder`. A hand entry (`extracted_by` manual or sweep) with a URL: `manual`. A post: `caption`. A `review:` find: `manual`. A source read by a finder adapter: `finder`.
+4. An event-site pseudo-source: `finder`. A hand entry (`extracted_by` manual or sweep) is named by what it cites: a post is `caption`, an event site (ma.to, Luma, Eventbrite, AllEvents, Meetup, Ticketmaster) or the brand's own website is `finder`, anything else (a newsletter, a news guide) is `manual`. A post: `caption`. A `review:` find: `manual`. A source read by a finder adapter: `finder`.
 5. Anything else: held.
 
-`data/overrides.json` (the accuracy-audit lane's file) can validate an event by hand: `{"<id>": {"validated_by": "manual", "validated_from": "<url>", "why": "..."}}`. It applies to stored events; for a held one, the id is in its review notes.
+## Hand validations
+
+`data/overrides.json` (the accuracy-audit lane's file) validates an event a person checked: `{"<id>": {"validated_by": "caption"|"ocr"|"finder"|"manual", "validated_from": "<url>", "why": "..."}}`. The gate applies it the way the writer applies a drop: it sets `validated_by` and `validated_from` on that id and releases it from the held set (`validate.js handValidation`, `gateEvents`). Only the four words and an http(s) URL count; any other value or key in the entry is ignored, and an entry with `drop: true` still removes the event first. A held event already moved to the review folder is released by the id in its notes (`held: <reason> (id <id>)`) when review promote next reads it.
+
+### Checked against the audit ledger (2026-12-01)
+
+The accuracy-audit lane hand-checked 418 upcoming events (`accuracy-ledger-2026-12-01.json` in the session notes): 190 kept with a `validated_by`, 147 dropped, 81 unchecked. Against the gate on the same data (386 of the ledger ids present):
+
+- kept rows: 160 agree, 9 agree that the event is validated but name another kind (a brand's post the audit confirmed on a finder), 12 are held by the gate: hashtag and search finds whose stored first caption line prints no date (8) and the four GATO x More Than Matcha series dates the audit confirmed on Westfield's holiday page. A stored event keeps no caption, so these come back only by hand validation.
+- dropped rows the gate publishes: 35, none for a missing validation: wrong place (9), not a matcha pop-up (6), not a pop-up post (6), fractions read as dates (6), old posts re-dated (4), a date not on the source (3), opening hours (1). The audit's drops remove them; the code causes are rung 4.
 
 `node tools/validation-report.js` prints what the gate keeps and holds on the current data, by kind and reason (`--list` lists the held events; `--write` writes the gated files).
 

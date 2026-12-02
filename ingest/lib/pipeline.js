@@ -6,7 +6,7 @@ import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
 import { validationFor, gateEvents } from "./validate.js";
 import { SITE_ORDER } from "./sites/common.js";
-import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS, holdForReview } from "./write.js";
+import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS, holdForReview, readOverridesFile } from "./write.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
@@ -86,7 +86,7 @@ export async function finalize(candidates, { now, geocoder, fetcher = null, live
   try { decay = JSON.parse(fs.readFileSync("data/decay.json", "utf8")); } catch { /* first run */ }
   const merged = mergeEvents(existing, final, { now, liveSourceIds, decay, sourceIds });
   // The publish gate (ingest/lib/validate.js): only validated events go on; held upcoming ones go to the review folder with the reason.
-  const gate = gateEvents(merged.events, { now });
+  const gate = gateEvents(merged.events, { now, overrides: readOverridesFile() });
   merged.events = gate.publish;
   merged.held = gate.held;
   merged.stats.held = gate.held.length;

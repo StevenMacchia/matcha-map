@@ -11,7 +11,9 @@ import { judge } from "./quality.js";
 import { kmBetween } from "./geocode.js";
 import { tzFor, zonedIso, STATES } from "./tz.js";
 import { slugify } from "./sites/common.js";
-import { isValidated, validationOf, makeValidation, FINDER_SITES } from "./validate.js";
+import { isValidated, validationOf, makeValidation, handValidation, FINDER_SITES } from "./validate.js";
+
+const readOverridesQuiet = (p = "data/overrides.json") => { try { return JSON.parse(fs.readFileSync(p, "utf8")) || {}; } catch { return {}; } };
 
 export const REVIEW_DIR = "data/review";
 export const KEEP_DAYS = 14; // dated run files older than this are removed; sweep files are never touched
@@ -170,7 +172,10 @@ export const HEDGED = /placeholder|inferred|assum|sample date|not checked|holida
 export const effectiveConfidence = (i) => (HEDGED.test(String(i.notes || "")) ? "unsure" : i.confidence);
 export const isSweep = (i) => /^sweep-/.test(String(i._file || ""));
 
-export function promote(items, existing = [], { sources = [], now = new Date() } = {}) {
+// A held item's event id, from its notes ("held: <reason> (id <id>)").
+export const heldId = (i) => /\(id ([0-9a-f]{12})\)/.exec(String(i.notes || ""))?.[1] || null;
+
+export function promote(items, existing = [], { sources = [], now = new Date(), overrides = readOverridesQuiet() } = {}) {
   const stats = { read: items.length, unsure: 0, hedged: 0, promoted: 0, merged: 0, duplicates: 0, past: 0, held: 0, dropped: {} };
   const drop = (r) => { stats.dropped[r] = (stats.dropped[r] || 0) + 1; };
   const out = [];
@@ -181,6 +186,9 @@ export function promote(items, existing = [], { sources = [], now = new Date() }
     if (held) { drop(held[1].trim()); continue; }
     const c = toCandidate(i, sources);
     if (c.drop) { drop(c.drop); continue; }
+    // A held item a person validated by hand (data/overrides.json, keyed by the id in its notes) is released with that validation.
+    const hand = c.hold && heldId(i) ? handValidation(overrides[heldId(i)]) : null;
+    if (hand) { delete c.hold; Object.assign(c, hand); stats.released = (stats.released || 0) + 1; }
     if (isSweep(i)) c.extracted_by = "sweep";
     if (Date.parse(c.end || c.start) < new Date(now).getTime() - 86400000) { stats.past++; continue; }
     const q = judge(c);

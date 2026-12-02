@@ -38,7 +38,8 @@ test("an ended series stops at its end and from/until bound the dates", () => {
 // A projected date is never published by itself (docs/VALIDATION.md): only the date a source printed comes out, flagged and merged.
 test("candidates are flagged and merge into a held date and keep its id; projected dates are held, not candidates", () => {
   const held = [{ id: "held-1", brand: "Test Matcha", source_id: "test-matcha", title: "Test Matcha at the Market", start: "2026-11-28T09:00:00-06:00", end: "2026-11-28T13:00:00-06:00", tz: "America/Chicago",
-    venue: "Town Market", address: "1 Main St", city: "Austin", state: "TX", lat: 30.27, lng: -97.74, approx: false, confidence: "unsure", status: "upcoming", evidence: [], menu: [], posts: {}, links: {} }];
+    venue: "Town Market", address: "1 Main St", city: "Austin", state: "TX", lat: 30.27, lng: -97.74, approx: false, confidence: "unsure", status: "upcoming", evidence: [], menu: [], posts: {}, links: {},
+    validated_by: "caption", validated_from: "https://www.instagram.com/p/held1/" }]; // a date its own post printed (docs/VALIDATION.md)
   const { candidates, stats } = seriesCandidates([{ ...base, until: "2026-12-12", extend: false }], held, { sources: [], now: NOW });
   assert.equal(candidates.length, 1);
   const merged = candidates.find((c) => c.start.startsWith("2026-11-28"));

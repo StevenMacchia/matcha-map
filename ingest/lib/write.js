@@ -266,6 +266,11 @@ export function snapApprox(events, lookup = findCity) {
   return { events: out, moved };
 }
 
+// data/overrides.json as an object ({} when missing or broken).
+export function readOverridesFile(p = "data/overrides.json") {
+  try { const o = JSON.parse(fs.readFileSync(p, "utf8")); return o && typeof o === "object" ? o : {}; } catch { return {}; }
+}
+
 // Held events (gateEvents) -> today's review file, each with its reason and id in notes ("held: <reason> (id <id>)") and in hold.
 // review.js promote never publishes an item with a hold; a person settles it (data/review/settled.json) or validates it by hand.
 export function holdForReview(held, { now = new Date(), dir = "data/review" } = {}) {
@@ -277,7 +282,7 @@ export function holdForReview(held, { now = new Date(), dir = "data/review" } = 
 // Write data/events.json and copy to site/data/events.json. The publish gate (ingest/lib/validate.js, docs/VALIDATION.md): only a
 // validated event is written; an unvalidated upcoming one goes to the review folder beside dataPath instead (reviewDir; null: nowhere).
 export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json", reviewDir = path.join(path.dirname(dataPath), "review") } = {}) {
-  const gate = gateEvents(events, { now });
+  const gate = gateEvents(events, { now, overrides: readOverridesFile(path.join(path.dirname(dataPath), "overrides.json")) });
   if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
   events = snapApprox(applyCityOverrides(gate.publish).events).events;
   const body = JSON.stringify({ generated: new Date(now).toISOString(), events }, null, 2) + "\n";
@@ -299,13 +304,12 @@ export function readEvents(dataPath = "data/events.json") {
   try { sources = JSON.parse(fs.readFileSync(path.join(path.dirname(dataPath), "sources.json"), "utf8")); } catch { /* none */ }
   const byId = new Map(sources.map((s) => [s.id, s]));
   // An event stored before the gate has no validated_by: it is classified from its stored fields (validate.js legacyValidation), the
-  // rule every run applies until the writer stores the result (main's data is gated on its next run).
-  let overrides = {};
-  try { overrides = JSON.parse(fs.readFileSync(path.join(path.dirname(dataPath), "overrides.json"), "utf8")); } catch { /* none */ }
+  // rule every run applies until the writer stores the result (main's data is gated on its next run). Hand validations in
+  // data/overrides.json are applied by the gate (gateEvents), like drops.
   const spread = spreadPosts(events);
   return events.map((e) => {
     const src = byId.get(e.source_id) || null;
-    const legacy = isValidated(e) ? {} : legacyValidation(e, { source: src, spread, overrides });
+    const legacy = isValidated(e) ? {} : legacyValidation(e, { source: src, spread });
     return migrateEvent({ ...e, ...legacy }, src);
   });
 }

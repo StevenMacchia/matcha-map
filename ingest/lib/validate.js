@@ -27,7 +27,7 @@ const FINDER_ADAPTERS = new Set(["mato", "luma", "eventbrite", "ics", "website",
 // line printed it; a stored event they made before 2026-12-01 may be a relative day read against the run day.
 export const PAGE_SITES = new Set(["ownsites", "linktree", "beacons"]);
 const isPageSource = (s = {}) => s.adapter === "website" || (!s.adapter && s.schedule_kind === "website");
-const FINDER_HOST = /(^|\.)(ma\.to|luma\.com|lu\.ma|eventbrite\.com|marketspread\.com)$/i;
+const FINDER_HOST = /(^|\.)(ma\.to|luma\.com|lu\.ma|eventbrite\.com|marketspread\.com|allevents\.in|happeningnext\.com|meetup\.com|ticketmaster\.com)$/i;
 export const HOLD = {
   series: "series projection (a weekly rule, not a dated post)",
   relative: "relative day with no trusted post date",
@@ -140,11 +140,12 @@ export function spreadPosts(events) {
 }
 
 // One stored event -> validation fields, or {hold}. source: its data/sources.json row; spread: spreadPosts(all events).
-export function legacyValidation(e, { source = null, spread = new Set(), overrides = {} } = {}) {
-  const ov = overrides[e.id];
-  if (ov && isValidated(ov)) return makeValidation(ov.validated_by, ov.validated_from, ov.validated_quote);
+export function legacyValidation(e, { source = null, spread = new Set() } = {}) {
   const no = (why) => ({ hold: why });
-  if (e.series?.projected) return no(HOLD.series);
+  // A date that carries a series record and was not read by the rules from a dated post is a projection: series.js marked a projected
+  // date "listed" once it had been written (it was then held), and sweep files listed dates worked out from weekly schedules
+  // (accuracy-audit, 2026-12-01: 96 such rows, none printed by its source). A hand check releases one (data/overrides.json).
+  if (e.series && (e.series.projected || !["rule", "llm"].includes(e.extracted_by))) return no(HOLD.series);
   const prefix = prefixOf(e.source_id);
   const post = postUrl(e);
   const url = post || (isUrl(e.source_url) ? e.source_url : (e.evidence || []).find(isUrl));
@@ -158,21 +159,37 @@ export function legacyValidation(e, { source = null, spread = new Set(), overrid
   if (post && spread.has(post)) return no(HOLD.range);
   if (prefix && PAGE_SITES.has(prefix)) return no(HOLD.pageLegacy);
   if (prefix && FINDER_SITES.has(prefix)) return makeValidation("finder", url);
-  if (["manual", "sweep"].includes(e.extracted_by)) return makeValidation("manual", url);
+  const s = source || {};
+  // A hand entry is named by what it cites: a post is its caption, an event site or the brand's own site is a finder, anything else
+  // (a newsletter, a news guide) is manual.
+  if (["manual", "sweep"].includes(e.extracted_by)) {
+    if (post) return makeValidation("caption", url);
+    const h = hostOf(url);
+    if (FINDER_HOST.test(h) || (s.website && hostOf(s.website) === h)) return makeValidation("finder", url);
+    return makeValidation("manual", url);
+  }
   if (post) return makeValidation("caption", url);
   if (prefix === "review") return makeValidation("manual", url);
-  const s = source || {};
   if (isPageSource(s) && !FINDER_HOST.test(hostOf(url))) return no(HOLD.pageLegacy);
   if (FINDER_ADAPTERS.has(s.adapter) || ["ics", "website", "eventbrite"].includes(s.schedule_kind) || FINDER_HOST.test(hostOf(url))) return makeValidation("finder", url);
   return no(HOLD.noValidator);
 }
 
 // ---- the publish gate ------------------------------------------------------------------------------------------------------
-// gateEvents(events) -> {publish, held: [{event, reason}]}. Only a validated event is published; past events that are not validated
-// are dropped without a review entry (nobody can go to them).
-export function gateEvents(events, { now = new Date() } = {}) {
+// A hand validation in data/overrides.json (the accuracy-audit lane's file): {"<id>": {"validated_by": "caption"|"ocr"|"finder"|"manual",
+// "validated_from": "<url>", "why": "..."}}. Only the four words and an http(s) URL count; anything else in the entry is ignored.
+export function handValidation(ov) {
+  return ov && typeof ov === "object" && KINDS.includes(ov.validated_by) && isUrl(ov.validated_from) ? makeValidation(ov.validated_by, ov.validated_from) : null;
+}
+
+// gateEvents(events, {now, overrides}) -> {publish, held: [{event, reason}]}. A hand validation is applied first (it sets the fields on
+// that id and releases it, the way a drop removes one). Only a validated event is published; past events that are not validated are
+// dropped without a review entry (nobody can go to them).
+export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
   const publish = [], held = [];
-  for (const e of events) {
+  for (const e0 of events) {
+    const hand = handValidation(overrides[e0.id]);
+    const e = hand ? withValidation(e0, hand) : e0;
     if (isValidated(e)) { const o = { ...e }; delete o.hold; publish.push(o); continue; }
     const end = Date.parse(e.end || e.start) + (e.end ? 0 : 86400000);
     if (Number.isFinite(end) && end < new Date(now).getTime()) continue;
