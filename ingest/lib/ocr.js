@@ -467,7 +467,9 @@ export function datesFromReading(reading, ref, opts = {}) {
       checked = true;
       return days.includes(dow);
     });
-    if (ok.length) out.push({ row: text, dates: ok.flatMap((g) => g.dates), conf: r.conf, weekday: checked });
+    // A printed year more than a year before or two after the post's is a misread ("2026" read "2086" on an Eventbrite flyer).
+    const dates = ok.flatMap((g) => g.dates).filter((d) => d.inferred || (d.y >= ref.y - 1 && d.y <= ref.y + 2));
+    if (dates.length) out.push({ row: text, dates, conf: r.conf, weekday: checked });
   }
   return out;
 }
@@ -516,10 +518,11 @@ export const MENU_ONLY = "pop-up post that points at a menu it does not list";
 export const MENU_HINT = /\bmenus?\b|\bdrinks?\b|\bflavou?rs?\b|\bspecials?\b|\blineup\b|what we['’]?(?:re| will be| ll be) (?:serving|pouring|making|bringing)|\bswipe\b/i;
 
 // The drinks and food a pop-up flyer prints, in the event schema's menu shape: lower case, at most 8, each at most 40 characters. Only names
-// that pass menuFromReading's checks; two or more of them, read at MENU_CONF on average, one a matcha, tea or drink word. -> string[] ([] when not).
+// that pass menuFromReading's checks; three or more of them, read at MENU_CONF on average, one a matcha, tea or drink word. -> string[] ([] when not).
 export function eventMenuFromReading(reading) {
   const m = menuFromReading(reading);
-  if (m.items.length < 2 || m.conf < MENU_CONF) return [];
+  // Three names or more: two read off product labels ("Tea Blend", "Tea Time" on Dream Tea NYC's tins) are not a pop-up's drinks.
+  if (m.items.length < 3 || m.conf < MENU_CONF) return [];
   const names = [...new Set(m.items.map((x) => x.name.toLowerCase().replace(/\s+/g, " ").trim()).filter((n) => n.length <= 40))];
   if (!names.some((n) => /matcha|hojicha|houjicha|latte|tea\b|chai|lemonade|soda|tonic|cold brew|coffee|boba|float/.test(n))) return [];
   return names.slice(0, 8);

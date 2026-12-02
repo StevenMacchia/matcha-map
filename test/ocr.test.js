@@ -132,3 +132,9 @@ test("picture urls: the biggest useful copy", () => {
   assert.equal(bestImageUrl("https://static.wixstatic.com/media/27eac3_abc~mv2.png/v1/fill/w_147,h_80/x.png"), "https://static.wixstatic.com/media/27eac3_abc~mv2.png/v1/fit/w_2000,h_2000,q_90/27eac3_abc.png");
   assert.equal(bestImageUrl("https://x.com/cdn/shop/files/m.jpg?v=1&width=300"), "https://x.com/cdn/shop/files/m.jpg?v=1&width=1600");
 });
+
+test("dates: a printed year far from the post's is a misread", () => {
+  const ref = { y: 2026, mo: 11, d: 20 };
+  assert.equal(datesFromReading(reading([line("SATURDAY, DECEMBER 5, 2086", 50, 100)]), ref).length, 0);
+  assert.equal(datesFromReading(reading([line("DECEMBER 5, 2027", 50, 100)]), ref).length, 1);
+});

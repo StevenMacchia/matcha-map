@@ -157,3 +157,34 @@ Code: `eventMenuFromReading` and the `MENU_ONLY` reason in `ingest/lib/ocr.js` (
 - The event's `menu` field is written by the pipeline (`ingest/lib/pipeline.js` `richFields`, the validation-gate lane): it should take `raw.ocr_menu` when the caption gives none. Until it does, `ocr_menu` rides on the raw item unused. The counts are in the watch log line (`... gave the pop-up its drinks`).
 - Fixture: `test/fixtures/ocr/matcha-darlin-drinks.jpg`, the drinks block of the menu picture Matcha Darlin' Cafe (Tempe) publishes on matchadarlin.com/menu. Through the adapter, a caption "Pop-up this Saturday Aug 9 at Long An Market! Swipe for the menu" gives `ocr_menu` ["classic cowgirl matcha latte", "basic darlin vanilla matcha", "strawberry matcha dream", "mango sunset matcha latte", "banana bread matcha latte", "golden cowgirl matcha latte"] (all six drinks, each name right) with one Graph call and one picture fetch.
 - None of the 173 flyer and event-finder pictures read for rung 1 prints a drink list, so the yield is unknown until the hourly run shows it; brands more often post a separate menu slide, which the "points at a menu" reason covers.
+
+## Round 3: brands with upcoming events, and finder flyers (2026-12-01)
+
+Code: `ingest/menus-events.js` (`npm run menus:events`), tests `test/menus-events.test.js`; `menuFromPage` split out of `ingest/menus-ocr.js` so a menu page or a picture a link points at is read the same way.
+
+### Brand menus
+
+Every brand with an upcoming event (397 events, 176 brands in main's `data/events.json`) and no menu: its website is found from its source row, its brand row (by handle) or the event's links. Only 53 of the 176 have a website on record; the other 123 cannot get a menu on their brand card at all, because the card finds a menu by the brand's website host (`menuForBrand`). Of the 53, none had a menu. Read this round: 4 own sites not read before, and the 15 link-in-bio pages (Linktree, Beacons, lnk.bio, ...: the link that says "menu", then that page or picture); the other 34 own sites had been read in the rung-3 run and give no picture menu. A finder flyer that prints a whole menu would also count for the brand; none did.
+
+Result: no new brand menu. Brand cards with a menu stay at 24. The brands with upcoming events mostly have no website, or a site whose menu is text, script-drawn or not there; their menus live on Instagram, which this lane does not read except through the Graph read (rung 2 and 4).
+
+### Finder flyers
+
+Every upcoming event listed by ma.to or Eventbrite (111): the event's own finder picture and the pictures on its finder page (og:image first, the finder's image hosts only: `img.evbuc.com`, `cdn.evbuc.com`, `mato.s3...`), at most three, read in memory with the flyer passes. ma.to's pictures are copies of the organizer's Instagram post (path `instagram/post-image/`) kept on ma.to's own storage; the map already stores and shows them, and they are read here like any finder picture. Output: `data/menus-events.json` by event id (dates, whether one is the event's day, and the drinks with the picture and finder page as evidence); the event writer (validation-gate, `ingest/lib/write.js`) applies a menu to an event whose menu is empty.
+
+| Finder flyers, 2026-12-01 | Count |
+|---|--:|
+| Upcoming events listed by ma.to or Eventbrite | 111 |
+| Pictures read | 320 |
+| Events with a date read off their picture | 37 |
+| ... the event's own day among them | 35 |
+| ... a different date (both real flyer facts, see below) | 2 |
+| Events given a menu from their flyer | 0 |
+
+**Fresh sample of 20, checked by eye** (20 different pictures from this run: both date mismatches, both menu candidates, the year misread, and every other dated picture in turn; none of them in the earlier graded sets): 26 dates printed, 26 read right, 1 wrong extra ("2/05" read next to Kinsco's "12/05/26"), none missed. No picture in the sample prints a pop-up's drink list; the two menus read before the 3-name rule (Dream Tea NYC, product tins) were wrong and are now refused.
+
+The two dates that differ from the event are what the flyers print, not misreads: Maroon's flyer says "Starting August 30, 2026, every other Sunday" (the Dec 6 event is on that schedule), and Wonderful World's Eventbrite listing (May 15, 2027) shows a "10/10" World Mental Health Day flyer. Both are noted for the accuracy-audit lane.
+
+The 37 dated pictures came from Eventbrite (19), ma.to (17, Instagram copies) and allevents (1, the picture an event listed on ma.to also carries). Brands post their drinks on separate menu slides or in captions much more than on the flyer a finder shows, so finder flyers give dates, not menus; the Graph read's menu-slide reason (rung 4) is the better source of event menus.
+
+Two rules came out of this sample: a printed year more than a year before or two after the post's is a misread (a "12/05/26" flyer read as 2086; now dropped), and an event menu needs three names or more (Dream Tea NYC's tin labels "A Custom Tea Blend for Tea Time" gave "tea blend, tea time"; now refused).
