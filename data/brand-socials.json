@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-02T00:22:00.662Z",
+ "updated": "2026-12-02T00:26:49.975Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -11323,6 +11323,15 @@
      ]
     }
    },
+   "leads": [
+    {
+     "kind": "eventbrite_event",
+     "url": "https://www.eventbrite.com/e/pop-up-event-luma-coffee-x-nami-matcha-tickets-1995894517229",
+     "from": "https://flow.page/namimatcha",
+     "checked": "2026-12-02",
+     "result": "organizer https://www.eventbrite.com/o/luma-coffee-lounge-121595219790 (Luma Coffee Lounge) does not name the brand"
+    }
+   ],
    "read": {
     "https://ma.to/venue/namimatcha": {
      "status": 404,
@@ -11348,16 +11357,7 @@
      "status": 200,
      "checked": "2026-12-02"
     }
-   },
-   "leads": [
-    {
-     "kind": "eventbrite_event",
-     "url": "https://www.eventbrite.com/e/pop-up-event-luma-coffee-x-nami-matcha-tickets-1995894517229",
-     "from": "https://flow.page/namimatcha",
-     "checked": "2026-12-02",
-     "result": "organizer https://www.eventbrite.com/o/luma-coffee-lounge-121595219790 (Luma Coffee Lounge) does not name the brand"
-    }
-   ]
+   }
   },
   {
    "id": "natures-press",
