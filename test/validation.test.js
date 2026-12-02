@@ -461,3 +461,38 @@ test("cause 14: classes, fitness sessions and social events from finders are hel
   assert.equal(gateEvents([cls], { now: NOW, overrides: { cls1: { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x", why: "a market stall, checked" } } }).publish.length, 1);
   assert.ok(NOT_POPUP_WORDS.length > 10, "one list");
 });
+
+import { mergeDuplicateEvents, isDuplicate } from "../ingest/lib/dedupe.js";
+
+test("cause 15: one event read from several sources is one row; the finder row is kept with the others' evidence", () => {
+  // the audit's duplicate pairs, with the fields stored on 2026-12-01 (drop, keep)
+  const row = (o) => ({ status: "upcoming", confidence: "likely", tz: "America/New_York", evidence: [o.source_url], approx: false, all_day: false, ...o });
+  const pairs = [
+    [row({ id: "8b82fe5f7ab1", source_id: "dallas-matcha-club", brand: "Dallas Matcha Club", start: "2026-12-06T00:00:00-06:00", all_day: true, venue: "", address: "", city: "Dallas", state: "TX", lat: 32.7933, lng: -96.7665, approx: true, source_url: "https://www.instagram.com/p/DgWGsWlIEz-/" }),
+      row({ id: "3e8aec84ccfb", source_id: "dallas-matcha-club", brand: "Dallas Matcha Club", start: "2026-12-06T15:00:00-06:00", venue: "La Souq", address: "150 W Main St Ste 900", city: "Richardson", state: "TX", lat: 32.950751, lng: -96.7318, source_url: "https://luma.com/dmc-la-souq", validated_by: "finder", validated_from: "https://luma.com/dmc-la-souq" })],
+    [row({ id: "ceaa6e572abf", source_id: "dream-tea-nyc", brand: "Dream Tea NYC", start: "2026-12-05T00:00:00-05:00", all_day: true, venue: "", address: "190 Court", city: "New York", state: "NY", lat: 43.242266, lng: -77.611829, source_url: "https://www.eventbrite.com/e/a" }),
+      row({ id: "b66a73e2858b", source_id: "dream-tea-nyc", brand: "Dream Tea NYC", start: "2026-12-05T11:00:00-05:00", venue: "190 Court St", address: "190 Court", city: "Brooklyn", state: "NY", lat: 40.595173, lng: -73.932217, source_url: "https://www.eventbrite.com/e/b", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/b" })],
+    [row({ id: "9ca3c90258d2", source_id: "celeste-matcha-haven", brand: "Celeste Matcha Haven", start: "2026-12-05T10:00:00-05:00", venue: "", address: "810 King St", city: "Washington", state: "DC", lat: 38.9042, lng: -77.0165, source_url: "https://www.instagram.com/p/DgavY5kJuyB/" }),
+      row({ id: "26d8e71c0024", source_id: "celeste-matcha-haven", brand: "Celeste Matcha Haven", start: "2026-12-05T10:00:00-05:00", venue: "Sephora Old Town Alexandria", address: "", city: "Washington", state: "VA", lat: 36.740236, lng: -81.942167, source_url: "https://ma.to/event/celeste-sephora", validated_by: "finder", validated_from: "https://ma.to/event/celeste-sephora" })],
+    [row({ id: "45475a09eeec", source_id: "muracha", brand: "Muracha", start: "2026-12-12T11:00:00-05:00", venue: "Bella Cucina", address: "288 Buckhead Avenue, Atlanta, GA 30305", city: "Atlanta", state: "GA", lat: 33.838303, lng: -84.378234, source_url: "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026", validated_by: "manual", validated_from: "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026" }),
+      row({ id: "c49ef320b364", source_id: "eventbrite:bella-cucina", brand: "Bella Cucina", start: "2026-12-12T00:00:00-05:00", all_day: true, venue: "Bella Cucina", address: "288 Buckhead Avenue", city: "Atlanta", state: "GA", lat: 33.838296, lng: -84.37842, source_url: "https://www.eventbrite.com/e/muracha", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/muracha" })],
+    [row({ id: "6e4abd99b485", source_id: "mato:fujiyahawaii", brand: "FUJIYA HAWAIʻI | MOCHI in HONOLULU", start: "2026-12-05T09:00:00-10:00", venue: "JCCH", address: "2454 South Beretania Street", city: "Honolulu", state: "HI", lat: 21.294121, lng: -157.823876, source_url: "https://ma.to/event/mochi-fest", validated_by: "finder", validated_from: "https://ma.to/event/mochi-fest" }),
+      row({ id: "749f6b4f6df4", source_id: "green-times-matcha", brand: "Green Times Matcha", start: "2026-12-05T09:00:00-10:00", venue: "Japanese Cultural Center of Hawaii", address: "2454 South Beretania Street, Honolulu, HI 96826", city: "Honolulu", state: "HI", lat: 21.294121, lng: -157.823876, source_url: "https://allevents.in/honolulu/mochi-and-matcha-fest/100002004992347083", validated_by: "finder", validated_from: "https://allevents.in/honolulu/mochi-and-matcha-fest/100002004992347083" })],
+  ];
+  for (const [drop, keep] of pairs) {
+    assert.ok(isDuplicate(drop, keep), `${drop.id} ~ ${keep.id}`);
+    const r = mergeDuplicateEvents([drop, keep]);
+    assert.equal(r.events.length, 1, drop.id);
+    const k = r.events[0];
+    assert.ok(k.validated_by, "a validated row is kept");
+    assert.ok(k.evidence.includes(drop.source_url), "the other row's evidence is carried");
+  }
+  // the finder row wins, with its times: Muracha keeps the Eventbrite row and takes the 11 AM of the product page
+  const m = mergeDuplicateEvents(pairs[3]).events[0];
+  assert.equal(m.id, "c49ef320b364");
+  assert.equal(m.start, "2026-12-12T11:00:00-05:00");
+  // not duplicates: one brand at two places hours apart; two brands at one market that are both matcha brands
+  const a = pairs[1][1];
+  assert.equal(isDuplicate(a, { ...a, id: "x", start: "2026-12-05T18:00:00-05:00", venue: "Smorgasburg", address: "90 Kent Ave", city: "Brooklyn" }), false);
+  assert.equal(isDuplicate({ ...a, id: "y", brand: "Kettl", source_id: "kettl" }, a), false, "two matcha brands at one market are two pop-ups");
+});

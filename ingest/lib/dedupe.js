@@ -46,11 +46,34 @@ function sameNamedPlace(a, b) {
 // A start at local midnight with no end is a date with no time given, however the flag says.
 const untimed = (e) => e.all_day || /T00:00(:00)?([+-]|Z)/.test(String(e.start));
 
+// The street of a row, number and first name word ("190 Court St" and "190 Court" are "190court"); "" when it prints none.
+export const streetKey = (e) => { const m = /\b(\d{1,5})\s+(?:[NSEW]\.?\s+)?([A-Za-z]+)/.exec(String(e.address || "") || String(e.venue || "")); return m ? `${m[1]}${m[2].toLowerCase()}` : ""; };
+const sameStreet = (a, b) => !!streetKey(a) && streetKey(a) === streetKey(b);
+const placeless = (e) => !hasPlaceText(e);
+const sameMinute = (a, b) => !untimed(a) && !untimed(b) && Date.parse(a.start) === Date.parse(b.start);
+// A venue's or organizer's own listing on an event site (the brand is the venue or the organizer, not a matcha brand): "Bella Cucina"
+// listing Muracha's pop-up, "FUJIYA HAWAIʻI" listing the Mochi & Matcha Fest. And a hashtag find, whose brand may be a tag word.
+const MATCHA_WORD = /matcha|\btea\b|\bcha\b|cha$/i;
+const isListing = (e) => /^hashtag:/.test(String(e.source_id || "")) || (/^(?:eventbrite|allevents|meetup|mato|luma|dostuff):/.test(String(e.source_id || "")) && (!MATCHA_WORD.test(String(e.brand || "")) || placeKey(e.brand) === placeKey(e.venue)));
+
+// Same pop-up read from several sources (accuracy-audit cause 15, 2026-12-01: eventId hashes source_id, so one stall from ma.to,
+// Instagram and a hashtag post was three rows). Same brand and day, and: the same timed start to the minute (one stop: its cities and
+// pins may disagree, Celeste's Old Town Alexandria row sat in "Washington, VA"); or the same street ("190 Court St" in Brooklyn and
+// "190 Court" in New York); or the rules below. Different brands only when one side is a venue's or organizer's own listing or a
+// hashtag find, on the same street and day.
 export function isDuplicate(a, b) {
-  if (a.id === b.id || !sameBrand(a, b)) return false;
+  if (a.id === b.id) return false;
   if (String(a.start).slice(0, 10) !== String(b.start).slice(0, 10)) return false;
   if (a.series && b.series && a.series.id !== b.series.id) return false;
-  if (norm(a.city) !== norm(b.city) || a.state !== b.state) return false;
+  const timesFit = untimed(a) || untimed(b) || Math.abs(Date.parse(a.start) - Date.parse(b.start)) <= 3 * 3600000;
+  if (!sameBrand(a, b)) return (isListing(a) || isListing(b)) && a.state === b.state && sameStreet(a, b) && timesFit;
+  // The same minute counts when the place texts cannot disagree: one prints only a street and the other only a venue name ("810 King St"
+  // and "Sephora Old Town Alexandria"), one names no place, or the names match. Two named venues that differ stay two stops.
+  const streetOnly = (e) => !String(e.venue || "").trim() && !!String(e.address || "").trim(), venueOnly = (e) => !!String(e.venue || "").trim() && !String(e.address || "").trim();
+  const placesAgree = placeless(a) || placeless(b) || (streetOnly(a) && venueOnly(b)) || (venueOnly(a) && streetOnly(b)) || (sameNamedPlace(a, b) && norm(a.city) === norm(b.city));
+  if ((sameMinute(a, b) && placesAgree) || (sameStreet(a, b) && a.state === b.state && timesFit)) return true;
+  // Another city of the same state: the same only when one row names no place (a city guessed from the brand's home or the metro).
+  if (norm(a.city) !== norm(b.city) || a.state !== b.state) return a.state === b.state && (placeless(a) || placeless(b)) && timesFit;
   if (!untimed(a) && !untimed(b) && Math.abs(Date.parse(a.start) - Date.parse(b.start)) > 3 * 3600000) return false;
   const pa = placed(a), pb = placed(b);
   if (pa && pb) {
@@ -66,7 +89,9 @@ export function isDuplicate(a, b) {
 export function richness(e) {
   return (placed(e) ? 8 : 0) + (String(e.venue || "").trim() ? 4 : 0) + (String(e.address || "").trim() ? 2 : 0) + CONF.indexOf(e.confidence) * 3
     + (e.series ? 1 : 0) + (e.image ? 1 : 0) + (e.menu || []).length * 0.1 + (e.price ? 1 : 0) + (e.hours ? 1 : 0) + (e.description ? 1 : 0)
-    + (["manual", "sweep"].includes(e.extracted_by) ? 2 : 0) + (e.all_day ? 0 : 1);
+    + (["manual", "sweep"].includes(e.extracted_by) ? 2 : 0) + (e.all_day ? 0 : 1)
+    // A validated row is kept over an unvalidated one, and a finder's listing over a post (the audit kept the finder row and its times).
+    + (isValidated(e) ? 20 : 0) + (e.validated_by === "finder" ? 20 : 0);
 }
 
 // Fold `b` into `a` (a is kept): longer text, unioned lists, objects merged, the higher confidence, the earliest first_seen.

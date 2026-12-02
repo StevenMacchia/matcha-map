@@ -5,6 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { readEvents, writeEvents, computeStatus, keepEvent, readOverridesFile } from "../ingest/lib/write.js";
 import { gateEvents } from "../ingest/lib/validate.js";
+import { mergeDuplicateEvents } from "../ingest/lib/dedupe.js";
 
 // report({dataDir, now}) -> {all, kept, upcoming, publish, held}: the gate as the writer runs it, with the hand validations of
 // <dataDir>/overrides.json (accuracy-audit cause 13: the report left them out, so 6b3b94dd29a8 showed held though validated by hand).
@@ -12,8 +13,9 @@ export function report({ dataDir = "data", now = new Date() } = {}) {
   const all = readEvents(path.join(dataDir, "events.json"));
   const kept = all.filter((e) => keepEvent(e)); // the writer's own drops first (data/overrides.json, the noise rules), as mergeEvents applies them
   const up = (e) => computeStatus(e, now) === "upcoming";
-  const g = gateEvents(kept, { now, overrides: readOverridesFile(path.join(dataDir, "overrides.json")) });
-  return { all, kept, upcoming: kept.filter(up).length, publish: g.publish.filter(up), held: g.held.filter((h) => up(h.event)) };
+  const dd = mergeDuplicateEvents(kept); // one event read from several sources folds into one row, as mergeEvents does
+  const g = gateEvents(dd.events, { now, overrides: readOverridesFile(path.join(dataDir, "overrides.json")) });
+  return { all, kept, merged: dd.merged.filter((m) => up(kept.find((e) => e.id === m.dropped))).length, upcoming: kept.filter(up).length, publish: g.publish.filter(up), held: g.held.filter((h) => up(h.event)) };
 }
 
 const count = (xs, f) => Object.entries(xs.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
@@ -23,7 +25,7 @@ function main() {
   const i = process.argv.indexOf("--data");
   const dataDir = i > 0 ? process.argv[i + 1] : "data";
   const r = report({ dataDir, now });
-  console.log(`events ${r.all.length} (${r.all.length - r.kept.length} dropped by data/overrides.json or the noise rules), ${r.kept.length} kept, upcoming ${r.upcoming}`);
+  console.log(`events ${r.all.length} (${r.all.length - r.kept.length} dropped by data/overrides.json or the noise rules), ${r.kept.length} kept, upcoming ${r.upcoming} (${r.merged} folded into another source's row)`);
   console.log(`published upcoming ${r.publish.length}: ${count(r.publish, (e) => e.validated_by).map(([k, n]) => `${n} ${k}`).join(", ")}`);
   console.log(`held upcoming ${r.held.length}:`);
   for (const [k, n] of count(r.held, (h) => h.reason)) console.log(`  ${n}  ${k}`);
