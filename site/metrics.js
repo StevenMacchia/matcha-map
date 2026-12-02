@@ -31,6 +31,8 @@
     if (t.closest(".mm-report")) return send("report");
     if (t.closest("#near")) return send("near_me");
     if (t.closest("#theme-btn")) return send("theme_toggle");
+    if (t.closest(".nudge-go")) return send("nudge_show_cafes"); // the one-time Mattie nudge (app.js): its two answers
+    if (t.closest(".nudge-no")) return send("nudge_not_now");
     if (t.closest("#zip-go, #citylist [role=option]")) return send("search");
     if (t.closest("#day-clear")) return send("date_filter");
     if (t.closest("#list li") && !t.closest(".head")) return send("list_tap");
@@ -42,6 +44,9 @@
     if (t && t.id === "zip") send("search");
   }, true);
   document.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target && ev.target.id === "zip") send("search"); }, true);
+  // the nudge appearing, and a tap on Show while it was up (counted as Not now, labelled "show")
+  document.addEventListener("mm:nudge", function () { send("nudge_shown"); });
+  document.addEventListener("mm:nudge-show-btn", function () { send("nudge_not_now", "show"); });
   var form = $("alerts-form");
   if (form) form.addEventListener("submit", function () { send("alerts_signup"); });
 

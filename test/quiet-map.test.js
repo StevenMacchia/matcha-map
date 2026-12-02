@@ -148,6 +148,43 @@ test("quiet map: every link the site issues still parses", () => {
   assert.match(APP, /if \(ev && !show\.un && unplaced\(e\)\) \{ show\.un = true; kinds = true; \}/);
 });
 
+test("quiet map: the one-time Mattie nudge is short, remembered with the filters, counted, and CSP-clean", async () => {
+  // the words: under twelve on the card, the line plus both buttons
+  const line = /<p class=\\"nudge-t\\">Want more\? " \+ n \+ " café" \+ \(n === 1 \? " here serves" : "s here serve"\) \+ " matcha\.<\/p>"/;
+  assert.match(APP, line);
+  const words = "Want more? 21 cafés here serve matcha. Show cafés Not now".split(/\s+/).length;
+  assert.ok(words < 12, words + " words");
+  assert.match(APP, /<button type=\\"button\\" class=\\"nudge-go\\">Show cafés<\/button><button type=\\"button\\" class=\\"linkbtn nudge-no\\">Not now<\/button>/);
+  assert.match(APP, /data-char=\\"m-point\\"/, "Mattie pointing, from characters.svg");
+  // once per visitor, in the versioned state: set when shown, dropped by a version bump
+  assert.match(APP, /NUDGE_KEY = "matchamap\.nudge"/);
+  assert.match(APP, /\[SHOPS_KEY, SERVES_KEY, "matchamap\.show2", NUDGE_KEY\]\.forEach\(function \(k\) \{ localStorage\.removeItem\(k\); \}\);/);
+  assert.match(APP, /function showNudge\(n\) \{\n    try \{ localStorage\.setItem\(NUDGE_KEY, "1"\); \}/);
+  // only where cafés are hidden in a city view, and never over a card, the Show menu, the list, a tour or a one-item link
+  assert.match(APP, /if \(servesOn \|\| !state\.shops\.length \|\| \(!state\.userLoc && map\.getZoom\(\) < 8\)\) return 0;/);
+  assert.match(APP, /return !!\(nudgeEl \|\| nudgeOff \|\| openKey \|\| tour \|\| \(!introDone && !nudgeForce\) \|\| !showPop\.hidden \|\| state\.view === "list" \|\| document\.body\.classList\.contains\("show-list"\)\) \|\| \(!nudgeForce && nudgeSeen\(\)\);/);
+  assert.match(APP, /var nudgeOff = !!\(params\.get\("event"\) \|\| params\.get\("shop"\) \|\| params\.get\("brand"\) \|\| params\.get\("plan"\)\);/);
+  // Show cafés is for this visit; a tap on Show or a card opening puts it away
+  assert.match(APP, /\.nudge-go"\)\.addEventListener\("click", function \(\) \{ dropNudge\(\); servesOn = true; syncShow\(\); stage\(700\); refreshEvents\(true\); \}\);/);
+  assert.match(APP, /showBtn\.addEventListener\("click", function \(\) \{ if \(nudgeEl\) dropNudge\("show"\);/);
+  assert.match(APP, /if \(nudgeEl\) dropNudge\(\); \/\/ a card opening/);
+  // counted: shown, Show cafés, Not now (a tap on Show counts as Not now, labelled "show"), and the server takes the names
+  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8");
+  assert.match(M, /document\.addEventListener\("mm:nudge", function \(\) \{ send\("nudge_shown"\); \}\);/);
+  assert.match(M, /if \(t\.closest\("\.nudge-go"\)\) return send\("nudge_show_cafes"\);/);
+  assert.match(M, /if \(t\.closest\("\.nudge-no"\)\) return send\("nudge_not_now"\);/);
+  assert.match(M, /send\("nudge_not_now", "show"\)/);
+  const { FEATURES } = await import("../functions/_lib/metrics.js");
+  for (const k of ["nudge_shown", "nudge_show_cafes", "nudge_not_now"]) assert.ok(FEATURES.includes(k), k);
+  // CSP: no inline style attribute or script in what it builds; motion only under no-preference, off in calm mode
+  const built = APP.slice(APP.indexOf("  function showNudge(n) {"), APP.indexOf("  // how: \"show\" when a tap on Show"));
+  assert.doesNotMatch(built, /style=|<script|onclick/i);
+  const CSS = fs.readFileSync(new URL("../site/shell.css", import.meta.url), "utf8");
+  assert.match(CSS, /@media \(prefers-reduced-motion: no-preference\) \{\n  \.nudge\.nudge-in \{ animation:/);
+  assert.match(CSS, /html\.rm \.nudge, html\.rm \.nudge-m \{ animation: none !important; \}/);
+  assert.match(APP, /el\.className = "nudge" \+ \(calm\(\) \? "" : " nudge-in"\);/);
+});
+
 test("quiet map: no storage at all still gives the default", () => {
   const { out } = run({}, { noStorage: true });
   assert.deepEqual(plain(out.on()), [true, false]);
