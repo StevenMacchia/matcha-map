@@ -181,7 +181,9 @@ test("quiet map: the sparse-view rule says so in the list, the menu follows it, 
   assert.match(APP, /if \(t\.id === "show-serves"\) \{ pickServes\(t\.checked\);/);
   assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; pickServes\(null\);/, "Reset gives the choice back to the rule");
   assert.doesNotMatch(APP, /[{;] servesOn = (true|false|t\.checked|was\.serves|FILTER_DEFAULT\.serves);/, "every change goes through pickServes");
-  // the nudge never comes on a view the rule already turned on (hiddenCafes is 0 while servesOn)
+  // the nudge never comes on a view the rule already turned on (hiddenCafes is 0 while servesOn), and goes away when cafés
+  // come on any other way while it is up (every change of the layers goes through syncShow)
+  assert.match(APP, /function syncShow\(\) \{\n    if \(servesOn && nudgeEl\) dropNudge\(\);/);
   assert.match(APP, /function hiddenCafes\(\) \{\n    if \(servesOn \|\|/);
   const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(M, /document\.addEventListener\("mm:serves-auto", function \(\) \{ send\("serves_auto"\); \}\);/);

@@ -2493,6 +2493,7 @@
   // ---------- show: which kinds and categories ----------
   var showBtn = $("show-btn"), showPop = $("show-pop");
   function syncShow() {
+    if (servesOn && nudgeEl) dropNudge(); // cafés came on some other way (the list's Show, the sparse-view rule, a link): its offer is moot
     $("show-un").checked = !!show.un;
     $("show-br").checked = !!show.b;
     $("show-shops").checked = shopsOn;
