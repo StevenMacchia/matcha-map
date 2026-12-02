@@ -80,3 +80,38 @@ test("the run caps hold: pictures per account and per run", { skip: !ocrAvailabl
   assert.equal(p.stats.read, 3);
   assert.ok(p.stats.capped >= 1);
 });
+
+// Rung 4: a flyer that prints the pop-up's drinks gives the event its menu (raw.ocr_menu). Fixture: test/fixtures/ocr/matcha-darlin-drinks.jpg,
+// the drinks block of the menu picture Matcha Darlin' Cafe (Tempe) publishes on matchadarlin.com/menu; not a Meta picture.
+const DRINKS = fs.readFileSync("test/fixtures/ocr/matcha-darlin-drinks.jpg");
+function drinksHarness(caption) {
+  const calls = { graph: 0, image: 0 };
+  const media = { caption, permalink: "https://www.instagram.com/p/DMD1/", timestamp: "2026-07-20T18:00:00+0000", media_type: "IMAGE", id: "1", media_url: "https://scontent.cdninstagram.example/drinks.jpg" };
+  const http = async () => { calls.graph++; return { ok: true, status: 200, headers: new Map(), json: async () => ({ business_discovery: { name: "Brand", media: { data: [media] } } }) }; };
+  const imageHttp = async () => { calls.image++; return { ok: true, status: 200, headers: new Map(), arrayBuffer: async () => DRINKS.buffer.slice(DRINKS.byteOffset, DRINKS.byteOffset + DRINKS.length) }; };
+  const ctx = { env: { INSTAGRAM_TOKEN: "T", INSTAGRAM_BUSINESS_ID: "99" }, http, imageHttp, rate: { take: () => true, now: () => Date.now() }, fetcher: {} };
+  ctx.postOcr = createPostOcr({ http: imageHttp, now: () => NOW, limits: { idleMs: 10 } });
+  return { calls, ctx };
+}
+
+test("which dated posts are read for their drinks", () => {
+  const at = { now: NOW, ref };
+  assert.ok(postOcrReason(post("Pop-up Aug 9 at Long An Market! Menu on the last slide"), at)); // dated, points at a menu it does not list
+  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market! Menu: strawberry matcha, ube latte"), at), null); // the caption lists it
+  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market, 11am-4pm"), at), null); // no menu pointer
+});
+
+test("a dated caption that points at the menu: the picture's drinks become raw.ocr_menu, the date stays the caption's", { skip: !ocrAvailable() && "tesseract.js not installed" }, async () => {
+  const { calls, ctx } = drinksHarness("Pop-up this Saturday Aug 9 at Long An Market! Swipe for the menu");
+  const items = await igAdapter.fetch({ instagram: "brandhandle", home_city: "Tempe", home_state: "AZ" }, ctx);
+  await ctx.postOcr.close();
+  assert.equal(calls.graph, 1);
+  assert.equal(calls.image, 1);
+  const it = items[0];
+  assert.ok(it.ocr_menu.length >= 5, JSON.stringify(it.ocr_menu));
+  for (const n of ["classic cowgirl matcha latte", "strawberry matcha dream", "golden cowgirl matcha latte"]) assert.ok(it.ocr_menu.includes(n), n);
+  assert.ok(it.ocr_menu.every((n) => n === n.toLowerCase() && n.length <= 40) && it.ocr_menu.length <= 8);
+  assert.equal(it.validation, undefined); // the date came from the caption
+  assert.equal(it.ocr, undefined);
+  assert.equal(ctx.postOcr.stats.menus, 1);
+});

@@ -265,6 +265,7 @@ async function main() {
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
   info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
+  if (ctx.postOcr) { const o = ctx.postOcr.stats; info(`post pictures (OCR): ${o.considered} pop-up posts with a picture to read (no date in the caption, or a menu it points at), ${o.read} read, ${o.dated} dated from the picture, ${o.menus} gave the pop-up its drinks, ${o.failed} failed, ${o.capped} over the run cap${o.unavailable ? `, ${o.unavailable} not read (tesseract.js not installed: npm install)` : ""}, ${Math.round(o.ms / 1000)} s`); }
   if (igOn && !noFetch) { counted.finish(); info(usageLine(counted, rate)); }
   // Our own Instagram id is gone: no account was read. Say so loudly and exit non-zero so the daily report lists "watch" under Failures
   // (2026-11-26 to 2026-11-29 this went by as "Failures: none" while no post was read for five days).
@@ -286,6 +287,10 @@ async function main() {
   wlib.save(wl, { now });
   if (namesSet) fs.writeFileSync("data/sources.json", JSON.stringify(sources, null, 2) + "\n");
   info("wrote data/watchlist.json");
+  // Brand socials (docs/BRAND-SOCIALS.md): the records follow the profile fields this run stored. No Graph call; only brands that are new
+  // or whose Graph website or bio changed are read (own site, link-in-bio, finder pages) and a finder they prove is wired. Soft.
+  try { const { refresh } = await import("../tools/brand-socials.js"); info((await refresh({ now, noFetch })).line); }
+  catch (e) { warn(`brand-socials refresh skipped: ${e.message}`); }
   // Brand facts for the cards (site/data/brands.json). Card enrichment from review sites is off for good (docs, terms note).
   const brandData = buildBrands(wl, sources, now);
   writeBrands(brandData);

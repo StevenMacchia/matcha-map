@@ -19,8 +19,13 @@
 // "Date or place guessed or filled from a bio" is already "unsure": the extractor marks a reading unsure when the city came
 // from the source's home city and no address was read (ingest/lib/extract.js), and the review promoter marks hedged notes unsure.
 //
-// `validated_by` (caption, ocr, finder or manual), when the ingest gate wrote it where status is set, decides the evidence;
-// without it the evidence comes from `via` below. Either way "unsure" and a missing place fail.
+// `validated_by` (caption, ocr, finder or manual), when the ingest gate wrote it where status is set, decides the evidence: the gate
+// wrote it only because a source prints the date (docs/VALIDATION.md), so the event is validated whatever its confidence or status
+// say; "unsure" is then a label a card or feed can show (gen-feeds STATUS:TENTATIVE, gen-weekend's note), not a filter (command
+// center, 2026-12-01: the rule is about evidence of the event, not the classifier's confidence). It still needs a venue or a street:
+// a city alone is the place "guessed or filled from a bio" the owner's rule excludes (on 2026-12-01, 42 upcoming gated events, all
+// unsure and placed by city only). Without validated_by the evidence comes from `via` below, and "unsure" (the extractor's mark for
+// a place or date filled from the home city) fails too.
 // `via` is the reader that produced the event's reading. ingest/lib/pipeline.js, review.js and series.js record it when the
 // candidate is made; readerOf() derives it from the stored fields for records written before the field existed.
 
@@ -79,20 +84,18 @@ const pageBacked = (e) => [e.source_url, ...(Array.isArray(e.evidence) ? e.evide
 const hasPlace = (e) => !!(String(e.venue || "").trim() || String(e.address || "").trim());
 
 // `validated_by`: written by the ingest gate where status is set (the capture lane's validation-gate work), one of these; when a
-// record carries the field, it alone decides the evidence (the via derivation below is the fallback for records without it).
-// An unknown value is not evidence. "unsure" and a missing place still fail either way.
+// record carries the field, it alone decides (the via derivation below is the fallback for records without it). An unknown value is
+// not evidence.
 export const VALIDATED_BY = { caption: "caption", ocr: "image", finder: "finder", manual: "finder" };
 const hasValidatedBy = (e) => e.validated_by !== undefined && e.validated_by !== null && e.validated_by !== "";
 
-// Why an event is not validated, or null when it is. The first failing check wins, in this order.
+// Why an event is not validated, or null when it is. The first failing check wins, in this order. With validated_by: a known word
+// and a venue or street, nothing else.
 export const REASONS = ["unsure", "projection", "hashtag-only", "search-only", "model-read", "unknown-evidence", "no-place"];
 export function whyNot(e) {
   if (!e || typeof e !== "object") return "unknown-evidence";
+  if (hasValidatedBy(e)) return !Object.hasOwn(VALIDATED_BY, e.validated_by) ? "unknown-evidence" : hasPlace(e) ? null : "no-place";
   if (e.confidence === "unsure") return "unsure";
-  if (hasValidatedBy(e)) {
-    if (!Object.hasOwn(VALIDATED_BY, e.validated_by)) return "unknown-evidence";
-    return hasPlace(e) ? null : "no-place";
-  }
   const via = e.via || readerOf(e);
   if (PROJECTION.has(via)) return "projection";
   if (HASHTAG.has(via)) return "hashtag-only";

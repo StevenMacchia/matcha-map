@@ -1382,6 +1382,7 @@
     var it = items[key];
     if (!it) return;
     if (it.kind === "s") widenShop(it); // a shop on a layer that is off: on for this visit (?shop=, search, Also nearby)
+    if (it.kind === "b") widenBrandPins(true); // a brand row or card: its pin comes on for this visit
     var ae = document.activeElement;
     cardOpener = ae && ae.closest && ae.closest("#list") ? ae.getAttribute("data-key") : null;
     if (state.view === "list") setView("map");
@@ -1460,7 +1461,7 @@
   // whose choices predate it (another value or none) starts once from the default, their old keys dropped, and what
   // they turn on after that is kept.
   var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves";
-  var FILTER_DEFAULT = { popups: true, shops: true, serves: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] };
+  var FILTER_DEFAULT = { popups: true, shops: true, serves: false, brandPins: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] };
   var shopsOn = FILTER_DEFAULT.shops, servesOn = FILTER_DEFAULT.serves;
   try {
     if (localStorage.getItem(FILTER_V_KEY) !== FILTER_V) {
@@ -1494,7 +1495,7 @@
   // found), saved together under SHOW_KEY. The old "Pop-up brands only" switch is gone: the Kinds boxes do the same.
   var SHOW_KEY = "matchamap.show2";
   function freshShow() {
-    var s = { un: FILTER_DEFAULT.unconfirmed, k: {}, c: {} };
+    var s = { un: FILTER_DEFAULT.unconfirmed, b: FILTER_DEFAULT.brandPins, k: {}, c: {} };
     FILTER_DEFAULT.kinds.forEach(function (k) { s.k[k] = true; });
     FILTER_DEFAULT.drinks.forEach(function (c) { s.c[c] = true; });
     return s;
@@ -1503,7 +1504,7 @@
   try {
     var sv = JSON.parse(localStorage.getItem(SHOW_KEY) || "null");
     if (sv && Array.isArray(sv.k) && Array.isArray(sv.c)) {
-      show = { un: sv.un === true, k: {}, c: {} };
+      show = { un: sv.un === true, b: sv.b === true, k: {}, c: {} };
       sv.k.forEach(function (k) { if (KINDS.indexOf(k) >= 0) show.k[k] = true; });
       sv.c.forEach(function (c) { if (CATS.indexOf(c) >= 0) show.c[c] = true; });
     }
@@ -1512,7 +1513,7 @@
   function passesShow(o) { return !!show.k[o.kind || "popup"] && !!show.c[o.category || "matcha"]; }
   // How many choices differ from the default: the badge number, and moreDiff() for the ones under More filters.
   function moreDiff() {
-    var d = freshShow(), n = !!show.un !== d.un ? 1 : 0;
+    var d = freshShow(), n = (!!show.un !== d.un ? 1 : 0) + (!!show.b !== d.b ? 1 : 0);
     KINDS.forEach(function (k) { if (!!show.k[k] !== !!d.k[k]) n++; });
     CATS.forEach(function (c) { if (!!show.c[c] !== !!d.c[c]) n++; });
     return n;
@@ -1526,6 +1527,9 @@
   function dated() { return !!state.day || state.chip !== "any"; }
   // Brands list under every date filter (2026-11-23): a date narrows the pop-ups, not who is around here.
   function visibleBrands() { return state.brands.filter(function (it) { return passesShow(it.data); }); }
+  // Brand pins (a brand with no dated pop-up, drawn on a ring around its home city) are off the map by default
+  // (2026-12-01: the ring read as clutter and is not a real place); "Brands near here" in the list keeps them.
+  function mapBrands() { return show.b ? visibleBrands() : []; }
 
   // only: true for the city-only events, false for the precise ones, omitted for both.
   function visibleEvents(only) {
@@ -1563,7 +1567,7 @@
   function brandCityColl() {
     var z = map.getZoom(), CP = window.MatchaCityPins, none = { type: "FeatureCollection", features: [] };
     if (z >= 0 || !CP) return none;
-    var list = visibleBrands().map(function (it) { return { key: it.key, ll: it.ll, data: { city: it.data.home_city, state: it.data.home_state } }; });
+    var list = mapBrands().map(function (it) { return { key: it.key, ll: it.ll, data: { city: it.data.home_city, state: it.data.home_state } }; });
     return { type: "FeatureCollection", features: CP.cityPins(list, Math.floor(z), window.CITIES).map(function (p) {
       if (p.n === 1) return { type: "Feature", geometry: { type: "Point", coordinates: lngLat(items[p.keys[0]].ll) }, properties: { key: p.keys[0] } };
       return { type: "Feature", geometry: { type: "Point", coordinates: lngLat(p.ll) }, properties: { key: "bc:" + p.city + "|" + p.state, bc: 1, n: p.n, city: p.city, cities: p.cities.length, lead: leadBrand(p.keys) } };
@@ -1621,7 +1625,7 @@
     if (V2 && window.MatchaDensity) return (tierCache = tiersV2());
     var D = window.MatchaDensity, CP = window.MatchaCityPins, z = tierZoomNow(), out = { ev: [], sh: [], br: [], nt: [], ap: [], z: z };
     if (z < LOW_Z) return (tierCache = out);
-    var precise = withoutShopsUnder(visibleEvents(false).concat(visibleShops(), visibleBrands())), approx = visibleEvents(true), open = precise;
+    var precise = withoutShopsUnder(visibleEvents(false).concat(visibleShops(), mapBrands())), approx = visibleEvents(true), open = precise;
     ntStats = { cities: 0, pins: 0 };
     if (!D) { precise.forEach(function (it) { out[KIND_SRC[it.kind]].push(featureColl([it]).features[0]); }); out.ap = approx; return (tierCache = out); }
     if (z < DENSE_Z && CP) {
@@ -1682,7 +1686,7 @@
   }
   function tiersV2() {
     var D = window.MatchaDensity, CP = window.MatchaCityPins, z = tierZoomNow(), out = { ev: [], sh: [], br: [], nt: [], ap: [], z: z }, low = z < DENSE_Z;
-    var precise = withoutShopsUnder(visibleEvents(false).concat(visibleShops(), visibleBrands())), approx = visibleEvents(true);
+    var precise = withoutShopsUnder(visibleEvents(false).concat(visibleShops(), mapBrands())), approx = visibleEvents(true);
     ntStats = { cities: 0, pins: 0 };
     out.ap = approx;
     var tier = { e: [], core: [], sv: [], b: [] }, tier0 = { sv: 0 };
@@ -1764,7 +1768,7 @@
     var list = [], add = function (it, city, state) { list.push({ key: it.key, ll: it.ll, data: city ? { city: city, state: state } : { city: "@" + it.key, state: "" } }); };
     visibleEvents().forEach(function (it) { add(it, it.data.city, it.data.state); });
     visibleShops().forEach(function (it) { add(it, it.data.city, it.data.state); });
-    visibleBrands().forEach(function (it) { add(it, it.data.home_city, it.data.home_state); });
+    mapBrands().forEach(function (it) { add(it, it.data.home_city, it.data.home_state); });
     var seen = {};
     list.forEach(function (x) { seen[x.data.city + "|" + x.data.state] = 1; });
     var pins = CP.cityPins(list, Math.floor(z), window.CITIES, { mergePx: NT_SIZE(z), capMi: Infinity });
@@ -2457,6 +2461,7 @@
   var showBtn = $("show-btn"), showPop = $("show-pop");
   function syncShow() {
     $("show-un").checked = !!show.un;
+    $("show-br").checked = !!show.b;
     $("show-shops").checked = shopsOn;
     $("show-serves").checked = servesOn;
     showPop.querySelectorAll("[data-kind]").forEach(function (i) { i.checked = !!show.k[i.getAttribute("data-kind")]; });
@@ -2491,10 +2496,11 @@
     if (t.id === "show-shops") { shopsOn = t.checked; try { localStorage.setItem(SHOPS_KEY, shopsOn ? "1" : "0"); } catch (e) { /* ignore */ } }
     if (t.id === "show-serves") { servesOn = t.checked; try { localStorage.setItem(SERVES_KEY, servesOn ? "1" : "0"); } catch (e) { /* ignore */ } }
     if (t.id === "show-un") show.un = t.checked;
+    if (t.id === "show-br") show.b = t.checked;
     if (k) { if (t.checked) show.k[k] = true; else delete show.k[k]; }
     if (c) { if (t.checked) show.c[c] = true; else delete show.c[c]; }
     // the More filters choices are saved only once one of them is touched, so the default can move under a visitor who never did
-    if (t.id === "show-un" || k || c) { try { localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, k: Object.keys(show.k), c: Object.keys(show.c) })); } catch (e) { /* ignore */ } }
+    if (t.id === "show-un" || t.id === "show-br" || k || c) { try { localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, b: !!show.b, k: Object.keys(show.k), c: Object.keys(show.c) })); } catch (e) { /* ignore */ } }
     syncShow();
     closeCard(true);
     refreshEvents(true);
@@ -2648,6 +2654,7 @@
   function widenFor(key) {
     var it = items[key];
     if (it && it.kind === "s") { widenShop(it); return; }
+    if (it && it.kind === "b") widenBrandPins(false); // a brand link: its pin stands under its card
     if (!it || (it.kind !== "e" && it.kind !== "b")) return;
     var e = it.data, ev = it.kind === "e";
     if (e.status === "cancelled" || (ev ? visibleEvents() : visibleBrands()).indexOf(it) >= 0) return;
@@ -2666,7 +2673,7 @@
     var what = dates && kinds ? "every date and kind" : dates ? (past ? "recent pop-ups" : "every date") : "every kind";
     oops("Showing " + what + " for this link.", ["Undo", function () {
       state.chip = was.chip; state.day = was.day; state.recent = was.recent; state.only = was.only;
-      var sv = JSON.parse(was.show); show.un = sv.un; show.k = sv.k; show.c = sv.c;
+      var sv = JSON.parse(was.show); show.un = sv.un; show.b = sv.b; show.k = sv.k; show.c = sv.c;
       syncChips(); syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
   }
@@ -2682,6 +2689,13 @@
       shopsOn = was.shops; servesOn = was.serves;
       syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
+  }
+  // Brand pins for this visit, nothing saved: a ?brand= link (quietly, under its card) or a brand row or card (with a line and undo).
+  function widenBrandPins(say) {
+    if (show.b) return;
+    show.b = true;
+    syncShow(); refreshEvents(false);
+    if (say) oops("Showing pop-up brands too.", ["Undo", function () { show.b = false; syncShow(); stage(700); refreshEvents(true); }], "m-happy");
   }
   function applyDeepLink() {
     var DL = window.MatchaDeepLink, dl = DL && DL.parse(location.search);

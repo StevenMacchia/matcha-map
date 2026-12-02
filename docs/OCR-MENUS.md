@@ -74,6 +74,20 @@ All three passes matter: Ponderosa's "Tuesday, December 1st" (read "December ist
 What this means for the pipeline: a date the reader returns has been right every time it was checked (17 of 17, every one whose row printed a weekday agreed with it), so `raw.validation = "ocr"` can carry a date; about a third of printed dates are not read, so OCR adds dates and never replaces a caption's date.
 
 
+### Re-measured with the final parser (after rungs 3 and 4)
+
+Rungs 3 and 4 added rules found on open-web menus (stacked names measured from the baseline, a bulleted line starts a new item, a priced list is one item a row, a price belongs to the item line on its own row, an add-on over three times the median price is a misread). `npm run ocr:accuracy` on the same 52 pictures:
+
+| | Rung 1 | Final |
+|---|--:|--:|
+| Item names shown, right | 144 of 154 (93.5%) | 143 of 151 (94.7%) |
+| Part of a name / wrong | 6 / 4 | 4 / 4 |
+| Prices shown, right | 53 of 58 (91%) | 55 of 59 (93.2%) |
+| Flyer dates read, right | 17 of 17 | 17 of 17 |
+| Flyer dates printed, read | 17 of 25 | 17 of 25 |
+
+Every menu but two is now all right on names and prices: Matcha Cafe Maiko's cold board (3 wrong prices of 7, one misread name, "Exira Shot of Matcha") and Jin Jin (three tea names cut short, one heading read into a name). Matcha Darlin's six two-line names and its add-ons are all right.
+
 ## Post pictures inside the watch's Graph read (rung 2)
 
 Code: `createPostOcr` and `postOcrReason` in `ingest/lib/ocr.js`, called from `ingest/adapters/instagram-graph.js` `fetch` after the business_discovery answer is mapped. Tests: `test/ocr-posts.test.js`.
@@ -88,3 +102,89 @@ Code: `createPostOcr` and `postOcrReason` in `ingest/lib/ocr.js`, called from `i
 Fixture: `test/fixtures/ocr/slc-matcha-event-date.jpg`, a 640 px crop (date, goods, place) of the "SLC Matcha Event" flyer Long An Market and Yummy Tummy published on their own events page (wanyenslc.com/events), not a Meta picture. Through the adapter with a recorded Graph answer it gives `ocr_text` "August 9th, 2026 / Matcha - Foods - Bakery - Jewelry - Local goods / Long An Market / 125W 7200S. Midvale. UT 84047" and `ocr.dates ["2026-08-09"]` in one grey pass (0.5 s).
 
 Not run from this worktree: no watch, no Graph call. The first real numbers (posts considered, read, dated per run) come from the main checkout's hourly run once `npm install` has put tesseract.js there.
+
+## Menus at scale from site pictures (rung 3)
+
+Code: `ingest/menus-ocr.js` (`npm run menus:ocr`), tests `test/menus-ocr.test.js`. Output: `data/menus-ocr.json` (every site read, with the outcome, and the menus kept), merged into `data/menus.json` and `site/data/menus.json`; `npm run menus` keeps the merge on its next run (`ingest/menus.js` reads `data/menus-ocr.json` after the text and by-eye menus).
+
+- Sites: every website on a brand (`site/data/brands.json`), a shop row (`data/shops.json`) or a source (`data/sources.json`), by host, social, link-in-bio and ordering hosts out (Instagram, Linktree, Toast, Square Online, DoorDash, ...), and hosts that already have a menu read as text or by eye skipped.
+- Per site, through the project fetcher (robots.txt, one request a second a host): the home page; the first same-site link that says menu (else `/menu`); a menu page whose text prints three prices or more is a text menu and left to the text readers. On a picture menu page the pictures are read menu-named first, at most three, 500 px wide or more, in memory only, `grey` then `blue`.
+- Kept as `kind: "ocr"` with `source_url` (the menu page), `image_url` (the picture), `read` (the date), `note` "Read from the menu picture on their site; prices can change" and only the items that pass the checks.
+- Shown: `judgeMenu` passes (three items or more, read at 88% or better, a matcha, tea or latte item) and the menu looks like one: two in five items priced, or four names or more that end in a drink or food word. A picture of an event listing that names tea ("Tea Lounge Taco Truck Throw" on a downtown site) failed that bar. Held for a person (`review`): read under 88%, no matcha or tea item, or under the bar. The rest are counted only.
+- A host that already has a menu read as text (`ingest/menus.js` SITES) or by eye (`data/menus-images.json`) is never overwritten.
+
+### Run of 2026-12-01 (all 2,673 hosts)
+
+The site list: 1,601 brand websites, 4,096 shop websites and 44 source websites, 2,673 hosts after social and ordering hosts and the 11 hosts with a menu already. The first pass at 16 sites at once got HTTP 429 from 372 of them (Cloudflare-fronted platforms limit a burst across their customers' sites, and the fetcher caches the answer); those cached answers were dropped and the 372 read again one at a time with a 1.5 s pause (`--concurrency 1 --pause 1500`), which they all answered.
+
+| Outcome | Hosts |
+|---|--:|
+| Menu shown (`kind: "ocr"`) | 36 |
+| Held for a person (`review`): no matcha, tea or latte item read | 10 |
+| Held for a person: few prices and few drink names | 6 |
+| Pictures read, no menu passes the checks | 362 |
+| No menu page found | 1,511 |
+| Menu page is text (three prices or more; left to the text readers) | 394 |
+| Menu page has no pictures (most are drawn by script) | 210 |
+| No picture 500 px wide or more | 51 |
+| Home or menu page not readable (404, 403, DNS, TLS, timeouts) | 81 |
+| robots.txt says no | 12 |
+
+The 36 shown menus hold 620 items, 239 with a price. Hosts by row: 15 brand websites, 31 shop websites (some are both).
+
+**How many show a menu now** (`menuForBrand`, the card's own lookup on `site/data/menus.json`):
+
+| | Before | After |
+|---|--:|--:|
+| Brand cards (`site/data/brands.json`, 1,884 brands) | 9 | 24 |
+| Sources (`data/sources.json`, 239) | 4 | 4 |
+| Shop rows whose website has a menu (`data/shops.json`, 4,244) | 48 | 91 |
+
+The 15 new brand menus: 40 LBS Coffee + Bar, Balance Me Out, Café du Bliss, Crèma, DABOBA Santee, Fresh Bubble Tea & Juice, Jin Jin Matcha, Magick Matcha, Marimba Cafe, Maro Matcha (Winnipeg), Mia Cane Juicery, NOK108, Phantom Farms, Red Hawks Java House, WELLth.
+
+**Not on shop cards yet.** A shop card reads its menu from the shop data (`s.menu`, written into `data/shops.json` and the site shop files by `npm run menus`), not from `site/data/menus.json`. This lane may write only `site/data/menus.json` under `site/`, so the 43 new shop menus show on shop cards after the next `npm run menus` in the main checkout (which keeps the OCR menus: it merges `data/menus-ocr.json`).
+
+**Open-web accuracy.** Six shown menus checked by eye against their pictures (40 LBS Coffee, Red Hawks Java House, Crèma, Thirstea, Phantom Farms, NOK108): 58 of 64 names right (4 part of a longer name: "Latte" for "Spanish Latte", "Fresa" for "Matcha Fresa"; 2 wrong: a heading, "Sou" for "Soup"), 24 of 25 prices right (Phantom Farms' salads "$11.99" read "$1.99"). Before the last rules on this sample: 27 of 34 names and 14 of 19 prices (40 LBS's "+$2.00" read "+$52.00", Red Hawks' prices taken from the next column).
+
+Command for a rerun: `npm run menus:ocr` reads only hosts not yet in `checked`; `--recheck --hosts a,b` reads named hosts again; `--hosts __none__` only merges.
+
+## A flyer's drinks become the pop-up's menu (rung 4)
+
+Code: `eventMenuFromReading` and the `MENU_ONLY` reason in `ingest/lib/ocr.js` (`createPostOcr`); tests in `test/ocr-posts.test.js`.
+
+- Every post picture the watch reads (rung 2) is also read for drinks. And a post whose caption names its date but points at a menu it does not list ("swipe for the menu", "drinks on the flyer", "this weekend's specials": `MENU_HINT`, with `menuFromText(caption)` empty) has its picture read for the drinks alone (`grey` then `blue`); the date stays the caption's and no `validation` is set.
+- The drinks are the item names that pass the menu checks (rung 1), two or more, read at 88% on average, one of them a matcha, tea or drink word; in the event schema's `menu` shape: lower case, at most 8, each at most 40 characters. They go on the raw item as `raw.ocr_menu`. The evidence is the post itself (`raw.source_url`, already in the event's `evidence`); no picture address is added (a Graph `media_url` is Meta-hosted and is never stored by this lane).
+- The event's `menu` field is written by the pipeline (`ingest/lib/pipeline.js` `richFields`, the validation-gate lane): it should take `raw.ocr_menu` when the caption gives none. Until it does, `ocr_menu` rides on the raw item unused. The counts are in the watch log line (`... gave the pop-up its drinks`).
+- Fixture: `test/fixtures/ocr/matcha-darlin-drinks.jpg`, the drinks block of the menu picture Matcha Darlin' Cafe (Tempe) publishes on matchadarlin.com/menu. Through the adapter, a caption "Pop-up this Saturday Aug 9 at Long An Market! Swipe for the menu" gives `ocr_menu` ["classic cowgirl matcha latte", "basic darlin vanilla matcha", "strawberry matcha dream", "mango sunset matcha latte", "banana bread matcha latte", "golden cowgirl matcha latte"] (all six drinks, each name right) with one Graph call and one picture fetch.
+- None of the 173 flyer and event-finder pictures read for rung 1 prints a drink list, so the yield is unknown until the hourly run shows it; brands more often post a separate menu slide, which the "points at a menu" reason covers.
+
+## Round 3: brands with upcoming events, and finder flyers (2026-12-01)
+
+Code: `ingest/menus-events.js` (`npm run menus:events`), tests `test/menus-events.test.js`; `menuFromPage` split out of `ingest/menus-ocr.js` so a menu page or a picture a link points at is read the same way.
+
+### Brand menus
+
+Every brand with an upcoming event (397 events, 176 brands in main's `data/events.json`) and no menu: its website is found from its source row, its brand row (by handle) or the event's links. Only 53 of the 176 have a website on record; the other 123 cannot get a menu on their brand card at all, because the card finds a menu by the brand's website host (`menuForBrand`). Of the 53, none had a menu. Read this round: 4 own sites not read before, and the 15 link-in-bio pages (Linktree, Beacons, lnk.bio, ...: the link that says "menu", then that page or picture); the other 34 own sites had been read in the rung-3 run and give no picture menu. A finder flyer that prints a whole menu would also count for the brand; none did.
+
+Result: no new brand menu. Brand cards with a menu stay at 24. The brands with upcoming events mostly have no website, or a site whose menu is text, script-drawn or not there; their menus live on Instagram, which this lane does not read except through the Graph read (rung 2 and 4).
+
+### Finder flyers
+
+Every upcoming event listed by ma.to or Eventbrite (111): the event's own finder picture and the pictures on its finder page (og:image first, the finder's image hosts only: `img.evbuc.com`, `cdn.evbuc.com`, `mato.s3...`), at most three, read in memory with the flyer passes. ma.to's pictures are copies of the organizer's Instagram post (path `instagram/post-image/`) kept on ma.to's own storage; the map already stores and shows them, and they are read here like any finder picture. Output: `data/menus-events.json` by event id (dates, whether one is the event's day, and the drinks with the picture and finder page as evidence); the event writer (validation-gate, `ingest/lib/write.js`) applies a menu to an event whose menu is empty.
+
+| Finder flyers, 2026-12-01 | Count |
+|---|--:|
+| Upcoming events listed by ma.to or Eventbrite | 111 |
+| Pictures read | 320 |
+| Events with a date read off their picture | 37 |
+| ... the event's own day among them | 35 |
+| ... a different date (both real flyer facts, see below) | 2 |
+| Events given a menu from their flyer | 0 |
+
+**Fresh sample of 20, checked by eye** (20 different pictures from this run: both date mismatches, both menu candidates, the year misread, and every other dated picture in turn; none of them in the earlier graded sets): 26 dates printed, 26 read right, 1 wrong extra ("2/05" read next to Kinsco's "12/05/26"), none missed. No picture in the sample prints a pop-up's drink list; the two menus read before the 3-name rule (Dream Tea NYC, product tins) were wrong and are now refused.
+
+The two dates that differ from the event are what the flyers print, not misreads: Maroon's flyer says "Starting August 30, 2026, every other Sunday" (the Dec 6 event is on that schedule), and Wonderful World's Eventbrite listing (May 15, 2027) shows a "10/10" World Mental Health Day flyer. Both are noted for the accuracy-audit lane.
+
+The 37 dated pictures came from Eventbrite (19), ma.to (17, Instagram copies) and allevents (1, the picture an event listed on ma.to also carries). Brands post their drinks on separate menu slides or in captions much more than on the flyer a finder shows, so finder flyers give dates, not menus; the Graph read's menu-slide reason (rung 4) is the better source of event menus.
+
+Two rules came out of this sample: a printed year more than a year before or two after the post's is a misread (a "12/05/26" flyer read as 2086; now dropped), and an event menu needs three names or more (Dream Tea NYC's tin labels "A Custom Tea Blend for Tea Time" gave "tea blend, tea time"; now refused).
