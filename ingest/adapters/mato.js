@@ -51,6 +51,38 @@ export function rawHasMatcha(raw, source = {}) {
   return hasMatcha(raw.text, raw.description, raw.tags, raw.hints?.title, raw.hints?.venue, source.brand);
 }
 
+// The town a street line names: "1283 NW Maynard Rd, Cary, NC" -> {city: "Cary", state: "NC"}. MATO's addressLocality is the metro
+// the listing sits under (Raleigh for Cary, Sacramento for Elk Grove), so the street line wins and the locality is only the fallback.
+// Needs a street part before the town (two commas), so "Main St, CA" names no town.
+export function streetPlace(street) {
+  const m = /^[^,]+,(?:[^,]+,)*\s*([A-Za-z][A-Za-z .'-]*?)\s*,\s*([A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?\s*(?:,\s*(?:US|USA|United States))?\s*$/.exec(String(street || "").trim());
+  return m && !/^\d/.test(m[1]) ? { city: m[1].replace(/\s+/g, " ").trim(), state: m[2] } : null;
+}
+
+// Place hints of a JSON-LD location: town from the street line, else the locality; state from the street line, else "@Venue, City, ST".
+export function ldPlace(loc) {
+  const a = loc?.address && typeof loc.address === "object" ? loc.address : { streetAddress: typeof loc?.address === "string" ? loc.address : "" };
+  const street = String(a.streetAddress || "").trim();
+  const sp = streetPlace(street);
+  const named = /,\s*([^,]+),\s*([A-Z]{2})\s*$/.exec(String(loc?.name || ""));
+  const first = street.split(",")[0].trim();
+  return {
+    city: sp?.city || (a.addressLocality ? String(a.addressLocality).trim() : null) || named?.[1]?.trim() || null,
+    state: sp?.state || (/^[A-Z]{2}$/.test(a.addressRegion || "") ? a.addressRegion : null) || named?.[2] || null,
+    address: /^\d/.test(first) && street ? street : null,
+  };
+}
+
+// The place hints the adapter passes: the town and state only when the street line names them, and the street address. Never the metro
+// locality: with no town in the street line, the extractor's own fallbacks (address, venue, source) place the event better than MATO's
+// metro does (Bellevue stays Bellevue, not Seattle; Fredericksburg stays Fredericksburg, not Washington).
+const placeHints = (loc) => {
+  const a = loc?.address && typeof loc.address === "object" ? loc.address : { streetAddress: typeof loc?.address === "string" ? loc.address : "" };
+  const sp = streetPlace(a.streetAddress);
+  const p = ldPlace(loc);
+  return { ...(sp ? { city: sp.city, state: sp.state } : {}), ...(p.address ? { address: p.address } : {}) };
+};
+
 // JSON-LD Event -> RawItem (or null). venueImage is the venue page avatar, used only when the event has no image.
 export function eventToRaw(ld, url, venueImage = null) {
   if (!ld || ld["@type"] !== "Event" || !ld.startDate) return null;
@@ -63,7 +95,7 @@ export function eventToRaw(ld, url, venueImage = null) {
     image_url: ldImage(ld.image) || venueImage || null,
     price_hint: offerPrice(ld.offers),
     tags: [].concat(ld.keywords || []).join(" ") || null,
-    hints: { start: norm(ld.startDate), end: norm(ld.endDate), venue: ld.location?.name || null, title: ld.name || null },
+    hints: { start: norm(ld.startDate), end: norm(ld.endDate), venue: ld.location?.name || null, title: ld.name || null, ...placeHints(ld.location) },
   };
 }
 
