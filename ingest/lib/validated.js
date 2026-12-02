@@ -22,10 +22,10 @@
 // `validated_by` (caption, ocr, finder or manual), when the ingest gate wrote it where status is set, decides the evidence: the gate
 // wrote it only because a source prints the date (docs/VALIDATION.md), so the event is validated whatever its confidence or status
 // say; "unsure" is then a label a card or feed can show (gen-feeds STATUS:TENTATIVE, gen-weekend's note), not a filter (command
-// center, 2026-12-01: the rule is about evidence of the event, not the classifier's confidence). It still needs a venue or a street:
-// a city alone is the place "guessed or filled from a bio" the owner's rule excludes (on 2026-12-01, 42 upcoming gated events, all
-// unsure and placed by city only). Without validated_by the evidence comes from `via` below, and "unsure" (the extractor's mark for
-// a place or date filled from the home city) fails too.
+// center, 2026-12-01: the rule is about evidence of the event, not the classifier's confidence). No venue or street is required
+// either: a city-only event publishes, and the map lists it in the sheet's "N without a place yet" row with no pin (command center,
+// 2026-12-01). Without validated_by the evidence comes from `via` below, and there "unsure" (the extractor's mark for a place
+// or date filled from the home city) and a missing venue or street still fail.
 // `via` is the reader that produced the event's reading. ingest/lib/pipeline.js, review.js and series.js record it when the
 // candidate is made; readerOf() derives it from the stored fields for records written before the field existed.
 
@@ -89,12 +89,12 @@ const hasPlace = (e) => !!(String(e.venue || "").trim() || String(e.address || "
 export const VALIDATED_BY = { caption: "caption", ocr: "image", finder: "finder", manual: "finder" };
 const hasValidatedBy = (e) => e.validated_by !== undefined && e.validated_by !== null && e.validated_by !== "";
 
-// Why an event is not validated, or null when it is. The first failing check wins, in this order. With validated_by: a known word
-// and a venue or street, nothing else.
+// Why an event is not validated, or null when it is. The first failing check wins, in this order. With validated_by: a known word,
+// nothing else.
 export const REASONS = ["unsure", "projection", "hashtag-only", "search-only", "model-read", "unknown-evidence", "no-place"];
 export function whyNot(e) {
   if (!e || typeof e !== "object") return "unknown-evidence";
-  if (hasValidatedBy(e)) return !Object.hasOwn(VALIDATED_BY, e.validated_by) ? "unknown-evidence" : hasPlace(e) ? null : "no-place";
+  if (hasValidatedBy(e)) return Object.hasOwn(VALIDATED_BY, e.validated_by) ? null : "unknown-evidence";
   if (e.confidence === "unsure") return "unsure";
   const via = e.via || readerOf(e);
   if (PROJECTION.has(via)) return "projection";

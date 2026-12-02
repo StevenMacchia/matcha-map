@@ -1485,5 +1485,61 @@
   "1a58875b5057": {
     "drop": true,
     "why": "\"UPPER HUTT, you're first!\" at Brewtown Farmers Market: Upper Hutt is in Wellington, New Zealand, not Wellington, Florida"
+  },
+  "307c4fc83a42": {
+    "start": "2026-12-05T11:00:00-06:00",
+    "end": "2026-12-05T12:00:00-06:00",
+    "all_day": false,
+    "why": "Japan House Mottainai Bazaar & Matcha Café, Dec 5: stored all day; the Eventbrite page prints 11 AM to 12 PM (JSON-LD startDate and endDate)",
+    "validated_from": "https://www.eventbrite.com/e/japan-house-mottainai-bazaar-matcha-cafe-tickets-2005045445903"
+  },
+  "c49ef320b364": {
+    "start": "2026-12-12T11:00:00-05:00",
+    "end": "2026-12-12T14:00:00-05:00",
+    "all_day": false,
+    "why": "Muracha Matcha Pop-Up at Bella Cucina, Dec 12: stored all day; the Eventbrite page prints 11 AM to 2 PM",
+    "validated_from": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493"
+  },
+  "1a0db8889222": {
+    "start": "2026-12-27T13:00:00-05:00",
+    "end": "2026-12-27T19:00:00-05:00",
+    "all_day": false,
+    "why": "Chelsea New Year Pop-Up Shop, Dec 27: stored all day; the Eventbrite page prints 1 PM to 7 PM",
+    "validated_from": "https://www.eventbrite.com/e/chelsea-new-year-pop-up-shop-matcha-tasting-treats-local-makers-tickets-2004774934797"
+  },
+  "c63cc78bbb0c": {
+    "start": "2027-08-14T12:00:00-04:00",
+    "end": "2027-08-14T17:00:00-04:00",
+    "all_day": false,
+    "why": "Flavor & Flow Coffee & Matcha Fest, Aug 14, 2027: stored all day; the Eventbrite page prints 12 PM to 5 PM",
+    "validated_from": "https://www.eventbrite.com/e/flavor-flow-the-remix-coffee-matcha-fest-tickets-1999705740701"
+  },
+  "e9404d7e248f": {
+    "start": "2026-12-03T11:00:00-05:00",
+    "end": "2026-12-03T13:00:00-05:00",
+    "all_day": false,
+    "why": "Dream Tea NYC at the Columbus Circle Holiday Market, Dec 3: stored ending at its 11 AM start; the Eventbrite page prints \"Thursday, December 3, 11 AM - 1 PM\"",
+    "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-in-columbus-circle-holiday-market-tickets-2004635604055"
+  },
+  "0d840c84643f": {
+    "start": "2026-12-05T09:00:00-05:00",
+    "end": "2026-12-05T16:00:00-05:00",
+    "all_day": false,
+    "why": "Dream Tea NYC in Fort Greene, Dec 5: stored ending at its 9 AM start; the Eventbrite page prints 9 AM to 4 PM",
+    "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-in-fort-greene-tickets-2004635237960"
+  },
+  "b66a73e2858b": {
+    "start": "2026-12-05T11:00:00-05:00",
+    "end": "2026-12-05T18:00:00-05:00",
+    "all_day": false,
+    "why": "Dream Tea NYC in Cobble Hill, Dec 5: stored ending at its 11 AM start; the Eventbrite page prints \"Saturday, December 5-Sunday, December 6, 11 AM-6 PM\", so 11 AM to 6 PM on this day",
+    "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-in-cobble-hill-brooklyn-tickets-2004635239966"
+  },
+  "43aeff9a1f1a": {
+    "start": "2026-12-14T11:00:00-05:00",
+    "end": "2026-12-14T18:00:00-05:00",
+    "all_day": false,
+    "why": "Dream Tea NYC at Time Out Market, Dumbo, Dec 14: stored ending at its 11 AM start; the Eventbrite page prints \"Monday, December 14-Sunday, December 20, 11 AM-6 PM\", so 11 AM to 6 PM on this day",
+    "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788"
   }
 }

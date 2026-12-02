@@ -163,3 +163,32 @@ export const hash12 = (s) => crypto.createHash("sha1").update(s).digest("hex").s
 export const dayText = (k) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }).format(new Date(k + "T12:00:00Z"));
 export const SECTIONS = ["lead", "events", "shops", "brands", "nearby", "faq"]; // the order of a city page's sub-hashes
 export const subHash = (s) => hash12(s).slice(0, 6);
+
+// ---- boilerplate and words (docs/SEO-RULES.md, rule 5; tools/seo-gate.js re-exports these) ----
+export const MIN_WORDS = 150; // words outside the boilerplate on an indexable city or state page
+// Template text is excluded: head, script and style, header, footer, nav, every h2 and summary, and any element marked data-boiler.
+const BOILER_TAGS = new Set(["head", "script", "style", "header", "footer", "nav", "h2", "summary"]);
+const VOID = new Set(["img", "br", "hr", "input", "meta", "link"]);
+export function stripBoilerplate(html) {
+  const re = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g;
+  let out = "", last = 0, skip = null, depth = 0, m;
+  while ((m = re.exec(html))) {
+    const [all, close, name0, rest] = m, name = name0.toLowerCase();
+    if (skip === null) {
+      if (!close && (BOILER_TAGS.has(name) || /\sdata-boiler(\s|=|\/|$)/.test(" " + rest))) {
+        out += html.slice(last, m.index);
+        last = re.lastIndex;
+        if (!VOID.has(name) && !/\/$/.test(rest)) { skip = name; depth = 1; }
+      }
+    } else if (name === skip) {
+      if (!close) depth++; else if (--depth === 0) { skip = null; last = re.lastIndex; }
+    }
+  }
+  if (skip === null) out += html.slice(last);
+  return out;
+}
+export function wordsOutside(html) {
+  const body = (/<body[^>]*>([\s\S]*)<\/body>/i.exec(html) || [0, html])[1];
+  const text = stripBoilerplate(body).replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
+  return text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+}

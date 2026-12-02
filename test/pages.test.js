@@ -9,7 +9,7 @@ import vm from "node:vm";
 import { buildSite, loadData, eventLd, weekendKeys, timeText, dayKey, patchIndex, homeHead, LIMITS, isUpcoming, cityIndexable, admitPace, richness, PACE_ADMIT, parseOpeningHours, openingHoursSpec, hoursText, shopLd, loadCities, citiesBlock, CITIES_START, CITIES_END, NEARBY_KM, km as kmBetween, seoAttr, stateIndexable, makeCityLocator } from "../tools/gen-pages.js";
 import { buildEventPages } from "../tools/gen-event-pages.js";
 import { run as runExtras } from "../tools/gen-sitemap-extras.js";
-import { updateRegistry, redirectsText, parseRedirects, parseSitemap, readSitemapRows, REDIRECT_CAP } from "../tools/seo-lib.js";
+import { updateRegistry, redirectsText, parseRedirects, parseSitemap, readSitemapRows, REDIRECT_CAP, wordsOutside, MIN_WORDS } from "../tools/seo-lib.js";
 import { weekendWindow, inWindow } from "../tools/gen-weekend.js";
 import { slugOf } from "../tools/gen-cities.js";
 import { SITE_URL } from "../tools/site-url.js";
@@ -278,7 +278,7 @@ test("sitemap lists the home page, every city and brand page, with lastmod from 
   const sm = page(out, "sitemap.xml");
   const locs = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs[0], SITE_URL + "/");
-  assert.equal(locs.length, out.counts.indexable + out.counts.brands + out.counts.states + 2, "home, indexable cities, brands, state hubs and the /state/ index");
+  assert.equal(locs.length, out.counts.indexable + out.counts.brands + out.counts.states - out.counts.stateThin.length + 2, "home, indexable cities, brands, state hubs over the thin floor and the /state/ index");
   assert.ok(locs.includes(SITE_URL + "/city/nc/raleigh/"));
   assert.ok(locs.includes(SITE_URL + "/brand/moonbeematcha/"));
   assert.match(sm, /<lastmod>2026-11-25<\/lastmod>/);
@@ -622,14 +622,35 @@ test("state hubs: every city of the state in three lists, breadcrumb Home > Stat
   assert.match(h, /<h2>Every other city in North Carolina<\/h2>[\s\S]*Quietton/);
   const crumb = ldOf(h).find((x) => x["@type"] === "BreadcrumbList");
   assert.deepEqual(crumb.itemListElement.map((x) => x.name), ["Matcha Map", "North Carolina"]);
-  assert.ok(!/name="robots"/.test(h));
+  // five cities and two pop-ups earn an index by the counts, but the hub says too little: under the thin floor (rule 5) it stays noindex
+  assert.ok(wordsOutside(h) < MIN_WORDS, String(wordsOutside(h)));
+  assert.match(h, /name="robots" content="noindex,follow"/, "under the thin floor");
+  assert.match(h, /data-seo="u2 s\d+ c5 t"/);
+  assert.deepEqual(out.counts.stateThin, ["NC"]);
   const t = page(out, "state/tx/index.html");
   assert.match(t, /name="robots" content="noindex,follow"/, "no pop-up and no shop in the state");
+  assert.doesNotMatch(t, /data-seo="[^"]* t"/, "a hub the counts do not earn is not marked thin");
   assert.match(t, /href="\/city\/tx\/austin\/"/);
   const sm = page(out, "sitemap.xml");
-  assert.ok(sm.includes(SITE_URL + "/state/nc/") && !sm.includes("/state/tx/") && sm.includes(SITE_URL + "/state/</loc>"));
+  assert.ok(!sm.includes("/state/nc/") && !sm.includes("/state/tx/") && sm.includes(SITE_URL + "/state/</loc>"));
   assert.ok(page(out, "state/index.html").includes('href="/state/tx/"'));
   assert.equal(out.counts.states, 2);
+});
+
+test("state hubs under the thin floor are noindex and out of the sitemap, and come back on the run they earn the words", () => {
+  const evs = () => [ev({}), ev({ city: "Cary", lat: 35.79, lng: -78.78 })];
+  const thin = buildSite(data(evs()));
+  assert.match(page(thin, "state/nc/index.html"), /name="robots" content="noindex,follow"/);
+  assert.ok(!page(thin, "sitemap.xml").includes("/state/nc/"));
+  // the same pop-ups and forty more cities with a page: the hub now lists enough to be worth a search result
+  const extra = Array.from({ length: 40 }, (_, i) => ({ name: "Town" + i, state: "NC", pop: 500 + i, lat: 35 + i / 100, lng: -79 - i / 100, slug: "town" + i, tz: "America/New_York" }));
+  const full = buildSite(data(evs(), { cities: [...cities, ...extra] }));
+  const h = page(full, "state/nc/index.html");
+  assert.ok(wordsOutside(h) >= MIN_WORDS, String(wordsOutside(h)));
+  assert.ok(!/name="robots"/.test(h));
+  assert.match(h, /data-seo="u2 s\d+ c45"/);
+  assert.deepEqual(full.counts.stateThin, []);
+  assert.ok(page(full, "sitemap.xml").includes(SITE_URL + "/state/nc/"));
 });
 
 test("lastmod moves only when a page's body does (hash kept in data/pages-lastmod.json, not in the app's pages.json)", () => {

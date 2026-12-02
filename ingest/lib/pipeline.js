@@ -1,7 +1,8 @@
 // Shared by `npm run ingest` and `npm run watch`: RawItems -> candidates, then dedupe, geocode, merge, write.
 import fs from "node:fs";
 import { endedOccurrences, readSeries } from "./series.js";
-import { extract, richFields } from "./extract.js";
+import { extract, richFields, parseAddress } from "./extract.js";
+import { STATES } from "./tz.js";
 import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
 import { validationFor, gateEvents } from "./validate.js";
@@ -11,6 +12,22 @@ import { readerOf, readerOfRaw } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
+// raw.ocr_place (one line as the picture prints it) -> extract() place hints {address, city, state} | {venue} | {city, state}, or null.
+export function ocrPlaceHints(line) {
+  const t = String(line || "").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  const tail = (rest) => { const m = /^\s*,?\s*([A-Z][A-Za-z.'-]*(?:\s[A-Z][A-Za-z.'-]*){0,3}),?\s+([A-Z]{2})\b/.exec(rest); return m && STATES.includes(m[2]) ? { city: m[1], state: m[2] } : {}; };
+  const a = parseAddress(t);
+  if (a) return { address: a.address, ...(a.city && a.state ? { city: a.city, state: a.state } : {}) };
+  const grid = /^(\d{1,5}\s+[NSEW]\.?\s+\d{1,5}\s+[NSEW]\b\.?)(.*)$/.exec(t); // a Utah-style grid address, "125 W 7200 S"
+  if (grid) return { address: grid[1], ...tail(grid[2]) };
+  const v = /^(?:@|at\s+|location\s*:\s*|where\s*:\s*)(.+)$/i.exec(t);
+  if (v) { const venue = (t.startsWith("@") ? "@" : "") + v[1].replace(/[.,;:!]+$/, "").trim(); return venue.replace(/^@/, "") && !/^\d{1,2}(?::\d\d)?\s*(?:am|pm)?\b/i.test(venue) ? { venue } : null; } // never a time ("at 5pm")
+  const cs = /^([A-Z][A-Za-z .'-]+),\s*([A-Z]{2})(?:\s+\d{5}(?:-\d{4})?)?$/.exec(t);
+  if (cs && STATES.includes(cs[2])) return { city: cs[1].trim(), state: cs[2] };
+  return null;
+}
+
 // raw.ocr_menu in the event menu's shape, or [] (anything else is ignored).
 export const ocrMenuOf = (raw) => (Array.isArray(raw?.ocr_menu) ? [...new Set(raw.ocr_menu.filter((x) => typeof x === "string").map((x) => x.trim().toLowerCase()).filter((x) => x && x.length <= 40))].slice(0, 8) : []);
 
@@ -18,8 +35,13 @@ export const ocrMenuOf = (raw) => (Array.isArray(raw?.ocr_menu) ? [...new Set(ra
 export async function itemToCandidates(raw0, source, now, handle) {
   // A post whose picture was read (ocr-menus lane, ingest/lib/ocr.js: raw.validation "ocr", raw.ocr_text the trusted lines of the
   // picture) is read with its caption and those lines together; validate.js marks a date "ocr" only when raw.ocr.dates holds its day.
-  const raw = raw0.validation === "ocr" && raw0.ocr_text ? { ...raw0, text: [raw0.text, raw0.ocr_text].filter(Boolean).join("\n") } : raw0;
+  let raw = raw0.validation === "ocr" && raw0.ocr_text ? { ...raw0, text: [raw0.text, raw0.ocr_text].filter(Boolean).join("\n") } : raw0;
   let cands = extract(raw, { source, now });
+  // The place the post's picture prints (raw.ocr_place, ocr-menus lane: the trusted line with a street, a grid address, "City, ST 12345"
+  // or an @/at/location: venue), used only when the caption read gives no venue and no street: it becomes the place hint and the text is
+  // read again. A hashtag post dated by its caption or picture then has its printed place (validate.js).
+  const ocrHints = raw0.ocr_place && cands.length && cands.every((c) => !String(c.venue || "").trim() && !String(c.address || "").trim()) ? ocrPlaceHints(raw0.ocr_place) : null;
+  if (ocrHints) { raw = { ...raw, hints: { ...(raw.hints || {}), ...ocrHints } }; cands = extract(raw, { source, now }); }
   const ruleDays = new Set(cands.map((c) => String(c.start).slice(0, 10)));
   cands = await improve(cands, raw, { now });
   // validated_by (ingest/lib/validate.js, docs/VALIDATION.md): what prints this date, or the reason it is held for a person.

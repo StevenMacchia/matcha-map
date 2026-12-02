@@ -249,6 +249,11 @@ test("rule 8: robots.txt, the home page and _headers never block the home, the h
   assert.match(r8({ pages: { "state/nc": { noindex: true } } }).examples[0], /state\/nc: u2 s1 c6 says indexable, the page is noindex/);
   assert.equal(r8({ pages: { "state/nc": { seo: "u2 s1 c4", noindex: true } } }).ok, true, "fewer than 5 cities: noindex is the rule");
   assert.equal(r8({ pages: { "state/nc": { seo: "u2 s1 c4" } } }).ok, false);
+  // under the thin floor (" t", fewer than 150 words outside the boilerplate) an earned hub is noindex and out of the sitemap
+  const short = "<h1>Nevada</h1><p>" + words(120, "nv") + "</p>";
+  assert.equal(r8({ pages: { "state/nc": { seo: "u2 s1 c6 t", noindex: true, body: short } } }).ok, true);
+  assert.match(r8({ pages: { "state/nc": { seo: "u2 s1 c6 t", body: short } } }).examples[0], /u2 s1 c6 t says noindex, the page is indexable/);
+  assert.match(r8({ pages: { "state/nc": { seo: "u2 s1 c6 t", noindex: true } } }).examples[0], /marked under the thin floor, yet it has \d+ words/, "the mark must be true of the page");
 }));
 
 // ---- rule 9 ----

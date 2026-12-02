@@ -13,10 +13,9 @@ import { SITE_URL } from "./site-url.js";
 import { cityIndexable, stateIndexable, PACE_ADMIT } from "./gen-pages.js";
 import { checkSite } from "./check-jsonld.js";
 import { parseWorldSeo, worldIndexable, WORLD_HUB_MIN_CITIES } from "./world-lib.js";
-import { readState, writeState, readSitemapRows, isSitemapIndex, parseRedirects, hash12, hashInput, dayText, SITEMAP_SPLIT } from "./seo-lib.js";
+import { readState, writeState, readSitemapRows, isSitemapIndex, parseRedirects, hash12, hashInput, dayText, SITEMAP_SPLIT, stripBoilerplate, wordsOutside, MIN_WORDS } from "./seo-lib.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const MIN_WORDS = 150; // rule 5: words outside the boilerplate on an indexable city or state page
 export const FAQ_SHARE = 0.05; // rule 5: no FAQ answer on more than 5% of indexable pages
 export const PACE_LIMIT = PACE_ADMIT; // rule 9: the generator's cap on newly indexable city pages per run; the gate only reports against it
 export const FILE_LIMIT = 50000; // rule 6: URLs per sitemap file
@@ -28,33 +27,8 @@ const SECTION_LABEL = ["intro", "events", "shops", "brands", "nearby", "faq"];
 const attr = (html, re) => { const m = re.exec(html); return m ? m[1] : null; };
 export const isNoindex = (html) => /<meta name="robots" content="[^"]*noindex/i.test(html);
 
-// ---- boilerplate and words (rule 5) ----
-// Template text is excluded: head, script and style, header, footer, nav, every h2 and summary, and any element marked data-boiler.
-const BOILER_TAGS = new Set(["head", "script", "style", "header", "footer", "nav", "h2", "summary"]);
-const VOID = new Set(["img", "br", "hr", "input", "meta", "link"]);
-export function stripBoilerplate(html) {
-  const re = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g;
-  let out = "", last = 0, skip = null, depth = 0, m;
-  while ((m = re.exec(html))) {
-    const [all, close, name0, rest] = m, name = name0.toLowerCase();
-    if (skip === null) {
-      if (!close && (BOILER_TAGS.has(name) || /\sdata-boiler(\s|=|\/|$)/.test(" " + rest))) {
-        out += html.slice(last, m.index);
-        last = re.lastIndex;
-        if (!VOID.has(name) && !/\/$/.test(rest)) { skip = name; depth = 1; }
-      }
-    } else if (name === skip) {
-      if (!close) depth++; else if (--depth === 0) { skip = null; last = re.lastIndex; }
-    }
-  }
-  if (skip === null) out += html.slice(last);
-  return out;
-}
-export function wordsOutside(html) {
-  const body = (/<body[^>]*>([\s\S]*)<\/body>/i.exec(html) || [0, html])[1];
-  const text = stripBoilerplate(body).replace(/<[^>]*>/g, " ").replace(/&[a-z#0-9]+;/gi, " ");
-  return text.split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
-}
+// ---- boilerplate and words (rule 5): tools/seo-lib.js, shared with tools/gen-pages.js (a state hub under MIN_WORDS stays noindex) ----
+export { stripBoilerplate, wordsOutside, MIN_WORDS };
 export const faqAnswers = (html) => [...html.matchAll(/<details><summary>[\s\S]*?<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((m) => m[1]);
 
 // ---- the tree ----
@@ -253,12 +227,15 @@ function rule8(ctx) {
   try { home = fs.readFileSync(path.join(site, "index.html"), "utf8"); } catch { bad.push("site/index.html is missing"); }
   if (isNoindex(home)) bad.push("the home page carries noindex");
   try { if (/x-robots-tag:[^\n]*noindex/i.test(fs.readFileSync(path.join(site, "_headers"), "utf8"))) bad.push("site/_headers sets X-Robots-Tag noindex"); } catch { /* no headers file */ }
-  // a state hub with a pop-up or a shop is never noindex and is in the sitemap
+  // a state hub with a pop-up or a shop is never noindex and is in the sitemap, unless it is under the thin floor: " t" after its counts
+  // (fewer than MIN_WORDS words outside the boilerplate, which must be true of the page); it comes back on the run it earns the words
   const inMap = new Set(ctx.rows.map((r) => pathOfLoc(r.loc)));
   for (const p of ctx.pages.filter((x) => x.tree === "state" && x.key !== "state")) {
-    const m = /^u(\d+) s(\d+) c(\d+)$/.exec(p.seo || "");
+    const m = /^u(\d+) s(\d+) c(\d+)( t)?$/.exec(p.seo || "");
     if (!m) { bad.push(`${p.key}: no data-seo summary`); continue; }
-    const want = stateIndexable({ ups: +m[1], shops: +m[2], cities: +m[3] });
+    const thin = !!m[4], w = thin ? wordsOutside(p.html) : 0;
+    if (thin && w >= MIN_WORDS) bad.push(`${p.key}: marked under the thin floor, yet it has ${w} words outside the boilerplate`);
+    const want = stateIndexable({ ups: +m[1], shops: +m[2], cities: +m[3] }) && !thin;
     if (p.noindex === want) bad.push(`${p.key}: ${p.seo} says ${want ? "indexable" : "noindex"}, the page is ${p.noindex ? "noindex" : "indexable"}`);
     if (inMap.has(p.path) !== want) bad.push(`${p.key}: ${p.seo} says ${want ? "in" : "out of"} the sitemap, it is ${inMap.has(p.path) ? "in" : "out"}`);
   }

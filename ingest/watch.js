@@ -15,7 +15,8 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield, junkReason, isGenericTag } from "./lib/hashtags.js";
+import { findDates, refDate } from "./lib/extract.js";
 import { findCity, loadCities } from "./lib/cities.js";
 import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, usageLine, estimate, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
@@ -29,7 +30,7 @@ import website from "./adapters/website.js";
 import marketspread from "./adapters/marketspread.js";
 import manual from "./adapters/manual.js";
 import { recheckTiktok, recheckInstagram, loadBudget, saveBudget, budgetLine } from "./lib/sites/social-search.js";
-import graph, { creds, createRate, probeUsage, USAGE_CLEAR } from "./adapters/instagram-graph.js";
+import graph, { creds, createRate, probeUsage, USAGE_CLEAR, OWN_HANDLE } from "./adapters/instagram-graph.js";
 import { brandOf } from "./lib/names.js";
 import { buildBrands, writeBrands } from "./lib/enrich/brands.js";
 import { readLock, acquire } from "./lib/runlock.js";
@@ -153,6 +154,10 @@ async function main() {
   const known = new Set(readEvents().map((e) => e.id));
   const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
+  // Mention candidates: @handles in non-host accounts' own pop-up and event posts, added capped at the end of the run (wlib.addMentions).
+  const mentionFinds = [];
+  const today0 = refDate(now, "America/New_York");
+  const mentionRules = { known: knownHandles, own: OWN_HANDLE, junkReason, isGenericTag, hasMatcha, hasPopupIntent, dated: (t) => findDates(t, today0).length > 0 };
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
   const GUESS_CAP = +(env.WATCH_GUESS_CAP ?? 15); // guessed handles read per run; the rest wait so real brands get the hour's calls
   async function check(acc) {
@@ -220,6 +225,8 @@ async function main() {
       notes.set(acc.handle, `host: ${items.length} items, ${found} dated pop-ups (${brands.join(", ") || "none"}), ${hi.unnamed} matcha posts naming no brand`);
       return;
     }
+    // The @handles this account's pop-up and event posts name (collected here, added capped before the save).
+    if (acc.platform === "instagram" && !searchOnly) mentionFinds.push(...wlib.mentionsIn(acc, items, mentionRules));
     // An account that is not a source is written only when a post has a matcha term, pop-up intent and a place.
     const watchOnly = !real && !wlib.readNote(acc.notes);
     if (watchOnly) items = items.filter((r) => hasMatcha(r.text) && hasPopupIntent(r.text));
@@ -283,6 +290,10 @@ async function main() {
   info(`\n${pad("handle", 28)} ${pad("status", 9)} ${pad("hits", 5)} ${pad("next check", 17)} note`);
   for (const a of due.slice(0, 60)) info(`${pad("@" + a.handle, 28)} ${pad(a.status, 9)} ${pad(a.hits, 5)} ${pad((wlib.nextCheck(a, now) || "-").slice(0, 16).replace("T", " "), 17)} ${notes.get(a.handle) || ""}`);
   if (due.length > 60) info(`... and ${due.length - 60} more`);
+  { // mention candidates, capped (a dry run counts them and writes nothing)
+    const m = wlib.addMentions(wl, mentionFinds, { now, write: !dry });
+    info(`mentions: ${mentionFinds.length} new @handles in pop-up posts this run, ${m.added.length} added as candidates${m.added.length ? ` (${m.added.map((h) => "@" + h).join(", ")})` : ""}, ${m.waited} waiting for a later run`);
+  }
   if (dry) { info("(dry run: nothing written)"); return; }
   wlib.save(wl, { now });
   if (namesSet) fs.writeFileSync("data/sources.json", JSON.stringify(sources, null, 2) + "\n");

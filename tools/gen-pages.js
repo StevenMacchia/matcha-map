@@ -14,7 +14,7 @@ import { skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
 import { cityBodyEditorial } from "./city-editorial.js";
 import { mattieInline } from "./city-assets.js";
 import { drinkSvg, whatTheyPour, cleanDrink } from "./social/drinks.js";
-import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash } from "./seo-lib.js";
+import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
 import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -368,6 +368,9 @@ export function cityIndexable({ ups = 0, shops = 0, brandsWithPicture = 0, nearb
 // cities (DC, Hawaii) only repeats those city pages.
 export const STATE_MIN_CITIES = 5;
 export const stateIndexable = ({ ups = 0, shops = 0, cities = 0 } = {}) => (ups > 0 || shops > 0) && cities >= STATE_MIN_CITIES;
+// The thin floor (rule 5): a hub that earns an index by its counts but has fewer than MIN_WORDS words outside the boilerplate stays
+// noindex and out of the sitemap, with " t" after its counts in data-seo so the gate knows why; it comes back on the run it earns them.
+export const stateThin = (html) => wordsOutside(html) < MIN_WORDS;
 // A page waiting in the pace queue (below) carries " q" after its counts, so the gate knows its noindex is the queue's, not the data's.
 export const seoAttr = (c, queued = false) => `u${c.ups} s${c.shops} b${c.brandsWithPicture} n${c.nearbyCities}${queued ? " q" : ""}`;
 
@@ -695,7 +698,7 @@ function statePage(st, rows, x) {
   if (rest.length) body += `<section><h2>${withUps.length || withShops.length ? "Every other city" : "Every city"} in ${esc(name)}</h2>\n<ul class="pg-chips">\n${rest.map((r) => `<li>${link(r)}</li>`).join("\n")}\n</ul></section>\n`;
   const title = `Matcha pop-ups in ${name}: cities, this weekend and upcoming`;
   const ld = [crumbLd([["Matcha Map", SITE_URL + "/"], [name, canonical]])];
-  const args = { title, desc: clip(lead, 158), canonical, ld, noindex: !x.indexable, seo: `u${U} s${S} c${rows.length}` };
+  const args = { title, desc: clip(lead, 158), canonical, ld, noindex: !x.indexable || !!x.thin, seo: `u${U} s${S} c${rows.length}${x.thin ? " t" : ""}` };
   const plain = shell({ ...args, body });
   if (!x.v2) return { html: plain, legacy: null, lastDay: x.lastDay };
   // the new look: the same words and links, a hero with the drawn skyline, the lists as sections of chips
@@ -855,7 +858,7 @@ export function buildSite(d) {
 
   const drinks = new Map(), EH = editorialHelpers(d, drinks);
   const v2On = (key) => d.v2 === true || (d.v2 instanceof Set && d.v2.has(key.slice(5))); // key is "city/nc/raleigh"
-  const tally = { indexable: 0, noindex: 0, queued: 0, admitted: 0, byState: {} };
+  const tally = { indexable: 0, noindex: 0, queued: 0, admitted: 0, byState: {}, stateThin: [] };
   const stateRows = new Map();
   const prep = []; // every city's data first, so the pace queue can rank the newly earned pages before any page is built
   for (const c of cities) {
@@ -949,9 +952,13 @@ export function buildSite(d) {
   const byName = (a, b) => (STATE_NAMES[a[0]] || a[0]).localeCompare(STATE_NAMES[b[0]] || b[0]);
   for (const [st, rows] of [...stateRows].sort(byName)) {
     const U = rows.reduce((n, r) => n + r.ups.length, 0), S = shopsByState.get(st) || 0;
-    const indexable = stateIndexable({ ups: U, shops: S, cities: rows.length });
+    const earned = stateIndexable({ ups: U, shops: S, cities: rows.length });
     const shopNames = S && S <= 3 ? shops.filter((s) => s.state === st).map((s) => (s.city ? `${s.name} in ${s.city}` : s.name)) : [];
-    const pg = statePage(st, rows, { v2: d.v2 === true, shopCount: S, shopNames, indexable, lastDay: newestDay(rows.flatMap((r) => r.ups.map((x) => x.e)), lastmod) });
+    const sx = { v2: d.v2 === true, shopCount: S, shopNames, indexable: earned, lastDay: newestDay(rows.flatMap((r) => r.ups.map((x) => x.e)), lastmod) };
+    let pg = statePage(st, rows, sx);
+    const thin = earned && stateThin(pg.html); // the words are the body's, the same with or without noindex
+    if (thin) { pg = statePage(st, rows, { ...sx, thin }); tally.stateThin.push(st); }
+    const indexable = earned && !thin;
     const s = stamp("state/" + st.toLowerCase(), pg.html, pg.lastDay, pg);
     files.set(stateHref(st) + "index.html", s.html);
     if (indexable) urls.push({ loc: `${SITE_URL}/${stateHref(st)}`, lastmod: s.lm });
@@ -983,7 +990,7 @@ export function buildSite(d) {
   files.set("data/pages.json", JSON.stringify(pagesIndex));
   files.set("robots.txt", robots);
   const nCity = [...files.keys()].filter((p) => p.startsWith("city/")).length;
-  return { files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
+  return { files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
 }
 
 // ---- home head (between the markers in site/index.html) ----
@@ -1072,5 +1079,5 @@ export function run({ root = ROOT, now = new Date() } = {}) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const o = run();
-  console.log(`pages: ${o.counts.cities} city pages, ${o.counts.brands} brand pages, ${o.urls.length} sitemap urls, ${(o.counts.bytes / 1048576).toFixed(2)} MB; pace: ${o.counts.admitted} newly indexable admitted, ${o.counts.queued} earned and waiting`);
+  console.log(`pages: ${o.counts.cities} city pages, ${o.counts.brands} brand pages, ${o.urls.length} sitemap urls, ${(o.counts.bytes / 1048576).toFixed(2)} MB; pace: ${o.counts.admitted} newly indexable admitted, ${o.counts.queued} earned and waiting; state hubs under the thin floor (noindex): ${o.counts.stateThin.length ? o.counts.stateThin.join(", ") : "none"}`);
 }

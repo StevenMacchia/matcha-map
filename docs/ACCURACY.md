@@ -307,3 +307,70 @@ Validation-gate's time-override contract had not landed at this rung (its branch
 **19. A printed range does not validate its days.** `descriptionDates` skips dates that come from a range (`!d.range`), so "pouring matcha December 3–5" holds all three rows although the caption names them. A range of up to about a week with both ends printed is an explicit list of days (validation-gate).
 
 **20. Hashtag rows get a US city that the post does not support.** The "huttvalley" post (Upper Hutt, New Zealand; its place "Brewtown Farmers Market") became Wellington, Florida, most likely from a "Wellington" in its text matched against US city names; the "bblsociety-satx" posts (SATX is San Antonio) became Austin. The exact path was not traced. A hashtag row's city should come from a printed address or the poster's own account record, and a post that names a place outside the US is not a US event (validation-gate, hashtags).
+
+## Rung 5, 2026-12-02: time fixes written
+
+The 8 time fixes of rung 4 are now in `data/overrides.json`, in the shape of validation-gate's time overrides (commit c124877be on claude/validation-gate-588654: `{"<id>": {"start", "end", "all_day": false, "why", "validated_from"}}`, applied by `write.js applyTimeOverrides` only with a why and an http(s) `validated_from`, and only when the end falls after the start): 307c4fc83a42, c49ef320b364, 1a0db8889222, c63cc78bbb0c (stored all day; the Eventbrite page prints a time) and e9404d7e248f, 0d840c84643f, b66a73e2858b, 43aeff9a1f1a (Dream Tea NYC rows that ended at their start). Run through that function on main's `data/events.json` of 2026-12-02, all 8 rows take the page's times. **They take effect when the gate ships**: until `applyTimeOverrides` is on main, the writer ignores these fields.
+
+## Closing summary
+
+**Audited.** 418 upcoming events (main's `data/events.json`, 2026-12-01), then the 191 that stayed published (rung 3) and the 98 the gate held on 2026-12-02 (rung 4). Every finder page was read with the project fetcher; no Instagram, Facebook or TikTok page was opened; captions came only from what the data stores.
+
+**Where the 418 stand now** (by `data/overrides.json` on this branch):
+
+| | events |
+|---|---|
+| kept, `validated_by: "finder"` | 56 |
+| kept, `validated_by: "caption"` | 32 |
+| kept, `ocr` or `manual` | 0 |
+| dropped | 255 |
+| unchecked or held (no stored text prints the day; the gate holds them until a fresh read of the post does) | 75 |
+
+Two more drops fall outside the 418 (rows that arrived later: a MatchaFest giveaway post, and a New Zealand post filed in Florida). In all, this audit wrote 257 event drops, 8 `series:<id>` blocks, 11 city fixes, 6 hand validations and 8 time fixes.
+
+**Dropped, by cause (the 255):**
+
+| cause | events |
+|---|---|
+| series projection from a standing weekly schedule (Seattle newsletter 76, KQED 12, Central Matcha 5, HerCafe 3) | 96 |
+| class or workshop | 40 |
+| fitness class with matcha | 30 |
+| social, brunch, game-night or networking event | 14 |
+| duplicate of a published row | 20 |
+| wrong place (another stop's venue, wrong city, wrong vendor match, wrong country) | 19 |
+| not a pop-up post (sale, giveaway, menu deadline, a collaboration's last day) | 8 |
+| recipe measure or rating read as a date | 7 |
+| not a matcha pop-up (matcha only on a venue's regular menu) | 6 |
+| old post re-dated into 2027 | 5 |
+| date not on the source (moved listing, edited caption, a finder with no dates) | 5 |
+| opening hours turned into events | 3 |
+| not open to the public | 2 |
+
+**Systemic causes and who fixed them** (as of 2026-12-02; "gate" is claude/validation-gate-588654, "brand-socials" is claude/brand-socials-6ffcb9):
+
+| # | cause | fixed by |
+|---|---|---|
+| 1 | open-ended weekly series published as dates | gate: stored series dates count as projections and are held (0b9a7b375, 6a4e8a387); this file blocks the 8 series |
+| 2 | a multi-stop post gives every date the first stop's venue | gate: each date takes its nearest place (bc3e5b88c) |
+| 3 | recipe measures and ratings read as dates | gate (bc3e5b88c) |
+| 4 | old posts re-dated (no post time; stale-year check from first_seen) | gate: year from the shortcode, stale check from the post (bc3e5b88c) |
+| 5 | sales, giveaways and menu deadlines become events | gate (bc3e5b88c) |
+| 6 | opening hours read as weekday dates | gate (bc3e5b88c) |
+| 7, 17 | ma.to city is the metro, not the venue's town | brand-socials: ma.to town from the street line (4f8b915e4) |
+| 8 | a moved listing keeps its old date | gate: an event page that no longer prints a held row's day removes it (bc3e5b88c) |
+| 9 | events keep no caption text | gate: `source_text` kept with each event (6a4e8a387) |
+| 10 | hashtag words as brands; hashtag copies of a brand's own row | duplicates: gate's cross-source fold (f183ddadd); the hashtag-word brand itself is still open |
+| 11 | a foreign street read as a US city | open |
+| 12 | brand posts published as `caption` without a printed date | gate (6a4e8a387) |
+| 13 | hand validations not applied by the report | gate (6a4e8a387) |
+| 14 | finders publish classes, fitness and social events | gate: one NOT_POPUP_WORDS list (8138dbf9b) |
+| 15 | one event kept once per source | gate: fold same minute and street, keep the finder row (f183ddadd) |
+| 16 | Eventbrite rows lose their times | brand-socials: times from the event page (4f8b915e4); the 8 rows here by time override (gate c124877be) |
+| 18 | an edited caption leaves the old date | open (reported to the gate) |
+| 19 | a printed range does not validate its days | open (reported to the gate) |
+| 20 | hashtag rows get a US city the post does not support | open (reported to the gate) |
+
+**For a person to review:**
+- **The 84 class, fitness and social drops of rung 3** (40 classes and workshops, 30 fitness classes with matcha, 14 social, brunch or networking events). They follow the command center's definition of a pop-up (a matcha seller serving whoever walks up); Steven's earlier rule was that every matcha event shows. Each is its own `drop` entry whose `why` begins with "a ticketed class or workshop", "a fitness class" or "a social, brunch"; deleting those entries brings them back.
+- **The 12 Alma Matcha rows** (one Nov 24 post, "12 days. 12 reasons to come together", spread over Dec 1 to 13 at The Atelier, Fort Lauderdale). Held as a range; Dec 12 is the one day missing, which fits a list of 12 dated events, and Luma prints two of them on their own (the Dec 4 vinyl bar and the Dec 13 Motor Co., both published). Only the post itself can say which days are real.
+- **The 16 rows that rest on a printed run** rather than the exact day (Caribe & Co at the SoWa Christmas Market, Nov 20 to Dec 27; Glimpse Matcha's Pearl District storefront, Nov 13 to Dec 31; More Than Matcha x GATO at Westfield Century City, Nov 21 to Dec 27): kept in rung 1; the gate now holds most of them (a printed run is not this exact day), and a strict reading drops the rest.

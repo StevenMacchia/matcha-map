@@ -283,3 +283,26 @@ html.fadein:not(.open-go) #map { animation: mm-show 0s 2.6s forwards; }
   .mm-row .mm-rn { flex-wrap: wrap; white-space: normal; row-gap: 2px; }
   .mm-row .mm-rname { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
 }
+
+/* The one-time nudge to the filters (app.js, 2026-12-01): a low card, Mattie pointing up toward Show, one line and two
+   answers. Phones: just above the sheet's handle, full width, the tour pill stepping aside while it is up. Desktop: the
+   map's bottom-left corner. Motion only under prefers-reduced-motion: no-preference (and not in calm mode): Mattie slides
+   in, then the card leans toward Show twice. */
+.nudge { position: absolute; z-index: 520; left: 12px; right: 12px; bottom: calc(var(--peek) + 60px); /* above the attribution (i) */
+  padding: 10px 12px 8px 76px; border-radius: var(--r-card); background: var(--panel); box-shadow: var(--e2); }
+.nudge-m { position: absolute; left: 10px; top: -24px; display: block; width: 60px; height: 60px; } /* standing on the card edge */
+.nudge-m svg { display: block; width: 100%; height: 100%; transform: scaleX(-1) rotate(16deg); } /* m-point points right; mirrored and tilted, his arm reaches up-left toward Show */
+.nudge-t { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+.nudge-a { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.nudge-go { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--pill); background: var(--deep); color: var(--canvas); font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+.nudge-no { min-height: 40px; color: var(--muted); }
+body.nudging .tour-btn { visibility: hidden; }
+@media (min-width: 900px) { .nudge { right: auto; bottom: 16px; left: 16px; width: 340px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nudge.nudge-in { animation: nudge-up .38s var(--soft) both, nudge-lean .5s ease-in-out 1.2s 2; }
+  .nudge.nudge-in .nudge-m { animation: nudge-slide .5s var(--soft) .1s both; }
+}
+@keyframes nudge-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes nudge-lean { 0%, 100% { transform: none; } 50% { transform: translate(-3px, -6px); } }
+@keyframes nudge-slide { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+html.rm .nudge, html.rm .nudge-m { animation: none !important; }
