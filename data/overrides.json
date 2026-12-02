@@ -617,7 +617,9 @@
   "ddc69ea15f3d": {
     "city": "Washington",
     "state": "DC",
-    "why": "After School Coffee House 2026-12-13: the caption is about Jones Road Beauty's Georgetown store (3207 M St NW, Washington; ma.to)"
+    "validated_by": "finder",
+    "validated_from": "https://ma.to/event/jones-road-georgetown-grand-opening-13-dec-2026",
+    "why": "After School Coffee House Dec 13: ma.to prints Jones Road Grand Opening, Dec 13, 12:00 to 14:00, Jones Road Beauty, 3207 M St NW, Washington (Georgetown), not Arlington, VA"
   },
   "0907e06b72c8": {
     "drop": true,
@@ -1003,5 +1005,14 @@
   "ad810f67cbbb": {
     "drop": true,
     "why": "Shōgun Matcha at Momoko Mart Dec 5, 12 and 20: those are the Nobu Hotel Atlanta lobby dates with the same hours (Nobu's post: Dec 5, Dec 12, Dec 20); the December post names several stops and every date got Momoko Mart"
+  },
+  "6b3b94dd29a8": {
+    "validated_by": "caption",
+    "validated_from": "https://www.instagram.com/p/DgYr9EMlArQ/",
+    "why": "Houston Dec 5: the brand post of Dec 1 opens \"We are back on December 5th at solidcore The Woodlands\" (date and place in the caption)"
+  },
+  "6b2e645ce7fd": {
+    "drop": true,
+    "why": "Sistahs'Sweets Dec 12 (Baltimore): its finder, ma.to/venue/sistahsweets, says \"No dates announced\", and the post (Oct 29) is \"2nd LOCATION?!\", a cupcake shop announcing a second shop, not a dated pop-up"
   }
 }
