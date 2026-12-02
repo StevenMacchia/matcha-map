@@ -18,6 +18,7 @@ import { ldEvents, ldToRaw, siteBudget, gate, finish, skipped, CAP, hasMatcha, p
 import { cityOf } from "../cities.js";
 import { UA } from "../fetch.js";
 import zlib from "node:zlib";
+import { pacedPages } from "../../adapters/eventbrite.js";
 import fs from "node:fs";
 
 export const name = "eventbrite";
@@ -101,18 +102,31 @@ export async function discover(ctx) {
   const cur = plan.finish();
   const rows = [...pending.entries()].sort((a, z) => String(a[1].ld.startDate).localeCompare(String(z[1].ld.startDate)));
   const raws = [];
-  let eventPages = 0;
+  let eventPages = 0, waiting = 0;
+  // Event pages are paced (pacedPages in ingest/adapters/eventbrite.js: one every 4 s after a network read, at most 40 a run, none after a
+  // 429): read at one a second, Eventbrite answered 429 after 42 fetches and 28 events went onto the map all-day from the date-only listing
+  // (audit cause 16, 2026-12-01). A hit whose page is not read this run is kept from the listing (all-day) only when it is within 3 days;
+  // a later one waits for a run that reads its page, soonest first.
+  const pages = pacedPages({ get: (u) => b.get(u) });
+  const soon = (ctx.now || new Date()).getTime() + 3 * 86400000;
   for (const [url, p] of rows) {
-    let raw = null;
+    let raw = null, read = false;
     if (!b.st.stopped && b.left() > 0) {
-      const r = await b.get(url);
-      if (r.ok) { eventPages++; raw = parseEventPage(r.text, url, p.city); }
+      const r = await pages.get(url);
+      if (r.ok) { eventPages++; read = true; raw = parseEventPage(r.text, url, p.city); }
+      // a recurring event's page can show another date of the series (Metanoia Toolbox: listed Dec 15, page Dec 22): the page counts
+      // only for the listing's day; otherwise the listing's date stands (all-day), since no later read will match either
+      const day = String(p.ld.startDate || "").slice(0, 10);
+      if (raw && /^\d{4}-\d{2}-\d{2}$/.test(day) && String(raw.hints.start || "").slice(0, 10) !== day) raw = null;
     }
-    raw = raw || ldToRaw(p.ld, url, { cityHint: p.city });
+    if (!raw) {
+      if (!read && Date.parse(String(p.ld.startDate || "").slice(0, 10)) > soon) { waiting++; continue; }
+      raw = ldToRaw(p.ld, url, { cityHint: p.city });
+    }
     if (raw) raws.push(raw);
   }
   const out = finish(name, raws, sources);
-  return { ...out, stats: { cities: plan.batch.length, seeded, cursor: cur.cursor, skippedCities: cur.skipped, listings, hits: rows.length, eventPages, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
+  return { ...out, stats: { cities: plan.batch.length, seeded, cursor: cur.cursor, skippedCities: cur.skipped, listings, hits: rows.length, eventPages, waiting, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
 }
 
 export default { name, host, discover };

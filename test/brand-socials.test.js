@@ -116,6 +116,49 @@ test("page readers: ma.to venue, Luma calendar and event, Eventbrite organizer",
   assert.equal(cl("https://flow.page"), null, "a link-in-bio platform's home page is no one's page");
 });
 
+// Audit cause 16 and 17, on real pages (test/fixtures/brand-socials-pages.json: the ld+json blocks of the pages, read 2026-12-02).
+const PAGES = JSON.parse(fs.readFileSync("test/fixtures/brand-socials-pages.json", "utf8")).pages;
+
+test("cause 16: Eventbrite times come from the event page when the organizer blob or the listing lacks them", async () => {
+  const eb = await import("../ingest/adapters/eventbrite.js");
+  // Dream Tea NYC's blob says 11:00 to 11:00; its page says 11:00 to 13:00
+  assert.deepEqual(eb.ldTimes(PAGES.eb_dreamtea.html), { start: "2026-12-03T11:00:00-05:00", end: "2026-12-03T13:00:00-05:00" });
+  // Matcha Clouds was on the map all-day from the date-only listing; its page has 17:00
+  assert.equal(eb.ldTimes(PAGES.eb_matchaclouds.html).start, "2026-11-24T17:00:00-05:00");
+  const blob = { name: "Dream Tea NYC in Columbus Circle Holiday Market", url: PAGES.eb_dreamtea.url, start_date: "2026-12-03", start_time: "11:00:00", end_date: "2026-12-03", end_time: "11:00:00", timezone: "America/New_York", primary_venue: { name: "Columbus Circle", address: { city: "New York", region: "NY" } } };
+  assert.ok(eb.needsPage(blob) && !eb.needsPage({ ...blob, end_time: "13:00:00" }));
+  assert.equal(eb.eventToItem(blob).hints.end, null, "an end equal to the start is no end");
+  const html = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { upcomingEvents: [blob] } })}</script>`;
+  const fetcher = { get: async (u) => ({ ok: true, status: 200, text: u === PAGES.eb_dreamtea.url ? PAGES.eb_dreamtea.html : html }) };
+  const [it] = await eb.default.fetch({ id: "dream-tea-nyc", kind: "tea-brand", brand: "Dream Tea NYC", schedule_url: "https://www.eventbrite.com/o/dream-tea-nyc-115792355101" }, { fetcher, now: new Date("2026-12-02T12:00:00Z") });
+  assert.equal(it.hints.start, "2026-12-03T11:00:00-05:00");
+  assert.equal(it.hints.end, "2026-12-03T13:00:00-05:00");
+  // the pace: a cap a run, a stop after a 429, no wait after a cached or fake read
+  const seen = [];
+  const p = eb.pacedPages({ get: async (u) => { seen.push(u); return { ok: u !== "c", status: u === "c" ? 429 : 200, text: "" }; } }, { gapMs: 10, cap: 5 });
+  for (const u of ["a", "b", "c", "d"]) await p.get(u);
+  assert.deepEqual(seen, ["a", "b", "c"]);
+});
+
+test("cause 17: a ma.to town comes from the street line, the metro locality is only the fallback", async () => {
+  const { streetPlace, ldPlace, eventToRaw } = await import("../ingest/adapters/mato.js");
+  const { parseEventPage } = await import("../ingest/lib/mato-city.js");
+  const { jsonLd } = await import("../ingest/lib/html.js");
+  assert.deepEqual(streetPlace("1283 NW Maynard Rd, Cary, NC"), { city: "Cary", state: "NC" });
+  assert.deepEqual(streetPlace("9639 E Stockton Blvd, Elk Grove, CA 95624"), { city: "Elk Grove", state: "CA" });
+  assert.equal(streetPlace("Main St, CA"), null);
+  assert.equal(ldPlace({ name: "X", address: { streetAddress: "", addressLocality: "Raleigh" } }).city, "Raleigh", "no street line: the locality");
+  for (const [k, city, state, metro] of [["mato_amato", "Cary", "NC", "Raleigh"], ["mato_mellobun", "Elk Grove", "CA", "Sacramento"]]) {
+    const ld = jsonLd(PAGES[k].html).find((x) => x["@type"] === "Event");
+    assert.equal(ld.location.address.addressLocality, metro, "the page's locality is the metro");
+    const raw = eventToRaw(ld, PAGES[k].url);
+    assert.equal(raw.hints.city, city);
+    assert.equal(raw.hints.state, state);
+    assert.match(raw.hints.address, /^\d+ /);
+    assert.equal(parseEventPage(PAGES[k].html).city, city);
+  }
+});
+
 const SRC = [{ id: "rocky", brand: "Rocky", home_city: "LA", home_state: "CA", instagram: "rockysmatcha", tiktok: null, website: "https://www.rockysmatcha.com", schedule_url: "https://ma.to/venue/rockysmatcha", active: true, added: "2026-11-22", verified: "2026-11-22" }];
 const ACC = [
   { handle: "rockysmatcha", platform: "instagram", source_id: "rocky", status: "watching", hits: 3, graph_checked_at: "2026-11-30T10:00:00Z", website: "http://rockysmatcha.com", bio: "TikTok @rockys" },
