@@ -3,12 +3,12 @@
 // drawing. tools/view-shot.js opens the map at the city (?at=lat,lng,zoom), the MAP_ONLY expression hides everything but the map, and
 // the shot is 540x675 CSS pixels at 2x (1080x1350, labels sharp on a phone) saved as WebP under site/city-crops/<st>/<slug>.webp.
 //
-// Which pins: the live map as a visitor lands on it. Since 2026-12-01 it shows pop-ups and the dedicated matcha places by default
-// (site/app.js FILTER_DEFAULT; the cafés that also pour matcha are a switch), so the shot shows those, and a pop-up that fails
-// validated(event) (ingest/lib/validated.js, the owner's rule) is hidden on it. The frame fits what is both on that map and listed on
-// the city page (verified dedicated shops, tools/gen-pages.js; validated pop-ups) within 14 km (26 km when fewer than three are that
-// close). A city with none of those gets no crop (a crop it had is removed) and keeps the drawn map of what its page lists, so the hero
-// never shows a map of places the page says are not there (Boise, 2026-12-01) or an empty one (Raleigh's cafés, off by default).
+// Which pins: the live map with its "Also show cafés with matcha on the menu" switch on (the owner, 2026-12-01: "I like the view that
+// shows cafés with matcha, but they CAN'T be chain cafés"). The map itself leaves chain cafés out (shop rows with chain: true,
+// tools/mark-chains.js), and a pop-up that fails validated(event) (ingest/lib/validated.js) is hidden on the shot. The frame fits what
+// the city page lists (verified shops that are not chains, tools/gen-pages.js; validated pop-ups) within 14 km (26 km when fewer than
+// three are that close). A city that lists none of them gets no crop (a crop it had is removed) and keeps the drawn map, so the hero
+// never shows a map of places the page says are not there (Boise, 2026-12-01).
 //
 // Cache: data/city-crops.json keeps, per city, a hash of its pin set and view. A run retakes only the cities whose hash moved or whose
 // file is missing, the most populous first, at most --max a run (the nightly cap). Cities outside --top, or never taken, keep the
@@ -39,7 +39,7 @@ export const keyOf = (c) => `${c.state.toLowerCase()}/${c.slug}`;
 // copied into a picture we host. Drawn pins stay, and so does a shop's own-site picture under /img/shops/.
 // /img/shops/ is a shop's own picture from its own site, hosted here and shown on the page with its credit (docs/IMAGES.md).
 export const DRAWN = /^(\/(art|icons|city-assets|img\/shops)\/|data:image\/svg|\/[^?#:]*\.svg([?#]|$))/;
-export const mapOnly = (hide) => `(async()=>{const hide=${JSON.stringify(hide)};if(hide.length){const sh=new CSSStyleSheet();sh.replaceSync(hide.map(k=>'.maplibregl-marker[data-key="'+k+'"]').join(",")+"{visibility:hidden!important}");document.adoptedStyleSheets=[...document.adoptedStyleSheets,sh]}const m=window.__matcha.map,c=m.getContainer();let e=c;while(e&&e!==document.body){[...(e.parentElement?e.parentElement.children:[])].forEach(s=>{if(s!==e)s.style.setProperty("visibility","hidden","important")});e=e.parentElement}c.style.cssText+=";position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;z-index:99999!important";document.querySelectorAll(".maplibregl-ctrl").forEach(x=>x.style.display="none");m.resize();await new Promise(r=>setTimeout(r,4500));const drawn=${DRAWN.toString()},own=u=>drawn.test(String(u||"").replace(location.origin,""));let pics=0;document.querySelectorAll(".maplibregl-marker").forEach(k=>{const bad=[...k.querySelectorAll("img")].some(i=>!own(i.getAttribute("src")||i.getAttribute("data-pic")))||[...k.querySelectorAll("*")].some(x=>{const b=getComputedStyle(x).backgroundImage;return b&&b!=="none"&&/url\\(/.test(b)&&!own((/url\\("?([^")]+)/.exec(b)||[])[1])});if(bad){k.style.setProperty("visibility","hidden","important");pics++}});await new Promise(r=>setTimeout(r,300));return {z:m.getZoom(),pics,n:[...document.querySelectorAll(".maplibregl-marker")].filter(x=>getComputedStyle(x).visibility!=="hidden").length}})()`;
+export const mapOnly = (hide) => `(async()=>{const sv=document.getElementById("show-serves");if(sv&&!sv.checked){sv.checked=true;sv.dispatchEvent(new Event("change",{bubbles:true}))}const hide=${JSON.stringify(hide)};if(hide.length){const sh=new CSSStyleSheet();sh.replaceSync(hide.map(k=>'.maplibregl-marker[data-key="'+k+'"]').join(",")+"{visibility:hidden!important}");document.adoptedStyleSheets=[...document.adoptedStyleSheets,sh]}const m=window.__matcha.map,c=m.getContainer();let e=c;while(e&&e!==document.body){[...(e.parentElement?e.parentElement.children:[])].forEach(s=>{if(s!==e)s.style.setProperty("visibility","hidden","important")});e=e.parentElement}c.style.cssText+=";position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;z-index:99999!important";document.querySelectorAll(".maplibregl-ctrl").forEach(x=>x.style.display="none");m.resize();await new Promise(r=>setTimeout(r,4500));const drawn=${DRAWN.toString()},own=u=>drawn.test(String(u||"").replace(location.origin,""));let pics=0;document.querySelectorAll(".maplibregl-marker").forEach(k=>{const bad=[...k.querySelectorAll("img")].some(i=>!own(i.getAttribute("src")||i.getAttribute("data-pic")))||[...k.querySelectorAll("*")].some(x=>{const b=getComputedStyle(x).backgroundImage;return b&&b!=="none"&&/url\\(/.test(b)&&!own((/url\\("?([^")]+)/.exec(b)||[])[1])});if(bad){k.style.setProperty("visibility","hidden","important");pics++}});await new Promise(r=>setTimeout(r,300));return {z:m.getZoom(),pics,n:[...document.querySelectorAll(".maplibregl-marker")].filter(x=>getComputedStyle(x).visibility!=="hidden").length}})()`;
 
 const kmBetween = (a, b) => Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 111 * Math.cos((b.lat * Math.PI) / 180));
 // Web Mercator with 512 px tiles (MapLibre), in world units (0 to 1).
@@ -67,7 +67,7 @@ export function viewBounds(at, { w, h } = VIEW, slack = 40) {
 }
 // The city's pins and view, and the hash that says when the shot is out of date: every shop and upcoming pop-up the frame takes in.
 export function planCity(c, shops, events) {
-  const all = [...shops.filter((s) => s.core !== false).map((s) => ({ k: "s:" + s.id, lat: s.lat, lng: s.lng, ok: s.ok })), ...events.map((e) => ({ k: "e:" + e.id, lat: e.lat, lng: e.lng, ok: e.ok }))].filter((p) => isFinite(p.lat) && isFinite(p.lng));
+  const all = [...shops.filter((s) => !s.chain).map((s) => ({ k: "s:" + s.id, lat: s.lat, lng: s.lng, ok: s.ok })), ...events.map((e) => ({ k: "e:" + e.id, lat: e.lat, lng: e.lng, ok: e.ok }))].filter((p) => isFinite(p.lat) && isFinite(p.lng));
   const near = (r) => all.filter((p) => kmBetween(p, c) <= r && p.ok !== false);
   let pts = near(14); if (pts.length < 3) pts = near(26);
   if (!pts.length) return null;
@@ -82,7 +82,7 @@ export function loadInputs(root = ROOT, now = Date.now()) {
   const read = (f) => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
   const cj = read("data/cities.json"), cities = (Array.isArray(cj) ? cj : cj.cities).filter((c) => c.slug && c.state && isFinite(c.lat));
   // every field of every shop (the slim site/data/shops.json carries no "verified"), as tools/gen-pages.js reads them
-  const shops = (readSiteShops(root).shops || []).filter((s) => isFinite(s.lat) && isFinite(s.lng)).map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, ok: !!s.verified, core: s.tier === "shop" }));
+  const shops = (readSiteShops(root).shops || []).filter((s) => isFinite(s.lat) && isFinite(s.lng)).map((s) => ({ id: s.id, lat: s.lat, lng: s.lng, ok: !!s.verified && !(s.chain && s.tier !== "shop"), chain: !!s.chain && s.tier !== "shop" }));
   const events = (read("site/data/events.json").events || []).filter((e) => e.status !== "past" && isFinite(e.lat) && isFinite(e.lng) && !e.approx && Date.parse(e.end || e.start) >= now - 864e5).map((e) => ({ id: e.id, lat: e.lat, lng: e.lng, ok: validated(e) }));
   return { cities, shops, events };
 }
@@ -90,7 +90,10 @@ const readManifest = (root = ROOT) => { try { return JSON.parse(fs.readFileSync(
 // The cities to take this run: the --top most populous, the ones whose hash moved or file is missing, at most --max.
 // out.stale: cities in the manifest that now have nothing listed to show; their crop goes.
 export function due({ cities, shops, events }, manifest, { top = 300, max = 150, only = null, force = false, root = ROOT } = {}) {
-  const pool = only ? cities.filter((c) => only.includes(keyOf(c))) : [...cities].sort((a, b) => (b.pop || 0) - (a.pop || 0)).slice(0, top);
+  // the most populous --top, and every city that already has a crop (taken by hand with --only, such as the Triangle towns), so a
+  // crop is never left to go stale; --only takes just those cities
+  const ranked = [...cities].sort((a, b) => (b.pop || 0) - (a.pop || 0)), head = new Set(ranked.slice(0, top));
+  const pool = only ? cities.filter((c) => only.includes(keyOf(c))) : ranked.filter((c) => head.has(c) || manifest[keyOf(c)]);
   const out = [];
   out.stale = [];
   for (const c of pool) {

@@ -59,7 +59,9 @@ test("a night retakes only what changed or is missing, the most populous first, 
   assert.equal(due(inputs, manifest, { top: 3, max: 9, root }).length, 0, "nothing moved: nothing to take");
   manifest["nc/mid"].hash = "old";
   assert.deepEqual(due(inputs, manifest, { top: 3, max: 9, root }).map((j) => j.key), ["nc/mid"]);
-  assert.deepEqual(due(inputs, manifest, { top: 1, max: 9, root }).map((j) => j.key), [], "outside the top: not taken");
+  assert.deepEqual(due(inputs, manifest, { top: 1, max: 9, root }).map((j) => j.key), ["nc/mid"], "outside the top but already cropped: kept fresh");
+  delete manifest["nc/mid"];
+  assert.deepEqual(due(inputs, manifest, { top: 1, max: 9, root }).map((j) => j.key), [], "outside the top and never cropped: not taken");
   fs.rmSync(root, { recursive: true, force: true });
 });
 

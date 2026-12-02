@@ -28,5 +28,5 @@ test("the fonts are the cut-down files, small enough for a phone page, and the m
   for (const m of css.matchAll(/transition:\s*([^;]+);/g)) for (const part of m[1].split(/,(?![^(]*\))/)) assert.match(part.trim(), /^(opacity|transform|clip-path|color|text-decoration-color|background-color|height|content-visibility|none)\b/, part);
   assert.match(css, /prefers-reduced-motion: reduce/);
   const js = lf(fs.readFileSync("site/city-assets/reveal.js", "utf8"));
-  assert.match(js, /prefers-reduced-motion: reduce/); assert.ok(js.length < 1500);
+  assert.match(js, /prefers-reduced-motion: reduce/); assert.ok(js.length < 2000, `${js.length} bytes`); // one small shared script (reveals and the phone map bar)
 });

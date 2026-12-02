@@ -151,10 +151,17 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 .ed .foot p + p { margin-top: 4px; }
 .ed .foot a { color: var(--matcha); }
 
-/* the phone's door to the map, kept in reach while the page scrolls */
+/* the phone's door to the map: a solid bar on the bottom edge, never a button floating over the words. reveal.js shows it only
+   once the lede's own button has scrolled away, and puts it away again at the page's foot; the page keeps room for it under its
+   last line (the bar is 56 px, the room 72). It starts away (no flash before the script runs); without JS it never comes, and the
+   header link and the lede's button are the way to the map. Away, it is hidden from the keyboard and screen readers too. */
 .ed .cv-sticky { display: none; }
 @media (max-width: 720px) {
-  .ed .cv-sticky { display: flex; position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 20; align-items: center; justify-content: center; min-height: 48px; padding: 10px 26px; background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; box-shadow: 0 6px 20px rgba(42, 29, 22, .25); }
+  body.ed { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .ed .cv-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 20px env(safe-area-inset-bottom, 0px); background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; border-top: 1px solid rgba(251, 245, 233, .25); transform: translateY(110%); visibility: hidden; transition: transform .3s var(--ease-out, ease), visibility 0s .3s; }
+  .ed .cv-sticky::after { content: "\2192"; }
+  .ed .cv-sticky.on { transform: none; visibility: visible; transition: transform .3s var(--ease-out, ease); }
+  .ed .cv-sticky:hover, .ed .cv-sticky:focus-visible { background: var(--ink); color: var(--cream); }
 }
 
 @media (min-width: 760px) {
