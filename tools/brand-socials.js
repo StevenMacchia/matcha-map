@@ -284,7 +284,13 @@ export async function wire(data, { fetcher, now = new Date(), apply = false, onl
       // A row that reads one Luma event page (the adapter then falls back to whichever calendar id the page names first) moves to the
       // calendar the read pass proved for the brand.
       const lumaEvent = !curIsFinder && classify(src.schedule_url || "")?.channel === "luma_page" && tried.find((t) => t.f === "luma" && !t.err);
-      if (curIsFinder) action = "already wired";
+      // A row whose finder lists nothing today moves to the brand's other proven finder when that one has upcoming events (KinKa: its
+      // ma.to venue is empty, its Eventbrite organizer lists its classes). One schedule a row, so the busier finder wins.
+      const curT = curIsFinder ? tried.find((t) => same(t.row.schedule_url, src.schedule_url)) : null;
+      if (curT && curT.upcoming === 0 && best !== curT && best.upcoming > 0 && !best.err) {
+        action = `set ${best.f} (its ${curT.f} lists nothing today)`;
+        if (apply) Object.assign(src, best.row, { notes: `${src.notes} Schedule moved from ${src.schedule_url} (no upcoming event) to the ${best.f} finder ${best.row.schedule_url} (${best.upcoming} upcoming), ${today}, brand-socials lane.`.trim() });
+      } else if (curIsFinder) action = "already wired";
       else if (lumaEvent) { action = "set luma (calendar, was an event page)"; if (apply) Object.assign(src, lumaEvent.row, { notes: `${src.notes} Schedule moved from the event page ${src.schedule_url} to its calendar ${lumaEvent.row.schedule_url} (calendar prints @${b.channels.instagram?.value}), ${today}, brand-socials lane.`.trim() }); }
       else if (idle) action = best.err ? "none (finder failed)" : `set ${best.f}`;
       else action = `keeps ${src.adapter} (${src.schedule_url})`;
