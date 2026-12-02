@@ -63,6 +63,7 @@ export default {
       const raw = eventToItem(e);
       if (!raw || !raw.hints.start || Date.parse(raw.hints.start) < cutoff) continue;
       if (needsMatchaFilter(source) && !rawHasMatcha(raw, {})) continue;
+      raw.validation = "finder"; // the organizer page prints the date: validated by the finder (validation-gate lane)
       items.push(raw);
     }
     return items;

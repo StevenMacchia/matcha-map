@@ -20,9 +20,16 @@ import { decode, htmlToLines } from "../html.js";
 import { findDates, findTime } from "../extract.js";
 import { zonedIso, tzFor } from "../tz.js";
 import { normCountry, sourceTz } from "../country.js";
-import { ldEvents, ldToRaw, siteBudget, gate, finish, skipped, CAP, hasMatcha, slugify, candidateFor } from "./common.js";
+import { ldEvents, ldToRaw, siteBudget, gate, finish, skipped, CAP, hasMatcha, slugify, candidateFor, looksLikeHandle } from "./common.js";
 import { readEvents } from "../write.js";
 import { tagKinds } from "./textfind.js";
+import { parseIcs, icsTime } from "../../adapters/ics.js";
+
+// Items of a community calendar or a host's own calendar are validated by that finder (validation-gate lane, 2026-12-01: written as
+// validated_by "finder"). The market roster pairing (a vendor list with the page's date lines) and Renegade are not marked.
+export const FINDER = "finder";
+const CAL_KINDS = new Set(["tec", "ics", "citykit", "dayroster", "localist"]);
+export const CAL_CAP = 400; // community calendars have their own fetch budget, apart from the market pages
 
 export const name = "markets";
 export const host = "smorgasburg.com";
@@ -58,11 +65,162 @@ export const MARKETS = [
   { id: "sowa", name: "SoWa Winter Farmers Market and Holiday Market", city: "Boston", state: "MA", address: "550 Harrison Ave, Boston, MA 02118", pages: ["https://www.sowaboston.com/"] },
   { id: "texas-farmers-mueller", name: "Texas Farmers' Market at Mueller", city: "Austin", state: "TX", address: "2006 Philomena St, Austin, TX 78723", pages: ["https://texasfarmersmarket.org/"] },
   { id: "village-district", name: "The Village District", city: "Raleigh", state: "NC", address: "2068 Clark Ave, Raleigh, NC 27605", pages: ["https://www.shopvillagedistrict.com/"] },
-  { id: "downtown-raleigh", name: "Downtown Raleigh Partnership", city: "Raleigh", state: "NC", address: "", pages: ["https://www.downtownraleigh.org/events"] },
-  { id: "rino", name: "RiNo Art District", city: "Denver", state: "CO", address: "", pages: ["https://rinoartdistrict.org/events/"] },
+  { id: "downtown-raleigh", kind: "citykit", name: "Downtown Raleigh Alliance", city: "Raleigh", state: "NC", address: "", pages: ["https://downtownraleigh.org/events"] },
+  { id: "rino", kind: "citykit", name: "RiNo Art District", city: "Denver", state: "CO", address: "", pages: ["https://rinoartdistrict.org/visit/events-calendar"] },
   { id: "pearl-farmers", name: "Portland Farmers Market at the Pearl District", city: "Portland", state: "OR", address: "327 NW 10th Ave, Portland, OR 97209", pages: ["https://www.portlandfarmersmarket.org/"] },
   { id: "temescal-farmers", name: "Temescal Farmers Market", city: "Oakland", state: "CA", address: "5300 Claremont Ave, Oakland, CA 94618", pages: ["https://www.agriculturalinstitute.org/"] },
   { id: "grant-park-market", name: "Grant Park Market", city: "Atlanta", state: "GA", address: "", pages: ["https://www.grantparkmarket.org/"] },
+  // Capture lane (2026-12-01): Shop Local Raleigh's community events calendar (members and the public post events, a "Pop-up Market" category among
+  // them), a GeoDirectory list read by geodirCards below: the soonest 20 upcoming events, then the pop-up market category. Its own markets (Jolly
+  // Raleigh Holiday Market) print a vendor list on a page the event's JSON-LD names (sameAs); a matcha vendor there gets that market's day.
+  // Metro finders (2026-12-01): community calendars of the big metros, read for matcha events only (see the calendar readers below and
+  // docs/METRO-FINDERS.md). CityKit downtown sites: the /do/ event pages their sitemap lists whose slug names matcha.
+  { id: "downtown-phoenix", kind: "citykit", name: "Downtown Phoenix Inc", city: "Phoenix", state: "AZ", address: "", pages: ["https://dtphx.org/events"] },
+  { id: "downtown-tempe", kind: "citykit", name: "Downtown Tempe Authority", city: "Tempe", state: "AZ", address: "", pages: ["https://www.downtowntempe.com/events"] },
+  { id: "downtown-mesa", kind: "citykit", name: "Downtown Mesa", city: "Mesa", state: "AZ", address: "", pages: ["https://www.downtownmesa.com/events"] },
+  { id: "downtown-chandler", kind: "citykit", name: "Downtown Chandler", city: "Chandler", state: "AZ", address: "", pages: ["https://downtownchandler.org/events"] },
+  { id: "downtown-arlington", kind: "citykit", name: "Downtown Arlington Management Corporation", city: "Arlington", state: "TX", address: "", pages: ["https://downtownarlington.org/events/calendar"] },
+  { id: "dfwi", kind: "citykit", name: "Downtown Fort Worth Inc", city: "Fort Worth", state: "TX", address: "", pages: ["https://www.dfwi.org/events"] },
+  { id: "centro-san-antonio", kind: "citykit", name: "Centro San Antonio", city: "San Antonio", state: "TX", address: "", pages: ["https://www.centrosanantonio.org/events"] },
+  { id: "downtown-indy", kind: "citykit", name: "Downtown Indy Alliance", city: "Indianapolis", state: "IN", address: "", pages: ["https://downtownindy.org/events/calendar"] },
+  { id: "downtown-memphis", kind: "citykit", name: "Downtown Memphis Commission", city: "Memphis", state: "TN", address: "", pages: ["https://downtownmemphis.com/events"] },
+  { id: "downtown-tulsa", kind: "citykit", name: "Downtown Tulsa Partnership", city: "Tulsa", state: "OK", address: "", pages: ["https://downtowntulsa.com/events"] },
+  { id: "downtown-fresno", kind: "citykit", name: "Downtown Fresno Partnership", city: "Fresno", state: "CA", address: "", pages: ["https://www.downtownfresno.org/events"] },
+  { id: "downtown-lincoln", kind: "citykit", name: "Downtown Lincoln Association", city: "Lincoln", state: "NE", address: "", pages: ["https://downtownlincoln.org/events"] },
+  // WordPress The Events Calendar sites whose search API answered on 2026-12-01: host calendars from data/hosts.json (every metro), and the
+  // community calendars the metro researchers found (Choose Chicago, Columbus Commons, Fountain Square Indy, 365 Things Houston, Downtown Dallas).
+{ id: "lafayette-village", kind: "tec", name: "Lafayette Village", city: "Raleigh", state: "NC", address: "", pages: ["https://lafayettevillageraleigh.com"] },
+  { id: "durham-food-hall", kind: "tec", name: "Durham Food Hall", city: "Durham", state: "NC", address: "", pages: ["https://durhamfoodhall.com"] },
+  { id: "budd-dairy-food-hall", kind: "tec", name: "Budd Dairy Food Hall", city: "Columbus", state: "OH", address: "", pages: ["https://budddairyfoodhall.com"] },
+  { id: "the-little-grand-market", kind: "tec", name: "The Little Grand Market", city: "Columbus", state: "OH", address: "", pages: ["https://thelittlegrandmarket.com"] },
+  { id: "downtown-columbus-inc", kind: "tec", name: "Downtown Columbus Inc", city: "Columbus", state: "OH", address: "", pages: ["https://downtowncolumbus.com"] },
+  { id: "randolph-street-market", kind: "tec", name: "Randolph Street Market", city: "Chicago", state: "IL", address: "", pages: ["https://randolphstreetmarket.com"] },
+  { id: "chinatown-yeshi-night-market", kind: "tec", name: "Chinatown YeShi Night Market", city: "Philadelphia", state: "PA", address: "", pages: ["https://chinatown-pcdc.org"] },
+  { id: "center-city-district", kind: "tec", name: "Center City District", city: "Philadelphia", state: "PA", address: "", pages: ["https://centercityphila.org"] },
+  { id: "garden-at-the-flea", kind: "tec", name: "Garden at the Flea", city: "San Jose", state: "CA", address: "", pages: ["https://gardenattheflea.com"] },
+  { id: "downtown-long-beach-alliance", kind: "tec", name: "Downtown Long Beach Alliance", city: "Long Beach", state: "CA", address: "", pages: ["https://downtownlongbeach.org"] },
+  { id: "dairy-block", kind: "tec", name: "Dairy Block", city: "Denver", state: "CO", address: "", pages: ["https://dairyblock.com"] },
+  { id: "crosstown-concourse", kind: "tec", name: "Crosstown Concourse", city: "Memphis", state: "TN", address: "", pages: ["https://crosstownconcourse.com"] },
+  { id: "sowa-boston", kind: "tec", name: "SoWa Boston", city: "Boston", state: "MA", address: "", pages: ["https://www.sowaboston.com"] },
+  { id: "dallas-farmers-market", kind: "tec", name: "Dallas Farmers Market", city: "Dallas", state: "TX", address: "", pages: ["https://dallasfarmersmarket.org"] },
+  { id: "ponce-city-market", kind: "tec", name: "Ponce City Market", city: "Atlanta", state: "GA", address: "", pages: ["https://poncecitymarket.com"] },
+  { id: "union-market", kind: "tec", name: "Union Market", city: "Washington", state: "DC", address: "", pages: ["https://unionmarketdc.com"] },
+  { id: "eastern-market", kind: "tec", name: "Eastern Market", city: "Detroit", state: "MI", address: "", pages: ["https://easternmarket.org"] },
+  { id: "hemisfair", kind: "tec", name: "Hemisfair", city: "San Antonio", state: "TX", address: "", pages: ["https://hemisfair.org"] },
+  { id: "tempe-marketplace", kind: "tec", name: "Tempe Marketplace", city: "Tempe", state: "AZ", address: "", pages: ["https://www.tempemarketplace.com"] },
+  { id: "durham-central-park", kind: "tec", name: "Durham Central Park", city: "Durham", state: "NC", address: "", pages: ["https://durhamcentralpark.org"] },
+  { id: "downtown-cary", kind: "tec", name: "Downtown Cary", city: "Cary", state: "NC", address: "", pages: ["https://downtowncarync.org"] },
+  { id: "downtown-phoenix-farmers-market", kind: "tec", name: "Downtown Phoenix Farmers Market", city: "Phoenix", state: "AZ", address: "", pages: ["https://downtownphoenixfarmersmarket.org"] },
+  { id: "reading-terminal-market", kind: "tec", name: "Reading Terminal Market", city: "Philadelphia", state: "PA", address: "", pages: ["https://www.readingterminalmarket.org"] },
+  { id: "lodo-district", kind: "tec", name: "LoDo District", city: "Denver", state: "CO", address: "", pages: ["https://lodo.org"] },
+  { id: "downtown-okc", kind: "tec", name: "Downtown OKC", city: "Oklahoma City", state: "OK", address: "", pages: ["https://www.downtownokc.com"] },
+  { id: "riverside-art-museum", kind: "tec", name: "Riverside Art Museum", city: "Riverside", state: "CA", address: "", pages: ["https://riversideartmuseum.org"] },
+  { id: "the-cleveland-market", kind: "tec", name: "The Cleveland Market", city: "Cleveland", state: "OH", address: "", pages: ["https://clevelandvibes.com"] },
+  { id: "capitol-market", kind: "tec", name: "Capitol Market", city: "Charleston", state: "WV", address: "", pages: ["https://capitolmarket.net"] },
+  { id: "stovehouse", kind: "tec", name: "Stovehouse", city: "Huntsville", state: "AL", address: "", pages: ["https://www.stovehouse.com"] },
+  { id: "argenta-arts-district", kind: "tec", name: "Argenta Arts District", city: "North Little Rock", state: "AR", address: "", pages: ["https://www.argentaartsdistrict.org"] },
+  { id: "riverfront-wilmington", kind: "tec", name: "Riverfront Wilmington", city: "Wilmington", state: "DE", address: "", pages: ["https://riverfrontwilm.com"] },
+  { id: "artists-fleas-cal", kind: "tec", name: "Artists & Fleas", city: "New York", state: "NY", address: "", pages: ["https://www.artistsandfleas.com"] },
+  { id: "downtown-colorado-springs", kind: "tec", name: "Downtown Colorado Springs", city: "Colorado Springs", state: "CO", address: "", pages: ["https://www.downtowncs.com"] },
+  { id: "thornton-park-district", kind: "tec", name: "Thornton Park District", city: "Orlando", state: "FL", address: "", pages: ["https://thorntonparkdistrict.com"] },
+  { id: "riverview-farmers-market", kind: "tec", name: "Riverview Farmers Market", city: "Jersey City", state: "NJ", address: "", pages: ["https://riverviewfarmersmarket.org"] },
+  { id: "east-end-market", kind: "tec", name: "East End Market", city: "Orlando", state: "FL", address: "", pages: ["https://eastendmkt.com"] },
+  { id: "lakewood-brewing-co", kind: "tec", name: "Lakewood Brewing Co.", city: "Garland", state: "TX", address: "", pages: ["https://lakewoodbrewing.com"] },
+  { id: "tupps-brewery", kind: "tec", name: "TUPPS Brewery", city: "McKinney", state: "TX", address: "", pages: ["https://www.tuppsbrewery.com"] },
+  { id: "the-gateway", kind: "tec", name: "The Gateway", city: "Salt Lake City", state: "UT", address: "", pages: ["https://atthegateway.com"] },
+  { id: "yonkers-downtown-waterfront-bid", kind: "tec", name: "Yonkers Downtown Waterfront BID", city: "Yonkers", state: "NY", address: "", pages: ["https://yonkersdowntown.com"] },
+  { id: "cool-spring-downtown-district", kind: "tec", name: "Cool Spring Downtown District", city: "Fayetteville", state: "NC", address: "", pages: ["https://visitdowntownfayetteville.com"] },
+  { id: "downtown-sioux-falls", kind: "tec", name: "Downtown Sioux Falls", city: "Sioux Falls", state: "SD", address: "", pages: ["https://dtsf.com"] },
+  { id: "downtown-mobile-alliance", kind: "tec", name: "Downtown Mobile Alliance", city: "Mobile", state: "AL", address: "", pages: ["https://www.downtownmobile.org"] },
+  { id: "vancouver-farmers-market", kind: "tec", name: "Vancouver Farmers Market", city: "Vancouver", state: "WA", address: "", pages: ["https://vancouverfarmersmarket.org"] },
+  { id: "nourish-knoxville", kind: "tec", name: "Nourish Knoxville", city: "Knoxville", state: "TN", address: "", pages: ["https://www.nourishknoxville.org"] },
+  { id: "discover-fort-lauderdale-beach", kind: "tec", name: "Discover Fort Lauderdale Beach", city: "Fort Lauderdale", state: "FL", address: "", pages: ["https://discoverftlbeach.com"] },
+  { id: "lane-county-farmers-market", kind: "tec", name: "Lane County Farmers Market", city: "Eugene", state: "OR", address: "", pages: ["https://www.lanecountyfarmersmarket.org"] },
+  { id: "summit-artspace", kind: "tec", name: "Summit Artspace", city: "Akron", state: "OH", address: "", pages: ["https://www.summitartspace.org"] },
+  { id: "aurora-downtown", kind: "tec", name: "Aurora Downtown", city: "Aurora", state: "IL", address: "", pages: ["https://auroradowntown.org"] },
+  { id: "the-shops-at-pembroke-gardens", kind: "tec", name: "The Shops at Pembroke Gardens", city: "Pembroke Pines", state: "FL", address: "", pages: ["https://www.pembrokegardens.com"] },
+  { id: "torpedo-factory-art-center", kind: "tec", name: "Torpedo Factory Art Center", city: "Alexandria", state: "VA", address: "", pages: ["https://torpedofactory.org"] },
+  { id: "provenance", kind: "tec", name: "Provenance", city: "Shreveport", state: "LA", address: "", pages: ["https://yourprovenance.com"] },
+  { id: "ginger-and-baker", kind: "tec", name: "Ginger and Baker", city: "Fort Collins", state: "CO", address: "", pages: ["https://gingerandbaker.com"] },
+  { id: "springfield-downtown", kind: "tec", name: "Springfield Downtown", city: "Springfield", state: "MA", address: "", pages: ["https://springfielddowntown.com"] },
+  { id: "downtown-bridgeport-special-services-dis", kind: "tec", name: "Downtown Bridgeport Special Services District", city: "Bridgeport", state: "CT", address: "", pages: ["https://www.colorfulbridgeport.com"] },
+  { id: "newtown-macon", kind: "tec", name: "NewTown Macon", city: "Macon", state: "GA", address: "", pages: ["https://newtownmacon.com"] },
+  { id: "service-brewing-co", kind: "tec", name: "Service Brewing Co.", city: "Savannah", state: "GA", address: "", pages: ["https://servicebrewing.com"] },
+  { id: "mill-river-park", kind: "tec", name: "Mill River Park", city: "Stamford", state: "CT", address: "", pages: ["https://millriverpark.org"] },
+  { id: "stamford-museum-nature-center", kind: "tec", name: "Stamford Museum & Nature Center", city: "Stamford", state: "CT", address: "", pages: ["https://www.stamfordmuseum.org"] },
+  { id: "dayton-arcade", kind: "tec", name: "Dayton Arcade", city: "Dayton", state: "OH", address: "", pages: ["https://www.arcadedayton.com"] },
+  { id: "parkville-market", kind: "tec", name: "Parkville Market", city: "Hartford", state: "CT", address: "", pages: ["https://parkvillemarket.com"] },
+  { id: "connecticut-s-old-state-house-farmers-ma", kind: "tec", name: "Connecticut's Old State House Farmers Market", city: "Hartford", state: "CT", address: "", pages: ["https://osh.wp.cga.ct.gov"] },
+  { id: "western-avenue-studios", kind: "tec", name: "Western Avenue Studios", city: "Lowell", state: "MA", address: "", pages: ["https://westernavenuestudios.com"] },
+  { id: "lowell-farmers-market", kind: "tec", name: "Lowell Farmers' Market", city: "Lowell", state: "MA", address: "", pages: ["https://www.commteam.org"] },
+  { id: "tuscaloosa-farmers-market-at-the-tuscalo", kind: "tec", name: "Tuscaloosa Farmers Market at the Tuscaloosa River Market", city: "Tuscaloosa", state: "AL", address: "", pages: ["https://tuscaloosafarmersmarket.com"] },
+  { id: "choose-chicago", kind: "tec", name: "Choose Chicago", city: "Chicago", state: "IL", address: "", pages: ["https://www.choosechicago.com"] },
+  { id: "columbus-commons", kind: "tec", name: "Columbus Commons", city: "Columbus", state: "OH", address: "", pages: ["https://columbuscommons.org"] },
+  { id: "easton-town-center", kind: "tec", name: "Easton Town Center", city: "Columbus", state: "OH", address: "", pages: ["https://eastontowncenter.com"] },
+  { id: "fountain-square-indy", kind: "tec", name: "Fountain Square Indy", city: "Indianapolis", state: "IN", address: "", pages: ["https://fountainsquareindy.com"] },
+  { id: "365-things-houston", kind: "tec", name: "365 Things to Do in Houston", city: "Houston", state: "TX", address: "", pages: ["https://365thingsinhouston.com"] },
+  { id: "phoenix-bites", kind: "tec", name: "Phoenix Bites", city: "Phoenix", state: "AZ", address: "", pages: ["https://phoenixbites.com"] },
+  { id: "downtown-dallas", kind: "tec", name: "Downtown Dallas Inc", city: "Dallas", state: "TX", address: "", pages: ["https://downtowndallas.com"] },
+  // Batch 3 (2026-12-01): the thin big metros past the downtowns: Localist calendars that have printed matcha pop-ups (UT Dallas: Vive Matcha at
+  // Chess Plaza, Nov 10 2025; Visit Plano: Cha Cha Cup at Albion Fit, Feb 22 2026), Japanese-American societies, night-market organizers.
+  { id: "utd-comet-calendar", kind: "localist", name: "UT Dallas Comet Calendar", city: "Richardson", state: "TX", address: "", pages: ["https://calendar.utdallas.edu"] },
+  { id: "visit-plano", kind: "localist", name: "Visit Plano", city: "Plano", state: "TX", address: "", pages: ["https://events.visitplano.com"] },
+  { id: "visit-downtown-plano", kind: "tec", name: "Visit Downtown Plano", city: "Plano", state: "TX", address: "", pages: ["https://visitdowntownplano.com"] },
+  { id: "jas-dfw", kind: "tec", name: "Japan-America Society of Dallas/Fort Worth", city: "Dallas", state: "TX", address: "", pages: ["https://jasdfw.org"] },
+  { id: "jas-chicago", kind: "tec", name: "Japan America Society of Chicago", city: "Chicago", state: "IL", address: "", pages: ["https://jaschicago.org"] },
+  { id: "phoenix-food-festivals", kind: "tec", name: "Phoenix Food Festivals", city: "Mesa", state: "AZ", address: "", pages: ["https://phoenixfoodfestivals.com"] },
+  { id: "in-wilmington", kind: "tec", name: "IN Wilmington", city: "Wilmington", state: "DE", address: "", pages: ["https://inwilmde.com"] },
+  // Markets that print each day's own vendor list under a dated heading (dayRosters below).
+  { id: "mill-city", kind: "dayroster", name: "Mill City Farmers Market", city: "Minneapolis", state: "MN", address: "750 S 2nd St., Minneapolis, MN 55401", pages: ["https://www.millcityfarmersmarket.org/weekly-vendor-list"] },
+  { id: "white-lotus", kind: "dayroster", name: "White Lotus Market", city: "Portland", state: "OR", address: "", pages: ["https://whitelotusmarket.org/events"] },
+  // Batch 2 (2026-12-01): the rest of the host calendar sweep, and the CityKit districts it turned up.
+  { id: "little-italy-sd", kind: "citykit", name: "Little Italy Association", city: "San Diego", state: "CA", address: "", pages: ["https://www.littleitalysd.com/events/mercato"] },
+  { id: "downtown-chula-vista", kind: "citykit", name: "Downtown Chula Vista Association", city: "Chula Vista", state: "CA", address: "", pages: ["https://downtownchulavista.com/events/calendar"] },
+  { id: "bellevue-downtown", kind: "citykit", name: "Bellevue Downtown Association", city: "Bellevue", state: "WA", address: "", pages: ["https://www.bellevuedowntown.com/events/calendar"] },
+  { id: "downtown-boulder", kind: "citykit", name: "Downtown Boulder Partnership", city: "Boulder", state: "CO", address: "", pages: ["https://boulderdowntown.com/events/event-calendar"] },
+  { id: "downtown-fort-collins", kind: "citykit", name: "Downtown Fort Collins", city: "Fort Collins", state: "CO", address: "", pages: ["https://www.downtownfortcollins.com/play/calendar"] },
+  { id: "downtown-longmont", kind: "citykit", name: "Longmont Downtown Development Authority", city: "Longmont", state: "CO", address: "", pages: ["https://www.downtownlongmont.com/events/calendar"] },
+  { id: "downtown-rochester-mn", kind: "citykit", name: "Rochester Downtown Alliance", city: "Rochester", state: "MN", address: "", pages: ["https://www.downtownrochestermn.com/what-to-do/calendar"] },
+  { id: "downtown-green-bay", kind: "citykit", name: "On Broadway Inc", city: "Green Bay", state: "WI", address: "", pages: ["https://downtowngreenbay.com/"] },
+  { id: "downtown-bentonville", kind: "citykit", name: "Downtown Bentonville Inc", city: "Bentonville", state: "AR", address: "", pages: ["https://downtownbentonville.org/events/calendar"] },
+{ id: "downtown-lee-s-summit-farmers-market", kind: "tec", name: "Downtown Lee's Summit Farmers Market", city: "Lee's Summit", state: "MO", address: "", pages: ["https://downtownls.org"] },
+  { id: "aha-night-new-bedford", kind: "tec", name: "AHA! Night New Bedford", city: "New Bedford", state: "MA", address: "", pages: ["https://ahanewbedford.org"] },
+  { id: "beaverton-downtown-association", kind: "tec", name: "Beaverton Downtown Association", city: "Beaverton", state: "OR", address: "", pages: ["https://downtownbeaverton.org"] },
+  { id: "downtown-yakima-farmers-market", kind: "tec", name: "Downtown Yakima Farmers Market", city: "Yakima", state: "WA", address: "", pages: ["https://downtownyakimafarmersmarket.com"] },
+  { id: "downtown-lawrence-inc", kind: "tec", name: "Downtown Lawrence Inc", city: "Lawrence", state: "KS", address: "", pages: ["https://downtownlawrence.com"] },
+  { id: "champaign-center-partnership", kind: "tec", name: "Champaign Center Partnership", city: "Champaign", state: "IL", address: "", pages: ["https://champaigncenter.com"] },
+  { id: "goggleworks-center-for-the-arts", kind: "tec", name: "GoggleWorks Center for the Arts", city: "Reading", state: "PA", address: "", pages: ["https://goggleworks.org"] },
+  { id: "river-arts-district-asheville", kind: "tec", name: "River Arts District Asheville", city: "Asheville", state: "NC", address: "", pages: ["https://www.riverartsdistrict.com"] },
+  { id: "asap-asheville-city-market", kind: "tec", name: "ASAP Asheville City Market", city: "Asheville", state: "NC", address: "", pages: ["https://asapconnections.org"] },
+  { id: "viva-fall-river", kind: "tec", name: "Viva Fall River", city: "Fall River", state: "MA", address: "", pages: ["https://www.vivafallriver.com"] },
+  { id: "santa-fe-railyard", kind: "tec", name: "Santa Fe Railyard", city: "Santa Fe", state: "NM", address: "", pages: ["https://santaferailyard.org"] },
+  { id: "santa-fe-farmers-market-institute", kind: "tec", name: "Santa Fe Farmers' Market Institute", city: "Santa Fe", state: "NM", address: "", pages: ["https://farmersmarketinstitute.org"] },
+  { id: "kirkland-downtown-association", kind: "tec", name: "Kirkland Downtown Association", city: "Kirkland", state: "WA", address: "", pages: ["https://kirklanddowntown.org"] },
+  { id: "danbury-farmers-market", kind: "tec", name: "Danbury Farmers' Market", city: "Danbury", state: "CT", address: "", pages: ["https://danburyfarmersmarket.org"] },
+  { id: "downtown-franklin-association", kind: "tec", name: "Downtown Franklin Association", city: "Franklin", state: "TN", address: "", pages: ["https://downtownfranklintn.com"] },
+  { id: "steelstacks", kind: "tec", name: "SteelStacks", city: "Bethlehem", state: "PA", address: "", pages: ["https://www.artsquest.org"] },
+  { id: "downtown-missoula-partnership", kind: "tec", name: "Downtown Missoula Partnership", city: "Missoula", state: "MT", address: "", pages: ["https://www.missouladowntown.com"] },
+  { id: "godwin-mercado-farmers-market", kind: "tec", name: "Godwin Mercado Farmers Market", city: "Wyoming", state: "MI", address: "", pages: ["https://godwinmercado.com"] },
+  { id: "lynchburg-community-market", kind: "tec", name: "Lynchburg Community Market", city: "Lynchburg", state: "VA", address: "", pages: ["https://lynchburgcommunitymarket.com"] },
+  { id: "laughing-sun-brewing", kind: "tec", name: "Laughing Sun Brewing", city: "Bismarck", state: "ND", address: "", pages: ["https://laughingsunbrewing.com"] },
+  { id: "evanston-made", kind: "tec", name: "Evanston Made", city: "Evanston", state: "IL", address: "", pages: ["https://evanstonmade.org"] },
+  { id: "hope-artiste-village", kind: "tec", name: "Hope Artiste Village", city: "Pawtucket", state: "RI", address: "", pages: ["https://hopeartistevillage.com"] },
+  { id: "iowa-city-downtown-district", kind: "tec", name: "Iowa City Downtown District", city: "Iowa City", state: "IA", address: "", pages: ["https://downtowniowacity.com"] },
+  { id: "historic-valley-junction-foundation", kind: "tec", name: "Historic Valley Junction Foundation", city: "West Des Moines", state: "IA", address: "", pages: ["https://valleyjunction.com"] },
+  { id: "downtown-camden", kind: "tec", name: "Downtown Camden", city: "Camden", state: "NJ", address: "", pages: ["https://mydowntowncamden.com"] },
+  { id: "7-locks-brewing", kind: "tec", name: "7 Locks Brewing", city: "Rockville", state: "MD", address: "", pages: ["https://www.7locksbrewing.com"] },
+  { id: "downtown-janesville-inc", kind: "tec", name: "Downtown Janesville Inc", city: "Janesville", state: "WI", address: "", pages: ["https://downtownjanesville.com"] },
+  { id: "carpe-artista", kind: "tec", name: "Carpe Artista", city: "Smyrna", state: "TN", address: "", pages: ["https://www.carpeartista.com"] },
+  { id: "coeur-d-alene-downtown-association", kind: "tec", name: "Coeur d'Alene Downtown Association", city: "Coeur d'Alene", state: "ID", address: "", pages: ["https://cdadowntown.com"] },
+  { id: "downtown-joplin-alliance", kind: "tec", name: "Downtown Joplin Alliance", city: "Joplin", state: "MO", address: "", pages: ["https://www.downtownjoplin.com"] },
+  { id: "downtown-hattiesburg-association", kind: "tec", name: "Downtown Hattiesburg Association", city: "Hattiesburg", state: "MS", address: "", pages: ["https://downtownhattiesburg.com"] },
+  { id: "downtown-fond-du-lac-partnership", kind: "tec", name: "Downtown Fond du Lac Partnership", city: "Fond du Lac", state: "WI", address: "", pages: ["https://downtownfdl.com"] },
+  { id: "historic-city-farmers-market", kind: "tec", name: "Historic City Farmers Market", city: "Hagerstown", state: "MD", address: "", pages: ["https://www.mainstreethagerstown.org"] },
+  { id: "anne-springs-close-greenway", kind: "tec", name: "Anne Springs Close Greenway", city: "Fort Mill", state: "SC", address: "", pages: ["https://www.ascgreenway.org"] },
+  { id: "garden-city-downtown-vision", kind: "tec", name: "Garden City Downtown Vision", city: "Garden City", state: "KS", address: "", pages: ["https://www.gcdowntown.com"] },
+  { id: "brunswick-topsham-land-trust", kind: "tec", name: "Brunswick-Topsham Land Trust", city: "Brunswick", state: "ME", address: "", pages: ["https://btlt.org"] },
+  { id: "discover-downtown-westbrook", kind: "tec", name: "Discover Downtown Westbrook", city: "Westbrook", state: "ME", address: "", pages: ["https://www.downtownwestbrook.com"] },
+  { id: "shop-local-raleigh", kind: "geodir", name: "Shop Local Raleigh", city: "Raleigh", state: "NC", address: "", pages: ["https://shoplocalraleigh.org/events/", "https://shoplocalraleigh.org/events/category/pop-up-market-1/"] },
 ];
 
 const FOLLOW = /(vendor|maker|food|eat|shop|exhibitor|artist|directory|market-guide|holiday|events?|calendar|whats-on|happenings)/i;
@@ -155,7 +313,10 @@ export function calendarCards(lines, now = new Date()) {
 }
 
 // Does our own data already hold a pop-up by this brand (its first word, accents folded) in this city on this day?
-const word0 = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/)[0] || "";
+// The first word that names the brand: generic leading words (matcha, the, tea, cafe ...) are passed over, so "Matcha Moo" and "Matcha Mama"
+// are different brands (metro finders, 2026-12-01).
+const GENERIC0 = new Set(["matcha", "the", "tea", "cafe", "coffee", "la", "el", "le", "house", "bar", "club", "co", "mr", "ms"]);
+const word0 = (s) => { const w = String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").trim().split(/\s+/).filter(Boolean); return w.find((x) => !GENERIC0.has(x)) || w[0] || ""; };
 export function knownOnDay(existing, title, city, day) {
   const w = word0(title);
   return !!w && existing.some((e) => String(e.start).slice(0, 10) === day && String(e.city || "").toLowerCase() === String(city || "").toLowerCase() && word0(e.brand) === w);
@@ -177,6 +338,349 @@ export function vendorEvents(vendors, dates, market, url) {
     }
   }
   return out;
+}
+
+// ---- GeoDirectory event lists (Shop Local Raleigh, capture lane 2026-12-01) ---------------------------------------------------------------
+// Page shape (shoplocalraleigh.org/events/, read 2026-12-01; robots.txt allows /events/): one <li class="geodir-post ..."> per event, soonest
+// first, 20 a page: <h2 class="geodir-entry-title"><a href="<event page>">title</a></h2>, <meta itemprop="startDate" content="2026-12-03T19:00:00-5:00">
+// (a one-digit offset hour) and endDate, a blurb in .geodir-field-post_content. The event page's address is /events/<location>/<category>/<slug>/
+// (location raleigh-nc, raleigh-1, cary; category pop-up-market-1, art, networking ...).
+const fixOffset = (v) => String(v || "").replace(/([+-])(\d):(\d\d)$/, (_, sg, h, mi) => `${sg}0${h}:${mi}`);
+const stripTags = (h) => decode(String(h || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+export function geodirCards(html) {
+  const out = [];
+  for (const part of String(html).split(/<li class="geodir-post\b/).slice(1)) {
+    const a = /<h2 class="geodir-entry-title[^"]*">\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/.exec(part);
+    const st = /itemprop="startDate" content="([^"]+)"/.exec(part);
+    if (!a || !st) continue;
+    const en = /itemprop="endDate" content="([^"]+)"/.exec(part);
+    const b = /geodir-field-post_content"[^>]*>([\s\S]*?)(?:<a [^>]*gd-read-more|<\/div>)/.exec(part);
+    const url = decode(a[1]);
+    let seg = [];
+    try { seg = new URL(url).pathname.split("/").filter(Boolean); } catch { /* not a url */ }
+    out.push({ title: stripTags(a[2]), url, start: fixOffset(st[1]), end: en ? fixOffset(en[1]) : null, blurb: stripTags(b?.[1]), location: seg[1] || null, category: seg[2] || null });
+  }
+  return out;
+}
+// "raleigh-nc", "raleigh-1", "chapel-hill" -> "Raleigh", "Chapel Hill"; null for none.
+export const slugCity = (slug) => {
+  const w = String(slug || "").toLowerCase().replace(/-(?:nc|\d+)$/, "").split("-").filter(Boolean);
+  return w.length ? w.map((x) => x[0].toUpperCase() + x.slice(1)).join(" ") : null;
+};
+// The site writes "Raleigh, NC" as the JSON-LD addressLocality: the city alone.
+const cityOnly = (c) => String(c || "").replace(/,\s*[A-Z]{2}$/, "").trim() || null;
+// A card -> RawItem (the card alone: title, times, blurb, the city of its address). ld: the event page's JSON-LD RawItem, when read, wins.
+export function geodirRaw(card, market, ld = null) {
+  const city = slugCity(card.location) || market.city;
+  if (ld) return { ...ld, validation: FINDER, hints: { ...ld.hints, title: ld.hints?.title || card.title, city: cityOnly(ld.hints?.city) || city, state: ld.hints?.state || market.state } };
+  return { validation: FINDER, source_url: card.url, text: `${card.title}. ${card.blurb}`.trim(), description: card.blurb || null, image_url: null, tags: null,
+    hints: { title: card.title, start: card.start, end: card.end, venue: null, address: null, city, state: market.state } };
+}
+// The card's own day, for vendorEvents: {y, mo, d, time} from its start and end.
+export function cardDay(card) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(card.start || ""), e = /T(\d{2}):(\d{2})/.exec(card.end || "");
+  if (!m) return null;
+  const allDay = m[4] === "00" && m[5] === "00" && !e;
+  return { y: +m[1], mo: +m[2], d: +m[3], time: allDay ? null : { start: { h: +m[4], mi: +m[5] }, end: e ? { h: +e[1], mi: +e[2] } : null } };
+}
+// The vendor page of a market event: the first same-host page its JSON-LD names in sameAs.
+export function vendorPageOf(html, url) {
+  let host = null;
+  try { host = new URL(url).host; } catch { return null; }
+  for (const ld of ldEvents(html)) for (const u of [].concat(ld.sameAs || [])) { try { const x = new URL(u); if (x.host === host && x.href !== url) return x.href; } catch { /* skip */ } }
+  return null;
+}
+export const GEODIR_MARKET_PAGES = 3; // pop-up market events whose vendor page is read in one run
+// A market card: its category or title says pop-up or market, or its blurb names vendors (whole words: "marketing" is not a market).
+const MARKET_WORDS = new RegExp("\\b(?:pop-?ups?|markets?|vendors)\\b", "i");
+async function geodir(b, m, now, raws, have, existing, stats) {
+  const cards = [], seen = new Set();
+  for (const url of m.pages) {
+    const r = await b.get(url);
+    if (!r.ok) continue;
+    for (const c of geodirCards(r.text)) if (!seen.has(c.url)) { seen.add(c.url); cards.push(c); }
+  }
+  let markets = 0;
+  for (const c of cards) {
+    if (Date.parse(c.end || c.start) < now.getTime() - DAY || b.st.stopped || b.left() <= 0) continue;
+    stats.cards++;
+    const day = String(c.start).slice(0, 10), city = slugCity(c.location) || m.city;
+    if (hasMatcha(c.title, c.blurb)) {
+      if (knownOnDay(existing, c.title, city, day)) { stats.cardsKnown++; continue; }
+      const ev = await b.get(c.url);
+      const ld = ev.ok ? ldEvents(ev.text).map((x) => ldToRaw(x, c.url, { cityHint: { city, state: m.state } })).find(Boolean) : null;
+      const k = brandDay(c.title, day);
+      if (!have.has(k)) { have.add(k); raws.push(geodirRaw(c, m, ld)); }
+      continue;
+    }
+    // A pop-up market: matcha vendors on its own vendor page get this market's day, and only this one.
+    if (markets >= GEODIR_MARKET_PAGES || !MARKET_WORDS.test(`${c.category} ${c.title} ${c.blurb}`)) continue;
+    const ev = await b.get(c.url);
+    if (!ev.ok) continue;
+    markets++;
+    const vurl = vendorPageOf(ev.text, c.url), d = cardDay(c);
+    if (!vurl || !d) continue;
+    const vp = await b.get(vurl);
+    if (!vp.ok) continue;
+    const vendors = rosterVendors(htmlToLines(vp.text));
+    stats.vendors += vendors.length;
+    const ld = ldEvents(ev.text).map((x) => ldToRaw(x, c.url, { cityHint: { city, state: m.state } })).find(Boolean);
+    const mk = { name: c.title, city: cityOnly(ld?.hints?.city) || city, state: m.state, address: ld?.hints?.address || "" };
+    for (const raw of vendorEvents(vendors, [d], mk, vurl)) {
+      raw.validation = FINDER;
+      const k = brandDay(raw.organizer.name, raw.hints.start.slice(0, 10));
+      if (!have.has(k)) { have.add(k); raws.push(raw); }
+    }
+  }
+}
+
+// ---- Community calendars of the big metros (metro-finders lane, 2026-12-01) ------------------------------------------------------------
+// A downtown association, district, food hall or shop-local calendar is read for its matcha events only, each with the date, time and place
+// the calendar prints. Three shapes, each asked for matcha on the calendar's own side when it can search:
+//   kind "tec"       WordPress The Events Calendar: GET <origin>/wp-json/tribe/events/v1/events?search=matcha&start_date=<today>&per_page=50
+//                    -> {events: [{title, description, url, start_date "2026-12-05 10:00:00", end_date, all_day, timezone, venue{venue, address,
+//                    city, state|stateprovince, zip}, organizer[{organizer}]}]}. The search covers title and body; the matcha word list decides.
+//   kind "ics"       an iCalendar feed (The Events Calendar's /events/?ical=1, Trumba's <calendar>.ics, a Google Calendar's public basic.ics):
+//                    VEVENTs whose SUMMARY or DESCRIPTION carries a matcha word, from yesterday to 180 days ahead.
+// The brand is the event's organizer when it is not the calendar's own organization, else the event title (the calendar-card rule above).
+const ymdOf = (now) => new Date(now).toISOString().slice(0, 10);
+export const localistSearchUrl = (origin) => `${String(origin).replace(/\/+$/, "")}/api/2/events?keyword=matcha&days=180&pp=50`;
+export const tecSearchUrl = (origin, now = new Date()) => `${String(origin).replace(/\/+$/, "")}/wp-json/tribe/events/v1/events?search=matcha&start_date=${ymdOf(now)}&per_page=50`;
+const sameOrg = (a, b) => slugify(a) === slugify(b) || slugify(a).includes(slugify(b)) || slugify(b).includes(slugify(a));
+const brandFor = (org, title, market) => (org && !sameOrg(org, market.name) ? org : title);
+const inWindow = (startIso, endIso, now) => {
+  const s = Date.parse(startIso), e = Date.parse(endIso || startIso);
+  return Number.isFinite(s) && e >= now.getTime() - DAY && s <= now.getTime() + 180 * DAY;
+};
+const STATE_RE = /^[A-Z]{2}$/;
+function calRaw({ title, text, url, start, end, allDay, venue, address, city, state, org }, market) {
+  return {
+    validation: FINDER, source_url: url || market.pages[0], text: `${title}. ${text || ""}`.trim().slice(0, 2000), description: (text || "").slice(0, 600) || null, image_url: null, tags: null,
+    hints: { title, start, end: allDay ? null : end || null, all_day: !!allDay, venue: venue || null, address: address || null, city: city || market.city, state: STATE_RE.test(state || "") ? state : market.state },
+    organizer: { name: brandFor(org, title, market), url: null },
+  };
+}
+
+// A Localist search answer (kind "localist": GET <origin>/api/2/events?keyword=matcha&days=180&pp=50 -> {events: [{event: {title, description_text,
+// location_name, localist_url, geo {city, state, street, zip}, event_instances: [{event_instance: {start, end, all_day}}]}}]}; Visit Plano and the
+// UT Dallas Comet Calendar, read 2026-12-01) -> RawItems, one per instance in the window.
+export function localistRaws(json, market, now = new Date()) {
+  const out = [];
+  for (const w of json?.events || []) {
+    const ev = w.event || w, g = ev.geo || {};
+    const state = String(g.state || "").toUpperCase(), city = g.city || null;
+    const street = String(g.street || "").trim();
+    for (const iw of ev.event_instances || []) {
+      const i = iw.event_instance || iw;
+      if (!i.start || !inWindow(i.start, i.end, now)) continue;
+      const allDay = !!i.all_day, d = /^(\d{4})-(\d{2})-(\d{2})/.exec(i.start);
+      const start = allDay && d ? zonedIso(tzFor({ city: city || market.city, state: STATE_RE.test(state) ? state : market.state }) || "America/New_York", +d[1], +d[2], +d[3], 0, 0) : i.start;
+      out.push(calRaw({ title: decode(String(ev.title || "")).trim(), text: String(ev.description_text || "").trim(), url: ev.localist_url || ev.url, start, end: i.end, allDay, venue: ev.location_name || null,
+        address: /^\d/.test(street) ? [street, city, [STATE_RE.test(state) ? state : market.state, g.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ") : null, city, state }, market));
+    }
+  }
+  return out;
+}
+
+// One The Events Calendar REST event -> RawItem or null (no start, outside the window).
+export function tecToRaw(ev, market, now = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(ev?.start_date || "");
+  if (!m) return null;
+  const e = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(ev.end_date || "");
+  const v = ev.venue && !Array.isArray(ev.venue) ? ev.venue : {};
+  const state = String(v.state || v.stateprovince || v.province || "").trim().toUpperCase();
+  const city = decode(String(v.city || "")).trim() || null;
+  const tz = ev.timezone && /\//.test(ev.timezone) ? ev.timezone : tzFor({ city: city || market.city, state: STATE_RE.test(state) ? state : market.state }) || "America/New_York";
+  const allDay = !!ev.all_day;
+  const start = zonedIso(tz, +m[1], +m[2], +m[3], allDay ? 0 : +m[4], allDay ? 0 : +m[5]);
+  const end = e && !allDay ? zonedIso(tz, +e[1], +e[2], +e[3], +e[4], +e[5]) : null;
+  if (!inWindow(start, end, now)) return null;
+  const street = decode(String(v.address || "")).trim();
+  const address = /^\d/.test(street) ? [street, city, [STATE_RE.test(state) ? state : market.state, v.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ") : null;
+  const org = [].concat(ev.organizer || []).map((o) => decode(String(o?.organizer || "")).trim()).find(Boolean) || null;
+  return calRaw({ title: stripTags(ev.title), text: stripTags(ev.description), url: ev.url, start, end, allDay, venue: decode(String(v.venue || "")).trim() || null, address, city, state, org }, market);
+}
+
+// An ICS feed -> RawItems for its matcha events in the window.
+export function icsCalendarRaws(text, market, now = new Date()) {
+  const tz = tzFor({ city: market.city, state: market.state }) || "America/New_York";
+  const out = [];
+  for (const e of parseIcs(text)) {
+    const title = decode(e.SUMMARY?.val || "").trim(), body = stripTags(e.DESCRIPTION?.val || "");
+    if (!title || !hasMatcha(title, body)) continue;
+    const s = icsTime(e.DTSTART, tz);
+    if (!s) continue;
+    const en = icsTime(e.DTEND, tz);
+    if (!inWindow(s.iso, en?.iso, now)) continue;
+    const loc = decode(e.LOCATION?.val || "").trim();
+    const org = (/CN="?([^";:]+)/.exec(Object.entries(e.ORGANIZER?.params || {}).map(([k, v]) => `${k}=${v}`).join(";")) || [])[1] || null;
+    out.push(calRaw({ title, text: body, url: httpUrlOf(e.URL?.val), start: s.iso, end: en && !s.allDay ? en.iso : null, allDay: s.allDay, venue: loc && !/^\d/.test(loc) ? loc.split(",")[0].trim() : null, address: /^\d|,\s*\d{5}/.test(loc) ? loc : null, org }, market));
+  }
+  return out;
+}
+const httpUrlOf = (v) => (/^https?:\/\/\S+$/.test(String(v || "").trim()) ? String(v).trim() : null);
+
+// ---- CityKit downtown sites (ctycms.com / ctykit.com: RiNo Denver, Downtown Raleigh, dtphx.org, Downtown Tempe, Mesa, Chandler, Arlington,
+// Indy, Memphis, Tulsa, Fresno) ----------------------------------------------------------------------------------------------------------
+// The calendar page is drawn by script, but every event has a server-rendered page at /do/<slug>, and /sitemap.xml lists all of them (2,050 on
+// rinoartdistrict.org, 3,678 on downtownraleigh.org, read 2026-12-01). The slug is the title, so a matcha event is found with one fetch: the
+// /do/ pages whose slug names matcha or hojicha (the last CITYKIT_PAGES in sitemap order), each read for <h1> title, the
+// <span class="dldate">Sunday, Dec 14, 2025</span> <span class="dltime">11am - 2pm</span> rows (one per day; a past event says "Past"), the
+// place (a /go/<venue> link and its street, or the Google Maps daddr= full address), og:description and an @handle the body prints.
+export const CITYKIT_PAGES = 8;
+const CITYKIT_SLUG = /\/do\/[a-z0-9-]*(?:matcha|hojicha)[a-z0-9-]*$/i;
+export function citykitSlugs(xml, origin) {
+  const locs = [...String(xml).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((x) => decode(x[1]));
+  let host = null;
+  try { host = new URL(origin).host; } catch { /* none */ }
+  return locs.filter((u) => CITYKIT_SLUG.test(u) && (!host || u.includes(`//${host}/`))).slice(-CITYKIT_PAGES);
+}
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+export function parseCitykitEvent(html, url) {
+  const t = String(html);
+  const title = stripTags(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(t)?.[1] || "");
+  const days = [];
+  for (const m of t.matchAll(/<span class="dldate">([^<]+)<\/span>(?:(?:\s|&nbsp;)*<span class="dltime">([^<]+)<\/span>)?/g)) {
+    const d = /([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}),\s+(\d{4})/.exec(decode(m[1]));
+    if (!d || !MONTHS[d[1].toLowerCase()]) continue;
+    days.push({ y: +d[3], mo: MONTHS[d[1].toLowerCase()], d: +d[2], time: m[2] ? findTime(decode(m[2])) : null });
+  }
+  const daddr = /daddr=([^"&]+)/.exec(t)?.[1];
+  const address = daddr ? decode(decodeURIComponent(daddr.replace(/\+/g, " "))).trim() : null;
+  const venue = stripTags(/href="\/go\/[^"]+"[^>]*>([\s\S]*?)<\/a>/.exec(t)?.[1] || "") || null;
+  const street = /LOCATION:\s*<\/b>\s*(?:<a[^>]*>[\s\S]*?<\/a>)?\s*-\s*([^<]+)</.exec(t)?.[1]?.trim() || null;
+  const og = decode(/property="og:description" content="([^"]*)"/.exec(t)?.[1] || "").trim();
+  const h1 = t.search(/<h1[^>]*>/), end = t.search(/class="(?:col-sm-4 )?ftn"|Nearby /);
+  const body = h1 >= 0 ? stripTags(t.slice(h1, end > h1 ? end : h1 + 6000).replace(/<span class="sr-only">[\s\S]*?<\/span>/g, " ")) : "";
+  const handle = /(?:^|[\s(])@([A-Za-z0-9._]{3,30})(?=[\s),.!:]|$)/.exec(body)?.[1]?.replace(/\.$/, "") || null;
+  return { title, days, past: /Past Event|PAST DATE/i.test(t), venue, street, address, description: og, body, handle, url };
+}
+// One CityKit event page -> RawItems, one per day in the window.
+export function citykitRaws(p, market, now = new Date()) {
+  const tz = tzFor({ city: market.city, state: market.state }) || "America/New_York";
+  const out = [];
+  const addr = p.address || (p.street && /^\d/.test(p.street) ? `${p.street}, ${market.city}, ${market.state}` : null);
+  const ac = /,\s*([^,]+),\s*([A-Z]{2})\s+\d{5}/.exec(addr || "");
+  for (const d of p.days) {
+    const t = d.time;
+    const start = zonedIso(tz, d.y, d.mo, d.d, t ? t.start.h : 0, t ? t.start.mi : 0), end = t?.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null;
+    if (!inWindow(start, end, now)) continue;
+    const raw = calRaw({ title: p.title, text: p.body || p.description, url: p.url, start, end, allDay: !t, venue: p.venue, address: addr, city: ac ? ac[1].trim() : market.city, state: ac ? ac[2] : market.state }, market);
+    if (p.handle && looksLikeHandle(p.handle)) raw.handle = p.handle;
+    out.push(raw);
+  }
+  return out;
+}
+async function citykit(b, m, now, raws, have, existing, stats) {
+  const origin = new URL(m.pages[0]).origin;
+  const sm = await b.get(`${origin}/sitemap.xml`);
+  if (!sm.ok) return;
+  for (const url of citykitSlugs(sm.text, origin)) {
+    if (b.st.stopped || b.left() <= 0) break;
+    const r = await b.get(url);
+    if (!r.ok) continue;
+    const p = parseCitykitEvent(r.text, url);
+    if (!hasMatcha(p.title, p.body)) continue;
+    stats.cards++;
+    for (const raw of citykitRaws(p, m, now)) {
+      const day = raw.hints.start.slice(0, 10);
+      if (knownOnDay(existing, raw.organizer.name, raw.hints.city, day) || (raw.handle && knownOnDay(existing, raw.handle, raw.hints.city, day))) { stats.cardsKnown++; continue; }
+      const k = brandDay(raw.organizer.name, day);
+      if (!have.has(k)) { have.add(k); raws.push(raw); }
+    }
+  }
+}
+
+// A calendar event is a matcha event when its title names matcha. Otherwise only a named matcha vendor in its text counts ("Participating vendors
+// include Bennett Farms, Tamales Express, Matcha Moo, Petals Farms": Choose Chicago, 2026-12-01), as that vendor at that event on that day; a
+// passing mention ("a complimentary chai or matcha beverage") gives nothing.
+export function matchaVendors(text) {
+  const segs = String(text || "").split(/[,;\n•·|]|\s(?:and|&)\s/).map((x) => x.replace(/^\s*(?:participating |featured )?(?:vendors?|makers?)(?: will)? (?:include|including|like|such as)?:?\s*|^\s*(?:including|such as|plus)\s+/i, "").replace(/\(.*?\)/g, "").trim());
+  return rosterVendors(segs.filter((x) => /^[A-Z0-9]/.test(x) && x.split(/\s+/).length <= 5));
+}
+const MARKET_EVENT = /\b(?:markets?|bazaar|fair|flea|vendors?|makers)\b/i;
+// An @handle the event text prints ("a pop-up with @chachacup serving up matcha drinks", Visit Plano) is kept as the event's handle.
+const textHandle = (t) => { const h = /(?:^|[\s(])@([A-Za-z0-9._]{3,30})(?=[\s),.!:;]|$)/.exec(String(t || ""))?.[1]?.replace(/\.+$/, ""); return h && looksLikeHandle(h) ? h : null; };
+const withHandle = (raw) => (raw.handle || !textHandle(raw.text) ? raw : { ...raw, handle: textHandle(raw.text) });
+export function matchaOnly(raw) {
+  if (hasMatcha(raw.hints.title)) return [withHandle(raw)];
+  // a sentence that says both pop-up and matcha ("Join us for a pop-up with @chachacup serving up matcha drinks")
+  if (String(raw.text || "").split(/(?<=[.!?])\s+/).some((x) => hasMatcha(x) && /\bpop[- ]?ups?\b/i.test(x))) return [withHandle(raw)];
+  // a vendor list belongs to a market: its title says market, fair, bazaar or flea, or its text says vendors (a cooking class's "Matcha Brownies" is a dish)
+  if (!MARKET_EVENT.test(raw.hints.title) && !/\bvendors?\b/i.test(raw.text)) return [];
+  return matchaVendors(raw.text).map((v) => ({ ...raw, text: `${v} at ${raw.hints.title}. ${raw.text}`, hints: { ...raw.hints, title: `${v} at ${raw.hints.title}` }, organizer: { name: v, url: null } }));
+}
+
+// ---- Dated vendor lists: a market page that prints each market day's own vendors under a dated heading ---------------------------------
+// "SATURDAY'S VENDORS 12/5" / "Hours: 9am – 1pm" / ... / "Caphin Minneapolis" / "(pandan, ube, matcha & more)" (millcityfarmersmarket.org,
+// read 2026-12-01); "Weekend 1 — June 6 & 7, 2026" / vendor names (whitelotusmarket.org/events). A matcha vendor in a block gets that block's
+// days and hours and nothing else; a season roster ("Meet Our Winter Market Vendors" over a list of dates) is not a dated block.
+const ROSTER_HEAD = /\b(?:vendors?|weekend|line ?-?up)\b/i;
+export function dayRosters(lines, now = new Date()) {
+  const ref = { y: now.getUTCFullYear(), mo: now.getUTCMonth() + 1, d: now.getUTCDate() };
+  const today = Date.UTC(ref.y, ref.mo - 1, ref.d);
+  const heads = [];
+  lines.forEach((l, i) => {
+    if (l.length > 80 || !ROSTER_HEAD.test(l)) return;
+    const ds = findDates(l, ref).filter((g) => !["rel", "weekday", "weekend"].includes(g.kind)).flatMap((g) => g.dates);
+    if (ds.length) heads.push({ i, ds });
+  });
+  const out = [];
+  heads.forEach((h, k) => {
+    const end = Math.min(k + 1 < heads.length ? heads[k + 1].i : lines.length, h.i + 200);
+    let time = findTime(lines[h.i]);
+    for (let j = h.i + 1; !time && j < Math.min(end, h.i + 5); j++) if (/^hours?\b/i.test(lines[j])) time = findTime(lines[j]);
+    const vendors = [];
+    for (let j = h.i + 1; j < end; j++) {
+      const l = lines[j].replace(/\s+/g, " ").trim(), next = (lines[j + 1] || "").trim();
+      if (!l || l.startsWith("(") || l.length > 60) continue;
+      if (/^\(.*\)$/.test(next) && hasMatcha(next)) vendors.push({ name: l, note: next.slice(1, -1) });
+      else if (hasMatcha(l) && l.split(" ").length <= 7 && !/[.!?]$/.test(l) && !/\b(is|are|our|your|we|you)\b/i.test(l)) vendors.push({ name: l, note: null });
+    }
+    const days = h.ds.filter((d) => { const ms = Date.UTC(d.y, d.mo - 1, d.d); return ms >= today && ms <= today + 180 * DAY; });
+    if (vendors.length && days.length) out.push({ heading: lines[h.i], days: days.map((d) => ({ ...d, time: time || null })), vendors });
+  });
+  return out;
+}
+async function dayroster(b, m, now, raws, have, existing, stats) {
+  for (const url of m.pages) {
+    const r = await b.get(url);
+    if (!r.ok) continue;
+    for (const blk of dayRosters(htmlToLines(r.text), now)) {
+      stats.vendors += blk.vendors.length;
+      for (const v of blk.vendors) for (const raw of vendorEvents([v.name], blk.days, m, url)) {
+        const day = raw.hints.start.slice(0, 10);
+        if (knownOnDay(existing, v.name, m.city, day)) { stats.cardsKnown++; continue; }
+        raw.validation = FINDER;
+        raw.text = `${v.name}${v.note ? ` (${v.note})` : ""} at ${m.name}, ${blk.heading}. Listed on the market's vendor list for that day.`;
+        const k = brandDay(v.name, day);
+        if (!have.has(k)) { have.add(k); raws.push(raw); }
+      }
+    }
+  }
+}
+
+async function calendar(b, m, now, raws, have, existing, stats) {
+  if (m.kind === "citykit") return citykit(b, m, now, raws, have, existing, stats);
+  if (m.kind === "dayroster") return dayroster(b, m, now, raws, have, existing, stats);
+  const url = m.kind === "tec" ? tecSearchUrl(m.pages[0], now) : m.kind === "localist" ? localistSearchUrl(m.pages[0]) : m.pages[0];
+  const r = await b.get(url);
+  if (!r.ok) { if (r.blocked) stats.skippedHosts.push(`${m.id}: robots.txt disallows ${new URL(url).pathname}`); return; }
+  let got = [];
+  try {
+    if (m.kind === "tec") got = (JSON.parse(r.text).events || []).map((e) => tecToRaw(e, m, now)).filter(Boolean);
+    else if (m.kind === "localist") got = localistRaws(JSON.parse(r.text), m, now);
+    else got = icsCalendarRaws(r.text, m, now);
+  } catch { stats.skippedHosts.push(`${m.id}: not ${m.kind === "ics" ? "a calendar" : "JSON"}`); return; }
+  for (const raw0 of got) {
+    for (const raw of matchaOnly(raw0)) {
+    stats.cards++;
+    const day = raw.hints.start.slice(0, 10);
+    if (knownOnDay(existing, raw.organizer.name, raw.hints.city, day)) { stats.cardsKnown++; continue; }
+    const k = brandDay(raw.organizer.name, day);
+    if (!have.has(k)) { have.add(k); raws.push(raw); }
+    }
+  }
 }
 
 // ---- Renegade Craft Fair: one page per fair (/event/<slug>/) with dated rows, the venue, and a vendor grid ----------------------
@@ -238,17 +742,33 @@ async function renegade(b, m, hostName, now, raws, have, stats) {
 }
 
 
+// A vendor or card name that is a known source's brand in the same state ("Matcha Moo" on a Choose Chicago market, Matcha Moo Tea @matchamootea
+// in Chicago) is credited to that source: its handle is set, so finish() files the event under the source and adds no candidate.
+const brandKey = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+export function creditKnown(raws, sources = []) {
+  for (const raw of raws) {
+    const org = brandKey(raw.organizer?.name);
+    if (raw.handle || !org || org.split(" ").length < 2) continue;
+    const hit = sources.filter((s) => s.instagram && s.home_state === raw.hints?.state && (brandKey(s.brand) === org || brandKey(s.brand).startsWith(org + " ")));
+    if (hit.length === 1) raw.handle = hit[0].instagram;
+  }
+  return raws;
+}
+
 export async function discover(ctx) {
   const { fetcher, sources = [], now = new Date(), cap = CAP, markets = MARKETS } = ctx;
-  const b = siteBudget(fetcher, name, cap);
+  // Market pages share one budget; each community calendar gets its own small one (a 403 from one district's site must not stop the others),
+  // all of them together at most calCap fetches.
+  const b0 = siteBudget(fetcher, name, cap), cal = { used: 0, pages: 0, cap: ctx.calCap ?? CAL_CAP };
   let existing = ctx.existing;
   if (!existing) { try { existing = readEvents(); } catch { existing = []; } }
   const have = new Set(existing.map((e) => brandDay(e.brand, String(e.start).slice(0, 10))));
   const stats = { markets: 0, skippedHosts: [], pages: 0, vendors: 0, cards: 0, cardsKnown: 0, rosterOnly: 0, fetches: 0 };
   const raws = [], rosterOnly = [];
   const okHost = new Map();
-  for (const m of markets) {
-    if (b.st.stopped || b.left() <= 0) break;
+  for (const mk of markets) {
+    const m = mk, isCal = CAL_KINDS.has(m.kind), b = isCal ? siteBudget(fetcher, name, Math.min(CITYKIT_PAGES + 2, cal.cap - cal.used)) : b0;
+    if (b.st.stopped || b.left() <= 0) continue;
     let first;
     try { first = new URL(m.pages[0]); } catch { continue; }
     if (!okHost.has(first.host)) okHost.set(first.host, await gate(b, first.host));
@@ -256,6 +776,8 @@ export async function discover(ctx) {
     if (!g.ok) { stats.skippedHosts.push(`${first.host}: ${g.reason}`); continue; }
     stats.markets++;
     if (m.id === "renegade") { await renegade(b, m, first.host, now, raws, have, stats); continue; }
+    if (m.kind === "geodir") { await geodir(b, m, now, raws, have, existing, stats); continue; }
+    if (isCal) { await calendar(b, m, now, raws, have, existing, stats); cal.used += b.st.used; cal.pages += b.st.pages; continue; }
     let todo = [...m.pages], done = 0;
     const seen = new Set();
     while (todo.length && done < 6 && !b.st.stopped && b.left() > 0) {
@@ -295,6 +817,7 @@ export async function discover(ctx) {
       }
     }
   }
+  creditKnown(raws, sources);
   const out = finish(name, raws, sources);
   tagKinds(out.items);
   // Roster vendors without dates: watch-list candidates, no event.
@@ -306,7 +829,7 @@ export async function discover(ctx) {
     out.candidates.push(candidateFor(name, { hints: { title: `${vendor} at ${market.name}` } }, src));
     stats.rosterOnly++;
   }
-  return { ...out, stats: { ...stats, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
+  return { ...out, stats: { ...stats, fetches: b0.st.used + cal.used, pages: b0.st.pages + cal.pages, calendarFetches: cal.used, hitCap: b0.st.hitCap || cal.used >= cal.cap, stopped: b0.st.stopped } };
 }
 
 void skipped;

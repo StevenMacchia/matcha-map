@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { SITE_URL, SITE_HOST } from "./site-url.js";
 import { writeSlim } from "./slim-events.js";
 import { isUpcoming, isApprox, makeCityLocator, brandNameOf, timeText } from "./gen-pages.js";
+import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const NEW_DAYS = 14;
@@ -198,7 +199,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
   const ev = read("site/data/events.json");
   const cities = read("data/cities.json").cities;
-  const out = buildFeeds({ events: ev.events, cities, now, generated: ev.generated });
+  const out = buildFeeds({ events: ev.events.filter(validated), cities, now, generated: ev.generated });
   const dir = path.join(root, "site", "feeds");
   fs.rmSync(dir, { recursive: true, force: true });
   for (const [p, text] of out.files) { const f = path.join(dir, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }

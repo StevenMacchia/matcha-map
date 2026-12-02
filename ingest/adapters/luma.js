@@ -43,11 +43,13 @@ export default {
     const page = await ctx.fetcher.get(source.schedule_url);
     if (!page.ok) throw new Error(page.blocked ? "blocked by robots.txt" : `HTTP ${page.status || "error"}`);
     const data = readNextData(page.text);
-    if (data?.upcoming) return data.upcoming.entries.map(entryToRaw).filter(Boolean);
+    // The calendar page or its ICS prints the date: every item is validated by the finder (validation-gate lane).
+    const finder = (items) => items.filter(Boolean).map((r) => ({ ...r, validation: "finder" }));
+    if (data?.upcoming) return finder(data.upcoming.entries.map(entryToRaw));
     const id = data?.calendar?.api_id || /cal-[A-Za-z0-9]+/.exec(page.text)?.[0];
     if (!id) throw new Error("no embedded data and no calendar id");
     const ics = await ctx.fetcher.get(`https://api.lu.ma/ics/get?entity=calendar&id=${id}`);
     if (!ics.ok) throw new Error(`ICS HTTP ${ics.status || "error"}`);
-    return icsToRaw(ics.text, source, ctx.now.getTime() - 86400000);
+    return finder(icsToRaw(ics.text, source, ctx.now.getTime() - 86400000));
   },
 };

@@ -7,6 +7,8 @@
 //   one city-only, one placed: when the city-only one names no venue or address (it is the place-less version of the same post).
 // Two timed records more than 3 hours apart are two sessions, not a duplicate. Two placed records at different venues stay two events.
 
+import { isValidated, VFIELDS } from "./validate.js";
+
 export const SAME_METERS = 200;
 const arr = (x) => (Array.isArray(x) ? x : x == null || x === "" ? [] : [x]);
 const isEmpty = (v) => v == null || v === "" || (Array.isArray(v) && !v.length);
@@ -77,6 +79,8 @@ function fold(a, b) {
   if (a.all_day && b.all_day === false && String(b.start).slice(0, 10) === String(a.start).slice(0, 10)) { o.start = b.start; o.all_day = false; }
   if (!placed(a) && placed(b)) Object.assign(o, { lat: b.lat, lng: b.lng, approx: false, geocode_source: b.geocode_source, venue: a.venue || b.venue, address: a.address || b.address, zip: a.zip || b.zip });
   if (!a.series && b.series) o.series = b.series;
+  // the same pop-up, same day and place: b's page prints the date (ingest/lib/validate.js)
+  if (!isValidated(a) && isValidated(b)) for (const k of VFIELDS) if (b[k] != null) o[k] = b[k];
   o.menu = (o.menu || []).slice(0, 8);
   o.evidence = [...new Set(o.evidence || [])].slice(0, 8);
   o.confidence = CONF[Math.max(CONF.indexOf(a.confidence), CONF.indexOf(b.confidence))];

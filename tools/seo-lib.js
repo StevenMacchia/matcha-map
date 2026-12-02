@@ -151,9 +151,12 @@ export function seoParts(html) {
 export const isTpl2 = (html) => /<html[^>]*\sdata-tpl="2"/.test(html);
 // A page in the new look is hashed by what it says, not by how it is drawn, so a redesign moves no lastmod: the same view as the plain
 // template's page would give once its look is set aside. (The plain page itself is still hashed whole, as before.)
+// Links into the live map added to the new look after its freeze (2026-12-01: a shop card's "See on the map", the mini map's dots) carry
+// data-tomap and are set aside the same way, so adding them moved no lastmod.
+const TOMAP_RE = /<a\s[^>]*\bdata-tomap\b[^>]*>[\s\S]*?<\/a>/g;
 export const hashInput = (html) => {
   if (!isTpl2(html)) return tokens(asBefore(html));
-  const { words, ...v } = seoParts(html);
+  const { words, ...v } = seoParts(html.replace(TOMAP_RE, ""));
   return tokens(JSON.stringify(v));
 };
 export const hash12 = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 12);

@@ -1,0 +1,2020 @@
+{
+ "_about": "Ground truth for docs/OCR-MENUS.md: what each picture prints, read by eye on 2026-12-01 from the brand's own site or the event finder that lists it. items: [name (aliases split by |), price values as printed, or [] when none]. Options and add-ons count as items. dates: the explicit dates the picture prints, as MM-DD ([] when it prints none). tools: node tools/ocr-accuracy.js",
+ "menus": [
+  {
+   "id": "saiko",
+   "url": "https://images.squarespace-cdn.com/content/v1/6a87b1e5bcfce95ed6d03172/3f18b8ca-d9f0-4a4e-9e94-0ba0de9ca198/Saik%C5%8D+Matcha+Caf%C3%A9+Menu+Poster+%281%29.png",
+   "page": "https://www.saikomatchahouse.com/menu",
+   "items": [
+    [
+     "Classic Matcha Latte",
+     [
+      8
+     ]
+    ],
+    [
+     "Strawberry Matcha Latte",
+     [
+      8.5
+     ]
+    ],
+    [
+     "Pistachio Matcha Latte",
+     [
+      9.5
+     ]
+    ],
+    [
+     "Brown Sugar Matcha Latte",
+     [
+      9
+     ]
+    ],
+    [
+     "Jasmine Matcha Latte",
+     [
+      8.5
+     ]
+    ],
+    [
+     "Classic Hot Matcha Latte",
+     [
+      8
+     ]
+    ],
+    [
+     "Brown Sugar Hot Matcha Latte",
+     [
+      8
+     ]
+    ],
+    [
+     "Vietnamese Iced Coffee",
+     [
+      8
+     ]
+    ],
+    [
+     "Make it Saiko|Extra Matcha|2g Extra Matcha",
+     [
+      2
+     ]
+    ],
+    [
+     "Vanilla Cream Top",
+     [
+      1
+     ]
+    ],
+    [
+     "Fruit Puree Add-On",
+     [
+      1
+     ]
+    ],
+    [
+     "The Franken-Saiko",
+     [
+      9
+     ]
+    ],
+    [
+     "Organic Whole Milk",
+     []
+    ],
+    [
+     "Oat Milk",
+     []
+    ],
+    [
+     "Organic Almond Milk",
+     []
+    ]
+   ]
+  },
+  {
+   "id": "matchahouse",
+   "url": "https://images.squarespace-cdn.com/content/v1/680aaea7cc5f2e167bd0100a/af778046-5f17-45fc-8033-083aba30a5e0/june+menu.png",
+   "page": "https://matchahousenyc.com/menu-page",
+   "items": [
+    [
+     "Matcha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Matcha Cortado",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Matcha Americano",
+     [
+      5.5
+     ]
+    ],
+    [
+     "Matchadamia Latte",
+     [
+      8.25
+     ]
+    ],
+    [
+     "Chocolate Matcha",
+     [
+      8
+     ]
+    ],
+    [
+     "Matcha Cold Foam",
+     [
+      1.5
+     ]
+    ],
+    [
+     "Milk Subs",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Strawberry Mochi",
+     [
+      6
+     ]
+    ],
+    [
+     "Mango Mochi",
+     [
+      6
+     ]
+    ],
+    [
+     "Earl Grey Cookie",
+     [
+      5
+     ]
+    ],
+    [
+     "Natural Alkaline Artisan Water",
+     [
+      2.5
+     ]
+    ],
+    [
+     "Sparkling Water",
+     [
+      3.5
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "maison-matcha",
+   "url": "https://maisonmatcha.es/cdn/shop/files/MM1_MM2-2_page-0001.jpg?v=1794988370&width=3840",
+   "page": "https://maisonmatcha.es/pages/menu",
+   "items": [
+    [
+     "Espresso",
+     [
+      2.6
+     ]
+    ],
+    [
+     "Cortado",
+     [
+      2.9
+     ]
+    ],
+    [
+     "Latte",
+     [
+      3.6
+     ]
+    ],
+    [
+     "Capuccino",
+     [
+      3.8
+     ]
+    ],
+    [
+     "Mocca",
+     [
+      4
+     ]
+    ],
+    [
+     "Flat White",
+     [
+      4
+     ]
+    ],
+    [
+     "Americano",
+     [
+      2.9
+     ]
+    ],
+    [
+     "Maison Tea",
+     [
+      4.5
+     ]
+    ],
+    [
+     "Maison Latte",
+     [
+      4,
+      4.3
+     ]
+    ],
+    [
+     "Iced Maison Latte",
+     [
+      4.5,
+      4.8
+     ]
+    ],
+    [
+     "Hot Maison Vanilla",
+     [
+      5.5,
+      5.8
+     ]
+    ],
+    [
+     "Iced Maison Violeta",
+     [
+      7.7
+     ]
+    ],
+    [
+     "Iced Maison Vainilla",
+     [
+      6.5,
+      6.8
+     ]
+    ],
+    [
+     "Iced Maison Pink",
+     [
+      6.5,
+      6.8
+     ]
+    ],
+    [
+     "Iced Maison Mango",
+     [
+      6.5,
+      6.8
+     ]
+    ],
+    [
+     "Maison Cloud",
+     [
+      6.7
+     ]
+    ],
+    [
+     "Hojicha Latte",
+     [
+      3.7,
+      4
+     ]
+    ],
+    [
+     "Iced Hojicha Latte",
+     [
+      4.2,
+      4.5
+     ]
+    ],
+    [
+     "Masala Chai",
+     [
+      3.2,
+      3.5
+     ]
+    ],
+    [
+     "Extra Iced",
+     [
+      0.5
+     ]
+    ],
+    [
+     "Extra Leche Vegetal",
+     [
+      0.5
+     ]
+    ],
+    [
+     "Scoop Proteina",
+     [
+      2
+     ]
+    ],
+    [
+     "Scoop Colageno",
+     [
+      2
+     ]
+    ],
+    [
+     "Maison Boom Matcha",
+     [
+      4.8
+     ]
+    ],
+    [
+     "Maison Boom Pistacho",
+     [
+      4.8
+     ]
+    ],
+    [
+     "Maison Boom Limon Matcha",
+     [
+      4.8
+     ]
+    ],
+    [
+     "Maison Hazelnut Plie",
+     [
+      4.5
+     ]
+    ],
+    [
+     "Maison Cinnamon Bread",
+     [
+      4.2
+     ]
+    ],
+    [
+     "Maison Cookie",
+     [
+      4.2
+     ]
+    ],
+    [
+     "Gluten Free Maison Cookie",
+     [
+      4.7
+     ]
+    ],
+    [
+     "Maison Croissant",
+     [
+      4.7
+     ]
+    ],
+    [
+     "Maison Gelato",
+     [
+      5.2
+     ]
+    ],
+    [
+     "Maison Dream",
+     [
+      7.2
+     ]
+    ],
+    [
+     "Sirope de Chocolate",
+     [
+      0.5
+     ]
+    ],
+    [
+     "Granola",
+     [
+      0.5
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "tsujiri-calgary",
+   "url": "https://images.squarespace-cdn.com/content/v1/5c28810436099b4c27a7299f/1593563017841-ZY0VF7SRSQVXPBSG64JL/Web+Menu+FINAL+-+No+Prices.jpg?format=1500w",
+   "page": "https://tsujirialberta.com/menu",
+   "items": [
+    [
+     "O-Matcha",
+     []
+    ],
+    [
+     "O-Matcha Cappuccino",
+     []
+    ],
+    [
+     "O-Matcha Americano",
+     []
+    ],
+    [
+     "Yuzu O-Matcha",
+     []
+    ],
+    [
+     "Kabusecha",
+     []
+    ],
+    [
+     "Premium Sencha",
+     []
+    ],
+    [
+     "Sencha",
+     []
+    ],
+    [
+     "Houjicha",
+     []
+    ],
+    [
+     "Genmaicha",
+     []
+    ],
+    [
+     "Yuzu Tea",
+     []
+    ],
+    [
+     "O-Matcha Latte",
+     []
+    ],
+    [
+     "Houjicha Latte",
+     []
+    ],
+    [
+     "Kinako Kuromitsu Latte",
+     []
+    ],
+    [
+     "O-Matcha Black Sesame Latte",
+     []
+    ],
+    [
+     "O-Matcha Maple Syrup & Salt Latte",
+     []
+    ],
+    [
+     "O-Matcha Ice Blended",
+     []
+    ],
+    [
+     "Houjicha Ice Blended",
+     []
+    ],
+    [
+     "Yuzu Citron Ice Blended",
+     []
+    ],
+    [
+     "O-Matcha Float",
+     []
+    ],
+    [
+     "Houjicha Float",
+     []
+    ],
+    [
+     "Yuzu Citron Float",
+     []
+    ],
+    [
+     "TSUJIRI Parfait",
+     []
+    ],
+    [
+     "Shiratama Parfait",
+     []
+    ],
+    [
+     "Dessert Parfait",
+     []
+    ],
+    [
+     "TSUJIRI Soft Cream",
+     []
+    ],
+    [
+     "TSUJIRI Shaved Ice",
+     []
+    ],
+    [
+     "Yuzu Shaved Ice",
+     []
+    ],
+    [
+     "Kinako",
+     []
+    ],
+    [
+     "Black Sesame",
+     []
+    ],
+    [
+     "Kuromitsu",
+     []
+    ],
+    [
+     "Genmai",
+     []
+    ],
+    [
+     "Chestnut",
+     []
+    ],
+    [
+     "Macaron",
+     []
+    ],
+    [
+     "Shiratama",
+     []
+    ],
+    [
+     "Red Bean",
+     []
+    ],
+    [
+     "Chiffon Cake",
+     []
+    ],
+    [
+     "Extra Cone",
+     []
+    ],
+    [
+     "Corn Flake",
+     []
+    ],
+    [
+     "Warabimochi",
+     []
+    ],
+    [
+     "Monaka",
+     []
+    ]
+   ]
+  },
+  {
+   "id": "matcha-darlin-1",
+   "page": "https://www.matchadarlin.com/menu",
+   "items": [
+    [
+     "Classic Cowgirl Matcha Latte",
+     [
+      7.95
+     ]
+    ],
+    [
+     "Basic Darlin Vanilla Matcha",
+     [
+      7.95
+     ]
+    ],
+    [
+     "Strawberry Matcha Dream",
+     [
+      7.95
+     ]
+    ],
+    [
+     "Mango Sunset Matcha Latte",
+     [
+      7.95
+     ]
+    ],
+    [
+     "Banana Bread Matcha Latte",
+     [
+      7.95
+     ]
+    ],
+    [
+     "Golden Cowgirl Matcha Latte",
+     [
+      7.95
+     ]
+    ],
+    [
+     "Oat, Lactose Free Milk, Soy|Milk Alternative",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Extra Matcha",
+     [
+      0.75
+     ]
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/697d731b724fc67d6cba4368/61e9b75a-fc54-4f40-a0f8-10ee1ac0824a/Matcha+Love+AZ+-+instagram+%2824+x+36+in%29-6.png?format=1500w"
+  },
+  {
+   "id": "matcha-darlin-2",
+   "page": "https://www.matchadarlin.com/menu",
+   "items": [
+    [
+     "Pumpkin Pie Matcha",
+     []
+    ],
+    [
+     "Butter Pecan Matcha",
+     []
+    ],
+    [
+     "French Toast Matcha",
+     []
+    ],
+    [
+     "Dirty Chai Matcha",
+     []
+    ],
+    [
+     "Apple Pie Croffle",
+     []
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/697d731b724fc67d6cba4368/83968b6a-a3f0-48ce-b8e9-0c182e408ec6/Orange+and+Cream+Playful+Whimsical++Thanksgiving+Dinner+Menu+A4-4.png?format=1500w"
+  },
+  {
+   "id": "zen-cha",
+   "page": "https://www.zenchamatcha.com/pages/menu",
+   "items": [
+    [
+     "Purple Haze",
+     [
+      9.5
+     ]
+    ],
+    [
+     "Blue Zen",
+     [
+      9.5
+     ]
+    ],
+    [
+     "Golden Hour",
+     [
+      9.5
+     ]
+    ],
+    [
+     "Matcha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Kokuto Matcha Latte",
+     [
+      8.5
+     ]
+    ],
+    [
+     "Matcha Americano",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Hojicha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Kokuto Hojicha Latte",
+     [
+      8.5
+     ]
+    ],
+    [
+     "Maple Cinnamon Hojicha Latte",
+     [
+      8.5
+     ]
+    ]
+   ],
+   "url": "https://www.zenchamatcha.com/cdn/shop/files/2.png?v=1738874568&width=1600"
+  },
+  {
+   "id": "daily-whisk-1",
+   "page": "https://dailywhiskmatcha.com/pages/menu",
+   "items": [
+    [
+     "Matcha Lilikoi Soda",
+     [
+      9
+     ]
+    ],
+    [
+     "Matcha Lemonade",
+     [
+      7.75
+     ]
+    ],
+    [
+     "Strawberry Matcha",
+     [
+      8.5
+     ]
+    ],
+    [
+     "Matcha Tea Latte",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Hojicha Tea Latte",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Hapa Matcha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Sweeteners",
+     [
+      1
+     ]
+    ],
+    [
+     "Milk Alternatives",
+     [
+      1
+     ]
+    ]
+   ],
+   "url": "https://cdn.shopify.com/s/files/1/0607/8467/2991/files/New_Layout_pg_1.png?v=1783041326"
+  },
+  {
+   "id": "daily-whisk-2",
+   "page": "https://dailywhiskmatcha.com/pages/menu",
+   "items": [
+    [
+     "Dirty Matcha Latte",
+     [
+      9
+     ]
+    ],
+    [
+     "Matcha-cano",
+     [
+      5.5
+     ]
+    ],
+    [
+     "Classic Americano",
+     [
+      4.5
+     ]
+    ],
+    [
+     "Caffe Latte",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Fresh Lemonade",
+     [
+      7
+     ]
+    ],
+    [
+     "Kuro Goma (Black Sesame) Latte|Kuro Goma Black Sesame Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Sweeteners",
+     [
+      1
+     ]
+    ],
+    [
+     "Milk Alternatives",
+     [
+      1
+     ]
+    ]
+   ],
+   "url": "https://cdn.shopify.com/s/files/1/0607/8467/2991/files/New_Layout_pg2.png?v=1783041326"
+  },
+  {
+   "id": "maiko-atl-cold",
+   "page": "https://www.matchacafeatl.com/menu-2",
+   "items": [
+    [
+     "Soft-serve",
+     [
+      6.75
+     ]
+    ],
+    [
+     "Sho-gun",
+     [
+      12.99
+     ]
+    ],
+    [
+     "Maiko Special",
+     [
+      10.5
+     ]
+    ],
+    [
+     "Maiko Shaved Ice",
+     [
+      11.5
+     ]
+    ],
+    [
+     "Uji-Kintoki",
+     [
+      9.5
+     ]
+    ],
+    [
+     "Matcha Tea",
+     [
+      5.5,
+      6
+     ]
+    ],
+    [
+     "Matcha Yuzu Ginger Tea",
+     [
+      5.5,
+      6
+     ]
+    ],
+    [
+     "Lemonade",
+     [
+      5,
+      5.5
+     ]
+    ],
+    [
+     "Hojicha Tea",
+     [
+      5,
+      5.5
+     ]
+    ],
+    [
+     "Matcha Latte",
+     [
+      6.5,
+      7
+     ]
+    ],
+    [
+     "Brown Sugar Matcha Crystal Boba Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Ube Matcha Latte",
+     [
+      7
+     ]
+    ],
+    [
+     "Strawberry Matcha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Blueberry Matcha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Black Sesame Seeds Matcha Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Black Sesame Seeds Latte",
+     [
+      7,
+      7.5
+     ]
+    ],
+    [
+     "Thai Tea Latte",
+     [
+      6,
+      6.5
+     ]
+    ],
+    [
+     "Brown Sugar Milk with Crystal Boba",
+     [
+      7
+     ]
+    ],
+    [
+     "Hojicha Latte",
+     [
+      6.5,
+      7
+     ]
+    ],
+    [
+     "Half Gallon|Half Gallon Drinks & Latte",
+     [
+      24
+     ]
+    ],
+    [
+     "Matcha Frappe",
+     [
+      7,
+      7.5
+     ]
+    ],
+    [
+     "Hojicha Frappe",
+     [
+      6.5,
+      7
+     ]
+    ],
+    [
+     "Matcha Tea Float",
+     [
+      8
+     ]
+    ],
+    [
+     "Matcha Latte Float",
+     [
+      8.5,
+      9
+     ]
+    ],
+    [
+     "Lemonade Float",
+     [
+      7.5,
+      8
+     ]
+    ],
+    [
+     "Brown Sugar Milk Float",
+     [
+      8.5
+     ]
+    ],
+    [
+     "Hojicha Tea Float",
+     [
+      7.5,
+      8
+     ]
+    ],
+    [
+     "Hojicha Latte Float",
+     [
+      8.5,
+      9
+     ]
+    ],
+    [
+     "Black Sesame Seeds Latte Float",
+     [
+      8.5,
+      9
+     ]
+    ],
+    [
+     "24k Gold Leaf",
+     [
+      6
+     ]
+    ],
+    [
+     "Japanese Mochi Ball",
+     [
+      0.35
+     ]
+    ],
+    [
+     "Red Beans",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Graham Cracker Crumbs",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Crystal Boba",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Brown Sugar Crystal Boba",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Whipping Cream",
+     [
+      0.75
+     ]
+    ],
+    [
+     "Extra Shot of Matcha",
+     [
+      2
+     ]
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/5e1d726bf9d8514b273b2ebd/b9adffe4-3c06-4f96-9170-5f04185b1b30/maiko+cold+menu+duluth+07202025TV+READY.jpg?format=1500w"
+  },
+  {
+   "id": "maiko-atl-hot",
+   "page": "https://www.matchacafeatl.com/menu-2",
+   "items": [
+    [
+     "Hot Matcha Tea",
+     [
+      6
+     ]
+    ],
+    [
+     "Hot Matcha Tea - Unsweetened",
+     [
+      6
+     ]
+    ],
+    [
+     "Hot Matcha Latte",
+     [
+      7
+     ]
+    ],
+    [
+     "Hot Black Sesame Seeds Latte",
+     [
+      7
+     ]
+    ],
+    [
+     "Hot Hojicha Tea",
+     [
+      6
+     ]
+    ],
+    [
+     "Hot Hojicha Latte",
+     [
+      7
+     ]
+    ],
+    [
+     "Mini Yuzu Cheesecake",
+     [
+      4.5
+     ]
+    ],
+    [
+     "Daifuku",
+     [
+      3.99
+     ]
+    ],
+    [
+     "Dango",
+     [
+      3.5
+     ]
+    ],
+    [
+     "Ceremonial Grade Matcha Powder",
+     [
+      28,
+      65
+     ]
+    ],
+    [
+     "Takoyaki",
+     [
+      8.5,
+      15.99,
+      22.99
+     ]
+    ],
+    [
+     "Taiyaki",
+     [
+      5.5,
+      9.99
+     ]
+    ],
+    [
+     "Okonomiyaki",
+     [
+      9.5
+     ]
+    ],
+    [
+     "Chicken Karaage",
+     [
+      7.99,
+      14.99
+     ]
+    ],
+    [
+     "Yaki Onigiri",
+     [
+      5.5,
+      9.99
+     ]
+    ],
+    [
+     "Shrimp Tempura",
+     [
+      7.99,
+      14.99
+     ]
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/5e1d726bf9d8514b273b2ebd/11145474-cf48-4669-92ea-19e9c0eaecc8/maiko+hot+menu+0720_2025+TV+READY.jpg?format=1500w"
+  },
+  {
+   "id": "gotcha-matcha",
+   "page": "https://www.gotchamatcha.co/menu-1",
+   "items": [
+    [
+     "Gotcha Matcha Latte",
+     [
+      7
+     ]
+    ],
+    [
+     "The Panda (Pandan)|The Panda",
+     [
+      7.5
+     ]
+    ],
+    [
+     "To The Yams (Ube)|To The Yams",
+     [
+      7.5
+     ]
+    ],
+    [
+     "The Lav",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Lemongrass",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Coconut",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Caramel Matchiato",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Strawberry Matchiato",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Strawberry Cheesecake",
+     [
+      8
+     ]
+    ],
+    [
+     "Peach Matchiato",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Blueberry Matcha",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Dirty Matcha",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Hojicha",
+     [
+      7
+     ]
+    ],
+    [
+     "Kojicha",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Watermelon Refresher",
+     [
+      6
+     ]
+    ],
+    [
+     "Matcha Soda",
+     [
+      6
+     ]
+    ],
+    [
+     "Ube Soda",
+     [
+      6
+     ]
+    ],
+    [
+     "Tamarind Refresher",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Pink Drink",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Matcha Strawberry Lemonade",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Pina Colada Matcha",
+     []
+    ],
+    [
+     "Dubai Chocolate Matcha",
+     []
+    ],
+    [
+     "Matcha Cloud w/ Pineapple|Matcha Cloud",
+     []
+    ],
+    [
+     "Hojicha Cloud",
+     []
+    ],
+    [
+     "Ube Cloud",
+     []
+    ],
+    [
+     "Genmaicha (Green)|Genmaicha",
+     [
+      5
+     ]
+    ],
+    [
+     "Sencha (Green)|Sencha",
+     [
+      5
+     ]
+    ],
+    [
+     "Hojicha (Green)",
+     [
+      5
+     ]
+    ],
+    [
+     "Wedding Blend (White)|Wedding Blend",
+     [
+      5
+     ]
+    ],
+    [
+     "White Vanilla Grapefruit",
+     [
+      5
+     ]
+    ],
+    [
+     "Dragon Pearl Jasmine",
+     [
+      5
+     ]
+    ],
+    [
+     "Puh Er (Black)|Puh Er",
+     [
+      5
+     ]
+    ],
+    [
+     "London Fog (Black)|London Fog",
+     [
+      5
+     ]
+    ],
+    [
+     "Earl Grey (Black)|Earl Grey",
+     [
+      5
+     ]
+    ],
+    [
+     "English Breakfast",
+     [
+      5
+     ]
+    ],
+    [
+     "Yerba Mate (Herbal)|Yerba Mate",
+     [
+      5
+     ]
+    ],
+    [
+     "Mint Verbena (Herbal)|Mint Verbena",
+     [
+      5
+     ]
+    ],
+    [
+     "Bamboo (Herbal)|Bamboo",
+     [
+      5
+     ]
+    ],
+    [
+     "Ginger Tumeric",
+     [
+      5
+     ]
+    ],
+    [
+     "Thai Tea Latte",
+     []
+    ],
+    [
+     "Vanilla Chai Latte",
+     []
+    ],
+    [
+     "Spicy Ginger Chai",
+     []
+    ],
+    [
+     "Ube Cinnamon Roll",
+     []
+    ],
+    [
+     "Ube Cookie",
+     []
+    ],
+    [
+     "Ube Cheese Danish",
+     []
+    ],
+    [
+     "Americano",
+     [
+      4
+     ]
+    ],
+    [
+     "Cortado",
+     [
+      4.5
+     ]
+    ],
+    [
+     "Cappuccino",
+     [
+      5.5
+     ]
+    ],
+    [
+     "Cold Brew",
+     [
+      5.5
+     ]
+    ],
+    [
+     "Flat White",
+     [
+      6
+     ]
+    ],
+    [
+     "Latte",
+     [
+      6.75
+     ]
+    ],
+    [
+     "Pandan Caramel Macchiato",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Ubesso",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Dubai White Chocolate Latte",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Pistachio Creme Cold Brew",
+     [
+      7
+     ]
+    ],
+    [
+     "Dolce Cold Brew",
+     [
+      6.5
+     ]
+    ],
+    [
+     "Black Sesame Latte",
+     [
+      7
+     ]
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/6390d6b7f9bba0427a5c7a43/4cfaae3c-6f2c-4a74-94c8-3ce85d055d07/website+menu.jpg?format=1500w"
+  },
+  {
+   "id": "magick-matcha",
+   "page": "https://magickmatcha.com/menu",
+   "items": [
+    [
+     "Magick Matcha",
+     [
+      7.5,
+      8.5
+     ]
+    ],
+    [
+     "Pink Dream",
+     [
+      7.5,
+      8.5
+     ]
+    ],
+    [
+     "Ube Matcha",
+     [
+      7.5,
+      8.5
+     ]
+    ],
+    [
+     "Banana Pudding",
+     [
+      8,
+      9
+     ]
+    ],
+    [
+     "Salted Maple",
+     [
+      7,
+      8
+     ]
+    ],
+    [
+     "Matcha Lemonade",
+     [
+      7,
+      8
+     ]
+    ],
+    [
+     "Hojicha Latte",
+     [
+      7,
+      8
+     ]
+    ],
+    [
+     "Matcha Latte",
+     [
+      6,
+      7
+     ]
+    ],
+    [
+     "Cold Brew",
+     [
+      5,
+      6
+     ]
+    ],
+    [
+     "Hot Tea",
+     [
+      3.5
+     ]
+    ],
+    [
+     "Matcha Whipped Cream",
+     [
+      1
+     ]
+    ],
+    [
+     "Banana Pudding Cream",
+     [
+      1
+     ]
+    ],
+    [
+     "THC",
+     [
+      5,
+      8
+     ]
+    ],
+    [
+     "CBD",
+     [
+      2
+     ]
+    ],
+    [
+     "Mushrooms",
+     [
+      2
+     ]
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/60c4cbeca0b6a72781ca7c9d/133aa125-57bd-46c1-a91c-a8d43a8122c7/Untitled_Artwork.png?format=1500w"
+  },
+  {
+   "id": "jin-jin-matcha",
+   "page": "https://www.jinjinmatcha.com/menu",
+   "items": [
+    [
+     "Traditional Matcha",
+     []
+    ],
+    [
+     "Short",
+     [
+      4
+     ]
+    ],
+    [
+     "Tall",
+     [
+      5
+     ]
+    ],
+    [
+     "Sparkling",
+     [
+      5
+     ]
+    ],
+    [
+     "Matcha Latte",
+     [
+      6
+     ]
+    ],
+    [
+     "Jeju Matcha",
+     [
+      6
+     ]
+    ],
+    [
+     "Hojicha Latte",
+     [
+      6
+     ]
+    ],
+    [
+     "Black Sesame Matcha",
+     [
+      7
+     ]
+    ],
+    [
+     "Butterfly Pea Flower Matcha",
+     [
+      7
+     ]
+    ],
+    [
+     "Chai Matcha",
+     [
+      7
+     ]
+    ],
+    [
+     "Golden Matcha",
+     [
+      7
+     ]
+    ],
+    [
+     "Lavender Matcha",
+     []
+    ],
+    [
+     "Rose Matcha",
+     []
+    ],
+    [
+     "Chaga Matcha",
+     [
+      7.5
+     ]
+    ],
+    [
+     "Tea Steamers",
+     [
+      6
+     ]
+    ],
+    [
+     "Chai",
+     [
+      6
+     ]
+    ],
+    [
+     "Turmeric",
+     [
+      6
+     ]
+    ],
+    [
+     "Charcoal Detox",
+     []
+    ],
+    [
+     "Coconut Oolong Tea",
+     []
+    ],
+    [
+     "Dark Rose Tea",
+     []
+    ],
+    [
+     "Earl Grey Lavender Tea",
+     []
+    ],
+    [
+     "Reishi Honey",
+     [
+      2
+     ]
+    ],
+    [
+     "Wooden Spoons Adaptogens",
+     [
+      2
+     ]
+    ],
+    [
+     "Amina Mundi Herbals",
+     [
+      2
+     ]
+    ],
+    [
+     "Rose Chai Collagen Booster",
+     []
+    ]
+   ],
+   "url": "https://images.squarespace-cdn.com/content/v1/63f179ea55332b46216ac0f3/ea05091c-f717-406d-abc5-779dbd8f7f97/jin+jin+menu+FINAL.jpg?format=1500w"
+  }
+ ],
+ "flyers": [
+  {
+   "id": "ponderosa-peppermint",
+   "url": "https://cdn-az.allevents.in/events9/banners/d164a2a38df30264ae8e84992fbb34afed70c298c3ed3bffa37fb79aef170d06-rimg-w1200-h600-dcf8f8f8-gmir.jpg?v=1795160529",
+   "page": "https://allevents.in/anaheim/peppermint-matcha-workshop-at-ponderosa-branch/100002005110837491",
+   "dates": [
+    "12-01"
+   ]
+  },
+  {
+   "id": "gifts-of-grace",
+   "dates": [
+    "12-05"
+   ],
+   "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1198210017%2F214593672713%2F1%2Foriginal.20261118-012357?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=0.469&fp-y=0.025&s=98dbd8097f19338aefd7f926a16354fd",
+   "page": "https://www.eventbrite.com/e/gifts-of-grace-a-faith-filled-christmas-giveawayswap-party-tickets-2004982646067"
+  },
+  {
+   "id": "mochi-matcha-fest",
+   "dates": [
+    "12-05"
+   ],
+   "url": "https://cdn-az.allevents.in/events1/banners/270ea0a48d18fa789053c4b149b170569a4ad26b1f8858af8023179eb5bd0a87-rimg-w1080-h1350-dcb8c8a8-gmir.jpg?v=1794979098",
+   "page": "https://allevents.in/honolulu/mochi-and-matcha-fest/100002004992347083"
+  },
+  {
+   "id": "dangomatcha-journaling",
+   "dates": [],
+   "url": "https://cdn.evbuc.com/images/1198459178/3021979798916/1/original.20261121-202944",
+   "page": "https://www.eventbrite.com/e/dangomatcha-x-little-vs-cafe-journaling-night-tickets-2005203329136"
+  },
+  {
+   "id": "mug-making",
+   "dates": [],
+   "url": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1084642623%2F2257453879843%2F1%2Foriginal.20250730-165135?crop=focalpoint&fit=crop&w=940&auto=format%2Ccompress&q=75&sharp=10&fp-x=5.38115472505e-05&fp-y=5.29225498339e-05&s=7d18fb4d4096523eb9c54e5983ba6a7f",
+   "page": "https://www.eventbrite.com/e/matcha-tasting-mug-making-workshop-tickets-2003747660191"
+  },
+  {
+   "id": "dream-tea-holiday",
+   "dates": [],
+   "url": "https://cdn.evbuc.com/images/1197657458/2891855102831/1/original.20261110-053225",
+   "page": "https://www.eventbrite.com/e/dream-tea-nyc-in-columbus-circle-holiday-market-tickets-2004635604055"
+  },
+  {
+   "id": "yogalates",
+   "dates": [],
+   "url": "https://cdn.evbuc.com/images/1192622442/55303883129/1/original.20260903-205717?crop=focalpoint&fit=crop&w=1880&auto=format,compress&q=75&sharp=10&fp-x=0.5&fp-y=0.5&s=ecd1c079d5fc62ad61a7ff25220b6b3a",
+   "page": "https://www.eventbrite.com/e/yogalates-matcha-pop-up-tickets-1999541815396"
+  },
+  {
+   "id": "muracha-bella-cucina",
+   "dates": [],
+   "url": "https://bellacucina.com/cdn/shop/files/muracha-matcha-pop-up-saturday-december-12th-2026-events-pop-up-bella-cucina-3481948.png?v=1795011254&width=782",
+   "page": "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026"
+  },
+  {
+   "id": "tsukime-occidental",
+   "dates": [],
+   "url": "https://images.squarespace-cdn.com/content/v1/68b65b6ee4c2642b27c3e745/b6281090-22c0-4c67-ae8c-6dc298294219/DSC_8312.png",
+   "page": "https://www.tsukimematcha.com/popups"
+  },
+  {
+   "id": "whisk-and-sip",
+   "dates": [],
+   "url": "https://cdn-az.allevents.in/events7/banners/13c52c2b569ec5cc9408d3e3fd63fa8f77ac028864fb1b85539df1f24d2e9aae-rimg-w1200-h1622-dcd8e8e8-gmir.jpg?v=1794965138",
+   "page": "https://allevents.in/new-york/matcha-101-whisk-and-sip/100002004983131519"
+  },
+  {
+   "id": "matcha-on-the-mat",
+   "dates": [],
+   "url": "https://cdn-az.allevents.in/events1/banners/0f3b7125e18535e9088610082f5af0ff37bbad7ec1de063e9a5d4119fc6f150c-rimg-w1200-h800-dce8e8e8-gmir?v=1794988282",
+   "page": "https://allevents.in/ocala/matcha-on-the-mat/200031070067623"
+  },
+  {
+   "id": "site-4-wanyenslc",
+   "url": "https://images.squarespace-cdn.com/content/v1/6917b0e60fe0b45457ea8578/1784572307440-NOVI18ZBK4OTZ2RQVP6X/Matcha+Fest+ver.2+%281%29.PNG.jpg",
+   "page": "https://wanyenslc.com/events",
+   "dates": [
+    "08-09"
+   ]
+  },
+  {
+   "id": "site-11-shopvillagedistrict",
+   "url": "https://www.shopvillagedistrict.com/media/v1/520/2026/11/Barnes-Noble-Santa-Photo-Event-Flyer.png",
+   "page": "https://www.shopvillagedistrict.com/events/",
+   "dates": [
+    "12-12",
+    "12-13"
+   ]
+  },
+  {
+   "id": "site-14-shopvillagedistrict",
+   "url": "https://www.shopvillagedistrict.com/media/v1/520/2026/03/Screenshot-2026-10-15-at-1.43.07-PM.png",
+   "page": "https://www.shopvillagedistrict.com/events/",
+   "dates": [
+    "11-19"
+   ]
+  },
+  {
+   "id": "site-16-shopvillagedistrict",
+   "url": "https://www.shopvillagedistrict.com/media/v1/520/2026/11/Screenshot-2026-11-09-at-12.47.27-PM.png",
+   "page": "https://www.shopvillagedistrict.com/events/",
+   "dates": [
+    "11-10"
+   ]
+  },
+  {
+   "id": "site-18-shopvillagedistrict",
+   "url": "https://www.shopvillagedistrict.com/media/v1/520/2026/08/Screenshot-2026-08-26-at-12.44.12-PM.png",
+   "page": "https://www.shopvillagedistrict.com/events/",
+   "dates": [
+    "10-08",
+    "10-22",
+    "10-29"
+   ]
+  },
+  {
+   "id": "site-20-boxyard",
+   "url": "https://nmcdn.app/cdn-cgi/image/width=1200,quality=75,fit=scale-down,format=webp,metadata=none/https://boxyard.rtp.org/wp-content/uploads/sites/9/2026/10/Possum-Monorail-400x400.png",
+   "page": "https://boxyard.rtp.org/calendar/",
+   "dates": [
+    "12-03",
+    "12-10",
+    "12-17"
+   ]
+  },
+  {
+   "id": "site-21-boxyard",
+   "url": "https://nmcdn.app/cdn-cgi/image/width=1200,quality=75,fit=scale-down,format=webp,metadata=none/https://boxyard.rtp.org/wp-content/uploads/sites/9/2026/10/Bull-City-Music-School-400x400.png",
+   "page": "https://boxyard.rtp.org/calendar/",
+   "dates": [
+    "12-05"
+   ]
+  },
+  {
+   "id": "site-29-transfercofoodhall",
+   "url": "https://images.squarespace-cdn.com/content/v1/5ad643cfc3c16a0de00f1a39/1787230706351-YTFBZXSLNM5UEF7TQGK2/DanceHer+Popup+Dance+Party+10%3A16.jpg",
+   "page": "https://transfercofoodhall.com/upcoming-events",
+   "dates": [
+    "10-16"
+   ]
+  },
+  {
+   "id": "site-33-lafayettevillageraleigh",
+   "url": "https://lafayettevillageraleigh.com/wp-content/uploads/2026/11/895314999_1450034360668233_9027616786122428349_n-1024x572.jpg",
+   "page": "https://lafayettevillageraleigh.com/calendar/",
+   "dates": [
+    "12-06"
+   ]
+  },
+  {
+   "id": "site-105-riversideartsmarket",
+   "url": "https://riversideartsmarket.org/wp-content/uploads/2026/11/A3-Appeal-progress-thermometer-5x7_updated-12-30-26-@-1130am-732x1024.png",
+   "page": "https://riversideartsmarket.org/riverside-arts-market-amendment-3-appeal/",
+   "dates": [
+    "11-30"
+   ]
+  },
+  {
+   "id": "site-112-dtjax",
+   "url": "https://dtjax.com/wp-content/uploads/2026/08/752924187_18577267834067331_624134988435961007_n-300x300.webp",
+   "page": "https://dtjax.com/events",
+   "dates": [
+    "09-02"
+   ]
+  },
+  {
+   "id": "site-109-dtjax",
+   "url": "https://dtjax.com/wp-content/uploads/2026/12/800979224_18069667259731041_9019485471024678620_n-1-227x300.jpg",
+   "page": "https://dtjax.com/events",
+   "dates": [
+    "11-03",
+    "11-10",
+    "11-17",
+    "12-01",
+    "12-08",
+    "12-15"
+   ]
+  },
+  {
+   "id": "site-0-drinkgishiki",
+   "url": "https://drinkgishiki.com/cdn/shop/files/Screenshot_2026-10-20_at_10.05.30_AM_767c5b6a-4b5f-43ab-8923-70bf5fb76a94.png?v=1792513258&width=900",
+   "page": "https://drinkgishiki.com/pages/services",
+   "dates": []
+  },
+  {
+   "id": "site-10-shopvillagedistrict",
+   "url": "https://www.shopvillagedistrict.com/media/v1/520/2023/09/Village-District-Event-Mobile.png",
+   "page": "https://www.shopvillagedistrict.com/events/",
+   "dates": []
+  },
+  {
+   "id": "site-25-blackfarmersmkt",
+   "url": "https://i0.wp.com/blackfarmersmkt.org/wp-content/uploads/2026/10/SER-Magnet-High.webp?resize=150%2C150&ssl=1",
+   "page": "https://blackfarmersmkt.org/the-market/",
+   "dates": []
+  },
+  {
+   "id": "site-36-caryfarmersmarket",
+   "url": "https://www.caryfarmersmarket.com/wp-content/uploads/2026/02/IMG_0731-scaled-250x250.jpg",
+   "page": "https://www.caryfarmersmarket.com/cdfm-events/",
+   "dates": []
+  },
+  {
+   "id": "site-45-transfercofoodhall",
+   "url": "https://images.squarespace-cdn.com/content/v1/5ad643cfc3c16a0de00f1a39/1592942374094-ZOZX47MQYVT83TJNJSLS/Transfer-Co-Ballroom-Event-Venue-15.jpg",
+   "page": "https://transfercofoodhall.com/book-an-event",
+   "dates": []
+  },
+  {
+   "id": "site-54-thelittlegrandmarket",
+   "url": "https://thelittlegrandmarket.com/wp-content/uploads/2024/08/just-chicken_header-819x1024.jpg",
+   "page": "https://thelittlegrandmarket.com/eat/",
+   "dates": []
+  },
+  {
+   "id": "site-63-thelittlegrandmarket",
+   "url": "https://thelittlegrandmarket.com/wp-content/plugins/instagram-feed-pro/img/placeholder.png",
+   "page": "https://thelittlegrandmarket.com/drink/",
+   "dates": []
+  },
+  {
+   "id": "site-72-frenchmarketchicago",
+   "url": "https://frenchmarketchicago.com/wp-content/uploads/tripadvisor-travelers-choice.png",
+   "page": "https://frenchmarketchicago.com/about/",
+   "dates": []
+  },
+  {
+   "id": "site-81-budddairyfoodhall",
+   "url": "https://budddairyfoodhall.com/wp-content/uploads/2026/11/Budd-HolidayPopup1026-R1.jpg",
+   "page": "https://budddairyfoodhall.com/our-events/",
+   "dates": []
+  },
+  {
+   "id": "site-90-budddairyfoodhall",
+   "url": "https://budddairyfoodhall.com/wp-content/uploads/2026/08/budds-bazaar-jelly-lady-1600w-600x600.jpg",
+   "page": "https://budddairyfoodhall.com/our-events/budds-bazaar-local-vendor-market/",
+   "dates": []
+  },
+  {
+   "id": "site-99-904popup",
+   "url": "https://904popup.com/wp-content/uploads/2021/06/904PopUp-3-1024x948.png",
+   "page": "https://904popup.com/test-test-test-test-test/",
+   "dates": []
+  },
+  {
+   "id": "site-119-centercityphila",
+   "url": "https://centercityphila.org/wp-content/uploads/2026/11/cb19-1374x1200-osww-winter-kid-bubbles-2024-m-stanley.jpg",
+   "page": "https://centercityphila.org/explore/upcoming-events/",
+   "dates": []
+  },
+  {
+   "id": "site-128-readingterminalmarket",
+   "url": "https://readingterminalmarket.org/wp-content/uploads/2022/05/header-bassets-ice-cream-400x240.jpg",
+   "page": "https://readingterminalmarket.org/merchant-directory/",
+   "dates": []
+  },
+  {
+   "id": "site-137-ekibenbaltimore",
+   "url": "https://images.squarespace-cdn.com/content/v1/6a2836608ab7df49897a68e9/099b5a19-f02c-4378-ae4e-10582685bd0a/NightMarket_Headder.png",
+   "page": "https://www.ekibenbaltimore.com/nightmarket",
+   "dates": []
+  },
+  {
+   "id": "site-146-farmersmarketbaltimore",
+   "url": "http://farmersmarketbaltimore.org/wp-content/uploads/2022/08/DSC_8761-1-1024x683.jpg",
+   "page": "https://farmersmarketbaltimore.org/about-us/",
+   "dates": []
+  }
+ ]
+}
