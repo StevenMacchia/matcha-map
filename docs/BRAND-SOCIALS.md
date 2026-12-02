@@ -85,6 +85,45 @@ The hourly watch (`ingest/watch.js`) calls `refresh()` from `tools/brand-socials
 
 A handle or link-in-bio page that an own page offered is re-checked on every build with `fitsBrand` (the brand's name, or the brand's Instagram handle inside it), so a page proof that a tighter rule no longer accepts drops out without a fresh read. On 2026-12-01 that removed seven TikTok accounts and a link-in-bio page that pages which are not the brand's own had offered: a news site's (La Santa Cura's Graph website is sacurrent.com), a registry's (@zola), a stockist's (@shopkaleidos), a site builder's (@wix), a festival's partner (@lemonhearted), and a link-in-bio platform's own (@getflowcode, from Nami Matcha's flow.page link). A bare link-in-bio host is no one's page; flow.page is a link-in-bio host. The daily commit carries `data/brand-socials.json` (`COMMIT_PATHS` in `ingest/daily.js`); `tools/sync-checkout.js` unions it like any other data file. A full read pass (`--read`, about 6 minutes, nothing from Graph) is worth a re-run now and then, since it also re-checks brands whose Graph fields never moved and reads the finder pages of events new to the map.
 
+## Finding new brands (round 3, `tools/brand-discover.js`)
+
+```
+node tools/brand-discover.js --collect --only mato,mato-sitemap,luma,eventbrite,eventbrite-pages
+node tools/brand-discover.js --prove
+node tools/brand-discover.js --apply
+node tools/brand-discover.js --fill [--apply]
+```
+
+`--collect` reads the finders' own listings: the ma.to US city pages (nearest 18 events each) and the matcha event slugs the daily run's sitemap scan cached (`.cache/mato-sitemap.json` in the checkout that runs it, read only); the Luma discover places; the Eventbrite matcha search page of each of the 50 largest cities and the event pages it lists, one every 5 seconds (Eventbrite answered 429 after 42 fetches at one a second; at 5 seconds all 119 event pages read), remembered so a later run continues. `--prove` reads each venue, calendar or organizer page (organizers one every 4 seconds) and, when it names a site, the site, under the brand-socials rules (`fitsBrand`). `--apply`: a finder whose handle, or whose site's handle, is a known brand's joins that brand's record; a new brand whose name or handle reads as food or drink becomes a watch-list candidate (rows added only, written in the file's own indent and line endings) and a source row wired to its finder (kind `venue` unless it says matcha). An organizer that hosted one matcha event (a pilates or ceramics studio, a museum, a hotel, a networking series) is a host, not a pop-up brand, and is listed, not added.
+
+`--fill` looks for the handle of every brand that has none on the public pages our data already cites for it (its source row's evidence links, its events' pages, its schedule page): exactly one handle that fits the brand's name, and not another brand's.
+
+### Round 3 (2026-12-01)
+
+| listing | events read | candidates | proven new | joined a known brand |
+|---|---|---|---|---|
+| ma.to city pages (39 US cities, 156 pages) and sitemap slugs (68 upcoming) | 17 + 42 | 33 venues | 0 (all 33 are brands we have) | 0 |
+| Luma discover (25 places, 504 entries) | 4 matcha | 1 calendar | 0 (Dallas Matcha Club) | 0 |
+| Eventbrite, 50 largest cities (41 listings) | 119 matcha | 41 organizers | 1 | 2 |
+
+- New brand: **Haraz Coffee House Fishtown** (Philadelphia, PA; @hrzcoffeefishtown on its Eventbrite organizer page; kind `venue`, wired to its organizer; 1 upcoming event, already on the map).
+- Joined known brands: **KinKa** (its organizer page prints @kinka_nyc; the row moved from its empty ma.to venue to the organizer: 2 upcoming classes, 1 new to the map) and **Vale Matcha** (its organizer's site valenow.com links @valematcha; the row keeps its ma.to venue, which lists the same event).
+- Handles filled (`--fill`): Damo Tea House @damoteahousela (lamag.com), Izumi Matcha @izumi.matcha (kqed.org), Matcha Garden @matchagardencart (its zola.com vendor page), Tsukime Matcha @tsukimematcha (tsukimematcha.com/popups). Littlefoot Matcha's pages print two fitting handles (@littlefootlocal, @littlefootmatcha); left for a person. The other 71 brands with no handle have no page in our data but Instagram links. Brands with a handle: 257 of 359 (72%).
+- Matcha organizers with no handle or site on their organizer page (leads for a person, nothing added): Love Matcha (Atlanta), Xochi Matcha + Wellness (Overland Park, KS), Leev Matcha Atelier (Las Vegas), The People's Matcha (Santa Clara), Jiaren Cafe's organizer (Santa Clara; its site jiarencafe.com, but our Jiaren record holds no site to compare).
+- Hosts left out (17): Wynwood Marketplace (MatchaFest Miami; already watched), RESOBOX, Ermantourage's four Matcha + Meetup organizers, EastWest Collective, The Connection Strategist, Two Faced Ceramics, Metanoia Toolbox, Mat & Moov, JETSET Pilates, Saint_Nicholai, Tempo by Hilton Nashville, Dov & Company, MOCA Arlington, The Royal Sonesta.
+
+What this says: the finders' public listings hold few brands we do not already have. Every US ma.to venue with a matcha event is known, Luma's public discover lists four matcha events, and Eventbrite's matcha search is mostly hosts. The new-brand yield sits where brands post (Instagram captions and stories, read by the watch); the finders are for validating their dates.
+
+## Round 4 (2026-12-02): finder reader fixes from the audit
+
+**Cause 16, Eventbrite times.** Two paths. (a) The city crawler (`ingest/lib/sites/eventbrite.js`) kept an event from the date-only search listing as all-day whenever its event page could not be read, and at one fetch a second Eventbrite answered 429 after about 40 pages: 40 of the 41 all-day Eventbrite rows on the map came this way (all `eventbrite:*` pseudo-sources). (b) The organizer blob (`upcomingEvents`, `ingest/adapters/eventbrite.js`) gives some organizers an end equal to the start (Dream Tea NYC: 11:00 to 11:00, while the page says 11:00 to 13:00): 8 rows. Fix: `pacedPages` reads event pages one every 4 s after a network read (none after a cached one), at most 40 a run, none after a 429; the adapter reads the page's JSON-LD (`ldTimes`) for any blob entry with no start time, no end time or an end equal to its start, and an end equal to the start is otherwise left empty; the crawler keeps a listing-only (all-day) event only within 3 days when its page was not read, so a later one waits for a run that reads it. A recurring event's page shows one date of the series (Dream Tea's Columbus Circle page moved from Dec 1 to Dec 3; Metanoia Toolbox listed Dec 15, page Dec 22), so a page's times count only for the same day. On the map today: 35 upcoming Eventbrite rows are all-day or end at their start (30 crawler, 5 Dream Tea); all 35 event pages read, 33 give times for the row's own day (the next run's reading replaces them under the same id), 2 are other dates of a series and stay as they are.
+
+**Cause 17, ma.to towns.** MATO's `addressLocality` is the metro its listing sits under; the street line names the town (`1283 NW Maynard Rd, Cary, NC`, locality Raleigh). `streetPlace` reads the town and state from the street line; the adapter passes them (and the street address) only when the street names a town, never the metro (with no town in the street the extractor's fallbacks already place Bellevue as Bellevue, not Seattle), and the city crawler's `parseEventPage` prefers the street town over its locality. On the map today: 8 of 43 upcoming ma.to rows change town (amatō at Maynard Crossing 3 x Raleigh -> Cary; Mellobun at Ever After Wine, Sacramento -> Elk Grove; Celeste at Sephora Old Town, Washington -> Alexandria and at Faherty Mosaic, Washington -> Fairfax; After School Coffee House at Culture DC, Arlington VA -> Washington DC; Culture Wave Collective at Knock Twice, Detroit -> West Bloomfield Township), and 25 gain their street address.
+
+Tests: `test/brand-socials.test.js` on `test/fixtures/brand-socials-pages.json` (the ld+json blocks of the Dream Tea and Matcha Clouds event pages and the amatō and Mellobun ma.to pages, read 2026-12-02).
+
+**Four matcha organizers with no handle**, wired as `popup` sources keyed to their organizer page (`instagram` null: the page prints no handle or site): Love Matcha (Atlanta, 1 upcoming, new), Xochi Matcha + Wellness (Overland Park, KS, 1, on the map), Leev Matcha Atelier (Las Vegas, 1, new), The People's Matcha (Santa Clara, 2, new): 5 upcoming finder-validated events, 4 new to the map. For a person: the watch list holds @thepeoplesmatcha (Graph website a linktr.ee page we cannot read), very likely the same brand, but no readable page ties the handle to the organizer; and the map holds a Leev event on Dec 6 (`1baa72e3355b`, from the old `eventbrite:leev-matcha-atelier` pseudo-source) that its organizer page no longer lists.
+
 ## Coverage
 
 Rung 2 (2026-12-01, first read pass: 373 pages read, 50 closed by robots.txt, 157 failed, no 429), 357 brands (Mira Matcha's watch-list record folded into its source row once its ma.to page gave the handle):

@@ -9,7 +9,7 @@
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { findDates, refDate, menuFromText } from "./extract.js";
+import { findDates, refDate, menuFromText, parseAddress } from "./extract.js";
 import { tzFor } from "./tz.js";
 import { debug } from "./log.js";
 import { FLAVORS, ITEMS } from "./menu-terms.js";
@@ -467,7 +467,9 @@ export function datesFromReading(reading, ref, opts = {}) {
       checked = true;
       return days.includes(dow);
     });
-    if (ok.length) out.push({ row: text, dates: ok.flatMap((g) => g.dates), conf: r.conf, weekday: checked });
+    // A printed year more than a year before or two after the post's is a misread ("2026" read "2086" on an Eventbrite flyer).
+    const dates = ok.flatMap((g) => g.dates).filter((d) => d.inferred || (d.y >= ref.y - 1 && d.y <= ref.y + 2));
+    if (dates.length) out.push({ row: text, dates, conf: r.conf, weekday: checked });
   }
   return out;
 }
@@ -512,14 +514,57 @@ export function postOcrReason(item, { now = new Date(), ref = null, maxAgeDays =
 }
 export const DATE_AND_MENU = "pop-up post, no date in the caption";
 export const MENU_ONLY = "pop-up post that points at a menu it does not list";
+export const PLACE_ONLY = "post whose caption names its date but no place of its own";
+
+// Round 4, the hashtag harvest (ingest/lib/hashtags.js): why a hashtag post's picture is read, or null. The harvest has already kept only matcha
+// posts with a brand and a US place, and dropped recaps (pastNote). placeSoft: the place came from a hashtag or the account's home, not the caption.
+//   no explicit date in the caption -> DATE_AND_MENU (date, place and drinks; validation "ocr" when the date is the picture's)
+//   a date, but a soft place        -> PLACE_ONLY (the venue or street the picture prints)
+//   a date and a place, menu pointer -> MENU_ONLY
+export function hashtagOcrReason(item, { now = new Date(), ref = null, maxAgeDays = POST_OCR.maxAgeDays, placeSoft = false } = {}) {
+  if (!item?.image_url || !item.published_at) return null;
+  const age = now.getTime() - Date.parse(item.published_at);
+  if (!(age >= -86400000 && age <= maxAgeDays * 86400000)) return null;
+  const cap = String(item.text || "");
+  if (RECAP.test(cap)) return null;
+  const dated = findDates(cap, ref || refDate(item.published_at, "America/New_York")).some((g) => EXPLICIT.includes(g.kind));
+  if (!dated) return DATE_AND_MENU;
+  if (placeSoft && !parseAddress(cap)) return PLACE_ONLY;
+  return MENU_HINT.test(cap) && !menuFromText(cap).length ? MENU_ONLY : null;
+}
+
+// The place a picture prints, from the rows read at LINE_CONF or better (digit slips fixed): a street address (the extractor's parseAddress, on
+// a capitalised copy of an all-caps row: "2454 SOUTH BERETANIA STREET"), a Utah-style grid address ("125 W 7200 S"), a "City, ST 12345" row,
+// or a venue line led by @, "at", "location:" or "where:". The next row joins when it carries the city and state. -> { line, address?, city?,
+// state?, zip?, venue? } or null. The line is what the picture prints; nothing is looked up.
+const GRID = /\b\d{1,5}\s?[NSEW]\.?\s+\d{1,5}\s?[NSEW]\b/;
+const CITY_ST_ZIP = /\b([A-Z][A-Za-z'-]+(?:\s[A-Z][A-Za-z'-]+){0,3})[.,]?\s+([A-Z]{2})\.?\s+(\d{5})\b/;
+const VENUE_LEAD = /^\s*(?:@\s*|at\s+|location\s*[:\-]\s*|where\s*[:\-]\s*|venue\s*[:\-]\s*)([A-Za-z][\w'’&.\-]*(?:\s+[A-Za-z0-9&][\w'’&.\-]*){0,5})/i;
+const NOT_VENUE = /^(?:\d|noon|midnight|night|the door|your|our|my|home|work|least|most|all|any|once|first|last|this|next|(?:mon|tues|wednes|thurs|fri|satur|sun)day|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i;
+const titleCase = (s) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s(/-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()) : s);
+export function placeFromReading(reading, minConf = LINE_CONF) {
+  // A row ends at its ZIP code: anything after it is the next column or decoration ("... CA 92802 sare" on the Ponderosa flyer).
+  const cutZip = (s) => { const m = CITY_ST_ZIP.exec(titleCase(s)); return m ? s.slice(0, m.index + m[0].length) : s; };
+  const rows = (reading?.rows || []).filter((r) => r.conf >= minConf && /\p{L}{2}/u.test(r.text)).map((r) => cutZip(fixDigits(r.text).replace(/\s+/g, " ").trim()));
+  const withNext = (i) => (rows[i + 1] && CITY_ST_ZIP.test(titleCase(rows[i + 1])) ? `${rows[i].replace(/[,\s]+$/, "")}, ${rows[i + 1]}` : rows[i]);
+  for (let i = 0; i < rows.length; i++) {
+    const a = parseAddress(titleCase(rows[i]));
+    if (a) { const line = a.city ? rows[i] : withNext(i); const b = parseAddress(titleCase(line)) || a; return { line, address: b.address, city: b.city || undefined, state: b.state || undefined, zip: b.zip || undefined }; }
+    if (GRID.test(rows[i])) { const line = withNext(i); const m = CITY_ST_ZIP.exec(titleCase(line)); return { line, ...(m ? { city: m[1], state: m[2], zip: m[3] } : {}) }; }
+  }
+  for (const row of rows) { const m = CITY_ST_ZIP.exec(titleCase(row)); if (m) return { line: row, city: m[1], state: m[2], zip: m[3] }; }
+  for (const row of rows) { const m = VENUE_LEAD.exec(row); if (m && !NOT_VENUE.test(m[1]) && m[1].replace(/[^\p{L}]/gu, "").length >= 4) return { line: row, venue: m[1].trim() }; }
+  return null;
+}
 // Caption words that point at a menu: "menu", "drinks", "flavors", "what we're serving", "swipe".
 export const MENU_HINT = /\bmenus?\b|\bdrinks?\b|\bflavou?rs?\b|\bspecials?\b|\blineup\b|what we['’]?(?:re| will be| ll be) (?:serving|pouring|making|bringing)|\bswipe\b/i;
 
 // The drinks and food a pop-up flyer prints, in the event schema's menu shape: lower case, at most 8, each at most 40 characters. Only names
-// that pass menuFromReading's checks; two or more of them, read at MENU_CONF on average, one a matcha, tea or drink word. -> string[] ([] when not).
+// that pass menuFromReading's checks; three or more of them, read at MENU_CONF on average, one a matcha, tea or drink word. -> string[] ([] when not).
 export function eventMenuFromReading(reading) {
   const m = menuFromReading(reading);
-  if (m.items.length < 2 || m.conf < MENU_CONF) return [];
+  // Three names or more: two read off product labels ("Tea Blend", "Tea Time" on Dream Tea NYC's tins) are not a pop-up's drinks.
+  if (m.items.length < 3 || m.conf < MENU_CONF) return [];
   const names = [...new Set(m.items.map((x) => x.name.toLowerCase().replace(/\s+/g, " ").trim()).filter((n) => n.length <= 40))];
   if (!names.some((n) => /matcha|hojicha|houjicha|latte|tea\b|chai|lemonade|soda|tonic|cold brew|coffee|boba|float/.test(n))) return [];
   return names.slice(0, 8);
@@ -528,7 +573,7 @@ export function eventMenuFromReading(reading) {
 // createPostOcr({ limits, http, now, makeOcr }) -> { apply(items, source), stats, close() }. One per watch run (ctx.postOcr).
 export function createPostOcr({ limits = {}, http = fetch, now = () => new Date(), makeOcr = createOcr } = {}) {
   const L = { ...POST_OCR, ...limits };
-  const stats = { considered: 0, read: 0, dated: 0, menus: 0, failed: 0, capped: 0, unavailable: 0, ms: 0 };
+  const stats = { considered: 0, read: 0, dated: 0, menus: 0, places: 0, failed: 0, capped: 0, unavailable: 0, ms: 0 };
   let ocr = null, opening = null, timer = null;
   const open = async () => { if (ocr) return ocr; opening ||= makeOcr().then((o) => { ocr = o; opening = null; return o; }); return opening; };
   const close = async () => { clearTimeout(timer); timer = null; const o = ocr || (opening && (await opening)); ocr = null; opening = null; if (o) await o.close(); };
@@ -536,12 +581,13 @@ export function createPostOcr({ limits = {}, http = fetch, now = () => new Date(
   return {
     stats,
     close,
-    // items: RawItem[] from mapBusinessDiscovery (changed in place). source: the source row (its home city and state give the date's zone).
-    async apply(items, source = {}) {
+    // items: RawItem[] from mapBusinessDiscovery or the hashtag harvest (changed in place). source: the source row (its home city and state give
+    // the date's zone). reasonOf(item, {now, ref, maxAgeDays}): why to read a picture (hashtagOcrReason for the harvest); postOcrReason by default.
+    async apply(items, source = {}, { reasonOf = null } = {}) {
       const at = now();
       const tz = tzFor({ state: source.home_state, city: source.home_city }) || "America/New_York";
       const picks = items.map((it) => ({ it, ref: it.published_at ? refDate(it.published_at, tz) : null }))
-        .map((x) => ({ ...x, reason: postOcrReason(x.it, { now: at, ref: x.ref, maxAgeDays: L.maxAgeDays }) })).filter((x) => x.reason)
+        .map((x) => ({ ...x, reason: (reasonOf || postOcrReason)(x.it, { now: at, ref: x.ref, maxAgeDays: L.maxAgeDays }) })).filter((x) => x.reason)
         .sort((a, b) => String(b.it.published_at).localeCompare(String(a.it.published_at)));
       stats.considered += picks.length;
       if (!picks.length) return items;
@@ -554,20 +600,24 @@ export function createPostOcr({ limits = {}, http = fetch, now = () => new Date(
           const g = await getImage(it.image_url, { robots: false, http, timeoutMs: 15000 });
           if (!g.ok) { stats.failed++; continue; }
           const o = await open();
-          const menuOnly = reason === MENU_ONLY;
-          const r = await o.read(g.bytes, menuOnly ? { passes: MENU_PASSES, until: (x) => eventMenuFromReading(x).length > 0 } : { passes: FLYER_PASSES, until: (x) => datesFromReading(x, ref).length > 0 });
+          const menuOnly = reason === MENU_ONLY, placeOnly = reason === PLACE_ONLY;
+          const r = await o.read(g.bytes, menuOnly ? { passes: MENU_PASSES, until: (x) => eventMenuFromReading(x).length > 0 } : placeOnly ? { passes: FLYER_PASSES, until: (x) => !!placeFromReading(x) } : { passes: FLYER_PASSES, until: (x) => datesFromReading(x, ref).length > 0 });
           stats.read++;
           // Rung 4: the drinks the picture prints become the event's menu (raw.ocr_menu); the evidence is the post itself (raw.source_url).
           const menu = eventMenuFromReading(r);
           if (menu.length) { it.ocr_menu = menu; stats.menus++; }
-          const dates = menuOnly ? [] : datesFromReading(r, ref);
+          // Round 4: the venue or street the picture prints, when the caption prints none (raw.ocr_place, the trusted line as read).
+          const place = parseAddress(String(it.text || "")) ? null : placeFromReading(r);
+          if (place) { it.ocr_place = place.line; stats.places++; }
+          // A date only when the caption names none: raw.validation "ocr" means the date came from the picture.
+          const dates = reason === DATE_AND_MENU ? datesFromReading(r, ref) : [];
           if (dates.length) {
             it.ocr_text = trustedText(r, LINE_CONF, ref);
             it.validation = "ocr";
             it.ocr = { dates: [...new Set(dates.flatMap((d) => d.dates.map((x) => `${x.y}-${String(x.mo).padStart(2, "0")}-${String(x.d).padStart(2, "0")}`)))], rows: dates.map((d) => d.row), weekday: dates.some((d) => d.weekday), passes: r.passes };
             stats.dated++;
           }
-          debug("post ocr", source.instagram || source.id, it.source_url, dates.length ? `dated ${it.ocr.dates.join(",")}` : menuOnly ? "menu only" : "no date", menu.length ? `menu ${menu.join(", ")}` : "", `${r.ms} ms`);
+          debug("post ocr", source.instagram || source.id, it.source_url, dates.length ? `dated ${it.ocr.dates.join(",")}` : menuOnly ? "menu only" : placeOnly ? "place only" : "no date", place ? `place ${place.line}` : "", menu.length ? `menu ${menu.join(", ")}` : "", `${r.ms} ms`);
         } catch (e) { stats.failed++; debug("post ocr failed", it.source_url, e.message); } finally { stats.ms += Date.now() - t0; }
       }
       idle();

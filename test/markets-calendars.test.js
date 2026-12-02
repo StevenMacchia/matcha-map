@@ -194,3 +194,45 @@ test("Localist search answers: a matcha title, or a pop-up sentence naming match
   assert.deepEqual(kept.map((x) => [x.hints.title, x.handle]), [["Albion Fit - Cha Cha Cup Pop-Up", "chachacup"]]);
   assert.equal(kept[0].hints.address, "7601 Windrose Avenue, Plano, TX 75024");
 });
+
+test("a Localist calendar is read through its tag query and its 21-day list pages (robots.txt disallows the full-text search), each event once", async () => {
+  const { localistListUrl } = await import("../ingest/lib/sites/markets.js");
+  const utd = { id: "utd", kind: "localist", name: "UT Dallas Comet Calendar", city: "Richardson", state: "TX", pages: ["https://calendar.utdallas.edu"] };
+  const answer = JSON.parse(fx("localist-utdallas-matcha.json"));
+  const asked = [];
+  const fetcher = { noFetch: false, async get(url) {
+    asked.push(url);
+    if (url.endsWith("/robots.txt")) return { ok: true, status: 200, text: "User-agent: *\nDisallow: /*/search\n" };
+    if (url.includes("keyword=matcha")) return { ok: true, status: 200, text: JSON.stringify(answer) };
+    if (url.includes("/api/2/events?days=21")) return { ok: true, status: 200, text: JSON.stringify({ ...answer, page: { current: 1, total: 1 } }) };
+    return { ok: false, status: 404, text: "" };
+  } };
+  const out = await discover({ fetcher, now: new Date("2025-11-01T12:00:00Z"), sources: [], existing: [], markets: [utd] });
+  assert.equal(out.items.length, 1, "the tag answer and the list page carry the same event: kept once");
+  assert.equal(out.items[0].validation, "finder");
+  assert.ok(asked.includes(localistListUrl("https://calendar.utdallas.edu", 1)));
+  assert.ok(!asked.some((u) => u.includes("/search")));
+});
+
+test("a market organizer's own market page: its printed days and hours, its place, and a vendor whose own description says it serves matcha (Vibe Artisan Markets, Austin)", async () => {
+  const { readEventPage } = await import("../ingest/lib/sites/markets.js");
+  const { htmlToLines } = await import("../ingest/lib/html.js");
+  const p = readEventPage(htmlToLines(fx("eventpage-vibe-austin.html")), now);
+  assert.deepEqual(p.days.map((d) => [d.mo, d.d, d.time.start.h, d.time.end.h]), [[12, 5, 11, 17], [12, 6, 11, 17]], "the date is not read as the hours");
+  assert.equal(p.venue, "Distribution Hall");
+  assert.equal(p.address, "1500 E 4th St, Austin, TX 78702");
+  assert.deepEqual(p.vendors.map((v) => v.name), ["slo burn collective"], "a chocolatier with a matcha fudge flavor is not a matcha vendor");
+  const vibe = { id: "vibe", kind: "eventpages", name: "Vibe Artisan Markets", city: "Austin", state: "TX", pages: ["https://vibeartisanmarkets.com/events/"] };
+  const fetcher = { noFetch: false, async get(url) {
+    if (url.endsWith("/robots.txt")) return { ok: true, status: 200, text: "User-agent: *\nDisallow: /wp-admin/\n" };
+    if (url === vibe.pages[0]) return { ok: true, status: 200, text: fx("eventpage-vibe-list.html") };
+    if (url === "https://vibeartisanmarkets.com/event/holiday-vibe-market-austin-2/") return { ok: true, status: 200, text: fx("eventpage-vibe-austin.html") };
+    return { ok: false, status: 404, text: "" };
+  } };
+  const out = await discover({ fetcher, now, sources: [], existing: [], markets: [vibe] });
+  assert.deepEqual(out.items.map((x) => [x.hints.start, x.hints.end, x.hints.venue, x.hints.city]), [
+    ["2026-12-05T11:00:00-06:00", "2026-12-05T17:00:00-06:00", "Distribution Hall", "Austin"],
+    ["2026-12-06T11:00:00-06:00", "2026-12-06T17:00:00-06:00", "Distribution Hall", "Austin"],
+  ]);
+  assert.ok(out.items.every((x) => x.validation === "finder" && /matcha concept/.test(x.text)));
+});

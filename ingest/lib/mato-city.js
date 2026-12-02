@@ -34,7 +34,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { decode, jsonLd } from "./html.js";
-import { slugDate, eventToRaw, hasMatcha, slugHasMatcha } from "../adapters/mato.js";
+import { slugDate, eventToRaw, hasMatcha, slugHasMatcha, streetPlace } from "../adapters/mato.js";
 export { hasMatcha, slugHasMatcha };
 import { debug, info, warn } from "./log.js";
 
@@ -177,8 +177,12 @@ export function parseEventPage(html, cityHint = null) {
   const street = typeof a === "string" ? a : a.streetAddress || "";
   const place = ld.location?.name || "";
   let state = [a.addressRegion, /,\s*([A-Z]{2})\b/.exec(street)?.[1], /,\s*([A-Z]{2})\s*$/.exec(place)?.[1]].map((s) => String(s || "").toUpperCase()).find((s) => STATES.has(s)) || null;
+  // addressLocality is the metro the listing sits under (Raleigh for a Cary street, Sacramento for Elk Grove): the town the street
+  // line names wins (streetPlace in ingest/adapters/mato.js), the locality is the fallback.
   const locality = (typeof a === "object" && a.addressLocality) || /,\s*([^,]+),\s*[A-Z]{2}\s*$/.exec(place)?.[1] || null;
-  const city = locality ? decode(locality).trim() : cityHint?.name || null;
+  const fromStreet = streetPlace(decode(street));
+  const city = fromStreet?.city || (locality ? decode(locality).trim() : cityHint?.name || null);
+  if (fromStreet?.state && !state) state = fromStreet.state;
   if (!state) state = CITY_STATE[slugify(locality)] || CITY_STATE[cityHint?.slug] || null;
   const country = (typeof a === "object" && a.addressCountry) || null;
   return { ld, venueSlug, venueName, city, state, country, address: street || null };

@@ -64,3 +64,44 @@ export function hasSignal(...parts) {
 }
 // Words of a brunch, bar-night or fitness listing (the audit prints these; the brunch rule in judge() uses BRUNCH).
 export const OFFTOPIC = /\b(?:brunch|omelet+es?|pancakes?|mimosas?|burgers?|bottomless|trivia|bingo|drag|yoga|pilates|run club|happy hour)\b/i;
+
+// ---- not a pop-up: classes, fitness sessions, social events (accuracy-audit cause 14, 2026-12-01) ------------------------------
+// The audit's reading of "pop-up": a matcha seller serving whoever walks up (a stall, a market or fair with a matcha vendor, a cafe
+// pop-up, a festival). A ticketed class or workshop (matcha making, tastings and tea ceremonies included), a fitness class with matcha
+// after it, and a brunch, game night, speed dating, worship night or networking meetup where matcha is one of the drinks are not; 83 of
+// 148 finder rows were these (Eventbrite 46 of 59, ma.to 17 of 42, Allevents 11, Meetup 2 of 2). ONE list, so the owner can loosen it in
+// one place (whether classes belong on the map is the command center's call): remove an entry and that kind of listing publishes again.
+// Each entry: [word, pattern, fitness, titleOnly]. A fitness session stays one even with a vendor market added ("The Pilates Social: ... gifting and a
+// vendor market"); a class or social event that names a matcha vendor serving the public is a pop-up after all.
+export const NOT_POPUP_WORDS = [
+  ["class", /\bclass(?:es)?\b|\bmasterclass\b/i],
+  ["workshop", /\bworkshops?\b/i],
+  ["101", /\b101\b/],
+  ["lesson or course", /\blessons?\b|\bcourses?\b|\blearn to\b/i],
+  ["making or crafting", /\bmatcha\s*(?:&|and|\+)\s*make\b|\bmaking+\b|\bcrafting\b/i, false, true], // title only: a demo "making" matcha is a pop-up
+  ["tasting", /\btastings?\b/i],
+  ["tea ceremony", /\b(?:tea\s+)?ceremony\b/i],
+  ["pilates", /\bpilates\b|\byogalates\b/i, true],
+  ["yoga", /\byoga\b/i, true],
+  ["sculpt or barre", /\bsculpt\w*|\bbarre\b/i, true],
+  ["mat class", /\bmats?\b|\bon the mat\b/i, true],
+  ["movement class", /\bmovement\b|\bmove class\b/i, true],
+  ["run club", /\brun(?:ning)? club\b|\b\d+[\s-]?(?:mile|k)\s+run\b|\bwalk group\b/i, true],
+  ["brunch", /\bbrunch\b/i],
+  ["mahjong", /\bmah[\s-]?jong+\b/i],
+  ["speed dating", /\bspeed[\s-]dating\b/i],
+  ["networking", /\bnetworking\b|\bfounders?\b.*\binvestors?\b|\bmingle\b/i],
+  ["worship", /\bworship\b/i],
+  ["students only", /\bstudents?[\s-]only\b|\bstudy hall\b/i],
+  ["invitation only", /\binvit(?:e|ation)[\s-]only\b|\bby invitation\b/i],
+];
+// A matcha vendor serving the public is named: a market, fair, bazaar, festival vendor line, a stall or booth, a pop-up shop of makers.
+export const PUBLIC_VENDOR = /\bvendors?\b|\bmarket(?:place)?\b|\bfair\b|\bbazaar\b|\bstalls?\b|\bbooths?\b|\bfest(?:ival)?\b|\bpop[\s-]?up shop\b|\bmakers\b/i;
+// e -> the NOT_POPUP_WORDS word its title (or description) says, or null when it is a pop-up or names a vendor serving the public.
+export function notPopup(e) {
+  const title = String(e.title || ""), text = `${title} | ${e.description || ""}`;
+  const hit = NOT_POPUP_WORDS.find(([, re]) => re.test(title)) || NOT_POPUP_WORDS.find(([, re, , titleOnly]) => !titleOnly && re.test(String(e.description || "")) && !POINT.test(text));
+  if (!hit) return null;
+  if (!hit[2] && PUBLIC_VENDOR.test(text) && matchaSignal(text)) return null;
+  return hit[0];
+}

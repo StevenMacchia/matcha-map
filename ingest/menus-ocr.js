@@ -81,9 +81,16 @@ export async function readSiteMenu(site, { fetcher, ocr, sharp = null, now = new
     try { const g = await fetcher.get(guess); if (g.ok && !/404|not found/i.test(pageLines(g.text).slice(0, 30).join(" "))) { p = g; page = guess; } } catch { /* the home page stands */ }
     if (page === home) return { status: "none", why: "no menu page" };
   }
-  const lines = pageLines(p.text);
+  return menuFromPage(page, p.text, { fetcher, ocr, sharp, now, perSite });
+}
+
+// A menu page (its address and HTML) -> the best menu its pictures give, as readSiteMenu returns it. Used for a site's own menu page and for
+// the menu a link-in-bio page or a finder page points at.
+export async function menuFromPage(page, html, { fetcher, ocr, sharp = null, now = new Date().toISOString().slice(0, 10), perSite = PER_SITE } = {}) {
+  const lines = pageLines(html);
   if (lines.filter((l) => /\$\s?\d/.test(l)).length >= 3) return { status: "none", why: "menu is text" };
-  const imgs = pageImages(p.text, page);
+  // A link straight to a picture ("Menu" on a link-in-bio page pointing at a .jpg): that picture alone.
+  const imgs = /\.(?:jpe?g|png|webp)(?:\?|$)/i.test(page) && !html ? [{ url: page, menu: true }] : pageImages(html, page);
   if (!imgs.length) return { status: "none", why: "no pictures on the menu page" };
   let best = null;
   let tried = 0;

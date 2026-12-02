@@ -28,8 +28,8 @@ import { parseIcs, icsTime } from "../../adapters/ics.js";
 // Items of a community calendar or a host's own calendar are validated by that finder (validation-gate lane, 2026-12-01: written as
 // validated_by "finder"). The market roster pairing (a vendor list with the page's date lines) and Renegade are not marked.
 export const FINDER = "finder";
-const CAL_KINDS = new Set(["tec", "ics", "citykit", "dayroster", "localist"]);
-export const CAL_CAP = 400; // community calendars have their own fetch budget, apart from the market pages
+const CAL_KINDS = new Set(["tec", "ics", "citykit", "dayroster", "localist", "eventpages"]);
+export const CAL_CAP = 600; // community calendars have their own fetch budget, apart from the market pages
 
 export const name = "markets";
 export const host = "smorgasburg.com";
@@ -170,6 +170,44 @@ export const MARKETS = [
   { id: "jas-chicago", kind: "tec", name: "Japan America Society of Chicago", city: "Chicago", state: "IL", address: "", pages: ["https://jaschicago.org"] },
   { id: "phoenix-food-festivals", kind: "tec", name: "Phoenix Food Festivals", city: "Mesa", state: "AZ", address: "", pages: ["https://phoenixfoodfestivals.com"] },
   { id: "in-wilmington", kind: "tec", name: "IN Wilmington", city: "Wilmington", state: "DE", address: "", pages: ["https://inwilmde.com"] },
+  // Batch 4 (2026-12-01): university calendars on Localist in the big metros (a probe of calendar.<domain> and events.<domain> for 106 campuses;
+  // 25 answer, 7 more refuse the API in robots.txt: Columbia, The New School, CUNY, Louisville, Georgia Tech, UCCS, CSU Bakersfield).
+  { id: "fordham-localist", kind: "localist", name: "Fordham University", city: "New York", state: "NY", address: "", pages: ["https://calendar.fordham.edu"] },
+  { id: "usc-localist", kind: "localist", name: "USC", city: "Los Angeles", state: "CA", address: "", pages: ["https://calendar.usc.edu"] },
+  { id: "luc-localist", kind: "localist", name: "Loyola University Chicago", city: "Chicago", state: "IL", address: "", pages: ["https://events.luc.edu"] },
+  { id: "depaul-localist", kind: "localist", name: "DePaul University", city: "Chicago", state: "IL", address: "", pages: ["https://events.depaul.edu"] },
+  { id: "trinity-localist", kind: "localist", name: "Trinity University", city: "San Antonio", state: "TX", address: "", pages: ["https://events.trinity.edu"] },
+  { id: "ucsd-localist", kind: "localist", name: "UC San Diego", city: "San Diego", state: "CA", address: "", pages: ["https://calendar.ucsd.edu"] },
+  { id: "unt-localist", kind: "localist", name: "University of North Texas", city: "Denton", state: "TX", address: "", pages: ["https://calendar.unt.edu"] },
+  { id: "tcu-localist", kind: "localist", name: "TCU", city: "Fort Worth", state: "TX", address: "", pages: ["https://calendar.tcu.edu"] },
+  { id: "uta-localist", kind: "localist", name: "UT Arlington", city: "Arlington", state: "TX", address: "", pages: ["https://events.uta.edu"] },
+  { id: "unf-localist", kind: "localist", name: "University of North Florida", city: "Jacksonville", state: "FL", address: "", pages: ["https://events.unf.edu"] },
+  { id: "sjsu-localist", kind: "localist", name: "San Jose State University", city: "San Jose", state: "CA", address: "", pages: ["https://events.sjsu.edu"] },
+  { id: "utexas-localist", kind: "localist", name: "UT Austin", city: "Austin", state: "TX", address: "", pages: ["https://calendar.utexas.edu"] },
+  { id: "seattleu-localist", kind: "localist", name: "Seattle University", city: "Seattle", state: "WA", address: "", pages: ["https://events.seattleu.edu"] },
+  { id: "gwu-localist", kind: "localist", name: "George Washington University", city: "Washington", state: "DC", address: "", pages: ["https://calendar.gwu.edu"] },
+  { id: "howard-localist", kind: "localist", name: "Howard University", city: "Washington", state: "DC", address: "", pages: ["https://events.howard.edu"] },
+  { id: "stanford-localist", kind: "localist", name: "Stanford University", city: "San Jose", state: "CA", address: "", pages: ["https://events.stanford.edu"] },
+  { id: "northeastern-localist", kind: "localist", name: "Northeastern University", city: "Boston", state: "MA", address: "", pages: ["https://calendar.northeastern.edu"] },
+  { id: "mit-localist", kind: "localist", name: "MIT", city: "Boston", state: "MA", address: "", pages: ["https://calendar.mit.edu"] },
+  { id: "gsu-localist", kind: "localist", name: "Georgia State University", city: "Atlanta", state: "GA", address: "", pages: ["https://calendar.gsu.edu"] },
+  { id: "ncsu-localist", kind: "localist", name: "NC State University", city: "Raleigh", state: "NC", address: "", pages: ["https://calendar.ncsu.edu"] },
+  { id: "unc-localist", kind: "localist", name: "UNC Chapel Hill", city: "Chapel Hill", state: "NC", address: "", pages: ["https://calendar.unc.edu"] },
+  { id: "fiu-localist", kind: "localist", name: "FIU", city: "Miami", state: "FL", address: "", pages: ["https://calendar.fiu.edu"] },
+  { id: "unomaha-localist", kind: "localist", name: "University of Nebraska Omaha", city: "Omaha", state: "NE", address: "", pages: ["https://events.unomaha.edu"] },
+  { id: "miami-localist", kind: "localist", name: "University of Miami", city: "Miami", state: "FL", address: "", pages: ["https://events.miami.edu"] },
+  { id: "ucr-localist", kind: "localist", name: "UC Riverside", city: "Riverside", state: "CA", address: "", pages: ["https://events.ucr.edu"] },
+  // Batch 4: calendars the metro 13 to 50 researchers found (Kendall Center listed a weekly "Matcha Meetup" from Aug 26 to Oct 27, 2026).
+  { id: "kendall-center", kind: "tec", name: "Kendall Center", city: "Cambridge", state: "MA", address: "", pages: ["https://www.kendallcenter.com"] },
+  { id: "harvard-square", kind: "tec", name: "Harvard Square Business Association", city: "Cambridge", state: "MA", address: "", pages: ["https://harvardsquare.com"] },
+  { id: "parentmap", kind: "tec", name: "ParentMap", city: "Seattle", state: "WA", address: "", pages: ["https://www.parentmap.com"] },
+  { id: "arts-council-long-beach", kind: "tec", name: "Arts Council for Long Beach", city: "Long Beach", state: "CA", address: "", pages: ["https://artslb.org"] },
+  { id: "mott-cha", kind: "tec", name: "Mott Cha", city: "Nashville", state: "TN", address: "", pages: ["https://mottcha.co"] },
+  { id: "things-to-lou", kind: "tec", name: "Things To Lou", city: "Louisville", state: "KY", address: "", pages: ["https://things-to-lou.com"] },
+  { id: "downtown-atlanta", kind: "citykit", name: "Downtown Atlanta Inc", city: "Atlanta", state: "GA", address: "", pages: ["https://downtownatlantainc.com/events"] },
+  // Batch 5 (2026-12-01): market organizers with one page per market and a vendor card list (eventpages below): Vibe Artisan Markets runs
+  // holiday, spring and summer markets in Austin, Houston, Denver and San Francisco.
+  { id: "vibe-artisan-markets", kind: "eventpages", name: "Vibe Artisan Markets", city: "Austin", state: "TX", address: "", pages: ["https://vibeartisanmarkets.com/events/"] },
   // Markets that print each day's own vendor list under a dated heading (dayRosters below).
   { id: "mill-city", kind: "dayroster", name: "Mill City Farmers Market", city: "Minneapolis", state: "MN", address: "750 S 2nd St., Minneapolis, MN 55401", pages: ["https://www.millcityfarmersmarket.org/weekly-vendor-list"] },
   { id: "white-lotus", kind: "dayroster", name: "White Lotus Market", city: "Portland", state: "OR", address: "", pages: ["https://whitelotusmarket.org/events"] },
@@ -445,6 +483,8 @@ async function geodir(b, m, now, raws, have, existing, stats) {
 // The brand is the event's organizer when it is not the calendar's own organization, else the event title (the calendar-card rule above).
 const ymdOf = (now) => new Date(now).toISOString().slice(0, 10);
 export const localistSearchUrl = (origin) => `${String(origin).replace(/\/+$/, "")}/api/2/events?keyword=matcha&days=180&pp=50`;
+export const localistListUrl = (origin, page = 1) => `${String(origin).replace(/\/+$/, "")}/api/2/events?days=${LOCALIST_DAYS}&pp=100&page=${page}`;
+export const LOCALIST_DAYS = 21, LOCALIST_PAGES = 3;
 export const tecSearchUrl = (origin, now = new Date()) => `${String(origin).replace(/\/+$/, "")}/wp-json/tribe/events/v1/events?search=matcha&start_date=${ymdOf(now)}&per_page=50`;
 const sameOrg = (a, b) => slugify(a) === slugify(b) || slugify(a).includes(slugify(b)) || slugify(b).includes(slugify(a));
 const brandFor = (org, title, market) => (org && !sameOrg(org, market.name) ? org : title);
@@ -461,7 +501,10 @@ function calRaw({ title, text, url, start, end, allDay, venue, address, city, st
   };
 }
 
-// A Localist search answer (kind "localist": GET <origin>/api/2/events?keyword=matcha&days=180&pp=50 -> {events: [{event: {title, description_text,
+// A Localist answer (kind "localist"). Localist's full-text search (/api/2/events/search) is disallowed by its robots.txt ("Disallow: /*/search"), and
+// the events list's keyword= matches tags only, so two reads are made: the tag query for the next 180 days, and the plain list of the next
+// LOCALIST_DAYS days (up to LOCALIST_PAGES pages of 100: a big university prints 110 to 460 events in 21 days), filtered here for matcha.
+// GET <origin>/api/2/events?keyword=matcha&days=180&pp=50 -> {events: [{event: {title, description_text,
 // location_name, localist_url, geo {city, state, street, zip}, event_instances: [{event_instance: {start, end, all_day}}]}}]}; Visit Plano and the
 // UT Dallas Comet Calendar, read 2026-12-01) -> RawItems, one per instance in the window.
 export function localistRaws(json, market, now = new Date()) {
@@ -660,9 +703,93 @@ async function dayroster(b, m, now, raws, have, existing, stats) {
   }
 }
 
+async function localist(b, m, now) {
+  const got = [], seen = new Set();
+  const add = (text) => { let j; try { j = JSON.parse(text); } catch { return null; } for (const raw of localistRaws(j, m, now)) { const k = `${raw.hints.title}|${raw.hints.start}`; if (!seen.has(k)) { seen.add(k); got.push(raw); } } return j; };
+  const t = await b.get(localistSearchUrl(m.pages[0]));
+  if (t.ok) add(t.text);
+  for (let p = 1; p <= LOCALIST_PAGES; p++) {
+    const r = await b.get(localistListUrl(m.pages[0], p));
+    if (!r.ok) break;
+    const j = add(r.text);
+    if (!j || !j.page || p >= j.page.total) break;
+  }
+  return got;
+}
+
+// ---- Market organizers with one page per market (kind "eventpages"; Vibe Artisan Markets, read 2026-12-01) --------------------------------
+// The start page links each market's own page (/event/<slug>/). A market page prints its days at the top ("Saturday, December 5 — 11am–5pm",
+// one line per day), its place ("Distribution Hall @" / "1500 E 4th St, Austin, TX 78702"), then vendor cards: a name line, a description, and
+// link labels (Website, Instagram). A vendor is a matcha vendor when its name says matcha, or when the opening words of its own description say
+// it serves matcha ("slo burn . is a specialty coffee and matcha concept"); a chocolatier whose fudge comes in a matcha flavor further down is
+// not. A matcha vendor gets that market's printed days and hours only.
+export const EVENT_PAGES = 12;
+const CARD_LABEL = /^(?:website|instagram|facebook|tiktok|shop|etsy|linktree)$/i;
+const SERVES = /\b(?:drinks?|lattes?|concept|bar|caf[eé]|beverages?|teas?|cart|stand|pop-?up|whisk\w*)\b/i;
+// the hours of a day line, read after its date ("December 5 — 11am–5pm" would otherwise read as 5 to 11)
+const hoursOf = (l) => findTime(String(l).replace(/^.*?\b\d{1,2}(?:st|nd|rd|th)?\b(?:,\s*\d{4})?/i, " "));
+export function readEventPage(lines, now = new Date()) {
+  const ref = { y: now.getUTCFullYear(), mo: now.getUTCMonth() + 1, d: now.getUTCDate() };
+  const today = Date.UTC(ref.y, ref.mo - 1, ref.d);
+  // the hero: from the first short dated line to 40 lines on (a header link labelled Instagram can come before it); the cards follow it
+  const explicit = (l) => l.length <= 80 && findDates(l, ref).some((g) => !["rel", "weekday", "weekend"].includes(g.kind));
+  const di = lines.findIndex(explicit);
+  const hero = di >= 0 ? lines.slice(di, di + 40) : [];
+  const firstCard = di >= 0 ? lines.findIndex((l, i) => i > di && CARD_LABEL.test(l)) : -1;
+  const days = [], seen = new Set();
+  for (const l of hero) {
+    if (l.length > 80) continue;
+    for (const g of findDates(l, ref)) {
+      if (["rel", "weekday", "weekend"].includes(g.kind)) continue;
+      for (const d of g.dates) {
+        const ms = Date.UTC(d.y, d.mo - 1, d.d), k = `${d.y}-${d.mo}-${d.d}`;
+        if (ms < today || ms > today + 180 * DAY || seen.has(k)) continue;
+        seen.add(k); days.push({ ...d, time: hoursOf(l) || null });
+      }
+    }
+  }
+  const ai = hero.findIndex((l) => /^\d+ [^,]+, [^,]+, [A-Z]{2} \d{5}$/.test(l));
+  const address = ai >= 0 ? hero[ai] : null, venue = ai > 0 ? hero[ai - 1].replace(/\s*@\s*$/, "").trim() || null : null;
+  const vendors = [];
+  if (firstCard > 0) for (let i = firstCard; i < lines.length - 1; i++) {
+    const n = lines[i].trim(), d = lines[i + 1].trim();
+    if (!n || CARD_LABEL.test(n) || n.length > 50 || n.split(/\s+/).length > 6 || /[.!?:]$/.test(n) || CARD_LABEL.test(d) || d.length < 30) continue;
+    const head = d.slice(0, 160);
+    if (hasMatcha(n) || (hasMatcha(head) && SERVES.test(head))) vendors.push({ name: n, note: d.slice(0, 200) });
+  }
+  return { days, venue, address, vendors };
+}
+async function eventpages(b, m, now, raws, have, existing, stats) {
+  const start = await b.get(m.pages[0]);
+  if (!start.ok) return;
+  const host = new URL(m.pages[0]).host, re = new RegExp(m.link || "/event/[^/\"#?]+/?$");
+  const links = [...new Set([...start.text.matchAll(/href="([^"#]+)"/g)].map((x) => { try { return new URL(decode(x[1]), m.pages[0]).href; } catch { return null; } }).filter((u) => u && new URL(u).host === host && re.test(new URL(u).pathname)))].slice(-EVENT_PAGES);
+  for (const url of links) {
+    if (b.st.stopped || b.left() <= 0) break;
+    const r = await b.get(url);
+    if (!r.ok) continue;
+    const p = readEventPage(htmlToLines(r.text), now);
+    if (!p.days.length || !p.vendors.length) continue;
+    stats.vendors += p.vendors.length;
+    const ac = /,\s*([^,]+),\s*([A-Z]{2})\s+\d{5}$/.exec(p.address || "");
+    const mk = { ...m, name: stripTags(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(r.text)?.[1] || "") || m.name, address: p.address || "", city: ac ? ac[1].trim() : m.city, state: ac ? ac[2] : m.state };
+    for (const v of p.vendors) for (const raw of vendorEvents([v.name], p.days, mk, url)) {
+      const day = raw.hints.start.slice(0, 10);
+      if (knownOnDay(existing, v.name, mk.city, day)) { stats.cardsKnown++; continue; }
+      raw.validation = FINDER;
+      if (p.venue) raw.hints.venue = p.venue;
+      raw.text = `${v.name} at ${mk.name}. ${v.note} Listed on the market's vendor list for its own days.`;
+      const k = brandDay(v.name, day);
+      if (!have.has(k)) { have.add(k); raws.push(raw); }
+    }
+  }
+}
+
 async function calendar(b, m, now, raws, have, existing, stats) {
+  if (m.kind === "eventpages") return eventpages(b, m, now, raws, have, existing, stats);
   if (m.kind === "citykit") return citykit(b, m, now, raws, have, existing, stats);
   if (m.kind === "dayroster") return dayroster(b, m, now, raws, have, existing, stats);
+  if (m.kind === "localist") return keepMatcha(await localist(b, m, now), raws, have, existing, stats);
   const url = m.kind === "tec" ? tecSearchUrl(m.pages[0], now) : m.kind === "localist" ? localistSearchUrl(m.pages[0]) : m.pages[0];
   const r = await b.get(url);
   if (!r.ok) { if (r.blocked) stats.skippedHosts.push(`${m.id}: robots.txt disallows ${new URL(url).pathname}`); return; }
@@ -672,6 +799,9 @@ async function calendar(b, m, now, raws, have, existing, stats) {
     else if (m.kind === "localist") got = localistRaws(JSON.parse(r.text), m, now);
     else got = icsCalendarRaws(r.text, m, now);
   } catch { stats.skippedHosts.push(`${m.id}: not ${m.kind === "ics" ? "a calendar" : "JSON"}`); return; }
+  keepMatcha(got, raws, have, existing, stats);
+}
+function keepMatcha(got, raws, have, existing, stats) {
   for (const raw0 of got) {
     for (const raw of matchaOnly(raw0)) {
     stats.cards++;
@@ -767,7 +897,7 @@ export async function discover(ctx) {
   const raws = [], rosterOnly = [];
   const okHost = new Map();
   for (const mk of markets) {
-    const m = mk, isCal = CAL_KINDS.has(m.kind), b = isCal ? siteBudget(fetcher, name, Math.min(CITYKIT_PAGES + 2, cal.cap - cal.used)) : b0;
+    const m = mk, isCal = CAL_KINDS.has(m.kind), b = isCal ? siteBudget(fetcher, name, Math.min(m.kind === "eventpages" ? EVENT_PAGES + 3 : CITYKIT_PAGES + 2, cal.cap - cal.used)) : b0;
     if (b.st.stopped || b.left() <= 0) continue;
     let first;
     try { first = new URL(m.pages[0]); } catch { continue; }
