@@ -128,7 +128,10 @@ import { writeEvents, readEvents } from "../ingest/lib/write.js";
 import { gateEvents, legacyValidation, spreadPosts, descriptionDates } from "../ingest/lib/validate.js";
 import { promote, readReview, unsureTable } from "../ingest/lib/review.js";
 
-const ev = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-matcha", kind: "popup", category: "matcha", title: "Some Matcha pop-up", start: "2026-12-06T10:00:00-05:00", end: null, tz: "America/New_York", all_day: false, venue: "The Market", address: "", city: "Raleigh", state: "NC", country: "US", confidence: "likely", status: "upcoming", extracted_by: "rule", source_url: "https://www.instagram.com/p/abc/", first_seen: "2026-11-30T12:00:00Z", last_seen: "2026-11-30T12:00:00Z", ...o });
+const ev0 = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-matcha", kind: "popup", category: "matcha", title: "Some Matcha pop-up", start: "2026-12-06T10:00:00-05:00", end: null, tz: "America/New_York", all_day: false, venue: "The Market", address: "", city: "Raleigh", state: "NC", country: "US", confidence: "likely", status: "upcoming", extracted_by: "rule", source_url: "https://www.instagram.com/p/abc/", first_seen: "2026-11-30T12:00:00Z", last_seen: "2026-11-30T12:00:00Z", ...o });
+// A stored brand post keeps the words of its date (source of the legacy caption check): the default first line prints the row's own day.
+const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ev = (o = {}) => { const e = ev0(o); if (!("description" in o)) e.description = `Pop-up ${MON3[+e.start.slice(5, 7) - 1]} ${+e.start.slice(8, 10)}`; return e; };
 
 test("the gate publishes only validated events and holds the rest with the reason", () => {
   const ok = ev({ id: "a", validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/" });
@@ -378,4 +381,55 @@ test("cause 8: an event page that no longer prints a held row's day removes that
   assert.equal(r.stats.moved, 1);
   // a page not read this run leaves its rows alone
   assert.equal(mergeEvents([{ ...old, title: "Matcha & Movement with Tea" }], [], { now: NOW }).events.length, 1);
+});
+
+// ---- round 3 (accuracy-audit causes 9, 12, 13; ocr-menus rung 4) -----------------------------------------------------------------
+import { report } from "../tools/validation-report.js";
+import { textAround } from "../ingest/lib/extract.js";
+
+test("cause 12: a stored brand post is caption only when its kept text prints the day", () => {
+  // the real first line of the Shōgun post (accuracy-audit): it names the month, not the day
+  const shogun = ev({ source_id: "shogun-matcha", source_url: "https://www.instagram.com/p/Dgajo4iHc5f/", start: "2026-12-06T00:00:00-05:00", description: "DECEMBER WITH SHŌGUN MATCHA" });
+  assert.equal(legacyValidation(shogun).hold, HOLD.captionNoDate);
+  const vegan = ev({ source_id: "tucson-vegan", start: "2026-12-05T00:00:00-07:00", tz: "America/Phoenix", description: "We’re so excited to be joining Vegan Night this December 5th!" });
+  assert.deepEqual(legacyValidation(vegan), { validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/", validated_quote: "December 5th" });
+  // the stored source text (kept since 2026-12-01) counts as well as the first line
+  assert.equal(legacyValidation({ ...shogun, source_text: "Dec 6 we are at Momoko Mart 11-2" }).validated_by, "caption");
+  // a hand entry that cites the post is still the person's call
+  assert.equal(legacyValidation({ ...shogun, extracted_by: "sweep" }).validated_by, "caption");
+});
+
+test("cause 9: every reading keeps the words its date was read from", () => {
+  const [c] = extract(post("Catch us Dec 6 at @themarket, 10am-2pm"), { source: BRAND, now: NOW });
+  assert.equal(c.source_text, "Catch us Dec 6 at @themarket, 10am-2pm");
+  const long = "x ".repeat(200) + "Pop-up Dec 6 at Bean Cafe 10am-2pm " + "y ".repeat(200);
+  const g = findDates(long, refOf(NOW, "America/New_York"))[0];
+  const t = textAround(long, g);
+  assert.ok(t.length <= 300 && t.includes("Pop-up Dec 6 at Bean Cafe"), t);
+  assert.equal(clean({ ...c, ...validationFor(post("x"), BRAND, c) }).source_text, c.source_text, "the writer keeps it");
+  const [h] = extract({ source_url: "https://ma.to/event/x", text: "x", hints: { start: "2026-12-06T10:00:00-05:00", city: "Raleigh", state: "NC" } }, { source: {}, now: NOW });
+  assert.equal(h.source_text, null, "a finder's structured date has no text");
+});
+
+test("cause 13: the report applies the hand validations in overrides.json", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "report-"));
+  const held = ev({ id: "rep-hashtag1", source_id: "hashtag:thewoodlandstx", source_url: "https://www.instagram.com/p/DgYr9EMlArQ/", start: "2026-12-05T00:00:00-06:00", venue: "", description: "We are back on December 5th at solidcore The Woodlands" });
+  fs.writeFileSync(path.join(dir, "events.json"), JSON.stringify({ events: [held] }));
+  assert.equal(report({ dataDir: dir, now: NOW }).held.length, 1);
+  fs.writeFileSync(path.join(dir, "overrides.json"), JSON.stringify({ "rep-hashtag1": { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgYr9EMlArQ/", why: "date and place in the caption" } }));
+  const r = report({ dataDir: dir, now: NOW });
+  assert.equal(r.held.length, 0);
+  assert.deepEqual(r.publish.map((e) => [e.id, e.validated_by]), [["rep-hashtag1", "caption"]]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("ocr menus: the picture's drinks are the menu when the caption lists none; the caption's list wins", async () => {
+  // the drinks of the ocr-menus lane's fixture (matcha-darlin-drinks.jpg, commit 70e41814e)
+  const ocr_menu = ["classic cowgirl matcha latte", "strawberry matcha dream", "golden cowgirl matcha latte"];
+  const [a] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market! Swipe for the menu", { ocr_menu }), BRAND, NOW, "somematcha");
+  assert.deepEqual(a.menu, ocr_menu);
+  const [b] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market! Menu: strawberry matcha, ube latte", { ocr_menu }), BRAND, NOW, "somematcha");
+  assert.deepEqual(b.menu, ["strawberry matcha", "ube latte"]);
+  const [c] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market!", { ocr_menu: ["A Very Long Drink Name That Goes On And On Past Forty", 7, " Hojicha Latte "] }), BRAND, NOW, "somematcha");
+  assert.deepEqual(c.menu, ["hojicha latte"], "only names in the menu shape");
 });

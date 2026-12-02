@@ -42,7 +42,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "hold"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "source_text", "hold"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -116,6 +116,7 @@ function carryRich(merged, prev, c) {
   }
   // The API picture url is refreshed on every read; an older one stays only until a read brings a new one.
   merged.image_url = c.image_url || prev.image_url || null;
+  merged.source_text = c.source_text || prev.source_text || null; // the words of the reading that printed the date, kept when a re-read has none
   merged.posts = Object.fromEntries(["instagram", "tiktok", "other"].map((k) => [k, c.posts?.[k] || prev.posts?.[k] || null]));
   merged.links = Object.fromEntries(["website", "instagram", "tiktok"].map((k) => [k, c.links?.[k] || prev.links?.[k] || null]));
 }

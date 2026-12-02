@@ -12,7 +12,7 @@
 // validated; validated_from is the URL that prints the date; validated_quote, when the rules read the date from text, is the date as
 // printed. The trust lane owns everything downstream (its validated(event) predicate, the publishers); this side writes the fields
 // and keeps anything unvalidated out of data/events.json (write.js gateEvents).
-import { SOCIAL_POST, findDates, refDate } from "./extract.js";
+import { SOCIAL_POST, findDates, refDate, postTimeOf } from "./extract.js";
 
 export const KINDS = ["caption", "ocr", "finder", "manual"];
 export const VFIELDS = ["validated_by", "validated_from", "validated_quote"];
@@ -39,6 +39,7 @@ export const HOLD = {
   paste: "pasted text of a social post (not read from the post itself: a submitter could type anything)",
   ocrUnchecked: "date read from the picture without passing the OCR checks",
   pageFlag: "page item without the explicit-date reader's noRelative flag",
+  captionNoDate: "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
   pageLegacy: "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
   noValidator: "no validator for this source (not a post caption, an event finder or a cited hand entry)",
 };
@@ -146,12 +147,16 @@ const ymdOf = (d) => `${d.y}-${String(d.mo).padStart(2, "0")}-${String(d.d).padS
 const postUrl = (e) => (SOCIAL_POST.test(String(e.source_url || "")) ? String(e.source_url).split(/[?#]/)[0] : null);
 
 // Does the stored first caption line print this event's day? ref: the day the event was first seen (the year a date with none rolls to).
+// Reads the stored first caption line (description) and the stored text the date was read from (source_text, since 2026-12-01);
+// the year of a year-less date comes from the post's own time (its shortcode), else from the day it was first seen.
 export function descriptionDates(e) {
-  const text = String(e.description || "");
-  if (!text) return null;
-  const ref = refDate(e.first_seen || e.start, e.tz || "America/New_York");
-  const hit = findDates(text, ref).find((g) => !["rel", "weekday", "weekend"].includes(g.kind) && g.dates.some((d) => ymdOf(d) === dayOf(e) && !d.range));
-  return hit ? text.slice(hit.start, hit.end) : null;
+  const ref = refDate(postTimeOf(e.source_url) || e.first_seen || e.start, e.tz || "America/New_York");
+  for (const text of [String(e.source_text || ""), String(e.description || "")]) {
+    if (!text) continue;
+    const hit = findDates(text, ref).find((g) => !["rel", "weekday", "weekend"].includes(g.kind) && g.dates.some((d) => ymdOf(d) === dayOf(e) && !d.range));
+    if (hit) return text.slice(hit.start, hit.end);
+  }
+  return null;
 }
 
 // Post URLs that made LEGACY_SPREAD_DAYS or more all-day events on consecutive days (one post spread over a range).
@@ -199,7 +204,10 @@ export function legacyValidation(e, { source = null, spread = new Set() } = {}) 
     if (FINDER_HOST.test(h) || (s.website && hostOf(s.website) === h)) return makeValidation("finder", url);
     return makeValidation("manual", url);
   }
-  if (post) return makeValidation("caption", url);
+  // A brand's or host's own post: "caption" only when its stored text prints this event's day (accuracy-audit cause 12, 2026-12-01: 29
+  // brand-post rows wrong in ways the stored text shows, recipe fractions, sales, giveaways, another stop's venue, all passed before).
+  // Otherwise held until the hourly watch reads the post again, which stores its date line (source_text) and validates it afresh.
+  if (post) { const q = descriptionDates(e); return q ? makeValidation("caption", url, q) : no(HOLD.captionNoDate); }
   if (prefix === "review") return makeValidation("manual", url);
   if (isPageSource(s) && !FINDER_HOST.test(hostOf(url))) return no(HOLD.pageLegacy);
   if (FINDER_ADAPTERS.has(s.adapter) || ["ics", "website", "eventbrite"].includes(s.schedule_kind) || FINDER_HOST.test(hostOf(url))) return makeValidation("finder", url);

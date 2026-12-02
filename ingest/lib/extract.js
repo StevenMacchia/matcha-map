@@ -269,6 +269,19 @@ const NOT_AN_EVENT = /\b\d{1,2}\s?%\s*off\b|\bsale\b|\bgiveaway\b|\bwinners?\b|\
 const POPUP_WORDS = /pop[\s-]?ups?\b|\bmarket\b|\bvendors?\b|\bbooth\b|\bstand\b|\bcart\b|catch us|find us|we['’]?ll be at|\bserving\b|come by|this weekend at/i;
 export const notAnEventPost = (text) => NOT_AN_EVENT.test(text) && !POPUP_WORDS.test(text);
 
+// The text around a date mention, at most SOURCE_TEXT_MAX characters cut at word boundaries: the whole text when it is that short.
+export const SOURCE_TEXT_MAX = 300;
+export function textAround(text, g) {
+  if (text.length <= SOURCE_TEXT_MAX) return text;
+  const room = Math.max(0, SOURCE_TEXT_MAX - (g.end - g.start));
+  let a = Math.max(0, g.start - Math.floor(room / 2));
+  let b = Math.min(text.length, a + SOURCE_TEXT_MAX);
+  a = Math.max(0, b - SOURCE_TEXT_MAX);
+  if (a > 0) { const sp = text.indexOf(" ", a); if (sp > 0 && sp < g.start) a = sp + 1; }
+  if (b < text.length) { const sp = text.lastIndexOf(" ", b); if (sp > g.end) b = sp; }
+  return text.slice(a, b).trim();
+}
+
 const CONF = ["unsure", "likely", "confirmed"];
 const capConf = (c, max) => (CONF.indexOf(c) > CONF.indexOf(max) ? max : c);
 
@@ -332,7 +345,7 @@ export function extract(raw, ctx = {}) {
         // (raw.noRelative, or no raw.published_at at all: a paste or a page read against the day of the run) it is not used; and a
         // relative day that resolves before today is a past post, never an event.
         if (rel && (raw.noRelative || !raw.published_at || cmpDays(d, today) < 0)) continue;
-        const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend", from: rel ? "relative" : "explicit", quote: text.slice(g.start, g.end), range: !!d.range, place: near };
+        const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend", from: rel ? "relative" : "explicit", quote: text.slice(g.start, g.end), range: !!d.range, place: near, text: textAround(text, g) };
         if (t) {
           slots.push({ ...base, start: zonedIso(tz, d.y, d.mo, d.d, t.start.h, t.start.mi), end: t.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null, all_day: false });
         } else {
@@ -373,6 +386,8 @@ export function extract(raw, ctx = {}) {
       // Where the date came from, for the publish gate (ingest/lib/validate.js): "hint" (a finder's structured start), "explicit"
       // (a month and day or a numeric date printed in the text), "relative" (a weekday or "tomorrow" read against the post date).
       date_from: s.from, date_quote: s.quote, range: s.range,
+      // The words the date was read from (accuracy-audit cause 9: no source text was kept, so 81 events could not be checked).
+      source_text: s.text || null,
     });
   }
   return out;

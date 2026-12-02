@@ -177,7 +177,7 @@ test("writeEvents marks every event in data/events.json and publishes only the v
   const { writeEvents } = await import("../ingest/lib/write.js");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "validated-"));
   const dataPath = path.join(dir, "data", "events.json"), sitePath = path.join(dir, "site", "data", "events.json");
-  const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure" });
+  const good = ev({ id: "aaaaaaaaaaaa", via: "graph", source_text: caption }) /* the words that print its date: the gate needs them */, bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure", source_text: caption });
   writeEvents([good, bad, shaky], { dataPath, sitePath, now: new Date("2026-12-01T12:00:00Z") });
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8")).events, site = JSON.parse(fs.readFileSync(sitePath, "utf8")).events;
   // The ingest gate runs first (docs/VALIDATION.md): the hashtag sighting has no validated_by and goes to the review folder, never
