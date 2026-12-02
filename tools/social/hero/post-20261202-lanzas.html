@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Featured shop: Lanza's Cafe, 601 W Main Street, Suite C, Carrboro NC 27510 (data/shops.json brand:web-lanza-s-cafe-nc-carrboro-601-w-main-st-suite-c-cf24eb,
+     tier serves, instagram lanzascafe, which the site also links). Read on lanzascafe.com 2026-12-02: the address and hours on /contact-us (Mon to Sun
+     07:00 am to 09:00 pm, closed Thanksgiving and Christmas), the Matcha Latte on /menu ("100% ground green tea along with your choice of milk", hot or
+     iced) and the Matcha Lemonade among the lemonades, "a woman owned café" on the home page. Composition d02 (rolled 2 of ref-shop, d01, d02, d03, d04;
+     d10 left out because their logo is in three colours): their own logo (assets/lanza-logo.png, img1.wsimg.com, the site's GoDaddy CDN, 1200x728) as
+     the lockup hero on the Usucha page, the city word, a rule, then hours and address; the drink engine's Matcha Latte, from their menu, crosses the rule.
+     Words on the image: 4 (Featured shop, Carrboro, Hours, Address); the hours and the address are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .logo { left: 64px; top: 250px; height: 280px; width: auto; display: block; }
+  .city { left: 66px; top: 620px; font-size: 132px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .rule { left: 72px; top: 900px; width: 936px; color: var(--ink); }
+  .drink { left: 730px; top: 620px; width: 280px; height: 286px; }
+  .h { top: 944px; color: var(--matcha); }
+  .h1 { left: 72px; } .h2 { left: 552px; }
+  .col { top: 1004px; width: 456px; }
+  .c1 { left: 72px; } .c2 { left: 552px; }
+  .col p { margin: 0; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/lanza-logo.png" alt="Lanza's Cafe" data-blk>
+  <p class="disp it city" data-blk>Carrboro</p>
+  <div class="rule"></div>
+  <div class="drink"><!--drink:Matcha Latte--></div>
+  <p class="label h h1" data-blk>Hours</p>
+  <p class="label h h2" data-blk>Address</p>
+  <div class="col c1" data-blk><p>Every day</p><p>7am–9pm</p></div>
+  <div class="col c2" data-blk><p>601 W Main St, Suite C</p><p>Carrboro, NC 27510</p></div>
+</div></body></html>

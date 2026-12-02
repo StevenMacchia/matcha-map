@@ -2,19 +2,20 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
-      "id": "post-20261202-amato-cary",
-      "title": "Pop-ups this week: amatō, Wed 3 to Sat 6 Dec, Cary",
-      "kind": "popup",
+      "id": "post-20261202-lanzas",
+      "title": "Featured shop: Lanza’s Cafe, Carrboro",
+      "kind": "shop",
       "date": "2026-12-02",
       "collab": [
-        "amatosweetlover"
+        "lanzascafe"
       ],
       "tag": [
-        "amatosweetlover"
+        "lanzascafe"
       ],
-      "location": "Maynard Crossing, Cary",
-      "alt": "Poster on a cream page: amatō in green script, pop-ups this week, a large green 3–6 over December, then four rows: Wednesday 3, 11 to 2, Nail Serenity; Thursday 4, 9 to 3, Maynard Crossing; Friday 5 and Saturday 6, 10:30 to 3, Maynard Crossing. Cary, NC below, with Matcha Map’s cup mascot walking.",
-      "caption": "amatō has four pop-up days in Cary this week, starting tomorrow.\n\nWed Dec 3, 11am–2pm at Nail Serenity, 1000 Darrington Dr, Suite 100, Cary, NC 27513. It’s indoors and seating is limited.\nThu Dec 4, 9am–3pm at Maynard Crossing, 1283 NW Maynard Rd, Cary\nFri Dec 5, 10:30am–3pm at Maynard Crossing\nSat Dec 6, 10:30am–3pm at Maynard Crossing\n\nJapanese inspired drinks, matcha among them.\n\nTimes can change, so check @amatosweetlover before you go. More pop-ups around the Triangle on matchamap.app\n\n#matcha #matchapopup #matchamap #matchacary #caryfood #popupshop #weekendplans"
+      "location": "Lanza’s Cafe, Carrboro",
+      "alt": "A pale green page. Featured shop at the top left and the Matcha Map mascot and name at the top right. Below, the Lanza’s Cafe logo in black script with a red cardinal perched on a cup in the Italian colours, then Carrboro in large black italic. To the right, a drawing of an iced matcha latte in a clear glass sits on a thin black rule. Under the rule, Hours: every day 7am to 9pm, and Address: 601 W Main St, Suite C, Carrboro, NC 27510.",
+      "caption": "Lanza’s Cafe is a woman owned café on West Main Street in Carrboro. Their matcha latte is 100% ground green tea with your choice of milk, hot or iced, and matcha lemonade turns up on the lemonade list some days, so ask what they have ready.\n\n601 W Main Street, Suite C, Carrboro, NC 27510. Open every day 7am–9pm, closed Thanksgiving and Christmas.\n\nEvery matcha spot near you is on matchamap.app\n\nLogo: @lanzascafe (lanzascafe.com)\n\n#matcha #matchapopup #matchamap #matchacarrboro #carrborofood #matchalatte #shopsmall",
+      "design": "d02"
     },
     {
       "id": "post-20261202-sipcha",
