@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:02:59.281Z",
+ "generated": "2026-12-02T04:10:17.339Z",
  "attribution": "© OpenStreetMap contributors, ODbL",
  "shops": [
   {
@@ -38703,53 +38703,6 @@
    ]
   },
   {
-   "id": "brand:web-holy-matcha-ca-san-diego-201-park-blvd-ste-105-2420f8",
-   "name": "Holy Matcha",
-   "address": "201 Park Blvd Ste 105",
-   "city": "San Diego",
-   "state": "CA",
-   "country": "US",
-   "zip": "92101",
-   "website": "http://www.holymatchasd.com",
-   "instagram": "holymatchaa",
-   "phone": null,
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "a7ff8c26-72ff-48ad-a66d-fb0e26606e40",
-   "lat": 32.707624,
-   "lng": -117.154274,
-   "overture_sources": [
-    {
-     "dataset": "Foursquare",
-     "license": "Apache-2.0",
-     "record_id": "5c7d89ead69ed0002cdfc68a"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "602c85f8-e11e-477e-9df6-84706ea05d74"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "http://www.holymatchasd.com",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
    "id": "brand:web-holy-roly-ice-cream-ca-los-angeles-3450-w-6th-eb5af6",
    "name": "Holy Roly Ice Cream",
    "address": "3450 W. 6th St",
@@ -48515,53 +48468,6 @@
     "kind": "html",
     "note": "Main menu of the Hawaii store; items and prices vary by location"
    }
-  },
-  {
-   "id": "brand:web-matcha-cafe-maiko-escondido-ca-escondido-1024-58b3f3",
-   "name": "Matcha Cafe Maiko - Escondido",
-   "address": "1024 W Valley Pkwy",
-   "city": "Escondido",
-   "state": "CA",
-   "country": "US",
-   "zip": "92025",
-   "website": "https://www.matchasd.com",
-   "instagram": null,
-   "phone": "+17605466409",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "6df5f999-fe0d-4778-b202-fa273837f1e5",
-   "lat": 33.11775,
-   "lng": -117.096901,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "108870858188138"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "a2bca5dc-7d6f-447e-818e-461985e54b32"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.matchasd.com",
-   "read": "2026-11-24",
-   "confirmed_via": null,
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
   },
   {
    "id": "brand:web-matcha-cha-ca-los-angeles-11301-w-olympic-blvd-3def11",
