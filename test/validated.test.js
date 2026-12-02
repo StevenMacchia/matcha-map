@@ -2,7 +2,7 @@
 // field the ingest path records for it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validated, whyNot, evidenceClass, readerOf, readerOfRaw, REASONS } from "../ingest/lib/validated.js";
+import { validated, whyNot, evidenceClass, readerOf, readerOfRaw, markValidated, REASONS } from "../ingest/lib/validated.js";
 import { processItems } from "../ingest/lib/pipeline.js";
 import { toCandidate, toItem, promote } from "../ingest/lib/review.js";
 import { seriesItemsOf } from "../ingest/lib/series.js";
@@ -157,15 +157,26 @@ test("older records get via from their fields when read; a merge keeps the held 
   assert.equal(e2[0].via, "website");
 });
 
-test("validated_by from the ingest gate decides the evidence when present; derivation only when it is absent", () => {
+test("validated_by from the ingest gate decides when present, whatever confidence or status say; a place is still needed; derivation only when it is absent", () => {
   for (const [by, cls] of [["caption", "caption"], ["ocr", "image"], ["finder", "finder"], ["manual", "finder"]]) {
     const e = ev({ validated_by: by, source_id: "hashtag:x", image_url: null }); // the gate's call wins over a hashtag-looking record
     assert.equal(validated(e), true, by);
     assert.equal(evidenceClass(e), cls);
   }
   assert.equal(whyNot(ev({ validated_by: "tiktok" })), "unknown-evidence");
-  assert.equal(whyNot(ev({ validated_by: "caption", confidence: "unsure" })), "unsure");
-  assert.equal(whyNot(ev({ validated_by: "caption", venue: "", address: "" })), "no-place");
+  // a source printed the date: "unsure" is a label the card shows, not a filter, whatever the status
+  for (const by of ["caption", "ocr", "finder", "manual"]) {
+    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure" })), null, by);
+    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure", venue: "", status: "ongoing" })), null, by); // a street is a place
+    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure", venue: "", address: "" })), "no-place", by); // a city alone is not
+  }
+  assert.equal(evidenceClass(ev({ validated_by: "ocr", confidence: "unsure" })), "image");
+  assert.deepEqual(markValidated([ev({ validated_by: "finder", confidence: "unsure" })]).map((e) => e.validated), [true]);
+  assert.equal(whyNot(ev({ validated_by: "tiktok", confidence: "unsure" })), "unknown-evidence"); // an unknown word is still not evidence
+  // without validated_by the fallback keeps both checks
+  assert.equal(whyNot(ev({ confidence: "unsure" })), "unsure");
+  assert.equal(whyNot(ev({ validated_by: "", confidence: "unsure" })), "unsure"); // empty is absent
+  assert.equal(whyNot(ev({ venue: "", address: "" })), "no-place");
   assert.equal(whyNot(ev({ validated_by: null, source_id: "hashtag:x" })), "hashtag-only"); // null is absent: derive
   assert.equal(validated(ev({ validated_by: undefined })), true);
 });
@@ -177,7 +188,7 @@ test("writeEvents marks every event in data/events.json and publishes only the v
   const { writeEvents } = await import("../ingest/lib/write.js");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "validated-"));
   const dataPath = path.join(dir, "data", "events.json"), sitePath = path.join(dir, "site", "data", "events.json");
-  const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure" });
+  const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure", venue: "", address: "" }); // unsure and placed by city only: unpublished with or without validated_by
   writeEvents([good, bad, shaky], { dataPath, sitePath, now: new Date("2026-12-01T12:00:00Z") });
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8")).events, site = JSON.parse(fs.readFileSync(sitePath, "utf8")).events;
   // The ingest gate runs first (docs/VALIDATION.md): the hashtag sighting has no validated_by and goes to the review folder, never
