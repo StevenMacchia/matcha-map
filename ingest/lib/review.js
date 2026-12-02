@@ -11,6 +11,9 @@ import { judge } from "./quality.js";
 import { kmBetween } from "./geocode.js";
 import { tzFor, zonedIso, STATES } from "./tz.js";
 import { slugify } from "./sites/common.js";
+import { isValidated, validationOf, makeValidation, handValidation, FINDER_SITES } from "./validate.js";
+
+const readOverridesQuiet = (p = "data/overrides.json") => { try { return JSON.parse(fs.readFileSync(p, "utf8")) || {}; } catch { return {}; } };
 
 export const REVIEW_DIR = "data/review";
 export const KEEP_DAYS = 14; // dated run files older than this are removed; sweep files are never touched
@@ -18,7 +21,7 @@ export const SAME_KM = 0.3;
 export const PROMOTE = new Set(["confirmed", "likely"]);
 const CONF = ["unsure", "likely", "confirmed"];
 
-export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "via", "evidence", "hours", "pay", "notes"];
+export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "via", "evidence", "hours", "pay", "notes", "validated_by", "validated_from", "validated_quote", "hold"];
 
 const isUrl = (u) => /^https?:\/\//.test(u || "");
 export const arr = (x) => (Array.isArray(x) ? x : x === undefined || x === null || x === "" ? [] : [x]);
@@ -109,7 +112,22 @@ export function mergeInto(e, c) {
   if (e.all_day && c.all_day === false && String(c.start).slice(0, 10) === String(e.start).slice(0, 10)) { o.start = c.start; o.all_day = false; }
   o.menu = (o.menu || []).slice(0, 8);
   o.confidence = CONF[Math.max(CONF.indexOf(e.confidence), CONF.indexOf(c.confidence))];
+  if (!isValidated(e) && isValidated(c)) Object.assign(o, validationOf(c)); // the found item's page prints this date
   return o;
+}
+
+// What validates a review item (docs/VALIDATION.md): its validation fields, or {}. An item that carries them keeps them; one with a hold
+// (a series projection, a candidate the gate held) has none. A hand-written file (sweep-*, a wave file: any file that is not a dated
+// run file) is a manual entry with its cited URL. A run-file item the crawler found on an event site ("found by mato") is a finder
+// listing. Anything else has none.
+export function itemValidation(i, source_url) {
+  if (isValidated(i)) return validationOf(i);
+  if (i.hold || i.validated_by !== undefined || !isUrl(source_url)) return {};
+  const file = String(i._file || "");
+  if (file && !/^\d{4}-\d{2}-\d{2}\.json$/.test(file)) return makeValidation("manual", source_url);
+  const site = /\bfound by ([a-z]+)/.exec(String(i.notes || ""))?.[1];
+  if (site && FINDER_SITES.has(site)) return makeValidation("finder", source_url);
+  return {};
 }
 
 // The source an item belongs to: its source_id, else the source whose Instagram handle it names, else review:<brand slug>.
@@ -143,8 +161,9 @@ export function toCandidate(i, sources = []) {
     posts: i.posts || null, menu: arr(i.menu).length ? arr(i.menu).map((m) => String(m).toLowerCase().slice(0, 40)).slice(0, 8) : [], price: i.price || null,
     description: i.description ? String(i.description).slice(0, 200) : null, image_url: i.image_url || null,
     evidence: [...new Set([source_url, ...arr(i.evidence)].filter(isUrl))], hours: i.hours || null, pay: i.pay || null,
-    keepCoords: ll,
+    keepCoords: ll, ...itemValidation(i, source_url),
   };
+  if (!isValidated(c)) c.hold = i.hold || "no validator for this item (a crawler find with no event finder behind it)";
   if (c.end && Date.parse(c.end) < Date.parse(c.start)) c.end = null;
   return c;
 }
@@ -155,8 +174,11 @@ export const HEDGED = /placeholder|inferred|assum|sample date|not checked|holida
 export const effectiveConfidence = (i) => (HEDGED.test(String(i.notes || "")) ? "unsure" : i.confidence);
 export const isSweep = (i) => /^sweep-/.test(String(i._file || ""));
 
-export function promote(items, existing = [], { sources = [], now = new Date() } = {}) {
-  const stats = { read: items.length, unsure: 0, hedged: 0, promoted: 0, merged: 0, duplicates: 0, past: 0, dropped: {} };
+// A held item's event id, from its notes ("held: <reason> (id <id>)").
+export const heldId = (i) => /\(id ([0-9a-f]{12})\)/.exec(String(i.notes || ""))?.[1] || null;
+
+export function promote(items, existing = [], { sources = [], now = new Date(), overrides = readOverridesQuiet() } = {}) {
+  const stats = { read: items.length, unsure: 0, hedged: 0, promoted: 0, merged: 0, duplicates: 0, past: 0, held: 0, dropped: {} };
   const drop = (r) => { stats.dropped[r] = (stats.dropped[r] || 0) + 1; };
   const out = [];
   for (const i of items) {
@@ -166,6 +188,9 @@ export function promote(items, existing = [], { sources = [], now = new Date() }
     if (held) { drop(held[1].trim()); continue; }
     const c = toCandidate(i, sources);
     if (c.drop) { drop(c.drop); continue; }
+    // A held item a person validated by hand (data/overrides.json, keyed by the id in its notes) is released with that validation.
+    const hand = c.hold && heldId(i) ? handValidation(overrides[heldId(i)]) : null;
+    if (hand) { delete c.hold; Object.assign(c, hand); stats.released = (stats.released || 0) + 1; }
     if (isSweep(i)) { c.extracted_by = "sweep"; c.via = "sweep"; }
     if (Date.parse(c.end || c.start) < new Date(now).getTime() - 86400000) { stats.past++; continue; }
     const q = judge(c);
@@ -175,6 +200,8 @@ export function promote(items, existing = [], { sources = [], now = new Date() }
     if (twin) { Object.assign(twin, mergeInto(twin, c)); stats.duplicates++; continue; }
     const e = existing.find((x) => sameEvent(x, c));
     if (e) { out.push({ ...mergeInto(e, c), id: e.id }); stats.merged++; continue; }
+    // Not validated (docs/VALIDATION.md): it stays in the review folder for a person and is never published from here.
+    if (c.hold) { stats.held++; continue; }
     c.id = eventId(c);
     out.push(c);
     stats.promoted++;
@@ -197,9 +224,10 @@ export function isSettled(i, settled = new Map(), now = new Date()) {
   return !!c && new Date(now).getTime() - Date.parse(c[1]) < 14 * 86400000;
 }
 
-// Unsure items as a plain-text table for a human: the ones nobody has settled yet.
+// Unsure and held items as a plain-text table for a human: the ones nobody has settled yet.
 export function unsureTable(items, settled = readSettled()) {
-  const rows = items.filter((i) => !PROMOTE.has(effectiveConfidence(i)) && !isSettled(i, settled)).sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  // a held item (the publish gate's: not validated) is a person's call too, whatever its confidence
+  const rows = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || i.hold) && !isSettled(i, settled)).sort((a, b) => String(a.start).localeCompare(String(b.start)));
   const cut = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " "); return (t.length > n ? t.slice(0, n - 1) + "…" : t).padEnd(n); };
   const lines = [`${cut("date", 16)} ${cut("brand", 22)} ${cut("title", 34)} ${cut("where", 28)} ${cut("file", 18)} evidence`];
   for (const i of rows) {

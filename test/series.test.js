@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { occurrences, limitOf, ruleText, seriesCandidates, endedOccurrences, detectSeries } from "../ingest/lib/series.js";
+import { occurrences, limitOf, ruleText, seriesCandidates, seriesItemsOf, endedOccurrences, detectSeries } from "../ingest/lib/series.js";
+import { toCandidate } from "../ingest/lib/review.js";
 import { clean } from "../ingest/lib/write.js";
 
 const base = {
@@ -34,23 +35,27 @@ test("an ended series stops at its end and from/until bound the dates", () => {
   assert.deepEqual(occurrences({ ...base, from: "2026-12-12", until: "2026-12-19" }, "2026-11-23"), ["2026-12-12", "2026-12-19"]);
 });
 
-test("candidates are flagged, merge into a held date and keep its id, and project the rest", () => {
+// A projected date is never published by itself (docs/VALIDATION.md): only the date a source printed comes out, flagged and merged.
+test("candidates are flagged and merge into a held date and keep its id; projected dates are held, not candidates", () => {
   const held = [{ id: "held-1", brand: "Test Matcha", source_id: "test-matcha", title: "Test Matcha at the Market", start: "2026-11-28T09:00:00-06:00", end: "2026-11-28T13:00:00-06:00", tz: "America/Chicago",
-    venue: "Town Market", address: "1 Main St", city: "Austin", state: "TX", lat: 30.27, lng: -97.74, approx: false, confidence: "unsure", status: "upcoming", evidence: [], menu: [], posts: {}, links: {} }];
+    venue: "Town Market", address: "1 Main St", city: "Austin", state: "TX", lat: 30.27, lng: -97.74, approx: false, confidence: "unsure", status: "upcoming", evidence: [], menu: [], posts: {}, links: {},
+    validated_by: "caption", validated_from: "https://www.instagram.com/p/held1/" }]; // a date its own post printed (docs/VALIDATION.md)
   const { candidates, stats } = seriesCandidates([{ ...base, until: "2026-12-12", extend: false }], held, { sources: [], now: NOW });
-  assert.equal(candidates.length, 3);
+  assert.equal(candidates.length, 1);
   const merged = candidates.find((c) => c.start.startsWith("2026-11-28"));
   assert.equal(merged.id, "held-1");
   assert.equal(merged.series.projected, false);
   assert.equal(merged.confidence, "likely");
-  const added = candidates.filter((c) => c.series.projected);
-  assert.equal(added.length, 2);
-  assert.ok(added.every((c) => c.start.endsWith("-06:00") && c.end && c.series.id === "t-sat" && c.series.until === "2026-12-12"));
-  assert.deepEqual(stats, { series: 1, flagged: 1, added: 2, dropped: {} });
+  assert.equal(candidates.filter((c) => c.series.projected).length, 0);
+  assert.deepEqual(stats, { series: 1, flagged: 1, added: 0, dropped: {} });
+  // the two projected dates exist as items, each with a hold, and become timed candidates in the series' zone with no validation
+  const projected = seriesItemsOf({ ...base, until: "2026-12-12", extend: false }, NOW, {}).filter((i) => i.start.slice(0, 10) !== "2026-11-28").map((i) => toCandidate(i));
+  assert.equal(projected.length, 2);
+  assert.ok(projected.every((c) => c.start.endsWith("-06:00") && c.end && c.hold && !c.validated_by));
 });
 
 test("time zone: a Honolulu series is dated in Honolulu, and an all-day series has no times", () => {
-  const { candidates } = seriesCandidates([{ ...base, id: "t-hi", tz: "Pacific/Honolulu", state: "HI", city: "Honolulu", start_time: null, end_time: null, weekdays: [0], until: "2026-12-06", extend: false }], [], { sources: [], now: NOW });
+  const candidates = seriesItemsOf({ ...base, id: "t-hi", tz: "Pacific/Honolulu", state: "HI", city: "Honolulu", start_time: null, end_time: null, weekdays: [0], until: "2026-12-06", extend: false }, NOW, {}).map((i) => toCandidate(i));
   assert.equal(candidates.length, 2);
   assert.ok(candidates.every((c) => c.all_day === true && c.start.endsWith("-10:00")));
 });

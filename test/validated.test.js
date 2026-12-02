@@ -180,8 +180,12 @@ test("writeEvents marks every event in data/events.json and publishes only the v
   const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure" });
   writeEvents([good, bad, shaky], { dataPath, sitePath, now: new Date("2026-12-01T12:00:00Z") });
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8")).events, site = JSON.parse(fs.readFileSync(sitePath, "utf8")).events;
-  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["bbbbbbbbbbbb", false], ["cccccccccccc", false]]);
+  // The ingest gate runs first (docs/VALIDATION.md): the hashtag sighting has no validated_by and goes to the review folder, never
+  // data/events.json; what is written carries validated: true|false, and only the validated ones are published.
+  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["cccccccccccc", false]]);
   assert.deepEqual(site.map((e) => e.id), ["aaaaaaaaaaaa"]);
+  const held = JSON.parse(fs.readFileSync(fs.readdirSync(path.join(dir, "data", "review")).map((f) => path.join(dir, "data", "review", f))[0], "utf8")).items;
+  assert.match(held[0].notes, /held: .*\(id bbbbbbbbbbbb\)/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
