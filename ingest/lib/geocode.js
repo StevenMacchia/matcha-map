@@ -68,12 +68,12 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
       }
       const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&countrycodes=${cc}&limit=1`;
       const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
-      if (!r.ok) throw new Error("HTTP " + r.status);
+      if (!r.ok) { warn("geocode refused:", q, "HTTP " + r.status); return undefined; } // refused (429, 629, 5xx): not a miss, ask again next run
       const j = await r.json();
       return j[0] ? { lat: +(+j[0].lat).toFixed(6), lng: +(+j[0].lon).toFixed(6), source: "nominatim" } : null;
     } catch (e) {
       warn("geocode failed:", q, e.message);
-      return null;
+      return undefined; // a network error is not a miss either
     }
   }
 
@@ -120,7 +120,9 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
     return r;
   }
 
-  // Look a query up: cache first, then remote. Misses are remembered for a week.
+  // Look a query up: cache first, then remote. Misses (an answer with no result) are remembered for a week; a refusal or a
+  // network error (remote() gives undefined) is not written, so the next run asks again. On 2026-12-02 Nominatim answered
+  // HTTP 629 for a few hours and ten real addresses were cached as misses; test/geocode-refusal.test.js keeps this rule.
   async function lookup(q, cc = "us") {
     const key = cc === "us" ? normKey(q) : cc + "|" + normKey(q);
     if (!key) return null;
@@ -129,8 +131,8 @@ export function createGeocoder({ noFetch = false, cachePath = "data/geocache.jso
     if (c && c.miss && (noFetch || Date.now() - c.at < MISS_RETRY_MS)) return null;
     const r = await remote(q, cc);
     if (r) { cache[key] = r; dirty = true; }
-    else if (!noFetch) { cache[key] = { miss: true, at: Date.now() }; dirty = true; }
-    return r;
+    else if (r === null && !noFetch) { cache[key] = { miss: true, at: Date.now() }; dirty = true; }
+    return r || null;
   }
 
   // Fill lat/lng/geocode_source on an event candidate; may lower confidence.
