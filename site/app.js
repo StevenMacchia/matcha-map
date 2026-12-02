@@ -2497,7 +2497,7 @@
   // ---------- show: which kinds and categories ----------
   var showBtn = $("show-btn"), showPop = $("show-pop");
   function syncShow() {
-    if (servesOn && nudgeEl) dropNudge(); // cafés came on some other way (the list's Show, the sparse-view rule, a link): its offer is moot
+    if (servesOn && nudgeEl && nudgeOffer) dropNudge(); // cafés came on some other way (the list's Show, the sparse-view rule, a link): its offer is moot
     $("show-un").checked = !!show.un;
     $("show-br").checked = !!show.b;
     $("show-shops").checked = shopsOn;
@@ -2552,18 +2552,21 @@
   document.querySelectorAll(".filters, .frow1").forEach(function (f) { f.addEventListener("scroll", function () { closeShow(); }); });
   syncShow();
 
-  // ---------- the one-time nudge to the filters (Steven, 2026-12-01) ----------
+  // ---------- the nudge to the filters (Steven, 2026-12-01 and 2026-12-02) ----------
   // "a small pop up in the lower part of the map ... the mascot pointing to the filters showing people how to filter for
-  // more". A low card, never a modal: Mattie points toward Show, one line, "Show cafés" (on for this visit) and "Not now".
-  // Once per visitor: NUDGE_KEY is set when it shows, and rides FILTER_V (a new default brings it back once). It waits
-  // until the map has settled a few seconds on a city view that holds cafés the default hides, and never comes over an
-  // open card, the Show menu, the open list, a tour or a link to one item. A tap on Show also puts it away. metrics.js
-  // counts shown (mm:nudge), Show cafés and Not now. ?nudge=1 shows it at once, for review screenshots.
-  var nudgeEl = null, nudgeT = 0, NUDGE_WAIT = 3500, nudgeForce = params.get("nudge") === "1";
+  // more", then "it should show first time for everyone and then maybe once every week or 2". A low card, never a modal:
+  // Mattie points toward Show, one line, one button and "Not now". Where the default hides cafés in view the line counts
+  // them and the button is "Show cafés" (on for this visit); where cafés are already on (the sparse-view rule) or there
+  // are none to add, the line points at Show itself and the button opens it. Every visitor sees it on their first settled
+  // view, and again once NUDGE_AGAIN has passed since it last showed: NUDGE_KEY holds that time (the older "1" counts as
+  // never, so the relaunch shows once more) and rides FILTER_V. It waits until the map has settled a few seconds after the
+  // intro, and never comes over an open card, the Show menu, the open list, a tour or a link to one item. A tap on Show
+  // also puts it away. metrics.js counts shown (mm:nudge), the button and Not now. ?nudge=1 shows it at once, for review.
+  var nudgeEl = null, nudgeT = 0, nudgeOffer = 0, NUDGE_WAIT = 3500, NUDGE_AGAIN = 10 * 86400000, nudgeForce = params.get("nudge") === "1";
   var nudgeOff = !!(params.get("event") || params.get("shop") || params.get("brand") || params.get("plan"));
-  function nudgeSeen() { try { return localStorage.getItem(NUDGE_KEY) === "1"; } catch (e) { return true; } } // no storage: it could not stay away, so never
+  function nudgeSeen() { try { var t = +localStorage.getItem(NUDGE_KEY); return t > 0 && Date.now() - t < NUDGE_AGAIN; } catch (e) { return true; } } // no storage: it could not stay away, so never
   function hiddenCafes() {
-    if (servesOn || !state.shops.length || (!state.userLoc && map.getZoom() < 8)) return 0;
+    if (servesOn || !state.shops.length || (!state.userLoc && map.getZoom() < 8)) return 0; // a national view: the line points at Show instead of counting the country
     var n = 0;
     state.shops.forEach(function (it) { if (it.serves && inView(it.ll)) n++; });
     return n;
@@ -2571,23 +2574,33 @@
   function nudgeBlocked() {
     return !!(nudgeEl || nudgeOff || openKey || tour || (!introDone && !nudgeForce) || !showPop.hidden || state.view === "list" || document.body.classList.contains("show-list")) || (!nudgeForce && nudgeSeen());
   }
+  var nudgeWaits = 0;
   function tryNudge() {
     if (nudgeBlocked()) return;
-    var n = hiddenCafes();
-    if (n) showNudge(n);
+    if (!state.shops.length && nudgeWaits++ < 20) { nudgeT = setTimeout(tryNudge, 1500); return; } // places still loading: count them first
+    showNudge(hiddenCafes());
   }
+  // After the map settles, and again when the intro ends (the map can settle while the intro still blocks the nudge, and
+  // on a repeat visit nothing moves it afterwards).
+  function scheduleNudge() {
+    clearTimeout(nudgeT);
+    if (nudgeBlocked()) return;
+    nudgeT = setTimeout(tryNudge, nudgeForce ? 300 : NUDGE_WAIT);
+  }
+  // n: cafés in view the default hides (0: the line points at Show itself)
   function showNudge(n) {
-    try { localStorage.setItem(NUDGE_KEY, "1"); } catch (e) { /* shown once anyway */ }
+    try { localStorage.setItem(NUDGE_KEY, String(Date.now())); } catch (e) { /* shown once anyway */ }
     var el = document.createElement("aside");
     el.className = "nudge" + (calm() ? "" : " nudge-in");
     el.setAttribute("aria-label", "More on the map");
-    el.innerHTML = "<span class=\"nudge-m\" data-char=\"m-point\" aria-hidden=\"true\"></span><p class=\"nudge-t\">Want more? " + n + " café" + (n === 1 ? " here serves" : "s here serve") + " matcha.</p>" +
-      "<span class=\"nudge-a\"><button type=\"button\" class=\"nudge-go\">Show cafés</button><button type=\"button\" class=\"linkbtn nudge-no\">Not now</button></span>";
+    var line = n ? "Want more? " + n + " café" + (n === 1 ? " here serves" : "s here serve") + " matcha." : servesOn ? "Showing cafés too. Show lets you choose." : "Want more? Show adds cafés and brands.";
+    el.innerHTML = "<span class=\"nudge-m\" data-char=\"m-point\" aria-hidden=\"true\"></span><p class=\"nudge-t\">" + line + "</p>" +
+      "<span class=\"nudge-a\"><button type=\"button\" class=\"nudge-go\">" + (n ? "Show cafés" : "Open Show") + "</button><button type=\"button\" class=\"linkbtn nudge-no\">Not now</button></span>";
     fillChars(el);
-    el.querySelector(".nudge-go").addEventListener("click", function () { dropNudge(); pickServes(true); syncShow(); stage(700); refreshEvents(true); }); // for this visit, not saved
+    el.querySelector(".nudge-go").addEventListener("click", function () { dropNudge(); if (n) { pickServes(true); syncShow(); stage(700); refreshEvents(true); } else openShow(); }); // cafés for this visit, not saved
     el.querySelector(".nudge-no").addEventListener("click", function () { dropNudge(); });
     $("map-panel").appendChild(el);
-    nudgeEl = el;
+    nudgeEl = el; nudgeOffer = n;
     document.body.classList.add("nudging");
     announce("nudge", { n: n });
   }
@@ -2598,11 +2611,7 @@
     nudgeEl.remove(); nudgeEl = null;
     document.body.classList.remove("nudging");
   }
-  map.on("idle", function () {
-    clearTimeout(nudgeT);
-    if (nudgeBlocked()) return;
-    nudgeT = setTimeout(tryNudge, nudgeForce ? 300 : NUDGE_WAIT);
-  });
+  map.on("idle", scheduleNudge);
   map.on("movestart", function () { clearTimeout(nudgeT); });
 
   // ---------- about ----------
@@ -2699,6 +2708,7 @@
     rootEl.classList.add("open-go");
     rootEl.classList.remove("opening", "fadein");
     setTimeout(function () { rootEl.classList.remove("open-go"); }, 700);
+    scheduleNudge(); // the map may have settled while the intro still blocked the nudge
   }
   function skipNow() {
     if (window.MatchaFX) window.MatchaFX.stop();

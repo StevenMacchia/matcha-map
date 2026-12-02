@@ -183,7 +183,7 @@ test("quiet map: the sparse-view rule says so in the list, the menu follows it, 
   assert.doesNotMatch(APP, /[{;] servesOn = (true|false|t\.checked|was\.serves|FILTER_DEFAULT\.serves);/, "every change goes through pickServes");
   // the nudge never comes on a view the rule already turned on (hiddenCafes is 0 while servesOn), and goes away when cafés
   // come on any other way while it is up (every change of the layers goes through syncShow)
-  assert.match(APP, /function syncShow\(\) \{\n    if \(servesOn && nudgeEl\) dropNudge\(\);/);
+  assert.match(APP, /function syncShow\(\) \{\n    if \(servesOn && nudgeEl && nudgeOffer\) dropNudge\(\);/);
   assert.match(APP, /function hiddenCafes\(\) \{\n    if \(servesOn \|\|/);
   const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(M, /document\.addEventListener\("mm:serves-auto", function \(\) \{ send\("serves_auto"\); \}\);/);
@@ -237,24 +237,31 @@ test("quiet map: every link the site issues still parses", () => {
   assert.match(APP, /if \(ev && !show\.un && unplaced\(e\)\) \{ show\.un = true; kinds = true; \}/);
 });
 
-test("quiet map: the one-time Mattie nudge is short, remembered with the filters, counted, and CSP-clean", async () => {
-  // the words: under twelve on the card, the line plus both buttons
-  const line = /<p class=\\"nudge-t\\">Want more\? " \+ n \+ " café" \+ \(n === 1 \? " here serves" : "s here serve"\) \+ " matcha\.<\/p>"/;
+test("quiet map: the Mattie nudge is short, shows to everyone once and then every ten days, counted, and CSP-clean", async () => {
+  // the words: under twelve on the card, the line plus both buttons, in each of its three shapes
+  const line = /var line = n \? "Want more\? " \+ n \+ " café" \+ \(n === 1 \? " here serves" : "s here serve"\) \+ " matcha\." : servesOn \? "Showing cafés too\. Show lets you choose\." : "Want more\? Show adds cafés and brands\.";/;
   assert.match(APP, line);
-  const words = "Want more? 21 cafés here serve matcha. Show cafés Not now".split(/\s+/).length;
-  assert.ok(words < 12, words + " words");
-  assert.match(APP, /<button type=\\"button\\" class=\\"nudge-go\\">Show cafés<\/button><button type=\\"button\\" class=\\"linkbtn nudge-no\\">Not now<\/button>/);
+  for (const l of ["Want more? 21 cafés here serve matcha. Show cafés Not now", "Showing cafés too. Show lets you choose. Open Show Not now", "Want more? Show adds cafés and brands. Open Show Not now"]) {
+    const words = l.split(/\s+/).length;
+    assert.ok(words < 12, words + " words: " + l);
+  }
+  assert.match(APP, /<button type=\\"button\\" class=\\"nudge-go\\">" \+ \(n \? "Show cafés" : "Open Show"\) \+ "<\/button><button type=\\"button\\" class=\\"linkbtn nudge-no\\">Not now<\/button>/);
   assert.match(APP, /data-char=\\"m-point\\"/, "Mattie pointing, from characters.svg");
-  // once per visitor, in the versioned state: set when shown, dropped by a version bump
+  // for everyone on the first settled view, then again every ten days: the time it showed, in the versioned state, dropped by a version bump
   assert.match(APP, /NUDGE_KEY = "matchamap\.nudge"/);
+  assert.match(APP, /NUDGE_AGAIN = 10 \* 86400000/);
+  assert.match(APP, /function nudgeSeen\(\) \{ try \{ var t = \+localStorage\.getItem\(NUDGE_KEY\); return t > 0 && Date\.now\(\) - t < NUDGE_AGAIN; \} catch \(e\) \{ return true; \} \}/);
+  assert.match(APP, /function tryNudge\(\) \{\n    if \(nudgeBlocked\(\)\) return;\n    if \(!state\.shops\.length && nudgeWaits\+\+ < 20\) \{ nudgeT = setTimeout\(tryNudge, 1500\); return; \}[^\n]*\n    showNudge\(hiddenCafes\(\)\);\n  \}/, "shows whether or not cafés are hidden, once the places are loaded");
+  assert.match(APP, /map\.on\("idle", scheduleNudge\);/);
+  assert.match(APP, /setTimeout\(function \(\) \{ rootEl\.classList\.remove\("open-go"\); \}, 700\);\n    scheduleNudge\(\);/, "the intro ending schedules it too, for a repeat visit where the map settled first");
   assert.match(APP, /\[SHOPS_KEY, SERVES_KEY, "matchamap\.show2", NUDGE_KEY\]\.forEach\(function \(k\) \{ localStorage\.removeItem\(k\); \}\);/);
-  assert.match(APP, /function showNudge\(n\) \{\n    try \{ localStorage\.setItem\(NUDGE_KEY, "1"\); \}/);
-  // only where cafés are hidden in a city view, and never over a card, the Show menu, the list, a tour or a one-item link
-  assert.match(APP, /if \(servesOn \|\| !state\.shops\.length \|\| \(!state\.userLoc && map\.getZoom\(\) < 8\)\) return 0;/);
+  assert.match(APP, /function showNudge\(n\) \{\n    try \{ localStorage\.setItem\(NUDGE_KEY, String\(Date\.now\(\)\)\); \}/);
+  // never over a card, the Show menu, the list, a tour or a one-item link
+  assert.match(APP, /if \(servesOn \|\| !state\.shops\.length \|\| \(!state\.userLoc && map\.getZoom\(\) < 8\)\) return 0;/, "a national view gets the Show line, not a count of the country");
   assert.match(APP, /return !!\(nudgeEl \|\| nudgeOff \|\| openKey \|\| tour \|\| \(!introDone && !nudgeForce\) \|\| !showPop\.hidden \|\| state\.view === "list" \|\| document\.body\.classList\.contains\("show-list"\)\) \|\| \(!nudgeForce && nudgeSeen\(\)\);/);
   assert.match(APP, /var nudgeOff = !!\(params\.get\("event"\) \|\| params\.get\("shop"\) \|\| params\.get\("brand"\) \|\| params\.get\("plan"\)\);/);
   // Show cafés is for this visit; a tap on Show or a card opening puts it away
-  assert.match(APP, /\.nudge-go"\)\.addEventListener\("click", function \(\) \{ dropNudge\(\); pickServes\(true\); syncShow\(\); stage\(700\); refreshEvents\(true\); \}\);/);
+  assert.match(APP, /\.nudge-go"\)\.addEventListener\("click", function \(\) \{ dropNudge\(\); if \(n\) \{ pickServes\(true\); syncShow\(\); stage\(700\); refreshEvents\(true\); \} else openShow\(\); \}\);/);
   assert.match(APP, /showBtn\.addEventListener\("click", function \(\) \{ if \(nudgeEl\) dropNudge\("show"\);/);
   assert.match(APP, /if \(nudgeEl\) dropNudge\(\); \/\/ a card opening/);
   // counted: shown, Show cafés, Not now (a tap on Show counts as Not now, labelled "show"), and the server takes the names
