@@ -314,3 +314,66 @@ test("ocr: a date the picture printed is validated by ocr with the printed row; 
   // a day from picture text that did not pass the OCR checks (not in raw.ocr.dates) and is not in the caption is held
   assert.equal(validationFor({ ...flyer, ocr: { dates: [] } }, SLC, { start: "2026-08-09T00:00:00-06:00", date_from: "explicit", date_quote: "August 9th, 2026" }).hold, HOLD.ocrUnchecked);
 });
+
+// ---- rung 4: the accuracy-audit lane's code causes (docs/ACCURACY.md on claude/accuracy-audit-6eae5f), each from its real text ------
+import { findDates, refDate as refOf, postTimeOf, notAnEventPost } from "../ingest/lib/extract.js";
+import { keepEvent } from "../ingest/lib/write.js";
+
+const days = (text, at = "2026-11-29T15:00:00Z") => findDates(text, refOf(at, "America/New_York")).map((g) => g.dates.map((d) => `${d.mo}/${d.d}`).join(",")).join(" ");
+
+test("cause 3: recipe measures and a rating are not dates; a numeric date with a date context still is", () => {
+  assert.equal(days("nexo cafe perfect matcha 4/5"), "", "22426f6c3888 became April 5");
+  assert.equal(days("EPISODE 1: Christmas in the Caribbean Cafe Series - Jamaican Black Cake/Christmas Cake Latte 1/2 cup milk 1/8 tsp nutmeg 3/4 oz syrup"), "");
+  assert.equal(days("BOO-BE MATCHA LATTE: 1/2 tsp matcha, 1/4 cup oat milk"), "");
+  assert.equal(days("rated it 8/10 honestly"), "");
+  assert.equal(days("Pop-up 12/5 11am-3pm at the market"), "12/5");
+  assert.equal(days("Pop-up Sat 1/2 at Foo Market"), "1/2", "a weekday before it makes 1/2 a date");
+  assert.equal(days("MOMOKO MART 11/08"), "11/8");
+});
+
+test("cause 6: opening hours are a schedule, not dates", () => {
+  assert.equal(days("Jane's Matcha in Jersey City. A matcha tearoom at 93 Franklin Street, open Tuesday to Friday 7am–4pm and weekends 9am–5pm"), "");
+  assert.equal(days("Opened Wednesday-SAT 11-4.00pm!"), "");
+  assert.equal(days("See you this Saturday at the market!"), "12/5", "a one-off weekday is still a date");
+});
+
+test("cause 4: a post with no timestamp takes its year from the shortcode, and the writer measures staleness from the post", () => {
+  // Tea Pulse NYC's post p/DVyqkOQjvuv was made in March 2026; its "Mar 7" was read against the run day and became Mar 7, 2027
+  const made = postTimeOf("https://www.instagram.com/p/DVyqkOQjvuv/");
+  assert.match(made, /^2026-03-/);
+  assert.equal(postTimeOf("https://www.instagram.com/reel/DgIjIFBuX9u/").slice(0, 10), "2026-11-24", "the Alma Matcha reel, Nov 24 as the audit decoded");
+  assert.equal(postTimeOf("https://ma.to/event/x"), null);
+  const [c] = extract({ source_url: "https://www.instagram.com/p/DVyqkOQjvuv/", text: "Tea Pulse NYC pop-up Mar 7 at 65 W 30th St, New York, NY" }, { source: { brand: "Tea Pulse", home_city: "New York", home_state: "NY" }, now: NOW });
+  assert.ok(!c || c.start.slice(0, 4) === "2026", "read against the post, Mar 7 is 2026 (past), never 2027");
+  const stale = ev({ id: "99ada887a6d1", source_id: "hashtag:teapulse-nyc", source_url: "https://www.instagram.com/p/DVyqkOQjvuv/", start: "2027-03-07T00:00:00-05:00", first_seen: "2026-11-30T00:00:00Z", extracted_by: "rule", state: "NY" });
+  assert.equal(keepEvent({ ...stale, id: "stale-test" }), false, "more than 150 days after the post");
+});
+
+test("cause 2: each date of a multi-stop post takes its own place", () => {
+  // amatō's dates as ma.to prints them (the audit's evidence): before, all four were at Nail Serenity
+  const text = "an indoor session at Nail Serenity on Thursday December 3, 10am-2pm, followed by three dates at Maynard Crossing: Friday December 4, Saturday December 5, Sunday December 6";
+  const cs = extract({ source_url: "https://www.instagram.com/p/DgX2LYIxVhT/", text, published_at: "2026-12-01T14:00:00+0000" }, { source: { brand: "amatō", home_city: "Cary", home_state: "NC", instagram: "amato" }, now: NOW });
+  assert.deepEqual(cs.map((c) => [c.start.slice(5, 10), c.venue]), [["12-03", "Nail Serenity"], ["12-04", "Maynard Crossing"], ["12-05", "Maynard Crossing"], ["12-06", "Maynard Crossing"]]);
+  // a post that names one place keeps it for every date
+  const one = extract({ source_url: "u", text: "Find us at Village District Dec 5 and Dec 12, 10am-2pm", published_at: "2026-12-01T14:00:00+0000" }, { source: { brand: "B", home_city: "Raleigh", home_state: "NC" }, now: NOW });
+  assert.deepEqual(one.map((c) => c.venue), ["Village District", "Village District"]);
+});
+
+test("cause 5: a sale, a giveaway or a drink leaving the menu, with no pop-up words, gives no event", () => {
+  for (const t of ["Take 25% off sitewide until 11:59 p.m. ET today", "Our biggest sale yet is here, through Dec 2", "MATCHAFEST GA TICKETS GIVEAWAY! Winner announced Dec 1", "Two more weeks until the Lemon-Huckleberry Matcha Sour leaves the menu. Stop by Pioneer Square before December 1st"]) {
+    assert.equal(notAnEventPost(t), true, t);
+    assert.equal(extract({ source_url: "u", text: t, published_at: "2026-11-29T15:00:00+0000" }, { source: BRAND, now: NOW }).length, 0, t);
+  }
+  assert.equal(notAnEventPost("Holiday market pop-up Dec 5! 20% off all bags"), false, "a pop-up with a sale is still a pop-up");
+});
+
+test("cause 8: an event page that no longer prints a held row's day removes that row", () => {
+  const url = "https://www.eventbrite.com/e/matcha-movement-with-tea-tickets-1";
+  const old = { ...ev({ id: "74b5fa2190b2", source_id: "eventbrite:metanoia", source_url: url, start: "2026-12-15T12:00:00-07:00", tz: "America/Phoenix", city: "Mesa", state: "AZ" }), validated_by: "finder", validated_from: url };
+  const moved = { ...ev({ id: "new-dec22", source_id: "eventbrite:metanoia", source_url: url, start: "2026-12-22T12:00:00-07:00", tz: "America/Phoenix", city: "Mesa", state: "AZ" }), validated_by: "finder", validated_from: url };
+  const r = mergeEvents([{ ...old, title: "Matcha & Movement with Tea" }], [{ ...moved, title: "Matcha & Movement with Tea" }], { now: NOW });
+  assert.deepEqual(r.events.map((e) => e.start.slice(0, 10)), ["2026-12-22"]);
+  assert.equal(r.stats.moved, 1);
+  // a page not read this run leaves its rows alone
+  assert.equal(mergeEvents([{ ...old, title: "Matcha & Movement with Tea" }], [], { now: NOW }).events.length, 1);
+});

@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { SOCIAL_POST, postsFrom } from "./extract.js";
+import { SOCIAL_POST, postsFrom, postTimeOf } from "./extract.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { PLACEHOLDER_VENUE, tidyCity } from "./names.js";
@@ -147,7 +147,12 @@ export const NETWORKING = /^\s*matcha\s*\+\s*meetup\b/i;
 export function keepEvent(e, { sourceIds = null } = {}) {
   if (dropped(e.id)) return false;
   if (NETWORKING.test(String(e.title || ""))) return false; // the "Matcha + Meetup" networking series is not a pop-up (docs/LANES.md)
-  if (STALE_YEAR.test(String(e.source_url || "")) && e.extracted_by === "rule" && e.first_seen && Date.parse(e.start) - Date.parse(e.first_seen) > 150 * 86400000) return false; // a caption date with no year rolled to next year // the "Matcha + Meetup" networking series is not a pop-up (docs/LANES.md)
+  // A caption date with no year rolled to next year: more than 150 days after the post was made (its shortcode's time; accuracy-audit,
+  // 2026-12-01: Tea Pulse NYC's Mar 12, 2026 post showed Mar 7, 2027), or, when the URL carries none, after the day we first saw it.
+  if (STALE_YEAR.test(String(e.source_url || "")) && e.extracted_by === "rule") {
+    const from = postTimeOf(e.source_url) || e.first_seen;
+    if (from && Date.parse(e.start) - Date.parse(from) > 150 * 86400000) return false;
+  }
   if (!keepMatoEvent(e)) return false;
   // Site and web finds (pseudo sources) must name matcha as the point: hotel, craft-class and generic listings go (ingest/lib/quality.js).
   if (isPseudoId(e.source_id) && !judge(e).keep) return false;
@@ -161,6 +166,8 @@ export function keepEvent(e, { sourceIds = null } = {}) {
 }
 
 const SITE_LISTING = /^(eventbrite|allevents|meetup):/;
+// One event per page: the page's own date is the event's date.
+export const EVENT_PAGE = /^https?:\/\/(?:www\.)?(?:eventbrite\.[a-z.]+\/e\/|ma\.to\/event\/|(?:luma\.com|lu\.ma)\/(?!calendar|user|discover|explore)[\w-]+\/?$|meetup\.com\/[^/]+\/events\/\d+|allevents\.in\/[^/]+\/[^/]+\/\d+)/i;
 // Soften what is probably wrong without dropping it: a placeholder venue ("Cafe of the day") is blanked and the event marked
 // unsure; a listing whose only matcha word sits inside a long run of vendor names is an organizer event, unsure.
 export function tidy(e) {
@@ -208,8 +215,14 @@ export function mergeEvents(existing, candidates, { now = new Date(), liveSource
     if (prev) stats.updated++; else stats.added++;
   }
 
+  // An event page read this run (one event per URL: an Eventbrite, Luma, ma.to, Meetup or AllEvents event) that no longer prints a held
+  // row's day: the listing moved, and the old row goes at once (accuracy-audit, 2026-12-01: "Matcha & Movement with Tea" now prints
+  // Tuesday, December 22, the row said Dec 15; the id holds the day, so a moved date was a second row).
+  const pageDays = new Map();
+  for (const id of seenThisRun) { const e = byId.get(id); if (e && EVENT_PAGE.test(String(e.source_url || ""))) (pageDays.get(e.source_url) || pageDays.set(e.source_url, new Set()).get(e.source_url)).add(String(e.start).slice(0, 10)); }
   const out = [];
   for (const [id, e0] of byId) {
+    if (!seenThisRun.has(id) && pageDays.has(e0.source_url) && !pageDays.get(e0.source_url).has(String(e0.start).slice(0, 10)) && Date.parse(e0.start) >= nowMs - DAY) { stats.moved = (stats.moved || 0) + 1; delete newDecay[id]; continue; }
     const e = { ...e0 };
     // Unseen for 14+ days from a live source: one step down per 14 days.
     if (!seenThisRun.has(id) && live.has(e.source_id) && e.extracted_by !== "manual") {

@@ -79,3 +79,19 @@ The accuracy-audit lane hand-checked 418 upcoming events (`accuracy-ledger-2026-
 ## Merges
 
 A fresh reading of the same page decides: if it no longer validates, the event loses its validation. A validation from another page stands when a fresh reading has none. A duplicate folded into another (`ingest/lib/dedupe.js`) and a review item merged into an event (`review.js mergeInto`) give their validation to a record that has none.
+
+## Dates the extractor no longer invents (accuracy-audit causes, 2026-12-01)
+
+The accuracy-audit lane traced its 147 drops to code causes (`docs/ACCURACY.md` on its branch). Each one closed here has a test in `test/validation.test.js` made from the text the audit quoted.
+
+| cause | fix | where |
+|---|---|---|
+| 1. standing weekly schedules published as dated events (96) | a projected series date is never published; a stored date carrying a series record counts as a projection unless the rules read it from a post; a written projection no longer makes its date "listed" | `validate.js` legacyValidation, `series.js` seriesCandidates |
+| 2. every date of a multi-stop post took the first stop (16) | with several dates and more than one place in the text, each date takes the place nearest to it (before or after, up to the neighbouring dates); a date with none takes the previous date's; one named place still serves every date. An "at Capitalized Words" venue now ends at a month or weekday word ("at Village District Dec 5" was "Village District Dec") | `extract.js` placesIn, placeNear |
+| 3. recipe measures and ratings read as dates (7) | a numeric m/d followed by a unit (cup, tsp, oz, shot, stars) or "out of" is not a date; x/5 or x/10 after a rating word ("perfect matcha 4/5") is not; 1/2, 1/3, 2/3, 1/4, 3/4 and the eighths need a date context (a weekday, "on", "from", a time after) | `extract.js` notNumericDate |
+| 4. old posts re-dated into 2027 (5) | a post with no timestamp takes its year from its shortcode's time (the upload time; it never places a relative day, since a scheduled post goes out hours later); the writer's stale-year check measures from that time, else from first seen | `extract.js` postTimeOf, `write.js` keepEvent |
+| 5. sales, giveaways, menu deadlines as events (8) | a caption with a sale, a percent off, a giveaway, winners, a drink leaving the menu or a pre-order deadline, and no pop-up words, gives no event | `extract.js` notAnEventPost |
+| 6. opening hours as events (3) | a weekday range ("Tuesday to Friday", "Wednesday-SAT") and a weekday right after "hours" are a schedule, never a date ("open Saturday" alone stays a date) | `extract.js` findDates |
+| 8. a moved listing kept its old date (3) | an event page (Eventbrite /e/, ma.to /event/, a Luma event, Meetup, AllEvents) read this run that no longer prints a held row's day removes that row at once | `write.js` mergeEvents (stats.moved) |
+
+Not closed here (other lanes' files): 7, ma.to's metro city (`ingest/lib/mato-city.js`); 10, hashtag words as brands and a brand's own post taken twice (`ingest/lib/hashtags.js`); 11, a foreign street read as a US city. Cause 9 (no caption kept) is helped by `validated_quote`, the date as printed; the stored rows of causes 2, 3, 4 and 8 from before these fixes cannot be told apart from their stored fields and are removed by the audit's drops.
