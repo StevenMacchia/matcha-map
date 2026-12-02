@@ -1,6 +1,6 @@
 # The city pages' own assets (tools/city-assets.js) are compared byte for byte with what the tool writes (test/city-assets.test.js),
 # so they check out with LF everywhere, whatever core.autocrlf says. Fonts and map crops are binary.
-site/city-assets/*.svg text eol=lf
+site/city-assets/**/*.svg text eol=lf
 site/city-assets/*.css text eol=lf
 site/city-assets/*.js text eol=lf
 site/city-assets/fonts/*.woff2 binary

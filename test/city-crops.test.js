@@ -32,9 +32,20 @@ test("a pop-up that fails validated() is hidden on the shot and moves the hash; 
   assert.match(mapOnly(p.hide), /CSSStyleSheet/); assert.match(mapOnly([]), /maplibregl-ctrl/);
 });
 
-test("only our own drawings may stay on a pin in the shot: no photo from another site", () => {
-  for (const u of ["/art/drinks/a.svg", "/icons/x.png", "/characters.svg#m-base", "data:image/svg+xml,x"]) assert.ok(DRAWN.test(u), u);
-  for (const u of ["/img/shops/a.jpg", "https://scontent.cdninstagram.com/a.jpg", "https://s3-media0.fl.yelpcdn.com/a.jpg", "https://x.example/logo.svg"]) assert.ok(!DRAWN.test(u), u);
+test("what the page lists decides the frame and whether there is a crop; an unlisted shop stays on the live map shot, an unvalidated pop-up does not", () => {
+  const listed = shops.map((s, i) => ({ ...s, ok: i !== 1 })); // osm:node/2 is not verified
+  const p = planCity(city, listed, events);
+  assert.deepEqual(p.hide, ["e:bbbbbb222222"]); assert.equal(p.pins, 4, "the unlisted shop is still drawn");
+  assert.equal(planCity(city, shops.map((s) => ({ ...s, ok: false })), events.map((e) => ({ ...e, ok: false }))), null, "nothing the page lists: no crop");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "crops-"));
+  const gone = due({ cities: [city], shops: shops.map((s) => ({ ...s, ok: false })), events: [] }, { "nc/testville": { hash: "x" } }, { top: 1, root });
+  assert.deepEqual([gone.length, gone.stale], [0, ["nc/testville"]], "a crop it had is removed");
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("only our own drawings and a shop's own-site picture may stay on a pin in the shot: no photo from another site", () => {
+  for (const u of ["/art/drinks/a.svg", "/icons/x.png", "/characters.svg#m-base", "data:image/svg+xml,x", "/img/shops/t/0123456789ab.webp"]) assert.ok(DRAWN.test(u), u); // our drawings, and a shop's own-site picture we already host
+  for (const u of ["/img/events/a.jpg", "https://scontent.cdninstagram.com/a.jpg", "https://s3-media0.fl.yelpcdn.com/a.jpg", "https://x.example/logo.svg"]) assert.ok(!DRAWN.test(u), u);
 });
 
 test("a night retakes only what changed or is missing, the most populous first, up to the cap", () => {
@@ -48,13 +59,15 @@ test("a night retakes only what changed or is missing, the most populous first, 
   assert.equal(due(inputs, manifest, { top: 3, max: 9, root }).length, 0, "nothing moved: nothing to take");
   manifest["nc/mid"].hash = "old";
   assert.deepEqual(due(inputs, manifest, { top: 3, max: 9, root }).map((j) => j.key), ["nc/mid"]);
-  assert.deepEqual(due(inputs, manifest, { top: 1, max: 9, root }).map((j) => j.key), [], "outside the top: not taken");
+  assert.deepEqual(due(inputs, manifest, { top: 1, max: 9, root }).map((j) => j.key), ["nc/mid"], "outside the top but already cropped: kept fresh");
+  delete manifest["nc/mid"];
+  assert.deepEqual(due(inputs, manifest, { top: 1, max: 9, root }).map((j) => j.key), [], "outside the top and never cropped: not taken");
   fs.rmSync(root, { recursive: true, force: true });
 });
 
 test("every crop in the manifest is on disk at 1080x1350 and light enough for a phone", () => {
   const m = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
-  assert.ok(Object.keys(m).length >= 250, `${Object.keys(m).length} crops`);
+  assert.ok(Object.keys(m).length >= 80, `${Object.keys(m).length} crops`);
   assert.deepEqual([VIEW.w * VIEW.scale, VIEW.h * VIEW.scale], [1080, 1350]);
   for (const [k, v] of Object.entries(m)) {
     const f = path.join("site", cropFile(...k.split("/")));

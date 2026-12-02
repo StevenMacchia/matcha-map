@@ -6,13 +6,14 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { buildSite, eventLd, weekendKeys, timeText, dayKey, patchIndex, homeHead, LIMITS, isUpcoming, cityIndexable, admitPace, richness, PACE_ADMIT, parseOpeningHours, openingHoursSpec, hoursText, shopLd, loadCities, citiesBlock, CITIES_START, CITIES_END, NEARBY_KM, km as kmBetween, seoAttr, stateIndexable, makeCityLocator } from "../tools/gen-pages.js";
+import { buildSite, loadData, eventLd, weekendKeys, timeText, dayKey, patchIndex, homeHead, LIMITS, isUpcoming, cityIndexable, admitPace, richness, PACE_ADMIT, parseOpeningHours, openingHoursSpec, hoursText, shopLd, loadCities, citiesBlock, CITIES_START, CITIES_END, NEARBY_KM, km as kmBetween, seoAttr, stateIndexable, makeCityLocator } from "../tools/gen-pages.js";
 import { buildEventPages } from "../tools/gen-event-pages.js";
 import { run as runExtras } from "../tools/gen-sitemap-extras.js";
 import { updateRegistry, redirectsText, parseRedirects, parseSitemap, readSitemapRows, REDIRECT_CAP, wordsOutside, MIN_WORDS } from "../tools/seo-lib.js";
 import { weekendWindow, inWindow } from "../tools/gen-weekend.js";
 import { slugOf } from "../tools/gen-cities.js";
 import { SITE_URL } from "../tools/site-url.js";
+import { validated } from "../ingest/lib/validated.js";
 
 const cities = [
   { name: "Raleigh", state: "NC", pop: 500000, lat: 35.8, lng: -78.6, slug: "raleigh", tz: "America/New_York" },
@@ -24,7 +25,7 @@ const cities = [
 // 2026-11-25 is a Wednesday; the weekend is Nov 28 and 29.
 const NOW = new Date("2026-11-25T15:00:00Z");
 let n = 0;
-const ev = (o) => ({ id: "aaaaaa" + String(++n).padStart(6, "0"), brand: "Moonbee", source_id: "moonbee", handle: "moonbeematcha", title: "Moonbee pop-up", start: "2026-11-28T11:00:00-05:00", end: "2026-11-28T15:00:00-05:00", tz: "America/New_York", all_day: false, venue: "Books & Co", address: "1 Main St", city: "Raleigh", state: "NC", lat: 35.8, lng: -78.6, approx: false, confidence: "likely", status: "upcoming", menu: ["strawberry matcha"], posts: { instagram: "https://www.instagram.com/p/XYZ/" }, ...o });
+const ev = (o) => ({ id: "aaaaaa" + String(++n).padStart(6, "0"), brand: "Moonbee", source_id: "moonbee", handle: "moonbeematcha", title: "Moonbee pop-up", start: "2026-11-28T11:00:00-05:00", end: "2026-11-28T15:00:00-05:00", tz: "America/New_York", all_day: false, venue: "Books & Co", address: "1 Main St", city: "Raleigh", state: "NC", lat: 35.8, lng: -78.6, approx: false, confidence: "likely", status: "upcoming", menu: ["strawberry matcha"], posts: { instagram: "https://www.instagram.com/p/XYZ/" }, via: "mato", ...o }); // via: read from an event finder, so validated() lists it (ingest/lib/validated.js)
 const data = (events, extra = {}) => ({
   now: NOW, generated: "2026-11-25T14:00:00Z", cities, events,
   sources: [{ id: "moonbee", brand: "Moonbee", instagram: "moonbeematcha", home_city: "Tinyville", home_state: "NC", kind: "popup", website: "https://moonbee.example" }],
@@ -156,13 +157,25 @@ test("events are grouped by day in the event's own time zone, with the weekend c
 });
 
 test("approximate events say the place is not posted and never print an address", () => {
-  const out = buildSite(data([ev({ approx: true, venue: "", address: "", geocode_source: "none", confidence: "unsure" })]));
+  // validated (a finder named the venue) but placed only roughly on the map
+  const out = buildSite(data([ev({ approx: true, address: "", geocode_source: "none" })]));
   const h = page(out, "city/nc/raleigh/index.html");
   assert.match(h, /Place not posted yet/);
-  assert.match(h, /not confirmed/);
+  assert.doesNotMatch(h, /1 Main St/);
   const ld = ldOf(h).find((x) => x["@type"] === "Event");
   assert.equal(ld.location.name, "Raleigh, NC");
   assert.equal(ld.location.address.streetAddress, undefined);
+});
+
+test("the pages are built from validated pop-ups only: loadData() drops exactly the events validated() refuses (owner's rule, 2026-12-01)", () => {
+  const all = JSON.parse(fs.readFileSync("site/data/events.json", "utf8")).events, kept = loadData().events;
+  assert.ok(kept.length > 0 && kept.length <= all.length, `${kept.length} of ${all.length}`); // site/data/events.json is itself published validated-only since 2026-12-01
+  assert.ok(kept.every(validated));
+  assert.equal(kept.length, all.filter(validated).length);
+  // and a page built from them lists what it was given: a validated pop-up shows with its count and Event markup
+  const ok = page(buildSite(data([ev({ venue: "Ghost Hall" })].filter(validated))), "city/nc/raleigh/index.html");
+  assert.match(ok, /Ghost Hall/); assert.match(ok, /1 upcoming matcha pop-up/); assert.ok(ldOf(ok).some((x) => x["@type"] === "Event"));
+  for (const o of [{ confidence: "unsure" }, { via: "hashtag" }, { via: "social-search" }, { venue: "", address: "" }]) assert.equal(validated(ev(o)), false, JSON.stringify(o));
 });
 
 test("an empty city says so honestly and still links the map", () => {
@@ -819,4 +832,24 @@ test("Nearby stays with a line when nothing is within 40 miles; the disclaimer s
   for (const p of [r, q]) assert.match(p, /<a class="pg-btn" href="\/add\/\?city=raleigh-nc|<a class="pg-btn" href="\/add\/\?city=quietton-nc">Report a pop-up we missed<\/a>/);
   assert.match(r, /href="\/add\/\?city=raleigh-nc">Report a pop-up we missed<\/a>/);
   assert.ok(Buffer.byteLength(q) < 6 * 1024);
+});
+
+test("no chain café on a city page (owner, 2026-12-01): not listed, not counted, not drawn; the next nearest café that is not a chain takes its place; a dedicated place stays", () => {
+  const rows = [
+    shopRow({ id: "osm:node/1", name: "Corner Chain", tier: "serves", chain: true, menu_matcha: [{ name: "Matcha Latte" }] }),
+    shopRow({ id: "osm:node/2", name: "Neighbourhood Cafe", tier: "serves", lat: 35.82, menu_matcha: [{ name: "Iced Matcha" }] }),
+    shopRow({ id: "osm:node/3", name: "Leaf House", tier: "shop", chain: true, lat: 35.83 }),
+  ];
+  const h = page(buildSite(data([], { shops: rows, v2: true })), "city/nc/raleigh/index.html");
+  const main = (/<main[^>]*>([\s\S]*?)<\/main>/.exec(h) || [, ""])[1];
+  const listing = (/<section class="shops">([\s\S]*?)<\/section>/.exec(main) || [, ""])[1];
+  assert.doesNotMatch(listing, /Corner Chain/, "a chain café is not listed");
+  assert.match(listing, /Neighbourhood Cafe/);
+  assert.match(listing, /Leaf House/, "a dedicated place is never treated as a chain");
+  assert.equal((listing.match(/<img class="drink"/g) || []).length, 1, "no drink drawing for the chain");
+  // what the page says about shops in its lead, questions and markup is the data's, unchanged by the listing rule
+  assert.match(h, /"name":"Corner Chain"/);
+  const only = page(buildSite(data([], { shops: [rows[0]], v2: true })), "city/nc/raleigh/index.html");
+  assert.match(only, /The cafés near Raleigh that pour matcha are chains, so they are not listed here\./);
+  assert.doesNotMatch((/<section class="shops">([\s\S]*?)<\/section>/.exec(only) || [, ""])[1], /<li class="cafe"/);
 });

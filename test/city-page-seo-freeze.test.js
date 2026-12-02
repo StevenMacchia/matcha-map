@@ -11,6 +11,8 @@ import { seoParts, isTpl2 } from "../tools/seo-lib.js";
 
 const data = loadData({ now: new Date() });
 data.now = new Date(Date.parse(JSON.stringify(data.generated).slice(1, -1)) || Date.now());
+// Since 2026-12-01 loadData() hands every generator validated pop-ups only (the owner's rule, ingest/lib/validated.js), so the
+// baseline and the new look are built from the same events and the comparison stays about the template.
 // prevPages is empty so the result does not depend on the stamps stored in the repo; the migration test below supplies its own
 const before = buildBaseline({ ...data, prevPages: {}, v2: null });
 const after = buildSite({ ...data, prevPages: {}, v2: true });
@@ -19,6 +21,15 @@ const stateFiles = [...before.files.keys()].filter((p) => /^state\/[a-z]{2}\/ind
 
 // links the new look may add: the live map at this city, event or shop (2026-12-01: shop cards and mini-map dots), and Directions
 const NEW_LINK = /^(\/\?(city|event|shop)=|https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=)/;
+
+// The owner's rule (2026-12-01): no chain café on a city page (shop rows with chain: true, tools/mark-chains.js). Such a row's links and
+// words may leave the page, and the next nearest café that is not a chain may come in with its own links; the rest stays frozen.
+const chainRows = (data.shops || []).filter((s) => s.chain && String(s.tier || "") !== "shop");
+const dirOf = (s) => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+const chainLinks = new Set(chainRows.flatMap((s) => [s.website, dirOf(s)].filter(Boolean)));
+const chainNames = chainRows.map((s) => s.name).filter(Boolean);
+const shopLinks = new Set((data.shops || []).flatMap((s) => [s.website].filter(Boolean)));
+const hasChain = (text) => chainNames.some((n) => text.includes(n));
 
 test("every city page is in the new look and nothing else moved", () => {
   assert.ok(cityFiles.length > 2000, `city pages: ${cityFiles.length}`);
@@ -34,12 +45,13 @@ test("what a search engine reads from each city page is identical", () => {
     for (const k of ["seo", "lang", "title", "metas", "links", "h1", "h2", "lead", "intro", "ld", "faq"]) {
       if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) bad.push(`${p}: ${k} moved`);
     }
-    const lost = a.hrefs.filter((h) => !b.hrefs.includes(h));
-    const added = b.hrefs.filter((h) => !a.hrefs.includes(h) && !NEW_LINK.test(h));
+    const lost = a.hrefs.filter((h) => !b.hrefs.includes(h) && !chainLinks.has(h));
+    const added = b.hrefs.filter((h) => !a.hrefs.includes(h) && !NEW_LINK.test(h) && !shopLinks.has(h));
     if (lost.length) bad.push(`${p}: links lost ${lost.slice(0, 3).join(" ")}`);
     if (added.length) bad.push(`${p}: links added ${added.slice(0, 3).join(" ")}`);
-    if (b.words < a.words) bad.push(`${p}: words ${a.words} -> ${b.words}`);
-    words0 += a.words; words1 += b.words;
+    const chained = hasChain(a.text); // a page that loses a chain café's row may have fewer words
+    if (b.words < a.words && !chained) bad.push(`${p}: words ${a.words} -> ${b.words}`);
+    if (!chained) { words0 += a.words; words1 += b.words; }
     if (bad.length > 20) break;
   }
   assert.deepEqual(bad.slice(0, 20), []);
@@ -79,6 +91,31 @@ test("migration: a page stored under the plain template keeps its lastmod when i
   // and the next run, against the new look's own hashes, keeps them too
   const again = buildSite({ ...data, prevPages: next.lastmods, v2: true });
   assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
+});
+
+// The editorial look (direction A, 2026-12-01) changed some of the template's own words, on purpose. Everything above still holds
+// (head, H1, H2s, lead, intro, JSON-LD, questions, links, at least as many words); these are the words that moved:
+//   - the shop tiers "Shop" / "Serves" became "The matcha shop" (or "The matcha shops") and "Also pours matcha" ("Pours matcha"
+//     when the city has no dedicated shop); "Other" is gone (untiered places sit with the cafés)
+//   - the day label on each event card ("Fri Dec 4") is dropped: the day heading above the cards already says it
+//   - the drawn mini map's caption ("shop", "pop-up", "N farther out") is gone with the mini map on cities that have a live-map crop
+// and a change of look alone moves no lastmod: a page keeps its date while its content sections hash as before.
+test("the editorial template's own words, and a change of look alone moves no lastmod", () => {
+  let tiers = 0;
+  for (const p of cityFiles.slice(0, 600)) {
+    const h = after.files.get(p);
+    assert.ok(!/class="cv-pill"/.test(h), `${p}: a per-card day label`);
+    assert.ok(!/<h3 class="pg-day">(Shop|Serves|Other)<\/h3>/.test(h), `${p}: an old tier heading`);
+    const t = [...h.matchAll(/<h3 class="tier[^"]*">([^<]+)<\/h3>/g)].map((m) => m[1]);
+    for (const w of t) assert.ok(["The matcha shop", "The matcha shops", "Also pours matcha", "Pours matcha"].includes(w), `${p}: ${w}`);
+    if (t.includes("Also pours matcha")) assert.ok(t[0].startsWith("The matcha shop"), `${p}: cafés before the matcha shop`);
+    tiers += t.length;
+  }
+  assert.ok(tiers > 100, `${tiers} tier headings`);
+  // the same content, stored under the old look's hashes (sections from the plain template), keeps every date in the new look
+  const old = Object.fromEntries(Object.entries(after.lastmods).map(([k, v]) => [k, ["0123456789ab", "2020-01-01", v[2]].filter((x) => x !== undefined)]));
+  const next = buildSite({ ...data, prevPages: old, v2: true });
+  assert.deepEqual(Object.keys(old).filter((k) => /^city\//.test(k) && next.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
 });
 
 // ---- world pages (international lane, rung 3): the US generator is untouched, and what a search engine reads from a world page is frozen too ----

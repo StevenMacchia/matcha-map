@@ -10,7 +10,10 @@ import { readSiteShops } from "../ingest/lib/site-shops.js";
 import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 import { brandOf as cleanBrand, placeOf } from "../ingest/lib/names.js";
 import { tzForPlace } from "../ingest/lib/tz.js";
-import { cityBodyV2, skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
+import { skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
+import { cityBodyEditorial } from "./city-editorial.js";
+import { mattieInline } from "./city-assets.js";
+import { drinkSvg, whatTheyPour, cleanDrink } from "./social/drinks.js";
 import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
 import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
 
@@ -232,13 +235,17 @@ export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stri
 // The follow line under every page's footer: our own Instagram, a few words, a plain link (seo-lib hashes plain pages without it, so adding it moved no lastmod).
 export const FOLLOW_HTML = `<p class="pg-follow">Follow <a href="${INSTAGRAM_URL}" rel="noopener">@${INSTAGRAM_HANDLE}</a> on Instagram for <span>new pop-ups.</span></p>`;
 export const CITY_CSS_V = 4; // bump when site/city.css changes (the file is cached)
+export const EDITORIAL_V = 4; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; manifest-src 'self'; connect-src 'self' https://cloudflareinsights.com";
 
 // image: a page's own share card (a city card from `npm run weekend`); the site card otherwise.
 // seo: the page's data summary for the gate ("u1 s0 b2 n3"), written on <html> as data-seo (docs/SEO-RULES.md, rule 1).
 // mapHref: where the header's "Open the map" goes; "/" unless a page says (a city page sends it to its own city, tagged, docs/METRICS.md).
-export function shell({ title, desc, canonical, ld = [], body, image, noindex = false, seo = "", tpl2 = false, foot = "", mapHref = "/" }) {
+// look "editorial": a city page in direction A (tools/city-editorial.js): its own fonts, stylesheet and motion from /city-assets/, no
+// map-app CSS, light only; hero: the map crop to preload (the page's largest picture).
+export function shell({ title, desc, canonical, ld = [], body, image, noindex = false, seo = "", tpl2 = false, foot = "", mapHref = "/", look = "", hero = "" }) {
   const og = image || `${SITE_URL}/og.png`;
+  const ed = look === "editorial";
   return `<!doctype html>
 <html lang="en" class="pg"${seo ? ` data-seo="${esc(seo)}"` : ""}${tpl2 ? ' data-tpl="2"' : ""}>
 <head>
@@ -265,19 +272,26 @@ ${noindex ? "" : `<meta property="og:image:width" content="1200">
 ${noindex ? "" : `<meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(og)}">
-`}<script src="/theme.js"></script>
+`}${ed ? `<link rel="preload" href="/city-assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/city-assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+${hero ? `<link rel="preload" href="${hero}" as="image" fetchpriority="high">\n` : ""}<link rel="stylesheet" href="/city-assets/editorial.css?v=${EDITORIAL_V}">
+<link rel="stylesheet" href="/city-assets/motion.css?v=${EDITORIAL_V}">
+<script src="/city-assets/reveal.js?v=${EDITORIAL_V}" defer></script>
+` : `<script src="/theme.js"></script>
 <link rel="preload" href="/fonts/mplus-rounded-1c-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/mplus-rounded-1c-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/pages.css">
-${tpl2 ? `<link rel="stylesheet" href="/city.css?v=${CITY_CSS_V}">\n` : ""}${ld.map(ldScript).join("\n")}
+${tpl2 ? `<link rel="stylesheet" href="/city.css?v=${CITY_CSS_V}">\n` : ""}`}${ld.map(ldScript).join("\n")}
 </head>
-<body class="pg">
+${ed ? `<body class="ed">
+<header class="top" data-boiler><a class="sig" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/city-assets/mattie.svg#m-happy"/></svg><span>Matcha Map</span></a><a class="topmap" href="${mapHref}">Open the map</a></header>
+<main>` : `<body class="pg">
 <header class="pg-top" data-boiler><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="${mapHref}">Open the map</a></header>
-<main class="pg-main">
+<main class="pg-main">`}
 ${body}
 </main>
-<footer class="pg-foot" data-boiler><p>${foot ? esc(foot) : "Matcha Map is a free map of matcha pop-ups across America. Map data \u00a9 OpenStreetMap contributors."}</p>${FOLLOW_HTML}</footer>
+<footer class="${ed ? "foot" : "pg-foot"}" data-boiler><p>${foot ? esc(foot) : "Matcha Map is a free map of matcha pop-ups across America. Map data \u00a9 OpenStreetMap contributors."}</p>${FOLLOW_HTML}</footer>
 </body>
 </html>
 `;
@@ -554,6 +568,29 @@ function nearbySection(c, nb) {
 let OWN_LOGOS = null;
 const ownLogo = (id) => ((OWN_LOGOS ||= shopImageRefs(".").shops).get(id) || {}).logo || "";
 const H = { ownLogo, esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, KM_PER_MI, NEARBY_MI };
+let IMAGE_REFS = null;
+const imageRefs = () => (IMAGE_REFS ||= shopImageRefs("."));
+let SHEET = null;
+const sheet = () => (SHEET ||= fs.readFileSync(path.join(ROOT, "site", "characters.svg"), "utf8"));
+// The editorial page's helpers for one build. drinks: the drink drawings it used, by content hash (written under /city-assets/drinks/).
+export function editorialHelpers(d, drinks = new Map()) {
+  return {
+    ...H,
+    crop: (c) => { const k = `${c.state.toLowerCase()}/${c.slug}`, m = d.crops && d.crops[k]; return m ? `/city-crops/${k}.webp?v=${m.hash}` : ""; },
+    ownImages: (id) => (d.images === false ? null : imageRefs().shops.get(id) || null),
+    brandImages: (ig) => (d.images === false ? null : imageRefs().brands.get(ig) || null),
+    // the first drink on the menu the engine reads as a drink, drawn once per look and shared by every page that names it
+    drinkFor: (names) => {
+      const row = whatTheyPour(names.map((name) => ({ name })), 1).items[0];
+      if (!row) return "";
+      const svg = drinkSvg(row.name, "d"), h = hash12(svg).slice(0, 10);
+      drinks.set(h, svg);
+      return `/city-assets/drinks/${h}.svg`;
+    },
+    mattie: (id, cls) => mattieInline(sheet(), id, cls),
+    cleanDrink: (n) => cleanDrink(n),
+  };
+}
 
 /// One city page: { html, lastDay, secs, win }. The date text is the UPDATED token and the weekend window the WIN token until buildSite
 // hashes the page. secs: the page's sections as text, hashed apart so the gate can say which one moved (docs/SEO-RULES.md, rule 2).
@@ -632,8 +669,9 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const v2 = cityBodyV2(H, { c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED, eventArt: d.eventArt, art: d.artIndex });
-    html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}` });
+    const EH = x.H || editorialHelpers(d);
+    const v2 = cityBodyEditorial(EH, { c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys) };
@@ -748,7 +786,7 @@ export function buildSite(d) {
   for (const b of brands.values()) for (const id of b.ids) if (!bySource.has(id)) bySource.set(id, b);
   const brandOf = (e) => brands.get(eventHandle(e, srcById)) || bySource.get(e.source_id);
 
-  // events: upcoming ones by city, all of them by brand
+  // events: upcoming ones by city, all of them by brand (only validated ones reach this point: loadData() filters them)
   const byCity = new Map();
   const allUp = []; // every upcoming pop-up with a point: the Nearby section and the nearest-pop-up sentence read it
   for (const raw of d.events) {
@@ -793,7 +831,9 @@ export function buildSite(d) {
   const stamp = (key, html, computed, { secs, win, legacy } = {}) => {
     const h = hash12(hashInput(html)), p = prev[key];
     // a page in the new look keeps its lastmod when the stored hash is its own or the plain template's hash of the same content
-    const same = p && (p[0] === h || (legacy && p[0] === hash12(hashInput(legacy))));
+    // or when every content section, as the plain template writes it, hashes as before (p[2]): a change of look alone (the editorial
+    // template, 2026-12-01) moves no lastmod, while any change in what the page says moves it.
+    const same = p && (p[0] === h || (legacy && p[0] === hash12(hashInput(legacy))) || (legacy && secs && Array.isArray(p[2]) && p[2].join() === secs.map(subHash).join()));
     const lm = same ? p[1] : p && p[1] > computed ? p[1] : computed;
     stamps[key] = secs ? [h, lm, secs.map(subHash)] : [h, lm];
     return { html: html.split(UPDATED).join(dayText(lm)).split(WIN).join(win || ""), lm };
@@ -816,6 +856,7 @@ export function buildSite(d) {
     return best;
   };
 
+  const drinks = new Map(), EH = editorialHelpers(d, drinks);
   const v2On = (key) => d.v2 === true || (d.v2 instanceof Set && d.v2.has(key.slice(5))); // key is "city/nc/raleigh"
   const tally = { indexable: 0, noindex: 0, queued: 0, admitted: 0, byState: {}, stateThin: [] };
   const stateRows = new Map();
@@ -848,13 +889,15 @@ export function buildSite(d) {
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key) });
+    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }
     if (!stateRows.has(c.state)) stateRows.set(c.state, []);
     stateRows.get(c.state).push({ c, ups, shops: sh.length, brands: home.length });
   }
+  // the drink drawings the city pages used (tools/social/drinks.js), one file per drawing, shared across pages
+  for (const [h, svg] of drinks) files.set(`city-assets/drinks/${h}.svg`, svg + "\n");
 
   // brand pages
   const KIND = { popup: "Matcha pop-up brand", cafe: "Cafe", venue: "Venue", organizer: "Event organizer", "tea-brand": "Tea brand", festival: "Festival" };
@@ -1005,6 +1048,8 @@ export function loadData({ root = ROOT, now = new Date() } = {}) {
     priorIndexable: (() => { const s = readState(root); return s && Array.isArray(s.indexable) ? new Set(s.indexable) : null; })(),
     paceCap: Number(process.env.SEO_PACE_LIMIT) || PACE_ADMIT,
     artIndex: (() => { try { return read("site/art/index.json"); } catch { return null; } })(),
+    // the city heroes' map crops (tools/city-crops.js) that are on disk; a city without one keeps the drawn map
+    crops: (() => { try { return Object.fromEntries(Object.entries(read("data/city-crops.json")).filter(([k]) => fs.existsSync(path.join(root, "site", "city-crops", k + ".webp")))); } catch { return {}; } })(),
     v2: process.env.CITY_V2 === "off" ? null : process.env.CITY_V2 && process.env.CITY_V2 !== "all" ? new Set(process.env.CITY_V2.split(",").map((x) => x.trim()).filter(Boolean)) : true, // "off" for the plain template, "nc/raleigh,nc/clayton" for a few; default: every page (2026-11-27)
   };
 }
