@@ -24,11 +24,15 @@ function pieces(html) {
   const shops = /<h2>Matcha cafes and shops in [^<]*<\/h2>([\s\S]*?)<\/section>/.exec(html);
   if (shops) for (const m of shops[1].matchAll(/<li>([\s\S]*?)<\/li>/g)) {
     const [name, ...rest] = m[1].split("<br>");
-    out.push(textOf(name.replace(/<span class="pg-dim">[\s\S]*?<\/span>/, "")));
+    const n = textOf(name.replace(/<span class="pg-dim">[\s\S]*?<\/span>/, ""));
+    if (chainNames.has(n)) continue;
+    out.push(n);
     for (const r of rest) out.push(textOf(r));
   }
   return out.filter(Boolean);
 }
+// a chain café's row may leave the page (the owner's rule, 2026-12-01; shop rows with chain: true): its copy is not required
+const chainNames = new Set((data.shops || []).filter((s) => s.chain && String(s.tier || "") !== "shop").map((s) => s.name));
 const norm = (s) => s.replace(/\s*·\s*/g, " · ").replace(/\s+/g, " ").trim();
 
 test("every pop-up's and every shop's copy on a city page is word for word the same in the editorial look", () => {

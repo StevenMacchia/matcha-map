@@ -22,6 +22,15 @@ const stateFiles = [...before.files.keys()].filter((p) => /^state\/[a-z]{2}\/ind
 // links the new look may add: the live map at this city, event or shop (2026-12-01: shop cards and mini-map dots), and Directions
 const NEW_LINK = /^(\/\?(city|event|shop)=|https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=)/;
 
+// The owner's rule (2026-12-01): no chain café on a city page (shop rows with chain: true, tools/mark-chains.js). Such a row's links and
+// words may leave the page, and the next nearest café that is not a chain may come in with its own links; the rest stays frozen.
+const chainRows = (data.shops || []).filter((s) => s.chain && String(s.tier || "") !== "shop");
+const dirOf = (s) => `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`;
+const chainLinks = new Set(chainRows.flatMap((s) => [s.website, dirOf(s)].filter(Boolean)));
+const chainNames = chainRows.map((s) => s.name).filter(Boolean);
+const shopLinks = new Set((data.shops || []).flatMap((s) => [s.website].filter(Boolean)));
+const hasChain = (text) => chainNames.some((n) => text.includes(n));
+
 test("every city page is in the new look and nothing else moved", () => {
   assert.ok(cityFiles.length > 2000, `city pages: ${cityFiles.length}`);
   assert.deepEqual([...after.files.keys()].filter((p) => /^city\//.test(p)).sort(), [...cityFiles].sort(), "same URLs");
@@ -36,12 +45,13 @@ test("what a search engine reads from each city page is identical", () => {
     for (const k of ["seo", "lang", "title", "metas", "links", "h1", "h2", "lead", "intro", "ld", "faq"]) {
       if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) bad.push(`${p}: ${k} moved`);
     }
-    const lost = a.hrefs.filter((h) => !b.hrefs.includes(h));
-    const added = b.hrefs.filter((h) => !a.hrefs.includes(h) && !NEW_LINK.test(h));
+    const lost = a.hrefs.filter((h) => !b.hrefs.includes(h) && !chainLinks.has(h));
+    const added = b.hrefs.filter((h) => !a.hrefs.includes(h) && !NEW_LINK.test(h) && !shopLinks.has(h));
     if (lost.length) bad.push(`${p}: links lost ${lost.slice(0, 3).join(" ")}`);
     if (added.length) bad.push(`${p}: links added ${added.slice(0, 3).join(" ")}`);
-    if (b.words < a.words) bad.push(`${p}: words ${a.words} -> ${b.words}`);
-    words0 += a.words; words1 += b.words;
+    const chained = hasChain(a.text); // a page that loses a chain café's row may have fewer words
+    if (b.words < a.words && !chained) bad.push(`${p}: words ${a.words} -> ${b.words}`);
+    if (!chained) { words0 += a.words; words1 += b.words; }
     if (bad.length > 20) break;
   }
   assert.deepEqual(bad.slice(0, 20), []);

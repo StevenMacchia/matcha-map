@@ -833,3 +833,23 @@ test("Nearby stays with a line when nothing is within 40 miles; the disclaimer s
   assert.match(r, /href="\/add\/\?city=raleigh-nc">Report a pop-up we missed<\/a>/);
   assert.ok(Buffer.byteLength(q) < 6 * 1024);
 });
+
+test("no chain café on a city page (owner, 2026-12-01): not listed, not counted, not drawn; the next nearest café that is not a chain takes its place; a dedicated place stays", () => {
+  const rows = [
+    shopRow({ id: "osm:node/1", name: "Corner Chain", tier: "serves", chain: true, menu_matcha: [{ name: "Matcha Latte" }] }),
+    shopRow({ id: "osm:node/2", name: "Neighbourhood Cafe", tier: "serves", lat: 35.82, menu_matcha: [{ name: "Iced Matcha" }] }),
+    shopRow({ id: "osm:node/3", name: "Leaf House", tier: "shop", chain: true, lat: 35.83 }),
+  ];
+  const h = page(buildSite(data([], { shops: rows, v2: true })), "city/nc/raleigh/index.html");
+  const main = (/<main[^>]*>([\s\S]*?)<\/main>/.exec(h) || [, ""])[1];
+  const listing = (/<section class="shops">([\s\S]*?)<\/section>/.exec(main) || [, ""])[1];
+  assert.doesNotMatch(listing, /Corner Chain/, "a chain café is not listed");
+  assert.match(listing, /Neighbourhood Cafe/);
+  assert.match(listing, /Leaf House/, "a dedicated place is never treated as a chain");
+  assert.equal((listing.match(/<img class="drink"/g) || []).length, 1, "no drink drawing for the chain");
+  // what the page says about shops in its lead, questions and markup is the data's, unchanged by the listing rule
+  assert.match(h, /"name":"Corner Chain"/);
+  const only = page(buildSite(data([], { shops: [rows[0]], v2: true })), "city/nc/raleigh/index.html");
+  assert.match(only, /The cafés near Raleigh that pour matcha are chains, so they are not listed here\./);
+  assert.doesNotMatch((/<section class="shops">([\s\S]*?)<\/section>/.exec(only) || [, ""])[1], /<li class="cafe"/);
+});

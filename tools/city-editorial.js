@@ -11,6 +11,10 @@ const EVENT_ID = /^[a-z0-9]{6,32}$/i;
 const igOf = (url) => (/instagram\.com\/([^/?#]+)/.exec(String(url || "")) || [, ""])[1].toLowerCase();
 const shopHref = (H, key, s) => (SHOP_ID.test(String(s.id || "")) ? toMap(H.esc(key), "shop=" + H.esc(s.id)) : "");
 const isCore = (s) => String(s.tier || "") === "shop";
+// The owner's rule (2026-12-01): "I like the view that shows cafés with matcha, but they CAN'T be chain cafés." A shop row marked
+// chain: true (tools/mark-chains.js, data/chains.json) never appears in the café list, a café count or a drink drawing; a dedicated
+// matcha place is never a chain. The page lists the nearest places that are not chains, as many as it listed before.
+export const notChain = (r) => isCore(r.s) || !r.s.chain;
 
 // "Friday, Dec 4" -> the weekday in italic over the date; a label with no comma ("Started earlier, still on" has one) stays whole.
 function dayHead(H, label) {
@@ -106,6 +110,7 @@ export function cityBodyEditorial(H, x) {
   const { c, key, label, lead, intro, indexable, ups, groups, wk, sh, shown, home, nearby, faqHtml, crumb, mapLinkHtml, ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml } = x;
   const cityHref = toMap(H.esc(key), "city=" + H.esc(key));
   const crop = H.crop(c);
+  const pool = sh.filter(notChain), list = shown.length < sh.length ? pool.slice(0, shown.length) : pool;
   let art = "";
   if (crop) art = `<a class="hero-map" href="${cityHref}" aria-label="Open ${H.esc(c.name)} on the map" data-tomap><img src="${crop}" alt="" width="1080" height="1350" fetchpriority="high" decoding="async"></a>`;
   else {
@@ -115,7 +120,7 @@ export function cityBodyEditorial(H, x) {
       if (k === "s") { const href = shopHref(H, key, o); return href ? { href, label: `${o.name} on the map` } : null; }
       return EVENT_ID.test(String(o.id || "")) ? { href: toMap(H.esc(key), "event=" + encodeURIComponent(o.id)), label: `${brandOf.get(o.id) || "Pop-up"}, ${H.shortDayOf(o, c.tz)}, on the map` } : null;
     };
-    const mm = miniMapSvg(c, shown.map((r) => r.s), ups.filter((it) => !H.isApprox(it.e)).map((it) => it.e).slice(0, 24), key, H, dotLink, { href: cityHref, label: `Open ${c.name} on the live map` });
+    const mm = miniMapSvg(c, list.map((r) => r.s), ups.filter((it) => !H.isApprox(it.e)).map((it) => it.e).slice(0, 24), key, H, dotLink, { href: cityHref, label: `Open ${c.name} on the live map` });
     if (mm) art = `<div class="hero-map drawn">${mm.svg}</div>`;
   }
   const mattie = H.mattie("m-wave", "hero-mattie");
@@ -141,7 +146,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
   }
 
   if (sh.length) {
-    const core = shown.filter((r) => isCore(r.s)), cafes = shown.filter((r) => !isCore(r.s));
+    const core = list.filter((r) => isCore(r.s)), cafes = list.filter((r) => !isCore(r.s));
     const featured = core.filter((r) => (H.ownImages(r.s.id) || {}).photo).slice(0, 3), listed = core.filter((r) => !featured.includes(r));
     b += `<section class="shops"><h2>Matcha cafes and shops in ${H.esc(c.name)}</h2>\n`;
     if (core.length) {
@@ -149,7 +154,8 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
       if (listed.length) b += `<ul class="cafes cores" data-rv-list>\n${listed.map((r) => cafeRow(H, x, r)).join("\n")}\n</ul>\n`;
     }
     if (cafes.length) b += `<h3 class="tier${core.length ? " tier2" : ""}">${core.length ? "Also pours matcha" : "Pours matcha"}</h3>\n<ul class="cafes" data-rv-list>\n${cafes.map((r) => cafeRow(H, x, r)).join("\n")}\n</ul>\n`;
-    if (sh.length > shown.length) b += `<p class="dim">The nearest ${shown.length} of ${sh.length}. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
+    if (!list.length) b += `<p class="dim">The cafés near ${H.esc(c.name)} that pour matcha are chains, so they are not listed here. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
+    else if (pool.length > list.length) b += `<p class="dim">The nearest ${list.length} of ${pool.length}. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
     b += `</section>\n`;
   }
 
