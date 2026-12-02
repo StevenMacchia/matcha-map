@@ -426,5 +426,46 @@
  "brand:web-the-alley-dtc-co-greenwood-village-4940-s-yose-1f6ea7": {
   "hide": true,
   "why": "Hidden 2026-12-01 (dedicated lane): 4940 S Yosemite St Ste E6B is The Sen Tea and Coffee House (DTC) per its own site (https://www.thesencafe.com); The Alley row at the same suite is stale"
+ },
+ "brand:web-tea-bar-or-portland-4330-se-division-st-e04e00": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Single-origin matcha and loose leaf tea\" (https://www.teabarpdx.com)"
+ },
+ "brand:web-tea-bar-or-portland-1055-nw-northrup-st-c3cad1": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Single-origin matcha and loose leaf tea\" (https://www.teabarpdx.com)"
+ },
+ "brand:web-tea-bar-or-portland-1615-ne-killingsworth-st-1b3a8d": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Single-origin matcha and loose leaf tea\" (https://www.teabarpdx.com)"
+ },
+ "osm:node/6377702634": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "source_url": "https://makomatchamill.com/pages/cafe-menu-hours-and-info",
+  "read": "2026-12-01",
+  "name": "Mako Matcha Mill",
+  "website": "https://makomatchamill.com",
+  "opening_hours": "Mo-Su 08:00-19:00",
+  "menu_url": "https://makomatchamill.com/pages/cafe-menu-hours-and-info",
+  "zip": "97205",
+  "image_url": "http://www.makomatchamill.com/cdn/shop/files/Mako-Social-Sharing-Image.jpg?v=1775686881",
+  "image_credit": "Photo: Mako Matcha Mill website",
+  "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"KILL GREEN (Designer Matcha) MENU; matcha mill with its own cafe\" (https://makomatchamill.com/pages/cafe-menu-hours-and-info)"
+ },
+ "brand:web-premium-matcha-cafe-maiko-tx-san-antonio-7115-4f56a8": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate of Matcha Cafe Maiko, 7115 Blanco Rd Ste 112, San Antonio"
+ },
+ "brand:web-premium-matcha-cafe-maiko-or-portland-3416-se-5e3c30": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate of the Matcha Cafe Maiko row at 3416 SE Cesar E Chavez Blvd (osm:way/421376676), which is held for the Matcha Toko rebrand closure (see that override)"
  }
 }

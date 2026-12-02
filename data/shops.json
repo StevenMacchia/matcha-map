@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T04:14:36.562Z",
+ "generated": "2026-12-02T04:19:12.253Z",
  "attribution": "© OpenStreetMap contributors, ODbL",
  "shops": [
   {
@@ -236729,19 +236729,19 @@
    "city": "Portland",
    "state": "OR",
    "country": "US",
-   "zip": "97205-2305",
-   "website": null,
+   "zip": "97205",
+   "website": "https://makomatchamill.com",
    "instagram": "makomatchamill",
    "phone": "+12177221091",
-   "opening_hours": "Mo-Su 09:00-18:00",
+   "opening_hours": "Mo-Su 08:00-19:00",
    "cuisine": null,
    "source": "osm",
    "osm_url": "https://www.openstreetmap.org/node/6377702634",
    "fetched": "2026-11-22T20:30:14.907Z",
    "verified": true,
-   "source_url": "https://docs.overturemaps.org/guides/places/",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
+   "source_url": "https://makomatchamill.com/pages/cafe-menu-hours-and-info",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
    "overture_id": "c03c6cac-ad8c-45ee-9dfc-cbd82a744a83",
    "overture_sources": [
     {
@@ -236759,7 +236759,12 @@
      "license": "CDLA-Permissive-2.0",
      "record_id": "d890af5e-f2f8-4e6b-af11-fb3c648f8b46"
     }
-   ]
+   ],
+   "tier": "shop",
+   "menu_url": "https://makomatchamill.com/pages/cafe-menu-hours-and-info",
+   "image_url": "http://www.makomatchamill.com/cdn/shop/files/Mako-Social-Sharing-Image.jpg?v=1775686881",
+   "image_credit": "Photo: Mako Matcha Mill website",
+   "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"KILL GREEN (Designer Matcha) MENU; matcha mill with its own cafe\" (https://makomatchamill.com/pages/cafe-menu-hours-and-info)"
   },
   {
    "id": "brand:web-matcha-boba-house-or-ashland-297-e-main-st-3f0c42",
@@ -239275,171 +239280,6 @@
    "fetched": "2026-11-26T04:08:37.576Z"
   },
   {
-   "id": "brand:web-premium-matcha-cafe-maiko-or-portland-3416-se-5e3c30",
-   "name": "Premium Matcha Cafe Maiko",
-   "address": "3416 SE Cesar Estrada Chavez Blvd",
-   "city": "Portland",
-   "state": "OR",
-   "country": "US",
-   "zip": "97202",
-   "website": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=or&target=or-portland#store-breakdown",
-   "instagram": null,
-   "phone": "+19712794637",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "2167fca9-7615-48a3-9b11-8966f39dea6e",
-   "lat": 45.498159,
-   "lng": -122.6222,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "101708488011542"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "7fc69388-c755-4cea-864c-ace288f8aad6"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=or&target=or-portland#store-breakdown",
-   "read": "2026-11-24",
-   "confirmed_via": null,
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z",
-   "menu": {
-    "items": [
-     {
-      "name": "Uji Kintoki",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and condensed milk for that very traditional taste"
-     },
-     {
-      "name": "Shaved Ice (Matcha)",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and topped with matcha cream"
-     },
-     {
-      "name": "Shaved Ice (Mixed)",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and topped with matcha and vanilla cream"
-     },
-     {
-      "name": "Shaved Ice (Vanilla)",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and topped with vanilla cream"
-     },
-     {
-      "name": "Soft serve (Matcha)",
-      "price": null,
-      "note": "Our homemade matcha soft serve and a crispy cone that we make fresh every day"
-     },
-     {
-      "name": "Soft serve (Mix)",
-      "price": null,
-      "note": "Our homemade matcha & vanilla soft serve and a crispy cone that we make fresh every day"
-     },
-     {
-      "name": "Soft serve (Vanilla)",
-      "price": null,
-      "note": "Our thick, homemade vanilla soft serve and a crispy cone that we make fresh every day"
-     },
-     {
-      "name": "Maiko Special (Matcha)",
-      "price": null,
-      "note": "Our specialty containing matcha cream, matcha chiffon, chestnuts, and shiratama mochi"
-     },
-     {
-      "name": "Maiko Special (Mixed)",
-      "price": null,
-      "note": "Both matcha and vanilla cream together along with matcha chiffon, chestnuts, and shiratama mochi"
-     },
-     {
-      "name": "Maiko Special (Vanilla)",
-      "price": null,
-      "note": "Contains the perfect balance of vanilla cream, matcha ice, matcha chiffon, and azuki beans"
-     },
-     {
-      "name": "Matcha",
-      "price": null,
-      "note": "The most basic matcha drink still delivers an outstanding taste"
-     },
-     {
-      "name": "Matcha Lemon",
-      "price": null,
-      "note": "Enjoy the refreshing taste of matcha mixed with lemons"
-     },
-     {
-      "name": "Hojicha",
-      "price": null,
-      "note": "A different tea, hojicha will give you a mellow spicy taste"
-     },
-     {
-      "name": "Matcha Latte",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Latte",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Frappe",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Frappe",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Tea Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Latte Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Tea Lemon Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Tea Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Latte Float",
-      "price": null,
-      "note": "Nutrition information"
-     }
-    ],
-    "source_url": "https://www.matchacafe-maiko.com/eng/menu/",
-    "read": "2026-11-24",
-    "kind": "html",
-    "note": "Main menu of the Hawaii store; items and prices vary by location"
-   }
-  },
-  {
    "id": "osm:node/5311051241",
    "name": "Project Matcha",
    "lat": 45.523747,
@@ -240301,7 +240141,7 @@
    "menu_url": "http://www.teabarpdx.com/",
    "image_url": "http://drinkteabar.com/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif",
    "image_credit": "Photo: Tea Bar website",
-   "tier": "serves",
+   "tier": "shop",
    "menu_matcha": [
     {
      "name": "Ceremonial Matcha",
@@ -240357,11 +240197,12 @@
    "source": "web",
    "source_url": "http://www.teabarpdx.com/",
    "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
+   "confirmed_via": "own-site",
+   "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Single-origin matcha and loose leaf tea\" (https://www.teabarpdx.com)"
   },
   {
    "id": "brand:web-tea-bar-or-portland-1055-nw-northrup-st-c3cad1",
@@ -240378,7 +240219,7 @@
    "menu_url": "https://www.teabarpdx.com/",
    "image_url": "http://drinkteabar.com/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif",
    "image_credit": "Photo: Tea Bar website",
-   "tier": "serves",
+   "tier": "shop",
    "menu_matcha": [
     {
      "name": "Ceremonial Matcha",
@@ -240434,11 +240275,12 @@
    "source": "web",
    "source_url": "https://www.teabarpdx.com/",
    "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
+   "confirmed_via": "own-site",
+   "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Single-origin matcha and loose leaf tea\" (https://www.teabarpdx.com)"
   },
   {
    "id": "brand:web-tea-bar-or-portland-1615-ne-killingsworth-st-1b3a8d",
@@ -240455,7 +240297,7 @@
    "menu_url": "http://www.teabarpdx.com/",
    "image_url": "http://drinkteabar.com/cdn/shopifycloud/storefront/assets/no-image-100-2a702f30_small.gif",
    "image_credit": "Photo: Tea Bar website",
-   "tier": "serves",
+   "tier": "shop",
    "menu_matcha": [
     {
      "name": "Ceremonial Matcha",
@@ -240511,11 +240353,12 @@
    "source": "web",
    "source_url": "http://www.teabarpdx.com/",
    "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
+   "confirmed_via": "own-site",
+   "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Single-origin matcha and loose leaf tea\" (https://www.teabarpdx.com)"
   },
   {
    "id": "brand:web-velvet-monkey-tea-or-mcminnville-406-ne-3rd-st-dda415",
@@ -269728,171 +269571,6 @@
    "geocode_source": "overture",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
-   "id": "brand:web-premium-matcha-cafe-maiko-tx-san-antonio-7115-4f56a8",
-   "name": "Premium Matcha Cafe Maiko",
-   "address": "7115 Blanco Rd",
-   "city": "San Antonio",
-   "state": "TX",
-   "country": "US",
-   "zip": "78216",
-   "website": "https://www.matchacafe-maiko.com/eng/",
-   "instagram": null,
-   "phone": "+12102671020",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "3d348435-1545-412a-8db1-760348a3e9c4",
-   "lat": 29.522587,
-   "lng": -98.506569,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "102025008059935"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "0f89a2a5-53d6-4b8b-803f-ec54bcc623a1"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.matchacafe-maiko.com/eng/",
-   "read": "2026-11-24",
-   "confirmed_via": null,
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z",
-   "menu": {
-    "items": [
-     {
-      "name": "Uji Kintoki",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and condensed milk for that very traditional taste"
-     },
-     {
-      "name": "Shaved Ice (Matcha)",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and topped with matcha cream"
-     },
-     {
-      "name": "Shaved Ice (Mixed)",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and topped with matcha and vanilla cream"
-     },
-     {
-      "name": "Shaved Ice (Vanilla)",
-      "price": null,
-      "note": "Shaved ice with matcha syrup, adzuki beans, shiratama, and topped with vanilla cream"
-     },
-     {
-      "name": "Soft serve (Matcha)",
-      "price": null,
-      "note": "Our homemade matcha soft serve and a crispy cone that we make fresh every day"
-     },
-     {
-      "name": "Soft serve (Mix)",
-      "price": null,
-      "note": "Our homemade matcha & vanilla soft serve and a crispy cone that we make fresh every day"
-     },
-     {
-      "name": "Soft serve (Vanilla)",
-      "price": null,
-      "note": "Our thick, homemade vanilla soft serve and a crispy cone that we make fresh every day"
-     },
-     {
-      "name": "Maiko Special (Matcha)",
-      "price": null,
-      "note": "Our specialty containing matcha cream, matcha chiffon, chestnuts, and shiratama mochi"
-     },
-     {
-      "name": "Maiko Special (Mixed)",
-      "price": null,
-      "note": "Both matcha and vanilla cream together along with matcha chiffon, chestnuts, and shiratama mochi"
-     },
-     {
-      "name": "Maiko Special (Vanilla)",
-      "price": null,
-      "note": "Contains the perfect balance of vanilla cream, matcha ice, matcha chiffon, and azuki beans"
-     },
-     {
-      "name": "Matcha",
-      "price": null,
-      "note": "The most basic matcha drink still delivers an outstanding taste"
-     },
-     {
-      "name": "Matcha Lemon",
-      "price": null,
-      "note": "Enjoy the refreshing taste of matcha mixed with lemons"
-     },
-     {
-      "name": "Hojicha",
-      "price": null,
-      "note": "A different tea, hojicha will give you a mellow spicy taste"
-     },
-     {
-      "name": "Matcha Latte",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Latte",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Frappe",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Frappe",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Tea Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Latte Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Matcha Tea Lemon Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Tea Float",
-      "price": null,
-      "note": null
-     },
-     {
-      "name": "Hojicha Latte Float",
-      "price": null,
-      "note": "Nutrition information"
-     }
-    ],
-    "source_url": "https://www.matchacafe-maiko.com/eng/menu/",
-    "read": "2026-11-24",
-    "kind": "html",
-    "note": "Main menu of the Hawaii store; items and prices vary by location"
-   }
   },
   {
    "id": "brand:web-premium-matcha-cafe-maiko-tx-frisco-9244-prest-9defe1",
