@@ -19,7 +19,7 @@ import fs from "node:fs";
 import { shortcodeOf, hashtagId, hashtagEdge, creds, Stop } from "../adapters/instagram-graph.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { processItems } from "./pipeline.js";
-import { hasPopupIntent } from "./write.js";
+import { hasPopupIntent, hasEventIntent } from "./write.js";
 import { parseAddress, refDate } from "./extract.js";
 import { STATES } from "./tz.js";
 import { TEXT_CITY_STATE } from "./sites/common.js";
@@ -490,7 +490,8 @@ export function creditFor(text, host, { known = new Set(), names = new Map() } =
   return a;
 }
 
-// A host account's posts -> {items: [{source, raw, who}], unnamed}: only the posts with a matcha word and pop-up intent, each under the pseudo-source of
+// A host account's posts -> {items: [{source, raw, who}], unnamed}: only the posts with a matcha word and pop-up intent (or class words: a
+// class is kept as kind "class", data/KINDS.md), each under the pseudo-source of
 // the brand the caption names (instagram:<handle>, or the brand's slug when no handle is named) and placed at the host: its city and state, and its
 // street address when it is one site (a park, a market, a food hall; a district has none). A matcha post naming no brand is counted, not kept.
 // host = the watch-list account {handle, name, city, state, address}.
@@ -498,7 +499,7 @@ export function hostItems(host, items, { known = new Set(), names = new Map() } 
   const out = [];
   let unnamed = 0;
   for (const r of items) {
-    if (!hasMatcha(r.text) || !hasPopupIntent(r.text)) continue;
+    if (!hasMatcha(r.text) || !hasEventIntent(r.text)) continue;
     const who = creditFor(r.text, host, { known, names });
     if (!who) { unnamed++; continue; }
     const key = String(who.handle || slug(who.brand)).toLowerCase();

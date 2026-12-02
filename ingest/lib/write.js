@@ -6,7 +6,7 @@ import { SOCIAL_POST, postsFrom, postTimeOf } from "./extract.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { PLACEHOLDER_VENUE, tidyCity } from "./names.js";
-import { judge, hasSignal, CLASS_KIND } from "./quality.js";
+import { judge, hasSignal, CLASS_KIND, notPopup, PRIVATE } from "./quality.js";
 import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
@@ -137,7 +137,19 @@ export const hasNoBrand = (e) => !String(e.brand || "").trim() || /^matcha$/i.te
 export const POPUP_INTENT = /pop[\s-]?ups?\b|\bmarket\b|\bvendors?\b|\bbooth\b|\bstand\b|\bcart\b|catch us|find us|we['’]?ll be at|\bserving\b|come by|this weekend at/i;
 export const hasPopupIntent = (...parts) => POPUP_INTENT.test(parts.filter(Boolean).join(" | "));
 export const hasPlace = (e) => !!(e.venue || e.address || e.city);
-export const passesWatchRule = (parts, place) => hasMatcha(...parts) && hasPopupIntent(...parts) && hasPlace(place);
+// A class, workshop, tasting, fitness session or social event post (quality.js NOT_POPUP_WORDS, read over the whole text) is an event
+// too since 2026-12-02 (data/KINDS.md, kind "class": shown on its own day only, a ticket on the map); one nobody can go to (PRIVATE:
+// students only, invitation only) is not. -> the word, or null.
+export function classWord(...parts) {
+  const w = notPopup({ title: parts.filter(Boolean).join(" | ") });
+  return w && !PRIVATE.has(w) ? w : null;
+}
+// Pop-up words or class words: the post announces something a visitor can go to.
+export const hasEventIntent = (...parts) => hasPopupIntent(...parts) || !!classWord(...parts);
+export const passesWatchRule = (parts, place) => hasMatcha(...parts) && hasEventIntent(...parts) && hasPlace(place);
+// A candidate whose text has class words and no pop-up words is a class (kind "class"); anything else is left as it is. Validation
+// is not touched: the gate still publishes it only when a source prints its date (ingest/lib/validate.js).
+export const asClassIfClass = (c) => (c && !hasPopupIntent(c.title, c.description, c.source_text) && classWord(c.title, c.description, c.source_text) ? { ...c, kind: CLASS_KIND } : c);
 // An event of a watch-list account (not a source, not a site find). sourceIds: ids in data/sources.json.
 export const isWatchPseudo = (e, sourceIds) => !isPseudoId(e.source_id) && !String(e.source_id).startsWith("hashtag:") && !sourceIds.has(e.source_id);
 

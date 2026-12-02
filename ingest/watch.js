@@ -14,7 +14,7 @@ import fs from "node:fs";
 import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
-import { readEvents, writeEvents, passesWatchRule, hasPopupIntent } from "./lib/write.js";
+import { readEvents, writeEvents, passesWatchRule, hasPopupIntent, hasEventIntent, asClassIfClass } from "./lib/write.js";
 import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield, junkReason, isGenericTag } from "./lib/hashtags.js";
 import { findDates, refDate } from "./lib/extract.js";
 import { findCity, loadCities } from "./lib/cities.js";
@@ -157,7 +157,7 @@ async function main() {
   // Mention candidates: @handles in non-host accounts' own pop-up and event posts, added capped at the end of the run (wlib.addMentions).
   const mentionFinds = [];
   const today0 = refDate(now, "America/New_York");
-  const mentionRules = { known: knownHandles, own: OWN_HANDLE, junkReason, isGenericTag, hasMatcha, hasPopupIntent, dated: (t) => findDates(t, today0).length > 0 };
+  const mentionRules = { known: knownHandles, own: OWN_HANDLE, junkReason, isGenericTag, hasMatcha, hasPopupIntent: hasEventIntent, dated: (t) => findDates(t, today0).length > 0 };
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
   const GUESS_CAP = +(env.WATCH_GUESS_CAP ?? 15); // guessed handles read per run; the rest wait so real brands get the hour's calls
   async function check(acc) {
@@ -213,7 +213,7 @@ async function main() {
       const brands = [];
       for (const it of hi.items) {
         const { candidates: cs0, popupAt: pa } = await processItems([it.raw], it.source, { now, handle: it.source.instagram });
-        const cs = cs0.filter((c) => passesWatchRule([c.title, c.description], c));
+        const cs = cs0.filter((c) => passesWatchRule([c.title, c.description], c)).map(asClassIfClass); // a class post comes in as kind class
         const ids = dedupeCandidates(cs, now).map((c) => c.id);
         if (!ids.length) continue;
         found += ids.length; fresh += ids.filter((id) => !known.has(id)).length; brands.push(it.who.brand);
@@ -227,11 +227,14 @@ async function main() {
     }
     // The @handles this account's pop-up and event posts name (collected here, added capped before the save).
     if (acc.platform === "instagram" && !searchOnly) mentionFinds.push(...wlib.mentionsIn(acc, items, mentionRules));
-    // An account that is not a source is written only when a post has a matcha term, pop-up intent and a place.
+    // An account that is not a source is written only when a post has a matcha term, pop-up intent (or class words) and a place. A post
+    // with class words and no pop-up words (a class, workshop, tasting, fitness session or social event) comes in as kind "class" from
+    // any account (data/KINDS.md: shown on its own day only); it is published only when validated, like every event.
     const watchOnly = !real && !wlib.readNote(acc.notes);
-    if (watchOnly) items = items.filter((r) => hasMatcha(r.text) && hasPopupIntent(r.text));
+    if (watchOnly) items = items.filter((r) => hasMatcha(r.text) && hasEventIntent(r.text));
     let { candidates: cs, popupAt } = await processItems(items, source, { now, handle: source.instagram ?? (wlib.readNote(acc.notes) ? null : acc.handle) });
     if (watchOnly) cs = cs.filter((c) => passesWatchRule([c.title, c.description], c));
+    cs = cs.map(asClassIfClass);
     // No post picture: the account's profile picture stands in.
     if (acc.profile_picture_url) for (const c of cs) if (!c.image_url && !c.image) c.image_url = acc.profile_picture_url;
     const ids = new Set(dedupeCandidates(cs, now).map((c) => c.id));

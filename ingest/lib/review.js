@@ -174,6 +174,12 @@ export const HEDGED = /placeholder|inferred|assum|sample date|not checked|holida
 export const effectiveConfidence = (i) => (HEDGED.test(String(i.notes || "")) ? "unsure" : i.confidence);
 export const isSweep = (i) => /^sweep-/.test(String(i._file || ""));
 
+// The gate's hold of 2026-12-01 for a finder or hand-entered class, fitness session or social event ("a class, fitness session or social
+// event, not a pop-up (<word>)"). Since 2026-12-02 such an event is kept as kind "class" (data/KINDS.md: shown on its own day only), so
+// the hold no longer stands: an item that carries it comes back as a class, and its own validation decides, as for any item.
+export const OLD_CLASS_HOLD = /^a class, fitness session or social event, not a pop-up\b/;
+export const oldClassHold = (i) => OLD_CLASS_HOLD.test(String((i && i.hold) || ""));
+
 // A held item's event id, from its notes ("held: <reason> (id <id>)").
 export const heldId = (i) => /\(id ([0-9a-f]{12})\)/.exec(String(i.notes || ""))?.[1] || null;
 
@@ -195,7 +201,7 @@ export function promote(items, existing = [], { sources = [], now = new Date(), 
     if (Date.parse(c.end || c.start) < new Date(now).getTime() - 86400000) { stats.past++; continue; }
     const q = judge(c);
     if (!q.keep) { drop(q.reason); continue; }
-    if (q.kind || /kind:\s*class/i.test(String(i.notes || ""))) c.kind = CLASS_KIND; // a class, shown on its day only (data/KINDS.md)
+    if (q.kind || oldClassHold(i) || /kind:\s*class/i.test(String(i.notes || ""))) c.kind = CLASS_KIND; // a class, shown on its day only (data/KINDS.md)
     const twin = out.find((o) => sameEvent(o, c));
     if (twin) { Object.assign(twin, mergeInto(twin, c)); stats.duplicates++; continue; }
     const e = existing.find((x) => sameEvent(x, c));
@@ -227,7 +233,8 @@ export function isSettled(i, settled = new Map(), now = new Date()) {
 // Unsure and held items as a plain-text table for a human: the ones nobody has settled yet.
 export function unsureTable(items, settled = readSettled()) {
   // a held item (the publish gate's: not validated) is a person's call too, whatever its confidence
-  const rows = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || i.hold) && !isSettled(i, settled)).sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  // an old class hold is not a person's call any more when the item is validated (promote takes it as a class)
+  const rows = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || (i.hold && !(oldClassHold(i) && isValidated(i)))) && !isSettled(i, settled)).sort((a, b) => String(a.start).localeCompare(String(b.start)));
   const cut = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " "); return (t.length > n ? t.slice(0, n - 1) + "…" : t).padEnd(n); };
   const lines = [`${cut("date", 16)} ${cut("brand", 22)} ${cut("title", 34)} ${cut("where", 28)} ${cut("file", 18)} evidence`];
   for (const i of rows) {
