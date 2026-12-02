@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { classify, textUrls, bioTiktok, build, groupBrands, setChannel, coverage } from "../ingest/lib/brand-socials.js";
 
 // The small JSON Schema checker of test/schema.test.js, plus additionalProperties given as a schema.
@@ -157,6 +159,52 @@ test("cause 17: a ma.to town comes from the street line, the metro locality is o
     assert.match(raw.hints.address, /^\d+ /);
     assert.equal(parseEventPage(PAGES[k].html).city, city);
   }
+});
+
+// Round 5: mention candidates from the watch's own reads (ingest/lib/watchlist.js mentionsIn / addMentions). Captions made up in the shapes
+// our stored captions take.
+test("mentions: @handles in pop-up and event posts become capped candidates, never junk, known, own or the poster", async () => {
+  const wlib = await import("../ingest/lib/watchlist.js");
+  const { junkReason, isGenericTag } = await import("../ingest/lib/hashtags.js");
+  const { hasMatcha } = await import("../ingest/adapters/mato.js");
+  const { hasPopupIntent } = await import("../ingest/lib/write.js");
+  const { findDates, refDate } = await import("../ingest/lib/extract.js");
+  const ref = refDate(new Date("2026-12-02T12:00:00Z"), "America/New_York");
+  const rules = { known: new Set(["thelocalgrind", "durhamfarmersmarket"]), own: /^matcha[._]?map/i, junkReason, isGenericTag, hasMatcha, hasPopupIntent, dated: (t) => findDates(t, ref).length > 0 };
+  const post = (text, n = 1) => ({ text, source_url: `https://www.instagram.com/p/Dg${n}abc/` });
+  const acc = { handle: "kumo.matcha.co" };
+  const found = wlib.mentionsIn(acc, [
+    post("☁️ POP-UP this Saturday 12/6 with @sweetbeancart at @thelocalgrind, 123 Main St, 10am-2pm 🍵 ceremonial matcha + mochi. Email hello@kumo.co for catering", 1),
+    post("Holiday market vendor list 🎄 Dec 13 at @durhamfarmersmarket: @bowlsbybree @ritual.ceramics @dallasmatcha @matcha @popup @nyc @matchamap and us @kumo.matcha.co!", 2),
+    post("New merch drop, link in bio. Photo by @lensbyjo", 3),
+    { text: "matcha pop-up with @notapost", source_url: "https://ma.to/event/x" },
+    post("Collab with @bowlsbybree again soon, matcha soft serve all weekend", 4),
+  ], rules);
+  const by = new Map(found.map((f) => [f.handle, f]));
+  assert.deepEqual([...by.keys()].sort(), ["bowlsbybree", "dallasmatcha", "ritual.ceramics", "sweetbeancart"]);
+  assert.equal(by.get("sweetbeancart").score, 4, "date, place and matcha");
+  assert.equal(by.get("sweetbeancart").found_from, "https://www.instagram.com/p/Dg1abc/");
+  assert.match(by.get("sweetbeancart").notes, /^mentioned by @kumo\.matcha\.co: .*@sweetbeancart at @thelocalgrind/);
+  assert.equal(by.get("bowlsbybree").posts, 2, "two posts name it; the dated one is kept");
+  // the cap: best score first, the rest wait in the file and come in on a later run
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mentions-"));
+  const file = path.join(dir, "wait.json");
+  const wl = { accounts: [] };
+  const many = Array.from({ length: 25 }, (_, i) => ({ handle: `brand${String(i).padStart(2, "0")}matcha`, found_from: "https://www.instagram.com/p/x/", notes: "n", score: i % 3, posts: 1 }));
+  const r1 = wlib.addMentions(wl, many, { now: new Date("2026-12-02T12:00:00Z"), cap: 20, file });
+  assert.equal(r1.added.length, 20);
+  assert.equal(r1.waited, 5);
+  assert.ok(r1.added.every((h) => many.find((m) => m.handle === h).score >= 1) || r1.added.length === 20);
+  const acc0 = wl.accounts[0];
+  assert.equal(acc0.status, "candidate");
+  assert.equal(acc0.found_via, "mention");
+  const r2 = wlib.addMentions(wl, [], { now: new Date("2026-12-02T13:00:00Z"), cap: 20, file });
+  assert.equal(r2.added.length, 5);
+  assert.equal(wl.accounts.length, 25);
+  // a dry run writes nothing
+  const r3 = wlib.addMentions({ accounts: [] }, many.slice(0, 3), { now: new Date("2026-12-02T14:00:00Z"), cap: 1, file: path.join(dir, "dry.json"), write: false });
+  assert.equal(r3.waited, 2);
+  assert.ok(!fs.existsSync(path.join(dir, "dry.json")));
 });
 
 const SRC = [{ id: "rocky", brand: "Rocky", home_city: "LA", home_state: "CA", instagram: "rockysmatcha", tiktok: null, website: "https://www.rockysmatcha.com", schedule_url: "https://ma.to/venue/rockysmatcha", active: true, added: "2026-11-22", verified: "2026-11-22" }];
