@@ -217,7 +217,7 @@ Held rows I kept in rung 1 but did not validate (the source does not print this 
 - ba6a39aa0664 (Jetset Pilates Rivermark 12/12): the caption prints the day, no place.
 - The 4 GATO x More Than Matcha series Saturdays (held as series projections): Westfield prints the holiday village run, Nov 21 to Dec 27, not these dates. Its Dec 27 row 0d4f9752d35d is published.
 - The 12 Alma Matcha rows (one Nov 24 post over Dec 1 to 13): still unreadable; Luma prints two of the days as their own events (Alma Matcha After Hours Vinyl Bar, Dec 4; Alma Matcha Motor Co., Dec 13), both published as Luma rows. Left held.
-- The 2 latte_syndrome and portland-matcha series projections held in the gate's first count are gone from it: the seven open-ended series of rung 1 are blocked by `series:<id>` drops, which removed them.
+- The 2 series projections in the gate's first count (one projected Howdy Y'all date and one Nicho's date) are gone: rung 1's `series:<id>` drops removed their series. The gate now holds the 5 listed-date series rows instead (latte_syndrome at Me Va Con, Dec 3, 10, 17; Portland Matcha & Coffee, Pearl District Sundays, Dec 6, 13): each record says its post listed those dates, but the post cannot be read, so they stay unchecked and held.
 
 Seattle newsletter (76 rows) and KQED (12 rows): settled in rung 1. Every row came from an open-ended `series.json` record, the source prints no date, all are dropped and the four series are blocked; nothing to re-run.
 
