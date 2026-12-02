@@ -157,23 +157,24 @@ test("older records get via from their fields when read; a merge keeps the held 
   assert.equal(e2[0].via, "website");
 });
 
-test("validated_by from the ingest gate decides when present, whatever confidence or status say; a place is still needed; derivation only when it is absent", () => {
+test("validated_by from the ingest gate decides alone when present, whatever confidence, status or place say; derivation only when it is absent", () => {
   for (const [by, cls] of [["caption", "caption"], ["ocr", "image"], ["finder", "finder"], ["manual", "finder"]]) {
     const e = ev({ validated_by: by, source_id: "hashtag:x", image_url: null }); // the gate's call wins over a hashtag-looking record
     assert.equal(validated(e), true, by);
     assert.equal(evidenceClass(e), cls);
   }
   assert.equal(whyNot(ev({ validated_by: "tiktok" })), "unknown-evidence");
-  // a source printed the date: "unsure" is a label the card shows, not a filter, whatever the status
+  // a source printed the date: "unsure" is a label the card shows, not a filter, whatever the status; a city-only event publishes too
+  // (the map lists it in "N without a place yet", with no pin)
   for (const by of ["caption", "ocr", "finder", "manual"]) {
     assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure" })), null, by);
-    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure", venue: "", status: "ongoing" })), null, by); // a street is a place
-    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure", venue: "", address: "" })), "no-place", by); // a city alone is not
+    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure", venue: "", status: "ongoing" })), null, by);
+    assert.equal(whyNot(ev({ validated_by: by, confidence: "unsure", venue: "", address: "" })), null, by);
   }
   assert.equal(evidenceClass(ev({ validated_by: "ocr", confidence: "unsure" })), "image");
   assert.deepEqual(markValidated([ev({ validated_by: "finder", confidence: "unsure" })]).map((e) => e.validated), [true]);
   assert.equal(whyNot(ev({ validated_by: "tiktok", confidence: "unsure" })), "unknown-evidence"); // an unknown word is still not evidence
-  // without validated_by the fallback keeps both checks
+  // without validated_by the fallback keeps both checks: unsure and a city alone fail
   assert.equal(whyNot(ev({ confidence: "unsure" })), "unsure");
   assert.equal(whyNot(ev({ validated_by: "", confidence: "unsure" })), "unsure"); // empty is absent
   assert.equal(whyNot(ev({ venue: "", address: "" })), "no-place");
@@ -188,13 +189,15 @@ test("writeEvents marks every event in data/events.json and publishes only the v
   const { writeEvents } = await import("../ingest/lib/write.js");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "validated-"));
   const dataPath = path.join(dir, "data", "events.json"), sitePath = path.join(dir, "site", "data", "events.json");
-  const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure", venue: "", address: "" }); // unsure and placed by city only: unpublished with or without validated_by
+  const good = ev({ id: "aaaaaaaaaaaa", via: "graph" }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure", venue: "", address: "" }); // unsure and city only: the brand's own post
   writeEvents([good, bad, shaky], { dataPath, sitePath, now: new Date("2026-12-01T12:00:00Z") });
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8")).events, site = JSON.parse(fs.readFileSync(sitePath, "utf8")).events;
   // The ingest gate runs first (docs/VALIDATION.md): the hashtag sighting has no validated_by and goes to the review folder, never
-  // data/events.json; what is written carries validated: true|false, and only the validated ones are published.
-  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["cccccccccccc", false]]);
-  assert.deepEqual(site.map((e) => e.id), ["aaaaaaaaaaaa"]);
+  // data/events.json; what is written carries validated: true|false, and only the validated ones are published. The unsure, city-only
+  // post is a caption by the gate's legacy rule, so it publishes with its label and no pin (the map's "without a place yet" row).
+  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["cccccccccccc", true]]);
+  assert.equal(data[1].validated_by, "caption");
+  assert.deepEqual(site.map((e) => e.id), ["aaaaaaaaaaaa", "cccccccccccc"]);
   const held = JSON.parse(fs.readFileSync(fs.readdirSync(path.join(dir, "data", "review")).map((f) => path.join(dir, "data", "review", f))[0], "utf8")).items;
   assert.match(held[0].notes, /held: .*\(id bbbbbbbbbbbb\)/);
   fs.rmSync(dir, { recursive: true, force: true });
