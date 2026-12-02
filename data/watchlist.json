@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T12:32:15.630Z",
+  "updated": "2026-12-02T12:39:28.054Z",
   "accounts": [
     {
       "handle": "rockysmatcha",
@@ -94757,6 +94757,27 @@
       "state": "GA",
       "lat": 33.8402,
       "lng": -84.3776,
+      "place_from": "shop",
+      "shop_rank": 0
+    },
+    {
+      "handle": "gozenkamicha_phoenix",
+      "platform": "instagram",
+      "source_id": null,
+      "status": "candidate",
+      "found_via": "shop",
+      "found_from": "https://www.gozenkamichaphoenix.com/contact-us",
+      "first_seen": "2026-12-02T12:39:27.733Z",
+      "last_checked": null,
+      "last_post_with_popup": null,
+      "hits": 0,
+      "checks": 0,
+      "cadence_hours": 72,
+      "notes": "shop: Gozen Kamicha, Chandler, AZ (tier shop)",
+      "city": "Chandler",
+      "state": "AZ",
+      "lat": 33.3364,
+      "lng": -111.859,
       "place_from": "shop",
       "shop_rank": 0
     }
