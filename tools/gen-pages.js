@@ -10,7 +10,6 @@ import { readSiteShops } from "../ingest/lib/site-shops.js";
 import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 import { brandOf as cleanBrand, placeOf } from "../ingest/lib/names.js";
 import { tzForPlace } from "../ingest/lib/tz.js";
-import { validated } from "../ingest/lib/validated.js";
 import { skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
 import { cityBodyEditorial } from "./city-editorial.js";
 import { mattieInline } from "./city-assets.js";
@@ -782,9 +781,7 @@ export function buildSite(d) {
   for (const b of brands.values()) for (const id of b.ids) if (!bySource.has(id)) bySource.set(id, b);
   const brandOf = (e) => brands.get(eventHandle(e, srcById)) || bySource.get(e.source_id);
 
-  // events: upcoming ones by city, all of them by brand. The city pages and state hubs (their lists, counts, lead, questions, nearby
-  // pop-ups and Event markup) carry only validated pop-ups (ingest/lib/validated.js, the owner's rule of 2026-12-01: never post a
-  // pop-up anywhere unless it is validated). Brand pages are not changed here.
+  // events: upcoming ones by city, all of them by brand (only validated ones reach this point: loadData() filters them)
   const byCity = new Map();
   const allUp = []; // every upcoming pop-up with a point: the Nearby section and the nearest-pop-up sentence read it
   for (const raw of d.events) {
@@ -796,9 +793,8 @@ export function buildSite(d) {
     const c = up ? locate(e) : null;
     const info = { e, up, brand: b ? b.name : brandNameOf(e, srcById), handle: b ? b.slug : "", insta: b && b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", website: b ? b.website : "" };
     if (b) b.events.push(info);
-    const ok = validated(raw);
-    if (c && ok) { const k = cityKey(c); if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(info); }
-    if (up && ok && isFinite(e.lat) && isFinite(e.lng) && e.lat != null && e.lng != null) allUp.push(info);
+    if (c) { const k = cityKey(c); if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(info); }
+    if (up && isFinite(e.lat) && isFinite(e.lng) && e.lat != null && e.lng != null) allUp.push(info);
   }
 
   // Every city gets a page. Whether search engines may index it is cityIndexable()'s call; a noindex page still renders in full.

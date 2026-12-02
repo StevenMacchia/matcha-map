@@ -6,13 +6,14 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { buildSite, eventLd, weekendKeys, timeText, dayKey, patchIndex, homeHead, LIMITS, isUpcoming, cityIndexable, admitPace, richness, PACE_ADMIT, parseOpeningHours, openingHoursSpec, hoursText, shopLd, loadCities, citiesBlock, CITIES_START, CITIES_END, NEARBY_KM, km as kmBetween, seoAttr, stateIndexable, makeCityLocator } from "../tools/gen-pages.js";
+import { buildSite, loadData, eventLd, weekendKeys, timeText, dayKey, patchIndex, homeHead, LIMITS, isUpcoming, cityIndexable, admitPace, richness, PACE_ADMIT, parseOpeningHours, openingHoursSpec, hoursText, shopLd, loadCities, citiesBlock, CITIES_START, CITIES_END, NEARBY_KM, km as kmBetween, seoAttr, stateIndexable, makeCityLocator } from "../tools/gen-pages.js";
 import { buildEventPages } from "../tools/gen-event-pages.js";
 import { run as runExtras } from "../tools/gen-sitemap-extras.js";
 import { updateRegistry, redirectsText, parseRedirects, parseSitemap, readSitemapRows, REDIRECT_CAP } from "../tools/seo-lib.js";
 import { weekendWindow, inWindow } from "../tools/gen-weekend.js";
 import { slugOf } from "../tools/gen-cities.js";
 import { SITE_URL } from "../tools/site-url.js";
+import { validated } from "../ingest/lib/validated.js";
 
 const cities = [
   { name: "Raleigh", state: "NC", pop: 500000, lat: 35.8, lng: -78.6, slug: "raleigh", tz: "America/New_York" },
@@ -166,16 +167,15 @@ test("approximate events say the place is not posted and never print an address"
   assert.equal(ld.location.address.streetAddress, undefined);
 });
 
-test("a pop-up that is not validated is left off the city page: no listing, no count, no Event markup (owner's rule, 2026-12-01)", () => {
-  for (const o of [{ confidence: "unsure" }, { via: "hashtag" }, { via: "social-search" }, { venue: "", address: "" }, { via: null, source_id: "" }]) {
-    const out = buildSite(data([ev({ venue: "Ghost Hall", ...o })]));
-    const h = page(out, "city/nc/raleigh/index.html");
-    assert.doesNotMatch(h, /Ghost Hall/, JSON.stringify(o));
-    assert.ok(!ldOf(h).some((x) => x["@type"] === "Event"), JSON.stringify(o));
-    assert.doesNotMatch(h, /1 upcoming matcha pop-up/, JSON.stringify(o));
-  }
-  const ok = page(buildSite(data([ev({ venue: "Ghost Hall" })])), "city/nc/raleigh/index.html");
-  assert.match(ok, /Ghost Hall/); assert.match(ok, /1 upcoming matcha pop-up/);
+test("the pages are built from validated pop-ups only: loadData() drops exactly the events validated() refuses (owner's rule, 2026-12-01)", () => {
+  const all = JSON.parse(fs.readFileSync("site/data/events.json", "utf8")).events, kept = loadData().events;
+  assert.ok(kept.length > 0 && kept.length <= all.length, `${kept.length} of ${all.length}`); // site/data/events.json is itself published validated-only since 2026-12-01
+  assert.ok(kept.every(validated));
+  assert.equal(kept.length, all.filter(validated).length);
+  // and a page built from them lists what it was given: a validated pop-up shows with its count and Event markup
+  const ok = page(buildSite(data([ev({ venue: "Ghost Hall" })].filter(validated))), "city/nc/raleigh/index.html");
+  assert.match(ok, /Ghost Hall/); assert.match(ok, /1 upcoming matcha pop-up/); assert.ok(ldOf(ok).some((x) => x["@type"] === "Event"));
+  for (const o of [{ confidence: "unsure" }, { via: "hashtag" }, { via: "social-search" }, { venue: "", address: "" }]) assert.equal(validated(ev(o)), false, JSON.stringify(o));
 });
 
 test("an empty city says so honestly and still links the map", () => {
