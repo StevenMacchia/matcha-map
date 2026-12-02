@@ -2,6 +2,47 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
+      "id": "post-20261202-amato-cary",
+      "title": "Pop-ups this week: amatō, Wed 3 to Sat 6 Dec, Cary",
+      "kind": "popup",
+      "date": "2026-12-02",
+      "collab": [
+        "amatosweetlover"
+      ],
+      "tag": [
+        "amatosweetlover"
+      ],
+      "location": "Maynard Crossing, Cary",
+      "alt": "Poster on a cream page: amatō in green script, pop-ups this week, a large green 3–6 over December, then four rows: Wednesday 3, 11 to 2, Nail Serenity; Thursday 4, 9 to 3, Maynard Crossing; Friday 5 and Saturday 6, 10:30 to 3, Maynard Crossing. Cary, NC below, with Matcha Map’s cup mascot walking.",
+      "caption": "amatō has four pop-up days in Cary this week, starting tomorrow.\n\nWed Dec 3, 11am–2pm at Nail Serenity, 1000 Darrington Dr, Suite 100, Cary, NC 27513. It’s indoors and seating is limited.\nThu Dec 4, 9am–3pm at Maynard Crossing, 1283 NW Maynard Rd, Cary\nFri Dec 5, 10:30am–3pm at Maynard Crossing\nSat Dec 6, 10:30am–3pm at Maynard Crossing\n\nJapanese inspired drinks, matcha among them.\n\nTimes can change, so check @amatosweetlover before you go. More pop-ups around the Triangle on matchamap.app\n\n#matcha #matchapopup #matchamap #matchacary #caryfood #popupshop #weekendplans"
+    },
+    {
+      "id": "post-20261202-sipcha",
+      "title": "Featured shop: SipCha, Apex",
+      "kind": "shop",
+      "date": "2026-12-02",
+      "collab": [
+        "sipcha_nc"
+      ],
+      "tag": [
+        "sipcha_nc"
+      ],
+      "location": "SipCha, Apex",
+      "alt": "On the left, a cream column with the Matcha Map mascot and name at the top, then Featured shop, the SipCha roll with boba logo, Apex in large black italic and Beaver Creek Commons in green capitals. On the right, SipCha’s photo of an iced matcha milk tea in a tall clear cup, dark green matcha over white milk, a SipCha sticker on the cup, a green matcha bowl and a whisk on a wooden tray behind it.",
+      "caption": "SipCha is a bubble tea and rolled ice cream shop with two spots in the Triangle, and the matcha milk tea is ceremonial grade matcha whisked fresh and layered over milk.\n\n1011 Beaver Creek Commons Drive, Apex, NC 27502, and 407 Emissary Drive, Cary. Both are open every day from 11am, until 8pm Sunday to Thursday and 9pm on Friday and Saturday. On Christmas Eve and Christmas Day they’re open 11am–4pm.\n\nEvery matcha spot near you is on matchamap.app\n\nPhoto and logo: @sipcha_nc (sipchaboba.com)\n\n#matcha #matchapopup #matchamap #matchaapex #apexfood #icedmatcha #greentea"
+    },
+    {
+      "id": "post-20261202-raleigh",
+      "title": "City feature: Raleigh",
+      "kind": "city",
+      "date": "2026-12-02",
+      "collab": [],
+      "tag": [],
+      "location": "Raleigh, North Carolina",
+      "alt": "A crop of the Matcha Map live map of the Triangle: green cup pins around Chapel Hill and Durham at the top, Morrisville, Cary and Apex in the middle, a cluster in downtown Raleigh on the right and two near Garner, with Jordan Lake on the left. Raleigh is set large at the bottom over a cream fade, with Durham, Cary, Chapel Hill, Apex beneath it and the Matcha Map mascot and name.",
+      "caption": "Raleigh and the rest of the Triangle on the map this morning. There are 60 places to get matcha in this view: 23 in Raleigh, 13 in Cary, 9 in Durham, 5 in Chapel Hill and Carrboro, 4 in Apex, and 6 more in Morrisville, Garner, Wake Forest and Angier.\n\nOne of them is a dedicated matcha shop, Littlefoot Matcha in Raleigh. The other 59 have matcha on the menu. This week amatō has pop-ups in Cary, Wednesday to Saturday.\n\nTap any pin on matchamap.app to see the place.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #cafehopping #supportsmallbusiness"
+    },
+    {
       "id": "post-20261202-glimpse",
       "title": "Pop-up Thursday: Glimpse Matcha, Thu 3 Dec, Pearl District, Portland",
       "kind": "popup",

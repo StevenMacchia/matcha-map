@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- City feature: Raleigh and the Triangle. The hero is a real crop of the live map (matchamap.app at 35.76,-78.80 z10.3, 48 pins in view,
+     bounds -79.101,35.454 to -78.499,36.065, assets/map-triangle.png, taken 2026-12-02): Chapel Hill and Durham at the top, Morrisville, Cary and Apex
+     in the middle, Raleigh to the right, Garner below. App chrome hidden with build.mjs MAP_ONLY, nothing redrawn or recoloured. One line of type and
+     one label over a Cream wash at the bottom edge, as the Chicago, Los Angeles and New York posts. The caption's count is data/shops.json inside those
+     bounds: 60 places, 1 matcha shop (Littlefoot Matcha, Raleigh) and 59 with matcha on the menu; by city Raleigh 23, Cary 13, Durham 9, Chapel Hill 4,
+     Carrboro 1, Apex 4, Morrisville 2, Garner 2, Wake Forest 1, Angier 1. Validated pop-ups in the bounds: amatō, Cary, Dec 3 to 6 (four rows, finder).
+     Words on the image: 6 (Raleigh, Durham, Cary, Chapel Hill, Apex). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 880px; width: 1080px; height: 470px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.86) 45%, rgba(251,245,233,.96) 100%); }
+  .city { left: 60px; top: 984px; font-size: 180px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .also { left: 72px; top: 1212px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 1266px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-triangle.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>Raleigh</p>
+  <p class="label also" data-blk>Durham, Cary, Chapel Hill, Apex</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
