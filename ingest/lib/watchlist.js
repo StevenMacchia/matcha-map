@@ -606,3 +606,75 @@ export function retryVouched(accounts, vouched, now = new Date()) {
   }
   return out;
 }
+
+// ---- mention candidates (brand-socials lane, round 5) -------------------------------------------------------------------------------
+// The @handles a non-host account names in its own pop-up and event posts ("pop-up with @x at @y", "collab with @z", a market's vendor
+// list) join the list as candidates (found_via "mention", found_from the post's permalink, notes the caption around the handle). The
+// caption rules come from ingest/lib/hashtags.js, passed in by the caller (hashtags.js imports this file): a handle junkReason calls
+// short, common or generic, or isGenericTag names, is never one; a "place" verdict is set aside when the handle also carries a brand
+// word (@dallasmatcha is a real brand; @texas is not), the way attribute() trusts explicit mentions. Never a handle already on the list (a host included), in sources, our own
+// account or the poster itself. The first Graph read of a candidate drops it when its posts carry no matcha (dropIfNoMatcha).
+export const MENTIONS_PER_RUN = 20;
+export const MENTION_WAIT_FILE = ".cache/mention-wait.json";
+export const MENTION_WAIT_DAYS = 14;
+const MENTION_RE = /(?<![\w.@/+-])@([A-Za-z0-9][A-Za-z0-9._]{1,28})/g;
+const IG_POST = /instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\//i;
+// A caption that names a place: a street number and street word, "at <Name>", or "@ <Name>".
+const PLACE_LIKE = /\b\d{2,6}\s+(?:[NSEW]\.?\s+)?[A-Za-z0-9.' -]{2,40}?\s(?:st|street|ave|avenue|rd|road|blvd|boulevard|dr|drive|ln|lane|way|pl|place|plaza|pkwy|parkway|hwy|ct|sq|square)\b|\b(?:at|@)\s+(?:the\s+)?[A-Z@][\w'&.-]+/;
+const excerpt = (text, i, n = 140) => { const t = String(text); const a = Math.max(0, i - 60); return (a ? "..." : "") + t.slice(a, a + n).replace(/\s+/g, " ").trim() + (a + n < t.length ? "..." : ""); };
+
+// One account's items -> [{handle, found_from, notes, score}], one per handle (its best post). rules = {known: Set of lowercase handles,
+// own: RegExp of our account, junkReason, isGenericTag, hasMatcha, hasPopupIntent, dated(text) -> bool}. score: 2 for a date in the
+// caption, 1 for a place, 1 for a matcha word (the cap takes the best first).
+export function mentionsIn(acc, items, rules = {}) {
+  const { known = new Set(), own = /^matcha[._]?map/i, junkReason = () => null, isGenericTag = () => false, hasMatcha = () => true, hasPopupIntent = () => true, dated = () => false } = rules;
+  const best = new Map();
+  const self = String(acc?.handle || "").toLowerCase();
+  for (const r of items || []) {
+    const text = String(r?.text || "");
+    if (!IG_POST.test(String(r?.source_url || "")) || !text.includes("@")) continue;
+    const matcha = hasMatcha(text);
+    if (!matcha && !hasPopupIntent(text)) continue;
+    // A post naming more than five new handles is a vendor or performer list (a holiday market: jewelers, bookshops, DJs): one point less,
+    // so a collab post ("with @x at @y") takes the run's cap first. Measured on 157 ma.to pop-up descriptions: one list gave 22 of 29 handles.
+    const many = new Set([...text.matchAll(MENTION_RE)].map((m) => m[1].toLowerCase()).filter((h) => !known.has(h))).size > 5;
+    const score = Math.max(0, (dated(text) ? 2 : 0) + (PLACE_LIKE.test(text) ? 1 : 0) + (matcha ? 1 : 0) - (many ? 1 : 0));
+    for (const m of text.matchAll(MENTION_RE)) {
+      const h = m[1].replace(/\.+$/, "").toLowerCase();
+      if (h.length < 3 || !/[a-z]/.test(h) || h === self || own.test(h) || known.has(h)) continue;
+      // A place word plus a brand word is a real account (@dallasmatcha, @raleighcoffeeco); a bare place (@texas) is not. isGenericTag
+      // also names city tags (#dallasmatcha), so it is applied only to handles the place exception does not cover.
+      const j = junkReason(h);
+      const placeBrand = j === "place" && /matcha|tea|cafe|coffee|bake|boba|sweet|kitchen|creamery|club|co$/.test(h.replace(/[^a-z]/g, ""));
+      if (j && !placeBrand) continue;
+      if (!placeBrand && isGenericTag(h.replace(/[._]/g, ""))) continue;
+      const cur = best.get(h);
+      if (cur && cur.score >= score) { cur.posts++; continue; }
+      best.set(h, { handle: h, found_from: r.source_url, notes: `mentioned by @${acc.handle}: ${excerpt(text, m.index)}`.slice(0, 300), score, posts: (cur?.posts || 0) + 1, seen: null });
+    }
+  }
+  return [...best.values()];
+}
+
+// Add a run's mentions, at most `cap` (WATCH_MENTION_CAP overrides), best score first, the rest waiting in `file` for later runs (dropped
+// after MENTION_WAIT_DAYS or once the list knows them). write: false (a dry run) reads the waiting list and writes nothing.
+// -> {added: [handles], waited, considered}
+export function addMentions(wl, found, { now = new Date(), cap = +(process.env.WATCH_MENTION_CAP ?? MENTIONS_PER_RUN), file = MENTION_WAIT_FILE, write = true } = {}) {
+  const nowIso = new Date(now).toISOString();
+  const onList = new Set(wl.accounts.filter((a) => a.platform === "instagram").map((a) => a.handle.toLowerCase()));
+  let waiting = [];
+  try { waiting = JSON.parse(fs.readFileSync(file, "utf8")).waiting || []; } catch { /* none yet */ }
+  const byHandle = new Map();
+  for (const f of [...waiting, ...found.map((f) => ({ ...f, seen: f.seen || nowIso }))]) {
+    if (onList.has(f.handle) || Date.parse(f.seen) < new Date(now).getTime() - MENTION_WAIT_DAYS * 86400000) continue;
+    const cur = byHandle.get(f.handle);
+    if (!cur || f.score > cur.score) byHandle.set(f.handle, { ...f, posts: (cur?.posts || 0) + (f.posts || 1), seen: cur?.seen && cur.seen < f.seen ? cur.seen : f.seen });
+    else cur.posts += f.posts || 1;
+  }
+  const all = [...byHandle.values()].sort((a, b) => b.score - a.score || b.posts - a.posts || a.seen.localeCompare(b.seen));
+  const added = [];
+  for (const f of all.slice(0, Math.max(0, cap))) if (addCandidate(wl, { handle: f.handle, found_via: "mention", found_from: f.found_from, notes: f.notes }, now)) added.push(f.handle);
+  const rest = all.slice(Math.max(0, cap));
+  if (write) { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify({ note: "mention candidates over the run cap (ingest/lib/watchlist.js addMentions)", waiting: rest }, null, 1)); } catch { /* cache only */ } }
+  return { added, waited: rest.length, considered: all.length };
+}
