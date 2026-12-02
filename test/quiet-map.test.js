@@ -94,6 +94,52 @@ test("quiet map: a city view with hidden cafés says so in one line whose Show t
   assert.match(h, /^if \(ev\.target\.closest\("\[data-sv-show\]"\)\) \{ servesOn = true; syncShow\(\); stage\(700\); refreshEvents\(true\); return; \}/, "on for the visit, nothing written");
 });
 
+test("quiet map: a link, search or Also nearby to a café on a layer that is off turns it on for the visit only", () => {
+  const a = APP.indexOf("  function widenShop(it) {"), b = APP.indexOf("  function applyDeepLink() {");
+  assert.ok(a > 0 && b > a, "widenShop sits before applyDeepLink");
+  const run2 = (shopsOn, servesOn, it) => {
+    const calls = [], store = {};
+    const ctx = {
+      shopsOn, servesOn, calls,
+      localStorage: { setItem: (k, v) => { store[k] = v; }, getItem: () => null, removeItem() {} },
+      visibleShops: () => [], syncShow: () => calls.push("sync"), refreshEvents: () => calls.push("refresh"), stage() {},
+      oops: (text, act) => { ctx.toast = text; ctx.undo = act[1]; },
+    };
+    vm.runInNewContext(APP.slice(a, b) + "\nthis.go = function (it) { widenShop(it); return [shopsOn, servesOn]; }; this.now = function () { return [shopsOn, servesOn]; };", ctx);
+    return { ctx, store, after: [...ctx.go(it)] };
+  };
+  const cafe = run2(true, false, { serves: true });
+  assert.deepEqual(cafe.after, [true, true], "the café layer comes on");
+  assert.equal(cafe.ctx.toast, "Showing cafés with matcha on the menu too.");
+  assert.deepEqual(cafe.store, {}, "nothing is saved");
+  cafe.ctx.undo();
+  assert.deepEqual([...cafe.ctx.now()], [true, false], "Undo puts it back");
+  assert.deepEqual(run2(false, false, { serves: false }).after, [true, false], "a matcha place with matcha places off");
+  // every way a shop opens goes through it: a ?shop= link (loadShops -> flyTo), search and Also nearby (flyTo)
+  assert.match(APP, /if \(it && it\.kind === "s"\) \{ widenShop\(it\); return; \}/, "widenFor hands shops to widenShop");
+  assert.match(APP, /if \(it\.kind === "s"\) widenShop\(it\);/, "flyTo widens a hidden shop");
+  assert.match(APP, /if \(pendingShop && items\[pendingShop\]\) \{ rememberSoon\("link", items\[pendingShop\]\.name\); flyTo\(pendingShop\); \}/);
+});
+
+test("quiet map: every link the site issues still parses", () => {
+  const ctx = { window: {}, URLSearchParams };
+  vm.runInNewContext(fs.readFileSync(new URL("../site/deeplink.js", import.meta.url), "utf8"), ctx);
+  const DL = ctx.window.MatchaDeepLink;
+  assert.equal(DL.parse("?city=raleigh-nc&from=city:raleigh-nc").city, "raleigh-nc");
+  assert.equal(DL.parse("?event=91ef4639fdab").event, "91ef4639fdab");
+  assert.equal(DL.parse("?shop=brand:web-42-lawrence-nc-raleigh-134-e-martin-st-d6ce26&from=city:raleigh-nc").shop, "brand:web-42-lawrence-nc-raleigh-134-e-martin-st-d6ce26");
+  assert.equal(DL.parse("?shop=osm:node/7860016569").shop, "osm:node/7860016569");
+  assert.equal(DL.parse("?brand=@FiloCafeRockville").brand, "filocaferockville");
+  // ?at= is read by app.js (viewParam) and ?from= by metrics.js; neither depends on the layers
+  assert.match(APP, /var at = viewParam\(params\.get\("at"\)\);/);
+  const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8");
+  assert.match(M, /if \(!\/\^city:\[a-z0-9-\]\{1,60\}\$\/\.test\(from\)\) from = "";/);
+  // a link to an event or brand the default hides (a host, a tea brand, an unconfirmed pop-up) widens for that visit
+  assert.match(APP, /if \(dl\.event && items\["e:" \+ dl\.event\]\) \{ widenFor\("e:" \+ dl\.event\);/);
+  assert.match(APP, /if \(bk\) \{ widenFor\(bk\);/);
+  assert.match(APP, /if \(ev && !show\.un && unplaced\(e\)\) \{ show\.un = true; kinds = true; \}/);
+});
+
 test("quiet map: no storage at all still gives the default", () => {
   const { out } = run({}, { noStorage: true });
   assert.deepEqual(plain(out.on()), [true, false]);

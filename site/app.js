@@ -1381,6 +1381,7 @@
   function flyTo(key) {
     var it = items[key];
     if (!it) return;
+    if (it.kind === "s") widenShop(it); // a shop on a layer that is off: on for this visit (?shop=, search, Also nearby)
     var ae = document.activeElement;
     cardOpener = ae && ae.closest && ae.closest("#list") ? ae.getAttribute("data-key") : null;
     if (state.view === "list") setView("map");
@@ -2646,6 +2647,7 @@
   // beside its card has it, and one quiet line says so with an undo. Nothing is saved (N7c).
   function widenFor(key) {
     var it = items[key];
+    if (it && it.kind === "s") { widenShop(it); return; }
     if (!it || (it.kind !== "e" && it.kind !== "b")) return;
     var e = it.data, ev = it.kind === "e";
     if (e.status === "cancelled" || (ev ? visibleEvents() : visibleBrands()).indexOf(it) >= 0) return;
@@ -2666,6 +2668,19 @@
       state.chip = was.chip; state.day = was.day; state.recent = was.recent; state.only = was.only;
       var sv = JSON.parse(was.show); show.un = sv.un; show.k = sv.k; show.c = sv.c;
       syncChips(); syncShow(); stage(700); refreshEvents(true);
+    }], "m-happy");
+  }
+  // A shop whose layer is off (a café with matcha on the menu, off by default since 2026-12-01, or matcha places turned
+  // off), reached by a link, search or "Also nearby": its layer comes on for this visit so its pin stands under its card,
+  // with the same quiet line and undo. Nothing is saved.
+  function widenShop(it) {
+    if (visibleShops().indexOf(it) >= 0) return;
+    var was = { shops: shopsOn, serves: servesOn };
+    if (it.serves) servesOn = true; else shopsOn = true;
+    syncShow(); refreshEvents(false);
+    oops("Showing " + (it.serves ? "cafés with matcha on the menu" : "matcha places") + " too.", ["Undo", function () {
+      shopsOn = was.shops; servesOn = was.serves;
+      syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
   }
   function applyDeepLink() {
