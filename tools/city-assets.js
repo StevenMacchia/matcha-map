@@ -18,7 +18,9 @@ const OUT = path.join(ROOT, "site", "city-assets");
 export const POSES = ["m-happy", "m-wave"];
 
 // One <symbol> out of the model sheet, as written there.
+// The sheet is read with LF whatever the checkout did (core.autocrlf), so the sprite comes out the same everywhere.
 export function symbolOf(sheet, id) {
+  sheet = String(sheet).replace(/\r\n/g, "\n");
   const m = new RegExp(`<symbol id="${id}"[\\s\\S]*?</symbol>`).exec(sheet);
   if (!m) throw new Error(`site/characters.svg has no symbol ${id}`);
   return m[0];
