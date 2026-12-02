@@ -16,7 +16,7 @@ It is not a review site. It is not a store finder for permanent cafes. Pop-ups a
 |---|---|
 | id | Slug, unique. |
 | brand | Display name. |
-| kind | `popup`, `cafe`, `venue`, `tea-brand`, `organizer` or `festival`. What sort of source it is; definitions in `data/KINDS.md`. The site shows every kind of matcha event by default; Show can narrow to `popup`. |
+| kind | `popup`, `cafe`, `venue`, `tea-brand`, `organizer` or `festival`. What sort of source it is; definitions in `data/KINDS.md`. By default the site shows matcha events of kind `popup`, `cafe`, `organizer` and `festival`; `venue` and `tea-brand` sit under Show > More filters. |
 | category | `matcha`, `coffee`, `boba`, `bakery`, `dessert` or `other`. What the brand mainly serves; `matcha` for everything today, the rest are for later expansion. |
 | kind_note | One short line on why, for anything that is not `popup`; null otherwise. |
 | home_city, home_state | Where the brand is based. State is two letters. |
@@ -137,6 +137,8 @@ Rules:
 - An event not seen in 14 days from a live source is kept, and its confidence drops one step.
 - Past events are kept 30 days, then dropped from the site file.
 
+What is published (the owner's rule, 2026-12-01: "Should never post ANYWHERE including Triangle for pop up events unless it's validated in Instagram / OCR in the image or event finders"). One predicate, `validated(event)` in `ingest/lib/validated.js`, decides; every publisher uses it: `site/data/events.json` and `events-slim.json` (the map), the city, state, brand, event and weekend pages with their JSON-LD and sitemap, the feeds, the brand extras, the social outbox and the flyers. An event is validated only when it is not `unsure`, names a venue or a street, and its evidence is (a) an Instagram caption read through the Graph API (`via: "graph"`), (b) OCR of that post's image (`graph-ocr`), or (c) an event finder or publisher: ma.to, Eventbrite, Luma, allevents, Meetup and the other listing sites, a host feed or page (`data/feeds.json`, market rosters, a brand's own site or calendar), or a newsletter or brand page read by the sweep or by hand (only when a page that is not a social post backs it). When the ingest gate has written `validated_by` (`caption`, `ocr`, `finder`, `manual`), that field decides the evidence. Not validated: series-rule projections, hashtag sightings, search snippets (TikTok, Instagram, Reddit, Mastodon, Bluesky), model readings, press reads (gnews, roundups), permits, Yelp, and any event whose reader the record cannot name. Every event keeps `via` (the reader, set where the candidate is made and derived for older records) and `validated: true|false` (written by `writeEvents`); `data/events.json` keeps all of them for review, `site/data/events.json` gets only the validated ones. `node tools/validated-report.js` prints what the rule keeps and drops.
+
 ## 4. Adapters
 
 Each adapter is a module at `ingest/adapters/<name>.js`:
@@ -215,7 +217,7 @@ If env `CLAUDE_API_KEY` is set, an optional Claude step (model `claude-sonnet-5-
 
 ## 8. The site
 
-A static page in `site/`. Plain HTML, CSS and JS. No build step to run it. MapLibre GL JS from a pinned CDN version over OpenFreeMap vector tiles, with the required OpenStreetMap attribution. It reads `site/data/events.json`, copied from `data/events.json` by the ingest step.
+A static page in `site/`. Plain HTML, CSS and JS. No build step to run it. MapLibre GL JS from a pinned CDN version over OpenFreeMap vector tiles, with the required OpenStreetMap attribution. It reads `site/data/events.json`, written from `data/events.json` by the ingest step with only the validated events (section 3, "What is published").
 
 Phone first at 390px, then 1440px.
 
@@ -228,7 +230,7 @@ Features:
 - A list view that mirrors the map.
 - A card per event: brand, when, address, a link to the source post. Few words.
 - Confidence shown as one small word, only when it is not confirmed.
-- What counts (see data/KINDS.md): every event carries `kind` and `category` copied from its source. The map, list and brand layer show category `matcha` with every kind on by default. One "Show" pill in the filter row, after the date chips, opens a small popover (a positioned panel, not a dialog; closes on outside tap and Escape). It holds a first switch, "Pop-up brands only" (off; when on it keeps kind `popup` and greys out the kind boxes), then checkboxes for kinds, all on by default (Pop-ups, Cafes that pop up, Classes and meetups, Festivals, Hosts and venues, Tea brands) and, under a thin rule, categories (Matcha on; Coffee, Boba, Bakery, Dessert, Other off). A count badge ("Show · 3") counts the choices that differ from the default. On phones (640px and under) the date chips keep their sideways-scrolling row and Show, Near me and the zip box sit in a second, non-scrolling row. The choice is kept in localStorage. Cards and rows show the kind as a tiny muted word only when it is not a pop-up.
+- What counts (see data/KINDS.md): every event carries `kind` and `category` copied from its source. The default for everyone (Steven, 2026-12-01): matcha pop-ups and dedicated matcha places, nothing else (`FILTER_DEFAULT` in app.js: category `matcha`; kinds popup, cafe, organizer, festival; unconfirmed off; matcha places on; cafés with matcha on the menu off; brand pins off the map, since a brand with no dated pop-up was drawn on a ring around its city centre, not at a real place, while the list's "Brands near here" keeps every brand). One "Show" pill in the filter row, after the date chips, opens a small popover (a positioned panel, not a dialog; closes on outside tap and Escape). "On the map" holds a plain "Pop-ups, always on" line, a "Matcha places" switch (on) and "Also show cafés with matcha on the menu" (off), then Next visit, then one closed "More filters" fold with "Pop-up brands on the map", Unconfirmed, the kinds (Pop-ups, Cafes that pop up, Classes and meetups, Festivals, Hosts and venues, Tea brands) and the categories (Matcha, Coffee, Boba, Bakery, Dessert, Other). The fold opens by itself when a choice inside it differs from the default. A count badge ("Show · 3") counts the choices that differ from the default. A city view with cafés hidden says so in one list line ("19 cafés with matcha on the menu · Show"); its Show turns them on for that visit only. Stored choices carry a version (`matchamap.filterv`); a visitor whose choices predate it starts once from the default. On phones (640px and under) the date chips keep their sideways-scrolling row and Show, Near me and the zip box sit in a second, non-scrolling row. The choice is kept in localStorage. Cards and rows show the kind as a tiny muted word only when it is not a pop-up.
 - Zip search: a zip field and Go button next to "Near me". The first use loads `site/data/zips.json` (GeoNames centroids, CC BY 4.0), flies to the zip at zoom 10, drops Chasen there, sorts the list by distance and keeps the zip in localStorage. A "Near 27601 · Clear" row sits under the chips. An unknown zip shakes the field and says "No such zip" for 3 seconds. Near me and a zip clear each other.
 
 Look: quiet. No dashboards, no gamified chrome, no gradients for their own sake.
@@ -245,7 +247,7 @@ Non-goals:
 
 Open questions:
 
-- Who reviews `unsure` events before they show?
+- Who reviews `unsure` events before they show? (Since 2026-12-01 they do not show at all; they wait in `data/events.json` and `data/review/`.)
 - Do we ask brands to submit events directly?
 - Does the Graph API route get used, or does paste stay the whole story?
 - When does the pipeline run: by hand, or on a schedule?
@@ -255,7 +257,7 @@ Open questions:
 A third layer for permanent matcha shops, from `site/data/shops.json` (`{generated, attribution, shops[]}`; each shop has id, name, lat, lng, address, city, state, zip, website, instagram, phone, opening_hours (raw OSM string), cuisine, source `osm` or `brand`, osm_url, fetched). Built by `npm run shops` (OpenStreetMap through Overpass plus the cafe-kind brands; see README).
 
 - Pin: the `s-shop` symbol in `characters.svg` (a small shop with a striped matcha and cream awning, a round window, a door and a tiny cup sign; no face), about 26px. Its own clusters (soft mint, a count pill under the shop). Drawn under event pins and above brand mochi. Loaded after events and brands, so first paint never waits for it.
-- Show popover: a "Storefronts" switch in its own group above the kinds, on by default, remembered under its own key; the badge counts it when off.
+- Show popover: a "Matcha places" switch (on by default) and "Also show cafés with matcha on the menu" (off by default), each remembered under its own key (`matchamap.shops`, `matchamap.serves`); the badge counts either when it differs from the default.
 - Card: the shop icon beside the name, the small word "Shop", the address, the raw hours on one line (truncated with the full text in a title), pills Website, Instagram, Directions, and a "Data: OpenStreetMap" line linking to the OSM page. No photo: a drawn placeholder (the shop symbol, the name, the city).
 - List: a "Shops" section after Pop-ups and Brands. At country zoom it is one count line ("412 shops · zoom in"); rows appear from zoom 8, sorted by distance when Near me or a zip is active, otherwise by name, capped at 80 rows.
 - About carries the OpenStreetMap ODbL line.

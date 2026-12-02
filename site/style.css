@@ -179,7 +179,6 @@ button, input { font: inherit; color: inherit; }
 .you-zip { width: 28px; height: 28px; }
 .you-chasen { position: absolute; left: 50%; bottom: 14px; width: 28px; height: 42px; transform: translateX(-50%); filter: drop-shadow(0 2px 2px rgba(75,52,38,.25)); }
 .frow1, .frow2 { display: contents; }
-.show-pop label.off { opacity: .5; cursor: default; }
 .show-pop label.sw { font-weight: 800; }
 @media (max-width: 640px) {
   .filters { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: visible; }
@@ -754,6 +753,14 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 .show-pop .sp-h:first-child { margin-top: 4px; }
 .show-pop .sp-cats { display: grid; grid-template-columns: 1fr 1fr; }
 .show-pop .sp-foot { margin: 6px 0 0; padding-top: 4px; border-top: 1px solid var(--line); text-align: right; }
+/* the quiet map (2026-12-01): Pop-ups always on as a plain line, the rest folded under More filters */
+.show-pop .sp-fixed { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0; padding: 0 10px; font-size: 16px; font-weight: 800; }
+.show-pop .sp-q { font-size: 13px; font-weight: 700; color: var(--muted); }
+.show-pop .sp-more { margin-top: 6px; border-top: 1px solid var(--line); }
+.show-pop .sp-more > summary { padding: 12px 10px; font-size: 15px; font-weight: 800; color: var(--deep); cursor: pointer; border-radius: 14px; }
+.show-pop .sp-more > summary:hover { background: var(--foam); }
+.list li.svnote { display: flex; align-items: center; flex-wrap: wrap; gap: 0 5px; margin: 4px 2px 6px; padding: 0 14px; color: var(--muted); font-size: 14px; font-weight: 700; }
+.list li.svnote .linkbtn { min-height: 40px; padding: 0 4px; }
 /* a phone the height of a 390x844 one fits the whole list, Reset included, with the "Matcha on the menu" switch added */
 @media (max-height: 900px) { .show-pop label { min-height: 40px; } .show-pop .sp-h { margin-top: 8px; } }
 

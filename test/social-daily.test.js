@@ -17,7 +17,7 @@ const handlesIn = (s) => [...String(s).matchAll(/(?:^|[\s(])@([A-Za-z0-9._]+)/g)
 
 // a small world: two pop-ups the same day in one city, one with a banned word in its name, one with no handle
 const city = (name, state, lat, lng) => ({ name, state, slug: name.toLowerCase().replace(/[^a-z]+/g, "-"), lat, lng, tz: "America/New_York" });
-const ev = (o) => ({ status: "upcoming", kind: "popup", category: "matcha", confidence: "likely", tz: "America/New_York", all_day: false, menu: [], links: {}, posts: {}, series: null, ...o });
+const ev = (o) => ({ status: "upcoming", kind: "popup", category: "matcha", confidence: "likely", via: "graph", tz: "America/New_York", all_day: false, menu: [], links: {}, posts: {}, series: null, ...o }); // via graph: a Graph caption reading, so the publishers' rule (ingest/lib/validated.js) lets it through
 const FIX = {
   events: [
     ev({ id: "a1", brand: "Leaf Cart", handle: "leafcart", start: "2026-12-01T10:00:00-05:00", end: "2026-12-01T14:00:00-05:00", venue: "Corner Books", address: "1 Main St", city: "Durham", state: "NC", menu: ["iced matcha", "hojicha"] }),

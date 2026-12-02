@@ -19,6 +19,8 @@
 // "Date or place guessed or filled from a bio" is already "unsure": the extractor marks a reading unsure when the city came
 // from the source's home city and no address was read (ingest/lib/extract.js), and the review promoter marks hedged notes unsure.
 //
+// `validated_by` (caption, ocr, finder or manual), when the ingest gate wrote it where status is set, decides the evidence;
+// without it the evidence comes from `via` below. Either way "unsure" and a missing place fail.
 // `via` is the reader that produced the event's reading. ingest/lib/pipeline.js, review.js and series.js record it when the
 // candidate is made; readerOf() derives it from the stored fields for records written before the field existed.
 
@@ -76,11 +78,21 @@ export function readerOfRaw(raw, source) {
 const pageBacked = (e) => [e.source_url, ...(Array.isArray(e.evidence) ? e.evidence : [])].some((u) => isHttp(u) && !isSocialUrl(u));
 const hasPlace = (e) => !!(String(e.venue || "").trim() || String(e.address || "").trim());
 
+// `validated_by`: written by the ingest gate where status is set (the capture lane's validation-gate work), one of these; when a
+// record carries the field, it alone decides the evidence (the via derivation below is the fallback for records without it).
+// An unknown value is not evidence. "unsure" and a missing place still fail either way.
+export const VALIDATED_BY = { caption: "caption", ocr: "image", finder: "finder", manual: "finder" };
+const hasValidatedBy = (e) => e.validated_by !== undefined && e.validated_by !== null && e.validated_by !== "";
+
 // Why an event is not validated, or null when it is. The first failing check wins, in this order.
 export const REASONS = ["unsure", "projection", "hashtag-only", "search-only", "model-read", "unknown-evidence", "no-place"];
 export function whyNot(e) {
   if (!e || typeof e !== "object") return "unknown-evidence";
   if (e.confidence === "unsure") return "unsure";
+  if (hasValidatedBy(e)) {
+    if (!Object.hasOwn(VALIDATED_BY, e.validated_by)) return "unknown-evidence";
+    return hasPlace(e) ? null : "no-place";
+  }
   const via = e.via || readerOf(e);
   if (PROJECTION.has(via)) return "projection";
   if (HASHTAG.has(via)) return "hashtag-only";
@@ -95,8 +107,12 @@ export function whyNot(e) {
 // Which branch of the rule validates it: "caption" (a), "image" (b), "finder" (c), or null.
 export function evidenceClass(e) {
   if (whyNot(e)) return null;
+  if (hasValidatedBy(e)) return VALIDATED_BY[e.validated_by];
   const via = e.via || readerOf(e);
   return CAPTION.has(via) ? "caption" : IMAGE.has(via) ? "image" : "finder";
 }
 
 export const validated = (e) => whyNot(e) === null;
+
+// For writers: every event with `validated: true|false` (data/events.json), and only the validated ones (what is published).
+export const markValidated = (events) => (events || []).map((e) => ({ ...e, validated: validated(e) }));
