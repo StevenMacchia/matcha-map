@@ -332,7 +332,7 @@ ${added.length} new candidates (${wl.accounts.length} accounts on the list), ${l
       if (Date.parse(c.end || c.start) >= today) r.dated++;
       const q = judge(c);
       if (!q.keep) { r.dropped[q.reason] = (r.dropped[q.reason] || 0) + 1; continue; }
-      if (q.kind) c.kind = "organizer";
+      if (q.kind) c.kind = q.kind; // CLASS_KIND: a class, shown on its day only (data/KINDS.md)
       if (!c.state) { r.dropped["no state"] = (r.dropped["no state"] || 0) + 1; continue; }
       await geocoder.geocode(c);
       if (c.lat != null && !c.approx) r.geocoded++;

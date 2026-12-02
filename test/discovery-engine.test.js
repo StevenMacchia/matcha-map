@@ -36,14 +36,17 @@ const noWait = async () => {};
 
 // ---- quality rules -----------------------------------------------------------------------------
 test("quality: hotel, craft-class and generic listings are not matcha pop-ups unless matcha is the point", () => {
-  assert.equal(judge({ title: "Pottery with a Purpose", description: "matcha served" }).keep, false);
+  assert.deepEqual(judge({ title: "Pottery with a Purpose", description: "matcha served" }), { keep: true, kind: "class", reason: "craft" }, "a craft class with matcha served is a class (2026-12-02)");
+  assert.equal(judge({ title: "Pottery with a Purpose", description: "a pottery fundraiser" }).keep, false, "no matcha in it: refused");
+  assert.deepEqual(judge({ title: "Sunrise Yoga in the Park", description: "matcha after class" }), { keep: true, kind: "class", reason: "fitness" });
+  assert.equal(judge({ title: "Holiday Market", venue: "Clay Pottery Studio", description: "with matcha from Kettl" }).keep, false, "the hit only in the venue is refused as before");
   assert.equal(judge({ title: "Tempo by Hilton Nashville Downtown", description: "matcha bar in the lobby" }).reason, "hotel");
   assert.equal(judge({ title: "Matcha Bowl Pottery Class - Handbuilding Ceramics Workshop", description: "make a ceramic matcha bowl" }).reason, "craft");
   assert.equal(judge({ title: "Pottery Chicago pop-up", description: "Comment “matcha” for the link!!" }).keep, false);
   assert.equal(judge({ title: "Downtown", description: "matcha" }).reason, "generic");
   assert.deepEqual(judge({ title: "Yoga, Matcha & Holiday Market", venue: "Hotel on Rivington" }), { keep: true, kind: null }, "matcha in the title");
   assert.equal(judge({ title: "Kettl pop-up", venue: "Ace Hotel", description: "a matcha pop-up with hojicha" }).keep, true, "matcha named as the point in the text");
-  assert.equal(judge({ title: "Matcha Tasting 101" }).kind, "organizer", "classes and tastings are the schema's organizer (class) kind");
+  assert.equal(judge({ title: "Matcha Tasting 101" }).kind, "class", "classes and tastings are the event kind class (data/KINDS.md)");
   assert.equal(judge({ title: "Holiday market", description: "a matcha bowl for sale" }).reason, "no-matcha");
   assert.ok(matchaSignal("matcha latte") && !matchaSignal("matcha whisk set"));
   assert.ok(NOISE.every((n) => n.id && n.why && n.re instanceof RegExp && n.on.length), "rules are data");
@@ -308,7 +311,7 @@ test("promote: confirmed and likely only; hedged notes stay; missing fields tole
   const cm = candidates.find((c) => c.brand === "Central Matcha");
   assert.deepEqual([cm.extracted_by, cm.all_day, cm.lat, cm.keepCoords, cm.source_id], ["sweep", true, null, false, "review:central-matcha"], "geocoded later by finalize: an address without lat/lng");
   assert.deepEqual(cm.evidence, ["https://centralmatcha.com/pages/find-us"]);
-  assert.equal(candidates.find((c) => c.brand === "Class Co").kind, "organizer");
+  assert.equal(candidates.find((c) => c.brand === "Class Co").kind, "class");
   assert.equal(candidates.find((c) => c.brand === "Kettl").keepCoords, true);
   assert.equal(toCandidate({ brand: "A", state: "TX", start: "2026-12-06" }).drop, "no source url");
   const set = promote([{ ...toItem({ ...cand(), drop: "better source has it" }, "eventbrite"), _file: "2026-11-22.json" }], [], { now });

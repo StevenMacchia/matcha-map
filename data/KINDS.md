@@ -24,11 +24,22 @@ The Show control in the filter row (SPEC.md section 8). Default: every kind on, 
 | popup | Pop-ups | none |
 | cafe | Cafes that pop up | cafe |
 | organizer | Classes and meetups | class |
+| class (events only) | under Classes and meetups | class (a ticket marker; on its day only) |
 | festival | Festivals | festival |
 | venue | Hosts and venues | host |
 | tea-brand | Tea brands | tea brand |
 
 Categories: Matcha (on), Coffee, Boba, Bakery, Dessert, Other. An event copies its source's `kind` and `category`; events found on MATO under a `mato:<slug>` pseudo-source, and from MATO sources promoted to a real record, are `popup` / `matcha` (the slug is nearly always the brand's own handle), and `organizer` only when the event title says class, workshop, meetup, tasting, 101 or club.
+
+## The event kind class
+
+An event (not a source) whose `kind` is `class` is a ticketed class, workshop, tasting, tea ceremony, fitness session with matcha, or social event where matcha is served (a mahjong night, speed dating, a worship night, a networking morning). Steven, 2026-12-02: "they can be temporary counts because some pop-ups are in class, but it should have a different icon like a ticket and only appear when the class date is."
+
+- Set by `ingest/lib/validate.js` `gateEvents` when a finder or hand-entered listing says one of the words in `ingest/lib/quality.js` `NOT_POPUP_WORDS` (unless it also names a matcha vendor serving the public), by `judge()` for site finds (a class title, or a craft, fitness or social title with matcha in it), or by a hand kind in `data/overrides.json`: `{"<id>": {"kind": "class", "why": "..."}}`. A hand kind `"popup"` (with a why) is the way back for a row the words got wrong. Once set, an event keeps it on later reads (the source's kind is the brand's).
+- Validation is unchanged: a class is published only when `validated(event)` is true, like every other event. A listing nobody can go to (`PRIVATE` in quality.js: students only, invitation only) is held, not published as a class.
+- Shown only on its own day: from local midnight of the event's day in its own zone until its end, or the end of that day when it has none (`ingest/lib/classday.js` `classVisible`, one window constant). The map applies the rule with the visitor's clock when it loads the data; upcoming lists, the weekend page, the feeds, event pages, city-page listings and the posting kit leave a class out until its day.
+- On the map: a ticket-shaped marker instead of the pop-up marker; the card says "Class" and gives the ticket link when the source has one; the Show menu's Pop-ups count includes it on its day. It shows when "Classes and meetups" (kind `organizer`) is on.
+- The source schema has no `class` kind: a source that runs classes is an `organizer`.
 
 ## category
 

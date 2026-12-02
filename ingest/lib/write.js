@@ -6,7 +6,7 @@ import { SOCIAL_POST, postsFrom, postTimeOf } from "./extract.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { PLACEHOLDER_VENUE, tidyCity } from "./names.js";
-import { judge, hasSignal } from "./quality.js";
+import { judge, hasSignal, CLASS_KIND } from "./quality.js";
 import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
@@ -100,6 +100,9 @@ export function migrateEvent(e, source = null) {
   // kind and category come from the source; MATO finds with no source record are organizers, anything else unknown is a matcha pop-up.
   if (isMatoSource(e.source_id, source)) { m.kind = matoKind(e.title); m.category = "matcha"; }
   else { m.kind = source?.kind || e.kind || "popup"; m.category = source?.category || e.category || "matcha"; }
+  // An event the rules or a person tagged a class keeps it (the source's kind is the brand's, not this event's); a hand kind in
+  // data/overrides.json ({"kind": "popup", "why"}) is the way back.
+  if (e.kind === CLASS_KIND) m.kind = CLASS_KIND;
   // approx: drawn at the city's centre because no place was found (the geocoder's last resort); false for anything geocoded.
   m.approx = m.geocode_source === "none" && m.lat != null;
   // via: the reader of the reading (ingest/lib/validated.js); a record from before the field existed gets it from its fields, or null.

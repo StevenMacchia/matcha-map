@@ -437,7 +437,7 @@ test("ocr menus: the picture's drinks are the menu when the caption lists none; 
 // ---- round 4 ------------------------------------------------------------------------------------------------------------------
 import { notPopup, NOT_POPUP_WORDS } from "../ingest/lib/quality.js";
 
-test("cause 14: classes, fitness sessions and social events from finders are held; a vendor serving the public is a pop-up", () => {
+test("cause 14: classes, fitness sessions and social events from finders are kind class; a vendor serving the public is a pop-up", () => {
   // real titles of rows the accuracy-audit lane dropped (docs/ACCURACY.md, claude/accuracy-audit-6eae5f, rung 3)
   const notPopups = ["Peppermint Matcha Workshop at Ponderosa Branch", "Whisk & Bloom: The Art of Matcha Class ($24.99)", "Matcha 101 'Whisk & Sip'",
     "The Art of Matcha I A Founder- Led Tasting at LEEV", "Winter Japanese Tea Ceremony at KansoAn (Hokka Nichi Bei Kai) 12/13/2026", "Pilates & Matcha",
@@ -454,12 +454,30 @@ test("cause 14: classes, fitness sessions and social events from finders are hel
   assert.equal(notPopup({ title: "Design Matcha Demo", description: "making matcha for everyone who stops by" }), null);
   assert.equal(notPopup({ title: "Holiday market", description: "Matcha tasting booth from Kettl among 40 vendors" }), null);
   assert.equal(notPopup({ title: "Dream Tea NYC at FAD Market" }), null);
-  // the gate holds it (finder), a caption post is not judged by it, and a hand validation releases it
-  const cls = ev({ id: "cls1", title: "Matcha Making Class: Ugly Christmas Sweater Edition", source_id: "eventbrite:x", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x" });
-  assert.match(gateEvents([cls], { now: NOW }).held[0].reason, /not a pop-up \(class\)/);
-  assert.equal(gateEvents([{ ...cls, validated_by: "caption" }], { now: NOW }).publish.length, 1);
-  assert.equal(gateEvents([cls], { now: NOW, overrides: { cls1: { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x", why: "a market stall, checked" } } }).publish.length, 1);
+  // the gate publishes it as kind class (finder), a caption post is not judged by it, and a hand validation keeps its kind
+  const cls = ev({ id: "cls1", kind: "popup", title: "Matcha Making Class: Ugly Christmas Sweater Edition", source_id: "eventbrite:x", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x" });
+  const g = gateEvents([cls], { now: NOW });
+  assert.deepEqual([g.publish.length, g.held.length, g.publish[0].kind], [1, 0, "class"]);
+  assert.equal(gateEvents([{ ...cls, validated_by: "caption" }], { now: NOW }).publish[0].kind, "popup");
+  assert.equal(gateEvents([cls], { now: NOW, overrides: { cls1: { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x", why: "a market stall, checked" } } }).publish[0].kind, "popup");
   assert.ok(NOT_POPUP_WORDS.length > 10, "one list");
+});
+
+test("class kind (2026-12-02): the gate tags classes, holds private ones, applies hand kinds, and never publishes an unvalidated class", () => {
+  const fin = { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/y" };
+  const pil = ev({ id: "pil1", kind: "popup", title: "Pilates & Matcha", source_id: "eventbrite:y", ...fin });
+  const hall = ev({ id: "hall1", kind: "popup", title: "Littlefoot Matcha study hall", description: "free matcha, uncg students only", source_id: "ownsites:x", validated_by: "manual", validated_from: "https://x.example/find-us" });
+  const post = ev({ id: "post1", kind: "popup", title: "Matcha & Move at solidcore", source_id: "somebrand", validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/" });
+  const raw = ev({ id: "raw1", kind: "popup", title: "Matcha Making Workshop", source_id: "eventbrite:z", start: "2026-12-20T10:00:00-05:00", hold: HOLD.noValidator });
+  const ov = { post1: { kind: "class", why: "a fitness class with matcha after it" }, raw1: { kind: "class", why: "a ticketed class" } };
+  const g = gateEvents([pil, hall, post, raw], { now: NOW, overrides: ov });
+  assert.deepEqual(g.publish.map((e) => [e.id, e.kind]), [["pil1", "class"], ["post1", "class"]]);
+  assert.match(g.held.find((h) => h.event.id === "hall1").reason, /not open to the public \(students only\)/);
+  assert.equal(g.held.find((h) => h.event.id === "raw1").event.kind, "class", "a hand kind does not validate: still held");
+  // a hand kind needs a why and a known word; "popup" un-tags a class the words got wrong
+  assert.equal(gateEvents([post], { now: NOW, overrides: { post1: { kind: "class" } } }).publish[0].kind, "popup");
+  assert.equal(gateEvents([post], { now: NOW, overrides: { post1: { kind: "ticket", why: "x" } } }).publish[0].kind, "popup");
+  assert.equal(gateEvents([pil], { now: NOW, overrides: { pil1: { kind: "popup", why: "a market stall after all" } } }).publish[0].kind, "popup");
 });
 
 import { mergeDuplicateEvents, isDuplicate } from "../ingest/lib/dedupe.js";

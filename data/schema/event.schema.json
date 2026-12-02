@@ -82,9 +82,10 @@
             "venue",
             "tea-brand",
             "organizer",
-            "festival"
+            "festival",
+            "class"
           ],
-          "description": "Copied from the source. The site shows popup by default. See data/KINDS.md."
+          "description": "Copied from the source, except class: a ticketed class, workshop, tasting, fitness session or social event (ingest/lib/quality.js, a hand kind in data/overrides.json), shown only on its own day with a ticket marker. The site shows popup by default. See data/KINDS.md."
         },
         "category": {
           "enum": [

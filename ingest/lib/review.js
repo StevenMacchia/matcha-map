@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { eventId, NETWORKING } from "./write.js";
-import { judge } from "./quality.js";
+import { judge, CLASS_KIND } from "./quality.js";
 import { kmBetween } from "./geocode.js";
 import { tzFor, zonedIso, STATES } from "./tz.js";
 import { slugify } from "./sites/common.js";
@@ -195,7 +195,7 @@ export function promote(items, existing = [], { sources = [], now = new Date(), 
     if (Date.parse(c.end || c.start) < new Date(now).getTime() - 86400000) { stats.past++; continue; }
     const q = judge(c);
     if (!q.keep) { drop(q.reason); continue; }
-    if (q.kind || /kind:\s*class/i.test(String(i.notes || ""))) c.kind = "organizer"; // the schema's class kind (data/KINDS.md)
+    if (q.kind || /kind:\s*class/i.test(String(i.notes || ""))) c.kind = CLASS_KIND; // a class, shown on its day only (data/KINDS.md)
     const twin = out.find((o) => sameEvent(o, c));
     if (twin) { Object.assign(twin, mergeInto(twin, c)); stats.duplicates++; continue; }
     const e = existing.find((x) => sameEvent(x, c));

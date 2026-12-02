@@ -13,7 +13,7 @@
 // printed. The trust lane owns everything downstream (its validated(event) predicate, the publishers); this side writes the fields
 // and keeps anything unvalidated out of data/events.json (write.js gateEvents).
 import { SOCIAL_POST, findDates, refDate, postTimeOf } from "./extract.js";
-import { notPopup } from "./quality.js";
+import { notPopup, PRIVATE, CLASS_KIND } from "./quality.js";
 
 export const KINDS = ["caption", "ocr", "finder", "manual"];
 export const VFIELDS = ["validated_by", "validated_from", "validated_quote"];
@@ -41,7 +41,7 @@ export const HOLD = {
   ocrUnchecked: "date read from the picture without passing the OCR checks",
   pageFlag: "page item without the explicit-date reader's noRelative flag",
   captionNoDate: "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-  notPopup: "a class, fitness session or social event, not a pop-up",
+  notPublic: "not open to the public",
   pageLegacy: "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
   noValidator: "no validator for this source (not a post caption, an event finder or a cited hand entry)",
 };
@@ -222,10 +222,17 @@ export function legacyValidation(e, { source = null, spread = new Set() } = {}) 
 export function handValidation(ov) {
   return ov && typeof ov === "object" && KINDS.includes(ov.validated_by) && isUrl(ov.validated_from) ? makeValidation(ov.validated_by, ov.validated_from) : null;
 }
+// A hand kind in data/overrides.json: {"<id>": {"kind": "class", "why": "..."}} tags a row a class (a caption post the finder words do not
+// judge, a row a person read); {"kind": "popup"} (or any event kind) un-tags one the words got wrong. Needs a why; validation is untouched.
+export const EVENT_KINDS = ["popup", "cafe", "venue", "tea-brand", "organizer", "festival", CLASS_KIND];
+export function handKind(ov) {
+  return ov && typeof ov === "object" && EVENT_KINDS.includes(ov.kind) && String(ov.why || "").trim() ? ov.kind : null;
+}
 
 // gateEvents(events, {now, overrides}) -> {publish, held: [{event, reason}]}. A hand validation is applied first (it sets the fields on
 // that id and releases it, the way a drop removes one). Only a validated event is published; past events that are not validated are
-// dropped without a review entry (nobody can go to them).
+// dropped without a review entry (nobody can go to them). A class, fitness session or social event (quality.js NOT_POPUP_WORDS) is
+// published as kind "class" (shown only on its day, ingest/lib/classday.js); one nobody can go to (quality.js PRIVATE) is held.
 export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
   const publish = [], held = [];
   // A row that arrives with neither a validation nor a hold (written before the gate and passed in without readEvents) is classified
@@ -234,11 +241,13 @@ export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
   for (const e00 of events) {
     const e0 = isValidated(e00) || e00.hold ? e00 : { ...e00, ...legacyValidation(e00, { spread }) };
     const hand = handValidation(overrides[e0.id]);
-    const e = hand ? withValidation(e0, hand) : e0;
-    // A finder or hand-entered listing that is a class, a fitness session or a social event (quality.js NOT_POPUP_WORDS, accuracy-audit
-    // cause 14) is held for a person, validated or not: the date is printed, but it is not a pop-up. A hand validation still releases it.
-    const np = !hand && isValidated(e) && ["finder", "manual"].includes(e.validated_by) ? notPopup(e) : null;
-    if (np) { held.push({ event: e, reason: `${HOLD.notPopup} (${np})` }); continue; }
+    const e1 = hand ? withValidation(e0, hand) : e0;
+    // The finder words are read on finder and hand-entered listings (a brand's own post saying "class" is not judged by them: "our class
+    // sold out, catch us at the market"); a hand validation skips them, as a person checked the row; a hand kind wins over both.
+    const np = !hand && isValidated(e1) && ["finder", "manual"].includes(e1.validated_by) ? notPopup(e1) : null;
+    const kind = handKind(overrides[e0.id]) || (np ? CLASS_KIND : e1.kind);
+    if (np && PRIVATE.has(np) && kind === CLASS_KIND) { held.push({ event: e1, reason: `${HOLD.notPublic} (${np})` }); continue; }
+    const e = kind && kind !== e1.kind ? { ...e1, kind } : e1;
     if (isValidated(e)) { const o = { ...e }; delete o.hold; publish.push(o); continue; }
     const end = Date.parse(e.end || e.start) + (e.end ? 0 : 86400000);
     if (Number.isFinite(end) && end < new Date(now).getTime()) continue;
