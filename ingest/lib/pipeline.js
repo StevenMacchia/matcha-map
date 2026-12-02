@@ -11,6 +11,9 @@ import { readerOf, readerOfRaw } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
+// raw.ocr_menu in the event menu's shape, or [] (anything else is ignored).
+export const ocrMenuOf = (raw) => (Array.isArray(raw?.ocr_menu) ? [...new Set(raw.ocr_menu.filter((x) => typeof x === "string").map((x) => x.trim().toLowerCase()).filter((x) => x && x.length <= 40))].slice(0, 8) : []);
+
 // One RawItem -> geocode-ready candidates for a source.
 export async function itemToCandidates(raw0, source, now, handle) {
   // A post whose picture was read (ocr-menus lane, ingest/lib/ocr.js: raw.validation "ocr", raw.ocr_text the trusted lines of the
@@ -28,7 +31,10 @@ export async function itemToCandidates(raw0, source, now, handle) {
   const rich = richFields(raw0, source); // card fields from the caption as posted (the OCR lane hands menus over separately)
   const mato = isMatoSource(source.id, source);
   // Rule readings of the text win; a quote-checked model reading (llm.js) fills what they left empty.
-  const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || null, hours: rich.hours || c.hours || null, menu: rich.menu.length ? rich.menu : c.llm_menu || [] });
+  // The menu: the caption's own list first, then the drinks the post's picture prints (raw.ocr_menu, ocr-menus lane: lower case, at most
+  // 8 names of at most 40 characters, set only when the picture's drinks passed its checks), then a model reading.
+  const ocrMenu = ocrMenuOf(raw0);
+  const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || null, hours: rich.hours || c.hours || null, menu: rich.menu.length ? rich.menu : ocrMenu.length ? ocrMenu : c.llm_menu || [] });
   // via: the reader of this reading (ingest/lib/validated.js), from the raw item when it knows (Graph media, a paste), else from the fields.
   const viaRaw = readerOfRaw(raw, source);
   return cands.map((c) => { const o = { ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null }; o.via = viaRaw || readerOf(o); return o; });

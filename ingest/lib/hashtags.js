@@ -27,6 +27,7 @@ import { loadCities, findCity, EXTRA_CITIES } from "./cities.js";
 import { prettyHandle } from "./names.js";
 import { slug, loadHosts } from "./watchlist.js";
 import { warn, info } from "./log.js";
+import { createPostOcr, hashtagOcrReason } from "./ocr.js";
 
 export const FILE = "data/hashtags.json";
 const HOUR = 3600000, DAY = 86400000, WEEK = 7 * DAY;
@@ -664,7 +665,9 @@ export const funnelLine = (f) => `funnel: ${f.posts} posts, ${f.matcha} matcha, 
 // harvest({now, env, http, rate, room, file, wl, sources, events, dry}) -> {candidates, accounts, stats}
 //  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
 //  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
-export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool } = {}) {
+// The share of the post-picture caps the harvest may spend (ingest/lib/ocr.js POST_OCR is the account reads'): one picture a post.
+export const HASHTAG_OCR = { perRun: 10, runMs: 60000, perAccount: 1 };
+export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr } = {}) {
   const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {} };
   const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
   const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
@@ -687,6 +690,9 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   // Posts already attached to an event of a real source: that brand's own read owns them.
   const owned = new Set(events.filter((e) => !String(e.source_id).startsWith("hashtag:")).map((e) => shortcodeOf(e.posts?.instagram)).filter(Boolean));
   const seen = new Set(), candidates = [], accounts = [], added = new Set();
+  // Post pictures (ocr-menus lane, round 4): read inside the posts this harvest already has (media_url from recent_media and top_media), never
+  // a Graph call. postOcr: null turns it off, or a createPostOcr to share; WATCH_OCR=0 turns it off too.
+  const hashOcr = postOcr === null || env.WATCH_OCR === "0" ? null : postOcr || createPostOcr({ http: imageHttp, now: () => new Date(now), limits: HASHTAG_OCR });
 
   for (const tag of plan) {
     if (!room()) break;
@@ -738,6 +744,13 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       }
       if (a.place) funnel.place++;
       if (!a.item) continue;
+      // A post whose caption names no date, or whose place came from a hashtag or the account's home: its picture's date, place and drinks
+      // (raw.ocr_text, raw.ocr, raw.validation "ocr" only for a date the picture prints; raw.ocr_place; raw.ocr_menu). Video posts carry no
+      // picture here (hashtag media has no thumbnail field), so only photos and carousels are read.
+      if (hashOcr) {
+        const placeSoft = SOFT_PLACE.has(a.item.placeFrom);
+        await hashOcr.apply([a.item.raw], { home_city: a.item.source.home_city, home_state: a.item.source.home_state }, { reasonOf: (it, o) => hashtagOcrReason(it, { ...o, placeSoft }) }).catch(() => {});
+      }
       const { candidates: cs } = await processItems([a.item.raw], a.item.source, { now, handle: a.item.source.instagram });
       if (cs.length) funnel.dated++;
       const good = settle(cs, { now, placeFrom: a.item.placeFrom });
@@ -749,6 +762,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     recordYield(cfg, tag, { kept, accounts: fresh }, now);
     stats.kept += kept;
   }
+  if (hashOcr) { await hashOcr.close(); stats.ocr = hashOcr.stats; }
   if (!dry) saveConfig(cfg, file);
   info(`hashtags: ${stats.tags} read, ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
   info(funnelLine(funnel));
