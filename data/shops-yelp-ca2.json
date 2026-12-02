@@ -18,7 +18,8 @@
    "source_url": "https://chitchatla.com/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "tier": "shop"
+   "tier": "shop",
+   "chain": false
   },
   {
    "name": "Milli Matcha",
@@ -36,7 +37,8 @@
    "source_url": "https://millimatcha.com/location",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "tier": "shop"
+   "tier": "shop",
+   "chain": false
   },
   {
    "name": "Origin Lab Coffee & Matcha",
@@ -54,7 +56,8 @@
    "source_url": "https://originlabcoffee.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "tier": "shop"
+   "tier": "shop",
+   "chain": false
   },
   {
    "name": "Matcha Cafe Maiko",
@@ -73,7 +76,8 @@
    "read": "2026-11-23",
    "tier": "shop",
    "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
-   "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. "
+   "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. ",
+   "chain": true
   },
   {
    "name": "Eight Grams Matcha",
@@ -91,7 +95,8 @@
    "source_url": "https://www.8gramsmatcha.com/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "tier": "shop"
+   "tier": "shop",
+   "chain": false
   },
   {
    "name": "Matsu Matcha",
@@ -110,7 +115,8 @@
    "read": "2026-11-23",
    "confirmed_via": "own-site",
    "tier": "shop",
-   "notes": "Site prints Japanese Village Way; the street is Japanese Village Plaza Mall (OpenStreetMap lists Matsu Matcha at 107), Little Tokyo"
+   "notes": "Site prints Japanese Village Way; the street is Japanese Village Plaza Mall (OpenStreetMap lists Matsu Matcha at 107), Little Tokyo",
+   "chain": false
   },
   {
    "name": "Matsu Matcha",
@@ -128,7 +134,8 @@
    "source_url": "https://matsumatcha-usa.com/contact-us/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "tier": "shop"
+   "tier": "shop",
+   "chain": false
   },
   {
    "name": "Matsu Matcha",
@@ -146,7 +153,8 @@
    "source_url": "https://matsumatcha-usa.com/contact-us/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "tier": "shop"
+   "tier": "shop",
+   "chain": false
   }
  ]
 }

@@ -18,7 +18,8 @@
    "state": "PA",
    "zip": "19107",
    "website": "https://www.aokomatcha.com",
-   "source_url": "https://www.aokomatcha.com/location"
+   "source_url": "https://www.aokomatcha.com/location",
+   "chain": false
   },
   {
    "phone": null,
@@ -37,7 +38,8 @@
    "zip": "06820",
    "website": "https://www.zenchamatcha.com",
    "source_url": "https://www.zenchamatcha.com/",
-   "notes": "Site prints the address as Darien Commons; no hours printed."
+   "notes": "Site prints the address as Darien Commons; no hours printed.",
+   "chain": false
   },
   {
    "phone": null,
@@ -56,7 +58,8 @@
    "zip": "07307",
    "website": "https://janesmatcha.com",
    "source_url": "https://janesmatcha.com/pages/visit-our-tearoom",
-   "notes": "Tearoom; site lists no menu page."
+   "notes": "Tearoom; site lists no menu page.",
+   "chain": false
   },
   {
    "phone": null,
@@ -75,7 +78,8 @@
    "zip": "01604",
    "website": "https://sugimatcha.com",
    "source_url": "https://sugimatcha.com/",
-   "notes": "Site shows a \"Visit our location\" block with hours; no drink menu printed."
+   "notes": "Site shows a \"Visit our location\" block with hours; no drink menu printed.",
+   "chain": false
   },
   {
    "phone": null,
@@ -94,7 +98,8 @@
    "zip": null,
    "website": "https://coopertinematcha.com",
    "source_url": "https://coopertinematcha.com/",
-   "notes": "Started as a mobile cart in Nov 2025; site says visit in person at this address. No hours printed."
+   "notes": "Started as a mobile cart in Nov 2025; site says visit in person at this address. No hours printed.",
+   "chain": false
   },
   {
    "phone": "201-685-5378",
@@ -113,7 +118,8 @@
    "website": "https://www.matchacafe-maiko.com",
    "source_url": "https://www.matchacafe-maiko.com/store/index.html?country=usa&region=nj&target=usa-on-newjersey",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Site says call store for hours; a MapQuest listing flags it closed, own site shows it open.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "phone": null,
@@ -132,7 +138,8 @@
    "website": "https://www.matchacafe-maiko.com",
    "source_url": "https://www.matchacafe-maiko.com/store/index.html?country=usa&region=ny&target=ny-ta",
    "notes": "Held: the chain page lists hours and phone as TBA, so the Tangram store looks unopened. Site prints \"13333 39th Ave, Queens\" (Tangram store); phone TBA on site.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "phone": null,
@@ -151,7 +158,8 @@
    "zip": "19107",
    "website": "https://www.kyotomatcha.us",
    "source_url": "https://www.inquirer.com/food/kyo-matcha-philadelphia-open-20260831.html",
-   "notes": "Chain site prints no store addresses; Philadelphia Inquirer (Aug 2026) gives the address."
+   "notes": "Chain site prints no store addresses; Philadelphia Inquirer (Aug 2026) gives the address.",
+   "chain": true
   },
   {
    "phone": "443-275-2370",
@@ -170,7 +178,8 @@
    "zip": "21286",
    "website": "https://www.kyotomatcha.us",
    "source_url": "https://www.circleeast.com/directory/kyoto-matcha",
-   "notes": "Chain site prints no store addresses; the Circle East directory (Towson) lists it as Now Open."
+   "notes": "Chain site prints no store addresses; the Circle East directory (Towson) lists it as Now Open.",
+   "chain": false
   }
  ]
 }

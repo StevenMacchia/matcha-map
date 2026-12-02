@@ -1426,11 +1426,15 @@
     state.brands = out;
   }
 
+  // Chain cafés (Steven, 2026-12-01: "they CAN'T be chain cafés"): a café with matcha on the menu whose row says chain: true
+  // (tools/mark-chains.js) stays out of state.shops, so it is never drawn, listed, counted, nudged, paired or offered as
+  // Also nearby, and never tips the sparse-view rule; it stays in items, so a /?shop= link still opens its card.
   function buildShops(list) {
-    state.shops = (list || []).filter(function (s) { return isFinite(s.lat) && isFinite(s.lng) && s.name; }).map(function (s) {
-      var it = { kind: "s", key: "s:" + s.id, ll: [s.lat, s.lng], data: s, name: s.name, serves: s.tier === "serves" };
+    state.shops = [];
+    (list || []).filter(function (s) { return isFinite(s.lat) && isFinite(s.lng) && s.name; }).forEach(function (s) {
+      var it = { kind: "s", key: "s:" + s.id, ll: [s.lat, s.lng], data: s, name: s.name, serves: s.tier === "serves", chain: s.chain === true && s.tier === "serves" };
       items[it.key] = it;
-      return it;
+      if (!it.chain) state.shops.push(it);
     });
     pairAtShop();
   }
@@ -2768,7 +2772,7 @@
   // off), reached by a link, search or "Also nearby": its layer comes on for this visit so its pin stands under its card,
   // with the same quiet line and undo. Nothing is saved.
   function widenShop(it) {
-    if (visibleShops().indexOf(it) >= 0) return;
+    if (it.chain || visibleShops().indexOf(it) >= 0) return; // a chain café (a link to it) opens alone, its layer untouched
     var was = { shops: shopsOn, pick: servesPick };
     if (it.serves) pickServes(true); else shopsOn = true;
     syncShow(); refreshEvents(false);

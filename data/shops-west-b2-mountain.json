@@ -18,7 +18,8 @@
    "read": "2026-11-23",
    "confirmed_via": "own-site",
    "name": "Matcha Cafe Kyoto",
-   "notes": "Menu prints no prices."
+   "notes": "Menu prints no prices.",
+   "chain": false
   },
   {
    "address": "4940 S Yosemite St Ste E6B",
@@ -36,7 +37,8 @@
    "read": "2026-11-23",
    "confirmed_via": "own-site",
    "name": "The Sen Tea and Coffee House (DTC)",
-   "notes": "Hand-whisked ceremonial matcha from Uji, Yame and Shizuoka."
+   "notes": "Hand-whisked ceremonial matcha from Uji, Yame and Shizuoka.",
+   "chain": false
   },
   {
    "address": "2990 N Speer Blvd Unit 1",
@@ -54,7 +56,8 @@
    "read": "2026-11-23",
    "confirmed_via": "own-site",
    "name": "The Sen Tea and Coffee House (Highland)",
-   "notes": "Hand-whisked ceremonial matcha from Uji, Yame and Shizuoka."
+   "notes": "Hand-whisked ceremonial matcha from Uji, Yame and Shizuoka.",
+   "chain": false
   },
   {
    "address": "3400 South Jones Boulevard",
@@ -71,7 +74,8 @@
    "source_url": "https://urbanmatchastore.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "name": "Urban Matcha"
+   "name": "Urban Matcha",
+   "chain": false
   },
   {
    "address": "4545 Spring Mountain Rd Ste 109",
@@ -89,7 +93,8 @@
    "read": "2026-11-23",
    "name": "Matcha Cafe Maiko",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Store page says to call for current hours.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "address": "6925 S Buffalo Dr Unit 140",
@@ -107,7 +112,8 @@
    "read": "2026-11-23",
    "confirmed_via": "own-site",
    "name": "Nana's Green Tea Las Vegas",
-   "notes": "Site prints a placeholder phone and conflicting hours, so both are left blank."
+   "notes": "Site prints a placeholder phone and conflicting hours, so both are left blank.",
+   "chain": false
   },
   {
    "address": "7565 Norman Rockwell Lane Unit 120",
@@ -124,7 +130,8 @@
    "source_url": "https://neon.reviewjournal.com/?p=3332667",
    "read": "2026-11-23",
    "name": "Leev Matcha Atelier",
-   "notes": "No own site found; address and Instagram handle from the Review-Journal feature."
+   "notes": "No own site found; address and Instagram handle from the Review-Journal feature.",
+   "chain": false
   },
   {
    "address": "3075 E Ustick Rd Ste 120",
@@ -141,7 +148,8 @@
    "source_url": "https://idahonews.com/news/local/first-look-inside-nanas-green-tea-before-it-opens-in-meridian",
    "read": "2026-11-23",
    "name": "Nana's Green Tea Meridian",
-   "notes": "Press address (KTVB, opened summer 2026); chain site has no US store page."
+   "notes": "Press address (KTVB, opened summer 2026); chain site has no US store page.",
+   "chain": false
   },
   {
    "address": "457 E 300 S Suite D",
@@ -177,7 +185,8 @@
      "name": "Strawberry Fields of MATCHA",
      "price": "$7.50"
     }
-   ]
+   ],
+   "chain": false
   },
   {
    "address": "7173 S Redwood Rd Ste 101",
@@ -225,7 +234,8 @@
      "name": "Matcha Colada",
      "price": "$7.95"
     }
-   ]
+   ],
+   "chain": false
   },
   {
    "address": "1642 Alameda Blvd NW",
@@ -258,7 +268,8 @@
      "price": "$6.25"
     }
    ],
-   "notes": "Seasonal menu; chain menu page, not a per-store menu."
+   "notes": "Seasonal menu; chain menu page, not a per-store menu.",
+   "chain": false
   },
   {
    "address": "8405 Montgomery Blvd NE",
@@ -291,7 +302,8 @@
      "price": "$6.25"
     }
    ],
-   "notes": "Seasonal menu; chain menu page, not a per-store menu."
+   "notes": "Seasonal menu; chain menu page, not a per-store menu.",
+   "chain": false
   },
   {
    "address": "1131 University Blvd NE Ste A-B",
@@ -324,7 +336,8 @@
      "price": "$6.25"
     }
    ],
-   "notes": "Seasonal menu; chain menu page, not a per-store menu."
+   "notes": "Seasonal menu; chain menu page, not a per-store menu.",
+   "chain": false
   },
   {
    "address": "2300 Central Ave SE",
@@ -357,7 +370,8 @@
      "price": "$6.25"
     }
    ],
-   "notes": "Seasonal menu; chain menu page, not a per-store menu."
+   "notes": "Seasonal menu; chain menu page, not a per-store menu.",
+   "chain": false
   },
   {
    "address": "7600 Jefferson St NE",
@@ -390,7 +404,8 @@
      "price": "$6.25"
     }
    ],
-   "notes": "Seasonal menu; chain menu page, not a per-store menu."
+   "notes": "Seasonal menu; chain menu page, not a per-store menu.",
+   "chain": false
   }
  ]
 }

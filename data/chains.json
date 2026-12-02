@@ -1,0 +1,23 @@
+{
+ "about": "Hand-kept chain names for tools/mark-chains.js (Steven, 2026-12-01: cafés with matcha on the menu, but not chain cafés). A shop row is a chain when its normalised name equals one of `chains` or starts with it and a space, or when its normalised name has 8 or more rows in data/shops.json. `not_chains` lists normalised names the count rule must never flag (a common name shared by unrelated shops). Names are normalised the way the script's header says, so write them as they appear on the sign.",
+ "chains": [
+  "Starbucks",
+  "Dunkin'",
+  "Peet's Coffee",
+  "Dutch Bros",
+  "Caribou Coffee",
+  "Tim Hortons",
+  "7 Brew",
+  "Scooter's Coffee",
+  "The Coffee Bean & Tea Leaf",
+  "Gong cha",
+  "Kung Fu Tea",
+  "Sharetea",
+  "Chatime",
+  "Tiger Sugar",
+  "Happy Lemon",
+  "Teaspoon",
+  "Ding Tea"
+ ],
+ "not_chains": []
+}

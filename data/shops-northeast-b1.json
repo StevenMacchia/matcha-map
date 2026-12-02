@@ -18,7 +18,8 @@
    "source_url": "https://www.matchacafe-maiko.com/eng/store/index.html?country=usa&region=ma&target=ma-boston",
    "read": "2026-11-23",
    "notes": "Held 2026-11-23: all Maiko stores reported closed Nov 8 (Matcha Toko rebrand); see data/maiko-check-2026-11-23.json. Fenway store. Own store page says to call for current hours.",
-   "note": "Reported rebranding to Matcha Toko in some locations; check before you go"
+   "note": "Reported rebranding to Matcha Toko in some locations; check before you go",
+   "chain": true
   },
   {
    "name": "nana's green tea",
@@ -35,7 +36,8 @@
    "image_credit": null,
    "source_url": "https://nanasgreenteausa.com/boston",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "chain": false
   },
   {
    "name": "byChae",
@@ -53,7 +55,8 @@
    "source_url": "https://bychae.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Matcha truck turned Back Bay cafe; own site prints this address and these hours."
+   "notes": "Matcha truck turned Back Bay cafe; own site prints this address and these hours.",
+   "chain": false
   },
   {
    "name": "Mizu Matcha",
@@ -71,7 +74,8 @@
    "source_url": "https://bostonrestaurants.blogspot.com/2025/12/mizu-matcha-opens-in-bostons-back-bay.html",
    "read": "2026-11-23",
    "confirmed_via": "press+site",
-   "notes": "Address from press (Boston Restaurants blog, 2025-12-30); own site is a Boston matcha dessert shop but prints no street address."
+   "notes": "Address from press (Boston Restaurants blog, 2025-12-30); own site is a Boston matcha dessert shop but prints no street address.",
+   "chain": false
   },
   {
    "name": "Kyo Matcha",
@@ -89,7 +93,8 @@
    "source_url": "https://www.ubereats.com/store/kyo-matcha-boston-1010-beacon-street/4xDjqkRXWUqAgmFatMVxPA",
    "read": "2026-11-23",
    "confirmed_via": "press+site",
-   "notes": "Address from the store's delivery listing and press (What Now Boston: Brookline opened spring 2024); chain site has no store list."
+   "notes": "Address from the store's delivery listing and press (What Now Boston: Brookline opened spring 2024); chain site has no store list.",
+   "chain": true
   },
   {
    "name": "Kyo Matcha",
@@ -107,7 +112,8 @@
    "source_url": "https://order.online/store/-31450475",
    "read": "2026-11-23",
    "confirmed_via": "press+site",
-   "notes": "Squirrel Hill. Address from the store's ordering listing and OpenStreetMap; chain site has no store list."
+   "notes": "Squirrel Hill. Address from the store's ordering listing and OpenStreetMap; chain site has no store list.",
+   "chain": true
   },
   {
    "name": "Mikkusu Matcha Tea House",
@@ -125,7 +131,8 @@
    "source_url": "https://mikkusutea.com/pages/mikkusu-matcha-tea-house",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Lawrenceville; also known as Mosaic Leaf (mosaicleaf.com redirects here)."
+   "notes": "Lawrenceville; also known as Mosaic Leaf (mosaicleaf.com redirects here).",
+   "chain": false
   },
   {
    "name": "BLISS: Matcha and Beyond",
@@ -142,7 +149,8 @@
    "image_credit": null,
    "source_url": "https://www.ctbites.com/blog/2025/12/10/guide-to-the-matcha-shops-in-connecticut",
    "read": "2026-11-23",
-   "notes": "Held: no own website found (Instagram only, not fetched). CTbites guide lists it; address from delivery listings."
+   "notes": "Held: no own website found (Instagram only, not fetched). CTbites guide lists it; address from delivery listings.",
+   "chain": false
   },
   {
    "name": "Meccha Matcha",
@@ -159,7 +167,8 @@
    "image_credit": null,
    "source_url": "https://order.online/store/-31306211/",
    "read": "2026-11-23",
-   "notes": "Held: no own page for this store found; opened April 2024 per Pennsylvasia; listing status conflicting."
+   "notes": "Held: no own page for this store found; opened April 2024 per Pennsylvasia; listing status conflicting.",
+   "chain": false
   },
   {
    "name": "bōm dough",
@@ -208,7 +217,8 @@
    "source_url": "https://www.bomdough.com/matcha/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Brazilian cafe (Inman Square) with its own matcha menu page; prices are from-prices."
+   "notes": "Brazilian cafe (Inman Square) with its own matcha menu page; prices are from-prices.",
+   "chain": false
   },
   {
    "name": "bōm dough",
@@ -257,7 +267,8 @@
    "source_url": "https://www.bomdough.com/matcha/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Lechmere (Canal Park) cafe; same matcha menu as Inman Square."
+   "notes": "Lechmere (Canal Park) cafe; same matcha menu as Inman Square.",
+   "chain": false
   }
  ]
 }
