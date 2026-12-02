@@ -34,3 +34,9 @@ test("days our data already holds for the brand are not given again (accents and
   assert.equal(knownOnDay(existing, "Saiko Matcha Pop Up", "Raleigh", "2026-11-28"), false);
   assert.equal(knownOnDay(existing, "Saiko Matcha Pop Up", "Durham", "2026-11-27"), false);
 });
+
+test("a vendor roster paired with the page dates is not marked as finder-validated", async () => {
+  const { vendorEvents } = await import("../ingest/lib/sites/markets.js");
+  const r = vendorEvents(["Alma Matcha Bar"], [{ y: 2026, mo: 11, d: 28, time: null }], { name: "M", city: "Austin", state: "TX" }, "https://m.example/vendors");
+  assert.equal(r[0].validation, undefined);
+});
