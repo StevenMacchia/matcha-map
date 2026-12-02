@@ -12,17 +12,19 @@ All of it lives in `ingest/lib/sites/markets.js` (the `markets` site of `npm run
 | `ics` | An iCalendar feed (Trumba `.ics`, a Google Calendar `basic.ics`, an Events Calendar `?ical=1`): its matcha VEVENTs. | robots.txt + 1 request |
 | `citykit` | CityKit downtown sites (assets on ctycms.com / ctykit.com). The calendar page is drawn by script, but `/sitemap.xml` lists every event page at `/do/<slug>`, and the slug is the title. The `/do/` pages whose slug names matcha or hojicha (the last 8 in sitemap order) are read for `<h1>`, the `dldate`/`dltime` rows, the venue and street (or the full address in the map link), and an `@handle` the text prints. | robots.txt + sitemap + 1 per matcha page |
 | `geodir` | GeoDirectory event lists (Shop Local Raleigh, capture lane). | |
+| `localist` | Localist calendars (tourism boards, universities). Asked for matcha: `<origin>/api/2/events?keyword=matcha&days=180&pp=50`. | robots.txt + 1 request |
+| `dayroster` | A market page that prints each market day's own vendors under a dated heading ("SATURDAY'S VENDORS 12/5" with "Hours: 9am – 1pm"; "Weekend 1 — June 6 & 7, 2026"). A matcha vendor, by its name or the description line under it, gets that block's days and hours only. A season roster under a list of market dates ("Meet Our Winter Market Vendors") is not a dated block and gives nothing. | robots.txt + 1 per page |
 
 Rules every kind follows:
 
 - Only explicit dates the calendar prints (a structured start, or a dated row), from yesterday to 180 days ahead. No relative days.
-- A matcha word in the event title makes it a matcha event. Otherwise only a named matcha vendor in the text of a market-type event counts (title says market, fair, bazaar, flea or makers, or the text says vendors), as "<vendor> at <event>" on that event's day and hours; a passing mention ("a complimentary chai or matcha beverage", Ponce City Market's Chai & Chill) or a dish ("Matcha Brownies" in a cooking class) gives nothing.
+- A matcha word in the event title makes it a matcha event, and so does a sentence that says both pop-up and matcha ("Join us for a pop-up with @chachacup serving up matcha drinks"); an @handle the text prints is kept. Otherwise only a named matcha vendor in the text of a market-type event counts (title says market, fair, bazaar, flea or makers, or the text says vendors), as "<vendor> at <event>" on that event's day and hours; a passing mention ("a complimentary chai or matcha beverage", Ponce City Market's Chai & Chill) or a dish ("Matcha Brownies" in a cooking class) gives nothing.
 - The brand is the event's organizer when it is not the calendar's own organization, else the title (or the vendor). A vendor or title that is a known source's brand in the same state is credited to that source (Matcha Moo at a Chicago market goes to Matcha Moo Tea, @matchamootea), so no duplicate candidate is made.
 - Days our data already holds for the brand in that city are skipped (`knownOnDay`, which now passes over generic first words: "Matcha Moo" and "Matcha Mama" are different brands).
 - Every item of a `tec`, `ics`, `citykit` or `geodir` calendar carries `validation: "finder"` (written as `validated_by: "finder"` by the validation gate); the market roster pairing and Renegade are not marked.
 - Each calendar has its own small fetch budget (at most 10), so a 403 from one district's site does not stop the others; all calendars together take at most `CAL_CAP` (400) fetches a run (about 290 when no page is cached: robots.txt and one search per `tec` calendar, robots.txt, the sitemap and the matcha pages per `citykit` district), apart from the market pages' own 300.
 
-Tests: `test/markets-calendars.test.js`, with real answers and pages in `test/fixtures/calendars/` (Downtown Columbus and Choose Chicago and Ponce City Market search answers, a Downtown Raleigh sitemap excerpt, RiNo and Downtown Raleigh event pages).
+Tests: `test/markets-calendars.test.js`, with real answers and pages in `test/fixtures/calendars/` (Downtown Columbus and Choose Chicago and Ponce City Market search answers, a Downtown Raleigh sitemap excerpt, RiNo and Downtown Raleigh event pages, UT Dallas and Visit Plano Localist answers, Mill City, White Lotus and Falls Park market pages).
 
 ## Batch 1 (2026-12-01): the thin big metros, and every host calendar that already speaks The Events Calendar
 
@@ -65,6 +67,28 @@ Other metros wired from the host sweep: Raleigh, Cary, Durham (Lafayette Village
 The sweep of all 708 host rows finished: 37 more Events Calendar sites (downtown associations, farmers markets, arts districts and breweries in about 35 smaller cities, from Lee's Summit and Asheville to Santa Fe, Kirkland and Iowa City) and 9 more CityKit districts: Little Italy (San Diego), Downtown Chula Vista, Bellevue Downtown, Downtown Boulder, Downtown Fort Collins, Longmont, Rochester MN, On Broadway (Green Bay) and Downtown Bentonville. Downtown Akron runs CityKit but its sitemap lists no `/do/` pages, so it is not wired. Total now: 109 `tec`, 23 `citykit`.
 
 Read on 2026-12-01: no matcha event beyond batch 1's (the new districts' sitemaps name no matcha event yet). Host pages with a matcha vendor on a roster but no dated block (read by the host's own `website` row, not here): Falls Park Farmers Market, Sioux Falls (Third Day Matcha); Chula Vista Farmers Market (Suerte Coffee, "specialty coffee and matcha drinks"); White Lotus Market, Portland (Fuel Matcha); Mill City Farmers Market, Minneapolis.
+
+## Batch 3 (2026-12-01): the thin big metros past the downtowns, and the four vendor-list leads
+
+Four researchers went back to Chicago, Dallas-Fort Worth, Philadelphia and Phoenix for food halls, night markets, makers markets and Asian-American community calendars (62 finds, each read with the project fetcher). Wired 9: two Localist calendars that have printed matcha pop-ups (UT Dallas Comet Calendar: "Matcha Pop-Up at Chess Plaza" with Vive Matcha, Nov 10 2025; Visit Plano: Cha Cha Cup at Albion Fit, Feb 22 2026), Japan America Society of Chicago and of Dallas/Fort Worth, Visit Downtown Plano, Phoenix Food Festivals (the Nom Nom night markets in Mesa and Peoria), IN Wilmington (tec), and the Mill City and White Lotus markets (dayroster).
+
+The four vendor-list leads:
+
+| Market | Prints its own market days? | Wired | Today |
+|---|---|---|---|
+| Mill City Farmers Market, Minneapolis | Yes: a weekly list under "SATURDAY'S VENDORS 12/5", hours 9am to 1pm | dayroster | **Caphin Minneapolis (pandan, ube, matcha) on Sat Dec 5, 9:00 to 1:00, 750 S 2nd St (new)** |
+| White Lotus Market, Portland | Yes: per-weekend lists ("Weekend 3 — June 20 & 21, 2026": Fuel Matcha; MATCHAFE and Matchaempdx are listed too but their one-word names carry no matcha word the pipeline reads) | dayroster | 0 (the 2026 summer market is past; the next season's list will read the same way) |
+| Falls Park Farmers Market, Sioux Falls | Its winter dates, yes; but Third Day Matcha is on a season roster ("Meet Our Winter Market Vendors"), not on a day's list | no | 0 (not dated by the market) |
+| Chula Vista Farmers Market | "Open every Sunday 10:00 am - 2:00 pm" only, no dated days; and Suerte Coffee is a coffee vendor that also serves matcha | no | 0 |
+
+| Metro | Wired this batch | Skipped (why) | Matcha today |
+|---|---|---|---|
+| Chicago | Japan America Society of Chicago (tec) | Chicago Tea Festival (Shopify page; its 2026 vendor list names Wonderful Matcha, next festival Apr 10-11 2027, no dated block yet); Chicago Artisan Market, Handmade Market Chicago, Ginza Holiday, Wicker Park Bucktown Chamber (plain WordPress, no event shape); Argyle Night Market (GrowthZone page, 2026 vendors without matcha); Logan Square Farmers Market (Wix); Matcha Fest (national tour, Chicago date sold out, no event shape); Christkindlmarket (HTTP 403) | 0 new (Matcha Moo Tea's 10 Sundays from batch 1) |
+| Dallas-Fort Worth | UT Dallas, Visit Plano (localist); Visit Downtown Plano, Japan-America Society DFW (tec) | Good Local Markets (Squarespace; Element Matcha & Coffee is on its season vendor list, not a day's list); Asia Times Square (a directory: Meccha Matcha is a tenant, not an event); Lively Local Markets, Panda Fest (no vendor names); Fort Worth Botanic Garden Japanese festival (a tea ceremony, past); the Lower Greenville Underground Market (Instagram only) | 0 |
+| Philadelphia | IN Wilmington (tec) | Japan America Society of Greater Philadelphia (Cherry Blossom Festival food court listed Matcha Cafe Maiko in 2025 and 2026; the 2027 page does not exist yet); Philadelphia Christmas Village (booth list, no matcha); Punk Rock Flea (no vendor list); Headhouse Farmers Market (vendor list drawn by script); Dream Asia Food Festival (empty page) | 0 |
+| Phoenix | Phoenix Food Festivals (tec) | Arizona Matsuri (EventOn); Japanese Friendship Garden (Wix); Local Trade AZ (Squarespace); Chandler festival pages (vendor applications only); Neon Moon Market (HTTP 404) | 0 |
+
+Matcha evidence the researchers found outside any calendar we can read: Matcha Fest's Chicago local vendors (MatchaCita, Hawa, Chibi Bloom, Matcha Moo Tea, TARY); PhillyVoice on the Oct 8 2026 YeShi night market (Matcha Maiko, OneZo, Tea Do); Kissa Matcha at Asia Times Square (opened June 2026); Sayuri Asian Cuisine serving matcha at the JASDFW Otsukimi festival (Sep 26 2026). University calendars on Localist look like a channel of their own (the UT Dallas pop-up came from a student marketing club); a batch over the big metros' universities is the next candidate.
 
 ### Leads for a person (not written to data)
 
