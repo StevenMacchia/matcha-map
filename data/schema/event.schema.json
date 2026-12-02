@@ -471,6 +471,14 @@
           "type": "string",
           "maxLength": 80,
           "description": "The date as printed, when the rules read it from text (\"Dec 6\", \"12/5\"); absent for a finder's structured date, an OCR reading and the one-off classification of events held before the gate."
+        },
+        "source_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 320,
+          "description": "The words the event's date was read from (ingest/lib/extract.js textAround): the caption, page line or listing text around the date mention, at most 300 characters; null for a finder's structured date and for events stored before 2026-12-01. Kept so a person or a later check can read what printed the date (docs/VALIDATION.md)."
         }
       }
     }

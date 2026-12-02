@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-02T01:21:45.654Z",
+ "updated": "2026-12-02T01:41:46.083Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -8927,6 +8927,21 @@
    }
   },
   {
+   "id": "leev-matcha-atelier",
+   "brand": "Leev Matcha Atelier",
+   "source_id": "leev-matcha-atelier",
+   "city": "Las Vegas",
+   "state": "NV",
+   "status": "source",
+   "channels": {
+    "eventbrite": {
+     "value": "https://www.eventbrite.com/o/leev-matcha-atelier-121999834404",
+     "from": "data/sources.json",
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
    "id": "little-house-lattes",
    "brand": "Little House Lattes",
    "source_id": "little-house-lattes",
@@ -9036,6 +9051,21 @@
     },
     "https://littlefootmatcha.com/pages/find-us": {
      "status": 200,
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "love-matcha",
+   "brand": "Love Matcha",
+   "source_id": "love-matcha",
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "source",
+   "channels": {
+    "eventbrite": {
+     "value": "https://www.eventbrite.com/o/love-matcha-120877069684",
+     "from": "data/sources.json",
      "checked": "2026-12-02"
     }
    }
@@ -14201,6 +14231,21 @@
    }
   },
   {
+   "id": "the-peoples-matcha",
+   "brand": "The People's Matcha",
+   "source_id": "the-peoples-matcha",
+   "city": "Santa Clara",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "eventbrite": {
+     "value": "https://www.eventbrite.com/o/the-peoples-matcha-121252320178",
+     "from": "data/sources.json",
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
    "id": "the-point-davis",
    "brand": "The Point",
    "source_id": "the-point-davis",
@@ -15318,6 +15363,21 @@
    "read": {
     "https://www.meetup.com/new-york-matcha-club/": {
      "status": 200,
+     "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "xochi-matcha-wellness",
+   "brand": "Xochi Matcha + Wellness",
+   "source_id": "xochi-matcha-wellness",
+   "city": "Overland Park",
+   "state": "KS",
+   "status": "source",
+   "channels": {
+    "eventbrite": {
+     "value": "https://www.eventbrite.com/o/xochi-matcha-wellness-122021394274",
+     "from": "data/sources.json",
      "checked": "2026-12-02"
     }
    }

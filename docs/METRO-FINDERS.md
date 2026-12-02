@@ -12,6 +12,7 @@ All of it lives in `ingest/lib/sites/markets.js` (the `markets` site of `npm run
 | `ics` | An iCalendar feed (Trumba `.ics`, a Google Calendar `basic.ics`, an Events Calendar `?ical=1`): its matcha VEVENTs. | robots.txt + 1 request |
 | `citykit` | CityKit downtown sites (assets on ctycms.com / ctykit.com). The calendar page is drawn by script, but `/sitemap.xml` lists every event page at `/do/<slug>`, and the slug is the title. The `/do/` pages whose slug names matcha or hojicha (the last 8 in sitemap order) are read for `<h1>`, the `dldate`/`dltime` rows, the venue and street (or the full address in the map link), and an `@handle` the text prints. | robots.txt + sitemap + 1 per matcha page |
 | `geodir` | GeoDirectory event lists (Shop Local Raleigh, capture lane). | |
+| `eventpages` | A market organizer whose list page links one page per market: the market's printed days and hours, its place, and vendor cards; a vendor whose name or own description says it serves matcha gets those days only. | robots.txt + list + 1 per market page (at most 12) |
 | `localist` | Localist calendars (tourism boards, universities). Localist's robots.txt disallows its full-text search (`Disallow: /*/search`), and the list's `keyword=` matches tags only, so two reads: `<origin>/api/2/events?keyword=matcha&days=180&pp=50`, and the plain list of the next 21 days, `<origin>/api/2/events?days=21&pp=100&page=N` (up to 3 pages; a big university prints 110 to 460 events in 21 days), filtered here for matcha. | robots.txt + 2 to 4 requests |
 | `dayroster` | A market page that prints each market day's own vendors under a dated heading ("SATURDAY'S VENDORS 12/5" with "Hours: 9am – 1pm"; "Weekend 1 — June 6 & 7, 2026"). A matcha vendor, by its name or the description line under it, gets that block's days and hours only. A season roster under a list of market dates ("Meet Our Winter Market Vendors") is not a dated block and gives nothing. | robots.txt + 1 per page |
 
@@ -117,6 +118,50 @@ Four researchers covered the remaining big metros (87 finds, each read with the 
 
 What this round says: outside the platform-shaped calendars, the matcha pop-ups the researchers could find were announced by brands, news and listings blogs, not by a calendar that prints them on their own day. The readable channel now covers 174 calendars; the next yield is more likely from the market organizers' per-day vendor lists (Mill City's shape) than from more city calendars.
 
-### Leads for a person (not written to data)
+## Batch 5 (2026-12-01): night markets, makers and holiday markets, food halls in the 25 largest metros
+
+Two researchers read the vendor lists and December days of 50 markets open in the next 30 days (holiday and winter markets, night markets, makers and flea markets, indoor farmers markets, food halls), and classified each list: per-day, per-weekend, per-event (one page per market date), season-fixed, season-roster, or none. A matcha vendor is dated only from a per-day, per-weekend or per-event list, on that market's own printed days and hours.
+
+New reader, kind `eventpages`: a market organizer's list page links one page per market; each market page prints its days and hours at the top ("Saturday, December 5 — 11am–5pm"), its place, then vendor cards (name, description, link labels). A vendor counts when its name says matcha, or when the opening words of its own description say it serves matcha; a chocolatier with a matcha fudge flavor further down does not. (`findTime` reads "December 5 — 11am–5pm" as 5 to 11; the reader reads the hours after the date.) Wired: Vibe Artisan Markets (Austin, Houston, Denver, San Francisco).
+
+| Market (metro) | List type | Matcha vendor | Matcha vendor-days, Dec 1 to 31 |
+|---|---|---|---|
+| Holiday Vibe Market, Distribution Hall (Austin) | per-event | slo burn collective ("a specialty coffee and matcha concept") | **2 (Sat Dec 5 and Sun Dec 6, 11am to 5pm), new, wired** |
+| Holiday Vibe Market, Pier 27 (San Francisco) | per-event | none | 0 (Dec 12 and 13) |
+| SoWa Christmas Market (Boston) | season-roster (Nov 20 to Dec 27, no per-day list) | Lucy and Jane Matcha | 0: not dated by the market (a lead: the vendor's own posts may give its days) |
+| Columbus Circle Holiday Market (New York) | Urbanspace vendor map drawn by script | Dream Tea NYC ("holiday sets, matcha, exclusive tea blends"), from a craft-map snippet whose page answered 429 | 0: not readable |
+| Occidental Flea Market (Seattle) | no market list found | Tsukime Matcha, on its own pop-ups page (Sat Dec 12, 12 to 1pm) | 0 here: a brand's own page is the own-sites reader's channel |
+| DowntownDC Holiday Market, Armadillo Christmas Bazaar (Austin), Porter Flea (Nashville), Camp North End Mistletoe Market (Charlotte), OKC Sparkle, Indiana Statehouse Holiday Market, Christmas Village and Made in Philadelphia, Reading Terminal, Liberty Public Market (San Diego), Mesa Night Market, Queens Night Market vendor page | season-fixed or season-roster, read in full | none with matcha | 0 |
+| 626 Night Market (next May 2027), Queens Night Market (April 2027), Smorgasburg NYC (closed for the season) | | | 0 (out of season) |
+| Christkindlmarket Chicago, Grand Central Holiday Fair | | | HTTP 403 |
+| Seattle Christmas Market, Urbanspace markets | drawn by script | | not readable |
+
+Every reader together now gives **9 matcha vendor-days in the next 30 days, all marked `validation: "finder"`**: Matcha Moo Tea at Wicker Park's Indoor Farmer's Market, Chicago (Dec 6, 13, 20, 27; Choose Chicago), slo burn collective at the Holiday Vibe Market, Austin (Dec 5, 6), Caphin Minneapolis at Mill City Farmers Market (Dec 5), the Chai and Matcha Class at Plum's Cooking Company, Sioux Falls (Dec 6), and Saiko Matcha House at Holidays at the Hollow, Raleigh (Dec 4; capture lane). Six more Matcha Moo Sundays fall in January to March.
+
+## Summary of the lane (2026-12-01, five batches; the calendar sweep stops here)
+
+What the readers cover: 175 calendars and market organizers in `markets.js`: 120 The Events Calendar sites (asked for matcha through their own search API), 24 CityKit downtowns (their sitemaps' `/do/` pages), 27 Localist calendars (25 universities, Visit Plano, UT Dallas: tag query plus the 21-day list), 2 per-day vendor lists (Mill City, White Lotus), 1 market organizer (Vibe Artisan Markets), Shop Local Raleigh (GeoDirectory). About 470 fetches a run with a cold cache, under `CAL_CAP` 600. Every item carries `validation: "finder"`.
+
+What yields:
+- A market's own per-day, per-weekend or per-event vendor list. Four of the nine vendor-days come from these (Mill City, Vibe Market Austin, Shop Local Raleigh's market page), and they are the most exact: the market prints the vendor, the day and the hours together.
+- A city tourism calendar that repeats a market's vendor line in each date's listing (Choose Chicago: Matcha Moo, 10 Sundays). Exact, but the calendar's claim for every week, not a per-week list.
+- Calendars that do print matcha pop-ups when there are some: the CityKit downtowns (past listings in Phoenix, Indianapolis, Memphis, Denver, Raleigh), Kendall Center's weekly Matcha Meetup (Aug to Oct 2026), UT Dallas and Visit Plano. Cheap to keep reading; most weeks they give nothing.
+
+What does not yield:
+- Downtown association, university and tourism calendars as a whole: apart from Choose Chicago, the 170 or so wired give one matcha event in the window between them (the Sioux Falls class).
+- Season rosters (SoWa, Falls Park, Good Local Markets): a matcha vendor is listed, but no day is; by the rule they give nothing.
+- Squarespace (robots.txt disallows `?format=json` and `?format=ical`), script-drawn vendor maps (Urbanspace, Seattle Christmas Market, 626 Night Market), Simpleview tourism sites, Wix, EventOn, Modern Events Calendar, GrowthZone. And most pop-ups are announced only on Instagram, Luma or Eventbrite: four rounds of metro researchers found matcha pop-ups mostly in news pages and listings blogs, not on a calendar that prints them on their own day.
+
+## Leads a person should follow
+
+Ordered by how many dated matcha vendor-days each could give.
+
+1. Season-roster markets with a matcha vendor: ask the vendor or read its own posts for its days. Lucy and Jane Matcha at the SoWa Christmas Market, Boston (to Dec 27); Third Day Matcha at the Falls Park winter market, Sioux Falls (Dec 9, Dec 19 and on); Element Matcha & Coffee at Good Local Markets, Dallas (White Rock, Saturdays to Dec 20); Dream Tea NYC at Columbus Circle (if its page can be read).
+2. Brands that publish their own pop-up schedule: Tsukime Matcha (Seattle, tsukimematcha.com/popups: Occidental Flea Market, Dec 12), HerCafe (Kansas City, Saturday Overland Park Farmers Market), Mott Cha (Nashville, its own Events Calendar is wired). The own-sites reader can take the first two if they are sources.
+3. Annual festivals whose next vendor list will name matcha: Chicago Tea Festival (Wonderful Matcha, Apr 10-11 2027), the Japan America Society of Greater Philadelphia Cherry Blossom Festival food court (Matcha Cafe Maiko, 2025 and 2026), Asian Night Market Memphis (Matcha Moment, Sept), Uwajimaya Natsu Matsuri (July), Tucson Asian Night Market (presented by Matcha.com, May), 626 Night Market and Queens Night Market (spring), White Lotus Market (summer: Fuel Matcha, MATCHAFE, Matchaempdx; the one-word names need a person to add the brands).
+4. Handles printed on calendars that our data lacks: @groundedindy (Indianapolis), @themanewildling (Memphis), @chachacup (Plano; the Visit Plano reader keeps it on the event).
+5. Matcha seen only in news or blogs (a person can find each brand's own channel): For the Love of Matcha (Oakland markets), Nana's Green Tea at the Las Vegas Asian Lantern Festival, HQ Coffee & Matcha and Tala Matcha (Tulsa), Whisk Collective Matcha (Albuquerque), Dimatchai (DC FreshFarm), Shogun Matcha (Atlanta), Prosperitea (San Diego), Cafe 86 (Seattle), Comeback Coffee (Memphis), Kissa Matcha and Meccha Matcha (Asia Times Square, Grand Prairie).
+
+### Earlier leads (batches 1 to 4, not written to data)
 
 Handles printed on these calendars that our data lacks: @groundedindy (Indianapolis, the Lucky Maeve's pop-up host) and @themanewildling (Memphis, Matcha Mornings). Matcha evidence the researchers found outside any calendar: Tock pages of Norikase x Cafecito matcha pop-ups (Jacksonville), MatchaFest PHX on Discotech (Oct 17, 2026), Mira Matcha at Pearl's markets (San Antonio), Element Matcha & Coffee at White Rock Farmers Market (Dallas, on ma.to).

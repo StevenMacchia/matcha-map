@@ -21,7 +21,7 @@ export const SAME_KM = 0.3;
 export const PROMOTE = new Set(["confirmed", "likely"]);
 const CONF = ["unsure", "likely", "confirmed"];
 
-export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "via", "evidence", "hours", "pay", "notes", "validated_by", "validated_from", "validated_quote", "hold"];
+export const ITEM_FIELDS = ["brand", "handle", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "zip", "lat", "lng", "approx", "source_id", "kind", "source_url", "posts", "menu", "price", "description", "image_url", "confidence", "extracted_by", "via", "evidence", "hours", "pay", "notes", "validated_by", "validated_from", "validated_quote", "source_text", "hold"];
 
 const isUrl = (u) => /^https?:\/\//.test(u || "");
 export const arr = (x) => (Array.isArray(x) ? x : x === undefined || x === null || x === "" ? [] : [x]);
@@ -161,7 +161,7 @@ export function toCandidate(i, sources = []) {
     posts: i.posts || null, menu: arr(i.menu).length ? arr(i.menu).map((m) => String(m).toLowerCase().slice(0, 40)).slice(0, 8) : [], price: i.price || null,
     description: i.description ? String(i.description).slice(0, 200) : null, image_url: i.image_url || null,
     evidence: [...new Set([source_url, ...arr(i.evidence)].filter(isUrl))], hours: i.hours || null, pay: i.pay || null,
-    keepCoords: ll, ...itemValidation(i, source_url),
+    keepCoords: ll, ...itemValidation(i, source_url), source_text: i.source_text ? String(i.source_text).slice(0, 320) : null,
   };
   if (!isValidated(c)) c.hold = i.hold || "no validator for this item (a crawler find with no event finder behind it)";
   if (c.end && Date.parse(c.end) < Date.parse(c.start)) c.end = null;

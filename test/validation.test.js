@@ -128,7 +128,10 @@ import { writeEvents, readEvents } from "../ingest/lib/write.js";
 import { gateEvents, legacyValidation, spreadPosts, descriptionDates } from "../ingest/lib/validate.js";
 import { promote, readReview, unsureTable } from "../ingest/lib/review.js";
 
-const ev = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-matcha", kind: "popup", category: "matcha", title: "Some Matcha pop-up", start: "2026-12-06T10:00:00-05:00", end: null, tz: "America/New_York", all_day: false, venue: "The Market", address: "", city: "Raleigh", state: "NC", country: "US", confidence: "likely", status: "upcoming", extracted_by: "rule", source_url: "https://www.instagram.com/p/abc/", first_seen: "2026-11-30T12:00:00Z", last_seen: "2026-11-30T12:00:00Z", ...o });
+const ev0 = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-matcha", kind: "popup", category: "matcha", title: "Some Matcha pop-up", start: "2026-12-06T10:00:00-05:00", end: null, tz: "America/New_York", all_day: false, venue: "The Market", address: "", city: "Raleigh", state: "NC", country: "US", confidence: "likely", status: "upcoming", extracted_by: "rule", source_url: "https://www.instagram.com/p/abc/", first_seen: "2026-11-30T12:00:00Z", last_seen: "2026-11-30T12:00:00Z", ...o });
+// A stored brand post keeps the words of its date (source of the legacy caption check): the default first line prints the row's own day.
+const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ev = (o = {}) => { const e = ev0(o); if (!("description" in o)) e.description = `Pop-up ${MON3[+e.start.slice(5, 7) - 1]} ${+e.start.slice(8, 10)}`; return e; };
 
 test("the gate publishes only validated events and holds the rest with the reason", () => {
   const ok = ev({ id: "a", validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/" });
@@ -378,4 +381,150 @@ test("cause 8: an event page that no longer prints a held row's day removes that
   assert.equal(r.stats.moved, 1);
   // a page not read this run leaves its rows alone
   assert.equal(mergeEvents([{ ...old, title: "Matcha & Movement with Tea" }], [], { now: NOW }).events.length, 1);
+});
+
+// ---- round 3 (accuracy-audit causes 9, 12, 13; ocr-menus rung 4) -----------------------------------------------------------------
+import { report } from "../tools/validation-report.js";
+import { textAround } from "../ingest/lib/extract.js";
+
+test("cause 12: a stored brand post is caption only when its kept text prints the day", () => {
+  // the real first line of the Shōgun post (accuracy-audit): it names the month, not the day
+  const shogun = ev({ source_id: "shogun-matcha", source_url: "https://www.instagram.com/p/Dgajo4iHc5f/", start: "2026-12-06T00:00:00-05:00", description: "DECEMBER WITH SHŌGUN MATCHA" });
+  assert.equal(legacyValidation(shogun).hold, HOLD.captionNoDate);
+  const vegan = ev({ source_id: "tucson-vegan", start: "2026-12-05T00:00:00-07:00", tz: "America/Phoenix", description: "We’re so excited to be joining Vegan Night this December 5th!" });
+  assert.deepEqual(legacyValidation(vegan), { validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/", validated_quote: "December 5th" });
+  // the stored source text (kept since 2026-12-01) counts as well as the first line
+  assert.equal(legacyValidation({ ...shogun, source_text: "Dec 6 we are at Momoko Mart 11-2" }).validated_by, "caption");
+  // a hand entry that cites the post is still the person's call
+  assert.equal(legacyValidation({ ...shogun, extracted_by: "sweep" }).validated_by, "caption");
+});
+
+test("cause 9: every reading keeps the words its date was read from", () => {
+  const [c] = extract(post("Catch us Dec 6 at @themarket, 10am-2pm"), { source: BRAND, now: NOW });
+  assert.equal(c.source_text, "Catch us Dec 6 at @themarket, 10am-2pm");
+  const long = "x ".repeat(200) + "Pop-up Dec 6 at Bean Cafe 10am-2pm " + "y ".repeat(200);
+  const g = findDates(long, refOf(NOW, "America/New_York"))[0];
+  const t = textAround(long, g);
+  assert.ok(t.length <= 300 && t.includes("Pop-up Dec 6 at Bean Cafe"), t);
+  assert.equal(clean({ ...c, ...validationFor(post("x"), BRAND, c) }).source_text, c.source_text, "the writer keeps it");
+  const [h] = extract({ source_url: "https://ma.to/event/x", text: "x", hints: { start: "2026-12-06T10:00:00-05:00", city: "Raleigh", state: "NC" } }, { source: {}, now: NOW });
+  assert.equal(h.source_text, null, "a finder's structured date has no text");
+});
+
+test("cause 13: the report applies the hand validations in overrides.json", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "report-"));
+  const held = ev({ id: "rep-hashtag1", source_id: "hashtag:thewoodlandstx", source_url: "https://www.instagram.com/p/DgYr9EMlArQ/", start: "2026-12-05T00:00:00-06:00", venue: "", description: "We are back on December 5th at solidcore The Woodlands" });
+  fs.writeFileSync(path.join(dir, "events.json"), JSON.stringify({ events: [held] }));
+  assert.equal(report({ dataDir: dir, now: NOW }).held.length, 1);
+  fs.writeFileSync(path.join(dir, "overrides.json"), JSON.stringify({ "rep-hashtag1": { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgYr9EMlArQ/", why: "date and place in the caption" } }));
+  const r = report({ dataDir: dir, now: NOW });
+  assert.equal(r.held.length, 0);
+  assert.deepEqual(r.publish.map((e) => [e.id, e.validated_by]), [["rep-hashtag1", "caption"]]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("ocr menus: the picture's drinks are the menu when the caption lists none; the caption's list wins", async () => {
+  // the drinks of the ocr-menus lane's fixture (matcha-darlin-drinks.jpg, commit 70e41814e)
+  const ocr_menu = ["classic cowgirl matcha latte", "strawberry matcha dream", "golden cowgirl matcha latte"];
+  const [a] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market! Swipe for the menu", { ocr_menu }), BRAND, NOW, "somematcha");
+  assert.deepEqual(a.menu, ocr_menu);
+  const [b] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market! Menu: strawberry matcha, ube latte", { ocr_menu }), BRAND, NOW, "somematcha");
+  assert.deepEqual(b.menu, ["strawberry matcha", "ube latte"]);
+  const [c] = await itemToCandidates(post("Pop-up Dec 6 at Long An Market!", { ocr_menu: ["A Very Long Drink Name That Goes On And On Past Forty", 7, " Hojicha Latte "] }), BRAND, NOW, "somematcha");
+  assert.deepEqual(c.menu, ["hojicha latte"], "only names in the menu shape");
+});
+
+// ---- round 4 ------------------------------------------------------------------------------------------------------------------
+import { notPopup, NOT_POPUP_WORDS } from "../ingest/lib/quality.js";
+
+test("cause 14: classes, fitness sessions and social events from finders are held; a vendor serving the public is a pop-up", () => {
+  // real titles of rows the accuracy-audit lane dropped (docs/ACCURACY.md, claude/accuracy-audit-6eae5f, rung 3)
+  const notPopups = ["Peppermint Matcha Workshop at Ponderosa Branch", "Whisk & Bloom: The Art of Matcha Class ($24.99)", "Matcha 101 'Whisk & Sip'",
+    "The Art of Matcha I A Founder- Led Tasting at LEEV", "Winter Japanese Tea Ceremony at KansoAn (Hokka Nichi Bei Kai) 12/13/2026", "Pilates & Matcha",
+    "December 2026 Spicy Sculpt with Goldies x Energi", "Mats & Matcha", "SELF-CARE SOCIAL: YOGA + MATCHA", "Matcha & Mahjong",
+    "Matcha & Matches: A Friendship Speed Dating Experience", "Matcha Mornings - Founder + Investor Meetup", "Worship Night: Matcha + Mercy",
+    "LA Dog Moms Holiday Brunch & Social", "Littlefoot Matcha: Matcha & Make at The Dollhouse by Busy Vintage", "Littlefoot Matcha study hall at the UNCG Alumni Center",
+    "MERRY MATCHA MAKINGG", "Movement & Matcha at Kinfolk Coffee: The Biweekly Flow"];
+  for (const title of notPopups) assert.ok(notPopup({ title }), title);
+  // a fitness session stays one with a vendor market added (its real descriptions)
+  assert.equal(notPopup({ title: "The Pilates Social: Holiday Edition", description: "A women-only holiday morning of mat Pilates, B12 shots, a coffee and matcha bar, gifting and a vendor market." }), "pilates");
+  assert.equal(notPopup({ title: "Miles & Matcha", description: "5-mile run in 10–12 min/mile pace groups and a Hot Girl Walk group." }), "run club");
+  // pop-ups the audit kept
+  assert.equal(notPopup({ title: "Chelsea New Year Pop-Up Shop | Matcha Tasting, Treats & Local Makers" }), null, "a pop-up shop of makers");
+  assert.equal(notPopup({ title: "Design Matcha Demo", description: "making matcha for everyone who stops by" }), null);
+  assert.equal(notPopup({ title: "Holiday market", description: "Matcha tasting booth from Kettl among 40 vendors" }), null);
+  assert.equal(notPopup({ title: "Dream Tea NYC at FAD Market" }), null);
+  // the gate holds it (finder), a caption post is not judged by it, and a hand validation releases it
+  const cls = ev({ id: "cls1", title: "Matcha Making Class: Ugly Christmas Sweater Edition", source_id: "eventbrite:x", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x" });
+  assert.match(gateEvents([cls], { now: NOW }).held[0].reason, /not a pop-up \(class\)/);
+  assert.equal(gateEvents([{ ...cls, validated_by: "caption" }], { now: NOW }).publish.length, 1);
+  assert.equal(gateEvents([cls], { now: NOW, overrides: { cls1: { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/x", why: "a market stall, checked" } } }).publish.length, 1);
+  assert.ok(NOT_POPUP_WORDS.length > 10, "one list");
+});
+
+import { mergeDuplicateEvents, isDuplicate } from "../ingest/lib/dedupe.js";
+
+test("cause 15: one event read from several sources is one row; the finder row is kept with the others' evidence", () => {
+  // the audit's duplicate pairs, with the fields stored on 2026-12-01 (drop, keep)
+  const row = (o) => ({ status: "upcoming", confidence: "likely", tz: "America/New_York", evidence: [o.source_url], approx: false, all_day: false, ...o });
+  const pairs = [
+    [row({ id: "8b82fe5f7ab1", source_id: "dallas-matcha-club", brand: "Dallas Matcha Club", start: "2026-12-06T00:00:00-06:00", all_day: true, venue: "", address: "", city: "Dallas", state: "TX", lat: 32.7933, lng: -96.7665, approx: true, source_url: "https://www.instagram.com/p/DgWGsWlIEz-/" }),
+      row({ id: "3e8aec84ccfb", source_id: "dallas-matcha-club", brand: "Dallas Matcha Club", start: "2026-12-06T15:00:00-06:00", venue: "La Souq", address: "150 W Main St Ste 900", city: "Richardson", state: "TX", lat: 32.950751, lng: -96.7318, source_url: "https://luma.com/dmc-la-souq", validated_by: "finder", validated_from: "https://luma.com/dmc-la-souq" })],
+    [row({ id: "ceaa6e572abf", source_id: "dream-tea-nyc", brand: "Dream Tea NYC", start: "2026-12-05T00:00:00-05:00", all_day: true, venue: "", address: "190 Court", city: "New York", state: "NY", lat: 43.242266, lng: -77.611829, source_url: "https://www.eventbrite.com/e/a" }),
+      row({ id: "b66a73e2858b", source_id: "dream-tea-nyc", brand: "Dream Tea NYC", start: "2026-12-05T11:00:00-05:00", venue: "190 Court St", address: "190 Court", city: "Brooklyn", state: "NY", lat: 40.595173, lng: -73.932217, source_url: "https://www.eventbrite.com/e/b", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/b" })],
+    [row({ id: "9ca3c90258d2", source_id: "celeste-matcha-haven", brand: "Celeste Matcha Haven", start: "2026-12-05T10:00:00-05:00", venue: "", address: "810 King St", city: "Washington", state: "DC", lat: 38.9042, lng: -77.0165, source_url: "https://www.instagram.com/p/DgavY5kJuyB/" }),
+      row({ id: "26d8e71c0024", source_id: "celeste-matcha-haven", brand: "Celeste Matcha Haven", start: "2026-12-05T10:00:00-05:00", venue: "Sephora Old Town Alexandria", address: "", city: "Washington", state: "VA", lat: 36.740236, lng: -81.942167, source_url: "https://ma.to/event/celeste-sephora", validated_by: "finder", validated_from: "https://ma.to/event/celeste-sephora" })],
+    [row({ id: "45475a09eeec", source_id: "muracha", brand: "Muracha", start: "2026-12-12T11:00:00-05:00", venue: "Bella Cucina", address: "288 Buckhead Avenue, Atlanta, GA 30305", city: "Atlanta", state: "GA", lat: 33.838303, lng: -84.378234, source_url: "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026", validated_by: "manual", validated_from: "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026" }),
+      row({ id: "c49ef320b364", source_id: "eventbrite:bella-cucina", brand: "Bella Cucina", start: "2026-12-12T00:00:00-05:00", all_day: true, venue: "Bella Cucina", address: "288 Buckhead Avenue", city: "Atlanta", state: "GA", lat: 33.838296, lng: -84.37842, source_url: "https://www.eventbrite.com/e/muracha", validated_by: "finder", validated_from: "https://www.eventbrite.com/e/muracha" })],
+    [row({ id: "6e4abd99b485", source_id: "mato:fujiyahawaii", brand: "FUJIYA HAWAIʻI | MOCHI in HONOLULU", start: "2026-12-05T09:00:00-10:00", venue: "JCCH", address: "2454 South Beretania Street", city: "Honolulu", state: "HI", lat: 21.294121, lng: -157.823876, source_url: "https://ma.to/event/mochi-fest", validated_by: "finder", validated_from: "https://ma.to/event/mochi-fest" }),
+      row({ id: "749f6b4f6df4", source_id: "green-times-matcha", brand: "Green Times Matcha", start: "2026-12-05T09:00:00-10:00", venue: "Japanese Cultural Center of Hawaii", address: "2454 South Beretania Street, Honolulu, HI 96826", city: "Honolulu", state: "HI", lat: 21.294121, lng: -157.823876, source_url: "https://allevents.in/honolulu/mochi-and-matcha-fest/100002004992347083", validated_by: "finder", validated_from: "https://allevents.in/honolulu/mochi-and-matcha-fest/100002004992347083" })],
+  ];
+  for (const [drop, keep] of pairs) {
+    assert.ok(isDuplicate(drop, keep), `${drop.id} ~ ${keep.id}`);
+    const r = mergeDuplicateEvents([drop, keep]);
+    assert.equal(r.events.length, 1, drop.id);
+    const k = r.events[0];
+    assert.ok(k.validated_by, "a validated row is kept");
+    assert.ok(k.evidence.includes(drop.source_url), "the other row's evidence is carried");
+  }
+  // the finder row wins, with its times: Muracha keeps the Eventbrite row and takes the 11 AM of the product page
+  const m = mergeDuplicateEvents(pairs[3]).events[0];
+  assert.equal(m.id, "c49ef320b364");
+  assert.equal(m.start, "2026-12-12T11:00:00-05:00");
+  // not duplicates: one brand at two places hours apart; two brands at one market that are both matcha brands
+  const a = pairs[1][1];
+  assert.equal(isDuplicate(a, { ...a, id: "x", start: "2026-12-05T18:00:00-05:00", venue: "Smorgasburg", address: "90 Kent Ave", city: "Brooklyn" }), false);
+  assert.equal(isDuplicate({ ...a, id: "y", brand: "Kettl", source_id: "kettl" }, a), false, "two matcha brands at one market are two pop-ups");
+});
+
+import { applyTimeOverrides } from "../ingest/lib/write.js";
+
+test("time overrides: start, end and all_day by id, only with a why and a validated_from", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "time-"));
+  const p = path.join(dir, "overrides.json");
+  const murachaUrl = "https://www.eventbrite.com/e/muracha";
+  // Muracha at Bella Cucina was saved all-day; its Eventbrite JSON-LD prints 11 AM to 2 PM. Dream Tea at Columbus Circle ends when it starts.
+  const muracha = ev({ id: "c49ef320b364", start: "2026-12-12T00:00:00-05:00", all_day: true, end: null, validated_by: "finder", validated_from: murachaUrl });
+  const dream = ev({ id: "e9404d7e248f", start: "2026-12-03T11:00:00-05:00", end: "2026-12-03T11:00:00-05:00", all_day: false, validated_by: "finder", validated_from: "https://www.eventbrite.com/e/dream" });
+  fs.writeFileSync(p, JSON.stringify({
+    c49ef320b364: { start: "2026-12-12T11:00:00-05:00", end: "2026-12-12T14:00:00-05:00", all_day: false, why: "Eventbrite JSON-LD prints 11 AM to 2 PM", validated_from: murachaUrl },
+    e9404d7e248f: { end: "2026-12-03T13:00:00-05:00", why: "Eventbrite JSON-LD prints 11 AM to 1 PM", validated_from: "https://www.eventbrite.com/e/dream" },
+    nowhy: { start: "2026-12-05T09:00:00-05:00", validated_from: "https://x.example" },
+    nourl: { start: "2026-12-05T09:00:00-05:00", why: "said so" },
+    badend: { end: "2026-12-05T08:00:00-05:00", why: "x", validated_from: "https://x.example" },
+  }));
+  const rows = [muracha, dream, ev({ id: "nowhy" }), ev({ id: "nourl" }), ev({ id: "badend", start: "2026-12-05T10:00:00-05:00", end: null })];
+  const r = applyTimeOverrides(rows, p);
+  const by = Object.fromEntries(r.events.map((e) => [e.id, e]));
+  assert.deepEqual([by.c49ef320b364.start, by.c49ef320b364.end, by.c49ef320b364.all_day], ["2026-12-12T11:00:00-05:00", "2026-12-12T14:00:00-05:00", false]);
+  assert.equal(by.e9404d7e248f.end, "2026-12-03T13:00:00-05:00");
+  assert.equal(by.nowhy.start, rows[2].start, "no why: ignored");
+  assert.equal(by.nourl.start, rows[3].start, "no validated_from: ignored");
+  assert.equal(by.badend.end, null, "an end before the start is ignored");
+  assert.equal(r.retimed, 2);
+  // writeEvents applies them (from the overrides beside the data file)
+  const dataPath = path.join(dir, "events.json");
+  writeEvents([muracha], { now: NOW, dataPath, sitePath: path.join(dir, "site", "events.json"), reviewDir: null });
+  assert.equal(JSON.parse(fs.readFileSync(dataPath, "utf8")).events[0].start, "2026-12-12T11:00:00-05:00");
+  fs.rmSync(dir, { recursive: true, force: true });
 });

@@ -213,3 +213,26 @@ test("a Localist calendar is read through its tag query and its 21-day list page
   assert.ok(asked.includes(localistListUrl("https://calendar.utdallas.edu", 1)));
   assert.ok(!asked.some((u) => u.includes("/search")));
 });
+
+test("a market organizer's own market page: its printed days and hours, its place, and a vendor whose own description says it serves matcha (Vibe Artisan Markets, Austin)", async () => {
+  const { readEventPage } = await import("../ingest/lib/sites/markets.js");
+  const { htmlToLines } = await import("../ingest/lib/html.js");
+  const p = readEventPage(htmlToLines(fx("eventpage-vibe-austin.html")), now);
+  assert.deepEqual(p.days.map((d) => [d.mo, d.d, d.time.start.h, d.time.end.h]), [[12, 5, 11, 17], [12, 6, 11, 17]], "the date is not read as the hours");
+  assert.equal(p.venue, "Distribution Hall");
+  assert.equal(p.address, "1500 E 4th St, Austin, TX 78702");
+  assert.deepEqual(p.vendors.map((v) => v.name), ["slo burn collective"], "a chocolatier with a matcha fudge flavor is not a matcha vendor");
+  const vibe = { id: "vibe", kind: "eventpages", name: "Vibe Artisan Markets", city: "Austin", state: "TX", pages: ["https://vibeartisanmarkets.com/events/"] };
+  const fetcher = { noFetch: false, async get(url) {
+    if (url.endsWith("/robots.txt")) return { ok: true, status: 200, text: "User-agent: *\nDisallow: /wp-admin/\n" };
+    if (url === vibe.pages[0]) return { ok: true, status: 200, text: fx("eventpage-vibe-list.html") };
+    if (url === "https://vibeartisanmarkets.com/event/holiday-vibe-market-austin-2/") return { ok: true, status: 200, text: fx("eventpage-vibe-austin.html") };
+    return { ok: false, status: 404, text: "" };
+  } };
+  const out = await discover({ fetcher, now, sources: [], existing: [], markets: [vibe] });
+  assert.deepEqual(out.items.map((x) => [x.hints.start, x.hints.end, x.hints.venue, x.hints.city]), [
+    ["2026-12-05T11:00:00-06:00", "2026-12-05T17:00:00-06:00", "Distribution Hall", "Austin"],
+    ["2026-12-06T11:00:00-06:00", "2026-12-06T17:00:00-06:00", "Distribution Hall", "Austin"],
+  ]);
+  assert.ok(out.items.every((x) => x.validation === "finder" && /matcha concept/.test(x.text)));
+});
