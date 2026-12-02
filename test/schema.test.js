@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { validated } from "../ingest/lib/validated.js";
 
 // A small JSON Schema checker (enough for data/schema/event.schema.json): type, enum, required,
 // additionalProperties, anyOf, pattern, minimum, maximum, maxLength, maxItems, items, $ref.
@@ -45,7 +46,8 @@ test("data/events.json validates against event.schema.json, every key required",
   check(schema, data, schema, "$", errs);
   assert.deepEqual(errs.slice(0, 5), []);
   const site = JSON.parse(fs.readFileSync("site/data/events.json", "utf8"));
-  assert.equal(site.events.length, data.events.length);
+  // the published copy holds exactly the validated events (ingest/lib/validated.js), in the same order
+  assert.deepEqual(site.events.map((e) => e.id), data.events.filter(validated).map((e) => e.id));
 });
 test("the checker rejects a bad image and a long menu item", () => {
   const schema = JSON.parse(fs.readFileSync("data/schema/event.schema.json", "utf8"));

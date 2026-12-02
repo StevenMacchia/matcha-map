@@ -210,3 +210,33 @@ test("the 24 hours window: only rows with an hour inside the last 24 hours, coun
   assert.equal(none.features.length, FEATURES.length); assert.equal(none.rsvp.total, 0);
   assert.ok(!("24" in summarize([{ day: "2026-11-28", counts: rollup([], []) }]).windows));
 });
+
+test("city page to map: a view tagged from=city:<slug> records f, taps carry it, the rollup and the summary count it; anything else is dropped", async () => {
+  const kv = fakeKV(), now = new Date("2026-12-01T15:00:00Z");
+  const tagged = await recordPageview(kv, req("https://matchamap.app/?city=raleigh-nc&from=city:raleigh-nc", UA.phone, undefined, { referer: "https://matchamap.app/city/nc/raleigh/" }), {}, now);
+  assert.equal(tagged.f, "city:raleigh-nc"); assert.equal(tagged.g, "home"); assert.equal(tagged.p, "/"); assert.equal(tagged.r, "(this site)");
+  await recordPageview(kv, req("https://matchamap.app/?event=abc123def456&from=city:raleigh-nc"), {}, now);
+  await recordPageview(kv, req("https://matchamap.app/city/nc/raleigh/", UA.phone), {}, now);
+  for (const bad of ["evil<x>", "city:Raleigh NC", "city:" + "a".repeat(61), "https://x.example/", "brand:mato"]) {
+    const md = await recordPageview(kv, req("https://matchamap.app/?from=" + encodeURIComponent(bad)), {}, now);
+    assert.ok(!("f" in md), bad);
+  }
+  await recordPageview(kv, req("https://matchamap.app/?from=city:raleigh-nc", "Googlebot/2.1"), {}, now); // a bot's open is not counted as one
+  // the beacon: f only in the exact shape, and passed through to the row
+  assert.deepEqual(clean({ k: "pin_tap", v: "", f: "city:raleigh-nc" }), { k: "pin_tap", v: "", f: "city:raleigh-nc" });
+  assert.deepEqual(clean({ k: "pin_tap", v: "", f: "<script>" }), { k: "pin_tap", v: "" });
+  const post = (body) => { const r = new Request("https://matchamap.app/api/ev", { method: "POST", body: JSON.stringify(body), headers: { "user-agent": UA.desk } }); Object.defineProperty(r, "cf", { value: {} }); return ev({ request: r, env: { INTAKE: kv } }); };
+  await post({ k: "pin_tap", f: "city:raleigh-nc" }); await post({ k: "card_open", v: "s:Sunflour", f: "city:raleigh-nc" }); await post({ k: "pin_tap" });
+  const fm = (await kv.list({ prefix: "mf:" })).keys.map((k) => k.metadata);
+  assert.equal(fm.filter((m) => m.f === "city:raleigh-nc").length, 2); assert.equal(fm.filter((m) => !("f" in m)).length, 1);
+  const pages = (await kv.list({ prefix: "mp:" })).keys, feats = (await kv.list({ prefix: "mf:" })).keys;
+  for (const r of pages) assert.ok(JSON.stringify(r.metadata).length < 200, "row stays small");
+  const d = rollup(pages, feats);
+  assert.deepEqual(d.entry, { "city:raleigh-nc": 2 }); assert.deepEqual(d.entryFeature, { pin_tap: 1, card_open: 1 }); assert.equal(d.feature.pin_tap, 2);
+  const s = summarize([{ day: "2026-12-01", counts: d }], { windows: [7] }).windows[7].fromCity;
+  assert.equal(s.cityViews, 1); assert.equal(s.mapOpens, 2); assert.deepEqual(s.pages, [{ name: "city:raleigh-nc", count: 2 }]);
+  assert.equal(s.features.find((x) => x.name === "pin_tap").count, 1); assert.equal(s.features.find((x) => x.name === "card_open").count, 1);
+  // a day rolled up before the tag existed has no entry counters: the window reads zero, not an error
+  const old = { ...d }; delete old.entry; delete old.entryFeature;
+  assert.equal(summarize([{ day: "2026-11-20", counts: old }], { windows: [7] }).windows[7].fromCity.mapOpens, 0);
+});
