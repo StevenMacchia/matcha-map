@@ -225,5 +225,102 @@
   "checked_by": "liveness",
   "clear_runs": 0,
   "why": "Check 2026-11-25: own site's domain does not resolve"
+ },
+ "brand:web-maruwu-seicha-ca-culver-city-9426-washington-b-c11d67": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Order authentic Japanese matcha beverages for pick up\" (https://www.maruwuseicha.us/)"
+ },
+ "osm:node/12739827416": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "source_url": "https://www.12matcha.com/contact",
+  "read": "2026-12-01",
+  "name": "12 Matcha",
+  "website": "https://www.12matcha.com",
+  "instagram": "12.matcha",
+  "opening_hours": "Mo-Su 08:30-17:00",
+  "zip": "10012",
+  "image_url": "https://cdn.sanity.io/images/w3kj9s53/12matcha/2971a1c32211e39b12f216fba4af916037a82817-1200x630.png",
+  "image_credit": "Photo: 12 Matcha website",
+  "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"The 12Matcha café counter with a clean, industrial design.\" (https://www.12matcha.com/store)"
+ },
+ "osm:node/6550407925": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "source_url": "https://www.matchaful.com/pages/cafes",
+  "read": "2026-12-01",
+  "name": "Matchaful West Village",
+  "website": "https://www.matchaful.com",
+  "instagram": "matchaful",
+  "opening_hours": "Mo-Su 08:30-18:00",
+  "zip": "10014",
+  "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"Step into Matchaful for hand-whisked Japanese matcha, seasonal drinks, pastries, and nourishing bites.\" (https://www.matchaful.com/pages/cafes)"
+ },
+ "osm:node/6916463756": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "source_url": "https://www.setsugekkany.com/",
+  "read": "2026-12-01",
+  "name": "Setsugekka East Village",
+  "website": "https://www.setsugekkany.com/",
+  "opening_hours": "Tu-Fr 13:00-17:30; Sa-Su 10:30-17:30",
+  "menu_url": "https://www.setsugekkany.com/menu/",
+  "zip": "10003",
+  "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"Matcha by a tea bowl ... Authentic Usucha Style (first menu section)\" (https://www.setsugekkany.com/menu/)"
+ },
+ "osm:node/11881628174": {
+  "tier": "shop",
+  "verified": true,
+  "confirmed_via": "own-site",
+  "source_url": "https://www.matchacitachi.com/",
+  "read": "2026-12-01",
+  "name": "Matcha Cita",
+  "website": "https://www.matchacitachi.com",
+  "instagram": "matchacitachi",
+  "opening_hours": "Mo 08:00-16:00; Tu-Th 08:00-17:00; Fr-Su 08:00-18:00",
+  "menu_url": "https://www.matchacitachi.com/fulton-market",
+  "zip": "60607",
+  "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"Tea Lattes section begins with the Matcha Cita; drinks lead with matcha blends\" (https://www.matchacitachi.com/fulton-market)"
+ },
+ "brand:web-matchaful-cafe-ritual-bar-ny-new-york-92-berry-ea52fe": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate of Matchaful Williamsburg, 92 Berry Street, Brooklyn (own site https://www.matchaful.com/pages/cafes); this copy said New York"
+ },
+ "brand:web-matchaful-ny-new-york-250-vesey-st-dc70f4": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate of Matchaful Brookfield Place, 250 Vesey Street 2nd Floor (own site https://www.matchaful.com/pages/cafes)"
+ },
+ "brand:web-matchaful-ny-new-york-359-canal-st-775903": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): 359 Canal St is not on Matchaful's own cafe list (https://www.matchaful.com/pages/cafes, read 2026-12-01); stale"
+ },
+ "brand:web-cafa-matcha-ca-studio-city-12070-ventura-blvd-6936af": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate (garbled name) of Cafe Matcha, 12070 Ventura Blvd, the own-site row"
+ },
+ "brand:web-chitchat-coffee-and-matcha-ca-los-angeles-1854-6d4900": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate of Chitchat Coffee + Matcha, 1854 Sawtelle Blvd, the own-site row"
+ },
+ "brand:web-tea-master-matcha-cafe-and-green-tea-shop-ca-l-46aac0": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): duplicate of Tea Master Matcha Cafe & Green Tea Shop, 450 E 2nd St, the own-site row"
+ },
+ "brand:web-matcha-cita-il-chicago-705-w-belden-ave-b1dec2": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): Matcha Cita's own site (https://www.matchacitachi.com) lists only 1017 W Lake St; 705 W Belden is stale (one of two rows there)"
+ },
+ "osm:node/8613661338": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): Matcha Cita's own site (https://www.matchacitachi.com) lists only 1017 W Lake St; 705 W Belden is stale (one of two rows there)"
+ },
+ "brand:web-matchabar-silverlake-ca-los-angeles-3534-w-sun-b9fd4a": {
+  "hide": true,
+  "why": "Hidden 2026-12-01 (dedicated lane): rok coffee and tea's own site lists 3534 W Sunset Blvd as its Silver Lake shop; MatchaBar no longer there"
  }
 }

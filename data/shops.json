@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26T04:08:37.576Z",
+ "generated": "2026-12-02T03:35:04.745Z",
  "attribution": "© OpenStreetMap contributors, ODbL",
  "shops": [
   {
@@ -3791,7 +3791,120 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Latte",
+      "price": "€3.60",
+      "note": null
+     },
+     {
+      "name": "Capuccino",
+      "price": "€3.80",
+      "note": null
+     },
+     {
+      "name": "Mocca",
+      "price": "€4",
+      "note": null
+     },
+     {
+      "name": "Maison Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hot Maison Vanilla",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Violeta",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Vainilla",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Iced Maison Pink",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Iced Maison Mango",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Maison Cloud",
+      "price": "€6.70",
+      "note": null
+     },
+     {
+      "name": "Iced Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Masala Chai",
+      "price": "€3.20 / €3.50",
+      "note": null
+     },
+     {
+      "name": "Maison Boom Matcha",
+      "price": "€4.80",
+      "note": null
+     },
+     {
+      "name": "Maison Hazelnut Plie",
+      "price": "€4.50",
+      "note": null
+     },
+     {
+      "name": "Maison Cookie",
+      "price": "€4.20",
+      "note": null
+     },
+     {
+      "name": "Gluten Free Maison Cookie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Croissant",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Gelato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Dream",
+      "price": "€7.20",
+      "note": null
+     }
+    ],
+    "source_url": "https://maisonmatcha.es/pages/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-maison-matcha-es-madrid-calle-de-don-ramo-n-de-b1d63f",
@@ -3834,7 +3947,120 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Latte",
+      "price": "€3.60",
+      "note": null
+     },
+     {
+      "name": "Capuccino",
+      "price": "€3.80",
+      "note": null
+     },
+     {
+      "name": "Mocca",
+      "price": "€4",
+      "note": null
+     },
+     {
+      "name": "Maison Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hot Maison Vanilla",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Violeta",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Vainilla",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Iced Maison Pink",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Iced Maison Mango",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Maison Cloud",
+      "price": "€6.70",
+      "note": null
+     },
+     {
+      "name": "Iced Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Masala Chai",
+      "price": "€3.20 / €3.50",
+      "note": null
+     },
+     {
+      "name": "Maison Boom Matcha",
+      "price": "€4.80",
+      "note": null
+     },
+     {
+      "name": "Maison Hazelnut Plie",
+      "price": "€4.50",
+      "note": null
+     },
+     {
+      "name": "Maison Cookie",
+      "price": "€4.20",
+      "note": null
+     },
+     {
+      "name": "Gluten Free Maison Cookie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Croissant",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Gelato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Dream",
+      "price": "€7.20",
+      "note": null
+     }
+    ],
+    "source_url": "https://maisonmatcha.es/pages/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-maison-matcha-es-valencia-calle-barcelona-15-ba8fd4",
@@ -3877,7 +4103,120 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Latte",
+      "price": "€3.60",
+      "note": null
+     },
+     {
+      "name": "Capuccino",
+      "price": "€3.80",
+      "note": null
+     },
+     {
+      "name": "Mocca",
+      "price": "€4",
+      "note": null
+     },
+     {
+      "name": "Maison Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hot Maison Vanilla",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Violeta",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Maison Vainilla",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Iced Maison Pink",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Iced Maison Mango",
+      "price": "€6.50 / €6.80",
+      "note": null
+     },
+     {
+      "name": "Maison Cloud",
+      "price": "€6.70",
+      "note": null
+     },
+     {
+      "name": "Iced Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Masala Chai",
+      "price": "€3.20 / €3.50",
+      "note": null
+     },
+     {
+      "name": "Maison Boom Matcha",
+      "price": "€4.80",
+      "note": null
+     },
+     {
+      "name": "Maison Hazelnut Plie",
+      "price": "€4.50",
+      "note": null
+     },
+     {
+      "name": "Maison Cookie",
+      "price": "€4.20",
+      "note": null
+     },
+     {
+      "name": "Gluten Free Maison Cookie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Croissant",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Gelato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maison Dream",
+      "price": "€7.20",
+      "note": null
+     }
+    ],
+    "source_url": "https://maisonmatcha.es/pages/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-maison-matcha-cafe-jp-kyoto-torokko-arashiyama-796cf2",
@@ -7098,7 +7437,45 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Premium Japanese Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "HOJICHA Signature Grade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hokkaido Milk Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ice Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Whipped Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Red Bean",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://matcha-times.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matcha-venture-london-gb-london-creams-562-564-9bfddc",
@@ -8147,7 +8524,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Signature Koicha Azuki",
+      "price": "$22",
+      "note": null
+     },
+     {
+      "name": "Burnt Butter Houjicha",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Chocolate Tiramisu",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Mango Coconut",
+      "price": "$20",
+      "note": null
+     },
+     {
+      "name": "Strawberry Yogurt",
+      "price": "$20",
+      "note": null
+     }
+    ],
+    "source_url": "https://matchaya.sg/pages/menu-tiong-bahru",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matchaya-sg-orchard-391-orchard-road-03-10a-52bb22",
@@ -8190,7 +8600,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Signature Koicha Azuki",
+      "price": "$22",
+      "note": null
+     },
+     {
+      "name": "Burnt Butter Houjicha",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Chocolate Tiramisu",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Mango Coconut",
+      "price": "$20",
+      "note": null
+     },
+     {
+      "name": "Strawberry Yogurt",
+      "price": "$20",
+      "note": null
+     }
+    ],
+    "source_url": "https://matchaya.sg/pages/menu-tiong-bahru",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matchaya-capitaspring-sg-singapore-86-market-s-7f0c09",
@@ -8276,7 +8719,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Signature Koicha Azuki",
+      "price": "$22",
+      "note": null
+     },
+     {
+      "name": "Burnt Butter Houjicha",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Chocolate Tiramisu",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Mango Coconut",
+      "price": "$20",
+      "note": null
+     },
+     {
+      "name": "Strawberry Yogurt",
+      "price": "$20",
+      "note": null
+     }
+    ],
+    "source_url": "https://matchaya.sg/pages/menu-tiong-bahru",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matchaya-tiong-bahru-sg-singapore-tiong-bahru-c10cd6",
@@ -8319,7 +8795,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-28T17:33:12.014Z"
+   "fetched": "2026-11-28T17:33:12.014Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Signature Koicha Azuki",
+      "price": "$22",
+      "note": null
+     },
+     {
+      "name": "Burnt Butter Houjicha",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Chocolate Tiramisu",
+      "price": "$18",
+      "note": null
+     },
+     {
+      "name": "Mango Coconut",
+      "price": "$20",
+      "note": null
+     },
+     {
+      "name": "Strawberry Yogurt",
+      "price": "$20",
+      "note": null
+     }
+    ],
+    "source_url": "https://matchaya.sg/pages/menu-tiong-bahru",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matcha-75003-fr-paris-7-rue-volta-ea141d",
@@ -11665,7 +12174,80 @@
    "lng": -113.933012,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-28T18:34:23.291Z"
+   "fetched": "2026-11-28T18:34:23.291Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Yuzu Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu O-Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Houjicha Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu Citron Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu Citron Ice Blended",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sesame Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "TSUJIRI Soft Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "TSUJIRI Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu Shaved Ice",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Red Bean",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chiffon Cake",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Dessert Parfait",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://tsujirialberta.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-tsujiri-matcha-house-liverpool-hope-street-gb-0308de",
@@ -11738,7 +12320,75 @@
    "lng": -73.576528,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-28T18:34:23.291Z"
+   "fetched": "2026-11-28T18:34:23.291Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Umenoshiro O-Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Latté",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Glacé",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Pur Non",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu O-Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu Glacé",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Thé de Yuzu",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "TSUJIRI Signature Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Dessert Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yuzu Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Kuromitsu Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Shiratama Parfait",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://www.tsujiriquebec.ca/pages/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-ujin-matcha-house-au-canberra-64-northbourne-a-b51f71",
@@ -18579,7 +19229,135 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Extra Shot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sub Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Espresso Double",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chai Tea Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "London Fog Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Seasonal Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Seasonal Tea Palmer",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cafe Au Lait",
+      "price": "$3.50",
+      "note": null
+     },
+     {
+      "name": "Matcha with Strawberry Cold Foam",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Red Eye",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha with Tropical Cold Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Caramel Latte Macchiato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Espresso Macchiato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cherry Cordial Mocha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Hot Chocolate",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Almond Joy Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Birthday Cake Mocha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sage Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lemonade Chillers",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Creme Brulee Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Golden Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Dream",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.lpespresso.com/menu-2024",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matcha-darlin-cafe-az-tempe-43-e-broadway-91851d",
@@ -20466,7 +21244,55 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Mac Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Americano",
+      "price": "$4",
+      "note": null
+     },
+     {
+      "name": "Clif Bar",
+      "price": "$3",
+      "note": null
+     },
+     {
+      "name": "Dirty Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cherry Almond",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Extra Shot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maple Brown Sugar",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://redhawksjavahouse.com/menu/",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-rush-bowls-az-phoenix-555-n-central-ave-ddae11",
@@ -27792,7 +28618,295 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Black Sugar Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ceylon Black Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lavender Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Earl Grey Black Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Jasmine Green Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Roasted Oolong Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fruit- Flavored Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "White Grape Oolong Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Peach Oolong Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Oreo Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chestnut Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Extra Ice",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Taro Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Regular Ice",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Regular Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Less Ice",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "No Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Banana Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "No Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Whole Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Default",
+      "price": "+$0.50",
+      "note": null
+     },
+     {
+      "name": "Organic Lactose-Free Milk",
+      "price": "+$0.75",
+      "note": null
+     },
+     {
+      "name": "Almond Milk- Barista",
+      "price": "+$0.85",
+      "note": null
+     },
+     {
+      "name": "Black Sugar Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Oat Milk- Barista",
+      "price": "+$0.85",
+      "note": null
+     },
+     {
+      "name": "Oreo Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Crystal Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Tiramisu Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Extra Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lychee Popping Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mango Popping Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoky Raw Brown Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Drink Option",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Double Espresso",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sugar Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sugar Latte with Coffee",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sugar Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sugar Tiramisu Coffee Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Oreo Thai Ice Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Kumquat Lemon Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Taro Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Diamond Mixed Berries Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brew Cha Fruit Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Mango Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Mango with Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Lychee Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Pineapple Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Pineapple with Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Grapefruit Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Tiramisu Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Grapefurit with Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sugar BANANA MILK",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Strawberry Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Raspberry Strawberry Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Rose Fruity Tea",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://www.brewchasf.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-brewja-coffee-ca-san-lorenzo-1432-vi-a-lacqua-229bf8",
@@ -28629,53 +29743,6 @@
    "cuisine": null,
    "source": "web",
    "source_url": "http://butterflypeacafe.squarespace.com/",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
-   "id": "brand:web-cafa-matcha-ca-studio-city-12070-ventura-blvd-6936af",
-   "name": "CafÃ© Matcha",
-   "address": "12070 Ventura Blvd",
-   "city": "Studio City",
-   "state": "CA",
-   "country": "US",
-   "zip": "91604",
-   "website": "http://cafe-matcha.com/",
-   "instagram": "cafe_matcha",
-   "phone": "+18183086952",
-   "opening_hours": "Mo-Su 08:00-17:00",
-   "menu_url": "https://cafe-matcha.com/pages/menu",
-   "image_url": "http://cafe-matcha.com/cdn/shop/files/Screenshot_2026-04-13_at_11.28.45_AM_1200x1200.png?v=1776110464",
-   "image_credit": "Photo: CafÃ© Matcha website",
-   "tier": "shop",
-   "note": null,
-   "overture_id": "1833e3e0-d5c6-44ea-8d0f-751f8b3f68e7",
-   "lat": 34.143435,
-   "lng": -118.394997,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "812434658619408"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "b0460dfb-1b6c-4309-82b8-788eddf479c2"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "http://cafe-matcha.com/",
    "read": "2026-11-24",
    "confirmed_via": "overture",
    "verified": false,
@@ -30439,53 +31506,6 @@
    "lat": 34.042712,
    "lng": -118.444981,
    "geocode_source": "nominatim",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
-   "id": "brand:web-chitchat-coffee-and-matcha-ca-los-angeles-1854-6d4900",
-   "name": "Chitchat Coffee and Matcha",
-   "address": "1854 Sawtelle Blvd",
-   "city": "Los Angeles",
-   "state": "CA",
-   "country": "US",
-   "zip": "90025",
-   "website": "https://www.chitchatla.com/",
-   "instagram": "chitchatla",
-   "phone": "+13108209191",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": "https://www.chitchatla.com/opengraph-image.jpg?opengraph-image.0fv5h2erux9-~.jpg",
-   "image_credit": "Photo: Chitchat Coffee and Matcha website",
-   "tier": "shop",
-   "note": null,
-   "overture_id": "d1628e5d-0301-4726-903c-e9594e20c81b",
-   "lat": 34.042688,
-   "lng": -118.444984,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "705177879874144"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "244e449f-2f28-4c05-b705-b4a8b871b9e6"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.chitchatla.com/",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z"
   },
@@ -33368,7 +34388,225 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Mango Frappe",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar Pearl Fresh Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fruit Tea Series",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar Pearl Series",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar FRESH MILK",
+      "price": "$7.00",
+      "note": null
+     },
+     {
+      "name": "Winter Melon Green Tea",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar MILK TEA",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar CHOCO",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Mango Passion Fruit Green Tea",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar MATCHA",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Roasted Brown Sugar COFFEE LATTE",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Pearl Series",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Kumquat Lemon Season Tea",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar FRESH MILK",
+      "price": "$5.75 / $6.75",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar MILK TEA",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Fruity Party",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar CHOCO",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Shooting Stars",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar MATCHA",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar COFFEE LATTE",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Milk Tea Series",
+      "price": "$5.00 / $6.00 / $5.75",
+      "note": null
+     },
+     {
+      "name": "Fresh Tea Series",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Roasted Oolong Tea",
+      "price": "$4.50",
+      "note": null
+     },
+     {
+      "name": "Oolong Milk Tea",
+      "price": "$5.00 / $6.00 / $5.75",
+      "note": null
+     },
+     {
+      "name": "Fresh Milk",
+      "price": "$5.00 / $6.00 / $5.75",
+      "note": null
+     },
+     {
+      "name": "Flavored Milk Tea Series",
+      "price": "$5.00 / $6.00 / $5.75",
+      "note": null
+     },
+     {
+      "name": "Avocado Smoothie",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Blueberry Smoothie",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Taro Smoothie",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Matcha Frappe",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Winter Melon Milk Tea",
+      "price": "$5.50 / $6.50 / $6.00",
+      "note": null
+     },
+     {
+      "name": "Choco Frappe",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Strawberry Green Milk Tea",
+      "price": "$5.50 / $6.50 / $6.00",
+      "note": null
+     },
+     {
+      "name": "Mango Green Milk Tea",
+      "price": "$5.50 / $6.50 / $6.00",
+      "note": null
+     },
+     {
+      "name": "Matcha Green Milk Tea",
+      "price": "$6.50 / $6.00",
+      "note": null
+     },
+     {
+      "name": "Yogurt Series",
+      "price": "$6.75 / $7.75",
+      "note": null
+     },
+     {
+      "name": "Coffee Series",
+      "price": "$5.75 / $6.75",
+      "note": null
+     },
+     {
+      "name": "Strawberry Yogurt",
+      "price": "$6.75 / $7.75",
+      "note": null
+     },
+     {
+      "name": "Avocado Yogurt",
+      "price": "$7.75",
+      "note": null
+     },
+     {
+      "name": "Marble Bear",
+      "price": "$6.75",
+      "note": null
+     },
+     {
+      "name": "Mango Popping Pearls",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Crystal Pearls",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://dabobasantee.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-daboba-las-americas-ca-san-ysidro-4345-camino-71a075",
@@ -45795,7 +47033,7 @@
    "menu_url": "https://www.maruwuseicha.us/",
    "image_url": null,
    "image_credit": null,
-   "tier": "serves",
+   "tier": "shop",
    "menu_matcha": [
     {
      "name": "Order authentic Japanese matcha beverages for pick up",
@@ -45821,7 +47059,8 @@
    "lng": -118.393181,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "why": "Re-tiered to shop 2026-12-01 (dedicated lane): own site presents it as matcha-first, \"Order authentic Japanese matcha beverages for pick up\" (https://www.maruwuseicha.us/)"
   },
   {
    "id": "brand:web-maruwu-seicha-ca-palo-alto-250-university-ave-222cb6",
@@ -47844,53 +49083,6 @@
    "cuisine": null,
    "source": "web",
    "source_url": "https://order.mealkeyway.com/merchant/4f436e565731303037617578796b42524664584e41673d3d/main",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
-   "id": "brand:web-matchabar-silverlake-ca-los-angeles-3534-w-sun-b9fd4a",
-   "name": "MatchaBar Silverlake",
-   "address": "3534 W Sunset Blvd",
-   "city": "Los Angeles",
-   "state": "CA",
-   "country": "US",
-   "zip": "90026",
-   "website": "http://matchabarnyc.com/",
-   "instagram": "zeusqq",
-   "phone": "+13235226810",
-   "opening_hours": null,
-   "menu_url": "http://matchabarnyc.com/menu",
-   "image_url": "https://gas-terus.site/zqq-14/zqq-banner14.png",
-   "image_credit": "Photo: MatchaBar Silverlake website",
-   "tier": "shop",
-   "note": null,
-   "overture_id": "5bbbb546-f9db-41a0-bf7c-2a08e5a64bb4",
-   "lat": 34.089258,
-   "lng": -118.276886,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "1811141375816680"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "9bd4fe68-8525-4cb4-be98-b15712abbb40"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "http://matchabarnyc.com/",
    "read": "2026-11-24",
    "confirmed_via": "overture",
    "verified": false,
@@ -91574,53 +92766,6 @@
    "fetched": "2026-11-26T04:08:37.576Z"
   },
   {
-   "id": "brand:web-tea-master-matcha-cafe-and-green-tea-shop-ca-l-46aac0",
-   "name": "Tea Master Matcha Cafe And Green Tea Shop",
-   "address": "450 E 2nd St",
-   "city": "Los Angeles",
-   "state": "CA",
-   "country": "US",
-   "zip": "90012",
-   "website": "https://www.teamastermatcha.com",
-   "instagram": "teamaster.la",
-   "phone": "+12136801006",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "6cf3be59-b3cd-4dd5-be34-26b6298f75e4",
-   "lat": 34.046991,
-   "lng": -118.238495,
-   "overture_sources": [
-    {
-     "dataset": "BrightQuery",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "82051114"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "b81cad54-36d2-4d35-8d90-a4b648beb205"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.teamastermatcha.com",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
    "id": "brand:web-tea-rex-cafe-specialty-teas-ca-san-francisco-3-33ea42",
    "name": "Tea Rex Cafe & Specialty Teas",
    "address": "3438 Mission St",
@@ -95242,7 +96387,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Oolong Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cafe Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cappucino Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Caramel Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chocolate Latte",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.thirstea.com/menu/",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-thirstea-perris-ca-ca-perris-75-w-nuevo-rd-794932",
@@ -95307,7 +96485,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Oolong Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cafe Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cappucino Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Caramel Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chocolate Latte",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.thirstea.com/menu/",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-thirstea-winchester-rd-temecula-ca-ca-temecula-ce387c",
@@ -95367,7 +96578,40 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Oolong Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cafe Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cappucino Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Caramel Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chocolate Latte",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.thirstea.com/menu/",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-three-birds-ca-ojai-205-n-signal-st-00a308",
@@ -97399,6 +98643,64 @@
    "geocode_source": "overture",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z"
+  },
+  {
+   "id": "brand:web-vivot-craft-cafe-ca-fullerton-115-e-commonweal-371a46",
+   "name": "Vivot Craft Cafe",
+   "address": "115 E Commonwealth Ave Unit A",
+   "city": "Fullerton",
+   "state": "CA",
+   "country": "US",
+   "zip": "92832",
+   "website": "https://vivotcafe.com/",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://vivotcafe.com/menu",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://vivotcafe.com/locations",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "lat": 33.870432,
+   "lng": -117.923919,
+   "geocode_source": "nominatim",
+   "osm_url": null,
+   "fetched": "2026-12-02T03:35:04.745Z"
+  },
+  {
+   "id": "brand:web-vivot-craft-cafe-ca-mission-viejo-28662-margue-37a792",
+   "name": "Vivot Craft Cafe",
+   "address": "28662 Marguerite Pkwy Suite 202",
+   "city": "Mission Viejo",
+   "state": "CA",
+   "country": "US",
+   "zip": "92692",
+   "website": "https://vivotcafe.com/",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://vivotcafe.com/menu",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://vivotcafe.com/",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "lat": 33.546576,
+   "lng": -117.670126,
+   "geocode_source": "nominatim",
+   "osm_url": null,
+   "fetched": "2026-12-02T03:35:04.745Z"
   },
   {
    "id": "brand:web-voyager-craft-coffee-ca-santa-clara-3985-steve-4b9383",
@@ -104009,7 +105311,150 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Espresso-yoself Bar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Mylk",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Field of Greens",
+      "price": "$12.75",
+      "note": null
+     },
+     {
+      "name": "Spicy Selfie",
+      "price": "$12.75",
+      "note": null
+     },
+     {
+      "name": "Craze",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Americano",
+      "price": "$2.75",
+      "note": null
+     },
+     {
+      "name": "Hot Tonics",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Laue",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Cozy",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Seasonal Mylk Laue",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Drip Coffee",
+      "price": "$3.00",
+      "note": null
+     },
+     {
+      "name": "Einstein",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": "$3.50",
+      "note": null
+     },
+     {
+      "name": "Beetsby Beth",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Conquer",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Beet It",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Golden Laue",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Beetle Juice",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Tummy Tamer",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Shakira",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Steamed Mylk",
+      "price": "$4.50",
+      "note": null
+     },
+     {
+      "name": "Loose Leaf",
+      "price": "$4.00",
+      "note": null
+     },
+     {
+      "name": "Pure Celery Juice",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Avatar",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Pipe Cleaner",
+      "price": "$1.95",
+      "note": null
+     },
+     {
+      "name": "Charcoal Lemonade",
+      "price": "$11.95",
+      "note": null
+     },
+     {
+      "name": "King Healer",
+      "price": "$10.50",
+      "note": null
+     }
+    ],
+    "source_url": "http://www.wellthyliving.com/menu-1",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-wonder-press-co-boulder-946-pearl-st-45eb6b",
@@ -118818,7 +120263,95 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Mango Popping Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Taro Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Savour Punch",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Melon Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Peach Refresher",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Dragonfruit",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Thai Milk Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Matcha Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Purple Drinc",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Red Moon",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Caramel Frap",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chai Tea Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blue Spark",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Steamed Milk Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Watermelon Cream",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://savourcoffee.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-smoothie-spot-fl-pembroke-pines-10261-pines-bl-a4f146",
@@ -125453,7 +126986,125 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Matcha Tea",
+      "price": "$5 / $6",
+      "note": null
+     },
+     {
+      "name": "Half Gallon",
+      "price": "from $24",
+      "note": null
+     },
+     {
+      "name": "Hojicha Tea",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Matcha Frappé",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Frappé",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Tea Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Latte Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lemonade Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blueberry Matcha Latte",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Milk Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Tea Float",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame Seeds Latte Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Milk with Crystal Boba",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Crystal Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Japanese Mochi Ball",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Crystal Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Red Beans",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Whipping Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Exira Shot of Matcha",
+      "price": "$2.00",
+      "note": null
+     }
+    ],
+    "source_url": "https://www.matchacafeatl.com/menu-2",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matcha-cafe-maiko-ga-duluth-2131-pleasant-hill-722356",
@@ -125500,7 +127151,125 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Matcha Tea",
+      "price": "$5 / $6",
+      "note": null
+     },
+     {
+      "name": "Half Gallon",
+      "price": "from $24",
+      "note": null
+     },
+     {
+      "name": "Hojicha Tea",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Matcha Frappé",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Frappé",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Tea Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Latte Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lemonade Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blueberry Matcha Latte",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Milk Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Tea Float",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame Seeds Latte Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Milk with Crystal Boba",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Crystal Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Japanese Mochi Ball",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Crystal Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Red Beans",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Whipping Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Exira Shot of Matcha",
+      "price": "$2.00",
+      "note": null
+     }
+    ],
+    "source_url": "https://www.matchacafeatl.com/menu-2",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-meet-fresh-ga-doraville-6035-peachtree-blvd-st-b51b78",
@@ -129167,7 +130936,35 @@
    "lng": -157.801061,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Matcha Lilikoi Soda",
+      "price": "$9",
+      "note": null
+     },
+     {
+      "name": "Matcha Lemonade",
+      "price": "from $7.75",
+      "note": null
+     },
+     {
+      "name": "Matcha Tea Latte",
+      "price": "from $6.50",
+      "note": null
+     },
+     {
+      "name": "Hapa Matcha Latte",
+      "price": "from $7.50",
+      "note": null
+     }
+    ],
+    "source_url": "https://dailywhiskmatcha.com/pages/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-drip-studio-hnl-specialty-coffee-hi-honolulu-1-22cc6b",
@@ -130519,7 +132316,95 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Bee Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Golden Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coco Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Boho Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Unicorn Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Feels",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Creme Brew Lei",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mermaid Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Honey Bom",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Supah Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoothie Bowl",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Shake Your Ube Maui Muggle",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cookie Butter",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Bacon Bits and Maple",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chicken Tenders. Maple Syrup and Furikake",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.nectorcafe.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-olena-cafe-hi-honolulu-1631-kapiolani-blvd-93f802",
@@ -133747,6 +135632,53 @@
    "fetched": "2026-11-26T04:08:37.576Z"
   },
   {
+   "id": "brand:web-altea-viet-coffee-and-boba-il-mount-prospect-2-bc5eae",
+   "name": "Altea Viet Coffee and Boba",
+   "address": "214 Randhurst Village Dr",
+   "city": "Mount Prospect",
+   "state": "IL",
+   "country": "US",
+   "zip": "60056",
+   "website": "https://alteacafe.com",
+   "instagram": "altea.cafe",
+   "phone": null,
+   "opening_hours": "Mo,We-Su 08:30-20:30",
+   "menu_url": "https://alteacafe.com/#menu",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "serves",
+   "menu_matcha": [
+    {
+     "name": "Matcha Latte",
+     "price": "$5.95"
+    },
+    {
+     "name": "Ube or Pandan Matcha Latte",
+     "price": "$6.50"
+    },
+    {
+     "name": "Strawberry Matcha Latte",
+     "price": "$6.95"
+    },
+    {
+     "name": "Banana Pudding Matcha Latte",
+     "price": "$8.45"
+    }
+   ],
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://alteacafe.com/",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "verified": true,
+   "lat": 42.083617,
+   "lng": -87.934112,
+   "geocode_source": "nominatim",
+   "osm_url": null,
+   "fetched": "2026-12-02T03:35:04.745Z"
+  },
+  {
    "id": "brand:web-anam-cara-cafe-il-libertyville-338-peterson-rd-2c538a",
    "name": "Anam Cara Cafe",
    "address": "338 Peterson Rd",
@@ -134703,6 +136635,35 @@
    "geocode_source": "overture",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z"
+  },
+  {
+   "id": "brand:web-cafe-blessing-il-schaumburg-204-e-golf-rd-8e7d7f",
+   "name": "Cafe Blessing",
+   "address": "204 E Golf Rd",
+   "city": "Schaumburg",
+   "state": "IL",
+   "country": "US",
+   "zip": "60173",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.atly.com/location/CafeBlessing",
+   "read": "2026-12-01",
+   "confirmed_via": null,
+   "verified": false,
+   "lat": 42.049736,
+   "lng": -88.0746,
+   "geocode_source": "nominatim",
+   "osm_url": null,
+   "fetched": "2026-12-02T03:35:04.745Z"
   },
   {
    "id": "brand:web-cafe-del-sol-il-north-aurora-53-s-randall-rd-402cad",
@@ -137749,6 +139710,35 @@
    "fetched": "2026-11-26T04:08:37.576Z"
   },
   {
+   "id": "brand:web-kattea-boba-house-il-hoffman-estates-2597-w-go-179241",
+   "name": "Kattea Boba House",
+   "address": "2597 W Golf Rd",
+   "city": "Hoffman Estates",
+   "state": "IL",
+   "country": "US",
+   "zip": "60169",
+   "website": null,
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": null,
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "note": null,
+   "cuisine": null,
+   "source": "web",
+   "source_url": "https://www.atly.com/location/KatteaBobaHouse",
+   "read": "2026-12-01",
+   "confirmed_via": null,
+   "verified": false,
+   "lat": 42.047456,
+   "lng": -88.120864,
+   "geocode_source": "nominatim",
+   "osm_url": null,
+   "fetched": "2026-12-02T03:35:04.745Z"
+  },
+  {
    "id": "brand:web-kindred-coffee-roasters-il-west-chicago-148-w-aa82a3",
    "name": "Kindred Coffee Roasters",
    "address": "148 W Washington St",
@@ -138366,7 +140356,7 @@
    "website": "https://www.matchacitachi.com",
    "instagram": "matchacitachi",
    "phone": "+1-312-248-3080",
-   "opening_hours": "Tu-Th 08:00-17:00; Fr-Su 08:00-18:00",
+   "opening_hours": "Mo 08:00-16:00; Tu-Th 08:00-17:00; Fr-Su 08:00-18:00",
    "cuisine": "tea",
    "source": "osm",
    "osm_url": "https://www.openstreetmap.org/node/11881628174",
@@ -138376,7 +140366,7 @@
    "image_url": "http://static1.squarespace.com/static/66536296f27321176a4760b3/t/669a897f3414157f2cc8ec0d/1721403776076/Logo+5.png?format=1500w",
    "image_credit": "Photo: Matcha Cita website",
    "source_url": "https://www.matchacitachi.com/",
-   "read": "2026-11-23",
+   "read": "2026-12-01",
    "confirmed_via": "own-site",
    "overture_id": "5dae6476-5d56-49be-b447-8402958bae55",
    "overture_sources": [
@@ -138395,54 +140385,9 @@
      "license": "CDLA-Permissive-2.0",
      "record_id": "873544a6-5b5c-4cc4-8f1a-66d192c0ab6a"
     }
-   ]
-  },
-  {
-   "id": "brand:web-matcha-cita-il-chicago-705-w-belden-ave-b1dec2",
-   "name": "Matcha Cita",
-   "address": "705 W Belden Ave",
-   "city": "Chicago",
-   "state": "IL",
-   "country": "US",
-   "zip": "60614",
-   "website": "https://www.matchacitachi.com/home",
-   "instagram": "matchacitachi",
-   "phone": "+13125139302",
-   "opening_hours": "Tu-Th 08:00-17:00; Fr-Su 08:00-18:00",
-   "menu_url": "https://www.matchacitachi.com/fulton-market",
-   "image_url": "http://static1.squarespace.com/static/66536296f27321176a4760b3/t/669a897f3414157f2cc8ec0d/1721403776076/Logo+5.png?format=1500w",
-   "image_credit": "Photo: Matcha Cita website",
-   "tier": "shop",
-   "note": null,
-   "overture_id": "bdf55e70-3111-4b2a-8d65-b44c6b46423c",
-   "lat": 41.923702,
-   "lng": -87.646679,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "101596172026915"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "95728f9a-380c-4599-8003-06863ab0be3c"
-    }
    ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.matchacitachi.com/home",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "tier": "shop",
+   "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"Tea Lattes section begins with the Matcha Cita; drinks lead with matcha blends\" (https://www.matchacitachi.com/fulton-market)"
   },
   {
    "id": "brand:web-matcha-en-il-chicago-2167-s-china-pl-f41490",
@@ -138514,31 +140459,6 @@
    "image_credit": "thematchatheory.com",
    "source_url": "https://www.thematchatheory.com/",
    "read": "2026-11-23"
-  },
-  {
-   "id": "osm:node/8613661338",
-   "name": "Matchacita",
-   "lat": 41.923538,
-   "lng": -87.646497,
-   "address": "705 West Belden Avenue",
-   "city": "Chicago",
-   "state": "IL",
-   "country": "US",
-   "zip": "60614",
-   "website": "https://www.matchacitachi.com",
-   "instagram": "matchacitachi",
-   "phone": null,
-   "opening_hours": "Mo-Fr 09:00-17:00; Sa-Su 08:00-17:00",
-   "cuisine": null,
-   "source": "osm",
-   "osm_url": "https://www.openstreetmap.org/node/8613661338",
-   "fetched": "2026-11-22T20:30:14.907Z",
-   "verified": true,
-   "image_url": "https://static1.squarespace.com/static/66536296f27321176a4760b3/t/669a897f3414157f2cc8ec0d/1794853690240/",
-   "image_credit": "matchacitachi.com",
-   "source_url": "https://www.matchacitachi.com",
-   "read": "2026-11-23",
-   "menu_url": "https://www.matchacitachi.com/fulton-market"
   },
   {
    "id": "brand:web-meet-fresh-il-champaign-209-e-university-ave-26d29b",
@@ -159065,7 +160985,85 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Banana Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Viet Iced Coffee",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Salted Cream Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Egg Cream Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Banana Cream Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cream Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coconut Water",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coconut Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Phin Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced White Black Coffee",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Orange Juice",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Water",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mung Bean",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://miacanedmv.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-mocha-and-pearl-cafe-md-baltimore-4-w-universi-592076",
@@ -169569,7 +171567,145 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Caramel Macchiato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Maple Blondie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blonde Brownie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blueberry Bacon Melt",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Masala Chai",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Nordic Spruce Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Original Chai",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Watermelon Splash",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Peach Blush",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Lavender",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Salted Caramel Mocha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Shortcake",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Caramel Silk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coconut Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coffee Cake",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Vanilla Cardamom",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Daily Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Coffee",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Hot Chocolate",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ginger Beer",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Mango",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry-Banana Wildberry",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Orange Creamsicle",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://nordic-coffeehouse.com/menu/",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-northeast-tea-house-mn-minneapolis-224-e-henne-822c8f",
@@ -176702,7 +178838,145 @@
    "lng": -80.844768,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Gotcha Matcha Latte",
+      "price": "$7",
+      "note": null
+     },
+     {
+      "name": "Watermelon Refresher",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Soda",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Soda",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "White Vanilla Grapefruit",
+      "price": "$5",
+      "note": null
+     },
+     {
+      "name": "Tamarind Refresher",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Pink Drink",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Caramel Matchiato",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Strawberry Matchiato",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Matcha Strawberry Lemonade",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Strawberry Cheesecake",
+      "price": "$8",
+      "note": null
+     },
+     {
+      "name": "Pina Colada Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Blueberry Matcha",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Dubai Chocolate Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Cloud",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cloud",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Thai Tea Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cinnamon Roll",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cookie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Vanilla Chai Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Ube Cheese Danish",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Spicy Ginger Chai",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Americano",
+      "price": "$4.00",
+      "note": null
+     },
+     {
+      "name": "Cappuccino",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Flat White",
+      "price": "$6",
+      "note": null
+     }
+    ],
+    "source_url": "https://www.gotchamatcha.co/menu-1",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-great-harvest-bread-co-nc-cary-1240-nw-maynard-eccb9a",
@@ -180762,7 +183036,140 @@
    "lng": -78.956361,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-27T18:50:43.590Z"
+   "fetched": "2026-11-27T18:50:43.590Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Fresh Soy Milk",
+      "price": "£4.50",
+      "note": null
+     },
+     {
+      "name": "Lychee Ginger",
+      "price": "£6.50",
+      "note": null
+     },
+     {
+      "name": "Black Sesame So",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mango Hibiscus",
+      "price": "£6.50",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Winter Melon",
+      "price": "£7.25",
+      "note": null
+     },
+     {
+      "name": "Brown Sugar Ginger",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hibiscus",
+      "price": "£5.50",
+      "note": null
+     },
+     {
+      "name": "Thai Calamansi",
+      "price": "£6.50",
+      "note": null
+     },
+     {
+      "name": "Assam Black",
+      "price": "£6.50",
+      "note": null
+     },
+     {
+      "name": "Matcha Limeade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Winter Melon Limeade",
+      "price": "£6.50",
+      "note": null
+     },
+     {
+      "name": "Mini Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Red Bean",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fruit Cocktail",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lychee Stars",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Seasonal Fruit",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chrysanthemum Jelly",
+      "price": "£4.50",
+      "note": null
+     },
+     {
+      "name": "Almond Pudding",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mung Bean Grass Jelly",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Grass Jelly",
+      "price": "£7.50",
+      "note": null
+     },
+     {
+      "name": "Iced Cendol",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Oz Shot of Matcha",
+      "price": "$1.50",
+      "note": null
+     },
+     {
+      "name": "Milk Bases",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Vietnamese Coffee",
+      "price": "£7.50",
+      "note": null
+     }
+    ],
+    "source_url": "https://thebeanflower.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-the-harvy-s-nc-cary-2763-nc-55-eb7566",
@@ -186467,7 +188874,155 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Lulada Colombiana",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Jugo De Parcha",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Milo Latte",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Coquito Tipico",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Jugo De Lulo",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Cafe De Pasion",
+      "price": "$7.60",
+      "note": null
+     },
+     {
+      "name": "Latte Espanol",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Lemonade Spritz",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Jugo De Mango",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Americano",
+      "price": "$4.50",
+      "note": null
+     },
+     {
+      "name": "Latte",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Jugo De Pina",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Blueberry Mule",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Cappuccino",
+      "price": "$4.75",
+      "note": null
+     },
+     {
+      "name": "Espresso Tini",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Jugo De Mora",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Marg De Pasion",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Lemonade",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "El Sencillo Sandwich",
+      "price": "$10.00",
+      "note": null
+     },
+     {
+      "name": "El Clasico Sandwich",
+      "price": "$10.50",
+      "note": null
+     },
+     {
+      "name": "Pinchos De Pollo",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Sandwich De Pollo",
+      "price": "$10.75",
+      "note": null
+     },
+     {
+      "name": "Avocado Arepa",
+      "price": "$10.75",
+      "note": null
+     },
+     {
+      "name": "Wrap De Pollo",
+      "price": "$13.00",
+      "note": null
+     },
+     {
+      "name": "Tostadas De Pan Sobao",
+      "price": "$4.00",
+      "note": null
+     },
+     {
+      "name": "Pastelillos De Carne",
+      "price": "$3.50",
+      "note": null
+     },
+     {
+      "name": "Waffle Bono",
+      "price": "$10.50",
+      "note": null
+     },
+     {
+      "name": "Quesitos Boricua",
+      "price": "$3.00",
+      "note": null
+     }
+    ],
+    "source_url": "http://www.marimbacafe.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-matcha-cafe-maiko-nj-fort-lee-1630-lemoine-ave-cb99bb",
@@ -197240,7 +199795,7 @@
    "website": "https://www.12matcha.com",
    "instagram": "12.matcha",
    "phone": null,
-   "opening_hours": "We-Su 08:30-16:00",
+   "opening_hours": "Mo-Su 08:30-17:00",
    "cuisine": null,
    "source": "osm",
    "osm_url": "https://www.openstreetmap.org/node/12739827416",
@@ -197248,9 +199803,11 @@
    "verified": true,
    "image_url": "https://cdn.sanity.io/images/w3kj9s53/12matcha/2971a1c32211e39b12f216fba4af916037a82817-1200x630.png",
    "image_credit": "Photo: 12 Matcha website",
-   "source_url": "https://www.12matcha.com/store",
-   "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "source_url": "https://www.12matcha.com/contact",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "tier": "shop",
+   "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"The 12Matcha café counter with a clean, industrial design.\" (https://www.12matcha.com/store)"
   },
   {
    "id": "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818",
@@ -211204,100 +213761,6 @@
    "image_credit": "Photo: MatchaBar website"
   },
   {
-   "id": "brand:web-matchaful-ny-new-york-250-vesey-st-dc70f4",
-   "name": "Matchaful",
-   "address": "250 Vesey St",
-   "city": "New York",
-   "state": "NY",
-   "country": "US",
-   "zip": "10281",
-   "website": "http://matchaful.com/",
-   "instagram": "matchaful",
-   "phone": "+16468640009",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": "http://www.matchaful.com/cdn/shop/files/matchaful-organic-matcha-website-hero.jpg?v=1780489902",
-   "image_credit": "Photo: Matchaful website",
-   "tier": "shop",
-   "note": null,
-   "overture_id": "a01aa62e-3a7b-47cb-a646-5c54a4f58bc8",
-   "lat": 40.713444,
-   "lng": -74.015179,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "437015079503364"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "8c558cea-e818-43da-bd09-576e03d7590d"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "http://matchaful.com/",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
-   "id": "brand:web-matchaful-ny-new-york-359-canal-st-775903",
-   "name": "Matchaful",
-   "address": "359 Canal St",
-   "city": "New York",
-   "state": "NY",
-   "country": "US",
-   "zip": "10013",
-   "website": "https://www.bematchaful.com",
-   "instagram": null,
-   "phone": "+16468961058",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "3d070f0a-4bcb-4df7-afe7-6d250a500610",
-   "lat": 40.721146,
-   "lng": -74.003918,
-   "overture_sources": [
-    {
-     "dataset": "Foursquare",
-     "license": "Apache-2.0",
-     "record_id": "5d31ef28f2215400084b2be1"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "35eefb71-92da-425d-b051-a3cad7fe7d21"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "https://www.bematchaful.com",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
    "id": "brand:web-matchaful-brookfield-place-inside-clean-market-153d75",
    "name": "Matchaful Brookfield Place (inside Clean Market)",
    "address": "250 Vesey Street 2nd Floor",
@@ -211323,53 +213786,6 @@
    "lat": 40.714001,
    "lng": -74.01588,
    "geocode_source": "nominatim",
-   "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
-  },
-  {
-   "id": "brand:web-matchaful-cafe-ritual-bar-ny-new-york-92-berry-ea52fe",
-   "name": "Matchaful Café & Ritual Bar",
-   "address": "92 Berry St",
-   "city": "New York",
-   "state": "NY",
-   "country": "US",
-   "zip": "11249",
-   "website": "http://www.bematchaful.com",
-   "instagram": null,
-   "phone": "+16467672020",
-   "opening_hours": null,
-   "menu_url": null,
-   "image_url": null,
-   "image_credit": null,
-   "tier": "shop",
-   "note": null,
-   "overture_id": "e70ca640-7646-4a65-ba82-79b6bfe6601b",
-   "lat": 40.719498,
-   "lng": -73.958374,
-   "overture_sources": [
-    {
-     "dataset": "meta",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "513871261801374"
-    },
-    {
-     "dataset": "Overture",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": null
-    },
-    {
-     "dataset": "Overture-signals",
-     "license": "CDLA-Permissive-2.0",
-     "record_id": "8b1a3914-42a0-4318-b790-7b0991d24aa8"
-    }
-   ],
-   "cuisine": null,
-   "source": "web",
-   "source_url": "http://www.bematchaful.com",
-   "read": "2026-11-24",
-   "confirmed_via": "overture",
-   "verified": false,
-   "geocode_source": "overture",
    "osm_url": null,
    "fetched": "2026-11-26T04:08:37.576Z"
   },
@@ -211641,7 +214057,7 @@
    "image_url": "http://www.matchaful.com/cdn/shop/files/matchaful-organic-matcha-website-hero.jpg?v=1780489902",
    "image_credit": "Photo: Matchaful website",
    "source_url": "https://www.matchaful.com/pages/cafes",
-   "read": "2026-11-23",
+   "read": "2026-12-01",
    "confirmed_via": "own-site",
    "overture_id": "aab22c34-b857-4aa5-9c69-4af9b59fca62",
    "overture_sources": [
@@ -211660,7 +214076,9 @@
      "license": "CDLA-Permissive-2.0",
      "record_id": "5bc3ee0b-c8bd-430d-a817-c58f383f4a2f"
     }
-   ]
+   ],
+   "tier": "shop",
+   "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"Step into Matchaful for hand-whisked Japanese matcha, seasonal drinks, pastries, and nourishing bites.\" (https://www.matchaful.com/pages/cafes)"
   },
   {
    "id": "brand:web-matchaful-williamsburg-ny-brooklyn-92-berry-st-b5a202",
@@ -213690,7 +216108,190 @@
    "menu_url": "https://www.nanasgreenteaus.com/menu",
    "source_url": "https://www.nanasgreenteaus.com/blank-3",
    "read": "2026-11-23",
-   "confirmed_via": "own-site"
+   "confirmed_via": "own-site",
+   "menu": {
+    "items": [
+     {
+      "name": "Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mochi Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Nama Chocolate Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Mochi Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Red",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Latte Frappe Base",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Mochi Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Frappe",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frappe",
+      "price": "$12.45",
+      "note": null
+     },
+     {
+      "name": "Nana's Soft Serve",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Soft Frappe",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Soft Serv",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Soft Serve Warabimochi",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Soft Serve Gateaux Chocolate",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Vanilla Swirl",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Soft Serve",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chocolate Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Caramel Latte",
+      "price": "$8.45",
+      "note": null
+     },
+     {
+      "name": "Matcha Top Grade Espresso",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Green Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Americano",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Float",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Soft Serve Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Jelly Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame Soft Serve Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Nana's Cake",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Roll",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Gateau Chocolate",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Gateau Chocolate",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Soy Milk Change",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://www.nanasgreenteaus.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-nili-ny-brooklyn-360-smith-street-331e00",
@@ -220327,8 +222928,10 @@
    "menu_url": "https://www.setsugekkany.com/menu/",
    "image_credit": "setsugekkany.com",
    "source_url": "https://www.setsugekkany.com/",
-   "read": "2026-11-23",
+   "read": "2026-12-01",
    "confirmed_via": "own-site",
+   "tier": "shop",
+   "why": "Promoted to shop 2026-12-01 (dedicated lane): own site confirms name, address and hours; \"Matcha by a tea bowl ... Authentic Usucha Style (first menu section)\" (https://www.setsugekkany.com/menu/)",
    "menu": {
     "items": [
      {
@@ -233466,7 +236069,80 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Hot or Iced Tea",
+      "price": "$4.50",
+      "note": null
+     },
+     {
+      "name": "Espresso",
+      "price": "$3.75",
+      "note": null
+     },
+     {
+      "name": "Latte",
+      "price": "$4.75",
+      "note": null
+     },
+     {
+      "name": "English Breakfast Black Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mocha",
+      "price": "$6.25",
+      "note": null
+     },
+     {
+      "name": "Shaken Espresso",
+      "price": "$4.50",
+      "note": null
+     },
+     {
+      "name": "Drip Coffee",
+      "price": "$3.50 / $4",
+      "note": null
+     },
+     {
+      "name": "Hot Chocolate",
+      "price": "$4.75",
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "London Fog",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Extra Double Shot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Steamed Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Syrups and Sauces",
+      "price": "+$0.75",
+      "note": null
+     }
+    ],
+    "source_url": "https://40lbscoffee.com/menus/",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-acai-monkey-bowls-or-cornelius-1682-n-adair-st-dc83fc",
@@ -234594,7 +237270,55 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Also Available in Sugar Free",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "or Hot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Lemon",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lightning Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoothie Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cream Cheese",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.outsider.coffee/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-outsider-coffee-or-central-point-536-e-pine-st-7fae00",
@@ -234655,7 +237379,55 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Also Available in Sugar Free",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "or Hot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Lemon",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lightning Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoothie Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cream Cheese",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.outsider.coffee/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-outsider-coffee-or-springfield-126-s-32nd-st-4e8c06",
@@ -234716,7 +237488,55 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Also Available in Sugar Free",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "or Hot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Lemon",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lightning Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoothie Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cream Cheese",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.outsider.coffee/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-paris-baguette-or-beaverton-2725-sw-cedar-hill-8b4b50",
@@ -248842,7 +251662,55 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Also Available in Sugar Free",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "or Hot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Lemon",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lightning Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoothie Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cream Cheese",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.outsider.coffee/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-outsider-coffee-sc-anderson-1404-n-main-st-886edf",
@@ -248903,7 +251771,55 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Also Available in Sugar Free",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Organic Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "or Hot",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Frozen Lemon",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lightning Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Smoothie Lemonade",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cream Cheese",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.outsider.coffee/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-paris-baguette-sc-hilton-head-95-mathews-dr-a650e1",
@@ -254289,7 +257205,70 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Pistachio Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Banana Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coconut Water",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Corn Cream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chocolate Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sweet Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Earthy Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Green Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Green Plum",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Yuzu",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Ginger",
+      "price": "$5.25",
+      "note": null
+     }
+    ],
+    "source_url": "http://cafedubliss.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-cafe-olivia-tx-dallas-14551-dallas-pkwy-suite-bc0edd",
@@ -256973,7 +259952,60 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Yumberry Red",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Blueberry Cream Dream",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Starfruit Yellow",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Powerfruit Purple",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Cold Foam",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Glacier Clear",
+      "price": "$5.00",
+      "note": null
+     },
+     {
+      "name": "Cookie Butter",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Brown Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Tiny Tea",
+      "price": "$3.00",
+      "note": null
+     }
+    ],
+    "source_url": "https://www.hilltopcoffee.shop/menu.html",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-hive-bakery-tx-flower-mound-360-parker-square-337f37",
@@ -260179,7 +263211,40 @@
    "lng": -97.750518,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hot Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Salted Maple",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://www.magickmatcha.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-marche-bleu-tx-fort-worth-5256-marathon-ave-a185f1",
@@ -270498,7 +273563,120 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Drip Coffee",
+      "price": "$4.25 / $4.75 / $5.25",
+      "note": null
+     },
+     {
+      "name": "Flat White",
+      "price": "$5.00 / $5.50 / $5.75",
+      "note": null
+     },
+     {
+      "name": "Caramel Macchiato",
+      "price": "$6.50 / $7.25 / $8.00",
+      "note": null
+     },
+     {
+      "name": "Iced Cappuccino",
+      "price": "$4.75 / $5.25 / $5.50",
+      "note": null
+     },
+     {
+      "name": "Shaken Espresso",
+      "price": "$4.75 / $5.25 / $5.50",
+      "note": null
+     },
+     {
+      "name": "Cold Brew",
+      "price": "$5.00 / $6.00 / $7.00",
+      "note": null
+     },
+     {
+      "name": "Hot Chocolate",
+      "price": "$5.25 / $5.50 / $5",
+      "note": null
+     },
+     {
+      "name": "Coconut Cloud",
+      "price": "$6.00 / $6.50 / $7.00",
+      "note": null
+     },
+     {
+      "name": "Oat Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Almond Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lactose-Free Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Terra Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Terra Cookie",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Foam",
+      "price": "$8.50",
+      "note": null
+     },
+     {
+      "name": "Sugar Free Vanilla",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sugar Free Hazelnut",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sugar Free Caramel",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Sugar Free Brown Sugar",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Terra Chai",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Terra Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "White Chocolate",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://terracafecompany.com/pages/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce",
@@ -270713,7 +273891,65 @@
    "verified": false,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Cold Brew",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Matcha Highball",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Vanilla Lavender Chocolate Caramel Honey",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Fashioned",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Almond or Oat Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Johnny Cakes Breakfast Sandwich",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Yogurt Granola Parfait",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Rambler Sparkling Wate",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Iced Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Cold Cut Bagel Sandwich",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.thebrewandbrew.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-the-caffeine-collective-tx-magnolia-32907-tami-7da105",
@@ -280614,7 +283850,195 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Fresh Fruit",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Mango Green Tea",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Passion Fruit Green Tea",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Passion Fruit Black Tea",
+      "price": "$9.50",
+      "note": null
+     },
+     {
+      "name": "Bubble Gaga",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Grapefruit Green Tea",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Lemon Green Tea",
+      "price": "$9.50",
+      "note": null
+     },
+     {
+      "name": "Lemon Black Tea",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Bubble Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Fresh Lemonade",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Lemon Dunk",
+      "price": "$6.75",
+      "note": null
+     },
+     {
+      "name": "Classic Milk Tea",
+      "price": "$4.75",
+      "note": null
+     },
+     {
+      "name": "Jasmine Milk Tea",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Honey Aloe Vera",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Taro Milk Tea",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Lemon Aloe Vera",
+      "price": "$6.00",
+      "note": null
+     },
+     {
+      "name": "Caramel Milk Tea",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Winter Melon Tea",
+      "price": "$4.50",
+      "note": null
+     },
+     {
+      "name": "Vanilla Milk Tea",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Lemon Winter Melon Tea",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Pudding Milk Tea",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Grapefruit Chia",
+      "price": "$6.50",
+      "note": null
+     },
+     {
+      "name": "Grass Jelly Milk Tea",
+      "price": "$5.25",
+      "note": null
+     },
+     {
+      "name": "Thai Milk Tea",
+      "price": "$5.50",
+      "note": null
+     },
+     {
+      "name": "Ladies",
+      "price": "$5.75",
+      "note": null
+     },
+     {
+      "name": "Strawberry Ice Tea",
+      "price": "$6.25 / $7.25",
+      "note": null
+     },
+     {
+      "name": "Guys",
+      "price": "$6.25",
+      "note": null
+     },
+     {
+      "name": "Grape Garden",
+      "price": "$5.50 / $6.50",
+      "note": null
+     },
+     {
+      "name": "Fresh Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Tapioca Milk",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coconut Jelly",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Red Bean",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lychee Jelly",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Peach Boba",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Tea",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Crystal Bubble",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://www.freshbubbletea.com/menu.html",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-the-humble-mug-vt-brattleboro-114-main-street-4c4726",
@@ -282085,7 +285509,55 @@
    "verified": true,
    "geocode_source": "overture",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Matcha Latte",
+      "price": "$7.00",
+      "note": null
+     },
+     {
+      "name": "Banana Pudding Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Heart Eyes",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Yellow Heart",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Matchmaker",
+      "price": "$8.00",
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte",
+      "price": "$7.00",
+      "note": null
+     },
+     {
+      "name": "Banana Pudding Hojicha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Choco Mint",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "http://dripteaseattle.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-dulce-cafe-wa-puyallup-333-s-meridian-unit-111-f71d19",
@@ -283438,7 +286910,95 @@
    "lng": -122.438448,
    "geocode_source": "nominatim",
    "osm_url": null,
-   "fetched": "2026-11-26T04:08:37.576Z"
+   "fetched": "2026-11-26T04:08:37.576Z",
+   "menu": {
+    "items": [
+     {
+      "name": "Traditional Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Lavender Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Rose Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Chaga Matcha",
+      "price": "$7.50",
+      "note": null
+     },
+     {
+      "name": "Sparkling",
+      "price": "$5",
+      "note": null
+     },
+     {
+      "name": "Matcha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Jeju Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Hojicha Latte",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Coconut Oolong",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Dark Rose",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Earl Grey Lavender",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Black Sesame Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "ONS Reishi Honey",
+      "price": "$2",
+      "note": null
+     },
+     {
+      "name": "Chai Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Golden Matcha",
+      "price": null,
+      "note": null
+     },
+     {
+      "name": "Rose Chai Collagen Booster",
+      "price": null,
+      "note": null
+     }
+    ],
+    "source_url": "https://www.jinjinmatcha.com/menu",
+    "read": "2026-12-02",
+    "kind": "ocr",
+    "note": "Read from the menu picture on their site; prices can change"
+   }
   },
   {
    "id": "brand:web-joe-s-fine-coffee-wa-maple-falls-7463-mt-baker-02e5a1",

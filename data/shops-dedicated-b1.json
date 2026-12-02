@@ -1,0 +1,45 @@
+{
+ "generated": "2026-12-02T03:35:03.948Z",
+ "group": "dedicated-b1",
+ "note": "Dedicated matcha places (tier shop): each one presents itself on its own website as a matcha cafe, bar or shop, or leads its own menu with matcha. Every field read from the shop's own site.",
+ "shops": [
+  {
+   "name": "Vivot Craft Cafe",
+   "address": "115 E Commonwealth Ave Unit A",
+   "city": "Fullerton",
+   "state": "CA",
+   "zip": "92832",
+   "website": "https://vivotcafe.com/",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://vivotcafe.com/menu",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "source_url": "https://vivotcafe.com/locations",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "notes": "Dedicated: \"Orange County's favorite Matcha shop.\" (https://vivotcafe.com/). Own site header reads 'vivot'. Menu page lists Matcha as the first drink section. Site shows no hours, phone or Instagram link in the pages read. Two own-run locations (Fullerton, Mission Viejo), not a chain."
+  },
+  {
+   "name": "Vivot Craft Cafe",
+   "address": "28662 Marguerite Pkwy Suite 202",
+   "city": "Mission Viejo",
+   "state": "CA",
+   "zip": "92692",
+   "website": "https://vivotcafe.com/",
+   "instagram": null,
+   "phone": null,
+   "opening_hours": null,
+   "menu_url": "https://vivotcafe.com/menu",
+   "image_url": null,
+   "image_credit": null,
+   "tier": "shop",
+   "source_url": "https://vivotcafe.com/",
+   "read": "2026-12-01",
+   "confirmed_via": "own-site",
+   "notes": "Dedicated: \"Orange County's favorite Matcha shop.\" (https://vivotcafe.com/). Address is in the homepage text/data of vivotcafe.com; /locations page itself shows only an order link for Mission Viejo. No hours, phone or Instagram on site."
+  }
+ ]
+}
