@@ -13,7 +13,9 @@ const data = loadData({ now: new Date() });
 data.now = new Date(Date.parse(JSON.stringify(data.generated).slice(1, -1)) || Date.now());
 // Since 2026-12-01 loadData() hands every generator validated pop-ups only (the owner's rule, ingest/lib/validated.js), so the
 // baseline and the new look are built from the same events and the comparison stays about the template.
-// prevPages is empty so the result does not depend on the stamps stored in the repo; the migration test below supplies its own
+// prevPages is empty so the result does not depend on the stamps stored in the repo; the migration test below supplies its own.
+// The gate's stored stamps (data/seo-state.json, gatePages) are left out for the same reason: the baseline generator has none.
+data.gatePages = {};
 const before = buildBaseline({ ...data, prevPages: {}, v2: null });
 const after = buildSite({ ...data, prevPages: {}, v2: true });
 const cityFiles = [...before.files.keys()].filter((p) => /^city\/.+\/index\.html$/.test(p));

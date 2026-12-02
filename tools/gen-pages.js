@@ -828,13 +828,19 @@ export function buildSite(d) {
   const prev = d.prevPages || {}, stamps = {};
   // The "Updated" line prints the page's own lastmod, never the data date; the weekend window is a date that rolls weekly and is
   // left out of the hash the same way (docs/SEO-RULES.md, rule 2). secs: section texts, hashed apart to say which section moved.
+  // The SEO gate's last passing state (data/seo-state.json pages): the gate fails a page whose lastmod moved while its hash held, so
+  // that state is the reference, ahead of whatever a run in between wrote to data/pages-lastmod.json (state/ct, 2026-12-01: a
+  // regeneration stamped a passing change, the next one hashed as before, and the newer date stuck).
+  const gate = d.gatePages || {};
   const stamp = (key, html, computed, { secs, win, legacy } = {}) => {
-    const h = hash12(hashInput(html)), p = prev[key];
-    // a page in the new look keeps its lastmod when the stored hash is its own or the plain template's hash of the same content
-    // or when every content section, as the plain template writes it, hashes as before (p[2]): a change of look alone (the editorial
-    // template, 2026-12-01) moves no lastmod, while any change in what the page says moves it.
-    const same = p && (p[0] === h || (legacy && p[0] === hash12(hashInput(legacy))) || (legacy && secs && Array.isArray(p[2]) && p[2].join() === secs.map(subHash).join()));
-    const lm = same ? p[1] : p && p[1] > computed ? p[1] : computed;
+    const h = hash12(hashInput(html)), p = prev[key], hl = legacy ? hash12(hashInput(legacy)) : null;
+    // A stamp matches when the stored hash is the page's own or the plain template's hash of the same content, or when every
+    // content section, as the plain template writes it, hashes as before (q[2]): a change of look alone (the editorial template,
+    // 2026-12-01) moves no lastmod, while any change in what the page says moves it.
+    const matches = (q) => !!q && (q[0] === h || (hl && q[0] === hl) || (legacy && secs && Array.isArray(q[2]) && q[2].join() === secs.map(subHash).join()));
+    // a page that reads as it did in the gate's last passing state keeps that date; else as it did in the last run; else the newer of
+    // the stored date and the data's
+    const lm = matches(gate[key]) ? gate[key][1] : matches(p) ? p[1] : p && p[1] > computed ? p[1] : computed;
     stamps[key] = secs ? [h, lm, secs.map(subHash)] : [h, lm];
     return { html: html.split(UPDATED).join(dayText(lm)).split(WIN).join(win || ""), lm };
   };
@@ -1046,6 +1052,8 @@ export function loadData({ root = ROOT, now = new Date() } = {}) {
     watchlist: fs.existsSync(path.join(root, "data/watchlist.json")) ? read("data/watchlist.json") : { accounts: [] },
     // the pace queue (rule 9): the pages the last passing gate run indexed, and how many newly earned pages this run may admit
     priorIndexable: (() => { const s = readState(root); return s && Array.isArray(s.indexable) ? new Set(s.indexable) : null; })(),
+    // the gate's last passing stamps (rule 2): a page whose hash holds against them keeps their lastmod
+    gatePages: (() => { const s = readState(root); return s && s.pages && typeof s.pages === "object" ? s.pages : {}; })(),
     paceCap: Number(process.env.SEO_PACE_LIMIT) || PACE_ADMIT,
     artIndex: (() => { try { return read("site/art/index.json"); } catch { return null; } })(),
     // the city heroes' map crops (tools/city-crops.js) that are on disk; a city without one keeps the drawn map

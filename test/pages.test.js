@@ -853,3 +853,22 @@ test("no chain café on a city page (owner, 2026-12-01): not listed, not counted
   assert.match(only, /The cafés near Raleigh that pour matcha are chains, so they are not listed here\./);
   assert.doesNotMatch((/<section class="shops">([\s\S]*?)<\/section>/.exec(only) || [, ""])[1], /<li class="cafe"/);
 });
+
+test("a page that hashes as it did in the SEO gate's last passing state keeps that lastmod, whatever a run in between stamped (state/ct, 2026-12-01)", () => {
+  const one = ev({}); // the same event in every build (ev() numbers each call)
+  const base = buildSite({ ...data([one]), v2: true });
+  const keys = ["state/nc", "city/nc/raleigh"].filter((k) => base.lastmods[k]);
+  assert.equal(keys.length, 2, Object.keys(base.lastmods).slice(0, 5).join());
+  // the last run stamped another hash with a newer date; the gate's last passing state holds this content's hash with an older one
+  const prevPages = Object.fromEntries(keys.map((k) => [k, ["0123456789ab", "2026-12-01", ...(base.lastmods[k][2] ? [["x", "x", "x", "x", "x", "x"]] : [])]]));
+  const gatePages = Object.fromEntries(keys.map((k) => [k, [base.lastmods[k][0], "2026-11-24", ...(base.lastmods[k][2] ? [base.lastmods[k][2]] : [])]]));
+  const next = buildSite({ ...data([one]), v2: true, prevPages, gatePages });
+  for (const k of keys) {
+    assert.equal(next.lastmods[k][0], base.lastmods[k][0], `${k}: same content`);
+    assert.equal(next.lastmods[k][1], "2026-11-24", `${k}: the gate's date, not the run in between's`);
+  }
+  assert.match(next.files.get("city/nc/raleigh/index.html"), /updated Nov 24, 2026/, "and the page prints that date");
+  // when the content did change, the date moves as before
+  const moved = buildSite({ ...data([one, ev({ venue: "Another Hall", start: "2026-11-29T11:00:00-05:00" })]), v2: true, prevPages, gatePages });
+  assert.notEqual(moved.lastmods["city/nc/raleigh"][1], "2026-11-24");
+});
