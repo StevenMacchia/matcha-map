@@ -627,6 +627,7 @@
 
   function pinLabel(it) {
     if (it.kind === "e" && it.approx) return approxLabel(it.data);
+    if (it.kind === "e" && it.data.kind === "class" && !it.approx) return it.data.brand + ", class, " + (it.now ? "happening now" : "today, " + whenText(it.data));
     if (it.kind === "e" && !it.past && isToday(it.data) && !it.now) return it.data.brand + ", today, " + whenText(it.data);
     if (it.kind === "s") return it.data.name + (it.serves ? ", matcha on the menu" : ", shop") + (it.data.city ? ", " + it.data.city : "");
     return it.kind === "e" ? it.data.brand + ", " + whenText(it.data) + (it.now ? ", happening now" : "") : it.data.brand + ", " + it.data.home_city + ", brand";
@@ -644,7 +645,7 @@
     inner.className = "mk-in";
     if (it.kind === "e" && !it.approx && window.MatchaPins) {
       var today = !it.past && isToday(it.data);
-      inner.innerHTML = window.MatchaPins.popPin({ photo: imgSrc(it.data), drawn: artFor(it), pill: window.MatchaPins.dayPill(it.data.start), today: today, going: goingN[it.data.id] || 0, shop: !!atShopOf(it) });
+      inner.innerHTML = window.MatchaPins.popPin({ photo: imgSrc(it.data), drawn: artFor(it), pill: window.MatchaPins.dayPill(it.data.start), today: today, going: goingN[it.data.id] || 0, shop: !!atShopOf(it), ticket: it.data.kind === "class" });
       if (today) el.classList.add("today");
     } else if (it.kind === "e") {
       if (it.approx) inner.appendChild(ringEl());
@@ -1118,6 +1119,9 @@
   }
   // The shareable address of a card: the deep links the SEO rung reads (?event=, ?brand=).
   function shareUrl(q) { return location.origin + location.pathname.replace(/index\.html$/, "") + "?" + q; }
+  // Pages that sell or book a class's seats (its finder listing), for the card's "Tickets" line.
+  var TICKET_HOST = /(^|\.)(eventbrite\.[a-z.]+|lu\.ma|luma\.com|ma\.to|ticketmaster\.com|tixr\.com|dice\.fm|posh\.vip|partiful\.com|allevents\.in|meetup\.com)$/i;
+  function hostOfUrl(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (x) { return ""; } }
   function eventCard(e) {
     var approx = isApprox(e), cityOnly = approx && !e.address;
     var place = cityOnly ? "<span class=\"apl\">Place not posted yet</span> · " + esc(cityLine(e)) : esc([e.venue, e.address, cityLine(e)].filter(Boolean).join(" · "));
@@ -1129,12 +1133,15 @@
     if (post) quiet.push(["Post", post]);
     if (safeUrl(L.instagram)) quiet.push(["Instagram", L.instagram]);
     if (safeUrl(L.tiktok)) quiet.push(["TikTok", L.tiktok]);
-    if (safeUrl(e.source_url) && e.source_url !== post) quiet.push(["Event page", e.source_url]);
+    // A class: the finder page that sells its seats is a "Tickets" line under the time, not a quiet "Event page" link.
+    var tix = e.kind === "class" && safeUrl(e.source_url) && e.source_url !== post && TICKET_HOST.test(hostOfUrl(e.source_url)) ? e.source_url : "";
+    if (safeUrl(e.source_url) && e.source_url !== post && !tix) quiet.push(["Event page", e.source_url]);
     var save = !imgSrc(e) && window.Drawn ? "<button type=\"button\" class=\"qbtn\" data-dc-save=\"" + esc(String(e.brand || "card").toLowerCase().replace(/[^a-z0-9]+/g, "-")) + "\">Save card</button>" : "";
     // The title is the name alone; kind and confidence share one quiet line under it.
     var kline = kindWord(e) + tag;
     return "<div class=\"card ecard\">" + photoHTML(e) + "<h3>" + SMALL_FACE + "<span>" + esc(e.brand) + "</span></h3>" + (kline ? "<p class=\"kline\">" + kline + "</p>" : "") +
       "<p class=\"when\">" + esc(whenText(e)) + (e.status === "past" ? " <span class=\"muted\">(past)</span>" : "") + "</p>" +
+      (tix ? "<p class=\"tix\"><a href=\"" + esc(tix) + "\" target=\"_blank\" rel=\"noopener\">Tickets</a> <span class=\"muted\">on " + esc(hostOfUrl(tix)) + "</span></p>" : "") +
       "<p class=\"muted place\">" + place + "</p>" + actsHTML(primary, [shareUrl("event=" + encodeURIComponent(e.id)), e.brand + ", " + whenText(e)]) + menuHTML(e) +
       (e.description ? "<p class=\"desc muted\">" + esc(e.description) + "</p>" : "") +
       factsHTML(brandsBy[igHandle(e)]) + quietHTML(quiet, save) + (e.venue ? yelpHTML(placesBy[placeKey(e.venue, e.city, e.state)]) : "") + "</div>";
@@ -1500,7 +1507,9 @@
 
   // ---------- what counts: kind and category (data/KINDS.md) ----------
   var KINDS = ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"], CATS = ["matcha", "coffee", "boba", "bakery", "dessert", "other"];
-  var KIND_WORD = { cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand" };
+  var KIND_WORD = { cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand", "class": "Class" };
+  // A class (kind "class", data/KINDS.md) sits under "Classes and meetups" (organizer) in the Show menu and counts with the pop-ups.
+  function showKind(o) { return o.kind === "class" ? "organizer" : o.kind || "popup"; }
   // Default (FILTER_DEFAULT): category matcha, every kind but hosts and venues and tea brands, unconfirmed off. The
   // kinds, drinks and Unconfirmed sit under the Show menu's closed "More filters" (2026-12-01, so the rest can still be
   // found), saved together under SHOW_KEY. The old "Pop-up brands only" switch is gone: the Kinds boxes do the same.
@@ -1521,7 +1530,7 @@
     }
   } catch (e) { /* ignore */ }
   function unplaced(e) { return e.confidence === "unsure" && !e.venue && !e.address; }
-  function passesShow(o) { return !!show.k[o.kind || "popup"] && !!show.c[o.category || "matcha"]; }
+  function passesShow(o) { return !!show.k[showKind(o)] && !!show.c[o.category || "matcha"]; }
   // How many choices differ from the default: the badge number, and moreDiff() for the ones under More filters.
   function moreDiff() {
     var d = freshShow(), n = (!!show.un !== d.un ? 1 : 0) + (!!show.b !== d.b ? 1 : 0);
@@ -2766,7 +2775,7 @@
     if (ev ? (past ? state.day || state.chip !== "any" : !matchesChip(e)) : dated()) { state.chip = "any"; state.day = ""; dates = true; }
     if (past && !state.recent) { state.recent = true; dates = true; }
     if (!passesShow(e)) {
-      var k = e.kind || "popup";
+      var k = showKind(e);
       show.k[k] = true; show.c[e.category || "matcha"] = true; kinds = true;
     }
     if (ev && !show.un && unplaced(e)) { show.un = true; kinds = true; }

@@ -41,6 +41,7 @@ test("quiet map: the default state is pop-ups and matcha places, nothing else", 
   assert.equal(!!show.un, false, "unconfirmed off");
   for (const k of ["popup", "cafe", "organizer", "festival"]) assert.ok(out.passes({ kind: k, category: "matcha" }), k + " shows");
   assert.ok(out.passes({}), "no kind or category reads as a matcha pop-up");
+  assert.ok(out.passes({ kind: "class", category: "matcha" }), "a class (on its day: app.js drops it otherwise at load) shows under Classes and meetups");
   for (const k of ["venue", "tea-brand"]) assert.equal(out.passes({ kind: k, category: "matcha" }), false, k + " stays off the map");
   for (const c of ["coffee", "boba", "bakery", "dessert", "other"]) assert.equal(out.passes({ kind: "popup", category: c }), false, c + " stays off");
   assert.ok(out.unplaced({ confidence: "unsure" }), "an unsure event with no venue or address is the unconfirmed kind");

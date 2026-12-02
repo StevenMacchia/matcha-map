@@ -26,7 +26,18 @@
 
 import { menuSectionHtml, menuForBrand, ownerMenuFor } from "./shopcard.js"; // the brand card's Menu section, the same as the shop card's; owner menus by handle
 
-const KIND = { popup: "pop-up", cafe: "cafe", organizer: "class", festival: "festival", venue: "host", "tea-brand": "tea brand" };
+const KIND = { popup: "pop-up", cafe: "cafe", organizer: "class", festival: "festival", venue: "host", "tea-brand": "tea brand", class: "class" };
+// A class (kind "class", data/KINDS.md: shown on its day only, a ticket on the map): the finder page that sells its seats is its
+// "Tickets" line. Only a ticketing or booking host counts; anything else stays under "Where we saw it".
+const TICKET_HOST = /(^|\.)(eventbrite\.[a-z.]+|lu\.ma|luma\.com|ma\.to|ticketmaster\.com|tixr\.com|dice\.fm|posh\.vip|partiful\.com|allevents\.in|meetup\.com)$/i;
+export function ticketUrl(e) {
+  if (!e || e.kind !== "class") return "";
+  return [e.source_url, ...(Array.isArray(e.evidence) ? e.evidence : [])].map(safeUrl).find((u) => u && TICKET_HOST.test(domainOf(u))) || "";
+}
+function ticketHtml(e) {
+  const u = ticketUrl(e);
+  return u ? `<p class="mm-tix"><a href="${esc(u)}" target="_blank" rel="noopener">Tickets</a> <span class="mm-tix-on">on ${esc(domainOf(u))}</span></p>` : "";
+}
 export const CONFIDENCE = {
   confirmed: ["Confirmed", "Date, time and address come straight from the host."],
   likely: ["Likely", "The date is posted. A detail or two is missing or read between the lines."],
@@ -346,7 +357,7 @@ function placeHtml(e, ctx, name) {
   if (e.venue || e.address || e.city) acts.push(`<a class="mm-act" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
   const live = !/^(past|cancelled)$/.test(dayWord(e, ctx.now || new Date()).kind);
   if (id && live) acts.push(`<a class="mm-act" href="${esc(base)}feeds/events/${id}.ics">${ICON.cal}<span>Calendar</span></a>`);
-  if (id) acts.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + " matcha pop-up")}">${ICON.share}<span>Share</span></a>`);
+  if (id) acts.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + (e.kind === "class" ? " matcha class" : " matcha pop-up"))}">${ICON.share}<span>Share</span></a>`);
   return `<section class="mm-sec mm-place"><div class="mm-pwrap">${ICON.pin}<div>${lines}</div></div>${acts.length ? `<div class="mm-acts">${acts.join("")}</div>` : ""}</section>`;
 }
 function postsHtml(e, ctx, b) {
@@ -457,7 +468,7 @@ function titleHtml(e, ctx, v, name) {
   const rule = seriesWords(e.series);
   return `<header class="mm-top"><p class="mm-dayline"><span class="mm-daypill">${esc(v.day)}</span>${rule ? `<span class="mm-serpill">${esc(rule)}</span>` : ""}${v.time ? `<span class="mm-daytime">${esc(v.time)}</span>` : ""}</p>` +
     `<h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>` +
-    `<p class="mm-bmeta">${meta}${confBadge(e.confidence)}</p></header>`;
+    `<p class="mm-bmeta">${meta}${confBadge(e.confidence)}</p>${ticketHtml(e)}</header>`;
 }
 // The quote: two lines in the sheet, one in the pop-up. In the sheet "more" goes to the full page, shown only when text
 // was really cut: at render when cut() shortened it (data-cut), and after render when the two-line clamp hid a line
@@ -483,7 +494,7 @@ function actsHtml(e, ctx, name, live) {
   if (!approx && hasLL(e)) a.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
   else if (e.venue || e.address || e.city) a.push(`<a class="mm-act mm-act-go" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
   if (id && live) a.push(`<a class="mm-act" href="${esc(base)}feeds/events/${id}.ics">${ICON.cal}<span>Calendar</span></a>`);
-  if (id) a.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + " matcha pop-up")}">${ICON.share}<span>Share</span></a>`);
+  if (id) a.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + (e.kind === "class" ? " matcha class" : " matcha pop-up"))}">${ICON.share}<span>Share</span></a>`);
   return a.length ? `<div class="mm-acts">${a.join("")}</div>` : "";
 }
 // The photo as a strip: the photo over the event art or the drawn card, or the art alone.
@@ -530,7 +541,7 @@ export function cardHtml(e, ctx = {}) {
     return open +
       `<header class="mm-top"><p class="mm-verdict"><span class="mm-vday">${esc(v.day)}</span>${v.time ? ` <span class="mm-vtime">${esc(v.time)}</span>` : ""}${v.where ? `<span class="mm-vwhere">${esc(v.where)}</span>` : ""}</p></header>` +
       `<div class="mm-media">${heroHtml(e, ctx, v, name)}</div>` +
-      `<div class="mm-main">${brandRow(e, ctx, name, b)}${goHtml(e, ctx, v, name, live)}${desc}${chipsHtml(e, ctx)}${factsHtml(e)}${placeHtml(e, ctx, name)}</div>` +
+      `<div class="mm-main">${brandRow(e, ctx, name, b)}${ticketHtml(e)}${goHtml(e, ctx, v, name, live)}${desc}${chipsHtml(e, ctx)}${factsHtml(e)}${placeHtml(e, ctx, name)}</div>` +
       `<div class="mm-more">${postsHtml(e, ctx, b)}${storyHtml(e, ctx, name, b)}${nearbyHtml(e, ctx)}${footHtml(e, ctx, id, live)}</div>` +
       `</article>`;
   }

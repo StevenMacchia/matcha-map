@@ -346,6 +346,16 @@ body.show-list .list-panel { display: block; }
 .pn-pu .pn-ph { border-radius: 11px; }
 .pn-pu.today { background: var(--pink); border-color: var(--pink-edge); box-shadow: 0 0 0 5px rgba(246,183,199,.45), 0 3px 12px rgba(217,140,162,.45); }
 .pn-pu.today::after { background: var(--pink-edge); }
+/* a class on its day (pins.js TICKET): the pop-up's card as a ticket, same box, palette and tail; the photo is clipped to the outline */
+.pn-pu.tk, .pn-pu.tk.today, :root[data-theme="dark"] .pn-pu.tk { background: none; border: 0; box-shadow: none; filter: drop-shadow(0 3px 4px rgba(201,138,94,.4)); }
+.pn-pu.tk .pn-ph { inset: 0; border-radius: 0; background: var(--peach); clip-path: path("M8 0H38A8 8 0 0 1 46 8V17A6 6 0 0 0 46 29V38A8 8 0 0 1 38 46H8A8 8 0 0 1 0 38V29A6 6 0 0 0 0 17V8A8 8 0 0 1 8 0Z"); }
+.pn-pu.tk.today .pn-ph { background: var(--pink); }
+.pn-tkt { position: absolute; inset: 0; width: 46px; height: 46px; overflow: visible; pointer-events: none; }
+.pn-tkt path { fill: none; stroke: var(--peach-edge); stroke-width: 3; stroke-linejoin: round; }
+.pn-tkt .pn-perf { stroke-width: 2; stroke-dasharray: 3 3; stroke-linecap: round; }
+.pn-pu.tk.today .pn-tkt path { stroke: var(--pink-edge); }
+.pn-pu.tk.today { filter: drop-shadow(0 0 4px rgba(246,183,199,.7)) drop-shadow(0 3px 4px rgba(217,140,162,.45)); }
+.pn-pu.tk .pn-pulse { border-radius: 10px; }
 .pn-pill { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 800; line-height: 16px; white-space: nowrap; background: var(--panel); color: var(--pu-ink); border: 1.5px solid var(--peach-edge); }
 .pn-pu.today .pn-pill { background: #D9667F; color: #fff; border-color: #D9667F; }
 .pn-going { position: absolute; right: calc(100% - 6px); bottom: 4px; font-size: 10px; font-weight: 800; background: var(--deep); color: var(--panel); border: 1.5px solid var(--panel); border-radius: 999px; padding: 0 5px; line-height: 15px; white-space: nowrap; }
@@ -756,6 +766,11 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 /* the quiet map (2026-12-01): Pop-ups always on as a plain line, the rest folded under More filters */
 .show-pop .sp-fixed { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0; padding: 0 10px; font-size: 16px; font-weight: 800; }
 .show-pop .sp-q { font-size: 13px; font-weight: 700; color: var(--muted); }
+.show-pop .sp-tk { display: flex; align-items: center; gap: 8px; margin: -6px 0 4px; padding: 0 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.show-pop .sp-tk svg { flex: none; width: 24px; height: 19px; }
+.show-pop .sp-tk path { fill: var(--pink); stroke: var(--pink-edge); stroke-width: 2; stroke-linejoin: round; }
+.show-pop .sp-tk .pn-perf { fill: none; stroke-dasharray: 2 2; }
+.card .tix { margin: 2px 0 6px; font-weight: 700; }
 .show-pop .sp-more { margin-top: 6px; border-top: 1px solid var(--line); }
 .show-pop .sp-more > summary { padding: 12px 10px; font-size: 15px; font-weight: 800; color: var(--deep); cursor: pointer; border-radius: 14px; }
 .show-pop .sp-more > summary:hover { background: var(--foam); }

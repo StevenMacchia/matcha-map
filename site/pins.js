@@ -4,6 +4,8 @@
 //         hours say open now;
 //   pop-up: a warm rounded card with a tail, the photo or the drawn card art, a day pill ("Today", "Sat", "Mar 7"), a
 //         going badge only when the real count is at least one, a soft pulse ring when it is on today;
+//   class (kind "class", on its day only, data/KINDS.md; Steven, 2026-12-02 "a different icon like a ticket"): the pop-up's card cut
+//         into a ticket, a notch in each side and a perforation, its edge drawn over the photo; the same size, palette, pill and tail;
 //   brand: the picture in a sage mochi frame, or the drawn card art with the initial (never a blank face);
 //   stack (two or more pins closer than 28 px): the first two pins fanned with a count;
 //   neighbourhood (zoom 10 to 12): a pill with up to three faces, the count, and a pink count of pop-ups in it.
@@ -59,11 +61,15 @@
     o = o || {};
     return wrap("sh" + (o.serves ? " sv" : ""), art(o.photo, o.drawn) + "<span class=\"pn-cup bx\" aria-hidden=\"true\">" + CUP + "</span>" + (o.open ? "<span class=\"pn-open\" aria-hidden=\"true\"></span>" : ""));
   }
-  // o: { photo, drawn, pill, today, going, shop } (shop: the pop-up is at a shop's address; the shop's cup sits on the pin)
+  // The ticket's edge (the pop-up card's 46 px box): rounded corners, a notch in each side, a perforation; style.css clips the photo
+  // to the same outline (.pn-pu.tk .pn-ph clip-path), so the notches cut through the picture.
+  var TICKET = "<svg class=\"pn-tkt\" viewBox=\"0 0 46 46\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M9.5 1.5H36.5A8 8 0 0 1 44.5 9.5V17A6 6 0 0 0 44.5 29V36.5A8 8 0 0 1 36.5 44.5H9.5A8 8 0 0 1 1.5 36.5V29A6 6 0 0 0 1.5 17V9.5A8 8 0 0 1 9.5 1.5Z\"/><path class=\"pn-perf\" d=\"M32 6V40\"/></svg>";
+  // o: { photo, drawn, pill, today, going, shop, ticket } (shop: the pop-up is at a shop's address; the shop's cup sits on the pin;
+  // ticket: a class on its day, drawn as a ticket)
   function popPin(o) {
     o = o || {};
     var n = +o.going || 0;
-    return wrap("pu" + (o.today ? " today" : ""), (o.today ? "<span class=\"pn-pulse\" aria-hidden=\"true\"></span><span class=\"pn-pulse b\" aria-hidden=\"true\"></span>" : "") + art(o.photo, o.drawn) +
+    return wrap("pu" + (o.ticket ? " tk" : "") + (o.today ? " today" : ""), (o.today ? "<span class=\"pn-pulse\" aria-hidden=\"true\"></span><span class=\"pn-pulse b\" aria-hidden=\"true\"></span>" : "") + art(o.photo, o.drawn) + (o.ticket ? TICKET : "") +
       (o.pill ? "<span class=\"pn-pill bx\">" + esc(o.pill) + "</span>" : "") + (n >= 1 ? goingHTML(n) : "") + (o.shop ? "<span class=\"pn-cup bx\" aria-hidden=\"true\">" + CUP + "</span>" : ""));
   }
   function goingHTML(n) { n = Math.floor(+n || 0); return n >= 1 ? "<span class=\"pn-going bx\">" + n + " going</span>" : ""; }

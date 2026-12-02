@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cardHtml, rowHtml, brandCardHtml, brandRowHtml, bioLine, citySlug, followersWord, verdict, drinkArt, drinkSlug, alsoNearby, renderCard, esc } from "../site/cards.js";
+import { ticketUrl, cardHtml, rowHtml, brandCardHtml, brandRowHtml, bioLine, citySlug, followersWord, verdict, drinkArt, drinkSlug, alsoNearby, renderCard, esc } from "../site/cards.js";
 
 // Thu 2026-11-26 12:30 in Houston (UTC-6).
 const NOW = new Date("2026-11-26T18:30:00Z");
@@ -323,4 +323,15 @@ test("the app's list puts brands after the pop-ups and the shops", async () => {
   const shops = body.indexOf("shopsWords(shopsIn)"), brands = body.indexOf("MC.brandSection"), pops = body.indexOf("head pophead");
   assert.ok(pops > 0 && shops > pops && brands > shops, "pop-ups, then shops, then brands");
   assert.doesNotMatch(app, /Brands, no dates yet|No dates posted here yet/);
+});
+
+test("a class card says class and gives its ticket page; a pop-up never gets a Tickets line", () => {
+  const cls = { id: "cccccc000001", kind: "class", brand: "Whisk Co", start: "2026-12-12T10:00:00-05:00", end: "2026-12-12T12:00:00-05:00", tz: "America/New_York", venue: "Studio", city: "Raleigh", state: "NC", lat: 35.78, lng: -78.64, confidence: "likely", status: "upcoming", source_url: "https://www.eventbrite.com/e/matcha-class-123" };
+  const html = cardHtml(cls, { now: new Date("2026-12-12T15:00:00Z"), phone: true });
+  assert.match(html, /<span class="mm-kind">class<\/span>/);
+  assert.match(html, /<p class="mm-tix"><a href="https:\/\/www\.eventbrite\.com\/e\/matcha-class-123" target="_blank" rel="noopener">Tickets<\/a> <span class="mm-tix-on">on eventbrite\.com<\/span><\/p>/);
+  assert.match(cardHtml(cls, { now: new Date("2026-12-12T15:00:00Z"), page: true }), /mm-tix/, "the event page too");
+  assert.equal(ticketUrl({ ...cls, source_url: "https://www.instagram.com/p/x/" }), "", "a post is not a ticket page");
+  assert.equal(ticketUrl({ ...cls, kind: "popup" }), "");
+  assert.doesNotMatch(cardHtml({ ...cls, kind: "popup" }, { now: new Date("2026-12-12T15:00:00Z"), phone: true }), /mm-tix/);
 });

@@ -84,3 +84,20 @@ test("a pop-up at a shop's address carries the shop's cup (rung 8)", () => {
   assert.match(P.stackPin([{ kind: "e" }, { kind: "e" }], 2, { shop: true }), /pn-fan bx">2<\/span><span class="pn-cup bx"/);
   assert.doesNotMatch(P.stackPin([{ kind: "e" }, { kind: "s" }], 2), /pn-cup/);
 });
+
+test("class pin (kind class, on its day): the pop-up card as a ticket, same box, pill and pulse; drawn markup, no icon font or remote file", () => {
+  const html = P.popPin({ photo: "img/events/a.jpg", pill: "Today", today: true, ticket: true });
+  assert.match(html, /class="pn pn-pu tk today"/);
+  assert.match(html, /<svg class="pn-tkt" viewBox="0 0 46 46"/);
+  assert.match(html, /class="pn-perf"/, "the perforation");
+  assert.match(html, /<span class="pn-pill bx">Today<\/span>/);
+  assert.equal((html.match(/pn-pulse/g) || []).length, 2);
+  assert.doesNotMatch(P.popPin({ pill: "Sat" }), /pn-tkt| tk/, "a pop-up stays a pop-up");
+  assert.doesNotMatch(html, /https?:\/\/(?!www\.w3\.org)/, "no outside address");
+  const css = fs.readFileSync(path.join(SITE, "style.css"), "utf8");
+  assert.match(css, /\.pn-pu\.tk \.pn-ph \{[^}]*clip-path: path\(/, "the photo is cut to the ticket");
+  assert.match(css, /\.pn-pu \{ width: 46px; height: 46px;/, "the pop-up's 46 px box, which the ticket shares");
+  const html2 = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  const line = /<p class="sp-tk">.*?<\/svg>([^<]*)<\/p>/.exec(html2);
+  assert.ok(line && line[1].trim().split(/\s+/).length < 12, "the Show menu's one plain line, under 12 words");
+});
