@@ -268,3 +268,42 @@ Not changed, for the code (overrides can drop, fix a city or validate; they cann
 **16. Eventbrite rows lose their time.** 28 rows were stored all-day though the event's JSON-LD prints `startDate` with a time, and 4 rows end at their start time; both look like the listing-card or organizer-page path (date only, or start copied to end) rather than the event page's own JSON-LD. The fix: read `startDate`/`endDate` from the event page whenever a row comes from an Eventbrite listing.
 
 **17. More of cause 7 (ma.to city is the metro):** Maynard Crossing in Cary filed under Raleigh, Ever After Wine Bar in Elk Grove under Sacramento, Faherty Mosaic in Fairfax under "Washington, VA". Every ma.to row whose `streetAddress` ends in a different city than `addressLocality` has this fault.
+
+## Rung 4, 2026-12-02: held posts against the finders
+
+The held set was rebuilt with validation-gate's current rules (`legacyValidation` at 6a4e8a387, which holds a brand post whose kept text prints no date) over main's `data/events.json` of 2026-12-02T01:31Z plus the holds in main's `data/review/2026-12-02.json`, after this file's drops: 98 upcoming rows held, 40 brand posts with no printed date, 44 hashtag posts with no printed date, 2 hashtag posts with no place, and the 12 Alma Matcha range rows. (The command center's count of 63 was an earlier snapshot; new posts have come in since.)
+
+Each held row was compared with every published row of the same day and state, and each brand's ma.to venue page was read (29 handles over rungs 2 and 4; ma.to has a page for 5: amatō, After School Coffee House, Celeste, Sistahs'Sweets, Isshiki). Eventbrite and Luma were not searched: Eventbrite's search pages are script-drawn and rate-limited for this fetcher, and Luma has no public search; a brand's own Eventbrite or Luma page was used where the data names one.
+
+| | rows | ids |
+|---|---|---|
+| released, `finder` | 2 | 7676a9caec8e amatō at Nail Serenity, Dec 3 (ma.to event page: 11 AM to 2 PM, 1000 Darrington Dr #100, Cary); b0cea107b5c1 MatchaFest Miami, Dec 12 (matchafest.com: "Saturday, December 12 at Wynwood Marketplace") |
+| released, `caption` | 3 | 28639a3a7b71, be4f4dd698bf, 3ae7232959b7 The Matcha Edit at Feria Clandestina, Dec 3, 4, 5 (the caption prints "December 3–5 ... at the Gold Dust Hotel") |
+| dropped as duplicate | 4 | ce2fa30d7858 More Than Matcha Dec 27 (published as 0d4f9752d35d at Westfield Century City); a6a0cb74e30b, 82eab4743937, 0d0a845b0a26 (the hashtag copies of Shōgun's own Dec 6, 13, 19 rows) |
+| dropped, other | 3 | edbfbfe7c201 Caribe & Co Dec 11 (the post now says "December 5 & 12"); 061ae5160d62 a MatchaFest giveaway post on Dec 6 (the festival is Dec 12); 1a58875b5057 "UPPER HUTT, you're first!" (Upper Hutt, Wellington, New Zealand, filed as Wellington, Florida) |
+| still held | 72 + 12 | no finder prints them; the 12 Alma Matcha range rows unchanged |
+
+No held row matched a published finder row for the same brand, day and place except the five dropped above. Remarks on the still-held: Saint Cloud Matcha Dec 5 (d28febee0b1f) prints "this Saturday" with an address in a Dec 1 post, a relative day, so it stays held by the rule; the 11 SoWa and Glimpse range rows stay held as ranges; Bblsociety SATX's five December rows (40f93dad2026 and four more, "Our December pop-up schedule is here!") are filed in Austin while the handle says San Antonio (SATX).
+
+### Time fixes, waiting for validation-gate's time overrides
+
+Validation-gate's time-override contract had not landed at this rung (its branch is at 6a4e8a387). These are the start and end each finder page prints in its event JSON-LD, ready to apply by id (`validated_from` is the page):
+
+| id | row | stored | start | end | validated_from |
+|---|---|---|---|---|---|
+| 307c4fc83a42 | Japan House Mottainai Bazaar & Matcha Café | all day Dec 5 | 2026-12-05T11:00:00-06:00 | 2026-12-05T12:00:00-06:00 | https://www.eventbrite.com/e/japan-house-mottainai-bazaar-matcha-cafe-tickets-2005045445903 |
+| c49ef320b364 | Muracha Matcha Pop-Up at Bella Cucina | all day Dec 12 | 2026-12-12T11:00:00-05:00 | 2026-12-12T14:00:00-05:00 | https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493 |
+| 1a0db8889222 | Chelsea New Year Pop-Up Shop | all day Dec 27 | 2026-12-27T13:00:00-05:00 | 2026-12-27T19:00:00-05:00 | https://www.eventbrite.com/e/chelsea-new-year-pop-up-shop-matcha-tasting-treats-local-makers-tickets-2004774934797 |
+| c63cc78bbb0c | Flavor & Flow: The Remix / Coffee & Matcha Fest | all day 2027-08-14 | 2027-08-14T12:00:00-04:00 | 2027-08-14T17:00:00-04:00 | https://www.eventbrite.com/e/flavor-flow-the-remix-coffee-matcha-fest-tickets-1999705740701 |
+| e9404d7e248f | Dream Tea NYC, Columbus Circle Holiday Market | 11 AM to 11 AM | 2026-12-03T11:00:00-05:00 | 2026-12-03T13:00:00-05:00 | https://www.eventbrite.com/e/dream-tea-nyc-in-columbus-circle-holiday-market-tickets-2004635604055 |
+| 0d840c84643f | Dream Tea NYC in Fort Greene | 9 AM to 9 AM | 2026-12-05T09:00:00-05:00 | 2026-12-05T16:00:00-05:00 | https://www.eventbrite.com/e/dream-tea-nyc-in-fort-greene-tickets-2004635237960 |
+| b66a73e2858b | Dream Tea NYC in Cobble Hill (Dec 5 of Dec 5-6, "11 AM-6 PM") | 11 AM to 11 AM | 2026-12-05T11:00:00-05:00 | 2026-12-05T18:00:00-05:00 | https://www.eventbrite.com/e/dream-tea-nyc-in-cobble-hill-brooklyn-tickets-2004635239966 |
+| 43aeff9a1f1a | Dream Tea NYC at Time Out Market (Dec 14 of Dec 14-20, "11 AM-6 PM") | 11 AM to 11 AM | 2026-12-14T11:00:00-05:00 | 2026-12-14T18:00:00-05:00 | https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788 |
+
+### New systemic causes
+
+**18. An edited caption leaves the old date on the map.** Caribe & Co changed "December 5 & 11" to "December 5 & 12" on post DgF6azFoRBd; the stored Dec 11 row (edbfbfe7c201) stayed, and the re-read description now prints a date the row does not have. When a post is read again, a row from it whose day the new text no longer prints should go (validation-gate).
+
+**19. A printed range does not validate its days.** `descriptionDates` skips dates that come from a range (`!d.range`), so "pouring matcha December 3–5" holds all three rows although the caption names them. A range of up to about a week with both ends printed is an explicit list of days (validation-gate).
+
+**20. Hashtag rows are placed from the tag's words.** "#huttvalley" (Upper Hutt, New Zealand) became Wellington, Florida; "bblsociety-satx" (San Antonio) became Austin. A hashtag row's city should come from the post's text or the poster's own account record, never from a match of the tag against US city names (validation-gate, hashtags).
