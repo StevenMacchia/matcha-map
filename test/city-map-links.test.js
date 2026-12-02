@@ -58,3 +58,15 @@ test("every city with a crop on disk shows it as the hero; the others keep the d
   }
   assert.ok(withCrop >= 80, `${withCrop} heroes from crops`); assert.ok(drawn > 500, `${drawn} drawn heroes`);
 });
+
+test("every brand a city page links to has its page (or a 301), and every drink drawing a page shows is on disk", () => {
+  const brands = new Set(fs.readdirSync("site/brand").filter((b) => fs.existsSync(`site/brand/${b}/index.html`)));
+  const redirects = fs.readFileSync("site/_redirects", "utf8");
+  const bad = [];
+  for (const { slug, html } of pages) {
+    for (const m of html.matchAll(/href="\/brand\/([^/"]+)\/"/g)) if (!brands.has(m[1]) && !redirects.includes(`/brand/${m[1]}/ `)) bad.push(`${slug}: /brand/${m[1]}/`);
+    for (const m of html.matchAll(/src="\/city-assets\/drinks\/([0-9a-f]+\.svg)"/g)) if (!fs.existsSync(`site/city-assets/drinks/${m[1]}`)) bad.push(`${slug}: drink ${m[1]}`);
+    if (bad.length > 10) break;
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+});
