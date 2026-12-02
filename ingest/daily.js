@@ -25,7 +25,7 @@ const CHROME_DEFAULT = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const IDENTITY = ["-c", "user.name=Steven Macchia", "-c", "user.email=64022630+StevenMacchia@users.noreply.github.com"];
 const MODEL_KEYS = ["CLAUDE_API_KEY", "ANTHROPIC_API_KEY"];
 
-export const STEP_NAMES = ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "notify"];
+export const STEP_NAMES = ["pull", "discover", "watch", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "notify"];
 // Same arguments as YELP_LEADS in ingest/loop.js (test/daily.test.js checks they match).
 export const YELP_ARGS = ["ingest/shops-keyed.js", "--provider", "yelp", "--limit", "250"];
 const SCRIPTS = {
@@ -36,6 +36,8 @@ const SCRIPTS = {
   deepen: ["ingest/shops-deepen.js", "--new"],
   // a bounded slice of own-site logos and photos a day (docs/IMAGES.md): the oldest-read pages first, at most 100 page reads or 20 minutes; soft
   "shops-images": ["ingest/shops-images.js", "--kind", "all", "--limit", "100", "--minutes", "20"],
+  // chain: true or false on every row of data/shops.json (8 or more rows of a name, or data/chains.json), and the slim site file with it; soft
+  chains: ["tools/mark-chains.js", "--merged", "--quiet"],
   smoke: ["tools/smoke.js"],
   "perf-gate": ["tools/perf-gate.js"], // Lighthouse mobile on four page types against the budgets in docs/PERFORMANCE.md; soft
   "seo-gate": ["tools/seo-gate.js"],
@@ -298,7 +300,7 @@ async function main() {
   try {
   for (const name of STEP_NAMES) {
     if (!want(name)) continue;
-    if (["yelp-leads", "overture", "deepen", "shops-images"].includes(name)) snapshot();
+    if (["yelp-leads", "overture", "deepen", "shops-images", "chains"].includes(name)) snapshot();
     switch (name) {
       case "pull": fromRun("pull", await node(["tools/sync-checkout.js"])); break;
       case "discover": case "watch": case "ingest": case "deepen": fromRun(name, await node(SCRIPTS[name])); break;
@@ -317,6 +319,12 @@ async function main() {
         // soft like social: a failure is recorded as "shops-images FAILED (soft)" and never stops the run, the commit, the push or the deploy
         const r = await node(SCRIPTS["shops-images"]);
         rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? "" : `shops-images FAILED (soft): ${r.note}`);
+        break;
+      }
+      case "chains": {
+        // soft like shops-images: a failure keeps yesterday's flags and is recorded as "chains FAILED (soft)"
+        const r = await node(SCRIPTS.chains);
+        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? "" : `chains FAILED (soft): ${r.note}`);
         break;
       }
       case "pages": await pagesStep(); break;

@@ -5,7 +5,9 @@
     {
       "name": "Isa Matcha",
       "address": "1143 Providence St",
-      "city": "Houston", "state": "TX", "zip": "77002",
+      "city": "Houston",
+      "state": "TX",
+      "zip": "77002",
       "website": "https://isamatcha.com",
       "instagram": "isamatcha.co",
       "phone": "+18329349059",
@@ -16,12 +18,15 @@
       "source_url": "https://isamatcha.com/contact",
       "read": "2026-11-23",
       "confirmed_via": "own-site",
-      "notes": "Site lists Tuesday to Thursday as closed."
+      "notes": "Site lists Tuesday to Thursday as closed.",
+      "chain": false
     },
     {
       "name": "Urban Matcha",
       "address": "7795 S Rainbow Blvd Suite 100",
-      "city": "Las Vegas", "state": "NV", "zip": "89139",
+      "city": "Las Vegas",
+      "state": "NV",
+      "zip": "89139",
       "website": "https://urbanmatchastore.com",
       "instagram": "urban.matcha",
       "phone": "702-247-1779",
@@ -32,12 +37,15 @@
       "source_url": "https://urbanmatchastore.com/",
       "read": "2026-11-23",
       "confirmed_via": "own-site",
-      "notes": "Second Las Vegas store; the site's home page lists both addresses under one phone number."
+      "notes": "Second Las Vegas store; the site's home page lists both addresses under one phone number.",
+      "chain": false
     },
     {
       "name": "Matcha Magic",
       "address": "2000 Tulane Ave",
-      "city": "New Orleans", "state": "LA", "zip": "70112",
+      "city": "New Orleans",
+      "state": "LA",
+      "zip": "70112",
       "website": "https://itsmatchamagic.com",
       "instagram": "itsmatchamagic",
       "phone": null,
@@ -47,12 +55,15 @@
       "image_credit": null,
       "source_url": "https://itsmatchamagic.com/location/nola/",
       "read": "2026-11-23",
-      "confirmed_via": "own-site"
+      "confirmed_via": "own-site",
+      "chain": false
     },
     {
       "name": "Magick Matcha",
       "address": "1516 S Congress Ave",
-      "city": "Austin", "state": "TX", "zip": "78704",
+      "city": "Austin",
+      "state": "TX",
+      "zip": "78704",
       "website": "https://magickmatcha.com",
       "instagram": "magickmatcha",
       "phone": null,
@@ -63,12 +74,15 @@
       "source_url": "https://magickmatcha.com/",
       "read": "2026-11-23",
       "confirmed_via": "own-site",
-      "notes": "Matcha in the name; the site prints the street address and weekly hours."
+      "notes": "Matcha in the name; the site prints the street address and weekly hours.",
+      "chain": false
     },
     {
       "name": "Evolve Coffee + Matcha",
       "address": "3304 W Esplanade Ave N, Suite B7",
-      "city": "Metairie", "state": "LA", "zip": "70002",
+      "city": "Metairie",
+      "state": "LA",
+      "zip": "70002",
       "website": "https://www.evolvecoffeenola.com",
       "instagram": "evolvecoffeenola",
       "phone": "+1-504-582-9553",
@@ -79,12 +93,15 @@
       "source_url": "https://www.evolvecoffeenola.com/metairie-coffee-matcha",
       "read": "2026-11-23",
       "confirmed_via": "own-site",
-      "notes": "Coffee and matcha shop; the menu has its own Matcha Tea section."
+      "notes": "Coffee and matcha shop; the menu has its own Matcha Tea section.",
+      "chain": false
     },
     {
       "name": "Evolve Coffee + Matcha",
       "address": "400 Harrison Ave, Ground Floor",
-      "city": "New Orleans", "state": "LA", "zip": "70124",
+      "city": "New Orleans",
+      "state": "LA",
+      "zip": "70124",
       "website": "https://www.evolvecoffeenola.com",
       "instagram": "evolvecoffeenola",
       "phone": "+1-504-766-8538",
@@ -95,12 +112,15 @@
       "source_url": "https://www.evolvecoffeenola.com/lakeview-coffee-matcha",
       "read": "2026-11-23",
       "confirmed_via": "own-site",
-      "notes": "Lakeview store; the menu has its own Matcha Tea section."
+      "notes": "Lakeview store; the menu has its own Matcha Tea section.",
+      "chain": false
     },
     {
       "name": "Junbi",
       "address": "464 S 600 E Unit A",
-      "city": "Salt Lake City", "state": "UT", "zip": "84102",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "zip": "84102",
       "website": "https://junbishop.com",
       "instagram": "junbimatcha",
       "phone": null,
@@ -110,7 +130,8 @@
       "image_credit": "Photo: Junbi website",
       "source_url": "https://junbishop.com/pages/locations",
       "read": "2026-11-23",
-      "confirmed_via": "own-site"
+      "confirmed_via": "own-site",
+      "chain": false
     }
   ]
 }

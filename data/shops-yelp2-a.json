@@ -18,7 +18,8 @@
    "source_url": "https://www.setsugekkany.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own site home page prints address and hours (walk-in only, closed Monday). Phone from the OpenStreetMap cafe node for Setsugekka at 74 East 7th Street; the site prints none."
+   "notes": "Own site home page prints address and hours (walk-in only, closed Monday). Phone from the OpenStreetMap cafe node for Setsugekka at 74 East 7th Street; the site prints none.",
+   "chain": false
   },
   {
    "name": "Stonemill Matcha",
@@ -36,7 +37,8 @@
    "source_url": "https://www.stonemillmatcha-us.com/contact",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own site contact page prints the address; hours and phone from OpenStreetMap node 13841164655 (shop-read printed none from the site)."
+   "notes": "Own site contact page prints the address; hours and phone from OpenStreetMap node 13841164655 (shop-read printed none from the site).",
+   "chain": false
   },
   {
    "name": "Oishii Matcha",
@@ -54,7 +56,8 @@
    "source_url": "https://www.openstreetmap.org/node/4001273405",
    "read": "2026-11-23",
    "confirmed_via": "public-page",
-   "notes": "Source is an OpenStreetMap cafe node (name, address, hours, phone, website tags). The shop's own site is script-rendered (shop-read found no text), so it could not be read."
+   "notes": "Source is an OpenStreetMap cafe node (name, address, hours, phone, website tags). The shop's own site is script-rendered (shop-read found no text), so it could not be read.",
+   "chain": false
   },
   {
    "name": "Yume Mori Matcha",
@@ -72,7 +75,8 @@
    "source_url": "https://www.kqed.org/arts/13993389/best-matcha-bay-area-oakland-berkeley-sf-san-jose",
    "read": "2026-11-23",
    "confirmed_via": "public-page",
-   "notes": "Local press: KQED best-matcha guide prints name and street address, no closure note; same address on OpenStreetMap node 12844462059. No own site or hours page found."
+   "notes": "Local press: KQED best-matcha guide prints name and street address, no closure note; same address on OpenStreetMap node 12844462059. No own site or hours page found.",
+   "chain": false
   },
   {
    "name": "Taz Matcha",
@@ -90,7 +94,8 @@
    "source_url": "https://tazseattle.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own site prints 1514 4th Ave for a Nov 22 2026 pop-up held at Taz Matcha. Hours from OpenStreetMap node 14038763224 (not on the site). Some directories show 410 Stewart St; not used."
+   "notes": "Own site prints 1514 4th Ave for a Nov 22 2026 pop-up held at Taz Matcha. Hours from OpenStreetMap node 14038763224 (not on the site). Some directories show 410 Stewart St; not used.",
+   "chain": false
   },
   {
    "name": "De Matcha (Del Amo Fashion Center)",
@@ -108,7 +113,8 @@
    "source_url": "https://www.dematcha.us/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own locations page; it lists no phone. Mall counter."
+   "notes": "Own locations page; it lists no phone. Mall counter.",
+   "chain": false
   },
   {
    "name": "De Matcha (Buena Park)",
@@ -126,7 +132,8 @@
    "source_url": "https://www.dematcha.us/locations",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own locations page; no closed or coming-soon label on this entry (Pasadena is marked coming soon and is not included)."
+   "notes": "Own locations page; no closed or coming-soon label on this entry (Pasadena is marked coming soon and is not included).",
+   "chain": false
   },
   {
    "name": "Bliss Matcha & Beyond (West Hartford)",
@@ -144,7 +151,8 @@
    "source_url": "http://www.blissmatchaandbeyond.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own site locations section lists this shop with hours and an online-ordering link, no coming-soon label. The site prints one phone for both shops. Also on OpenStreetMap."
+   "notes": "Own site locations section lists this shop with hours and an online-ordering link, no coming-soon label. The site prints one phone for both shops. Also on OpenStreetMap.",
+   "chain": false
   },
   {
    "name": "Bliss Matcha & Beyond (New Haven)",
@@ -162,7 +170,8 @@
    "source_url": "http://www.blissmatchaandbeyond.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Not a Yelp lead: the second shop on the same own site. The site prints hours for Sun, Mon and Sat only, so hours are left null."
+   "notes": "Not a Yelp lead: the second shop on the same own site. The site prints hours for Sun, Mon and Sat only, so hours are left null.",
+   "chain": false
   },
   {
    "name": "Matchaful (Brookfield Place)",
@@ -180,7 +189,8 @@
    "source_url": "https://www.matchaful.com/pages/cafes",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own cafes page lists Brookfield Place at 250 Vesey Street (inside Clean Market). It lists no 230 Vesey St cafe, which is what the lead said."
+   "notes": "Own cafes page lists Brookfield Place at 250 Vesey Street (inside Clean Market). It lists no 230 Vesey St cafe, which is what the lead said.",
+   "chain": false
   },
   {
    "name": "Tokuyamatcha & Onigirazu Bar",
@@ -197,7 +207,8 @@
    "image_credit": null,
    "source_url": "https://tokuyamasalon.com/cafe/",
    "read": "2026-11-23",
-   "notes": "Held: its only page is the footer of a hair-salon site; another worker found conflicting addresses and no bar page. Own cafe page lists three locations (also 627 E 6th St and 28 Grand St, not added) and 10am-6pm hours for all, not day by day."
+   "notes": "Held: its only page is the footer of a hair-salon site; another worker found conflicting addresses and no bar page. Own cafe page lists three locations (also 627 E 6th St and 28 Grand St, not added) and 10am-6pm hours for all, not day by day.",
+   "chain": false
   },
   {
    "name": "MiaMatcha Cafe",
@@ -215,7 +226,8 @@
    "source_url": "https://miamatcha.us/contacts.html",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own contacts page. A search result said it shares the address with the Maison la Fleur cafe; that page was not read."
+   "notes": "Own contacts page. A search result said it shares the address with the Maison la Fleur cafe; that page was not read.",
+   "chain": false
   },
   {
    "name": "Lucky's Espresso & Matcha Bar",
@@ -233,7 +245,8 @@
    "source_url": "https://luckysemb.com/",
    "read": "2026-11-23",
    "confirmed_via": "own-site",
-   "notes": "Own site; matcha in the name, 37 mentions across its pages. Weekday hours as printed; weekend hours on its matcha page were not verified."
+   "notes": "Own site; matcha in the name, 37 mentions across its pages. Weekday hours as printed; weekend hours on its matcha page were not verified.",
+   "chain": false
   },
   {
    "name": "Divina Matcha",
@@ -251,7 +264,8 @@
    "source_url": "https://downtownchulavista.com/go/divina-matcha",
    "read": "2026-11-23",
    "confirmed_via": "public-page",
-   "notes": "Downtown Chula Vista Association business directory prints name and address, no closed or coming-soon label; also OpenStreetMap node 13099760501. No hours printed; no own site."
+   "notes": "Downtown Chula Vista Association business directory prints name and address, no closed or coming-soon label; also OpenStreetMap node 13099760501. No hours printed; no own site.",
+   "chain": false
   }
  ]
 }

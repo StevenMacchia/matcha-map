@@ -140,7 +140,7 @@ test("shops draw at every zoom with matcha places on and matcha on the menu off 
   assert.match(app, /var precise = withoutShopsUnder\(visibleEvents\(false\)\.concat\(visibleShops\(\), mapBrands\(\)\)\)/, "the tiers hold every shop from zoom 6 (one under a pop-up at its address steps aside while that pop-up is drawn)");
   assert.match(app, /visibleShops\(\)\.forEach\(function \(it\) \{ add\(it, it\.data\.city, it\.data\.state\); \}\);/, "the national tier holds every shop");
   assert.match(app, /var FILTER_DEFAULT = \{ popups: true, shops: true, serves: false,/);
-  assert.match(app, /var shopsOn = FILTER_DEFAULT\.shops, servesOn = FILTER_DEFAULT\.serves;/);
+  assert.match(app, /var shopsOn = FILTER_DEFAULT\.shops, servesPick = null, servesAuto = false, servesOn = FILTER_DEFAULT\.serves;/);
   const shops = readSiteShops(".").shops;
   const lf = shops.find((s) => /littlefoot/i.test(s.name) && s.city === "Raleigh");
   assert.ok(lf, "Littlefoot Matcha, Raleigh");

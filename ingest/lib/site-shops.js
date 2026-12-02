@@ -20,7 +20,8 @@ import { shardKey, countryOf, tzOf } from "./country.js";
 import { shopImageRefs } from "./shops/image-refs.js";
 
 // `country` rides in the slim row only outside the US (a row with none is a US row), so the US slim list is byte for byte as before.
-export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tz", "tier", "opening_hours"];
+// `chain` rides only when true (tools/mark-chains.js, 2026-12-01): the map leaves chain cafés out, and the other rows stay as they were.
+export const SLIM = ["id", "name", "lat", "lng", "city", "state", "country", "tz", "tier", "opening_hours", "chain"];
 export const DETAIL = ["address", "zip", "website", "instagram", "menu_url", "image_url", "image_credit", "menu_matcha", "menu", "note", "osm_url", "source"];
 
 export const isSiteRow = (s, env = process.env) =>
@@ -35,7 +36,7 @@ export function slimRow(s) {
   const o = {};
   for (const k of SLIM) {
     const v = k === "tz" ? tzOf(s) : s[k]; // the shop's own clock outside the US (US rows read their state's zone in site/shopcard.js)
-    if (!has(v) || (k === "country" && countryOf(s) === "US")) continue;
+    if (!has(v) || (k === "country" && countryOf(s) === "US") || (k === "chain" && v !== true)) continue;
     o[k] = k === "lat" || k === "lng" ? r5(v) : v;
   }
   return o;
