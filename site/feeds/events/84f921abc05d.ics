@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cafe Revy pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:84f921abc05d@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Cafe Revy pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:christmas at revy starts this saturday!\nPrice: from $55\nDetai
+ ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
+ /matchamap.app/e/84f921abc05d/
+URL:https://matchamap.app/e/84f921abc05d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

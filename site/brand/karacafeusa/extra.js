@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"karacafeusa","upcoming":[{"id":"7b1e80be36bf","day":"Sunday, Dec 6","time":"11:30 AM–4 PM","place":"A Citrus Heights, CA","url":"/e/7b1e80be36bf/","map":"/?event=7b1e80be36bf"}],"drinks":[],"price":null,"story":"✦ based in Sacramento, CA ✦ KARA means \"friend\" ✦ DM for collabs | catering | events￼ ✦"});

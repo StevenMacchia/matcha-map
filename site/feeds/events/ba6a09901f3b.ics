@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tea Loft pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ba6a09901f3b@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261202T212502Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Tea Loft pop-up at Tea Loft. We
+LOCATION:Portland\, OR
+DESCRIPTION:Our space\, your craft\, one local community.\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/ba6a09901f3b/
+URL:https://matchamap.app/e/ba6a09901f3b/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

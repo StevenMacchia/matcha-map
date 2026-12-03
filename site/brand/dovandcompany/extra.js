@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"dovandcompany","upcoming":[],"drinks":[],"price":null,"story":"A real-life Etsy shop by women entrepreneurs. ✨ Weekly craft events to connect & create🎨 Created by @dovjewelry 🦋 Mon-sat 10:30 am- 7pm Sun 11-5pm"});

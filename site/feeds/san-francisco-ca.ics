@@ -7,9 +7,25 @@ X-WR-CALNAME:Matcha Map: San Francisco\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:bd1a0e55ae3e@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261203T170000Z
+DTEND:20261203T220000Z
+SUMMARY:Regional Farmers Market
+LOCATION:San Francisco\, CA
+DESCRIPTION:Regional Farmers Market hosts Caffeine Depot's pop-up from 9AM-
+ 2PM. Caffeine Depot serves drinks at the market.\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/bd
+ 1a0e55ae3e/
+URL:https://matchamap.app/e/bd1a0e55ae3e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:946e88d86e95@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Caffeine Depot pop-up
@@ -23,8 +39,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:220a30090916@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
 DTSTART:20261206T230000Z
 DTEND:20261207T003000Z
 SUMMARY:Jiaren Cafe: Coffee\, Boba & Events pop-up at Jiaren Cafe
@@ -34,6 +50,56 @@ DESCRIPTION:NEW WORKSHOP ALERT: Dial In Anywhere — Hands-On Espresso Clas
  : https://matchamap.app/e/220a30090916/
 URL:https://matchamap.app/e/220a30090916/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:5ece7e361a7f@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261208T160000Z
+DTEND:20261208T210000Z
+SUMMARY:Kaiser Farmers Market
+LOCATION:San Francisco\, CA
+DESCRIPTION:Kaiser Farmers Market hosts Caffeine Depot's pop-up from 8AM-1P
+ M. Caffeine Depot serves drinks at the pop-up\, including its new winter d
+ rinks.\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/5ece7e361a7f/
+URL:https://matchamap.app/e/5ece7e361a7f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:b0104c732fac@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261212T190000Z
+DTEND:20261213T020000Z
+SUMMARY:Winter Wonder by S.J.Made
+LOCATION:South Hall\, 435 S. Market Street\, San Francisco\, CA
+DESCRIPTION:Made takes place in South Hall at 435 S. Market Street in San J
+ ose. The event runs Dec 12-13. Caffeine Depot hosts a drink pop-up during 
+ the 11AM-6PM event\, with its new winter drinks available.\nLikely\, not f
+ ully confirmed.\nMore: https://matchamap.app/e/b0104c732fac/
+URL:https://matchamap.app/e/b0104c732fac/
+GEO:37.750162;-122.443282
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:fb89096a0bde@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261220T190000Z
+DTEND:20261221T000000Z
+SUMMARY:Maum Holiday Market
+LOCATION:Ferry Building\, San Francisco\, CA
+DESCRIPTION:Maum Holiday Market takes place at 1 Ferry Building in San Fran
+ cisco. Caffeine Depot hosts a drink pop-up during the 11AM-4PM market. Caf
+ feine Depot's new winter drinks are available at the pop-up.\nLikely\, not
+  fully confirmed.\nMore: https://matchamap.app/e/fb89096a0bde/
+URL:https://matchamap.app/e/fb89096a0bde/
+GEO:37.795549;-122.393475
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

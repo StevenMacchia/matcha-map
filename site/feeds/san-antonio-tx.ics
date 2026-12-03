@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:93c43f078e7b@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
 DTSTART:20261204T000000Z
 DTEND:20261204T020000Z
 SUMMARY:MoonchildLand Grand Opening
@@ -24,23 +24,24 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0d8fccb23e2e@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
 DTSTART:20261205T000000Z
 DTEND:20261205T020000Z
 SUMMARY:MoonchildLand: Local Love
 LOCATION:San Antonio\, TX
 DESCRIPTION:Local Love celebrates small businesses\, local creatives\, good
-  food and matcha.\nDetails not confirmed yet. Check the brand's post befor
- e you go.\nMore: https://matchamap.app/e/0d8fccb23e2e/
+  food and matcha as part of the six-day MoonchildLand grand opening event.
+ \nDetails not confirmed yet. Check the brand's post before you go.\nMore: 
+ https://matchamap.app/e/0d8fccb23e2e/
 URL:https://matchamap.app/e/0d8fccb23e2e/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d28febee0b1f@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
 DTSTART:20261205T180000Z
 DTEND:20261205T220000Z
 SUMMARY:Saint Cloud Matcha pop-up
@@ -53,8 +54,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:6b8576661e72@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
 DTSTART:20261206T013000Z
 DTEND:20261206T033000Z
 SUMMARY:CommonWealth Coffeehouse pop-up
@@ -69,7 +70,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0e4806dcbc24@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
+DTSTAMP:20261203T183817Z
 LAST-MODIFIED:20261126T181910Z
 DTSTART:20261206T170000Z
 DTEND:20261206T190000Z
@@ -83,9 +84,40 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:a5e03e795710@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261206T190000Z
+DTEND:20261206T230000Z
+SUMMARY:Sustainable Swap & Shop
+LOCATION:San Antonio\, TX
+DESCRIPTION:Sunny Valentine brings a live interactive doodle booth to Susta
+ inable Swap & Shop at The Wild Farm SATX.\nDetails not confirmed yet. Chec
+ k the brand's post before you go.\nMore: https://matchamap.app/e/a5e03e795
+ 710/
+URL:https://matchamap.app/e/a5e03e795710/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:735a0581f5ec@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261211T160000Z
+DTEND:20261211T200000Z
+SUMMARY:Sunny Matcha Pop Up
+LOCATION:San Antonio\, TX
+DESCRIPTION:Sunny Valentine brings a live interactive doodle booth to the S
+ unny Matcha Pop Up at Míra Matcha.\nDetails not confirmed yet. Check the 
+ brand's post before you go.\nMore: https://matchamap.app/e/735a0581f5ec/
+URL:https://matchamap.app/e/735a0581f5ec/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:88c202e400e0@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:CommonWealth Coffeehouse pop-up at Commonwealth
@@ -98,9 +130,41 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:dfe132a90ed0@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261212T170000Z
+DTEND:20261212T210000Z
+SUMMARY:Craftmas Wonderland
+LOCATION:Berry to Bean Coffee House\, San Antonio\, TX
+DESCRIPTION:Sunny Valentine brings a live interactive doodle booth to Craft
+ mas Wonderland at Berry to Bean Coffee House.\nLikely\, not fully confirme
+ d.\nMore: https://matchamap.app/e/dfe132a90ed0/
+URL:https://matchamap.app/e/dfe132a90ed0/
+GEO:29.462034;-98.465570
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:6ba0152df4bc@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261218T170000Z
+DTEND:20261218T210000Z
+SUMMARY:Eternal Valentine
+LOCATION:San Antonio\, TX
+DESCRIPTION:Sunny Valentine brings a live interactive doodle booth to Etern
+ al Valentine at Eternal Morning Coffee.\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/6ba0152df4b
+ c/
+URL:https://matchamap.app/e/6ba0152df4bc/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:f737d7d703e5@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
 DTSTART:20261219T150000Z
 DTEND:20261219T210000Z
 SUMMARY:CommonWealth Coffeehouse pop-up at Commonwealth Coffeehouse

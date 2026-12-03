@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caffeine Depot pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fb89096a0bde@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261220T190000Z
+DTEND:20261221T000000Z
+SUMMARY:Maum Holiday Market
+LOCATION:Ferry Building\, San Francisco\, CA
+DESCRIPTION:Maum Holiday Market takes place at 1 Ferry Building in San Fran
+ cisco. Caffeine Depot hosts a drink pop-up during the 11AM-4PM market. Caf
+ feine Depot's new winter drinks are available at the pop-up.\nLikely\, not
+  fully confirmed.\nMore: https://matchamap.app/e/fb89096a0bde/
+URL:https://matchamap.app/e/fb89096a0bde/
+GEO:37.795549;-122.393475
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

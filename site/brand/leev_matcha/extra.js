@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"leev_matcha","upcoming":[{"id":"748046f8a7df","day":"Sunday, Dec 6","time":"2–3 PM","place":"Las Vegas, NV","url":"/e/748046f8a7df/","map":"/?event=748046f8a7df"}],"drinks":[{"slug":"latte","name":"Latte","art":"/art/drinks/latte.svg"},{"slug":"leev-matcha-atelier","name":"Leev Matcha Atelier","art":"/art/drinks/leev-matcha-atelier.svg"}],"price":{"min":40,"max":40,"text":"$40"},"story":"Las Vegas Matcha Bar & Desserts 𖡡 7565 Norman Rockwell Ln. Unit 120 M-F • 10AM - 7PM | SAT- SUN • 10AM - 8 PM"});

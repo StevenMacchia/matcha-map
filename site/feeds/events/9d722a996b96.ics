@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caribe & Co. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9d722a996b96@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Caribe & Co. pop-up
+LOCATION:Boston\, MA
+DESCRIPTION:Find us at SoWa Christmas Market all holiday season\nMenu: pine
+ apple\, cold brew\nDetails not confirmed yet. Check the brand's post befor
+ e you go.\nMore: https://matchamap.app/e/9d722a996b96/
+URL:https://matchamap.app/e/9d722a996b96/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

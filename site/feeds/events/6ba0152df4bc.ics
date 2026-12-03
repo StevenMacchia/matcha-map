@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mira Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6ba0152df4bc@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261218T170000Z
+DTEND:20261218T210000Z
+SUMMARY:Eternal Valentine
+LOCATION:San Antonio\, TX
+DESCRIPTION:Sunny Valentine brings a live interactive doodle booth to Etern
+ al Valentine at Eternal Morning Coffee.\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/6ba0152df4b
+ c/
+URL:https://matchamap.app/e/6ba0152df4bc/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

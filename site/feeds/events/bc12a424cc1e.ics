@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Peko Peko pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bc12a424cc1e@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261205T150000Z
+DTEND:20261205T190000Z
+SUMMARY:Peko Peko at Cannery Apartments
+LOCATION:Orlando\, FL
+DESCRIPTION:Peko Peko hosts a drinks-only pop-up at Cannery Apartments in t
+ he Packing District. The pop-up runs from 10:00 AM to 2:00 PM.\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/bc12a424cc1e/
+URL:https://matchamap.app/e/bc12a424cc1e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

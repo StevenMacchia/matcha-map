@@ -8,16 +8,15 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:24cd6cd11869@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
 DTSTART:20261205T190000Z
 DTEND:20261205T230000Z
 SUMMARY:Mochi & Matcha Fest
 LOCATION:JCCH\, 2454 South Beretania Street\, Honolulu\, HI
-DESCRIPTION:The first Mochi & Matcha Fest in Mōʻiliʻili is a pet- and fa
- mily-friendly day of mochi and matcha with free admission.\nMenu: mochi\nP
- rice: free\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/2
- 4cd6cd11869/
+DESCRIPTION:The Mochi & Matcha Fest in Moiliili is a pet- and family-friend
+ ly day featuring mochi treats\, matcha drinks\, and holiday shopping.\nMen
+ u: mochi\nPrice: free\nMore: https://matchamap.app/e/24cd6cd11869/
 URL:https://matchamap.app/e/24cd6cd11869/
 GEO:21.294121;-157.823876
 STATUS:CONFIRMED
@@ -25,8 +24,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:749f6b4f6df4@matchamap-cu7.pages.dev
-DTSTAMP:20261202T183148Z
-LAST-MODIFIED:20261202T183148Z
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
 DTSTART:20261205T190000Z
 DTEND:20261205T230000Z
 SUMMARY:Mochi & Matcha Fest
@@ -40,6 +39,54 @@ DESCRIPTION:JCCH hosts its first Mochi & Matcha Fest: mochitsuki (mochi pou
 URL:https://matchamap.app/e/749f6b4f6df4/
 GEO:21.294121;-157.823876
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:0557a360476b@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Believe matcha pop-up
+LOCATION:307 Kamani St\, Honolulu\, HI
+DESCRIPTION:DECEMBER SCHEDULE IS HERE\nMenu: cookie\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 0557a360476b/
+URL:https://matchamap.app/e/0557a360476b/
+GEO:21.296565;-157.856360
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:4ca636c3e261@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
+DTSTART:20261213T020000Z
+DTEND:20261213T060000Z
+SUMMARY:Believe matcha pop-up
+LOCATION:307 Kamani St\, Honolulu\, HI
+DESCRIPTION:DECEMBER SCHEDULE IS HERE\nMenu: cookie\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 4ca636c3e261/
+URL:https://matchamap.app/e/4ca636c3e261/
+GEO:21.296565;-157.856360
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:c4c0f99f4320@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T142502Z
+DTSTART:20261218T020000Z
+DTEND:20261218T060000Z
+SUMMARY:Believe matcha pop-up
+LOCATION:507 Kamani St\, Honolulu\, HI
+DESCRIPTION:DECEMBER SCHEDULE IS HERE\nMenu: cookie\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ c4c0f99f4320/
+URL:https://matchamap.app/e/c4c0f99f4320/
+GEO:21.298238;-157.854677
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

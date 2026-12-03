@@ -346,5 +346,43 @@
         "diner"
       ]
     }
+  },
+  "2026-12-04": {
+    "brands": [
+      "333.matcha",
+      "cafe86_wa",
+      "caferevy",
+      "cubecoffeemd",
+      "frolic.cafe",
+      "glimpsematchapopup",
+      "rockysmatcha",
+      "teahee_co",
+      "valematcha"
+    ],
+    "shops": [
+      "brand:web-teahee-co-denver-333-s-federal-blvd-f9d50d",
+      "brand:web-cube-coffee-md-ellicott-city-8492-baltimore-na-ce49a3"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-cube-coffee-md-ellicott-city-8492-baltimore-na-ce49a3",
+      "metro": "MD/sykesville",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "comic",
+        "sticker"
+      ],
+      "story": [
+        "editorial",
+        "confetti"
+      ]
+    }
   }
 }

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Peko Peko pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6f1b8376ba61@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Peko Peko at Nola’s Ice Cream
+LOCATION:Orlando\, FL
+DESCRIPTION:Peko Peko’s matcha-only pop-up takes place at Nola’s Ice Cr
+ eam in Dr Phillips. The pop-up runs from 12:00 PM to 5:00 PM.\nMenu: ice c
+ ream\nDetails not confirmed yet. Check the brand's post before you go.\nMo
+ re: https://matchamap.app/e/6f1b8376ba61/
+URL:https://matchamap.app/e/6f1b8376ba61/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

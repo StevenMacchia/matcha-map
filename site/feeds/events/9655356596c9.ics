@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:boondocks coffee roasters ᨒ pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9655356596c9@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261204T230000Z
+DTEND:20261205T040000Z
+SUMMARY:Holiday Bruin Flea
+LOCATION:Broxton Plaza @ Westwood Village\, 1036 Broxton Ave\, Los Angeles\
+ , CA
+DESCRIPTION:The Holiday Bruin Flea is a one-day market at Broxton Plaza @ W
+ estwood Village with more than 45 vendors.\nPrice: free\nMore: https://mat
+ chamap.app/e/9655356596c9/
+URL:https://matchamap.app/e/9655356596c9/
+GEO:34.061832;-118.446346
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

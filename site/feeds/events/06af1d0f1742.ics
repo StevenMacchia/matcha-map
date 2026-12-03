@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The HUB 🦬 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:06af1d0f1742@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261203T190000Z
+DTEND:20261203T210000Z
+SUMMARY:De-Stress Fest: Trap Yoga & Matcha
+LOCATION:Howard Bookstore\, Washington\, DC
+DESCRIPTION:De-Stress Fest is a winter yoga and matcha social presented wit
+ h Howard Bookstore.\nLikely\, not fully confirmed.\nMore: https://matchama
+ p.app/e/06af1d0f1742/
+URL:https://matchamap.app/e/06af1d0f1742/
+GEO:39.214075;-76.880516
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

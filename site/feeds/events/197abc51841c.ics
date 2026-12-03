@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mellobun Cafe x Matte Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:197abc51841c@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261223T170000Z
+DTEND:20261223T210000Z
+SUMMARY:Mellobun Holiday Pop-Up
+LOCATION:Ever After Wine\, 9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:A holiday pop-up at Ever After Wine in Elk Grove combining holi
+ day pre-order pickups with walk-up service.\nMenu: cookie\, hojicha\nMore:
+  https://matchamap.app/e/197abc51841c/
+URL:https://matchamap.app/e/197abc51841c/
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

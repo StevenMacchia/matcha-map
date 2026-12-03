@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Celeste Matcha Haven pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7ab4ae480c8f@matchamap-cu7.pages.dev
+DTSTAMP:20261203T183817Z
+LAST-MODIFIED:20261203T183817Z
+DTSTART:20261213T170000Z
+DTEND:20261213T220000Z
+SUMMARY:Celeste Matcha at L’Occitane
+LOCATION:Washington\, DC
+DESCRIPTION:Celeste Matcha Haven's December festive matcha pop-up is at L
+ ’Occitane in Reston Town Center from 12 PM to 5 PM.\nDetails not confirm
+ ed yet. Check the brand's post before you go.\nMore: https://matchamap.app
+ /e/7ab4ae480c8f/
+URL:https://matchamap.app/e/7ab4ae480c8f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
