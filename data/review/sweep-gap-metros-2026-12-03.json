@@ -1,0 +1,29 @@
+{
+  "generated": "2026-12-03T00:00:00Z",
+  "group": "gap-metros",
+  "note": "Gap-metros lane (Denver, Minneapolis-St Paul, St. Louis, Inland Empire, Baltimore, Charlotte), 2026-12-03. Hand-checked pop-ups: each date, place and matcha vendor printed on the host's own page (source_url), re-read in code before writing. Leads that did not meet that bar are in the lane notes, not here.",
+  "items": [
+    {
+      "brand": "Caphin Minneapolis",
+      "handle": "caphinmpls",
+      "source_id": "caphinmpls",
+      "kind": "popup",
+      "title": "Caphin at Mill City Farmers Market (indoor winter market)",
+      "start": "2026-12-05T09:00",
+      "end": "2026-12-05T13:00",
+      "tz": "America/Chicago",
+      "venue": "Mill City Farmers Market, Mill City Museum lobby",
+      "address": "750 S 2nd St",
+      "city": "Minneapolis",
+      "state": "MN",
+      "zip": "55401",
+      "source_url": "https://www.millcityfarmersmarket.org/weekly-vendor-list",
+      "evidence": ["https://millcityfarmersmarket.org/vendors/caphin/"],
+      "confidence": "confirmed",
+      "menu": ["pandan", "ube", "matcha"],
+      "description": "Caphin (pandan, ube, matcha and more) is on Mill City Farmers Market's vendor list for its indoor winter market on Saturday, Dec 5.",
+      "source_text": "SATURDAY'S VENDORS 12/5 | Location: inside the mill city museum lobby | Hours: 9am – 1pm | ... PREPARED FOOD & DRINK | ... Caphin Minneapolis (pandan, ube, matcha & more)",
+      "notes": "gap-metros lane 2026-12-03: read in code on the market's own weekly vendor list page; market address 750 S 2nd St., Minneapolis, MN 55401 printed in the same page's footer; the market's own vendor page links instagram.com/caphinmpls."
+    }
+  ]
+}
