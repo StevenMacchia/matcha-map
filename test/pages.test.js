@@ -278,11 +278,24 @@ test("sitemap lists the home page, every city and brand page, with lastmod from 
   const sm = page(out, "sitemap.xml");
   const locs = [...sm.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs[0], SITE_URL + "/");
-  assert.equal(locs.length, out.counts.indexable + out.counts.brands + out.counts.states - out.counts.stateThin.length + 2, "home, indexable cities, brands, state hubs over the thin floor and the /state/ index");
+  assert.equal(locs.length, out.counts.indexable + out.counts.brandsIndexable + out.counts.states - out.counts.stateThin.length + 2, "home, indexable cities, brands with a pop-up on file, state hubs over the thin floor and the /state/ index");
   assert.ok(locs.includes(SITE_URL + "/city/nc/raleigh/"));
   assert.ok(locs.includes(SITE_URL + "/brand/moonbeematcha/"));
   assert.match(sm, /<lastmod>2026-11-25<\/lastmod>/);
   assert.equal(page(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+});
+
+test("brand pages: a brand with a validated pop-up on file is indexable and in the sitemap; a brand with none keeps its page, noindex,follow, out of the sitemap (2026-12-03)", () => {
+  const out = buildSite(data([ev({})], { watchlist: { accounts: [{ handle: "quietbrand", name: "Quiet Brand", status: "watching", city: "Raleigh", state: "NC" }] } }));
+  const locs = [...page(out, "sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  const withEvent = page(out, "brand/moonbeematcha/index.html");
+  assert.ok(!/<meta name="robots" content="noindex/.test(withEvent), "a brand with a pop-up is indexable");
+  assert.ok(locs.includes(SITE_URL + "/brand/moonbeematcha/"));
+  const quiet = page(out, "brand/quietbrand/index.html");
+  assert.ok(quiet, "the brand with nothing listed keeps its page");
+  assert.match(quiet, /<meta name="robots" content="noindex,follow">/);
+  assert.ok(!locs.includes(SITE_URL + "/brand/quietbrand/"), "and is out of the sitemap");
+  assert.equal(out.counts.brandsIndexable, out.counts.brands - 1);
 });
 
 test("size guard: thin brand pages go first near a limit, and an over-limit set throws", () => {

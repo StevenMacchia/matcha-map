@@ -914,6 +914,10 @@ export function buildSite(d) {
   for (const b of brandPages) {
     const ups = b.events.filter((x) => x.up).sort((a, c) => Date.parse(a.e.start) - Date.parse(c.e.start));
     const past = b.events.filter((x) => !x.up).sort((a, c) => Date.parse(c.e.start) - Date.parse(a.e.start)).slice(0, 20);
+    // A brand page earns its index with a validated pop-up on file (past or upcoming). A brand with none is a hundred words of
+    // boilerplate: it stays live for visitors and links, noindex,follow, and out of the sitemap (2026-12-03: 1,834 of 1,985 brand
+    // pages had been indexable with nothing listed, most of them shops that joined the watch list on 2026-11-29).
+    const indexable = b.events.length > 0;
     const home = [b.city, b.state].filter(Boolean).join(", ");
     const hc = cityByName.get(`${b.state}|${norm(b.city)}`);
     const tt = b.tiktok ? (safeUrl(b.tiktok) || "https://www.tiktok.com/@" + String(b.tiktok).replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")) : "";
@@ -947,10 +951,10 @@ export function buildSite(d) {
     if (logo) org.logo = logo;
     ld.push(org);
     for (const it of ups) ld.push({ "@context": "https://schema.org", ...eventLd(it.e, { brand: it.brand, insta: b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", website: b.website, brandPage: canonical, art: (id) => (d.eventArt && d.eventArt.has(id) ? (d.eventArt.get ? d.eventArt.get(id) || true : true) : false) }) });
-    const bs = stamp(`brand/${b.slug}`, shell({ title, desc, canonical, ld, body }), newestDay(b.events.map((x) => x.e), lastmod));
+    const bs = stamp(`brand/${b.slug}`, shell({ title, desc, canonical, ld, body, noindex: !indexable }), newestDay(b.events.map((x) => x.e), lastmod));
     files.set(`brand/${b.slug}/index.html`, bs.html);
     brandCity[b.slug] = hc ? `${hc.state.toLowerCase()}/${hc.slug}` : "";
-    urls.push({ loc: canonical, lastmod: bs.lm, thin: !b.events.length && !b.city, slug: b.slug });
+    urls.push({ loc: canonical, lastmod: bs.lm, thin: !b.events.length && !b.city, slug: b.slug, noindex: !indexable });
   }
 
   // state hubs, then the /state/ index
@@ -986,6 +990,9 @@ export function buildSite(d) {
   if (files.size + OTHER > lim.files || sizeOf() > lim.bytes) throw new Error(`page set too large: ${files.size} files, ${sizeOf()} bytes (limits ${lim.files} files, ${lim.bytes} bytes)`);
 
   // one sitemap.xml, or past 45,000 URLs an index over sitemap-1.xml, sitemap-2.xml... (docs/SEO-RULES.md, rule 6)
+  // noindex brand pages keep their files and leave the sitemap
+  const brandsNoindex = urls.filter((u) => u.noindex).length;
+  for (let i = urls.length - 1; i >= 0; i--) if (urls[i].noindex) urls.splice(i, 1);
   const sitemaps = sitemapFiles(urls.map((u) => ({ loc: u.loc, lastmod: u.lastmod || lastmod })), d.sitemap);
   const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   const pageBytes = sizeOf();
@@ -996,7 +1003,7 @@ export function buildSite(d) {
   files.set("data/pages.json", JSON.stringify(pagesIndex));
   files.set("robots.txt", robots);
   const nCity = [...files.keys()].filter((p) => p.startsWith("city/")).length;
-  return { files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
+  return { files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, brandsIndexable: [...files.keys()].filter((p) => p.startsWith("brand/")).length - brandsNoindex, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
 }
 
 // ---- home head (between the markers in site/index.html) ----
@@ -1087,5 +1094,5 @@ export function run({ root = ROOT, now = new Date() } = {}) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const o = run();
-  console.log(`pages: ${o.counts.cities} city pages, ${o.counts.brands} brand pages, ${o.urls.length} sitemap urls, ${(o.counts.bytes / 1048576).toFixed(2)} MB; pace: ${o.counts.admitted} newly indexable admitted, ${o.counts.queued} earned and waiting; state hubs under the thin floor (noindex): ${o.counts.stateThin.length ? o.counts.stateThin.join(", ") : "none"}`);
+  console.log(`pages: ${o.counts.cities} city pages, ${o.counts.brands} brand pages (${o.counts.brandsIndexable} indexable), ${o.urls.length} sitemap urls, ${(o.counts.bytes / 1048576).toFixed(2)} MB; pace: ${o.counts.admitted} newly indexable admitted, ${o.counts.queued} earned and waiting; state hubs under the thin floor (noindex): ${o.counts.stateThin.length ? o.counts.stateThin.join(", ") : "none"}`);
 }
