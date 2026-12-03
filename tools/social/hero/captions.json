@@ -2,6 +2,50 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
+      "id": "post-20261203-matchaedit",
+      "title": "Pop-up today: The Matcha Edit, Thu 3 Dec, Feria Clandestina, Miami",
+      "kind": "popup",
+      "date": "2026-12-03",
+      "collab": [
+        "thematchaeditmiami"
+      ],
+      "tag": [
+        "thematchaeditmiami"
+      ],
+      "location": "Feria Clandestina, 7700 Biscayne Blvd, Miami",
+      "alt": "Poster on a cream page: The Matcha Edit, pop-up today, Thursday, a large green 3 with December set sideways beside it, noon to 11pm, Feria Clandestina, Miami FL, with Matcha Map’s cup mascot walking in the bottom corner.",
+      "caption": "The Matcha Edit is pouring matcha at Feria Clandestina in Miami today, Thursday December 3, from noon to 11pm. They’re at the Gold Dust Hotel, 7700 Biscayne Blvd, and stay through the weekend: Friday and Saturday, noon to 7pm.\n\nGrab a cup before you walk the fair.\n\nTimes can change, so check @thematchaeditmiami before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matchamiami #miamifood #popupshop #matchatime",
+      "design": "ref-popup"
+    },
+    {
+      "id": "post-20261203-bychae",
+      "title": "Featured shop: byChae, Boston",
+      "kind": "shop",
+      "date": "2026-12-03",
+      "collab": [
+        "bychaeofficial"
+      ],
+      "tag": [
+        "bychaeofficial"
+      ],
+      "location": "byChae, 222 Newbury St, Boston",
+      "alt": "A dark brown page. At the top, Featured shop and the Matcha Map mascot and name. Below, the byChae wordmark in cream beside the word Boston. A large pale green number, 4,217, with places on the map under it, and in the bottom corner a drawing of an iced strawberry matcha with a strawberry on the rim.",
+      "caption": "byChae started as a matcha trailer around Boston, did more than 100 pop-ups, and now has its own café at 222 Newbury St. The matcha is first-harvest ceremonial, from a farm in Shizuoka.\n\nOpen Monday to Saturday 8am–8pm, Sunday 11am–7pm.\n\nOn the menu: a classic matcha latte, a hojicha latte, a cream top, the strawberry cream (matcha latte, strawberry purée, cream top) and the coco cloud, coconut water under a matcha cream top. Fall has a salted maple hojicha and a banana pudding matcha.\n\nLogo: @bychaeofficial (bychae.com)\n\nOne of 4,217 places on matchamap.app\n\n#matcha #matchapopup #matchamap #matchaboston #bostonfood #matchalatte #cafehopping",
+      "design": "d10"
+    },
+    {
+      "id": "post-20261203-sanfrancisco",
+      "title": "City feature: San Francisco",
+      "kind": "city",
+      "date": "2026-12-03",
+      "collab": [],
+      "tag": [],
+      "location": "San Francisco, California",
+      "alt": "A real crop of the Matcha Map map of San Francisco, from the Richmond and the Sunset across to the Mission and the Financial District, with twelve green shop pins labelled by name. The bottom of the map fades to cream under the words San Francisco and the Matcha Map mascot and name.",
+      "caption": "San Francisco has 71 places on the map that pour matcha, from Clement Street out in the Richmond to Valencia in the Mission. The pins you see are the dedicated matcha shops. Another 57 cafés have it on the menu; tap Show on the map to add them.\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchasanfrancisco #sanfranciscofood #greentea #supportsmallbusiness",
+      "design": "ref-city"
+    },
+    {
       "id": "post-20261202-lanzas",
       "title": "Featured shop: Lanza’s Cafe, Carrboro",
       "kind": "shop",

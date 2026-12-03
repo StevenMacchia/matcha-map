@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- City feature: San Francisco. The hero is a real crop of the live map (matchamap.app at 37.748,-122.445 z12.35, 12 pins in view,
+     assets/map-sanfrancisco.png, the Richmond and the Sunset to the Mission and the Financial District, Daly City at the bottom), app chrome hidden with
+     build.mjs MAP_ONLY, nothing redrawn or recoloured. The map now shows dedicated matcha places by default; the cafés sit behind Show.
+     The count goes in the caption: 71 places in San Francisco in data/shops.json (city San Francisco CA, no duplicate name and address), 57 of them cafés
+     that serve matcha. Composition: ref-city (post-9-la.html). Words on the image: 2. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 880px; width: 1080px; height: 470px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.86) 45%, rgba(251,245,233,.96) 100%); }
+  .city { left: 60px; top: 1052px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .sig { right: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-sanfrancisco.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>San Francisco</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Featured shop: byChae, 222 Newbury St, Boston MA (data/shops.json brand:web-bychae-ma-boston-222-newbury-street-0d3888, instagram bychaeofficial,
+     hours Mo-Sa 08:00-20:00, Su 11:00-19:00). bychae.com read 2026-12-03: "222 Newbury St, Boston · Mon–Sat 8am–8pm · Sun 11am–7pm", links to
+     instagram.com/bychaeofficial; /pages/menu lists Strawberry Cream (matcha latte, strawberry purée, cream top, 7.0); /pages/about: started in a trailer,
+     more than 100 pop-ups, first-harvest ceremonial matcha from a farm in Shizuoka.
+     Composition: d10 (post-d10-rikyu.html). Ink field; their own logo, a single-colour green wordmark on white (assets/bychae-logo.png from bychae.com), set in Cream on the field as the design doc allows for a single-colour logo (assets/bychae-logo-cream.png: the same file, white made transparent, the green made Cream, cropped to its bounds; credits.json),
+     at the large lockup width, Boston beside it; the live map's count as the Usucha numeral: 4,217 rows in https://matchamap.app/data/shops.json on 2026-12-03.
+     The drink engine's Strawberry Cream, a name on their menu, is the one drawing.
+     Words on the image: 8 (Featured shop, Boston, 4,217, places on the map). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--ink); color: var(--cream); }
+  .kicker { left: 72px; top: 76px; color: var(--usucha); }
+  .sig { right: 72px; top: 60px; color: var(--cream); }
+  .logo { left: 72px; top: 262px; width: 440px; height: auto; display: block; }
+  .city { left: 560px; top: 262px; font-size: 136px; line-height: 1; white-space: nowrap; }
+  .num { left: 56px; top: 700px; font-size: 320px; line-height: 0.8; color: var(--usucha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.04em; white-space: nowrap; }
+  .places { left: 72px; top: 990px; font-size: 72px; line-height: 1.05; white-space: nowrap; }
+  .drink { left: 740px; top: 1020px; width: 280px; height: 286px; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/bychae-logo-cream.png" alt="byChae" data-blk>
+  <p class="disp it city" data-blk>Boston</p>
+  <p class="disp num" data-blk>4,217</p>
+  <p class="disp it places" data-blk>places on the map</p>
+  <div class="drink"><!--drink:Strawberry Cream--></div>
+</div></body></html>

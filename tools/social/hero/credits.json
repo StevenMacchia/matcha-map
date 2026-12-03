@@ -3,6 +3,33 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/bychae-logo.png",
+      "post": "post-20261203-bychae",
+      "what": "byChae wordmark, dark green on white (their site header logo)",
+      "source": "https://bychae.com/cdn/shop/t/9/assets/logo.png?v=68842331789870868041795159660",
+      "page": "https://bychae.com/",
+      "fetched": "2026-12-03",
+      "licence": "Brand's own logo, unaltered (nominative use); credit 'Logo: bychae.com'. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/bychae-logo-cream.png",
+      "post": "post-20261203-bychae",
+      "what": "The same byChae wordmark set in Cream for the Ink field: white made transparent, the single green made Cream, cropped to its bounds; letterforms not redrawn",
+      "source": "https://bychae.com/cdn/shop/t/9/assets/logo.png?v=68842331789870868041795159660",
+      "page": "https://bychae.com/",
+      "fetched": "2026-12-03",
+      "licence": "Brand's own single-colour logo set in Cream as docs/SOCIAL-DESIGN.md allows (nominative use); credit 'Logo: bychae.com'. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-sanfrancisco.png",
+      "post": "post-20261203-sanfrancisco",
+      "what": "Real crop of matchamap.app at 37.748,-122.445 z12.35, 12 pins, app chrome hidden with build.mjs MAP_ONLY",
+      "source": "https://matchamap.app/?at=37.748,-122.445,12.35",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-03",
+      "licence": "Our own map; map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credited in the caption."
+    },
+    {
       "file": "assets/saiko-photo-0.webp",
       "post": "post-6-saiko",
       "what": "Saikō Matcha House photo: a hand holding an iced matcha latte in a Saikō cup (homepage gallery; served as WebP by Squarespace)",
