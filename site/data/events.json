@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T13:30:50.146Z",
+  "generated": "2026-12-04T16:05:20.280Z",
   "events": [
     {
       "id": "7a01fd1a332c",
@@ -33681,7 +33681,7 @@
       ],
       "series": null,
       "source_text": "creations Bring the little ones, invite your friends, and make some sweet Christmas memories with us! 📍 Boxi Park | Lake Nona, Orlando 🗓️ November 27–29 • Friday: 5 PM – 11 PM • Saturday: Noon – 11pm • Sunday: Noon – 9pm Come for the Christmas magic, stay for the delicious sips! ❤️ Save this",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "validated": false
     },
     {
@@ -39214,7 +39214,7 @@
       "geocode_source": "none",
       "approx": true,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-12-03T21:25:02.524Z",
       "first_seen": "2026-12-03T21:25:02.524Z",
       "extracted_by": "rule",
@@ -46656,7 +46656,7 @@
       "lat": 37.7272,
       "lng": -123.0322,
       "geocode_source": "manual",
-      "approx": true,
+      "approx": false,
       "confidence": "likely",
       "status": "upcoming",
       "last_seen": "2026-12-04T13:30:50.146Z",
