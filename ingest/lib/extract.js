@@ -12,7 +12,11 @@ const SEP = "(-|\\u2013|\\u2014|to|through|thru|&|and|\\+)";
 const RE_MD = new RegExp(`\\b${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME}(?:\\s*${SEP}\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME})?(?:,?\\s*(20\\d\\d)\\b)?`, "gi");
 const RE_DM = new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?:\\s*(-|\\u2013|\\u2014|to|&|and)\\s*(\\d{1,2})(?:st|nd|rd|th)?)?\\s+(?:of\\s+)?${MON}\\b\\.?(?:,?\\s*(20\\d\\d)\\b)?`, "gi");
 const RE_NUM = /(?<![\d/$.:])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?:\s*[-–]\s*(\d{1,2}))?(?![\d/])/g;
-const RE_REL = /\b(today|tonight|tomorrow|this weekend|next weekend|(?:this|next|on)?\s*(?:sun|mon|tues|wednes|thurs|fri|satur)day(?!s))\b/gi;
+const RE_REL = /\b(today|tonight|tomorrow|this weekend|next weekend|(?:this|next|on)?\s*(?:sun|mon|tues|wednes|thurs|fri|satur)day(?!s)|(?:this|next)\s+(?:sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)(?![a-z]))\b/gi;
+// "this Sat", "next Fri" (2026-12-04): the short weekday after this or next, read like the full name.
+const SHORT_DAY = { sun: "sunday", mon: "monday", tue: "tuesday", tues: "tuesday", wed: "wednesday", thu: "thursday", thur: "thursday", thurs: "thursday", fri: "friday", sat: "saturday" };
+// A dotted month and day ("Sat 12.6", "on 12.6", "Saturday, 12.06"), only right after a weekday or "on": a bare 12.6 is a price or a size.
+const RE_DOT = /(?<=\b(?:(?:sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)(?:day|urday|nesday|sday)?\.?,?|on)\s{1,2})(\d{1,2})\.(\d{1,2})(?![\d.%]|\s*(?:%|oz|ml|lbs?|k\b|stars?))/gi;
 // Holidays and sale days that carry a weekday's name: not a relative date.
 const NAMED_DAY = /\b(?:black\s+friday|good\s+friday|cyber\s+monday|giving\s+tuesday|fat\s+tuesday|small\s+business\s+saturday)\b/gi;
 // A weekday range ("Tuesday to Friday", "Wed-Sat", "Mon thru Fri") and a weekday right after "hours": a schedule. ("open Saturday" alone
@@ -104,6 +108,14 @@ export function findDates(text, ref) {
     const r = make(mo, d, "-", m[4] ? +m[4] : null, yr);
     if (r) push(m, r.dates, "num");
   }
+  for (const m of text.matchAll(RE_DOT)) {
+    if (!free(m.index, m.index + m[0].length)) continue;
+    // a weekday as written on a flyer ("Sat", "Saturday") or "on", never "we sat 4.5 hours"
+    if (!/(?:\b[A-Z][a-z]{2,}|\bon|\b[a-z]+day)\.?,?\s{1,2}$/.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
+    if (/^\s*(?:hours?|hrs?|min(?:ute)?s?|miles?|mi\b|reviews?|ratings?|out of)/i.test(text.slice(m.index + m[0].length, m.index + m[0].length + 12))) continue;
+    const r = make(+m[1], +m[2], null, null, null);
+    if (r) push(m, r.dates, "num");
+  }
   // Relative words only count when there is no explicit date elsewhere in the text.
   // Recurring talk ("every Saturday", "weekly") is not one dated event.
   if (!found.length && !RECURRING.test(text)) {
@@ -116,7 +128,7 @@ export function findDates(text, ref) {
       // "Black Friday weekend" names a sale, not the next Friday (2026-11-29: it put a Saikō pop-up on Dec 4 that nobody announced).
       if (named.some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue;
       if (hours.some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue;
-      const w = m[1].trim().toLowerCase();
+      const w = m[1].trim().toLowerCase().replace(/\s+/g, " ").replace(/\b(sun|mon|tues?|wed|thu(?:rs?)?|fri|sat)$/, (x) => SHORT_DAY[x]);
       const dow = dowOf(ref);
       let date, kind = "rel";
       if (w === "today" || w === "tonight") date = ref;

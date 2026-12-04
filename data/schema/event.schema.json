@@ -485,6 +485,48 @@
           ],
           "maxLength": 320,
           "description": "The words the event's date was read from (ingest/lib/extract.js textAround): the caption, page line or listing text around the date mention, at most 300 characters; null for a finder's structured date and for events stored before 2026-12-01. Kept so a person or a later check can read what printed the date (docs/VALIDATION.md)."
+        },
+        "read_from": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Where a hashtag read's date and place came from (ingest/lib/hashtags.js settle, since 2026-12-04): whose words the post is (the brand's own announcement, a host's own post, or a hashtag sighting), how the date was read (explicit, or relative to the post's day in posted), and where the place came from (a printed street, a known host on data/hosts.json, a shop on data/shops.json, a venue named in the caption, or only a city). Absent on every other event.",
+          "properties": {
+            "owner": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "date": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "explicit",
+                "relative",
+                "hint",
+                "model",
+                null
+              ]
+            },
+            "posted": {
+              "type": "string",
+              "pattern": "^d{4}-d{2}-d{2}$"
+            },
+            "place": {
+              "type": "string",
+              "enum": [
+                "address",
+                "host",
+                "shop",
+                "caption venue",
+                "city-state",
+                "city",
+                "tag",
+                "tag-state",
+                "home"
+              ]
+            }
+          }
         }
       }
     }

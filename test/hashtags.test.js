@@ -124,7 +124,7 @@ test("harvest: one event per post, deduped by shortcode, brand to the watch list
   assert.equal(r.candidates.find((c) => c.handle === "cafe.lune").image_url, "https://scontent.cdninstagram.com/v/child.jpg", "carousel: first child");
   assert.deepEqual(r.accounts.map((a) => [a.found_via, a.found_from]).sort()[0], ["hashtag", "https://www.instagram.com/p/HAAA111/"], "found_from is the permalink");
   assert.ok(r.accounts.some((a) => a.handle === "shikisandmatcha"), "a brand with no @ reaches the watch list from a post that makes no event");
-  assert.match(funnelLine(r.stats.funnel), /^funnel: 5 posts, \d+ matcha, \d+ brand, \d+ place, \d+ dated, 2 kept, \d+ accounts added$/);
+  assert.match(funnelLine(r.stats.funnel), /^funnel: 5 posts, \d+ matcha, \d+ brand, \d+ place, \d+ dated, 2 kept, \d+ accounts added \(\d+ the brand's or host's own post, \d+ validated, \d+ unconfirmed; \d+ seen by the same tag before\)$/);
   // calls: search (1) + recent (1 page) + top (1) = 3; top_media repeats one post and is not a second event
   assert.equal(calls.length, 3);
   const saved = JSON.parse(fs.readFileSync(file, "utf8"));

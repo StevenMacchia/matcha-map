@@ -16,6 +16,7 @@
 // a day. A fixed or yield tag is re-read at most every HARVEST_GAP_HOURS (recent_media only reaches back 24 hours), a rotation tag once a week.
 // Every ig_hashtag_search counts toward the 30-per-7-days budget, a miss included, until a live run shows otherwise (the week block below).
 import fs from "node:fs";
+import path from "node:path";
 import { shortcodeOf, hashtagId, hashtagEdge, creds, Stop } from "../adapters/instagram-graph.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { processItems } from "./pipeline.js";
@@ -586,21 +587,128 @@ export function hostIn(text, hosts = []) {
 // Positive US evidence only: a street address, "City, ST", a city we know, a known host named in the caption (its city, and its address and name
 // when it is one site), a place hashtag (the caption's own, then the one we searched), or the identified account's home city. Winnipeg, Manila and
 // Paris match nothing. "tag-state" has a state and no city.
-export function usPlace(caption, tag = "", home = null, hosts = []) {
+// Since 2026-12-04 (hashtag-yield lane) a known host is read before "City, ST" when they agree on the state, so "Raleigh Night Market,
+// Raleigh, NC" is the market (its street and name) and not only Raleigh; a host alias in a caption that prints another state is not that
+// host (aliases collide across the country). After the city, a shop on data/shops.json in that same city, named in a venue slot
+// ("at Jade Room") or by its handle, is the venue (from "shop"). Hashtag media carry no location tag (HASHTAG_FIELDS), so none is read.
+export function usPlace(caption, tag = "", home = null, hosts = [], shops = null) {
   const text = String(caption || "").replace(/\s+/g, " ");
   const a = parseAddress(text);
-  if (a?.state && STATE_SET.has(a.state)) return { city: a.city, state: a.state, address: a.address, from: "address" };
+  if (a?.state && STATE_SET.has(a.state)) return withShop(text, shops, { city: a.city, state: a.state, address: a.address, from: "address" });
   const cs = CITY_ST.exec(text);
-  if (cs) return { city: cs[1], state: cs[2], address: a?.address || "", from: "city-state" };
   // A known host beats a bare city word: "@transfercofoodhall" had no place before 2026-11-29, and "Durham Central Park" gave only Durham.
   const h = hostIn(text, hosts);
-  if (h) return { city: h.city, state: h.state, address: h.address || a?.address || "", ...(h.address ? { venue: h.name } : {}), from: "host" };
+  if (h && (!cs || cs[2] === h.state)) return { city: h.city, state: h.state, address: h.address || a?.address || "", ...(h.address ? { venue: h.name } : {}), from: "host", host: h };
+  if (cs) return withShop(text, shops, { city: cs[1], state: cs[2], address: a?.address || "", from: "city-state" });
   const c = CITY_RE.exec(text);
-  if (c) { const [city, state] = CITIES.get(c[1]); return { city, state, address: a?.address || "", from: "city" }; }
+  if (c) { const [city, state] = CITIES.get(c[1]); return withShop(text, shops, { city, state, address: a?.address || "", from: "city" }); }
   const tags = [...text.matchAll(/#([A-Za-z]{2,40})(?![A-Za-z0-9_])/g)].map((m) => m[1]).concat(tag ? [String(tag)] : []).map(placeOfTag).filter(Boolean);
   const t = tags.find((p) => p.kind === "city") || tags[0];
-  if (t) return { city: t.city, state: t.state, address: a?.address || "", from: t.kind === "city" ? "tag" : "tag-state" };
-  if (home?.state) return { city: home.city || "", state: home.state, address: a?.address || "", from: "home" };
+  if (t) return withShop(text, shops, { city: t.city, state: t.state, address: a?.address || "", from: t.kind === "city" ? "tag" : "tag-state" });
+  if (home?.state) return withShop(text, shops, { city: home.city || "", state: home.state, address: a?.address || "", from: "home" });
+  const s = shopIn(text, shops, null);
+  return s ? shopPlace(s, "") : null;
+}
+
+// ---- shops as venues (data/shops.json) ---------------------------------------------------------------
+// shopIndex(shops) -> {byHandle, byCity}: US shops with a street address, by Instagram handle and by "city|state". Built once per run.
+export function shopIndex(shops = []) {
+  const byHandle = new Map(), byCity = new Map();
+  for (const s of shops) {
+    if (!s || (s.country && s.country !== "US") || !s.state || !s.city || !String(s.address || "").trim() || !s.name) continue;
+    if (s.instagram) byHandle.set(String(s.instagram).toLowerCase(), s);
+    const k = `${String(s.city).toLowerCase()}|${s.state}`;
+    (byCity.get(k) || byCity.set(k, []).get(k)).push(s);
+  }
+  return { byHandle, byCity };
+}
+const VENUE_SLOT = /(?:\bat|\binside|\bin front of|📍|@)\s*$/i;
+// A shop the caption names: its @handle (or the bare handle Meta leaves) anywhere, or its name in a venue slot when the shop is in place's city.
+export function shopIn(text, idx, place) {
+  if (!idx) return null;
+  for (const m of String(text).matchAll(/(?<![\w.])@?([A-Za-z0-9_][A-Za-z0-9._]{2,29})/g)) {
+    const s = idx.byHandle.get(m[1].replace(/\.+$/, "").toLowerCase());
+    if (s && (!place || (s.state === place.state && (!place.city || letters(s.city) === letters(place.city))))) return s;
+  }
+  if (!place?.city) return null;
+  const local = idx.byCity.get(`${String(place.city).toLowerCase()}|${place.state}`) || [];
+  for (const s of local) {
+    const n = letters(s.name);
+    if (n.length < 5) continue;
+    const esc = String(s.name).replace(/[.*+?^${}()|[\]\\]/g, (x) => "\\" + x).replace(/\s+/g, "\\s+").replace(/['’]/g, "['’]?");
+    for (const m of String(text).matchAll(new RegExp(`(?<![\\w])${esc}(?![\\w])`, "gi"))) if (VENUE_SLOT.test(text.slice(Math.max(0, m.index - 12), m.index))) return s;
+  }
+  return null;
+}
+const shopPlace = (s, address) => ({ city: s.city, state: s.state, address: s.address || address || "", venue: s.name, from: "shop", shop: s });
+function withShop(text, idx, p) {
+  if (!idx || p.address) return p;
+  const s = shopIn(text, idx, p);
+  return s ? shopPlace(s, p.address) : p;
+}
+
+// ---- whose post it is -----------------------------------------------------------------------------
+// Hashtag media carry no owner (Graph gives no username on these edges), so a post is read as the brand's own only when it announces in the
+// first person ("we'll be at", "find us", "catch us", "our pop-up") and names its brand's account (an @mention, a bare handle, a brand
+// hashtag) that is not the place it announces. Such a caption is the brand's own words, the same text a business_discovery read gives, and
+// is judged as caption evidence (ingest/lib/validate.js "own-post"). A host's own post (a market, food hall or park on data/hosts.json, in
+// its own voice: "our vendors", "join us") naming a matcha vendor is a finder read for that vendor ("host-post").
+export const ANNOUNCE = /\b(?:we['’]?ll be|we will be|we['’]?re (?:popping|pop(?:ping)? up|back|at|heading|bringing|serving|setting up|coming|joining|going to be|excited to (?:be|pop|announce|bring|join))|we are (?:popping|back|at|heading|serving|bringing|joining|coming)|(?:come |stop by and )?(?:find|catch|see|visit) us|join us|our (?:next |first |last |holiday |weekend |monthly |december |winter |final )?pop[\s-]?ups?\b|see you (?:there|at|this|on|tomorrow|soon)|swing by|pull up)/i;
+export const HOST_VOICE = /\b(?:our|this week['’]?s|this weekend['’]?s|today['’]?s|tonight['’]?s|(?:fri|satur|sun)day['’]?s|december['’]?s|holiday) (?:vendors?|vendor lineup|lineup|line-up|makers|pop[\s-]?up lineup)\b|\bvendors? (?:lineup|line-up|list|spotlight|feature|highlight)\b|\bmeet (?:our|the|this week['’]?s) (?:vendors?|makers)\b/i;
+// The vendor a host's post names for its matcha: the account (an @mention, or the bare handle Meta leaves when it is a known account or
+// has a handle's shape) that is not a host and sits nearest a matcha word outside the hashtags; a known pop-up brand or a handle with
+// "matcha" in it wins a tie. -> an attribute()-shaped result | null.
+function matchaVendor(caption, hostBy, { known = new Set(), names = new Map(), brands = null } = {}) {
+  const text = String(caption || "");
+  const words = [...text.replace(/#[\w]+/g, (m) => " ".repeat(m.length)).matchAll(/matcha/gi)].map((m) => m.index);
+  if (!words.length) return null;
+  const toks = [];
+  for (const m of text.matchAll(/(?<![\w.#/])(@?)([A-Za-z0-9_][A-Za-z0-9._]{2,29})(?![\w@])/g)) {
+    const h = m[2].replace(/[._]+$/, "").toLowerCase();
+    if (hostBy.has(h) || GENERIC.has(h)) continue;
+    if (!(m[1] || known.has(h) || (handleShape(h, { allowCo: true }) && !junkReason(h)))) continue;
+    toks.push({ h, raw: m[2].replace(/[._]+$/, ""), i: m.index, at: !!m[1] });
+  }
+  if (!toks.length) return null;
+  const score = (t) => Math.min(...words.map((w) => Math.abs(w - t.i))) - ((brands ? brands.has(t.h) : known.has(t.h)) || /matcha/.test(t.h) ? 1000 : 0);
+  const t = toks.sort((a, b) => score(a) - score(b))[0];
+  return { handle: known.has(t.h) || t.at ? t.raw : null, brand: names.get(t.h) || prettyHandle(t.raw), how: known.has(t.h) ? "known mention" : t.at ? "mention" : "bare", candidate: { handle: t.raw, guess: false }, rejects: [] };
+}
+// The account a caption names sits in a venue slot ("at @x", "📍 @x"): it is where the pop-up is, not whose it is.
+const inVenueSlot = (text, handle) => {
+  const re = new RegExp(`(?<![\\w.])@?${String(handle).replace(/[.]/g, "\\.")}(?![\\w])`, "gi");
+  for (const m of String(text).matchAll(re)) if (VENUE_SLOT.test(text.slice(Math.max(0, m.index - 12), m.index))) return true;
+  return false;
+};
+const accountOf = (who) => String(who?.handle || who?.candidate?.handle || "").toLowerCase();
+
+// A venue the caption prints, as printed: the words after a pin ("📍 Jade Room x Oak City Makers"), else "at the Raleigh Night Market" /
+// "at Jade Room" (extract.js reads "at Capitalised Words" itself but not "at the ..." and not the pin line, where Meta leaves bare handles).
+// Never a city alone, a "link in bio" or a time. -> string | null.
+const NOT_A_VENUE = /^(?:link|dm|tba|tbd|tbh|location|address|details|more info|bio|online|website|our (?:website|site|shop)|here|everywhere|near you|coming soon)\b/i;
+const VENUE_STOP = /[|•·⏰🗓📅🕐🕑🕒🕓🕔🕕🕖🕗🕘🕙🕚🕛⌚✨🎄❄️💚🍵#\n]|\s[-–—]\s|\b(?:on|from|this|next|every)\s+(?:mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|\b\d{1,2}(?::\d\d)?\s*(?:am|pm)\b|\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+\d|[!?]/i;
+const MONTHS_DAYS = /^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|mon|tue|wed|thu|fri|sat|sun|christmas|thanksgiving|halloween|easter|noon|night|home|work|least|first|last|our|my|your)[a-z]*\.?$/i;
+export function venueFromCaption(caption) {
+  const text = String(caption || "");
+  const tidy = (v) => String(v || "").replace(/^[\s:,-]+|[\s.,;:!-]+$/g, "").replace(/\s+/g, " ").trim();
+  const ok = (v) => {
+    if (!v || v.length < 3 || v.length > 70 || NOT_A_VENUE.test(v) || MONTHS_DAYS.test(v)) return false;
+    if (CITY_ST.test(v) && v.replace(CITY_ST, "").replace(/[\s,]/g, "") === "") return false; // "Raleigh, NC" is a city
+    if (CITIES.has(v) || byName().has(letters(v)) || STATE_NAMES[letters(v)]) return false; // "Durham" is a city
+    return /[A-Za-z]{3}/.test(v);
+  };
+  for (const m of text.matchAll(/📍️?\s*([^\n]{3,120})/gu)) {
+    const cut = VENUE_STOP.exec(m[1]);
+    let v = tidy(cut ? m[1].slice(0, cut.index) : m[1]);
+    v = v.split(/,\s*|\s(?=\d{1,5}[A-Za-z]?\s)/)[0]; // "Jade Room, 123 Main St" / "Jade Room 5389G Main St" -> the name; the street is parseAddress's
+    if (/^\d{1,5}\s/.test(v)) continue; // a street line, read as an address elsewhere
+    if (ok(v)) return v;
+  }
+  for (const at of text.matchAll(/\b(?:at|inside)\s+(the\s+)?((?:[A-Z][\w'’&.-]*)(?:\s+(?:&\s+|of\s+|the\s+|de\s+)?[A-Z][\w'’&.-]*){0,4})/g)) {
+    const v = tidy(at[2].split(/(?<=[a-z0-9]{2})\.\s|[.!?]\s/i)[0]); // a sentence ends the name: "at ASU. Come grab one" is ASU
+    if (MONTHS_DAYS.test(v.split(/\s+/)[0]) || !ok(v)) continue;
+    return at[1] ? `The ${v}` : v;
+  }
   return null;
 }
 
@@ -617,12 +725,51 @@ export const pastNote = (caption) => PAST_CUE.test(caption) && !FUTURE_CUE.test(
 
 // What a post says: {matcha, who, place, item}. ctx = {known, queried, names, home}; home(handle) -> {city, state} | null for the account's own city.
 // item is the event to extract ({source, raw, how, placeFrom}) or null (no matcha word, no brand, or no US place).
-export function analyze(post, tag, { known, queried, names, home, hosts = [] } = {}) {
+// ctx.brands: pop-up brand handles (sources.json, the watch list's non-host accounts that were not only hashtag finds); ctx.shops: a shopIndex.
+// owner: {by: "brand", from: "known brand" | "named account"} for the brand's own announcement, {by: "host", host} for a host's own post naming
+// its vendor, or null (a hashtag sighting). A host is never the brand: its post names the vendor (creditFor) or makes no event.
+export function analyze(post, tag, { known = new Set(), queried = [], names = new Map(), home, hosts = [], brands = null, shops = null, postOwner = null, brandNames = null, nameKey = null } = {}) {
   const caption = post.caption || "";
   const matcha = hasMatcha(caption) || /#[a-z]*matcha/i.test(caption); // a matcha hashtag counts: the post sits under one
   const a0 = caption ? attribute(caption, { known, queried, names }) : null;
-  const who = a0 && !a0.none ? a0 : null;
-  const place = caption ? usPlace(caption, tag, who ? home?.(who.handle || who.candidate?.handle) || null : null, hosts) : null;
+  let who = a0 && !a0.none ? a0 : null;
+  let owner = null, hostOf = null;
+  // Whose post it is, when we know: a watched account's own read listed this very post.
+  const ownerHandle = postOwner?.get(shortcodeOf(post.permalink));
+  if (ownerHandle) {
+    who = { handle: ownerHandle, brand: names.get(ownerHandle.toLowerCase()) || prettyHandle(ownerHandle), how: "post owner", candidate: null, rejects: a0?.rejects || [] };
+    owner = { by: "brand", from: "watched account's own post" };
+  } else if (brandNames && nameKey && (!who || !accountOf(who) || /^(?:name|weak hashtag)$/.test(who.how))) {
+    // A brand named in words that is a known pop-up brand's name (two words or more) is that brand's account.
+    let h = who ? brandNames.get(nameKey(who.brand)) : null;
+    if (!h) { const words = ` ${nameKey(caption.replace(/#[\w]+/g, " "))} `; for (const [k, v] of brandNames) if (words.includes(` ${k} `)) { h = v; break; } }
+    if (h) who = { ...(who || { candidate: null, rejects: a0?.rejects || [] }), handle: h, brand: names.get(h.toLowerCase()) || prettyHandle(h), how: "known name" };
+  }
+  const hostBy = hostIndex(hosts);
+  const h0 = hostBy.get(accountOf(who));
+  // A host's own post: its voice ("this week's vendors", "vendor lineup"), a host named (the account the caption leads with, or a host's
+  // handle or name anywhere), a matcha word, and a vendor account named near it. The vendor is the pop-up; the host is the place.
+  const hv = !ownerHandle && HOST_VOICE.test(caption) && hasMatcha(caption) && !ANNOUNCE_VENDOR.test(caption) ? h0 || hostIn(caption, hosts) : null;
+  const vendor = hv ? matchaVendor(caption, hostBy, { known, names, brands }) : null;
+  if (hv && vendor) {
+    hostOf = hv; who = vendor; owner = { by: "host", host: hv.handle };
+  } else if (h0 && !ownerHandle) {
+    // The account the caption names is a market, park or food hall: the pop-up is the vendor it names, placed at the host.
+    const vendor = creditFor(caption, h0, { known, names });
+    hostOf = h0;
+    who = vendor && !hostBy.has(accountOf(vendor)) ? vendor : null;
+  }
+  const acct = accountOf(who);
+  // Not the account's own words when the caption names another brand announcing ("Kei Coffee & Matcha will be popping up at Matcha Fest"
+  // led by the fest's account): whose post it is cannot be told, so it stays a sighting.
+  const announcer = nameBeforeVerb(caption) || nameBeforePopup(caption);
+  const other = announcer && letters(announcer).length >= 4 && !letters(announcer).includes(acct.replace(/[^a-z]/g, "")) && !acct.replace(/[^a-z]/g, "").includes(letters(announcer)) && !letters(who?.brand).includes(letters(announcer)) && !/^(?:we|our|us)$/i.test(announcer);
+  if (!owner && acct && ANNOUNCE.test(caption) && !inVenueSlot(caption, acct) && !/^(?:name|weak hashtag)$/.test(who.how) && !other) {
+    owner = { by: "brand", from: (brands ? brands.has(acct) : known.has(acct)) ? "known brand" : "named account" };
+  }
+  const p0 = caption ? usPlace(caption, tag, who ? home?.(who.handle || who.candidate?.handle) || null : null, hosts, shops) : null;
+  // A host's post sits at the host, whatever city word it also prints.
+  const place = hostOf && who && (!p0 || p0.from !== "address") ? { city: hostOf.city, state: hostOf.state, address: hostOf.address || p0?.address || "", ...(hostOf.address ? { venue: hostOf.name } : {}), from: "host", host: hostOf } : p0;
   let item = null;
   // A state-only place (#texas) still names the brand for the watch list but makes no event: an event needs a city to sit on.
   if (matcha && post.permalink && who && place && place.city && !pastNote(caption)) {
@@ -630,54 +777,76 @@ export function analyze(post, tag, { known, queried, names, home, hosts = [] } =
       id: `hashtag:${slug(who.handle || who.brand) || "post"}`, brand: who.brand, home_city: place.city || "", home_state: place.state, website: null, instagram: who.handle, tiktok: null,
       schedule_url: null, schedule_kind: "manual", adapter: "manual", active: true, kind: "popup", category: "matcha",
     };
+    // The venue: a known host's or shop's name and street, else the venue the caption prints (never the brand's own name).
+    const printed = !["host", "shop", "address"].includes(place.from) ? venueFromCaption(caption) : null;
+    const own = [letters(who.brand), accountOf(who).replace(/[^a-z]/g, "")];
+    const venueHint = ["host", "shop"].includes(place.from) && place.venue ? { venue: place.venue, address: place.address }
+      : printed && !own.includes(letters(printed)) ? { venue: printed } : {};
     const raw = {
       source_url: post.permalink, text: caption, published_at: post.timestamp, handle: who.handle, media_type: post.media_type || null,
       image_url: post.image_url || null, posts: { instagram: post.permalink }, shortcode: shortcodeOf(post.permalink), hashtag: tag,
-      hints: { city: place.city || undefined, state: place.state, ...(place.from === "host" && place.venue ? { venue: place.venue, address: place.address } : {}) }, ...(hasMatcha(caption) ? {} : { tags: "matcha" }),
+      hints: { city: place.city || undefined, state: place.state, ...venueHint }, ...(hasMatcha(caption) ? {} : { tags: "matcha" }),
+      // whose words these are (validate.js kindFor): the brand's own announcement is caption evidence, a host's own post a finder's
+      ...(owner?.by === "brand" ? { own_post: owner.from, via: "graph" } : {}), ...(owner?.by === "host" ? { host_post: owner.host } : {}),
     };
-    item = { source, raw, how: who.how, placeFrom: place.from };
+    item = { source, raw, how: who.how, placeFrom: place.from, owner };
   }
-  return { matcha, who, place, item, rejects: a0?.rejects || [] };
+  return { matcha, who, place, item, owner, rejects: a0?.rejects || [] };
+}
+// A vendor's own post that names the market it will be at ("we'll be at @durhamfarmersmarket") is the vendor's, not the market's.
+const ANNOUNCE_VENDOR = /\bwe['’]?ll be (?:at|there)|\bwe will be at|\b(?:find|catch|see|visit) us\b|\bour (?:booth|stand|table|cart)\b/i;
+let hostCache = { list: null, map: null };
+function hostIndex(hosts) {
+  if (hostCache.list === hosts) return hostCache.map;
+  const map = new Map((hosts || []).filter((h) => h && h.handle).map((h) => [String(h.handle).toLowerCase(), h]));
+  hostCache = { list: hosts, map };
+  return map;
 }
 
 // One hashtag post -> {source, raw, how, placeFrom} or null (no brand, not matcha, no US place).
 export const postToItem = (post, tag, ctx) => analyze(post, tag, ctx).item;
 
-// Rules on what the extractor made of a post: dated today or later, confidence by what is known (never above likely), the matcha word in the title.
-export function settle(cands, { now, placeFrom }) {
-  const out = [];
-  for (const c of cands) {
-    const t = refDate(now, c.tz), day = `${t.y}-${String(t.mo).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`;
-    if (String(c.start).slice(0, 10) < day) continue;
-    let conf = c.venue || c.address ? "likely" : "unsure";
-    if (SOFT_PLACE.has(placeFrom)) conf = "unsure";
-    if (CONF.indexOf(c.confidence) < CONF.indexOf(conf)) conf = c.confidence;
-    out.push({ ...c, confidence: conf, title: hasMatcha(c.title) ? c.title : c.title.replace(/ pop-up/, " matcha pop-up") });
-  }
-  return out;
+// The stages a post passes before the extractor, in order; postStage(analysis, post) -> the first one it falls out at, or null (it has an item).
+export const STAGES = ["seen in an earlier read", "on a brand-read event", "no matcha", "no brand", "no place", "state only", "past note"];
+export function postStage(a, post) {
+  if (a.item) return null;
+  if (!a.matcha) return "no matcha";
+  if (!a.who) return "no brand";
+  if (!a.place) return "no place";
+  if (!a.place.city) return "state only";
+  if (pastNote(post.caption || "")) return "past note";
+  return "no brand"; // no permalink: nothing to cite
 }
 
-// The picture of a hashtag post: a video's thumbnail, a photo's url, or the first photo of a carousel.
-const pictureOf = (p) => p.thumbnail_url || (p.media_type !== "VIDEO" ? p.media_url : null) || (p.children?.data || []).find((x) => x.media_type === "IMAGE" && x.media_url)?.media_url || null;
-
-export const funnelLine = (f) => `funnel: ${f.posts} posts, ${f.matcha} matcha, ${f.brand} brand, ${f.place} place, ${f.dated} dated, ${f.kept} kept, ${f.accounts} accounts added`;
-
-// ---- the harvest -----------------------------------------------------------------------------
-// harvest({now, env, http, rate, room, file, wl, sources, events, dry}) -> {candidates, accounts, stats}
-//  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
-//  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
-// The share of the post-picture caps the harvest may spend (ingest/lib/ocr.js POST_OCR is the account reads'): one picture a post.
-export const HASHTAG_OCR = { perRun: 10, runMs: 60000, perAccount: 1 };
-export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr } = {}) {
-  const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {} };
-  const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
-  const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
-  const c = creds(env);
-  if (!c) return { candidates: [], accounts: [], stats };
-  const cfg = loadConfig(file);
-  startWeek(cfg, now);
-  const plan = planTags(cfg, rate, now, { pool });
-  const queried = [...new Set([...weekTags(cfg, now, { pool }), ...rate.hashtagsCounted()])];
+// What the harvest knows about accounts, from the watch list and sources: {known, names, home, hosts, queried, brands, shops}.
+// brands: the pop-up brands (sources.json, and watch-list accounts that are not hosts and came from more than a hashtag sighting).
+// shops: data/shops.json as a shopIndex (pass [] for none).
+export function harvestCtx({ wl = { accounts: [] }, sources = [], hosts = [], queried = [], shops = loadShops() } = {}) {
+  const hostSet = new Set(hosts.map((h) => String(h.handle || "").toLowerCase()));
+  const brands = new Set([
+    ...sources.map((s) => String(s.instagram || "").toLowerCase()).filter(Boolean),
+    ...wl.accounts.filter((a) => a.role !== "host" && !hostSet.has(a.handle.toLowerCase()) && (a.source_id || a.found_via !== "hashtag")).map((a) => a.handle.toLowerCase()),
+  ]);
+  // The owner a post is known to have: a watched account's own Graph read lists the post (its `recent` permalinks), so the same post
+  // under a hashtag is that account's. And a brand named in words ("Saikō Matcha House is back"), matched letter for letter to a known
+  // pop-up brand's name, is that brand's account.
+  const postOwner = new Map();
+  for (const a of wl.accounts) for (const p of Array.isArray(a.recent) ? a.recent : []) { const sc = shortcodeOf(p?.permalink); if (sc && a.role !== "host" && !hostSet.has(a.handle.toLowerCase())) postOwner.set(sc, a.handle); }
+  // Keys are the name in plain lower-case words ("moss whisk matcha"), at least 8 letters, so "Matcha" or "Kumo" alone never maps.
+  const brandNames = new Map();
+  const nameKey = (n) => String(n || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const add = (name, handle) => { const k = nameKey(name); if (k.replace(/[^a-z]/g, "").length >= 8 && /\s/.test(k) && !brandNames.has(k)) brandNames.set(k, handle); };
+  for (const s of sources) if (s.instagram) add(s.brand, s.instagram);
+  for (const a of wl.accounts) if (brands.has(a.handle.toLowerCase()) && a.name) add(a.name, a.handle);
+  return { ...accountCtx({ wl, sources, hosts, queried }), brands, shops: shopIndex(shops), postOwner, brandNames, nameKey };
+}
+let shopsCache = null;
+export function loadShops(file = "data/shops.json") {
+  if (shopsCache) return shopsCache;
+  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); shopsCache = Array.isArray(j) ? j : j.shops || []; } catch { shopsCache = []; }
+  return shopsCache;
+}
+function accountCtx({ wl, sources, hosts, queried }) {
   const known = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const names = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
   const homes = new Map();
@@ -687,7 +856,86 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     if (!homes.has(h)) { const home = a.state ? { city: a.city || "", state: a.state } : homeFromText(a.bio); if (home) homes.set(h, home); }
   }
   const home = (handle) => homes.get(String(handle || "").toLowerCase()) || null;
+  return { known, names, home, hosts, queried };
+}
+
+// Rules on what the extractor made of a post: dated today or later, confidence by what is known (never above likely), the matcha word in the title.
+// item (analyze's): each kept candidate records where its date and place came from (read_from), so every date and place traces back
+// to the post's words or a known host or shop: {owner, date: "explicit" | "relative", posted (the post's day a relative word was read
+// against), place: "address" | "host" | "shop" | "caption venue" | "city-state" | "city" | "tag" | "tag-state" | "home"}.
+export function settle(cands, { now, placeFrom, item = null }) {
+  const out = [];
+  for (const c of cands) {
+    const t = refDate(now, c.tz), day = `${t.y}-${String(t.mo).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`;
+    if (String(c.start).slice(0, 10) < day) continue;
+    let conf = c.venue || c.address ? "likely" : "unsure";
+    if (SOFT_PLACE.has(placeFrom)) conf = "unsure";
+    if (CONF.indexOf(c.confidence) < CONF.indexOf(conf)) conf = c.confidence;
+    const o = { ...c, confidence: conf, title: hasMatcha(c.title) ? c.title : c.title.replace(/ pop-up/, " matcha pop-up") };
+    if (item) o.read_from = readFrom(o, item);
+    out.push(o);
+  }
+  return out;
+}
+function readFrom(c, item) {
+  const pf = item.placeFrom;
+  const place = ["host", "shop", "address"].includes(pf) ? pf : c.address ? "address" : c.venue ? "caption venue" : pf;
+  const posted = c.date_from === "relative" && item.raw?.published_at ? postDay(item.raw.published_at, c.tz) : null;
+  const owner = item.owner?.by === "brand" ? `brand's own post (${item.owner.from})` : item.owner?.by === "host" ? `host's own post (@${item.owner.host})` : "hashtag sighting";
+  return { owner, date: c.date_from || null, ...(posted ? { posted } : {}), place };
+}
+export const postDay = (iso, tz = "America/New_York") => { const t = refDate(iso, tz); return `${t.y}-${String(t.mo).padStart(2, "0")}-${String(t.d).padStart(2, "0")}`; };
+
+// The picture of a hashtag post: a video's thumbnail, a photo's url, or the first photo of a carousel.
+const pictureOf = (p) => p.thumbnail_url || (p.media_type !== "VIDEO" ? p.media_url : null) || (p.children?.data || []).find((x) => x.media_type === "IMAGE" && x.media_url)?.media_url || null;
+
+export const funnelLine = (f) => `funnel: ${f.posts} posts, ${f.matcha} matcha, ${f.brand} brand, ${f.place} place, ${f.dated} dated, ${f.kept} kept, ${f.accounts} accounts added${f.own != null ? ` (${f.own} the brand's or host's own post, ${f.validated} validated, ${f.unconfirmed} unconfirmed; ${f.again} seen by the same tag before)` : ""}`;
+
+// ---- the local record (.cache, never committed) -------------------------------------------------
+export const SEEN_DAYS = 8, SAMPLE_DAYS = 14;
+export function readSeen(file, now = new Date()) {
+  let o = {};
+  try { o = JSON.parse(fs.readFileSync(file, "utf8")); } catch { /* first run */ }
+  const cut = new Date(now).getTime() - SEEN_DAYS * DAY;
+  for (const t of Object.keys(o)) for (const [sc, at] of Object.entries(o[t] || {})) if (Date.parse(at) < cut) delete o[t][sc];
+  return o;
+}
+export function writeSeen(file, o) { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(o)); } catch (e) { warn(`hashtag seen record: ${e.message}`); } }
+export function appendSample(file, rows, now = new Date()) {
+  try {
+    const cut = new Date(now).getTime() - SAMPLE_DAYS * DAY;
+    let old = [];
+    try { old = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).filter((l) => { try { return Date.parse(JSON.parse(l).at) >= cut; } catch { return false; } }); } catch { /* first run */ }
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, [...old, ...rows.map((r) => JSON.stringify(r))].join("\n") + "\n");
+  } catch (e) { warn(`hashtag post record: ${e.message}`); }
+}
+
+// ---- the harvest -----------------------------------------------------------------------------
+// harvest({now, env, http, rate, room, file, wl, sources, events, dry}) -> {candidates, accounts, stats}
+//  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
+//  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
+// The share of the post-picture caps the harvest may spend (ingest/lib/ocr.js POST_OCR is the account reads'): one picture a post.
+export const HASHTAG_OCR = { perRun: 10, runMs: 60000, perAccount: 1 };
+export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr, shops, record } = {}) {
+  const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {}, own: 0, validated: 0, unconfirmed: 0, again: 0 };
+  const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
+  const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
+  const c = creds(env);
+  if (!c) return { candidates: [], accounts: [], stats };
+  const cfg = loadConfig(file);
+  startWeek(cfg, now);
+  const plan = planTags(cfg, rate, now, { pool });
+  const queried = [...new Set([...weekTags(cfg, now, { pool }), ...rate.hashtagsCounted()])];
   const hosts = loadHosts(); // data/hosts.json: a caption naming one of them gets its place
+  const ctx = harvestCtx({ wl, sources, hosts, queried, ...(shops !== undefined ? { shops } : {}) });
+  const { known } = ctx;
+  // The local record of what each tag read (record: {seenFile, postsFile}; the real config file gets .cache/, a test's none unless given):
+  // which posts a tag has already shown (a post under a tag is in recent_media for a day and read every HARVEST_GAP_HOURS, so most of a
+  // tag's "posts" are the same posts again) and each fresh post's caption and stage, for ingest/hashtag-funnel.js to replay offline.
+  const rec = record !== undefined ? record : file === FILE ? { seenFile: ".cache/hashtag-seen.json", postsFile: ".cache/hashtag-posts.jsonl" } : null;
+  const tagSeen = rec?.seenFile ? readSeen(rec.seenFile, now) : null;
+  const sample = [];
   // Posts already attached to an event of a real source: that brand's own read owns them.
   const owned = new Set(events.filter((e) => !String(e.source_id).startsWith("hashtag:")).map((e) => shortcodeOf(e.posts?.instagram)).filter(Boolean));
   const seen = new Set(), candidates = [], accounts = [], added = new Set();
@@ -725,12 +973,24 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     }
     stats.tags++; stats.posts += posts.length;
     let kept = 0, fresh = 0;
+    // Per tag and per stage (cumulative since stats[tag].funnel_since): every post the edges returned ("read"), the ones this tag showed in
+    // an earlier read ("again": still read, so their events stay fresh, but their stage is counted once), and each new post's stage.
+    const tf = st.funnel ||= {};
+    st.funnel_since ||= new Date(now).toISOString();
+    const stage = (k) => { tf[k] = (tf[k] || 0) + 1; };
+    const shown = tagSeen ? (tagSeen[tag] ||= {}) : null;
     for (const p of posts) {
+      stage("read");
       const sc = shortcodeOf(p.permalink);
-      if (!sc || seen.has(sc) || owned.has(sc)) continue;
+      if (!sc || seen.has(sc)) { stage("same post on another tag or edge this run"); continue; }
       seen.add(sc);
+      const again = !!shown?.[sc];
+      if (shown && !again) shown[sc] = new Date(now).toISOString();
+      if (again) { stage("seen in an earlier read"); funnel.again++; }
+      const note = (k) => { if (!again) stage(k); if (rec?.postsFile && !again) sample.push({ at: new Date(now).toISOString(), tag, permalink: p.permalink, timestamp: p.timestamp || null, media_type: p.media_type || null, caption: String(p.caption || "").slice(0, 2200), stage: k }); };
+      if (owned.has(sc)) { note("on a brand-read event"); continue; }
       funnel.posts++;
-      const a = analyze({ ...p, image_url: pictureOf(p) }, tag, { known, queried, names, home, hosts });
+      const a = analyze({ ...p, image_url: pictureOf(p) }, tag, ctx);
       if (a.matcha) funnel.matcha++;
       for (const r of a.rejects) if (!known.has(r.token)) { funnel.proposed++; no(r.why); }
       if (a.who) {
@@ -744,7 +1004,8 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
         }
       }
       if (a.place) funnel.place++;
-      if (!a.item) continue;
+      if (!a.item) { note(postStage(a, p)); continue; }
+      if (a.owner) funnel.own++;
       // A post whose caption names no date, or whose place came from a hashtag or the account's home: its picture's date, place and drinks
       // (raw.ocr_text, raw.ocr, raw.validation "ocr" only for a date the picture prints; raw.ocr_place; raw.ocr_menu). Video posts carry no
       // picture here (hashtag media has no thumbnail field), so only photos and carousels are read.
@@ -753,9 +1014,13 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
         await hashOcr.apply([a.item.raw], { home_city: a.item.source.home_city, home_state: a.item.source.home_state }, { reasonOf: (it, o) => hashtagOcrReason(it, { ...o, placeSoft }) }).catch(() => {});
       }
       const { candidates: cs } = await processItems([a.item.raw], a.item.source, { now, handle: a.item.source.instagram });
-      if (cs.length) funnel.dated++;
-      const good = settle(cs, { now, placeFrom: a.item.placeFrom });
-      if (!good.length) continue;
+      if (!cs.length) { note("no date"); continue; }
+      funnel.dated++;
+      const good = settle(cs, { now, placeFrom: a.item.placeFrom, item: a.item });
+      if (!good.length) { note("date passed"); continue; }
+      const ok = good.some((x) => x.validated_by);
+      note(ok ? "validated" : "unconfirmed");
+      if (ok) funnel.validated++; else funnel.unconfirmed++;
       kept++; funnel.kept++;
       candidates.push(...good);
     }
@@ -764,6 +1029,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     stats.kept += kept;
   }
   if (hashOcr) { await hashOcr.close(); stats.ocr = hashOcr.stats; }
+  if (!dry && rec) { if (tagSeen) writeSeen(rec.seenFile, tagSeen); if (rec.postsFile) appendSample(rec.postsFile, sample, now); }
   if (!dry) saveConfig(cfg, file);
   info(`hashtags: ${stats.tags} read, ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
   info(funnelLine(funnel));

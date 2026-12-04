@@ -71,7 +71,9 @@ export function withValidation(e, v = {}) {
 export function kindFor(raw = {}, source = {}) {
   if (KINDS.includes(raw.validation)) return { kind: raw.validation, from: raw.validation === "ocr" ? "ocr" : "adapter" };
   const prefix = prefixOf(source.id);
-  if (prefix === "hashtag") return { kind: "caption", from: "hashtag" };
+  // A hashtag post in the brand's own voice naming its account (hashtags.js analyze: raw.own_post) is the brand's caption, read through Graph
+  // like a business_discovery read; a host's own post naming its vendor (raw.host_post) is a finder's listing; any other is a sighting.
+  if (prefix === "hashtag") return raw.own_post ? { kind: "caption", from: "own-post" } : raw.host_post ? { kind: "finder", from: "host-post" } : { kind: "caption", from: "hashtag" };
   if (prefix && POST_SITES.has(prefix)) return { kind: "caption", from: `search:${prefix}` };
   if (prefix && FINDER_SITES.has(prefix)) return { kind: "finder", from: prefix };
   // A pasted caption (data/inbox, --paste, a self-serve submission) of a social post was not read from the post: held (trust lane's rule).
@@ -124,8 +126,11 @@ export function validationFor(raw = {}, source = {}, c = {}) {
   if (kind === "finder" && c.date_from === "relative") return no(HOLD.relative);
   if (from === "website" && !raw.noRelative && c.date_from !== "hint") return no(HOLD.pageFlag);
   if (c.date_from === "relative" && (!raw.published_at || raw.noRelative || from === "hashtag" || String(from).startsWith("search:"))) return no(from === "hashtag" ? HOLD.hashtagDate : HOLD.relative);
-  if (from === "hashtag" && !(String(c.venue || "").trim() || String(c.address || "").trim())) return no(HOLD.hashtagPlace);
-  return { ...makeValidation(kind, raw.source_url, kind === "ocr" ? null : c.date_quote), hold: null };
+  if (["hashtag", "own-post", "host-post"].includes(from) && !(String(c.venue || "").trim() || String(c.address || "").trim())) return no(HOLD.hashtagPlace);
+  // A relative day in a brand's own hashtag post keeps the day it was read against: "this Saturday (posted 2026-12-03)".
+  const posted = from === "own-post" && c.date_from === "relative" && raw.published_at ? ` (posted ${ymdOf(refDate(raw.published_at, c.tz || "America/New_York"))})` : "";
+  const quote = c.date_quote && posted ? `${String(c.date_quote).replace(/\s+/g, " ").trim().slice(0, 56)}${posted}` : c.date_quote;
+  return { ...makeValidation(kind, raw.source_url, kind === "ocr" ? null : quote), hold: null };
 }
 
 // ---- events held before the gate (legacy) --------------------------------------------------------------------------------
