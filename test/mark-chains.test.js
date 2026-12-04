@@ -82,7 +82,7 @@ test("chains: the committed data is marked, and the slim file agrees", () => {
   assert.equal(slimRow({ id: "x", name: "X", lat: 1, lng: 2, tier: "serves", chain: true }).chain, true);
 });
 
-test("chains: the map keeps chain cafés out of the layer, list, counts and nudge, and a link still opens one", () => {
+test("chains: the map keeps chain cafés out of the layer, list and counts, and a link still opens one", () => {
   const APP = fs.readFileSync("site/app.js", "utf8").replace(/\r\n/g, "\n");
   assert.match(APP, /var it = \{ kind: "s", key: "s:" \+ s\.id, ll: \[s\.lat, s\.lng\], data: s, name: s\.name, serves: s\.tier === "serves", chain: s\.chain === true && s\.tier === "serves" \};\n      items\[it\.key\] = it;\n      if \(!it\.chain\) state\.shops\.push\(it\);/, "in items for links, out of state.shops for everything drawn or counted");
   assert.match(APP, /function widenShop\(it\) \{\n    if \(it\.chain \|\| visibleShops\(\)\.indexOf\(it\) >= 0\) return;/, "a chain café opens alone, its layer untouched");

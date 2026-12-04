@@ -88,26 +88,27 @@ test("serves: the list row says Matcha on the menu where the row shows its kind,
   assert.match(css, /\.mk-sv \.m-o, \.mk-sv \.m-l \{ stroke: var\(--sv-o\); stroke-width: 1\.4; \}/);
 });
 
-test("serves: the Show switch sits under Storefronts, is off by default and is saved on its own key", () => {
+test("serves: the Show switch sits under Matcha places, is on by default (the 2026-11-28 view) and is saved on its own key", () => {
   const i = HTML.indexOf('id="show-shops"'), j = HTML.indexOf('id="show-serves"');
-  assert.ok(i > 0 && j > i, "under the Storefronts switch");
-  assert.match(HTML, /<label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Also show cafés with matcha on the menu<\/span><\/label>/);
+  assert.ok(i > 0 && j > i, "under the Matcha places switch");
+  assert.match(HTML, /<label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Cafés with matcha on the menu<\/span><\/label>/);
   const fresh = run({});
   assert.deepEqual(fresh.keys, ["matchamap.shops", "matchamap.serves"]);
-  assert.deepEqual(fresh.on(), [true, false], "matcha places on, matcha on the menu off by default");
-  assert.deepEqual(fresh.visible().map((x) => x.name), ["A", "C"], "no serves pins or rows by default");
-  const V = { "matchamap.filterv": "2" }; // choices stored under the current version are kept
-  const on = run({ ...V, "matchamap.serves": "1" });
-  assert.deepEqual(on.on(), [true, true]);
-  assert.equal(on.visible().length, 3, "turned on, the serves shops come back");
-  assert.deepEqual(run({ ...V, "matchamap.shops": "0", "matchamap.serves": "1" }).visible().map((x) => x.name), ["B"], "Storefronts off leaves the serves shops");
-  assert.deepEqual(run({ ...V, "matchamap.shops": "0" }).visible().length, 0);
-  assert.deepEqual(run({ "matchamap.serves": "1" }).on(), [true, false], "a choice stored before the version goes back to the default");
-  // the change handler writes it, Reset goes back to the default, and the badge counts it
-  assert.match(APP, /if \(t\.id === "show-serves"\) \{ pickServes\(t\.checked\); try \{ localStorage\.setItem\(SERVES_KEY, servesOn \? "1" : "0"\); \}/);
-  assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; pickServes\(null\);/);
+  assert.deepEqual(fresh.on(), [true, true], "matcha places and matcha on the menu both on by default");
+  assert.deepEqual(fresh.visible().map((x) => x.name), ["A", "B", "C"], "serves pins and rows by default");
+  const V = { "matchamap.filterv": "3" }; // choices stored under the current version are kept
+  const off = run({ ...V, "matchamap.serves": "0" });
+  assert.deepEqual(off.on(), [true, false]);
+  assert.deepEqual(off.visible().map((x) => x.name), ["A", "C"], "turned off, the serves shops leave");
+  assert.deepEqual(run({ ...V, "matchamap.shops": "0", "matchamap.serves": "1" }).visible().map((x) => x.name), ["B"], "Matcha places off leaves the serves shops");
+  assert.deepEqual(run({ ...V, "matchamap.shops": "0", "matchamap.serves": "0" }).visible().length, 0);
+  assert.deepEqual(run({ "matchamap.filterv": "2", "matchamap.serves": "0" }).on(), [true, true], "a choice stored before the version goes back to the default");
+  // the change handler and every view save it (saveLayers), Reset goes back to the default, and the badge counts it
+  assert.match(APP, /if \(t\.id === "show-serves"\) servesOn = t\.checked;/);
+  assert.match(APP, /localStorage\.setItem\(SERVES_KEY, servesOn \? "1" : "0"\);/);
+  assert.match(APP, /shopsOn = FILTER_DEFAULT\.shops; servesOn = FILTER_DEFAULT\.serves;/);
   assert.match(APP, /localStorage\.removeItem\(SERVES_KEY\)/);
-  assert.match(APP, /\(servesPick !== null && servesPick !== FILTER_DEFAULT\.serves \? 1 : 0\)/);
+  assert.match(APP, /\(servesOn !== FILTER_DEFAULT\.serves \? 1 : 0\)/);
   assert.match(APP, /\$\("show-serves"\)\.checked = servesOn;/);
 });
 

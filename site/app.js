@@ -1301,7 +1301,6 @@
     // is still up threw inside Popup.addTo (live, 2026-11-23). It waits for the real map; the stand-in hands the listener over.
     if (wide.matches && map.isPre) { map.once("load", function () { showCard(key, focusIt); }); return; }
     finishClose();
-    if (nudgeEl) dropNudge(); // a card opening puts the nudge away (it has been seen)
     openKey = key;
     setSelected(key);
     pushStep("card");
@@ -1434,7 +1433,7 @@
   }
 
   // Chain cafés (Steven, 2026-12-01: "they CAN'T be chain cafés"): a café with matcha on the menu whose row says chain: true
-  // (tools/mark-chains.js) stays out of state.shops, so it is never drawn, listed, counted, nudged, paired or offered as
+  // (tools/mark-chains.js) stays out of state.shops, so it is never drawn, listed, counted, paired or offered as
   // Also nearby, and never tips the sparse-view rule; it stays in items, so a /?shop= link still opens its card.
   function buildShops(list) {
     state.shops = [];
@@ -1468,27 +1467,25 @@
     return any ? list.filter(function (it) { return !(it.kind === "s" && under[it.key]); }) : list;
   }
   // Storefronts switch and the "Matcha on the menu" switch (shops with tier "serves": coffee and tea shops that serve
-  // matcha), each remembered on its own key. The default for everyone (Steven, 2026-12-01: "Default for EVERYONE should
-  // be just matcha popups and DEDICATED matcha places"): FILTER_DEFAULT. FILTER_V versions the stored choices: a visitor
-  // whose choices predate it (another value or none) starts once from the default, their old keys dropped, and what
-  // they turn on after that is kept.
-  // NUDGE_KEY (the one-time Mattie nudge to the filters) rides the same version: a new default brings the nudge back once.
-  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "2", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves", NUDGE_KEY = "matchamap.nudge";
-  var FILTER_DEFAULT = { popups: true, shops: true, serves: false, brandPins: false, unconfirmed: false, kinds: ["popup", "cafe", "organizer", "festival"], drinks: ["matcha"] };
-  // servesOn is what the map draws. servesPick is the visitor's own choice about cafés (saved by the Show menu's switch, or
-  // for this visit by the list's Show and Hide, the nudge and a link to a café): null when they made none, and then the
-  // sparse-view rule (servesAuto, sparseView() below) decides. Their choice always wins over the rule, both ways.
-  var shopsOn = FILTER_DEFAULT.shops, servesPick = null, servesAuto = false, servesOn = FILTER_DEFAULT.serves;
-  function servesNow() { return servesPick !== null ? servesPick : servesAuto || FILTER_DEFAULT.serves; }
-  function pickServes(v) { servesPick = v; servesOn = servesNow(); }
+  // matcha), each remembered on its own key. The default for everyone is the map of 2026-11-28 again (Steven, 2026-12-04:
+  // "revert back to what was getting us all the views with the many different stores shops"): every pop-up kind, matcha
+  // places, cafés with matcha on the menu and brand pins, unconfirmed on. FILTER_V versions the stored choices: a visitor
+  // whose choices predate it (another value or none) starts once from the default, their old keys dropped, and what they
+  // turn on after that is kept. VIEW_KEY is the visitor's answer to the first-open card (VIEWS, below), in the same
+  // version; the card writes its filter set through these same keys, so the Show switches stay the one source of truth
+  // for what the map draws. OLD_KEYS are dead keys, removed on every load (the 2026-12-01 nudge's last-shown time).
+  var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "3", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves", VIEW_KEY = "matchamap.view", OLD_KEYS = ["matchamap.nudge"];
+  var FILTER_DEFAULT = { popups: true, shops: true, serves: true, brandPins: true, unconfirmed: true, kinds: ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"], drinks: ["matcha"] };
+  var shopsOn = FILTER_DEFAULT.shops, servesOn = FILTER_DEFAULT.serves;
   try {
     if (localStorage.getItem(FILTER_V_KEY) !== FILTER_V) {
-      [SHOPS_KEY, SERVES_KEY, "matchamap.show2", NUDGE_KEY].forEach(function (k) { localStorage.removeItem(k); });
+      [SHOPS_KEY, SERVES_KEY, "matchamap.show2", VIEW_KEY].forEach(function (k) { localStorage.removeItem(k); });
       localStorage.setItem(FILTER_V_KEY, FILTER_V);
     }
+    OLD_KEYS.forEach(function (k) { localStorage.removeItem(k); });
     var sk = localStorage.getItem(SHOPS_KEY), vk = localStorage.getItem(SERVES_KEY);
     if (sk === "0" || sk === "1") shopsOn = sk === "1";
-    if (vk === "0" || vk === "1") pickServes(vk === "1");
+    if (vk === "0" || vk === "1") servesOn = vk === "1";
   } catch (e) { /* no storage: the default */ }
   function visibleShops() {
     if (shopsOn && servesOn) return state.shops;
@@ -1510,9 +1507,9 @@
   var KIND_WORD = { cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand", "class": "Class" };
   // A class (kind "class", data/KINDS.md) sits under "Classes and meetups" (organizer) in the Show menu and counts with the pop-ups.
   function showKind(o) { return o.kind === "class" ? "organizer" : o.kind || "popup"; }
-  // Default (FILTER_DEFAULT): category matcha, every kind but hosts and venues and tea brands, unconfirmed off. The
-  // kinds, drinks and Unconfirmed sit under the Show menu's closed "More filters" (2026-12-01, so the rest can still be
-  // found), saved together under SHOW_KEY. The old "Pop-up brands only" switch is gone: the Kinds boxes do the same.
+  // Default (FILTER_DEFAULT): category matcha, every kind, unconfirmed on, brand pins on. The kinds, drinks and
+  // Unconfirmed sit under the Show menu's closed "More filters", saved together with the brand pins switch under
+  // SHOW_KEY. The old "Pop-up brands only" switch is gone: the view row's "Pop-ups only" and the Kinds boxes do the same.
   var SHOW_KEY = "matchamap.show2";
   function freshShow() {
     var s = { un: FILTER_DEFAULT.unconfirmed, b: FILTER_DEFAULT.brandPins, k: {}, c: {} };
@@ -1531,24 +1528,48 @@
   } catch (e) { /* ignore */ }
   function unplaced(e) { return e.confidence === "unsure" && !e.venue && !e.address; }
   function passesShow(o) { return !!show.k[showKind(o)] && !!show.c[o.category || "matcha"]; }
-  // How many choices differ from the default: the badge number, and moreDiff() for the ones under More filters.
+  // How many choices differ from the default: the badge number, and moreDiff() for the ones under More filters. A view
+  // the visitor picked (the first-open card or the view row) is not counted: the menu's view row says which one it is.
   function moreDiff() {
-    var d = freshShow(), n = (!!show.un !== d.un ? 1 : 0) + (!!show.b !== d.b ? 1 : 0);
+    var d = freshShow(), n = !!show.un !== d.un ? 1 : 0;
     KINDS.forEach(function (k) { if (!!show.k[k] !== !!d.k[k]) n++; });
     CATS.forEach(function (c) { if (!!show.c[c] !== !!d.c[c]) n++; });
     return n;
   }
   function showDiff() {
-    var n = moreDiff() + (shopsOn !== FILTER_DEFAULT.shops ? 1 : 0) + (servesPick !== null && servesPick !== FILTER_DEFAULT.serves ? 1 : 0); // the rule turning cafés on is not a change of theirs
+    var n = moreDiff();
+    if (!viewNow()) n += (shopsOn !== FILTER_DEFAULT.shops ? 1 : 0) + (servesOn !== FILTER_DEFAULT.serves ? 1 : 0) + (!!show.b !== FILTER_DEFAULT.brandPins ? 1 : 0);
     return n;
+  }
+  // The views: the first-open card's choices and the Show menu's view row, each a set of the three layer switches.
+  // "all" is the default (FILTER_DEFAULT); a view whose switches do not match any of these reads as "" (their own mix).
+  var VIEWS = { all: { shops: true, serves: true, b: true }, shops: { shops: true, serves: false, b: false }, pops: { shops: false, serves: false, b: false } };
+  function viewNow() {
+    for (var k in VIEWS) if (VIEWS[k].shops === shopsOn && VIEWS[k].serves === servesOn && VIEWS[k].b === !!show.b) return k;
+    return "";
+  }
+  // Save the layer switches as they stand, and the view they make (VIEW_KEY: answered, never asked again on this device).
+  function saveLayers() {
+    try {
+      localStorage.setItem(SHOPS_KEY, shopsOn ? "1" : "0");
+      localStorage.setItem(SERVES_KEY, servesOn ? "1" : "0");
+      localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, b: !!show.b, k: Object.keys(show.k), c: Object.keys(show.c) }));
+      localStorage.setItem(VIEW_KEY, viewNow() || "own");
+    } catch (e) { /* no storage: for this visit only */ }
+  }
+  function pickView(k) {
+    var v = VIEWS[k];
+    if (!v) return;
+    shopsOn = v.shops; servesOn = v.serves; show.b = v.b;
+    saveLayers();
   }
   function kindWord(o) { return KIND_WORD[o.kind] ? "<span class=\"kindword\">" + KIND_WORD[o.kind] + "</span>" : ""; }
   // Brands with no dates step aside while a date filter is on: they are not on that day.
   function dated() { return !!state.day || state.chip !== "any"; }
   // Brands list under every date filter (2026-11-23): a date narrows the pop-ups, not who is around here.
   function visibleBrands() { return state.brands.filter(function (it) { return passesShow(it.data); }); }
-  // Brand pins (a brand with no dated pop-up, drawn on a ring around its home city) are off the map by default
-  // (2026-12-01: the ring read as clutter and is not a real place); "Brands near here" in the list keeps them.
+  // Brand pins (a brand with no dated pop-up, drawn on a ring around its home city): on by default as on 2026-11-28, off in
+  // the "Pop-ups only" and "Pop-ups and shops" views; "Brands near here" in the list keeps them either way.
   function mapBrands() { return show.b ? visibleBrands() : []; }
 
   // only: true for the city-only events, false for the precise ones, omitted for both.
@@ -1898,30 +1919,7 @@
   // Series rows (site/series.js, design rung 5): with no date filter one row stands for a whole series, at its next date;
   // seriesN holds those rows' keys and how many dates each stands for. A date filter lists every date, as before.
   var seriesN = {};
-  // Sparse views (Steven, 2026-12-01, "Yes auto show"): a city view holding fewer than SPARSE_CORE dedicated matcha
-  // places, and some cafés with matcha on the menu, shows the cafés too; a view with SPARSE_CORE or more goes back to the
-  // default. Only while the visitor made no choice of their own (servesPick). Checked on every list build, so it follows
-  // each move. Never at the whole-country view, and never takes away the café whose card is open. metrics.js counts each
-  // time it turns cafés on (mm:serves-auto).
-  var SPARSE_CORE = 3;
-  function sparseView() {
-    if (!state.shops.length || (!state.userLoc && map.getZoom() < 8)) return false;
-    var core = 0, sv = 0;
-    state.shops.forEach(function (it) { if (inView(it.ll)) { if (it.serves) sv++; else core++; } });
-    return core < SPARSE_CORE && sv > 0;
-  }
-  function autoServes() {
-    var a = sparseView();
-    if (a === servesAuto || (!a && openKey && items[openKey] && items[openKey].serves)) return false;
-    servesAuto = a;
-    var was = servesOn;
-    servesOn = servesNow();
-    if (was === servesOn) return false;
-    if (servesOn) announce("serves-auto");
-    return true;
-  }
   function renderList(stagger) {
-    if (autoServes()) { syncShow(); stage(700); setSources(); }
     var vis = visibleEvents();
     seriesN = {};
     if (state.apCity) return renderApproxList(vis, stagger);
@@ -1974,15 +1972,13 @@
       var cap = 80, more = shopsIn.length - cap;
       html += headHTML(shopsWords(shopsIn), 0, "shophead") + rowsHTML(shopsIn.slice(0, cap)) + (more > 0 ? "<li class=\"shopnote\">+" + more + " more · zoom in</li>" : "");
     }
-    // Cafés with matcha on the menu are off by default (2026-12-01). A city view says how many it holds in one line whose
-    // Show turns them on for this visit (the Show menu's switch is the saved choice); never the whole block.
+    // Cafés with matcha on the menu turned off (a view the visitor picked, or the switch): a city view says how many it
+    // holds in one line whose Show turns them on for this visit (the Show menu is the saved choice); never the whole block.
     if (!servesOn && metro) {
       var svIn = 0;
       state.shops.forEach(function (it) { if (it.serves && inView(it.ll)) svIn++; });
       if (svIn) html += "<li class=\"svnote\"><span>" + svIn + " café" + (svIn === 1 ? "" : "s") + " with matcha on the menu</span><span aria-hidden=\"true\"> · </span><button type=\"button\" class=\"linkbtn\" data-sv-show aria-label=\"Show " + svIn + " café" + (svIn === 1 ? "" : "s") + " with matcha on the menu\">Show</button></li>";
     }
-    // The sparse-view rule turned them on: the same line says so, and its Hide is the visitor's choice for this visit.
-    if (servesOn && servesAuto && servesPick === null && metro) html += "<li class=\"svnote\"><span>Showing cafés too: few dedicated matcha places here</span><span aria-hidden=\"true\"> · </span><button type=\"button\" class=\"linkbtn\" data-sv-hide aria-label=\"Hide cafés with matcha on the menu\">Hide</button></li>";
     // Brands last, never above a shop (2026-11-23): most followed first, three rows until "Show all".
     if (brands.length) {
       var MC = window.MatchaCards, bs = MC && MC.brandSection && MC.brandSection(brands, { open: brandsAll, row: function (it) { return rowHTML(it); } });
@@ -2100,8 +2096,7 @@
   $("list").addEventListener("click", function (ev) {
     if (ev.target.closest("[data-clear-ap]")) { state.apCity = ""; renderList(false); return; }
     if (ev.target.closest("[data-brands-all]")) { brandsAll = !brandsAll; renderList(false); flushList(); var ba = document.querySelector("#list [data-brands-all]"); if (ba) ba.focus(); return; }
-    if (ev.target.closest("[data-sv-show]")) { pickServes(true); syncShow(); stage(700); refreshEvents(true); return; } // for this visit, not saved
-    if (ev.target.closest("[data-sv-hide]")) { pickServes(false); syncShow(); refreshEvents(false); return; } // the same, the other way
+    if (ev.target.closest("[data-sv-show]")) { servesOn = true; syncShow(); stage(700); refreshEvents(true); return; } // for this visit, not saved
     var ap = ev.target.closest("[data-ap-open]");
     if (ap) { var k = ap.getAttribute("data-ap-open"); apOpen[k] = !apOpen[k]; renderList(false); flushList(); var again = document.querySelector("#list [data-ap-open=\"" + k.replace(/"/g, "") + "\"]"); if (again) again.focus(); return; }
     var b = ev.target.closest("button[data-key]");
@@ -2506,7 +2501,8 @@
   // ---------- show: which kinds and categories ----------
   var showBtn = $("show-btn"), showPop = $("show-pop");
   function syncShow() {
-    if (servesOn && nudgeEl && nudgeOffer) dropNudge(); // cafés came on some other way (the list's Show, the sparse-view rule, a link): its offer is moot
+    var vn = viewNow();
+    showPop.querySelectorAll("[data-view]").forEach(function (i) { i.checked = i.getAttribute("data-view") === vn; });
     $("show-un").checked = !!show.un;
     $("show-br").checked = !!show.b;
     $("show-shops").checked = shopsOn;
@@ -2530,24 +2526,25 @@
     showPop.hidden = true; showBtn.setAttribute("aria-expanded", "false");
     if (back) showBtn.focus();
   }
-  showBtn.addEventListener("click", function () { if (nudgeEl) dropNudge("show"); if (showPop.hidden) openShow(); else closeShow(); });
-  // Reset: back to FILTER_DEFAULT (pop-ups and matcha places).
+  showBtn.addEventListener("click", function () { if (showPop.hidden) openShow(); else closeShow(); });
+  // Reset: back to FILTER_DEFAULT (the "Everything" view), which counts as the visitor's answer to the first-open card.
   $("show-reset").addEventListener("click", function () {
     show = freshShow();
-    shopsOn = FILTER_DEFAULT.shops; pickServes(null); // back to the default, and to the sparse-view rule
-    try { localStorage.removeItem(SHOW_KEY); localStorage.removeItem(SHOPS_KEY); localStorage.removeItem(SERVES_KEY); } catch (e) { /* ignore */ }
+    shopsOn = FILTER_DEFAULT.shops; servesOn = FILTER_DEFAULT.serves;
+    try { localStorage.removeItem(SHOW_KEY); localStorage.removeItem(SHOPS_KEY); localStorage.removeItem(SERVES_KEY); localStorage.setItem(VIEW_KEY, "all"); } catch (e) { /* ignore */ }
     syncShow(); closeCard(true); refreshEvents(true);
   });
+  // Every change here is saved on this device (saveLayers), and answers the first-open card for good.
   showPop.addEventListener("change", function (ev) {
-    var t = ev.target, k = t.getAttribute("data-kind"), c = t.getAttribute("data-cat");
-    if (t.id === "show-shops") { shopsOn = t.checked; try { localStorage.setItem(SHOPS_KEY, shopsOn ? "1" : "0"); } catch (e) { /* ignore */ } }
-    if (t.id === "show-serves") { pickServes(t.checked); try { localStorage.setItem(SERVES_KEY, servesOn ? "1" : "0"); } catch (e) { /* ignore */ } }
+    var t = ev.target, k = t.getAttribute("data-kind"), c = t.getAttribute("data-cat"), v = t.getAttribute("data-view");
+    if (v) pickView(v);
+    if (t.id === "show-shops") shopsOn = t.checked;
+    if (t.id === "show-serves") servesOn = t.checked;
     if (t.id === "show-un") show.un = t.checked;
     if (t.id === "show-br") show.b = t.checked;
     if (k) { if (t.checked) show.k[k] = true; else delete show.k[k]; }
     if (c) { if (t.checked) show.c[c] = true; else delete show.c[c]; }
-    // the More filters choices are saved only once one of them is touched, so the default can move under a visitor who never did
-    if (t.id === "show-un" || t.id === "show-br" || k || c) { try { localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, b: !!show.b, k: Object.keys(show.k), c: Object.keys(show.c) })); } catch (e) { /* ignore */ } }
+    saveLayers();
     syncShow();
     closeCard(true);
     refreshEvents(true);
@@ -2561,67 +2558,53 @@
   document.querySelectorAll(".filters, .frow1").forEach(function (f) { f.addEventListener("scroll", function () { closeShow(); }); });
   syncShow();
 
-  // ---------- the nudge to the filters (Steven, 2026-12-01 and 2026-12-02) ----------
-  // "a small pop up in the lower part of the map ... the mascot pointing to the filters showing people how to filter for
-  // more", then "it should show first time for everyone and then maybe once every week or 2". A low card, never a modal:
-  // Mattie points toward Show, one line, one button and "Not now". Where the default hides cafés in view the line counts
-  // them and the button is "Show cafés" (on for this visit); where cafés are already on (the sparse-view rule) or there
-  // are none to add, the line points at Show itself and the button opens it. Every visitor sees it on their first settled
-  // view, and again once NUDGE_AGAIN has passed since it last showed: NUDGE_KEY holds that time (the older "1" counts as
-  // never, so the relaunch shows once more) and rides FILTER_V. It waits until the map has settled a few seconds after the
-  // intro, and never comes over an open card, the Show menu, the open list, a tour or a link to one item. A tap on Show
-  // also puts it away. metrics.js counts shown (mm:nudge), the button and Not now. ?nudge=1 shows it at once, for review.
-  var nudgeEl = null, nudgeT = 0, nudgeOffer = 0, NUDGE_WAIT = 3500, NUDGE_AGAIN = 10 * 86400000, nudgeForce = params.get("nudge") === "1";
-  var nudgeOff = !!(params.get("event") || params.get("shop") || params.get("brand") || params.get("plan"));
-  function nudgeSeen() { try { var t = +localStorage.getItem(NUDGE_KEY); return t > 0 && Date.now() - t < NUDGE_AGAIN; } catch (e) { return true; } } // no storage: it could not stay away, so never
-  function hiddenCafes() {
-    if (servesOn || !state.shops.length || (!state.userLoc && map.getZoom() < 8)) return 0; // a national view: the line points at Show instead of counting the country
-    var n = 0;
-    state.shops.forEach(function (it) { if (it.serves && inView(it.ll)) n++; });
-    return n;
+  // ---------- the first-open card: what the map shows (Steven, 2026-12-04) ----------
+  // "when the user first opens the map it should ask them what they want to see in a tutorial like prompt - that should
+  // then save to the users device". One card on a visitor's first open, once the intro has ended and the map has settled,
+  // before anything else asks: never over an open card, the Show menu, the open list, a tour or a link to one item (that
+  // visit keeps the default; the card asks on the next one). A native modal dialog (focus stays inside, Escape closes, the
+  // page behind is inert), named by its title. Three views (VIEWS) and Decide later: a view is saved on this device
+  // (saveLayers, VIEW_KEY) and the card never comes again here; Decide later, Escape or a tap outside keep the default and
+  // ask again on the next visit (VIEW_LATER lasts this tab's session). Show changes the view at any time. Nothing is sent
+  // anywhere: no account, no cookie, no beacon. ?view=1 shows it at once, answered or not, for review. A browser under
+  // automation (navigator.webdriver: the site's own gates and screenshot tools in headless Chrome) never gets it otherwise,
+  // since a modal card would leave the page behind it inert. It replaces the 2026-12-01 Mattie nudge to the filters.
+  var viewDlg = $("view-pick"), viewT = 0, VIEW_WAIT = 1200, VIEW_LATER = "matchamap.viewlater", viewForce = params.get("view") === "1", viewOpener = null;
+  var viewOff = !!(params.get("event") || params.get("shop") || params.get("brand") || params.get("plan") || navigator.webdriver);
+  function viewAnswered() { try { return !!localStorage.getItem(VIEW_KEY) || !!sessionStorage.getItem(VIEW_LATER); } catch (e) { return true; } } // no storage: it could not stay answered, so never
+  function viewBlocked() {
+    return !viewDlg || viewDlg.open || (!viewForce && (viewOff || viewAnswered())) || !!openKey || !!tour || !introDone || !showPop.hidden || state.view === "list" || document.body.classList.contains("show-list");
   }
-  function nudgeBlocked() {
-    return !!(nudgeEl || nudgeOff || openKey || tour || (!introDone && !nudgeForce) || !showPop.hidden || state.view === "list" || document.body.classList.contains("show-list")) || (!nudgeForce && nudgeSeen());
+  // After the map settles, and again when the intro ends (the map can settle while the intro still runs).
+  function scheduleView() {
+    clearTimeout(viewT);
+    if (viewBlocked()) return;
+    viewT = setTimeout(function () { if (!viewBlocked()) openViewCard(); }, viewForce ? 300 : VIEW_WAIT);
   }
-  var nudgeWaits = 0;
-  function tryNudge() {
-    if (nudgeBlocked()) return;
-    if (!state.shops.length && nudgeWaits++ < 20) { nudgeT = setTimeout(tryNudge, 1500); return; } // places still loading: count them first
-    showNudge(hiddenCafes());
+  function openViewCard() {
+    fillChars(viewDlg);
+    viewOpener = document.activeElement;
+    viewDlg.showModal();
+    var usual = viewDlg.querySelector("[data-pick=\"all\"]");
+    if (usual) usual.focus();
+    viewForce = false;
   }
-  // After the map settles, and again when the intro ends (the map can settle while the intro still blocks the nudge, and
-  // on a repeat visit nothing moves it afterwards).
-  function scheduleNudge() {
-    clearTimeout(nudgeT);
-    if (nudgeBlocked()) return;
-    nudgeT = setTimeout(tryNudge, nudgeForce ? 300 : NUDGE_WAIT);
+  if (viewDlg) {
+    viewDlg.addEventListener("click", function (ev) {
+      if (ev.target === viewDlg) { viewDlg.close(); return; } // a tap outside the card: decide later
+      var b = ev.target.closest && ev.target.closest("[data-pick]"), k = b && b.getAttribute("data-pick");
+      if (!k) return;
+      if (VIEWS[k]) { pickView(k); syncShow(); stage(700); refreshEvents(true); }
+      viewDlg.close();
+    });
+    viewDlg.addEventListener("close", function () {
+      try { if (!localStorage.getItem(VIEW_KEY)) sessionStorage.setItem(VIEW_LATER, "1"); } catch (e) { /* not asked again this visit anyway */ }
+      if (viewOpener && viewOpener.focus && document.body.contains(viewOpener)) viewOpener.focus();
+      viewOpener = null;
+    });
+    map.on("idle", scheduleView);
+    map.on("movestart", function () { clearTimeout(viewT); });
   }
-  // n: cafés in view the default hides (0: the line points at Show itself)
-  function showNudge(n) {
-    try { localStorage.setItem(NUDGE_KEY, String(Date.now())); } catch (e) { /* shown once anyway */ }
-    var el = document.createElement("aside");
-    el.className = "nudge" + (calm() ? "" : " nudge-in");
-    el.setAttribute("aria-label", "More on the map");
-    var line = n ? "Want more? " + n + " café" + (n === 1 ? " here serves" : "s here serve") + " matcha." : servesOn ? "Showing cafés too. Show lets you choose." : "Want more? Show adds cafés and brands.";
-    el.innerHTML = "<span class=\"nudge-m\" data-char=\"m-point\" aria-hidden=\"true\"></span><p class=\"nudge-t\">" + line + "</p>" +
-      "<span class=\"nudge-a\"><button type=\"button\" class=\"nudge-go\">" + (n ? "Show cafés" : "Open Show") + "</button><button type=\"button\" class=\"linkbtn nudge-no\">Not now</button></span>";
-    fillChars(el);
-    el.querySelector(".nudge-go").addEventListener("click", function () { dropNudge(); if (n) { pickServes(true); syncShow(); stage(700); refreshEvents(true); } else openShow(); }); // cafés for this visit, not saved
-    el.querySelector(".nudge-no").addEventListener("click", function () { dropNudge(); });
-    $("map-panel").appendChild(el);
-    nudgeEl = el; nudgeOffer = n;
-    document.body.classList.add("nudging");
-    announce("nudge", { n: n });
-  }
-  // how: "show" when a tap on Show put it away (metrics.js counts that as Not now)
-  function dropNudge(how) {
-    if (!nudgeEl) return;
-    if (how === "show") announce("nudge-show-btn");
-    nudgeEl.remove(); nudgeEl = null;
-    document.body.classList.remove("nudging");
-  }
-  map.on("idle", scheduleNudge);
-  map.on("movestart", function () { clearTimeout(nudgeT); });
 
   // ---------- about ----------
   var about = $("about"), aboutOpener = null;
@@ -2717,7 +2700,7 @@
     rootEl.classList.add("open-go");
     rootEl.classList.remove("opening", "fadein");
     setTimeout(function () { rootEl.classList.remove("open-go"); }, 700);
-    scheduleNudge(); // the map may have settled while the intro still blocked the nudge
+    scheduleView(); // the map may have settled while the intro still ran
   }
   function skipNow() {
     if (window.MatchaFX) window.MatchaFX.stop();
@@ -2787,16 +2770,16 @@
       syncChips(); syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
   }
-  // A shop whose layer is off (a café with matcha on the menu, off by default since 2026-12-01, or matcha places turned
-  // off), reached by a link, search or "Also nearby": its layer comes on for this visit so its pin stands under its card,
-  // with the same quiet line and undo. Nothing is saved.
+  // A shop whose layer is off (cafés with matcha on the menu or matcha places, turned off by a view or the switch), reached
+  // by a link, search or "Also nearby": its layer comes on for this visit so its pin stands under its card, with the same
+  // quiet line and undo. Nothing is saved.
   function widenShop(it) {
     if (it.chain || visibleShops().indexOf(it) >= 0) return; // a chain café (a link to it) opens alone, its layer untouched
-    var was = { shops: shopsOn, pick: servesPick };
-    if (it.serves) pickServes(true); else shopsOn = true;
+    var was = { shops: shopsOn, serves: servesOn };
+    if (it.serves) servesOn = true; else shopsOn = true;
     syncShow(); refreshEvents(false);
     oops("Showing " + (it.serves ? "cafés with matcha on the menu" : "matcha places") + " too.", ["Undo", function () {
-      shopsOn = was.shops; pickServes(was.pick);
+      shopsOn = was.shops; servesOn = was.serves;
       syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
   }
@@ -3117,7 +3100,6 @@
       refreshEvents(false);
       if (pendingShop && items[pendingShop]) { rememberSoon("link", items[pendingShop].name); flyTo(pendingShop); }
       pendingShop = "";
-      if (nudgeForce) tryNudge(); // ?nudge=1 (review screenshots): at once, not after the map settles
       if (window.MatchaPics && window.MatchaPics.whenOpen) window.MatchaPics.whenOpen(loadShopPhotos);
     }).catch(function () { /* the storefront layer is optional */ });
   }

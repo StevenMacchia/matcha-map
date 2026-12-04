@@ -80,17 +80,21 @@
 </div>
 <div id="show-pop" class="show-pop" role="group" aria-label="What to show" hidden>
   <p class="sp-h" id="sp-map">On the map</p>
-  <div role="group" aria-labelledby="sp-map">
-  <p class="sp-fixed">Pop-ups<span class="sp-q">always on</span></p>
+  <div class="sp-views" role="radiogroup" aria-labelledby="sp-map">
+  <label><input type="radio" name="sp-view" data-view="all"><span>Everything</span></label>
+  <label><input type="radio" name="sp-view" data-view="shops"><span>Pop-ups and shops</span></label>
+  <label><input type="radio" name="sp-view" data-view="pops"><span>Pop-ups only</span></label>
+  </div>
+  <div role="group" aria-label="Layers">
   <p class="sp-tk"><svg viewBox="0 0 28 22" aria-hidden="true" focusable="false"><path d="M5 1H23A4 4 0 0 1 27 5V8A3 3 0 0 0 27 14V17A4 4 0 0 1 23 21H5A4 4 0 0 1 1 17V14A3 3 0 0 0 1 8V5A4 4 0 0 1 5 1Z"/><path class="pn-perf" d="M19 4V18"/></svg>A ticket is a class, shown on its day only.</p>
   <label class="sw"><input type="checkbox" id="show-shops" role="switch"><span>Matcha places</span></label>
-  <label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Also show cafés with matcha on the menu</span></label>
+  <label class="sw"><input type="checkbox" id="show-serves" role="switch"><span>Cafés with matcha on the menu</span></label>
+  <label class="sw"><input type="checkbox" id="show-br" role="switch"><span>Pop-up brands</span></label>
   </div>
   <p class="sp-h" id="sp-place" hidden>Next visit</p>
   <div class="sp-place" id="sp-place-row" role="group" aria-labelledby="sp-place" hidden><span id="sp-place-l"></span><button type="button" id="place-forget" class="linkbtn">Forget</button></div>
   <details class="sp-more" id="sp-more">
   <summary>More filters</summary>
-  <label class="sw"><input type="checkbox" id="show-br" role="switch"><span>Pop-up brands on the map</span></label>
   <label class="sw"><input type="checkbox" id="show-un" role="switch"><span>Unconfirmed</span></label>
   <p class="sp-h" id="sp-kind">Kinds</p>
   <div role="group" aria-labelledby="sp-kind">
@@ -229,6 +233,20 @@
     </div>
   </section>
 </main>
+
+<dialog id="view-pick" class="vpick" aria-modal="true" aria-labelledby="vp-t" aria-describedby="vp-q">
+  <div class="vp-in">
+  <span class="vp-m" data-char="m-wave" aria-hidden="true"></span>
+  <h2 id="vp-t">Hi, I'm Mattie</h2>
+  <p id="vp-q">What should the map show you?</p>
+  <div class="vp-opts">
+  <button type="button" class="vp-o vp-usual" data-pick="all">Everything <span class="vp-tag">usual pick</span></button>
+  <button type="button" class="vp-o" data-pick="shops">Pop-ups and shops</button>
+  <button type="button" class="vp-o" data-pick="pops">Pop-ups only</button>
+  </div>
+  <button type="button" class="linkbtn vp-later" data-pick="later">Decide later</button>
+  </div>
+</dialog>
 
 <dialog id="about" aria-modal="true" aria-labelledby="about-title">
   <div class="about-cast" aria-hidden="true"><span class="about-mascot" data-char="m-wave"></span><span class="about-chasen" data-char="c-chasen"></span></div>

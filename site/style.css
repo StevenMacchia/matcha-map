@@ -763,9 +763,9 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 .show-pop .sp-h:first-child { margin-top: 4px; }
 .show-pop .sp-cats { display: grid; grid-template-columns: 1fr 1fr; }
 .show-pop .sp-foot { margin: 6px 0 0; padding-top: 4px; border-top: 1px solid var(--line); text-align: right; }
-/* the quiet map (2026-12-01): Pop-ups always on as a plain line, the rest folded under More filters */
-.show-pop .sp-fixed { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0; padding: 0 10px; font-size: 16px; font-weight: 800; }
-.show-pop .sp-q { font-size: 13px; font-weight: 700; color: var(--muted); }
+/* the view row (2026-12-04): the first-open card's three views, then the three layer switches; the rest under More filters */
+.show-pop .sp-views { margin: 0 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.show-pop .sp-views label { font-weight: 800; }
 .show-pop .sp-tk { display: flex; align-items: center; gap: 8px; margin: -6px 0 4px; padding: 0 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .show-pop .sp-tk svg { flex: none; width: 24px; height: 19px; }
 .show-pop .sp-tk path { fill: var(--pink); stroke: var(--pink-edge); stroke-width: 2; stroke-linejoin: round; }

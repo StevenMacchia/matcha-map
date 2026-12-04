@@ -135,12 +135,12 @@ test("data/shops.json, when present, has the attribution and valid points", () =
 // Shops at every zoom (2026-11-23, the Triangle check, the national tier, then the uncluster rule): below zoom 6 every shop
 // is in its city's pin (ntColl); from 6 the tiers hold every shop, in a city pin until its places stand apart, then on its
 // own; both Shops switches are on by default; Littlefoot Matcha is at 234 Fayetteville St.
-test("shops draw at every zoom with matcha places on and matcha on the menu off by default, and Littlefoot Raleigh is placed downtown", () => {
+test("shops draw at every zoom with matcha places and matcha on the menu on by default, and Littlefoot Raleigh is placed downtown", () => {
   const app = fs.readFileSync(path.resolve("site", "app.js"), "utf8");
   assert.match(app, /var precise = withoutShopsUnder\(visibleEvents\(false\)\.concat\(visibleShops\(\), mapBrands\(\)\)\)/, "the tiers hold every shop from zoom 6 (one under a pop-up at its address steps aside while that pop-up is drawn)");
   assert.match(app, /visibleShops\(\)\.forEach\(function \(it\) \{ add\(it, it\.data\.city, it\.data\.state\); \}\);/, "the national tier holds every shop");
-  assert.match(app, /var FILTER_DEFAULT = \{ popups: true, shops: true, serves: false,/);
-  assert.match(app, /var shopsOn = FILTER_DEFAULT\.shops, servesPick = null, servesAuto = false, servesOn = FILTER_DEFAULT\.serves;/);
+  assert.match(app, /var FILTER_DEFAULT = \{ popups: true, shops: true, serves: true,/);
+  assert.match(app, /var shopsOn = FILTER_DEFAULT\.shops, servesOn = FILTER_DEFAULT\.serves;/);
   const shops = readSiteShops(".").shops;
   const lf = shops.find((s) => /littlefoot/i.test(s.name) && s.city === "Raleigh");
   assert.ok(lf, "Littlefoot Matcha, Raleigh");
