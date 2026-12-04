@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-04T22:04:35.710Z",
+ "updated": "2026-12-04T23:03:50.998Z",
  "accounts": [
   {
    "handle": "_b",
@@ -60947,7 +60947,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "lead: streetfoodfinder.com/littlehouselattes publishes the truck's schedule; StreetFoodFinder is not a finder in code yet",
+   "notes": "lead: streetfoodfinder.com/littlehouselattes publishes the truck's schedule; StreetFoodFinder's terms (streetfoodfinder.com/tos, sec. 2) forbid scraping or extracting any data and any public display, so its schedule pages are not read (docs/SOURCES.md, StreetFoodFinder)",
    "lat": 35.8319,
    "lng": -78.641,
    "hand": {
@@ -66432,6 +66432,36 @@
    "lng": -82.4797
   },
   {
+   "handle": "matcha-matchi",
+   "name": "Matcha Matchi",
+   "kind": "brand",
+   "platform": "web",
+   "metro": "triangle",
+   "city": "Morrisville",
+   "state": "NC",
+   "how_found": "hand",
+   "found_on": "2026-12-05",
+   "found_from": "https://streetfoodfinder.com/MatchaMatchi",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hand"
+   ],
+   "notes": "mochi ice cream truck, Morrisville, that pours matcha and ube drinks (search result titles: 'Matcha Matchi - Morrisville, NC - Food Truck' on StreetFoodFinder; ncsufoodtrucks.com, a StreetFoodFinder site, lists it at NC State Centennial Campus); no own site or Instagram handle proved; StreetFoodFinder's terms (streetfoodfinder.com/tos, sec. 2) forbid scraping or extracting any data and any public display, so its schedule pages are not read (docs/SOURCES.md, StreetFoodFinder)",
+   "lat": 35.8364,
+   "lng": -78.839,
+   "hand": {
+    "date": "2026-12-05",
+    "status": "candidate",
+    "why": "found through StreetFoodFinder search results while checking that site's terms; no channel this roster may read"
+   },
+   "checked_by_hand": "2026-12-05"
+  },
+  {
    "handle": "matcha-maven",
    "name": "Matcha Maven",
    "kind": "brand",
@@ -70485,12 +70515,12 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "no own site, Linktree or Luma found 2026-12-05; Instagram handle not confirmed from a page",
+   "notes": "no own site, Linktree or Luma found 2026-12-05 | Instagram handle not proved by a page: INDY Week (indyweek.com/news/culture/food/character-studies-hayaa-hyder-mazay-ka-matcha/, 2026-07-13) says customers find it on Instagram but prints no handle; the Taste of Asia NC booth map (tasteofasia-nc.org/booth-map-with-directory.pdf) lists 'Mazay Ka Matcha' at booth A15, Moore Square, Sat Oct 3 2026, with no handle; a web search summary named @mazaykamatcha (Instagram) and @mazay.ka.matcha (TikTok) from TikTok listing pages, which are not opened, so neither is recorded",
    "lat": 35.8364,
    "lng": -78.839,
    "hand": {
     "date": "2026-12-05",
-    "why": "Hayaa Hyder's matcha cart, Morrisville (Indy Week); two or three pop-ups a week, often at a Morrisville mosque and Hibachi Blue; dates are posted on Instagram only"
+    "why": "Hayaa Hyder's matcha cart, Morrisville (INDY Week); two or three pop-ups a week, often at a Morrisville mosque and Hibachi Blue; last seen on a page at Taste of Asia NC, Moore Square, Raleigh, Oct 3 2026; dates are posted on Instagram only; handle unproved"
    },
    "checked_by_hand": "2026-12-05"
   },
@@ -89758,6 +89788,47 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 25 posts"
+  },
+  {
+   "handle": "raleighironworks",
+   "name": "Raleigh Iron Works",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "triangle",
+   "city": "Raleigh",
+   "state": "NC",
+   "how_found": "own site",
+   "found_on": "2026-12-04",
+   "found_from": "https://raleighironworks.com/",
+   "channels": {
+    "venue_page": {
+     "url": "https://raleighironworks.com/events/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "ics": {
+     "url": "https://raleighironworks.com/events/?ical=1",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "handle proved by its own site (raleighironworks.com links instagram.com/raleighironworks, 'Follow on Instagram') and by visitraleigh.com/listing/raleigh-iron-works/77964/; 2200 Atlantic Ave; hosted Matcha MayFest (May 2026) and The Market at RIW monthly",
+   "lat": 35.8319,
+   "lng": -78.641,
+   "hand": {
+    "date": "2026-12-05",
+    "kind": "host",
+    "why": "mixed-use development, 2200 Atlantic Ave, Raleigh; hosted Matcha MayFest (May 2026) and The Market at RIW monthly; its events page and ICS feed list dated events"
+   },
+   "checked_by_hand": "2026-12-05"
   },
   {
    "handle": "ralphlaurencafe",
@@ -122367,7 +122438,7 @@
   "triangle": {
    "active": 31,
    "quiet": 23,
-   "candidate": 3,
+   "candidate": 5,
    "unreadable": 4,
    "dropped": 1
   },
