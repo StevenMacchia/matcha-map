@@ -258,3 +258,36 @@ events 141 KB, brands 122 KB, pages 52 KB, events-slim 41 KB, art index 35 KB, s
 and the three font files (66 KB).
 
 Live gate after the rung 3 deploy (main 287320ab1, 2026-11-29 23:45Z, the command center's run, `node tools/perf-gate.js --url https://matchamap.app --only home`): perf 93, FCP 2.0 s, LCP 2.1 s, speed index 5.1 s, TTI 7.1 s, TBT 108 ms, CLS 0.003, transferred 4.35 MB, own origin 1,672 KB, other sites' pictures 0 KB, map tiles 2,768 KB: within every budget. The speed pass ends here at three rungs (c780822cc, da006e13b, dd4a4f66a).
+
+## Home page byte budget: a slim brands file (2026-12-04)
+
+The 2026-12-04 default view (every shop tier, chain cafés, brand pins, every pop-up kind) put the home page at 1.87 MB of
+own-origin bytes against the gate's 1.80 MB. The biggest single file was `site/data/brands.json`: 1.4 MB raw, 445 KB
+Brotli, of which the map used a small part at load (Instagram picture addresses for 1,987 brands, bios, websites, picture
+dates). Nothing on the map changed; what the page downloads and when did.
+
+- `tools/slim-brands.js` (`npm run slim-brands`; also run by `npm run pages`, the daily run's page step and `npm run deploy`)
+  cuts `site/data/brands.json` into `site/data/brands-map.json` (197 KB raw, 65 KB Brotli) and 32 files
+  `site/data/brands/<n>.json` (12 to 20 KB Brotli each). The map file carries every brand's handle and name, and for the 195
+  brands drawn as pins (their handle is in `site/data/sources.json`) the kind, followers, local and Instagram picture and,
+  under 501 followers, the bio (the list row's line). The shard files hold every full record, picked by an FNV-1a hash of
+  the lowercased handle (`brandShard`, the same function in `site/app.js`).
+- `site/app.js` and `site/cards-app.js` load `brands-map.json` through `mmJSON`, so both read the same record objects. A card
+  that shows brand facts (event, brand, shop) waits for its brand's shard, the way a shop card waits for
+  `data/shops/<ST>.json`, and merges the full record into the slim one; `flyTo` starts that fetch before the map moves, and
+  a deferred card lays the pin labels out again once it opens (without it a label beside the selected pin landed 17 px off).
+- `site/data/brands.json` stays whole for the pages, the gates and the ingest. Its two size-cap tests still fail: the file
+  itself did not shrink, only the map stopped loading it.
+- `app.js` `loadArt()` now asks `mmJSON` for `art/index.json` too: it was a second 44.5 KB download beside cards-app.js's.
+
+| Run (local gate, home) | Perf | TBT | Own origin | brands | art index |
+|---|--:|--:|--:|--:|--:|
+| origin/main eb49f3782 | 89 | 338 ms | 1,913 KB (fail) | 444.8 KB | 89.1 KB (twice) |
+| trim-bytes | 91 | 283 ms | 1,477 KB | 65.0 KB (brands-map.json) | 44.5 KB |
+
+The same view at a city zoom (`/?at=34.06,-118.30,11`, Lighthouse with the gate's helpers): 1,748 KB before, 1,322 KB after.
+Before and after screenshots (zoom 4 and Los Angeles at zoom 11, 390, 540 and 1440 px, light and dark, list, brand and event
+cards) are pixel-identical, apart from two differences that the old code shows run to run too (list thumbnails still loading,
+the stacking order of two overlapping shop pins).
+Left for later: the full `events.json` (298 KB) still loads at start for the event cards; `shops.json` (182 KB) keeps its long
+ids because links and saved state use them.
