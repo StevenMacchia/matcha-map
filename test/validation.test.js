@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { extract } from "../ingest/lib/extract.js";
 import { itemToCandidates } from "../ingest/lib/pipeline.js";
+import { flyerFields, compactFields } from "../ingest/lib/flyer.js";
 import { validationFor, kindFor, HOLD, isValidated } from "../ingest/lib/validate.js";
 import { mergeEvents, clean, keptValidation } from "../ingest/lib/write.js";
 import { toCandidate, itemValidation } from "../ingest/lib/review.js";
@@ -311,8 +312,17 @@ test("ocr: a date the picture printed is validated by ocr with the printed row; 
   const SLC = { id: "brandhandle", brand: "Brand", home_city: "Salt Lake City", home_state: "UT", instagram: "brandhandle", schedule_kind: "manual", adapter: "manual" };
   const flyer = { source_url: "https://www.instagram.com/p/DSLC1/", text: "Our first SLC matcha pop-up with Long An Market! All the details on the flyer", published_at: "2026-07-20T18:00:00+0000", media_type: "IMAGE",
     validation: "ocr", ocr_text: "MATCHA POP-UP\nSaturday, August 9th, 2026\nLong An Market", ocr: { dates: ["2026-08-09"], rows: ["Saturday, August 9th, 2026"], weekday: true, passes: ["grey"] } };
-  const [c] = await itemToCandidates(flyer, SLC, at, "brandhandle");
+  // Since 2026-12-05 (ocr-yield lane) a flyer date needs a printed place too: with no venue or street read, the row is unconfirmed...
+  const [held] = await itemToCandidates(flyer, SLC, at, "brandhandle");
+  assert.equal(held.validated_by, undefined);
+  assert.equal(held.hold, HOLD.ocrPlace);
+  // ...and the flyer reader (ingest/lib/flyer.js) reads "Long An Market" on its own line as the venue, which validates it.
+  const rows = flyer.ocr_text.split("\n").map((t, i) => ({ text: t, conf: 95, y: i * 10, lines: [] }));
+  const f = flyerFields([{ rows }], { ref: { y: 2026, mo: 7, d: 20 }, published_at: flyer.published_at, index: null });
+  assert.equal(f.venue.name, "Long An Market");
+  const [c] = await itemToCandidates({ ...flyer, ocr_fields: compactFields(f) }, SLC, at, "brandhandle");
   assert.equal(c.start.slice(0, 10), "2026-08-09");
+  assert.equal(c.venue, "Long An Market");
   assert.equal(c.validated_by, "ocr");
   assert.equal(c.validated_from, "https://www.instagram.com/p/DSLC1/");
   assert.equal(c.validated_quote, "August 9th, 2026");
