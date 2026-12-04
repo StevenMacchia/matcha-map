@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"hrzcoffeefishtown","upcoming":[],"drinks":[{"slug":"matcha-drink","name":"Matcha Drink","art":"/art/drinks/matcha-drink.svg"}],"price":{"min":20,"max":20,"text":"$20"},"story":"Philadelphia’s first Yemeni coffee experience 🇾🇪 Locally owned • Women-led 🤍 Sun–Wed : 8AM–10PM Thurs–Sat: 8AM–12AM"});
+mmBrandExtra({"v":1,"brand":"hrzcoffeefishtown","upcoming":[],"drinks":[],"price":{"min":20,"max":20,"text":"$20"},"story":"Philadelphia’s first Yemeni coffee experience 🇾🇪 Locally owned • Women-led 🤍 Sun–Wed : 8AM–10PM Thurs–Sat: 8AM–12AM"});

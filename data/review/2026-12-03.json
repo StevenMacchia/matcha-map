@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T18:34:42.679Z",
+  "generated": "2026-12-03T21:25:02.524Z",
   "items": [
     {
       "brand": "Japan Village",
@@ -926,6 +926,40 @@
       "notes": "found by eventbrite"
     },
     {
+      "brand": "Coffeetrailer",
+      "title": "Coffeetrailer matcha pop-up",
+      "start": "2026-12-05T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "city": "Orlando",
+      "state": "FL",
+      "lat": 28.4087,
+      "lng": -81.2548,
+      "approx": true,
+      "source_id": "hashtag:coffeetrailer",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DggBPvVJjBu/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DggBPvVJjBu/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "cold foam"
+      ],
+      "description": "You voted. We listened.",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/943217716_18132920017907043_1945653269197238169_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Y_wrFilXRIUQ7kNvwEs4jC2&_nc_oc=AdosFMEpkg8uouWVKClUn5q4oZSMYz_D0QsoVXC5JO-BQR956_JTC4K8GwqRcWtsDXg&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQU2LIuENTmWbMwma-wUUyCoIWG4Beru57Y2mcHcNuDi0g&oe=6B17BA21",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/DggBPvVJjBu/"
+      ],
+      "source_text": "You voted. We listened. 🩵 Starting this weekend, cold foam is always complimentary! We’ll simply ask if you’d like it when you order. A little extra love, at no extra cost. Your taza, your way. #coffeecart #matchacart #coffeetrailer #matchapopup #orlando",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 1f5fef0176a6)"
+    },
+    {
       "brand": "Bluestone Lane - Downtown Café",
       "title": "Whisk & Bloom: The Art of Matcha Class ($24.99)",
       "start": "2026-12-05T00:00:00-06:00",
@@ -983,7 +1017,7 @@
         "other": null
       },
       "description": "we’re so excited to be at happyhourpilates.houston this saturday!",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942452150_18165443671484336_6434928803589713100_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=rkyd-gPkwF8Q7kNvwF8teze&_nc_oc=Adqo61fYhoqBO8H-SePMsdbfF1X0_0ZIwxPu19q2fXQVRgLQs-IULpyE8utJeefCdUE&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVEuOhi8ze2MWDMwJaa0lSvkyCExfKdqGZrqdmeX-XSnQ&oe=6B1767B5",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942452150_18165443671484336_6434928803589713100_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=pXVXfPOBQMAQ7kNvwG65w7D&_nc_oc=Ado5d0t4as-r2xtUFwI7UV45SYy9JX_cv8rqNeZo4MA2qkTTLpUmV93K1ZQ72BRDhCY&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXNPW9sLxsi03KNAe4EJRgcaVjaLtWpMbvRUknNNw85dg&oe=6B179FF5",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -993,6 +1027,38 @@
       "source_text": "we’re so excited to be at happyhourpilates.houston this saturday! nothing is better than pilates and matcha #happyhourpilateshtx #houstonmatcha #matchamadness #pilateshoustontx #matchanadpilates",
       "hold": "hashtag post with no printed date",
       "notes": "pin at the city centre; held: hashtag post with no printed date (id 70e2545c77d8)"
+    },
+    {
+      "brand": "Community",
+      "handle": "community",
+      "title": "Community matcha pop-up at Live Abundantly",
+      "start": "2026-12-05T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "venue": "Live Abundantly",
+      "city": "Los Angeles",
+      "state": "CA",
+      "lat": 34.0194,
+      "lng": -118.4108,
+      "approx": true,
+      "source_id": "hashtag:community",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/Dgfw9qhI9NG/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgfw9qhI9NG/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "A beautiful day of music, wellness & community at Live Abundantly’s “Save it for Saturday.”",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgfw9qhI9NG/"
+      ],
+      "source_text": "A beautiful day of music, wellness & community at Live Abundantly’s “Save it for Saturday.” ✨ From endless crêpes, matcha & champagne to a fragrance discovery experience, a moment of reflection at the gratitude mirror & a beautiful live performance by Tiana Le— every detail was thoughtfully created.",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 8b05723e22f4)"
     },
     {
       "brand": "Resident 차",
@@ -1049,7 +1115,7 @@
         "other": null
       },
       "description": "As we wrap up another year, we just want to take a moment to say thank you to everyone who has supported us along the way.",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVvs9_5cL2QwOOvmzwm4pzPWJupXluNwhbTfDmFslcLRQ&oe=6B175399",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVT03g2cDQ6xdmA5hkL1ZSONm5n1s00YvYkZCRm8T-zgw&oe=6B17C419",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -1140,6 +1206,41 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/mochi-matcha-fest-05-dec-2026",
       "notes": "found by mato; dropped: better source has it"
+    },
+    {
+      "brand": "Holidaymarket",
+      "title": "Holidaymarket matcha pop-up",
+      "start": "2026-12-05T09:30:00-05:00",
+      "end": "2026-12-05T12:30:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Washington DC",
+      "state": "DC",
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "approx": true,
+      "source_id": "hashtag:holidaymarket",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DgfxaYGlslj/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DgfxaYGlslj/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "chocolate"
+      ],
+      "description": "Excited to be at the Dale City Holiday Market, this weekend!!",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/938503921_18155823385515879_4013096704678625842_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=XiKakKSZfcgQ7kNvwHJWBHV&_nc_oc=Adpv-YEX3w3zA02H9pHBtdDMOCxAhgazEnDCSZ1fMGllXQkt3o1Dr27gQDPvBmXRFbA&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXSwW73Rosuq4X1IvhBZnu_ChtONp6_8ERsMTf6h3DFHA&oe=6B179ED6",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/DgfxaYGlslj/"
+      ],
+      "source_text": "holiday favorites & more ❤️ Come grab a matcha, do a little holiday shopping, support local business & pictures with Santa! 🗓️ Saturday, December 5th ⏰ 9:30 AM – 12:30 PM 📍 Dale City Holiday Market Can’t wait to share these holiday flavors with you all!! • • • #matchapopup #holidaymarket",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id 80895db2140a)"
     },
     {
       "brand": "Minimo Matcha",
@@ -1849,6 +1950,45 @@
       "notes": "found by eventbrite; pin at the city centre"
     },
     {
+      "brand": "Cravings",
+      "handle": "cravings",
+      "title": "Cravings matcha pop-up",
+      "start": "2026-12-06T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "city": "Sheboygan",
+      "state": "WI",
+      "lat": 43.7387,
+      "lng": -87.7315,
+      "approx": true,
+      "source_id": "hashtag:cravings",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/Dgfwyu2RG6s/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dgfwyu2RG6s/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "og matcha",
+        "strawberry matcha",
+        "banana bread matcha",
+        "cookie butter matcha"
+      ],
+      "description": "Surprise! Don’t worry, your matcha cravings are about to be satisfied this Sunday, December 6th",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/942836313_18106322828533335_2451983333824496250_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=C0zbz2CDhlAQ7kNvwFhpv-o&_nc_oc=AdrkwkuTX_wIxNNU8r537fV_xkDdhztRBKbgaGbBN-DNJ1L5FGj_9O58fllc_mQXT3U&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUAAZMQ48b7a1dQum4_jOOORfY_xirQtSrETHQZNpdQCA&oe=6B17B33E",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/Dgfwyu2RG6s/"
+      ],
+      "pay": "cash, Venmo, PayPal",
+      "source_text": "Surprise! 🍵💚 Don’t worry, your matcha cravings are about to be satisfied this Sunday, December 6th 🥰 Matcha pop up menu offering: - OG matcha, strawberry matcha, banana bread matcha, and cookie butter matcha! P.S. place an order and you’ll be entered to win a box of salt bread 🥐(4 -piece count)",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id ebf3dab988f7)"
+    },
+    {
       "brand": "Stome Space",
       "handle": "stome.space",
       "title": "Stome Space matcha pop-up",
@@ -1869,7 +2009,7 @@
         "other": null
       },
       "description": "Sunday’s are for little luxuries and the best matcha menu from stome.space (swipe for a sneak peek).",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/938689613_17921049975538248_4830859434175244203_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=uRApRyls2-AQ7kNvwFhONzo&_nc_oc=Adqs7yHk7gw5CJto846pSZI2cWU6iGcOExWfhdClCQ7hSCkgeYgMaeBB2AoPG6kjShE&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=WBGE5PchZhz6QfFH1GuLLg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQWjwciNCrz3PbFtczaLTkIv74ZDDF-vJSQls5ps7RShpQ&oe=6B1752DB",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/938689613_17921049975538248_4830859434175244203_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=uRApRyls2-AQ7kNvwFhONzo&_nc_oc=Adqs7yHk7gw5CJto846pSZI2cWU6iGcOExWfhdClCQ7hSCkgeYgMaeBB2AoPG6kjShE&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUiFgvCUTejVNNrs3EPvDM1cLVZDV_qxJsbWIOFzcinlQ&oe=6B17C35B",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -2044,7 +2184,7 @@
         "other": null
       },
       "description": "A little holiday shopping & matcha? Yes, please!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940183062_17899471326684425_5211905340423668409_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=7eXstY8TpgcQ7kNvwEyFO-V&_nc_oc=AdoXxoX0Aq56FKHEZlBfeHq_2ljo6J32jjFdy-O_C7izCR6vidS0MmFU_WvihFvd6nc&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=WBGE5PchZhz6QfFH1GuLLg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUXc7CTFHgKZgGZ8rVss6lOlTraNDyr_kz9CuSOGGwnSA&oe=6B17451F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940183062_17899471326684425_5211905340423668409_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=7eXstY8TpgcQ7kNvwEyFO-V&_nc_oc=AdoXxoX0Aq56FKHEZlBfeHq_2ljo6J32jjFdy-O_C7izCR6vidS0MmFU_WvihFvd6nc&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUinSrkrU2wCjZydUTI9SDiS50QDnjxR0cERZQHckU4uA&oe=6B17B59F",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -2310,6 +2450,114 @@
       "notes": "found by mato"
     },
     {
+      "brand": "SHE’S INVITED—Twin Cities Community💌",
+      "handle": "shesinvited",
+      "title": "SHE’S INVITED—Twin Cities Community💌 pop-up",
+      "start": "2026-12-07T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.9633,
+      "lng": -93.2683,
+      "approx": true,
+      "source_id": "shesinvited",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgasf0iMxav/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "free",
+      "description": "This SUNDAY at centro_twincities All Girls - Dolly Parton Cowgirl Xmas Party 12/6 - 12-3pm",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938212333_17992633764087290_6819184102261265054_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=G7LS1Y7J2hcQ7kNvwGs9vkL&_nc_oc=Ado0iQbC4fIDx5dEJ5Y2md8IbqY7k-T1F3ncMppt9durgreDmgJkony3U1rRfjL5IiI&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Dzx9pobTM7IVSaqwFbQZSw&_nc_tpa=Q5bMBQJdUHsNw9SVCaHC7bnRoYsOq4ljPaXHptP4YTcghuY4V5X8f_4RSpYVPCJm0EXGuAzj-9FZHREX_Q&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQUrf-oDnXZT6hjvONeYnMR08B_PgoWqAD9cWXWO7vfgmA&oe=6B17CA63",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgasf0iMxav/"
+      ],
+      "source_text": "This SUNDAY at centro_twincities 💖 All Girls - Dolly Parton Cowgirl Xmas Party🎄 12/6 - 12-3pm💫 FREE RSVP LINK IN BIO💌 Spots are limited* A tribute to the Queen of country herself🩷 Come celebrate with ur girls, dance, get into the holiday spirit, and enjoy Centro’s ICONIC Pink Country Themed",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 9c5bd1e712fb)"
+    },
+    {
+      "brand": "SHE’S INVITED—Twin Cities Community💌",
+      "handle": "shesinvited",
+      "title": "SHE’S INVITED—Twin Cities Community💌 pop-up",
+      "start": "2026-12-08T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.9633,
+      "lng": -93.2683,
+      "approx": true,
+      "source_id": "shesinvited",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgasf0iMxav/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "free",
+      "description": "This SUNDAY at centro_twincities All Girls - Dolly Parton Cowgirl Xmas Party 12/6 - 12-3pm",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938212333_17992633764087290_6819184102261265054_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=G7LS1Y7J2hcQ7kNvwGs9vkL&_nc_oc=Ado0iQbC4fIDx5dEJ5Y2md8IbqY7k-T1F3ncMppt9durgreDmgJkony3U1rRfjL5IiI&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Dzx9pobTM7IVSaqwFbQZSw&_nc_tpa=Q5bMBQJdUHsNw9SVCaHC7bnRoYsOq4ljPaXHptP4YTcghuY4V5X8f_4RSpYVPCJm0EXGuAzj-9FZHREX_Q&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQUrf-oDnXZT6hjvONeYnMR08B_PgoWqAD9cWXWO7vfgmA&oe=6B17CA63",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgasf0iMxav/"
+      ],
+      "source_text": "This SUNDAY at centro_twincities 💖 All Girls - Dolly Parton Cowgirl Xmas Party🎄 12/6 - 12-3pm💫 FREE RSVP LINK IN BIO💌 Spots are limited* A tribute to the Queen of country herself🩷 Come celebrate with ur girls, dance, get into the holiday spirit, and enjoy Centro’s ICONIC Pink Country Themed",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id bc202305d87b)"
+    },
+    {
+      "brand": "SHE’S INVITED—Twin Cities Community💌",
+      "handle": "shesinvited",
+      "title": "SHE’S INVITED—Twin Cities Community💌 pop-up",
+      "start": "2026-12-09T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.9633,
+      "lng": -93.2683,
+      "approx": true,
+      "source_id": "shesinvited",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgasf0iMxav/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "free",
+      "description": "This SUNDAY at centro_twincities All Girls - Dolly Parton Cowgirl Xmas Party 12/6 - 12-3pm",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938212333_17992633764087290_6819184102261265054_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=G7LS1Y7J2hcQ7kNvwGs9vkL&_nc_oc=Ado0iQbC4fIDx5dEJ5Y2md8IbqY7k-T1F3ncMppt9durgreDmgJkony3U1rRfjL5IiI&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Dzx9pobTM7IVSaqwFbQZSw&_nc_tpa=Q5bMBQJdUHsNw9SVCaHC7bnRoYsOq4ljPaXHptP4YTcghuY4V5X8f_4RSpYVPCJm0EXGuAzj-9FZHREX_Q&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQUrf-oDnXZT6hjvONeYnMR08B_PgoWqAD9cWXWO7vfgmA&oe=6B17CA63",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgasf0iMxav/"
+      ],
+      "source_text": "This SUNDAY at centro_twincities 💖 All Girls - Dolly Parton Cowgirl Xmas Party🎄 12/6 - 12-3pm💫 FREE RSVP LINK IN BIO💌 Spots are limited* A tribute to the Queen of country herself🩷 Come celebrate with ur girls, dance, get into the holiday spirit, and enjoy Centro’s ICONIC Pink Country Themed",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 63d370bef631)"
+    },
+    {
       "brand": "Saltywedge",
       "handle": "saltywedge",
       "title": "Saltywedge matcha pop-up",
@@ -2331,7 +2579,7 @@
         "other": null
       },
       "description": "As we wrap up another year, we just want to take a moment to say thank you to everyone who has supported us along the way.",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVvs9_5cL2QwOOvmzwm4pzPWJupXluNwhbTfDmFslcLRQ&oe=6B175399",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVT03g2cDQ6xdmA5hkL1ZSONm5n1s00YvYkZCRm8T-zgw&oe=6B17C419",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -2341,6 +2589,42 @@
       "source_text": "We’re so excited to spend the last month of the year with you all! 📅 Saturday, Dec 5 ⏰ 9AM – 2:30PM 📍 solidcore – The Woodlands 📅 Thursday, Dec 10 ⏰ 7:30AM – 12PM 📍 thecorelabpilates – Panther Creek 📅 Saturday, Dec 12 ⏰ 11AM – 3PM 📍 M. Vincé Nail Spa – The Woodlands ✨ ft. saltywedge 📅",
       "hold": "hashtag post with no printed place",
       "notes": "pin at the city centre; held: hashtag post with no printed place (id 7b4aec9685b1)"
+    },
+    {
+      "brand": "SHE’S INVITED—Twin Cities Community💌",
+      "handle": "shesinvited",
+      "title": "SHE’S INVITED—Twin Cities Community💌 pop-up",
+      "start": "2026-12-10T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.9633,
+      "lng": -93.2683,
+      "approx": true,
+      "source_id": "shesinvited",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgasf0iMxav/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "free",
+      "description": "This SUNDAY at centro_twincities All Girls - Dolly Parton Cowgirl Xmas Party 12/6 - 12-3pm",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938212333_17992633764087290_6819184102261265054_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=G7LS1Y7J2hcQ7kNvwGs9vkL&_nc_oc=Ado0iQbC4fIDx5dEJ5Y2md8IbqY7k-T1F3ncMppt9durgreDmgJkony3U1rRfjL5IiI&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Dzx9pobTM7IVSaqwFbQZSw&_nc_tpa=Q5bMBQJdUHsNw9SVCaHC7bnRoYsOq4ljPaXHptP4YTcghuY4V5X8f_4RSpYVPCJm0EXGuAzj-9FZHREX_Q&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQUrf-oDnXZT6hjvONeYnMR08B_PgoWqAD9cWXWO7vfgmA&oe=6B17CA63",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgasf0iMxav/"
+      ],
+      "source_text": "This SUNDAY at centro_twincities 💖 All Girls - Dolly Parton Cowgirl Xmas Party🎄 12/6 - 12-3pm💫 FREE RSVP LINK IN BIO💌 Spots are limited* A tribute to the Queen of country herself🩷 Come celebrate with ur girls, dance, get into the holiday spirit, and enjoy Centro’s ICONIC Pink Country Themed",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 90cce1e24bce)"
     },
     {
       "brand": "Blue Willow Teaspot",
@@ -2444,6 +2728,75 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/sunny-matcha-pop-up-11-dec-2026",
       "notes": "found by mato; pin at the city centre"
+    },
+    {
+      "brand": "SHE’S INVITED—Twin Cities Community💌",
+      "handle": "shesinvited",
+      "title": "SHE’S INVITED—Twin Cities Community💌 pop-up",
+      "start": "2026-12-11T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.9633,
+      "lng": -93.2683,
+      "approx": true,
+      "source_id": "shesinvited",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgasf0iMxav/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "free",
+      "description": "This SUNDAY at centro_twincities All Girls - Dolly Parton Cowgirl Xmas Party 12/6 - 12-3pm",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938212333_17992633764087290_6819184102261265054_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=G7LS1Y7J2hcQ7kNvwGs9vkL&_nc_oc=Ado0iQbC4fIDx5dEJ5Y2md8IbqY7k-T1F3ncMppt9durgreDmgJkony3U1rRfjL5IiI&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Dzx9pobTM7IVSaqwFbQZSw&_nc_tpa=Q5bMBQJdUHsNw9SVCaHC7bnRoYsOq4ljPaXHptP4YTcghuY4V5X8f_4RSpYVPCJm0EXGuAzj-9FZHREX_Q&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQUrf-oDnXZT6hjvONeYnMR08B_PgoWqAD9cWXWO7vfgmA&oe=6B17CA63",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgasf0iMxav/"
+      ],
+      "source_text": "This SUNDAY at centro_twincities 💖 All Girls - Dolly Parton Cowgirl Xmas Party🎄 12/6 - 12-3pm💫 FREE RSVP LINK IN BIO💌 Spots are limited* A tribute to the Queen of country herself🩷 Come celebrate with ur girls, dance, get into the holiday spirit, and enjoy Centro’s ICONIC Pink Country Themed",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id dfa94390f332)"
+    },
+    {
+      "brand": "Market Studios",
+      "handle": "market",
+      "title": "Market Studios matcha pop-up",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "address": "27 Doyle St",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.751909,
+      "lng": -84.324503,
+      "approx": false,
+      "source_id": "hashtag:market",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DgflCoARQVz/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DgflCoARQVz/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "meet cute, but make it matcha",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940452290_17922331908538881_8479842817380844158_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=xHzkWjAJoL8Q7kNvwGuRqh7&_nc_oc=AdoVj87szoHoiZjwA5nKrTSbhmzSK5o6V0lrdcjMwrUi8jy6l3dOprxf5SAUY9pRUwc&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQULmvPwhC_eB8uJqSFOQTC6KjEBDNZsbn63X5GsU9DA2Q&oe=6B17BE4B",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/DgflCoARQVz/"
+      ],
+      "source_text": "meet cute, but make it matcha 🍵📚 matcha yaso will be popping up at allthetropesbookstore holiday market next saturday! come grab a matcha, browse for your next read, and pick up a few holiday gifts ✨ #matchapopup #atlmatcha #atlpopup #atlbookstore #holidaymarket",
+      "hold": "hashtag post with no printed date",
+      "notes": "held: hashtag post with no printed date (id 2486b43c13e8)"
     },
     {
       "brand": "Matcha Club",
@@ -2639,7 +2992,7 @@
         "other": null
       },
       "description": "As we wrap up another year, we just want to take a moment to say thank you to everyone who has supported us along the way.",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVvs9_5cL2QwOOvmzwm4pzPWJupXluNwhbTfDmFslcLRQ&oe=6B175399",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVT03g2cDQ6xdmA5hkL1ZSONm5n1s00YvYkZCRm8T-zgw&oe=6B17C419",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -2753,6 +3106,42 @@
       "validated_by": "finder",
       "validated_from": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/",
       "notes": "found by meetup; pin at the city centre"
+    },
+    {
+      "brand": "SHE’S INVITED—Twin Cities Community💌",
+      "handle": "shesinvited",
+      "title": "SHE’S INVITED—Twin Cities Community💌 pop-up",
+      "start": "2026-12-12T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.9633,
+      "lng": -93.2683,
+      "approx": true,
+      "source_id": "shesinvited",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dgasf0iMxav/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "free",
+      "description": "This SUNDAY at centro_twincities All Girls - Dolly Parton Cowgirl Xmas Party 12/6 - 12-3pm",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938212333_17992633764087290_6819184102261265054_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=G7LS1Y7J2hcQ7kNvwGs9vkL&_nc_oc=Ado0iQbC4fIDx5dEJ5Y2md8IbqY7k-T1F3ncMppt9durgreDmgJkony3U1rRfjL5IiI&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Dzx9pobTM7IVSaqwFbQZSw&_nc_tpa=Q5bMBQJdUHsNw9SVCaHC7bnRoYsOq4ljPaXHptP4YTcghuY4V5X8f_4RSpYVPCJm0EXGuAzj-9FZHREX_Q&_nc_ct=RQosPBUKFQ4AAAA&oh=00_AQUrf-oDnXZT6hjvONeYnMR08B_PgoWqAD9cWXWO7vfgmA&oe=6B17CA63",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dgasf0iMxav/"
+      ],
+      "source_text": "This SUNDAY at centro_twincities 💖 All Girls - Dolly Parton Cowgirl Xmas Party🎄 12/6 - 12-3pm💫 FREE RSVP LINK IN BIO💌 Spots are limited* A tribute to the Queen of country herself🩷 Come celebrate with ur girls, dance, get into the holiday spirit, and enjoy Centro’s ICONIC Pink Country Themed",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 499379f9300d)"
     },
     {
       "brand": "Atlanta Chinatown • 亞特蘭大中國城",
@@ -3007,7 +3396,7 @@
         "other": null
       },
       "description": "30+ events. 1 dream. Endless bliss.",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938610633_17924063175526719_8500558459931816846_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=HCPDI0UZGkIQ7kNvwFKQj4v&_nc_oc=Adohae1WCUcETsAUW0BR3YhYRLZUxG8YY_4YyQcgzJqk2Fr6hD6TBv2QKZSXNVy4O2A&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQV6JLpWFIAzR_3SqvdfYzaR3ifzMCCMNUfwgSmsF52whw&oe=6B173ABE",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938610633_17924063175526719_8500558459931816846_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=HCPDI0UZGkIQ7kNvwFKQj4v&_nc_oc=Adohae1WCUcETsAUW0BR3YhYRLZUxG8YY_4YyQcgzJqk2Fr6hD6TBv2QKZSXNVy4O2A&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQX-74H-njLt0QzZmh1Nobk3F6nOBdosVnBP6-ujPQoLiw&oe=6B17AB3E",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -3111,7 +3500,7 @@
         "other": null
       },
       "description": "30+ events. 1 dream. Endless bliss.",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938610633_17924063175526719_8500558459931816846_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=HCPDI0UZGkIQ7kNvwFKQj4v&_nc_oc=Adohae1WCUcETsAUW0BR3YhYRLZUxG8YY_4YyQcgzJqk2Fr6hD6TBv2QKZSXNVy4O2A&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQV6JLpWFIAzR_3SqvdfYzaR3ifzMCCMNUfwgSmsF52whw&oe=6B173ABE",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/938610633_17924063175526719_8500558459931816846_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=HCPDI0UZGkIQ7kNvwFKQj4v&_nc_oc=Adohae1WCUcETsAUW0BR3YhYRLZUxG8YY_4YyQcgzJqk2Fr6hD6TBv2QKZSXNVy4O2A&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQX-74H-njLt0QzZmh1Nobk3F6nOBdosVnBP6-ujPQoLiw&oe=6B17AB3E",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -3287,7 +3676,7 @@
         "other": null
       },
       "description": "As we wrap up another year, we just want to take a moment to say thank you to everyone who has supported us along the way.",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zuVqhKtxMVGgL9AOl7TR3w&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVvs9_5cL2QwOOvmzwm4pzPWJupXluNwhbTfDmFslcLRQ&oe=6B175399",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/939643081_18174771637467739_3904554857870660461_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PesPkeVqKBAQ7kNvwEI7rpf&_nc_oc=Ado0DMYh7b2VPrMOOr5EILQ2He6wFEW0tMTTvFM5jmg-CapjCWOpq3w0PHT3NkAqmrw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=HBRsoa6bRWOhe6Um-XQ3dQ&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQVT03g2cDQ6xdmA5hkL1ZSONm5n1s00YvYkZCRm8T-zgw&oe=6B17C419",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -3297,6 +3686,38 @@
       "source_text": "– 12PM 📍 thecorelabpilates – Panther Creek 📅 Saturday, Dec 12 ⏰ 11AM – 3PM 📍 M. Vincé Nail Spa – The Woodlands ✨ ft. saltywedge 📅 Saturday, Dec 19 ⏰ 11AM – 3PM 📍 M. Vincé Nail Spa – Regent Square ✨ ft. snackbarhtx Thank you for making this year so special. Here’s to one more month of sharing",
       "hold": "hashtag post with no printed place",
       "notes": "pin at the city centre; held: hashtag post with no printed place (id 4f586c767476)"
+    },
+    {
+      "brand": "Matcha Mamas",
+      "title": "Matcha Mamas pop-up",
+      "start": "2026-12-19T18:00:00-05:00",
+      "end": "2026-12-19T21:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Greensboro",
+      "state": "NC",
+      "lat": 36.0949,
+      "lng": -79.8236,
+      "approx": true,
+      "source_id": "hashtag:matcha-mamas",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/Dgf4vbEo1A8/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dgf4vbEo1A8/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "You bring the pretty, we’ll bring the sips!",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/943606574_17921780127526791_1960908310061303604_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=J6CWy69L0SAQ7kNvwHpmtW6&_nc_oc=AdqhbrJlD0LYtgMwib7PgVZ7SGkqbHIjWrDbJM8y6LJ31Ww4zaXb5aJU88bbssbRnUk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iCaX4vZdeoyC6ln-Y3pCSg&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQUREihQgMF0PSAGTpHnYd8AFiMD3Q8VfCGZy52nin67cQ&oe=6B17C1AB",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/Dgf4vbEo1A8/"
+      ],
+      "source_text": "to dirty matchas, we’ve got your holiday sips 🎄 Grab your girls, get cute, sip, shop, and enjoy a little holiday day with us! ❤️ 6pm - 9pm Sat December 19, 2026 Tag your girls and RSVP using the link in our bio! Come pretty. Sip pretty. 🎄🥂 #matchapopup #greensboro #foryou #christmasevents",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id 0b48951c0402)"
     },
     {
       "brand": "KinKa",

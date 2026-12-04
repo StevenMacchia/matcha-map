@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Blue Willow Teaspot pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:038ea7f25b4e@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T133050Z
+DTSTART:20261204T190000Z
+DTEND:20261204T200000Z
+SUMMARY:Matcha Workshop with Niko
+LOCATION:Blue Willow Teaspot\, Berkeley\, CA
+DESCRIPTION:” At the 11am-12pm session\, traditional handmade wagashi is 
+ provided by \; a second session runs 1-2pm. The workshop takes place at Bl
+ ue Willow Teaspot in Berkeley.\nLikely\, not fully confirmed.\nMore: https
+ ://matchamap.app/e/038ea7f25b4e/
+URL:https://matchamap.app/e/038ea7f25b4e/
+GEO:37.881892;-122.297657
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

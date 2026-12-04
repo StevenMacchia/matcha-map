@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"newberyst","upcoming":[],"drinks":[],"price":null,"story":"Thai Specialty Coffee Roasters, Boston 🥐 Coming soon ➡️ Coolidge Corner ☕️ Retail | Wholesale | Workshop"});
+mmBrandExtra({"v":1,"brand":"newberyst","upcoming":[{"id":"5d7c49eb94ce","day":"Friday, Dec 4","time":"All day","place":"Boston, MA","url":"/e/5d7c49eb94ce/","map":"/?event=5d7c49eb94ce"}],"drinks":[],"price":null,"story":"Thai Specialty Coffee Roasters, Boston 🥐 Coming soon ➡️ Coolidge Corner ☕️ Retail | Wholesale | Workshop"});

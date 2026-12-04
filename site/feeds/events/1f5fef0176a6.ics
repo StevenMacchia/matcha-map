@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Coffeetrailer pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1f5fef0176a6@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T112502Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Coffeetrailer matcha pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:You voted. We listened.\nMenu: cold foam\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /1f5fef0176a6/
+URL:https://matchamap.app/e/1f5fef0176a6/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

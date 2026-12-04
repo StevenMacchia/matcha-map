@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Miami Run Club pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f6b69a47e47c@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261203T212502Z
+DTSTART:20261204T104500Z
+DTEND:20261204T124500Z
+SUMMARY:Miami Run Club pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:The Elevation Project is moving to the PortMiami Bridge\, right
+  next to the Kaseya Center. Meet us at the bottom of the bridge for uphill
+  work to build stronger legs.\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/f6b69a47e47c/
+URL:https://matchamap.app/e/f6b69a47e47c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

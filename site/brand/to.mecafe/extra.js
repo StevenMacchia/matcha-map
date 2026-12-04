@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"to.mecafe","upcoming":[],"drinks":[],"price":null,"story":"🍃 Farm Direct Matcha & Hojicha from Uji, Kyoto 🍵Pop-ups in Charlotte,NC 📍12/2: VSA Matcha & Mingle UNCC Cone 113 | 5:30pm-7:30pm"});
+mmBrandExtra({"v":1,"brand":"to.mecafe","upcoming":[],"drinks":[],"price":null,"story":"🍃 Farm Direct Matcha & Hojicha from Uji, Kyoto 🍵Pop-ups in Charlotte,NC 📍12/6:AAPI Holiday Fest & Health Fair Huntersville Recreation Center | 12-4pm"});

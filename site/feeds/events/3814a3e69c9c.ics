@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UNLABELED Coffee and Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3814a3e69c9c@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T133050Z
+DTSTART:20270115T160000Z
+DTEND:20270115T220000Z
+SUMMARY:UNLABELED Coffee and Matcha pop-up
+LOCATION:1600 Bonita Ave\, La Verne\, CA
+DESCRIPTION:Rise and shine! We‘re starting our engines 30 minutes earlier
+  on Thursday and Friday (7:30 AM - 2:00 PM) so you can get your morning fi
+ x sooner. See you at Kuns Park!\nMore: https://matchamap.app/e/3814a3e69c9
+ c/
+URL:https://matchamap.app/e/3814a3e69c9c/
+GEO:34.103786;-117.778782
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

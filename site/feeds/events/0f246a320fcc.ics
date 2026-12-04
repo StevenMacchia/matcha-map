@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dov&Company pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0f246a320fcc@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T072502Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Dov&Company pop-up at Dov & Company
+LOCATION:Washington\, DC
+DESCRIPTION:Here’s what’s coming up at Dov & Company this month.\nMenu:
+  cookie\nDetails not confirmed yet. Check the brand's post before you go.\
+ nMore: https://matchamap.app/e/0f246a320fcc/
+URL:https://matchamap.app/e/0f246a320fcc/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

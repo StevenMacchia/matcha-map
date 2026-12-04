@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Joon (Persian matcha and coffee) pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ad346b868f03@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T133050Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Joon (Persian matcha and coffee) pop-up at Joon
+LOCATION:Miami\, FL
+DESCRIPTION:Wynwood\, we’re coming for you!\nDetails not confirmed yet. C
+ heck the brand's post before you go.\nMore: https://matchamap.app/e/ad346b
+ 868f03/
+URL:https://matchamap.app/e/ad346b868f03/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

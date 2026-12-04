@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Japan Village pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7c51ab4c761d@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T032502Z
+DTSTART:20261219T170000Z
+DTEND:20261219T220000Z
+SUMMARY:Japan Village pop-up at Japan Village
+LOCATION:New York\, NY
+DESCRIPTION:Celebrate the holiday season Japanese-style at Japan Village’
+ s Winter Village!\nMenu: ramen\, chocolate\, mochi\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 7c51ab4c761d/
+URL:https://matchamap.app/e/7c51ab4c761d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

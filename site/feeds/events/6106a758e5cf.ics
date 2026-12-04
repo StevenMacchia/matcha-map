@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sonder Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6106a758e5cf@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T133050Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Sonder Matcha pop-up
+LOCATION:Portland\, OR
+DESCRIPTION:So honored to be making matcha at tuilesfromthecrypt very first
+  pop up at langbaanpdx.\nDetails not confirmed yet. Check the brand's post
+  before you go.\nMore: https://matchamap.app/e/6106a758e5cf/
+URL:https://matchamap.app/e/6106a758e5cf/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

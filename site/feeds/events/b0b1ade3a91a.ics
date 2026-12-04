@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caffeine Depot pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b0b1ade3a91a@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T133050Z
+DTSTART:20261210T170000Z
+DTEND:20261210T220000Z
+SUMMARY:Regional Farmers Market
+LOCATION:San Francisco\, CA
+DESCRIPTION:Regional Farmers Market hosts Caffeine Depot's pop-up from 9AM-
+ 2PM. Caffeine Depot serves drinks at the market\, including its new winter
+  drinks.\nDetails not confirmed yet. Check the brand's post before you go.
+ \nMore: https://matchamap.app/e/b0b1ade3a91a/
+URL:https://matchamap.app/e/b0b1ade3a91a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

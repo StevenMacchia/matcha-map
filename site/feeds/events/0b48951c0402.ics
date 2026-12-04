@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Mamas pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0b48951c0402@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T112502Z
+DTSTART:20261219T230000Z
+DTEND:20261220T020000Z
+SUMMARY:Matcha Mamas pop-up
+LOCATION:Greensboro\, NC
+DESCRIPTION:You bring the pretty\, we’ll bring the sips!\nDetails not con
+ firmed yet. Check the brand's post before you go.\nMore: https://matchamap
+ .app/e/0b48951c0402/
+URL:https://matchamap.app/e/0b48951c0402/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

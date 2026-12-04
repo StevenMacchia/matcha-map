@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Colorado Springs\, CO
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ed91566f5121@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T112502Z
+DTSTART:20261205T000000Z
+DTEND:20261205T030000Z
+SUMMARY:Pure Matcha Co. pop-up
+LOCATION:1365 Pecan St\, Colorado Springs\, CO
+DESCRIPTION:Quick schedule update for this week’s pop-ups!\nDetails not c
+ onfirmed yet. Check the brand's post before you go.\nMore: https://matcham
+ ap.app/e/ed91566f5121/
+URL:https://matchamap.app/e/ed91566f5121/
+GEO:38.833664;-104.860353
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:85c9d88b5d4f@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T112502Z
+DTSTART:20261205T210000Z
+DTEND:20261206T020000Z
+SUMMARY:Pure Matcha Co. pop-up
+LOCATION:1365 Pecan St\, Colorado Springs\, CO
+DESCRIPTION:Quick schedule update for this week’s pop-ups!\nDetails not c
+ onfirmed yet. Check the brand's post before you go.\nMore: https://matcham
+ ap.app/e/85c9d88b5d4f/
+URL:https://matchamap.app/e/85c9d88b5d4f/
+GEO:38.833664;-104.860353
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:7c53909c649b@matchamap-cu7.pages.dev
+DTSTAMP:20261204T133050Z
+LAST-MODIFIED:20261204T112502Z
+DTSTART:20261206T190000Z
+DTEND:20261206T220000Z
+SUMMARY:Pure Matcha Co. pop-up
+LOCATION:12530 Black Forest Rd\, Colorado Springs\, CO
+DESCRIPTION:Quick schedule update for this week’s pop-ups!\nDetails not c
+ onfirmed yet. Check the brand's post before you go.\nMore: https://matcham
+ ap.app/e/7c53909c649b/
+URL:https://matchamap.app/e/7c53909c649b/
+GEO:38.940252;-104.701171
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
