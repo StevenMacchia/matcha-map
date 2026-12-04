@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- d03: wide photo as a hard-edged rectangle on the grid in the middle band of a Cream page, logo and street above it, city word and hours below,
+     the drink drawing breaking the photo's bottom edge. Featured shop: Mott Cha, 400 Craighead St, Nashville TN 37204
+     (data/shops.json brand:web-mott-cha-tn-nashville-400-craighead-st-8f136c: hours Mo-Su 11:00-19:00, instagram mottchanashville; address, hours
+     and the Instagram link confirmed on mottcha.co on 2026-12-04). Their own menu photo of the matcha milk tea (assets/mottcha-photo.jpg, from
+     mottcha.co/menu, credited in credits.json) inset at 936x445, cropped to the band; their own mascot-and-wordmark logo (assets/mottcha-logo.png,
+     the outer white of its square made transparent, art unaltered) at the 200 px lockup height; the drink engine's Strawberry Mott Cha (on their
+     menu, mottcha.co/menu) is the one drawing. Words on the image: 8 (Featured shop, 400 Craighead St, Nashville, 11am–7pm daily). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .logo { left: 72px; top: 150px; width: auto; height: 200px; display: block; }
+  .addr { left: 316px; top: 302px; color: var(--matcha); white-space: nowrap; }
+  .photo { left: 72px; top: 400px; width: 936px; height: 445px; object-fit: cover; object-position: 50% 42%; display: block; }
+  .drink { left: 740px; top: 700px; width: 300px; height: 306px; }
+  .city { left: 66px; top: 900px; font-size: 160px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .hours { left: 72px; top: 1100px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/mottcha-logo.png" alt="Mott Cha" data-blk>
+  <p class="label addr" data-blk>400 Craighead St</p>
+  <img class="photo" src="assets/mottcha-photo.jpg" alt="">
+  <div class="drink"><!--drink:Strawberry Mott Cha--></div>
+  <p class="disp it city" data-blk>Nashville</p>
+  <p class="label hours" data-blk>11am–7pm daily</p>
+</div></body></html>

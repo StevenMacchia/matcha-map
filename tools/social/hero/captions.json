@@ -2,6 +2,50 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning.",
   "posts": [
     {
+      "id": "post-20261204-celeste",
+      "title": "Pop-up Saturday: Celeste Matcha Haven, Sat 5 Dec, Sephora Old Town, Alexandria",
+      "kind": "popup",
+      "date": "2026-12-04",
+      "collab": [
+        "celeste.matcha.haven"
+      ],
+      "tag": [
+        "celeste.matcha.haven"
+      ],
+      "location": "Sephora, 810 King St, Alexandria",
+      "alt": "Poster on a cream page: Pop-up, Celeste Matcha Haven, Old Town Alexandria. Between thin rules, 10am to 4pm in large type, then Saturday 5 December, then Sephora, 810 King St. Matcha Map’s cup mascot peeks up from the bottom corner and the name Matcha Map sits bottom left.",
+      "caption": "Celeste Matcha Haven is doing a holiday pop-up inside Sephora in Old Town Alexandria this Saturday, December 5, from 10am to 4pm. The store is at 810 King St.\n\nThe holiday menu has a candy cane double matcha, a merry strawberry blush, a salted vanilla sugar cookie, a blue marshmallow blizzard and a holiday brown butter latte.\n\nTimes can change, so check @celeste.matcha.haven before you go. More pop-ups near you on matchamap.app\n\n#matcha #matchapopup #matchamap #matchaalexandria #alexandriafood #weekendplans #matchadrinks",
+      "design": "d05"
+    },
+    {
+      "id": "post-20261204-mottcha",
+      "title": "Featured shop: Mott Cha, Nashville",
+      "kind": "shop",
+      "date": "2026-12-04",
+      "collab": [
+        "mottchanashville"
+      ],
+      "tag": [
+        "mottchanashville"
+      ],
+      "location": "Mott Cha, 400 Craighead St, Nashville",
+      "alt": "A cream page. Featured shop at the top left and the Matcha Map mascot and name at the top right. Below, the Mott Cha logo, a cheerful leaf-eared character hugging a boba pearl over the green Mott Cha wordmark, beside the words 400 Craighead St. A wide photo of an iced matcha milk tea in a Mott Cha cup in front of a green leafy wall, with a drawing of an iced strawberry matcha breaking its bottom edge. Under it, Nashville in large italic type and 11am to 7pm daily.",
+      "caption": "Mott Cha is a boba and matcha shop at 400 Craighead St in Nashville, open every day from 11am to 7pm.\n\nThe matcha milk tea is creamy, earthy and lightly sweet. The house specials put matcha on top of other things: the Strawberry Mott Cha with strawberry purée, Mottcha Red with sweet whole red beans, and Mottcha Mango, mango milk with matcha poured over it.\n\nPhoto and logo: @mottchanashville (mottcha.co)\n\nFind it on matchamap.app\n\n#matcha #matchapopup #matchamap #matchanashville #nashvillefood #matchalover #shopsmall",
+      "design": "d03"
+    },
+    {
+      "id": "post-20261204-houston",
+      "title": "City feature: Houston",
+      "kind": "city",
+      "date": "2026-12-04",
+      "collab": [],
+      "tag": [],
+      "location": "Houston, Texas",
+      "alt": "A real crop of the Matcha Map map of west and central Houston, from Jersey Village and Sugar Land across to Bellaire and downtown, with green shop pins and a few brown pop-up pins. The left edge fades to cream, with City feature at the top, the word Houston set sideways down the edge, and the Matcha Map mascot and name at the bottom.",
+      "caption": "In and around Houston there are 69 places on the map that carry matcha, and 13 of them are dedicated matcha shops. Bellaire Blvd has the most in one stretch, and there are more on Westheimer, up on W 18th St in the Heights and out on Eldridge Pkwy.\n\nFind them all on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchahouston #houstonfood #cafehopping #localeats",
+      "design": "d08"
+    },
+    {
       "id": "post-20261203-matchaedit",
       "title": "Pop-up today: The Matcha Edit, Thu 3 Dec, Feria Clandestina, Miami",
       "kind": "popup",

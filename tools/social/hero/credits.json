@@ -3,6 +3,33 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/mottcha-logo.png",
+      "post": "post-20261204-mottcha",
+      "what": "Mott Cha logo: their mascot hugging a boba pearl over the green Mott Cha wordmark (their site image, 1080x1080 on a white square); the outer white made transparent and cropped to the art, the art itself not altered",
+      "source": "https://mottcha.co/wp-content/uploads/2025/02/Untitled-design-438.png",
+      "page": "https://mottcha.co/",
+      "fetched": "2026-12-04",
+      "licence": "Brand's own logo, unaltered apart from the background (nominative use); credit 'Logo: @mottchanashville (mottcha.co)'. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/mottcha-photo.jpg",
+      "post": "post-20261204-mottcha",
+      "what": "Mott Cha menu photo: an iced matcha milk tea in a Mott Cha cup in front of a leafy wall (their menu page, Matcha milk tea), resized to 1400 px",
+      "source": "https://mottcha.co/wp-content/uploads/2025/02/Matcha-Milk.jpg",
+      "page": "https://mottcha.co/menu/",
+      "fetched": "2026-12-04",
+      "licence": "Brand's own promotional image from its site, used to feature the shop; credit 'Photo: @mottchanashville (mottcha.co)'. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-houston.png",
+      "post": "post-20261204-houston",
+      "what": "Real crop of matchamap.app at 29.76,-95.52 z10.7, 14 pins, app chrome hidden with build.mjs MAP_ONLY",
+      "source": "https://matchamap.app/?at=29.76,-95.52,10.7",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-04",
+      "licence": "Our own map; map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credited in the caption."
+    },
+    {
       "file": "assets/bychae-logo.png",
       "post": "post-20261203-bychae",
       "what": "byChae wordmark, dark green on white (their site header logo)",
