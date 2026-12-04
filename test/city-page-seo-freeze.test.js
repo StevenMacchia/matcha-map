@@ -60,9 +60,20 @@ test("what a search engine reads from each city page is identical", () => {
   assert.ok(words1 >= words0);
 });
 
+// The brand-page rule moved after the baseline was frozen (ca79f2e05, owner 2026-12-03): a brand page is indexable only with a pop-up
+// on file; one with none stays live as noindex,follow and leaves the sitemap. The baseline generator predates that rule, so a brand row
+// it writes may be missing here, but only when this generator wrote that brand's page and marked it noindex. Every other row (every
+// city and state row included), its order and stamp, and the sitemap text over those rows stay frozen. `noindex` on a row is
+// gen-pages' own bookkeeping (always false on a row that reaches the sitemap), not something a search engine reads.
+const NOINDEX = /<meta name="robots" content="noindex,follow">/;
+const brandNoindexed = (u) => /\/brand\//.test(u.loc) && NOINDEX.test(after.files.get(`brand/${u.slug}/index.html`) || "");
 test("the sitemap and every lastmod stamp come out the same", () => {
-  assert.deepEqual(after.urls, before.urls, "sitemap rows");
-  assert.equal(after.files.get("sitemap.xml"), before.files.get("sitemap.xml"));
+  const dropped = before.urls.filter(brandNoindexed);
+  assert.deepEqual(after.urls.map(({ noindex, ...u }) => u), before.urls.filter((u) => !brandNoindexed(u)), "sitemap rows");
+  assert.ok(after.urls.every((u) => u.noindex !== true), "no noindex row in the sitemap");
+  const gone = new Set(dropped.map((u) => u.loc));
+  const xml = before.files.get("sitemap.xml").split("\n").filter((l) => !gone.has((/<loc>([^<]+)<\/loc>/.exec(l) || [])[1])).join("\n");
+  assert.equal(after.files.get("sitemap.xml"), xml, "sitemap.xml: the baseline's text less the brand rows the rule takes out");
   const moved = Object.keys(before.lastmods).filter((k) => /^city\//.test(k) && before.lastmods[k][1] !== (after.lastmods[k] || [])[1]);
   assert.deepEqual(moved.slice(0, 10), [], "city lastmod stamps that moved");
 });

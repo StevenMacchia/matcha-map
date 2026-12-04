@@ -14,6 +14,17 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 export const SHARDS = 32;
+
+// Size caps (test/brands.test.js, test/brands-deepen.test.js). The home page's byte budget (tools/perf-gate.js: 1.8 MB own-origin,
+// Brotli on the wire) used to be guarded by a 400 KB cap on brands.json; since 2026-12-04 the map loads brands-map.json instead
+// (65 KB of 1,477 KB own-origin at the time), so the first-paint caps sit on that file: MAP_MAX_BROTLI keeps it under a third of the
+// gate's 323 KB of headroom, MAP_MAX_BYTES bounds the parse. A shard is what one card open waits for (SHARD_MAX_BYTES, 58 KB at most
+// on 2026-12-05). brands.json is no longer loaded by the map (the pages, the gates and the ingest read it whole), so its cap is only a
+// runaway guard: FULL_MAX_BYTES, about twice its 1.47 MB with 1,987 brands.
+export const MAP_MAX_BYTES = 300 * 1024;
+export const MAP_MAX_BROTLI = 100 * 1024;
+export const SHARD_MAX_BYTES = 128 * 1024;
+export const FULL_MAX_BYTES = 3 * 1024 * 1024;
 // FNV-1a over the lowercased handle, mod SHARDS. site/app.js has the same function (brandShard); test/slim-brands.test.js
 // checks the two agree on every handle.
 export function brandShard(handle) {

@@ -148,13 +148,17 @@ function scene(it, size) {
   }
 
   // a list of two to four
-  const rows = `<div class="rows">` + ev.map((v) => {
+  // Four rows and the "+ N more" line need 822px at the full row spacing; the story column leaves them 708 to 790 (a one- or two-line
+  // title), so they spilled over the title and the more line (the gate's confetti case, 2026-12-05). n4: tighter row padding, row gap and
+  // column gap (social.css .rows.n4), the 144px thumb and its letter unchanged.
+  const n4 = size === "story" && ev.length >= 4 && !!it.more;
+  const rows = `<div class="rows${n4 ? " n4" : ""}">` + ev.map((v) => {
     const when = it.kind === "weekend" || it.kind === "soon" ? `${DAYS[new Date(v.day + "T12:00:00Z").getUTCDay()].slice(0, 3)} ${v.time}` : v.time;
     const where = placeLine(v) || v.city;
     return `<div class="row">${thumb(v)}` +
       `<div class="tx"><span class="rb" data-fit data-max="48" data-min1="38" data-min="38">${esc(trunc(v.brand, 34))}</span><span class="rs" data-fit data-max="36" data-min1="36" data-min="36">${esc(trunc(`${when} · ${where}`, 36))}</span></div></div>`;
   }).join("") + `</div>`;
-  s += col(head(it.title, true) + rows + (it.more ? `<div class="more">+ ${it.more} more on the map</div>` : ""), g.bottom, size === "feed" ? 12 : g.gap);
+  s += col(head(it.title, true) + rows + (it.more ? `<div class="more">+ ${it.more} more on the map</div>` : ""), g.bottom, size === "feed" ? 12 : n4 ? 20 : g.gap);
   s += mattie("m-wave", mx + 20, my + 10, ms - 20, flip);
   return s + foot;
 }

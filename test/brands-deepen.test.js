@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { usableBio } from "../ingest/brands-deepen.js";
-import { attachBrandExtras, MAX_BYTES } from "../ingest/lib/enrich/brands.js";
+import { attachBrandExtras } from "../ingest/lib/enrich/brands.js";
+import { FULL_MAX_BYTES } from "../tools/slim-brands.js";
 
 test("a usable bio has words and is not a template or cookie line", () => {
   assert.equal(usableBio("Small-batch ceremonial matcha, whisked to order at farmers markets across Austin."), "Small-batch ceremonial matcha, whisked to order at farmers markets across Austin.");
@@ -31,6 +32,11 @@ test("extras fill only empty fields; the latest dated post is always taken; rece
   assert.deepEqual(c, { handle: "c" });
 });
 
-test("the shipped brands.json stays under the size cap", () => {
-  assert.ok(fs.statSync("site/data/brands.json").size <= MAX_BYTES * 1.25);
+// Was MAX_BYTES * 1.25 (the 400 KB first-paint cap). The map stopped loading brands.json on 2026-12-04 (tools/slim-brands.js:
+// brands-map.json plus one shard per card), so the first-paint caps now sit on those files (test/brands.test.js) and brands.json
+// keeps a runaway guard only. The builder still trims recent posts toward MAX_BYTES; with 1,987 brands it cannot reach it.
+test("the shipped brands.json stays under its runaway cap", () => {
+  const f = "site/data/brands.json";
+  if (!fs.existsSync(f)) { console.log(`# skipped: ${f} is absent`); return; }
+  assert.ok(fs.statSync(f).size <= FULL_MAX_BYTES, `${f} is ${fs.statSync(f).size} bytes, cap ${FULL_MAX_BYTES}`);
 });

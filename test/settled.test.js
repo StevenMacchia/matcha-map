@@ -28,10 +28,26 @@ test("the table lists only open items, and a promotable item is never in it", ()
   assert.deepEqual(rows.map((r) => r.title), ["C"]);
 });
 
+test("the live table leaves out a past day, a row already a validated event and a second copy from another day's file", () => {
+  const items = [
+    item({ title: "Past", source_url: "https://ma.to/event/p", evidence: [], start: "2026-11-20T11:00:00-06:00" }),
+    item({ title: "Published", source_url: "https://ma.to/event/q", evidence: [] }),
+    item({ title: "Open" }), item({ title: "Open", _file: "2026-11-24.json" }),
+  ];
+  const events = [{ source_url: "https://ma.to/event/q", start: "2026-12-05T11:00:00-06:00", validated_by: "finder", validated: true },
+    { source_url: "https://ma.to/event/b-1", start: "2026-12-05T11:00:00-06:00", validated: false, hold: "x" }];
+  assert.deepEqual(unsureTable(items, new Map(), { now: NOW, events }).rows.map((r) => r.title), ["Open"]);
+  assert.equal(unsureTable(items, new Map()).rows.length, 3, "without the options only the second copy folds");
+});
+
 test("data/review: the open queue is under 20 and every settled entry has a reason", () => {
   const items = readReview();
-  const { rows } = unsureTable(items, readSettled());
-  assert.ok(rows.length < 20, `${rows.length} open review items`);
+  // the live queue as `npm run review` prints it: past days, rows already a validated event and second copies are not open
+  const events = JSON.parse(fs.readFileSync("data/events.json", "utf8")).events || [];
+  const { rows, text } = unsureTable(items, readSettled(), { now: new Date(), events });
+  // The events lane owns this queue (LADDER.md: "review queue under 20"): open each row's evidence, then settle it in
+  // data/review/settled.json (url, day, verdict, why) or fix the item. The message lists the rows so that can start from the failure.
+  assert.ok(rows.length < 20, `${rows.length} open review items (npm run review prints them all; settle each in data/review/settled.json):\n${text.split("\n").slice(0, 26).join("\n")}`);
   const file = JSON.parse(fs.readFileSync("data/review/settled.json", "utf8"));
   assert.ok(file.settled.length > 0);
   for (const s of file.settled) {

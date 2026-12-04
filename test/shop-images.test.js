@@ -204,7 +204,9 @@ test("runner: robots.txt, a page that is not a web page, a social redirect and t
   const r = await run(baseOpts(root, n, { fetcher: { allowed: async (u) => !/jade/.test(u) } }));
   assert.equal(r.robots, 1);
   assert.ok(!n.seen.some((u) => /jade/.test(u)));
-  const dry = await run({ root, dry: true });
+  // The reads above are stamped 2026-12-01 12:00Z (baseOpts `at`); the dry run's clock was the real one, so from then until the 3-day
+  // retry window ran out (12-04 12:00Z) every page was fresh and it had nothing to fetch. Its clock is fixed past both windows (30 and 3 days).
+  const dry = await run({ root, dry: true, now: () => new Date("2027-01-15T12:00:00Z") });
   assert.ok(dry.wouldFetch >= 1 && dry.sample.length >= 1 && dry.fetched === 0);
   assert.ok(!fs.existsSync(path.join(root, "site/img/shops/t")) || fs.readdirSync(path.join(root, "site/img/shops/t")).length === 0);
   fs.rmSync(root, { recursive: true, force: true });

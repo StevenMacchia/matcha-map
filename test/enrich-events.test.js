@@ -3,6 +3,20 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { pageFacts, priceFromOffers, fillFrom, compareStart, timeFix, expectedTz, isEventPage } from "../ingest/lib/enrich-events.js";
 import { offsetMinutes } from "../ingest/lib/tz.js";
+import { tidy } from "../ingest/lib/write.js";
+import { extract } from "../ingest/lib/extract.js";
+
+test("a start at local midnight is a date with no time: the reader never makes one, the writer's tidy puts a stored one right", () => {
+  const src = { id: "x", instagram: "x", home_city: "Houston", home_state: "TX" };
+  const read = (text) => extract({ text, published_at: "2026-12-02T18:00:00Z", source_url: "https://www.instagram.com/p/AAA/" }, { source: src, now: "2026-12-02T19:00:00Z" });
+  const nye = read("Matcha pop-up Dec 31 at The Lounge, 123 Main St, Houston TX. Champagne toast at midnight!");
+  assert.ok(nye.length && nye.every((c) => c.all_day && /T00:00:00/.test(c.start) && !c.end), JSON.stringify(nye.map((c) => [c.start, c.all_day])));
+  const timed = read("Matcha pop-up Dec 12 at The Lounge, 123 Main St, Houston TX, 11am-3pm");
+  assert.ok(timed.length && timed.every((c) => !c.all_day && /T11:00:00/.test(c.start)), "a real time is still read");
+  const stored = { id: "a", start: "2026-12-02T00:00:00-06:00", end: null, all_day: false };
+  assert.deepEqual([tidy(stored).all_day, tidy(stored).end], [true, null]);
+  assert.equal(tidy({ ...stored, start: "2026-12-02T18:00:00-06:00" }).all_day, false, "a timed row is left alone");
+});
 
 const page = (ld, extra = "") => `<html><head>${extra}<script type="application/ld+json">${JSON.stringify(ld)}</script></head><body>x</body></html>`;
 const EVENT = {
@@ -82,7 +96,10 @@ test("data: every event's zone matches its place, its start carries that zone's 
     if (e.all_day && (!/T00:00:00/.test(e.start) || e.end)) allday.push(`${e.id} ${e.start} ${e.end}`);
     if (!e.all_day && /T00:00:00/.test(e.start)) allday.push(`${e.id} timed at local midnight`);
   }
-  assert.deepEqual(zone.slice(0, 5), []);
-  assert.deepEqual(offset.slice(0, 5), []);
-  assert.deepEqual(allday.slice(0, 5), []);
+  // The message names the rows (id, then what is wrong) so whoever owns the data can fix them. A timed row at local midnight is put
+  // right by the writer's tidy (ingest/lib/write.js) on the next hourly or daily write, or now with `npm run tidy -- --no-pages`.
+  const say = (list, what, fix) => `${list.length} event row${list.length === 1 ? "" : "s"} ${what} (${fix}):\n  ${list.slice(0, 20).join("\n  ")}`;
+  assert.deepEqual(zone.slice(0, 20), [], say(zone, "in a zone that is not their place's", "ingest/lib/enrich-events.js expectedTz; the event's city and state"));
+  assert.deepEqual(offset.slice(0, 20), [], say(offset, "whose start offset is not their zone's", "the reader that wrote the start"));
+  assert.deepEqual(allday.slice(0, 20), [], say(allday, "all-day with a time or an end, or timed at local midnight", "npm run tidy -- --no-pages"));
 });

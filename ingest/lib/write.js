@@ -196,6 +196,9 @@ export function tidy(e) {
   // A handle is not a brand name: "bujimatcha" reads as "Buji Matcha" (ingest/lib/names.js).
   if (o.brand && displayName(o.brand) !== o.brand) o = { ...o, brand: displayName(o.brand) };
   if (PLACEHOLDER_VENUE.test(String(o.venue || "").trim())) o = { ...o, venue: "", confidence: "unsure" };
+  // A start at local midnight is a date with no time given, however a reader flagged it (ingest/lib/dedupe.js untimed): all-day, no
+  // end. Every stored row passes here on each write, so a row an older reader saved as timed at 00:00 is put right on the next run.
+  if (!o.all_day && /T00:00:00/.test(String(o.start || ""))) o = { ...o, all_day: true, end: null };
   if (SITE_LISTING.test(String(o.source_id || ""))) {
     const d = String(o.description || "");
     const list = (d.match(/@\w/g) || []).length > 8 || d.split(",").length > 9;

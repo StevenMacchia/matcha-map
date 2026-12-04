@@ -135,7 +135,8 @@ export function applyOwnPictures(data, root = ".") {
   }
   return fitBudget(data);
 }
-// The file stays under MAX_BYTES (test/brands.test.js, the first-paint budget): when the own pictures push it over, the lowest-followed brands lose their
+// The file aims for MAX_BYTES (the old first-paint budget; since 2026-12-04 the map loads tools/slim-brands.js's brands-map.json and
+// shards instead, and the tests cap those; with ~2,000 brands this file cannot reach MAX_BYTES even with no posts): when the own pictures push it over, the lowest-followed brands lose their
 // latest posts first, one post at a time, until it fits.
 export function fitBudget(data) {
   let size = Buffer.byteLength(JSON.stringify(data));

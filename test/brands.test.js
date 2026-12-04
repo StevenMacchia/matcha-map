@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import zlib from "node:zlib";
+import { FULL_MAX_BYTES, MAP_MAX_BYTES, MAP_MAX_BROTLI, SHARD_MAX_BYTES, SHARDS } from "../tools/slim-brands.js";
 import { mapAccountFacts, recentPosts } from "../ingest/adapters/instagram-graph.js";
 import { recordGraph } from "../ingest/lib/watchlist.js";
 import { buildBrands, cleanBio, freshPicture, pictureExpiry, META_PICTURE, PICTURE_DAYS } from "../ingest/lib/enrich/brands.js";
@@ -129,6 +131,22 @@ test("site/data/brands.json and places.json (when present) validate", () => {
     if (!fs.existsSync(f)) continue;
     const schema = load(s), errs = []; check(schema, load(f), schema, "$", errs);
     assert.deepEqual(errs.slice(0, 5), [], f);
-    assert.ok(fs.statSync(f).size < 400 * 1024, f + " under 400 KB");
+    // places.json is still loaded by the home page (site/cards-app.js), so it keeps the first-paint cap. brands.json no longer is
+    // (since 2026-12-04 the map loads brands-map.json and one shard per card, tools/slim-brands.js); its first-paint cap moved to
+    // those files (next test) and brands.json keeps only the runaway guard.
+    const cap = f.endsWith("brands.json") ? FULL_MAX_BYTES : 400 * 1024;
+    assert.ok(fs.statSync(f).size < cap, `${f} is ${fs.statSync(f).size} bytes, cap ${cap}`);
   }
+});
+test("what the home page loads of the brands stays inside the byte budget: brands-map.json, and each card's shard", () => {
+  const map = "site/data/brands-map.json", dir = "site/data/brands";
+  if (!fs.existsSync(map)) { console.log(`# skipped: ${map} is absent (built by npm run pages / slim-brands)`); return; }
+  const raw = fs.readFileSync(map);
+  const br = zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11 } }).length;
+  assert.ok(raw.length < MAP_MAX_BYTES, `${map} is ${raw.length} bytes, cap ${MAP_MAX_BYTES}`);
+  assert.ok(br < MAP_MAX_BROTLI, `${map} is ${br} bytes Brotli, cap ${MAP_MAX_BROTLI}`);
+  const shards = fs.readdirSync(dir).filter((f) => /^\d+\.json$/.test(f));
+  assert.equal(shards.length, SHARDS, `${dir} holds ${SHARDS} shard files`);
+  const over = shards.map((f) => [f, fs.statSync(`${dir}/${f}`).size]).filter(([, n]) => n >= SHARD_MAX_BYTES);
+  assert.deepEqual(over, [], `shards at or over ${SHARD_MAX_BYTES} bytes`);
 });

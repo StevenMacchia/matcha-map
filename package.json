@@ -47,7 +47,7 @@
     "social": "node tools/social/outbox.js",
     "social:styles": "node tools/social/styles-sheet.js",
     "social:publish": "node tools/social/publish.js",
-    "pages": "node tools/gen-pages.js && node tools/slim-events.js && node tools/slim-brands.js",
+    "pages": "node tools/gen-pages.js && node tools/slim-events.js && node tools/slim-brands.js && node tools/gen-feeds.js && node tools/gen-event-pages.js && node tools/gen-weekend.js && node tools/gen-brand-extras.js && node tools/gen-world-pages.js && node tools/gen-sitemap-extras.js",
     "world-pages": "node tools/gen-world-pages.js",
     "og": "node tools/gen-og.js",
     "images": "node tools/shrink-images.js",

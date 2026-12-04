@@ -234,10 +234,20 @@ export function isSettled(i, settled = new Map(), now = new Date()) {
 }
 
 // Unsure and held items as a plain-text table for a human: the ones nobody has settled yet.
-export function unsureTable(items, settled = readSettled()) {
+// opts (2026-12-05), for the live queue (ingest/review.js, test/settled.test.js); the unit tests leave them out:
+//   now     a row whose day ended is no one's call any more (what settled.json's hand-written "past" verdict said, item by item)
+//   events  data/events.json: a row the pipeline already published as a validated event (same page and day) is done
+// and the same item read on several days sits in several daily files: it is one row.
+export function unsureTable(items, settled = readSettled(), { now = null, events = [] } = {}) {
+  const dayOf = (x) => String(x.start || "").slice(0, 10);
+  const done = new Set();
+  for (const e of events) if (e && e.validated !== false && e.validated_by) for (const u of new Set([e.source_url, ...arr(e.evidence)])) if (u) done.add(`${u}|${dayOf(e)}`);
+  const published = (i) => [i.source_url, ...arr(i.evidence)].some((u) => u && done.has(`${u}|${dayOf(i)}`));
+  const ended = (i) => now != null && Date.parse(i.start) + 86400000 < new Date(now).getTime();
+  const once = new Set(), first = (i) => { const k = `${i.source_url}|${dayOf(i)}|${String(i.brand || "").toLowerCase()}`; return once.has(k) ? false : !!once.add(k); };
   // a held item (the publish gate's: not validated) is a person's call too, whatever its confidence
   // an old class hold is not a person's call any more when the item is validated (promote takes it as a class)
-  const rows = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || (i.hold && !(oldClassHold(i) && isValidated(i)))) && !isSettled(i, settled)).sort((a, b) => String(a.start).localeCompare(String(b.start)));
+  const rows = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || (i.hold && !(oldClassHold(i) && isValidated(i)))) && !isSettled(i, settled) && !ended(i) && !published(i)).sort((a, b) => String(a.start).localeCompare(String(b.start))).filter(first);
   const cut = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " "); return (t.length > n ? t.slice(0, n - 1) + "…" : t).padEnd(n); };
   const lines = [`${cut("date", 16)} ${cut("brand", 22)} ${cut("title", 34)} ${cut("where", 28)} ${cut("file", 18)} evidence`];
   for (const i of rows) {

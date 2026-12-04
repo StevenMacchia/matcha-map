@@ -346,7 +346,10 @@ export function extract(raw, ctx = {}) {
     dates.forEach((g, i) => {
       const after = text.slice(g.end, dates[i + 1] ? dates[i + 1].start : g.end + 140);
       const before = text.slice(Math.max(i ? dates[i - 1].end : 0, g.start - 50), g.start);
-      const t = findTime(after) || findTime(before) || globalTime;
+      const t0 = findTime(after) || findTime(before) || globalTime;
+      // A time that starts at local midnight ("ring in 2027 at midnight", "giveaway ends at midnight") is not when a pop-up opens: the
+      // row is a date with no time (the data rule in test/enrich-events.test.js; ingest/lib/dedupe.js untimed reads it the same way).
+      const t = t0 && (t0.start.h || t0.start.mi) ? t0 : null;
       let near = null;
       if (multi) { near = placeNear(text, places, g, i ? dates[i - 1].end : 0, dates[i + 1] ? dates[i + 1].start : text.length) || carry || { venue: "", addr: null }; carry = near.venue || near.addr ? near : carry; }
       for (const d of g.dates) {

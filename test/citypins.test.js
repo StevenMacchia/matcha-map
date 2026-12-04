@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { validated } from "../ingest/lib/validated.js";
 
 const SITE = path.resolve("site");
 const w = {};
@@ -70,8 +71,10 @@ test("merge distance: 30 px at the zoom, capped at 40 miles", () => {
 
 // Today's data: every state with pop-ups, zooms 5 to 8.
 const today = new Date().toISOString().slice(0, 10);
+// The pins draw validated events only (owner, 2026-12-03; tools/slim-events.js, site/app.js); site/data/events.json carries every
+// event since then, so the same filter is applied here to test what the map draws.
 const events = JSON.parse(fs.readFileSync(path.join(SITE, "data", "events.json"), "utf8")).events
-  .filter((e) => e.lat != null && e.lng != null && (e.end || e.start || "") >= today && e.status !== "cancelled");
+  .filter((e) => validated(e) && e.lat != null && e.lng != null && (e.end || e.start || "") >= today && e.status !== "cancelled");
 const items = events.map((e) => ({ key: "e:" + e.id, ll: [e.lat, e.lng], data: e }));
 const byState = {};
 for (const it of items) (byState[it.data.state] ||= []).push(it);
@@ -94,7 +97,15 @@ test("today's data: California shows its cities, not two or three clusters", () 
   const cities = new Set(ca.map((it) => it.data.city)).size;
   assert.ok(cities >= 10, "California has at least ten cities with pop-ups today: " + cities);
   const z6 = CP.cityPins(ca, 6, CITIES), z8 = CP.cityPins(ca, 8, CITIES);
-  assert.ok(z6.length >= Math.ceil(cities / 2), "zoom 6: " + z6.length + " pins for " + cities + " cities");
+  // Was "at least half as many pins as cities" at zoom 6: a guess about how spread out the cities are. With the Bay Area and Orange
+  // County suburbs on file (2026-12-05: 20 cities, 9 pins) the 30 px rule folds them as designed. The rule itself is what is checked
+  // now: no two pins sit within the merge distance of each other (a city that could stand apart does), and every city in a pin is.
+  const name = (p) => p.city + " (" + Array.from(p.cities, (c) => c.city).join(", ") + ")";
+  for (let i = 0; i < z6.length; i++) for (let j = i + 1; j < z6.length; j++) {
+    const d = CP.miles(z6[i].ll, z6[j].ll);
+    assert.ok(d > CP.mergeMiles(z6[i].ll[0], 6) || d > CP.mergeMiles(z6[j].ll[0], 6), "zoom 6: " + name(z6[i]) + " and " + name(z6[j]) + " are " + d.toFixed(1) + " mi apart, inside the merge distance");
+  }
+  for (const p of z6) for (const c of p.cities) assert.ok(CP.miles(p.ll, c.ll) <= CP.mergeMiles(p.ll[0], 6) + 0.01, "zoom 6: " + c.city + " folded into " + p.city + " from outside the merge distance");
   assert.ok(z6.length >= 4, "zoom 6: " + z6.length + " pins"); // not two or three clusters (7 before 2026-12-01, when only validated pop-ups were published)
   assert.ok(z8.length >= cities - 2, "zoom 8: " + z8.length + " pins for " + cities + " cities (only next-door pairs may still share one)");
   for (const p of z6) assert.ok(p.city, "a pin names its city");

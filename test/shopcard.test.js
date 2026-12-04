@@ -55,7 +55,10 @@ test("shopcard: the menu section shows eight lines, the caveat, the link and the
   assert.match(h, /aria-label="First 8 of 66 menu items"/);
   assert.match(h, new RegExp(`href="${nana.menu.source_url.replace(/[.?*+()[\]\\/]/g, "\\$&")}" target="_blank" rel="noopener"`));
   assert.match(h, /See the full menu/);
-  assert.match(h, /From nanasgreentealasvegas\.com, read Nov \d+, 2026/); // the read date moves each time npm run menus re-reads the page
+  // the read date moves each time npm run menus re-reads the page (it said Nov until the December re-read), so any month and year
+  const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], [ry, rm, rd] = String(nana.menu.read).split("-");
+  assert.match(h, /From nanasgreentealasvegas\.com, read (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, 20\d\d</);
+  assert.ok(h.includes(`read ${M[+rm - 1]} ${+rd}, ${ry}<`), `the credit prints the data's read date ${nana.menu.read}`);
   assert.doesNotMatch(h, /mm-menu-note/);
   const first = nana.menu.items[0];
   if (first.price) assert.ok(h.includes(first.price.replace(/&/g, "&amp;")), "price exactly as the data has it");

@@ -67,6 +67,7 @@ box-shadow:var(--tag-shadow);transform:rotate(var(--tag-rot))}
 .row .rb{font-size:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
 .row .rs{font-size:36px;color:var(--az2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
 .more{font-size:38px;color:var(--az2);flex:0 0 auto}
+.rows.n4{gap:16px;padding-bottom:0}.rows.n4 .row{padding-top:6px;padding-bottom:6px}
 
 /* foot */
 .foot{position:absolute;left:60px;font-size:36px;color:var(--foot-ink);white-space:nowrap}
