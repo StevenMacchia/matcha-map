@@ -30,12 +30,13 @@ test("a host's class post is credited to the brand it names, as the hourly watch
   assert.deepEqual(r.items.map((i) => i.source.id), ["instagram:kumomatcha"]);
 });
 
-test("a watch-list class event survives the writer's keep rule, and the gate publishes it only when validated", () => {
+test("a watch-list class event survives the writer's keep rule; the gate writes it unconfirmed until validated (2026-12-03)", () => {
   const now = new Date("2026-12-02T12:00:00Z");
   const e = { id: "w1", brand: "Kumo", source_id: "kumomatcha", kind: "class", category: "matcha", title: "Matcha Workshop", description: "Matcha whisking workshop Dec 12, tickets in bio", venue: "Studio", address: "", city: "Durham", state: "NC", country: "US", start: "2026-12-12T10:00:00-05:00", end: null, tz: "America/New_York", all_day: false, confidence: "likely", status: "upcoming", extracted_by: "rule", source_url: "https://www.instagram.com/p/A/", first_seen: now.toISOString(), last_seen: now.toISOString() };
   assert.equal(keepEvent(e, { sourceIds: new Set(["other"]) }), true);
   const held = gateEvents([{ ...e, hold: "relative day with no trusted post date" }], { now });
-  assert.deepEqual([held.publish.length, held.held.length], [0, 1], "validation unchanged");
+  // not validated: written with its hold (validated: false, unconfirmed on the pages, off the pins) and, read this run, queued for a person
+  assert.deepEqual([held.publish.length, held.publish[0].hold, held.publish[0].kind, held.held.length], [1, "relative day with no trusted post date", "class", 1], "validation unchanged");
   const ok = gateEvents([{ ...e, validated_by: "caption", validated_from: "https://www.instagram.com/p/A/", validated_quote: "Dec 12" }], { now });
   assert.deepEqual(ok.publish.map((x) => x.kind), ["class"]);
 });
@@ -49,5 +50,6 @@ test("review: an item the gate held yesterday as 'not a pop-up' comes back as a 
   assert.deepEqual(candidates.map((c) => [c.kind, !!c.hold]), [["class", false]]);
   assert.equal(unsureTable([i], new Map()).rows.length, 0);
   const unvalidated = { ...i, validated_by: undefined, validated_from: undefined };
-  assert.equal(promote([unvalidated], [], { now, overrides: {} }).candidates.length, 0, "no validation, no publishing");
+  const u = promote([unvalidated], [], { now, overrides: {}, settled: new Map() }).candidates;
+  assert.deepEqual(u.map((c) => [c.kind, !!c.hold]), [["class", true]], "no validation: listed unconfirmed with its hold, never a pin");
 });

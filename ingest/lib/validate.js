@@ -10,8 +10,9 @@
 //
 // On an event (contract with the trust lane, 2026-12-01): validated_by is exactly one of KINDS and is absent when the event is not
 // validated; validated_from is the URL that prints the date; validated_quote, when the rules read the date from text, is the date as
-// printed. The trust lane owns everything downstream (its validated(event) predicate, the publishers); this side writes the fields
-// and keeps anything unvalidated out of data/events.json (write.js gateEvents).
+// printed. The trust lane owns everything downstream (its validated(event) predicate, the publishers); this side writes the fields,
+// and since 2026-12-03 an unvalidated event is written too, with its hold reason (gateEvents below: the owner wants every real event
+// on the site's pages, marked unconfirmed; the map's pins stay validated-only).
 import { SOCIAL_POST, findDates, refDate, postTimeOf } from "./extract.js";
 import { notPopup, PRIVATE, CLASS_KIND } from "./quality.js";
 
@@ -230,13 +231,24 @@ export function handKind(ov) {
 }
 
 // gateEvents(events, {now, overrides}) -> {publish, held: [{event, reason}]}. A hand validation is applied first (it sets the fields on
-// that id and releases it, the way a drop removes one). Only a validated event is published; past events that are not validated are
-// dropped without a review entry (nobody can go to them). A class, fitness session or social event (quality.js NOT_POPUP_WORDS) is
-// published as kind "class" (shown only on its day, ingest/lib/classday.js); one nobody can go to (quality.js PRIVATE) is held.
+// that id and releases it, the way a drop removes one). A class, fitness session or social event (quality.js NOT_POPUP_WORDS) is
+// published as kind "class" (shown only on its day, ingest/lib/classday.js); one nobody can go to (quality.js PRIVATE) is held and
+// never written.
+// Owner, 2026-12-03 ("we need to fix that and revert whatever even if the pins dont show up we need them on the site and have pages"):
+// an event that is not validated is still written to data/events.json, carrying `hold` (the reason) and `validated: false`
+// (ingest/lib/validated.js), so the pages, listings and feeds show it marked unconfirmed; only the map's pins stay validated-only
+// (tools/slim-events.js). `publish` is every event written; `held` is the review folder's share: an upcoming unvalidated event that
+// is new to the gate (no hold yet) or was read again this run (last_seen is now, write.js mergeEvents), as before 2026-12-03; a row
+// only carried over from data/events.json (tidy, a rerun) is not queued again. Junk never reaches here: the quality rules (quality.js
+// judge, write.js keepEvent), the hand drops, the dedupe and the 30-day past cut run before and after the gate as before.
+export const notPublic = (e) => String((e && e.hold) || "").startsWith(HOLD.notPublic);
+// Never listed unvalidated: one nobody can go to, and a date projected from a weekly rule (no source printed that day: listing it would
+// be a date we made up; the trust rule "nothing invented"). Both still go to the review folder for a person, as before.
+export const neverListed = (e) => notPublic(e) || String((e && e.hold) || "") === HOLD.series;
 export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
-  const publish = [], held = [];
+  const publish = [], held = [], nowIso = new Date(now).toISOString();
   // A row that arrives with neither a validation nor a hold (written before the gate and passed in without readEvents) is classified
-  // here by the legacy rule, so no caller can lose a validated event or slip an unvalidated one through.
+  // here by the legacy rule, so no caller can lose a validated event or mark an unvalidated one validated.
   const spread = spreadPosts(events);
   for (const e00 of events) {
     const e0 = isValidated(e00) || e00.hold ? e00 : { ...e00, ...legacyValidation(e00, { spread }) };
@@ -249,9 +261,15 @@ export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
     if (np && PRIVATE.has(np) && kind === CLASS_KIND) { held.push({ event: e1, reason: `${HOLD.notPublic} (${np})` }); continue; }
     const e = kind && kind !== e1.kind ? { ...e1, kind } : e1;
     if (isValidated(e)) { const o = { ...e }; delete o.hold; publish.push(o); continue; }
+    // Not validated. Nobody can go to it (held as not public before, or its text says students or invitation only), or a projected
+    // series date: never written.
     const end = Date.parse(e.end || e.start) + (e.end ? 0 : 86400000);
-    if (Number.isFinite(end) && end < new Date(now).getTime()) continue;
-    held.push({ event: e, reason: e.hold || HOLD.noValidator });
+    const queue = !(Number.isFinite(end) && end < new Date(now).getTime()) && (!e00.hold || e.last_seen === nowIso);
+    const npu = notPopup(e);
+    if (neverListed(e) || (npu && PRIVATE.has(npu))) { if (queue) held.push({ event: e, reason: neverListed(e) ? e.hold : `${HOLD.notPublic} (${npu})` }); continue; }
+    const reason = e.hold || HOLD.noValidator;
+    publish.push({ ...e, hold: reason });
+    if (queue) held.push({ event: e, reason });
   }
   return { publish, held };
 }

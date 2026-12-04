@@ -46,8 +46,8 @@ test("data/events.json validates against event.schema.json, every key required",
   check(schema, data, schema, "$", errs);
   assert.deepEqual(errs.slice(0, 5), []);
   const site = JSON.parse(fs.readFileSync("site/data/events.json", "utf8"));
-  // the published copy holds exactly the validated events (ingest/lib/validated.js), in the same order
-  assert.deepEqual(site.events.map((e) => e.id), data.events.filter(validated).map((e) => e.id));
+  // the site copy carries every event, validated: true|false on each (owner, 2026-12-03); the pins are cut from it by tools/slim-events.js
+  assert.deepEqual(site.events.map((e) => [e.id, e.validated]), data.events.map((e) => [e.id, validated(e)]));
 });
 test("the checker rejects a bad image and a long menu item", () => {
   const schema = JSON.parse(fs.readFileSync("data/schema/event.schema.json", "utf8"));

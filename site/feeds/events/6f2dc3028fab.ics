@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shinju Sushi pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6f2dc3028fab@matchamap-cu7.pages.dev
+DTSTAMP:20261204T011633Z
+LAST-MODIFIED:20261130T122502Z
+DTSTART:20261206T170000Z
+DTEND:20261207T000000Z
+SUMMARY:Shinju Sushi matcha pop-up at Shinju Sushi
+LOCATION:Shinju Sushi\, Chicago\, IL
+DESCRIPTION:A MATCHA MOMENT IS WAITING FOR YOU.\nMenu: iced matcha latte\, 
+ iced coconut matcha\, iced strawberry matcha latte\, hot matcha\nDetails n
+ ot confirmed yet. Check the brand's post before you go.\nMore: https://mat
+ chamap.app/e/6f2dc3028fab/
+URL:https://matchamap.app/e/6f2dc3028fab/
+GEO:41.799329;-87.592170
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

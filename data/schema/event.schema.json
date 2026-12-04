@@ -237,7 +237,12 @@
         },
         "validated": {
           "type": "boolean",
-          "description": "validated(event) from ingest/lib/validated.js, written on every event by writeEvents (ingest/lib/write.js). Only validated events reach site/data/events.json and every publisher; the posting kit filters on it. Not in required: records written before it lack it until their next write."
+          "description": "validated(event) from ingest/lib/validated.js, written on every event by writeEvents (ingest/lib/write.js). Since 2026-12-03 (owner) every event reaches site/data/events.json and the pages, an unvalidated one shown as unconfirmed; only the map's pins (site/data/events-slim.json), the posting kit and the flyers filter on it. Not in required: records written before it lack it until their next write."
+        },
+        "hold": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why the event is not validated (ingest/lib/validate.js HOLD, the publish gate's reason); absent on a validated event. Since 2026-12-03 an unvalidated event is written with it instead of being moved to data/review: it is listed on the pages as unconfirmed and kept off the map's pins. Not in required."
         },
         "image": {
           "description": "The post or page photo, with credit; null when the source gives none.",

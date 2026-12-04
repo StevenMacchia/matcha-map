@@ -133,30 +133,34 @@ const ev0 = (o = {}) => ({ id: "e1", brand: "Some Matcha", source_id: "some-matc
 const MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const ev = (o = {}) => { const e = ev0(o); if (!("description" in o)) e.description = `Pop-up ${MON3[+e.start.slice(5, 7) - 1]} ${+e.start.slice(8, 10)}`; return e; };
 
-test("the gate publishes only validated events and holds the rest with the reason", () => {
+test("the gate writes every event, an unvalidated one with its reason; the review folder gets the upcoming ones new or read this run (owner, 2026-12-03)", () => {
   const ok = ev({ id: "a", validated_by: "caption", validated_from: "https://www.instagram.com/p/abc/" });
   // c arrives with neither a validation nor a hold: the legacy rule classifies it (the brand's own post: caption)
-  const g = gateEvents([ok, ev({ id: "b", hold: HOLD.range }), ev({ id: "c" }), ev({ id: "d", source_id: "bluesky:x", source_url: "https://bsky.app/p/1" }), ev({ id: "old", hold: HOLD.range, start: "2026-11-01T10:00:00-05:00" })], { now: NOW });
-  assert.deepEqual(g.publish.map((e) => [e.id, e.validated_by]), [["a", "caption"], ["c", "caption"]]);
-  assert.deepEqual(g.held.map((h) => [h.event.id, h.reason]), [["b", HOLD.range], ["d", HOLD.noValidator]], "a past unvalidated event is dropped, not reviewed");
+  const read = ev({ id: "b2", hold: HOLD.range, last_seen: NOW.toISOString() }); // read again this run: queued for a person again
+  const g = gateEvents([ok, ev({ id: "b", hold: HOLD.range }), read, ev({ id: "c" }), ev({ id: "d", source_id: "bluesky:x", source_url: "https://bsky.app/p/1" }), ev({ id: "old", hold: HOLD.range, start: "2026-11-01T10:00:00-05:00" })], { now: NOW });
+  assert.deepEqual(g.publish.map((e) => [e.id, e.validated_by, e.hold]), [["a", "caption", undefined], ["b", undefined, HOLD.range], ["b2", undefined, HOLD.range], ["c", "caption", undefined], ["d", undefined, HOLD.noValidator], ["old", undefined, HOLD.range]]);
+  assert.deepEqual(g.held.map((h) => [h.event.id, h.reason]), [["b2", HOLD.range], ["d", HOLD.noValidator]], "a row only carried over is not queued again, and a past one never");
 });
 
-test("writeEvents writes validated events only and puts the held ones in the review folder", () => {
+test("writeEvents writes every event, the unvalidated ones unconfirmed, and puts the held ones in the review folder too (owner, 2026-12-03)", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "gate-"));
   const dataPath = path.join(dir, "data", "events.json"), sitePath = path.join(dir, "site", "events.json");
-  writeEvents([ev({ id: "a", validated_by: "finder", validated_from: "https://ma.to/event/a" }), ev({ id: "b", hold: HOLD.hashtagDate, source_id: "hashtag:x" })], { now: NOW, dataPath, sitePath });
+  writeEvents([ev({ id: "a", validated_by: "finder", validated_from: "https://ma.to/event/a" }), ev({ id: "b", hold: HOLD.hashtagDate, source_id: "hashtag:x", last_seen: NOW.toISOString() })], { now: NOW, dataPath, sitePath });
   const out = JSON.parse(fs.readFileSync(dataPath, "utf8")).events;
-  assert.deepEqual(out.map((e) => e.id), ["a"]);
+  assert.deepEqual(out.map((e) => [e.id, e.validated, e.hold]), [["a", true, undefined], ["b", false, HOLD.hashtagDate]]);
   assert.equal(out[0].validated_by, "finder");
   assert.equal("hold" in out[0], false);
+  assert.deepEqual(JSON.parse(fs.readFileSync(sitePath, "utf8")).events.map((e) => e.id), ["a", "b"], "the site copy carries every event; the slim file cuts the pins");
   const items = readReview(path.join(dir, "data", "review"));
   assert.equal(items.length, 1);
   assert.equal(items[0].hold, HOLD.hashtagDate);
   assert.match(items[0].notes, /held: hashtag post with no printed date \(id b\)/);
-  // a held item is never promoted, and a person sees it in the review table whatever its confidence
-  const r = promote(items, [], { now: NOW });
-  assert.equal(r.candidates.length, 0);
-  assert.equal(r.stats.held, 1);
+  // a held likely item is promoted unconfirmed (it keeps its hold, so it never validates); one a person settled stays; a person still
+  // sees it in the review table whatever its confidence
+  const r = promote(items, [], { now: NOW, settled: new Map() });
+  assert.deepEqual([r.candidates.length, r.candidates[0].hold, r.candidates[0].validated_by, r.stats.unconfirmed, r.stats.held], [1, HOLD.hashtagDate, undefined, 1, 0]);
+  const r2 = promote(items, [], { now: NOW, settled: new Map([[`${items[0].source_url}|${String(items[0].start).slice(0, 10)}`, { why: "not a pop-up" }]]) });
+  assert.deepEqual([r2.candidates.length, r2.stats.held], [0, 1]);
   assert.equal(unsureTable(items, new Map()).rows.length, 1);
   fs.rmSync(dir, { recursive: true, force: true });
 });
@@ -253,8 +257,8 @@ test("a hand validation in data/overrides.json sets the fields on that id and re
   assert.deepEqual(handValidation(ovs.a), { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgETgM-D2KL/" });
   for (const k of ["b", "c", "d"]) assert.equal(handValidation(ovs[k]), null, k);
   const g = gateEvents(["a", "b", "c", "d"].map((id) => ev({ id, source_id: "hashtag:x", hold: HOLD.hashtagDate })), { now: NOW, overrides: ovs });
-  assert.deepEqual(g.publish.map((e) => [e.id, e.validated_by, "hold" in e]), [["a", "caption", false]]);
-  assert.deepEqual(g.held.map((h) => h.event.id), ["b", "c", "d"]);
+  assert.deepEqual(g.publish.map((e) => [e.id, e.validated_by, "hold" in e]), [["a", "caption", false], ["b", undefined, true], ["c", undefined, true], ["d", undefined, true]]);
+  assert.deepEqual(g.held.map((h) => h.event.id), [], "held on an earlier run and only carried over: written unconfirmed, not queued again");
 });
 
 test("writeEvents reads the hand validations beside the data file", () => {
@@ -264,14 +268,15 @@ test("writeEvents reads the hand validations beside the data file", () => {
   fs.writeFileSync(path.join(dir, "data", "overrides.json"), JSON.stringify({ h1: { validated_by: "finder", validated_from: "https://ma.to/event/x", why: "listed on ma.to" } }));
   writeEvents([ev({ id: "h1", hold: HOLD.relative }), ev({ id: "h2", hold: HOLD.relative })], { now: NOW, dataPath, sitePath: path.join(dir, "site", "events.json") });
   const out = JSON.parse(fs.readFileSync(dataPath, "utf8")).events;
-  assert.deepEqual(out.map((e) => [e.id, e.validated_by, e.validated_from]), [["h1", "finder", "https://ma.to/event/x"]]);
+  assert.deepEqual(out.map((e) => [e.id, e.validated_by, e.validated_from, e.validated]), [["h1", "finder", "https://ma.to/event/x", true], ["h2", undefined, undefined, false]]);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test("a held review item validated by hand is released by its id", () => {
   const item = { brand: "Friends' Matcha", start: "2026-12-06T11:00", city: "San Diego", state: "CA", source_url: "https://www.instagram.com/p/DgETgM-D2KL/", confidence: "likely", hold: HOLD.hashtagDate, notes: `held: ${HOLD.hashtagDate} (id 56fe399aee68)`, _file: "2026-12-01.json" };
-  assert.equal(promote([item], [], { now: NOW, overrides: {} }).stats.held, 1);
-  const r = promote([item], [], { now: NOW, overrides: { "56fe399aee68": { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgETgM-D2KL/" } } });
+  const u = promote([item], [], { now: NOW, overrides: {}, settled: new Map() }); // not validated: promoted unconfirmed, its hold kept
+  assert.deepEqual([u.candidates.length, u.candidates[0].hold, u.stats.unconfirmed, u.stats.released], [1, HOLD.hashtagDate, 1, undefined]);
+  const r = promote([item], [], { now: NOW, settled: new Map(), overrides: { "56fe399aee68": { validated_by: "caption", validated_from: "https://www.instagram.com/p/DgETgM-D2KL/" } } });
   assert.equal(r.candidates.length, 1);
   assert.equal(r.candidates[0].validated_by, "caption");
   assert.equal(r.stats.released, 1);
@@ -463,7 +468,7 @@ test("cause 14: classes, fitness sessions and social events from finders are kin
   assert.ok(NOT_POPUP_WORDS.length > 10, "one list");
 });
 
-test("class kind (2026-12-02): the gate tags classes, holds private ones, applies hand kinds, and never publishes an unvalidated class", () => {
+test("class kind (2026-12-02): the gate tags classes, holds private ones, applies hand kinds; an unvalidated class is written unconfirmed (2026-12-03)", () => {
   const fin = { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/y" };
   const pil = ev({ id: "pil1", kind: "popup", title: "Pilates & Matcha", source_id: "eventbrite:y", ...fin });
   const hall = ev({ id: "hall1", kind: "popup", title: "Littlefoot Matcha study hall", description: "free matcha, uncg students only", source_id: "ownsites:x", validated_by: "manual", validated_from: "https://x.example/find-us" });
@@ -471,9 +476,11 @@ test("class kind (2026-12-02): the gate tags classes, holds private ones, applie
   const raw = ev({ id: "raw1", kind: "popup", title: "Matcha Making Workshop", source_id: "eventbrite:z", start: "2026-12-20T10:00:00-05:00", hold: HOLD.noValidator });
   const ov = { post1: { kind: "class", why: "a fitness class with matcha after it" }, raw1: { kind: "class", why: "a ticketed class" } };
   const g = gateEvents([pil, hall, post, raw], { now: NOW, overrides: ov });
-  assert.deepEqual(g.publish.map((e) => [e.id, e.kind]), [["pil1", "class"], ["post1", "class"]]);
+  assert.deepEqual(g.publish.map((e) => [e.id, e.kind, e.hold]), [["pil1", "class", undefined], ["post1", "class", undefined], ["raw1", "class", HOLD.noValidator]], "a hand kind does not validate: raw1 is written unconfirmed, off the pins");
   assert.match(g.held.find((h) => h.event.id === "hall1").reason, /not open to the public \(students only\)/);
-  assert.equal(g.held.find((h) => h.event.id === "raw1").event.kind, "class", "a hand kind does not validate: still held");
+  // one nobody can go to is never written, validated or not
+  const priv = ev({ id: "priv1", title: "Matcha study hall", description: "free matcha, uncg students only", hold: HOLD.noValidator });
+  assert.deepEqual(gateEvents([priv], { now: NOW }).publish, []);
   // a hand kind needs a why and a known word; "popup" un-tags a class the words got wrong
   assert.equal(gateEvents([post], { now: NOW, overrides: { post1: { kind: "class" } } }).publish[0].kind, "popup");
   assert.equal(gateEvents([post], { now: NOW, overrides: { post1: { kind: "ticket", why: "x" } } }).publish[0].kind, "popup");

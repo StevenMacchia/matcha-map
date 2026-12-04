@@ -9,7 +9,7 @@ import { SITE_URL } from "./site-url.js";
 import { cardHtml } from "../site/cards.js";
 import { esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay } from "./gen-pages.js";
 import { patchState, updateRegistry, writeRedirects, dirsWithIndex, hash12, hashInput } from "./seo-lib.js";
-import { publishedNow } from "../ingest/lib/classday.js"; // the one rule for what is published: validated(), and a class only on its day (docs/DAILY-RUN.md, data/KINDS.md)
+import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' https: data:; style-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'";
@@ -46,7 +46,7 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
   const handle = eventHandle(e, sources);
   const site = /^https?:\/\//i.test(s.website || "") ? s.website : "";
   const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt }), url: canonical };
-  const go = `/?event=${e.id}`;
+  const go = e.validated === false ? "/" : `/?event=${e.id}`; // an unvalidated event has no pin (owner, 2026-12-03): the button opens the map
   return `<!doctype html>
 <html lang="en" class="pg">
 <head>
@@ -75,7 +75,7 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
 ${ldScript(ld)}
 </head>
 <body class="pg">
-<header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="${go}">See it on the map</a></header>
+<header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="${go}">${e.validated === false ? "Open the map" : "See it on the map"}</a></header>
 <main class="pg-main pg-card">
 <h1 class="pg-sr">${esc(title)}</h1>
 ${cardHtml(e, { ...card, sources: card.sources || [...sources.values()], base: "/", page: true, absolute: true, eventHref: (id) => `/e/${id}/` })}
@@ -136,7 +136,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const prev = opt("data/pages-lastmod.json") || {};
   const site = path.join(root, "site");
   const onDisk = dirsWithIndex(path.join(site, "e")); // published before this run: an event page missing now gets a 301 (rule 3)
-  const out = buildEventPages({ events: ev.events.filter((e) => publishedNow(e, now)), sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, cap: String(ev.generated || "").slice(0, 10) });
+  const out = buildEventPages({ events: pagedNow(ev.events, now), sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, cap: String(ev.generated || "").slice(0, 10) });
   fs.rmSync(path.join(site, "e"), { recursive: true, force: true });
   for (const [p, text] of out.files) { const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
   // the event pages' {hash, lastmod} sit in data/pages-lastmod.json beside the city pages' (gen-pages.js keeps these keys when it rewrites the file)

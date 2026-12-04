@@ -11,8 +11,8 @@ import { seoParts, isTpl2 } from "../tools/seo-lib.js";
 
 const data = loadData({ now: new Date() });
 data.now = new Date(Date.parse(JSON.stringify(data.generated).slice(1, -1)) || Date.now());
-// Since 2026-12-01 loadData() hands every generator validated pop-ups only (the owner's rule, ingest/lib/validated.js), so the
-// baseline and the new look are built from the same events and the comparison stays about the template.
+// loadData() hands both generators the same events (since 2026-12-03 every event, an unvalidated one marked unconfirmed:
+// ingest/lib/classday.js pagedNow), so the comparison stays about the template.
 // prevPages is empty so the result does not depend on the stamps stored in the repo; the migration test below supplies its own.
 // The gate's stored stamps (data/seo-state.json, gatePages) are left out for the same reason: the baseline generator has none.
 data.gatePages = {};

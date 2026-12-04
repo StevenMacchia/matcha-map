@@ -15,7 +15,7 @@ import { cityBodyEditorial } from "./city-editorial.js";
 import { mattieInline } from "./city-assets.js";
 import { drinkSvg, whatTheyPour, cleanDrink } from "./social/drinks.js";
 import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
-import { publishedNow } from "../ingest/lib/classday.js"; // the one rule for what is published: validated(), and a class only on its day (docs/DAILY-RUN.md, data/KINDS.md)
+import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const LIMITS = { files: 20000, bytes: 45 * 1024 * 1024 }; // 2026-11-27: the new city look weighs 29.6 MB for all pages (was 24.0); Cloudflare Pages caps files, not total bytes
@@ -786,7 +786,8 @@ export function buildSite(d) {
   for (const b of brands.values()) for (const id of b.ids) if (!bySource.has(id)) bySource.set(id, b);
   const brandOf = (e) => brands.get(eventHandle(e, srcById)) || bySource.get(e.source_id);
 
-  // events: upcoming ones by city, all of them by brand (only validated ones reach this point: loadData() filters them)
+  // events: upcoming ones by city, all of them by brand. Every event loadData() keeps reaches this point, validated or not; an
+  // unvalidated one arrives with confidence "unsure" (ingest/lib/validated.js asPublished), so its card and note say unconfirmed.
   const byCity = new Map();
   const allUp = []; // every upcoming pop-up with a point: the Nearby section and the nearest-pop-up sentence read it
   for (const raw of d.events) {
@@ -914,7 +915,8 @@ export function buildSite(d) {
   for (const b of brandPages) {
     const ups = b.events.filter((x) => x.up).sort((a, c) => Date.parse(a.e.start) - Date.parse(c.e.start));
     const past = b.events.filter((x) => !x.up).sort((a, c) => Date.parse(c.e.start) - Date.parse(a.e.start)).slice(0, 20);
-    // A brand page earns its index with a validated pop-up on file (past or upcoming). A brand with none is a hundred words of
+    // A brand page earns its index with a pop-up on file (past or upcoming); an unvalidated one counts (owner, 2026-12-03: it is a
+    // real event listed on the page, marked unconfirmed; only the map's pins need validation). A brand with none is a hundred words of
     // boilerplate: it stays live for visitors and links, noindex,follow, and out of the sitemap (2026-12-03: 1,834 of 1,985 brand
     // pages had been indexable with nothing listed, most of them shops that joined the watch list on 2026-11-29).
     const indexable = b.events.length > 0;
@@ -1048,7 +1050,7 @@ export function loadData({ root = ROOT, now = new Date() } = {}) {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
   const ev = read("site/data/events.json");
   return {
-    now, generated: ev.generated, events: ev.events.filter((e) => publishedNow(e, now)),
+    now, generated: ev.generated, events: pagedNow(ev.events, now),
     cities: loadCities(root), sources: read("data/sources.json"),
     prevPages: (() => { try { return read("data/pages-lastmod.json"); } catch { return {}; } })(),
     shops: readSiteShops(root).shops || [], // every field: site/data/shops.json is the slim file now

@@ -1,7 +1,10 @@
-// One definition of a validated pop-up event. Every publisher (the map's site/data/events.json and events-slim.json, the city,
-// brand, state, event and weekend pages, the feeds, the sitemap, the social outbox, the flyers) shows an event only when
-// validated(event) is true; data/events.json keeps every event, with `validated: true|false` written on each, for review and for
-// the posting kit. No fs, no network: tools/ and ingest/ both import it.
+// One definition of a validated pop-up event. No fs, no network: tools/ and ingest/ both import it.
+// Where it filters (owner, 2026-12-03: "even if the pins dont show up we need them on the site and have pages"): the map's pins
+// (tools/slim-events.js -> site/data/events-slim.json, and site/app.js), the social outbox and the flyers show only validated
+// events. Every other publisher (the event, city, state, brand, world and weekend pages, the feeds, the sitemap, site/data/events.json)
+// carries every event that passed the ingest's junk rules, an unvalidated one shown as unconfirmed through asPublished() below (the
+// existing "Date not confirmed" treatment of confidence "unsure"). data/events.json and site/data/events.json both carry every event
+// with `validated: true|false` written on each. From 2026-12-01 to 12-03 every publisher filtered on it; that rule is gone.
 //
 // The owner's rule (2026-12-01): "Should never post ANYWHERE including Triangle for pop up events unless it's validated in
 // Instagram / OCR in the image or event finders." An event is validated only when its evidence is one of:
@@ -91,10 +94,13 @@ const hasValidatedBy = (e) => e.validated_by !== undefined && e.validated_by !==
 
 // Why an event is not validated, or null when it is. The first failing check wins, in this order. With validated_by: a known word,
 // nothing else.
-export const REASONS = ["unsure", "projection", "hashtag-only", "search-only", "model-read", "unknown-evidence", "no-place"];
+export const REASONS = ["held", "unsure", "projection", "hashtag-only", "search-only", "model-read", "unknown-evidence", "no-place"];
 export function whyNot(e) {
   if (!e || typeof e !== "object") return "unknown-evidence";
   if (hasValidatedBy(e)) return Object.hasOwn(VALIDATED_BY, e.validated_by) ? null : "unknown-evidence";
+  // The ingest gate held it (ingest/lib/validate.js gateEvents writes `hold`, the reason, on an unvalidated event it keeps): its
+  // reader cannot validate it here either, or a row the gate held would reach the map's pins by the derivation below.
+  if (String(e.hold || "").trim()) return "held";
   if (e.confidence === "unsure") return "unsure";
   const via = e.via || readerOf(e);
   if (PROJECTION.has(via)) return "projection";
@@ -117,5 +123,12 @@ export function evidenceClass(e) {
 
 export const validated = (e) => whyNot(e) === null;
 
-// For writers: every event with `validated: true|false` (data/events.json), and only the validated ones (what is published).
+// For writers: every event with `validated: true|false` (data/events.json and site/data/events.json).
 export const markValidated = (events) => (events || []).map((e) => ({ ...e, validated: validated(e) }));
+
+// For the page publishers (everything but the pins, the outbox and the flyers): the event as a page shows it. A validated event is
+// itself; an unvalidated one is shown with confidence "unsure", so every page, card and feed gives it the existing unconfirmed
+// treatment ("Date not confirmed" on a card, the "not confirmed" note on a city or weekend page, STATUS:TENTATIVE in the calendar
+// feed). Nothing else about it changes, and nothing is added.
+export const asPublished = (e) => (!e || validated(e) || e.confidence === "unsure" ? e : { ...e, confidence: "unsure" });
+export const forPages = (events) => (events || []).map(asPublished);

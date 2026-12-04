@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { validated } from "../ingest/lib/validated.js"; // the one rule for what is published (docs/DAILY-RUN.md)
+import { validated } from "../ingest/lib/validated.js"; // the map's pins are validated-only (owner, 2026-12-03: the pages carry every event, the pins do not)
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -25,6 +25,8 @@ export function slimEvent(e) {
   return o;
 }
 
+// Only validated events (ingest/lib/validated.js): site/data/events.json carries every event since 2026-12-03, unvalidated ones for the
+// pages, and this file is what the map draws its pins and list from (site/app.js lands the full record only on an id it holds here).
 // A class (kind "class", data/KINDS.md) stays in with its kind: this file is cached up to 600 s, so the map decides with the
 // visitor's clock whether it is on its day (site/classday.js), not this generator.
 export function slimData(data) {

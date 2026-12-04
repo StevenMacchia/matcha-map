@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Thaiyo Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4a282eecc86f@matchamap-cu7.pages.dev
+DTSTAMP:20261204T011633Z
+LAST-MODIFIED:20261201T132502Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Thaiyo Cafe matcha pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:(ironically) tried their non-matcha options & they were soo goo
+ d!! drinks launch on 12/3. check their link in bio for details! thaiyo.caf
+ e\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
+  https://matchamap.app/e/4a282eecc86f/
+URL:https://matchamap.app/e/4a282eecc86f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -302,9 +302,10 @@ test("promote: confirmed and likely only; hedged notes stay; missing fields tole
     { brand: "No State", start: "2026-12-06", confidence: "likely", evidence: ["https://z.example"], _file: "sweep-texas.json" },
     { brand: "Hotel Co", title: "Tempo by Hilton Nashville Downtown", start: "2026-12-06", city: "Nashville", state: "TN", confidence: "likely", evidence: ["https://h.example"], _file: "sweep-x.json" },
   ];
-  const { candidates, stats } = promote(items, [], { now });
-  assert.equal(stats.promoted, 3);
-  assert.equal(stats.held, 1);
+  const { candidates, stats } = promote(items, [], { now, settled: new Map() });
+  assert.equal(stats.promoted, 4); // since 2026-12-03 the held run-file find is promoted too, unconfirmed (it keeps its hold: never a pin)
+  assert.equal(stats.unconfirmed, 1);
+  assert.equal(stats.held, 0);
   assert.equal(stats.unsure, 2);
   assert.equal(stats.hedged, 1);
   assert.deepEqual(stats.dropped, { "no state": 1, hotel: 1 });

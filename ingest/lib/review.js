@@ -11,7 +11,7 @@ import { judge, CLASS_KIND } from "./quality.js";
 import { kmBetween } from "./geocode.js";
 import { tzFor, zonedIso, STATES } from "./tz.js";
 import { slugify } from "./sites/common.js";
-import { isValidated, validationOf, makeValidation, handValidation, FINDER_SITES } from "./validate.js";
+import { isValidated, validationOf, makeValidation, handValidation, neverListed, FINDER_SITES } from "./validate.js";
 
 const readOverridesQuiet = (p = "data/overrides.json") => { try { return JSON.parse(fs.readFileSync(p, "utf8")) || {}; } catch { return {}; } };
 
@@ -183,8 +183,8 @@ export const oldClassHold = (i) => OLD_CLASS_HOLD.test(String((i && i.hold) || "
 // A held item's event id, from its notes ("held: <reason> (id <id>)").
 export const heldId = (i) => /\(id ([0-9a-f]{12})\)/.exec(String(i.notes || ""))?.[1] || null;
 
-export function promote(items, existing = [], { sources = [], now = new Date(), overrides = readOverridesQuiet() } = {}) {
-  const stats = { read: items.length, unsure: 0, hedged: 0, promoted: 0, merged: 0, duplicates: 0, past: 0, held: 0, dropped: {} };
+export function promote(items, existing = [], { sources = [], now = new Date(), overrides = readOverridesQuiet(), settled = readSettled() } = {}) {
+  const stats = { read: items.length, unsure: 0, hedged: 0, promoted: 0, unconfirmed: 0, merged: 0, duplicates: 0, past: 0, held: 0, dropped: {} };
   const drop = (r) => { stats.dropped[r] = (stats.dropped[r] || 0) + 1; };
   const out = [];
   for (const i of items) {
@@ -206,8 +206,11 @@ export function promote(items, existing = [], { sources = [], now = new Date(), 
     if (twin) { Object.assign(twin, mergeInto(twin, c)); stats.duplicates++; continue; }
     const e = existing.find((x) => sameEvent(x, c));
     if (e) { out.push({ ...mergeInto(e, c), id: e.id }); stats.merged++; continue; }
-    // Not validated (docs/VALIDATION.md): it stays in the review folder for a person and is never published from here.
-    if (c.hold) { stats.held++; continue; }
+    // Not validated (docs/VALIDATION.md). Owner, 2026-12-03: a confirmed or likely item that passed the quality rules is a real event
+    // and goes on the pages unconfirmed (it carries its hold; write.js gateEvents keeps it, validated: false, off the map's pins). One
+    // a person settled (data/review/settled.json), one held as not open to the public and a projected series date stay here.
+    if (c.hold && (neverListed(c) || isSettled(i, settled, now))) { stats.held++; continue; }
+    if (c.hold) stats.unconfirmed++;
     c.id = eventId(c);
     out.push(c);
     stats.promoted++;

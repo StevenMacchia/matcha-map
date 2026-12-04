@@ -68,12 +68,18 @@ test("the map loads site/classday.js before app.js, the worker precaches it, and
   assert.ok(app.includes("var CD = window.MatchaClassDay;") && app.includes('(CD ? CD.shown(e) : e.kind !== "class")'), "app.js filters at load");
 });
 
-test("every publisher filters on publishedNow (validated, and a class only on its day); the slim file keeps a class with its kind for the map", async () => {
-  for (const f of ["gen-pages.js", "gen-feeds.js", "gen-event-pages.js", "gen-weekend.js", "gen-brand-extras.js", "city-crops.js"]) {
+test("the page publishers take pagedNow (every event, a class only on its day), the pins and crops publishedNow (validated too); the slim file keeps a class with its kind for the map", async () => {
+  // owner, 2026-12-03: the pages, listings and feeds carry every event, unvalidated ones marked unconfirmed; the map's pins stay validated
+  for (const f of ["gen-pages.js", "gen-feeds.js", "gen-event-pages.js", "gen-weekend.js", "gen-brand-extras.js"]) {
     const src = fs.readFileSync("tools/" + f, "utf8");
-    assert.match(src, /publishedNow\(e, now\)/, f);
-    assert.doesNotMatch(src, /\.filter\(validated\)/, f);
+    assert.match(src, /pagedNow\(ev\.events, now\)/, f);
+    assert.doesNotMatch(src, /\.filter\(validated\)|publishedNow/, f);
   }
+  assert.match(fs.readFileSync("tools/city-crops.js", "utf8"), /publishedNow\(e, now\)/, "the crops are of the map: its pins");
+  const { pagedNow } = await import("../ingest/lib/classday.js");
+  const paged = pagedNow([cls({ validated_by: "finder", validated_from: "https://www.eventbrite.com/e/1" }), cls({ id: "c2", confidence: "likely", hold: "relative day with no trusted post date" }), cls({ id: "c3", kind: "popup", confidence: "likely", hold: "hashtag post with no printed date" })], "2026-12-12T15:00:00Z");
+  assert.deepEqual(paged.map((e) => [e.id, e.confidence]), [["c1", cls().confidence], ["c2", "unsure"], ["c3", "unsure"]], "every event on its day; an unvalidated one shows as unconfirmed");
+  assert.deepEqual(pagedNow([cls({ id: "c2", hold: "x" })], "2026-12-11T15:00:00Z"), [], "a class off its day stays off the pages");
   const plan = fs.readFileSync("tools/social/plan.js", "utf8");
   assert.match(plan, /const eligible = \(e\) => e && e\.status !== "cancelled" && !isClass\(e\)/, "the posting kit never takes a class");
   const { slimData } = await import("../tools/slim-events.js");

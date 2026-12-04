@@ -11,7 +11,7 @@ import { FOLLOW_HTML, esc, ldScript, eventLd, isUpcoming, isApprox, timeText, da
 export { weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR }; // the window rule lives in gen-pages.js (city pages link here too)
 import { cityCardHtml, renderCards, MAX_OG_BYTES } from "./gen-og.js";
 import { drinkLookup, drinkSlug, drinkName, slugify } from "../site/search.js";
-import { publishedNow } from "../ingest/lib/classday.js"; // the one rule for what is published: validated(), and a class only on its day (docs/DAILY-RUN.md, data/KINDS.md)
+import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'";
@@ -87,7 +87,7 @@ function card(it, ctx) {
   return `<li class="wk-ev">${pic ? `<img class="wk-pic" src="${esc(pic)}" alt="" width="96" height="96" loading="lazy">` : `<svg class="wk-pic wk-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg>`}
 <div class="wk-b"><p class="wk-when">${esc(timeText(e, ctx.tz))}</p><h3>${brandHead}</h3>${evTitle}<p class="wk-where">${esc(place)}</p>
 ${chips.length ? `<ul class="wk-chips">${chips.join("")}</ul>` : ""}${note}
-<p class="wk-links"><a href="/e/${esc(e.id)}/">Details</a><a href="/?event=${encodeURIComponent(e.id)}">On the map</a></p></div></li>`;
+<p class="wk-links"><a href="/e/${esc(e.id)}/">Details</a>${e.validated === false ? "" : `<a href="/?event=${encodeURIComponent(e.id)}">On the map</a>`}</p></div></li>`;
 }
 
 export function cityPage(c, list, win, ctx) {
@@ -232,7 +232,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const art = fs.existsSync(path.join(site, "art", "index.json")) ? read("site/art/index.json") : null;
   const arts = eventArtSizes(path.join(site, "art", "events"));
   const out = buildWeekend({
-    events: ev.events.filter((e) => publishedNow(e, now)), cities: loadCities(root), sources: read("data/sources.json"), art, now,
+    events: pagedNow(ev.events, now), cities: loadCities(root), sources: read("data/sources.json"), art, now,
     hasArt: (id) => arts.get(id) || false,
     hasFile: (p) => fs.existsSync(path.join(root, p)),
     hasOg: (n) => fs.existsSync(path.join(site, "og", n)),

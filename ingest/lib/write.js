@@ -62,7 +62,8 @@ export function clean(e) {
   o.evidence = [...new Set((Array.isArray(o.evidence) ? o.evidence : []).filter((u) => String(u || "").startsWith("http")))].slice(0, 8);
   // What prints the date (ingest/lib/validate.js): validated_by is one of caption, ocr, finder, manual with validated_from its URL; all
   // three keys are absent when the event is not validated (the trust lane's contract: absent means not validated).
-  // hold: why an unvalidated event is held for a person; never on a validated one, and never written to data/events.json (gateEvents).
+  // hold: why an unvalidated event is not validated; never on a validated one. Since 2026-12-03 it is written to data/events.json with
+  // the event (gateEvents), which marks the event unconfirmed on the pages and keeps it off the map's pins (ingest/lib/validated.js).
   const v = withValidation(o, o);
   if (isValidated(v) || !v.hold) delete v.hold;
   return v;
@@ -327,17 +328,19 @@ export function readOverridesFile(p = "data/overrides.json") {
 }
 
 // Held events (gateEvents) -> today's review file, each with its reason and id in notes ("held: <reason> (id <id>)") and in hold.
-// review.js promote never publishes an item with a hold; a person settles it (data/review/settled.json) or validates it by hand.
+// The event itself stays in data/events.json, unconfirmed (gateEvents, 2026-12-03); a person settles the item (data/review/settled.json)
+// or validates the id by hand (data/overrides.json), which puts it on the map's pins.
 export function holdForReview(held, { now = new Date(), dir = "data/review" } = {}) {
   if (!held.length) return null;
   const items = held.map(({ event: e, reason }) => { const i = toItem(e); return { ...i, hold: reason, notes: [i.notes, `held: ${reason} (id ${e.id})`].filter(Boolean).join("; ") }; });
   return writeReview(items, { now, dir });
 }
 
-// Write data/events.json and site/data/events.json. First the publish gate (ingest/lib/validate.js, docs/VALIDATION.md): only an event
-// with validated_by is written; an unvalidated upcoming one goes to the review folder beside dataPath instead (reviewDir; null: nowhere).
-// Then the trust lane's predicate (ingest/lib/validated.js): data/events.json keeps every gated event with validated: true|false, and
-// site/data/events.json, the published copy the map and every page generator read, only the validated ones.
+// Write data/events.json and site/data/events.json. First the publish gate (ingest/lib/validate.js, docs/VALIDATION.md): every event
+// it keeps is written, an unvalidated one with its hold reason; an unvalidated upcoming one held for the first time also goes to the
+// review folder beside dataPath (reviewDir; null: nowhere). Then the trust lane's predicate (ingest/lib/validated.js) writes
+// validated: true|false on each. Both files carry every event (owner, 2026-12-03: unvalidated pop-ups are back on the pages, marked
+// unconfirmed); the map's pins come from site/data/events-slim.json, which tools/slim-events.js cuts to the validated ones.
 export function writeEvents(events, { now = new Date(), dataPath = "data/events.json", sitePath = "site/data/events.json", reviewDir = path.join(path.dirname(dataPath), "review") } = {}) {
   const gate = gateEvents(events, { now, overrides: readOverridesFile(path.join(path.dirname(dataPath), "overrides.json")) });
   if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
@@ -345,8 +348,7 @@ export function writeEvents(events, { now = new Date(), dataPath = "data/events.
   events = markValidated(snapApprox(applyTimeOverrides(applyCityOverrides(gate.publish, ovPath).events, ovPath).events).events);
   const generated = new Date(now).toISOString();
   const body = JSON.stringify({ generated, events }, null, 2) + "\n";
-  const published = JSON.stringify({ generated, events: events.filter((e) => e.validated) }, null, 2) + "\n";
-  for (const [p, text] of [[dataPath, body], [sitePath, published]]) {
+  for (const [p, text] of [[dataPath, body], [sitePath, body]]) {
     fs.mkdirSync(path.dirname(p), { recursive: true });
     fs.writeFileSync(p, text);
   }

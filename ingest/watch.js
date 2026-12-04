@@ -229,7 +229,7 @@ async function main() {
     if (acc.platform === "instagram" && !searchOnly) mentionFinds.push(...wlib.mentionsIn(acc, items, mentionRules));
     // An account that is not a source is written only when a post has a matcha term, pop-up intent (or class words) and a place. A post
     // with class words and no pop-up words (a class, workshop, tasting, fitness session or social event) comes in as kind "class" from
-    // any account (data/KINDS.md: shown on its own day only); it is published only when validated, like every event.
+    // any account (data/KINDS.md: shown on its own day only); it is pinned on the map only when validated, like every event (the pages list it either way, unconfirmed when not validated).
     const watchOnly = !real && !wlib.readNote(acc.notes);
     if (watchOnly) items = items.filter((r) => hasMatcha(r.text) && hasEventIntent(r.text));
     let { candidates: cs, popupAt } = await processItems(items, source, { now, handle: source.instagram ?? (wlib.readNote(acc.notes) ? null : acc.handle) });

@@ -15,7 +15,11 @@ export function report({ dataDir = "data", now = new Date() } = {}) {
   const up = (e) => computeStatus(e, now) === "upcoming";
   const dd = mergeDuplicateEvents(kept); // one event read from several sources folds into one row, as mergeEvents does
   const g = gateEvents(dd.events, { now, overrides: readOverridesFile(path.join(dataDir, "overrides.json")) });
-  return { all, kept, merged: dd.merged.filter((m) => up(kept.find((e) => e.id === m.dropped))).length, upcoming: kept.filter(up).length, publish: g.publish.filter(up), held: g.held.filter((h) => up(h.event)) };
+  // publish: the validated ones (the map's pins). held: the rest, by reason: since 2026-12-03 an unvalidated event is written and listed
+  // on the pages unconfirmed (it carries its hold), and one nobody can go to is not written at all.
+  const ids = new Set(g.publish.map((e) => e.id));
+  const held = [...g.publish.filter((e) => e.hold).map((e) => ({ event: e, reason: e.hold })), ...g.held.filter((h) => !ids.has(h.event.id))];
+  return { all, kept, merged: dd.merged.filter((m) => up(kept.find((e) => e.id === m.dropped))).length, upcoming: kept.filter(up).length, publish: g.publish.filter((e) => !e.hold && up(e)), held: held.filter((h) => up(h.event)) };
 }
 
 const count = (xs, f) => Object.entries(xs.reduce((m, x) => { const k = f(x); m[k] = (m[k] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
@@ -27,7 +31,7 @@ function main() {
   const r = report({ dataDir, now });
   console.log(`events ${r.all.length} (${r.all.length - r.kept.length} dropped by data/overrides.json or the noise rules), ${r.kept.length} kept, upcoming ${r.upcoming} (${r.merged} folded into another source's row)`);
   console.log(`published upcoming ${r.publish.length}: ${count(r.publish, (e) => e.validated_by).map(([k, n]) => `${n} ${k}`).join(", ")}`);
-  console.log(`held upcoming ${r.held.length}:`);
+  console.log(`not validated upcoming ${r.held.length} (on the pages unconfirmed, off the pins; not-public ones not written):`);
   for (const [k, n] of count(r.held, (h) => h.reason)) console.log(`  ${n}  ${k}`);
   if (process.argv.includes("--list")) for (const h of [...r.held].sort((a, b) => String(a.event.start).localeCompare(String(b.event.start)))) console.log(`${h.event.id} ${String(h.event.start).slice(0, 16)} ${String(h.event.brand).slice(0, 24).padEnd(24)} ${String(h.event.source_id).slice(0, 26).padEnd(26)} ${h.reason.slice(0, 40)} ${h.event.source_url}`);
   if (process.argv.includes("--write")) { writeEvents(r.kept, { now, dataPath: path.join(dataDir, "events.json") }); console.log("wrote the gated events, the site copy and today's review file"); }

@@ -2,6 +2,8 @@
 
 Owner rule (Steven, 2026-12-01): an event is published only when a public source prints its date. Never from a series projection or a hashtag sighting alone. Every event that is validated shows by default, unsure ones included.
 
+Owner, 2026-12-03: "we need to fix that and revert whatever even if the pins dont show up we need them on the site and have pages". Since then the rule above decides the map's pins (`tools/slim-events.js`, `site/app.js`), the social outbox and the flyers only. Every other publisher (event, city, state, brand, world and weekend pages, feeds, sitemap, `site/data/events.json`) carries every event the junk rules keep, an unvalidated one written with its `hold` reason and `validated: false` and shown as unconfirmed (the `unsure` treatment: "Date not confirmed", STATUS:TENTATIVE). Never listed unvalidated: series projections and events not open to the public (`ingest/lib/validate.js` `gateEvents`, `neverListed`).
+
 Code: `ingest/lib/validate.js` (the rules), `ingest/lib/extract.js` (where each date came from), `ingest/lib/pipeline.js` (sets the validation on every candidate), `ingest/lib/write.js` (the gate, the legacy rule), `ingest/lib/review.js` (review items). Tests: `test/validation.test.js`.
 
 ## The fields

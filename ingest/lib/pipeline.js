@@ -121,11 +121,13 @@ export async function finalize(candidates, { now, geocoder, fetcher = null, live
   let decay = {};
   try { decay = JSON.parse(fs.readFileSync("data/decay.json", "utf8")); } catch { /* first run */ }
   const merged = mergeEvents(existing, final, { now, liveSourceIds, decay, sourceIds });
-  // The publish gate (ingest/lib/validate.js): only validated events go on; held upcoming ones go to the review folder with the reason.
+  // The publish gate (ingest/lib/validate.js): every event it keeps goes on, an unvalidated one with its hold reason (validated: false,
+  // unconfirmed on the pages, off the map's pins; owner, 2026-12-03); an upcoming one held for the first time also goes to the review folder.
   const gate = gateEvents(merged.events, { now, overrides: readOverridesFile() });
   merged.events = gate.publish;
   merged.held = gate.held;
   merged.stats.held = gate.held.length;
+  merged.stats.unconfirmed = gate.publish.filter((e) => e.hold).length;
   merged.stats.heldWhy = gate.held.reduce((m, h) => ({ ...m, [h.reason]: (m[h.reason] || 0) + 1 }), {});
   if (!dry) holdForReview(gate.held, { now });
   if (!dry) {

@@ -14,6 +14,7 @@ import { weekendWindow, inWindow } from "../tools/gen-weekend.js";
 import { slugOf } from "../tools/gen-cities.js";
 import { SITE_URL } from "../tools/site-url.js";
 import { validated } from "../ingest/lib/validated.js";
+import { pagedNow, shownNow } from "../ingest/lib/classday.js";
 
 const cities = [
   { name: "Raleigh", state: "NC", pop: 500000, lat: 35.8, lng: -78.6, slug: "raleigh", tz: "America/New_York" },
@@ -167,15 +168,42 @@ test("approximate events say the place is not posted and never print an address"
   assert.equal(ld.location.address.streetAddress, undefined);
 });
 
-test("the pages are built from validated pop-ups only: loadData() drops exactly the events validated() refuses (owner's rule, 2026-12-01)", () => {
+test("the pages are built from every event, an unvalidated one marked unconfirmed; only the pins are validated-only (owner, 2026-12-03)", () => {
   const all = JSON.parse(fs.readFileSync("site/data/events.json", "utf8")).events, kept = loadData().events;
-  assert.ok(kept.length > 0 && kept.length <= all.length, `${kept.length} of ${all.length}`); // site/data/events.json is itself published validated-only since 2026-12-01
-  assert.ok(kept.every(validated));
-  assert.equal(kept.length, all.filter(validated).length);
+  // site/data/events.json carries every event since 2026-12-03 (validated: true|false); loadData() leaves out only a class off its day
+  assert.ok(all.some((e) => !validated(e)), "today's data has unvalidated events");
+  assert.equal(kept.length, all.filter((e) => shownNow(e, new Date())).length);
+  assert.ok(kept.filter((e) => !validated(e)).every((e) => e.confidence === "unsure"), "an unvalidated event reaches the pages as unconfirmed");
+  assert.ok(kept.filter((e) => validated(e)).every((e) => e.confidence === all.find((a) => a.id === e.id).confidence), "a validated one is untouched");
   // and a page built from them lists what it was given: a validated pop-up shows with its count and Event markup
-  const ok = page(buildSite(data([ev({ venue: "Ghost Hall" })].filter(validated))), "city/nc/raleigh/index.html");
+  const ok = page(buildSite(data([ev({ venue: "Ghost Hall" })])), "city/nc/raleigh/index.html");
   assert.match(ok, /Ghost Hall/); assert.match(ok, /1 upcoming matcha pop-up/); assert.ok(ldOf(ok).some((x) => x["@type"] === "Event"));
-  for (const o of [{ confidence: "unsure" }, { via: "hashtag" }, { via: "social-search" }, { venue: "", address: "" }]) assert.equal(validated(ev(o)), false, JSON.stringify(o));
+  assert.doesNotMatch(ok, /not confirmed/);
+  for (const o of [{ confidence: "unsure" }, { via: "hashtag" }, { via: "social-search" }, { venue: "", address: "" }, { hold: "hashtag post with no printed date" }]) assert.equal(validated(ev(o)), false, JSON.stringify(o));
+});
+
+test("a validated: false event gets an event page and a city-page listing, both marked unconfirmed, and stays out of the slim file (the pins)", async () => {
+  const { slimData } = await import("../tools/slim-events.js");
+  const raw = ev({ id: "bbbbbb000001", venue: "Hidden Hall", via: "hashtag", source_id: "hashtag:matchapopup", hold: "hashtag post with no printed date", validated: false });
+  const pinned = ev({ id: "bbbbbb000002", venue: "Open Hall", validated: true });
+  const paged = pagedNow([raw, pinned], NOW);
+  // the city page lists both, the unvalidated one with the unconfirmed note
+  const city = page(buildSite(data(paged)), "city/nc/raleigh/index.html");
+  assert.match(city, /2 upcoming matcha pop-ups/);
+  const cards = [...city.matchAll(/<li class="(?:pg-)?ev">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  const hidden = cards.find((c) => c.includes("Hidden Hall")), open = cards.find((c) => c.includes("Open Hall"));
+  assert.match(hidden, /not confirmed/, "the unvalidated card says so");
+  assert.doesNotMatch(open, /not confirmed/);
+  assert.match(open, /event=bbbbbb000002/);
+  // it gets an event page of its own, with the card's "Date not confirmed" badge
+  const eo = buildEventPages({ events: paged, sources: [], now: NOW });
+  const ep = eo.files.get("e/bbbbbb000001/index.html");
+  assert.ok(ep, "an event page for the unvalidated event");
+  assert.match(ep, /Date not confirmed/);
+  assert.match(ep, /<a class="pg-map" href="\/">Open the map<\/a>/);
+  assert.doesNotMatch(eo.files.get("e/bbbbbb000002/index.html"), /Date not confirmed/);
+  // the map's pins: only the validated one
+  assert.deepEqual(slimData({ generated: "x", events: [raw, pinned] }).events.map((e) => e.id), ["bbbbbb000002"]);
 });
 
 test("an empty city says so honestly and still links the map", () => {
@@ -285,7 +313,7 @@ test("sitemap lists the home page, every city and brand page, with lastmod from 
   assert.equal(page(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 });
 
-test("brand pages: a brand with a validated pop-up on file is indexable and in the sitemap; a brand with none keeps its page, noindex,follow, out of the sitemap (2026-12-03)", () => {
+test("brand pages: a brand with a pop-up on file (validated or not) is indexable and in the sitemap; a brand with none keeps its page, noindex,follow, out of the sitemap (2026-12-03)", () => {
   const out = buildSite(data([ev({})], { watchlist: { accounts: [{ handle: "quietbrand", name: "Quiet Brand", status: "watching", city: "Raleigh", state: "NC" }] } }));
   const locs = [...page(out, "sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
   const withEvent = page(out, "brand/moonbeematcha/index.html");
@@ -296,6 +324,9 @@ test("brand pages: a brand with a validated pop-up on file is indexable and in t
   assert.match(quiet, /<meta name="robots" content="noindex,follow">/);
   assert.ok(!locs.includes(SITE_URL + "/brand/quietbrand/"), "and is out of the sitemap");
   assert.equal(out.counts.brandsIndexable, out.counts.brands - 1);
+  // an unvalidated pop-up on file counts: it is a real event listed on the page, marked unconfirmed (only the pins need validation)
+  const unv = buildSite(data(pagedNow([ev({ via: "hashtag", hold: "hashtag post with no printed date" })], NOW)));
+  assert.ok(!/<meta name="robots" content="noindex/.test(page(unv, "brand/moonbeematcha/index.html")));
 });
 
 test("size guard: thin brand pages go first near a limit, and an over-limit set throws", () => {

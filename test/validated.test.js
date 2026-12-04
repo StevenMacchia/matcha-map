@@ -182,7 +182,7 @@ test("validated_by from the ingest gate decides alone when present, whatever con
   assert.equal(validated(ev({ validated_by: undefined })), true);
 });
 
-test("writeEvents marks every event in data/events.json and publishes only the validated ones", async () => {
+test("writeEvents writes every event with validated: true|false to both files; the hashtag sighting is also queued for a person (2026-12-03)", async () => {
   const fs = await import("node:fs");
   const os = await import("node:os");
   const path = await import("node:path");
@@ -193,12 +193,13 @@ test("writeEvents marks every event in data/events.json and publishes only the v
   const good = ev({ id: "aaaaaaaaaaaa", via: "graph", source_text: caption }), bad = ev({ id: "bbbbbbbbbbbb", source_id: "hashtag:x" }), shaky = ev({ id: "cccccccccccc", confidence: "unsure", venue: "", address: "", source_text: caption }); // unsure and city only: the brand's own post
   writeEvents([good, bad, shaky], { dataPath, sitePath, now: new Date("2026-12-01T12:00:00Z") });
   const data = JSON.parse(fs.readFileSync(dataPath, "utf8")).events, site = JSON.parse(fs.readFileSync(sitePath, "utf8")).events;
-  // The ingest gate runs first (docs/VALIDATION.md): the hashtag sighting has no validated_by and goes to the review folder, never
-  // data/events.json; what is written carries validated: true|false, and only the validated ones are published. The unsure, city-only
-  // post is a caption by the gate's legacy rule, so it publishes with its label and no pin (the map's "without a place yet" row).
-  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["cccccccccccc", true]]);
-  assert.equal(data[1].validated_by, "caption");
-  assert.deepEqual(site.map((e) => e.id), ["aaaaaaaaaaaa", "cccccccccccc"]);
+  // The ingest gate runs first (docs/VALIDATION.md): the hashtag sighting has no validated_by, so it is written with its hold and
+  // validated: false (owner, 2026-12-03: listed on the pages unconfirmed, off the pins) and goes to the review folder for a person.
+  // The unsure, city-only post is a caption by the gate's legacy rule, so it is validated with its label and no pin.
+  assert.deepEqual(data.map((e) => [e.id, e.validated]), [["aaaaaaaaaaaa", true], ["bbbbbbbbbbbb", false], ["cccccccccccc", true]]);
+  assert.equal(data[2].validated_by, "caption");
+  assert.ok(data[1].hold, "the reason travels with the unvalidated event");
+  assert.deepEqual(site.map((e) => [e.id, e.validated]), data.map((e) => [e.id, e.validated]), "the site copy carries every event");
   const held = JSON.parse(fs.readFileSync(fs.readdirSync(path.join(dir, "data", "review")).map((f) => path.join(dir, "data", "review", f))[0], "utf8")).items;
   assert.match(held[0].notes, /held: .*\(id bbbbbbbbbbbb\)/);
   fs.rmSync(dir, { recursive: true, force: true });
