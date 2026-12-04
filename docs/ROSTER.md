@@ -1,0 +1,152 @@
+# The pop-up roster
+
+Steven's design, 2026-12-05: "We need a repeatable daily pop up looker upper based on the account names that is associated with the pop up and a database and running list to constantly check and grow from as we find new ones too. so 1. find new 2. always check the old ones".
+
+`data/roster.json` is that database. It has one row per account behind pop-ups: a brand that pops up, a host, a market, a venue or an organizer. Each row lists every channel we may check the account through and when each channel was last checked.
+
+- **Always check the old ones** is `node ingest/roster.js --check`. It runs as the `roster-check` step of the daily run, with no model involved.
+- **Find new** is the daily sweep. It is a scheduled model task (`C:\Users\swoly_uygf8xn\.claude\scheduled-tasks\matcha-popup-roster-daily\SKILL.md`) that writes what it finds to a file and hands it to `node ingest/roster.js --apply`.
+
+## The file
+
+`data/roster.json` holds `{note, updated, counts, accounts: [row]}`. `counts` gives rows per metro and status, recomputed on each write. Rows are sorted by handle.
+
+| Field | What it is |
+|---|---|
+| `handle` | The key. For an Instagram or TikTok account it is the account name, lower case, without the @. A brand record with no social handle uses its `data/sources.json` id, with `platform` set to `"web"`. |
+| `name` | The display name: the profile name, the host's name or the brand's name. |
+| `kind` | `brand` (pops up), `host` (a park, district, shopping centre or organization that hosts), `market`, `venue` (a café, food hall, brewery or shop that hosts) or `organizer` (runs markets or events in several places). |
+| `platform` | `instagram`, `tiktok` or `web`. |
+| `metro` | `triangle`, one of the 25 metro ids (see Metros below), `other` (a place outside the 26) or `unknown` (no place on record). |
+| `city`, `state`, `lat`, `lng` | Where the account is. The value comes from the watch list, the host or source record, the city's centre in `data/cities.json`, or the account's latest event. |
+| `how_found` | `hashtag`, `host lineup` (a host's post or page named it), `mention`, `market page`, `own site`, `hand`, `watch list` (seeded from the shops data), `finder` (ma.to, Luma, Eventbrite or another event site) or `sweep`. |
+| `found_on`, `found_from` | The day it was first found, and the page, post or file it was found on. |
+| `channels` | Every way to check the account. See Channels below. Each channel has `last_checked` and, once read, a `last_status`. |
+| `graph_readable` | `true` (the watch has read it through the Graph API), `false` (Graph answers "Invalid user id": a personal account) or `null` (not read yet). |
+| `last_event_found` | The start day of the latest event found for it. |
+| `events_found` | A running total of events found for it. It starts from what `data/events.json` holds and grows by each new event a check or an apply writes. It never goes down. |
+| `status` | `active`, `quiet` (with `quiet_since`), `unreadable`, `dropped` (with `dropped_reason`) or `candidate`. |
+| `watch_status` | The watch list's own status, when the account is on it. |
+| `source_id` | Its `data/sources.json` record, if it has one. |
+| `from` | The files the row was seeded from: `watchlist`, `hosts`, `sources`, `brand-socials`, `sweep`. |
+| `hand` | A hand check: `{date, kind?, status?, why}`. A kind or status set here wins over every record's. |
+| `checked_by_hand` | The day a person (or a session, on Steven's behalf) went through the row: every Triangle row on 2026-12-05. |
+| `notes` | Free text. Sweep notes are appended with their date. |
+
+### Channels
+
+| Channel | Value | Read by |
+|---|---|---|
+| `graph` | `{readable, last_checked, by}` | The hourly watch (`ingest/watch.js`, Graph API). The roster only copies the watch's state onto the row and never calls Graph. |
+| `ownsite` | `{url}` | `ingest/lib/sites/ownsites.js`: the home page's "Upcoming events" block, a Shopify store's dated products, and up to two linked events pages. Its state file, `.cache/ownsites-state.json`, is shared with `npm run discover`. |
+| `linktree`, `beacons` | `{url}` | `ingest/lib/sites/linktree.js`. linktr.ee's robots.txt shuts us out, so a Linktree channel answers "robots.txt disallows /". Schedule links on a link page (a Luma calendar, an ma.to venue, an Eventbrite organizer) become channels of the row. |
+| `luma` | `{url, ics}` | Only the host-published ICS (`adapters/ics.js`). A Luma page with no ICS URL known is recorded and not read. |
+| `eventbrite` | `{url}` | The eventbrite-api finder in `npm run discover`. Eventbrite is never crawled. |
+| `mato` | `{url, slug}` | `adapters/mato.js` (the ma.to venue page). |
+| `venue_page` | `{url}` | `adapters/website.js`: every line with an explicit date. A host's lines then go through the watch's host rule (`hostItems`: a matcha pop-up that names its brand, credited to that brand). |
+| `market_page` | `{url}` | `ingest/lib/sites/markets.js`: the market's dated events and its vendor roster with the dates on the same page. Vendors named with no date become watch-list candidates. |
+| `ics` | `{url}` | `adapters/ics.js` (a host's calendar feed). |
+| `tiktok` | `{handle}` | Never opened. |
+
+A channel set by hand may carry `off: "<why>"`, and `--check` then skips it. A URL is never two channels of one row. Meta and TikTok hosts (instagram.com, facebook.com, fb.com, threads.net, tiktok.com, cdninstagram.com, fbcdn.net) are never channels the roster reads. The roster's fetcher also refuses them before any request.
+
+### Metros
+
+The Triangle covers its cities (Raleigh, Durham, Chapel Hill, Cary, Apex, Morrisville, Carrboro, Wake Forest, Holly Springs, Garner, Fuquay-Varina, Hillsborough, Pittsboro, Knightdale, Rolesville, Wendell, Clayton, Zebulon, RTP) and anything within 40 km of 35.87, -78.80.
+
+The other 25 metros are the largest US metropolitan areas by the Census 2023 estimates. An account belongs to the nearest metro centre within that metro's radius.
+
+| Metro | Ids in the rotation (five a day, so each comes round every five days) |
+|---|---|
+| Day 0 | new-york, los-angeles, chicago, dallas, houston |
+| Day 1 | atlanta, washington, philadelphia, miami, phoenix |
+| Day 2 | boston, riverside, bay-area, detroit, seattle |
+| Day 3 | minneapolis, tampa, san-diego, denver, orlando |
+| Day 4 | charlotte, baltimore, st-louis, san-antonio, austin |
+
+`node ingest/roster.js --rotation [YYYY-MM-DD]` prints the day's five metros. The day number is the count of days since 1970-01-01, modulo 5.
+
+## Lifecycle
+
+**How an account enters.** Every `--seed`, `--plan`, `--check` and `--apply` first syncs the roster from these sources, so the roster grows with them. Nothing is ever removed.
+
+- Every account on `data/watchlist.json`, in every status. Hashtag finds, mentions, host lineups, finder organizers and shop handles join the watch list through their own paths and are on the roster the next day.
+- Every host in `data/hosts.json`.
+- Every brand in `data/sources.json`.
+- Every brand-socials record (`data/brand-socials.json`).
+- What `--check` finds: a host page that names a brand handle we do not know, and a market page's vendor roster. Both go to the watch list as candidates through `addCandidate`.
+- What the sweep proposes through `--apply`: roster rows, merged by handle. A new Instagram handle also joins the watch list as a candidate, `found_via: "sweep"`.
+
+A sync fills only blank fields and adds channels. A name, kind, note or channel set by hand stays as it was set.
+
+**How its status moves.** Where an account is on the watch list, its status is the watch's: `watching` becomes `active`, and `quiet`, `unreadable`, `dropped` and `candidate` keep their names. So the watch's rules move it: 90 days with no pop-up makes it quiet, "Invalid user id" makes it unreadable, and a dropped account keeps the watch's reason. A `hand.status` (with its why) wins over the watch's. A brand record with no social handle is `active`, or `dropped` when its source is inactive.
+
+**How it is checked.** Any row with a readable channel is due when that channel's last check is 20 hours old or more. A dropped row is due once every 30 days.
+
+`--plan` lists due rows with the Triangle first, then the longest unchecked (never-read first). Among rows checked equally long ago, the ones the watch cannot read through Graph come before Graph-readable active ones. Rows with no channel `--check` can read are listed apart: they are the sweep's work.
+
+`--check` reads every due Triangle row, then up to 150 more (`--accounts`, or the `ROSTER_ACCOUNTS_PER_RUN` env var).
+
+**How it leaves.** It does not. A dropped row stays, with its reason, and is checked monthly, so an account that comes back is seen.
+
+## What --check writes
+
+Every dated item a channel gives goes through the same pipeline as the watch (`ingest/lib/pipeline.js`):
+
+1. The extractor reads it, and `validate.js` decides its validation. Page and feed items are the finder's (`validated_by: "finder"`, `validated_from` set to the page). A relative day or a date range on a page is held.
+2. The publish gate writes every event to `data/events.json`: validated, or `validated: false` with its hold reason (the pages show it as unconfirmed; the map's pins do not).
+3. `via` is the finder that read it: ownsites, linktree, beacons, ics, mato, website or markets.
+
+A brand with a `data/sources.json` record is a matcha brand. Any other account's page line must say matcha, unless the account's own name or handle does. A host's lines must be a matcha pop-up that names its brand, and are credited to that brand.
+
+Events use the same source ids as the watch (a source's id, else the handle's slug, else `instagram:<brand>` for a host's credited vendor), so a page read here and a Graph read there give one event, not two. No images are downloaded.
+
+`--check` updates each channel's `last_checked` and `last_status`, plus `events_found` and `last_event_found`. Outside the daily run it waits for a running watch (five minutes) and a running daily run (an hour), then holds `.cache/daily.lock`, so the hourly watch skips while it writes.
+
+## What --apply takes
+
+The sweep writes one JSON file per run:
+
+```json
+{
+  "date": "2026-12-05",
+  "metros": ["triangle", "atlanta"],
+  "checked": ["saikomatchahouse", "..."],
+  "roster": [{"handle": "trianglepopup", "name": "Triangle Pop-Up", "kind": "organizer", "city": "Raleigh", "state": "NC",
+              "how_found": "market page", "found_from": "https://www.trianglepopup.com/events",
+              "channels": {"venue_page": "https://www.trianglepopup.com/events", "mato": "https://ma.to/venue/trianglepopup",
+                           "luma": {"url": "https://luma.com/x", "ics": "https://api.lu.ma/ics/get?entity=calendar&id=cal-..."}},
+              "notes": "why it belongs"}],
+  "candidates": [{"handle": "somebrand", "found_from": "https://...", "notes": "named on the vendor list"}],
+  "events": [{"brand": "Matcha Co", "handle": "matchaco", "title": "optional", "start": "2026-12-12T11:00:00-05:00",
+              "end": "2026-12-12T16:00:00-05:00", "venue": "Raleigh Iron Works", "address": "1101 E Whitaker Mill Rd",
+              "city": "Raleigh", "state": "NC", "source_url": "https://www.trianglepopup.com/events",
+              "quote": "Holiday Market at Raleigh Iron Works, Saturday Dec 12, 11am to 4pm",
+              "validated_by": "sweep", "validated_from": "https://www.trianglepopup.com/events"}],
+  "holes": ["free text: the biggest gaps the sweep saw"]
+}
+```
+
+`--apply` works through the file in this order:
+
+1. It takes the lock as `--check` does. If a daily run still holds the lock after an hour, it writes nothing and exits non-zero.
+2. It merges the rows (no duplicate handles) and adds new Instagram handles and the file's candidates to the watch list as candidates.
+3. It writes every event through the pipeline. `validate.js` decides the validation: a hand entry citing a page is `manual`, and a pasted social post is held. On top of that, the quoted line must print the event's day and name its venue or street. If it does not, the row is still written, as `validated: false` with the hold "the quoted line does not print <day>" or "does not name the place". A row with no start or no state cannot be written; it is listed as rejected in the sweep file.
+4. It writes `data/sweeps/<date>.json` (`{date, runs: [...]}`: what was applied and each event's result).
+5. It appends one line to `data/sweeps/log.md`: date, metros, accounts checked, new accounts, new candidates, and events validated and unconfirmed.
+
+## The daily run
+
+`roster-check` is the step after `watch` and before `ingest` in `ingest/daily.js`. It runs `node ingest/roster.js --check all` as a child with `MATCHA_NO_MODEL=1` and no model key, and it is soft: a failure is recorded and the run goes on.
+
+`data/roster.json` and `data/sweeps` are in `COMMIT_PATHS`. The pull step (`tools/sync-checkout.js`) unions a dirty `data/roster.json` and `data/sweeps/<date>.json` (plain union) and `data/sweeps/log.md` (line union) instead of stopping on them.
+
+## Commands
+
+```
+node ingest/roster.js --seed                     # sync and write data/roster.json
+node ingest/roster.js --plan triangle            # today's check list for a metro (or all)
+node ingest/roster.js --check triangle --from 2026-12-05 --to 2026-12-13
+node ingest/roster.js --apply sweep.json         # the sweep's proposals
+node ingest/roster.js --rotation 2026-12-05      # the sweep's five metros that day
+```

@@ -26,8 +26,18 @@ export function stateKind(f) {
   const fixed = { "data/events.json": "events", "data/watchlist.json": "watchlist", "data/geocache.json": "geocache", "data/tavily-budget.json": "budget", "data/shops.json": "shops", "data/sources.json": "sources", "tools/brand/outbox/history.json": "plain" };
   if (fixed[f]) return fixed[f];
   if (/^data\/review\/[^/]+\.json$/.test(f)) return "review";
+  // The roster sweep's files (ingest/roster.js --apply, docs/ROSTER.md): a day's apply record is a plain union; the log is a line union.
+  if (/^data\/sweeps\/[^/]+\.json$/.test(f)) return "plain";
+  if (f === "data/sweeps/log.md") return "lines";
   if (/^data\/[^/]+\.json$/.test(f)) return "plain";
   return null;
+}
+// An append-only log: origin/main's lines, then ours that it lacks, in our order.
+export function linesUnion(ours, theirs) {
+  const t = String(theirs).replace(/\r\n/g, "\n").replace(/\n*$/, "\n");
+  const have = new Set(t.split("\n"));
+  const extra = String(ours).replace(/\r\n/g, "\n").split("\n").filter((l) => l && !have.has(l));
+  return t + (extra.length ? extra.join("\n") + "\n" : "");
 }
 export const classify = (f) => (GENERATED.test(f) ? "generated" : stateKind(f) ? "state" : "blocked");
 
@@ -103,7 +113,9 @@ export function sync({ cwd = process.cwd(), dry = false, log = console.log } = {
       const theirsFile = path.join(keep, ".theirs", p), outFile = path.join(keep, ".merged", p);
       fs.mkdirSync(path.dirname(theirsFile), { recursive: true }); fs.mkdirSync(path.dirname(outFile), { recursive: true });
       fs.writeFileSync(theirsFile, theirsText);
-      if (k === "plain") {
+      if (k === "lines") {
+        fs.writeFileSync(outFile, linesUnion(fs.readFileSync(oursFile, "utf8"), theirsText));
+      } else if (k === "plain") {
         fs.writeFileSync(outFile, JSON.stringify(plainUnion(JSON.parse(fs.readFileSync(oursFile, "utf8")), JSON.parse(theirsText)), null, 1) + "\n");
       } else {
         const r = spawnSync(process.execPath, [MERGE_STATE, k, oursFile, theirsFile, outFile], { encoding: "utf8" });
