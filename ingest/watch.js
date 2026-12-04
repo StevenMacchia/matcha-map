@@ -34,6 +34,7 @@ import graph, { creds, createRate, probeUsage, USAGE_CLEAR, OWN_HANDLE } from ".
 import { brandOf } from "./lib/names.js";
 import { buildBrands, writeBrands } from "./lib/enrich/brands.js";
 import { readLock, acquire } from "./lib/runlock.js";
+import { openSample, addCounts } from "./lib/ocr-sample.js";
 
 const ADAPTERS = [mato, luma, eventbrite, marketspread, ics, website, manual];
 const pad = (s, n) => String(s).padEnd(n).slice(0, n);
@@ -135,7 +136,8 @@ async function main() {
   if (counted.skip) info(skipLine(counted));
   const allowance = counted.allowance;
   const room = counted.room;
-  const ctx = { fetcher, now, env, rate: counted };
+  // The local OCR sample (.cache/ocr-posts.jsonl, 14 days): pictures read before are replayed, not read again; one writer a run.
+  const ctx = { fetcher, now, env, rate: counted, ocrSample: dry ? null : openSample(undefined, now) };
   const stat = { instagram: { checked: 0, posts: 0, events: 0, credits: 0 }, tiktok: { checked: 0, posts: 0, events: 0, credits: 0 } };
   const sourceIds = new Set(sources.map((s) => s.id));
 
@@ -257,7 +259,7 @@ async function main() {
     // Hashtags take a small share of the run (HASHTAG_SHARE calls) while the never-read backlog is large; accounts get the rest. The share is
     // counted from where the fast lane left off, so the fast lane does not shrink it; the allowance caps both.
     const hashCap = hashtagBudget(wlib.graphBacklog(wl.accounts, now), RUN_CALLS);
-    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < Math.min(allowance, fastSpent + hashCap), wl, sources, events: readEvents(), dry });
+    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < Math.min(allowance, fastSpent + hashCap), wl, sources, events: readEvents(), dry, ocrSample: ctx.ocrSample });
     tagStats = h.stats;
     candidates.push(...h.candidates);
     for (const a of h.accounts) if (wlib.addCandidate(wl, { handle: a.handle, found_via: a.found_via, found_from: a.found_from, notes: a.evidence, guess: a.guess }, now)) knownHandles.add(a.handle.toLowerCase());
@@ -275,7 +277,9 @@ async function main() {
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
   info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
-  if (ctx.postOcr) { const o = ctx.postOcr.stats; info(`post pictures (OCR): ${o.considered} pop-up posts with a picture to read (no date in the caption, or a menu it points at), ${o.read} read, ${o.dated} dated from the picture, ${o.menus} gave the pop-up its drinks, ${o.failed} failed, ${o.capped} over the run cap${o.unavailable ? `, ${o.unavailable} not read (tesseract.js not installed: npm install)` : ""}, ${Math.round(o.ms / 1000)} s`); }
+  if (ctx.postOcr) { const o = ctx.postOcr.stats; info(`post pictures (OCR): ${o.considered} picture posts, ${o.images} pictures (${o.read} read now, ${o.cached} from the sample), ${o.text} printed text, ${o.dated} a date, ${o.timed} a time, ${o.places} a place, ${o.brands} the brand, ${o.menus} drinks; ${o.failed} failed, ${o.capped} over the run cap${o.unavailable ? `, ${o.unavailable} not read (tesseract.js not installed: npm install)` : ""}, ${Math.round(o.ms / 1000)} s`); }
+  if (tagStats?.ocr) { const o = tagStats.ocr; info(`hashtag pictures (OCR): ${o.images} pictures (${o.read} read now, ${o.cached} from the sample), ${o.text} printed text, ${o.dated} a date, ${o.places} a place, ${o.brands} the brand; ${o.failed} failed, ${o.capped} over the run cap, ${Math.round(o.ms / 1000)} s`); }
+  if (!dry && ctx.ocrSample) { ctx.ocrSample.save(); addCounts(ctx.postOcr?.stats?.byFrom, { now }); }
   if (igOn && !noFetch) { counted.finish(); info(usageLine(counted, rate)); }
   // Our own Instagram id is gone: no account was read. Say so loudly and exit non-zero so the daily report lists "watch" under Failures
   // (2026-11-26 to 2026-11-29 this went by as "Failures: none" while no post was read for five days).

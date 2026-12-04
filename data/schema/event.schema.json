@@ -489,7 +489,7 @@
         "read_from": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Where a hashtag read's date and place came from (ingest/lib/hashtags.js settle, since 2026-12-04): whose words the post is (the brand's own announcement, a host's own post, or a hashtag sighting), how the date was read (explicit, or relative to the post's day in posted), and where the place came from (a printed street, a known host on data/hosts.json, a shop on data/shops.json, a venue named in the caption, or only a city). Absent on every other event.",
+          "description": "Where an event's date, time, place and brand came from. A hashtag read (ingest/lib/hashtags.js settle, since 2026-12-04): whose words the post is (the brand's own announcement, a host's own post, or a hashtag sighting), how the date was read (explicit, or relative to the post's day in posted), and where the place came from (a printed street, a known host on data/hosts.json, a shop on data/shops.json, a venue named in the caption, or only a city). A post whose pictures were read (ingest/lib/pipeline.js, ocr-yield lane, since 2026-12-05) adds date_on (the flyer or the caption printed the date), time (flyer, caption or null), place (flyer street, flyer venue, flyer host, flyer city, or as above) and brand (the posting account, and whether the flyer prints it). Absent on every other event.",
           "properties": {
             "owner": {
               "type": "string",
@@ -523,8 +523,65 @@
                 "city",
                 "tag",
                 "tag-state",
-                "home"
+                "home",
+                "flyer street",
+                "flyer venue",
+                "flyer host",
+                "flyer city"
               ]
+            },
+            "date_on": {
+              "type": "string",
+              "enum": [
+                "flyer",
+                "caption"
+              ]
+            },
+            "time": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "flyer",
+                "caption",
+                null
+              ]
+            },
+            "brand": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        },
+        "flyer": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What the post's flyer adds (ingest/lib/flyer.js, ocr-yield lane, since 2026-12-05), read from the post's pictures in memory (the picture itself is never kept): notes the flyer prints (while supplies last, first come first served, free entry, RSVP, limited spots, cash only, card only), collaborator handles it prints (not the brand's own, not the venue's), and the rows that printed this event's date, time and place, as read. Absent when no picture was read or it printed none of these.",
+          "properties": {
+            "notes": {
+              "type": "array",
+              "maxItems": 4,
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              }
+            },
+            "collaborators": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9._]{2,30}$"
+              }
+            },
+            "rows": {
+              "type": "array",
+              "maxItems": 6,
+              "items": {
+                "type": "string",
+                "maxLength": 120
+              }
             }
           }
         }

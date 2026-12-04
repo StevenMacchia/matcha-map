@@ -5,7 +5,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import igAdapter from "../ingest/adapters/instagram-graph.js";
-import { postOcrReason, createPostOcr, ocrAvailable } from "../ingest/lib/ocr.js";
+import { postOcrReason, createPostOcr, ocrAvailable, DATE_AND_MENU, CAPTION_DATED, MENU_ONLY, RECAP_POST } from "../ingest/lib/ocr.js";
 import { findDates } from "../ingest/lib/extract.js";
 
 const FLYER = fs.readFileSync("test/fixtures/ocr/slc-matcha-event-date.jpg");
@@ -13,14 +13,16 @@ const NOW = new Date("2026-07-25T12:00:00Z");
 const ref = { y: 2026, mo: 7, d: 20 };
 const post = (caption, extra = {}) => ({ source_url: "https://www.instagram.com/p/DSLC1/", text: caption, published_at: "2026-07-20T18:00:00+0000", handle: "brandhandle", media_type: "IMAGE", image_url: "https://scontent.cdninstagram.example/flyer.jpg", posts: {}, ...extra });
 
+// Since 2026-12-05 (ocr-yield lane) every picture post is read: the caption only decides what the picture's date may do.
 test("which post pictures are read", () => {
   const at = { now: NOW, ref };
-  assert.ok(postOcrReason(post("Our first SLC matcha pop-up! Details on the flyer"), at));
-  assert.ok(postOcrReason(post("Catch us at Long An Market this weekend"), at)); // a relative day: the picture may print the date
-  assert.equal(postOcrReason(post("Pop-up Aug 9, 11am-4pm at Long An Market"), at), null); // the caption names the date
-  assert.equal(postOcrReason(post("Thank you everyone for coming to the pop-up!"), at), null); // a recap
-  assert.equal(postOcrReason(post("Matcha latte weather"), at), null); // not about a pop-up
+  assert.equal(postOcrReason(post("Our first SLC matcha pop-up! Details on the flyer"), at), DATE_AND_MENU);
+  assert.equal(postOcrReason(post("Catch us at Long An Market this weekend"), at), DATE_AND_MENU); // a relative day: the picture may print the date
+  assert.equal(postOcrReason(post("Pop-up Aug 9, 11am-4pm at Long An Market"), at), CAPTION_DATED); // read for its time, place and drinks; the date stays the caption's
+  assert.equal(postOcrReason(post("Thank you everyone for coming to the pop-up!"), at), RECAP_POST); // read; its dates are never used
+  assert.equal(postOcrReason(post("see flyer"), at), DATE_AND_MENU); // no pop-up word at all: the flyer may say everything
   assert.equal(postOcrReason(post("Pop-up! See flyer", { image_url: null }), at), null); // the light read has no picture
+  assert.equal(postOcrReason(post("Pop-up! See flyer", { media_type: "VIDEO" }), at), null); // a video: only a frame
   assert.equal(postOcrReason(post("Pop-up! See flyer", { published_at: "2026-05-01T00:00:00+0000" }), at), null); // too old
 });
 
@@ -55,14 +57,14 @@ test("the full read: the flyer's date becomes raw.ocr_text with validation ocr, 
   assert.deepEqual(ctx.postOcr.stats.dated, 1);
 });
 
-test("no picture is read for a caption with a date, for the light read, or with WATCH_OCR=0", async () => {
-  for (const [caption, opts, env] of [["Pop-up Aug 9, 11am-4pm at Long An Market", {}, {}], ["Pop-up! Details on the flyer", { light: true }, {}], ["Pop-up! Details on the flyer", {}, { WATCH_OCR: "0" }]]) {
+test("no picture is read for the light read or with WATCH_OCR=0; a dated caption's picture is read but its date stays the caption's", { skip: !ocrAvailable() && "tesseract.js not installed" }, async () => {
+  for (const [caption, opts, env, images] of [["Pop-up Aug 9, 11am-4pm at Long An Market", {}, {}, 1], ["Pop-up! Details on the flyer", { light: true }, {}, 0], ["Pop-up! Details on the flyer", {}, { WATCH_OCR: "0" }, 0]]) {
     const { calls, ctx } = harness(caption, opts);
     Object.assign(ctx.env, env);
     const items = await igAdapter.fetch({ instagram: "brandhandle", ...(opts.light ? { graph_light: true } : {}) }, ctx);
     await ctx.postOcr.close();
     assert.equal(calls.graph, 1);
-    assert.equal(calls.image, 0, caption);
+    assert.equal(calls.image, images, caption);
     assert.equal(items[0].validation, undefined);
   }
 });
@@ -97,8 +99,9 @@ function drinksHarness(caption) {
 test("which dated posts are read for their drinks", () => {
   const at = { now: NOW, ref };
   assert.ok(postOcrReason(post("Pop-up Aug 9 at Long An Market! Menu on the last slide"), at)); // dated, points at a menu it does not list
-  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market! Menu: strawberry matcha, ube latte"), at), null); // the caption lists it
-  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market, 11am-4pm"), at), null); // no menu pointer
+  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market! Menu on the last slide"), at), MENU_ONLY);
+  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market! Menu: strawberry matcha, ube latte"), at), CAPTION_DATED); // the caption lists it
+  assert.equal(postOcrReason(post("Pop-up Aug 9 at Long An Market, 11am-4pm"), at), CAPTION_DATED); // no menu pointer
 });
 
 test("a dated caption that points at the menu: the picture's drinks become raw.ocr_menu, the date stays the caption's", { skip: !ocrAvailable() && "tesseract.js not installed" }, async () => {

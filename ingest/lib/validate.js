@@ -40,6 +40,7 @@ export const HOLD = {
   noUrl: "no evidence URL",
   paste: "pasted text of a social post (not read from the post itself: a submitter could type anything)",
   ocrUnchecked: "date read from the picture without passing the OCR checks",
+  ocrPlace: "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
   pageFlag: "page item without the explicit-date reader's noRelative flag",
   captionNoDate: "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
   notPublic: "not open to the public",
@@ -113,7 +114,12 @@ export function validationFor(raw = {}, source = {}, c = {}) {
     }
     if (!isUrl(raw.source_url)) return { hold: HOLD.noUrl };
     if (c.range) return { hold: HOLD.range };
-    return { ...makeValidation("ocr", raw.source_url, ocrRow(raw, day, c.tz)), hold: null };
+    // A date and a place must both be printed (ocr-yield lane, 2026-12-05): a flyer that dates the post but names no venue and no street,
+    // with a caption that names none either, is an unconfirmed row, not a pin at the account's home city.
+    if (!String(c.venue || "").trim() && !String(c.address || "").trim()) return { hold: HOLD.ocrPlace };
+    // A relative day on the flyer ("THIS SATURDAY") is quoted with the post's day it was read against: "this Saturday (posted 2026-12-03)".
+    const quote = (raw.ocr?.quotes && raw.ocr.quotes[day]) || ocrRow(raw, day, c.tz);
+    return { ...makeValidation("ocr", raw.source_url, quote), hold: null };
   }
   const { kind, from } = kindFor(raw, source);
   const no = (why) => ({ hold: why });

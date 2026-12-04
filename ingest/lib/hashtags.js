@@ -29,6 +29,7 @@ import { prettyHandle } from "./names.js";
 import { slug, loadHosts } from "./watchlist.js";
 import { warn, info } from "./log.js";
 import { createPostOcr, hashtagOcrReason } from "./ocr.js";
+import { openSample, addCounts } from "./ocr-sample.js";
 
 export const FILE = "data/hashtags.json";
 const HOUR = 3600000, DAY = 86400000, WEEK = 7 * DAY;
@@ -872,7 +873,7 @@ export function settle(cands, { now, placeFrom, item = null }) {
     if (SOFT_PLACE.has(placeFrom)) conf = "unsure";
     if (CONF.indexOf(c.confidence) < CONF.indexOf(conf)) conf = c.confidence;
     const o = { ...c, confidence: conf, title: hasMatcha(c.title) ? c.title : c.title.replace(/ pop-up/, " matcha pop-up") };
-    if (item) o.read_from = readFrom(o, item);
+    if (item) { const r = readFrom(o, item); o.read_from = c.read_from ? { ...c.read_from, ...r, ...(/^flyer/.test(c.read_from.place || "") ? { place: c.read_from.place } : {}) } : r; }
     out.push(o);
   }
   return out;
@@ -916,8 +917,12 @@ export function appendSample(file, rows, now = new Date()) {
 //  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
 //  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
 // The share of the post-picture caps the harvest may spend (ingest/lib/ocr.js POST_OCR is the account reads'): one picture a post.
-export const HASHTAG_OCR = { perRun: 10, runMs: 60000, perAccount: 1 };
-export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr, shops, record } = {}) {
+// Since 2026-12-05 (ocr-yield lane) every matcha photo post is read, not only the ones the caption already places and credits, and a picture
+// read before is replayed from the local sample (.cache/ocr-posts.jsonl), so a tag read every 6 h reads only its new posts.
+export const HASHTAG_OCR = { perRun: 30, runMs: 90000, perAccount: 1 };
+// What a post's picture read leaves on a raw item (ingest/lib/ocr.js applyFlyer).
+const OCR_KEYS = ["ocr_fields", "ocr_text", "ocr_place", "ocr_menu", "validation", "ocr", "ocr_stage"];
+export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr, shops, record, ocrSample: sharedSample } = {}) {
   const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {}, own: 0, validated: 0, unconfirmed: 0, again: 0 };
   const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
   const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
@@ -933,7 +938,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   // The local record of what each tag read (record: {seenFile, postsFile}; the real config file gets .cache/, a test's none unless given):
   // which posts a tag has already shown (a post under a tag is in recent_media for a day and read every HARVEST_GAP_HOURS, so most of a
   // tag's "posts" are the same posts again) and each fresh post's caption and stage, for ingest/hashtag-funnel.js to replay offline.
-  const rec = record !== undefined ? record : file === FILE ? { seenFile: ".cache/hashtag-seen.json", postsFile: ".cache/hashtag-posts.jsonl" } : null;
+  const rec = record !== undefined ? record : file === FILE ? { seenFile: ".cache/hashtag-seen.json", postsFile: ".cache/hashtag-posts.jsonl", ocrFile: ".cache/ocr-posts.jsonl" } : null;
   const tagSeen = rec?.seenFile ? readSeen(rec.seenFile, now) : null;
   const sample = [];
   // Posts already attached to an event of a real source: that brand's own read owns them.
@@ -941,7 +946,11 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   const seen = new Set(), candidates = [], accounts = [], added = new Set();
   // Post pictures (ocr-menus lane, round 4): read inside the posts this harvest already has (media_url from recent_media and top_media), never
   // a Graph call. postOcr: null turns it off, or a createPostOcr to share; WATCH_OCR=0 turns it off too.
-  const hashOcr = postOcr === null || env.WATCH_OCR === "0" ? null : postOcr || createPostOcr({ http: imageHttp, now: () => new Date(now), limits: HASHTAG_OCR });
+  // ocrSample: the watch's own (one file, one writer a run); a harvest run on its own opens and saves its own.
+  const ocrSample = sharedSample !== undefined ? sharedSample : rec?.ocrFile && !postOcr ? openSample(rec.ocrFile, now) : null;
+  // Made here only for the real config (the watch's run) or when the caller hands an image fetcher; a test's harvest over a recorded answer
+  // never fetches the CDN addresses it holds.
+  const hashOcr = postOcr === null || env.WATCH_OCR === "0" ? null : postOcr || (file === FILE || imageHttp !== fetch ? createPostOcr({ http: imageHttp, now: () => new Date(now), limits: HASHTAG_OCR, sample: ocrSample }) : null);
 
   for (const tag of plan) {
     if (!room()) break;
@@ -990,7 +999,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       const note = (k) => { if (!again) stage(k); if (rec?.postsFile && !again) sample.push({ at: new Date(now).toISOString(), tag, permalink: p.permalink, timestamp: p.timestamp || null, media_type: p.media_type || null, caption: String(p.caption || "").slice(0, 2200), stage: k }); };
       if (owned.has(sc)) { note("on a brand-read event"); continue; }
       funnel.posts++;
-      const a = analyze({ ...p, image_url: pictureOf(p) }, tag, ctx);
+      let a = analyze({ ...p, image_url: pictureOf(p) }, tag, ctx);
       if (a.matcha) funnel.matcha++;
       for (const r of a.rejects) if (!known.has(r.token)) { funnel.proposed++; no(r.why); }
       if (a.who) {
@@ -1004,14 +1013,39 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
         }
       }
       if (a.place) funnel.place++;
+      // OCR stages per tag (ocr-yield lane): pictures read, and what they printed.
+      const ocrStages = (raw) => { const o = raw?.ocr_stage; if (!o || again) return; stage("ocr read"); for (const k of ["text", "date", "time", "place", "brand", "menu"]) if (o[k]) stage(`ocr ${k}`); };
+      let flyerOpened = false;
+      // A matcha photo post the caption alone cannot place or credit: its pictures are read and the post looked at again with the flyer's
+      // rows after the caption. A brand found only on the flyer must be an account we already know (the watch list, sources).
+      if (!a.item && a.matcha && hashOcr && pictureOf(p) && p.permalink && !pastNote(p.caption || "")) {
+        const tmp = { source_url: p.permalink, text: p.caption || "", published_at: p.timestamp, media_type: p.media_type || null, image_url: pictureOf(p), posts: { instagram: p.permalink } };
+        await hashOcr.apply([tmp], {}, { from: `tag:${tag}`, account: null }).catch(() => {});
+        ocrStages(tmp);
+        const rows = tmp.ocr_fields?.rows || [];
+        if (rows.length) {
+          const a2 = analyze({ ...p, caption: `${p.caption || ""}\n${rows.map((r) => r.text).join("\n")}`, image_url: pictureOf(p) }, tag, ctx);
+          const h2 = String(a2.who?.handle || a2.who?.candidate?.handle || "").toLowerCase();
+          const credited = !!a.who || (h2 && (known.has(h2) || ctx.brands?.has(h2)));
+          if (a2.item && credited) {
+            for (const k of OCR_KEYS) if (tmp[k] !== undefined) a2.item.raw[k] = tmp[k];
+            a2.item.raw.text = p.caption || ""; // the caption as posted; the flyer's rows ride on raw.ocr_*
+            a = a2; flyerOpened = true;
+            if (!again) stage("ocr placed or credited the post");
+          } else if (a2.item && !again) stage("ocr: brand only on the flyer, not a known account");
+        }
+      }
       if (!a.item) { note(postStage(a, p)); continue; }
       if (a.owner) funnel.own++;
       // A post whose caption names no date, or whose place came from a hashtag or the account's home: its picture's date, place and drinks
       // (raw.ocr_text, raw.ocr, raw.validation "ocr" only for a date the picture prints; raw.ocr_place; raw.ocr_menu). Video posts carry no
       // picture here (hashtag media has no thumbnail field), so only photos and carousels are read.
-      if (hashOcr) {
+      if (hashOcr && !flyerOpened) {
         const placeSoft = SOFT_PLACE.has(a.item.placeFrom);
-        await hashOcr.apply([a.item.raw], { home_city: a.item.source.home_city, home_state: a.item.source.home_state }, { reasonOf: (it, o) => hashtagOcrReason(it, { ...o, placeSoft }) }).catch(() => {});
+        // The posting account is known only for the brand's own post; a sighting's brand is matched on the flyer against known accounts.
+        const account = a.owner?.by === "brand" ? { handle: a.item.source.instagram, name: a.item.source.brand } : null;
+        await hashOcr.apply([a.item.raw], { home_city: a.item.source.home_city, home_state: a.item.source.home_state }, { reasonOf: (it, o) => hashtagOcrReason(it, { ...o, placeSoft }), from: `tag:${tag}`, account }).catch(() => {});
+        ocrStages(a.item.raw);
       }
       const { candidates: cs } = await processItems([a.item.raw], a.item.source, { now, handle: a.item.source.instagram });
       if (!cs.length) { note("no date"); continue; }
@@ -1019,6 +1053,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       const good = settle(cs, { now, placeFrom: a.item.placeFrom, item: a.item });
       if (!good.length) { note("date passed"); continue; }
       const ok = good.some((x) => x.validated_by);
+      if (!again && good.some((x) => x.validated_by === "ocr")) stage("ocr validated");
       note(ok ? "validated" : "unconfirmed");
       if (ok) funnel.validated++; else funnel.unconfirmed++;
       kept++; funnel.kept++;
@@ -1029,6 +1064,8 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
     stats.kept += kept;
   }
   if (hashOcr) { await hashOcr.close(); stats.ocr = hashOcr.stats; }
+  if (!dry && ocrSample && sharedSample === undefined) { ocrSample.save(); addCounts(hashOcr?.stats?.byFrom); }
+  else if (!dry && sharedSample) addCounts(hashOcr?.stats?.byFrom);
   if (!dry && rec) { if (tagSeen) writeSeen(rec.seenFile, tagSeen); if (rec.postsFile) appendSample(rec.postsFile, sample, now); }
   if (!dry) saveConfig(cfg, file);
   info(`hashtags: ${stats.tags} read, ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);

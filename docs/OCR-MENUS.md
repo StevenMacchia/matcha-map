@@ -223,3 +223,57 @@ So on the next harvest of their tags, 1 post (Matcha House, 2 rows) is surely in
 - Event menus: `raw.ocr_menu` and `data/menus-events.json` wait on the pipeline and the event writer (validation-gate). No finder flyer printed a drink list on 2026-12-01; menu slides on brand posts are the likelier source.
 - Shop cards: the 43 shop menus read in rung 3 show after `npm run menus` in the main checkout.
 - Weak spots worth a rule if they show up again: dense boards with an M and an L price per drink (Matcha Cafe Maiko), script fonts, a stray date next to a two-digit year ("2/05" beside "12/05/26").
+
+## Round 5: every post picture, field by field (ocr-yield lane, 2026-12-05)
+
+Steven, 2026-12-05: "also do your best with OCR on the instagram posts that you see these on to give more info / names / times / locations etc." Read as: OCR every picture the Graph API already hands the watch and the hashtag reader, in memory from the media URL it returned; keep the text, never the picture; no browser, no screenshot, no Meta page, no model.
+
+Code: `ingest/lib/ocr.js` (`createPostOcr`, `postOcrReason`, `FLYER_PLAN`, `cleanRow`/`usableRows`, `normalizeDates`, bands, `applyFlyer`), `ingest/lib/flyer.js` (the fields), `ingest/lib/ocr-sample.js` (the local sample), `ingest/ocr-funnel.js` (`npm run ocr:funnel`), `ingest/lib/pipeline.js` (hints, time fill, `read_from`, `flyer`), `ingest/lib/validate.js` (`HOLD.ocrPlace`), `ingest/lib/hashtags.js` (every matcha photo post, per-tag OCR stages), `ingest/adapters/instagram-graph.js` (carousel children). Tests: `test/ocr-flyers.test.js` with twelve composed flyers in `test/fixtures/ocr/flyers/` (`tools/ocr-flyer-fixtures.js`; made-up names and streets, no Instagram picture).
+
+### What was there (audit)
+
+- Account posts: only the full business_discovery read, only posts whose caption read as a pop-up (`FLYER_HINT`) and printed no explicit date, first picture only (`MEDIA_FULL` asked for no children), 3 an account, 15 and 120 s a run. Hashtag posts: only posts the caption already credited and placed, 1 picture, 10 and 60 s a run.
+- Engine: tesseract.js, English `4.0.0_best_int`, psm 11, grey then blue then negative, stop at the first date; a row was used only at 80 or better as a whole, so a date read at 95 beside a flourish read at 40 was dropped.
+- Kept: the date (`raw.ocr.dates`, validation `ocr`), one place line (`raw.ocr_place`), three or more drinks (`raw.ocr_menu`). No time, no venue name, no brand, nothing for a dated caption, and nothing remembered between runs: the same pictures were read again every hour (live log: 346 posts eligible, 7 read, 144 s).
+- A crash: the reader's idle timer from one account could close the worker inside the next account's read ("Cannot read properties of null (reading 'postMessage')", 18 times in the live `watch.log`, each one an hourly watch that died). Fixed: the timer is cleared when a read starts and never closes the reader under a read.
+
+### What changed
+
+- **Which pictures**: every picture post 30 days old or less, captions of any kind (a "see flyer" caption included), hashtag photo posts the caption cannot place or credit included (the post is looked at again with the flyer's rows; a brand found only on the flyer must be an account we know). Every photo of a carousel on the full read (`children{media_type,media_url}`; `WATCH_OCR_CHILDREN=0` drops it), at most 6 a post. Not read: videos (Graph gives a frame), posts with no picture address (the light read), hashtag carousels past their first picture (hashtag media give children as ids only).
+- **Read once**: every picture read goes to `.cache/ocr-posts.jsonl` (14 days, text, boxes and word confidences only); a picture in it is replayed, not fetched or read again. A run reads only new pictures.
+- **Caps**: account reads 60 pictures and 180 s a run, hashtag reads 30 and 90 s (they bind only on a backlog).
+- **Reading**: grey psm 11, grey psm 4, blue psm 11, negative psm 11, stopping once a date and a place are read; a picture whose first step reads no text goes on to the negative only. Rows that look like a date, time or street but read under 80 are cut out, upscaled and read again as one line (psm 7); the better read stays. Decoration is dropped word by word before a row is judged (a symbol-only word anywhere, a word of four characters or fewer at either end, read under 55); a real word is never dropped.
+- **Fields** (`flyer.js`), each with the row that printed it: dates (lists "Dec 3, 10 and 17", "Dec 12 & 13", ranges "12/12-12/13", "SAT DEC 12 | SUN DEC 13", "DEC12"; the printed weekday must agree, on the row or the row next to it; deadline and sale rows and vendor calls are not pop-up days); a relative day ("THIS SATURDAY") only when neither flyer nor caption prints a date, resolved against the post's own day and quoted "THIS SATURDAY (posted 2026-12-03)"; times and ranges ("11A - 3P"; "10-2" read 10am-2pm only on a dated flyer); the venue after "@ ", "at", "Location:", "Where:", a known host's name or handle, the name line over the street, a place-noun line on its own ("HOMEFLOUR MARKET"), or beside its date on a schedule row ("DEC 05 SEPHORA"); street, city and state; the brand (the posting account, or an account in sources, the watch list, the roster or the site's brands that the flyer names); collaborator handles; notes (while supplies last, first come first served, free entry, RSVP, cash only); drinks.
+- **Evidence**: a flyer that prints a date and a venue or street validates by `ocr` whatever the caption says; a flyer date with no printed place is an unconfirmed row with the reason `flyer prints a date but no place`. Every event read with a flyer carries `read_from` {date_on: flyer|caption, time: flyer|caption, place: flyer street|flyer venue|flyer host|flyer city|..., brand} and `flyer` {notes, collaborators, rows}.
+- **Counters**: per tag in `data/hashtags.json` `stats[tag].funnel` ("ocr read", "ocr text", "ocr date", "ocr time", "ocr place", "ocr brand", "ocr menu", "ocr validated", "ocr placed or credited the post"); per account and tag in `.cache/ocr-counts.json`; both printed by `npm run ocr:funnel`, which replays the whole funnel offline from the sample.
+
+### Measured on stored material (2026-12-04)
+
+No caption or media URL of a hashtag post was ever stored, so the measurement uses the 600 Graph media URLs in the watch list's `recent` rows (top three posts of each account the full read saw, captions cut to 80 characters) whose signed address had not expired: 262 reels (thumbnails, not read), 338 picture posts, 336 read (2 failed to download). Same pictures before and after, in memory.
+
+| Stage (picture posts, 30 days or less) | Before: today's gate | Before: old reader on every picture | After |
+|---|--:|--:|--:|
+| Pictures read | 70 | 312 | 312 |
+| Printed text | 53 | 216 | 257 |
+| A date | 21 | 63 | 64 |
+| A time | 19 | 64 | 81 |
+| A place | 14 | 43 | 62 |
+| The brand on the flyer | not read | not read | 62 |
+| Posts with an event | 35 | 97 | 98 |
+| Posts with an upcoming event validated by OCR | 13 | 37 (place not checked) | 26 |
+
+Events from all 312 picture posts (caption-only reading for the posts today's gate skips):
+
+| | Before | After |
+|---|--:|--:|
+| Events | 100 | 171 |
+| Validated | 85 (caption 49, ocr 35, finder 1) | 124 (caption 48, ocr 75, finder 1) |
+| Unconfirmed | 15 | 47 |
+| Upcoming validated | 61 (caption 38, ocr 22) | 97 (caption 36, ocr 59) |
+| Upcoming unconfirmed | 14 | 31 |
+| With a venue or street | 45 | 112 |
+| With a time | 37 | 117 |
+
+The after side's unconfirmed rows: 22 flyer dates with no printed place, 18 date ranges (three days or more), 8 dates the extractor read off a schedule that did not pass the picture checks. The old reader on every picture would validate 37 posts; 15 of those printed no venue or street anywhere, which the rule now holds.
+
+Time: 4.75 s a picture single-process (old reading 3.9 s), 0.1 s to download (30 pictures read both ways, one worker). Under 16 parallel readers the measurement ran 6.0 s on average (median 4.9, p90 10.5, max 60). Steady state for the hourly watch: the watch list's recent rows show about 80 new posts a day, 56% of them pictures, so roughly 2 new picture posts an hour (5 pictures with carousels), about 25 s a run; the first runs after deploy work through the backlog at the caps (180 s accounts, 90 s hashtags).
