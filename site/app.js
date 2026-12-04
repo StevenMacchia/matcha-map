@@ -727,8 +727,8 @@
     var all = keys.map(faceOf).filter(Boolean), withPic = all.filter(function (f) { return window.MatchaPins.src(f.photo); });
     return withPic.concat(all.filter(function (f) { return withPic.indexOf(f) < 0; })).slice(0, n);
   }
-  // The brand's picture (brands.json) inside its mochi, round and cropped to fill; the mochi face stays when there is none
-  // or the image fails. brands.json lands after the first pins, so brandsLanded() fills the ones already on the map.
+  // The brand's picture (brands-map.json) inside its mochi, round and cropped to fill; the mochi face stays when there is none
+  // or the image fails. brands-map.json lands after the first pins, so brandsLanded() fills the ones already on the map.
   // the brand's own copy on this site (picture_local, site/brand/<handle>/avatar.jpg) first, then the Instagram picture
   function brandPicUrl(it) {
     var b = it && it.data && brandsBy[String(it.data.instagram || "").replace(/^@/, "").toLowerCase()], P = window.MatchaPins;
@@ -1099,10 +1099,32 @@
       (phone ? "<p class=\"yphone\"><a href=\"tel:" + esc(phone) + "\">" + esc(phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3")) + "</a></p>" : "") +
       "<p class=\"ycredit muted\">Details from <a class=\"ywm\" href=\"" + esc(p.url) + "\" target=\"_blank\" rel=\"noopener\">Yelp</a></p></div></div>";
   }
+  function getData(u) { return window.mmJSON ? window.mmJSON(u) : fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
+  // The map loads data/brands-map.json (tools/slim-brands.js): every brand's handle and name, and for a brand pin what the pin
+  // and its list row show (picture, followers, kind, the short bio). A card that shows brand facts (bio, website, latest posts)
+  // waits for the brand's full record, one of BRAND_SHARDS files (data/brands/<n>.json), merged into the same record object, so
+  // cards.js (cards-app.js reads the same file through mmJSON) sees it too. data/brands.json stays whole for everything else.
+  var brandsP = null, BRAND_SHARDS = 32, brandShardP = {}, brandShardDone = {};
+  function brandShard(h) { var x = 0x811c9dc5; for (var i = 0; i < h.length; i++) { x ^= h.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x % BRAND_SHARDS; }
+  // null when the card can draw now (no handle, or its file is merged); else a promise that resolves once it is (or could not be fetched)
+  function brandWait(h) {
+    h = String(h || "").replace(/^@/, "").toLowerCase();
+    if (!h || !brandsP) return null;
+    var n = brandShard(h);
+    if (brandShardDone[n]) return null;
+    if (!brandShardP[n]) {
+      brandShardP[n] = Promise.all([brandsP, getData("data/brands/" + n + ".json").catch(function () { return { brands: {} }; })]).then(function (r) {
+        var full = (r[1] && r[1].brands) || {};
+        Object.keys(full).forEach(function (k) { var b = brandsBy[k]; if (b && full[k]) Object.assign(b, full[k]); });
+        brandShardDone[n] = 1;
+      });
+    }
+    return brandShardP[n];
+  }
+  function cardHandle(it) { return it.kind === "e" ? igHandle(it.data) : it.data.instagram; }
   function loadExtras() {
-    var get = function (u) { return window.mmJSON ? window.mmJSON(u) : fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); };
-    get("data/brands.json").then(function (d) { (d.brands || []).forEach(function (b) { if (b && b.handle) brandsBy[String(b.handle).toLowerCase()] = b; }); brandsLanded(); }).catch(function () { /* optional layer */ });
-    get("data/places.json").then(function (d) { (d.places || []).forEach(function (p) { if (p && p.key) placesBy[p.key] = p; }); }).catch(function () { /* optional layer */ });
+    brandsP = getData("data/brands-map.json").then(function (d) { (d.brands || []).forEach(function (b) { if (b && b.handle) brandsBy[String(b.handle).toLowerCase()] = b; }); brandsLanded(); }).catch(function () { /* optional layer */ });
+    getData("data/places.json").then(function (d) { (d.places || []).forEach(function (p) { if (p && p.key) placesBy[p.key] = p; }); }).catch(function () { /* optional layer */ });
   }
   // The card's actions: one primary, Share, then a single quiet row of text links (rung 35).
   function actsHTML(primary, share) {
@@ -1297,6 +1319,8 @@
     if (!it) return;
     if (!fullDone && fullP && it.kind === "e") { fullP.then(function () { showCard(key, focusIt); }); return; }
     if (it.kind === "s" && !it.data._d) { loadShopDetail(it).then(function () { showCard(key, focusIt); }); return; } // a shop's card waits for its details (one small file for its state)
+    var bw = brandWait(cardHandle(it)); // and a card with brand facts for its brand's full record (one small file, data/brands/<n>.json)
+    if (bw) { bw.then(function () { showCard(key, focusIt); labelSoon(); }); return; } // labels laid out again round the selected pin, as when the card opens at once
     // The desktop card is a MapLibre popup, which needs the real map: a deep link (?event=) that lands while the stand-in
     // is still up threw inside Popup.addTo (live, 2026-11-23). It waits for the real map; the stand-in hands the listener over.
     if (wide.matches && map.isPre) { map.once("load", function () { showCard(key, focusIt); }); return; }
@@ -1390,6 +1414,7 @@
     if (!it) return;
     if (it.kind === "s") widenShop(it); // a shop on a layer that is off: on for this visit (?shop=, search, Also nearby)
     if (it.kind === "b") widenBrandPins(true); // a brand row or card: its pin comes on for this visit
+    brandWait(cardHandle(it)); // the brand's full record starts now, so it is in by the time the move ends and the card opens
     var ae = document.activeElement;
     cardOpener = ae && ae.closest && ae.closest("#list") ? ae.getAttribute("data-key") : null;
     if (state.view === "list") setView("map");
@@ -2815,8 +2840,8 @@
   // Both are ES modules; a classic script loads them with import(). Either can be missing: the built-in card and the
   // zip-or-city field stay in place, so the site works the same without them.
   var artIndex = null;
-  function loadArt() {
-    if (!loadArt.p) loadArt.p = fetch("art/index.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (a) { artIndex = a; return a; });
+  function loadArt() { // through mmJSON (theme.js): cards-app.js asks for the same file, one download for both
+    if (!loadArt.p) loadArt.p = getData("art/index.json").catch(function () { return null; }).then(function (a) { artIndex = a; return a; });
     return loadArt.p;
   }
   function addCss(href) {

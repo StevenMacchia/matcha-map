@@ -52,7 +52,7 @@ export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "sit
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
 const PAGES_SCRIPT = `
 const u = (p) => import(${JSON.stringify(pathToFileURL(ROOT + path.sep).href)} + p);
-for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"]]) {
+for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/slim-brands.js", "writeSlimBrands"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"]]) {
   const m = await u(f); await m[fn](); console.log("ok " + f);
 }`;
 
