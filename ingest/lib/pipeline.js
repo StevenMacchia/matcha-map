@@ -1,7 +1,7 @@
 // Shared by `npm run ingest` and `npm run watch`: RawItems -> candidates, then dedupe, geocode, merge, write.
 import fs from "node:fs";
 import { endedOccurrences, readSeries } from "./series.js";
-import { extract, richFields, parseAddress } from "./extract.js";
+import { extract, richFields, parseAddress, findTime } from "./extract.js";
 import { STATES } from "./tz.js";
 import { downloadImages, pruneImages } from "./images.js";
 import { improve } from "./llm.js";
@@ -9,6 +9,8 @@ import { validationFor, gateEvents } from "./validate.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS, holdForReview, readOverridesFile } from "./write.js";
 import { readerOf, readerOfRaw } from "./validated.js";
+import { timeForDay, timeText } from "./flyer.js";
+import { zonedIso } from "./tz.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
@@ -28,6 +30,44 @@ export function ocrPlaceHints(line) {
   return null;
 }
 
+// The place a flyer prints (raw.ocr_fields, ingest/lib/flyer.js), as extract() place hints: its venue (a lead word, a known host, the name
+// line over the street), its street and its city. null when it prints none, and for a schedule (several dates and places: the extractor pairs
+// each date with its own place from the flyer's rows). withVenue: false leaves the venue to the caption.
+export function flyerHints(f, { withVenue = true } = {}) {
+  if (!f || typeof f !== "object" || f.multi) return null;
+  const o = {};
+  if (withVenue && f.venue?.name) o.venue = f.venue.name;
+  const street = f.address?.address || (f.venue?.how === "host" ? f.venue.address : null);
+  if (street) o.address = street;
+  const city = f.address?.city ? f.address : f.city?.city ? f.city : f.venue?.how === "host" && f.venue.city ? f.venue : null;
+  if (city?.city && STATES.includes(city.state)) { o.city = city.city; o.state = city.state; }
+  return Object.keys(o).length ? o : null;
+}
+const sameName = (a, b) => String(a || "").toLowerCase().replace(/[^a-z0-9]/g, "") === String(b || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// Where each field of an event read with a flyer came from (event.read_from, ocr-yield lane): the date (flyer or caption, with the
+// flyer's printed row), the time (flyer, caption, or none), the place (flyer street, flyer venue, flyer city, a known host on the flyer, or
+// the caption) and the brand (the posting account, printed on the flyer or not).
+function flyerReadFrom(c, raw0, f, { timeFromFlyer, placeFromFlyer }) {
+  const day = String(c.start).slice(0, 10);
+  const onFlyer = raw0.validation === "ocr" && Array.isArray(raw0.ocr?.dates) && raw0.ocr.dates.includes(day);
+  const place = placeFromFlyer ? (c.address && f.address ? "flyer street" : f.venue?.how === "host" ? "flyer host" : c.venue && (f.venue || f.dateVenues?.[day]) ? "flyer venue" : "flyer city")
+    : c.address ? "address" : c.venue ? "caption venue" : c.cityInferred ? "home" : "city";
+  return { ...(c.read_from || {}), date: c.date_from || null, date_on: onFlyer ? "flyer" : "caption", time: timeFromFlyer ? "flyer" : c.timed ? (findTime(String(raw0.text || "")) ? "caption" : "flyer") : null, place, ...(f.brand?.how ? { brand: String(f.brand.how).slice(0, 80) } : {}) };
+}
+// The flyer's extra detail for the event (event.flyer): notes ("while supplies last", "cash only", "RSVP"), collaborator handles, and the
+// rows that printed the date, the time and the place (at most 6), so the card and the event page can show more and a person can check.
+function flyerDetail(f, day) {
+  const d = (f.dates || []).find((x) => x.day === day);
+  const t = timeForDay(f, day);
+  const rows = [...new Set([d?.row, t?.row, f.venue?.row, f.address?.row, f.city?.row].filter(Boolean))].slice(0, 6).map((r) => String(r).slice(0, 120));
+  const o = {};
+  if (f.notes?.length) o.notes = f.notes.slice(0, 4);
+  if (f.collaborators?.length) o.collaborators = f.collaborators.slice(0, 6);
+  if (rows.length) o.rows = rows;
+  return Object.keys(o).length ? o : null;
+}
+
 // raw.ocr_menu in the event menu's shape, or [] (anything else is ignored).
 export const ocrMenuOf = (raw) => (Array.isArray(raw?.ocr_menu) ? [...new Set(raw.ocr_menu.filter((x) => typeof x === "string").map((x) => x.trim().toLowerCase()).filter((x) => x && x.length <= 40))].slice(0, 8) : []);
 
@@ -35,13 +75,51 @@ export const ocrMenuOf = (raw) => (Array.isArray(raw?.ocr_menu) ? [...new Set(ra
 export async function itemToCandidates(raw0, source, now, handle) {
   // A post whose picture was read (ocr-menus lane, ingest/lib/ocr.js: raw.validation "ocr", raw.ocr_text the trusted lines of the
   // picture) is read with its caption and those lines together; validate.js marks a date "ocr" only when raw.ocr.dates holds its day.
-  let raw = raw0.validation === "ocr" && raw0.ocr_text ? { ...raw0, text: [raw0.text, raw0.ocr_text].filter(Boolean).join("\n") } : raw0;
+  // Since 2026-12-05 the rows handed over are the flyer's date and time rows (raw.ocr_fields.extract; the whole flyer for a schedule), so the
+  // flyer's other words cannot become a venue; raw.ocr_text (all trusted rows) when an older item has no fields.
+  const fl = raw0.ocr_fields && typeof raw0.ocr_fields === "object" ? raw0.ocr_fields : null;
+  const flyerText = raw0.validation === "ocr" ? (fl ? fl.extract || raw0.ocr_text : raw0.ocr_text) : null;
+  let raw = flyerText ? { ...raw0, text: [raw0.text, flyerText].filter(Boolean).join("\n") } : raw0;
   let cands = extract(raw, { source, now });
+  // A venue the extractor found only in the flyer's date and time rows ("Riday" out of a misread "FRIDAY, DECEMBER 4") is not a place: the
+  // flyer's venue comes from its own reader (flyer.js), the caption's from the caption.
+  if (flyerText && fl && !fl.multi) {
+    const cap = String(raw0.text || "").toLowerCase();
+    cands = cands.map((c) => (c.venue && !cap.includes(String(c.venue).toLowerCase().replace(/^@/, "")) && !(fl.venue && sameName(c.venue, fl.venue.name)) ? { ...c, venue: "", title: String(c.title || "").replace(/ at .*$/, "") } : c));
+  }
   // The place the post's picture prints (raw.ocr_place, ocr-menus lane: the trusted line with a street, a grid address, "City, ST 12345"
   // or an @/at/location: venue), used only when the caption read gives no venue and no street: it becomes the place hint and the text is
   // read again. A hashtag post dated by its caption or picture then has its printed place (validate.js).
-  const ocrHints = raw0.ocr_place && cands.length && cands.every((c) => !String(c.venue || "").trim() && !String(c.address || "").trim()) ? ocrPlaceHints(raw0.ocr_place) : null;
+  // (ocr-yield lane) The flyer's fields (raw.ocr_fields) come first: venue, street and city, each from its own row; raw.ocr_place for an
+  // item read before them. When the caption names a venue but no street, the flyer's street and city join it if the flyer names no other venue.
+  const noPlace = cands.length && cands.every((c) => !String(c.venue || "").trim() && !String(c.address || "").trim());
+  const noStreet = cands.length && !noPlace && cands.every((c) => !String(c.address || "").trim()) && (!fl?.venue || cands.some((c) => sameName(c.venue, fl.venue.name)));
+  const ocrHints = noPlace ? (fl ? flyerHints(fl) : raw0.ocr_place ? ocrPlaceHints(raw0.ocr_place) : null) : noStreet ? flyerHints(fl, { withVenue: false }) : null;
+  const placeFromFlyer = !!ocrHints;
   if (ocrHints) { raw = { ...raw, hints: { ...(raw.hints || {}), ...ocrHints } }; cands = extract(raw, { source, now }); }
+  // A schedule row's own venue ("DEC 05 SEPHORA"): the day's place when the extractor read none for it.
+  const dayVenue = new Set();
+  if (fl?.dateVenues) cands = cands.map((c) => {
+    const v = fl.dateVenues[String(c.start).slice(0, 10)];
+    if (!v || String(c.venue || "").trim() || String(c.address || "").trim()) return c;
+    dayVenue.add(c.start);
+    const t = String(c.title || "");
+    return { ...c, venue: v.name, title: / pop-up$/.test(t) ? `${t} at ${v.name}`.slice(0, 120) : t };
+  });
+  // The time the flyer prints, for a day the extractor read with no time (a caption that names the day, a flyer that prints the hours on
+  // another row): that day's own time row, else the flyer's only time.
+  const timed = new Set();
+  if (fl) cands = cands.map((c) => {
+    if (!c.all_day || c.date_from === "hint") return c;
+    const day = String(c.start).slice(0, 10);
+    const t = timeForDay(fl, day);
+    if (!t?.start) return c;
+    const [y, mo, d] = day.split("-").map(Number);
+    const end = t.end ? zonedIso(c.tz, y, mo, d, t.end.h, t.end.mi) : null;
+    const start = zonedIso(c.tz, y, mo, d, t.start.h, t.start.mi);
+    timed.add(start);
+    return { ...c, start, end: end && end > start ? end : null, all_day: false, timed: true };
+  });
   const ruleDays = new Set(cands.map((c) => String(c.start).slice(0, 10)));
   cands = await improve(cands, raw, { now });
   // validated_by (ingest/lib/validate.js, docs/VALIDATION.md): what prints this date, or the reason it is held for a person.
@@ -56,10 +134,24 @@ export async function itemToCandidates(raw0, source, now, handle) {
   // The menu: the caption's own list first, then the drinks the post's picture prints (raw.ocr_menu, ocr-menus lane: lower case, at most
   // 8 names of at most 40 characters, set only when the picture's drinks passed its checks), then a model reading.
   const ocrMenu = ocrMenuOf(raw0);
-  const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || null, hours: rich.hours || c.hours || null, menu: rich.menu.length ? rich.menu : ocrMenu.length ? ocrMenu : c.llm_menu || [] });
+  // Hours: the caption's; else, when the flyer says "while supplies last", the event's own time with that note ("11am–3pm, while supplies
+  // last"; the card shows hours in place of the bare time). Pay: the caption's, else the flyer's ("cash only").
+  const clockOf = (iso) => { const m = /T(\d\d):(\d\d)/.exec(String(iso || "")); return m ? timeText({ start: { h: +m[1], mi: +m[2] } }).replace(/^from /, "") : null; };
+  const flyerHours = (c) => {
+    if (!fl || !(fl.notes || []).includes("while supplies last")) return null;
+    const span = c.all_day ? null : c.end ? `${clockOf(c.start)}–${clockOf(c.end)}` : `from ${clockOf(c.start)}`;
+    return [span, "while supplies last"].filter(Boolean).join(", ").slice(0, 60);
+  };
+  const flyerPay = fl ? (fl.notes || []).find((n) => /^(?:cash|card) only$/.test(n)) || null : null;
+  const filled = (c) => ({ price: rich.price || c.price || null, pay: rich.pay || c.pay || flyerPay || null, hours: rich.hours || c.hours || flyerHours(c) || null, menu: rich.menu.length ? rich.menu : ocrMenu.length ? ocrMenu : c.llm_menu || [] });
   // via: the reader of this reading (ingest/lib/validated.js), from the raw item when it knows (Graph media, a paste), else from the fields.
   const viaRaw = readerOfRaw(raw, source);
-  return cands.map((c) => { const o = { ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null }; o.via = viaRaw || readerOf(o); return o; });
+  return cands.map((c) => {
+    const o = { ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null };
+    o.via = viaRaw || readerOf(o);
+    if (fl) { o.read_from = flyerReadFrom(o, raw0, fl, { timeFromFlyer: timed.has(o.start), placeFromFlyer: placeFromFlyer || dayVenue.has(o.start) }); const fd = flyerDetail(fl, String(o.start).slice(0, 10)); if (fd) o.flyer = fd; }
+    return o;
+  });
 }
 
 // processItems(items, source, {now, handle}) -> { candidates, popupAt }.

@@ -9,7 +9,7 @@ import os from "node:os";
 import path from "node:path";
 import { harvest } from "../ingest/lib/hashtags.js";
 import { createRate } from "../ingest/adapters/instagram-graph.js";
-import { hashtagOcrReason, placeFromReading, createPostOcr, ocrAvailable, DATE_AND_MENU, PLACE_ONLY, MENU_ONLY } from "../ingest/lib/ocr.js";
+import { hashtagOcrReason, placeFromReading, createPostOcr, ocrAvailable, DATE_AND_MENU, PLACE_ONLY, MENU_ONLY, CAPTION_DATED, RECAP_POST } from "../ingest/lib/ocr.js";
 
 const FLYER = fs.readFileSync("test/fixtures/ocr/ponderosa-peppermint-matcha.jpg");
 const NOW = new Date("2026-11-26T12:00:00Z");
@@ -20,9 +20,9 @@ test("which hashtag posts are read, and for what", () => {
   const at = { now: NOW };
   assert.equal(hashtagOcrReason(post("Peppermint matcha workshop with @ponderosalibrary"), at), DATE_AND_MENU);
   assert.equal(hashtagOcrReason(post("Matcha workshop Dec 1 with @ponderosalibrary"), { ...at, placeSoft: true }), PLACE_ONLY);
-  assert.equal(hashtagOcrReason(post("Matcha workshop Dec 1 at 240 E Orangewood Ave, Anaheim, CA"), { ...at, placeSoft: true }), null);
+  assert.equal(hashtagOcrReason(post("Matcha workshop Dec 1 at 240 E Orangewood Ave, Anaheim, CA"), { ...at, placeSoft: true }), CAPTION_DATED); // read since 2026-12-05 for its time and drinks
   assert.equal(hashtagOcrReason(post("Matcha pop-up Dec 1 in Anaheim, swipe for the menu"), at), MENU_ONLY);
-  assert.equal(hashtagOcrReason(post("Thank you everyone for coming!"), at), null);
+  assert.equal(hashtagOcrReason(post("Thank you everyone for coming!"), at), RECAP_POST); // read, its dates never used
   assert.equal(hashtagOcrReason(post("Matcha workshop", { image_url: null }), at), null); // a reel: no picture in hashtag media
   assert.equal(hashtagOcrReason(post("Matcha workshop", { published_at: "2026-09-01T00:00:00+0000" }), at), null);
 });

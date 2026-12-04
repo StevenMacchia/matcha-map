@@ -235,9 +235,11 @@ export function mapBusinessDiscovery(json, handle) {
   const media = json?.business_discovery?.media?.data || [];
   return media.filter((m) => m.caption && m.permalink).map((m) => ({
     source_url: m.permalink, text: m.caption, published_at: m.timestamp, handle, media_type: m.media_type || null,
-    image_url: imageOf(m), posts: { instagram: m.permalink },
+    image_url: imageOf(m), posts: { instagram: m.permalink }, ...(imagesOf(m).length > 1 ? { images: imagesOf(m) } : {}),
   }));
 }
+// Every photo of a post for the OCR: a carousel's photos in order (children, the full read only), else the post's own picture; never a video.
+export const imagesOf = (m) => { const kids = (m.children?.data || []).filter((c) => c.media_type === "IMAGE" && c.media_url).map((c) => c.media_url); return kids.length ? kids : m.media_type !== "VIDEO" && m.media_url ? [m.media_url] : []; };
 
 // business_discovery response -> the account's own facts (name, site, picture, followers), or null.
 export function mapAccountFacts(json) {
@@ -370,7 +372,10 @@ export async function hashtagEdge(hid, edge, c, rate, { http = fetch, pages = 1,
 
 // business_discovery media: the full read (25 posts and their picture fields) for accounts that post pop-ups now, the light read for the rest
 // (ingest/lib/watchlist.js graphHeavy). Measured on 2026-11-29: the full read is what drives total_time, the number that bound us.
-export const MEDIA_FULL = "media.limit(25){caption,permalink,timestamp,media_type,media_url,thumbnail_url}";
+// children{media_type,media_url} (ocr-yield lane, 2026-12-05): every photo of a carousel, so the OCR reads a "dates" slide that is not the
+// first picture. WATCH_OCR_CHILDREN=0 drops it (MEDIA_FULL_PLAIN) if Graph's total_time climbs.
+export const MEDIA_FULL_PLAIN = "media.limit(25){caption,permalink,timestamp,media_type,media_url,thumbnail_url}";
+export const MEDIA_FULL = "media.limit(25){caption,permalink,timestamp,media_type,media_url,thumbnail_url,children{media_type,media_url}}";
 export const MEDIA_LIGHT = "media.limit(12){caption,permalink,timestamp,media_type}";
 
 export default {
@@ -384,7 +389,8 @@ export default {
     if (!c) { warnOnce("ig", OFF_LINE); return []; }
     if (ctx.fetcher?.noFetch) return [];
     const rate = ctx.rate || createRate();
-    const fields = `business_discovery.username(${source.instagram}){name,profile_picture_url,website,biography,followers_count,${source.graph_light ? MEDIA_LIGHT : MEDIA_FULL}}`;
+    const full = (ctx.env || process.env).WATCH_OCR_CHILDREN === "0" ? MEDIA_FULL_PLAIN : MEDIA_FULL;
+    const fields = `business_discovery.username(${source.instagram}){name,profile_picture_url,website,biography,followers_count,${source.graph_light ? MEDIA_LIGHT : full}}`;
     const url = `${BASE}/${c.id}?fields=${encodeURIComponent(fields)}&access_token=${c.token}`;
     try {
       const j = await graph(url, rate, ctx.http || fetch);
@@ -393,8 +399,10 @@ export default {
       // The full read's pictures: a pop-up post that names no date in its caption has its picture read for one (ingest/lib/ocr.js
       // createPostOcr; raw.ocr_text, raw.validation "ocr"). No Graph call: the picture comes from the media_url this answer carries, read in
       // memory and never kept. The light read has no picture fields. WATCH_OCR=0 turns it off; ctx.imageHttp stands in for fetch in tests.
-      if (!source.graph_light && (ctx.env || process.env).WATCH_OCR !== "0") {
-        try { ctx.postOcr ||= createPostOcr({ http: ctx.imageHttp || fetch }); await ctx.postOcr.apply(items, source); } catch (e) { debug("post ocr", source.instagram, e.message); }
+      // Only where the caller set the step up (the watch puts ctx.ocrSample on its ctx; a test passes ctx.postOcr or ctx.imageHttp), so a test
+      // that reads a recorded answer never fetches the CDN addresses it holds.
+      if (!source.graph_light && (ctx.env || process.env).WATCH_OCR !== "0" && (ctx.postOcr || ctx.imageHttp || "ocrSample" in ctx)) {
+        try { ctx.postOcr ||= createPostOcr({ http: ctx.imageHttp || fetch, sample: ctx.ocrSample || null }); await ctx.postOcr.apply(items, source); } catch (e) { debug("post ocr", source.instagram, e.message); }
       }
       debug("instagram media", source.instagram, items.length);
       return items;
