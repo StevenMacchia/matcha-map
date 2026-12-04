@@ -1,6 +1,7 @@
-// No chain cafés (Steven, 2026-12-01: "I like the view that shows cafés with matcha, but they CAN'T be chain cafés"):
-// tools/mark-chains.js sets chain on every shop row, the slim site file carries it for the chain rows, and the map keeps
-// chain cafés out of everything but their own /?shop= link.
+// Chain cafés (Steven, 2026-12-01: "I like the view that shows cafés with matcha, but they CAN'T be chain cafés"; then
+// 2026-12-04: "show chains on the map after the initial mascot helper asking the user what they want to see"):
+// tools/mark-chains.js sets chain on every shop row and the slim site file carries it for the chain rows. The city pages
+// leave them out; the map draws them with the cafés layer, behind a Chains switch (test/quiet-map.test.js).
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -82,10 +83,11 @@ test("chains: the committed data is marked, and the slim file agrees", () => {
   assert.equal(slimRow({ id: "x", name: "X", lat: 1, lng: 2, tier: "serves", chain: true }).chain, true);
 });
 
-test("chains: the map keeps chain cafés out of the layer, list and counts, and a link still opens one", () => {
+test("chains: the map draws chain cafés with the cafés layer unless the Chains switch is off, and a link still opens one", () => {
   const APP = fs.readFileSync("site/app.js", "utf8").replace(/\r\n/g, "\n");
-  assert.match(APP, /var it = \{ kind: "s", key: "s:" \+ s\.id, ll: \[s\.lat, s\.lng\], data: s, name: s\.name, serves: s\.tier === "serves", chain: s\.chain === true && s\.tier === "serves" \};\n      items\[it\.key\] = it;\n      if \(!it\.chain\) state\.shops\.push\(it\);/, "in items for links, out of state.shops for everything drawn or counted");
-  assert.match(APP, /function widenShop\(it\) \{\n    if \(it\.chain \|\| visibleShops\(\)\.indexOf\(it\) >= 0\) return;/, "a chain café opens alone, its layer untouched");
+  assert.match(APP, /var it = \{ kind: "s", key: "s:" \+ s\.id, ll: \[s\.lat, s\.lng\], data: s, name: s\.name, serves: s\.tier === "serves", chain: s\.chain === true && s\.tier === "serves" \};\n      items\[it\.key\] = it;\n      state\.shops\.push\(it\);/, "a chain café is a café on the map");
+  assert.match(APP, /return it\.chain \? servesOn && show\.ch : it\.serves \? servesOn : shopsOn;/, "drawn with the cafés layer, hidden by the Chains switch");
+  assert.match(APP, /function widenShop\(it\) \{\n    if \(\(it\.chain && !show\.ch\) \|\| visibleShops\(\)\.indexOf\(it\) >= 0\) return;/, "with Chains off a chain café opens alone, its layer untouched");
   const D = fs.readFileSync("ingest/daily.js", "utf8").replace(/\r\n/g, "\n");
   assert.match(D, /chains: \["tools\/mark-chains\.js", "--merged", "--quiet"\]/);
   const DOC = fs.readFileSync("docs/DAILY-RUN.md", "utf8");

@@ -27,6 +27,7 @@ function run(saved) {
   const ctx = {
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
     state: { shops: [{ serves: false, name: "A" }, { serves: true, name: "B" }, { serves: false, name: "C" }] },
+    show: { ch: true }, // the Chains switch (More filters, saved under SHOW_KEY further down app.js), on as by default
   };
   vm.runInNewContext(block() + "\nthis.out = { visible: visibleShops, words: shopsWords, on: function () { return [shopsOn, servesOn]; }, keys: [SHOPS_KEY, SERVES_KEY] };", ctx);
   const o = ctx.out; // arrays from the sandbox, copied into this realm so deepEqual compares values

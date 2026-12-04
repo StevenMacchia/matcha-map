@@ -29,7 +29,7 @@ function run(saved, opts) {
   const store = { ...saved };
   const ctx = {
     localStorage: opts && opts.noStorage ? BLOCKED : lsOf(store),
-    state: { shops: [{ serves: false, name: "Core" }, { serves: true, name: "Cafe" }], brands: [], chip: "any", day: "" },
+    state: { shops: (opts && opts.shops) || [{ serves: false, name: "Core" }, { serves: true, name: "Cafe" }], brands: [], chip: "any", day: "" },
   };
   vm.runInNewContext(block() + "\nthis.out = { def: FILTER_DEFAULT, vkey: FILTER_V_KEY, v: FILTER_V, views: VIEWS, on: function () { return [shopsOn, servesOn, !!show.b]; }, show: function () { return show; }, passes: passesShow, unplaced: unplaced, diff: showDiff, more: moreDiff, visible: visibleShops, view: viewNow, pick: pickView };", ctx);
   return { store, out: ctx.out };
@@ -68,7 +68,7 @@ function visit(ls, ss, opts = {}) {
 
 test("default: a fresh visitor gets the 2026-11-28 map (pop-ups of every kind, matcha places, cafés, brand pins, unconfirmed)", () => {
   const { out } = run({});
-  assert.deepEqual(plain(out.def), { popups: true, shops: true, serves: true, brandPins: true, unconfirmed: true, kinds: ALL_KINDS, drinks: ["matcha"] });
+  assert.deepEqual(plain(out.def), { popups: true, shops: true, serves: true, brandPins: true, chains: true, unconfirmed: true, kinds: ALL_KINDS, drinks: ["matcha"] });
   assert.deepEqual(plain(out.on()), [true, true, true], "matcha places, cafés with matcha on the menu and brand pins all on");
   assert.deepEqual(plain(out.visible()).map((s) => s.name), ["Core", "Cafe"]);
   assert.equal(out.view(), "all", "the default is the Everything view");
@@ -85,14 +85,13 @@ test("default: a fresh visitor gets the 2026-11-28 map (pop-ups of every kind, m
   assert.match(APP, /e\.validated !== false/);
 });
 
-test("default: the sparse-view rule and the Mattie nudge are gone; chain cafés stay out (owner, 2026-12-01)", () => {
+test("default: the sparse-view rule and the Mattie nudge are gone", () => {
   for (const gone of [/function sparseView\(/, /function autoServes\(/, /servesAuto|servesPick|pickServes/, /function showNudge\(/, /nudgeEl|NUDGE_KEY|scheduleNudge/, /Showing cafés too: few dedicated/, /data-sv-hide/, /announce\("serves-auto"\)/]) assert.doesNotMatch(APP, gone);
   assert.doesNotMatch(HTML, /class="nudge/);
   const M = fs.readFileSync(new URL("../site/metrics.js", import.meta.url), "utf8");
   assert.doesNotMatch(M, /nudge|serves-auto/);
   const CSS = fs.readFileSync(new URL("../site/shell.css", import.meta.url), "utf8");
   assert.doesNotMatch(CSS, /\.nudge\b/);
-  assert.match(APP, /if \(!it\.chain\) state\.shops\.push\(it\);/, "chain cafés are still never drawn");
   // a city view with cafés turned off (a picked view) still says how many it holds, with a Show for the visit
   assert.match(APP, /if \(!servesOn && metro\) \{/);
   assert.match(APP, /if \(ev\.target\.closest\("\[data-sv-show\]"\)\) \{ servesOn = true; syncShow\(\); stage\(700\); refreshEvents\(true\); return; \}/);
@@ -144,6 +143,42 @@ test("views: three filter sets over the three layer switches, saved through the 
   assert.deepEqual(plain(out.on()), [true, true, true]);
   // and a reload reads them back from the same keys
   assert.deepEqual(plain(run({ ...store, "matchamap.view": "pops", "matchamap.shops": "0", "matchamap.serves": "0", "matchamap.show2": JSON.stringify({ un: true, b: false, k: ALL_KINDS, c: ["matcha"] }) }).out.on()), [false, false, false]);
+});
+
+// Chain cafés (Steven, 2026-12-04: "show chains on the map after the initial mascot helper asking the user what they want
+// to see"): a chain café is a café, so it draws with the cafés layer (Everything, the default) and never in Pop-ups and
+// shops or Pop-ups only; More filters' Chain cafés switch hides it and is saved with the other Show switches.
+test("chains: Everything draws a chain café, Pop-ups and shops and Pop-ups only do not, and the Chains switch hides it", () => {
+  const SHOPS = [{ serves: false, name: "Core" }, { serves: true, name: "Cafe" }, { serves: true, chain: true, name: "Chain" }];
+  const names = (o) => plain(o.visible()).map((x) => x.name);
+  const r = run({}, { shops: SHOPS });
+  assert.equal(r.out.view(), "all");
+  assert.deepEqual(names(r.out), ["Core", "Cafe", "Chain"], "Everything (the default) draws the chain café");
+  r.out.pick("shops");
+  assert.deepEqual(names(r.out), ["Core"], "Pop-ups and shops keeps every café off, chains too");
+  r.out.pick("pops");
+  assert.deepEqual(names(r.out), []);
+  r.out.pick("all");
+  assert.deepEqual(names(r.out), ["Core", "Cafe", "Chain"]);
+  // the switch: off hides chains only, counts as a More filters change, is saved on the device and read back
+  r.out.show().ch = false;
+  r.out.pick("all"); // saveLayers runs with the switch off
+  assert.deepEqual(names(r.out), ["Core", "Cafe"], "Chains off: the other cafés stay");
+  assert.equal(r.out.more(), 1, "a More filters change");
+  assert.equal(JSON.parse(r.store["matchamap.show2"]).ch, false, "saved with the other Show switches");
+  assert.deepEqual(names(run(r.store, { shops: SHOPS }).out), ["Core", "Cafe"], "a reload keeps it off");
+  // choices saved before the switch existed (no ch) read as on
+  const old = run({ "matchamap.filterv": "3", "matchamap.show2": JSON.stringify({ un: true, b: true, k: ALL_KINDS, c: ["matcha"] }) }, { shops: SHOPS });
+  assert.deepEqual(names(old.out), ["Core", "Cafe", "Chain"]);
+  assert.equal(old.out.more(), 0);
+  // the menu: one switch under More filters, wired to show.ch
+  const more = HTML.slice(HTML.indexOf('<details class="sp-more"'), HTML.indexOf("</details>", HTML.indexOf('<details class="sp-more"')));
+  assert.match(more, /<label class="sw"><input type="checkbox" id="show-ch" role="switch"><span>Chain cafés<\/span><\/label>/);
+  assert.match(APP, /if \(t\.id === "show-ch"\) show\.ch = t\.checked;/);
+  assert.match(APP, /\$\("show-ch"\)\.checked = !!show\.ch;/);
+  // display only: every row reaches state.shops, chains stay out of the pop-up pairing
+  assert.match(APP, /items\[it\.key\] = it;\n      state\.shops\.push\(it\);/);
+  assert.match(APP, /state\.shops\.filter\(function \(it\) \{ return !it\.chain; \}\)\.map/);
 });
 
 test("first-open card: shows once after the intro and the settled map, saves the pick, applies it on reload, never shows again", () => {

@@ -1432,15 +1432,16 @@
     state.brands = out;
   }
 
-  // Chain cafés (Steven, 2026-12-01: "they CAN'T be chain cafés"): a café with matcha on the menu whose row says chain: true
-  // (tools/mark-chains.js) stays out of state.shops, so it is never drawn, listed, counted, paired or offered as
-  // Also nearby, and never tips the sparse-view rule; it stays in items, so a /?shop= link still opens its card.
+  // Chain cafés (a café with matcha on the menu whose row says chain: true, tools/mark-chains.js): kept off the map on
+  // 2026-12-01, drawn again since 2026-12-04 (Steven: "show chains on the map after the initial mascot helper asking the
+  // user what they want to see"). They are cafés, so they show with the cafés layer (Everything, the default) and never in
+  // Pop-ups and shops or Pop-ups only; More filters' Chains switch (show.ch) hides them. Never paired with a pop-up.
   function buildShops(list) {
     state.shops = [];
     (list || []).filter(function (s) { return isFinite(s.lat) && isFinite(s.lng) && s.name; }).forEach(function (s) {
       var it = { kind: "s", key: "s:" + s.id, ll: [s.lat, s.lng], data: s, name: s.name, serves: s.tier === "serves", chain: s.chain === true && s.tier === "serves" };
       items[it.key] = it;
-      if (!it.chain) state.shops.push(it);
+      state.shops.push(it);
     });
     pairAtShop();
   }
@@ -1453,7 +1454,7 @@
     atShop = {}; popsAt = {};
     if (!P || !state.events || !state.shops) return;
     try {
-      var r = P.pair(state.events.map(function (it) { return it.data; }), state.shops.map(function (it) { return it.data; }));
+      var r = P.pair(state.events.map(function (it) { return it.data; }), state.shops.filter(function (it) { return !it.chain; }).map(function (it) { return it.data; }));
       Object.keys(r.byEvent).forEach(function (id) { atShop[id] = "s:" + r.byEvent[id]; });
       Object.keys(r.byShop).forEach(function (id) { popsAt[id] = r.byShop[id].map(function (eid) { return "e:" + eid; }); });
     } catch (e) { atShop = {}; popsAt = {}; }
@@ -1475,7 +1476,7 @@
   // version; the card writes its filter set through these same keys, so the Show switches stay the one source of truth
   // for what the map draws. OLD_KEYS are dead keys, removed on every load (the 2026-12-01 nudge's last-shown time).
   var FILTER_V_KEY = "matchamap.filterv", FILTER_V = "3", SHOPS_KEY = "matchamap.shops", SERVES_KEY = "matchamap.serves", VIEW_KEY = "matchamap.view", OLD_KEYS = ["matchamap.nudge"];
-  var FILTER_DEFAULT = { popups: true, shops: true, serves: true, brandPins: true, unconfirmed: true, kinds: ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"], drinks: ["matcha"] };
+  var FILTER_DEFAULT = { popups: true, shops: true, serves: true, brandPins: true, chains: true, unconfirmed: true, kinds: ["popup", "cafe", "organizer", "festival", "venue", "tea-brand"], drinks: ["matcha"] };
   var shopsOn = FILTER_DEFAULT.shops, servesOn = FILTER_DEFAULT.serves;
   try {
     if (localStorage.getItem(FILTER_V_KEY) !== FILTER_V) {
@@ -1488,9 +1489,9 @@
     if (vk === "0" || vk === "1") servesOn = vk === "1";
   } catch (e) { /* no storage: the default */ }
   function visibleShops() {
-    if (shopsOn && servesOn) return state.shops;
     if (!shopsOn && !servesOn) return [];
-    return state.shops.filter(function (it) { return it.serves ? servesOn : shopsOn; });
+    if (shopsOn && servesOn && show.ch) return state.shops;
+    return state.shops.filter(function (it) { return it.chain ? servesOn && show.ch : it.serves ? servesOn : shopsOn; });
   }
   // The Shops group's heading: "4 matcha shops · 2 with matcha on the menu", or the one part there is.
   function shopsWords(list) {
@@ -1507,12 +1508,12 @@
   var KIND_WORD = { cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand", "class": "Class" };
   // A class (kind "class", data/KINDS.md) sits under "Classes and meetups" (organizer) in the Show menu and counts with the pop-ups.
   function showKind(o) { return o.kind === "class" ? "organizer" : o.kind || "popup"; }
-  // Default (FILTER_DEFAULT): category matcha, every kind, unconfirmed on, brand pins on. The kinds, drinks and
-  // Unconfirmed sit under the Show menu's closed "More filters", saved together with the brand pins switch under
+  // Default (FILTER_DEFAULT): category matcha, every kind, unconfirmed on, brand pins on, chain cafés on. The kinds, drinks,
+  // Unconfirmed and Chains sit under the Show menu's closed "More filters", saved together with the brand pins switch under
   // SHOW_KEY. The old "Pop-up brands only" switch is gone: the view row's "Pop-ups only" and the Kinds boxes do the same.
   var SHOW_KEY = "matchamap.show2";
   function freshShow() {
-    var s = { un: FILTER_DEFAULT.unconfirmed, b: FILTER_DEFAULT.brandPins, k: {}, c: {} };
+    var s = { un: FILTER_DEFAULT.unconfirmed, b: FILTER_DEFAULT.brandPins, ch: FILTER_DEFAULT.chains, k: {}, c: {} };
     FILTER_DEFAULT.kinds.forEach(function (k) { s.k[k] = true; });
     FILTER_DEFAULT.drinks.forEach(function (c) { s.c[c] = true; });
     return s;
@@ -1521,7 +1522,7 @@
   try {
     var sv = JSON.parse(localStorage.getItem(SHOW_KEY) || "null");
     if (sv && Array.isArray(sv.k) && Array.isArray(sv.c)) {
-      show = { un: sv.un === true, b: sv.b === true, k: {}, c: {} };
+      show = { un: sv.un === true, b: sv.b === true, ch: sv.ch !== false, k: {}, c: {} }; // no ch (saved before 12-04): on
       sv.k.forEach(function (k) { if (KINDS.indexOf(k) >= 0) show.k[k] = true; });
       sv.c.forEach(function (c) { if (CATS.indexOf(c) >= 0) show.c[c] = true; });
     }
@@ -1531,7 +1532,7 @@
   // How many choices differ from the default: the badge number, and moreDiff() for the ones under More filters. A view
   // the visitor picked (the first-open card or the view row) is not counted: the menu's view row says which one it is.
   function moreDiff() {
-    var d = freshShow(), n = !!show.un !== d.un ? 1 : 0;
+    var d = freshShow(), n = (!!show.un !== d.un ? 1 : 0) + (!!show.ch !== d.ch ? 1 : 0);
     KINDS.forEach(function (k) { if (!!show.k[k] !== !!d.k[k]) n++; });
     CATS.forEach(function (c) { if (!!show.c[c] !== !!d.c[c]) n++; });
     return n;
@@ -1553,7 +1554,7 @@
     try {
       localStorage.setItem(SHOPS_KEY, shopsOn ? "1" : "0");
       localStorage.setItem(SERVES_KEY, servesOn ? "1" : "0");
-      localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, b: !!show.b, k: Object.keys(show.k), c: Object.keys(show.c) }));
+      localStorage.setItem(SHOW_KEY, JSON.stringify({ un: !!show.un, b: !!show.b, ch: !!show.ch, k: Object.keys(show.k), c: Object.keys(show.c) }));
       localStorage.setItem(VIEW_KEY, viewNow() || "own");
     } catch (e) { /* no storage: for this visit only */ }
   }
@@ -1976,7 +1977,7 @@
     // holds in one line whose Show turns them on for this visit (the Show menu is the saved choice); never the whole block.
     if (!servesOn && metro) {
       var svIn = 0;
-      state.shops.forEach(function (it) { if (it.serves && inView(it.ll)) svIn++; });
+      state.shops.forEach(function (it) { if (it.serves && (show.ch || !it.chain) && inView(it.ll)) svIn++; });
       if (svIn) html += "<li class=\"svnote\"><span>" + svIn + " café" + (svIn === 1 ? "" : "s") + " with matcha on the menu</span><span aria-hidden=\"true\"> · </span><button type=\"button\" class=\"linkbtn\" data-sv-show aria-label=\"Show " + svIn + " café" + (svIn === 1 ? "" : "s") + " with matcha on the menu\">Show</button></li>";
     }
     // Brands last, never above a shop (2026-11-23): most followed first, three rows until "Show all".
@@ -2505,6 +2506,7 @@
     showPop.querySelectorAll("[data-view]").forEach(function (i) { i.checked = i.getAttribute("data-view") === vn; });
     $("show-un").checked = !!show.un;
     $("show-br").checked = !!show.b;
+    $("show-ch").checked = !!show.ch;
     $("show-shops").checked = shopsOn;
     $("show-serves").checked = servesOn;
     showPop.querySelectorAll("[data-kind]").forEach(function (i) { i.checked = !!show.k[i.getAttribute("data-kind")]; });
@@ -2542,6 +2544,7 @@
     if (t.id === "show-serves") servesOn = t.checked;
     if (t.id === "show-un") show.un = t.checked;
     if (t.id === "show-br") show.b = t.checked;
+    if (t.id === "show-ch") show.ch = t.checked;
     if (k) { if (t.checked) show.k[k] = true; else delete show.k[k]; }
     if (c) { if (t.checked) show.c[c] = true; else delete show.c[c]; }
     saveLayers();
@@ -2766,7 +2769,7 @@
     var what = dates && kinds ? "every date and kind" : dates ? (past ? "recent pop-ups" : "every date") : "every kind";
     oops("Showing " + what + " for this link.", ["Undo", function () {
       state.chip = was.chip; state.day = was.day; state.recent = was.recent; state.only = was.only;
-      var sv = JSON.parse(was.show); show.un = sv.un; show.b = sv.b; show.k = sv.k; show.c = sv.c;
+      var sv = JSON.parse(was.show); show.un = sv.un; show.b = sv.b; show.ch = sv.ch; show.k = sv.k; show.c = sv.c;
       syncChips(); syncShow(); stage(700); refreshEvents(true);
     }], "m-happy");
   }
@@ -2774,7 +2777,7 @@
   // by a link, search or "Also nearby": its layer comes on for this visit so its pin stands under its card, with the same
   // quiet line and undo. Nothing is saved.
   function widenShop(it) {
-    if (it.chain || visibleShops().indexOf(it) >= 0) return; // a chain café (a link to it) opens alone, its layer untouched
+    if ((it.chain && !show.ch) || visibleShops().indexOf(it) >= 0) return; // a chain café with Chains off opens alone, its layer untouched
     var was = { shops: shopsOn, serves: servesOn };
     if (it.serves) servesOn = true; else shopsOn = true;
     syncShow(); refreshEvents(false);
