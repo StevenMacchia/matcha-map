@@ -50,7 +50,7 @@ A held candidate gets no validation fields and a `hold` reason. The writer never
 |---|---|
 | series projection | a date made from a weekly rule (`data/series.json`). A series date publishes only when it merges into an event a source printed for that day. |
 | relative day with no trusted post date | a page, a paste or a search snippet saying "this weekend". The extractor no longer places a relative day at all when the item has no `published_at` (before, it read it against the day of the run). |
-| one post spread over days it does not name | a range of three days or more ("Dec 1-6", "Dec 1 - 12"): it names a span, not each day a pop-up is there. Two days ("Dec 5-6") and lists ("Dec 5 & 12", "Dec 5, 12, 19") name each day and publish. |
+| one post spread over days it does not name | a range of three days or more ("Dec 1-6", "Dec 1 - 12", and since 2026-12-05 the month on both ends: "Dec 19 - Dec 21", "Fri Dec 19 through Sun Dec 21", "Nov 30 - Dec 2"): it names a span, not each day a pop-up is there. Every form is read as one span: one row per day, each held, never two loose end days. A span of a week or less whose text says its hours hold each day ("daily", "each day", "every day", "both days", "all three days") names each day, and its days publish. Two days ("Dec 5-6", "Dec 5 - Dec 6") and lists ("Dec 5 & 12", "Dec 5, 12, 19") name each day and publish. |
 | hashtag post with no printed date | a hashtag find whose date is a relative word |
 | hashtag post with no printed place | a hashtag find with a date but no venue or street in its caption (a city from the tag or the account's home is not printed) |
 | date read by the model | a day the model added that the rules did not read (`ingest/lib/llm.js`, off without a key) |

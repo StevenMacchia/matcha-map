@@ -33,6 +33,30 @@ One post per file in `data/inbox/`. First line is the post URL (optional), the r
 - Own sites (`ingest/lib/sites/ownsites.js`): every brand site we know (sources with a website, watching accounts with a profile website, own-site links off Beacons pages), 60 hosts a run from `.cache/ownsites-state.json`, oldest read first; `npm run discover -- --only ownsites --plan` shows the run without fetching. It reads the home page, a Shopify store's `products.json` (dated event products; `ingest/lib/sites/shop-events.js`) and up to two linked events pages: lines under an events heading, or the cards of a dedicated events page; explicit dates only, with a time of day. A standing-day line ("every Saturday 8am-12pm") is a `series` lead in `data/discover-leads.json` for the person who keeps `data/series.json`. Square Online stores are empty shells and are only counted. Finds go to `data/review/`; `npm run ingest` promotes confirmed and likely ones.
 - Skipped on purpose: Yelp's own event pages (robots), Posh (client-rendered, disallowed API), Partiful (private invite links), Resident Advisor (club music).
 
+### StreetFoodFinder: a plan, not a reader (2026-12-05)
+
+StreetFoodFinder (streetfoodfinder.com, run by 8 Socks, LLC) publishes food-truck schedules, among them two Triangle trucks that pour matcha: Little House Lattes (Wake Forest, `streetfoodfinder.com/littlehouselattes`) and Matcha Matchi (Morrisville, `streetfoodfinder.com/MatchaMatchi`). No finder reads it, and none will until the terms change or 8 Socks agrees in writing.
+
+- **robots.txt** allows every user agent on the truck pages. It disallows only `/cdn-cgi/`, `/support/`, `/forecast/spot/` and the `/link/` redirects, and it shuts out a list of SEO crawlers.
+- **The terms forbid it.** `streetfoodfinder.com/tos` (`/terms` redirects there), section 2, "Use License", grants a license "for personal, non-commercial transitory viewing only". Under it you may not "scrape, extract, or screen record any data", nor use the materials "for any public display (commercial or non-commercial)". Reading a truck's stops and putting them on the map is both. Robots does not override the terms, so the reader is held.
+- **Same terms on its partner sites.** `ncsufoodtrucks.com` (NC State's truck schedule, which lists Matcha Matchi at Centennial Campus) runs on StreetFoodFinder: the same robots.txt, the "SFF Apps" footer and the same terms. It is held for the same reason.
+- **No feed was found.** One truck page (Little House Lattes) was fetched on 2026-12-05 before the terms were read. It was searched only for feed links, then deleted, and none of its schedule was used. It has a calendar tab (`?tab=calendar`) but no ICS, JSON or embed link.
+- **Pages were not searched for "matcha".** That would be extracting from the site too. The two trucks above came from web-search result titles, which name the page but do not read it.
+
+**What would open it, in order:**
+
+1. Each truck's own channel. Little House Lattes and Matcha Matchi have no own site found. A truck that tags @matchamap.app, or turns its Instagram into a Business or Creator account, is read through Graph like any brand (docs/OUTREACH-TRIANGLE.md).
+2. Written permission from 8 Socks, LLC for a non-commercial schedule read of named trucks, or a partner feed. The terms mention "ecosystem partners" with their own rules for content use. Steven asks; a lane never does.
+3. With permission, the finder plan:
+   - `ingest/lib/sites/streetfoodfinder.js`: given a truck page URL, read the upcoming stops (date, start and end time, spot name, street address) from the page's schedule or calendar tab, through `ingest/lib/fetch.js` (robots, one request a second).
+   - Write each stop through `ingest/lib/pipeline.js` with `via: "streetfoodfinder"`, `validated_from` the truck page, `kind: "popup"` and the spot as the venue, so `validate.js` reads it as a finder.
+   - Add `"streetfoodfinder"` to `FINDER` in `ingest/lib/validated.js`.
+   - Add a `streetfoodfinder` roster channel (`{url}`) to `CHANNELS` and `channelOf` in `ingest/lib/roster.js`, and to the reader table in docs/ROSTER.md, so `roster.js --check` runs it.
+   - Add the channel to `little-house-lattes`, `matcha-matchi` and any other matcha truck named in the permission.
+   - Test it on a saved page fixture.
+
+Until then both trucks are on `data/roster.json` with no channel and a note citing this section.
+
 ## Open data, markets, feeds
 
 Run inside `npm run discover` (`--only permits|markets|feeds|bluesky` runs one).

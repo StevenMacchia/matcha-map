@@ -287,3 +287,44 @@ test("menu: a brand name like 'Coffee House' is not a menu item", () => {
 test("price: a donation per cup is not the price", () => {
   assert.equal(priceFromText("$2 from every beverage sold is donated"), null);
 });
+
+// Date ranges (triangle follow-ups, 2026-12-05): every printed form of a span is one span. Three days or more with no word that the
+// hours hold each day is one row per day, each marked as a range (the publish gate holds it); "daily" makes each day a pop-up day.
+const days = (r) => r.map((x) => x.start.slice(0, 10));
+const D19_21 = ["2026-12-19", "2026-12-20", "2026-12-21"];
+for (const t of ["Dec 19 - Dec 21", "Dec 19-21", "December 19 to 21", "Fri Dec 19 through Sun Dec 21", "Dec 19th \u2013 Dec 21st, 2026", "December 19 through December 21"]) {
+  test(`range "${t}" is one span of three days, held as a range`, () => {
+    const r = ex(`Holiday market ${t} at @sunnybooks 123 Main St, Los Angeles, CA`);
+    assert.deepEqual(days(r), D19_21);
+    assert.ok(r.every((x) => x.range === true));
+  });
+}
+test("range with daily hours: one pop-up per day, each with the hours, not held", () => {
+  for (const t of ["Dec 19 - Dec 21, 10am-4pm daily", "Fri Dec 19 through Sun Dec 21, open each day 10am-4pm", "Dec 19-21 10am-4pm all three days"]) {
+    const r = ex(`${t} at @sunnybooks 123 Main St, Los Angeles, CA`);
+    assert.deepEqual(days(r), D19_21, t);
+    assert.ok(r.every((x) => x.range === false), t);
+    assert.equal(r[2].start, "2026-12-21T10:00:00-08:00", t);
+    assert.equal(r[2].end, "2026-12-21T16:00:00-08:00", t);
+  }
+});
+test("range across a month and a year end", () => {
+  assert.deepEqual(days(ex("Nov 30 - Dec 2 at @sunnybooks")), ["2026-11-30", "2026-12-01", "2026-12-02"]);
+  assert.deepEqual(days(ex("Dec 30 - Jan 1 at @sunnybooks")), ["2026-12-30", "2026-12-31", "2027-01-01"]);
+});
+test("two-day range with both months printed names each day and publishes", () => {
+  const r = ex("Sat Dec 19 - Sun Dec 20, 11am-3pm at @sunnybooks");
+  assert.deepEqual(days(r), ["2026-12-19", "2026-12-20"]);
+  assert.ok(r.every((x) => x.range === false));
+  assert.equal(r[1].start, "2026-12-20T11:00:00-08:00");
+});
+test("a span over a week stays held even with daily, never two loose days", () => {
+  const r = ex("Winter market Dec 1 - Dec 20, daily 10am-4pm at @sunnybooks");
+  assert.deepEqual(days(r), ["2026-12-01", "2026-12-20"]);
+  assert.ok(r.every((x) => x.range === true));
+});
+test("two dates with their own times are not a range", () => {
+  const r = ex("Sat Dec 19 11am-3pm and Sun Dec 21 noon-4pm at @sunnybooks");
+  assert.deepEqual(days(r), ["2026-12-19", "2026-12-21"]);
+  assert.ok(r.every((x) => x.range === false));
+});

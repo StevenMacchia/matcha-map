@@ -24,6 +24,12 @@ const NAMED_DAY = /\b(?:black\s+friday|good\s+friday|cyber\s+monday|giving\s+tue
 const WD_NAME = "(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?\\.?";
 const WEEKDAY_RANGE = new RegExp(`\\b${WD_NAME}\\s*(?:-|\\u2013|\\u2014|to|through|thru)\\s*${WD_NAME}(?![a-z])`, "gi");
 const OPEN_HOURS = new RegExp(`\\bhours?\\s*[:\\-]?\\s*${WD_NAME}(?![a-z])`, "gi");
+// A range that prints the month on both ends ("Dec 19 - Dec 21", "Fri Dec 19 through Sun Dec 21", "Nov 30 - Dec 2"): one span, read
+// like "Dec 19-21" (triangle follow-ups, 2026-12-05: it was two unrelated dates, Dec 19 and Dec 21, with Dec 20 lost).
+const RANGE_SEP = "(-|\\u2013|\\u2014|to|through|thru|until|till)";
+const RE_MDMD = new RegExp(`\\b${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME}(?:,?\\s*(20\\d\\d)\\b)?\\s*${RANGE_SEP}\\s*(?:${WD_NAME},?\\s*)?${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME}(?:,?\\s*(20\\d\\d)\\b)?`, "gi");
+// Words that say a range's hours hold on each of its days ("Dec 19-21, 10am-4pm daily"): its days are each a pop-up day, not a held span.
+const DAILY = /\b(?:daily|each day|every day|both days|all (?:two|three|four|five|six|seven|[2-7]) days)\b/i;
 // A numeric "m/d" that is a recipe measure or a rating, not a date (accuracy-audit, 2026-12-01: Caribe & Co's and More Than Matcha's
 // recipe reels became Jan 2, Jan 4, Jan 8 and Mar 4 from 1/2, 1/4, 1/8 and 3/4; "nexo cafe perfect matcha 4/5" became April 5).
 const FRACTIONS = new Set(["1/2", "1/3", "2/3", "1/4", "3/4", "1/8", "3/8", "5/8", "7/8"]);
@@ -89,7 +95,32 @@ export function findDates(text, ref) {
     }
     return { dates };
   };
+  // The same rule across two printed months: every day of a span up to a week, the two ends of a longer one, and three days or more
+  // marked as a range. A span that runs backwards or past two months is not a range; its ends are left to the single-date readers.
+  const span = (mo1, d1, y1, mo2, d2, y2) => {
+    if (!validMD(mo1, d1) || !validMD(mo2, d2)) return null;
+    const yr = y1 || y2;
+    // With no year, the end decides it: a span still running on the post's day ("Nov 20 - Dec 27" posted Nov 29) is this year's.
+    let a, b;
+    if (y1) {
+      a = { y: +y1, mo: mo1, d: d1 };
+      b = { y: y2 ? +y2 : a.y, mo: mo2, d: d2 };
+      if (!y2 && cmp(b, a) < 0) b = { ...b, y: a.y + 1 }; // Dec 30, 2026 - Jan 2
+    } else {
+      b = { y: y2 ? +y2 : inferYear(mo2, d2, ref), mo: mo2, d: d2 };
+      a = { y: b.y, mo: mo1, d: d1 };
+      if (cmp(a, b) > 0) a = { ...a, y: b.y - 1 }; // Dec 30 - Jan 2
+    }
+    const n = cmpDays(b, a);
+    if (n < 1 || n > 62 || d1 > daysIn(a.y, mo1) || d2 > daysIn(b.y, mo2)) return null;
+    const days = n > 6 ? [a, b] : Array.from({ length: n + 1 }, (_, i) => addDays(a, i));
+    return { dates: days.map((x) => ({ ...x, inferred: !yr, ...(n >= 2 ? { range: true } : {}) })) };
+  };
 
+  for (const m of text.matchAll(RE_MDMD)) {
+    const r = span(monthNum(m[1]), +m[2], m[3], monthNum(m[5]), +m[6], m[7]);
+    if (r && free(m.index, m.index + m[0].length)) push(m, r.dates, "md");
+  }
   for (const m of text.matchAll(RE_MD)) {
     const r = make(monthNum(m[1]), +m[2], m[3], m[4] ? +m[4] : null, m[5]);
     if (r && free(m.index, m.index + m[0].length)) push(m, r.dates, "md");
@@ -145,6 +176,14 @@ export function findDates(text, ref) {
       }
       push(m, [date], kind);
     }
+  }
+  // A range whose hours are said to hold each day ("daily", "each day", "both days", "all three days", within the next 80 characters
+  // or the 30 before it) names every day it covers: one pop-up per day, not a held span. Only a span of a week or less, whose days are
+  // all listed; a longer one keeps its two ends marked, so it stays held rather than standing as two unrelated days.
+  for (const g of found) {
+    if (!g.dates.some((d) => d.range)) continue;
+    if (g.dates.length - 1 !== cmpDays(g.dates[g.dates.length - 1], g.dates[0])) continue;
+    if (DAILY.test(text.slice(Math.max(0, g.start - 30), g.end + 80))) for (const d of g.dates) delete d.range;
   }
   return found.sort((a, b) => a.start - b.start);
 }
