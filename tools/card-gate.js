@@ -30,6 +30,7 @@ import net from "node:net";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { seriesWords, bioLine } from "../site/cards.js";
+import { validated } from "../ingest/lib/validated.js"; // fixtures are cut like the pins (tools/slim-events.js)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FAIL_DIR = path.join(ROOT, "qa", "cards", "2026-11-23", "fail");
@@ -201,7 +202,10 @@ const READY = (card) => `(() => { const c = document.querySelector("#sheet:not([
 // cdp: { send(method, params, sessionId) }; base: http origin; opts: { reduced, only, widths, log, events, brands }
 export async function runCardGate(cdp, base, opts = {}) {
   const log = opts.log || console.log;
-  const events = opts.events || JSON.parse(fs.readFileSync(path.join(ROOT, "site", "data", "events.json"), "utf8")).events;
+  // The gate opens each card on the map (?event=<id>), so its fixtures come from the events the map draws: the validated ones, the
+  // same cut as the pins (tools/slim-events.js). site/data/events.json also carries the unvalidated events the pages list (owner,
+  // 2026-12-03); one of those has no pin, so a card for it never opens on the map (its card is the static one on /e/<id>/).
+  const events = (opts.events || JSON.parse(fs.readFileSync(path.join(ROOT, "site", "data", "events.json"), "utf8")).events).filter(validated);
   const brands = opts.brands || JSON.parse(fs.readFileSync(path.join(ROOT, "site", "data", "brands.json"), "utf8")).brands;
   const M = opts.reduced ? REDUCED : FULL;
   const src = opts.sources || JSON.parse(fs.readFileSync(path.join(ROOT, "site", "data", "sources.json"), "utf8"));
