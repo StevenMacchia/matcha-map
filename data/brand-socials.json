@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-04T13:29:55.085Z",
+ "updated": "2026-12-04T18:14:12.335Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -4973,6 +4973,47 @@
    }
   },
   {
+   "id": "ig:alma_matcha",
+   "brand": "alma_matcha",
+   "source_id": null,
+   "city": "Fort Lauderdale",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "alma_matcha",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-04"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/alma_matcha": {
+     "status": 404,
+     "checked": "2026-12-04"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-04",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-04",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-04",
+     "where": [
+      "https://ma.to/venue/alma_matcha 404"
+     ]
+    }
+   }
+  },
+  {
    "id": "ig:atxmosaicworkshop",
    "brand": "The Mosaic Workshop",
    "source_id": null,
@@ -6092,8 +6133,8 @@
    "id": "ig:lisasaysgah",
    "brand": "LISA SAYS GAH",
    "source_id": null,
-   "city": null,
-   "state": null,
+   "city": "New York",
+   "state": "NY",
    "status": "watching",
    "channels": {
     "instagram": {
@@ -6117,16 +6158,6 @@
      "checked": "2026-12-04"
     }
    },
-   "read": {
-    "https://ma.to/venue/lisasaysgah": {
-     "status": 200,
-     "checked": "2026-12-04"
-    },
-    "https://lisasaysgah.com": {
-     "status": 200,
-     "checked": "2026-12-04"
-    }
-   },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-04",
@@ -6139,6 +6170,16 @@
      "where": [
       "https://lisasaysgah.com 200"
      ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/lisasaysgah": {
+     "status": 200,
+     "checked": "2026-12-04"
+    },
+    "https://lisasaysgah.com": {
+     "status": 200,
+     "checked": "2026-12-04"
     }
    }
   },
@@ -7862,6 +7903,47 @@
    }
   },
   {
+   "id": "ig:the_peoples_matcha",
+   "brand": "the_peoples_matcha",
+   "source_id": null,
+   "city": "Fremont",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "the_peoples_matcha",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-04"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/the_peoples_matcha": {
+     "status": 404,
+     "checked": "2026-12-04"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-04",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-04",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-04",
+     "where": [
+      "https://ma.to/venue/the_peoples_matcha 404"
+     ]
+    }
+   }
+  },
+  {
    "id": "ig:thematchamode",
    "brand": "The Matcha Mode | Pop-up & Private Events",
    "source_id": null,
@@ -8338,6 +8420,47 @@
     "https://linktr.ee/winnwinncafe": {
      "status": "robots",
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:xochi_matcha_wellness",
+   "brand": "xochi_matcha_wellness",
+   "source_id": null,
+   "city": "Overland Park",
+   "state": "KS",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "xochi_matcha_wellness",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-04"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/xochi_matcha_wellness": {
+     "status": 404,
+     "checked": "2026-12-04"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-04",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-04",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-04",
+     "where": [
+      "https://ma.to/venue/xochi_matcha_wellness 404"
+     ]
     }
    }
   },
@@ -11886,12 +12009,12 @@
     "instagram": {
      "value": "moment.of.tea",
      "from": "graph:username",
-     "checked": "2026-12-03"
+     "checked": "2026-12-04"
     },
     "website": {
      "value": "https://motlinkinbio.netlify.app",
      "from": "graph:website",
-     "checked": "2026-12-03"
+     "checked": "2026-12-04"
     }
    },
    "misses": {
@@ -14981,7 +15104,7 @@
     "instagram": {
      "value": "teesmatcha25",
      "from": "graph:username",
-     "checked": "2026-12-03"
+     "checked": "2026-12-04"
     }
    },
    "misses": {
@@ -16591,5 +16714,5 @@
    }
   }
  ],
- "read_at": "2026-12-04T13:29:55.085Z"
+ "read_at": "2026-12-04T18:14:12.335Z"
 }

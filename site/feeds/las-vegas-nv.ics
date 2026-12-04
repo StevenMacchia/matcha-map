@@ -7,9 +7,25 @@ X-WR-CALNAME:Matcha Map: Las Vegas\, NV
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:a9d14b1f60d0@matchamap-cu7.pages.dev
+DTSTAMP:20261204T181412Z
+LAST-MODIFIED:20261204T172502Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:LEEV Matcha Atelier pop-up
+LOCATION:Las Vegas\, NV
+DESCRIPTION:You asked for something to eat with your matcha\, and we’ve b
+ een working on something special.\nMenu: onigiri\, wagyu beef\nDetails not
+  confirmed yet. Check the brand's post before you go.\nMore: https://match
+ amap.app/e/a9d14b1f60d0/
+URL:https://matchamap.app/e/a9d14b1f60d0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:748046f8a7df@matchamap-cu7.pages.dev
-DTSTAMP:20261204T160520Z
-LAST-MODIFIED:20261204T032502Z
+DTSTAMP:20261204T181412Z
+LAST-MODIFIED:20261204T172502Z
 DTSTART:20261206T220000Z
 DTEND:20261206T230000Z
 SUMMARY:LEEV Matcha Atelier pop-up at LEEV

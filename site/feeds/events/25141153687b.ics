@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Daisie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25141153687b@matchamap-cu7.pages.dev
+DTSTAMP:20261204T181412Z
+LAST-MODIFIED:20261204T172502Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Daisie matcha pop-up at Pop-Up Gallery ATL
+LOCATION:Atlanta\, GA
+DESCRIPTION:a little matcha date? daisié is popping up at theinterlockatl\
+ nDetails not confirmed yet. Check the brand's post before you go.\nMore: h
+ ttps://matchamap.app/e/25141153687b/
+URL:https://matchamap.app/e/25141153687b/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
