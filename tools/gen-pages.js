@@ -14,7 +14,9 @@ import { skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
 import { cityBodyEditorial, moreShopsHtml, notChain } from "./city-editorial.js";
 import { mattieInline } from "./city-assets.js";
 import { drinkSvg, whatTheyPour, cleanDrink } from "./social/drinks.js";
-import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
+import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hashInputLegacy, unsign, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
+// a brand's follower count beside its name on a city page ("12.3k followers"): it changes by the day and is not the page's content
+const FOLLOWERS_SPAN = / <span class="pg-dim">[0-9.]+[km]? followers<\/span>/g;
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -685,7 +687,14 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
-  return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys) };
+  // own: what this page itself lists, for its lastmod (docs/SEO-2026-12.md). Its own pop-ups (and this weekend's), its shops, the brands
+  // based here with their pictures, its label and index state, and the lead and questions as they read with the neighbours set aside
+  // (no nearest pop-up elsewhere, no count within 40 miles). A reshuffle of the Nearby list, the nearest pop-up in another town, a
+  // count of pop-ups within 40 miles or a brand's follower count changes the page and leaves its lastmod where it was.
+  const neutralLead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest: null });
+  const neutralFaq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest: null, shops: sh.length, firstShop: sh[0] && sh[0].s.name, nearbyN: 0, brands: home.length, near3, indexable });
+  const own = subHash(unsign(JSON.stringify([label, indexable, neutralLead, neutralFaq, secs.events, secs.shops, secs.brands.replace(FOLLOWERS_SPAN, "")])));
+  return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys), own };
 }
 
 // ---- brand pages: what we hold about a brand with a pop-up on file ----
@@ -877,16 +886,21 @@ export function buildSite(d) {
   // that state is the reference, ahead of whatever a run in between wrote to data/pages-lastmod.json (state/ct, 2026-12-01: a
   // regeneration stamped a passing change, the next one hashed as before, and the newer date stuck).
   const gate = d.gatePages || {};
-  const stamp = (key, html, computed, { secs, win, legacy } = {}) => {
+  const stamp = (key, html, computed, { secs, win, legacy, own } = {}) => {
     const h = hash12(hashInput(html)), p = prev[key], hl = legacy ? hash12(hashInput(legacy)) : null;
+    const subs = secs ? secs.map(subHash) : null, signed = hash12(hashInputLegacy(html));
     // A stamp matches when the stored hash is the page's own or the plain template's hash of the same content, or when every
     // content section, as the plain template writes it, hashes as before (q[2]): a change of look alone (the editorial template,
     // 2026-12-01) moves no lastmod, while any change in what the page says moves it.
-    const matches = (q) => !!q && (q[0] === h || (hl && q[0] === hl) || (legacy && secs && Array.isArray(q[2]) && q[2].join() === secs.map(subHash).join()));
+    // Since 2026-12-05 (docs/SEO-2026-12.md) also: the hash as read with a picture's signed query (a stamp written before the query was
+    // set aside), and a city page's own content (q[3], cityPage `own`): its lastmod moves with what it lists, not with its neighbours.
+    // A city stamp written before q[3] existed matches when its own pop-ups, shops and brands sections hash as before (q[2] 1 to 3).
+    const ownMatch = (q) => !!own && (q[3] != null ? q[3] === own : Array.isArray(q[2]) && q[2].length >= 4 && [1, 2, 3].every((i) => q[2][i] === subs[i]));
+    const matches = (q) => !!q && (q[0] === h || q[0] === signed || (hl && q[0] === hl) || (legacy && secs && Array.isArray(q[2]) && q[2].join() === subs.join()) || ownMatch(q));
     // a page that reads as it did in the gate's last passing state keeps that date; else as it did in the last run; else the newer of
     // the stored date and the data's
     const lm = matches(gate[key]) ? gate[key][1] : matches(p) ? p[1] : p && p[1] > computed ? p[1] : computed;
-    stamps[key] = secs ? [h, lm, secs.map(subHash)] : [h, lm];
+    stamps[key] = secs ? (own ? [h, lm, subs, own] : [h, lm, subs]) : [h, lm];
     return { html: html.split(UPDATED).join(dayText(lm)).split(WIN).join(win || ""), lm };
   };
   // two listed cities with one name in one state: the label carries a word of the slug, so titles and descriptions stay apart

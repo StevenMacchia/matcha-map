@@ -950,3 +950,22 @@ test("a city page lists every verified place past the nearest twelve, by town; a
   const plain = buildSite({ ...data([ev({})]), shops, v2: null });
   assert.deepEqual([...page(plain, "city/nc/raleigh/index.html").matchAll(/<h3 class="town">([^<]*)<\/h3>/g)].map((m) => m[1]), towns);
 });
+
+test("a city page's lastmod moves with what it lists, not with its neighbours: a Nearby reshuffle holds it, its own pop-up moves it", () => {
+  const own = ev({}), near1 = ev({ city: "Cary", lat: 35.79, lng: -78.78, brand: "Kinsco", source_id: "kinsco", handle: "kinsco" });
+  const first = buildSite(data([own, near1]));
+  const old = Object.fromEntries(Object.entries(first.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", ...v.slice(2)]]));
+  assert.equal(old["city/nc/raleigh"].length, 4, "city stamps carry the own hash");
+  // the pop-up in Cary moves a day and another appears there: Raleigh's Nearby list and its counts change, its own content does not
+  const near2 = { ...near1, start: "2026-11-29T11:00:00-05:00", end: "2026-11-29T15:00:00-05:00" }, near3 = ev({ city: "Cary", lat: 35.79, lng: -78.78, brand: "Other", source_id: "other", handle: "other", start: "2026-12-01T11:00:00-05:00", end: "2026-12-01T13:00:00-05:00" });
+  const reshuffled = buildSite({ ...data([own, near2, near3]), prevPages: old, gatePages: {} });
+  assert.notEqual(reshuffled.lastmods["city/nc/raleigh"][0], old["city/nc/raleigh"][0], "the page did change");
+  assert.equal(reshuffled.lastmods["city/nc/raleigh"][1], "2020-01-01", "its lastmod held");
+  assert.notEqual(reshuffled.lastmods["city/nc/cary"][1], "2020-01-01", "Cary's own pop-ups changed, so its lastmod moved");
+  // Raleigh's own pop-up changes its time: the lastmod moves
+  const moved = buildSite({ ...data([{ ...own, start: "2026-11-28T12:00:00-05:00" }, near1]), prevPages: old, gatePages: {} });
+  assert.notEqual(moved.lastmods["city/nc/raleigh"][1], "2020-01-01");
+  // a stamp written before the own hash existed matches through the events, shops and brands section hashes
+  const legacy = Object.fromEntries(Object.entries(first.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", v[2]].filter((x) => x !== undefined)]));
+  assert.equal(buildSite({ ...data([own, near2, near3]), prevPages: legacy, gatePages: {} }).lastmods["city/nc/raleigh"][1], "2020-01-01");
+});
