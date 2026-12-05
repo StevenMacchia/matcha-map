@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-04T23:03:50.998Z",
+ "updated": "2026-12-05T00:27:16.065Z",
  "accounts": [
   {
    "handle": "_b",
@@ -87001,6 +87001,37 @@
    "watch_status": "watching"
   },
   {
+   "handle": "popupraleigh",
+   "name": "Pop-Up Raleigh",
+   "kind": "organizer",
+   "platform": "instagram",
+   "metro": "triangle",
+   "city": "Raleigh",
+   "state": "NC",
+   "how_found": "market page",
+   "found_on": "2026-12-05",
+   "found_from": "https://popupraleigh.com/holiday-pop-up-market/",
+   "channels": {
+    "venue_page": {
+     "url": "https://popupraleigh.com/holiday-pop-up-market/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "handle proved by instagram.com/popupraleigh in the raw HTML of popupraleigh.com/holiday-pop-up-market/; Holiday Pop-Up Market Sun Dec 6 11-4 at Level 7, AC Hotel North Hills (search snippet); page showed the 2025 vendor list tonight, no matcha; not the same organizer as Triangle Pop-Up (trianglepopu",
+   "lat": 35.8319,
+   "lng": -78.641,
+   "checked_by_hand": "2026-12-04"
+  },
+  {
    "handle": "popupspaces.io",
    "name": "PopUp Spaces",
    "kind": "brand",
@@ -89810,6 +89841,11 @@
      "url": "https://raleighironworks.com/events/?ical=1",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -89818,7 +89854,8 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "handle proved by its own site (raleighironworks.com links instagram.com/raleighironworks, 'Follow on Instagram') and by visitraleigh.com/listing/raleigh-iron-works/77964/; 2200 Atlantic Ave; hosted Matcha MayFest (May 2026) and The Market at RIW monthly",
    "lat": 35.8319,
@@ -89828,7 +89865,8 @@
     "kind": "host",
     "why": "mixed-use development, 2200 Atlantic Ave, Raleigh; hosted Matcha MayFest (May 2026) and The Market at RIW monthly; its events page and ICS feed list dated events"
    },
-   "checked_by_hand": "2026-12-05"
+   "checked_by_hand": "2026-12-05",
+   "watch_status": "candidate"
   },
   {
    "handle": "ralphlaurencafe",
@@ -97703,6 +97741,37 @@
    "lat": 42.2695,
    "lng": -71.8078,
    "address": "138 Green St, Worcester, MA 01604"
+  },
+  {
+   "handle": "shoplocalraleigh",
+   "name": "Shop Local Raleigh",
+   "kind": "organizer",
+   "platform": "instagram",
+   "metro": "triangle",
+   "city": "Raleigh",
+   "state": "NC",
+   "how_found": "market page",
+   "found_on": "2026-12-05",
+   "found_from": "https://shoplocalraleigh.org/holidays-at-the-hollow/",
+   "channels": {
+    "venue_page": {
+     "url": "https://shoplocalraleigh.org/jolly-raleigh-holiday-market-2",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "handle proved by instagram.com/shoplocalraleigh in the raw HTML of its own pages; runs the Jolly Raleigh Holiday Market (Dec 5, The Exchange Raleigh) and Holidays at the Hollow (Dec 4, Smoky Hollow), both printing a dated 2026 vendor list; the two December matcha vendors in this sweep (Saiko Matcha ",
+   "lat": 35.8319,
+   "lng": -78.641,
+   "checked_by_hand": "2026-12-04"
   },
   {
    "handle": "shoplocalsanantonio",
@@ -122438,7 +122507,7 @@
   "triangle": {
    "active": 31,
    "quiet": 23,
-   "candidate": 5,
+   "candidate": 7,
    "unreadable": 4,
    "dropped": 1
   },

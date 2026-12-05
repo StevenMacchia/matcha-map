@@ -24,6 +24,42 @@
    ],
    "events": [],
    "holes": []
+  },
+  {
+   "at": "2026-12-04 19:27 ET",
+   "file": "2026-12-05-triangle-apply.json",
+   "metros": [
+    "triangle"
+   ],
+   "checked": 46,
+   "newAccounts": 2,
+   "candidates": 4,
+   "validated": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "roster": {
+    "added": [
+     "shoplocalraleigh",
+     "popupraleigh"
+    ],
+    "updated": []
+   },
+   "watchlist_candidates": [
+    "shoplocalraleigh",
+    "popupraleigh",
+    "habibtea.xo",
+    "littlefootlocal"
+   ],
+   "events": [],
+   "holes": [
+    "Conflict, not applied: Shop Local Raleigh's Jolly Raleigh Holiday Market page (Sat Dec 5, 11-5, The Exchange Raleigh, 1000 Social St) lists \"Amato by Oh My Cake\" among its 2026 vendors, but data/overrides.json drops that event (da37c3a1afb7, accuracy audit ee4413843: no matcha line on the market page, and amatō's own ma.to page puts it at Maynard Crossing 10:30-3 that day). Re-read tonight: unchanged. Only amatō can settle whether it runs both stands.",
+    "Saikō Matcha House: its own site prints no December date and Graph cannot read it (personal account); its only December date came from a Shop Local Raleigh vendor list. Its Instagram stories are where its dates live.",
+    "Mazay ka Matcha (Morrisville cart, two or three pop-ups a week per INDY Week, often at Hibachi Blue): no page prints a date or its handle; mazaykamatcha.com renders only a title.",
+    "Market vendor lists not published for this window's big markets: Triangle Pop-Up (NCMA Dec 5, Raleigh Iron Works Dec 12), Pop-Up Raleigh (AC Hotel North Hills Dec 6, page still shows 2025 vendors), MAKRS RTP Underground (Dec 5), Cary Underground (Dec 6, season roster only), Moore Square Winterfaire (Dec 11-13), Durham Central Park German Market (Dec 5) and Craft Market (Dec 13).",
+    "Sites our fetcher cannot read: triangleonthecheap.com (403), durhamnightmarket.com (robots), fentonnc.com (403), raleighnc.gov (403), raleighmarket.com, the Wake Forest, Holly Springs and Garner farmers market domains, and the JS-only Downtown Raleigh calendar.",
+    "Brand name matching: the shop-local-raleigh finder already reads these vendor pages but did not credit 'Amato by Oh My Cake' to amatō, so the Dec 5 Jolly market stand sat in data/review/triangle-amato-markets.json since 2026-11-24 and never reached the map. An alias for amatō (and a matcha-brand alias list for vendor rosters) would catch it.",
+    "Little House Lattes and Matcha Matchi publish schedules only on StreetFoodFinder, whose terms forbid reading; Frame Matcha's monthly pilates-studio pop-up prints no date or studio."
+   ]
   }
  ]
 }
