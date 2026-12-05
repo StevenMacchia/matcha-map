@@ -33,6 +33,15 @@ Steven's design, 2026-12-05: "We need a repeatable daily pop up looker upper bas
 | `checked_by_hand` | The day a person (or a session, on Steven's behalf) went through the row: every Triangle row on 2026-12-05. A row the sweep's `--apply` adds or updates with a quoted proof from a source page (the row's own `quote` with its `found_from` page, or an event for the same handle in the same file whose quote prints the day and names the place) also counts as checked: the field is set to the apply's day (Eastern), never another date, and only when it was empty. |
 | `checked_note` | Set with a sweep's `checked_by_hand`: `sweep --apply: quoted proof on <page>: "<quote>"`. |
 | `notes` | Free text. Sweep notes are appended with their date. |
+| `merged_keys` | Placeholder keys merged into this row (see Placeholders). A sync that meets one of these keys (a source id) uses this row. |
+
+### Placeholders
+
+An Instagram or TikTok handle never has a hyphen, so a key with one (`mazay-ka-matcha`, a `data/sources.json` id, or a row added by hand) is a placeholder for an account whose handle is not proved yet.
+
+- `--apply` accepts a placeholder key that is already on the roster, so the sweep can add a channel to that row. A new key must still look like a handle.
+- When `--apply` brings a proved row (a quoted proof, a hand check, or a Graph-readable account the watch has not dropped) whose handle or name matches a placeholder's key or name (case, accents and punctuation ignored, a bracketed aside dropped), in the same metro (an `other` row also in the same state; a hand- or sweep-checked row may have no place on record), and it is the only proved row that matches, the placeholder is merged into it and removed: the union of channels and notes, `how_found`, `found_on` and `found_from` from whichever was found first (the other `how_found` noted), `checked_by_hand` and `hand` when the real row has none, the place, the source id and the event counts. The placeholder's key goes into `merged_keys`.
+- `node ingest/roster.js --merge-placeholders [--dry]` does the same across the whole file, and marks every placeholder it leaves `graph_readable: false` with the note "no handle proved; key is a placeholder". It is idempotent. First run 2026-12-05: 9 merged, 84 marked.
 
 ### Channels
 

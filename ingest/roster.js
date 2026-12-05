@@ -10,6 +10,8 @@
 //                          Each event is written, merged into <id>, reproved (already on file: a note, never new provenance),
 //                          unconfirmed (why) or rejected (why). The same file applied twice changes nothing the second time.
 //   --rotation [YYYY-MM-DD] the five metros of the sweep's rotation for a day
+//   --merge-placeholders   every hyphenated key (a placeholder: no Instagram handle has a hyphen) whose name matches one proved row is
+//                          merged into that row and removed; the rest are marked graph_readable: false, "no handle proved; key is a placeholder"
 // Flags: --limit N (rows a plan prints, default 60), --accounts N (non-Triangle accounts a check reads, default ROSTER_ACCOUNTS_PER_RUN or 150),
 // --dry (read and print, write nothing), --no-fetch (cache only), --from YYYY-MM-DD --to YYYY-MM-DD (the window of the events --check lists).
 // The daily run (ingest/daily.js) runs `--check all` as its roster-check step, after watch and before ingest.
@@ -410,7 +412,8 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
       if (!dry && n) writeEvents(evs, { now });
     }
     const n = (k) => results.filter((r) => r.result === k).length;
-    const changed = rows.added.length + rows.updated.length + rows.checked.length + addedCands.length + results.filter((r) => r.changed).length > 0;
+    for (const m of rows.placeholders || []) log(`placeholder ${m.from} merged into ${m.into} (matched by ${m.by})`);
+    const changed = rows.added.length + rows.updated.length + rows.checked.length + (rows.placeholders || []).length + addedCands.length + results.filter((r) => r.changed).length > 0;
     const summary = { at: t.at, metros: input.metros || [], checked: (input.checked || []).length, newAccounts: rows.added.length, candidates: addedCands.length, written: n("written"), merged: n("merged"), reproved: n("reproved"), unconfirmed: n("unconfirmed"), rejected: n("rejected"), unchanged: !changed };
     const run = { at: nowIso, file: path.basename(file), ...summary, roster: rows, watchlist_candidates: addedCands, events: results, holes: input.holes || [] };
     // A file applied before changes nothing: nothing is written, not even the sweep log.
@@ -427,6 +430,15 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
     }
     return { summary, run };
   } finally { release(); }
+}
+
+// --merge-placeholders: merge every placeholder of the roster file into the one proved row its name matches, mark the rest, write the
+// file. No sync: the file as it is (the next --check or --apply syncs, and merged_keys keeps the placeholders from coming back).
+export function runMergePlaceholders({ now = new Date(), dry = false, file = R.FILE, roster = null } = {}) {
+  const ro = roster || loadRoster(file);
+  const res = R.mergePlaceholders(ro, { now, mark: true });
+  if (!dry) saveRoster(ro, { file, now });
+  return { ...res, roster: ro };
 }
 
 // One printed line per event of an apply (the outcomes: written, merged into <id>, reproved, unconfirmed (why), rejected (why)).
@@ -465,6 +477,13 @@ async function main() {
   }
   const roster = loadRoster();
   const s = R.sync(roster, { ...inputs(), now });
+  if (argv.includes("--merge-placeholders")) { // works on the file as it is; the sync above is not saved
+    const res = runMergePlaceholders({ now, dry });
+    for (const m of res.merged) say(`merged   ${m.from} -> ${m.into} (by ${m.by})`);
+    for (const a of res.ambiguous) say(`left     ${a.key}: matches ${a.candidates.join(", ")}; more than one proved row, not merged`);
+    say(`${res.merged.length} placeholders merged, ${res.ambiguous.length} ambiguous, ${res.marked.length} marked "${R.PLACEHOLDER_NOTE}"${dry ? " (dry: nothing written)" : ""}`);
+    return;
+  }
   if (argv.includes("--seed")) {
     if (!dry) saveRoster(roster, { now });
     const p = R.plan(roster, { metro: "all", now });
@@ -501,7 +520,7 @@ async function main() {
     } finally { release(); }
     return;
   }
-  console.error("usage: node ingest/roster.js --seed | --plan [metro|all] | --check [metro|all] | --apply <file> | --rotation [YYYY-MM-DD]");
+  console.error("usage: node ingest/roster.js --seed | --plan [metro|all] | --check [metro|all] | --apply <file> | --merge-placeholders | --rotation [YYYY-MM-DD]");
   process.exit(2);
 }
 

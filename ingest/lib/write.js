@@ -11,6 +11,7 @@ import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
+import { STATES as US_STATES } from "./tz.js";
 import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
 import { readerOf, markValidated } from "./validated.js";
@@ -185,6 +186,9 @@ export function keepEvent(e, { sourceIds = null } = {}) {
   // A source in data/sources.json is a brand record (kind popup, category matcha) and is the signal itself.
   if (sourceIds && !isPseudoId(e.source_id) && !sourceIds.has(e.source_id) && !hasSignal(e.brand, e.title, e.description, e.venue, (e.menu || []).join(" "))) return false;
   if (!e.state && countryOf(e) === "US") return false; // no state, no place on the map (the schema needs one); outside the US a country and a city are enough
+  // A US row's state must be a US state (or DC): "London, England" filed as US (a US organizer's calendar abroad, 2026-12-05) is a place
+  // abroad with no country, and its pin lands on a US town of that name.
+  if (e.state && countryOf(e) === "US" && !US_STATES.includes(String(e.state))) return false;
   if (GENERIC_TITLE.test(String(e.title || "").trim()) && hasNoBrand(e)) return false;
   if (sourceIds && isWatchPseudo(e, sourceIds) && !passesWatchRule([e.title, e.description, e.brand, e.venue, (e.menu || []).join(" ")], e)) return false;
   return true;

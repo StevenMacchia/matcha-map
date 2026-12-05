@@ -364,3 +364,89 @@ test("the pull step unions the sweep files instead of stopping on them", () => {
 });
 
 void saveRoster;
+
+// ---- placeholders (hyphenated keys) ------------------------------------------------------------------------------------------------
+const placeholderRoster = () => ({ accounts: [
+  { ...R.newRow({ handle: "mazay-ka-matcha", name: "Mazay ka Matcha", platform: "web", city: "Morrisville", state: "NC", lat: 35.8364, lng: -78.839, how_found: "hand", found_on: "2026-11-22", found_from: "data/sources.json", source_id: "mazay-ka-matcha", status: "active", notes: "handle not proved by a page" }, NOW), from: ["sources"], hand: { date: "2026-12-05", why: "Hayaa Hyder's matcha cart" }, checked_by_hand: "2026-12-05" },
+  { ...R.newRow({ handle: "mazaykamatcha", name: "Mazay Ka Matcha", city: "Morrisville", state: "NC", lat: 35.8364, lng: -78.839, how_found: "own site", found_on: "2026-12-05", found_from: "https://mazaykamatcha.com/", notes: "site links the handle" }, NOW), channels: { ownsite: { url: "https://mazaykamatcha.com/", from: "sweep", last_checked: null } }, from: ["sweep"], checked_by_hand: "2026-12-05", checked_note: 'sweep --apply: quoted proof on https://mazaykamatcha.com/: "Mazay Ka Matcha"' },
+  { ...R.newRow({ handle: "muni-cafe", name: "Muni Cafe", platform: "web", city: "Seattle", state: "WA", lat: 47.6193, lng: -122.3515, found_on: "2026-11-22", source_id: "muni-cafe", status: "active" }, NOW), channels: { eventbrite: { url: "https://www.eventbrite.com/o/muni-1", last_checked: "2026-12-01T00:00:00Z" } }, from: ["sources"] },
+  // Same squashed handle, another account (dropped by the watch): not a proved row, never a merge target.
+  { ...R.newRow({ handle: "muni_cafe", name: "Mhiz Janet", status: "dropped", dropped_reason: "no matcha", graph_readable: true }, NOW), from: ["watchlist"] },
+  { ...R.newRow({ handle: "drinkmuni", name: "Muni Cafe", city: "Seattle", state: "WA", lat: 47.6193, lng: -122.3515, how_found: "finder", found_on: "2026-12-05", found_from: "https://ma.to/venue/drinkmuni" }, NOW), channels: { mato: { url: "https://ma.to/venue/drinkmuni", slug: "drinkmuni", last_checked: null } }, from: ["sweep"], checked_by_hand: "2026-12-05" },
+  // A generic word read through Graph only, with no place: not the Dallas brand of that name.
+  { ...R.newRow({ handle: "koicha-dfw", name: "Koicha", platform: "web", city: "Dallas", state: "TX", lat: 32.78, lng: -96.8, source_id: "koicha-dfw", status: "active" }, NOW), from: ["sources"] },
+  { ...R.newRow({ handle: "koicha", name: "KOICHA Bubble Tea", status: "candidate", graph_readable: true }, NOW), from: ["watchlist"] },
+] });
+
+test("placeholders: a hyphenated key merges into the one proved row its name matches; the rest stay, marked graph_readable false", () => {
+  const roster = placeholderRoster();
+  for (const r of roster.accounts) r.metro = R.metroOf(r);
+  assert.ok(R.isPlaceholder("mazay-ka-matcha") && !R.isPlaceholder("mazaykamatcha") && !R.isPlaceholder("12.matcha"));
+  const res = R.mergePlaceholders(roster, { now: NOW, mark: true });
+  assert.deepEqual(res.merged, [{ from: "mazay-ka-matcha", into: "mazaykamatcha", by: "handle" }, { from: "muni-cafe", into: "drinkmuni", by: "name" }]);
+  assert.deepEqual(res.marked, ["koicha-dfw"]);
+  const keys = roster.accounts.map((r) => r.handle);
+  assert.ok(!keys.includes("mazay-ka-matcha") && !keys.includes("muni-cafe"), "merged placeholders are removed");
+  assert.ok(keys.includes("muni_cafe"), "the other account is untouched");
+  const mz = roster.accounts.find((r) => r.handle === "mazaykamatcha");
+  assert.equal(mz.found_on, "2026-11-22", "the earlier found_on");
+  assert.equal(mz.how_found, "hand");
+  assert.equal(mz.found_from, "data/sources.json");
+  assert.match(mz.notes, /site links the handle/);
+  assert.match(mz.notes, /handle not proved by a page/);
+  assert.match(mz.notes, /also found by: own site/);
+  assert.match(mz.notes, /placeholder row mazay-ka-matcha merged in 2026-12-05/);
+  assert.equal(mz.checked_by_hand, "2026-12-05");
+  assert.equal(mz.hand.why, "Hayaa Hyder's matcha cart");
+  assert.equal(mz.source_id, "mazay-ka-matcha");
+  assert.deepEqual(mz.merged_keys, ["mazay-ka-matcha"]);
+  assert.deepEqual(mz.from, ["sweep", "sources"]);
+  const dm = roster.accounts.find((r) => r.handle === "drinkmuni");
+  assert.deepEqual(Object.keys(dm.channels).sort(), ["eventbrite", "mato"], "union of channels");
+  assert.equal(dm.channels.eventbrite.last_checked, "2026-12-01T00:00:00Z", "a channel keeps its last check");
+  assert.equal(dm.checked_by_hand, "2026-12-05");
+  const k = roster.accounts.find((r) => r.handle === "koicha-dfw");
+  assert.equal(k.graph_readable, false);
+  assert.match(k.notes, /no handle proved; key is a placeholder/);
+  // Idempotent: a second pass merges and marks nothing.
+  assert.deepEqual(R.mergePlaceholders(roster, { now: NOW, mark: true }), { merged: [], ambiguous: [], marked: [] });
+  // A later sync of the same source finds the real row through merged_keys and does not seed the placeholder again.
+  const s = R.sync(roster, { sources: [{ id: "mazay-ka-matcha", brand: "Mazay ka Matcha", kind: "popup", home_city: "Morrisville", home_state: "NC", active: true }, { id: "muni-cafe", brand: "Muni Cafe", kind: "popup", home_city: "Seattle", home_state: "WA", active: true }], socials: [{ source_id: "muni-cafe", brand: "Muni Cafe", channels: {} }], now: NOW });
+  assert.equal(s.added, 0);
+  assert.ok(!roster.accounts.some((r) => ["mazay-ka-matcha", "muni-cafe"].includes(r.handle)));
+});
+
+test("placeholders, --apply: a proved row merges its placeholder; a proposal keyed by a placeholder takes a channel", async () => {
+  const sb = sandbox();
+  try {
+    const w = (f, o) => fs.writeFileSync(f, JSON.stringify(o));
+    w("data/sources.json", [
+      { id: "mazay-ka-matcha", brand: "Mazay ka Matcha", kind: "popup", category: "matcha", home_city: "Morrisville", home_state: "NC", instagram: null, active: true, added: "2026-11-22" },
+      { id: "balancedaf-wellness", brand: "BalancedAF Wellness", kind: "organizer", category: "matcha", home_city: "Raleigh", home_state: "NC", instagram: null, active: true, added: "2026-11-22" },
+    ]);
+    w("data/watchlist.json", { updated: null, accounts: [] });
+    const file = path.join(sb.dir, "apply.json");
+    w(file, { metros: ["triangle"], roster: [
+      { handle: "mazaykamatcha", name: "Mazay Ka Matcha", city: "Morrisville", state: "NC", how_found: "own site", found_from: "https://mazaykamatcha.com/", quote: "Mazay Ka Matcha", channels: { ownsite: "https://mazaykamatcha.com/" } },
+      { handle: "balancedaf-wellness", channels: { venue_page: "https://balancedaf.test/events" } },
+    ] });
+    const logs = [];
+    const { run } = await runApply(file, { now: NOW, geocoder, lockRoot: sb.dir, log: (m) => logs.push(m), wait: { maxMs: 30, stepMs: 10 } });
+    assert.deepEqual(run.roster.placeholders, [{ from: "mazay-ka-matcha", into: "mazaykamatcha", by: "handle" }]);
+    assert.ok(logs.some((l) => /placeholder mazay-ka-matcha merged into mazaykamatcha/.test(l)));
+    const roster = JSON.parse(fs.readFileSync("data/roster.json", "utf8"));
+    const keys = roster.accounts.map((r) => r.handle);
+    assert.ok(!keys.includes("mazay-ka-matcha"), "the placeholder is gone");
+    const mz = roster.accounts.find((r) => r.handle === "mazaykamatcha");
+    assert.equal(mz.source_id, "mazay-ka-matcha");
+    assert.equal(mz.found_on, "2026-11-22");
+    assert.equal(mz.channels.ownsite.url, "https://mazaykamatcha.com/");
+    const bw = roster.accounts.find((r) => r.handle === "balancedaf-wellness");
+    assert.equal(bw.channels.venue_page.url, "https://balancedaf.test/events", "a placeholder row takes a channel");
+    assert.ok(!JSON.parse(fs.readFileSync("data/watchlist.json", "utf8")).accounts.some((a) => a.handle === "balancedaf-wellness"), "a placeholder key never joins the watch list");
+    // The next apply's sync does not seed the placeholder again.
+    const again = await runApply(file, { now: new Date(NOW.getTime() + 3600e3), geocoder, lockRoot: sb.dir, log: () => {}, wait: { maxMs: 30, stepMs: 10 } });
+    assert.equal(again.summary.unchanged, true);
+    assert.ok(!JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts.some((r) => r.handle === "mazay-ka-matcha"));
+  } finally { sb.done(); }
+});
