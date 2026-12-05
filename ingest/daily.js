@@ -1,6 +1,7 @@
 // npm run daily: the once-a-day run (docs/DAILY-RUN.md). The Windows task "Matcha Map daily" starts it at 13:00 local time.
 // Steps, in order, each its own child process (one crash never stops the run; a failed step is recorded and the next still runs):
 //   pull (tools/sync-checkout.js: a fast-forward to origin/main that first unions or discards what the watch task or a stranded run left dirty), discover, watch,
+//   mentions (ingest/mentions.js: the Instagram mentions of @matchamap.app the webhook stored, docs/STORY-MENTIONS.md; soft),
 //   roster-check (ingest/roster.js --check all: the pop-up roster's non-Graph channels, docs/ROSTER.md; soft), ingest, yelp-leads (once a UTC day), overture (if the adapter exists), deepen (new shops only),
 //   pages (only when yelp-leads, overture or deepen changed the data), seo-gate (the nine SEO rules, tools/seo-gate.js), smoke,
 //   coverage (tools/coverage-board.js: pop-up coverage of the 737 target cities, soft), report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
@@ -26,12 +27,15 @@ const CHROME_DEFAULT = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const IDENTITY = ["-c", "user.name=Steven Macchia", "-c", "user.email=64022630+StevenMacchia@users.noreply.github.com"];
 const MODEL_KEYS = ["CLAUDE_API_KEY", "ANTHROPIC_API_KEY"];
 
-export const STEP_NAMES = ["pull", "discover", "watch", "roster-check", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "indexnow", "notify"];
+export const STEP_NAMES = ["pull", "discover", "watch", "mentions", "roster-check", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "indexnow", "notify"];
 // Same arguments as YELP_LEADS in ingest/loop.js (test/daily.test.js checks they match).
 export const YELP_ARGS = ["ingest/shops-keyed.js", "--provider", "yelp", "--limit", "250"];
 const SCRIPTS = {
   discover: ["ingest/lib/discover.js"],
   watch: ["ingest/watch.js"],
+  // the Instagram mentions of @matchamap.app the webhook stored (docs/STORY-MENTIONS.md): story pictures read in memory, events written; off
+  // without INTAKE_URL and INTAKE_TOKEN; soft
+  mentions: ["ingest/mentions.js"],
   // the pop-up roster (docs/ROSTER.md): every due account's own site, Linktree or Beacons, Luma ICS, ma.to, venue and market pages, through the
   // existing finders, after the watch has stamped the Graph state; never Graph, never a Meta or TikTok host; soft
   "roster-check": ["ingest/roster.js", "--check", "all"],
@@ -51,7 +55,7 @@ const SCRIPTS = {
   social: ["tools/social/outbox.js"], // npm run social; writes tools/brand/outbox/<date>/ and site/social/<date>/
 };
 // Explicit paths only, each only if it exists. Never `git add -A`.
-export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json"];
+export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json"];
 // site/sitemap-1.xml, sitemap-2.xml... exist only once the sitemap passes 45,000 URLs; they are staged by name when present.
 export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "site")) ? fs.readdirSync(path.join(root, "site")).filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => `site/${n}`) : []);
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
@@ -330,6 +334,13 @@ async function main() {
         // soft like shops-images: a failure keeps yesterday's flags and is recorded as "chains FAILED (soft)"
         const r = await node(SCRIPTS.chains);
         rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? "" : `chains FAILED (soft): ${r.note}`);
+        break;
+      }
+      case "mentions": {
+        // soft like roster-check: a failure leaves the mentions waiting in the queue for the next hourly run and is recorded as "mentions FAILED (soft)"
+        const r = await node(SCRIPTS.mentions);
+        const line = r.out.split(/\r?\n/).filter((l) => l.startsWith("mentions:")).pop() || "";
+        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? line.slice(0, 200) : `mentions FAILED (soft): ${r.note}`);
         break;
       }
       case "roster-check": {

@@ -39,6 +39,13 @@ export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);
 export const HASHTAG = new Set(["hashtag"]);
 export const SEARCH = new Set(["social-search", "brave", "reddit", "mastodon", "bluesky"]);
+// A picture that came to us through one of the doors of ingest/mentions.js (docs/STORY-MENTIONS.md): an Instagram mention of
+// @matchamap.app (the account's own story or post, read through the webhook and the Graph API, or a screenshot of that story), a picture
+// or share sent by direct message ("dm"), a flyer sent through the site's form ("intake"), or a story screenshot from the tray ("tray").
+// Its class is what printed the date: the picture (read_from.date_on "flyer": image, branch b) or the words (caption, branch a). The
+// evidence rules are the same for every door: a printed date and place, else unconfirmed with the reason.
+export const MENTION = new Set(["mention", "dm", "intake", "tray"]);
+export const mentionClass = (e) => (e && e.read_from && e.read_from.date_on === "flyer" ? "image" : "caption");
 
 // Hosts whose pages are social posts or bio pages, never a publisher's page.
 export const SOCIAL_HOST = /(^|\.)(instagram\.com|tiktok\.com|facebook\.com|fb\.com|fb\.me|threads\.net|x\.com|twitter\.com|reddit\.com|bsky\.app|youtube\.com|youtu\.be|linktr\.ee|beacons\.ai)$/i;
@@ -107,7 +114,7 @@ export function whyNot(e) {
   if (HASHTAG.has(via)) return "hashtag-only";
   if (SEARCH.has(via)) return "search-only";
   if (e.extracted_by === "llm") return "model-read";
-  const ok = CAPTION.has(via) || IMAGE.has(via) || FINDER.has(via) || (HAND.has(via) && pageBacked(e));
+  const ok = CAPTION.has(via) || IMAGE.has(via) || MENTION.has(via) || FINDER.has(via) || (HAND.has(via) && pageBacked(e));
   if (!ok) return "unknown-evidence";
   if (!hasPlace(e)) return "no-place";
   return null;
@@ -118,7 +125,7 @@ export function evidenceClass(e) {
   if (whyNot(e)) return null;
   if (hasValidatedBy(e)) return VALIDATED_BY[e.validated_by];
   const via = e.via || readerOf(e);
-  return CAPTION.has(via) ? "caption" : IMAGE.has(via) ? "image" : "finder";
+  return CAPTION.has(via) ? "caption" : IMAGE.has(via) ? "image" : MENTION.has(via) ? mentionClass(e) : "finder";
 }
 
 export const validated = (e) => whyNot(e) === null;

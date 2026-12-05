@@ -1,7 +1,9 @@
 # Registers (or removes) two Windows Task Scheduler jobs for this repo (docs/DAILY-RUN.md):
 #   "Matcha Map daily"  runs `npm run daily` every day at 13:00 local time (America/New_York, so it follows daylight saving):
 #                       pull, discover, watch, ingest, Yelp leads, deepen new shops, smoke, report, commit, push, deploy. No model calls.
-#   "Matcha Map watch"  runs `npm run watch` every hour (hashtag harvest, then the accounts that are due)
+#   "Matcha Map watch"  runs `npm run hourly` every hour: the watch (hashtag harvest, then the accounts that are due), then the mentions
+#                       reader (ingest/mentions.js, docs/STORY-MENTIONS.md). A task registered before 2026-12-05 runs `npm run watch` alone:
+#                       register again to add the mentions step.
 #   "Matcha Map weekend" runs `npm run daily:popups` at 08:00 local time on Friday, Saturday and Sunday (Steven, 2026-11-27: the pop-up
 #                       map must be fresh on weekend mornings): pull, discover, watch, ingest, pages, seo-gate, smoke, report, commit, push, deploy.
 # The old 6-hourly "Matcha Map refresh" task is retired: registering removes it if it is there.
@@ -16,7 +18,7 @@ if (-not $Repo) { $Repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 $Retired = @("Matcha Map refresh")
 $Jobs = @(
   @{ Name = "Matcha Map daily"; Npm = "daily"; Log = "daily.log"; About = "daily run (pull, discover, watch, ingest, leads, smoke, report, commit, push, deploy) at $DailyAt local time"; Daily = $true;  LimitHours = 3 },
-  @{ Name = "Matcha Map watch"; Npm = "watch"; Log = "watch.log"; About = "watch (hashtags, then due accounts) every $WatchEveryHours hours";                                          Daily = $false; LimitHours = 1 },
+  @{ Name = "Matcha Map watch"; Npm = "hourly"; Log = "watch.log"; About = "watch (hashtags, then due accounts), then mentions, every $WatchEveryHours hours";                         Daily = $false; LimitHours = 1 },
   @{ Name = "Matcha Map weekend"; Npm = "daily:popups"; Log = "weekend.log"; About = "pop-up refresh (pull, discover, watch, ingest, pages, gate, smoke, deploy) at $WeekendAt local time Fri-Sun"; Daily = $false; Weekend = $true; LimitHours = 2 }
 )
 

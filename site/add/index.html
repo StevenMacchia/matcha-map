@@ -17,7 +17,17 @@
 <header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="/">Open the map</a></header>
 <main class="fm">
 <div class="fm-hero"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-wave"/></svg><h1>Add your pop-up</h1></div>
-<p class="fm-lead">Running a matcha pop-up? Tell Mattie.</p>
+<form id="flyer-form" class="fm-card fm-flyer" action="/api/flyer" method="post" enctype="multipart/form-data" novalidate>
+<h2 id="flyer">Send us a pop-up flyer and it goes on the map</h2>
+<div class="fm-hp" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
+<div class="fm-row"><label for="files">Pictures<span class="fm-hint">A flyer, a post, or screenshots of a story. Up to 20 at once.</span></label><input type="file" id="files" name="files" accept="image/*" multiple required><span class="fm-err" data-ferr="files" role="alert"></span></div>
+<div class="fm-row"><label for="f-handle">Brand's Instagram<span class="fm-hint">Optional. A story screenshot already shows it.</span></label><input type="text" id="f-handle" name="handle" placeholder="@brand" maxlength="200"><span class="fm-err" data-ferr="handle" role="alert"></span></div>
+<div class="fm-row"><label for="f-url">Link to the post<span class="fm-hint">Optional</span></label><input type="url" id="f-url" name="url" placeholder="https://" maxlength="400" inputmode="url"><span class="fm-err" data-ferr="url" role="alert"></span></div>
+<p class="fm-top" id="flyer-error" role="alert"></p>
+<button class="fm-btn" type="submit">Send the flyer</button>
+<p class="fm-note" id="flyer-done" hidden></p>
+</form>
+<p class="fm-lead">Or type it out. Running a matcha pop-up? Tell Mattie.</p>
 <form id="add-form" class="fm-card" data-endpoint="/api/submit" novalidate>
 <div class="fm-hp" aria-hidden="true"><label>Company <input name="company" type="text" tabindex="-1" autocomplete="off"></label></div>
 <div class="fm-row"><label for="brand">Brand name</label><input type="text" id="brand" name="brand" placeholder="Your shop or pop-up name" autocomplete="organization" maxlength="80" required><span class="fm-err" data-err="brand" role="alert"></span></div>
@@ -45,5 +55,6 @@
 </main>
 <footer class="pg-foot"><p><a href="/privacy/">Privacy</a> &middot; <a href="/data-deletion/">Remove my data</a></p></footer>
 <script src="/add/add.js"></script>
+<script src="/add/flyer.js"></script>
 </body>
 </html>

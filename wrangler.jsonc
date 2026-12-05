@@ -12,4 +12,7 @@
 
   // INTAKE_TOKEN (the moderator token for /api/queue and /api/approve) is a secret, not a var:
   // `npx wrangler pages secret put INTAKE_TOKEN --project-name matchamap`.
+  // The Instagram mention webhook (/webhooks/instagram, docs/STORY-MENTIONS.md) stores mentions in INTAKE and needs two more secrets, set the
+  // same way: IG_WEBHOOK_VERIFY_TOKEN (any long random string, typed into the app dashboard's Verify token box) and IG_APP_SECRET (App
+  // settings, Basic, App secret). /api/mentions (the reader's queue) uses INTAKE_TOKEN.
 }
