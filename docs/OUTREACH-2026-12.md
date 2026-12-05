@@ -60,6 +60,20 @@ Each under 70 words, plain, no emoji. Email subject for both emails: `Your pop-u
 
 For a market, host or organizer, change "your pop-up stories" to "your market stories" or "stories about pop-ups you host".
 
+**Connect your account** (door 5, `docs/CONNECT.md`). Send after Steven has added the account as an Instagram Tester (App roles), until Meta's review passes. A DM or an email; same subject.
+
+**(e1) Connect, personal account** (68 words)
+
+> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups. Most pop-up dates go up in stories, which the map cannot see. To fix that, switch to a free Creator or Business account (Settings, Account type and tools), then connect it at matchamap.app/connect. We read your stories once an hour and put dates on the map with a link to you. Thanks either way.
+
+**(e2) Connect, Business or Creator account** (68 words)
+
+> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups. Most pop-up dates go up in stories, which the map cannot see on its own. Connect your Instagram at matchamap.app/connect and we read your stories once an hour and put the dates on the map with a link back to you. We never post or keep your pictures. Disconnect any time. Thanks either way.
+
+**(e3) Tester-invite line**, added under (e1) or (e2) while the app is in review (35 words)
+
+> Before you connect: I have sent your account a tester invite (Meta is still reviewing the app). Accept it in Instagram, Settings, Website permissions, Apps and websites, Tester invites, then press the button at matchamap.app/connect.
+
 **(d) Story sticker text** a brand can reuse: `Find our next pop-up on matchamap.app`
 
 **What Matcha Map is** (paste when asked)

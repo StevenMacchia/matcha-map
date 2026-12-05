@@ -17,6 +17,8 @@ The evidence rule is the same for every door: `validated_by: "ocr"` when the pic
 
 Doors 1 and 2 need Meta's webhook, so until App Review passes they only fire for accounts with a role on the app. Doors 3 and 4 work today.
 
+**The fifth door: a connected account** (`docs/CONNECT.md`). A brand logs in with Instagram at `matchamap.app/connect/` (Business Login for Instagram, `instagram_business_basic`) and gives us a token for its own account. The hourly run's third step, `ingest/connected.js` (`npm run connected`), asks `/api/ig/stories`, which calls `GET /{user_id}/stories` with each stored token on Cloudflare, and reads every new picture story through the same `readItem` and `settle` as a tagged story: via `connected`, `how_found` `connected`, the story's permalink as the link, `validated_by: "ocr"` when the picture prints a date and a place. A video story is recorded unread. Until Meta's review passes, only accounts that accepted an Instagram Tester invite can connect.
+
 A picture from doors 2, 3 and 4 may be a phone screenshot of a story. Those are read the same way, see "The tray" below.
 
 This page has two parts: what Meta's documentation says (read 2026-12-05, with the page for each fact), and how our side works. The App Review packet that turns doors 1 and 2 on for every account is `docs/META-APP-REVIEW.md`.
