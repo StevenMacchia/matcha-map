@@ -763,6 +763,7 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 .show-pop .sp-h:first-child { margin-top: 4px; }
 .show-pop .sp-cats { display: grid; grid-template-columns: 1fr 1fr; }
 .show-pop .sp-foot { margin: 6px 0 0; padding-top: 4px; border-top: 1px solid var(--line); text-align: right; }
+.show-pop .sp-flyer { display: inline-flex; align-items: center; margin-right: 6px; }
 /* the view row (2026-12-04): the first-open card's three views, then the three layer switches; the rest under More filters */
 .show-pop .sp-views { margin: 0 0 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .show-pop .sp-views label { font-weight: 800; }
