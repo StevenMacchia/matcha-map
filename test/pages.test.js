@@ -933,3 +933,20 @@ test("an indexable brand page says what we hold about the brand: bio, home city,
   assert.match(quiet, /<meta name="robots" content="noindex,follow">/);
   assert.ok(!/pg-about/.test(quiet), "a noindex brand page stays as it was");
 });
+
+test("a city page lists every verified place past the nearest twelve, by town; a town that disagrees with the map is not used; chains are counted, not listed", () => {
+  const shop = (i, o = {}) => ({ id: "brand:web-s" + i, name: "Cup " + i, lat: 35.8 + i * 0.002, lng: -78.6, address: i + " Oak St", city: "Raleigh", state: "NC", verified: true, tier: "serves", menu_matcha: [{ name: "Matcha Latte" }], ...o });
+  const shops = [...Array.from({ length: 13 }, (_, i) => shop(i + 1)), shop(14, { city: "Cary", lat: 35.79, lng: -78.75 }), shop(15, { city: "Albany", lat: 35.83, lng: -78.6 }), shop(16, { chain: true, name: "Big Chain" })];
+  const out = buildSite({ ...data([ev({})]), shops, v2: true });
+  const html = page(out, "city/nc/raleigh/index.html");
+  const towns = [...html.matchAll(/<h3 class="town">([^<]*)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(towns, ["Raleigh", "Cary", "Town not listed"]);
+  assert.match(html, /3 more matcha places within 15 miles of Raleigh, by town:/);
+  assert.match(html, /One chain café within 15 miles pours matcha and is left off this list\./);
+  assert.ok(!/Big Chain/.test(html.split('<section class="shops">')[1].split("</section>")[0]), "the chain is not listed");
+  for (const i of [13, 14, 15]) assert.match(html, new RegExp(`<h4>Cup ${i} <span class="mi">`), `Cup ${i} is listed`);
+  assert.ok(!/The nearest 12 of/.test(html));
+  // the plain template carries the same block, so the lastmod follows the list
+  const plain = buildSite({ ...data([ev({})]), shops, v2: null });
+  assert.deepEqual([...page(plain, "city/nc/raleigh/index.html").matchAll(/<h3 class="town">([^<]*)<\/h3>/g)].map((m) => m[1]), towns);
+});

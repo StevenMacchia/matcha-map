@@ -96,14 +96,19 @@ test("state hubs: the new look, and what a search engine reads is identical", ()
   assert.deepEqual(moved, [], "state lastmod stamps that moved");
 });
 
+// Extended on purpose 2026-12-05 (docs/SEO-2026-12.md): a city page with more than twelve verified places within reach now lists every
+// one past the nearest twelve, by town (tools/city-editorial.js moreShopsHtml). That is a change in what those pages say, so their lastmod
+// moves once, on purpose; every other page keeps its date as before. grewShops: those pages, read from the block they now carry.
+const grewShops = new Set([...after.files].filter(([p, h]) => /^city\/.+\/index\.html$/.test(p) && h.includes('<ul class="cafes more">')).map(([p]) => p.replace(/\/index\.html$/, "")));
 test("migration: a page stored under the plain template keeps its lastmod when it moves to the new look", () => {
+  assert.ok(grewShops.size > 0 && grewShops.size < 200, `${grewShops.size} pages list more than twelve places`);
   const old = Object.fromEntries(Object.entries(before.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", v[2]].filter((x) => x !== undefined)]));
   const next = buildSite({ ...data, prevPages: old, v2: true });
-  const moved = Object.keys(old).filter((k) => /^(city|state)\//.test(k) && next.lastmods[k][1] !== "2020-01-01");
+  const moved = Object.keys(old).filter((k) => /^(city|state)\//.test(k) && !grewShops.has(k) && next.lastmods[k][1] !== "2020-01-01");
   assert.deepEqual(moved.slice(0, 10), [], "city and state stamps that moved");
   // and the next run, against the new look's own hashes, keeps them too
   const again = buildSite({ ...data, prevPages: next.lastmods, v2: true });
-  assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
+  assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && !grewShops.has(k) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
 });
 
 // The editorial look (direction A, 2026-12-01) changed some of the template's own words, on purpose. Everything above still holds

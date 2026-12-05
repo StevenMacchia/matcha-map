@@ -11,14 +11,17 @@ import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 import { brandOf as cleanBrand, placeOf } from "../ingest/lib/names.js";
 import { tzForPlace } from "../ingest/lib/tz.js";
 import { skylineFile, skylineHtml, SKY_KEYS } from "./city-v2.js";
-import { cityBodyEditorial } from "./city-editorial.js";
+import { cityBodyEditorial, moreShopsHtml, notChain } from "./city-editorial.js";
 import { mattieInline } from "./city-assets.js";
 import { drinkSvg, whatTheyPour, cleanDrink } from "./social/drinks.js";
 import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, writeRedirects, dirsWithIndex, UPDATED, WIN, hashInput, hash12, dayText, subHash, wordsOutside, MIN_WORDS } from "./seo-lib.js";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const LIMITS = { files: 20000, bytes: 45 * 1024 * 1024 }; // 2026-11-27: the new city look weighs 29.6 MB for all pages (was 24.0); Cloudflare Pages caps files, not total bytes
+// 2026-11-27: the new city look weighs 29.6 MB for all pages (was 24.0); Cloudflare Pages caps files, not total bytes.
+// 2026-12-05: 60 MB. The brand About sections and every verified place on the city pages took the set to about 40.6 MB, past 90% of
+// the old 45 MB, where the guard starts dropping brand pages with no events and no city (1,682 noindex pages would have gone to 301s).
+export const LIMITS = { files: 20000, bytes: 60 * 1024 * 1024 };
 export const NEAR_KM = 25; // a pop-up or shop this close belongs to the city
 export const NEARBY_KM = 64; // 40 miles: the Nearby section and the index rule reach this far
 export const NEARBY_MAX = 12;
@@ -235,7 +238,7 @@ export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stri
 // The follow line under every page's footer: our own Instagram, a few words, a plain link (seo-lib hashes plain pages without it, so adding it moved no lastmod).
 export const FOLLOW_HTML = `<p class="pg-follow">Follow <a href="${INSTAGRAM_URL}" rel="noopener">@${INSTAGRAM_HANDLE}</a> on Instagram for <span>new pop-ups.</span></p>`;
 export const CITY_CSS_V = 4; // bump when site/city.css changes (the file is cached)
-export const EDITORIAL_V = 4; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
+export const EDITORIAL_V = 5; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; manifest-src 'self'; connect-src 'self' https://cloudflareinsights.com";
 
 // image: a page's own share card (a city card from `npm run weekend`); the site card otherwise.
@@ -539,7 +542,7 @@ function weekendBlock(c, wk, win) {
   return `<section class="pg-wk"><h2>This weekend in ${esc(c.name)}</h2>\n<p>${esc(plural(wk.length, "matcha pop-up"))} ${wk.length === 1 ? "is" : "are"} listed for ${WIN}: ${esc(names)}${wk.length > 3 ? " and more" : ""}. <a href="/weekend/${esc(c.slug)}-${c.state.toLowerCase()}/">See this weekend in ${esc(c.name)}</a></p></section>\n`;
 }
 
-function shopsSection(c, sh) {
+function shopsSection(c, sh, moreShops = "") {
   const shown = sh.slice(0, NEARBY_MAX);
   const li = ({ s, km: dd }) => {
     const w = safeUrl(s.website);
@@ -550,7 +553,7 @@ function shopsSection(c, sh) {
   // one group per tier value as it appears in the rows; rows with no tier go last under "Other"
   const tiers = [...new Set(shown.map(({ s }) => String(s.tier || "")))].sort((p, q) => (p === "") - (q === "") || p.localeCompare(q));
   const groups = tiers.map((t) => `<h3 class="pg-day">${esc(t ? t.charAt(0).toUpperCase() + t.slice(1) : "Other")}</h3>\n<ul class="pg-list pg-shops">\n${shown.filter(({ s }) => String(s.tier || "") === t).map(li).join("\n")}\n</ul>`);
-  return `<section><h2>Matcha cafes and shops in ${esc(c.name)}</h2>\n${groups.join("\n")}${sh.length > NEARBY_MAX ? `<p class="pg-dim">The nearest ${NEARBY_MAX} of ${sh.length}.</p>` : ""}</section>\n`;
+  return `<section><h2>Matcha cafes and shops in ${esc(c.name)}</h2>\n${groups.join("\n")}${moreShops ? "\n" + moreShops : sh.length > NEARBY_MAX ? `<p class="pg-dim">The nearest ${NEARBY_MAX} of ${sh.length}.</p>` : ""}</section>\n`;
 }
 
 // Pop-ups between the city's own match and 64 km, by distance, each with its city and miles.
@@ -567,15 +570,20 @@ function nearbySection(c, nb) {
 // a shop's own logo file (data/shop-images.json, docs/IMAGES.md), read once
 let OWN_LOGOS = null;
 const ownLogo = (id) => ((OWN_LOGOS ||= shopImageRefs(".").shops).get(id) || {}).logo || "";
-const H = { ownLogo, esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, KM_PER_MI, NEARBY_MI };
+const H = { ownLogo, esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, KM_PER_MI, NEARBY_MI, NEAR_MI };
 let IMAGE_REFS = null;
 const imageRefs = () => (IMAGE_REFS ||= shopImageRefs("."));
 let SHEET = null;
 const sheet = () => (SHEET ||= fs.readFileSync(path.join(ROOT, "site", "characters.svg"), "utf8"));
 // The editorial page's helpers for one build. drinks: the drink drawings it used, by content hash (written under /city-assets/drinks/).
 export function editorialHelpers(d, drinks = new Map()) {
+  // a shop row's town, when a listed city of that name in that state lies within 20 km of the row's point (a row whose town and point
+  // disagree, such as an Albany mall placed in Manhattan, gets none)
+  const townBy = new Map((d.cities || []).map((c) => [`${c.state}|${norm(c.name)}`, c]));
+  const townOf = (s) => { const c = s && townBy.get(`${s.state}|${norm(s.city)}`); return c && isFinite(s.lat) && isFinite(s.lng) && km(c, s) <= 20 ? c.name : ""; };
   return {
     ...H,
+    townOf,
     crop: (c) => { const k = `${c.state.toLowerCase()}/${c.slug}`, m = d.crops && d.crops[k]; return m ? `/city-crops/${k}.webp?v=${m.hash}` : ""; },
     ownImages: (id) => (d.images === false ? null : imageRefs().shops.get(id) || null),
     brandImages: (ig) => (d.images === false ? null : imageRefs().brands.get(ig) || null),
@@ -625,7 +633,11 @@ ${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}
     }
     add("events", b + `</section>\n`);
   }
-  if (sh.length) add("shops", shopsSection(c, sh));
+  // every other verified place past the nearest twelve, by town: the same block in both templates (city-editorial.js moreShopsHtml)
+  const EH = x.H || editorialHelpers(d);
+  const pool = sh.filter(notChain), top = sh.length > NEARBY_MAX ? pool.slice(0, NEARBY_MAX) : pool;
+  const moreShops = pool.length > top.length ? moreShopsHtml(EH, { c, key }, pool.slice(top.length), sh.length - pool.length) : "";
+  if (sh.length) add("shops", shopsSection(c, sh, moreShops));
   if (home.length) {
     let b = `<section><h2>Brands based in ${esc(c.name)}</h2>\n<ul class="pg-chips">\n`;
     for (const h of home) { credited.set(h.name, h.slug); b += `<li>${h.picture && indexable ? `<img src="${esc(h.picture)}" alt="" width="32" height="32" loading="lazy"> ` : ""}<a href="/brand/${esc(h.slug)}/">${esc(h.name)}</a>${h.instagram ? ` <a class="pg-dim" href="https://www.instagram.com/${esc(h.instagram)}/" rel="noopener">@${esc(h.instagram)}</a>` : ""}${followersText(h.followers) ? ` <span class="pg-dim">${followersText(h.followers)}</span>` : ""}</li>\n`; }
@@ -669,8 +681,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const EH = x.H || editorialHelpers(d);
-    const v2 = cityBodyEditorial(EH, { c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    const v2 = cityBodyEditorial(EH, { moreShops, c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
