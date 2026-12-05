@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-04T23:03:50.998Z",
+ "updated": "2026-12-05T00:24:25.243Z",
  "accounts": [
   {
    "handle": "_b",
@@ -84899,6 +84899,30 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "perfectpearmatcha",
+   "name": "Perfect Pear Matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "san-diego",
+   "city": "San Diego",
+   "state": "CA",
+   "how_found": "finder",
+   "found_on": "2026-12-05",
+   "found_from": "https://allevents.in/san-diego/holiday-crafting-party-and-matcha-pop-up/4700031150515436",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "review queue 2026-12-04: the allevents listing of the Dec 12 holiday crafting party at 710 13th St, San Diego says 'grab a matcha from @perfectpearmatcha'",
+   "lat": 32.815,
+   "lng": -117.1356
+  },
+  {
    "handle": "perkinsrowebr",
    "name": "Perkins Rowe",
    "kind": "host",
@@ -89810,6 +89834,11 @@
      "url": "https://raleighironworks.com/events/?ical=1",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -89818,7 +89847,8 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "handle proved by its own site (raleighironworks.com links instagram.com/raleighironworks, 'Follow on Instagram') and by visitraleigh.com/listing/raleigh-iron-works/77964/; 2200 Atlantic Ave; hosted Matcha MayFest (May 2026) and The Market at RIW monthly",
    "lat": 35.8319,
@@ -89828,7 +89858,8 @@
     "kind": "host",
     "why": "mixed-use development, 2200 Atlantic Ave, Raleigh; hosted Matcha MayFest (May 2026) and The Market at RIW monthly; its events page and ICS feed list dated events"
    },
-   "checked_by_hand": "2026-12-05"
+   "checked_by_hand": "2026-12-05",
+   "watch_status": "candidate"
   },
   {
    "handle": "ralphlaurencafe",
@@ -91083,8 +91114,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2026-12-05",
+   "events_found": 1,
    "status": "candidate",
    "source_id": null,
    "from": [
@@ -115055,8 +115086,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-02",
-   "events_found": 0,
+   "last_event_found": "2026-12-19",
+   "events_found": 4,
    "status": "active",
    "source_id": null,
    "from": [
@@ -122369,7 +122400,8 @@
   "san-diego": {
    "quiet": 23,
    "active": 16,
-   "unreadable": 5
+   "unreadable": 5,
+   "candidate": 1
   },
   "baltimore": {
    "unreadable": 1,

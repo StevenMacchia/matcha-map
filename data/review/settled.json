@@ -1,5 +1,5 @@
 {
-  "about": "Review items a person has settled; npm run review hides them. Keyed by page URL plus event day (a run file is rewritten, notes on its items do not survive). verdict: promoted | dropped | past.",
+  "about": "Review items a person has settled; npm run review hides them. Keyed by page URL plus event day (a run file is rewritten, notes on its items do not survive). verdict: promoted | unconfirmed | dropped | past. unconfirmed: a real event a person read whose date or place no page prints; npm run review hides it and the promoter still lists it, validated: false (ingest/lib/review.js settledRow).",
   "settled": [
     {
       "url": "https://ma.to/event/japanese-bread-making-matcha-workshop-6-sept-2026",
@@ -530,6 +530,622 @@
       "verdict": "promoted",
       "why": "page read 2026-11-25: Dec 11 2-7pm, Red Cliffs Mall, 446 N 1680 E, St. George UT; promoted from data/review/events-triage.json as Phin Coffee (confirmed), the placeholder 'Matcha event' row dropped",
       "on": "2026-11-25"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgcYX8ajTd9/",
+      "day": "2026-12-04",
+      "verdict": "promoted",
+      "why": "Earth Grounds Coffee at Boxi Park, Orlando, 2026-12-04: event 39934724b231 (finder: the host's own post names the vendor, the place and the days Dec 3 to 6; one all-day row per day still running)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgbh12lja_T/",
+      "day": "2026-12-04",
+      "verdict": "dropped",
+      "why": "not a matcha pop-up: MothMilK's own Snoopy-themed café menu, Dec 2 to 6 (banana bread, gingerbread); no matcha in the post",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgVZpetPHD5/",
+      "day": "2026-12-04",
+      "verdict": "dropped",
+      "why": "no date: a menu post ('your morning matcha is calling ... toasted marshmallow'), no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgXWqbbR-ij/",
+      "day": "2026-12-04",
+      "verdict": "dropped",
+      "why": "no date: the same menu reel ('your morning matcha is calling'), no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgXwK2GRMtn/",
+      "day": "2026-12-04",
+      "verdict": "dropped",
+      "why": "no date: directions to a café residency ('how you get to our residency'), no dated event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgYRIH4huJ4/",
+      "day": "2026-12-04",
+      "verdict": "dropped",
+      "why": "no date: 'Did someone say solidays and matcha?', no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgX8P5ECYG1/",
+      "day": "2026-12-04",
+      "verdict": "dropped",
+      "why": "no date or place: 'our next mom & daughter pop-up this Friday' (photo dump of the last one); no place, the account is not readable",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgcYX8ajTd9/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "Earth Grounds Coffee at Boxi Park, Orlando, 2026-12-05: event 7d608ceb11ae (finder: the host's own post names the vendor, the place and the days Dec 3 to 6; one all-day row per day still running)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgEBmwSCMOj/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "not an event: a Christmas product collection drop on Dec 5, no place",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgfPZutDZuj/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "not matcha: Oh So Sweet Avalon (ice cream, fudge, cookie dough) at Boxi Dec 3 to 6",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DggBPvVJjBu/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "not an event: a coffee trailer's notice that cold foam is now complimentary",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgEI_vpCzFm/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "past: a recap reel of the brand's first farmers market at Old Katy, no upcoming date",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgGaQnLOQXe/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "past: a pop-up recap vlog, no upcoming date",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgVSI5AzMiX/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "no date: a restaurant's matcha menu promo ('A MATCHA MOMENT IS WAITING FOR YOU'), nothing dated",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgbh12lja_T/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "not a matcha pop-up: MothMilK's own Snoopy-themed café menu, Dec 2 to 6; no matcha in the post",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgYr9EMlArQ/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "Umami Matcha HTX at solidcore The Woodlands, Dec 5 9:00 to 14:30: event 53eec154f760 (caption: the brand's own post, @umami.matchahtx in the watch list's Graph reads); the row's brand Thewoodlandstx was wrong",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgeYc7rxJCL/",
+      "day": "2026-12-05",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed (kept as event 70e2545c77d8, validated: false): a matcha vendor at Happy Hour Pilates Houston 'this saturday'; the day is relative and the vendor's account is not readable",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgRiMLDgLQR/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "not an event: a listicle ('6 spots you WILL become obsessed with')",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgfw9qhI9NG/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "past: a recap of Live Abundantly's 'Save it for Saturday'",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgc7VtfSLPl/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "Resident Cha at Montclair Farmers Market, Montclair NJ, Dec 5 9:00 to 13:00: event 55ff57f539a6 (caption, the brand's own post signed Resident Cha)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dga6Noikmwq/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "a Vietnamese coffee and matcha vendor at Body by Lagree Society, San Antonio, Dec 5 9:00 to 14:00: event 23ece64ca538 (caption, the vendor's own schedule post; vendor unnamed, listed under the host)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdyUUZkSk0/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "same event from the brand's December schedule post: 53eec154f760 (Umami Matcha HTX, solidcore The Woodlands, Dec 5)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://ma.to/event/mellobun-cafe-at-ever-after-wine-05-dec-2026",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "duplicate of d01c7b240800 (Mellobun at Ever After Wine Bar & Shop, Elk Grove, Dec 5 9:00, validated from its other ma.to page)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgfxaYGlslj/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "a matcha vendor at the Dale City Holiday Market, Dec 5 9:30 to 12:30: event 7afe866ba85e (caption: the vendor's post prints date and place; vendor unnamed, listed under the market, not 'Holidaymarket')",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DggVtKnlulO/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "complimentary matcha at Bellaire Boutique's Welcome Weekend, Dec 5: event 1cf33b77dd01 (caption: the vendor's post prints date and place; vendor unnamed, not 'Believe')",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-dec-7cc",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "duplicate of 2f2ca344f372 (Frolic Cafe at Pipe & Row, Dec 5 10:00, validated from the brand's post)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dga5Ei-Bndv/",
+      "day": "2026-12-05",
+      "verdict": "promoted",
+      "why": "a matcha vendor inside Mesilla Valley Mall, Las Cruces, Dec 5 11:00 to 18:00: event bd5bd187555e (caption: the vendor's post prints date and place; vendor unnamed)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgXyA3DxiH4/",
+      "day": "2026-12-05",
+      "verdict": "dropped",
+      "why": "no date or place: 'GAINESVILLE POP-UP' (Smiski is a toy brand), nothing printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgcYX8ajTd9/",
+      "day": "2026-12-06",
+      "verdict": "promoted",
+      "why": "Earth Grounds Coffee at Boxi Park, Orlando, 2026-12-06: event bf735948c4a6 (finder: the host's own post names the vendor, the place and the days Dec 3 to 6; one all-day row per day still running)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgau5tYzXDS/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "not in the US: Upper Hutt / Brewtown is Wellington, New Zealand (overrides.json already drops 1a58875b5057)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgfPZutDZuj/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "not matcha: Oh So Sweet Avalon (ice cream, fudge, cookie dough) at Boxi Dec 3 to 6",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgGCvpjlkO8/",
+      "day": "2026-12-06",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed (kept as event 36da29340b9f, validated: false): Designer Perfumes Hut's own 'Sips, Sweets & Scents' pop-up post; the store is the place, but the day was read from a relative word in a Nov 23 post and no page prints it",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgbmnkchjVv/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "not an event: a mobile coffee bar's booking ad ('Dm to book!')",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgbh12lja_T/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "not a matcha pop-up: MothMilK's own Snoopy-themed café menu, Dec 2 to 6; no matcha in the post",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgfwyu2RG6s/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "no place and no vendor: 'this Sunday, December 6th' in Sheboygan, no place printed and the account is not readable; 'Cravings' is a word from the caption, not a brand",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dfvu6_wRAKU/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "credited to @market (Market Studios, a streetwear label); names no matcha brand or place (overrides.json already drops e68c744a6b6c)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgdq4tsEUqI/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "class: complimentary matcha with a Wellness Sunday reformer class at the studio, Dec 6",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgYbMr0xFu_/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "no date: a menu post ('The Brooklyn Coquito Matcha'), no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgWpYqDJ46M/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "not in the US: Matcha Bae is a Jakarta café; 'Hampton, GS' is Gading Serpong, Indonesia",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdoHaDhRcd/",
+      "day": "2026-12-06",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed: a matcha vendor at the Winter Classic Vendor Village, DTL Annandale, 'this Sunday' (Dec 6) 11:00 to 16:00: event 50640659c9cd, validated: false (relative day; vendor unnamed)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgbSnS8DvzK/",
+      "day": "2026-12-06",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed: a matcha vendor's winter menu at The Underground Market, Dallas, 'this Sunday' (Dec 6) 11:00 to 17:00: event d01597f220a5, validated: false (relative day; vendor unnamed; not Matchatok)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgDOkBdmxfs/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "class: the Matcha Lovers Pottery Course, four Sunday sessions Dec 6 to 27 for $150",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgVSI5AzMiX/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "no date: a restaurant's matcha menu promo ('A MATCHA MOMENT IS WAITING FOR YOU'), nothing dated",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgETgM-D2KL/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "duplicate of 10d8b6b680e2 (Thaiyo & Friends Matcha Market, San Diego, Dec 6; overrides.json already drops 56fe399aee68)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgY18s4RD33/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "duplicate of 10d8b6b680e2 (Thaiyo & Friends Matcha Market, San Diego, Dec 6; overrides.json already drops b5f59baa4a46)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgViBnpSAHc/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "duplicate of 10d8b6b680e2 (Thaiyo & Friends Matcha Market, San Diego, Dec 6; overrides.json already drops a3bd563439ef)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgbbCgFyYrG/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "duplicate of 10d8b6b680e2 (Thaiyo & Friends Matcha Market, Dec 6 11:00); note: this newer post prints 1752 Kettner Blvd, the event says Day to Day Collective, 2310 Kettner Blvd (left for the events lane)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-dec-7cc",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "duplicate of 9a83cdd3cac0 (Cafe 86, Seattle, Dec 6 12:00, validated from the brand's post); the newsletter adds Magnuson Park Hangar 30",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-06",
+      "verdict": "dropped",
+      "why": "duplicate of b761702244a6 (SHE'S INVITED All Girls Cowgirl Xmas Party at Centro, Dec 6, validated from the account's other reel)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-07",
+      "verdict": "dropped",
+      "why": "date range spread: the post names only Sunday 12/6; Dec 7 is not an event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-08",
+      "verdict": "dropped",
+      "why": "date range spread: the post names only Sunday 12/6; Dec 8 is not an event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-09",
+      "verdict": "dropped",
+      "why": "date range spread: the post names only Sunday 12/6; Dec 9 is not an event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdyUUZkSk0/",
+      "day": "2026-12-10",
+      "verdict": "promoted",
+      "why": "Umami Matcha HTX at The Core Lab Pilates, Panther Creek, Dec 10 7:30 to 12:00: event dab1bad9b601 (caption, the brand's own schedule post); brand Saltywedge was wrong",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-10",
+      "verdict": "dropped",
+      "why": "date range spread: the post names only Sunday 12/6; Dec 10 is not an event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-11",
+      "verdict": "dropped",
+      "why": "date range spread: the post names only Sunday 12/6; Dec 11 is not an event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgflCoARQVz/",
+      "day": "2026-12-12",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed: Matcha Yaso at All the Tropes Bookstore's holiday market, Atlanta: event 44cd8e70ada0, validated: false ('next saturday', no page prints the date); not Market Studios",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgap6rsBMu4/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "duplicate of 4b95e4b2a780 (The People's Matcha at JETSET Pilates Santa Clara Rivermark, Dec 12 9:00, validated from Eventbrite)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgVjEkIJfow/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "no date: 'prepping for matcha pop-up weekend', no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdQ5CnGlf0/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "duplicate of 4b95e4b2a780 (The People's Matcha at JETSET Pilates Santa Clara Rivermark, Dec 12 9:00)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgXmdsClnd8/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "no date: 'December is looking festive at Eden On Wheels', no dated event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdyUUZkSk0/",
+      "day": "2026-12-12",
+      "verdict": "promoted",
+      "why": "Umami Matcha HTX at M. Vincé Nail Spa, The Woodlands, Dec 12 11:00 to 15:00 with Salty Wedge: event dffe79998150 (caption, the brand's own schedule post)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgX6zEjh-m1/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "duplicate of b0cea107b5c1 (MatchaFest Miami at Wynwood Marketplace, Dec 12); Kei Coffee & Matcha is one of its vendors",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgYsXaJIB3G/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "duplicate of b0cea107b5c1 (MatchaFest Miami, Dec 12; overrides.json already drops 431237426a40)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgVmnIUlgS5/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "duplicate of b0cea107b5c1 (MatchaFest Miami, Dec 12; overrides.json already drops 010bb3a38a8b)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgfy_WKJdEi/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "class: a matcha whisking workshop at Momoko Mart, Chamblee, Dec 12 with 12pm and 4pm time slots and a take-home kit (Momoko Mart's Dec 12 workshop is on file as 53da81869171)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dga6Noikmwq/",
+      "day": "2026-12-12",
+      "verdict": "promoted",
+      "why": "the same vendor at East ATX Market, Punch Bowl Social, The Domain, Austin, Dec 12 12:00 to 16:00: event a2b899b7f1bb (caption, the vendor's own schedule post)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://allevents.in/san-diego/holiday-crafting-party-and-matcha-pop-up/4700031150515436",
+      "day": "2026-12-12",
+      "verdict": "promoted",
+      "why": "Perfect Pear Matcha at a holiday crafting party, Art Block Building, 710 13th St, San Diego, Dec 12 12:00 to 15:00: event efd7ce7c9645 (finder: the allevents page prints date, address and @perfectpearmatcha; written as a class by the rules)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgWgIPDSFQC/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "class: a Wagashi & Tea Mini Workshop",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgasf0iMxav/",
+      "day": "2026-12-12",
+      "verdict": "dropped",
+      "why": "date range spread: the post names only Sunday 12/6; Dec 12 is not an event",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgeJ-SxRzQD/",
+      "day": "2026-12-14",
+      "verdict": "dropped",
+      "why": "not an event: 12/14 to 12/18 is the brand's break ('taking a little breather')",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgaktQ7iF-U/",
+      "day": "2026-12-14",
+      "verdict": "dropped",
+      "why": "duplicate of 25dabbe77179 (Pistachio's holiday matcha workshop at POST Houston, Dec 14 19:00, validated from do713)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgeJ-SxRzQD/",
+      "day": "2026-12-18",
+      "verdict": "dropped",
+      "why": "not an event: 12/14 to 12/18 is the brand's break ('taking a little breather')",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgap6rsBMu4/",
+      "day": "2026-12-19",
+      "verdict": "dropped",
+      "why": "duplicate of f06026a1b8d6 (The People's Matcha at SOLÈNE Lagree Studio, Fremont, Dec 19 8:00, validated from Eventbrite)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgVjEkIJfow/",
+      "day": "2026-12-19",
+      "verdict": "dropped",
+      "why": "no date: 'prepping for matcha pop-up weekend', no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdQ5CnGlf0/",
+      "day": "2026-12-19",
+      "verdict": "dropped",
+      "why": "duplicate of f06026a1b8d6 (The People's Matcha at SOLÈNE Lagree Studio, Fremont, Dec 19 8:00)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dga6Noikmwq/",
+      "day": "2026-12-19",
+      "verdict": "dropped",
+      "why": "not open to walk-ins: the vendor's own schedule marks Dec 19 at Anthony Vince Nail Spa 'sold out'",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgdyUUZkSk0/",
+      "day": "2026-12-19",
+      "verdict": "promoted",
+      "why": "Umami Matcha HTX at M. Vincé Nail Spa, Regent Square, Dec 19 11:00 to 15:00 with Snack Bar HTX: event 5562111d69b3 (caption, the brand's own schedule post)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgf4vbEo1A8/",
+      "day": "2026-12-19",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed (kept as event 0b48951c0402, validated: false): Matcha Mamas' holiday sip and shop, Sat Dec 19 6 to 9 pm, Greensboro; the post prints the date but no place (RSVP link in bio)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgYbMr0xFu_/",
+      "day": "2026-12-20",
+      "verdict": "dropped",
+      "why": "no date: the same menu reel, no date or place printed",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dga6Noikmwq/",
+      "day": "2026-12-20",
+      "verdict": "promoted",
+      "why": "the same vendor at Aura Nail Lounge Stone Oak, San Antonio, Dec 20 11:00 to 17:00: event 83e1fc0f48f0 (caption, the vendor's own schedule post)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dga6Noikmwq/",
+      "day": "2026-12-25",
+      "verdict": "dropped",
+      "why": "not open to walk-ins: the vendor's own schedule marks Dec 25 at Pho Sure 'sold out'",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgDOkBdmxfs/",
+      "day": "2026-12-27",
+      "verdict": "dropped",
+      "why": "class: the Matcha Lovers Pottery Course, four Sunday sessions Dec 6 to 27 for $150",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgbERgst6AH/",
+      "day": "2027-01-01",
+      "verdict": "dropped",
+      "why": "not an event: Pretty and Chill Coffee's Grinchmas café menu, available through Jan 1",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgDOkBdmxfs/",
+      "day": "2027-01-04",
+      "verdict": "dropped",
+      "why": "class: the Matcha Lovers Pottery Course, four Monday sessions Jan 4 to 25 for $150",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DgatFGBM16p/",
+      "day": "2027-01-17",
+      "verdict": "dropped",
+      "why": "class: a vision boarding workshop with sign-up, Jan 17 at Cambridge Foundry",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgDOkBdmxfs/",
+      "day": "2027-01-25",
+      "verdict": "dropped",
+      "why": "class: the Matcha Lovers Pottery Course, four Monday sessions Jan 4 to 25 for $150",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://pickleballtournaments.com/tournaments/dtl-2nd-annual-winter-classic",
+      "day": "2026-12-06",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed: Matcha at the Winter Classic Vendor Village, DTL Annandale, validated: false (relative day: the post says 'this Sunday'; the tournament page prints Dec 3 to 6 at DTL Annandale but not the vendor village's day)",
+      "on": "2026-12-04"
+    },
+    {
+      "url": "https://www.theundergroundmrkt.com/find-us-shoppers-guide-for-the-underground-market",
+      "day": "2026-12-06",
+      "verdict": "unconfirmed",
+      "why": "unconfirmed: Matcha winter menu at The Underground Market, validated: false (relative day: the post says 'this Sunday'; the market's page prints its weekly Sunday hours, not this date)",
+      "on": "2026-12-04"
     }
   ]
 }

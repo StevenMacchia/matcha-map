@@ -1,0 +1,90 @@
+{
+  "generated": "2026-12-05T00:28:37.978Z",
+  "items": [
+    {
+      "brand": "DTL Annandale",
+      "title": "Matcha at the Winter Classic Vendor Village, DTL Annandale",
+      "start": "2026-12-06T11:00:00-05:00",
+      "end": "2026-12-06T16:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "DTL Annandale",
+      "address": "4311 Ravensworth Rd",
+      "city": "Annandale",
+      "state": "VA",
+      "lat": 38.829515,
+      "lng": -77.197392,
+      "approx": false,
+      "source_id": "review:dtl-annandale",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DgdoHaDhRcd/",
+      "description": "A matcha vendor at the Winter Classic Vendor Village during DTL's pickleball tournament. The vendor's name is not readable from the hashtag post.",
+      "confidence": "likely",
+      "extracted_by": "manual",
+      "via": "manual",
+      "evidence": [
+        "https://www.instagram.com/p/DgdoHaDhRcd/",
+        "https://pickleballtournaments.com/tournaments/dtl-2nd-annual-winter-classic"
+      ],
+      "source_text": "Join us this Sunday from 11 AM–4 PM at dtlsportscenter in Annandale for the Winter Classic Vendor Village! Everyone is welcome! Come sip on your favorite matcha, shop local",
+      "hold": "relative day: the post says 'this Sunday'; the tournament page prints Dec 3 to 6 at DTL Annandale but not the vendor village's day",
+      "notes": "held: relative day: the post says 'this Sunday'; the tournament page prints Dec 3 to 6 at DTL Annandale but not the vendor village's day (id 50640659c9cd)"
+    },
+    {
+      "brand": "The Underground Market",
+      "title": "Matcha winter menu at The Underground Market",
+      "start": "2026-12-06T11:00:00-06:00",
+      "end": "2026-12-06T17:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "The Underground Market",
+      "address": "5700 block of Oram St at Greenville Ave",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "approx": true,
+      "source_id": "review:the-underground-market",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DgbSnS8DvzK/",
+      "description": "A matcha vendor's winter menu at the Sunday Underground Market on Lower Greenville. The vendor's name is not readable from the hashtag post.",
+      "confidence": "unsure",
+      "extracted_by": "manual",
+      "via": "manual",
+      "evidence": [
+        "https://www.instagram.com/p/DgbSnS8DvzK/",
+        "https://www.theundergroundmrkt.com/find-us-shoppers-guide-for-the-underground-market"
+      ],
+      "source_text": "Join us this Sunday from 11 AM to 5 PM at undergroundmrkt Market for our winter menu!",
+      "hold": "relative day: the post says 'this Sunday'; the market's page prints its weekly Sunday hours, not this date",
+      "notes": "pin at the city centre; held: relative day: the post says 'this Sunday'; the market's page prints its weekly Sunday hours, not this date (id d01597f220a5)"
+    },
+    {
+      "brand": "Matcha Yaso",
+      "title": "Matcha Yaso at All the Tropes Bookstore's holiday market",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "All the Tropes Bookstore",
+      "address": "27 Doyle St SE",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.751909,
+      "lng": -84.324503,
+      "approx": false,
+      "source_id": "review:matcha-yaso",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DgflCoARQVz/",
+      "description": "Matcha Yaso pops up at the bookstore's holiday market.",
+      "confidence": "likely",
+      "extracted_by": "manual",
+      "via": "manual",
+      "evidence": [
+        "https://www.instagram.com/p/DgflCoARQVz/"
+      ],
+      "source_text": "matcha yaso will be popping up at allthetropesbookstore holiday market next saturday! come grab a matcha, browse for your next read, and pick up a few holiday gifts",
+      "hold": "relative day: the post says 'next saturday' and no page prints the market's date",
+      "notes": "held: relative day: the post says 'next saturday' and no page prints the market's date (id 44cd8e70ada0)"
+    }
+  ]
+}
