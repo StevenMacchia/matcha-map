@@ -422,5 +422,44 @@
         "pastel"
       ]
     }
+  },
+  "2026-12-06": {
+    "brands": [
+      "blindtigercoffeeroastersyborcitycafe",
+      "bobababacafe",
+      "coffeestory_co",
+      "earthgroundscoffee",
+      "event",
+      "greenbeanmatcha",
+      "himoricafe.htx",
+      "midoriseicha",
+      "pekopeko.orl",
+      "strawmatchabar",
+      "theundergroundmarket"
+    ],
+    "shops": [
+      "brand:web-boba-baba-nc-charlotte-1425-winnifred-st-ste-1-4c77e6",
+      "brand:web-coffee-story-by-barakah-brews-co-aurora-2222-s-178d71"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-coffee-story-by-barakah-brews-co-aurora-2222-s-178d71",
+      "metro": "CO/aurora",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "sticker"
+      ],
+      "story": [
+        "neon",
+        "editorial"
+      ]
+    }
   }
 }

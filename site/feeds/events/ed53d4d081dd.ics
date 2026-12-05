@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ed53d4d081dd@matchamap-cu7.pages.dev
+DTSTAMP:20261205T181742Z
+LAST-MODIFIED:20261205T181742Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Broad Yoga Community Wellness Day
+LOCATION:817 West Broad Street\, Richmond\, VA
+DESCRIPTION:Come for yoga\, stay for matcha! At Broad Yoga’s Wellness Day
+ \, enjoy workshops\, meditation\, chair massages\, local vendors\, and gre
+ at company.\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/
+ ed53d4d081dd/
+URL:https://matchamap.app/e/ed53d4d081dd/
+GEO:37.550053;-77.449726
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T13:37:25.044Z",
+  "generated": "2026-12-05T18:17:42.954Z",
   "items": [
     {
       "brand": "Japan Village",
@@ -627,6 +627,37 @@
       "notes": "found by eventbrite; dropped: better source has it"
     },
     {
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: NYC | Teachers Edition",
+      "start": "2026-12-05T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Cafe of the Day",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.6627,
+      "lng": -73.9387,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120"
+      },
+      "description": "Join us for coffee! Each gathering is at a different coffee shop. Sip and socialize while building community with fellow teachers!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-nyc-teachers-edition-tickets-1986817665120",
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
       "brand": "Energi Studios",
       "title": "December 2026 Spicy Sculpt (Turkey Burn Edition) with Goldies x Energi",
       "start": "2026-12-05T00:00:00-05:00",
@@ -689,6 +720,38 @@
       "source_text": "Great start to December, thank you to everyone who’s come out! Next one tomorrow @ patagonia Georgetown ! 11-4 (or sell out) #machsmatcha #patagonia #dc #georgetown #matchapopup",
       "hold": "hashtag post with no printed date",
       "notes": "pin at the city centre; held: hashtag post with no printed date (id 944abf9887d6)"
+    },
+    {
+      "brand": "Matcha event",
+      "title": "Broad Yoga Community Wellness Day",
+      "start": "2026-12-05T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "address": "817 West Broad Street",
+      "city": "Richmond",
+      "state": "VA",
+      "zip": "23284",
+      "lat": 37.550053,
+      "lng": -77.449726,
+      "approx": false,
+      "source_id": "eventbrite:event",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/broad-yoga-community-wellness-day-tickets-2005476742924",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/broad-yoga-community-wellness-day-tickets-2005476742924"
+      },
+      "description": "Come for yoga, stay for matcha! At Broad Yoga’s Wellness Day, enjoy workshops, meditation, chair massages, local vendors, and great company.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/broad-yoga-community-wellness-day-tickets-2005476742924"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/broad-yoga-community-wellness-day-tickets-2005476742924",
+      "notes": "found by eventbrite"
     },
     {
       "brand": "Nobu Hotel Atlanta",
@@ -818,6 +881,38 @@
       "notes": "found by mato; pin at the city centre"
     },
     {
+      "brand": "Courtneys Bakehouse",
+      "handle": "courtneysbakehouse",
+      "title": "Flask & Flute Matcha Pop-Up",
+      "start": "2026-12-05T09:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": false,
+      "venue": "Desert West Market",
+      "city": "Phoenix",
+      "state": "AZ",
+      "lat": 33.5722,
+      "lng": -112.0901,
+      "approx": true,
+      "source_id": "courtneysbakehouse",
+      "kind": "venue",
+      "source_url": "https://ma.to/event/flask-flute-matcha-pop-up-05-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/flask-flute-matcha-pop-up-05-dec-2026"
+      },
+      "description": "Flask & Flute brings a matcha pop-up to Desert West Market in Avondale, starting at 9am on Saturday.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/flask-flute-matcha-pop-up-05-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/flask-flute-matcha-pop-up-05-dec-2026",
+      "notes": "found by mato; pin at the city centre"
+    },
+    {
       "brand": "Mellobun Cafe x Matte Matcha Bar",
       "handle": "mellobunbakery",
       "title": "Mellobun Pop-Up at Ever After",
@@ -897,7 +992,7 @@
       ],
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/mochi-matcha-fest-05-dec-2026",
-      "notes": "found by mato; dropped: better source has it"
+      "notes": "found by mato"
     },
     {
       "brand": "Minimo Matcha",
@@ -1047,6 +1142,45 @@
       "notes": "found by mato"
     },
     {
+      "brand": "The Brighton Bazaar: Curated Pop-Up Market Events 🎪",
+      "handle": "thebrightonbazaar",
+      "title": "The Boston Holiday Bazaar",
+      "start": "2026-12-05T10:00:00-05:00",
+      "end": "2026-12-05T17:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Cyclorama",
+      "address": "539 Tremont St",
+      "city": "Boston",
+      "state": "MA",
+      "zip": "02116",
+      "lat": 42.34476,
+      "lng": -71.071426,
+      "approx": false,
+      "source_id": "thebrightonbazaar",
+      "kind": "venue",
+      "source_url": "https://ma.to/event/boston-holiday-bazaar-05-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/boston-holiday-bazaar-05-dec-2026"
+      },
+      "menu": [
+        "pastry"
+      ],
+      "price": "$5",
+      "description": "The Boston Holiday Bazaar fills the Cyclorama with 150+ unconventional creators and curators of art, vinyl, vintage and handcrafted wares. Enjoy matcha and pastries from Ikigai while browsing vendors.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/boston-holiday-bazaar-05-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/boston-holiday-bazaar-05-dec-2026",
+      "notes": "found by mato"
+    },
+    {
       "brand": "The Matcha Bar",
       "handle": "thematchabarx",
       "title": "The Classic Chip Cookie Pop-Up",
@@ -1063,6 +1197,45 @@
       "lng": -94.585366,
       "approx": false,
       "source_id": "mato:thematchabarx",
+      "kind": "popup",
+      "source_url": "https://ma.to/event/the-classic-chip-cookie-pop-up-05-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/the-classic-chip-cookie-pop-up-05-dec-2026"
+      },
+      "menu": [
+        "cookie",
+        "chocolate"
+      ],
+      "description": "The Classic Chip brings its small-batch cookies to The Matcha Bar @ Dear Society.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/the-classic-chip-cookie-pop-up-05-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/the-classic-chip-cookie-pop-up-05-dec-2026",
+      "notes": "found by mato"
+    },
+    {
+      "brand": "The Matcha Bar @ Dear Society",
+      "handle": "thematchabarx",
+      "title": "The Classic Chip Cookie Pop-Up",
+      "start": "2026-12-05T10:00:00-06:00",
+      "end": "2026-12-05T14:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "The Matcha Bar @ Dear Society",
+      "address": "114 Southwest Blvd",
+      "city": "Kansas City",
+      "state": "MO",
+      "zip": "64108",
+      "lat": 39.090428,
+      "lng": -94.585366,
+      "approx": false,
+      "source_id": "thematchabarx",
       "kind": "popup",
       "source_url": "https://ma.to/event/the-classic-chip-cookie-pop-up-05-dec-2026",
       "posts": {
@@ -2533,7 +2706,7 @@
         "affogato"
       ],
       "description": "Menu for Rose Ave Bakery Pop Up",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=wikISNN4hNxPKF9gJhRI3A&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWL222RWZh8STteQFOQzNLGtD-YBMuEpxTkbWjJfmAG8w&oe=6B198BC5",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=mP3t2CsjNPVz5ubRCdwtLw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEl8LpxXkNmIdPbNJst1Uk6I5kR8agv3UdUc9TEWTEmw&oe=6B1A3485",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -2671,7 +2844,7 @@
         "affogato"
       ],
       "description": "Menu for Rose Ave Bakery Pop Up",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=wikISNN4hNxPKF9gJhRI3A&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWL222RWZh8STteQFOQzNLGtD-YBMuEpxTkbWjJfmAG8w&oe=6B198BC5",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=mP3t2CsjNPVz5ubRCdwtLw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEl8LpxXkNmIdPbNJst1Uk6I5kR8agv3UdUc9TEWTEmw&oe=6B1A3485",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -2707,7 +2880,7 @@
         "affogato"
       ],
       "description": "Menu for Rose Ave Bakery Pop Up",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=wikISNN4hNxPKF9gJhRI3A&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWL222RWZh8STteQFOQzNLGtD-YBMuEpxTkbWjJfmAG8w&oe=6B198BC5",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=mP3t2CsjNPVz5ubRCdwtLw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEl8LpxXkNmIdPbNJst1Uk6I5kR8agv3UdUc9TEWTEmw&oe=6B1A3485",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -2743,7 +2916,7 @@
         "affogato"
       ],
       "description": "Menu for Rose Ave Bakery Pop Up",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=wikISNN4hNxPKF9gJhRI3A&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWL222RWZh8STteQFOQzNLGtD-YBMuEpxTkbWjJfmAG8w&oe=6B198BC5",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/942029396_17920514913520005_1917445336421116298_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=CucXxpev8OMQ7kNvwFgQLEu&_nc_oc=AdqdLk0YrksP2S-_CJ0rHcaaURwd_7y35tB43uM-0BZCAo-_3uUaagcp2brSVRj3V18&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=mP3t2CsjNPVz5ubRCdwtLw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEl8LpxXkNmIdPbNJst1Uk6I5kR8agv3UdUc9TEWTEmw&oe=6B1A3485",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -3186,6 +3359,72 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/mellobun-pop-up-at-makers-mart-12-dec-2026",
       "notes": "found by mato"
+    },
+    {
+      "brand": "Portland Japanese Culture Workshops",
+      "title": "Japanese Matcha Workshop: Learn to Enjoy Tea in Everyday Life",
+      "start": "2026-12-12T12:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "KEC Education Group America Campus",
+      "address": "1548 NE 15th Ave",
+      "city": "Portland",
+      "state": "OR",
+      "lat": 45.53408,
+      "lng": -122.650233,
+      "approx": false,
+      "source_id": "meetup:portland-japanese-culture-workshops",
+      "kind": "class",
+      "source_url": "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/"
+      },
+      "menu": [
+        "how to enjoy matcha",
+        "matcha lovers"
+      ],
+      "price": "$20",
+      "description": "**Learn how to make matcha part of your everyday life **",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "meetup",
+      "evidence": [
+        "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/",
+      "notes": "found by meetup"
+    },
+    {
+      "brand": "Nerdy 30s Ladies of Portland",
+      "title": "Matcha and Powell’s!",
+      "start": "2026-12-12T14:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "city": "Lake Oswego",
+      "state": "OR",
+      "lat": 45.4136,
+      "lng": -122.7,
+      "approx": true,
+      "source_id": "meetup:nerdy-30s-ladies-of-portland",
+      "kind": "popup",
+      "source_url": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "meetup",
+      "evidence": [
+        "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/",
+      "notes": "found by meetup; pin at the city centre"
     },
     {
       "brand": "Atlanta Chinatown • 亞特蘭大中國城",
@@ -4301,7 +4540,7 @@
         "cold brew"
       ],
       "description": "Find us at SoWa Christmas Market all holiday season",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/919982393_18043478402815239_1837107079507869350_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_exWNITzW9gQ7kNvwG6eOvO&_nc_oc=Adobz57T2bty_PGVp0yugrS2cy1ckKrrj2Vwlnb7wHD8SEt4kAl0aNbsFl7vMELMwvY&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=3_Z6S-iLFYq_zkYfH6MByg&_nc_tpa=Q5bMBQI7x4TQuUTeI_80aqFRGOhupGOcuuc56bqjxlOy5pOj7BdaXVq5y6uqNrysYWNOXON1vWM-HxDoUQ&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQVxwaoxSpwpg0lBTn49K4FtEdPvWK8A3bX_vLQKP0n0cQ&oe=6B19F9F7",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/919982393_18043478402815239_1837107079507869350_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=_exWNITzW9gQ7kNvwG6eOvO&_nc_oc=Adobz57T2bty_PGVp0yugrS2cy1ckKrrj2Vwlnb7wHD8SEt4kAl0aNbsFl7vMELMwvY&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=lpP2bWEvP0fjNvGs1_Q4tA&_nc_tpa=Q5bMBQIiyFRpdkQL_642MoEU_fQr5jcEAUQIaVuaWMrLagIm2nCgxKvbauFtbSYQXROZI4eSRFY43t9pVw&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQUYiZoqgyjk99T1fZrvKoZRbe7_pvzn_d1oHL-ImUNllQ&oe=6B1A3237",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",

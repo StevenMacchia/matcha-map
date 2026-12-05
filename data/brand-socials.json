@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-05T13:32:30.268Z",
+ "updated": "2026-12-05T17:25:01.787Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -6754,6 +6754,60 @@
    }
   },
   {
+   "id": "ig:mazaykamatcha",
+   "brand": "mazay ka matcha",
+   "source_id": null,
+   "city": "Morrisville",
+   "state": "NC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "mazaykamatcha",
+     "from": "graph:username",
+     "checked": "2026-12-05"
+    }
+   },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/4tqzc63f",
+     "from": "graph:website",
+     "checked": "2026-12-05",
+     "result": "event of calendar https://luma.com/cal-Dz6jV5zXmfrPgGr, not the brand's"
+    }
+   ],
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-05",
+     "where": [
+      "https://luma.com/4tqzc63f 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-05",
+     "where": [
+      "https://luma.com/4tqzc63f 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-05",
+     "where": [
+      "https://ma.to/venue/mazaykamatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/mazaykamatcha": {
+     "status": 404,
+     "checked": "2026-12-05"
+    },
+    "https://luma.com/4tqzc63f": {
+     "status": 200,
+     "checked": "2026-12-05"
+    }
+   }
+  },
+  {
    "id": "ig:metroleaguefitteds",
    "brand": "Metro League Fitteds",
    "source_id": null,
@@ -6914,7 +6968,7 @@
     "instagram": {
      "value": "naru.boston",
      "from": "graph:username",
-     "checked": "2026-12-04"
+     "checked": "2026-12-05"
     }
    },
    "leads": [
@@ -12055,12 +12109,12 @@
     "instagram": {
      "value": "moment.of.tea",
      "from": "graph:username",
-     "checked": "2026-12-04"
+     "checked": "2026-12-05"
     },
     "website": {
      "value": "https://motlinkinbio.netlify.app",
      "from": "graph:website",
-     "checked": "2026-12-04"
+     "checked": "2026-12-05"
     }
    },
    "misses": {
@@ -15150,7 +15204,7 @@
     "instagram": {
      "value": "teesmatcha25",
      "from": "graph:username",
-     "checked": "2026-12-04"
+     "checked": "2026-12-05"
     }
    },
    "misses": {
@@ -16863,5 +16917,5 @@
    }
   }
  ],
- "read_at": "2026-12-05T13:32:30.268Z"
+ "read_at": "2026-12-05T16:25:01.989Z"
 }
