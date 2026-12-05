@@ -1,0 +1,114 @@
+{
+ "date": "2026-12-05",
+ "runs": [
+  {
+   "at": "2026-12-05 10:40 ET",
+   "file": "2026-12-05-apply.json",
+   "metros": [
+    "triangle",
+    "boston",
+    "riverside",
+    "bay-area",
+    "detroit",
+    "seattle"
+   ],
+   "checked": 37,
+   "newAccounts": 3,
+   "candidates": 3,
+   "written": 1,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "mazaykamatcha",
+     "papersoncoffee",
+     "drinkmuni"
+    ],
+    "updated": [
+     "habibtea.xo",
+     "asalidessertscafe",
+     "harvysrtp",
+     "harvyshappydayz",
+     "heirloomraleigh",
+     "portcityjava",
+     "saladeliacafe",
+     "mogetee.chapelhill",
+     "foresteabar",
+     "therendezvouswithtea",
+     "myomeecafe"
+    ],
+    "checked": [
+     "mazaykamatcha",
+     "habibtea.xo",
+     "foresteabar",
+     "papersoncoffee",
+     "therendezvouswithtea",
+     "myomeecafe",
+     "drinkmuni"
+    ]
+   },
+   "watchlist_candidates": [
+    "mazaykamatcha",
+    "papersoncoffee",
+    "drinkmuni"
+   ],
+   "events": [
+    {
+     "brand": "Ikigai",
+     "title": "The Boston Holiday Bazaar",
+     "start": "2026-12-05T10:00:00-05:00",
+     "end": "2026-12-05T17:00:00-05:00",
+     "venue": "Cyclorama",
+     "address": "539 Tremont St, Boston, MA 02116",
+     "city": "Boston",
+     "state": "MA",
+     "source_url": "https://ma.to/event/boston-holiday-bazaar-05-dec-2026",
+     "quote": "Saturday, 5 December / 10:00–17:00 · America/New_York / Add to Calendar Add to Calendar / Price / $5 / About / The Boston Holiday Bazaar fills the Cyclorama with 150+ unconventional creators and curators of art, vinyl, vintage and handcrafted wares. Enjoy matcha and pastries from Ikigai while browsing vendors.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/boston-holiday-bazaar-05-dec-2026",
+     "id": "9001dc6a6193",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "Triangle: web rows keyed by a sources.json id (balancedaf-wellness, mazay-ka-matcha, little-house-lattes, matcha-matchi, muni-cafe) cannot take a channel through --apply: rowFromProposal's handle pattern /^[a-z0-9._]{2,30}$/ rejects the hyphen. BalancedAF Wellness's SweatPals host page (https://sweatpals.com/host/BalancedAFWellness, organizer named in the event JSON-LD) is unfiled for that reason; Mazay Ka Matcha's proved handle went in as its own row (mazaykamatcha).",
+    "Triangle: Mazay Ka Matcha's own site lists Upcoming Events only at runtime from its database; the HTML the ownsite reader gets prints none.",
+    "Triangle: Moore Square Winterfaire (Dec 11-13, 60-80 vendors), Triangle Pop-Up at NCMA (Dec 5) and Raleigh Iron Works (Dec 12), and the Durham Craft Market holiday market (Dec 13, 50+ artists) print no vendor list; Pop-Up Raleigh's Level 7 list (Dec 6, 32 vendors) and Jolly Raleigh's list name no matcha vendor beyond Amato by Oh My Cake (dropped by override da37c3a1afb7).",
+    "Triangle: Little House Lattes and Matcha Matchi publish schedules only on StreetFoodFinder, whose terms forbid extraction; no own site found.",
+    "Triangle lead, not filed: BalancedAF x Health House 'The Winter Classic', Sun Dec 6 12-5 PM, Health House, Rolesville Center Road, Rolesville (sweatpals.com/event/the-winter-classic/2026-12-06): a wellness social where matcha is one of three complimentary drinks, not a matcha pop-up.",
+    "boston: No handle or channel found for @maru-matcha (searches find no 'Maru Matcha' in Boston), @naru.boston, @nomu.bos (ma.to/venue/nomu.bos is 404; the Nomu Urban Park series ran Sept 2026 only)",
+    "boston: Downtown Boston Seasonal Market (Dec 12 and 19, Summer Street Plaza, per a search snippet) and Harvard Square / Somerville Flea holiday markets: no vendor lists read",
+    "boston: newberyst ma.to page says 'No dates announced right now' (last pop-ups Nov 28-29 at Merai.bar, Brookline)",
+    "boston: caribeandco site names the SoWa Christmas Market only in a customer review, no dates",
+    "boston: sowaboston.com/events/list timed out, not read",
+    "boston: Ikigai (matcha and pastries at the Boston Holiday Bazaar, Dec 5) has no handle proved",
+    "riverside: ma.to has no riverside or inland-empire city page (404)",
+    "riverside: havencitymarket.com HAPPENINGS/MAKERS content not readable; victoriagardens /events and /holidays2026 not read",
+    "riverside: straydogscoffee.com and riversidefoodlab.com render no event text",
+    "riverside: auraganicjuicery and bobast_morenovalley: no site found, still no channel",
+    "riverside: kaliroasters: only an Eventbrite organizer page (not crawled); on-file allevents classes unread",
+    "riverside: COFT (Chino Hills matcha cafe named in an Inland Empire newsletter) has no handle proved",
+    "bay-area: chalant-matcha and kimi-matcha: no own site, handle or Linktree found by search; only past ma.to pop-ups at Paper Son Coffee",
+    "bay-area: Song Tea & Ceramics Dec 13 matcha tasting: Tock returns 403 to WebFetch, so date and place could not be quoted",
+    "bay-area: Green Yogi Dec 5 'Free Matcha + Kimchi Fried Rice Pop-Up (SF)': funcheap shows date and 9:00 am but no place; unplaced",
+    "bay-area: ma.to city pages for SF, Oakland, San Jose only listed Dec 5 events today, nothing matcha",
+    "bay-area: Ferry Plaza Black Holiday Market (Dec 12) vendor list has no matcha vendor",
+    "bay-area: Local Economy (Oakland, Luma host of an ochamode matcha workshop) has no handle or cal- id proved",
+    "detroit: smlwrldcafe: ma.to/venue/smlwrldcafe 404, no own site found",
+    "detroit: Music and Matcha at Hastings Market (2795 East Grand Blvd, Detroit): search lead only, thecraftmap answered 429, no date",
+    "detroit: Eastern Market Holiday Markets Dec 6 and Dec 13 have no vendor list on the events page",
+    "detroit: Dearborn holiday market page not read",
+    "detroit: Myomee /events page not read",
+    "seattle: No channel found for moonbee-matcha, tata-matcha, the-matcha-box (searches return nothing; Matcha Box only seen on ma.to Pipe & Row event pages).",
+    "seattle: ma.to Seattle city pages (this-weekend, next-week) list no matcha events; nichosmatchacafe, thematchabox, taz_matcha ma.to venue slugs 404.",
+    "seattle: Nicho's Dec 8 Discovery Set drop is a product launch, not an event; Seattle Dec 12-13 matcha events beyond what is on file not found.",
+    "seattle: Saintcha Matcha at Northwest Family Eye Care, Renton, Sat Dec 5 10am-2pm: seen only in the Let it Simmer Substack roundup, whose robots.txt disallows ClaudeBot and anthropic-ai, so not filed; saintcha.com prints no dates"
+   ]
+  }
+ ]
+}
