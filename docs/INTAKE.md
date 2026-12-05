@@ -33,6 +33,8 @@ API summary (token routes need `Authorization: Bearer <INTAKE_TOKEN>`): `POST /a
 
 ## Other forms
 
+- `/add/` also opens with the flyer form ("Send us a pop-up flyer and it goes on the map", linked from the map's Show menu). It posts pictures to `POST /api/flyer` (1 to 20 at once, 10 sends per IP a day), kept as `flyer:<id>` for 30 days. `GET /api/flyers` (token) lists them and hands over the bytes. `npm run mentions` reads each through the story-mention reader as `via: "intake"`, then marks it done, which deletes the picture and keeps `flyer-read:<id>`. See `docs/STORY-MENTIONS.md`.
+
 - `/report/?event=<id>` posts to `/api/report`, stored as `report:<id>` (90 days). The card rung can link here. Read with `GET /api/queue?kinds=report`.
 - `/claim/?brand=<id>` posts to `/api/claim`, stored as `claim:<id>`. `tools/gen-pages.js` can link brand pages here later.
 - `/alerts/` posts to `/api/alerts`. It only collects an email, a city and a consent tick. **Double opt-in is out of scope:** no confirmation mail is sent and nothing sends alerts yet. Do not mail the list until a confirmation step exists.
