@@ -27,6 +27,8 @@
     "enrich": "node ingest/enrich.js",
     "promote": "node ingest/promote.js",
     "watch": "node ingest/watch.js",
+    "mentions": "node ingest/mentions.js",
+    "hourly": "node ingest/hourly.js",
     "hashtags:funnel": "node ingest/hashtag-funnel.js",
     "ocr:funnel": "node ingest/ocr-funnel.js",
     "watchlist:apply": "node tools/apply-watchlist-additions.js",
@@ -71,7 +73,7 @@
     "daily": "node ingest/daily.js",
     "shops:overture": "node ingest/shops-overture.js",
     "shops:instagram": "node ingest/shops-instagram.js",
-    "daily:popups": "node ingest/daily.js --steps pull,discover,watch,ingest,pages,seo-gate,smoke,report,commit,push,deploy"
+    "daily:popups": "node ingest/daily.js --steps pull,discover,watch,mentions,ingest,pages,seo-gate,smoke,report,commit,push,deploy"
   },
   "license": "MIT",
   "devDependencies": {

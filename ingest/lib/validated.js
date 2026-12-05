@@ -39,6 +39,11 @@ export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);
 export const HASHTAG = new Set(["hashtag"]);
 export const SEARCH = new Set(["social-search", "brave", "reddit", "mastodon", "bluesky"]);
+// An Instagram mention of @matchamap.app (ingest/mentions.js, docs/STORY-MENTIONS.md): the account's own story or post, read through the
+// webhook and the Graph API, or a screenshot of that story read by the same reader. Its class is what printed the date: the picture
+// (read_from.date_on "flyer": image, branch b) or the words (caption, branch a).
+export const MENTION = new Set(["mention"]);
+export const mentionClass = (e) => (e && e.read_from && e.read_from.date_on === "flyer" ? "image" : "caption");
 
 // Hosts whose pages are social posts or bio pages, never a publisher's page.
 export const SOCIAL_HOST = /(^|\.)(instagram\.com|tiktok\.com|facebook\.com|fb\.com|fb\.me|threads\.net|x\.com|twitter\.com|reddit\.com|bsky\.app|youtube\.com|youtu\.be|linktr\.ee|beacons\.ai)$/i;
@@ -107,7 +112,7 @@ export function whyNot(e) {
   if (HASHTAG.has(via)) return "hashtag-only";
   if (SEARCH.has(via)) return "search-only";
   if (e.extracted_by === "llm") return "model-read";
-  const ok = CAPTION.has(via) || IMAGE.has(via) || FINDER.has(via) || (HAND.has(via) && pageBacked(e));
+  const ok = CAPTION.has(via) || IMAGE.has(via) || MENTION.has(via) || FINDER.has(via) || (HAND.has(via) && pageBacked(e));
   if (!ok) return "unknown-evidence";
   if (!hasPlace(e)) return "no-place";
   return null;
@@ -118,7 +123,7 @@ export function evidenceClass(e) {
   if (whyNot(e)) return null;
   if (hasValidatedBy(e)) return VALIDATED_BY[e.validated_by];
   const via = e.via || readerOf(e);
-  return CAPTION.has(via) ? "caption" : IMAGE.has(via) ? "image" : "finder";
+  return CAPTION.has(via) ? "caption" : IMAGE.has(via) ? "image" : MENTION.has(via) ? mentionClass(e) : "finder";
 }
 
 export const validated = (e) => whyNot(e) === null;
