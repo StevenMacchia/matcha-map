@@ -916,3 +916,20 @@ test("a page that hashes as it did in the SEO gate's last passing state keeps th
   const moved = buildSite({ ...data([one, ev({ venue: "Another Hall", start: "2026-11-29T11:00:00-05:00" })]), v2: true, prevPages, gatePages });
   assert.notEqual(moved.lastmods["city/nc/raleigh"][1], "2026-11-24");
 });
+
+test("an indexable brand page says what we hold about the brand: bio, home city, dates on file, cities, venues it returns to, drinks; a noindex one gains nothing", () => {
+  const past = ev({ start: "2026-11-14T11:00:00-05:00", end: "2026-11-14T15:00:00-05:00", status: "past", menu: ["Strawberry Matcha", "hojicha latte"] });
+  const out = buildSite(data([ev({}), past], { brandFacts: new Map([["moonbeematcha", { bio: "small-batch matcha, weekends", home_city: "Tinyville", home_state: "NC" }]]) }));
+  const html = page(out, "brand/moonbeematcha/index.html");
+  const about = /<section class="pg-about">([\s\S]*?)<\/section>/.exec(html);
+  assert.ok(about, "the about section is there");
+  const t = about[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(t, /From its Instagram bio: “small-batch matcha, weekends”/);
+  assert.match(t, /Moonbee is based in Tinyville, NC\. Matcha Map has 2 pop-ups on file for it, from Sat Nov 14 to Sat Nov 28, 1 of them upcoming; the next is on Sat Nov 28 in Raleigh\./);
+  assert.match(t, /Its pop-ups on file are in Raleigh, NC\./);
+  assert.match(t, /It returns to Books &amp; Co in Raleigh \(2 pop-ups\)\./);
+  assert.match(t, /Drinks named in its posts: Strawberry Matcha and Hojicha Latte\./);
+  const quiet = page(out, "brand/namedacct/index.html");
+  assert.match(quiet, /<meta name="robots" content="noindex,follow">/);
+  assert.ok(!/pg-about/.test(quiet), "a noindex brand page stays as it was");
+});

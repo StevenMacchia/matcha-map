@@ -677,6 +677,39 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys) };
 }
 
+// ---- brand pages: what we hold about a brand with a pop-up on file ----
+// From brands.json (its Instagram bio, its home city) and its own events (every one kept on file, past and upcoming): how many and
+// over which dates, the cities, the venues it returns to, and the drinks its posts name. Nothing that is not in the data.
+const titleWords = (s) => String(s).replace(/(^|[\s-])([a-z])/g, (m, a, c) => a + c.toUpperCase());
+function brandAbout(b, { ups, facts, locate }) {
+  const f = facts || {}, name = b.name;
+  const evs = b.events.slice().sort((p, q) => Date.parse(p.e.start) - Date.parse(q.e.start)).filter((x) => !isNaN(Date.parse(x.e.start)));
+  if (!evs.length) return "";
+  const tzOf = (e) => e.tz || ((locate(e) || {}).tz) || "America/New_York";
+  const day = (x) => shortDayOf(x.e, tzOf(x.e));
+  const home = [f.home_city || b.city, f.home_state || b.state].filter(Boolean).join(", ");
+  const ps = [];
+  ps.push(`${name}${home ? ` is based in ${home}` : ""}${home ? "." : " is a matcha brand."} Matcha Map has ${plural(evs.length, "pop-up")} on file for it, ${evs.length > 1 ? `from ${day(evs[0])} to ${day(evs[evs.length - 1])}` : `on ${day(evs[0])}`}${ups.length ? `, ${ups.length} of them upcoming; the next is on ${day(ups[0])} in ${ups[0].e.city || ups[0].e.state || "a place not posted yet"}` : ", none of them upcoming right now"}.`);
+  // the cities, most pop-ups first
+  const byCity = new Map();
+  for (const x of evs) { const c = [x.e.city, x.e.state].filter(Boolean).join(", "); if (c) byCity.set(c, (byCity.get(c) || 0) + 1); }
+  const cities = [...byCity].sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]));
+  if (cities.length) ps.push(`${cities.length === 1 ? "Its pop-ups on file are in" : `Its pop-ups on file are in ${cities.length} places:`} ${andList(cities.slice(0, 8).map(([c, n]) => (cities.length === 1 ? c : `${c} (${n})`)))}${cities.length > 8 ? ` and ${cities.length - 8} more` : ""}.`);
+  // the venues: the ones it returns to, else the ones on file
+  const byVenue = new Map();
+  for (const x of evs) { if (isApprox(x.e) || !x.e.venue) continue; const v = String(x.e.venue).split(/\s+[|•·]\s+/)[0].trim(), k = `${norm(v)}|${x.e.city || ""}`; if (!v) continue; const r = byVenue.get(k) || { v, city: x.e.city || "", n: 0 }; r.n++; byVenue.set(k, r); }
+  const venues = [...byVenue.values()].sort((p, q) => q.n - p.n || p.v.localeCompare(q.v));
+  const back = venues.filter((r) => r.n >= 2);
+  if (back.length) ps.push(`It returns to ${andList(back.slice(0, 5).map((r) => `${r.v}${r.city ? ` in ${r.city}` : ""} (${r.n} pop-ups)`))}.`);
+  else if (venues.length) ps.push(`${venues.length === 1 ? "The venue" : "Venues"} on file: ${andList(venues.slice(0, 6).map((r) => `${r.v}${r.city ? ` in ${r.city}` : ""}`))}.`);
+  // the drinks its posts name, once each
+  const drinks = new Map();
+  for (const x of evs) for (const m of Array.isArray(x.e.menu) ? x.e.menu : []) { const k = norm(m); if (typeof m === "string" && k && !drinks.has(k)) drinks.set(k, titleWords(clip(m.replace(/\s+/g, " ").trim(), 48))); }
+  if (drinks.size) ps.push(`Drinks named in its posts: ${andList([...drinks.values()].slice(0, 20))}${drinks.size > 20 ? ` and ${drinks.size - 20} more` : ""}.`);
+  const bio = String(f.bio || "").replace(/\s+/g, " ").trim();
+  return `<section class="pg-about"><h2>About ${esc(name)}</h2>\n${bio ? `<p>From its Instagram bio: “${esc(clip(bio, 300))}”</p>\n` : ""}${ps.map((p) => `<p>${esc(p)}</p>`).join("\n")}\n</section>\n`;
+}
+
 // ---- state hubs ----
 // rows: one per city of the state: { c, ups, shops, brands }. Three lists: pop-ups, shops, every other city.
 function statePage(st, rows, x) {
@@ -933,6 +966,9 @@ export function buildSite(d) {
 <p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : "No upcoming pop-ups are posted right now."}</p>
 <p class="pg-sub">${links.join(" \u00b7 ")}${links.length ? "<br>" : ""}${mapLink("brand=" + encodeURIComponent(b.slug), "See " + b.name + " on the map")}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
 `;
+    // an indexable brand page (a pop-up on file) says what we hold about the brand in words a crawler reads without the script; a
+    // noindex brand page stays as it was (docs/SEO-2026-12.md)
+    if (indexable) body += brandAbout(b, { ups, facts: d.brandFacts && d.brandFacts.get(b.slug), locate });
     // N8: next dates, drinks with art and the story, from extra.json when `npm run brand-extras` wrote one
     body += `<div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
 `;
@@ -1058,6 +1094,8 @@ export function loadData({ root = ROOT, now = new Date() } = {}) {
     eventArt: eventArtSizes(path.join(root, "site/art/events")),
     cityOg: new Set(fs.existsSync(path.join(root, "site/og")) ? fs.readdirSync(path.join(root, "site/og")).filter((n) => /^city-.*.png$/.test(n)).map((n) => n.slice(0, -4)) : []),
     brandPictures: (() => { try { return new Map(read("site/data/brands.json").brands.filter((x) => String(x.picture || "").startsWith("https://")).map((x) => [handleSlug(x.handle), x.picture])); } catch { return new Map(); } })(),
+    // the bio and home city brands.json holds, for the brand pages that earn an index (brandAbout)
+    brandFacts: (() => { try { return new Map(read("site/data/brands.json").brands.map((x) => [handleSlug(x.handle), { bio: x.bio || "", home_city: x.home_city || "", home_state: x.home_state || "" }])); } catch { return new Map(); } })(),
     watchlist: fs.existsSync(path.join(root, "data/watchlist.json")) ? read("data/watchlist.json") : { accounts: [] },
     // the pace queue (rule 9): the pages the last passing gate run indexed, and how many newly earned pages this run may admit
     priorIndexable: (() => { const s = readState(root); return s && Array.isArray(s.indexable) ? new Set(s.indexable) : null; })(),
