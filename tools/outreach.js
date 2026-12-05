@@ -4,7 +4,12 @@
 // Claims are read from the site's own moderator queue (GET /api/queue?kinds=claim, INTAKE_URL and INTAKE_TOKEN from .env) when the token
 // exists; only the fact of a claim is kept (a brand slug or name matched), never an email. Without the token the column reads "unknown".
 // Sending is Steven's, by hand, from his own accounts: nothing here messages anyone.
-import "../ingest/lib/env.js";
+//
+// The 2026-12 campaign (docs/OUTREACH-2026-12.md) keeps its own list, data/outreach/brands-2026-12.csv, and two commands turn replies into state:
+//   node tools/outreach.js --mark <handle> <status> [--note "<text>"]   sets the row's status and status_on, and appends
+//                                                                        "outreach <day>: <status>" to the roster row's notes
+//   node tools/outreach.js --report                                     counts by metro and status
+// Statuses: to send, sent, replied, switched, tagging. Neither command reads .env or the network.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -96,8 +101,109 @@ export async function fetchClaims(env = process.env) {
   } catch { return null; }
 }
 
+// ---- The 2026-12 campaign: --mark and --report ----
+
+export const CAMPAIGN_CSV = "data/outreach/brands-2026-12.csv";
+export const ROSTER_FILE = "data/roster.json";
+export const STATUSES = ["to send", "sent", "replied", "switched", "tagging"];
+export const CAMPAIGN_COLS = ["order", "handle", "name", "kind", "metro", "city", "state", "graph_readable", "last_event", "why_unread", "contact", "email", "form", "contact_source", "ask", "status", "status_on", "note"];
+
+// RFC 4180: quoted cells may hold commas, quotes ("") and line breaks.
+export function parseCsv(text) {
+  const out = []; let row = []; let cell = ""; let q = false;
+  const s = String(text).replace(/^﻿/, "");
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; continue; }
+    if (c === '"') q = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && s[i + 1] === "\n") i++; row.push(cell); out.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); out.push(row); }
+  const [head = [], ...body] = out.filter((r) => r.length > 1 || r[0] !== "");
+  return { cols: head, rows: body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""]))) };
+}
+
+const keyOf = (h) => String(h || "").trim().replace(/^@/, "").toLowerCase();
+export const etDay = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+export function normStatus(s) {
+  const v = String(s || "").trim().toLowerCase().replace(/[_-]+/g, " ");
+  return STATUSES.includes(v) ? v : null;
+}
+
+// Sets one CSV row's status. -> the row, or null when the handle is not on the list.
+export function markRow(rows, handle, status, { on, note = "" } = {}) {
+  const r = rows.find((x) => keyOf(x.handle) === keyOf(handle));
+  if (!r) return null;
+  r.status = status; r.status_on = on;
+  if (note) r.note = [r.note, `${on}: ${note}`].filter(Boolean).join(" | ");
+  return r;
+}
+
+// Appends "outreach <day>: <status>[ (<note>)]" to the roster row's notes (the roster's own " | " join). The handle may be a merged placeholder key.
+// -> the roster row, or null when no row has the handle.
+export function markRoster(roster, handle, status, { on, note = "" } = {}) {
+  const k = keyOf(handle);
+  const r = (roster.accounts || []).find((x) => keyOf(x.handle) === k) || (roster.accounts || []).find((x) => (x.merged_keys || []).some((m) => keyOf(m) === k));
+  if (!r) return null;
+  const line = `outreach ${on}: ${status}${note ? ` (${note})` : ""}`;
+  if (!String(r.notes || "").includes(line)) r.notes = [r.notes, line].filter(Boolean).join(" | ");
+  return r;
+}
+
+// Counts by metro (in the list's own order: the Triangle, then metro size) and status, plus how each can be reached.
+export function report(rows) {
+  const metros = [];
+  for (const r of rows) if (!metros.includes(r.metro)) metros.push(r.metro);
+  const reach = (r) => (r.email ? "email" : r.form ? "form" : r.contact === "not looked up yet" ? "not looked up" : r.contact === "Instagram DM only" ? "dm only" : "no contact");
+  const COLS2 = ["total", ...STATUSES, "email", "form", "dm only", "no contact", "not looked up"];
+  const count = (list) => { const c = Object.fromEntries(COLS2.map((x) => [x, 0])); for (const r of list) { c.total++; c[normStatus(r.status) || "to send"]++; c[reach(r)]++; } return c; };
+  const w = [14, ...COLS2.map((x) => Math.max(5, x.length))];
+  const line = (name, c) => [String(name).padEnd(w[0]), ...COLS2.map((x, i) => String(c[x]).padStart(w[i + 1]))].join("  ");
+  const out = [`outreach 2026-12: ${rows.length} accounts`, line("metro", Object.fromEntries(COLS2.map((x) => [x, x])))];
+  for (const m of metros) out.push(line(m, count(rows.filter((r) => r.metro === m))));
+  out.push(line("all", count(rows)));
+  return out.join("\n");
+}
+
+function campaignCli(argv, { root = process.cwd(), csvFile, rosterFile, now = new Date(), log = console.log, err = console.error } = {}) {
+  const csvPath = path.resolve(root, csvFile || flag(argv, "--csv") || CAMPAIGN_CSV);
+  if (!fs.existsSync(csvPath)) { err(`outreach: ${csvPath} not found`); return 1; }
+  const { cols, rows } = parseCsv(fs.readFileSync(csvPath, "utf8"));
+  if (argv.includes("--report")) { log(report(rows)); return 0; }
+  const i = argv.indexOf("--mark");
+  const handle = argv[i + 1];
+  const words = []; for (let j = i + 2; j < argv.length && !argv[j].startsWith("--"); j++) words.push(argv[j]);
+  const status = normStatus(words.join(" "));
+  if (!handle || !status) { err(`usage: node tools/outreach.js --mark <handle> <status> [--note "<text>"]; status is one of: ${STATUSES.join(", ")}`); return 2; }
+  const note = flag(argv, "--note") || "";
+  const on = etDay(now);
+  const rPath = path.resolve(root, rosterFile || flag(argv, "--roster") || ROSTER_FILE);
+  // The roster's own writers (ingest/roster.js --check, --apply) hold .cache/daily.lock; never write under them.
+  const lockFile = path.join(path.dirname(path.dirname(rPath)), ".cache", "daily.lock");
+  try { const l = JSON.parse(fs.readFileSync(lockFile, "utf8")); if (Date.now() - Date.parse(l.started) < 3 * 3600e3) { err(`outreach: a daily run holds ${lockFile} (pid ${l.pid}); try again when it ends`); return 3; } } catch { /* no lock */ }
+  const row = markRow(rows, handle, status, { on, note });
+  if (!row) { err(`outreach: ${handle} is not on ${path.relative(root, csvPath) || csvPath}`); return 1; }
+  const eol = /\r\n/.test(fs.readFileSync(csvPath, "utf8")) ? "\r\n" : "\n";
+  fs.writeFileSync(csvPath, toCsv(rows, cols).replace(/\r\n/g, eol));
+  let rosterMsg = "roster not found";
+  if (fs.existsSync(rPath)) {
+    const roster = JSON.parse(fs.readFileSync(rPath, "utf8"));
+    const rr = markRoster(roster, row.handle, status, { on, note });
+    if (rr) { roster.updated = new Date(now).toISOString(); fs.writeFileSync(rPath, JSON.stringify(roster, null, 1) + "\n"); rosterMsg = `roster row ${rr.handle} noted`; } else rosterMsg = "no roster row with that handle";
+  }
+  log(`outreach: ${row.handle} is now "${status}" (${on}); ${rosterMsg}`);
+  return 0;
+}
+const flag = (argv, name) => { const i = argv.indexOf(name); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : null; };
+export { campaignCli };
+
 async function main() {
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+  const argv = process.argv.slice(2);
+  if (argv.includes("--mark") || argv.includes("--report")) { process.exitCode = campaignCli(argv, { root }); return; }
+  await import("../ingest/lib/env.js"); // the claims queue token; only this path reads .env
   const rows = buildRows({ sources: read(path.join(root, "data/sources.json")), events: read(path.join(root, "data/events.json")).events, watchlist: read(path.join(root, "data/watchlist.json")), claims: await fetchClaims() });
   const out = path.join(root, "data/outreach");
   fs.mkdirSync(out, { recursive: true });
