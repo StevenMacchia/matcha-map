@@ -10,6 +10,7 @@
 //                          Each event is written, merged into <id>, reproved (already on file: a note, never new provenance),
 //                          unconfirmed (why) or rejected (why). The same file applied twice changes nothing the second time.
 //   --rotation [YYYY-MM-DD] the five metros of the sweep's rotation for a day
+//   --follow-list [metro|all] the handles the tray account follows, one a line (every Instagram row but dropped ones and placeholders)
 //   --merge-placeholders   every hyphenated key (a placeholder: no Instagram handle has a hyphen) whose name matches one proved row is
 //                          merged into that row and removed; the rest are marked graph_readable: false, "no handle proved; key is a placeholder"
 // Flags: --limit N (rows a plan prints, default 60), --accounts N (non-Triangle accounts a check reads, default ROSTER_ACCOUNTS_PER_RUN or 150),
@@ -460,6 +461,11 @@ async function main() {
   const dry = argv.includes("--dry"), noFetch = argv.includes("--no-fetch");
   const limit = +argOf(argv, "--limit", 60);
   const metroArg = (f) => { const m = String(argOf(argv, f, "all")).toLowerCase(); if (m !== "all" && !R.METRO_IDS.includes(m) && !["other", "unknown"].includes(m)) { console.error(`unknown metro "${m}". Metros: all, ${R.METRO_IDS.join(", ")}, other, unknown`); process.exit(2); } return m; };
+  if (argv.includes("--follow-list")) { // handles only, one a line: what the tray account follows (docs/STORY-MENTIONS.md)
+    const metro = /^--/.test(argOf(argv, "--follow-list", "all") || "") ? "all" : metroArg("--follow-list");
+    for (const h of R.followList(loadRoster(), metro)) console.log(h);
+    return;
+  }
   if (argv.includes("--rotation")) {
     const d = argOf(argv, "--rotation", ET(now).day);
     say(`sweep metros for ${d}: triangle (every day), ${R.rotation(d).join(", ")}`);
@@ -520,7 +526,7 @@ async function main() {
     } finally { release(); }
     return;
   }
-  console.error("usage: node ingest/roster.js --seed | --plan [metro|all] | --check [metro|all] | --apply <file> | --merge-placeholders | --rotation [YYYY-MM-DD]");
+  console.error("usage: node ingest/roster.js --seed | --plan [metro|all] | --check [metro|all] | --apply <file> | --merge-placeholders | --rotation [YYYY-MM-DD] | --follow-list [metro|all]");
   process.exit(2);
 }
 

@@ -16,7 +16,9 @@ export const SWEEP_LOG = "data/sweeps/log.md";
 
 export const KINDS = ["brand", "host", "market", "venue", "organizer"];
 export const STATUSES = ["active", "quiet", "unreadable", "dropped", "candidate"];
-export const HOW_FOUND = ["hashtag", "host lineup", "mention", "market page", "own site", "hand", "watch list", "finder", "sweep"];
+// mention, dm, intake and tray: the doors of ingest/mentions.js (docs/STORY-MENTIONS.md): the account tagged @matchamap.app, a flyer of its
+// was sent to us by direct message or through the site's form, or a person's story screenshot showed it (the tray).
+export const HOW_FOUND = ["hashtag", "host lineup", "mention", "market page", "own site", "hand", "watch list", "finder", "sweep", "dm", "intake", "tray"];
 // Channels. Read by --check: ownsite (ingest/lib/sites/ownsites.js), linktree and beacons (sites/linktree.js; linktr.ee's robots.txt shuts
 // us out, so a Linktree channel answers "blocked by robots.txt" until that changes), luma (the host-published ICS only, adapters/ics.js),
 // mato (adapters/mato.js), venue_page (adapters/website.js), market_page (sites/markets.js, vendor roster and dates on one page), ics
@@ -159,6 +161,7 @@ export function howFound(acc) {
   if (v === "seed" || v === "manual") return "hand";
   if (v === "shop") return "watch list";
   if (v === "sweep") return "sweep";
+  if (v === "dm" || v === "intake" || v === "tray") return v;
   if (/^markets?\b|marketspread/i.test(f)) return "market page";
   if (/ownsites|beacons|linktree/i.test(f)) return "own site";
   if (v === "search") return "finder";
@@ -342,6 +345,10 @@ export function isDue(row, now = new Date()) {
 // A row the watch reads in full: Graph-readable and active (its non-Graph channels are still read, after the rows the watch cannot see).
 export const watchCovers = (row) => row.graph_readable === true && row.status === "active";
 export const inScope = (row, metro) => !metro || metro === "all" || row.metro === metro;
+
+// The tray account's follow list (docs/STORY-MENTIONS.md, "The tray"): every Instagram account behind pop-ups on the roster, in every status
+// but dropped (an account Graph cannot read is exactly one whose stories only a follower sees), never a placeholder key; sorted by handle.
+export const followList = (roster, metro = "all") => [...new Set((roster.accounts || []).filter((r) => (r.platform || "instagram") === "instagram" && r.status !== "dropped" && !isPlaceholder(r) && inScope(r, metro)).map((r) => r.handle))].sort();
 
 // plan(roster, {metro, now}) -> {due: [row], waiting: [row], noChannel: [row], counts}. Due rows in check order: the Triangle first, then the
 // longest unchecked first (never read before anything read), rows the watch cannot read before Graph-readable active ones, then by handle.
