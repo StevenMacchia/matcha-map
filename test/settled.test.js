@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { unsureTable, isSettled, settledKey, readReview, readSettled, effectiveConfidence, PROMOTE } from "../ingest/lib/review.js";
+import { unsureTable, isSettled, settledKey, settledRow, promote, readReview, readSettled, effectiveConfidence, PROMOTE } from "../ingest/lib/review.js";
 
 const item = (o = {}) => ({ brand: "B", title: "B pop-up", start: "2026-12-05T11:00:00-06:00", source_url: "https://ma.to/event/b-1", evidence: ["https://ma.to/event/b-1"], confidence: "unsure", notes: "found by mato", _file: "2026-11-23.json", ...o });
 const NOW = new Date("2026-11-23T12:00:00Z");
@@ -51,7 +51,7 @@ test("data/review: the open queue is under 20 and every settled entry has a reas
   const file = JSON.parse(fs.readFileSync("data/review/settled.json", "utf8"));
   assert.ok(file.settled.length > 0);
   for (const s of file.settled) {
-    assert.ok(s.url && s.day && ["dropped", "promoted", "past"].includes(s.verdict) && String(s.why || "").length > 8, JSON.stringify(s));
+    assert.ok(s.url && s.day && ["dropped", "promoted", "unconfirmed", "past"].includes(s.verdict) && String(s.why || "").length > 8, JSON.stringify(s));
   }
   assert.ok(items.some((i) => PROMOTE.has(effectiveConfidence(i))), "promotable items exist");
 });
@@ -63,6 +63,21 @@ test("a settled row that names a brand settles only that brand on a shared newsl
   const b = item({ brand: "Other Brand", source_url: url, evidence: [url], start: "2026-11-26T00:00:00-08:00" });
   assert.equal(isSettled(a, settled, NOW), true);
   assert.equal(isSettled(b, settled, NOW), false);
+});
+
+test("a row settled unconfirmed leaves the queue and is still listed unconfirmed; any other settled verdict keeps it off", () => {
+  const held = item({ brand: "B", title: "B matcha pop-up", confidence: "likely", state: "TX", city: "Houston", source_url: "https://www.instagram.com/p/u1/", evidence: [], start: "2026-12-12T11:00", hold: "hashtag post with no printed date", notes: "held: hashtag post with no printed date (id 0123456789ab)", _file: "review-queue.json" });
+  const key = settledKey(held);
+  const now = new Date("2026-12-04T12:00:00Z");
+  const asIs = (verdict) => new Map([[key, { verdict, why: "a person read the post" }]]);
+  const u = promote([held], [], { now, overrides: {}, settled: asIs("unconfirmed") });
+  assert.deepEqual([u.candidates.length, u.candidates[0].hold, u.candidates[0].validated_by, u.stats.unconfirmed, u.stats.held], [1, "hashtag post with no printed date", undefined, 1, 0]);
+  assert.equal(unsureTable([held], asIs("unconfirmed")).rows.length, 0);
+  for (const v of ["dropped", "promoted"]) assert.deepEqual([promote([held], [], { now, overrides: {}, settled: asIs(v) }).candidates.length], [0], v);
+  // a brand's own row wins over the page's row on a shared page and day
+  const both = new Map([[key, { verdict: "dropped" }], [`${key}|b`, { verdict: "unconfirmed" }]]);
+  assert.equal(settledRow(held, both).verdict, "unconfirmed");
+  assert.equal(promote([held], [], { now, overrides: {}, settled: both }).candidates.length, 1);
 });
 
 test("a Matcha + Meetup networking title is settled by rule, never listed for review", () => {

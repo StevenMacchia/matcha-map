@@ -209,7 +209,8 @@ export function promote(items, existing = [], { sources = [], now = new Date(), 
     // Not validated (docs/VALIDATION.md). Owner, 2026-12-03: a confirmed or likely item that passed the quality rules is a real event
     // and goes on the pages unconfirmed (it carries its hold; write.js gateEvents keeps it, validated: false, off the map's pins). One
     // a person settled (data/review/settled.json), one held as not open to the public and a projected series date stay here.
-    if (c.hold && (neverListed(c) || isSettled(i, settled, now))) { stats.held++; continue; }
+    // A row settled "unconfirmed" (a person read it: a real event whose date or place no page prints) is off the queue and still listed.
+    if (c.hold && (neverListed(c) || (isSettled(i, settled, now) && settledRow(i, settled)?.verdict !== "unconfirmed"))) { stats.held++; continue; }
     if (c.hold) stats.unconfirmed++;
     c.id = eventId(c);
     out.push(c);
@@ -225,6 +226,10 @@ export function readSettled(dir = REVIEW_DIR) {
   // A row may name a brand: one newsletter issue lists many brands on the same page and day, so `brand` settles just that one.
   try { return new Map((JSON.parse(fs.readFileSync(path.join(dir, "settled.json"), "utf8")).settled || []).map((s) => [`${s.url}|${s.day}${s.brand ? "|" + String(s.brand).toLowerCase() : ""}`, s])); } catch { return new Map(); }
 }
+// The settled.json row for an item (its brand's row first), or null. verdict: promoted | unconfirmed | dropped | past. "unconfirmed"
+// (2026-12-05): a real event a person read whose date or place no page prints; it leaves the queue and promote() still lists it,
+// validated: false with its hold, where any other settled verdict keeps a held item off the pages.
+export const settledRow = (i, settled = new Map()) => settled.get(`${settledKey(i)}|${String(i.brand || "").toLowerCase()}`) || settled.get(settledKey(i)) || null;
 export function isSettled(i, settled = new Map(), now = new Date()) {
   const n = String(i.notes || "");
   if (NETWORKING.test(String(i.title || ""))) return true; // rule: the Matcha + Meetup networking series is not a pop-up (docs/LANES.md)

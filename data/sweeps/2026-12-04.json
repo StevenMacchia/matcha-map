@@ -24,6 +24,32 @@
    ],
    "events": [],
    "holes": []
+  },
+  {
+   "at": "2026-12-04 19:24 ET",
+   "file": "roster-apply-2026-12-04.json",
+   "metros": [
+    "san-diego"
+   ],
+   "checked": 0,
+   "newAccounts": 1,
+   "candidates": 1,
+   "validated": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "roster": {
+    "added": [
+     "perfectpearmatcha"
+    ],
+    "updated": []
+   },
+   "watchlist_candidates": [
+    "perfectpearmatcha"
+   ],
+   "events": [],
+   "holes": [
+    "review queue lane: vendor accounts behind hashtag posts cannot be named (hashtag media carry no username); 7 events this pass are listed under the host's name"
+   ]
   }
  ]
 }
