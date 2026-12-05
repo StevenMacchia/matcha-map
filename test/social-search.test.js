@@ -93,8 +93,12 @@ test("social-search: budget counter and queries", () => {
   const b = ss.loadBudget(f, now);
   assert.deepEqual([b.per_run_config, b.per_month, b.used_month, b.used_run], [120, 900, 0, 0]);
   assert.equal(b.per_run, ss.paceCap(120, 900, 0, now)); // spread over the runs left in the month
+  assert.equal(b.per_day, 100); // the daily allowance (2026-12-05): 900 over the 9 days left, today included
   b.per_run = 120;
-  for (let i = 0; i < 120; i++) { assert.equal(ss.canSpend(b), null); ss.spend(b); }
+  for (let i = 0; i < 100; i++) { assert.equal(ss.canSpend(b), null); ss.spend(b); }
+  assert.equal(ss.canSpend(b), "daily allowance");
+  b.per_day = Infinity;
+  for (let i = 0; i < 20; i++) { assert.equal(ss.canSpend(b), null); ss.spend(b); }
   assert.equal(ss.canSpend(b), "per-run cap");
   ss.saveBudget(b, f, now);
   const b2 = ss.loadBudget(f, now);

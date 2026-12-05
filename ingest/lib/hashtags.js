@@ -72,7 +72,23 @@ const weekId = (now) => Math.floor((new Date(now).getTime() - Date.UTC(2026, 10,
 const readWithin = (cfg, tag, now, ms) => { const l = cfg.stats?.[tag]?.last_run; return !!l && new Date(now) - Date.parse(l) < ms; };
 // How soon a tag may be read again: the fixed and yield tags every HARVEST_GAP_HOURS, a rotation tag once a week.
 export const gapHoursFor = (cfg, tag, now = new Date()) => (everyWeek(cfg).includes(tag) || topYield(cfg).includes(tag) ? HARVEST_GAP_HOURS : ROTATION_GAP_HOURS);
-export const tagDue = (cfg, tag, now = new Date()) => !readWithin(cfg, tag, now, gapHoursFor(cfg, tag, now) * HOUR);
+// SLOT_SLACK: a tag is due this much before its gap is up. A read is stamped with its run's start, a few seconds after :25 (17:25:02.624Z
+// on 2026-12-04), and the next slot's run can start a moment earlier in its minute: at 23:25Z all 13 fixed tags logged "not due yet" and
+// waited an hour. Hourly runs are 60 minutes apart, so 10 minutes only moves the edge, never adds a read.
+export const SLOT_SLACK_MS = 10 * 60000;
+export const tagDue = (cfg, tag, now = new Date()) => !readWithin(cfg, tag, now, gapHoursFor(cfg, tag, now) * HOUR - SLOT_SLACK_MS);
+// Slot protection (2026-12-05): on 2026-12-04 at 23:25Z the fast lane (117 due accounts) took the run's whole allowance and the 6-hour slot
+// read no tag (the Triangle tags went unread from 17:25Z). The fixed tags (general and Triangle) that are due now get their calls reserved
+// before the fast lane (ingest/watch.js). A tag's reserved cost is its first read: the tag search when the id is not cached, plus the first
+// page of recent_media. Further pages and top_media are extras the harvest takes only while every later due fixed tag still has its first read.
+export const slotCost = (cfg, tag) => (cfg.ids?.[tag] ? 0 : 1) + 1;
+// tags: planTags(cfg, rate, now). -> {due: due tags in plan order, fixed: the due fixed ones, calls: what the fixed ones' first reads cost}
+export function slotReserve(cfg, tags, now = new Date()) {
+  const fixedSet = new Set(everyWeek(cfg));
+  const due = tags.filter((t) => tagDue(cfg, t, now));
+  const fixed = due.filter((t) => fixedSet.has(t));
+  return { due, fixed, calls: fixed.reduce((s, t) => s + slotCost(cfg, t), 0) };
+}
 
 // Yield of a tag per read: events kept per read (accounts added no longer count: #matchabar gave 156 accounts and 3 events). A tag never read yields 0.
 export const yieldOf = (cfg, tag) => { const s = cfg.stats?.[tag]; return s && s.runs ? (s.kept || 0) / s.runs : 0; };
@@ -914,7 +930,8 @@ export function appendSample(file, rows, now = new Date()) {
 
 // ---- the harvest -----------------------------------------------------------------------------
 // harvest({now, env, http, rate, room, file, wl, sources, events, dry}) -> {candidates, accounts, stats}
-//  room(): false once this run's call budget is spent. events: the events we hold (a post already attached to a brand-read event is skipped).
+//  room(): false once this run's call budget is spent. left(): optional, the calls this harvest may still spend; with it, a tag's extra pages and
+//  top_media wait until every later due fixed tag has its first read (slotCost), so a short budget reads all the fixed tags once. events: the events we hold (a post already attached to a brand-read event is skipped).
 //  accounts: every brand the posts name, {handle, found_via:"hashtag", found_from: permalink, evidence, guess}, for the watch list.
 // The share of the post-picture caps the harvest may spend (ingest/lib/ocr.js POST_OCR is the account reads'): one picture a post.
 // Since 2026-12-05 (ocr-yield lane) every matcha photo post is read, not only the ones the caption already places and credits, and a picture
@@ -922,10 +939,10 @@ export function appendSample(file, rows, now = new Date()) {
 export const HASHTAG_OCR = { perRun: 30, runMs: 90000, perAccount: 1 };
 // What a post's picture read leaves on a raw item (ingest/lib/ocr.js applyFlyer).
 const OCR_KEYS = ["ocr_fields", "ocr_text", "ocr_place", "ocr_menu", "validation", "ocr", "ocr_stage"];
-export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr, shops, record, ocrSample: sharedSample } = {}) {
+export async function harvest({ now = new Date(), env = process.env, http = fetch, rate, room = () => true, left = null, file = FILE, wl = { accounts: [] }, sources = [], events = [], dry = false, pool, imageHttp = fetch, postOcr, shops, record, ocrSample: sharedSample } = {}) {
   const funnel = { posts: 0, matcha: 0, brand: 0, place: 0, dated: 0, kept: 0, accounts: 0, proposed: 0, reasons: {}, own: 0, validated: 0, unconfirmed: 0, again: 0 };
   const no = (why) => { funnel.reasons[why] = (funnel.reasons[why] || 0) + 1; };
-  const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel };
+  const stats = { tags: 0, skipped: 0, posts: 0, kept: 0, stopped: false, funnel, due: 0, fixedDue: 0, fixedRead: 0, held: 0 };
   const c = creds(env);
   if (!c) return { candidates: [], accounts: [], stats };
   const cfg = loadConfig(file);
@@ -952,10 +969,20 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   // never fetches the CDN addresses it holds.
   const hashOcr = postOcr === null || env.WATCH_OCR === "0" ? null : postOcr || (file === FILE || imageHttp !== fetch ? createPostOcr({ http: imageHttp, now: () => new Date(now), limits: HASHTAG_OCR, sample: ocrSample }) : null);
 
-  for (const tag of plan) {
+  // Slot protection: what the due fixed tags after each position still need for their first read (computed before any read stamps a tag).
+  const fixedSet = new Set(everyWeek(cfg));
+  const dueAt = plan.map((t) => tagDue(cfg, t, now)), fixedAt = plan.map((t, i) => dueAt[i] && fixedSet.has(t)), costAt = plan.map((t) => slotCost(cfg, t));
+  const needAfter = plan.map((_, i) => plan.reduce((s, t, k) => s + (k > i && fixedAt[k] ? costAt[k] : 0), 0));
+  stats.due = dueAt.filter(Boolean).length; stats.fixedDue = fixedAt.filter(Boolean).length;
+  for (const [i, tag] of plan.entries()) {
     if (!room()) break;
     const st = cfg.stats[tag] ||= { runs: 0, posts: 0, kept: 0, accounts: 0, last_run: null, last_top: null };
-    if (!tagDue(cfg, tag, now)) { stats.skipped++; continue; }
+    if (!dueAt[i]) { stats.skipped++; continue; }
+    // A tag outside the fixed set waits when its first read would eat into a later fixed tag's; extras wait the same way.
+    if (left && !fixedAt[i] && left() - costAt[i] < needAfter[i]) { stats.held++; continue; }
+    const extra = () => room() && (!left || left() > needAfter[i]);
+    let firstPage = true;
+    const pageRoom = () => { if (firstPage) { firstPage = false; return room(); } return extra(); };
     let posts = [];
     try {
       if (!cfg.ids[tag]) {
@@ -970,9 +997,9 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
         if (!hid) { markMissing(cfg, tag); continue; }
         cfg.ids[tag] = hid;
       }
-      posts = await hashtagEdge(cfg.ids[tag], "recent_media", c, rate, { http, pages: MAX_PAGES, room });
-      if ((!st.last_top || new Date(now) - Date.parse(st.last_top) >= DAY) && room()) {
-        posts = posts.concat(await hashtagEdge(cfg.ids[tag], "top_media", c, rate, { http, pages: 1, room }));
+      posts = await hashtagEdge(cfg.ids[tag], "recent_media", c, rate, { http, pages: MAX_PAGES, room: pageRoom });
+      if ((!st.last_top || new Date(now) - Date.parse(st.last_top) >= DAY) && extra()) {
+        posts = posts.concat(await hashtagEdge(cfg.ids[tag], "top_media", c, rate, { http, pages: 1, room: extra }));
         st.last_top = new Date(now).toISOString();
       }
     } catch (e) {
@@ -980,7 +1007,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
       warn(`#${tag}: ${e.message}`);
       continue;
     }
-    stats.tags++; stats.posts += posts.length;
+    stats.tags++; stats.posts += posts.length; if (fixedAt[i]) stats.fixedRead++;
     let kept = 0, fresh = 0;
     // Per tag and per stage (cumulative since stats[tag].funnel_since): every post the edges returned ("read"), the ones this tag showed in
     // an earlier read ("again": still read, so their events stay fresh, but their stage is counted once), and each new post's stage.
@@ -1068,7 +1095,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   else if (!dry && sharedSample) addCounts(hashOcr?.stats?.byFrom);
   if (!dry && rec) { if (tagSeen) writeSeen(rec.seenFile, tagSeen); if (rec.postsFile) appendSample(rec.postsFile, sample, now); }
   if (!dry) saveConfig(cfg, file);
-  info(`hashtags: ${stats.tags} read, ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
+  info(`hashtags: ${stats.tags} of ${stats.due} due tags read (${stats.fixedRead} of ${stats.fixedDue} fixed${stats.held ? `, ${stats.held} others held for them` : ""}), ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
   info(funnelLine(funnel));
   info(candidateLine({ proposed: funnel.proposed, kept: funnel.accounts, reasons: funnel.reasons }));
   return { candidates, accounts, stats };

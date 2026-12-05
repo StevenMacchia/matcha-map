@@ -2,7 +2,9 @@
 // fastLane), then the hashtag harvest (ingest/lib/hashtags.js), then every other account on data/watchlist.json that is due: past its cadence,
 // or an Instagram account the Graph API has never read.
 // Graph calls per run are capped at HOURLY_LIMIT - 20 (the fast lane first, then hashtags, then accounts in read-tier order, ingest/lib/watchlist.js
-// graphOrder: accounts with events, hits or status watching first); accounts past the cap stay due and are not marked checked, and a Meta rate limit
+// graphOrder: accounts with events, hits or status watching first). When fixed hashtag tags are due (every 6 h), their first reads are held
+// before the fast lane starts (hashtags.js slotReserve, plan.js slotHold), so the fast lane cannot starve a due slot; fast-lane accounts held
+// back that way are read after the hashtags if calls are left, else they wait for the next hour; accounts past the cap stay due and are not marked checked, and a Meta rate limit
 // ends the Graph reads cleanly. The pacer (ingest/lib/plan.js createPacer) gives each hourly run the full allowance and waits up to 5 minutes
 // for the last run's calls to leave the rolling hour; WATCH_NO_WAIT=1 turns the wait off.
 // Flags: --all (ignore cadence) | --handle <h> | --dry or --plan (plan only, no network, no Graph call; --at <ISO time> plans the run that starts then) | --promote | --no-fetch | --verbose
@@ -15,10 +17,10 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent, hasEventIntent, asClassIfClass } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield, junkReason, isGenericTag } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, slotReserve, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield, junkReason, isGenericTag } from "./lib/hashtags.js";
 import { findDates, refDate } from "./lib/extract.js";
 import { findCity, loadCities } from "./lib/cities.js";
-import { planWatch, formatPlan, hashtagBudget, pace, createPacer, skipLine, usageLine, estimate, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
+import { planWatch, formatPlan, hashtagBudget, slotHold, pace, createPacer, skipLine, usageLine, estimate, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
 import * as wlib from "./lib/watchlist.js";
@@ -29,7 +31,7 @@ import ics from "./adapters/ics.js";
 import website from "./adapters/website.js";
 import marketspread from "./adapters/marketspread.js";
 import manual from "./adapters/manual.js";
-import { recheckTiktok, recheckInstagram, loadBudget, saveBudget, budgetLine } from "./lib/sites/social-search.js";
+import { recheckTiktok, recheckInstagram, loadBudget, saveBudget, budgetLine, planRechecks, recheckCap } from "./lib/sites/social-search.js";
 import graph, { creds, createRate, probeUsage, USAGE_CLEAR, OWN_HANDLE } from "./adapters/instagram-graph.js";
 import { brandOf } from "./lib/names.js";
 import { buildBrands, writeBrands } from "./lib/enrich/brands.js";
@@ -112,7 +114,7 @@ async function main() {
     const dueTags = tags.filter((t) => tagDue(cfg, t, now));
     const fixedNow = new Set([...everyWeek(cfg), ...topYield(cfg, now)]), rot = tags.filter((t) => !fixedNow.has(t)).map((t) => [t, stateOfTag(t)]);
     info(`tags: ${everyWeek(cfg).length} fixed (${cfg.general ? "general and Triangle" : "general"}), ${topYield(cfg, now).length} by yield (${topYield(cfg, now).join(", ") || "none"}), ${rot.length} from the state rotation${rot.length ? `: ${rot.map(([t, s]) => `${t} (${s || "?"})`).join(", ")}` : ""}`);
-    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx, skip: skip0, usage: usage0 });
+    const p = planWatch({ accounts: wl.accounts, now, used: env.WATCH_NO_WAIT === "1" ? pc.used : pc.recent, expiring: env.WATCH_NO_WAIT === "1" ? 0 : pc.expiring, tags, hashtagCalls: dueTags.length ? RUN_CALLS : 0, reserve: slotReserve(cfg, tags, now).calls, graphOn: true, guessCap: +(env.WATCH_GUESS_CAP ?? 15), all, idx: evIdx, skip: skip0, usage: usage0 });
     info(formatPlan(p));
     // The caption funnel's account step, replayed over the captions that put hashtag accounts on the list in the last 7 days (their notes).
     const known0 = new Set([...wl.accounts.filter((a) => a.found_via !== "hashtag").map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
@@ -147,12 +149,17 @@ async function main() {
   const due0 = wl.accounts.filter(isDueNow);
   if (only && !due0.length) warn(`no account "${only}" on the watch list`);
 
-  // Search checks cost one Tavily credit each. Caps per step (env WATCH_IG_CAP / WATCH_TT_CAP, default 60 / 40), highest priority first:
-  // accounts with a hit, then watching, then candidates, oldest last_checked first. Accounts past the cap stay due for the next run.
+  // Search checks cost one Tavily credit each. Paced (social-search.js "Tavily pacing", 2026-12-05): this run takes at most what is left of
+  // today's allowance (the month's remainder over the days left) and never more than per_run; the Triangle first, then the top-25 metros'
+  // fast lane, then the rest, and inside each lane accounts with a hit, then watching, then candidates, oldest last_checked first. Caps per
+  // platform (env WATCH_IG_CAP / WATCH_TT_CAP, default 60 / 40). Accounts past the cap stay due; a spent month or day is one line a run.
   // Picked from the accounts due at the start of the run (the hashtag finds of this run are read by Graph, not searched).
   const budget = loadBudget(undefined, now);
+  budget.per_run = recheckCap(budget);
   const caps = { instagram: +(env.WATCH_IG_CAP ?? 60), tiktok: +(env.WATCH_TT_CAP ?? 40) };
-  const queue = new Set([...wlib.pickForSearch(due0, "instagram", caps.instagram), ...wlib.pickForSearch(due0, "tiktok", caps.tiktok)].map((a) => a));
+  const rechecks = planRechecks(noFetch || !env.TAVILY_API_KEY ? [] : due0, budget, { now, caps });
+  if (rechecks.due) info(rechecks.line);
+  const queue = new Set(rechecks.queue);
   const known = new Set(readEvents().map((e) => e.id));
   const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
@@ -162,10 +169,15 @@ async function main() {
   const mentionRules = { known: knownHandles, own: OWN_HANDLE, junkReason, isGenericTag, hasMatcha, hasPopupIntent: hasEventIntent, dated: (t) => findDates(t, today0).length > 0 };
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
   const GUESS_CAP = +(env.WATCH_GUESS_CAP ?? 15); // guessed handles read per run; the rest wait so real brands get the hour's calls
+  // Slot protection: while the fast lane reads, Graph reads stop at `ceiling` (the allowance less the calls held for the due fixed tags);
+  // accounts stopped there go to `held` and are tried again after the hashtags.
+  let ceiling = Infinity;
+  const held = [];
   async function check(acc) {
     const real = sources.find((s) => s.id === acc.source_id);
     let source = real || wlib.pseudoSource(acc);
     let wantsGraph = acc.platform === "instagram" && igOn && !noFetch && !wlib.graphSkipped(acc, now);
+    if (wantsGraph && !ctx.rateStopped && counted.spent >= ceiling) { held.push(acc); return; }
     if (wantsGraph && acc.guess) { if (guessReads >= GUESS_CAP) { waiting++; return; } guessReads++; }
     // Past the Graph budget, or Meta said stop: the account stays due and is not marked checked.
     if (wantsGraph && (ctx.rateStopped || !room())) { waiting++; return; }
@@ -246,26 +258,41 @@ async function main() {
     notes.set(acc.handle, `${items.length} items, ${ids.size} dated`);
   }
 
+  // Step 0: hashtag slot protection (2026-12-05). An earlier run on 2026-12-04 had 88 fast-lane accounts due and spent its whole 80 calls on
+  // them ("graph: 80 of 80", no hashtag line); a due slot would have read nothing. (At 23:25Z the tags logged "not due yet" instead: the
+  // slot-edge fix is SLOT_SLACK_MS in hashtags.js tagDue.) The due fixed tags' first reads (general and Triangle sets) are held out of the fast lane's share. Meta's hold or cooldown leaves
+  // no allowance, so nothing is held then.
+  const harvestOn = igOn && !noFetch && !only;
+  const hashCap = harvestOn ? hashtagBudget(wlib.graphBacklog(wl.accounts, now), RUN_CALLS) : 0;
+  let slot = { due: [], fixed: [], calls: 0 };
+  if (harvestOn && !counted.skip) { try { const cfgH = loadConfig(); slot = slotReserve(cfgH, planTags(cfgH, counted, now), now); } catch (e) { warn(`hashtag slot: ${e.message}`); } }
+  const reserve = slotHold(allowance, slot.calls, hashCap);
+
   // Step 1: the priority fast lane, before anything else spends the run's calls: due watching accounts in the Triangle and the top-25 metros,
-  // in read order (graphOrder). Same allowance, same pacer: this only puts them first.
+  // in read order (graphOrder), up to the allowance less the held calls. Same allowance, same pacer: this only puts them first.
   const fast = only ? [] : wlib.graphOrder(due0.filter(wlib.fastLane), evIdx);
   const done = new Set(fast);
+  ceiling = reserve ? allowance - reserve : Infinity;
   for (const acc of fast) await check(acc);
+  ceiling = Infinity;
   const fastSpent = counted.spent;
-  if (fast.length) info(`priority fast lane: ${fast.length} due (${fast.filter((a) => a.priority === "triangle").length} Triangle, ${fast.filter((a) => a.priority === "metro").length} metro), read first: ${fastSpent} Graph calls`);
+  if (fast.length) info(`priority fast lane: ${fast.length} due (${fast.filter((a) => a.priority === "triangle").length} Triangle, ${fast.filter((a) => a.priority === "metro").length} metro), read first: ${fastSpent} Graph calls${reserve ? `; ${reserve} calls held for ${slot.fixed.length} due fixed hashtag tags${held.length ? `, ${held.length} fast-lane accounts read after them if calls are left` : ""}` : ""}`);
 
   // Step 2: hashtag posts become events and their brands join the watch list, so the account reads below pick them up.
-  if (igOn && !noFetch && !only && !ctx.rateStopped && room()) {
+  if (harvestOn && !ctx.rateStopped && room()) {
     // Hashtags take a small share of the run (HASHTAG_SHARE calls) while the never-read backlog is large; accounts get the rest. The share is
-    // counted from where the fast lane left off, so the fast lane does not shrink it; the allowance caps both.
-    const hashCap = hashtagBudget(wlib.graphBacklog(wl.accounts, now), RUN_CALLS);
-    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < Math.min(allowance, fastSpent + hashCap), wl, sources, events: readEvents(), dry, ocrSample: ctx.ocrSample });
+    // counted from where the fast lane left off, so the fast lane does not shrink it; the allowance caps both. left() lets the harvest keep
+    // the due fixed tags' first reads ahead of extra pages and other tags.
+    const hashEnd = Math.min(allowance, fastSpent + hashCap);
+    const h = await harvest({ now, env, rate: counted, room: () => counted.spent < hashEnd, left: () => hashEnd - counted.spent, wl, sources, events: readEvents(), dry, ocrSample: ctx.ocrSample });
     tagStats = h.stats;
     candidates.push(...h.candidates);
     for (const a of h.accounts) if (wlib.addCandidate(wl, { handle: a.handle, found_via: a.found_via, found_from: a.found_from, notes: a.evidence, guess: a.guess }, now)) knownHandles.add(a.handle.toLowerCase());
   }
 
-  // Step 3: every other due account, in read tier order (graphOrder: events, hits or watching first, longest since their last read first).
+  // Step 3: the fast-lane accounts held back for the hashtags, then every other due account, in read tier order (graphOrder: events, hits or
+  // watching first, longest since their last read first).
+  for (const acc of held.splice(0)) await check(acc);
   const rest = wl.accounts.filter((a) => !done.has(a) && isDueNow(a));
   const order = new Map(wlib.graphOrder(rest, evIdx).map((a, k) => [a, k]));
   rest.sort((a, b) => order.get(a) - order.get(b));
@@ -276,7 +303,7 @@ async function main() {
   saveBudget(budget, undefined, now); // credits are spent even on --dry
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
-  info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${tagStats ? ` (hashtags: ${tagStats.tags} tags, ${funnelLine(tagStats.funnel)})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
+  info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${harvestOn ? ` (hashtags: ${tagStats?.tags ?? 0} of ${tagStats?.due ?? slot.due.length} due tags read, ${tagStats?.fixedRead ?? 0} of ${tagStats?.fixedDue ?? slot.fixed.length} fixed, ${reserve} calls held for them${tagStats ? `; ${funnelLine(tagStats.funnel)}` : ""})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
   if (ctx.postOcr) { const o = ctx.postOcr.stats; info(`post pictures (OCR): ${o.considered} picture posts, ${o.images} pictures (${o.read} read now, ${o.cached} from the sample), ${o.text} printed text, ${o.dated} a date, ${o.timed} a time, ${o.places} a place, ${o.brands} the brand, ${o.menus} drinks; ${o.failed} failed, ${o.capped} over the run cap${o.unavailable ? `, ${o.unavailable} not read (tesseract.js not installed: npm install)` : ""}, ${Math.round(o.ms / 1000)} s`); }
   if (tagStats?.ocr) { const o = tagStats.ocr; info(`hashtag pictures (OCR): ${o.images} pictures (${o.read} read now, ${o.cached} from the sample), ${o.text} printed text, ${o.dated} a date, ${o.places} a place, ${o.brands} the brand; ${o.failed} failed, ${o.capped} over the run cap, ${Math.round(o.ms / 1000)} s`); }
   if (!dry && ctx.ocrSample) { ctx.ocrSample.save(); addCounts(ctx.postOcr?.stats?.byFrom, { now }); }

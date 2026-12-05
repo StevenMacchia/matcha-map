@@ -4,7 +4,8 @@
 //   search    Tavily Search API (POST https://api.tavily.com/search, Bearer TAVILY_API_KEY, search_depth basic = 1 credit),
 //             include_domains ["tiktok.com","instagram.com"], time_range "month", max_results 20. Per run: 6 cities (rotating by the
 //             6-hour slot) x 3 query shapes, plus 4 city-less hashtag-style queries = 40 credits. Local budget in
-//             data/tavily-budget.json (120 credits per run, 900 per calendar month); when a cap is reached the crawler logs it and stops.
+//             data/tavily-budget.json (120 credits per run, 900 per calendar month, paced to a daily allowance: see "Tavily pacing" below);
+//             when a cap is reached the crawler logs it and stops.
 //   TikTok    a video result goes to TikTok's open oEmbed (https://www.tiktok.com/oembed?url=..., 1 request per second) for the full
 //             caption, author_name, author_unique_id and thumbnail. The post time is decoded from the video id (id >> 32 is Unix seconds).
 //   Instagram the snippet and title only (handle from the URL, the "(@handle)" in the title, or an @mention).
@@ -24,6 +25,15 @@ import { TEXT_CITY_STATE, looksLikeHandle, slugify, skipped } from "./common.js"
 import { searchLabels } from "../cities.js";
 import { parsePostText, cleanText } from "./ig-caption.js";
 import { info, warn, debug } from "../log.js";
+import { prioritize, fastLane, TRIANGLE_CITIES, TRIANGLE_STATE } from "../watchlist.js";
+
+// ---- Tavily pacing (2026-12-05) --------------------------------------------------------------
+// The month's credits (per_month in data/tavily-budget.json: 900, Steven's money; never raised here) were spent by Dec 5: the hourly watch
+// rechecked accounts at a per-run cap sized for 4 discover runs a day. Now every search shares one daily allowance, what is left of the month
+// over the days left in it (today included), and the watch's rechecks for a run take at most that and never more than per_run. They go in
+// RECHECK_LANES order: the Triangle, then the top-25 metros' fast lane, then the rest. A spent month or day is one summary line a run.
+export const RECHECK_LANES = ["Triangle", "top-25 metro fast lane", "other"];
+export const TRIANGLE_LANE_CITIES = new Set(TRIANGLE_CITIES.map((c) => c.toLowerCase())); // ingest/lib/watchlist.js: Raleigh, Durham, Cary, ...
 
 export const name = "social-search";
 export const host = "api.tavily.com";
@@ -66,22 +76,63 @@ export function paceCap(configured, perMonth, usedMonth, now = new Date(), runsP
 }
 
 // per_run is the effective cap for this run; per_run_config is what the file says and is what gets saved back.
+// per_day: the daily allowance (dailyAllowance); used_day counts every search today (UTC, like the month), discover's and the watch's.
 export function loadBudget(file = BUDGET_FILE, now = new Date()) {
   let b = {};
   try { b = JSON.parse(fs.readFileSync(file, "utf8")); } catch { /* first run */ }
-  const month = new Date(now).toISOString().slice(0, 7);
-  const o = { note: "Tavily credits counted locally (basic search = 1, advanced = 2). Free tier is about 1,000 a month.", per_run: 120, per_month: 900, ...b, month, used_month: b.month === month ? b.used_month || 0 : 0, used_run: 0 };
+  const month = new Date(now).toISOString().slice(0, 7), day = new Date(now).toISOString().slice(0, 10);
+  const o = { note: "Tavily credits counted locally (basic search = 1, advanced = 2). Free tier is about 1,000 a month.", per_run: 120, per_month: 900, ...b, month, used_month: b.month === month ? b.used_month || 0 : 0, day, used_day: b.day === day && b.month === month ? b.used_day || 0 : 0, used_run: 0 };
   o.per_run_config = o.per_run;
   o.per_run = paceCap(o.per_run_config, o.per_month, o.used_month, now);
+  o.per_day = dailyAllowance(o.per_month, o.used_month, o.used_day, now);
   return o;
+}
+// Days left in the month, today included (UTC): Dec 22 -> 10.
+export const daysLeft = (now = new Date()) => { const n = new Date(now); return Math.round((Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1) - Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())) / DAY); };
+// When the month's count starts again: the first of next month, 00:00 UTC.
+export const monthReset = (now = new Date()) => { const n = new Date(now); return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth() + 1, 1)); };
+// Today's allowance: what was left of the month when the day began, over the days left. 300 left with 10 days to go -> 30.
+export function dailyAllowance(perMonth, usedMonth, usedDay = 0, now = new Date()) {
+  return Math.floor(Math.max(0, perMonth - usedMonth + usedDay) / daysLeft(now));
+}
+// The watch's recheck cap for this run: what is left of today's allowance (and of the month), never more than the configured per_run.
+export const recheckCap = (b) => Math.max(0, Math.min(b.per_run_config ?? b.per_run, (b.per_day ?? Infinity) - (b.used_day || 0), b.per_month - b.used_month));
+// The recheck lane of an account: 0 the Triangle (priority "triangle", or a Triangle city in NC), 1 the top-25 metros' fast lane, 2 the rest.
+export function recheckLane(acc) {
+  if (acc.priority === "triangle" || (TRIANGLE_LANE_CITIES.has(String(acc.city || "").trim().toLowerCase()) && (!acc.state || String(acc.state).toUpperCase() === TRIANGLE_STATE))) return 0;
+  if (acc.priority === "metro" && fastLane(acc)) return 1;
+  return 2;
+}
+// The rechecks this run spends credits on: due Instagram and TikTok accounts by lane, then by prioritize (hits, watching, candidates, oldest
+// check first), at most caps[platform] each and recheckCap(budget) in all. -> {queue, due, byLane, skipped, cap, line}; line is the run's one
+// summary (a spent month or day says how many were skipped and when it resets, instead of one warning per account).
+export function planRechecks(accounts, budget, { now = new Date(), caps = { instagram: 60, tiktok: 40 } } = {}) {
+  const due = prioritize(accounts.filter((a) => a.platform === "instagram" || a.platform === "tiktok")).map((a, k) => [a, k]);
+  due.sort(([a, i], [b, j]) => recheckLane(a) - recheckLane(b) || i - j);
+  const cap = recheckCap(budget), per = { instagram: 0, tiktok: 0 };
+  const queue = [], byLane = [0, 0, 0];
+  for (const [a] of due) {
+    if (queue.length >= cap) break;
+    if (per[a.platform] >= (caps[a.platform] ?? Infinity)) continue;
+    per[a.platform]++; queue.push(a); byLane[recheckLane(a)]++;
+  }
+  const skipped = due.length - queue.length;
+  const left = Math.max(0, budget.per_month - budget.used_month);
+  const lanes = byLane.map((n, i) => `${n} ${RECHECK_LANES[i]}`).join(", ");
+  let line;
+  if (!left) line = `Tavily rechecks: monthly allowance spent (${budget.used_month} of ${budget.per_month}); ${skipped} rechecks skipped this run, the budget resets ${monthReset(now).toISOString().slice(0, 10)} 00:00Z`;
+  else if (!cap && due.length) line = `Tavily rechecks: today's allowance spent (${budget.used_day} of ${budget.per_day}); ${skipped} rechecks wait for tomorrow (${left} credits left this month, ${daysLeft(now)} days)`;
+  else line = `Tavily rechecks: ${queue.length} of ${due.length} due this run (${lanes}); today's allowance ${budget.per_day} (${left} left this month over ${daysLeft(now)} days), ${budget.used_day} spent today${skipped ? `, ${skipped} wait` : ""}`;
+  return { queue, due: due.length, byLane, skipped, cap, line };
 }
 export const budgetLine = (b) => `Tavily: ${b.used_run} this run, ${Math.max(0, b.per_month - b.used_month)} left this month`;
 export function canSpend(b, cost = 1) {
   if (b.used_run + cost > b.per_run) return "per-run cap";
   if (b.used_month + cost > b.per_month) return "monthly cap";
+  if (b.per_day != null && (b.used_day || 0) + cost > b.per_day) return "daily allowance";
   return null;
 }
-export function spend(b, cost = 1) { b.used_run += cost; b.used_month += cost; }
+export function spend(b, cost = 1) { b.used_run += cost; b.used_month += cost; b.used_day = (b.used_day || 0) + cost; }
 export function saveBudget(b, file = BUDGET_FILE, now = new Date()) {
   const { used_run, per_run_config, ...rest } = b;
   fs.writeFileSync(file, JSON.stringify({ ...rest, per_run: per_run_config ?? rest.per_run, last_run_credits: used_run, updated: new Date(now).toISOString() }, null, 2) + "\n");
