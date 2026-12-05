@@ -228,9 +228,9 @@ test("evidence class, account resolution and outcome lines", () => {
   assert.equal(outcomeOf({ events: [{ hold: "h" }] }).reason, "h");
 });
 
-test("the hourly run: watch, then mentions, both with no model and without the daily-child mark", async () => {
+test("the hourly run: watch, then mentions, then connected stories, all with no model and without the daily-child mark", async () => {
   const { STEPS, hourlyEnv } = await import("../ingest/hourly.js");
-  assert.deepEqual(STEPS.map(([n]) => n), ["watch", "mentions"]);
+  assert.deepEqual(STEPS.map(([n]) => n), ["watch", "mentions", "connected"]);
   assert.deepEqual(STEPS[1][1], ["ingest/mentions.js"]);
   const e = hourlyEnv({ CLAUDE_API_KEY: "k", ANTHROPIC_API_KEY: "k", MATCHA_DAILY_CHILD: "1", INTAKE_URL: "u" });
   assert.equal(e.CLAUDE_API_KEY, undefined);
