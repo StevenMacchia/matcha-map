@@ -154,12 +154,55 @@ export const isTpl2 = (html) => /<html[^>]*\sdata-tpl="2"/.test(html);
 // Links into the live map added to the new look after its freeze (2026-12-01: a shop card's "See on the map", the mini map's dots) carry
 // data-tomap and are set aside the same way, so adding them moved no lastmod.
 const TOMAP_RE = /<a\s[^>]*\bdata-tomap\b[^>]*>[\s\S]*?<\/a>/g;
-export const hashInput = (html) => {
+// Instagram's and Facebook's picture addresses carry a signed query (oh=, oe=, _nc_ohc=...) that is re-issued every time the picture
+// is read again, for the same picture (2026-12-05: 355 brand pages and 30 event pages moved their lastmod on that alone). The path
+// names the picture; the query is set aside when a page is hashed (2026-12-05, docs/SEO-2026-12.md).
+const CDN_Q_RE = /(https:\/\/[a-z0-9.-]*(?:cdninstagram\.com|fbcdn\.net)\/[^"'?\s<>)]*)\?[^"'\s<>)]*/g;
+export const unsign = (html) => String(html).replace(CDN_Q_RE, "$1");
+const hashInputSigned = (html) => {
   if (!isTpl2(html)) return tokens(asBefore(html));
   const { words, ...v } = seoParts(html.replace(TOMAP_RE, ""));
   return tokens(JSON.stringify(v));
 };
+export const hashInput = (html) => hashInputSigned(unsign(html));
+// The hash as it was read before the query was set aside: a stamp written then still matches a page that has not changed since.
+export const hashInputLegacy = hashInputSigned;
 export const hash12 = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 12);
+
+// ---- a page's own content (rule 2: the lastmod moves with what the page itself lists) ----
+// Parts of a page that are about other pages carry data-near (an event page's other dates of its brand, "Also this weekend near
+// here", the count of pop-ups on file at a venue, a weekend link that comes and goes) or are the card's "Also nearby" list. They
+// reshuffle as the calendar moves; they stay on the page and are set aside when its lastmod is decided. Anything else that changes
+// (the page's own facts, its copy, its head) still moves it.
+export function stripNear(html) {
+  const re = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g;
+  let out = "", last = 0, skip = null, depth = 0, m;
+  while ((m = re.exec(html))) {
+    const [, close, name0, rest] = m, name = name0.toLowerCase();
+    if (skip === null) {
+      if (!close && (/\sdata-near(\s|=|\/|$)/.test(" " + rest) || (name === "section" && /\bclass="[^"]*\bmm-nearby\b/.test(rest)))) {
+        out += html.slice(last, m.index);
+        last = re.lastIndex;
+        skip = name; depth = 1;
+      }
+    } else if (name === skip) {
+      if (!close) depth++; else if (--depth === 0) { skip = null; last = re.lastIndex; }
+    }
+  }
+  if (skip === null) out += html.slice(last);
+  return out;
+}
+export const ownInput = (html) => hashInput(stripNear(html));
+// A page stamp: [hash, lastmod, section hashes or null, own hash]. The lastmod holds while the page reads the same (its hash, or the
+// hash as read before the picture queries were set aside) or while its own content does (own hash); else it is the newer of the
+// stored date and `computed`. gate: the SEO gate's last passing stamps, the reference ahead of the last run's (see gen-pages.js).
+export function stampOf({ key, html, computed, prev = {}, gate = {} }) {
+  const h = hash12(hashInput(html)), own = subHash(ownInput(html)), legacy = hash12(hashInputLegacy(html));
+  const matches = (q) => !!q && (q[0] === h || q[0] === legacy || (q[3] != null && q[3] === own));
+  const p = prev[key];
+  const lm = matches(gate[key]) ? gate[key][1] : matches(p) ? p[1] : p && p[1] > computed ? p[1] : computed;
+  return [h, lm, null, own];
+}
 export const dayText = (k) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }).format(new Date(k + "T12:00:00Z"));
 export const SECTIONS = ["lead", "events", "shops", "brands", "nearby", "faq"]; // the order of a city page's sub-hashes
 export const subHash = (s) => hash12(s).slice(0, 6);
