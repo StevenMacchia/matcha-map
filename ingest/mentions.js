@@ -80,10 +80,14 @@ export async function pageToken(c, { env = process.env, rate, http = fetch } = {
   const page = (j.data || []).find((p) => String(p.instagram_business_account?.id || "") === String(c.id));
   return page?.access_token || null;
 }
-// A story mention's message -> {handle, link} (the Conversations API: from {username, id}, story {mention {link, id}}).
+// A story mention's message -> {handle, link}. Meta's story-mention page documents story {mention {link, id}}; from {username, id} is the
+// Conversations API's message field (its page was not readable on 2026-12-05, so it is not confirmed). The handle is from.username, else the
+// username in the story link Meta returns (instagram.com/stories/<username>/<id>); null when neither is there (the mention then waits).
+export const handleFromStoryLink = (link) => /instagram\.com\/stories\/([A-Za-z0-9._]{1,30})(?:\/|$)/.exec(String(link || ""))?.[1]?.toLowerCase() || null;
 export async function storyFacts(mid, token, { rate, http = fetch }) {
   const j = await graph(`${BASE}/${encodeURIComponent(mid)}?fields=${encodeURIComponent(STORY_FIELDS)}&access_token=${token}`, rate, http);
-  return { handle: j.from?.username ? String(j.from.username).toLowerCase() : null, link: typeof j.story?.mention?.link === "string" ? j.story.mention.link : null };
+  const link = typeof j.story?.mention?.link === "string" ? j.story.mention.link : null;
+  return { handle: j.from?.username ? String(j.from.username).toLowerCase() : handleFromStoryLink(link), link };
 }
 // A caption mention's post -> its fields (mentioned_media on our business account).
 export async function mentionedMedia(mediaId, c, { rate, http = fetch }) {

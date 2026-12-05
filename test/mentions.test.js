@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import { runWebhook, runFromFile, resolveAccount, outcomeOf, UNKNOWN_HOLD, NO_STATE } from "../ingest/mentions.js";
+import { runWebhook, runFromFile, resolveAccount, outcomeOf, handleFromStoryLink, UNKNOWN_HOLD, NO_STATE } from "../ingest/mentions.js";
 import { extractMentions } from "../functions/_lib/mentions.js";
 import { ocrAvailable } from "../ingest/lib/ocr.js";
 import { HOLD } from "../ingest/lib/validate.js";
@@ -221,6 +221,8 @@ test("evidence class, account resolution and outcome lines", () => {
   assert.equal(resolveAccount("watched", st).on[0], "watch list");
   assert.deepEqual([resolveAccount("rostered", st).source.brand, resolveAccount("rostered", st).source.home_state], ["Rostered Tea", "NC"]);
   assert.equal(resolveAccount("nobody", st).known, false);
+  assert.equal(handleFromStoryLink(LINK), "testbrand");
+  assert.equal(handleFromStoryLink("https://www.instagram.com/p/abc/"), null);
   assert.deepEqual(outcomeOf({ why: "x" }), { outcome: "not written", reason: "x" });
   assert.equal(outcomeOf({ events: [{ validated_by: "ocr" }] }).outcome, "written");
   assert.equal(outcomeOf({ events: [{ hold: "h" }] }).reason, "h");
