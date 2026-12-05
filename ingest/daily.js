@@ -4,7 +4,7 @@
 //   roster-check (ingest/roster.js --check all: the pop-up roster's non-Graph channels, docs/ROSTER.md; soft), ingest, yelp-leads (once a UTC day), overture (if the adapter exists), deepen (new shops only),
 //   pages (only when yelp-leads, overture or deepen changed the data), seo-gate (the nine SEO rules, tools/seo-gate.js), smoke,
 //   coverage (tools/coverage-board.js: pop-up coverage of the 737 target cities, soft), report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
-//   push, deploy (live smoke after it), notify (a GitHub issue when something failed or nothing new arrived; gh's own login, else the token git holds).
+//   push, deploy (live smoke after it), indexnow (tools/indexnow.js: the sitemap pages that are new or whose lastmod moved, to IndexNow; soft, only after a deploy), notify (a GitHub issue when something failed or nothing new arrived; gh's own login, else the token git holds).
 // Commit, push and deploy need the smoke and the SEO gate to have passed. No step may call a model: every child gets MATCHA_NO_MODEL=1 and no
 // CLAUDE_API_KEY or ANTHROPIC_API_KEY (childEnv below; ingest/lib/env.js and ingest/lib/llm.js honour the flag even with a .env file).
 // The run holds .cache/daily.lock (ingest/lib/runlock.js) so the hourly watch task skips while it runs, and waits for a running watch first.
@@ -26,7 +26,7 @@ const CHROME_DEFAULT = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const IDENTITY = ["-c", "user.name=Steven Macchia", "-c", "user.email=64022630+StevenMacchia@users.noreply.github.com"];
 const MODEL_KEYS = ["CLAUDE_API_KEY", "ANTHROPIC_API_KEY"];
 
-export const STEP_NAMES = ["pull", "discover", "watch", "roster-check", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "notify"];
+export const STEP_NAMES = ["pull", "discover", "watch", "roster-check", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "indexnow", "notify"];
 // Same arguments as YELP_LEADS in ingest/loop.js (test/daily.test.js checks they match).
 export const YELP_ARGS = ["ingest/shops-keyed.js", "--provider", "yelp", "--limit", "250"];
 const SCRIPTS = {
@@ -45,6 +45,7 @@ const SCRIPTS = {
   smoke: ["tools/smoke.js"],
   "perf-gate": ["tools/perf-gate.js"], // Lighthouse mobile on four page types against the budgets in docs/PERFORMANCE.md; soft
   "seo-gate": ["tools/seo-gate.js"],
+  indexnow: ["tools/indexnow.js"], // after a deploy: the sitemap pages that are new or whose lastmod moved, to IndexNow (Bing and the others); soft
   coverage: ["tools/coverage-board.js"], // pop-up coverage against the 737 target cities -> data/coverage-board.json, read by the report; soft, no model, no network
   "daily-status": ["tools/daily-status.js"], // docs/DAILY.md -> site/data/daily-status.json for the Run health tile on /m/; soft
   social: ["tools/social/outbox.js"], // npm run social; writes tools/brand/outbox/<date>/ and site/social/<date>/
@@ -262,7 +263,7 @@ async function main() {
   const steps = [];
   const rec = (name, status, secs, note = "") => { steps.push({ name, status, secs, note }); say(`${name} ${status}${secs != null ? ` ${secs}s` : ""}${note ? ` (${note})` : ""}`); };
   const fromRun = (name, r) => rec(name, r.ok ? "ok" : "FAILED", r.secs, r.note);
-  const state = { smokeOk: false, gateOk: false, pushOk: false, before: null };
+  const state = { smokeOk: false, gateOk: false, pushOk: false, deployOk: false, before: null };
   const snapshot = () => { if (!state.before) state.before = dataHash(); };
   const build = () => ({ date: today, etLabel: fmtET(new Date()), utcLabel: fmtUTC(new Date()), totalSecs: Math.round((Date.now() - started.getTime()) / 1000), steps: [...steps], ...collect(ROOT, today) });
   const writeDaily = (d) => { fs.mkdirSync(path.join(ROOT, "docs"), { recursive: true }); fs.writeFileSync(path.join(ROOT, "docs/DAILY.md"), renderReport(d)); };
@@ -419,8 +420,18 @@ async function main() {
         if (!state.smokeOk || !state.gateOk || !state.pushOk) { rec(name, "skipped", null, !state.smokeOk ? "smoke did not pass" : !state.gateOk ? "seo gate did not pass" : "push did not succeed"); break; }
         if (args.dry) { rec(name, "skipped", null, "dry: would npm run deploy, then smoke https://matchamap.app"); break; }
         const r = await runProc({ cmd: "npm run deploy", shell: true });
+        state.deployOk = r.ok;
         fromRun(name, r);
         if (r.ok) { const l = await node(["tools/smoke.js", "--url", "https://matchamap.app"]); rec("live-smoke", l.ok ? "ok" : "FAILED", l.secs, l.note); }
+        break;
+      }
+      case "indexnow": {
+        // soft like social: only after a deploy went out (the pages it names must be live), and a failure never fails the run;
+        // what IndexNow accepted is kept in .cache/indexnow-state.json, so a refused call is sent again on the next run
+        if (!state.deployOk) { rec(name, "skipped", null, args.dry ? "dry: would send the new and moved sitemap pages to IndexNow" : "no deploy this run"); break; }
+        const r = await node(SCRIPTS.indexnow);
+        const line = r.out.split(/\r?\n/).filter((l) => l.startsWith("indexnow:")).join("; ").slice(0, 300);
+        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, line || r.note);
         break;
       }
       case "notify": {
