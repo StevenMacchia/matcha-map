@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cupids Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2def9ec54173@matchamap-cu7.pages.dev
+DTSTAMP:20261205T213400Z
+LAST-MODIFIED:20261205T213400Z
+DTSTART:20261212T190000Z
+DTEND:20261213T000000Z
+SUMMARY:Cupids Matcha pop-up at Magnuson Park Hangar 30
+LOCATION:Seattle\, WA
+DESCRIPTION:Cupids Matcha's last pop-up of the year\, with persimmon matcha
+ \, pandan matcha and a london fog.\nDetails not confirmed yet. Check the b
+ rand's post before you go.\nMore: https://matchamap.app/e/2def9ec54173/
+URL:https://matchamap.app/e/2def9ec54173/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

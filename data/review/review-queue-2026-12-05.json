@@ -1,0 +1,28 @@
+{
+  "generated": "2026-12-05T00:00:00.000Z",
+  "about": "Review-queue lane, 2026-12-05: an open-queue item a person read and settled as an event. It cites the post that prints its date, time and place (validated_from, validated_quote).",
+  "items": [
+    {
+      "brand": "Cupids Matcha",
+      "title": "Cupids Matcha pop-up at Magnuson Park Hangar 30",
+      "start": "2026-12-12T11:00",
+      "end": "2026-12-12T16:00",
+      "venue": "Magnuson Park Hangar 30",
+      "city": "Seattle",
+      "state": "WA",
+      "source_url": "https://www.instagram.com/p/DgjxprYmJJX/",
+      "evidence": [
+        "https://www.instagram.com/p/DgjxprYmJJX/"
+      ],
+      "description": "Cupids Matcha's last pop-up of the year, with persimmon matcha, pandan matcha and a london fog.",
+      "source_text": "Come get your fuel at our booth! We are back with our specials persimmon matcha and pandan matcha, as well as your signature fav london fog DATE: Saturday December 12th TIME: 11am - 4pm LOCATION: Magnuson Park Hangar 30",
+      "confidence": "likely",
+      "extracted_by": "manual",
+      "via": "manual",
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DgjxprYmJJX/",
+      "validated_quote": "DATE: Saturday December 12th TIME: 11am - 4pm LOCATION: Magnuson Park Hangar 30",
+      "notes": "review queue 2026-12-05: the brand's own post (hashtag media, so the account is not named; brand from #cupidsmatcha) prints the date, the time and the place"
+    }
+  ]
+}
