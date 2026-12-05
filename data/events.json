@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T13:37:25.044Z",
+  "generated": "2026-12-05T16:30:55.690Z",
   "events": [
     {
       "id": "11b7feaa2346",
@@ -3967,7 +3967,7 @@
       ],
       "series": null,
       "source_text": "The Sen want you to explore matcha a little deeper—where it comes from, the tea cultivar, and how each shapes the flavor in your cup. 🍵 From November 2–9, enjoy a complimentary matcha powder upgrade and discover your favorite: 🍃 Aokusa — Our balanced everyday matcha. 🍃 Matsu — Nutty and toasty.",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "validated": false
     },
     {
@@ -14192,7 +14192,7 @@
       ],
       "series": null,
       "source_text": "of Hojicha or Matcha * Salted Maple Matcha * Salted Coconut Cream Hojicha - Finished with a dusting of cocoa powder Every Saturday, October 24 – November 21 8:30 AM – 1:30 PM 12375 SW 5th St, Beaverton, OR 97005 We’re looking forward to sharing these seasonal flavors with you all. Thank you",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "validated": false
     },
     {
@@ -35106,7 +35106,7 @@
       ],
       "series": null,
       "source_text": "creations Bring the little ones, invite your friends, and make some sweet Christmas memories with us! 📍 Boxi Park | Lake Nona, Orlando 🗓️ November 27–29 • Friday: 5 PM – 11 PM • Saturday: Noon – 11pm • Sunday: Noon – 9pm Come for the Christmas magic, stay for the delicious sips! ❤️ Save this",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "validated": false
     },
     {
@@ -50194,7 +50194,7 @@
       "lat": 37.7272,
       "lng": -123.0322,
       "geocode_source": "manual",
-      "approx": true,
+      "approx": false,
       "confidence": "likely",
       "status": "upcoming",
       "last_seen": "2026-12-05T13:37:25.044Z",
@@ -51339,7 +51339,7 @@
       ],
       "series": null,
       "source_text": "cheesecake cold foam. Horchata chocolate abuelita : Horchata blended with chocolate abuelita, topped with vanilla cold foam. ✨ Available November 3 – December 6 only! Both come with their signature cold foam, but you can always ask for yours without it! 🩷 Which one are you trying first? 👀 #matcha",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "validated": false
     },
     {
@@ -60156,67 +60156,6 @@
       "validated": true
     },
     {
-      "id": "4d303b34a68e",
-      "brand": "Sunday Culture",
-      "source_id": "sunday-culture",
-      "kind": "class",
-      "category": "matcha",
-      "handle": null,
-      "source_url": "https://luma.com/reay10je",
-      "title": "Besties & Reformer Pilates (Battersea - London) - With Guided Journalling ❤️",
-      "start": "2026-12-12T13:30:00+00:00",
-      "end": "2026-12-12T15:30:00+00:00",
-      "tz": "Europe/London",
-      "all_day": false,
-      "venue": "Orama Studios",
-      "address": "",
-      "city": "London",
-      "state": "England",
-      "country": "US",
-      "zip": null,
-      "lat": 41.427733,
-      "lng": -72.215394,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-05T13:37:25.044Z",
-      "first_seen": "2026-12-04T23:25:02.582Z",
-      "extracted_by": "rule",
-      "via": "luma",
-      "image": {
-        "url": "https://images.lumacdn.com/uploads/xp/e9b8cc48-2eaa-4616-b0ba-f1b40ac67924.png",
-        "local": "img/events/4d303b34a68e.png",
-        "credit": "@sundayculturehq",
-        "width": 1080,
-        "height": 1350
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://luma.com/reay10je"
-      },
-      "menu": [],
-      "price": null,
-      "description": null,
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/sundayculturehq/",
-        "tiktok": "https://www.tiktok.com/@sundayculturehq"
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://luma.com/reay10je"
-      ],
-      "series": null,
-      "source_text": null,
-      "validated_by": "finder",
-      "validated_from": "https://luma.com/reay10je",
-      "validated": true
-    },
-    {
       "id": "9d02a77d3461",
       "brand": "Formastudios Tx",
       "source_id": "hashtag:formastudios-tx",
@@ -66505,8 +66444,9 @@
       ],
       "series": null,
       "source_text": "Dream Tea NYC at Timeout Market, Dumbo! Monday, December 14 to Sunday, December 20, 2026, 11 AM to 6 PM, Empire Stores, 53-83 Water Street, Brooklyn, NY 11201. \"Join Dream Tea NYC at Empire Stores in Timeout Market in Dumbo!\" Exclusive new teas, accessories, matcha and holiday sets. Free. Organizer:",
-      "hold": "one post spread over days it does not name (a date range)",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788",
+      "validated": true
     },
     {
       "id": "737927f5d5ed",
@@ -66767,8 +66707,9 @@
       ],
       "series": null,
       "source_text": "Dream Tea NYC at Timeout Market, Dumbo! Monday, December 14 to Sunday, December 20, 2026, 11 AM to 6 PM, Empire Stores, 53-83 Water Street, Brooklyn, NY 11201. \"Join Dream Tea NYC at Empire Stores in Timeout Market in Dumbo!\" Exclusive new teas, accessories, matcha and holiday sets. Free. Organizer:",
-      "hold": "one post spread over days it does not name (a date range)",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788",
+      "validated": true
     },
     {
       "id": "42dcce4fd361",
@@ -67135,8 +67076,9 @@
       ],
       "series": null,
       "source_text": "Dream Tea NYC at Timeout Market, Dumbo! Monday, December 14 to Sunday, December 20, 2026, 11 AM to 6 PM, Empire Stores, 53-83 Water Street, Brooklyn, NY 11201. \"Join Dream Tea NYC at Empire Stores in Timeout Market in Dumbo!\" Exclusive new teas, accessories, matcha and holiday sets. Free. Organizer:",
-      "hold": "one post spread over days it does not name (a date range)",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788",
+      "validated": true
     },
     {
       "id": "d1d4a86fe418",
@@ -67706,8 +67648,9 @@
       ],
       "series": null,
       "source_text": "Dream Tea NYC at Timeout Market, Dumbo! Monday, December 14 to Sunday, December 20, 2026, 11 AM to 6 PM, Empire Stores, 53-83 Water Street, Brooklyn, NY 11201. \"Join Dream Tea NYC at Empire Stores in Timeout Market in Dumbo!\" Exclusive new teas, accessories, matcha and holiday sets. Free. Organizer:",
-      "hold": "one post spread over days it does not name (a date range)",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788",
+      "validated": true
     },
     {
       "id": "cf8fed876ee3",
@@ -68954,8 +68897,9 @@
       ],
       "series": null,
       "source_text": "Dream Tea NYC at Timeout Market, Dumbo! Monday, December 14 to Sunday, December 20, 2026, 11 AM to 6 PM, Empire Stores, 53-83 Water Street, Brooklyn, NY 11201. \"Join Dream Tea NYC at Empire Stores in Timeout Market in Dumbo!\" Exclusive new teas, accessories, matcha and holiday sets. Free. Organizer:",
-      "hold": "one post spread over days it does not name (a date range)",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788",
+      "validated": true
     },
     {
       "id": "f06026a1b8d6",
@@ -70610,8 +70554,9 @@
       ],
       "series": null,
       "source_text": "Dream Tea NYC at Timeout Market, Dumbo! Monday, December 14 to Sunday, December 20, 2026, 11 AM to 6 PM, Empire Stores, 53-83 Water Street, Brooklyn, NY 11201. \"Join Dream Tea NYC at Empire Stores in Timeout Market in Dumbo!\" Exclusive new teas, accessories, matcha and holiday sets. Free. Organizer:",
-      "hold": "one post spread over days it does not name (a date range)",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788",
+      "validated": true
     },
     {
       "id": "d26ffe3e6493",
@@ -72682,7 +72627,7 @@
       ],
       "series": null,
       "source_text": "Specials this weekend: Pineapple Ginger Beer & Flan Cold Brew (also available as a matcha) - Available 12/4-12/6 or until sell out! Open November 20-December 27 📍550 Harrison Ave, Boston Hours: November Hours Opening Night (Nov 20): 4 PM – 9 PM Monday: Closed Tuesday – Thursday: 4 PM – 8 PM",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "validated": false
     },
     {

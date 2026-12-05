@@ -8,6 +8,8 @@ import { COUNTRY_CODES, normCountry, countryOf, shardKey, withCountry } from "..
 import { slimRow, shardName, writeSiteShops } from "../ingest/lib/site-shops.js";
 import { checkRow, STATES } from "../ingest/lib/shops/curated.js";
 import { clean, keepEvent } from "../ingest/lib/write.js";
+import luma, { entryToRaw } from "../ingest/adapters/luma.js";
+import { extract } from "../ingest/lib/extract.js";
 
 const shops = JSON.parse(fs.readFileSync("data/shops.json", "utf8")).shops;
 const events = JSON.parse(fs.readFileSync("data/events.json", "utf8")).events;
@@ -100,6 +102,25 @@ test("events: country defaults to US on write, and a non-US event with no state 
   const ev = { id: "e1", source_id: "s", brand: "Cup", title: "Cup matcha pop-up", description: "matcha", venue: "V", city: "London", start: "2026-12-01", source_url: "https://x.example/" };
   assert.equal(keepEvent({ ...ev, country: "US" }), false, "a US event with no state is still dropped");
   assert.equal(keepEvent({ ...ev, country: "GB" }), true);
+  // A place abroad filed as a US row (2026-12-05, 4d303b34a68e: "London, England" from a Brooklyn organizer's Luma calendar) is dropped.
+  assert.equal(keepEvent({ ...ev, country: "US", state: "England" }), false, "a US row's state must be a US state");
+  assert.equal(keepEvent({ ...ev, country: "US", state: "NY", city: "New York" }), true);
+  assert.equal(keepEvent({ ...ev, country: "US", state: "DC", city: "Washington" }), true, "DC is a US state here");
+});
+
+test("Luma calendars: the entry's country rides as a hint, and a US source's calendar leaves out events abroad", async () => {
+  const entry = (cc, city, region) => ({ event: { name: "Matcha pop-up", start_at: "2026-12-12T13:30:00Z", end_at: null, timezone: cc === "GB" ? "Europe/London" : "America/New_York", url: `ev-${cc}`, location_type: "offline", geo_address_info: { city, region_short: region, country_code: cc, full_address: `${city}` } } });
+  assert.equal(entryToRaw(entry("GB", "London", "England")).hints.country, "GB");
+  const html = `<script id="__NEXT_DATA__">${JSON.stringify({ props: { pageProps: { initialData: { data: { upcoming: { entries: [entry("GB", "London", "England"), entry("US", "Brooklyn", "NY")] } } } } } })}</script>`;
+  const ctx = { fetcher: { get: async () => ({ ok: true, status: 200, text: html }) }, now: new Date("2026-12-05T12:00:00Z") };
+  const us = await luma.fetch({ id: "s", schedule_url: "https://luma.com/cal" }, ctx);
+  assert.deepEqual(us.map((r) => r.hints.city), ["Brooklyn"], "a US source keeps only its US events");
+  const gb = await luma.fetch({ id: "s", schedule_url: "https://luma.com/cal", home_country: "GB" }, ctx);
+  assert.deepEqual(gb.map((r) => r.hints.city), ["London"], "a source abroad keeps its own country's");
+  // extract() files a hinted country under that country, with no state.
+  const c = extract({ ...us[0], hints: { ...entryToRaw(entry("GB", "London", "England")).hints } }, { source: { id: "s", brand: "Cup", home_city: "Brooklyn", home_state: "NY" }, now: ctx.now });
+  assert.equal(c[0].country, "GB");
+  assert.equal(c[0].state, null);
 });
 
 test("app.js reads the shard from the row's country, with no US assumption", () => {
