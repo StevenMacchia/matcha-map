@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as R from "../ingest/lib/roster.js";
-import { runCheck, runApply, guardFetcher, saveRoster } from "../ingest/roster.js";
+import { runCheck, runApply, applyLine, guardFetcher, saveRoster } from "../ingest/roster.js";
 import { STEP_NAMES, COMMIT_PATHS, childEnv } from "../ingest/daily.js";
 import { classify, stateKind, linesUnion } from "../tools/sync-checkout.js";
 
@@ -29,13 +29,18 @@ test("data/roster.json: one row per handle, every field in its set, no Meta or T
     assert.ok(R.HOW_FOUND.includes(r.how_found), `${r.handle} how_found ${r.how_found}`);
     assert.ok([true, false, null].includes(r.graph_readable));
     assert.ok([...R.METRO_IDS, "other", "unknown"].includes(r.metro), `${r.handle} metro ${r.metro}`);
-    for (const t of Object.keys(r.channels)) assert.ok(R.CHANNELS.includes(t), `${r.handle} channel ${t}`);
+    for (const t of Object.keys(r.channels)) assert.ok(R.CHANNELS.includes(R.channelType(t)) && /^[a-z_]+(#\d+)?$/.test(t), `${r.handle} channel ${t}`);
     for (const c of R.readable(r)) assert.ok(!R.forbidden(c.url || c.ics), `${r.handle} ${c.type} ${c.url}`);
     if (r.status === "dropped") assert.ok(r.dropped_reason, `${r.handle} dropped with a reason`);
   }
   const tri = roster.accounts.filter((r) => r.metro === "triangle");
   assert.ok(tri.length >= 60, "the Triangle rows are there");
-  assert.ok(tri.every((r) => r.checked_by_hand), "every Triangle row was checked by hand");
+  // Checked by hand, or added by the sweep's --apply with a quoted proof from a source page: then the date is the apply's day and
+  // checked_note names the page (never a made-up date).
+  for (const r of tri) {
+    assert.match(String(r.checked_by_hand), /^\d{4}-\d{2}-\d{2}$/, `${r.handle} was checked by hand or by the sweep with a quoted proof`);
+    if (r.checked_note) assert.match(r.checked_note, /^sweep --apply: quoted proof on https?:\/\/\S+: ".+"$/, `${r.handle} checked_note names the page and the quote`);
+  }
 });
 
 test("metros: the Triangle by its cities or its radius, the 25 metros by the nearest centre, a five-a-day rotation that covers all 25", () => {
@@ -70,6 +75,21 @@ test("channels: own site, link pages, Luma ICS, ma.to, finder pages; Meta and Ti
   assert.equal(R.readable(row).map((c) => c.type).join(), "ownsite", "a Luma page with no ICS is not read");
   R.addChannel(row, { type: "luma", ics: "https://api.lu.ma/ics/get?entity=calendar&id=cal-1" });
   assert.equal(R.readable(row).length, 2);
+  // The sweep's pages: the type the apply file names is kept (an organizer's market page stays a market page), and a second page of
+  // the same type is a second channel, not dropped.
+  assert.deepEqual(R.applyChannel("market_page", "https://shoplocalraleigh.org/holidays-at-the-hollow/", "organizer"), { type: "market_page", url: "https://shoplocalraleigh.org/holidays-at-the-hollow/" });
+  assert.equal(R.applyChannel("venue_page", "https://raleighironworks.com/events/", "host").type, "venue_page");
+  assert.equal(R.applyChannel("ownsite", "https://linktr.ee/x", "brand").type, "linktree", "a link page is known by its host");
+  assert.equal(R.applyChannel("website", "https://x.org/events", "organizer").type, "venue_page", "an undocumented key falls back to the URL's own type");
+  assert.equal(R.applyChannel("market_page", "https://www.instagram.com/x/", "organizer"), null);
+  const org = R.newRow({ handle: "org", kind: "organizer" });
+  assert.equal(R.addChannel(org, R.applyChannel("market_page", "https://org.test/jolly/", "organizer"), "sweep", { multi: true }), true);
+  assert.equal(R.addChannel(org, R.applyChannel("market_page", "https://org.test/hollow/", "organizer"), "sweep", { multi: true }), true);
+  assert.equal(R.addChannel(org, R.applyChannel("market_page", "https://www.org.test/hollow", "organizer"), "sweep", { multi: true }), false, "the same page twice is one channel");
+  assert.deepEqual(Object.keys(org.channels), ["market_page", "market_page#2"]);
+  assert.deepEqual(R.readable(org).map((c) => [c.key, c.type, c.url]), [["market_page", "market_page", "https://org.test/jolly/"], ["market_page#2", "market_page", "https://org.test/hollow/"]]);
+  assert.match(R.channelLine(org), /market_page org\.test\/jolly.*\| market_page org\.test\/hollow/);
+  assert.equal(R.addChannel(org, { type: "market_page", url: "https://org.test/other/" }), false, "outside --apply the first page of a type still wins");
 });
 
 test("sync: the watch's state on every row (quiet, unreadable, dropped with its reason), hand-set kind and status kept", () => {
@@ -189,7 +209,9 @@ test("--apply: waits for the watch lock, dedupes rows by handle, validates every
     const file = path.join(sb.dir, "apply.json");
     fs.writeFileSync(file, JSON.stringify({
       metros: ["triangle"], checked: ["matchaco", "trianglepopup"],
-      roster: [{ handle: "trianglepopup", name: "Triangle Pop-Up", kind: "organizer", city: "Raleigh", state: "NC", how_found: "market page", channels: { venue_page: "https://www.trianglepopup.com/events", mato: "https://ma.to/venue/trianglepopup" } }, { handle: "@TrianglePopUp", name: "dup" }, { handle: "matchaco", channels: { linktree: "https://linktr.ee/matchaco" } }],
+      roster: [{ handle: "trianglepopup", name: "Triangle Pop-Up", kind: "organizer", city: "Raleigh", state: "NC", how_found: "market page", found_from: "https://www.trianglepopup.com/events", quote: "Triangle Pop-Up presents the Holiday Market, Saturday Dec 12", channels: { venue_page: "https://www.trianglepopup.com/events", mato: "https://ma.to/venue/trianglepopup" } }, { handle: "@TrianglePopUp", name: "dup" }, { handle: "matchaco", channels: { linktree: "https://linktr.ee/matchaco" } },
+        { handle: "shoplocalraleigh", name: "Shop Local Raleigh", kind: "organizer", city: "Raleigh", state: "NC", how_found: "market page", found_from: "https://shoplocalraleigh.org/holidays-at-the-hollow/", channels: { market_page: ["https://shoplocalraleigh.org/jolly-raleigh-holiday-market-2", "https://shoplocalraleigh.org/holidays-at-the-hollow/"] } },
+        { handle: "noproof", name: "No Proof", kind: "brand", city: "Raleigh", state: "NC", found_from: "https://noproof.test/", channels: { ownsite: "https://noproof.test/" } }],
       candidates: [{ handle: "matchavendor", found_from: "https://www.trianglepopup.com/events", notes: "vendor list" }],
       events: [
         { brand: "Matcha Co", handle: "matchaco", start: "2026-12-12T11:00:00-05:00", end: "2026-12-12T16:00:00-05:00", venue: "Raleigh Iron Works", address: "1101 E Whitaker Mill Rd", city: "Raleigh", state: "NC", source_url: "https://www.trianglepopup.com/events", quote: "Holiday Market at Raleigh Iron Works, Saturday Dec 12, 11am to 4pm, with Matcha Co", validated_by: "sweep", validated_from: "https://www.trianglepopup.com/events" },
@@ -207,6 +229,16 @@ test("--apply: waits for the watch lock, dedupes rows by handle, validates every
     assert.equal(tp.kind, "organizer");
     assert.equal(tp.channels.venue_page.url, "https://www.trianglepopup.com/events");
     assert.equal(roster.accounts.find((r) => r.handle === "matchaco").channels.linktree.url, "https://linktr.ee/matchaco");
+    // Channel types as the file names them, both market pages kept.
+    const slr = roster.accounts.find((r) => r.handle === "shoplocalraleigh");
+    assert.deepEqual(Object.entries(slr.channels).map(([k, c]) => [k, c.url]), [["market_page", "https://shoplocalraleigh.org/jolly-raleigh-holiday-market-2"], ["market_page#2", "https://shoplocalraleigh.org/holidays-at-the-hollow/"]]);
+    // A row with a quoted proof and a source page counts as checked, on the apply's day, with the page as the note; one without does not.
+    assert.equal(tp.checked_by_hand, "2026-12-05");
+    assert.equal(tp.checked_note, 'sweep --apply: quoted proof on https://www.trianglepopup.com/events: "Triangle Pop-Up presents the Holiday Market, Saturday Dec 12"');
+    assert.equal(roster.accounts.find((r) => r.handle === "matchaco").checked_by_hand, "2026-12-05", "proved by its event's quote in the same file");
+    assert.match(roster.accounts.find((r) => r.handle === "matchaco").checked_note, /trianglepopup\.com\/events: "Holiday Market at Raleigh Iron Works/);
+    assert.equal(roster.accounts.find((r) => r.handle === "noproof").checked_by_hand, undefined, "no quote, no check");
+    assert.equal(slr.checked_by_hand, undefined);
     const wl = JSON.parse(fs.readFileSync("data/watchlist.json", "utf8")).accounts;
     for (const h of ["trianglepopup", "matchavendor"]) assert.equal(wl.find((a) => a.handle === h)?.status, "candidate", `${h} on the watch list as a candidate`);
     const events = JSON.parse(fs.readFileSync("data/events.json", "utf8")).events;
@@ -219,16 +251,86 @@ test("--apply: waits for the watch lock, dedupes rows by handle, validates every
     assert.ok(weak, "a row that fails is written, not dropped");
     assert.equal(weak.validated, false);
     assert.match(weak.hold, /does not print 2026-12-13/);
-    assert.deepEqual([summary.validated, summary.unconfirmed, summary.rejected, summary.newAccounts], [1, 1, 1, 1]);
+    assert.deepEqual([summary.written, summary.merged, summary.reproved, summary.unconfirmed, summary.rejected, summary.newAccounts], [1, 0, 0, 1, 1, 3]);
     assert.equal(run.events.find((e) => e.brand === "No State").why, "no state");
+    assert.deepEqual(run.events.map((e) => e.result), ["written", "unconfirmed", "rejected"]);
     const day = JSON.parse(fs.readFileSync("data/sweeps/2026-12-05.json", "utf8"));
     assert.equal(day.runs.length, 1);
     const log = fs.readFileSync("data/sweeps/log.md", "utf8");
-    assert.match(log, /- 2026-12-05 07:00 ET: triangle; 2 accounts checked, 1 new accounts, 2 new watch-list candidates, events 1 validated and 1 unconfirmed, 1 not writable/);
+    assert.match(log, /- 2026-12-05 07:00 ET: triangle; 2 accounts checked, 3 new accounts, 4 new watch-list candidates, events 1 written, 0 merged, 0 reproved, 1 unconfirmed, 1 rejected\n$/);
+    // The same file again: nothing changes, and it says so.
+    const files = ["data/roster.json", "data/events.json", "data/watchlist.json", "data/sweeps/2026-12-05.json", "data/sweeps/log.md"];
+    const snap = () => files.map((f) => fs.readFileSync(f, "utf8"));
+    const was = snap();
+    const again = await runApply(file, { now: new Date(NOW.getTime() + 3600e3), geocoder, lockRoot: sb.dir, log: () => {}, wait: { maxMs: 30, stepMs: 10 } });
+    assert.equal(again.summary.unchanged, true);
+    assert.deepEqual(again.run.events.map((e) => e.result), ["reproved", "unconfirmed", "rejected"]);
+    assert.equal(again.run.events[0].why, "already on file, nothing new");
+    assert.match(again.run.events[1].why, /^matches [0-9a-f]{12} on file/);
+    assert.deepEqual(snap(), was, "a second apply of the same file writes nothing");
+    assert.match(R.logLine(again.summary), /nothing changed \(already applied\)$/);
     // A daily run holding the lock stops the apply before anything is written.
     fs.writeFileSync(".cache/daily.lock", JSON.stringify({ pid: 2, started: new Date().toISOString() }));
     await assert.rejects(runApply(file, { now: NOW, geocoder, lockRoot: sb.dir, log: () => {}, wait: { maxMs: 30, stepMs: 10 } }), /daily run still holds the lock/);
     assert.equal(JSON.parse(fs.readFileSync("data/sweeps/2026-12-05.json", "utf8")).runs.length, 1);
+  } finally { sb.done(); }
+});
+
+test("--apply on events already on file: reproved (a note, the finder's provenance kept), merged into the record on file, idempotent", async () => {
+  const sb = sandbox();
+  try {
+    // The finder's reading first: matchaco.test prints Dec 12 at Raleigh Iron Works (validated, via ownsites).
+    const roster = { accounts: [] };
+    const sources = JSON.parse(fs.readFileSync("data/sources.json", "utf8"));
+    R.sync(roster, { watchlist: JSON.parse(fs.readFileSync("data/watchlist.json", "utf8")).accounts, sources, now: NOW });
+    await runCheck(roster, { metro: "triangle", now: NOW, fetcher: guardFetcher(fakeFetcher()), geocoder, sources, ownsitesState: ".cache/ownsites-state.json", log: () => {} });
+    const read = () => JSON.parse(fs.readFileSync("data/events.json", "utf8")).events;
+    const finder = read().find((e) => e.start.startsWith("2026-12-12"));
+    assert.equal(finder.via, "ownsites");
+    const prov = ["via", "validated_by", "validated_from", "validated_quote", "source_url", "source_text", "description", "extracted_by", "first_seen", "last_seen"];
+    const was = Object.fromEntries(prov.map((k) => [k, finder[k]]));
+    const count = read().length;
+    const file = path.join(sb.dir, "apply.json");
+    const page = "https://www.trianglepopup.com/events";
+    fs.writeFileSync(file, JSON.stringify({ metros: ["triangle"], checked: ["matchaco"], events: [
+      // The same pop-up from the market's page (same brand, day and venue): reproved.
+      { brand: "Matcha Co", handle: "matchaco", start: "2026-12-12T11:00:00-05:00", end: "2026-12-12T16:00:00-05:00", venue: "Raleigh Iron Works", address: "1101 E Whitaker Mill Rd", city: "Raleigh", state: "NC", source_url: page, quote: "Holiday Market at Raleigh Iron Works, Saturday Dec 12, 11am to 4pm, with Matcha Co", validated_by: "sweep", validated_from: page },
+      // The same pop-up under the market's own name at the same street: the writer's rule folds it, so it is merged into the record on file.
+      { brand: "Matcha Co", handle: "matchaco", start: "2026-12-12T11:00:00-05:00", venue: "RIW Holiday Market", address: "1101 E Whitaker Mill Rd", city: "Raleigh", state: "NC", source_url: "https://riw.test/market", quote: "RIW Holiday Market, Dec 12, 1101 E Whitaker Mill Rd: Matcha Co", validated_by: "sweep", validated_from: "https://riw.test/market" },
+    ] }));
+    const opts = { now: NOW, geocoder, lockRoot: sb.dir, log: () => {}, wait: { maxMs: 30, stepMs: 10 } };
+    const { summary, run } = await runApply(file, opts);
+    assert.deepEqual(run.events.map((e) => [e.result, e.into || e.id]), [["reproved", finder.id], ["merged", finder.id]]);
+    assert.deepEqual([summary.written, summary.merged, summary.reproved, summary.unconfirmed, summary.rejected], [0, 1, 1, 0, 0]);
+    assert.equal(applyLine(run.events[0]), `  reproved    2026-12-12T11:00:00-05:00 Matcha Co @ Raleigh Iron Works = ${finder.id} (note from ${page})`);
+    assert.equal(applyLine(run.events[1]), `  merged      2026-12-12T11:00:00-05:00 Matcha Co @ RIW Holiday Market into ${finder.id} (note from https://riw.test/market)`);
+    const after = read();
+    assert.equal(after.length, count, "no second record");
+    const e = after.find((x) => x.id === finder.id);
+    assert.deepEqual(Object.fromEntries(prov.map((k) => [k, e[k]])), was, "the finder's provenance is not overwritten");
+    assert.equal(e.validated, true);
+    assert.deepEqual(e.reproved, [
+      { on: "2026-12-05", source_url: page, quote: "Holiday Market at Raleigh Iron Works, Saturday Dec 12, 11am to 4pm, with Matcha Co" },
+      { on: "2026-12-05", source_url: "https://riw.test/market", quote: "RIW Holiday Market, Dec 12, 1101 E Whitaker Mill Rd: Matcha Co" },
+    ]);
+    // A field that was empty on file is filled; nothing else.
+    const r2 = (await import("../ingest/roster.js")).reproof({ ...finder, end: null, price: null }, { ...finder, end: "2026-12-12T16:00:00-05:00", price: "$6", via: "sweep", validated_from: page, description: "other words" }, { quote: "x" }, { day: "2026-12-05" });
+    assert.deepEqual(r2.filled, ["end", "price"]);
+    assert.equal(r2.patch.via, undefined);
+    assert.equal(r2.patch.description, undefined);
+    const log1 = fs.readFileSync("data/sweeps/log.md", "utf8");
+    assert.match(log1, /events 0 written, 1 merged, 1 reproved, 0 unconfirmed, 0 rejected\n$/);
+    // Applied again: nothing changes, and the run says so.
+    const files = ["data/roster.json", "data/events.json", "data/sweeps/2026-12-05.json", "data/sweeps/log.md"];
+    const snap = files.map((f) => fs.readFileSync(f, "utf8"));
+    const again = await runApply(file, opts);
+    assert.equal(again.summary.unchanged, true);
+    assert.deepEqual(again.run.events.map((x) => [x.result, x.why]), [["reproved", "already on file, nothing new"], ["merged", "already on file, nothing new"]]);
+    assert.deepEqual(files.map((f) => fs.readFileSync(f, "utf8")), snap);
+    // The sweep file keeps the same counts the output prints.
+    const day = JSON.parse(fs.readFileSync("data/sweeps/2026-12-05.json", "utf8")).runs.at(-1);
+    assert.deepEqual([day.written, day.merged, day.reproved, day.unconfirmed, day.rejected], [0, 1, 1, 0, 0]);
+    assert.deepEqual(day.events.map((x) => x.result), ["reproved", "merged"]);
   } finally { sb.done(); }
 });
 

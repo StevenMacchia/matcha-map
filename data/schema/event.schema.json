@@ -584,6 +584,34 @@
               }
             }
           }
+        },
+        "reproved": {
+          "type": "array",
+          "maxItems": 10,
+          "description": "Later pages that printed the same event again (ingest/roster.js --apply, since 2026-12-05): a sweep row that matches an event already on file (same id, or the same brand, start day and venue) adds a note here instead of replacing the event's provenance (via, validated_by, validated_from, description). Absent on every other event.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "on",
+              "source_url",
+              "quote"
+            ],
+            "properties": {
+              "on": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              },
+              "source_url": {
+                "type": "string",
+                "pattern": "^https?://"
+              },
+              "quote": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          }
         }
       }
     }

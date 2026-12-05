@@ -42,7 +42,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "source_text", "hold", "read_from", "flyer"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "source_text", "hold", "read_from", "flyer", "reproved"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -56,6 +56,9 @@ export function clean(e) {
   if (o.region == null) delete o.region; // admin-1 name, only outside the US
   if (!o.read_from || typeof o.read_from !== "object") delete o.read_from; // a hashtag read's trace (ingest/lib/hashtags.js settle), only when set
   if (!o.flyer || typeof o.flyer !== "object") delete o.flyer; // what the post's flyer adds (ingest/lib/pipeline.js flyerDetail), only when set
+  // Later pages that printed the same event again (ingest/roster.js --apply on a row already on file), only when set; the event's own
+  // provenance is never replaced by them.
+  if (Array.isArray(o.reproved) && o.reproved.length) o.reproved = o.reproved.filter((r) => r && typeof r === "object").slice(-10); else delete o.reproved;
   o.city = tidyCity(o.city); // "philadelphia" from a listing prints and groups as Philadelphia
   o.posts = { ...emptyPosts(), ...(Array.isArray(o.posts) ? postsFrom(o.posts) : o.posts) };
   o.links = { ...emptyLinks(), ...o.links };

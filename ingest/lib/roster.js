@@ -103,14 +103,30 @@ export function channelOf(url, role = "brand") {
   return { type: "ownsite", url };
 }
 
+// A channel's key in row.channels is its type; a second channel of the same type with another URL (an organizer's two market pages,
+// added by --apply) is keyed "<type>#2", "<type>#3". channelType gives the type of a key.
+export const channelType = (k) => String(k).split("#")[0];
+const sameUrl = (u) => String(u || "").toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "");
+
 // Add a channel to a row (first value wins; a later one only fills blanks: an ICS URL onto a Luma page, say). Returns true when it changed.
-export function addChannel(row, ch, from = null) {
+// multi (the sweep's --apply): a channel of a type the row already has, with another URL, is added beside it instead of being dropped.
+export function addChannel(row, ch, from = null, { multi = false } = {}) {
   if (!ch || !CHANNELS.includes(ch.type)) return false;
   row.channels = row.channels || {};
   const have = row.channels[ch.type];
   const { type, ...rest } = ch;
   // One URL, one channel: a page already read through another channel is not read twice.
-  const same = (u) => String(u || "").toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "");
+  const same = sameUrl;
+  if (multi && have && ch.url && have.url && same(have.url) !== same(ch.url)) {
+    const keys = Object.keys(row.channels).filter((k) => channelType(k) === type);
+    const hit = keys.find((k) => row.channels[k]?.url && same(row.channels[k].url) === same(ch.url));
+    if (hit) { let changed = false; for (const [k, v] of Object.entries(rest)) if (v != null && row.channels[hit][k] == null) { row.channels[hit][k] = v; changed = true; } return changed; }
+    if (Object.values(row.channels).some((c) => c && c.url && same(c.url) === same(ch.url))) return false;
+    let n = 2;
+    while (row.channels[`${type}#${n}`]) n++;
+    row.channels[`${type}#${n}`] = { ...Object.fromEntries(Object.entries(rest).filter(([, v]) => v != null)), ...(from ? { from } : {}), last_checked: null };
+    return true;
+  }
   if (!have && ch.url && Object.values(row.channels).some((c) => c && c.url && same(c.url) === same(ch.url))) return false;
   if (!have) { row.channels[type] = { ...Object.fromEntries(Object.entries(rest).filter(([, v]) => v != null)), ...(from ? { from } : {}), last_checked: null }; return true; }
   let changed = false;
@@ -118,9 +134,10 @@ export function addChannel(row, ch, from = null) {
   return changed;
 }
 
-// The channels --check reads on a row: CHECKED_HERE, with a URL it may open (a Luma calendar only through its ICS).
+// The channels --check reads on a row: CHECKED_HERE, with a URL it may open (a Luma calendar only through its ICS). Each is
+// {key (its key in row.channels), type, ...the channel}.
 export function readable(row) {
-  return Object.entries(row.channels || {}).filter(([t, c]) => CHECKED_HERE.has(t) && c && !c.off && (t === "luma" ? !!c.ics : !!c.url) && !forbidden(t === "luma" ? c.ics : c.url)).map(([t, c]) => ({ type: t, ...c }));
+  return Object.entries(row.channels || {}).map(([k, c]) => [k, channelType(k), c]).filter(([, t, c]) => CHECKED_HERE.has(t) && c && !c.off && (t === "luma" ? !!c.ics : !!c.url) && !forbidden(t === "luma" ? c.ics : c.url)).map(([k, t, c]) => ({ ...c, key: k, type: t }));
 }
 
 // ---- rows -----------------------------------------------------------------------------------------------------------------------------
@@ -343,7 +360,8 @@ export function plan(roster, { metro = "all", now = new Date() } = {}) {
 
 const fmtAt = (iso) => (iso ? String(iso).slice(0, 16).replace("T", " ") : "never");
 export function channelLine(row) {
-  return Object.entries(row.channels || {}).map(([t, c]) => {
+  return Object.entries(row.channels || {}).map(([k, c]) => {
+    const t = channelType(k);
     if (t === "graph") return `graph ${row.graph_readable === false ? "unreadable" : row.graph_readable ? "readable" : "unknown"} (watch, ${fmtAt(c.last_checked)})`;
     if (t === "tiktok") return `tiktok @${c.handle} (never opened)`;
     if (t === "eventbrite") return `eventbrite ${c.url} (eventbrite-api finder)`;
@@ -389,11 +407,43 @@ export function rowFromProposal(p, now = new Date()) {
   return { handle, name: p.name || handle, kind: KINDS.includes(p.kind) ? p.kind : "brand", city: p.city || null, state: p.state || null, how_found: HOW_FOUND.includes(p.how_found) ? p.how_found : "sweep", found_from: p.found_from || null, notes: String(p.notes || "").slice(0, 300), channels: p.channels || {}, found_on: day(new Date(now).toISOString()) };
 }
 
-// Merge proposed rows (no duplicate handles). Channels: {type: url} or {type: {url, ics}}. -> {added: [handles], updated: [handles]}.
-export function mergeRows(roster, proposals, { now = new Date(), placeOf = () => null } = {}) {
+// The channel types an apply file may name (docs/ROSTER.md). Linktree, Beacons, Luma, ma.to and Eventbrite are known by their host, so
+// the URL decides those; for the rest (own site, venue page, market page, ICS feed) the type the file names is kept, since only the
+// sweep that read the page knows whether an organizer's page is a market's vendor roster or a venue's calendar.
+export const APPLY_CHANNELS = ["ownsite", "linktree", "beacons", "luma", "mato", "eventbrite", "venue_page", "market_page", "ics"];
+const BY_HOST = new Set(["linktree", "beacons", "luma", "mato", "eventbrite"]);
+// One channel of an apply row ({type: url} or {type: {url, ics}}) -> the channel to add, or null (no URL, a Meta or TikTok page, not a page).
+export function applyChannel(t, v, kind = "brand") {
+  const url = typeof v === "string" ? v : v?.url || v?.ics || null;
+  if (!url || forbidden(url)) return null;
+  const auto = channelOf(url, kind === "brand" ? "brand" : kind);
+  if (t === "luma" || auto?.type === "luma") return { type: "luma", url: auto?.url || null, ics: (typeof v === "object" && v?.ics) || auto?.ics || null };
+  if (!auto) return null;
+  if (BY_HOST.has(auto.type)) return auto;
+  if (APPLY_CHANNELS.includes(t) && !BY_HOST.has(t)) return { type: t, url };
+  return auto;
+}
+
+// A row the sweep proposes is checked when it carries a quoted proof from a source page: its own quote with its found_from page, or an
+// event in the same file for the same handle whose quote prints the day and names the place (quoteProof) on a cited page.
+// -> {source, quote} or null.
+export function rowProof(p, events = []) {
+  const isPage = (u) => /^https?:\/\//i.test(String(u || "")) && !forbidden(u);
+  const q = String(p.quote || "").replace(/\s+/g, " ").trim();
+  if (q && isPage(p.found_from)) return { source: p.found_from, quote: q };
+  const h = keyOf(p.handle);
+  const ev = (events || []).find((e) => e && h && keyOf(e.handle) === h && String(e.quote || "").trim() && isPage(e.validated_from || e.source_url) && !quoteProof(e));
+  return ev ? { source: ev.validated_from || ev.source_url, quote: String(ev.quote).replace(/\s+/g, " ").trim() } : null;
+}
+
+// Merge proposed rows (no duplicate handles). Channels: {type: url}, {type: {url, ics}} or {type: [url, ...]}; the type the file names is kept (applyChannel),
+// and several channels of one type with different URLs are all kept. A row with a quoted proof from a source page (rowProof) and no
+// checked_by_hand gets checked_by_hand = checkedOn (the apply's day) with checked_note naming the page and the quote.
+// -> {added: [handles], updated: [handles], checked: [handles]}.
+export function mergeRows(roster, proposals, { now = new Date(), placeOf = () => null, events = [], checkedOn = null } = {}) {
   const rows = roster.accounts || (roster.accounts = []);
   const by = new Map(rows.map((r) => [r.handle, r]));
-  const added = [], updated = [];
+  const added = [], updated = [], checked = [];
   for (const p0 of proposals || []) {
     const p = rowFromProposal(p0, now);
     if (!p) continue;
@@ -409,22 +459,27 @@ export function mergeRows(roster, proposals, { now = new Date(), placeOf = () =>
     if (!r.from.includes("sweep")) r.from.push("sweep");
     for (const k of ["name", "city", "state", "found_from"]) fill(r, k, p[k]);
     if (p.notes && !String(r.notes || "").includes(p.notes)) r.notes = [r.notes, `sweep ${day(new Date(now).toISOString())}: ${p.notes}`].filter(Boolean).join(" | ").slice(0, 600);
-    for (const [t, v] of Object.entries(p.channels || {})) {
-      const url = typeof v === "string" ? v : v?.url || v?.ics || null;
-      if (!url || forbidden(url)) continue;
-      const ch = channelOf(url, r.kind === "brand" ? "brand" : r.kind) || null;
-      if (t === "luma" || ch?.type === "luma") addChannel(r, { type: "luma", url: ch?.url || null, ics: (typeof v === "object" && v.ics) || ch?.ics || null }, "sweep");
-      else if (ch) addChannel(r, ch, "sweep");
+    // A type may list several pages: {"market_page": ["https://a/", "https://b/"]} (or keys "market_page#2").
+    for (const [t, v0] of Object.entries(p.channels || {})) for (const v of Array.isArray(v0) ? v0 : [v0]) {
+      const ch = applyChannel(channelType(t), v, r.kind);
+      if (ch) addChannel(r, ch, "sweep", { multi: true });
+    }
+    const proof = checkedOn && !r.checked_by_hand ? rowProof(p0, events) : null;
+    if (proof) {
+      r.checked_by_hand = checkedOn;
+      r.checked_note = `sweep --apply: quoted proof on ${proof.source}: "${proof.quote.slice(0, 160)}"`;
+      checked.push(p.handle);
     }
     if (isNew) added.push(p.handle); else if (JSON.stringify(r) !== before) updated.push(p.handle);
   }
   rows.sort((a, b) => a.handle.localeCompare(b.handle));
-  return { added, updated };
+  return { added, updated, checked };
 }
 
 // One line of data/sweeps/log.md.
 export function logLine(s) {
-  return `- ${s.at}: ${s.metros.length ? s.metros.join(", ") : "no metro named"}; ${s.checked} accounts checked, ${s.newAccounts} new accounts, ${s.candidates} new watch-list candidates, events ${s.validated} validated and ${s.unconfirmed} unconfirmed${s.rejected ? `, ${s.rejected} not writable (no date or no state)` : ""}`;
+  const ev = `events ${s.written || 0} written, ${s.merged || 0} merged, ${s.reproved || 0} reproved, ${s.unconfirmed || 0} unconfirmed, ${s.rejected || 0} rejected`;
+  return `- ${s.at}: ${s.metros.length ? s.metros.join(", ") : "no metro named"}; ${s.checked} accounts checked, ${s.newAccounts} new accounts, ${s.candidates} new watch-list candidates, ${ev}${s.unchanged ? "; nothing changed (already applied)" : ""}`;
 }
 
 export const sourceIdFor = (handle, brand) => (handle ? handleSlug(handle) : `sweep:${String(brand || "event").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)}`);

@@ -6,7 +6,9 @@
 //                          ma.to, venue and market pages, ICS feeds), write every dated find through the same pipeline and publish gate as the
 //                          watch (validated or written validated: false with its hold), and stamp each channel's last check
 //   --apply <file>         the sweep's proposals (roster rows, watch-list candidates, events with the quoted line that proves date and place):
-//                          validated through ingest/lib/validate.js, merged, logged to data/sweeps/<date>.json and data/sweeps/log.md
+//                          validated through ingest/lib/validate.js, merged, logged to data/sweeps/<date>.json and data/sweeps/log.md.
+//                          Each event is written, merged into <id>, reproved (already on file: a note, never new provenance),
+//                          unconfirmed (why) or rejected (why). The same file applied twice changes nothing the second time.
 //   --rotation [YYYY-MM-DD] the five metros of the sweep's rotation for a day
 // Flags: --limit N (rows a plan prints, default 60), --accounts N (non-Triangle accounts a check reads, default ROSTER_ACCOUNTS_PER_RUN or 150),
 // --dry (read and print, write nothing), --no-fetch (cache only), --from YYYY-MM-DD --to YYYY-MM-DD (the window of the events --check lists).
@@ -17,7 +19,8 @@ import { fileURLToPath } from "node:url";
 import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, finalize } from "./lib/pipeline.js";
-import { readEvents, eventId, asClassIfClass } from "./lib/write.js";
+import { isDuplicate } from "./lib/dedupe.js";
+import { readEvents, writeEvents, eventId, asClassIfClass, keepEvent, endMs, KEEP_PAST_DAYS } from "./lib/write.js";
 import { validated } from "./lib/validated.js";
 import { VFIELDS } from "./lib/validate.js";
 import { hostItems } from "./lib/hashtags.js";
@@ -153,7 +156,7 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
     const mine = [];
     for (const ch of R.readable(row)) {
       const r = await readChannel(ch, row, base, ctx);
-      const c = row.channels[ch.type];
+      const c = row.channels[ch.key];
       c.last_checked = stamp;
       c.last_status = r.status;
       const key = r.status.startsWith("ok") ? "answered" : /robots|never opened/.test(r.status) ? "blocked" : r.status.startsWith("skipped") ? "skipped" : "failed";
@@ -181,7 +184,7 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
     }
     byRow.set(row, mine);
     all.push(...mine);
-    log(`  @${row.handle.padEnd(28)} ${row.kind.padEnd(7)} ${R.readable(row).map((c) => `${c.type}: ${row.channels[c.type].last_status}`).join(" | ")}${mine.length ? ` -> ${mine.length} dated` : ""}`);
+    log(`  @${row.handle.padEnd(28)} ${row.kind.padEnd(7)} ${R.readable(row).map((c) => `${c.key}: ${row.channels[c.key].last_status}`).join(" | ")}${mine.length ? ` -> ${mine.length} dated` : ""}`);
   }
   const before = new Set(existing.map((e) => e.id));
   let merged = { events: existing, stats: {} };
@@ -245,6 +248,69 @@ export async function eventCandidate(ev, { sources = [], roster = null, now = ne
   return { candidate: c };
 }
 
+// An event already on file that a proposed event is: the same id, the same source and day and place, or the same brand, start day and
+// venue (or street address). -> the event on file, or null.
+const normWords = (s) => String(s || "").toLowerCase().replace(/&amp;/g, "&").replace(/[^a-z0-9]+/g, " ").trim();
+const dayOf = (s) => String(s || "").slice(0, 10);
+const placeKey = (e) => normWords(e.venue || e.address);
+const samePlace = (a, b) => { const x = placeKey(a), y = placeKey(b); return !!x && !!y && (x === y || x.includes(y) || y.includes(x)); };
+export function onFile(c, events) {
+  return events.find((e) => e.id === c.id)
+    || events.find((e) => e.source_id === c.source_id && dayOf(e.start) === dayOf(c.start) && samePlace(e, c))
+    || events.find((e) => normWords(e.brand) && normWords(e.brand) === normWords(c.brand) && dayOf(e.start) === dayOf(c.start) && samePlace(e, c))
+    || null;
+}
+
+// What a re-proof may add to an event on file: a note {on, source_url, quote} in `reproved`, the fields that were empty, and the sweep's
+// validation when the event on file has none. Its provenance (via, validated_by, validated_from, validated_quote, source_url,
+// source_text, description, extracted_by, evidence) is never replaced. -> {patch: {field: value}, note, filled: [field]} (patch empty
+// when nothing would change).
+const FILLABLE = ["end", "title", "zip", "handle", "price", "hours"];
+export function reproof(e, c, ev, { day }) {
+  const patch = {}, filled = [];
+  for (const k of FILLABLE) {
+    if (k === "end" && e.all_day) continue;
+    const v = c[k];
+    if (v != null && v !== "" && (e[k] == null || e[k] === "")) { patch[k] = v; filled.push(k); }
+  }
+  if ((!Array.isArray(e.menu) || !e.menu.length) && Array.isArray(c.menu) && c.menu.length) { patch.menu = c.menu; filled.push("menu"); }
+  const proved = !c.hold && !!c.validated_by;
+  if (proved && !validated(e) && !e.validated_by) {
+    for (const k of VFIELDS) if (c[k] != null) patch[k] = c[k];
+    patch.hold = null;
+    filled.push("validation");
+  }
+  const url = String(c.validated_from || c.source_url || "").split("#")[0];
+  const quote = String(ev.quote || "").replace(/\s+/g, " ").trim().slice(0, 200);
+  // The event's own proof (the page and the words it was written from) is not a re-proof of itself.
+  const own = [e.validated_from, e.source_url].some((u) => String(u || "").split("#")[0] === url) && [e.source_text, e.validated_quote].some((t) => t && String(t).replace(/\s+/g, " ").trim().startsWith(quote.slice(0, 60)));
+  let note = null;
+  if (proved && url && quote && !own) {
+    const list = Array.isArray(e.reproved) ? e.reproved : [];
+    if (!list.some((r) => r.on === day && r.source_url === url && r.quote === quote)) { note = { on: day, source_url: url, quote }; patch.reproved = [...list, note].slice(-10); }
+  }
+  return { patch, note, filled };
+}
+
+// Why the writer kept no record of a candidate (for "rejected (why)").
+function notKeptWhy(c, merged, now) {
+  if (new Date(now).getTime() - endMs(c) > KEEP_PAST_DAYS * 86400000) return `ended more than ${KEEP_PAST_DAYS} days ago`;
+  if (!keepEvent(c)) return "the writer's noise rules (no matcha signal, a generic title or no state)";
+  const h = (merged.held || []).find((x) => x.event?.id === c.id);
+  if (h) return `held by the publish gate: ${h.reason}`;
+  return "the writer kept no record of it";
+}
+
+// The record a candidate the writer did not keep under its own id was folded into: an event written or touched this run with the same
+// source and day, or the same brand, day and place.
+function mergedInto(c, events, nowIso) {
+  const sameDay = events.filter((e) => dayOf(e.start) === dayOf(c.start));
+  return sameDay.find((e) => e.source_id === c.source_id && e.last_seen === nowIso)
+    || sameDay.find((e) => normWords(e.brand) === normWords(c.brand) && (samePlace(e, c) || (normWords(e.city) && normWords(e.city) === normWords(c.city))) && e.last_seen === nowIso)
+    || sameDay.find((e) => normWords(e.brand) === normWords(c.brand) && samePlace(e, c))
+    || null;
+}
+
 export async function runApply(file, { now = new Date(), dry = false, geocoder = null, log = say, lockRoot = ROOT, wait = {} } = {}) {
   const input = rd(file, null);
   if (!input || typeof input !== "object") throw new Error(`${file}: not a JSON object`);
@@ -259,43 +325,96 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
     release = acquire(lockRoot, "daily");
   }
   try {
+    const t = ET(new Date(now));
+    const nowIso = new Date(now).toISOString();
     const roster = loadRoster();
     const inp = inputs();
     R.sync(roster, { ...inp, now });
-    const rows = R.mergeRows(roster, input.roster || [], { now, placeOf });
+    // Rows: merged by handle, the channel types the file names kept, rows with a quoted proof from a source page marked checked.
+    const rows = R.mergeRows(roster, input.roster || [], { now, placeOf, events: input.events || [], checkedOn: t.day });
     // New Instagram handles (rows and the file's candidates) join the watch list as candidates, through the watch list's own path.
     const wl = wlib.load();
     const addedCands = [];
     const cand = (c) => { const a = wlib.addCandidate(wl, { handle: c.handle, found_via: "sweep", found_from: c.found_from || "sweep", notes: String(c.notes || "").slice(0, 160) }, now); if (a) addedCands.push(a.handle); };
     for (const h of rows.added) { const r = roster.accounts.find((x) => x.handle === h); if (r && r.platform === "instagram") cand({ handle: h, found_from: r.found_from, notes: `${r.kind}${r.kind !== "brand" ? `: ${r.name}` : ""}; ${r.notes || ""}` }); }
     for (const c of input.candidates || []) if (c && c.handle && /^[A-Za-z0-9._]{2,30}$/.test(R.keyOf(c.handle))) cand(c);
-    // Events.
-    const results = [], cands = [];
+    // Events: an event already on file (same id, or the same brand, start day and venue) is reproved: a note and its empty fields, never
+    // new provenance. One the writer would fold into an event on file (ingest/lib/dedupe.js isDuplicate: same brand and day, same street,
+    // or the same place within 200 m) is merged into it the same way, so the record on file keeps its own provenance and a second apply
+    // finds nothing new. Every other one goes through the writer.
+    const geo = geocoder || createGeocoder({});
+    const results = [], cands = [], patches = new Map();
+    const addNote = (e, c, ev) => {
+      if (c.hold) return { changed: false, what: "" };
+      const p = reproof({ ...e, ...(patches.get(e.id) || {}) }, c, ev, { day: t.day });
+      const changed = Object.keys(p.patch).length > 0;
+      if (changed) patches.set(e.id, { ...(patches.get(e.id) || {}), ...p.patch });
+      return { changed, what: [p.note ? `note from ${p.note.source_url}` : null, p.filled.length ? `filled ${p.filled.join(", ")}` : null].filter(Boolean).join("; ") };
+    };
     for (const ev of input.events || []) {
       const r = await eventCandidate(ev, { sources: inp.sources, roster, now });
-      if (r.rejected) { results.push({ ...ev, result: "rejected", why: r.rejected }); continue; }
-      cands.push(r.candidate);
-      results.push({ ...ev, id: r.candidate.id, hold: r.candidate.hold || null });
-    }
-    const before = new Set(inp.events.map((e) => e.id));
-    let merged = { events: inp.events };
-    if (cands.length) ({ merged } = await finalize(cands, { now, geocoder: geocoder || createGeocoder({}), fetcher: null, liveSourceIds: [], dry, sourceIds: null }));
-    const byId = new Map(merged.events.map((e) => [e.id, e]));
-    for (const r of results) {
-      if (r.result === "rejected") continue;
-      const e = byId.get(r.id);
-      r.result = !e ? "dropped by the writer's rules" : validated(e) ? "validated" : "unconfirmed";
-      if (e && !validated(e)) r.hold = e.hold || r.hold;
-      if (e && !before.has(e.id)) {
-        const row = roster.accounts.find((x) => x.handle === R.keyOf(r.handle));
-        if (row) { row.events_found = (row.events_found || 0) + 1; const d = String(e.start).slice(0, 10); if (!row.last_event_found || d > row.last_event_found) row.last_event_found = d; }
+      if (r.rejected) { results.push({ ...ev, result: "rejected", why: r.rejected, changed: false }); continue; }
+      const c = r.candidate;
+      const e = onFile(c, inp.events);
+      if (e) {
+        if (c.hold) { results.push({ ...ev, id: e.id, result: "unconfirmed", why: `matches ${e.id} on file, which is kept as it is; this quote does not prove it again: ${c.hold}`, changed: false }); continue; }
+        const a = addNote(e, c, ev);
+        results.push({ ...ev, id: e.id, result: "reproved", why: a.changed ? a.what : "already on file, nothing new", changed: a.changed });
+        continue;
       }
+      const placed = c.lat != null ? c : await geo.geocode({ ...c });
+      const dup = inp.events.find((x) => { try { return isDuplicate({ ...placed, id: c.id }, x); } catch { return false; } });
+      if (dup) {
+        const a = addNote(dup, c, ev);
+        results.push({ ...ev, id: c.id, into: dup.id, result: "merged", why: a.changed ? a.what : c.hold ? `kept as it is on file; this quote does not prove it: ${c.hold}` : "already on file, nothing new", changed: a.changed });
+        continue;
+      }
+      cands.push(c);
+      results.push({ ...ev, id: c.id, hold: c.hold || null });
     }
-    const t = ET(new Date(now));
+    const before = new Set(inp.events.map((x) => x.id));
+    let merged = { events: inp.events, held: [] };
+    if (cands.length) ({ merged } = await finalize(cands, { now, geocoder: geo, fetcher: null, liveSourceIds: [], dry, sourceIds: null }));
+    const byId = new Map(merged.events.map((e) => [e.id, e]));
+    const credit = (handle, e) => {
+      const row = roster.accounts.find((x) => x.handle === R.keyOf(handle));
+      if (row) { row.events_found = (row.events_found || 0) + 1; const d = dayOf(e.start); if (!row.last_event_found || d > row.last_event_found) row.last_event_found = d; }
+    };
+    for (const r of results) {
+      if (r.result) continue;
+      const c = cands.find((x) => x.id === r.id);
+      const e = byId.get(r.id);
+      if (e) {
+        r.result = validated(e) ? "written" : "unconfirmed";
+        if (!validated(e)) r.why = e.hold || r.hold || "no validator";
+        r.changed = true;
+        if (!before.has(e.id)) credit(r.handle, e);
+        continue;
+      }
+      const into = c && mergedInto(c, merged.events, nowIso);
+      if (into) { r.result = "merged"; r.into = into.id; r.why = "folded by the writer"; r.changed = true; if (!before.has(into.id)) credit(r.handle, into); continue; }
+      r.result = "rejected";
+      r.why = c ? notKeptWhy(c, merged, now) : "the writer kept no record of it";
+      r.changed = false;
+    }
+    // Re-proofs are written onto the events on file (after the writer, so they land on its output).
+    if (patches.size) {
+      const evs = dry ? merged.events : readEvents();
+      let n = 0;
+      for (const e of evs) {
+        const p = patches.get(e.id);
+        if (!p) continue;
+        for (const [k, v] of Object.entries(p)) { if (v === null) delete e[k]; else e[k] = v; }
+        n++;
+      }
+      if (!dry && n) writeEvents(evs, { now });
+    }
     const n = (k) => results.filter((r) => r.result === k).length;
-    const summary = { at: t.at, metros: input.metros || [], checked: (input.checked || []).length, newAccounts: rows.added.length, candidates: addedCands.length, validated: n("validated"), unconfirmed: n("unconfirmed"), rejected: results.filter((r) => r.result === "rejected" || r.result === "dropped by the writer's rules").length };
-    const run = { at: new Date(now).toISOString(), file: path.basename(file), ...summary, roster: rows, watchlist_candidates: addedCands, events: results, holes: input.holes || [] };
-    if (!dry) {
+    const changed = rows.added.length + rows.updated.length + rows.checked.length + addedCands.length + results.filter((r) => r.changed).length > 0;
+    const summary = { at: t.at, metros: input.metros || [], checked: (input.checked || []).length, newAccounts: rows.added.length, candidates: addedCands.length, written: n("written"), merged: n("merged"), reproved: n("reproved"), unconfirmed: n("unconfirmed"), rejected: n("rejected"), unchanged: !changed };
+    const run = { at: nowIso, file: path.basename(file), ...summary, roster: rows, watchlist_candidates: addedCands, events: results, holes: input.holes || [] };
+    // A file applied before changes nothing: nothing is written, not even the sweep log.
+    if (!dry && changed) {
       saveRoster(roster, { now });
       if (addedCands.length) wlib.save(wl, { now });
       fs.mkdirSync(R.SWEEP_DIR, { recursive: true });
@@ -308,6 +427,15 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
     }
     return { summary, run };
   } finally { release(); }
+}
+
+// One printed line per event of an apply (the outcomes: written, merged into <id>, reproved, unconfirmed (why), rejected (why)).
+export function applyLine(e) {
+  const what = `${e.start || "?"} ${e.brand || "?"} @ ${e.venue || e.city || "?"}`;
+  if (e.result === "written") return `  written     ${what} -> ${e.id}`;
+  if (e.result === "merged") return `  merged      ${what} into ${e.into} (${e.why})`;
+  if (e.result === "reproved") return `  reproved    ${what} = ${e.id} (${e.why})`;
+  return `  ${String(e.result).padEnd(11)} ${what} (${e.why || e.hold || "no reason given"})`;
 }
 
 // ---- main -----------------------------------------------------------------------------------------------------------------------------
@@ -330,7 +458,8 @@ async function main() {
     if (!file) { console.error("--apply needs a JSON file"); process.exit(2); }
     const { summary, run } = await runApply(file, { now, dry });
     say(R.logLine(summary));
-    for (const e of run.events) say(`  ${e.result.padEnd(11)} ${e.start || "?"} ${e.brand || "?"} @ ${e.venue || e.city || "?"}${e.hold ? ` (${e.hold})` : e.why ? ` (${e.why})` : ""}`);
+    for (const e of run.events) say(applyLine(e));
+    if (summary.unchanged) say(`nothing changed: everything in ${path.basename(file)} is already on file; nothing written`);
     if (dry) say("(dry: nothing written)");
     return;
   }

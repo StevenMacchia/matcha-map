@@ -30,7 +30,8 @@ Steven's design, 2026-12-05: "We need a repeatable daily pop up looker upper bas
 | `source_id` | Its `data/sources.json` record, if it has one. |
 | `from` | The files the row was seeded from: `watchlist`, `hosts`, `sources`, `brand-socials`, `sweep`. |
 | `hand` | A hand check: `{date, kind?, status?, why}`. A kind or status set here wins over every record's. |
-| `checked_by_hand` | The day a person (or a session, on Steven's behalf) went through the row: every Triangle row on 2026-12-05. |
+| `checked_by_hand` | The day a person (or a session, on Steven's behalf) went through the row: every Triangle row on 2026-12-05. A row the sweep's `--apply` adds or updates with a quoted proof from a source page (the row's own `quote` with its `found_from` page, or an event for the same handle in the same file whose quote prints the day and names the place) also counts as checked: the field is set to the apply's day (Eastern), never another date, and only when it was empty. |
+| `checked_note` | Set with a sweep's `checked_by_hand`: `sweep --apply: quoted proof on <page>: "<quote>"`. |
 | `notes` | Free text. Sweep notes are appended with their date. |
 
 ### Channels
@@ -48,7 +49,7 @@ Steven's design, 2026-12-05: "We need a repeatable daily pop up looker upper bas
 | `ics` | `{url}` | `adapters/ics.js` (a host's calendar feed). |
 | `tiktok` | `{handle}` | Never opened. |
 
-A channel set by hand may carry `off: "<why>"`, and `--check` then skips it. A URL is never two channels of one row. Meta and TikTok hosts (instagram.com, facebook.com, fb.com, threads.net, tiktok.com, cdninstagram.com, fbcdn.net) are never channels the roster reads. The roster's fetcher also refuses them before any request.
+A channel's key in `channels` is its type. A second channel of the same type with another URL (an organizer's two market pages) is kept beside the first under `<type>#2`, `<type>#3`; `--apply` adds those, a sync keeps the first page of a type. A channel set by hand may carry `off: "<why>"`, and `--check` then skips it. A URL is never two channels of one row. Meta and TikTok hosts (instagram.com, facebook.com, fb.com, threads.net, tiktok.com, cdninstagram.com, fbcdn.net) are never channels the roster reads. The roster's fetcher also refuses them before any request.
 
 ### Metros
 
@@ -114,7 +115,9 @@ The sweep writes one JSON file per run:
   "checked": ["saikomatchahouse", "..."],
   "roster": [{"handle": "trianglepopup", "name": "Triangle Pop-Up", "kind": "organizer", "city": "Raleigh", "state": "NC",
               "how_found": "market page", "found_from": "https://www.trianglepopup.com/events",
+              "quote": "the line on found_from that names the account, as the page prints it",
               "channels": {"venue_page": "https://www.trianglepopup.com/events", "mato": "https://ma.to/venue/trianglepopup",
+                           "market_page": ["https://www.trianglepopup.com/spring", "https://www.trianglepopup.com/holiday"],
                            "luma": {"url": "https://luma.com/x", "ics": "https://api.lu.ma/ics/get?entity=calendar&id=cal-..."}},
               "notes": "why it belongs"}],
   "candidates": [{"handle": "somebrand", "found_from": "https://...", "notes": "named on the vendor list"}],
@@ -130,10 +133,23 @@ The sweep writes one JSON file per run:
 `--apply` works through the file in this order:
 
 1. It takes the lock as `--check` does. If a daily run still holds the lock after an hour, it writes nothing and exits non-zero.
-2. It merges the rows (no duplicate handles) and adds new Instagram handles and the file's candidates to the watch list as candidates.
-3. It writes every event through the pipeline. `validate.js` decides the validation: a hand entry citing a page is `manual`, and a pasted social post is held. On top of that, the quoted line must print the event's day and name its venue or street. If it does not, the row is still written, as `validated: false` with the hold "the quoted line does not print <day>" or "does not name the place". A row with no start or no state cannot be written; it is listed as rejected in the sweep file.
-4. It writes `data/sweeps/<date>.json` (`{date, runs: [...]}`: what was applied and each event's result).
-5. It appends one line to `data/sweeps/log.md`: date, metros, accounts checked, new accounts, new candidates, and events validated and unconfirmed.
+2. It merges the rows (no duplicate handles) and adds new Instagram handles and the file's candidates to the watch list as candidates. A channel keeps the type the file names when it is `ownsite`, `venue_page`, `market_page` or `ics`; `linktree`, `beacons`, `luma`, `mato` and `eventbrite` are known by their host, and any other key falls back to the URL's own type. A type may list several pages (an array, or keys `market_page#2`), and each page is its own channel. A row with a quoted proof from a source page gets `checked_by_hand` (see the table above).
+3. An event that matches one already on file (the same id, or the same brand, start day and venue or street) is **reproved**: the record keeps its provenance (`via`, `validated_by`, `validated_from`, `validated_quote`, `source_url`, `source_text`, `description`), gets a note in `reproved` (`{on, source_url, quote}`), and takes only fields that were empty (`end`, `title`, `zip`, `handle`, `price`, `hours`, `menu`, and the sweep's validation when the record on file has none). An event the writer would fold into a record on file (`ingest/lib/dedupe.js` `isDuplicate`: same brand and day, same street, or the same place within 200 m) is **merged into** that record the same way. A matching event whose quote does not prove it leaves the record as it is and is reported unconfirmed.
+4. It writes every other event through the pipeline. `validate.js` decides the validation: a hand entry citing a page is `manual`, and a pasted social post is held. On top of that, the quoted line must print the event's day and name its venue or street. If it does not, the row is still written, as `validated: false` with the hold "the quoted line does not print <day>" or "does not name the place". A row with no start or no state cannot be written, nor one the writer keeps no record of (ended more than 30 days ago, the noise rules, the publish gate); each is rejected with why.
+5. It writes `data/sweeps/<date>.json` (`{date, runs: [...]}`: what was applied, each event's `result` and `why`, and the counts `written`, `merged`, `reproved`, `unconfirmed`, `rejected`).
+6. It appends one line to `data/sweeps/log.md`: date, metros, accounts checked, new accounts, new candidates, and the five event counts.
+
+It prints the log line, then one line per event:
+
+```
+  written     <start> <brand> @ <venue> -> <id>
+  merged      <start> <brand> @ <venue> into <id> (note from <page> | already on file, nothing new | folded by the writer)
+  reproved    <start> <brand> @ <venue> = <id> (note from <page>; filled <fields> | already on file, nothing new)
+  unconfirmed <start> <brand> @ <venue> (<why>)
+  rejected    <start> <brand> @ <venue> (<why>)
+```
+
+The same file applied twice changes nothing the second time: rows, candidates and events are already on file, and a reproved note is not added twice for the same day, page and quote. Then nothing is written (not even the sweep file or the log), and it prints `nothing changed: everything in <file> is already on file; nothing written`.
 
 ## The daily run
 
