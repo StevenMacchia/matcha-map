@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- s05, pop-up today with the brand's own photo full bleed: HerCafe at the Made in KC Marketplace on the Plaza, 306 W 47th St, Kansas City MO 64112,
+     Saturday 5 December 2026, 9am-2pm (data/events.json 6d90cc73befe, confirmed, validated; the row has the street and the time, their own site
+     hercafekc.com, read 2026-12-04, lists "Made in KC Marketplace - Plaza | 9am-2pm 12/5 12/12 12/19" and links instagram.com/hercafekc). Drinks from
+     their site's HerMenu: Lazy Cat Cake Hojicha, Salted Honey Hojicha, Vanilla Matcha. Photo: their own (assets/hercafe-photo.jpg, hercafekc.com,
+     credits.json): three iced drinks in HerCafe cups on a tray by a window, run full bleed to 900 and cropped to the cups; the Ink wash at the top edge
+     is for the signature only. Their logo on the site is a 512 px screenshot, so the name is set in type. No drawing. Map: a real crop of matchamap.app
+     at 39.042608,-94.590419 z15.2 (assets/map-kansascity-plaza.png), the Plaza pin at the centre of a hard-edged square on the photo, nothing redrawn.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 8 (Pop-up today, Saturday 5 December, Check @hercafekc first);
+     the name, time, venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .photo { left: 0; top: 0; width: 1080px; height: 900px; object-fit: cover; object-position: 50% 78%; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(rgba(42,29,22,.5), rgba(42,29,22,0)); }
+  .sig { left: 72px; top: 290px; color: var(--cream); }
+  .map { left: 648px; top: 480px; width: 360px; height: 360px; overflow: hidden; }
+  .map img { position: absolute; left: -360px; top: -780px; width: 1080px; height: 1920px; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 940px; color: var(--matcha); }
+  .name { left: 66px; top: 990px; font-size: 120px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .day { left: 70px; top: 1130px; font-size: 60px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .time { left: 60px; top: 1200px; font-size: 136px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
+  .drinks { left: 600px; top: 1136px; width: 408px; font: 500 42px/1.3 "Instrument Sans", sans-serif; color: var(--ink); }
+  .drinks span { display: block; }
+  .rule { left: 72px; top: 1344px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1360px; font-size: 64px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { left: 72px; top: 1438px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
+  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/hercafe-photo.jpg" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="map"><img src="assets/map-kansascity-plaza.png" alt=""></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>HerCafe</p>
+  <p class="disp it day" data-blk>Saturday 5 December</p>
+  <p class="disp time" data-blk>9am–2pm</p>
+  <p class="drinks" data-blk><span>Lazy cat cake hojicha</span><span>Salted honey hojicha</span><span>Vanilla matcha</span></p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Made in KC Marketplace, Plaza</p>
+  <p class="body addr" data-blk>306 W 47th St, Kansas City MO</p>
+  <p class="label check" data-blk>Check @hercafekc first</p>
+</div></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- s01, pop-up today, no photo: Kyru with Still Life Ceramics, 1600 Altamont Ave, Richmond VA 23230, Saturday 5 December 2026, 10am-1pm
+     (data/events.json e911e713fc61, confirmed, validated; the row's text "Kyru x Still Life Ceramics | Dec 5th, 10AM - 1PM"; handle kyrumatcha from the row).
+     The row has no venue name, so the street is the venue line and the city the line under it. No website (a linktree only), so no logo or photo: the name
+     in type on a Usucha field, the ceramics studio as the sub line, Mattie across the seam and the signature as the name alone. No named drinks on file,
+     so no drinks block and no drawing. Map: a real crop of matchamap.app at 37.567554,-77.469191 z15.2 (assets/map-richmond-altamont.png), the pin at the
+     centre of a wide hard-edged strip, nothing redrawn. Canvas 1080x1920, type between 290 and 1580. Headline words: 10 (Pop-up today, with Still Life
+     Ceramics, Saturday 5 December, Check @kyrumatcha first); the name, time and street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .field { left: 0; top: 0; width: 1080px; height: 740px; background: var(--usucha); }
+  .sig { left: 72px; top: 290px; color: var(--ink); }
+  .name { left: 64px; top: 392px; font-size: 170px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .label { font-size: 40px; }
+  .sub { left: 72px; top: 598px; color: var(--matcha); white-space: nowrap; }
+  .mattie { left: 740px; top: 520px; width: 280px; height: 280px; }
+  .kicker { left: 72px; top: 784px; color: var(--matcha); }
+  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
+  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1146px; font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
+  .map { left: 72px; top: 1300px; width: 936px; height: 212px; overflow: hidden; }
+  .map img { position: absolute; left: -72px; top: -854px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <div class="field"></div>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>Kyru</p>
+  <p class="label sub" data-blk>With Still Life Ceramics</p>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-peek" width="64" height="64"/></svg>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it day" data-blk>Saturday 5 December</p>
+  <p class="disp time" data-blk>10am–1pm</p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>1600 Altamont Ave</p>
+  <p class="body addr" data-blk>Richmond VA 23230</p>
+  <div class="map"><img src="assets/map-richmond-altamont.png" alt=""></div>
+  <p class="label check" data-blk>Check @kyrumatcha first</p>
+</div></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- p03, city feature (the approved mock post-mock-philadelphia, as the kit entry for 2026-12-05; counts re-checked against data/shops.json on 2026-12-04: still 6 and 39) on a real map crop with the counts and the three places to start. Philadelphia. Map: a real crop of matchamap.app at
+     39.9535,-75.163 z13.4 (assets/map-philadelphia.png, 39 pins, app chrome hidden with build.mjs MAP_ONLY), shown a little larger and shifted up so the
+     Chinatown cluster sits above the wash, pins and labels as the app draws them. Counts from data/shops.json, city Philadelphia PA: 6 matcha shops (tier shop)
+     and 39 cafés that pour it (tier serves). The three to start: Aoko Matcha 44 N 12th St, Kyo Matcha 222 N 11th St, Matcha Panda 202 N 9th St, the three
+     dedicated shops within three blocks of each other in Chinatown (KYN on Chestnut, Matcha Cafe Maiko on Race and Matcha Panda's second shop on Chestnut are the
+     other three). Cream wash at the bottom edge only. Mattie is the signature, top left on the map. Words on the image: 4 (Philadelphia, Start in Chinatown);
+     the counts line and the three rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: -44px; top: -110px; width: 1168px; height: 1460px; display: block; }
+  .wash { left: 0; top: 660px; width: 1080px; height: 690px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.88) 32%, rgba(251,245,233,.97) 100%); }
+  .sig { left: 72px; top: 64px; color: var(--ink); }
+  .city { left: 60px; top: 760px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .counts { left: 72px; top: 930px; color: var(--matcha); white-space: nowrap; }
+  .start { left: 72px; top: 1004px; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 1056px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 12px 0 14px; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-philadelphia.png" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Philadelphia</p>
+  <p class="body counts" data-blk>6 matcha shops · 39 cafés that pour it</p>
+  <p class="label start" data-blk>Start in Chinatown</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Aoko Matcha</span><span class="v">44 N 12th St</span></div>
+    <div class="row"><span class="b">Kyo Matcha</span><span class="v">222 N 11th St</span></div>
+    <div class="row"><span class="b">Matcha Panda</span><span class="v">202 N 9th St</span></div>
+  </div>
+</div></body></html>

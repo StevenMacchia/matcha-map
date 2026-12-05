@@ -75,3 +75,7 @@ Plainer and more specific than before: the full address with zip where the data 
 ## Build
 
 `node tools/social/hero/build.mjs` renders `story-*.html` at 1080 x 1920 and `post-*.html` at 1080 x 1350 with the same overlap, overflow and size checks; stories fail under 40 px and when a text block sits inside the top 250 px or the bottom 340 px. `node tools/social/hero/mocks-sheet.mjs` draws the contact sheet of the six mocks.
+
+## In the kit (since 2026-12-05)
+
+Steven said yes to the six mocks on 2026-12-05 and the split is live. `tools/social/hero/DESIGNS.md` lists the compositions in two tables (Stories s01 to s05, Posts ref-shop to p03). `captions.json` entries carry `format` (`story` or `post`; entries from before the split are posts) and `design`. `node tools/social/hero/kit.mjs` builds `kit.html` in two sections, Stories first (shown at story proportions) then Posts, each entry with its image, caption, the handle to mention or invite, the location sticker text, the alt text and the green button; it inlines JPEG copies (`jpeg.mjs`, headless Chrome) so a day of stories fits the artifact limit, and drops stories older than two days before any post. The daily brief that composes the day's set is `C:\Users\swoly_uygf8xn\.claude\scheduled-tasks\matcha-posting-kit-daily\SKILL.md`.

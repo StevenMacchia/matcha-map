@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- s01, pop-up today, no photo, with a drink drawing: Celeste Matcha Haven at Sephora Old Town Alexandria, 810 King St, Alexandria VA,
+     Saturday 5 December 2026, 10am-4pm (data/events.json 26d8e71c0024, confirmed, validated by ma.to/event/celeste-matcha-pop-up-at-sephora-05-dec-2026;
+     handle celeste.matcha.haven from the row). Drinks are the row's menu: candy cane double matcha, merry strawberry blush, salted vanilla sugar cookie
+     (blue marshmallow blizzard and holiday brown butter latte are the other two). No website, so no logo or photo: the name in type on a Usucha field,
+     and one drawing, the drink engine's candy cane double matcha, crossing the seam; Mattie is the signature. Map: a real crop of matchamap.app at
+     38.805047,-77.048616 z15.2 (assets/map-alexandria-king.png), the King Street pin at the centre of a hard-edged rectangle, nothing redrawn.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 8 (Pop-up today, Saturday 5 December, Check @celeste.matcha.haven first);
+     the name, time, venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .field { left: 0; top: 0; width: 1080px; height: 740px; background: var(--usucha); }
+  .sig { left: 72px; top: 290px; color: var(--ink); }
+  .name { left: 64px; top: 400px; font-size: 128px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .label { font-size: 40px; }
+  .drink { left: 720px; top: 560px; width: 290px; height: 297px; }
+  .kicker { left: 72px; top: 784px; color: var(--matcha); }
+  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
+  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1146px; font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1330px; width: 516px; font: 500 40px/1.3 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--ink); }
+  .drinks span { display: block; }
+  .map { left: 600px; top: 1290px; width: 408px; height: 236px; overflow: hidden; }
+  .map img { position: absolute; left: -336px; top: -842px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; letter-spacing: 0.04em; }
+</style></head>
+<body><div class="canvas">
+  <div class="field"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>Celeste Matcha Haven</p>
+  <div class="drink"><!--drink:candy cane double matcha--></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it day" data-blk>Saturday 5 December</p>
+  <p class="disp time" data-blk>10am–4pm</p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Sephora Old Town Alexandria</p>
+  <p class="body addr" data-blk>810 King St, Alexandria VA</p>
+  <p class="drinks" data-blk><span>Candy cane double matcha</span><span>Merry strawberry blush</span><span>Salted vanilla sugar cookie</span></p>
+  <div class="map"><img src="assets/map-alexandria-king.png" alt=""></div>
+  <p class="label check" data-blk>Check @celeste.matcha.haven first</p>
+</div></body></html>
