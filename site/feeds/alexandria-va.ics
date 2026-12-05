@@ -8,26 +8,45 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:26d8e71c0024@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T180005Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261205T150000Z
 DTEND:20261205T210000Z
 SUMMARY:Celeste Matcha Pop-Up at Sephora
 LOCATION:Sephora Old Town Alexandria\, 810 King St\, Alexandria\, VA
 DESCRIPTION:Celeste Matcha Haven hosts its holiday pop-up at Sephora Old To
  wn Alexandria. Sip Celeste matcha and shop Sephora favorites.\nMenu: merry
-  strawberry blush\, salted vanilla sugar cookie\, blue marshmallow blizzar
- d\, candy cane double matcha\, holiday brown butter latte\nMore: https://m
- atchamap.app/e/26d8e71c0024/
+  strawberry bliss\, blue marshmallow blizzard\, cookie for santa\, candy c
+ ane double matcha\, holiday brown butter latte\nMore: https://matchamap.ap
+ p/e/26d8e71c0024/
 URL:https://matchamap.app/e/26d8e71c0024/
 GEO:38.805047;-77.048616
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:91ef4639fdab@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261205T170000Z
+DTEND:20261205T190000Z
+SUMMARY:Matcha Tasting & Matcha Making Experience at Dov & Company in Arlin
+ gton\, VA
+LOCATION:Arlington\, VA
+DESCRIPTION:Kaphiy Coffee Roasters guides a tasting of several matcha culti
+ vars\, then you whisk and make your own latte. Seats are limited\; refunds
+  up to 7 days before.\nMenu: guided tasting of premium matcha cultiva\, yo
+ ur own matcha latte\, take-home amai'cha matcha bag\, kaphiy cold brew min
+ i\, latte\nPrice: $71.21\nDetails not confirmed yet. Check the brand's pos
+ t before you go.\nMore: https://matchamap.app/e/91ef4639fdab/
+URL:https://matchamap.app/e/91ef4639fdab/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:d4afa987f93c@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261203T212502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:After School Coffee House pop-up
@@ -36,6 +55,21 @@ DESCRIPTION:12/11 - 12/13 Menu drop for jonesroadbeauty.\nMenu: chocolate\n
  Details not confirmed yet. Check the brand's post before you go.\nMore: ht
  tps://matchamap.app/e/d4afa987f93c/
 URL:https://matchamap.app/e/d4afa987f93c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:cadf9a8c53b0@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261212T160000Z
+DTEND:20261212T210000Z
+SUMMARY:Holiday Studio Popup
+LOCATION:Lorton\, VA
+DESCRIPTION:Hiraya x Stoneage present their first open studio popup at thei
+ r Lorton\, VA studio.\nDetails not confirmed yet. Check the brand's post b
+ efore you go.\nMore: https://matchamap.app/e/cadf9a8c53b0/
+URL:https://matchamap.app/e/cadf9a8c53b0/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

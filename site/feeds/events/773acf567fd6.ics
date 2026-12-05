@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Atlanta Chinatown • 亞特蘭大中國城 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:773acf567fd6@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261205T160000Z
+DTEND:20261205T190000Z
+SUMMARY:Shōgun Matcha at Nobu Hotel Atlanta
+LOCATION:Nobu Hotel Atlanta\, Atlanta\, GA
+DESCRIPTION:Shōgun Matcha's December pop-up at Nobu Hotel Atlanta runs 11 
+ AM–2 PM. The afternoon includes live painting by Kyoko Takeuchi in the l
+ obby and origami lessons.\nLikely\, not fully confirmed.\nMore: https://ma
+ tchamap.app/e/773acf567fd6/
+URL:https://matchamap.app/e/773acf567fd6/
+GEO:33.854307;-84.363451
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

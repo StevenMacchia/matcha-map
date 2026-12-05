@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Magnaye pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4b98e15672a2@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART:20261205T180000Z
+DTEND:20261205T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2272 Fifth Ave\, San Diego\, CA
+DESCRIPTION:Celebrating ONE YEAR of bik.lun eats tomorrow at patine.sd Let
+ ’s show Chantal all the love. 2272 Fifth Ave. 10am-1pm\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/4b98e15672a2/
+URL:https://matchamap.app/e/4b98e15672a2/
+GEO:33.113959;-117.087098
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

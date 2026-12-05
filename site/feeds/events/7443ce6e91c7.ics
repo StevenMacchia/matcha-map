@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NoriNori HTX pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7443ce6e91c7@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Mochi Basque Cheesecake Pop-Up
+LOCATION:NoriNori\, Houston\, TX
+DESCRIPTION:The Snack Bar x pop-up returns to NoriNori with Mochi-Wrapped B
+ asque Cheesecakes\, desserts and matcha. The Saturday\, December 12 sessio
+ n runs 12–4 PM.\nMenu: mochi\, cheesecake\nLikely\, not fully confirmed.
+ \nMore: https://matchamap.app/e/7443ce6e91c7/
+URL:https://matchamap.app/e/7443ce6e91c7/
+GEO:29.705291;-95.555368
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

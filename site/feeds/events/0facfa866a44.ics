@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stickers pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0facfa866a44@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Stickers matcha pop-up
+LOCATION:San Antonio\, TX
+DESCRIPTION:All I want for Christmas is Title Fight & MothMilk\nDetails not
+  confirmed yet. Check the brand's post before you go.\nMore: https://match
+ amap.app/e/0facfa866a44/
+URL:https://matchamap.app/e/0facfa866a44/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

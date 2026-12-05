@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Browardcounty pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f8661b3fdffb@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261205T170000Z
+DTEND:20261205T190000Z
+SUMMARY:Browardcounty matcha pop-up
+LOCATION:Tamarac\, FL
+DESCRIPTION:Feliz Matchidad\, mamitas!\nDetails not confirmed yet. Check th
+ e brand's post before you go.\nMore: https://matchamap.app/e/f8661b3fdffb/
+URL:https://matchamap.app/e/f8661b3fdffb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Las Cruces\, NM
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bd5bd187555e@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261205T180000Z
+DTEND:20261206T010000Z
+SUMMARY:Matcha pop-up at Mesilla Valley Mall
+LOCATION:Mesilla Valley Mall\, Las Cruces\, NM
+DESCRIPTION:A matcha pop-up inside Mesilla Valley Mall for holiday shoppers
+ . The vendor's name is not readable from the hashtag post.\nLikely\, not f
+ ully confirmed.\nMore: https://matchamap.app/e/bd5bd187555e/
+URL:https://matchamap.app/e/bd5bd187555e/
+GEO:32.310621;-106.743285
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

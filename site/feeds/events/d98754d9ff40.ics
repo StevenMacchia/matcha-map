@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Columbus Late 20s/30s Coffee Social pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d98754d9ff40@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:Coffee & Convo at Grandview Grind ☕
+LOCATION:Grandview Grind\, 1423 Grandview Ave\, Columbus\, OH
+DESCRIPTION:Come hang out over some really good coffee from one of my favor
+ ite local Columbus coffee shops! If coffee isn't your thing\, they also ha
+ ve tea\, matcha\, and some great pastries.\nMenu: pastry\nMore: https://ma
+ tchamap.app/e/d98754d9ff40/
+URL:https://matchamap.app/e/d98754d9ff40/
+GEO:39.986858;-83.044849
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

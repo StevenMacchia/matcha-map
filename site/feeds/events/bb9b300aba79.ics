@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Seattle Coffee and Chess pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bb9b300aba79@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261219T020000Z
+DTEND:20261219T040000Z
+SUMMARY:Friday Night Chess at Nudibranch
+LOCATION:Nudibranch coffee\, 1400 12th Ave\, Seattle\, WA
+DESCRIPTION:**Friday night chess at Nudibranch**\nMenu: onigiri\, ube\, str
+ awberry matcha\, chocolate cookie\, cake\nPrice: free\nMore: https://match
+ amap.app/e/bb9b300aba79/
+URL:https://matchamap.app/e/bb9b300aba79/
+GEO:47.613068;-122.316620
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

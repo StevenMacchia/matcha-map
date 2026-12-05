@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Aura Nail Lounge pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:83e1fc0f48f0@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261220T170000Z
+DTEND:20261220T230000Z
+SUMMARY:Vietnamese coffee and matcha pop-up at Aura Nail Lounge Stone Oak
+LOCATION:San Antonio\, TX
+DESCRIPTION:A Vietnamese coffee and matcha pop-up. The vendor's name is not
+  readable from the hashtag post.\nDetails not confirmed yet. Check the bra
+ nd's post before you go.\nMore: https://matchamap.app/e/83e1fc0f48f0/
+URL:https://matchamap.app/e/83e1fc0f48f0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

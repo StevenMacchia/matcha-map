@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Yaso pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:44cd8e70ada0@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Matcha Yaso at All the Tropes Bookstore's holiday market
+LOCATION:All the Tropes Bookstore\, 27 Doyle St SE\, Atlanta\, GA
+DESCRIPTION:Matcha Yaso pops up at the bookstore's holiday market.\nLikely\
+ , not fully confirmed.\nMore: https://matchamap.app/e/44cd8e70ada0/
+URL:https://matchamap.app/e/44cd8e70ada0/
+GEO:33.751909;-84.324503
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

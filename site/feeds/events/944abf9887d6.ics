@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Machs Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:944abf9887d6@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Mach’s Matcha pop-up
+LOCATION:Washington DC\, DC
+DESCRIPTION:Great start to December\, thank you to everyone who’s come ou
+ t!\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/944abf9887d6/
+URL:https://matchamap.app/e/944abf9887d6/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

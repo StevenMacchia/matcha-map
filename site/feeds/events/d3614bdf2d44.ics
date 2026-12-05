@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shikisand Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d3614bdf2d44@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Shikisand Matcha pop-up
+LOCATION:Gallup\, NM
+DESCRIPTION:See you tomorrow Gallup 12/5\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/d3614bdf2d4
+ 4/
+URL:https://matchamap.app/e/d3614bdf2d44/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

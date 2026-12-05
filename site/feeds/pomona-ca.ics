@@ -7,26 +7,39 @@ X-WR-CALNAME:Matcha Map: Pomona\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:ea972d231467@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T133050Z
-DTSTART:20261205T020000Z
-DTEND:20261205T050000Z
-SUMMARY:Glendora matcha pop-up
-LOCATION:242 W Baseline Rd\, Glendora\, CA
-DESCRIPTION:In honor of our next mom & daughter pop-up this Friday\, here
- ’s a little photo dump from our last SOLD OUT event!\nDetails not confir
- med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
- p/e/ea972d231467/
-URL:https://matchamap.app/e/ea972d231467/
-GEO:34.121840;-117.867113
-STATUS:TENTATIVE
+UID:e17fd452b1ec@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART:20261205T153000Z
+DTEND:20261205T173000Z
+SUMMARY:UNLABELED Coffee and Matcha pop-up at Kuns Park
+LOCATION:Kuns Park\, 1600 Bonita Ave\, La Verne\, CA
+DESCRIPTION:Your weekend coffee plans = sorted.\nMore: https://matchamap.ap
+ p/e/e17fd452b1ec/
+URL:https://matchamap.app/e/e17fd452b1ec/
+GEO:34.103786;-117.778782
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:63a8a7d445da@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART:20261206T160000Z
+DTEND:20261206T220000Z
+SUMMARY:UNLABELED Coffee and Matcha pop-up at Kuns Park
+LOCATION:Kuns Park\, 1600 Bonita Ave\, La Verne\, CA
+DESCRIPTION:Your weekend coffee plans = sorted.\nMore: https://matchamap.ap
+ p/e/63a8a7d445da/
+URL:https://matchamap.app/e/63a8a7d445da/
+GEO:34.103786;-117.778782
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3814a3e69c9c@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T162502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20270115T160000Z
 DTEND:20270115T220000Z
 SUMMARY:UNLABELED Coffee and Matcha pop-up

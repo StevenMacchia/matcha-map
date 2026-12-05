@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Moody Matcha Ritual pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:763ac906f5a7@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261206T000000Z
+DTEND:20261206T020000Z
+SUMMARY:Moody Matcha Workshop
+LOCATION:San Francisco\, CA
+DESCRIPTION:The workshop explores Japanese tea culture through a look at ma
+ tcha production from farm to cup\, behind-the-scenes photos from a 2026 Ja
+ pan tea journey\, and a shared matcha tasting.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/763a
+ c906f5a7/
+URL:https://matchamap.app/e/763ac906f5a7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

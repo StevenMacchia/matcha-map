@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:East ATX Market pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a2b899b7f1bb@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Vietnamese coffee and matcha pop-up at East ATX Market\, Punch Bowl
+  Social
+LOCATION:Austin\, TX
+DESCRIPTION:A Vietnamese coffee and matcha pop-up at the East ATX Market. T
+ he vendor's name is not readable from the hashtag post.\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/a2b899b7f1bb/
+URL:https://matchamap.app/e/a2b899b7f1bb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

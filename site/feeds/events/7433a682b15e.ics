@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Brighton Bazaar: Curated Pop-Up Market Events 🎪 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7433a682b15e@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261205T150000Z
+DTEND:20261205T220000Z
+SUMMARY:The Boston Holiday Bazaar
+LOCATION:Cyclorama\, 539 Tremont St\, Boston\, MA
+DESCRIPTION:The Boston Holiday Bazaar fills the Cyclorama with 150+ unconve
+ ntional creators and curators of art\, vinyl\, vintage and handcrafted war
+ es. Enjoy matcha and pastries from Ikigai while browsing vendors.\nMenu: p
+ astry\nPrice: $5\nMore: https://matchamap.app/e/7433a682b15e/
+URL:https://matchamap.app/e/7433a682b15e/
+GEO:42.344760;-71.071426
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

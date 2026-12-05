@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Japan Village pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d135be4b8d81@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Japan Village pop-up at Japan Village
+LOCATION:New York\, NY
+DESCRIPTION:Our annual Tuna Cutting Show is BACK at Japan Village!\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/d135be4b8d81/
+URL:https://matchamap.app/e/d135be4b8d81/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

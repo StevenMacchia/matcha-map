@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"h.o.m.e.t.e.a.m","upcoming":[],"drinks":[],"price":null,"story":"FOR THE TOWN BY THE TOWN Shoes • Apparel • Community 📍300 Occidental Ave S Seattle, WA 🍝 Home of @darkalinos"});
+mmBrandExtra({"v":1,"brand":"h.o.m.e.t.e.a.m","upcoming":[{"id":"6ba244bc5ec5","day":"Saturday, Dec 5","time":"12 PM","place":"Seattle, WA","url":"/e/6ba244bc5ec5/","map":"/?event=6ba244bc5ec5"}],"drinks":[],"price":null,"story":"FOR THE TOWN BY THE TOWN Shoes • Apparel • Community 📍300 Occidental Ave S Seattle, WA 🍝 Home of @darkalinos"});

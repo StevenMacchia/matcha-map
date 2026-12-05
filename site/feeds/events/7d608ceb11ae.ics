@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Earth Grounds Coffee pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7d608ceb11ae@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Earth Grounds Coffee coffee and matcha pop-up at Boxi Park
+LOCATION:Boxi Park\, Orlando\, FL
+DESCRIPTION:Boxi Park's Before It's Gone pop-up for the week: Earth Grounds
+  Coffee with specialty coffee and matcha\, Dec 3 to 6.\nLikely\, not fully
+  confirmed.\nMore: https://matchamap.app/e/7d608ceb11ae/
+URL:https://matchamap.app/e/7d608ceb11ae/
+GEO:28.373189;-81.278165
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

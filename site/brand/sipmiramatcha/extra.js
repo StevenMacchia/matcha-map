@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"sipmiramatcha","upcoming":[{"id":"0d8fccb23e2e","day":"Friday, Dec 4","time":"6 PM","place":"San Antonio, TX","url":"/e/0d8fccb23e2e/","map":"/?event=0d8fccb23e2e"},{"id":"735a0581f5ec","day":"Friday, Dec 11","time":"10 AM–2 PM","place":"San Antonio, TX","url":"/e/735a0581f5ec/","map":"/?event=735a0581f5ec"}],"drinks":[],"price":null,"story":"📍 San Antonio, TX 👩🏻 Latina + Veteran Owned @marissasatx Government Hill | Closed Mondays & Tuesdays @pearlmarkets | Saturdays 9a-1p"});
+mmBrandExtra(null);

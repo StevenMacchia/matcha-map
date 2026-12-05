@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Alohamatchahawaii pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4be5047378f7@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART:20261205T210000Z
+DTEND:20261206T010000Z
+SUMMARY:Alohamatchahawaii matcha pop-up at The Ivy Hawaii Kai
+LOCATION:The Ivy Hawaii Kai\, 428 Kawaihae St\, Honolulu\, HI
+DESCRIPTION:HOME FOR THE HOLIDAYS\nMenu: hojicha\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/4be
+ 5047378f7/
+URL:https://matchamap.app/e/4be5047378f7/
+GEO:21.292903;-157.716650
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

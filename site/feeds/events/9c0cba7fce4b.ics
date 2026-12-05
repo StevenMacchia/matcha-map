@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kaphé Muna pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9c0cba7fce4b@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Kaphé Muna pop-up
+LOCATION:241 Third Ave\, San Diego\, CA
+DESCRIPTION:A little vlog/recap from a wonderful Sunday with unigvintage & 
+ theeclovery We’ll be back in Mira Mesa again on 12/12!\nMenu: pastry\nLi
+ kely\, not fully confirmed.\nMore: https://matchamap.app/e/9c0cba7fce4b/
+URL:https://matchamap.app/e/9c0cba7fce4b/
+GEO:32.643395;-117.080539
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

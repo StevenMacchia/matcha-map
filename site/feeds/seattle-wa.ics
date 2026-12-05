@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:84f921abc05d@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T162502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:Cafe Revy pop-up
@@ -23,8 +23,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2f2ca344f372@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T133050Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261205T180000Z
 DTEND:20261205T200000Z
 SUMMARY:Frolic Cafe at Pipe & Row
@@ -38,27 +38,56 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:a412fcbd00cd@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T180005Z
-DTSTART:20261205T190000Z
+UID:bd71738cb943@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART:20261205T180000Z
 DTEND:20261206T000000Z
-SUMMARY:Aveda x Sabz Matcha
+SUMMARY:Tsukime Matcha Bar pop-up at Hangar
+LOCATION:Hangar\, Seattle\, WA
+DESCRIPTION:A little surprise drop from Tsukime!\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/bd7
+ 1738cb943/
+URL:https://matchamap.app/e/bd71738cb943/
+GEO:47.546720;-122.316414
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:81b59e9847b3@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261205T190000Z
+DTEND:20261206T050000Z
+SUMMARY:Matcha Magic pop-up
 LOCATION:Seattle\, WA
-DESCRIPTION:Sabz Matcha and Aveda hold a collaboration pop-up at the Aveda 
- Store at Bellevue Square. The pop-up runs 11 AM-4 PM. A seasonal flavor is
-  planned for the December pop-up.\nMenu: berry sweet\, matcha afghani\, la
- vender fields\, pumpkin pie\, matcha vanille\nDetails not confirmed yet. C
- heck the brand's post before you go.\nMore: https://matchamap.app/e/a412fc
- bd00cd/
-URL:https://matchamap.app/e/a412fcbd00cd/
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/81b59e9847b3/
+URL:https://matchamap.app/e/81b59e9847b3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:6ba244bc5ec5@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART:20261205T200000Z
+DTEND:20261205T220000Z
+SUMMARY:The Hometeam pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Originally released in 1995 as part of the City Pack\, this cla
+ ssic returns in its Black and Dark Concord colorway\, inspired by Sacramen
+ to’s team colors.\nDetails not confirmed yet. Check the brand's post bef
+ ore you go.\nMore: https://matchamap.app/e/6ba244bc5ec5/
+URL:https://matchamap.app/e/6ba244bc5ec5/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:87295306f27e@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T162502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261205T200000Z
 DTEND:20261206T040000Z
 SUMMARY:Cafe 86 pop-up
@@ -72,8 +101,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:be9e39467d64@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T180005Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261205T200000Z
 DTEND:20261205T220000Z
 SUMMARY:Bakez & Cakez Sourdough Pop-Up
@@ -89,8 +118,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:35e2c5c18245@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T162502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Cafe Revy pop-up
@@ -103,9 +132,24 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:6d0b48bce1e4@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261206T190000Z
+DTEND:20261207T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/6d0b48bce1e4/
+URL:https://matchamap.app/e/6d0b48bce1e4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:9a83cdd3cac0@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T162502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261206T200000Z
 DTEND:20261207T040000Z
 SUMMARY:Cafe 86 pop-up
@@ -119,8 +163,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:976646e44f86@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T133050Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261212T180000Z
 DTEND:20261212T200000Z
 SUMMARY:Frolic Cafe at Pipe & Row
@@ -134,9 +178,39 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:16d96e17a7c7@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261212T190000Z
+DTEND:20261213T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/16d96e17a7c7/
+URL:https://matchamap.app/e/16d96e17a7c7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:493d0c0da557@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART:20261212T190000Z
+DTEND:20261213T000000Z
+SUMMARY:Cupids Matcha pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It's our last pop up of the year\nDetails not confirmed yet. Ch
+ eck the brand's post before you go.\nMore: https://matchamap.app/e/493d0c0
+ da557/
+URL:https://matchamap.app/e/493d0c0da557/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:0ee8a18059de@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T133050Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261212T200000Z
 DTEND:20261212T210000Z
 SUMMARY:Tsukime Matcha Bar at Occidental Flea Market
@@ -152,9 +226,24 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:46bb7ea8571e@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261213T190000Z
+DTEND:20261214T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/46bb7ea8571e/
+URL:https://matchamap.app/e/46bb7ea8571e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:6954c4d0bc19@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T180005Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
 DTSTART:20261213T220000Z
 DTEND:20261214T000000Z
 SUMMARY:Stories in Clay\, Matcha & Christmas Bells 🔔
@@ -167,9 +256,100 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:bb9b300aba79@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261219T020000Z
+DTEND:20261219T040000Z
+SUMMARY:Friday Night Chess at Nudibranch
+LOCATION:Nudibranch coffee\, 1400 12th Ave\, Seattle\, WA
+DESCRIPTION:**Friday night chess at Nudibranch**\nMenu: onigiri\, ube\, str
+ awberry matcha\, chocolate cookie\, cake\nPrice: free\nMore: https://match
+ amap.app/e/bb9b300aba79/
+URL:https://matchamap.app/e/bb9b300aba79/
+GEO:47.613068;-122.316620
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:f1cfe985d126@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261222T190000Z
+DTEND:20261223T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/f1cfe985d126/
+URL:https://matchamap.app/e/f1cfe985d126/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:74357c502273@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261223T190000Z
+DTEND:20261224T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/74357c502273/
+URL:https://matchamap.app/e/74357c502273/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:314ece058632@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261224T190000Z
+DTEND:20261225T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/314ece058632/
+URL:https://matchamap.app/e/314ece058632/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:469b8f81b8c2@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261225T190000Z
+DTEND:20261226T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/469b8f81b8c2/
+URL:https://matchamap.app/e/469b8f81b8c2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:f0200677495f@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261226T190000Z
+DTEND:20261227T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/f0200677495f/
+URL:https://matchamap.app/e/f0200677495f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:8a54f362e01f@matchamap-cu7.pages.dev
-DTSTAMP:20261204T181412Z
-LAST-MODIFIED:20261204T092502Z
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261204T232502Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Tsukime Matcha Bar pop-up at Hangar
@@ -178,6 +358,21 @@ DESCRIPTION:A few more cozy moments with you before the year ends!\nMenu: c
  hocolate\, hojicha\nDetails not confirmed yet. Check the brand's post befo
  re you go.\nMore: https://matchamap.app/e/8a54f362e01f/
 URL:https://matchamap.app/e/8a54f362e01f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:2921a459c3a1@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T062501Z
+DTSTART:20261227T190000Z
+DTEND:20261228T050000Z
+SUMMARY:Matcha Magic pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:It’s the most wonderful time of the year!\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/2921a459c3a1/
+URL:https://matchamap.app/e/2921a459c3a1/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

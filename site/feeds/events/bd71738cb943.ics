@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tsukime Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bd71738cb943@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T122501Z
+DTSTART:20261205T180000Z
+DTEND:20261206T000000Z
+SUMMARY:Tsukime Matcha Bar pop-up at Hangar
+LOCATION:Hangar\, Seattle\, WA
+DESCRIPTION:A little surprise drop from Tsukime!\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/bd7
+ 1738cb943/
+URL:https://matchamap.app/e/bd71738cb943/
+GEO:47.546720;-122.316414
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

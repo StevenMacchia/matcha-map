@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"howardbookstore","upcoming":[],"drinks":[],"price":null,"story":"You Know.🦬 Tag us in your Howard gear: #hufitcheck Hours: Mon-Fri 10AM-6PM, Sat 10AM-3PM, Sun CLOSED Shop Online!!"});

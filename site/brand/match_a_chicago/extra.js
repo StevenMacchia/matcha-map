@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"match_a_chicago","upcoming":[],"drinks":[],"price":null,"story":"\"Every Shade Finds Its Match\" • 1857 W Chicago Ave (West town) • 73 E Jackson Blvd. (The Loop) • Lakeview Coming soon."});
+mmBrandExtra({"v":1,"brand":"match_a_chicago","upcoming":[],"drinks":[],"price":null,"story":"\"Every Shade Finds Its Match\" • 1857 W Chicago Ave (West town) • 73 E Jackson Blvd. (The Loop) • 3715 N Halsted st. ( Boystown )"});

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Body by Lagree Society pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:23ece64ca538@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261205T150000Z
+DTEND:20261205T200000Z
+SUMMARY:Vietnamese coffee and matcha pop-up at Body by Lagree Society
+LOCATION:San Antonio\, TX
+DESCRIPTION:A Vietnamese coffee and matcha pop-up\, last chance for its sea
+ sonal Persimmon Matcha. The vendor's name is not readable from the hashtag
+  post.\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/23ece64ca538/
+URL:https://matchamap.app/e/23ece64ca538/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

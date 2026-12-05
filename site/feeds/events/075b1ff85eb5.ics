@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:075b1ff85eb5@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T052502Z
+DTSTART:20261210T010000Z
+DTEND:20261210T030000Z
+SUMMARY:Downtown Dallas\, Inc. pop-up at CultureMap City Rink
+LOCATION:Dallas\, TX
+DESCRIPTION:Holiday Movie Nights are taking over Main Street Garden Park!\n
+ Price: free\nDetails not confirmed yet. Check the brand's post before you 
+ go.\nMore: https://matchamap.app/e/075b1ff85eb5/
+URL:https://matchamap.app/e/075b1ff85eb5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

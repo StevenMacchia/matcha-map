@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:whisk'd pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cadf9a8c53b0@matchamap-cu7.pages.dev
+DTSTAMP:20261205T133725Z
+LAST-MODIFIED:20261205T133725Z
+DTSTART:20261212T160000Z
+DTEND:20261212T210000Z
+SUMMARY:Holiday Studio Popup
+LOCATION:Lorton\, VA
+DESCRIPTION:Hiraya x Stoneage present their first open studio popup at thei
+ r Lorton\, VA studio.\nDetails not confirmed yet. Check the brand's post b
+ efore you go.\nMore: https://matchamap.app/e/cadf9a8c53b0/
+URL:https://matchamap.app/e/cadf9a8c53b0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
