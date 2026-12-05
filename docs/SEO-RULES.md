@@ -56,7 +56,7 @@ First run, by hand: `node tools/seo-gate.js --baseline`. Without a state the gat
 
 ## Rule 4: no duplicates
 
-**Rule.** Titles are unique across all generated pages, meta descriptions are unique, and every page has exactly one canonical equal to its own URL under `https://matchamap.app`.
+**Rule.** Titles are unique across all generated pages, meta descriptions are unique, and every page has exactly one canonical equal to its own URL under `https://matchamap.app`. Since 2026-12-05 (docs/SEO-2026-12.md), a page that may be indexed also carries a description of at most 158 characters as read (`DESC_MAX`), and its `og:url`, when it has one, is its canonical. Event titles and indexable brand titles name the brand by its name before any "|" of an Instagram bio; event descriptions lead with the brand and the place, then the day and time, then the menu and price as they fit; weekend descriptions name as many brands as fit.
 
 **Enforced.** Where two pages could collide the generators separate them: two listed cities with one name in one state get a word of their slug in the label (`labelOf()` in `gen-pages.js`); empty-city leads and descriptions carry the city name and state; two brands with one name get their handle; two event pages with one title or description get the venue, the time, or the id's last six letters (`buildEventPages()`).
 

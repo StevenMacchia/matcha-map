@@ -967,8 +967,11 @@ export function buildSite(d) {
   // brand pages
   const KIND = { popup: "Matcha pop-up brand", cafe: "Cafe", venue: "Venue", organizer: "Event organizer", "tea-brand": "Tea brand", festival: "Festival" };
   const brandPages = [...brands.values()].sort((a, b) => a.slug.localeCompare(b.slug));
+  // the name a brand page's head carries: an indexable page (a pop-up on file) uses the name before any "|" of an Instagram bio
+  // ("Admari | Modern Tea Merchants" -> "Admari", 2026-12-05, docs/SEO-2026-12.md); a noindex page keeps its head as it was
+  const headName = (b) => (b.events.length > 0 ? String(b.name).split(/\s+[|•·]\s+/)[0].trim() || b.name : b.name);
   const brandNames = new Map();
-  for (const b of brandPages) brandNames.set(norm(b.name), (brandNames.get(norm(b.name)) || 0) + 1);
+  for (const b of brandPages) brandNames.set(norm(headName(b)), (brandNames.get(norm(headName(b))) || 0) + 1);
   const brandCity = {}; // slug -> "st/city slug" of its home city page: where a removed brand page is sent
   for (const b of brandPages) {
     const ups = b.events.filter((x) => x.up).sort((a, c) => Date.parse(a.e.start) - Date.parse(c.e.start));
@@ -1000,9 +1003,11 @@ export function buildSite(d) {
     if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${cards(ups)}\n</ul></section>\n`;
     if (past.length) body += `<section><h2>Past pop-ups kept on file</h2>\n<ul class="pg-list">\n${cards(past)}\n</ul></section>\n`;
     body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(b.name)} has posted publicly. Everything here belongs to ${esc(b.name)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
-    const tag = brandNames.get(norm(b.name)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
-    const title = `${b.name}${tag} matcha pop-ups: dates and places`;
-    const desc = `${b.name}${tag}${home ? ", " + home : ""}: ${ups.length ? plural(ups.length, "upcoming matcha pop-up") : "no upcoming pop-ups posted right now"}. Dates, places and links on Matcha Map.`.slice(0, 154);
+    const hn = headName(b);
+    const tag = brandNames.get(norm(hn)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
+    const title = `${hn}${tag} matcha pop-ups: dates and places`;
+    const descText = `${hn}${tag}${home ? ", " + home : ""}: ${ups.length ? plural(ups.length, "upcoming matcha pop-up") : "no upcoming pop-ups posted right now"}. Dates, places and links on Matcha Map.`;
+    const desc = indexable ? clip(descText, 158) : descText.slice(0, 154); // an indexable page's description ends on a whole word
     const canonical = `${SITE_URL}/brand/${b.slug}/`;
     const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Matcha Map", item: SITE_URL + "/" },

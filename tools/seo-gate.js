@@ -19,6 +19,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const FAQ_SHARE = 0.05; // rule 5: no FAQ answer on more than 5% of indexable pages
 export const PACE_LIMIT = PACE_ADMIT; // rule 9: the generator's cap on newly indexable city pages per run; the gate only reports against it
 export const FILE_LIMIT = 50000; // rule 6: URLs per sitemap file
+export const DESC_MAX = 158; // rule 4: the longest description an indexable page may carry, in characters as read
+const unesc = (s) => String(s).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 // rule 8: the top of each tree and a page inside it
 const PROTECTED = ["/", "/city/", "/state/", "/weekend/", "/e/", "/brand/", "/world/", "/world/gb/london/", "/city/nc/raleigh/", "/state/nc/", "/weekend/raleigh-nc/", "/e/abc123def456/", "/brand/moonbee/"];
 const TREES = ["city", "state", "brand", "e", "weekend", "world"];
@@ -151,9 +153,17 @@ function rule4(ctx) {
     else if (p.canonicals[0] !== want) bad.push(`${p.key}: canonical ${p.canonicals[0]}, expected ${want}`);
     if (p.title == null) bad.push(`${p.key}: no title`);
     if (p.desc == null) bad.push(`${p.key}: no meta description`);
+    // since 2026-12-05 (docs/SEO-2026-12.md), on a page that may be indexed: a description of at most DESC_MAX characters as read, and
+    // an og:url, when the page has one, equal to the canonical
+    if (!p.noindex) {
+      const d = unesc(p.desc || "");
+      if (d.length > DESC_MAX) bad.push(`${p.key}: description is ${d.length} characters, the limit is ${DESC_MAX}`);
+      const og = attr(p.html, /<meta property="og:url" content="([^"]*)"/);
+      if (og != null && og !== want) bad.push(`${p.key}: og:url ${og}, expected ${want}`);
+    }
   }
   for (const [what, m] of [["title", titles], ["description", descs]]) for (const [k, keys] of m) if (keys.length > 1) bad.push(`${what} "${k.slice(0, 60)}" on ${keys.length} pages: ${sample(keys, 3).join(", ")}`);
-  return { ok: !bad.length, examples: bad, msg: `${num(ctx.pages.length)} pages: titles, descriptions and canonicals clean` };
+  return { ok: !bad.length, examples: bad, msg: `${num(ctx.pages.length)} pages: titles, descriptions and canonicals clean; indexable descriptions within ${DESC_MAX} characters, og:url canonical` };
 }
 
 function rule5(ctx) {

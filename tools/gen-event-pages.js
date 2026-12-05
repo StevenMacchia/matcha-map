@@ -120,21 +120,29 @@ export function moreHtml(e, x) {
 
 // card: extra context for cardHtml ({ art, brands, events, now }); base, page layout and links are set here.
 // tag: { title, desc } suffixes for the rare pop-up whose title or description another page repeats (docs/SEO-RULES.md, rule 4).
+// The title leads with the brand (its name before any "|" of an Instagram bio, 2026-12-05), then the day and the town.
 export function eventTitle(e, sources = new Map()) {
   const place = [e.city, e.state].filter(Boolean).join(", ");
-  return `${brandNameOf(e, sources)} matcha pop-up, ${shortDayOf(e, e.tz || "America/New_York")}, ${e.city || place}`;
+  return `${shortName(brandNameOf(e, sources))} matcha pop-up, ${shortDayOf(e, e.tz || "America/New_York")}, ${e.city || place}`;
+}
+// The description, at most 158 characters with any uniqueness tag (docs/SEO-2026-12.md): the brand and the place, the day and time,
+// then the menu and the price as posted while they fit. Before 2026-12-05 it was the day, the place, menu and price cut at 280.
+export const DESC_MAX = 158;
+export function eventDesc(e, { brand, day, time, room = DESC_MAX }) {
+  const place = [e.city, e.state].filter(Boolean).join(", "), v = venueOf(e);
+  const at = isApprox(e) ? `in ${place || "town"} (place not posted yet)` : v ? `at ${[v, place].filter(Boolean).join(", ")}` : e.address ? `at ${[e.address, place].filter(Boolean).join(", ")}` : `in ${place || "town"}`;
+  let s = cut(`${shortName(brand)} ${e.kind === "class" ? "matcha class" : "matcha pop-up"} ${at}. ${day}, ${e.all_day ? "all day" : time}.`, room);
+  const menu = (Array.isArray(e.menu) ? e.menu : []).filter((m) => typeof m === "string" && m.trim()).map((m) => m.replace(/\s+/g, " ").trim());
+  for (let n = Math.min(5, menu.length); n > 0; n--) { const t = `${s} Menu: ${menu.slice(0, n).join(", ")}.`; if (t.length <= room) { s = t; break; } }
+  if (e.price) { const t = `${s} Price: ${String(e.price).replace(/\s+/g, " ").trim().replace(/\.$/, "")}.`; if (t.length <= room) s = t; }
+  return s;
 }
 export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "" } = {}) {
   const brand = brandNameOf(e, sources);
-  const place = [e.city, e.state].filter(Boolean).join(", ");
   const day = dayLabel(dayKey(Date.parse(e.start), e.tz || "America/New_York"));
   const time = timeText(e, e.tz);
   const title = eventTitle(e, sources) + (tag.title || "");
-  const where = isApprox(e) ? `${place} (place not posted yet)` : [e.venue, e.address, place].filter(Boolean).join(", ");
-  const bits = [`${day}, ${e.all_day ? "all day" : time}`, where];
-  if (e.menu && e.menu.length) bits.push(`Menu: ${e.menu.slice(0, 5).join(", ")}`);
-  if (e.price) bits.push(`Price: ${e.price}`);
-  const desc = bits.join(". ").slice(0, 280) + (tag.desc || "");
+  const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length }) + (tag.desc || "");
   const canonical = `${SITE_URL}/e/${e.id}/`;
   const img = ogImage(e, { hasArt });
   const s = sources.get(e.source_id) || {};
@@ -219,7 +227,7 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   };
   const tTitle = bump(listed, (e) => eventTitle(e, srcById), (e) => [e.venue ? ` at ${e.venue}` : "", ` (${timeText(e, e.tz)})`, ` (${e.id.slice(-6)})`]);
   const descOf = (e) => eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id) } }).match(/<meta name="description" content="([^"]*)"/)[1];
-  const tDesc = bump(listed, descOf, (e) => [`. Ref ${e.id.slice(-6)}`]);
+  const tDesc = bump(listed, descOf, (e) => [` Ref ${e.id.slice(-6)}.`]);
   for (const e of listed) {
     const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx) });
     const key = `e/${e.id}`, computed = newestDay([e], cap || now.toISOString().slice(0, 10));

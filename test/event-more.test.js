@@ -72,3 +72,14 @@ test("the stamp: a picture's re-signed query and the data-near parts keep the la
   assert.notEqual(hash12(html), hash12(hashInput(html)));
   assert.equal(stampOf({ key: "e/x", html, computed: "2026-12-05", prev: { "e/x": [hash12(html), "2026-11-30"] } })[1], "2026-11-30");
 });
+
+test("the event page head: the title leads with the brand's name before any bio bar; the description leads with brand and place and stays within 158 characters", async () => {
+  const { eventTitle, eventDesc, DESC_MAX } = await import("../tools/gen-event-pages.js");
+  const e = ev({ brand: "Cookbook Courtyard | DC Events & Food Community", menu: ["strawberry matcha latte", "hojicha", "ube matcha cloud", "black sesame latte", "yuzu matcha tonic", "sixth drink"], price: "$7 to $9" });
+  assert.match(eventTitle(e), /^Cookbook Courtyard matcha pop-up, Sat Dec 5, Raleigh$/);
+  const d = eventDesc(e, { brand: e.brand, day: "Saturday, Dec 5", time: "10 AM–2 PM" });
+  assert.ok(d.length <= DESC_MAX, `${d.length}: ${d}`);
+  assert.match(d, /^Cookbook Courtyard matcha pop-up at Bean Shop, Raleigh, NC\. Saturday, Dec 5, 10 AM–2 PM\. Menu: /);
+  const long = eventDesc(ev({ venue: "A Very Long Venue Name ".repeat(8).trim() }), { brand: "Moonbee", day: "Saturday, Dec 5", time: "10 AM–2 PM", room: 140 });
+  assert.ok(long.length <= 140 && long.endsWith("…"), long);
+});

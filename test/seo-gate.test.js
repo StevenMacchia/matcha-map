@@ -165,6 +165,11 @@ test("rule 4: titles and descriptions are unique and every page has exactly one 
   assert.match(r4({ "city/nc/cary": { ld: '<link rel="canonical" href="https://matchamap.app/city/nc/cary/">\n' } }).examples[0], /2 canonical links/);
   const none = r4({ "city/nc/cary": { canonical: null } });
   assert.equal(none.ok, false);
+  // since 2026-12-05: an indexable page's description stays within 158 characters as read, and its og:url, when present, is its canonical
+  assert.match(r4({ "city/nc/cary": { desc: "x".repeat(150) + " &amp; more!!" } }).examples[0], /city\/nc\/cary: description is 159 characters, the limit is 158/);
+  assert.equal(r4({ "city/nc/cary": { desc: "x".repeat(150) + " &amp; more!" } }).ok, true, "158 as read");
+  assert.equal(r4({ "city/nc/quietton": { desc: "x".repeat(200) } }).ok, true, "a noindex page is not held to it");
+  assert.match(r4({ "city/nc/cary": { ld: `<meta property="og:url" content="${SITE_URL}/city/nc/raleigh/">\n` } }).examples[0], /city\/nc\/cary: og:url .*raleigh.*, expected .*\/city\/nc\/cary\//);
 }));
 
 // ---- rule 5 ----
