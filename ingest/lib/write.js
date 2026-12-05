@@ -14,7 +14,7 @@ import { normCountry, countryOf } from "./country.js";
 import { STATES as US_STATES } from "./tz.js";
 import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
-import { readerOf, markValidated } from "./validated.js";
+import { readerOf, markValidated, MENTION } from "./validated.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -184,9 +184,10 @@ export function keepEvent(e, { sourceIds = null } = {}) {
   if (isPseudoId(e.source_id) && !judge(e).keep) return false;
   // Any find that is not a source of its own (watch-list accounts, hashtag finds, review items) needs a matcha signal in brand or text.
   // A source in data/sources.json is a brand record (kind popup, category matcha) and is the signal itself.
-  // An Instagram mention (via "mention", ingest/mentions.js): the account tagged @matchamap.app in its own story or post, which is the signal;
-  // a story flyer often prints no matcha word, and without this the next watch run would clean the event silently.
-  const tagged = e.via === "mention";
+  // A picture sent to the map on purpose (ingest/mentions.js: a mention of @matchamap.app, a direct message, the site's flyer form, a tray
+  // screenshot of a roster account's story): the sending is the signal; a story flyer often prints no matcha word, and without this the
+  // next watch run would clean the event silently.
+  const tagged = MENTION.has(e.via);
   if (sourceIds && !tagged && !isPseudoId(e.source_id) && !sourceIds.has(e.source_id) && !hasSignal(e.brand, e.title, e.description, e.venue, (e.menu || []).join(" "))) return false;
   if (!e.state && countryOf(e) === "US") return false; // no state, no place on the map (the schema needs one); outside the US a country and a city are enough
   // A US row's state must be a US state (or DC): "London, England" filed as US (a US organizer's calendar abroad, 2026-12-05) is a place

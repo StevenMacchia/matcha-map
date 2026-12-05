@@ -39,10 +39,12 @@ export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);
 export const HASHTAG = new Set(["hashtag"]);
 export const SEARCH = new Set(["social-search", "brave", "reddit", "mastodon", "bluesky"]);
-// An Instagram mention of @matchamap.app (ingest/mentions.js, docs/STORY-MENTIONS.md): the account's own story or post, read through the
-// webhook and the Graph API, or a screenshot of that story read by the same reader. Its class is what printed the date: the picture
-// (read_from.date_on "flyer": image, branch b) or the words (caption, branch a).
-export const MENTION = new Set(["mention"]);
+// A picture that came to us through one of the doors of ingest/mentions.js (docs/STORY-MENTIONS.md): an Instagram mention of
+// @matchamap.app (the account's own story or post, read through the webhook and the Graph API, or a screenshot of that story), a picture
+// or share sent by direct message ("dm"), a flyer sent through the site's form ("intake"), or a story screenshot from the tray ("tray").
+// Its class is what printed the date: the picture (read_from.date_on "flyer": image, branch b) or the words (caption, branch a). The
+// evidence rules are the same for every door: a printed date and place, else unconfirmed with the reason.
+export const MENTION = new Set(["mention", "dm", "intake", "tray"]);
 export const mentionClass = (e) => (e && e.read_from && e.read_from.date_on === "flyer" ? "image" : "caption");
 
 // Hosts whose pages are social posts or bio pages, never a publisher's page.

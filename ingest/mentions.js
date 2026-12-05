@@ -28,10 +28,13 @@ import "./lib/env.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createPostOcr } from "./lib/ocr.js";
+import crypto from "node:crypto";
+import { createPostOcr, getImage } from "./lib/ocr.js";
 import { processItems, finalize } from "./lib/pipeline.js";
 import { createGeocoder } from "./lib/geocode.js";
-import { holdForReview } from "./lib/write.js";
+import { holdForReview, readEvents } from "./lib/write.js";
+import { splitStory, createHeaderReader, matchAccount } from "./lib/screenshot.js";
+import { mentionId } from "../functions/_lib/mentions.js";
 import { HOLD } from "./lib/validate.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { graph, creds, createRate, BASE, Stop, OWN_HANDLE } from "./adapters/instagram-graph.js";
@@ -53,9 +56,21 @@ export const STORY_FIELDS = "from,story";
 export const MEDIA_FIELDS = "caption,media_type,media_url,timestamp,username";
 export const UNKNOWN_HOLD = "mention by an account not on the roster or watch list, with no matcha word on the picture or caption";
 export const NO_STATE = "the picture prints no place we can put on the map (no state)";
+export const NO_OWNER = "no account to credit: the picture shows no story header and the sender is not a known account";
+// The doors into this one reader (docs/STORY-MENTIONS.md): the event's via, the roster's how_found and the watch list's found_via for a new
+// account, and the words read_from.owner carries.
+export const DOORS = {
+  mention: { how: "mention", owner: () => "the account's own story (it tagged @matchamap.app)" },
+  dm: { how: "dm", owner: () => "sent to @matchamap.app by direct message" },
+  intake: { how: "intake", owner: (name) => `sent through matchamap.app/add/${name ? ` (${name})` : ""}`.slice(0, 80) },
+  tray: { how: "tray", owner: (name) => `tray screenshot ${name || ""}`.trim().slice(0, 80) },
+};
+export const IMAGE_EXT = /\.(png|jpe?g|webp|heic|heif|gif|avif)$/i;
+const profilePage = (h) => `https://www.instagram.com/${encodeURIComponent(h)}/`;
+const sha256 = (b) => crypto.createHash("sha256").update(b).digest("hex");
 
 const ymd = (iso) => String(iso || "").slice(0, 10);
-const idOf = (m) => (m.kind === "story" ? `story:${m.mid || m.media_url || ""}` : `${m.kind}:${m.media_id}${m.comment_id ? `/${m.comment_id}` : ""}`);
+const idOf = mentionId; // one definition with the receiver (functions/_lib/mentions.js): story, dm (message id and attachment), caption, comment
 const storiesPage = (h) => `https://www.instagram.com/stories/${encodeURIComponent(h)}/`;
 
 // ---- the queue (functions/api/mentions.js) ----------------------------------------------------------------------------------------------------
@@ -89,6 +104,12 @@ export async function storyFacts(mid, token, { rate, http = fetch }) {
   const link = typeof j.story?.mention?.link === "string" ? j.story.mention.link : null;
   return { handle: j.from?.username ? String(j.from.username).toLowerCase() : handleFromStoryLink(link), link };
 }
+// A direct message's sender -> handle or null (the Conversations API's from field; see storyFacts on what is confirmed).
+export async function senderOf(mid, token, { rate, http = fetch }) {
+  const j = await graph(`${BASE}/${encodeURIComponent(mid)}?fields=from&access_token=${token}`, rate, http);
+  return j.from?.username ? String(j.from.username).toLowerCase() : null;
+}
+export const DM_VIDEO = new Set(["video", "reel", "ig_reel"]);
 // A caption mention's post -> its fields (mentioned_media on our business account).
 export async function mentionedMedia(mediaId, c, { rate, http = fetch }) {
   const j = await graph(`${BASE}/${c.id}?fields=${encodeURIComponent(`mentioned_media.media_id(${mediaId}){${MEDIA_FIELDS}}`)}&access_token=${c.token}`, rate, http);
@@ -112,9 +133,9 @@ export function resolveAccount(handle, { sources = [], wl = { accounts: [] }, ro
 // ---- one picture through the watch's path -----------------------------------------------------------------------------------------------------
 // item: a RawItem ({source_url, text, published_at, handle, media_type, image_url}); ctx: {postOcr, now, manual, known}.
 // -> {candidates, read: what the picture gave, why: the reason when nothing is written}
-export async function readItem(item, source, { postOcr, now = new Date(), manual = false, known = true } = {}) {
-  const raw = { ...item, via: "mention", posts: { instagram: item.source_url } };
-  await postOcr.apply([raw], source, { from: `mention:${raw.handle}` });
+export async function readItem(item, source, { postOcr, now = new Date(), manual = false, known = true, via = "mention", owner = null } = {}) {
+  const raw = { ...item, via, posts: { instagram: item.source_url } };
+  await postOcr.apply([raw], source, { from: `${via}:${raw.handle}` });
   const stage = raw.ocr_stage || null;
   if (!stage) return { candidates: [], read: null, why: "the picture could not be read (not an image, gone, or the reader is not installed)" };
   if (!stage.date && !findAnyDate(raw)) return { candidates: [], read: stage, why: "no date printed on the picture" };
@@ -124,8 +145,8 @@ export async function readItem(item, source, { postOcr, now = new Date(), manual
   const out = candidates.map((c0) => {
     // image and image_url stay empty: the story's picture address dies with the story, and a Meta picture is never copied to the site
     // (finalize's image download would otherwise fetch it into site/img).
-    const c = { ...c0, via: "mention", image_url: null, image: null, source_url: raw.source_url, evidence: [...new Set([...(c0.evidence || []), raw.source_url])] };
-    c.read_from = { ...(c.read_from || {}), owner: manual ? "a screenshot of the account's own story, read by hand" : "the account's own story (it tagged @matchamap.app)" };
+    const c = { ...c0, via, image_url: null, image: null, source_url: raw.source_url, evidence: [...new Set([...(c0.evidence || []), raw.source_url].filter(Boolean))] };
+    c.read_from = { ...(c.read_from || {}), owner: owner || (manual ? "a screenshot of the account's own story, read by hand" : DOORS[via]?.owner() || via) };
     if (!matcha) return unvalidate(c, UNKNOWN_HOLD);
     // A screenshot is a hand proof: the same checks as the story itself (a printed date and place), filed as manual with the flyer's row.
     if (manual && c.validated_by === "ocr") return { ...c, validated_by: "manual" };
@@ -134,6 +155,51 @@ export async function readItem(item, source, { postOcr, now = new Date(), manual
   return { candidates: out, read: stage, why: null };
 }
 const findAnyDate = (raw) => raw.validation === "ocr" || /\d/.test(String(raw.text || ""));
+
+// ---- a picture from a person: the tray, a direct message, the site's flyer form --------------------------------------------------------------
+// One reader per run: the flyer OCR (createPostOcr) is handed each picture's bytes under a made-up address (pics), and story headers get
+// their own OCR worker. close() ends both.
+export function createReader({ imageHttp = fetch, makeOcr, headerReader = null, now = new Date() } = {}) {
+  const pics = new Map();
+  const http = async (url, opts) => {
+    const b = pics.get(url);
+    if (!b) return imageHttp(url, opts);
+    return { ok: true, status: 200, headers: new Map(), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) };
+  };
+  const postOcr = createPostOcr({ http, now: () => now, ...(makeOcr ? { makeOcr } : {}), limits: { idleMs: 50 } });
+  const header = headerReader || createHeaderReader();
+  return { pics, postOcr, header, async close() { await postOcr.close(); await header.close(); } };
+}
+
+// bytes (one picture, in memory) -> { header, account: {handle, by, on}, posted, item, source, known, noOwner, result }.
+//   A phone-shaped picture is read as a story screenshot: the header's handle (matched against sources, watch list and roster: exact, loose,
+//   name) is the account, its age dates the story (takenAt minus the age; relative days on the flyer are read against that), and only the
+//   story picture goes to the flyer reader. Anything else is read whole.
+//   With no header, hint (the form's handle, a direct message's sender) is the account when hintTrusted, or when it is a known account.
+//   With no account at all the reading is still made, and goes to the review folder with NO_OWNER: a pop-up is never credited to whoever
+//   happened to send it.
+// The event's source is url when given, else the account's stories page (a story header) or profile page; the file name goes in
+// read_from.owner. The picture is never written anywhere.
+export async function readPicture(bytes, { name = "", takenAt = Date.now(), via = "tray", hint = null, hintTrusted = false, url = null, caption = "", state, reader, now = new Date() } = {}) {
+  let split;
+  try { split = await splitStory(bytes); } catch { return { header: null, account: null, posted: null, result: { candidates: [], read: null, why: "not a picture the reader can open" } }; }
+  const header = split.story ? await reader.header.read(split.header).catch(() => null) : null;
+  const m = header ? matchAccount(header.handle, state) : null;
+  let handle = m?.handle || header?.handle || null, by = m?.by || (header ? "story header, not on file" : null);
+  const h0 = hint ? String(hint).replace(/^@/, "").toLowerCase() : null;
+  if (!handle && h0 && (hintTrusted || resolveAccount(h0, state).known)) { handle = h0; by = via === "dm" ? "the sender" : "given with the picture"; }
+  const noOwner = !handle;
+  const { source, known, on } = resolveAccount(handle || "unknown", state);
+  const posted = new Date(Number(new Date(takenAt)) - (header?.age_ms || 0)).toISOString();
+  const link = url || (handle ? (header ? storiesPage(handle) : profilePage(handle)) : "");
+  const key = `https://matchamap.invalid/${via}/${crypto.randomUUID()}`;
+  reader.pics.set(key, split.story && header ? split.flyer : Buffer.from(bytes));
+  const item = { source_url: link, text: String(caption || ""), published_at: posted, handle: handle || null, media_type: "IMAGE", image_url: key };
+  let result;
+  try { result = await readItem(item, noOwner ? { ...source, brand: "Unknown", instagram: null } : source, { postOcr: reader.postOcr, now, via, known, owner: DOORS[via].owner(name) }); } finally { reader.pics.delete(key); }
+  if (noOwner) result = { ...result, candidates: result.candidates.map((c) => ({ ...c, _review: NO_OWNER })) };
+  return { header, account: handle ? { handle, by, on } : null, posted, item, source, known, noOwner, result };
+}
 function unvalidate(c, reason) {
   const o = { ...c, hold: reason };
   delete o.validated_by; delete o.validated_from; delete o.validated_quote;
@@ -143,10 +209,12 @@ function unvalidate(c, reason) {
 // ---- writing ---------------------------------------------------------------------------------------------------------------------------------
 // The candidates of a run -> data/events.json through finalize (geocode, merge, the publish gate, review folder), except a dated reading
 // with no state, which the writer cannot place (keepEvent needs a state for a US row): it goes to the review folder with its reason.
+// A candidate marked _review (no account to credit) goes to the review folder too, with that reason, and never to data/events.json.
+export const reviewReason = (c) => c._review || (c.hold ? `${c.hold}; ${NO_STATE}` : NO_STATE);
 export async function writeCandidates(candidates, { now = new Date(), geocoder, dry = false } = {}) {
-  const placeable = candidates.filter((c) => c.state || (c.country && c.country !== "US"));
+  const placeable = candidates.filter((c) => !c._review && (c.state || (c.country && c.country !== "US")));
   const noState = candidates.filter((c) => !placeable.includes(c));
-  if (noState.length && !dry) holdForReview(noState.map((c) => ({ event: { ...c, id: c.id || `${c.handle}-${ymd(c.start)}` }, reason: c.hold ? `${c.hold}; ${NO_STATE}` : NO_STATE })), { now });
+  if (noState.length && !dry) holdForReview(noState.map((c) => ({ event: { ...c, id: c.id || `${c.handle || "unknown"}-${ymd(c.start)}` }, reason: reviewReason(c) })), { now });
   if (!placeable.length) return { written: [], noState, merged: null };
   const { merged, final } = await finalize(placeable, { now, geocoder, fetcher: null, liveSourceIds: [], dry });
   const byId = new Map(merged.events.map((e) => [e.id, e]));
@@ -159,9 +227,12 @@ export function outcomeOf(r) {
   const ev = r.events || [];
   if (!ev.length) return { outcome: "not written", reason: "no event came out of the reading" };
   if (ev.every((e) => e.gone)) return { outcome: "not written", reason: "the writer's rules left it out (see the run log)" };
-  if (ev.some((e) => e.validated_by)) return { outcome: "written", reason: `validated by ${ev.find((e) => e.validated_by).validated_by}` };
-  if (ev.some((e) => e.review)) return { outcome: "held for review", reason: ev.find((e) => e.review).reason };
-  return { outcome: "written unconfirmed", reason: ev.find((e) => e.hold)?.hold || HOLD.noValidator };
+  const kept = ev.filter((e) => !e.gone && !e.review);
+  // An event already on file (the same story screenshotted twice, or read before by another door): merged into it, like the apply path.
+  const merged = kept.length && r.before && kept.every((e) => r.before.has(e.id)) ? `already on file, merged (${kept.map((e) => e.id).join(", ")}); ` : "";
+  if (kept.some((e) => e.validated_by)) return { outcome: merged ? "merged" : "written", reason: `${merged}validated by ${kept.find((e) => e.validated_by).validated_by}` };
+  if (ev.some((e) => e.review) && !kept.length) return { outcome: "held for review", reason: ev.find((e) => e.review).reason };
+  return { outcome: merged ? "merged" : "written unconfirmed", reason: `${merged}${kept.find((e) => e.hold)?.hold || HOLD.noValidator}` };
 }
 
 // ---- the ledger, the watch list and the roster -------------------------------------------------------------------------------------------------
@@ -178,15 +249,17 @@ export function addToLedger(l, row) {
 }
 export const seen = (l, id) => l.mentions.some((m) => m.id === id && m.outcome !== "waiting");
 
-// A new account: on the watch list as a candidate (its first Graph read is due at once) and on the roster as how_found "mention".
-export function addAccount(handle, { wl, roster, link, brand = null, city = null, state = null, now = new Date() }) {
+// A new account: on the watch list as a candidate (its first Graph read is due at once) and on the roster, how_found and found_via the door
+// it came through (mention, dm, intake, tray).
+const NOTES = { mention: "tagged @matchamap.app on Instagram", dm: "a flyer of theirs was sent to @matchamap.app by direct message", intake: "a flyer of theirs was sent through matchamap.app/add/", tray: "found in a story screenshot (the tray)" };
+export function addAccount(handle, { wl, roster, link, brand = null, city = null, state = null, now = new Date(), how = "mention" }) {
   const added = { watch: false, roster: false };
   if (!handle || OWN_HANDLE.test(handle)) return added;
-  const note = "tagged @matchamap.app on Instagram";
-  if (wlib.addCandidate(wl, { handle, found_via: "mention", found_from: link || "instagram mention", notes: note, ...(city && state ? { city, state, place_from: "event" } : {}) }, now)) added.watch = true;
+  const note = NOTES[how] || NOTES.mention;
+  if (wlib.addCandidate(wl, { handle, found_via: how, found_from: link || `instagram ${how}`, notes: note, ...(city && state ? { city, state, place_from: "event" } : {}) }, now)) added.watch = true;
   const key = R.keyOf(handle);
   if (!roster.accounts.some((r) => r.handle === key)) {
-    const row = R.newRow({ handle: key, name: brand || key, platform: "instagram", how_found: "mention", found_from: link || "instagram mention", city, state, notes: note, status: "candidate" }, now);
+    const row = R.newRow({ handle: key, name: brand || key, platform: "instagram", how_found: how, found_from: link || `instagram ${how}`, city, state, notes: note, status: "candidate" }, now);
     const at = roster.accounts.findIndex((r) => r.handle > key);
     roster.accounts.splice(at < 0 ? roster.accounts.length : at, 0, row);
     added.roster = true;
@@ -199,21 +272,25 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8"))
 export function loadState() { return { sources: readJson("data/sources.json", []), wl: wlib.load(), roster: loadRoster() }; }
 
 // The shared tail of both paths: write, then the ledger, watch list and roster rows. readings: [{row, item, source, known, result}].
-async function settle(readings, { now, geocoder, dry, state, log }) {
+// The place an event prints, in one short phrase.
+export const placeOf = (e) => (e ? [e.venue, e.address, [e.city, e.state].filter(Boolean).join(" ")].filter((s) => String(s || "").trim()).join(", ") : "");
+async function settle(readings, { now, geocoder, dry, state, log, quiet = false }) {
   const all = readings.flatMap((x) => x.result.candidates.map((c) => ({ ...c, _mention: x.row.id })));
+  const before = all.length ? new Set(readEvents().map((e) => e.id)) : new Set();
   const w = all.length ? await writeCandidates(all, { now, geocoder, dry }) : { written: [], noState: [] };
   const ledger = loadLedger();
   for (const x of readings) {
     const evs = [
       ...w.written.filter((e) => e._mention === x.row.id || all.some((c) => c._mention === x.row.id && c.id === e.id)),
-      ...w.noState.filter((c) => c._mention === x.row.id).map((c) => ({ ...c, review: true, reason: c.hold ? `${c.hold}; ${NO_STATE}` : NO_STATE })),
+      ...w.noState.filter((c) => c._mention === x.row.id).map((c) => ({ ...c, review: true, reason: reviewReason(c) })),
     ];
-    const o = outcomeOf({ why: x.result.why, events: evs });
-    const ev = evs.find((e) => !e.gone && !e.review);
-    Object.assign(x.row, o, { events: evs.filter((e) => !e.gone && !e.review).map((e) => e.id), read: x.result.read ? Object.keys(x.result.read).filter((k) => x.result.read[k] === true) : [] });
-    if (x.handle && !x.known) Object.assign(x.row, { added: addAccount(x.handle, { wl: state.wl, roster: state.roster, link: x.item?.source_url, brand: x.source?.brand !== x.handle ? x.source?.brand : null, city: ev?.city || null, state: ev?.state || null, now }) });
+    const o = outcomeOf({ why: x.result.why, events: evs, before });
+    const ev = evs.find((e) => !e.gone && !e.review) || evs.find((e) => e.review) || null;
+    Object.assign(x.row, o, { events: evs.filter((e) => !e.gone && !e.review).map((e) => e.id), date: ev ? ymd(ev.start) : null, place: placeOf(ev) || null, read: x.result.read ? Object.keys(x.result.read).filter((k) => x.result.read[k] === true) : [] });
+    if (x.handle && !x.known && !x.noOwner) Object.assign(x.row, { added: addAccount(x.handle, { wl: state.wl, roster: state.roster, link: x.item?.source_url, brand: x.source?.brand !== x.handle ? x.source?.brand : null, city: ev?.city || null, state: ev?.state || null, now, how: DOORS[x.via || "mention"]?.how || "mention" }) });
+    for (const id of x.row.events) before.add(id); // a later picture of the same story in this run merges into it
     addToLedger(ledger, x.row);
-    log(`${x.row.id.slice(0, 60)} @${x.handle || "?"}: ${o.outcome} (${o.reason})${x.row.events.length ? ` -> ${x.row.events.join(", ")}` : ""}`);
+    if (!quiet) log(`${x.row.id.slice(0, 60)} @${x.handle || "?"}: ${o.outcome} (${o.reason})${x.row.events.length ? ` -> ${x.row.events.join(", ")}` : ""}`);
   }
   if (!dry) {
     saveLedger(ledger, { now });
@@ -224,7 +301,7 @@ async function settle(readings, { now, geocoder, dry, state, log }) {
 }
 
 // The webhook path. deps (tests): http (the queue and Graph), imageHttp (story pictures), makeOcr, geocoder, state.
-export async function runWebhook({ env = process.env, now = new Date(), dry = false, http = fetch, imageHttp = fetch, makeOcr, geocoder = null, rate = null, state = null, log = info } = {}) {
+export async function runWebhook({ env = process.env, now = new Date(), dry = false, http = fetch, imageHttp = fetch, makeOcr, headerReader = null, geocoder = null, rate = null, state = null, log = info } = {}) {
   const baseUrl = env.INTAKE_URL, token = env.INTAKE_TOKEN;
   if (!baseUrl || !token) { log("mentions: off (set INTAKE_URL and INTAKE_TOKEN; docs/STORY-MENTIONS.md)"); return { off: true, readings: [] }; }
   const records = await pullPending({ baseUrl, token, http });
@@ -234,7 +311,8 @@ export async function runWebhook({ env = process.env, now = new Date(), dry = fa
   const rate0 = rate || createRate();
   let spent = 0;
   const budget = { take: (o) => (spent < RUN_CALLS && rate0.take(o) ? (spent++, true) : false), now: rate0.now, ready: rate0.ready, stop: rate0.stop, stopWhy: rate0.stopWhy, cooldownUntil: rate0.cooldownUntil, cooldownWhy: rate0.cooldownWhy, usageHold: rate0.usageHold, noteUsage: rate0.noteUsage, noteBuc: rate0.noteBuc, noteAnswer: rate0.noteAnswer, seq: rate0.seq };
-  const postOcr = createPostOcr({ http: imageHttp, now: () => now, ...(makeOcr ? { makeOcr } : {}), limits: { idleMs: 50 } });
+  const reader = createReader({ imageHttp, makeOcr, headerReader, now });
+  const postOcr = reader.postOcr;
   const ledger = loadLedger();
   let ptoken; // undefined: not asked yet
   const readings = [], done = new Map(); // record id -> every mention settled (true) or one still waiting (false)
@@ -247,6 +325,8 @@ export async function runWebhook({ env = process.env, now = new Date(), dry = fa
         if (seen(ledger, id)) continue; // a retried delivery of a mention already read
         if (m.kind === "comment") { readings.push({ row, result: { candidates: [], why: "a comment that names @matchamap.app, not an announcement" } }); continue; }
         if (m.kind === "story" && Date.parse(m.timestamp) + STORY_MS < now.getTime()) { readings.push({ row, result: { candidates: [], why: "expired: the story ended before it was read" } }); continue; }
+        if (m.kind === "dm" && DM_VIDEO.has(m.attachment_type)) { readings.push({ row: { ...row, attachment: m.attachment_type }, result: { candidates: [], why: `a ${m.attachment_type.replace("ig_", "")}: no picture to read` } }); continue; }
+        if (m.kind === "dm" && !m.media_url) { readings.push({ row: { ...row, attachment: m.attachment_type }, result: { candidates: [], why: "no picture address (a view-once picture, or none sent)" } }); continue; }
         if (!c) { settled = false; addToLedger(ledger, { ...row, outcome: "waiting", reason: "Graph is off (INSTAGRAM_TOKEN and INSTAGRAM_BUSINESS_ID)" }); continue; }
         try {
           if (m.kind === "caption") {
@@ -258,6 +338,16 @@ export async function runWebhook({ env = process.env, now = new Date(), dry = fa
           }
           if (ptoken === undefined) ptoken = await pageToken(c, { env, rate: budget, http }).catch((e) => { warn(`mentions: no Page token (${e.message})`); return null; });
           if (!ptoken) { settled = false; addToLedger(ledger, { ...row, outcome: "waiting", reason: "no Page token for the story lookup (INSTAGRAM_PAGE_TOKEN, or pages_show_list on INSTAGRAM_TOKEN)" }); continue; }
+          if (m.kind === "dm") {
+            // A picture, a shared post or a shared story sent to us. Meta gives only the media's address (no owner, no permalink): the account is
+            // the story header's when the picture is a story screenshot, else the sender when the sender is a known account; otherwise review.
+            const sender = await senderOf(m.mid, ptoken, { rate: budget, http });
+            const g = await getImage(m.media_url, { robots: false, http: imageHttp, timeoutMs: 15000 });
+            if (!g.ok) { readings.push({ row: { ...row, attachment: m.attachment_type, sender }, result: { candidates: [], why: `the picture could not be fetched (${g.why})` } }); continue; }
+            const p = await readPicture(g.bytes, { name: m.attachment_type, takenAt: m.timestamp, via: "dm", hint: sender, hintTrusted: false, caption: m.title || "", state, reader, now });
+            readings.push({ row: { ...row, attachment: m.attachment_type, sender, handle: p.account?.handle || null, account_by: p.account?.by || null, header: p.header?.row || null, link: p.item?.source_url || null, on: p.account?.on || [] }, via: "dm", handle: p.account?.handle || null, known: p.known, noOwner: p.noOwner, source: p.source, item: p.item, result: p.result });
+            continue;
+          }
           const f = await storyFacts(m.mid, ptoken, { rate: budget, http });
           if (!f.handle) { settled = false; addToLedger(ledger, { ...row, outcome: "waiting", reason: "the story's account was not in the answer" }); continue; }
           const { source, known, on } = resolveAccount(f.handle, state);
@@ -273,7 +363,7 @@ export async function runWebhook({ env = process.env, now = new Date(), dry = fa
       }
       done.set(rec.id, settled);
     }
-  } finally { await postOcr.close(); }
+  } finally { await reader.close(); }
   if (!dry) saveLedger(ledger, { now }); // the waiting rows; settle() reloads it
   const out = await settle(readings, { now, geocoder: geocoder || createGeocoder({}), dry, state, log });
   if (!dry) for (const rec of records) if (done.get(rec.id)) await markRead({ baseUrl, token, http, id: rec.id, result: readings.filter((x) => (rec.mentions || []).some((m) => idOf(m) === x.row.id)).map((x) => ({ id: x.row.id, outcome: x.row.outcome, reason: x.row.reason, events: x.row.events })) });
@@ -300,6 +390,84 @@ export async function runFromFile({ file, handle, posted, url = null, caption = 
   return settle([{ row, handle: h, known, source, item, result }], { now, geocoder: geocoder || createGeocoder({}), dry, state, log });
 }
 
+// ---- the site's flyer form (functions/api/flyer.js) ------------------------------------------------------------------------------------------
+// Every picture waiting at /api/flyers is read like a tray screenshot (a story screenshot finds its own account; otherwise the handle typed
+// with it), as via "intake": unconfirmed until the picture prints a date and a place, or a moderator validates the event by id in
+// data/overrides.json. A read picture is marked done, which deletes it from the store. Off without INTAKE_URL and INTAKE_TOKEN.
+export async function runIntake({ env = process.env, now = new Date(), dry = false, http = fetch, makeOcr, headerReader = null, geocoder = null, state = null, log = info } = {}) {
+  const baseUrl = String(env.INTAKE_URL || "").replace(/\/+$/, ""), token = env.INTAKE_TOKEN;
+  if (!baseUrl || !token) return { off: true, readings: [] };
+  const auth = { authorization: `Bearer ${token}` };
+  const r = await http(`${baseUrl}/api/flyers?limit=40`, { headers: auth });
+  if (!r.ok) throw new Error(`/api/flyers ${r.status}`);
+  const flyers = (await r.json()).flyers || [];
+  if (!flyers.length) { log("flyers: none waiting"); return { readings: [] }; }
+  state ||= loadState();
+  const ledger = loadLedger();
+  const reader = createReader({ imageHttp: http, makeOcr, headerReader, now });
+  const readings = [];
+  try {
+    for (const f of flyers) {
+      const row = { id: `intake:${f.id}`, kind: "flyer", received: f.at || null, via: "intake", file: f.name || null, batch: f.batch || null };
+      if (seen(ledger, row.id)) continue;
+      const got = await http(`${baseUrl}/api/flyers?id=${encodeURIComponent(f.id)}`, { headers: auth });
+      if (!got.ok) { addToLedger(ledger, { ...row, outcome: "waiting", reason: `the picture could not be fetched (${got.status})` }); continue; }
+      const bytes = Buffer.from(await got.arrayBuffer());
+      row.sha256 = sha256(bytes);
+      const p = await readPicture(bytes, { name: f.name || f.id, takenAt: f.at || now, via: "intake", hint: f.handle, hintTrusted: true, url: f.url || null, state, reader, now });
+      readings.push({ row: { ...row, handle: p.account?.handle || null, account_by: p.account?.by || null, header: p.header?.row || null, posted: p.posted, link: p.item?.source_url || null, on: p.account?.on || [] }, via: "intake", flyerId: f.id, handle: p.account?.handle || null, known: p.known, noOwner: p.noOwner, source: p.source, item: p.item, result: p.result });
+    }
+  } finally { await reader.close(); }
+  if (!dry) saveLedger(ledger, { now });
+  const out = await settle(readings, { now, geocoder: geocoder || createGeocoder({}), dry, state, log });
+  if (!dry) for (const x of readings) await http(`${baseUrl}/api/flyers`, { method: "POST", headers: { ...auth, "content-type": "application/json" }, body: JSON.stringify({ id: x.flyerId, result: { outcome: x.row.outcome, reason: x.row.reason, events: x.row.events } }) });
+  log(`flyers: ${readings.length} pictures read, ${out.written.length} events written (${out.written.filter((e) => e.validated_by).length} validated)`);
+  return out;
+}
+
+// ---- the tray: a folder of story screenshots ------------------------------------------------------------------------------------------------
+// node ingest/mentions.js --from-dir <folder>: every picture in the folder (not its done/ subfolder) is read as a story screenshot, as via
+// "tray": the header's account, the story's day (the file's time less the story's age), the flyer. A picture already read (same bytes) is a
+// duplicate; an event already on file is merged. Each file then moves to <folder>/done/ with <file>.json beside it (what was read and what
+// came of it), and one line is printed per picture: file, handle, outcome, date, place, why. --dry reads and prints, and moves nothing.
+export async function runFromDir({ dir, now = new Date(), dry = false, makeOcr, headerReader = null, geocoder = null, state = null, log = info } = {}) {
+  if (!dir || !fs.existsSync(dir)) throw new Error("usage: node ingest/mentions.js --from-dir <folder> [--dry]");
+  const files = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isFile() && IMAGE_EXT.test(d.name)).map((d) => d.name).sort();
+  if (!files.length) { log(`tray: no pictures in ${dir}`); return { readings: [], lines: [] }; }
+  state ||= loadState();
+  const ledger = loadLedger();
+  const reader = createReader({ makeOcr, headerReader, now });
+  const readings = [], shas = new Map();
+  try {
+    for (const name of files) {
+      const file = path.join(dir, name);
+      const bytes = fs.readFileSync(file);
+      const sha = sha256(bytes);
+      const row = { id: `tray:${sha.slice(0, 20)}`, kind: "screenshot", via: "tray", file: name, sha256: sha, received: new Date(now).toISOString() };
+      const dup = shas.get(sha) || ledger.mentions.find((m) => m.sha256 === sha && m.outcome !== "waiting")?.file;
+      if (dup) { readings.push({ row: { ...row, id: `${row.id}:${name}` }, file, via: "tray", result: { candidates: [], why: `duplicate: the same picture as ${dup}, already read` } }); continue; }
+      shas.set(sha, name);
+      const p = await readPicture(bytes, { name, takenAt: fs.statSync(file).mtime, via: "tray", state, reader, now });
+      readings.push({ row: { ...row, handle: p.account?.handle || null, account_by: p.account?.by || null, header: p.header?.row || null, age: p.header?.age || null, posted: p.posted, link: p.item?.source_url || null, on: p.account?.on || [] }, file, via: "tray", handle: p.account?.handle || null, known: p.known, noOwner: p.noOwner, source: p.source, item: p.item, result: p.result });
+    }
+  } finally { await reader.close(); }
+  const out = await settle(readings, { now, geocoder: geocoder || createGeocoder({}), dry, state, log, quiet: true });
+  const lines = readings.map((x) => [x.row.file, `@${x.handle || "?"}`, x.row.outcome, x.row.date || "-", x.row.place || "-", x.row.reason].join("  |  "));
+  for (const l of lines) log(l);
+  if (!dry) {
+    const done = path.join(dir, "done");
+    fs.mkdirSync(done, { recursive: true });
+    for (const x of readings) {
+      let to = path.join(done, x.row.file);
+      for (let i = 2; fs.existsSync(to); i++) to = path.join(done, x.row.file.replace(/(\.[^.]+)$/, `-${i}$1`));
+      fs.renameSync(x.file, to);
+      fs.writeFileSync(`${to}.json`, JSON.stringify({ ...x.row, read_at: new Date(now).toISOString() }, null, 1) + "\n");
+    }
+  }
+  log(`tray: ${readings.length} pictures, ${out.written.length} events written (${out.written.filter((e) => e.validated_by).length} validated), ${readings.filter((x) => x.row.outcome === "held for review").length} for review${dry ? " (dry: nothing written or moved)" : `; moved to ${path.join(dir, "done")}`}`);
+  return { ...out, lines };
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const arg = (f) => (argv.includes(f) ? argv[argv.indexOf(f) + 1] : null);
@@ -310,7 +478,12 @@ async function main() {
   const release = dry ? () => {} : acquire(root, "mentions");
   try {
     if (argv.includes("--from-file")) await runFromFile({ file: arg("--from-file"), handle: arg("--handle"), posted: arg("--posted"), url: arg("--url"), caption: arg("--caption") || "", dry });
-    else await runWebhook({ dry });
+    else if (argv.includes("--from-dir")) await runFromDir({ dir: arg("--from-dir"), dry });
+    else {
+      await runWebhook({ dry });
+      await runIntake({ dry }).catch((e) => warn(`flyers: ${e.message}`)); // a failed pull leaves the pictures waiting for the next run
+      if (process.env.TRAY_DIR && fs.existsSync(process.env.TRAY_DIR)) await runFromDir({ dir: process.env.TRAY_DIR, dry }); // a watched tray folder, when one is set
+    }
   } finally { release(); }
 }
 
