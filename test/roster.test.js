@@ -345,7 +345,11 @@ test("quoteProof: the quoted line must print the day and name the place", () => 
 
 // ---- the daily run ----------------------------------------------------------------------------------------------------------------
 test("daily: roster-check runs after watch and before ingest, with no model, and its files are committed", () => {
-  assert.ok(STEP_NAMES.indexOf("roster-check") === STEP_NAMES.indexOf("watch") + 1);
+  // right after the watch has stamped the Graph state; only the mentions reader (docs/STORY-MENTIONS.md, which adds mention accounts to the
+  // roster) may sit between them
+  const between = STEP_NAMES.slice(STEP_NAMES.indexOf("watch") + 1, STEP_NAMES.indexOf("roster-check"));
+  assert.ok(STEP_NAMES.indexOf("roster-check") > STEP_NAMES.indexOf("watch"));
+  assert.deepEqual(between, ["mentions"]);
   assert.ok(STEP_NAMES.indexOf("roster-check") < STEP_NAMES.indexOf("ingest"));
   assert.ok(COMMIT_PATHS.includes("data/roster.json") && COMMIT_PATHS.includes("data/sweeps"));
   const src = fs.readFileSync(path.join(ROOT, "ingest/daily.js"), "utf8");
