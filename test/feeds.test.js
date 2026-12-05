@@ -94,7 +94,7 @@ test("RSS 2.0: well formed, newest first, only the last 14 days, image enclosure
 });
 
 test("event page: own title, canonical, og:image order, Event JSON-LD, the full card and a link to the map", () => {
-  const html = eventPage(timed, { hasArt: () => false });
+  const html = eventPage(timed, { hasArt: () => false, card: { now: NOW } }); // a fixed "now": the card prints the calendar link only while the day has not passed
   assert.match(html, /<title>Moonbee matcha pop-up, [A-Z][a-z]{2} [A-Z][a-z]{2} [0-9]+, Austin [|] Matcha Map</);
   assert.match(html, /<link rel="canonical" href="https:\/\/[^"]+\/e\/aaaaaa000001\/">/);
   assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png">/);
