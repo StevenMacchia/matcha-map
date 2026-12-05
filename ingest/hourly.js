@@ -9,7 +9,8 @@ import { fileURLToPath } from "node:url";
 import { childEnv } from "./daily.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const STEPS = [["watch", ["ingest/watch.js"]], ["mentions", ["ingest/mentions.js"]]];
+// connected: the stories of the accounts that connected their Instagram (ingest/connected.js; off without INTAKE_URL, quietly).
+export const STEPS = [["watch", ["ingest/watch.js"]], ["mentions", ["ingest/mentions.js"]], ["connected", ["ingest/connected.js"]]];
 
 // The hourly task's children are not the daily run's: they must still skip while the daily run holds its lock.
 export function hourlyEnv(env = process.env) {

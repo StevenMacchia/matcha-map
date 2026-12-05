@@ -43,8 +43,10 @@ export const SEARCH = new Set(["social-search", "brave", "reddit", "mastodon", "
 // @matchamap.app (the account's own story or post, read through the webhook and the Graph API, or a screenshot of that story), a picture
 // or share sent by direct message ("dm"), a flyer sent through the site's form ("intake"), or a story screenshot from the tray ("tray").
 // Its class is what printed the date: the picture (read_from.date_on "flyer": image, branch b) or the words (caption, branch a). The
-// evidence rules are the same for every door: a printed date and place, else unconfirmed with the reason.
-export const MENTION = new Set(["mention", "dm", "intake", "tray"]);
+// evidence rules are the same for every door: a printed date and place, else unconfirmed with the reason. A fifth door, "connected"
+// (ingest/connected.js, docs/CONNECT.md): a story the account itself posted, read with the token it gave us at matchamap.app/connect/;
+// its username is the account's own, so a picture that prints a date and a place is validated by ocr like a tagged story.
+export const MENTION = new Set(["mention", "dm", "intake", "tray", "connected"]);
 export const mentionClass = (e) => (e && e.read_from && e.read_from.date_on === "flyer" ? "image" : "caption");
 
 // Hosts whose pages are social posts or bio pages, never a publisher's page.

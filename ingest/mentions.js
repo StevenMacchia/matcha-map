@@ -64,6 +64,7 @@ export const DOORS = {
   dm: { how: "dm", owner: () => "sent to @matchamap.app by direct message" },
   intake: { how: "intake", owner: (name) => `sent through matchamap.app/add/${name ? ` (${name})` : ""}`.slice(0, 80) },
   tray: { how: "tray", owner: (name) => `tray screenshot ${name || ""}`.trim().slice(0, 80) },
+  connected: { how: "connected", owner: () => "the account's own story (the account connected its Instagram to Matcha Map)" },
 };
 export const IMAGE_EXT = /\.(png|jpe?g|webp|heic|heif|gif|avif)$/i;
 const profilePage = (h) => `https://www.instagram.com/${encodeURIComponent(h)}/`;
@@ -251,7 +252,7 @@ export const seen = (l, id) => l.mentions.some((m) => m.id === id && m.outcome !
 
 // A new account: on the watch list as a candidate (its first Graph read is due at once) and on the roster, how_found and found_via the door
 // it came through (mention, dm, intake, tray).
-const NOTES = { mention: "tagged @matchamap.app on Instagram", dm: "a flyer of theirs was sent to @matchamap.app by direct message", intake: "a flyer of theirs was sent through matchamap.app/add/", tray: "found in a story screenshot (the tray)" };
+const NOTES = { connected: "connected its Instagram at matchamap.app/connect/", mention: "tagged @matchamap.app on Instagram", dm: "a flyer of theirs was sent to @matchamap.app by direct message", intake: "a flyer of theirs was sent through matchamap.app/add/", tray: "found in a story screenshot (the tray)" };
 export function addAccount(handle, { wl, roster, link, brand = null, city = null, state = null, now = new Date(), how = "mention" }) {
   const added = { watch: false, roster: false };
   if (!handle || OWN_HANDLE.test(handle)) return added;
@@ -274,7 +275,8 @@ export function loadState() { return { sources: readJson("data/sources.json", []
 // The shared tail of both paths: write, then the ledger, watch list and roster rows. readings: [{row, item, source, known, result}].
 // The place an event prints, in one short phrase.
 export const placeOf = (e) => (e ? [e.venue, e.address, [e.city, e.state].filter(Boolean).join(" ")].filter((s) => String(s || "").trim()).join(", ") : "");
-async function settle(readings, { now, geocoder, dry, state, log, quiet = false }) {
+// Exported for ingest/connected.js (door 5), which reads a connected account's own stories through the same tail.
+export async function settle(readings, { now, geocoder, dry, state, log, quiet = false }) {
   const all = readings.flatMap((x) => x.result.candidates.map((c) => ({ ...c, _mention: x.row.id })));
   const before = all.length ? new Set(readEvents().map((e) => e.id)) : new Set();
   const w = all.length ? await writeCandidates(all, { now, geocoder, dry }) : { written: [], noState: [] };

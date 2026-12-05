@@ -28,6 +28,7 @@
     "promote": "node ingest/promote.js",
     "watch": "node ingest/watch.js",
     "mentions": "node ingest/mentions.js",
+    "connected": "node ingest/connected.js",
     "hourly": "node ingest/hourly.js",
     "hashtags:funnel": "node ingest/hashtag-funnel.js",
     "ocr:funnel": "node ingest/ocr-funnel.js",
