@@ -93,6 +93,11 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 /* shops, like a good city guide: the matcha shop first and large, the cafés that pour it after */
 .ed h3.tier { font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--matcha); margin: 22px 0 14px; }
 .ed h3.tier2 { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--rule); }
+/* every other place past the nearest, by town (tools/city-editorial.js moreShopsHtml) */
+.ed .shops .more-lead { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.ed h3.town { font: 600 13px/1.2 "Instrument Sans", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin: 26px 0 6px; }
+.ed .cafes.more .cafe { padding: 12px 0 14px; }
+.ed .cafes.more .cafe h4 { font-size: 19px; }
 .ed .feature { display: grid; gap: 16px; padding-bottom: 22px; }
 .ed .feature + .feature { padding-top: 22px; border-top: 1px solid var(--rule); }
 .ed .feature figure { overflow: hidden; }

@@ -95,8 +95,13 @@ export function cityPage(c, list, win, ctx) {
   const label = `${c.name}, ${c.state}`;
   const n = list.length;
   const title = `This weekend in ${c.name}: ${plural(n)}`;
-  const brands = [...new Set(list.map((x) => x.brand))];
-  const desc = `${plural(n)} in ${label}, ${windowText(win.keys)}: ${brands.slice(0, 3).join(", ")}${brands.length > 3 ? " and more" : ""}. Times, places and menus.`.slice(0, 200);
+  // the description names up to three brands (each by its name before any "|" of an Instagram bio) and stays within 158 characters
+  // (2026-12-05, docs/SEO-2026-12.md): fewer names when three do not fit
+  const brands = [...new Set(list.map((x) => String(x.brand || "").split(/\s+[|•·]\s+/)[0].trim()).filter(Boolean))];
+  const descOf = (k) => `${plural(n)} in ${label}, ${windowText(win.keys)}${k ? `: ${brands.slice(0, k).join(", ")}${brands.length > k ? " and more" : ""}` : ""}. Times, places and menus.`;
+  let k = Math.min(3, brands.length);
+  while (k > 0 && descOf(k).length > 158) k--;
+  const desc = descOf(k).slice(0, 158);
   const canonical = `${SITE_URL}/weekend/${key}/`;
   const img = ctx.hasOg(`weekend-${key}.png`) ? `${SITE_URL}/og/weekend-${key}.png` : `${SITE_URL}/og.png`;
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

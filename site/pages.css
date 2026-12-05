@@ -25,7 +25,7 @@ html.pg, html.pg body.pg { height: auto; min-height: 100%; overflow: visible; di
 .pg-links { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px !important; }
 .pg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .pg-chips li { background: var(--panel); border: 2px solid var(--line); border-radius: var(--pill); padding: 6px 14px; }
-.pg-how p { max-width: 62ch; line-height: 1.55; }
+.pg-how p, .pg-about p { max-width: 62ch; line-height: 1.55; }
 .pg-credit { color: var(--muted); font-size: 15px; }
 .pg-foot { max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 14px; }
 .pg-foot .pg-follow { margin-top: 6px; }

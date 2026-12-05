@@ -59,6 +59,7 @@
     "brand-extras": "node tools/gen-brand-extras.js",
     "slim-brands": "node tools/slim-brands.js",
     "sitemap-extras": "node tools/gen-sitemap-extras.js",
+    "indexnow": "node tools/indexnow.js",
     "icons": "node tools/gen-icons.js",
     "deploy": "node tools/slim-brands.js && node tools/sw-version.js && npx wrangler pages deploy site --project-name matchamap --branch main --commit-dirty=true",
     "preview": "wrangler dev",

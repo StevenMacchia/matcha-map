@@ -12,7 +12,7 @@ import { loadEnv, parseEnv } from "../ingest/lib/env.js";
 import { llmEnabled, askLlm } from "../ingest/lib/llm.js";
 
 test("the step list and its order", () => {
-  assert.deepEqual(STEP_NAMES, ["pull", "discover", "watch", "roster-check", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "notify"]);
+  assert.deepEqual(STEP_NAMES, ["pull", "discover", "watch", "roster-check", "ingest", "yelp-leads", "overture", "deepen", "shops-images", "chains", "pages", "seo-gate", "social", "smoke", "perf-gate", "coverage", "report", "daily-status", "commit", "push", "deploy", "indexnow", "notify"]);
   assert.deepEqual(parseArgs(["--dry", "--steps", "report,smoke"]), { dry: true, steps: ["report", "smoke"] });
   assert.deepEqual(parseArgs([]), { dry: false, steps: null });
 });
@@ -177,6 +177,15 @@ test("the seo-gate step sits right after pages and before smoke; commit, push an
   }
   assert.ok(!/seo-gate\.js[^\n]*--baseline/.test(src), "the daily run never records a baseline");
   assert.ok(COMMIT_PATHS.includes("site/_redirects") && COMMIT_PATHS.includes("data/seo-state.json"));
+});
+
+test("indexnow: a soft step right after deploy, only when the deploy went out; its failure never fails the run", () => {
+  assert.equal(STEP_NAMES.indexOf("indexnow"), STEP_NAMES.indexOf("deploy") + 1);
+  const src = fs.readFileSync(new URL("../ingest/daily.js", import.meta.url), "utf8");
+  const blockOf = (name) => new RegExp(`case "${name}": \\{[\\s\\S]*?\\n      \\}`).exec(src)[0];
+  assert.match(blockOf("indexnow"), /state\.deployOk/);
+  assert.match(blockOf("indexnow"), /FAILED \(soft\)/);
+  assert.match(blockOf("deploy"), /state\.deployOk = r\.ok/);
 });
 
 test("social: a soft step after the gate; its failure never blocks commit, push or deploy; the report names the outbox path and item count", () => {

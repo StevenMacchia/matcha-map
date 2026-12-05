@@ -96,13 +96,31 @@ ${hours ? `<p class="hours">Hours: ${H.esc(hours)}</p>\n` : ""}${drinks.length ?
 </article>`;
 }
 // A café that also pours it: the drink engine's drawing of the first drink on its menu, when it has one (nothing drawn otherwise).
-function cafeRow(H, x, { s, km: dd }) {
-  const hours = hoursOf(H, s), drinks = drinksOf(H, s), first = drinks.length && H.drinkFor(drinks);
+function cafeRow(H, x, { s, km: dd }, drawn = true) {
+  const hours = hoursOf(H, s), drinks = drinksOf(H, s), first = drawn && drinks.length && H.drinkFor(drinks);
   return `<li class="cafe">
 ${first ? `<img class="drink" src="${first}" alt="" width="64" height="65" loading="lazy" decoding="async">\n` : ""}<h4>${shopName(H, s)} ${miles(H, dd)}</h4>
 <p class="addr">${H.esc(s.address || "")}</p>
 ${hours ? `<p class="hours">Hours: ${H.esc(hours)}</p>\n` : ""}${drinks.length ? `<p class="pour"><span>What they pour</span> ${H.esc(drinks.join(", "))}</p>\n` : ""}${shopGo(H, x, s)}
 </li>`;
+}
+
+// Every other verified place within the city's reach, past the nearest that the tiers above show (2026-12-05, docs/SEO-2026-12.md):
+// grouped by the town on its row, the page's own town first, then the towns with the most places, each place nearest first, set like
+// a café row without the drink drawing (the same name, miles, address, hours and "What they pour"). chains: how many chain cafés
+// within reach are left off, so the lead's count of matcha shops (every verified place) still adds up. The plain template and the
+// editorial one carry this same block, so a page's lastmod moves when the list does (tools/gen-pages.js cityPage).
+export function moreShopsHtml(H, x, rows, chains = 0) {
+  if (!rows.length && !chains) return "";
+  // a row with no town of its own goes last under "Town not listed", never under the page's town
+  const own = x.c.name, NONE = "Town not listed", byTown = new Map();
+  // the town on the row counts only when it agrees with the map (H.townOf: a listed city of that name within 20 km of the row's point)
+  for (const r of rows) { const t = String((H.townOf ? H.townOf(r.s) : r.s.city) || "").trim() || NONE; if (!byTown.has(t)) byTown.set(t, []); byTown.get(t).push(r); }
+  const towns = [...byTown].sort((a, b) => (a[0] === NONE) - (b[0] === NONE) || (b[0] === own) - (a[0] === own) || b[1].length - a[1].length || a[1][0].km - b[1][0].km || a[0].localeCompare(b[0]));
+  let b = rows.length ? `<p class="dim more-lead">${rows.length === 1 ? "One more matcha place" : `${rows.length} more matcha places`} within ${H.NEAR_MI} miles of ${H.esc(own)}, by town:</p>\n` : "";
+  for (const [t, list] of towns) b += `<h3 class="town">${H.esc(t)}</h3>\n<ul class="cafes more">\n${list.map((r) => cafeRow(H, x, r, false)).join("\n")}\n</ul>\n`;
+  if (chains) b += `<p class="dim">${chains === 1 ? "One chain café" : `${chains} chain cafés`} within ${H.NEAR_MI} miles ${chains === 1 ? "pours" : "pour"} matcha and ${chains === 1 ? "is" : "are"} left off this list.</p>\n`;
+  return b;
 }
 
 // x: everything cityPage holds. Returns the page body (inside <main>).
@@ -155,6 +173,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
     }
     if (cafes.length) b += `<h3 class="tier${core.length ? " tier2" : ""}">${core.length ? "Also pours matcha" : "Pours matcha"}</h3>\n<ul class="cafes" data-rv-list>\n${cafes.map((r) => cafeRow(H, x, r)).join("\n")}\n</ul>\n`;
     if (!list.length) b += `<p class="dim">The cafés near ${H.esc(c.name)} that pour matcha are chains, so they are not listed here. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
+    else if (x.moreShops) b += x.moreShops; // every other place, by town (moreShopsHtml)
     else if (pool.length > list.length) b += `<p class="dim">The nearest ${list.length} of ${pool.length}. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
     b += `</section>\n`;
   }

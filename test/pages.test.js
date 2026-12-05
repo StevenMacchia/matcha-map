@@ -916,3 +916,56 @@ test("a page that hashes as it did in the SEO gate's last passing state keeps th
   const moved = buildSite({ ...data([one, ev({ venue: "Another Hall", start: "2026-11-29T11:00:00-05:00" })]), v2: true, prevPages, gatePages });
   assert.notEqual(moved.lastmods["city/nc/raleigh"][1], "2026-11-24");
 });
+
+test("an indexable brand page says what we hold about the brand: bio, home city, dates on file, cities, venues it returns to, drinks; a noindex one gains nothing", () => {
+  const past = ev({ start: "2026-11-14T11:00:00-05:00", end: "2026-11-14T15:00:00-05:00", status: "past", menu: ["Strawberry Matcha", "hojicha latte"] });
+  const out = buildSite(data([ev({}), past], { brandFacts: new Map([["moonbeematcha", { bio: "small-batch matcha, weekends", home_city: "Tinyville", home_state: "NC" }]]) }));
+  const html = page(out, "brand/moonbeematcha/index.html");
+  const about = /<section class="pg-about">([\s\S]*?)<\/section>/.exec(html);
+  assert.ok(about, "the about section is there");
+  const t = about[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(t, /From its Instagram bio: “small-batch matcha, weekends”/);
+  assert.match(t, /Moonbee is based in Tinyville, NC\. Matcha Map has 2 pop-ups on file for it, from Sat Nov 14 to Sat Nov 28, 1 of them upcoming; the next is on Sat Nov 28 in Raleigh\./);
+  assert.match(t, /Its pop-ups on file are in Raleigh, NC\./);
+  assert.match(t, /It returns to Books &amp; Co in Raleigh \(2 pop-ups\)\./);
+  assert.match(t, /Drinks named in its posts: Strawberry Matcha and Hojicha Latte\./);
+  const quiet = page(out, "brand/namedacct/index.html");
+  assert.match(quiet, /<meta name="robots" content="noindex,follow">/);
+  assert.ok(!/pg-about/.test(quiet), "a noindex brand page stays as it was");
+});
+
+test("a city page lists every verified place past the nearest twelve, by town; a town that disagrees with the map is not used; chains are counted, not listed", () => {
+  const shop = (i, o = {}) => ({ id: "brand:web-s" + i, name: "Cup " + i, lat: 35.8 + i * 0.002, lng: -78.6, address: i + " Oak St", city: "Raleigh", state: "NC", verified: true, tier: "serves", menu_matcha: [{ name: "Matcha Latte" }], ...o });
+  const shops = [...Array.from({ length: 13 }, (_, i) => shop(i + 1)), shop(14, { city: "Cary", lat: 35.79, lng: -78.75 }), shop(15, { city: "Albany", lat: 35.83, lng: -78.6 }), shop(16, { chain: true, name: "Big Chain" })];
+  const out = buildSite({ ...data([ev({})]), shops, v2: true });
+  const html = page(out, "city/nc/raleigh/index.html");
+  const towns = [...html.matchAll(/<h3 class="town">([^<]*)<\/h3>/g)].map((m) => m[1]);
+  assert.deepEqual(towns, ["Raleigh", "Cary", "Town not listed"]);
+  assert.match(html, /3 more matcha places within 15 miles of Raleigh, by town:/);
+  assert.match(html, /One chain café within 15 miles pours matcha and is left off this list\./);
+  assert.ok(!/Big Chain/.test(html.split('<section class="shops">')[1].split("</section>")[0]), "the chain is not listed");
+  for (const i of [13, 14, 15]) assert.match(html, new RegExp(`<h4>Cup ${i} <span class="mi">`), `Cup ${i} is listed`);
+  assert.ok(!/The nearest 12 of/.test(html));
+  // the plain template carries the same block, so the lastmod follows the list
+  const plain = buildSite({ ...data([ev({})]), shops, v2: null });
+  assert.deepEqual([...page(plain, "city/nc/raleigh/index.html").matchAll(/<h3 class="town">([^<]*)<\/h3>/g)].map((m) => m[1]), towns);
+});
+
+test("a city page's lastmod moves with what it lists, not with its neighbours: a Nearby reshuffle holds it, its own pop-up moves it", () => {
+  const own = ev({}), near1 = ev({ city: "Cary", lat: 35.79, lng: -78.78, brand: "Kinsco", source_id: "kinsco", handle: "kinsco" });
+  const first = buildSite(data([own, near1]));
+  const old = Object.fromEntries(Object.entries(first.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", ...v.slice(2)]]));
+  assert.equal(old["city/nc/raleigh"].length, 4, "city stamps carry the own hash");
+  // the pop-up in Cary moves a day and another appears there: Raleigh's Nearby list and its counts change, its own content does not
+  const near2 = { ...near1, start: "2026-11-29T11:00:00-05:00", end: "2026-11-29T15:00:00-05:00" }, near3 = ev({ city: "Cary", lat: 35.79, lng: -78.78, brand: "Other", source_id: "other", handle: "other", start: "2026-12-01T11:00:00-05:00", end: "2026-12-01T13:00:00-05:00" });
+  const reshuffled = buildSite({ ...data([own, near2, near3]), prevPages: old, gatePages: {} });
+  assert.notEqual(reshuffled.lastmods["city/nc/raleigh"][0], old["city/nc/raleigh"][0], "the page did change");
+  assert.equal(reshuffled.lastmods["city/nc/raleigh"][1], "2020-01-01", "its lastmod held");
+  assert.notEqual(reshuffled.lastmods["city/nc/cary"][1], "2020-01-01", "Cary's own pop-ups changed, so its lastmod moved");
+  // Raleigh's own pop-up changes its time: the lastmod moves
+  const moved = buildSite({ ...data([{ ...own, start: "2026-11-28T12:00:00-05:00" }, near1]), prevPages: old, gatePages: {} });
+  assert.notEqual(moved.lastmods["city/nc/raleigh"][1], "2020-01-01");
+  // a stamp written before the own hash existed matches through the events, shops and brands section hashes
+  const legacy = Object.fromEntries(Object.entries(first.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", v[2]].filter((x) => x !== undefined)]));
+  assert.equal(buildSite({ ...data([own, near2, near3]), prevPages: legacy, gatePages: {} }).lastmods["city/nc/raleigh"][1], "2020-01-01");
+});

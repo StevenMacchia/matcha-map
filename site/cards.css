@@ -386,3 +386,8 @@
 .mm-piccredit { text-align: center; font-size: .75rem; line-height: 1.35; color: var(--muted, #6B5A4F); }
 .mm-piccredit a { color: inherit; text-underline-offset: 2px; }
 .mm-piccredit .mm-shop-remove { margin-left: 6px; white-space: nowrap; }
+/* the static event page: what we know, below the card (tools/gen-event-pages.js moreHtml) */
+.pg-evmore { max-width: 760px; margin: 8px auto 0; }
+.pg-evmore h2 { font-size: 20px; margin: 24px 0 8px; }
+.pg-evmore p { line-height: 1.55; margin: 0 0 8px; max-width: 66ch; }
+.pg-evmore .pg-list li { margin: 0 0 6px; }
