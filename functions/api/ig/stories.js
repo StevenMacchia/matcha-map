@@ -1,7 +1,8 @@
 // /api/ig/stories: the current stories of every connected account (docs/CONNECT.md), for the reader, ingest/connected.js. Needs
 // "Authorization: Bearer <INTAKE_TOKEN>". The tokens never leave Cloudflare: this route calls Instagram itself and hands back only the
 // stories' fields.
-//   GET ?limit=40&cursor=<n>  accounts in username order, <limit> at a time (each account costs one or two subrequests)
+//   GET ?limit=15&cursor=<n>  accounts in username order, <limit> at a time (each account costs one or two Instagram calls plus a KV read,
+//                            and a Pages Function has a per-request subrequest ceiling, so the page stays small; the reader pages)
 //   -> {ok, items: [{story_id, username, ig_user_id, media_type, media_url, timestamp, permalink}], errors: [{username, code}], next}
 // Per account: a token with under 10 days left (and at least a day old) is refreshed first (graph.instagram.com/refresh_access_token)
 // and the row saved; then one call to GET /{ig-user-id}/stories. Error 190 (expired or revoked) marks the row revoked and drops its
@@ -17,7 +18,7 @@ export async function onRequestGet({ request, env }) {
   const kv = kvOf(env);
   if (!kv) return json({ error: NOT_SET_UP }, 503);
   const q = new URL(request.url).searchParams;
-  const limit = Math.max(1, Math.min(40, Number(q.get("limit")) || 40));
+  const limit = Math.max(1, Math.min(15, Number(q.get("limit")) || 15));
   const start = Math.max(0, Number(q.get("cursor")) || 0);
   const all = (await listRows(kv)).sort((a, b) => a.row.username.localeCompare(b.row.username) || a.ig_user_id.localeCompare(b.ig_user_id));
   const slice = all.slice(start, start + limit);

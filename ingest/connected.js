@@ -23,8 +23,8 @@ import { setVerbose, info, warn, debug } from "./lib/log.js";
 
 noModel();
 
-export const PAGE_LIMIT = 40; // accounts per /api/ig/stories page (the route's own maximum)
-export const MAX_PAGES = 50;
+export const PAGE_LIMIT = 15; // accounts per /api/ig/stories page (the route's own maximum; a page costs the Function about three subrequests per account)
+export const MAX_PAGES = 200;
 const storiesPage = (h) => `https://www.instagram.com/stories/${encodeURIComponent(h)}/`;
 const HANDLE_RE = /^[a-z0-9._]{1,30}$/;
 
