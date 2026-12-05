@@ -209,7 +209,8 @@ export function applyWatch(row, acc) {
 // never overwritten: a sync only fills blanks, so a row checked by hand stays as it was set. Nothing is removed.
 export function sync(roster, { watchlist = [], hosts = [], sources = [], socials = [], events = [], placeOf = () => null, now = new Date() } = {}) {
   const rows = roster.accounts || (roster.accounts = []);
-  const by = new Map(rows.map((r) => [r.handle, r]));
+  // A placeholder key merged into a real row (merged_keys) finds that row, so its source does not seed the placeholder again.
+  const by = rowIndex(rows);
   let added = 0, updated = 0;
   const get = (handle, seed) => {
     const k = keyOf(handle);
@@ -272,7 +273,7 @@ export function sync(roster, { watchlist = [], hosts = [], sources = [], socials
   const igBySite = new Map();
   for (const a of watchlist) if (a.platform === "instagram" && siteKey(a.website) && a.status !== "dropped") igBySite.set(siteKey(a.website), igBySite.has(siteKey(a.website)) ? null : a.handle);
   for (const s of sources) {
-    const handle = s.instagram || igOfSource.get(s.id) || rows.find((x) => x.source_id === s.id)?.handle || (siteKey(s.website) && igBySite.get(siteKey(s.website))) || s.id;
+    const handle = s.instagram || igOfSource.get(s.id) || rows.find((x) => x.source_id === s.id)?.handle || by.get(s.id)?.handle || (siteKey(s.website) && igBySite.get(siteKey(s.website))) || s.id;
     const r = get(handle, { name: s.brand, kind: s.kind === "venue" ? "venue" : s.kind === "organizer" ? "organizer" : "brand", platform: s.instagram ? "instagram" : "web", city: s.home_city, state: s.home_state, how_found: "hand", found_on: s.added || null, found_from: s.website || s.schedule_url || "data/sources.json", source_id: s.id, status: s.active === false ? "dropped" : "active", dropped_reason: s.active === false ? "source inactive in data/sources.json" : null });
     addFrom(r, "sources");
     fill(r, "source_id", s.id);
@@ -401,9 +402,11 @@ export function quoteProof(ev) {
 }
 
 // One proposed roster row -> a clean row seed, or null with nothing usable.
-export function rowFromProposal(p, now = new Date()) {
+// known (handle -> row on file): a placeholder key already on the roster (it has a hyphen; see Placeholders in docs/ROSTER.md) is
+// accepted, so a channel can be added to that row; a new key must look like a handle.
+export function rowFromProposal(p, now = new Date(), known = null) {
   const handle = keyOf(p.handle);
-  if (!handle || !/^[a-z0-9._]{2,30}$/.test(handle)) return null;
+  if (!handle || !(/^[a-z0-9._]{2,30}$/.test(handle) || (known && known.has(handle) && /^[a-z0-9._-]{2,80}$/.test(handle)))) return null;
   return { handle, name: p.name || handle, kind: KINDS.includes(p.kind) ? p.kind : "brand", city: p.city || null, state: p.state || null, how_found: HOW_FOUND.includes(p.how_found) ? p.how_found : "sweep", found_from: p.found_from || null, notes: String(p.notes || "").slice(0, 300), channels: p.channels || {}, found_on: day(new Date(now).toISOString()) };
 }
 
@@ -439,15 +442,18 @@ export function rowProof(p, events = []) {
 // Merge proposed rows (no duplicate handles). Channels: {type: url}, {type: {url, ics}} or {type: [url, ...]}; the type the file names is kept (applyChannel),
 // and several channels of one type with different URLs are all kept. A row with a quoted proof from a source page (rowProof) and no
 // checked_by_hand gets checked_by_hand = checkedOn (the apply's day) with checked_note naming the page and the quote.
-// -> {added: [handles], updated: [handles], checked: [handles]}.
+// A proposal keyed by a placeholder on file updates that row (or the row it was merged into). Then each placeholder whose name matches
+// a proved row this apply brought is merged into it and removed (mergePlaceholders with only).
+// -> {added: [handles], updated: [handles], checked: [handles], placeholders: [{from, into, by}]}.
 export function mergeRows(roster, proposals, { now = new Date(), placeOf = () => null, events = [], checkedOn = null } = {}) {
   const rows = roster.accounts || (roster.accounts = []);
-  const by = new Map(rows.map((r) => [r.handle, r]));
-  const added = [], updated = [], checked = [];
+  const by = rowIndex(rows);
+  const added = [], updated = [], checked = [], brought = new Set();
   for (const p0 of proposals || []) {
-    const p = rowFromProposal(p0, now);
+    const p = rowFromProposal(p0, now, by);
     if (!p) continue;
     let r = by.get(p.handle), isNew = false;
+    if (r) p.handle = r.handle;
     if (!r) {
       r = newRow({ ...p, status: "candidate" }, now);
       if (r.city && r.lat == null) { const pl = placeOf(r.city, r.state); if (pl) { r.lat = pl.lat; r.lng = pl.lng; } }
@@ -471,9 +477,12 @@ export function mergeRows(roster, proposals, { now = new Date(), placeOf = () =>
       checked.push(p.handle);
     }
     if (isNew) added.push(p.handle); else if (JSON.stringify(r) !== before) updated.push(p.handle);
+    if (!isPlaceholder(r)) brought.add(r.handle);
   }
+  const { merged: placeholders } = mergePlaceholders(roster, { now, only: brought });
+  for (const m of placeholders) if (!added.includes(m.into) && !updated.includes(m.into)) updated.push(m.into);
   rows.sort((a, b) => a.handle.localeCompare(b.handle));
-  return { added, updated, checked };
+  return { added, updated, checked, placeholders };
 }
 
 // One line of data/sweeps/log.md.
@@ -483,3 +492,104 @@ export function logLine(s) {
 }
 
 export const sourceIdFor = (handle, brand) => (handle ? handleSlug(handle) : `sweep:${String(brand || "event").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60)}`);
+
+// ---- placeholders ---------------------------------------------------------------------------------------------------------------------
+// An Instagram or TikTok handle never has a hyphen, so a key with one is a placeholder: a brand record seeded by its data/sources.json id
+// (or by hand) before its handle was proved. When a row with a proved handle matches a placeholder's name, the placeholder is merged into
+// it (mergePlaceholder) and removed; its key stays on the real row in merged_keys, so a later sync of the same source finds the real row
+// instead of seeding the placeholder again. A placeholder nothing matches stays, marked graph_readable: false with PLACEHOLDER_NOTE.
+export const PLACEHOLDER_NOTE = "no handle proved; key is a placeholder";
+export const isPlaceholder = (r) => String((r && typeof r === "object" ? r.handle : r) || "").includes("-");
+const squash = (s) => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const bare = (s) => String(s || "").replace(/\([^)]*\)/g, " ");
+// The names a placeholder answers to, case- and punctuation-insensitive: its key, its name, its name without a bracketed aside.
+export function placeholderNames(p) {
+  return new Set([squash(p.handle), squash(p.name), squash(bare(p.name))].filter((s) => s.length >= 3));
+}
+// A row whose handle is proved: a real (non-placeholder) Instagram or TikTok row that a person or the sweep's quoted proof went through
+// (checked_by_hand), or one the watch reads through Graph and has not dropped.
+export function provenHandle(r) {
+  if (!r || isPlaceholder(r) || !["instagram", "tiktok"].includes(r.platform)) return false;
+  if (r.checked_by_hand) return true;
+  return r.graph_readable === true && r.status !== "dropped";
+}
+// The place must agree: the same metro, or, for a row a person or the sweep proved (checked_by_hand), one side with no place on record.
+// A row proved only by Graph needs the same metro: a name like "Koicha" is a word, and a far-off account of that name is another brand.
+// "other" (outside the 26 metros) also needs the same state.
+const metroFits = (p, r) => (p.metro === r.metro && (p.metro !== "other" || String(p.state || "").toUpperCase() === String(r.state || "").toUpperCase())) || (!!r.checked_by_hand && [p.metro, r.metro].some((m) => !m || m === "unknown"));
+// The proved rows a placeholder matches: handle or name equal to one of its names, in a place that fits.
+export function placeholderMatches(p, rows) {
+  const names = placeholderNames(p);
+  return rows.filter((r) => r !== p && provenHandle(r) && metroFits(p, r) && [r.handle, r.name, bare(r.name)].some((x) => names.has(squash(x))));
+}
+
+const appendNote = (r, s) => { if (s && !String(r.notes || "").includes(s)) r.notes = [r.notes, s].filter(Boolean).join(" | "); };
+
+// Merge placeholder p into the real row r (r changes, p is left for the caller to remove): every channel (one URL, one channel; a second
+// page of a type goes under <type>#n), the notes, how_found and found_on/found_from from whichever was found first (the other how_found
+// noted), checked_by_hand (with its note) and hand when r has none, the place, the source id and the event counts when r has none.
+export function mergePlaceholder(r, p, now = new Date()) {
+  r.channels = r.channels || {};
+  for (const [k, c] of Object.entries(p.channels || {})) {
+    if (!c || typeof c !== "object") continue;
+    const type = channelType(k);
+    const url = c.url || c.ics || null;
+    const hit = url && Object.keys(r.channels).find((x) => { const y = r.channels[x]; return y && (y.url || y.ics) && sameUrl(y.url || y.ics) === sameUrl(url); });
+    if (hit) { for (const [f, v] of Object.entries(c)) if (v != null && r.channels[hit][f] == null) r.channels[hit][f] = v; continue; }
+    if (!url && r.channels[type]) continue; // a graph or tiktok channel: the real row's own wins
+    let key = type, n = 2;
+    while (r.channels[key]) key = `${type}#${n++}`;
+    r.channels[key] = { ...c };
+  }
+  if (p.notes) appendNote(r, p.notes);
+  const pFirst = p.found_on && (!r.found_on || p.found_on < r.found_on);
+  const other = pFirst ? r.how_found : p.how_found;
+  if (pFirst) { r.found_on = p.found_on; r.found_from = p.found_from || r.found_from; r.how_found = p.how_found || r.how_found; }
+  if (other && other !== r.how_found) appendNote(r, `also found by: ${other}`);
+  if (!r.checked_by_hand && p.checked_by_hand) { r.checked_by_hand = p.checked_by_hand; if (p.checked_note && !r.checked_note) r.checked_note = p.checked_note; }
+  if (!r.hand && p.hand) r.hand = { ...p.hand };
+  for (const k of ["city", "state", "address", "source_id"]) fill(r, k, p[k]);
+  if (r.lat == null && p.lat != null) { r.lat = p.lat; r.lng = p.lng; }
+  r.metro = metroOf(r);
+  r.events_found = Math.max(r.events_found || 0, p.events_found || 0);
+  if (p.last_event_found && (!r.last_event_found || p.last_event_found > r.last_event_found)) r.last_event_found = p.last_event_found;
+  r.from = [...new Set([...(r.from || []), ...(p.from || [])])];
+  r.merged_keys = [...new Set([...(r.merged_keys || []), p.handle, ...(p.merged_keys || [])])];
+  appendNote(r, `placeholder row ${p.handle} merged in ${day(new Date(now).toISOString())}`);
+  return r;
+}
+
+// Every placeholder of the roster against the proved rows. only (a set of handles): merge only into those rows (the rows an --apply just
+// brought), so an apply touches no other placeholder. mark: a placeholder left as it is gets graph_readable false and PLACEHOLDER_NOTE.
+// -> {merged: [{from, into, by}], ambiguous: [{key, candidates}], marked: [keys]}.
+export function mergePlaceholders(roster, { now = new Date(), only = null, mark = false } = {}) {
+  const rows = roster.accounts || (roster.accounts = []);
+  const merged = [], ambiguous = [], marked = [];
+  for (const p of rows.filter((x) => isPlaceholder(x))) {
+    const m = placeholderMatches(p, rows);
+    if (m.length === 1 && (!only || only.has(m[0].handle))) {
+      const r = m[0];
+      const names = placeholderNames(p);
+      merged.push({ from: p.handle, into: r.handle, by: names.has(squash(r.handle)) ? "handle" : "name" });
+      mergePlaceholder(r, p, now);
+      rows.splice(rows.indexOf(p), 1);
+      continue;
+    }
+    if (m.length > 1 && !only) ambiguous.push({ key: p.handle, candidates: m.map((x) => x.handle) });
+    if (mark && (p.graph_readable !== false || !String(p.notes || "").includes(PLACEHOLDER_NOTE))) {
+      p.graph_readable = false;
+      appendNote(p, PLACEHOLDER_NOTE);
+      marked.push(p.handle);
+    }
+  }
+  rows.sort((a, b) => a.handle.localeCompare(b.handle));
+  return { merged, ambiguous, marked };
+}
+
+// handle -> row, with every merged placeholder key pointing at the row it was merged into.
+export function rowIndex(rows) {
+  const by = new Map();
+  for (const r of rows) for (const k of r.merged_keys || []) if (!by.has(k)) by.set(k, r);
+  for (const r of rows) by.set(r.handle, r);
+  return by;
+}

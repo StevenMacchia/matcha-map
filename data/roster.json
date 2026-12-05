@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-05T00:27:16.065Z",
+ "updated": "2026-12-05T16:26:05.439Z",
  "accounts": [
   {
    "handle": "_b",
@@ -359,9 +359,9 @@
    "metro": "new-york",
    "city": "New York",
    "state": "NY",
-   "how_found": "watch list",
-   "found_on": "2026-11-29",
-   "found_from": "https://www.12matcha.com/store",
+   "how_found": "hand",
+   "found_on": "2026-11-22",
+   "found_from": "data/sources.json",
    "channels": {
     "graph": {
      "last_checked": "2026-12-03T02:25:02.347Z",
@@ -378,15 +378,20 @@
    "last_event_found": null,
    "events_found": 0,
    "status": "quiet",
-   "source_id": null,
+   "source_id": "twelve-matcha",
    "from": [
-    "watchlist"
+    "watchlist",
+    "sources",
+    "brand-socials"
    ],
-   "notes": "",
+   "notes": "also found by: watch list | placeholder row twelve-matcha merged in 2026-12-05",
    "watch_status": "quiet",
    "quiet_since": "2026-11-29",
    "lat": 40.726,
-   "lng": -73.9926
+   "lng": -73.9926,
+   "merged_keys": [
+    "twelve-matcha"
+   ]
   },
   {
    "handle": "12cocktailbar",
@@ -1824,7 +1829,7 @@
      "by": "the eventbrite-api finder (npm run discover)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -1833,7 +1838,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 34.0194,
    "lng": -118.4108
   },
@@ -3021,7 +3026,7 @@
    "found_on": "2026-11-23",
    "found_from": "https://allevents.in/honolulu/mochi-and-matcha-fest/100002004992347083",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -3030,7 +3035,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 21.3243,
    "lng": -157.8476
   },
@@ -3316,7 +3321,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -3325,7 +3330,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.5947,
    "lng": -90.55
   },
@@ -4213,7 +4218,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -4222,7 +4227,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -5898,7 +5903,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -5907,7 +5912,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 39.3,
    "lng": -76.6105
   },
@@ -6283,7 +6288,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -6292,7 +6297,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.815,
    "lng": -117.1356
   },
@@ -7040,7 +7045,7 @@
    "found_on": "2026-11-22",
    "found_from": "https://sweatpals.com/event/matcha-mayfest-day-3",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -7049,7 +7054,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 35.8319,
    "lng": -78.641,
    "hand": {
@@ -10597,7 +10602,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -10606,7 +10611,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 27.9701,
    "lng": -82.4797
   },
@@ -12152,7 +12157,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -12161,7 +12166,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.7933,
    "lng": -96.7665
   },
@@ -13496,7 +13501,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -13505,7 +13510,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 35.209,
    "lng": -80.831
   },
@@ -13959,7 +13964,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -13968,7 +13973,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 34.0194,
    "lng": -118.4108
   },
@@ -13984,7 +13989,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -13993,7 +13998,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.9042,
    "lng": -77.0165
   },
@@ -14393,7 +14398,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -14402,7 +14407,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 41.837,
    "lng": -87.6849
   },
@@ -15655,7 +15660,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -15664,7 +15669,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 30.3369,
    "lng": -81.6616
   },
@@ -18653,7 +18658,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -18662,7 +18667,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": ""
+   "notes": "no handle proved; key is a placeholder"
   },
   {
    "handle": "cerealtwister",
@@ -19116,7 +19121,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -19125,7 +19130,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 30.2986,
    "lng": -97.7541
   },
@@ -19215,7 +19220,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -19224,7 +19229,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 37.7793,
    "lng": -122.4193
   },
@@ -20076,7 +20081,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -20085,7 +20090,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 41.837,
    "lng": -87.6849
   },
@@ -30264,7 +30269,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": "2026-12-05",
    "events_found": 1,
    "status": "active",
@@ -30273,7 +30278,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": ""
+   "notes": "no handle proved; key is a placeholder"
   },
   {
    "handle": "dovandcompany",
@@ -33399,7 +33404,7 @@
      "by": "the eventbrite-api finder (npm run discover)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": "2026-12-20",
    "events_found": 11,
    "status": "active",
@@ -33408,7 +33413,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -35053,7 +35058,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -35062,7 +35067,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 28.4087,
    "lng": -81.2548
   },
@@ -36050,7 +36055,7 @@
    "found_on": "2026-11-23",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -36059,7 +36064,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.9723,
    "lng": -96.7081
   },
@@ -36661,7 +36666,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -36670,7 +36675,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 33.7629,
    "lng": -84.4227
   },
@@ -36892,7 +36897,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -36901,7 +36906,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.7769,
    "lng": -111.931
   },
@@ -45587,7 +45592,7 @@
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -45596,7 +45601,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 35.8319,
    "lng": -78.641,
    "hand": {
@@ -46739,7 +46744,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -46748,7 +46753,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 41.837,
    "lng": -87.6849
   },
@@ -48661,7 +48666,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -48670,7 +48675,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.828,
    "lng": -79.9729
   },
@@ -49316,7 +49321,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -49325,7 +49330,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 30.2986,
    "lng": -97.7541
   },
@@ -49371,7 +49376,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -49380,7 +49385,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.8673,
    "lng": -104.7607
   },
@@ -50574,7 +50579,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -50583,7 +50588,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 41.837,
    "lng": -87.6849
   },
@@ -54243,7 +54248,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -54252,7 +54257,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 34.0194,
    "lng": -118.4108
   },
@@ -54959,7 +54964,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -54968,7 +54973,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 35.209,
    "lng": -80.831
   },
@@ -56459,7 +56464,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -56468,7 +56473,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 37.7793,
    "lng": -122.4193
   },
@@ -57238,7 +57243,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -57247,7 +57252,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.7933,
    "lng": -96.7665
   },
@@ -58154,31 +58159,6 @@
    "lng": -75.1574
   },
   {
-   "handle": "kyoto-coast-matcha",
-   "name": "Kyoto Coast Matcha",
-   "kind": "organizer",
-   "platform": "web",
-   "metro": "san-diego",
-   "city": "San Diego",
-   "state": "CA",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "kyoto-coast-matcha",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 32.815,
-   "lng": -117.1356
-  },
-  {
    "handle": "kyotocoastmatcha",
    "name": "Kyoto Coast Matcha",
    "kind": "brand",
@@ -58223,10 +58203,13 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "also found by: hand | placeholder row kyoto-coast-matcha merged in 2026-12-05",
    "watch_status": "watching",
    "lat": 32.7291,
-   "lng": -117.1709
+   "lng": -117.1709,
+   "merged_keys": [
+    "kyoto-coast-matcha"
+   ]
   },
   {
    "handle": "kyotokoffie",
@@ -58293,31 +58276,6 @@
    "watch_status": "unreadable"
   },
   {
-   "handle": "kyru-matcha",
-   "name": "Kyru Matcha",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "washington",
-   "city": "Washington",
-   "state": "DC",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": "2027-01-02",
-   "events_found": 1,
-   "status": "active",
-   "source_id": "kyru-matcha",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 38.9042,
-   "lng": -77.0165
-  },
-  {
    "handle": "kyrumatcha",
    "name": "Kyru",
    "kind": "brand",
@@ -58356,10 +58314,13 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "also found by: hand | placeholder row kyru-matcha merged in 2026-12-05",
    "watch_status": "watching",
    "lat": 38.9101,
-   "lng": -76.9988
+   "lng": -76.9988,
+   "merged_keys": [
+    "kyru-matcha"
+   ]
   },
   {
    "handle": "kyuramen.official",
@@ -59797,7 +59758,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -59806,7 +59767,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.9042,
    "lng": -77.0165
   },
@@ -59990,6 +59951,12 @@
      "from": "data/sources.json",
      "last_checked": null,
      "by": "the eventbrite-api finder (npm run discover)"
+    },
+    "eventbrite#2": {
+     "url": "https://www.eventbrite.com/o/leev-matcha-atelier-121999834404",
+     "from": "data/sources.json",
+     "last_checked": null,
+     "by": "the eventbrite-api finder (npm run discover)"
     }
    },
    "graph_readable": true,
@@ -60002,10 +59969,13 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "also found by: hand | placeholder row leev-matcha-atelier merged in 2026-12-05",
    "watch_status": "watching",
    "lat": 36.2987,
-   "lng": -115.2802
+   "lng": -115.2802,
+   "merged_keys": [
+    "leev-matcha-atelier"
+   ]
   },
   {
    "handle": "leev_matcha_atelier",
@@ -60038,38 +60008,6 @@
    "watch_status": "unreadable",
    "lat": 36.2987,
    "lng": -115.2802
-  },
-  {
-   "handle": "leev-matcha-atelier",
-   "name": "Leev Matcha Atelier",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "other",
-   "city": "Las Vegas",
-   "state": "NV",
-   "how_found": "hand",
-   "found_on": "2026-12-02",
-   "found_from": "https://www.eventbrite.com/o/leev-matcha-atelier-121999834404",
-   "channels": {
-    "eventbrite": {
-     "url": "https://www.eventbrite.com/o/leev-matcha-atelier-121999834404",
-     "from": "data/sources.json",
-     "last_checked": null,
-     "by": "the eventbrite-api finder (npm run discover)"
-    }
-   },
-   "graph_readable": null,
-   "last_event_found": "2027-01-10",
-   "events_found": 1,
-   "status": "active",
-   "source_id": "leev-matcha-atelier",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 36.2335,
-   "lng": -115.264
   },
   {
    "handle": "lefthandbrewing",
@@ -60938,7 +60876,7 @@
    "found_on": "2026-11-22",
    "found_from": "https://sweatpals.com/event/matcha-mayfest-day-3",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -60947,7 +60885,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "lead: streetfoodfinder.com/littlehouselattes publishes the truck's schedule; StreetFoodFinder's terms (streetfoodfinder.com/tos, sec. 2) forbid scraping or extracting any data and any public display, so its schedule pages are not read (docs/SOURCES.md, StreetFoodFinder)",
+   "notes": "lead: streetfoodfinder.com/littlehouselattes publishes the truck's schedule; StreetFoodFinder's terms (streetfoodfinder.com/tos, sec. 2) forbid scraping or extracting any data and any public display, so its schedule pages are not read (docs/SOURCES.md, StreetFoodFinder) | no handle proved; key is a placeholder",
    "lat": 35.8319,
    "lng": -78.641,
    "hand": {
@@ -60968,7 +60906,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -60977,7 +60915,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 39.0351,
    "lng": -84.5196
   },
@@ -62274,7 +62212,7 @@
      "by": "the eventbrite-api finder (npm run discover)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": "2026-12-18",
    "events_found": 1,
    "status": "active",
@@ -62283,7 +62221,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 33.7629,
    "lng": -84.4227
   },
@@ -62906,7 +62844,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -62915,7 +62853,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.0368,
    "lng": -86.0051
   },
@@ -63334,7 +63272,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -63343,7 +63281,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.5677,
    "lng": -121.4682
   },
@@ -65873,7 +65811,7 @@
    "found_on": "2026-11-23",
    "found_from": "https://www.instagram.com/reel/DgDmRqrR074",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -65882,7 +65820,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 42.3386,
    "lng": -71.0183
   },
@@ -66306,7 +66244,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66315,34 +66253,9 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 25.7752,
    "lng": -80.2086
-  },
-  {
-   "handle": "matcha-cha-cha-dallas",
-   "name": "Matcha Cha Cha",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "dallas",
-   "city": "Dallas",
-   "state": "TX",
-   "how_found": "hand",
-   "found_on": "2026-11-23",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "matcha-cha-cha-dallas",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 32.7933,
-   "lng": -96.7665
   },
   {
    "handle": "matcha-dna",
@@ -66356,7 +66269,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66365,7 +66278,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -66387,7 +66300,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66396,7 +66309,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 36.0949,
    "lng": -79.8236
   },
@@ -66418,7 +66331,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66427,7 +66340,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 27.9701,
    "lng": -82.4797
   },
@@ -66443,7 +66356,7 @@
    "found_on": "2026-12-05",
    "found_from": "https://streetfoodfinder.com/MatchaMatchi",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
@@ -66451,7 +66364,7 @@
    "from": [
     "hand"
    ],
-   "notes": "mochi ice cream truck, Morrisville, that pours matcha and ube drinks (search result titles: 'Matcha Matchi - Morrisville, NC - Food Truck' on StreetFoodFinder; ncsufoodtrucks.com, a StreetFoodFinder site, lists it at NC State Centennial Campus); no own site or Instagram handle proved; StreetFoodFinder's terms (streetfoodfinder.com/tos, sec. 2) forbid scraping or extracting any data and any public display, so its schedule pages are not read (docs/SOURCES.md, StreetFoodFinder)",
+   "notes": "mochi ice cream truck, Morrisville, that pours matcha and ube drinks (search result titles: 'Matcha Matchi - Morrisville, NC - Food Truck' on StreetFoodFinder; ncsufoodtrucks.com, a StreetFoodFinder site, lists it at NC State Centennial Campus); no own site or Instagram handle proved; StreetFoodFinder's terms (streetfoodfinder.com/tos, sec. 2) forbid scraping or extracting any data and any public display, so its schedule pages are not read (docs/SOURCES.md, StreetFoodFinder) | no handle proved; key is a placeholder",
    "lat": 35.8364,
    "lng": -78.839,
    "hand": {
@@ -66473,7 +66386,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66482,7 +66395,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 25.8106,
    "lng": -80.1489
   },
@@ -66498,7 +66411,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66507,7 +66420,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -66523,7 +66436,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -66532,7 +66445,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 30.4404,
    "lng": -91.1332
   },
@@ -67513,15 +67426,19 @@
    "last_event_found": "2026-12-03",
    "events_found": 0,
    "status": "active",
-   "source_id": null,
+   "source_id": "matcha-cha-cha-dallas",
    "from": [
     "watchlist",
-    "brand-socials"
+    "brand-socials",
+    "sources"
    ],
-   "notes": "",
+   "notes": "also found by: hand | placeholder row matcha-cha-cha-dallas merged in 2026-12-05",
    "watch_status": "watching",
    "lat": 32.7933,
-   "lng": -96.7665
+   "lng": -96.7665,
+   "merged_keys": [
+    "matcha-cha-cha-dallas"
+   ]
   },
   {
    "handle": "matchachoo",
@@ -70213,7 +70130,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -70222,7 +70139,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 29.7857,
    "lng": -95.3888
   },
@@ -70506,7 +70423,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -70515,7 +70432,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "no own site, Linktree or Luma found 2026-12-05 | Instagram handle not proved by a page: INDY Week (indyweek.com/news/culture/food/character-studies-hayaa-hyder-mazay-ka-matcha/, 2026-07-13) says customers find it on Instagram but prints no handle; the Taste of Asia NC booth map (tasteofasia-nc.org/booth-map-with-directory.pdf) lists 'Mazay Ka Matcha' at booth A15, Moore Square, Sat Oct 3 2026, with no handle; a web search summary named @mazaykamatcha (Instagram) and @mazay.ka.matcha (TikTok) from TikTok listing pages, which are not opened, so neither is recorded",
+   "notes": "no own site, Linktree or Luma found 2026-12-05 | Instagram handle not proved by a page: INDY Week (indyweek.com/news/culture/food/character-studies-hayaa-hyder-mazay-ka-matcha/, 2026-07-13) says customers find it on Instagram but prints no handle; the Taste of Asia NC booth map (tasteofasia-nc.org/booth-map-with-directory.pdf) lists 'Mazay Ka Matcha' at booth A15, Moore Square, Sat Oct 3 2026, with no handle; a web search summary named @mazaykamatcha (Instagram) and @mazay.ka.matcha (TikTok) from TikTok listing pages, which are not opened, so neither is recorded | no handle proved; key is a placeholder",
    "lat": 35.8364,
    "lng": -78.839,
    "hand": {
@@ -72129,7 +72046,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -72138,7 +72055,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 33.5722,
    "lng": -112.0901
   },
@@ -72224,7 +72141,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -72233,7 +72150,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 34.0194,
    "lng": -118.4108
   },
@@ -72704,7 +72621,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -72713,7 +72630,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.153,
    "lng": -110.8708
   },
@@ -74106,7 +74023,7 @@
    "found_on": "2026-11-23",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -74115,7 +74032,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.7933,
    "lng": -96.7665
   },
@@ -75044,7 +74961,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -75053,7 +74970,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.9042,
    "lng": -77.0165
   },
@@ -75075,7 +74992,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -75084,7 +75001,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 42.3386,
    "lng": -71.0183
   },
@@ -75130,7 +75047,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -75139,7 +75056,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 36.0949,
    "lng": -79.8236
   },
@@ -75258,7 +75175,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -75267,7 +75184,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 47.6193,
    "lng": -122.3515
   },
@@ -75496,7 +75413,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -75505,7 +75422,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 30.2986,
    "lng": -97.7541
   },
@@ -76444,7 +76361,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -76453,7 +76370,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 47.6193,
    "lng": -122.3515
   },
@@ -77530,7 +77447,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -77539,7 +77456,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.6861,
    "lng": -97.0208
   },
@@ -77766,7 +77683,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -77775,7 +77692,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 33.5722,
    "lng": -112.0901
   },
@@ -78424,7 +78341,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -78433,7 +78350,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 47.6193,
    "lng": -122.3515
   },
@@ -83202,31 +83119,6 @@
    "lng": -87.6355
   },
   {
-   "handle": "ouri-matcha",
-   "name": "Ouri Matcha",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "other",
-   "city": "Memphis",
-   "state": "TN",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "ouri-matcha",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 35.1092,
-   "lng": -89.9685
-  },
-  {
    "handle": "ourimatcha",
    "name": "Ouri Matcha Bar",
    "kind": "brand",
@@ -83234,9 +83126,9 @@
    "metro": "other",
    "city": "Memphis",
    "state": "TN",
-   "how_found": "hashtag",
-   "found_on": "2026-11-24",
-   "found_from": "https://www.instagram.com/p/DanxkPRy_7-/",
+   "how_found": "hand",
+   "found_on": "2026-11-22",
+   "found_from": "data/sources.json",
    "channels": {
     "graph": {
      "last_checked": "2026-12-04T03:25:02.455Z",
@@ -83253,15 +83145,19 @@
    "last_event_found": "2026-11-23",
    "events_found": 0,
    "status": "active",
-   "source_id": null,
+   "source_id": "ouri-matcha",
    "from": [
     "watchlist",
-    "brand-socials"
+    "brand-socials",
+    "sources"
    ],
-   "notes": "",
+   "notes": "also found by: hashtag | placeholder row ouri-matcha merged in 2026-12-05",
    "watch_status": "watching",
    "lat": 35.1613,
-   "lng": -90.0463
+   "lng": -90.0463,
+   "merged_keys": [
+    "ouri-matcha"
+   ]
   },
   {
    "handle": "ourkakaako",
@@ -87234,7 +87130,7 @@
    "found_on": "2026-11-23",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -87243,7 +87139,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 45.537,
    "lng": -122.65
   },
@@ -88571,31 +88467,6 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 25 posts"
-  },
-  {
-   "handle": "project-matcha",
-   "name": "Project Matcha",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "other",
-   "city": "Portland",
-   "state": "OR",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "project-matcha",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 45.537,
-   "lng": -122.65
   },
   {
    "handle": "projectlatte",
@@ -90121,7 +89992,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -90130,7 +90001,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 44.9633,
    "lng": -93.2683
   },
@@ -92502,7 +92373,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -92511,7 +92382,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": ""
+   "notes": "no handle proved; key is a placeholder"
   },
   {
    "handle": "roebling_books_coffee",
@@ -93295,7 +93166,7 @@
    "found_on": "2026-11-23",
    "found_from": "https://partiful.com/e/nnm0LnUGXYTuJyROlZPm",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "dropped",
@@ -93305,7 +93176,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": ""
+   "notes": "no handle proved; key is a placeholder"
   },
   {
    "handle": "runningamatchacart",
@@ -94127,7 +93998,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -94136,7 +94007,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 35.209,
    "lng": -80.831
   },
@@ -98332,7 +98203,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -98341,7 +98212,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 34.9333,
    "lng": -82.2308
   },
@@ -102189,7 +102060,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -102198,7 +102069,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": ""
+   "notes": "no handle proved; key is a placeholder"
   },
   {
    "handle": "stome.space",
@@ -104847,7 +104718,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -104856,7 +104727,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 36.1279,
    "lng": -95.9023
   },
@@ -105287,7 +105158,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -105296,7 +105167,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 47.6193,
    "lng": -122.3515
   },
@@ -107059,7 +106930,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -107068,7 +106939,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -107306,31 +107177,6 @@
    "watch_status": "candidate"
   },
   {
-   "handle": "thaiyo-cafe",
-   "name": "Thaiyo Cafe",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "san-diego",
-   "city": "San Diego",
-   "state": "CA",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": "2026-12-06",
-   "events_found": 1,
-   "status": "active",
-   "source_id": "thaiyo-cafe",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 32.815,
-   "lng": -117.1356
-  },
-  {
    "handle": "thaiyo.cafe",
    "name": "Thaiyo Cafe",
    "kind": "brand",
@@ -107338,9 +107184,9 @@
    "metro": "san-diego",
    "city": "San Diego",
    "state": "CA",
-   "how_found": "hashtag",
-   "found_on": "2026-11-30",
-   "found_from": "https://www.instagram.com/reel/DgXx3PVPQ0X/",
+   "how_found": "hand",
+   "found_on": "2026-11-22",
+   "found_from": "data/sources.json",
    "channels": {
     "graph": {
      "last_checked": "2026-12-04T17:25:02.624Z",
@@ -107354,18 +107200,22 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-03",
+   "last_event_found": "2026-12-06",
    "events_found": 1,
    "status": "active",
-   "source_id": null,
+   "source_id": "thaiyo-cafe",
    "from": [
     "watchlist",
-    "brand-socials"
+    "brand-socials",
+    "sources"
    ],
-   "notes": "",
+   "notes": "also found by: hashtag | placeholder row thaiyo-cafe merged in 2026-12-05",
    "watch_status": "watching",
    "lat": 32.7282,
-   "lng": -117.1713
+   "lng": -117.1713,
+   "merged_keys": [
+    "thaiyo-cafe"
+   ]
   },
   {
    "handle": "thatmatcha",
@@ -108260,7 +108110,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -108269,7 +108119,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.7933,
    "lng": -96.7665
   },
@@ -108285,7 +108135,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -108294,7 +108144,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 47.6193,
    "lng": -122.3515
   },
@@ -108317,7 +108167,7 @@
      "by": "the eventbrite-api finder (npm run discover)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": "2026-12-19",
    "events_found": 2,
    "status": "active",
@@ -108326,7 +108176,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 37.3646,
    "lng": -121.968
   },
@@ -111095,9 +110945,9 @@
    "metro": "other",
    "city": "Portland",
    "state": "OR",
-   "how_found": "watch list",
-   "found_on": "2026-12-02",
-   "found_from": "https://matchafound.com/articles/a-local-guide-to-5-best-matcha-spots-in-portland/",
+   "how_found": "hand",
+   "found_on": "2026-11-22",
+   "found_from": "data/sources.json",
    "channels": {
     "graph": {
      "last_checked": "2026-12-02T13:25:02.279Z",
@@ -111109,14 +110959,19 @@
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
-   "source_id": null,
+   "source_id": "project-matcha",
    "from": [
-    "watchlist"
+    "watchlist",
+    "sources",
+    "brand-socials"
    ],
-   "notes": "",
+   "notes": "also found by: watch list | placeholder row project-matcha merged in 2026-12-05",
    "watch_status": "candidate",
    "lat": 45.5237,
-   "lng": -122.66
+   "lng": -122.66,
+   "merged_keys": [
+    "project-matcha"
+   ]
   },
   {
    "handle": "theraleighnightmarket",
@@ -114662,31 +114517,6 @@
    "address": "1900 Jack Warner Parkway, Tuscaloosa, AL"
   },
   {
-   "handle": "twelve-matcha",
-   "name": "12 Matcha",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "new-york",
-   "city": "New York",
-   "state": "NY",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "twelve-matcha",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 40.6627,
-   "lng": -73.9387
-  },
-  {
    "handle": "twilight",
    "name": "Twilight Saga",
    "kind": "brand",
@@ -115086,7 +114916,7 @@
      "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -115095,7 +114925,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 27.7627,
    "lng": -82.6441
   },
@@ -115693,7 +115523,7 @@
    "found_on": "2026-11-23",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -115702,7 +115532,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 32.9723,
    "lng": -96.7081
   },
@@ -117943,31 +117773,6 @@
    "watch_status": "candidate"
   },
   {
-   "handle": "vivid-minds-cafe",
-   "name": "Vivid Minds Cafe",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "denver",
-   "city": "Denver",
-   "state": "CO",
-   "how_found": "hand",
-   "found_on": "2026-11-23",
-   "found_from": "https://www.eventbrite.com/cc/creative-workshops-craft-events-4544343",
-   "channels": {},
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "vivid-minds-cafe",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "",
-   "lat": 39.7619,
-   "lng": -104.8811
-  },
-  {
    "handle": "vividmindscafe",
    "name": "Vivid Minds Cafe",
    "kind": "venue",
@@ -117975,9 +117780,9 @@
    "metro": "denver",
    "city": "Denver",
    "state": "CO",
-   "how_found": "watch list",
-   "found_on": "2026-11-29",
-   "found_from": "http://vividmindscafe.com/",
+   "how_found": "hand",
+   "found_on": "2026-11-23",
+   "found_from": "https://www.eventbrite.com/cc/creative-workshops-craft-events-4544343",
    "channels": {
     "graph": {
      "last_checked": "2026-12-03T08:25:02.291Z",
@@ -117994,15 +117799,20 @@
    "last_event_found": null,
    "events_found": 0,
    "status": "quiet",
-   "source_id": null,
+   "source_id": "vivid-minds-cafe",
    "from": [
-    "watchlist"
+    "watchlist",
+    "sources",
+    "brand-socials"
    ],
-   "notes": "",
+   "notes": "also found by: watch list | placeholder row vivid-minds-cafe merged in 2026-12-05",
    "watch_status": "quiet",
    "quiet_since": "2026-11-29",
    "lat": 39.6886,
-   "lng": -104.9879
+   "lng": -104.9879,
+   "merged_keys": [
+    "vivid-minds-cafe"
+   ]
   },
   {
    "handle": "vizcaya_museum",
@@ -119568,7 +119378,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -119577,7 +119387,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 36.1718,
    "lng": -86.785
   },
@@ -120021,7 +119831,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -120030,7 +119840,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -120490,7 +120300,7 @@
    "found_on": "2026-11-22",
    "found_from": "https://www.meetup.com/new-york-matcha-club/",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -120499,7 +120309,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 40.6627,
    "lng": -73.9387
   },
@@ -120930,7 +120740,7 @@
      "by": "the eventbrite-api finder (npm run discover)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": "2026-12-13",
    "events_found": 1,
    "status": "active",
@@ -120939,7 +120749,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 38.889,
    "lng": -94.6906
   },
@@ -121663,7 +121473,7 @@
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
    "channels": {},
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
    "status": "active",
@@ -121672,7 +121482,7 @@
     "sources",
     "brand-socials"
    ],
-   "notes": "",
+   "notes": "no handle proved; key is a placeholder",
    "lat": 25.7752,
    "lng": -80.2086
   },
@@ -122447,21 +122257,21 @@
   },
   "other": {
    "quiet": 183,
-   "active": 536,
+   "active": 533,
    "unreadable": 38,
    "dropped": 10,
    "candidate": 17
   },
   "new-york": {
    "quiet": 84,
-   "active": 50,
+   "active": 49,
    "candidate": 8,
    "unreadable": 7,
    "dropped": 1
   },
   "san-diego": {
    "quiet": 23,
-   "active": 16,
+   "active": 14,
    "unreadable": 5,
    "candidate": 1
   },
@@ -122471,13 +122281,13 @@
    "quiet": 2
   },
   "dallas": {
-   "active": 28,
+   "active": 27,
    "quiet": 16,
    "unreadable": 4,
    "candidate": 5
   },
   "denver": {
-   "active": 20,
+   "active": 19,
    "quiet": 14,
    "unreadable": 1,
    "candidate": 1
@@ -122507,7 +122317,7 @@
    "dropped": 3
   },
   "washington": {
-   "active": 26,
+   "active": 25,
    "quiet": 10,
    "candidate": 1
   },
