@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- POST mock (e): pop-up brand profile with the month's dates as a listing. Shogun Matcha, Atlanta (handle shogunmatcha). Rows from data/events.json,
+     Eastern times:
+       cb39f1890ec0 Sat 6 Dec 11am-2pm Momoko Mart (unsure: their own post "DECEMBER WITH SHŌGUN MATCHA")
+       f527a53f934a Sat 12 Dec 4-7pm Nobu Hotel Atlanta lobby, 3520 Peachtree Rd NE, Buckhead (likely, the hotel's post)
+       31d81d07a88b Sun 13 Dec 11am-2pm Momoko Mart (unsure)
+       35f16eeada50 Sat 19 Dec 11am-4pm Momoko Mart (unsure)
+       d26ffe3e6493 Sun 20 Dec 11am-2pm Nobu Hotel Atlanta lobby (likely)
+     Momoko Mart's street, 5389 New Peachtree Rd, is from another row for the same venue (53da81869171, "Momoko Mart @ Chinatown"). Left off:
+     aab7578ad359, Sat 5 Dec 11am-2pm with no venue. Drinks are the Nobu rows' menu: matcha latte, New Yorker matcha latte, geisha blend.
+     Logo: their own dark brush wordmark (assets/shogun-logo.png, shogunuji.com header, unaltered) at the large lockup. No photo on their site that is theirs
+     to use for this; no drawing (the logo is the image). Signature once, top right. Words on the image: 4 (Pop-up calendar, Atlanta, December);
+     the five dated rows and the pour line are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .logo { left: 52px; top: 140px; width: 480px; height: auto; display: block; }
+  .city { left: 560px; top: 250px; font-size: 140px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .month { left: 568px; top: 400px; color: var(--matcha); white-space: nowrap; }
+  .list { left: 72px; top: 470px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 250px 1fr; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 12px 0 14px; }
+  .d { font-family: "Fraunces", serif; font-weight: 500; font-variation-settings: "opsz" 144, "SOFT" 60; font-size: 56px; line-height: 1; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { grid-column: 2; font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 92%; color: var(--matcha); white-space: nowrap; padding-top: 2px; }
+  .pour { left: 72px; top: 1150px; width: 936px; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); }
+  .pour i { font-style: normal; color: var(--hojicha); }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up calendar</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/shogun-logo.png" alt="Shōgun Matcha" data-blk>
+  <p class="disp it city" data-blk>Atlanta</p>
+  <p class="label month" data-blk>December</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="d">Sat 6</span><span class="b">Momoko Mart</span><span class="v">11am–2pm · 5389 New Peachtree Rd</span></div>
+    <div class="row"><span class="d">Sat 12</span><span class="b">Nobu Hotel Atlanta, lobby</span><span class="v">4–7pm · 3520 Peachtree Rd NE</span></div>
+    <div class="row"><span class="d">Sun 13</span><span class="b">Momoko Mart</span><span class="v">11am–2pm · 5389 New Peachtree Rd</span></div>
+    <div class="row"><span class="d">Sat 19</span><span class="b">Momoko Mart</span><span class="v">11am–4pm · 5389 New Peachtree Rd</span></div>
+    <div class="row"><span class="d">Sun 20</span><span class="b">Nobu Hotel Atlanta, lobby</span><span class="v">11am–2pm · 3520 Peachtree Rd NE</span></div>
+  </div>
+  <p class="pour" data-blk>Pours a matcha latte, a <i>New Yorker</i> matcha latte and the geisha blend, hand-whisked, from Uji.</p>
+</div></body></html>

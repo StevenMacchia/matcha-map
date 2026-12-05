@@ -40,17 +40,19 @@ export function inline(html) {
 }
 
 const want = process.argv.slice(2);
-const posts = fs.readdirSync(HERE).filter((f) => /^(post|avatar)-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, ""))
+const posts = fs.readdirSync(HERE).filter((f) => /^(post|story|avatar)-.*\.html$/.test(f)).map((f) => f.replace(/\.html$/, ""))
   .filter((p) => !want.length || want.includes(p)).sort();
 fs.mkdirSync(OUT, { recursive: true });
 SIZES.avatar = [1080, 1080]; // profile pictures (avatar-*.html), square; Instagram shows them in a circle
-const jobs = posts.map((p) => ({ html: inline(fs.readFileSync(path.join(HERE, p + ".html"), "utf8")), out: path.join(OUT, p + ".png"), size: p.startsWith("avatar-") ? "avatar" : "feed" }));
+const sizeOf = (p) => p.startsWith("avatar-") ? "avatar" : p.startsWith("story-") ? "story" : "feed";
+const jobs = posts.map((p) => ({ html: inline(fs.readFileSync(path.join(HERE, p + ".html"), "utf8"), sizeOf(p) === "story"), out: path.join(OUT, p + ".png"), size: sizeOf(p) }));
 const res = await renderPages(jobs);
 let bad = 0;
 for (const r of res) {
   const c = r.check || {};
   const fails = ["small", "off", "cut", "overlap"].filter((k) => !c[k] || c[k].length);
-  if (!r.ok || fails.length || !(c.min >= 35.5 || /avatar-/.test(r.out))) bad++;
+  const floor = /story-[^\/]*.png$/.test(r.out) ? 39.5 : 35.5; // stories: 40 px (docs/SOCIAL-SPLIT.md)
+  if (!r.ok || fails.length || !(c.min >= floor || /avatar-/.test(r.out))) bad++;
   console.log(`${path.basename(r.out)}: ${r.ok ? "rendered" : "NOT rendered"}, smallest text ${c.min}px` +
     (fails.length ? `, FAIL ${JSON.stringify(Object.fromEntries(fails.map((k) => [k, c[k]])))}` : ", no overlap, no overflow"));
 }

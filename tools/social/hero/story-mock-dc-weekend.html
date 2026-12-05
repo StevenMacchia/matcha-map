@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- STORY mock (b): this weekend in one city, a clean listing over the faded map. Washington, DC and its Virginia side, Saturday 5 and Sunday 6
+     December 2026. Rows from data/events.json (times as the rows carry them, Eastern):
+       26d8e71c0024 Celeste Matcha Haven, Sat 10am-4pm, Sephora Old Town Alexandria, 810 King St, Alexandria (confirmed, ma.to)
+       91ef4639fdab Dov & Company, Sat 12-2pm, Ballston Quarter, 4238 Wilson Blvd, Arlington: a matcha tasting with Kaphiy Coffee Roasters (kind class, Eventbrite)
+       554c8af7cba5 whisk'd, Sun 9am-3pm, Rose Ave Bakery, Washington DC: the SanHa launch (likely, ma.to; the row has no street)
+       032f5c3bc87e Celeste Matcha Haven, Sun 11am-3pm, Faherty Mosaic, 2905 District Ave, Fairfax (confirmed, ma.to)
+       823e59891f86 The Royal Sonesta Capitol Hill holiday pop-up with seasonal matcha, Sun 12-3pm, 20 Massachusetts Ave, Washington DC (confirmed, Eventbrite)
+     Left off for the five-row budget at story size: 0994c21b5f64, a Yogalates class with a matcha pop-up after it at MoCA Arlington (Sun 3-4:30pm), and the rows
+     with no clock time. Map: a real crop of matchamap.app at 38.868,-77.09 z10.7 (assets/map-dc.png, 115 pins) at 18% as texture, nothing redrawn.
+     Mattie is the signature. Canvas 1080x1920, type between 290 and 1580. Headline words: 8 (This weekend, Washington, DC, Check each account first);
+     the day heads and rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .map { left: 0; top: 0; width: 1080px; height: 1920px; display: block; opacity: .18; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 290px; color: var(--matcha); }
+  .city { left: 64px; top: 338px; font-size: 128px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 500px; width: 936px; }
+  .dayh { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+          font-size: 64px; line-height: 1; color: var(--matcha); margin: 0; padding: 0 0 18px; white-space: nowrap; }
+  .dayh.second { padding-top: 40px; }
+  .row { display: grid; grid-template-columns: 240px 1fr; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 14px 0 16px; }
+  .row:last-child { border-bottom: 2px solid var(--ink); }
+  .t { font-family: "Fraunces", serif; font-weight: 500; font-variation-settings: "opsz" 144, "SOFT" 60; font-size: 52px; line-height: 1.1; color: var(--ink); white-space: nowrap; letter-spacing: -0.02em; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { grid-column: 1 / -1; font: 500 40px/1.2 "Instrument Sans", sans-serif; font-stretch: 92%; color: var(--matcha); white-space: nowrap; padding-top: 6px; }
+  .check { left: 72px; top: 1456px; color: var(--matcha); white-space: nowrap; }
+  .sig { left: 72px; top: 1508px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-dc.png" alt="">
+  <p class="label kicker" data-blk>This weekend</p>
+  <p class="disp it city" data-blk>Washington, DC</p>
+  <div class="list" data-blk>
+    <p class="dayh">Saturday 5</p>
+    <div class="row"><span class="t">10am–4pm</span><span class="b">Celeste Matcha Haven</span><span class="v">Sephora, 810 King St, Old Town Alexandria</span></div>
+    <div class="row"><span class="t">12–2pm</span><span class="b">Dov &amp; Company, matcha tasting</span><span class="v">Ballston Quarter, 4238 Wilson Blvd, Arlington</span></div>
+    <p class="dayh second">Sunday 6</p>
+    <div class="row"><span class="t">9am–3pm</span><span class="b">whisk’d</span><span class="v">Rose Ave Bakery, Washington</span></div>
+    <div class="row"><span class="t">11am–3pm</span><span class="b">Celeste Matcha Haven</span><span class="v">Faherty, 2905 District Ave, Mosaic District, Fairfax</span></div>
+    <div class="row"><span class="t">12–3pm</span><span class="b">Royal Sonesta holiday pop-up</span><span class="v">20 Massachusetts Ave, Capitol Hill</span></div>
+  </div>
+  <p class="label check" data-blk>Check each account first</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-walk1" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- POST mock (d): featured shop with its own photo and logo, hours, address and three named matcha drinks set as a menu board.
+     Daily Whisk Matcha, 1114 11th Ave, Honolulu HI 96816 (data/shops.json brand:web-daily-whisk-matcha-hi-honolulu-1114-11th-ave-09574d,
+     hours Mo-Su 08:00-16:00, instagram dailywhiskmatcha, confirmed on their own site 2026-11-23). Drinks: their own menu as read into data/menus.json
+     (dailywhiskmatcha.com/pages/menu, 2026-12-02): Matcha Lilikoi Soda, Hapa Matcha Latte, Matcha Lemonade (Matcha Tea Latte is the fourth).
+     Photo: their own (assets/dailywhisk-photo.jpg, dailywhiskmatcha.com: a bowl of whisked matcha, a whisk and a pouring bowl from above), full bleed top,
+     Ink wash at the top edge for the label. Logo: their own green circle mark (assets/dailywhisk-logo.png) at the large lockup. One drawing: the drink
+     engine's matcha lilikoi soda crossing the photo seam. Signature once, Cream, top right. Words on the image: 7 (Featured shop, Honolulu, 8am–4pm every day);
+     the three drink rows and the street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 0; top: 0; width: 1080px; height: 600px; object-fit: cover; object-position: 50% 40%; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 280px; background: linear-gradient(rgba(42,29,22,.5), rgba(42,29,22,0)); }
+  .kicker { left: 72px; top: 64px; color: var(--cream); }
+  .sig { right: 72px; top: 48px; color: var(--cream); }
+  .logo { left: 72px; top: 644px; width: 220px; height: 220px; display: block; }
+  .city { left: 322px; top: 648px; font-size: 110px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { left: 328px; top: 780px; color: var(--matcha); white-space: nowrap; }
+  .drink { left: 748px; top: 470px; width: 260px; height: 266px; }
+  .list { left: 72px; top: 910px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { border-top: 2px solid var(--ink); padding: 14px 0 16px; font-family: "Fraunces", serif; font-style: italic; font-weight: 400;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-size: 60px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .hours { left: 72px; top: 1220px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/dailywhisk-photo.jpg" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/dailywhisk-logo.png" alt="Daily Whisk Matcha" data-blk>
+  <p class="disp it city" data-blk>Honolulu</p>
+  <p class="label addr" data-blk>1114 11th Ave</p>
+  <div class="drink"><!--drink:Matcha Lilikoi Soda--></div>
+  <div class="list" data-blk>
+    <div class="row">Matcha lilikoi soda</div>
+    <div class="row">Hapa matcha latte</div>
+    <div class="row">Matcha lemonade</div>
+  </div>
+  <p class="label hours" data-blk>8am–4pm every day</p>
+</div></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- STORY mock (a): pop-up tonight, every fact on the image. Saikō Matcha House at Holidays at the Hollow, 421 N Harrington St,
+     Raleigh NC, Thursday 4 December 2026, 5pm to 8:30pm (data/events.json 283e90e4ea55, confirmed, source shoplocalraleigh.org/holidays-at-the-hollow;
+     handle saikomatchahouse from the row). Drinks: their own menu as read into data/menus.json (saikomatchahouse.com, 2026-12-01):
+     Classic Matcha Latte, Strawberry Matcha Latte, Pistachio Matcha Latte. Photo: their own (assets/saiko-photo-0.webp, saikomatchahouse.com,
+     credits.json); logo: their own cream-and-sage wordmark on an Ink wash at the photo's bottom edge. Map: a real crop of matchamap.app at
+     35.7851,-78.6449 z15.2 (assets/map-raleigh-hollow.png), the pin on the Hollow with its own "Today" tag, nothing redrawn; the crop is a hard-edged
+     rectangle on the grid with the pin at its centre. One drawing: the drink engine's pistachio matcha latte crossing the photo seam. Signature once, Ink, top left over the wall and the cup rim.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 9 (Pop-up tonight, Thursday 4 December, 5–8:30pm, Check @saikomatchahouse first);
+     the venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .photo { left: 0; top: 0; width: 1080px; height: 740px; object-fit: cover; object-position: 50% 42%; display: block; }
+  .wash { left: 0; top: 380px; width: 1080px; height: 360px; background: linear-gradient(rgba(42,29,22,0), rgba(42,29,22,.55)); }
+  .sig { left: 72px; top: 290px; color: var(--ink); }
+  .logo { left: 72px; top: 560px; width: 300px; height: auto; display: block; }
+  .drink { left: 760px; top: 600px; width: 260px; height: 266px; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 784px; color: var(--matcha); }
+  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
+  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1146px; font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1330px; width: 500px; font: 500 44px/1.3 "Instrument Sans", sans-serif; color: var(--ink); }
+  .drinks span { display: block; }
+  .map { left: 600px; top: 1290px; width: 408px; height: 236px; overflow: hidden; }
+  .map img { position: absolute; left: -336px; top: -807px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/saiko-photo-0.webp" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/saiko-logo.webp" alt="Saikō Matcha House" data-blk>
+  <div class="drink"><!--drink:Pistachio Matcha Latte--></div>
+  <p class="label kicker" data-blk>Pop-up tonight</p>
+  <p class="disp it day" data-blk>Thursday 4 December</p>
+  <p class="disp time" data-blk>5–8:30pm</p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Holidays at the Hollow</p>
+  <p class="body addr" data-blk>421 N Harrington St, Raleigh NC</p>
+  <p class="drinks" data-blk><span>Classic matcha latte</span><span>Strawberry matcha latte</span><span>Pistachio matcha latte</span></p>
+  <div class="map"><img src="assets/map-raleigh-hollow.png" alt=""></div>
+  <p class="label check" data-blk>Check @saikomatchahouse first</p>
+</div></body></html>
