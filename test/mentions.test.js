@@ -1,6 +1,6 @@
 // The mention reader (ingest/mentions.js): a story mention from the webhook's queue, read through the watch's own OCR, extract, validate and
 // write path into data/events.json; the other outcomes (no date, no place, expired, a comment, a caption mention, Graph off), each with its
-// ledger row. Every request is stubbed: no Graph call, no CDN fetch, no instagram.com.
+// ledger row; and the screenshot path (--from-file) as a hand proof. Every request is stubbed: no Graph call, no CDN fetch, no instagram.com.
 // The flyers are composed here with sharp from an SVG (no Meta picture). The test runs in a temporary folder with its own data/.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-import { runWebhook, resolveAccount, outcomeOf, UNKNOWN_HOLD, NO_STATE } from "../ingest/mentions.js";
+import { runWebhook, runFromFile, resolveAccount, outcomeOf, UNKNOWN_HOLD, NO_STATE } from "../ingest/mentions.js";
 import { extractMentions } from "../functions/_lib/mentions.js";
 import { ocrAvailable } from "../ingest/lib/ocr.js";
 import { HOLD } from "../ingest/lib/validate.js";
@@ -179,6 +179,34 @@ test("Graph off or no Page token: the mention waits in the queue (not marked rea
   const off = await runWebhook({ env: {}, now: NOW, http: s.http, log: quiet });
   assert.equal(off.off, true);
   assert.equal(s.calls.queue, 1);
+});
+
+test("--from-file: a screenshot of a story through the same reader and writer, as a hand proof with the flyer's date row as the quote", { skip }, async () => {
+  const png = await composeFlyer(FULL);
+  sandbox();
+  fs.writeFileSync("story.png", png);
+  await runFromFile({ file: "story.png", handle: "@TestBrand", posted: "2026-12-05T10:30:00-05:00", now: NOW, geocoder, state: state(), log: quiet });
+  const [e] = events();
+  assert.equal(e.via, "mention");
+  assert.equal(e.validated_by, "manual");
+  assert.equal(e.validated_from, "https://www.instagram.com/stories/testbrand/");
+  assert.match(e.validated_quote, /DECEMBER 12/i);
+  assert.equal(e.validated, true);
+  assert.equal(e.start.slice(0, 10), "2026-12-12");
+  assert.equal(e.image_url, null);
+  assert.match(e.read_from.owner, /screenshot/);
+  const [row] = ledger();
+  assert.equal(row.via, "screenshot");
+  assert.equal(row.outcome, "written");
+  assert.equal(JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts[0].how_found, "mention");
+  // --url names the story; --dry writes nothing
+  sandbox();
+  fs.writeFileSync("story.png", png);
+  const dry = await runFromFile({ file: "story.png", handle: "testbrand", posted: "2026-12-05T10:30:00-05:00", url: LINK, now: NOW, geocoder, state: state(), dry: true, log: quiet });
+  assert.equal(dry.readings[0].row.link, LINK);
+  assert.equal(events().length, 0);
+  assert.ok(!fs.existsSync("data/mentions.json"));
+  await assert.rejects(runFromFile({ file: "story.png", handle: "testbrand", posted: "yesterday", log: quiet }), /ISO time/);
 });
 
 test("evidence class, account resolution and outcome lines", () => {

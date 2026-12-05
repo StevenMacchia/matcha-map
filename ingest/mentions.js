@@ -17,6 +17,12 @@
 // Graph error) stays waiting in the queue and is tried next hour, until the story ends. Every mention gets one row in data/mentions.json
 // with what came of it; nothing is dropped without a line there and in the log.
 // A new account goes on the watch list (found_via "mention") and on the roster (how_found "mention").
+//
+// Screenshot path, until the app is Live (webhooks fire only for people with a role on the app):
+//   node ingest/mentions.js --from-file <png> --handle <handle> --posted <iso> [--url <story link>] [--caption <text>] [--dry]
+// The picture is read from the file by the identical OCR, extract, validate and write path, as a hand-proved mention: validated_by "manual"
+// with the flyer's date row as the quote (validated_from the story link, else the account's stories page), when the picture prints a date
+// and a place; else unconfirmed with the reason.
 // Flags: --dry (read and report, write nothing, mark nothing read) | --verbose
 import "./lib/env.js";
 import fs from "node:fs";
@@ -271,6 +277,25 @@ export async function runWebhook({ env = process.env, now = new Date(), dry = fa
   return { ...out, records: records.length, spent };
 }
 
+// The screenshot path: one picture from a file, the identical read and write, as a hand proof.
+export async function runFromFile({ file, handle, posted, url = null, caption = "", now = new Date(), dry = false, makeOcr, geocoder = null, state = null, log = info } = {}) {
+  if (!file || !handle || !posted) throw new Error("usage: node ingest/mentions.js --from-file <png> --handle <handle> --posted <iso> [--url <story link>] [--caption <text>] [--dry]");
+  if (Number.isNaN(Date.parse(posted))) throw new Error("--posted needs an ISO time, such as 2026-12-05T10:30:00-05:00");
+  const bytes = fs.readFileSync(file);
+  const h = String(handle).replace(/^@/, "").toLowerCase();
+  state ||= loadState();
+  const { source, known, on } = resolveAccount(h, state);
+  const link = url || storiesPage(h);
+  // The file stands in for the story's picture address: the same reader, given the same bytes it would have fetched.
+  const fileHttp = async () => ({ ok: true, status: 200, headers: new Map(), arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) });
+  const postOcr = createPostOcr({ http: fileHttp, now: () => now, ...(makeOcr ? { makeOcr } : {}), limits: { idleMs: 50 } });
+  const item = { source_url: link, text: String(caption || ""), published_at: new Date(posted).toISOString(), handle: h, media_type: "IMAGE", image_url: `https://matchamap.invalid/screenshot/${encodeURIComponent(path.basename(file))}` };
+  let result;
+  try { result = await readItem(item, source, { postOcr, now, manual: true, known }); } finally { await postOcr.close(); }
+  const row = { id: `screenshot:${h}:${path.basename(file)}:${ymd(item.published_at)}`, kind: "story", received: new Date(now).toISOString(), posted: item.published_at, via: "screenshot", handle: h, link, link_from: url ? "given" : "the account's stories page", on };
+  return settle([{ row, handle: h, known, source, item, result }], { now, geocoder: geocoder || createGeocoder({}), dry, state, log });
+}
+
 async function main() {
   const argv = process.argv.slice(2);
   const arg = (f) => (argv.includes(f) ? argv[argv.indexOf(f) + 1] : null);
@@ -280,7 +305,8 @@ async function main() {
   if (!dry && process.env.MATCHA_DAILY_CHILD !== "1" && readLock(root, "daily")) { info("mentions: the daily run is in progress; it reads the mentions itself"); return; }
   const release = dry ? () => {} : acquire(root, "mentions");
   try {
-    await runWebhook({ dry });
+    if (argv.includes("--from-file")) await runFromFile({ file: arg("--from-file"), handle: arg("--handle"), posted: arg("--posted"), url: arg("--url"), caption: arg("--caption") || "", dry });
+    else await runWebhook({ dry });
   } finally { release(); }
 }
 
