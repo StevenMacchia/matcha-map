@@ -45,12 +45,23 @@ export function isoOf(t) {
   return new Date(n < 1e12 ? n * 1000 : n).toISOString();
 }
 
+// Direct-message attachments that can carry a pop-up flyer (Meta's Instagram messaging webhook lists audio, file, image, share, story_mention,
+// video, ig_reel, reel, ig_post, story, ig_story, media; "share" is the legacy post share). Pictures and shares are read; a video or reel is
+// kept so the reader can record that it had no picture to read; a view-once ("ephemeral") attachment carries no URL. Audio, files, stickers
+// and fallbacks are not flyers and are not kept.
+// A shared post's id: Meta prints it as a JSON number, and ids past 2^53 lose digits in JSON.parse; such an id is left out, never kept wrong.
+export const postIdOf = (v) => (typeof v === "string" && /^\d+$/.test(v) ? v : typeof v === "number" && Number.isSafeInteger(v) ? String(v) : null);
+export const DM_TYPES = new Set(["image", "media", "share", "post", "ig_post", "story", "ig_story", "video", "reel", "ig_reel", "ephemeral"]);
+
 // payload (the parsed body) -> the mentions it carries, each {kind, account_id, sender_id, media_id, comment_id, mid, media_url, timestamp, raw}:
 //   kind "story"    messaging[].message.attachments[] of type story_mention (sender_id: the poster's Instagram-scoped id, mid: the message id,
 //                   media_url: the story's CDN address, which the reader may read until the story ends)
+//   kind "dm"       a direct message to us with a picture, a shared post, a shared story or a reel (attachment_type, part: its place in
+//                   the message, title: a shared post's title, post_id: a shared post's id). The sender's own words are never kept.
 //   kind "caption"  changes[] field "mentions" with a media_id only (our handle in a post's caption)
 //   kind "comment"  the same with a comment_id (our handle in a comment)
-// raw is the messaging or change element as Meta sent it. Echoes of our own messages and anything that is not a mention are left out.
+// raw is the messaging or change element as Meta sent it (a direct message without its text). Echoes of our own messages and anything
+// else are left out.
 export function extractMentions(payload) {
   const out = [];
   if (!payload || typeof payload !== "object" || payload.object !== "instagram" || !Array.isArray(payload.entry)) return out;
@@ -60,10 +71,15 @@ export function extractMentions(payload) {
     for (const m of Array.isArray(entry.messaging) ? entry.messaging : []) {
       const msg = m && m.message;
       if (!msg || msg.is_echo || !Array.isArray(msg.attachments)) continue;
-      for (const att of msg.attachments) {
-        if (!att || att.type !== "story_mention") continue;
-        out.push({ kind: "story", account_id: account, sender_id: m.sender?.id != null ? String(m.sender.id) : null, media_id: null, comment_id: null, mid: msg.mid ? String(msg.mid) : null, media_url: typeof att.payload?.url === "string" ? att.payload.url : null, timestamp: isoOf(m.timestamp) || isoOf(entry.time), raw: m });
-      }
+      const sender = m.sender?.id != null ? String(m.sender.id) : null, mid = msg.mid ? String(msg.mid) : null, at = isoOf(m.timestamp) || isoOf(entry.time);
+      msg.attachments.forEach((att, part) => {
+        if (!att || typeof att !== "object") return;
+        const url = typeof att.payload?.url === "string" ? att.payload.url : null;
+        if (att.type === "story_mention") { out.push({ kind: "story", account_id: account, sender_id: sender, media_id: null, comment_id: null, mid, media_url: url, timestamp: at, raw: m }); return; }
+        if (!DM_TYPES.has(att.type)) return;
+        const { text, ...quiet } = msg; // the sender's words stay out of the store
+        out.push({ kind: "dm", account_id: account, sender_id: sender, media_id: null, comment_id: null, mid, part, attachment_type: att.type, media_url: url, title: typeof att.payload?.title === "string" ? att.payload.title.slice(0, 2200) : null, post_id: postIdOf(att.payload?.id), timestamp: at, raw: { ...m, message: quiet } });
+      });
     }
     for (const c of Array.isArray(entry.changes) ? entry.changes : []) {
       if (!c || c.field !== "mentions" || !c.value || typeof c.value !== "object") continue;
@@ -76,4 +92,26 @@ export function extractMentions(payload) {
 }
 
 // The one identity of a mention across Meta's retries: the message id of a story mention, else the media (and comment) id.
-export const mentionId = (m) => (m.kind === "story" ? `story:${m.mid || m.media_url || ""}` : `${m.kind}:${m.media_id}${m.comment_id ? `/${m.comment_id}` : ""}`);
+export const mentionId = (m) => (m.kind === "story" ? `story:${m.mid || m.media_url || ""}` : m.kind === "dm" ? `dm:${m.mid || m.media_url || ""}#${m.part || 0}` : `${m.kind}:${m.media_id}${m.comment_id ? `/${m.comment_id}` : ""}`);
+
+// ---- flyer uploads (functions/api/flyer.js, the /add/ page) -------------------------------------------------------------------------------
+export const FLYER = "flyer:"; // a picture waiting for the reader (bytes as the value, the form's fields as metadata)
+export const FLYER_READ = "flyer-read:"; // read: the metadata and the reader's result, never the picture
+export const FLYER_TTL = 30 * 86400;
+export const FLYER_MAX_FILES = 20; // pictures in one send (a phone's batch of story screenshots)
+export const FLYER_MAX_BYTES = 8 * 1024 * 1024; // one picture
+export const FLYER_MAX_TOTAL = 60 * 1024 * 1024;
+export const FLYER_DAILY = 10; // sends per IP per day
+// The picture's own first bytes: JPEG, PNG, WebP, GIF, HEIC/AVIF. -> its type, or "" when it is not a picture.
+export function imageType(b) {
+  b = new Uint8Array(b.slice ? b.slice(0, 16) : b);
+  const s = (i, j) => String.fromCharCode(...b.slice(i, j));
+  if (b[0] === 0xff && b[1] === 0xd8) return "image/jpeg";
+  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e) return "image/png";
+  if (s(0, 4) === "RIFF" && s(8, 12) === "WEBP") return "image/webp";
+  if (s(0, 3) === "GIF") return "image/gif";
+  const f = s(4, 12);
+  if (/^ftyp(heic|heix|mif1)/.test(f)) return "image/heic";
+  if (/^ftypavif/.test(f)) return "image/avif";
+  return "";
+}

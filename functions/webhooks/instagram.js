@@ -1,12 +1,13 @@
-// /webhooks/instagram: Meta's Instagram webhook callback (docs/STORY-MENTIONS.md). Subscribed fields: messages (story mentions) and mentions
-// (caption and comment mentions).
+// /webhooks/instagram: Meta's Instagram webhook callback (docs/STORY-MENTIONS.md). Subscribed fields: messages (story mentions, and pictures,
+// shared posts and shared stories sent to us by direct message) and mentions (caption and comment mentions).
 //   GET   the verification handshake: hub.mode=subscribe and hub.verify_token equal to IG_WEBHOOK_VERIFY_TOKEN -> 200 with hub.challenge as
 //         plain text; anything else 403.
 //   POST  a delivery. Rejected (401) unless X-Hub-Signature-256 is the HMAC-SHA256 of the raw body keyed by IG_APP_SECRET. The mentions it
 //         carries (functions/_lib/mentions.js) are stored as one record, mention:<first 24 hex of the body's SHA-256> in the INTAKE namespace
 //         (14 days), so a retried delivery lands on the same key; then 200 at once. ingest/mentions.js reads them through /api/mentions.
 // Environment (Pages secrets, never in the repo): IG_WEBHOOK_VERIFY_TOKEN, IG_APP_SECRET; the INTAKE KV binding (wrangler.jsonc).
-// Nothing but mentions is stored: a delivery with none (a plain direct message, a reaction) is answered 200 and forgotten.
+// Nothing but mentions and the pictures, shared posts and shared stories sent to us by direct message is stored (never a message's words): a
+// delivery with none (a text-only message, a reaction) is answered 200 and forgotten.
 import { kvOf, methodNot } from "../_lib/http.js";
 import { verifySignature, extractMentions, sha256Hex, safeEqual, MAX_BODY, PENDING, PENDING_TTL } from "../_lib/mentions.js";
 
