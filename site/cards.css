@@ -343,14 +343,26 @@
   .mm-invite span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mm-sheet .mm-invite, .mm-compact .mm-invite { padding: .5rem; }
 }
-@container mm-dock (max-width: 21rem) {
+/* Dock tiers (2026-12-06, after labels were squeezed past their pills on a 375px phone: the four pills wanted 408px in a
+   338px dock). Each tier fits at its narrowest width with room to spare, measured with the rounded font at weight 800:
+   26rem and up, icon and label on every pill; under 26rem the side pills drop their icons; under 23rem (every phone up to
+   390px wide) Directions drops its icon and Share is a round icon; under 19rem the Story pill goes; under 16rem Calendar
+   is a round icon too. A label that still does not fit is cut with an ellipsis instead of leaving the pill. */
+.mm-dock .mm-act > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@container mm-dock (max-width: 26rem) {
   .mm-dock .mm-act:not(.mm-act-go) .mm-i { display: none; }
   .mm-dock .mm-act { padding: .5rem .625rem; font-size: .875rem; }
 }
-@container mm-dock (max-width: 17.5rem) {
-  .mm-dock .mm-act:not(.mm-act-go) { flex: none; width: 2.75rem; padding: 0; }
-  .mm-dock .mm-act:not(.mm-act-go) .mm-i { display: block; }
-  .mm-dock .mm-act:not(.mm-act-go) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@container mm-dock (max-width: 23rem) {
+  .mm-dock .mm-act-go .mm-i { display: none; }
+  .mm-dock .mm-act[data-mm-share] { flex: none; width: 2.75rem; padding: 0; }
+  .mm-dock .mm-act[data-mm-share] .mm-i { display: block; }
+  .mm-dock .mm-act[data-mm-share] > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@container mm-dock (max-width: 16rem) {
+  .mm-dock .mm-act[href$=".ics"] { flex: none; width: 2.75rem; padding: 0; }
+  .mm-dock .mm-act[href$=".ics"] .mm-i { display: block; }
+  .mm-dock .mm-act[href$=".ics"] > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 #sheet-body:has(> .mm-sheet) { padding-bottom: 0; }
 

@@ -93,7 +93,7 @@ test("rsvp.js: the words stay true to the count, the device id is 32 hex and pri
   vm.runInNewContext(fs.readFileSync(path.join(SITE, "rsvp.js"), "utf8"), { window: w, document: doc, crypto: w.crypto, Uint8Array, Array, JSON, Math, setTimeout, CustomEvent: class {} });
   const R = w.MatchaRsvp;
   assert.deepEqual(log, ["click"]);
-  assert.equal(R.label(0, false), "Be the first to say you're going");
+  assert.equal(R.label(0, false), "Be the first to go");
   assert.equal(R.label(1, false), "1 going");
   assert.equal(R.label(1, true), "You're going");
   assert.equal(R.label(2, true), "You and 1 other going");

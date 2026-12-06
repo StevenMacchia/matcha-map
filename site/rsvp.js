@@ -43,7 +43,7 @@
   function label(n, mine) {
     if (typeof n !== "number") return mine ? "You're going" : "";
     if (mine) return n <= 1 ? "You're going" : "You and " + (n - 1) + (n === 2 ? " other going" : " others going");
-    return n === 0 ? "Be the first to say you're going" : n + " going";
+    return n === 0 ? "Be the first to go" : n + " going";
   }
   function paint(strip, id) {
     var b = strip.querySelector("[data-mm-going]"), c = strip.querySelector(".mm-gcount"), t = b && b.querySelector("span"), mine = isGoing(id);
