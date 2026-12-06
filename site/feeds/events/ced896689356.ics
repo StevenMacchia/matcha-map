@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Farmersmarketfinds pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ced896689356@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261206T074902Z
+DTSTART:20261220T230000Z
+DTEND:20261221T010000Z
+SUMMARY:Farmersmarketfinds matcha pop-up
+LOCATION:101 S. Pearl Expy\, Dallas\, TX
+DESCRIPTION:Dallas! We're excited to announce we'll be at dallasfarmersmark
+ et DECEMBER 20th!!!\nLikely\, not fully confirmed.\nMore: https://matchama
+ p.app/e/ced896689356/
+URL:https://matchamap.app/e/ced896689356/
+GEO:32.781942;-96.792489
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Uma Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3cd35518e6b7@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261206T113856Z
+DTSTART:20261219T150000Z
+DTEND:20261219T190000Z
+SUMMARY:A Merry Midtown Market
+LOCATION:Merry Midtown 2026\, 3659 Midtown Dr\, Tampa\, FL
+DESCRIPTION:A Merry Midtown Market. Saturday\, December 19 · 10 a.m. – 2
+  p.m. | A Merry Midtown Market | 3659 Midtown Dr\, Tampa\, FL 33607\, USA 
+ | Uma Matcha Beverages · Pinellas County\, FL\nMore: https://matchamap.ap
+ p/e/3cd35518e6b7/
+URL:https://matchamap.app/e/3cd35518e6b7/
+GEO:27.953103;-82.503819
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Leev Matcha Atelier pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1baa72e3355b@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261206T074902Z
+DTSTART:20261206T220000Z
+DTEND:20261206T230000Z
+SUMMARY:The Art of Matcha I A Founder- Led Tasting at LEEV
+LOCATION:Leev Matcha Atelier\, 7565 Norman Rockwell Lane\, Las Vegas\, NV
+DESCRIPTION:Discover the art of Japanese matcha through guided tastings\, h
+ ands-on whisking\, and an intimate experience hosted by LEEV's founder.\nM
+ enu: onigiri\, wagyu beef\nPrice: $44.52\nMore: https://matchamap.app/e/1b
+ aa72e3355b/
+URL:https://matchamap.app/e/1baa72e3355b/
+GEO:36.298678;-115.280223
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

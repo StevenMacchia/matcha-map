@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BSLM HQ pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e7881c9f0b13@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261206T074902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:BSLM HQ matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:your sign to come try our matcha on 12/12 bslm.hq grand opening
+ !!! first 80 get free drinks\nPrice: free\nDetails not confirmed yet. Chec
+ k the brand's post before you go.\nMore: https://matchamap.app/e/e7881c9f0
+ b13/
+URL:https://matchamap.app/e/e7881c9f0b13/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

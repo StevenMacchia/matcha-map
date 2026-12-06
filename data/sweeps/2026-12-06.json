@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-06",
+ "runs": [
+  {
+   "at": "2026-12-06 06:38 ET",
+   "file": "2026-12-06-apply.json",
+   "metros": [
+    "triangle",
+    "minneapolis",
+    "tampa",
+    "san-diego",
+    "denver",
+    "orlando"
+   ],
+   "checked": 34,
+   "newAccounts": 1,
+   "candidates": 2,
+   "written": 1,
+   "merged": 0,
+   "reproved": 4,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "spiralcirclebookstore"
+    ],
+    "updated": [
+     "bobaoasis55122",
+     "ritualgroundscafe",
+     "uma-matcha-fl",
+     "teahee_co",
+     "carboncoffeebar"
+    ],
+    "checked": [
+     "bobaoasis55122",
+     "ritualgroundscafe",
+     "uma-matcha-fl",
+     "teahee_co",
+     "carboncoffeebar",
+     "spiralcirclebookstore"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "spiralcirclebookstore",
+    "benchpressed"
+   ],
+   "events": [
+    {
+     "brand": "Uma Matcha",
+     "title": "A Merry Midtown Market",
+     "start": "2026-12-19T10:00:00-05:00",
+     "end": "2026-12-19T14:00:00-05:00",
+     "venue": "Merry Midtown 2026",
+     "address": "3659 Midtown Dr",
+     "city": "Tampa",
+     "state": "FL",
+     "source_url": "https://marketspread.com/market/24615/a-merry-midtown-market/events/93503/",
+     "quote": "Saturday, December 19 · 10 a.m. – 2 p.m. | A Merry Midtown Market | 3659 Midtown Dr, Tampa, FL 33607, USA | Uma Matcha Beverages · Pinellas County, FL",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/market/24615/a-merry-midtown-market/events/93503/",
+     "id": "3cd35518e6b7",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Magnaye",
+     "handle": "magnaye.sd",
+     "title": "Cafe Magnaye Pop-Up",
+     "start": "2026-12-06T09:00:00-08:00",
+     "end": "2026-12-06T13:00:00-08:00",
+     "venue": "SD MAKE Projects garden cafe",
+     "address": "4712 Felton St",
+     "city": "San Diego",
+     "state": "CA",
+     "source_url": "https://ma.to/event/cafe-magnaye-pop-up-06-dec-2026",
+     "quote": "Sunday, 6 December | 09:00–13:00 · America/Los_Angeles | SD MAKE Projects' garden café in Normal Heights | 4712 Felton St | Coffee and matcha will also be served.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/cafe-magnaye-pop-up-06-dec-2026",
+     "id": "f34e577a76d4",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/cafe-magnaye-pop-up-06-dec-2026",
+     "changed": true
+    },
+    {
+     "brand": "Peko Peko",
+     "handle": "pekopeko.orl",
+     "title": "Peko Peko Pop-Up at Mirai Arcade",
+     "start": "2026-12-06T15:00:00-05:00",
+     "end": "2026-12-06T19:00:00-05:00",
+     "venue": "Mirai Arcade",
+     "city": "Orlando",
+     "state": "FL",
+     "source_url": "https://ma.to/event/peko-peko-pop-up-at-mirai-arcade-06-dec-2026",
+     "quote": "Sunday, 6 December 15:00–19:00 Peko Peko brings its full menu to Mirai Arcade in Alafaya. Join us for a pop-up featuring croffle pops, festive matcha, and Vietnamese coffee.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/peko-peko-pop-up-at-mirai-arcade-06-dec-2026",
+     "id": "79b451375fd7",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/peko-peko-pop-up-at-mirai-arcade-06-dec-2026",
+     "changed": true
+    },
+    {
+     "brand": "Peko Peko",
+     "handle": "pekopeko.orl",
+     "title": "Peko Peko at Nola's Ice Cream",
+     "start": "2026-12-12T12:00:00-05:00",
+     "end": "2026-12-12T17:00:00-05:00",
+     "venue": "Nola's Ice Cream",
+     "city": "Orlando",
+     "state": "FL",
+     "source_url": "https://ma.to/event/peko-peko-at-nolas-ice-cream-12-dec-2026",
+     "quote": "Saturday, 12 December 12:00–17:00 Peko Peko’s matcha-only pop-up takes place at Nola’s Ice Cream in Dr Phillips.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/peko-peko-at-nolas-ice-cream-12-dec-2026",
+     "id": "6f1b8376ba61",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/peko-peko-at-nolas-ice-cream-12-dec-2026",
+     "changed": true
+    },
+    {
+     "brand": "Peko Peko",
+     "handle": "pekopeko.orl",
+     "title": "Peko Peko at The House On Lang",
+     "start": "2026-12-20T10:00:00-05:00",
+     "end": "2026-12-20T14:00:00-05:00",
+     "venue": "The House On Lang",
+     "city": "Orlando",
+     "state": "FL",
+     "source_url": "https://ma.to/event/peko-peko-at-the-house-on-lang-20-dec-2026",
+     "quote": "Sunday, 20 December 10:00–14:00 Peko Peko’s drinks-only pop-up is at The House On Lang in Mills.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/peko-peko-at-the-house-on-lang-20-dec-2026",
+     "id": "c53ba79b2963",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/peko-peko-at-the-house-on-lang-20-dec-2026",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "[triangle] No channel found for balancedaf-wellness (sweatpals host page /host/BalancedAFWellness only, no IG handle printed), little-house-lattes (only named as MayFest vendor on sweatpals; StreetFoodFinder not read per terms) or matcha-matchi (no search hit).",
+    "[triangle] No dated matcha pop-up Dec 6-20 found in the Triangle: Moore Square Winterfaire (Dec 11-13, 201 S Blount St) and other holiday markets publish no vendor lists naming matcha.",
+    "[minneapolis] No Dec 6-20 matcha pop-up found for Minneapolis: ma.to/events/minneapolis lists none; ratio.matcha.mpls and yayasmatcha_mn have no non-Instagram channel (ma.to/venue/ratio.matcha.mpls is 404; the ma.to Ratio event pages print no handle or site).",
+    "[minneapolis] Caphin Minneapolis (caphinmpls) lists 'Holiday Pop-Up Vendors' Dec 12, 13, 19, 20 on ma.to/event/holiday-pop-up-vendors-13-dec-2026 but names no vendors, no time, no matcha, so no event row; MN holiday markets (Malcolm Yards Dec 13-14, Union Depot) not confirmed to have matcha vendors.",
+    "[tampa] ma.to/events/tampa returned 404; no Tampa ma.to page",
+    "[tampa] No channels found for blind-tiger-ybor-matcha, greenbeanmatcha, mrs.stript, tampaiman (search found nothing; Blind Tiger Ybor shows no matcha)",
+    "[tampa] Saturday Morning Market (Dec 12, 19) and Armature Works list no matcha vendors; Blizzard Bazaar (Ritual Grounds) date looked like a prior year",
+    "[san-diego] No dated matcha pop-ups found for Dec 7-20: Liberty Public Market happenings, SD Made and Little Italy Mercato pages list none (Mercato vendor list lives at sandiegomarkets.com/vendors, not read).",
+    "[san-diego] Channels not found for avo-and-ocha, matchame, emkari_cafe, kaphemuna, prosperitea.sd, perfectpearmatcha, divinamatcha_: searches returned only Holy Matcha-type results; ma.to/venue/prosperitea.sd is 404. Prosperitea described by San Diego Magazine as a weekend pop-up at 8585 Commerce Ave (Miramar) but undated.",
+    "[denver] No dated matcha pop-ups Dec 6-20 found: ma.to/events/denver lists no matcha events; web search surfaced only past Matcha Sanya event (Dec 14, 2025)",
+    "[denver] nakamamatchaco has no own site/ICS channel found; market and venue pages (Christkindlmarket, Union Station, Stanley, Dairy Block) not read for lack of budget",
+    "[orlando] No proven Instagram handle or own site for earth-grounds, snobbyorlando, tazabarfl, theclubinspired, matchacafemaikoorlando: web search returned nothing for them",
+    "[orlando] The House On Lang Dec 20 listing says drinks-only and does not print the word matcha; address not printed on any ma.to Peko Peko page",
+    "[orlando] East End Market events page shows no upcoming events; Orlando Farmers Market, holiday markets and Mystic Moon (no matcha in Dec 6-20 listings) not confirmed with matcha vendors",
+    "[triangle] Mazay Ka Matcha (Morrisville cart), LittleFoot Matcha (Raleigh, window at 228 Fayetteville St tentatively Dec 29) and Frame Matcha (Raleigh) named in press with no handle proved",
+    "[tampa] Matcha Fest (Cuban Club, Ybor) organizer has no proved handle or 2026 date",
+    "[orlando] Earth Grounds matcha pop-up inside Spiral Circle Bookstore (WOGX) has no own page; Spiral Circle added as host"
+   ]
+  }
+ ]
+}
