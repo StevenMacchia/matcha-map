@@ -6,7 +6,8 @@ import { sha256 } from "./validate.js";
 
 export const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|facebot|preview|headless|lighthouse|python-requests|python-urllib|curl|wget|httpclient|okhttp|go-http|java\/|libwww|scrapy|axios|node-fetch|undici|phantom|selenium|puppeteer|playwright|monitor|uptime|pingdom|validator|archive|fetch|check|scan|reader|feedly|mediapartners|bingpreview|ahrefs|semrush|dataprovider|petalbot|bytespider|gptbot|claudebot|perplexity/i;
 export const ROW_TTL = 40 * 86400, VISITOR_TTL = 2 * 86400, STATES = /^[A-Z]{2}$/;
-export const FEATURES = ["map_move", "zoom_in", "zoom_out", "pin_tap", "card_open", "going", "directions", "calendar", "share", "near_me", "search", "date_filter", "list_tap", "promote", "report", "alerts_signup", "theme_toggle", "nudge_shown", "nudge_show_cafes", "nudge_not_now", "serves_auto"];
+export const FEATURES = ["map_move", "zoom_in", "zoom_out", "pin_tap", "card_open", "going", "directions", "calendar", "share", "near_me", "search", "date_filter", "list_tap", "promote", "report", "alerts_signup", "theme_toggle", "nudge_shown", "nudge_show_cafes", "nudge_not_now", "serves_auto",
+  "follow_shown", "follow_tap", "follow_later", "story_share"]; // the follow toast and Share to your story (2026-12-06)
 
 export const dayOf = (d = new Date()) => d.toISOString().slice(0, 10);
 // Where a map visit came from, when one of our own pages says so: every link from a city page into the map carries ?from=city:<slug>
