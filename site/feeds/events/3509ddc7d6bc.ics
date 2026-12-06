@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caribe & Co. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3509ddc7d6bc@matchamap-cu7.pages.dev
+DTSTAMP:20261206T182131Z
+LAST-MODIFIED:20261206T182131Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Caribe & Co. pop-up
+LOCATION:769 Westminster Street\, Boston\, MA
+DESCRIPTION:Bring the flavors of Christmas in the Caribbean to your coffee\
+ , matcha\, & cocktails\nMenu: ice cream\nLikely\, not fully confirmed.\nMo
+ re: https://matchamap.app/e/3509ddc7d6bc/
+URL:https://matchamap.app/e/3509ddc7d6bc/
+GEO:42.264952;-71.114318
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

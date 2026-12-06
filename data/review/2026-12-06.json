@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06T13:34:55.666Z",
+  "generated": "2026-12-06T18:00:05.513Z",
   "items": [
     {
       "brand": "Merri Matcha",
@@ -730,6 +730,70 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 4299994aeb42)"
     },
     {
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: Baltimore (Giving Back Edition)",
+      "start": "2026-12-06T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Cafe of the Day",
+      "city": "Baltimore",
+      "state": "MD",
+      "lat": 39.3,
+      "lng": -76.6105,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1990218384764",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1990218384764"
+      },
+      "description": "Join us for coffee at different cafe. Build your community while supporting local businesses, and giving back to people in need.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1990218384764"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1990218384764",
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Museum of Contemporary Art Arlington",
+      "title": "Yogalates + Matcha Pop Up",
+      "start": "2026-12-06T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Museum of Contemporary Art Arlington",
+      "address": "3550 Wilson Blvd",
+      "city": "Arlington",
+      "state": "VA",
+      "zip": "22205",
+      "lat": 38.881688,
+      "lng": -77.10209,
+      "approx": false,
+      "source_id": "eventbrite:museum-of-contemporary-art-arlington",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/yogalates-matcha-pop-up-tickets-1999541815396",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/yogalates-matcha-pop-up-tickets-1999541815396"
+      },
+      "description": "Join yoga and pilates instructor, Chelsea Estevez, for an afternoon yogalates session followed by Matcha tasting! Register to attend.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/yogalates-matcha-pop-up-tickets-1999541815396"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/yogalates-matcha-pop-up-tickets-1999541815396",
+      "notes": "found by eventbrite"
+    },
+    {
       "brand": "Quirk Haus",
       "title": "Pause, Pray, & Pilates: Pretty Charms Holiday Edition",
       "start": "2026-12-06T00:00:00-05:00",
@@ -761,6 +825,38 @@
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/pause-pray-pilates-pretty-charms-holiday-edition-tickets-2005483333637",
       "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "The Royal Sonesta Washington, DC Capitol Hill",
+      "title": "The Royal Sonesta Holiday Vintage Popup",
+      "start": "2026-12-06T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "The Royal Sonesta Washington",
+      "address": "20 Massachusetts Avenue",
+      "city": "Washington",
+      "state": "DC",
+      "lat": 38.897705,
+      "lng": -77.010741,
+      "approx": false,
+      "source_id": "eventbrite:the-royal-sonesta-washington-dc-capitol-hill",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/the-royal-sonesta-holiday-vintage-popup-tickets-2004670148378",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/the-royal-sonesta-holiday-vintage-popup-tickets-2004670148378"
+      },
+      "description": "Join us at The Royal Sonesta Capitol Hill for a holiday vintage pop-up featuring local DC vendors, curated finds, and seasonal matcha!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/the-royal-sonesta-holiday-vintage-popup-tickets-2004670148378"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/the-royal-sonesta-holiday-vintage-popup-tickets-2004670148378",
+      "notes": "found by eventbrite; dropped: better source has it"
     },
     {
       "brand": "Matcha event",
@@ -1005,6 +1101,46 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/mellobun-cafe-at-evolution-of-cuts-06-dec-2026",
       "notes": "found by mato; pin at the city centre"
+    },
+    {
+      "brand": "Rikyupaloalto",
+      "handle": "rikyupaloalto",
+      "title": "Rikyupaloalto matcha pop-up",
+      "start": "2026-12-06T09:00:00-08:00",
+      "end": "2026-12-06T16:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "address": "121 Lytton Ave",
+      "city": "Palo Alto",
+      "state": "CA",
+      "lat": 37.444614,
+      "lng": -122.165171,
+      "approx": false,
+      "source_id": "hashtag:rikyupaloalto",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/Dgm6gOnJWv_/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dgm6gOnJWv_/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "latte",
+        "strawberry matcha",
+        "hojicha",
+        "sando"
+      ],
+      "description": "New on the map: rikyū Matcha Café, 121 Lytton Ave, Palo Alto. Matcha lattes, strawberry matcha and houjicha, plus sandos and bentos, from the team behind Hiroshi in Los Altos.",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/945221460_18174020743473716_7744159082393484936_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=oxklU9T4_FgQ7kNvwE5Ph9q&_nc_oc=Adp2Py4Phs35i4Fz44znhH_Rb2r76N12ueOoYT-7qTt_BO_p92VCKRHfG7FJVdfJnCk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=pRxoMUA-bXdZn1ZZpQiM1w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUKd7NsifeQj1jY2U9HSuXcPYhxLxCYLYOac4RBCQzslw&oe=6B1B4A2B",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/Dgm6gOnJWv_/"
+      ],
+      "source_text": "lattes, strawberry matcha and houjicha, plus sandos and bentos, from the team behind Hiroshi in Los Altos. Open Monday to Saturday 8am–5pm, Sunday 9am–4pm. Say hi to @rikyupaloalto. Find it on matchamap.app Photo: @rikyupaloalto (rikyucafe.com) #matcha #matchapopup #matchamap #matchapaloalto",
+      "hold": "hashtag post with no printed date",
+      "notes": "held: hashtag post with no printed date (id 33cd181f49be)"
     },
     {
       "brand": "Chai and Matcha Class",
@@ -1592,7 +1728,7 @@
         "other": null
       },
       "description": "Hello duckies did u guys miss us, we were expelled to doom kingdom…anywayz we are back 2 events back to back EEK!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/942182496_18104897705418543_3135052415286106506_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=kj2XYMMYah4Q7kNvwEYn42T&_nc_oc=AdppTw7O7c427PbkYVSgMkWG4Hs_4_xqR4kSlmtDTC4Q28o9D2uxLmLNbeLs24sEWSU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=OsqX69uL1is47P_GHVzlLA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVDpGBkMEP59CNMa8OjLhkIS-DUtiI526-7EsynBpBxIQ&oe=6B1AE943",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/942182496_18104897705418543_3135052415286106506_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=kj2XYMMYah4Q7kNvwEYn42T&_nc_oc=AdppTw7O7c427PbkYVSgMkWG4Hs_4_xqR4kSlmtDTC4Q28o9D2uxLmLNbeLs24sEWSU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=pRxoMUA-bXdZn1ZZpQiM1w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVncQB1wnygYsaNnWyXHLaPwQNWbgGs39PISPFWsZBe6A&oe=6B1B59C3",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -1851,6 +1987,107 @@
       "notes": "found by mato"
     },
     {
+      "brand": "Seasons Coffee",
+      "handle": "seasonscoffee",
+      "title": "Moda Social Holiday Market",
+      "start": "2026-12-12T12:00:00-08:00",
+      "end": "2026-12-12T17:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "CLARA",
+      "address": "2499 O Street",
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.569485,
+      "lng": -121.475725,
+      "approx": false,
+      "source_id": "seasonscoffee",
+      "kind": "venue",
+      "source_url": "https://ma.to/event/moda-social-holiday-market-12-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/moda-social-holiday-market-12-dec-2026"
+      },
+      "price": "free",
+      "description": "Moda Social hosts a free holiday market at CLARA in Midtown Sacramento on December 12, noon–5 PM. The market features local vintage vendors, small businesses, live music, food, and matcha.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/moda-social-holiday-market-12-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/moda-social-holiday-market-12-dec-2026",
+      "notes": "found by mato"
+    },
+    {
+      "brand": "Portland Japanese Culture Workshops",
+      "title": "Japanese Matcha Workshop: Learn to Enjoy Tea in Everyday Life",
+      "start": "2026-12-12T12:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "KEC Education Group America Campus",
+      "address": "1548 NE 15th Ave",
+      "city": "Portland",
+      "state": "OR",
+      "lat": 45.53408,
+      "lng": -122.650233,
+      "approx": false,
+      "source_id": "meetup:portland-japanese-culture-workshops",
+      "kind": "class",
+      "source_url": "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/"
+      },
+      "menu": [
+        "how to enjoy matcha",
+        "matcha lovers"
+      ],
+      "price": "$20",
+      "description": "**Learn how to make matcha part of your everyday life **",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "meetup",
+      "evidence": [
+        "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.meetup.com/portland-japanese-culture-workshops/events/317590114/",
+      "notes": "found by meetup"
+    },
+    {
+      "brand": "Nerdy 30s Ladies of Portland",
+      "title": "Matcha and Powell’s!",
+      "start": "2026-12-12T14:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "city": "Woodburn",
+      "state": "OR",
+      "lat": 45.1472,
+      "lng": -122.8612,
+      "approx": true,
+      "source_id": "meetup:nerdy-30s-ladies-of-portland",
+      "kind": "popup",
+      "source_url": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "meetup",
+      "evidence": [
+        "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.meetup.com/nerdy-30s-ladies-of-portland/events/317633559/",
+      "notes": "found by meetup; pin at the city centre"
+    },
+    {
       "brand": "Atlanta Chinatown • 亞特蘭大中國城",
       "handle": "atlchinatown",
       "title": "Shōgun Matcha at Liveable Buckhead",
@@ -1882,6 +2119,43 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/shogun-matcha-at-liveable-buckhead-12-dec-2026",
       "notes": "found by mato"
+    },
+    {
+      "brand": "Groun Ded",
+      "handle": "groun.ded",
+      "title": "Grounded Matcha Launch",
+      "start": "2026-12-12T19:00:00-05:00",
+      "end": "2026-12-12T23:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "GROUNDED",
+      "address": "1913 MLK Jr Ave",
+      "city": "Washington",
+      "state": "DC",
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "approx": true,
+      "source_id": "groun-ded",
+      "kind": "venue",
+      "source_url": "https://ma.to/event/grounded-matcha-launch-12-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/grounded-matcha-launch-12-dec-2026"
+      },
+      "menu": [
+        "matcha flight"
+      ],
+      "description": "GROUNDED celebrates the launch of the Grounded Matcha, part of its Earth in Your Cup collection, grown in Uji, Kyoto, Japan.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/grounded-matcha-launch-12-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/grounded-matcha-launch-12-dec-2026",
+      "notes": "found by mato; pin at the city centre"
     },
     {
       "brand": "Grounded",
@@ -2674,6 +2948,38 @@
       "source_text": "Holiday Tea at The French Room November 4–January 10 | $75 The Adolphus Hotel (theadolphushotel) CultureMap City Rink Presented by Fossil November 20–January 5 | $18 Main Street Garden Blitzen’s at Omni Dallas November 20–January 11 Omni Dallas Hotel (OmniDallas) Save this post and tag your crew!",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "held: one post spread over days it does not name (a date range) (id f3e6729f9ba3)"
+    },
+    {
+      "brand": "World Equestrian Center - Ocala Resort",
+      "title": "Matcha on the Mat",
+      "start": "2027-01-09T10:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Aston's Room",
+      "address": "8080 NW 17th Pl",
+      "city": "Ocala",
+      "state": "FL",
+      "zip": "34482",
+      "lat": 29.204701,
+      "lng": -82.186606,
+      "approx": false,
+      "source_id": "allevents:world-equestrian-center-ocala-resort",
+      "kind": "popup",
+      "source_url": "https://allevents.in/ocala/matcha-on-the-mat/200031070067623",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/ocala/matcha-on-the-mat/200031070067623"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/ocala/matcha-on-the-mat/200031070067623"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/ocala/matcha-on-the-mat/200031070067623",
+      "notes": "found by allevents"
     },
     {
       "brand": "Crème Coffee & Social | San Antonio",

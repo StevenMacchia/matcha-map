@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:golden guide / aanhpi events + community pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:65fde7a23276@matchamap-cu7.pages.dev
+DTSTAMP:20261206T182131Z
+LAST-MODIFIED:20261206T182131Z
+DTSTART:20261206T200000Z
+DTEND:20261207T010000Z
+SUMMARY:Golden Makers Market Holiday
+LOCATION:BRICK\, 2863 Historic Decatur Rd\, San Diego\, CA
+DESCRIPTION:The final Golden Makers Market of 2026 is the Holiday Edition\,
+  an AANHPI celebration at BRICK in Liberty Station. Shop from 45+ local sm
+ all businesses\, makers\, and artists.\nPrice: free\nMore: https://matcham
+ ap.app/e/65fde7a23276/
+URL:https://matchamap.app/e/65fde7a23276/
+GEO:32.740428;-117.210203
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
