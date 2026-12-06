@@ -334,7 +334,9 @@ export function cityIntro(c, ups, tz) {
 // verified shop within 25 km, OR at least two brands based there that have a picture, OR pop-ups within 64 km in at least three distinct
 // other cities. Each field is a count or a list. Pure: re-evaluated every run from the data, and again by tools/seo-gate.js from the
 // counts the page carries in data-seo.
-export const SEO_RULE = { ups: 1, shops: 1, brandsWithPicture: 2, nearbyCities: 3 };
+// 2026-12-06: the rule moved with tools/gen-pages.js (a pop-up, or three verified shops; brands and nearby cities earn nothing). The
+// freeze test compares the look of the two generators on the same data, not the index rule, so the baseline carries the same rule.
+export const SEO_RULE = { ups: 1, shops: 3, brandsWithPicture: Infinity, nearbyCities: Infinity };
 export function cityIndexable({ ups = 0, shops = 0, brandsWithPicture = 0, nearbyCities = 0 } = {}) {
   const n = (x) => (Array.isArray(x) ? x.length : Number(x) || 0);
   const reasons = [];

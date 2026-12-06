@@ -30,7 +30,7 @@ ${body}
 // The default fixture: two indexed cities, one noindex city, one state hub, the /state/ index, a brand, an event, the home page.
 const BASE = {
   "city/nc/raleigh": { seo: "u2 s0 b0 n0", body: `<h1>Raleigh</h1><p>${words(160, "ral")}</p>${faq("Raleigh")}` },
-  "city/nc/cary": { seo: "u0 s1 b0 n0", body: `<h1>Cary</h1><p>${words(160, "car")}</p>${faq("Cary")}` },
+  "city/nc/cary": { seo: "u0 s3 b0 n0", body: `<h1>Cary</h1><p>${words(160, "car")}</p>${faq("Cary")}` },
   "city/nc/quietton": { seo: "u0 s0 b0 n0", noindex: true, body: `<h1>Quietton</h1><p>${words(20, "qui")}</p>${faq("Quietton")}` },
   "state/nc": { seo: "u2 s1 c6", body: `<h1>North Carolina</h1><p>${words(160, "nc")}</p>` },
   state: { body: `<h1>States</h1><p>${words(160, "all")}</p>` },
@@ -96,12 +96,13 @@ test("the fixture passes all nine rules; the summary line has the counts; --dry 
 // ---- rule 1 ----
 test("rule 1: a city page's robots meta and sitemap entry must follow its own data-seo counts", () => withRoot((root) => {
   const bad = (pages, o) => { build(root, { pages, ...o }); return rule(gate(root, { baseline: true }), 1); };
-  assert.equal(bad({ "city/nc/quietton": { seo: "u0 s0 b0 n2" } }).ok, true, "two other cities earn nothing");
-  const a = bad({ "city/nc/quietton": { seo: "u0 s0 b0 n3" } });
+  assert.equal(bad({ "city/nc/quietton": { seo: "u0 s0 b0 n3" } }).ok, true, "pop-ups in three other cities earn nothing (2026-12-06)");
+  assert.equal(bad({ "city/nc/quietton": { seo: "u0 s2 b2 n0" } }).ok, true, "two shops and two brands with a picture earn nothing");
+  const a = bad({ "city/nc/quietton": { seo: "u0 s3 b0 n0" } });
   assert.equal(a.ok, false);
-  assert.match(a.examples[0], /city\/nc\/quietton: counts u0 s0 b0 n3 say indexable, the page is noindex/);
-  assert.equal(bad({ "city/nc/cary": { seo: "u0 s0 b1 n2", noindex: false } }).ok, false, "one brand with a picture, two cities: the page claims an index it did not earn");
-  assert.equal(bad({ "city/nc/cary": { seo: "u0 s0 b2 n0" } }).ok, true, "two brands with a picture earn it");
+  assert.match(a.examples[0], /city\/nc\/quietton: counts u0 s3 b0 n0 say indexable, the page is noindex/);
+  assert.equal(bad({ "city/nc/cary": { seo: "u0 s1 b0 n0", noindex: false } }).ok, false, "one shop: the page claims an index it did not earn");
+  assert.equal(bad({ "city/nc/cary": { seo: "u1 s0 b0 n0" } }).ok, true, "a pop-up earns it");
   assert.equal(bad({}, { sitemapDrop: ["city/nc/raleigh"] }).ok, false, "indexable but missing from the sitemap");
   assert.match(bad({ "city/nc/cary": { seo: undefined } }).examples[0], /no data-seo summary/);
   assert.equal(bad({ "city/nc/cary": { noindex: true } }).ok, false, "earned an index but carries noindex");
@@ -280,7 +281,7 @@ test("rule 9: a pace breach never refuses; the gate reports admitted and waiting
   assert.equal(rule(flood, 9).ok, true);
   assert.match(rule(flood, 9).msg, /^151 newly indexable admitted \(cap 100 city pages per run\), 0 earned and waiting in the pace queue, 301 new event pages/);
   // a page waiting in the queue: earned by its counts, noindex, out of the sitemap, " q" in data-seo; rule 1 accepts it, rule 9 counts it
-  build(root, { pages: { "city/nc/waiting": { seo: "u0 s1 b0 n0 q", noindex: true, body: `<h1>Waiting</h1><p>${words(160, "wai")}</p>${faq("Waiting")}` } } });
+  build(root, { pages: { "city/nc/waiting": { seo: "u0 s3 b0 n0 q", noindex: true, body: `<h1>Waiting</h1><p>${words(160, "wai")}</p>${faq("Waiting")}` } } });
   const q = runGate({ root, dry: true, env: {} });
   assert.deepEqual(fails(q), [], q.lines.join("\n"));
   assert.match(rule(q, 1).msg, /4 city pages, 2 indexable, 1 earned and waiting in the pace queue, 1 noindex/);
@@ -290,7 +291,7 @@ test("rule 9: a pace breach never refuses; the gate reports admitted and waiting
   const fake = runGate({ root: (build(root, { pages: { "city/nc/fake": { seo: "u0 s0 b0 n0 q", noindex: true, body: `<h1>Fake</h1><p>${words(20, "fak")}</p>` } } }), root), dry: true, env: {} });
   assert.match(rule(fake, 1).examples[0], /city\/nc\/fake: counts u0 s0 b0 n0 q do not earn an index, yet the page is marked as waiting/);
   // a queued page the last passing run indexed is a demotion: the one thing rule 9 fails on
-  build(root, { pages: { "city/nc/cary": { seo: "u0 s1 b0 n0 q", noindex: true } } });
+  build(root, { pages: { "city/nc/cary": { seo: "u0 s3 b0 n0 q", noindex: true } } });
   const demoted = runGate({ root, dry: true, env: {} });
   assert.equal(rule(demoted, 9).ok, false);
   assert.match(rule(demoted, 9).examples[0], /^1 pages the last passing run indexed are waiting in the pace queue \(the queue never demotes\): city\/nc\/cary/);

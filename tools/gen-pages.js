@@ -355,18 +355,18 @@ export function cityIntro(c, ups, tz) {
 }
 
 // ---- index or noindex (docs/SEO-CITY-PAGES.md section 4) ----
-// (docs/SEO-RULES.md, rule 1). A city page is indexable when it has at least one upcoming pop-up matched to the city, OR at least one
-// verified shop within 25 km, OR at least two brands based there that have a picture, OR pop-ups within 64 km in at least three distinct
-// other cities. Each field is a count or a list. Pure: re-evaluated every run from the data, and again by tools/seo-gate.js from the
-// counts the page carries in data-seo.
-export const SEO_RULE = { ups: 1, shops: 1, brandsWithPicture: 2, nearbyCities: 3 };
-export function cityIndexable({ ups = 0, shops = 0, brandsWithPicture = 0, nearbyCities = 0 } = {}) {
+// (docs/SEO-RULES.md, rule 1). A city page is indexable when it has at least one upcoming pop-up matched to the city, OR at least three
+// verified shops within 25 km. Until 2026-12-06 one shop, two brands based there with a picture, or pop-ups within 64 km in three other
+// cities earned an index too: 984 of 2,420 city pages were indexable, about 880 of them on shops alone (244 on a single shop that the
+// neighbouring cities' pages named as well), and Search Console held most of the set as discovered-not-indexed (docs/SEO-2026-12.md).
+// The brand and nearby-city counts stay in data-seo for the gate and the report; they earn nothing. Each field is a count or a list.
+// Pure: re-evaluated every run from the data, and again by tools/seo-gate.js from the counts the page carries in data-seo.
+export const SEO_RULE = { ups: 1, shops: 3 };
+export function cityIndexable({ ups = 0, shops = 0 } = {}) {
   const n = (x) => (Array.isArray(x) ? x.length : Number(x) || 0);
   const reasons = [];
   if (n(ups) >= SEO_RULE.ups) reasons.push("popup");
   if (n(shops) >= SEO_RULE.shops) reasons.push("shop");
-  if (n(brandsWithPicture) >= SEO_RULE.brandsWithPicture) reasons.push("brands");
-  if (n(nearbyCities) >= SEO_RULE.nearbyCities) reasons.push("nearby");
   return { indexable: reasons.length > 0, reasons };
 }
 // A state hub is indexable with at least one pop-up or verified shop in the state and at least 5 cities with a page: a hub of one or two

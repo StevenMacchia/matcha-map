@@ -34,6 +34,8 @@ const data = (events, extra = {}) => ({
   watchlist: { accounts: [{ handle: "namedacct", name: "Named Acct", status: "watching", platform: "instagram" }, { handle: "noname", status: "watching" }, { handle: "gone", name: "Gone", status: "dropped" }] },
   ...extra,
 });
+// three verified shops within 25 km of Shopburg: what a city page with no pop-up needs to earn an index (rule 1, 2026-12-06)
+const SHOPS3 = [{ id: "s1", name: "Green Cup", lat: 35.21, lng: -80.8, address: "5 Oak St", verified: true, website: "https://green.example" }, { id: "s3", name: "Leaf House", lat: 35.22, lng: -80.82, address: "7 Elm St", verified: true, website: "https://leaf.example" }, { id: "s4", name: "Whisk Room", lat: 35.19, lng: -80.79, address: "9 Pine St", verified: true, website: "https://whisk.example" }, { id: "s2", name: "Unverified", lat: 34.0, lng: -79.0, verified: false }];
 const page = (out, p) => out.files.get(p);
 const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1].replace(/\\u003c/g, "<")));
 
@@ -57,13 +59,12 @@ test("loadCities: data/cities.json plus the brand home cities site/cities.js car
   assert.equal(new Set(all.map((c) => c.state + "/" + c.slug)).size, all.length, "no slug twice in a state");
 });
 
-test("cityIndexable: a pop-up, a verified shop, two brands with a picture or pop-ups in three other cities each index a page; nothing does not", () => {
+test("cityIndexable: a pop-up or three verified shops index a page; one or two shops, brands with a picture or pop-ups in other cities do not (2026-12-06)", () => {
   assert.deepEqual(cityIndexable({ ups: 1 }), { indexable: true, reasons: ["popup"] });
-  assert.deepEqual(cityIndexable({ shops: 2 }), { indexable: true, reasons: ["shop"] });
-  assert.equal(cityIndexable({ brandsWithPicture: 1 }).indexable, false, "one brand with a picture is not enough");
-  assert.deepEqual(cityIndexable({ brandsWithPicture: 2 }), { indexable: true, reasons: ["brands"] });
-  assert.equal(cityIndexable({ nearbyCities: 2 }).indexable, false, "pop-ups in two other cities are not enough");
-  assert.deepEqual(cityIndexable({ nearbyCities: 3 }), { indexable: true, reasons: ["nearby"] });
+  assert.deepEqual(cityIndexable({ shops: 3 }), { indexable: true, reasons: ["shop"] });
+  assert.equal(cityIndexable({ shops: 2 }).indexable, false, "two shops are not enough");
+  assert.equal(cityIndexable({ brandsWithPicture: 2 }).indexable, false, "brands with a picture earn nothing since 2026-12-06");
+  assert.equal(cityIndexable({ nearbyCities: 3 }).indexable, false, "pop-ups in three other cities earn nothing since 2026-12-06");
   assert.deepEqual(cityIndexable({ ups: [], shops: 0, brandsWithPicture: 0, nearbyCities: 0 }), { indexable: false, reasons: [] });
   assert.deepEqual(cityIndexable(), { indexable: false, reasons: [] });
   assert.equal(seoAttr({ ups: 1, shops: 0, brandsWithPicture: 2, nearbyCities: 3 }), "u1 s0 b2 n3");
@@ -87,48 +88,50 @@ test("pace queue: at most the cap of newly earned city pages is admitted per run
   assert.deepEqual(one.queued, ["city/nc/cary", "city/nc/hoursville"], "a pop-up beats a shop with hours; the queue is in richness order");
   assert.deepEqual([one.fresh, one.kept], [1, 1]);
   assert.deepEqual(admitPace(earned, new Set(), 0).admitted.size, 0, "a cap of 0 admits nothing new");
-  // through buildSite: Raleigh and Cary have a pop-up, Shopburg a verified shop; Raleigh was indexed by the last passing run
+  // through buildSite: Raleigh and Cary have a pop-up, Shopburg three verified shops; Raleigh was indexed by the last passing run
   const cary = ev({ city: "Cary", lat: 35.79, lng: -78.78 });
-  const out = buildSite({ ...data([ev({}), cary]), priorIndexable: new Set(["city/nc/raleigh"]), paceCap: 1 });
+  const out = buildSite({ ...data([ev({}), cary], { shops: SHOPS3 }), priorIndexable: new Set(["city/nc/raleigh"]), paceCap: 1 });
   const robots = (p) => /<meta name="robots" content="noindex,follow">/.test(page(out, p));
   const seo = (p) => /<html[^>]*data-seo="([^"]*)"/.exec(page(out, p))[1];
   assert.equal(robots("city/nc/raleigh/index.html"), false, "already indexed, never demoted");
   assert.equal(robots("city/nc/cary/index.html"), false, "the one admission goes to the pop-up city");
   assert.equal(robots("city/nc/shopburg/index.html"), true, "the shop city waits");
-  assert.equal(seo("city/nc/shopburg/index.html"), "u0 s1 b0 n0 q");
+  assert.equal(seo("city/nc/shopburg/index.html"), "u0 s3 b0 n0 q");
   assert.equal(seo("city/nc/cary/index.html"), "u1 s0 b0 n1", "an admitted page carries no q");
   const locs = [...page(out, "sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.includes(SITE_URL + "/city/nc/cary/") && !locs.includes(SITE_URL + "/city/nc/shopburg/"), "a queued page is out of the sitemap");
   assert.deepEqual([out.counts.indexable, out.counts.queued, out.counts.admitted, out.counts.queue], [2, 1, 1, ["city/nc/shopburg"]]);
   assert.equal(out.counts.indexable + out.counts.noindex, out.counts.cities, "a queued page counts as noindex");
-  const open = buildSite(data([ev({}), cary]));
+  const open = buildSite(data([ev({}), cary], { shops: SHOPS3 }));
   assert.deepEqual([open.counts.indexable, open.counts.queued], [3, 0], "no prior state: all three are indexable");
 });
 test("noindex pages: robots meta, out of the sitemap, still a full page; data-seo carries the counts; indexable pages carry no robots meta", () => {
   const apex = { name: "Apex", state: "NC", pop: 60000, lat: 35.73, lng: -78.85, slug: "apex", tz: "America/New_York" };
   const cary = ev({ city: "Cary", lat: 35.79, lng: -78.78 });
-  const out = buildSite(data([ev({}), cary], { cities: [...cities, apex] }));
+  const out = buildSite(data([ev({}), cary], { cities: [...cities, apex], shops: SHOPS3 }));
   const sm = page(out, "sitemap.xml");
   const robots = (o, p) => /<meta name="robots" content="noindex,follow">/.test(page(o, p));
   assert.ok(!robots(out, "city/nc/raleigh/index.html"), "its own pop-up");
-  assert.ok(!robots(out, "city/nc/shopburg/index.html"), "a verified shop within 25 km");
+  assert.ok(!robots(out, "city/nc/shopburg/index.html"), "three verified shops within 25 km");
   assert.ok(robots(out, "city/nc/apex/index.html"), "pop-ups in two other cities are not enough");
   assert.ok(robots(out, "city/nc/tinyville/index.html"), "a brand based there with no picture is not enough");
   assert.ok(robots(out, "city/nc/quietton/index.html"), "nothing near");
   assert.ok(sm.includes("/city/nc/raleigh/") && sm.includes("/city/nc/shopburg/"));
   assert.ok(!sm.includes("/city/nc/apex/") && !sm.includes("/city/nc/tinyville/") && !sm.includes("/city/nc/quietton/"));
   assert.match(page(out, "city/nc/raleigh/index.html"), /<html lang="en" class="pg" data-seo="u1 s0 b0 n1">/);
-  assert.match(page(out, "city/nc/shopburg/index.html"), /data-seo="u0 s1 b0 n0"/);
-  // pop-ups in three other cities within 64 km index Apex (Morrisville is not listed: its pop-up belongs to Cary but is a third city for Apex)
+  assert.match(page(out, "city/nc/shopburg/index.html"), /data-seo="u0 s3 b0 n0"/);
+  // pop-ups in three other cities within 64 km are counted for Apex (Morrisville is not listed: its pop-up belongs to Cary but is a third
+  // city for Apex) and, since 2026-12-06, earn it nothing
   const three = buildSite(data([ev({}), cary, ev({ city: "Morrisville", lat: 35.82, lng: -78.82 })], { cities: [...cities, apex] }));
-  assert.ok(!robots(three, "city/nc/apex/index.html"));
+  assert.ok(robots(three, "city/nc/apex/index.html"), "pop-ups in three other cities no longer earn an index");
   assert.match(page(three, "city/nc/apex/index.html"), /data-seo="u0 s0 b0 n3"/);
-  assert.ok(page(three, "sitemap.xml").includes("/city/nc/apex/"));
-  // two brands based in Tinyville with a picture index it
+  assert.ok(!page(three, "sitemap.xml").includes("/city/nc/apex/"));
+  // two brands based in Tinyville with a picture are counted and, since 2026-12-06, earn it nothing
   const brandSources = [{ id: "a", brand: "A", instagram: "abrand", home_city: "Tinyville", home_state: "NC", kind: "popup" }, { id: "b", brand: "B", instagram: "bbrand", home_city: "Tinyville", home_state: "NC", kind: "popup" }];
   const pics = buildSite(data([], { sources: brandSources, brandPictures: new Map([["abrand", "https://img.example/a.jpg"], ["bbrand", "https://img.example/b.jpg"]]) }));
-  assert.ok(!robots(pics, "city/nc/tinyville/index.html"));
+  assert.ok(robots(pics, "city/nc/tinyville/index.html"), "two brands with a picture no longer earn an index");
   assert.match(page(pics, "city/nc/tinyville/index.html"), /data-seo="u0 s0 b2 n0"/);
+  assert.ok(!page(pics, "sitemap.xml").includes("/city/nc/tinyville/"));
   const q = page(out, "city/nc/quietton/index.html");
   for (const need of ["<h1>Matcha pop-ups in Quietton, NC</h1>", "pg-faq", 'href="/alerts/?city=quietton-nc"', 'href="/add/"', "Nearby cities", 'href="/state/nc/"', 'href="/?city=quietton-nc"']) assert.ok(q.includes(need), need);
   assert.ok(Buffer.byteLength(q) < 6 * 1024, "thin pages stay under 6 KB: " + Buffer.byteLength(q));
@@ -459,7 +462,7 @@ test("city, event and brand titles; the city intro and description come from the
 
 // ---- SEO rung 3: sitemap lastmod, canonical, social tags ----
 test("sitemap lastmod is per page: the newest day its events were seen, never after the data date", () => {
-  const out = buildSite(data([ev({ last_seen: "2026-11-20T10:00:00Z" }), ev({ last_seen: "2026-11-22T10:00:00Z" }), ev({ city: "Cary", lat: 35.79, lng: -78.78, last_seen: "2027-01-01T00:00:00Z" })]));
+  const out = buildSite(data([ev({ last_seen: "2026-11-20T10:00:00Z" }), ev({ last_seen: "2026-11-22T10:00:00Z" }), ev({ city: "Cary", lat: 35.79, lng: -78.78, last_seen: "2027-01-01T00:00:00Z" })], { shops: SHOPS3 }));
   const sm = page(out, "sitemap.xml");
   const lm = (p) => new RegExp("<loc>[^<]*" + p + "</loc><lastmod>([^<]*)</lastmod>").exec(sm)[1];
   assert.equal(lm("/city/nc/raleigh/"), "2026-11-22");
@@ -601,7 +604,7 @@ test("Nearby: pop-ups outside the city's own list within 64 km, nearest first, a
   // distance cut and the cap of 12
   const crowd = Array.from({ length: 15 }, (_, i) => ev({ city: "Cary", lat: 35.79 + i * 0.01, lng: -78.78, title: "n" + i }));
   const inList = (h) => (/<h2>Pop-ups near Apex<\/h2>([\s\S]*?)<\/section>/.exec(h)[1].match(/<li>/g) || []).length;
-  assert.equal(inList(page(buildSite(data(crowd, { cities: [...cities, apex], shops: [shopRow({ id: "x", lat: 35.73, lng: -78.85, city: "Apex" })] })), "city/nc/apex/index.html")), 12, "an indexed page lists up to 12");
+  assert.equal(inList(page(buildSite(data(crowd, { cities: [...cities, apex], shops: [shopRow({ id: "x", lat: 35.73, lng: -78.85, city: "Apex" }), shopRow({ id: "x2", lat: 35.74, lng: -78.86, city: "Apex" }), shopRow({ id: "x3", lat: 35.72, lng: -78.84, city: "Apex" })] })), "city/nc/apex/index.html")), 12, "an indexed page (three shops) lists up to 12");
   assert.equal(inList(page(buildSite(data(crowd, { cities: [...cities, apex] })), "city/nc/apex/index.html")), 3, "a noindex page lists three, to stay light");
   const km1 = kmBetween(apex, { lat: 35.79, lng: -78.78 });
   assert.ok(km1 > 0 && km1 < NEARBY_KM);
@@ -699,7 +702,7 @@ test("state hubs under the thin floor are noindex and out of the sitemap, and co
 });
 
 test("lastmod moves only when a page's body does (hash kept in data/pages-lastmod.json, not in the app's pages.json)", () => {
-  const d1 = data([ev({ last_seen: "2026-11-20T10:00:00Z" })]);
+  const d1 = data([ev({ last_seen: "2026-11-20T10:00:00Z" })], { shops: SHOPS3 });
   const a = buildSite(d1);
   const prev = a.lastmods;
   assert.ok(prev["city/nc/raleigh"] && prev["city/nc/raleigh"][0].length === 12 && prev["city/nc/raleigh"][1] === "2026-11-20");
@@ -722,7 +725,7 @@ test("lastmod moves only when a page's body does (hash kept in data/pages-lastmo
 });
 
 test("the Updated line prints the page's own lastmod, not the data date, and a rolling weekend window does not move it", () => {
-  const d1 = data([ev({ start: "2026-12-19T11:00:00-05:00", end: "2026-12-19T15:00:00-05:00", last_seen: "2026-11-20T10:00:00Z" })]);
+  const d1 = data([ev({ start: "2026-12-19T11:00:00-05:00", end: "2026-12-19T15:00:00-05:00", last_seen: "2026-11-20T10:00:00Z" })], { shops: SHOPS3 });
   const a = buildSite(d1);
   const shop = (o) => page(o, "city/nc/shopburg/index.html");
   assert.match(shop(a), /Updated Nov 25, 2026\./, "no events: the first date");
@@ -740,7 +743,8 @@ test("the Updated line prints the page's own lastmod, not the data date, and a r
 
 test("FAQ answers differ by city: no answer string repeats across the indexed pages", () => {
   const many = Array.from({ length: 24 }, (_, i) => ({ name: "Town" + i, state: "TX", pop: 1000 - i, lat: 31 + i * 0.7, lng: -99, slug: "town" + i, tz: "America/Chicago" }));
-  const shops = many.map((c, i) => ({ id: "s" + i, name: "Shop " + i, lat: c.lat, lng: c.lng, address: i + " Oak St", verified: true }));
+  // three shops a town: what earns an index with no pop-up (rule 1, 2026-12-06)
+  const shops = many.flatMap((c, i) => [0, 1, 2].map((j) => ({ id: "s" + i + "-" + j, name: "Shop " + i + "-" + j, lat: c.lat + j * 0.001, lng: c.lng, address: j + " Oak St " + i, verified: true })));
   const out = buildSite({ ...data([]), cities: many, shops, sources: [], watchlist: { accounts: [] } });
   const seen = new Map();
   let pages = 0;
@@ -858,12 +862,14 @@ test("shops are grouped by tier as it appears in the rows, rows without a tier l
 test("brands based in the city show their picture and followers when known, nothing when not", () => {
   const sources = [{ id: "moonbee", brand: "Moonbee", instagram: "moonbeematcha", home_city: "Raleigh", home_state: "NC", kind: "popup" }, { id: "bare", brand: "Bare Brand", instagram: "barebrand", home_city: "Raleigh", home_state: "NC", kind: "popup" }, { id: "pic2", brand: "Second Brand", instagram: "secondbrand", home_city: "Raleigh", home_state: "NC", kind: "popup" }];
   const watchlist = { accounts: [{ handle: "moonbeematcha", name: "Moonbee", status: "watching", platform: "instagram", followers_count: 12400, profile_picture_url: "https://img.example/wl.jpg" }, { handle: "secondbrand", name: "Second Brand", status: "watching", platform: "instagram", profile_picture_url: "https://img.example/s.jpg" }] };
-  const h = page(buildSite(data([], { sources, watchlist, brandPictures: new Map([["moonbeematcha", "https://img.example/m.jpg"]]) })), "city/nc/raleigh/index.html");
+  // the list shows pictures on an indexable page only; three shops earn Raleigh its index with no pop-up (rule 1, 2026-12-06)
+  const RALEIGH3 = [1, 2, 3].map((i) => ({ id: "r" + i, name: "Raleigh Shop " + i, lat: 35.8 + i * 0.001, lng: -78.6, address: i + " A St", verified: true }));
+  const h = page(buildSite(data([], { sources, watchlist, shops: RALEIGH3, brandPictures: new Map([["moonbeematcha", "https://img.example/m.jpg"]]) })), "city/nc/raleigh/index.html");
   const li = (n) => new RegExp("<li>[^\\n]*" + n + "[^\\n]*</li>").exec(h)[0];
   assert.match(li("Moonbee"), /<img src="https:\/\/img\.example\/m\.jpg" alt="" width="32" height="32" loading="lazy">/);
   assert.match(li("Moonbee"), /12\.4k followers/);
   assert.ok(!/<img|followers/.test(li("Bare Brand")));
-  const wl = page(buildSite(data([], { sources, watchlist })), "city/nc/raleigh/index.html");
+  const wl = page(buildSite(data([], { sources, watchlist, shops: RALEIGH3 })), "city/nc/raleigh/index.html");
   assert.match(wl, /<img src="https:\/\/img\.example\/wl\.jpg"/, "the watch-list avatar when the brand has no picture");
   // one brand with a picture is not an earned index: the page is noindex and carries no image
   const one = page(buildSite(data([], { sources, watchlist: { accounts: [watchlist.accounts[0]] }, brandPictures: new Map([["moonbeematcha", "https://img.example/m.jpg"]]) })), "city/nc/raleigh/index.html");

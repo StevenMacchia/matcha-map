@@ -41,7 +41,7 @@ In order. Every number is computed from `data/events.json`, `site/data/shops.jso
 
 ## 4. Index or noindex: no doorways
 
-A city page is indexable when at least one holds: an upcoming pop-up matched to the city; an upcoming pop-up within 40 miles; a verified shop within 25 km; a brand based there. Otherwise the head carries `<meta name="robots" content="noindex,follow">`, the page is left out of `sitemap.xml`, and it still renders in full (intro, FAQ, calls to action, nearby cities, state link) so a visitor from a link or the map gets a real page. The rule is a pure function of the data, re-evaluated every run, so a city flips to indexable the day something appears within 40 miles. `shell()` (`gen-pages.js` L146) gains a `noindex` option; `gen-sitemap-extras.js` already skips noindex weekend pages and keeps doing so.
+A city page is indexable when at least one holds: an upcoming pop-up matched to the city; three verified shops within 25 km (since 2026-12-06; the first rule also took a pop-up within 40 miles, one shop, or a brand based there, and docs/SEO-RULES.md rule 1 has the history). Otherwise the head carries `<meta name="robots" content="noindex,follow">`, the page is left out of `sitemap.xml`, and it still renders in full (intro, FAQ, calls to action, nearby cities, state link) so a visitor from a link or the map gets a real page. The rule is a pure function of the data, re-evaluated every run, so a city flips to indexable the day a pop-up is matched to it. `shell()` (`gen-pages.js` L146) gains a `noindex` option; `gen-sitemap-extras.js` already skips noindex weekend pages and keeps doing so.
 
 Expected on today's data: roughly 600 to 900 indexable city pages out of 2,460, the rest noindex. Report the real split on the first build.
 
