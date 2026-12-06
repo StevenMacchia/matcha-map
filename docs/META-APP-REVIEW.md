@@ -6,7 +6,7 @@ Needed to move the app out of development mode so Instagram data from accounts w
 
 From INSTAGRAM-SETUP.md: `instagram_basic`, `pages_show_list`, `pages_read_engagement`, `instagram_manage_insights` (Meta's Business Discovery page lists it as required), plus the **Instagram Public Content Access** feature for hashtag search. Request only these. If review says one is unused, drop it and keep `instagram_basic` and Business Discovery.
 
-To be added: **`instagram_content_publish`**, for posting the daily outbox to @matchamap.app (`docs/SOCIAL.md`, `tools/social/publish.js`). It needs `instagram_basic` and `pages_read_engagement`, which are already on the list.
+To be added: **`instagram_content_publish`**, for posting the daily outbox to @matcha.map.app (`docs/SOCIAL.md`, `tools/social/publish.js`). It needs `instagram_basic` and `pages_read_engagement`, which are already on the list.
 
 ## Before you apply
 
@@ -31,14 +31,14 @@ Record with a reviewer-visible test day, for example `2026-11-24`, after `npm ru
 
 1. Show the outbox: open `tools/brand/outbox/2026-11-24/INDEX.md` and one post folder (image, caption, tags). Say: the app drafts posts about other businesses' public pop-ups, in our own drawn art, and a person picks which to publish.
 2. Show the pick: run `npm run social:publish -- --date 2026-11-24 --pick 02 --dry-run` and point at the requests it would make (`/media` with `image_url`, `caption` and `user_tags`, then `/media_publish`).
-3. **Feed post with user tags**: with `SOCIAL_PUBLISH=1` and the token in `.env` (keep the terminal scrolled so the token is never on screen), run `npm run social:publish -- --date 2026-11-24 --pick 02 --live`. Open the permalink it prints in a browser: the post on @matchamap.app, the caption crediting the brand, and the tagged account shown on the image.
-4. **Story**: run the same with the story's number (`--pick 01 --live`) and open @matchamap.app's story on a phone or in the browser.
+3. **Feed post with user tags**: with `SOCIAL_PUBLISH=1` and the token in `.env` (keep the terminal scrolled so the token is never on screen), run `npm run social:publish -- --date 2026-11-24 --pick 02 --live`. Open the permalink it prints in a browser: the post on @matcha.map.app, the caption crediting the brand, and the tagged account shown on the image.
+4. **Story**: run the same with the story's number (`--pick 01 --live`) and open @matcha.map.app's story on a phone or in the browser.
 5. Show `tools/brand/outbox/2026-11-24/published.json` (the log of what was posted) and run the feed command again to show it skips an item already published.
 6. Say clearly: the app posts only to our own account, only posts a person picked, tags only accounts named in the public post it credits, and uses no one else's photos.
 
 Use-case text for `instagram_content_publish`:
 
-> Matcha Map publishes to its own Instagram professional account (@matchamap.app) a few posts and stories a day that list public matcha pop-ups from our map: the brand, day, time and place, drawn in our own illustration style, with a link to the city page on matchamap.app. Each post is drafted by our tool and published only after the account owner picks it. Posts credit and tag the business that announced the pop-up, using the public handle from its own post. We never post on behalf of other accounts and never reuse their photos.
+> Matcha Map publishes to its own Instagram professional account (@matcha.map.app) a few posts and stories a day that list public matcha pop-ups from our map: the brand, day, time and place, drawn in our own illustration style, with a link to the city page on matchamap.app. Each post is drafted by our tool and published only after the account owner picks it. Posts credit and tag the business that announced the pop-up, using the public handle from its own post. We never post on behalf of other accounts and never reuse their photos.
 
 ## Use-case text (paste into each permission)
 

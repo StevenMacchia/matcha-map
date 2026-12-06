@@ -1,4 +1,4 @@
-// The daily @matchamap.app outbox (tools/social): the plan (brand spacing, handles only from data, banned words, caption
+// The daily @matcha.map.app outbox (tools/social): the plan (brand spacing, handles only from data, banned words, caption
 // length, same date = same plan), the drawings (PNG sizes, 36px text floor, nothing cut or overlapping) and the publish
 // step (a dry run makes no network call; a live run refuses without SOCIAL_PUBLISH=1, a token and Steven's pick).
 import test from "node:test";
