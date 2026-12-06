@@ -928,3 +928,62 @@ body.card-open .frow1 { visibility: hidden; }
   background: none; color: var(--deep); border: 0; box-shadow: none; max-width: none; }
 .pwa-update-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
 html:not(.upd-ok) .pwa-update, html:not(.upd-ok) .pwa-upd-wrap { visibility: hidden; }
+
+/* ---------- ux/1206 round 2: "N pop-ups today near you", one line under the day chips ---------- */
+.mm-nearstrip { position: fixed; z-index: 640; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center;
+  max-width: calc(100vw - 24px); box-sizing: border-box; border-radius: var(--pill); background: var(--panel); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+  touch-action: pan-y; animation: ns-in .38s var(--spring) both; }
+.mm-nearstrip.out { animation: ns-out .22s ease-in both; }
+@keyframes ns-in { from { transform: translate(-50%, -10px) scale(.94); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes ns-out { to { transform: translate(-50%, -8px); opacity: 0; } }
+.ns-go { display: block; line-height: 40px; min-height: 40px; padding: 0 4px 0 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.ns-n { color: var(--deep); font-weight: 800; font-variant-numeric: tabular-nums; min-width: 1ch; }
+.ns-dot { display: inline-block; vertical-align: 1px; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--pink-edge); box-shadow: 0 0 0 0 color-mix(in srgb, var(--pink-edge) 55%, transparent); animation: ns-ping 1.6s ease-out 2; }
+@keyframes ns-ping { to { box-shadow: 0 0 0 8px transparent; } }
+.ns-x { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.ns-go:focus-visible, .ns-x:focus-visible { outline: 3px solid var(--focus, var(--deep)); outline-offset: 2px; }
+body.card-open .mm-nearstrip, body.show-list .mm-nearstrip { display: none; }
+body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); }
+
+/* ---------- ux/1206 round 2: the alerts nudge, a quiet row on top of the sheet with Mattie pointing ---------- */
+.mm-alnudge { position: fixed; z-index: 715; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 6px; border-radius: 16px; background: var(--panel); color: var(--ink);
+  border: 1.5px solid var(--line); box-shadow: var(--shadow); transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
+.mm-alnudge.out { animation: mf-out .24s ease-in both; }
+.an-m { flex: none; width: 40px; height: 40px; display: block; }
+.an-m svg { width: 100%; height: 100%; }
+.mm-alnudge:not(.out) .an-m svg { transform-origin: 50% 90%; animation: pop .45s var(--spring) .2s both; }
+.an-go { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; color: var(--deep); font-size: 14.5px; font-weight: 800; line-height: 1.25; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.an-x { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.an-go:focus-visible, .an-x:focus-visible { outline: 3px solid var(--focus, var(--deep)); outline-offset: 2px; }
+
+/* ---------- ux/1206 round 2: the install bar, dressed like the follow toast with a happy Mattie (pwa.js keeps its rules) ---------- */
+.pwa-bar.pwa-nice { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+  width: min(420px, calc(100vw - 24px)); padding: 10px 12px 10px 8px; border-radius: 18px; border: 1.5px solid var(--line); font-size: 15px; animation: mf-in .42s var(--spring) both; }
+.pwa-nice .pwa-face { grid-row: 1 / 3; width: 52px; height: 52px; animation: pop .45s var(--spring) .25s both; }
+.pwa-nice .pwa-msg { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.pwa-nice .pwa-acts { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.pwa-nice .pwa-go { min-height: 44px; padding: 0 20px; border: 0; }
+.pwa-nice .pwa-x { width: auto; height: auto; min-height: 44px; padding: 0 12px; border-radius: var(--pill); font-size: inherit; font-weight: 700; }
+@media (max-width: 640px) { .pwa-bar.pwa-nice { width: calc(100vw - 24px); } .pwa-nice .pwa-msg { font-size: 14.5px; } }
+
+/* ---------- ux/1206 round 2: Mattie moments ---------- */
+/* a small Mattie walks the bottom edge of the map while it flies (Near me, a search), then hops off */
+.hop.walk { top: auto; right: auto; left: 12px; width: 34px; height: 34px; z-index: 502; will-change: transform; }
+.hop.walk.off .hop-y { animation: walk-off .6s var(--spring) forwards; }
+@keyframes walk-off { 0% { transform: none; opacity: 1; } 40% { transform: translateY(-26px) rotate(-10deg); opacity: 1; } 100% { transform: translate(16px, -6px) scale(.6); opacity: 0; } }
+/* the sheet handle's count rolls when it jumps by more than 2: the old number slides up and out, the new one rises in */
+.lc-n { position: relative; display: inline-block; animation: lc-in .42s var(--spring) both; }
+.lc-n::before { content: attr(data-old); position: absolute; left: 0; top: 0; animation: lc-out .42s ease-in both; pointer-events: none; }
+@keyframes lc-in { from { transform: translateY(.7em); } to { transform: none; } }
+@keyframes lc-out { from { transform: translateY(-.7em); opacity: 1; } to { transform: translateY(-1.6em); opacity: 0; } }
+.rm .lc-n::before { content: none; }
+/* dark check (2026-12-06): the strip, nudges, toast and Story pill read well on the dark tokens; the update pill kept to one line */
+.pwa-upd-wrap .pwa-update { white-space: nowrap; }
+/* the largest browser font on a 320px phone: Directions dropped its icon so its word stays inside the pill (overflow check, 2026-12-06) */
+@container mm-dock (max-width: 13rem) {
+  .mm-dock .mm-act-go .mm-i { display: none; }
+  .mm-dock .mm-act-go { padding: .5rem .5rem; }
+}
+/* the strip wraps to a second line rather than run past its pill on a narrow phone with a large font */
+.ns-go { min-width: 0; white-space: normal; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; text-align: left; }

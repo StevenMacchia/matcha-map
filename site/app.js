@@ -1391,7 +1391,7 @@
     refocus(back);
   });
 
-  function moveMap(opts, done) {
+  function moveMap(opts, done, walk) {
     var tc = opts.center ? maplibregl.LngLat.convert(opts.center) : null;
     if (tc && outsideUS(tc.lng, tc.lat)) openWorld();
     // Listen first: jumpTo fires moveend before it returns.
@@ -1405,6 +1405,7 @@
       opts.duration = Math.round(Math.min(2000, 650 + 260 * Math.log2(1 + d / 5) + 90 * dz));
       opts.easing = function (t) { var s = t * t * (3 - 2 * t), o = 1 - Math.pow(1 - t, 3); return 0.45 * s + 0.55 * o; };
       map.flyTo(opts);
+      if (walk) mattieWalk(opts.duration); // Near me and a search: a small Mattie walks the bottom edge while the map flies (ux/1206)
       // motion.js draws a short petal trail for a long flight and a puff where it lands (N7).
       if (opts.duration > 900) { announce("fly", { duration: opts.duration }); map.once("moveend", function () { announce("arrive", { center: map.getCenter() }); }); }
     }
@@ -2074,9 +2075,12 @@
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
     el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : "Nothing here yet";
+    // ux/1206: a jump of more than 2 rolls the number (old digits slide up, new slide in); the old one is CSS-only, so the text stays exact
+    if (n && lastListN && Math.abs(n - lastListN) > 2 && !calm()) el.innerHTML = "<span class=\"lc-n\" data-old=\"" + (+lastListN) + "\">" + (+n) + "</span>" + esc(el.textContent.slice(String(n).length));
+    lastListN = n;
     document.body.classList.toggle("list-none", !n && !past && !others);
   }
-  var nearestKey = "";
+  var nearestKey = "", lastListN = 0;
   function rangeWords() { return !dated() ? "" : state.day ? " on this day" : " " + (RANGE_WORDS[state.chip] || "on these dates"); }
   function placeWord(it) { var d = it.data || {}; return d.city || d.home_city || it.name || "a pop-up"; }
   function emptyCopy(near, vis) {
@@ -2220,9 +2224,38 @@
     map.on("moveend", sync);
     sync();
   }
+  // ux/1206: the same small Mattie walks along the bottom edge while the map flies on Near me or a search (m-walk1 and m-walk2
+  // every 180 ms), then hops off when the flight ends. Transform and opacity only; nothing in calm mode.
+  var walkI = 0, walkT = 0;
+  function walkFace(h, n) { var y = h.querySelector(".hop-y"); if (!y) return; y.innerHTML = ""; y.setAttribute("data-char", n); fillChars(h); }
+  function walkEnd() {
+    var h = $("hop"); clearInterval(walkI); clearTimeout(walkT); walkI = 0;
+    if (!h || !h.classList.contains("walk")) return;
+    walkFace(h, "m-excited");
+    h.classList.add("off");
+    walkT = setTimeout(function () { h.hidden = true; h.className = "hop"; h.style.cssText = ""; }, 620);
+  }
+  function mattieWalk(dur) {
+    var h = $("hop"), mp = $("map-panel");
+    if (calm() || !h || !mp || dur < 600) return;
+    clearInterval(walkI); clearTimeout(walkT);
+    var g = $("list-grip"), pr = mp.getBoundingClientRect(), gr = g && g.getBoundingClientRect();
+    var bottom = !wide.matches && gr && gr.top > 0 && gr.top < pr.bottom ? pr.bottom - gr.top + 2 : 10;
+    h.className = "hop walk"; h.hidden = false;
+    h.style.cssText = "bottom:" + Math.round(bottom) + "px;transition:none;transform:translateX(0)";
+    walkFace(h, "m-walk1");
+    var k = 0;
+    walkI = setInterval(function () { walkFace(h, ++k % 2 ? "m-walk2" : "m-walk1"); }, 180);
+    void h.offsetWidth;
+    h.style.transition = "transform " + dur + "ms linear";
+    h.style.transform = "translateX(" + Math.round(Math.min(pr.width, 600) * 0.5) + "px)";
+    map.once("moveend", walkEnd);
+    walkT = setTimeout(walkEnd, dur + 400);
+  }
   function hop() {
     if (calm()) return;
     var h = $("hop");
+    if (h.classList.contains("walk")) return;
     h.hidden = false;
     animOnce(h, "go");
     setTimeout(function () { h.hidden = true; }, 820);
@@ -2372,7 +2405,7 @@
       $("near").setAttribute("aria-pressed", "true");
       if (state.view === "list") setView("map");
       var town = cityNear(state.userLoc);
-      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); });
+      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); nearStrip(); alertsSoon(town); }, true);
     }, function () {
       oops("No location, no problem. Type a zip or a city.", ["Enter a zip", typeZip]);
     }, { timeout: 10000, maximumAge: 300000 });
@@ -2412,7 +2445,7 @@
     if (state.view === "list") setView("map");
     var opts = { center: lngLat(state.userLoc), zoom: isFinite(zoom) && zoom ? zoom : 10 };
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
-    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); });
+    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); }, true);
   }
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
@@ -2613,6 +2646,7 @@
     fillChars(viewDlg);
     viewOpener = document.activeElement;
     viewDlg.showModal();
+    var vm = viewDlg.querySelector(".vp-m svg"); if (vm) setTimeout(function () { animOnce(vm, "wave"); }, 300); // Mattie waves once as the card appears (ux/1206)
     var usual = viewDlg.querySelector("[data-pick=\"all\"]");
     if (usual) usual.focus();
     viewForce = false;
@@ -3178,7 +3212,7 @@
     if (followUp || followT || followDone() || navigator.webdriver && params.get("follow") !== "1") return;
     followT = setTimeout(function wait() {
       // a phone card covers the bottom: wait until it closes, so the toast never sits on a card's buttons
-      if (!wide.matches && document.body.classList.contains("card-open")) { followT = setTimeout(wait, 800); return; }
+      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy()) { followT = setTimeout(wait, 800); return; }
       showFollow();
     }, 1200);
   }
@@ -3197,6 +3231,7 @@
   }
   function showFollow() {
     if (followUp || followDone()) return;
+    if (nudgeBusy()) { followT = 0; followSoon(); return; }
     followMark("seen");
     var el = document.createElement("div");
     el.className = "mm-follow";
@@ -3348,6 +3383,132 @@
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.classList && n.classList.contains("pwa-update")) dress(n); }); });
     }).observe(document.body, { childList: true });
   })();
+
+  // ---------- "N pop-ups today near you" (ux/1206) ----------
+  // One line under the day chips, only when the visitor's place is already known (Near me or a zip this visit, or the place
+  // Near me or a zip remembered last time; never a location ask of its own) and pop-ups happen today within 40 km of it.
+  // Tap: Today plus a move to that place. Dismissed with x or a sideways swipe, for this visit only.
+  var STRIP_KEY = "matchamap.nearstrip", stripEl = null, STRIP_MI = 40 / 1.609;
+  function stripOff() { try { return !!sessionStorage.getItem(STRIP_KEY); } catch (e) { return false; } }
+  function stripPlace() {
+    if (state.userLoc) return state.userLoc;
+    try { var p = PL && PL.read(localStorage); if (p && (p.how === "near" || p.how === "zip") && isFinite(p.lat) && isFinite(p.lng)) return [p.lat, p.lng]; } catch (e) { /* nothing remembered */ }
+    return null;
+  }
+  function todayNear(ll) {
+    var n = 0;
+    Object.keys(items).forEach(function (k) {
+      var it = items[k], d = it.data;
+      if (it.kind !== "e" || !d || !it.ll || !matchesChip(d, "today")) return;
+      var s = liveStatus(d); if (s === "past" || s === "cancelled") return;
+      if (miles(ll, it.ll) <= STRIP_MI) n++;
+    });
+    return n;
+  }
+  function stripHide(how) {
+    var el = stripEl; if (!el) return;
+    stripEl = null;
+    if (how) { try { sessionStorage.setItem(STRIP_KEY, how); } catch (e) { /* hidden for now anyway */ } }
+    el.classList.add("out");
+    setTimeout(function () { el.remove(); }, calm() ? 0 : 240);
+  }
+  function countUp(node, to) {
+    if (calm() || to < 2 || !window.requestAnimationFrame) { node.textContent = String(to); return; }
+    var t0 = 0;
+    (function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 400), e = 1 - Math.pow(1 - k, 3);
+      node.textContent = String(Math.max(1, Math.round(to * e)));
+      if (k < 1) requestAnimationFrame(step);
+    })(0);
+    requestAnimationFrame(function (t) { t0 = t; });
+  }
+  function nearStrip() {
+    if (stripOff() || !introDone) return;
+    var ll = stripPlace(), n = ll ? todayNear(ll) : 0;
+    var done = state.chip === "today" && !state.day && !!state.userLoc; // already showing what the strip offers
+    if (!n || done) { if (stripEl) stripHide(); return; }
+    if (stripEl) { stripEl.querySelector(".ns-n").textContent = String(n); stripEl.querySelector(".ns-w").textContent = n === 1 ? " pop-up today near you" : " pop-ups today near you"; return; }
+    var el = document.createElement("div");
+    el.className = "mm-nearstrip";
+    el.innerHTML = "<button type=\"button\" class=\"ns-go\"><span class=\"ns-dot\" aria-hidden=\"true\"></span><b class=\"ns-n\">0</b><span class=\"ns-w\">" + (n === 1 ? " pop-up today near you" : " pop-ups today near you") + "</span></button>" +
+      "<button type=\"button\" class=\"ns-x\" aria-label=\"Hide\">&times;</button>";
+    var f = document.querySelector(".filters");
+    (f && f.parentNode ? f.parentNode : document.body).insertBefore(el, f ? f.nextSibling : null);
+    stripEl = el;
+    countUp(el.querySelector(".ns-n"), n);
+    el.querySelector(".ns-x").addEventListener("click", function () { stripHide("x"); });
+    el.querySelector(".ns-go").addEventListener("click", function () {
+      if (el._swiped) return;
+      metric("near_strip_tap");
+      var at = stripPlace();
+      state.chip = "today"; state.day = "";
+      applyFilters();
+      if (state.view === "list" && !wide.matches) setView("map");
+      if (at) moveMap({ center: lngLat(at), zoom: 10 });
+      stripHide();
+    });
+    // a sideways swipe: the pill follows the finger, past 70 px it leaves
+    var x0 = null;
+    el.addEventListener("pointerdown", function (ev) { if (ev.pointerType === "mouse") return; x0 = ev.clientX; el._swiped = false; });
+    el.addEventListener("pointermove", function (ev) {
+      if (x0 == null) return;
+      var dx = ev.clientX - x0;
+      if (Math.abs(dx) > 8) { el._swiped = true; el.style.transform = "translateX(calc(-50% + " + Math.round(dx) + "px))"; el.style.opacity = String(Math.max(0, 1 - Math.abs(dx) / 160)); }
+    });
+    function up(ev) {
+      if (x0 == null) return;
+      var dx = (ev.clientX || x0) - x0; x0 = null;
+      if (Math.abs(dx) > 70) { stripHide("swipe"); return; }
+      el.style.transform = ""; el.style.opacity = "";
+      setTimeout(function () { el._swiped = false; }, 0);
+    }
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+  }
+  map.on("idle", function () { if (!stripOff()) setTimeout(nearStrip, 300); });
+
+  // ---------- the alerts nudge (ux/1206) ----------
+  // One nudge at a time: the follow toast, this row and the install bar (pwa.js checks the same classes) never share the screen.
+  function nudgeBusy() { return !!document.querySelector(".mm-follow, .mm-alnudge, .pwa-bar"); }
+  // After Near me lands with at least one pop-up listed, once per device: a quiet row on top of the sheet, Mattie pointing,
+  // to the alerts page for the nearest listed city (the slug the alerts picker uses), else the plain alerts page.
+  var ALERTS_KEY = "matchamap.alerts-nudge", alertsUp = null;
+  function alertsSeen() { try { return !!localStorage.getItem(ALERTS_KEY); } catch (e) { return true; } }
+  function citySlug(c) { return c[1] === "DC" ? "washington-dc" : String(c[0]).toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(c[1]).toLowerCase(); }
+  function alertsSoon(town) {
+    if (alertsUp || alertsSeen() || !lastListN) return;
+    var tries = 0;
+    (function wait() {
+      if (alertsUp || alertsSeen()) return;
+      if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
+      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || state.view === "list") { setTimeout(wait, 800); return; }
+      showAlerts(town);
+    })();
+  }
+  function hideAlerts() {
+    var el = alertsUp; if (!el) return;
+    clearTimeout(el._t); alertsUp = null;
+    el.classList.add("out");
+    setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
+  }
+  function showAlerts(town) {
+    try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { return; }
+    var href = "/alerts/" + (town ? "?city=" + encodeURIComponent(citySlug(town)) : "");
+    var el = document.createElement("div");
+    el.className = "mm-alnudge";
+    el.setAttribute("role", "status");
+    el.innerHTML = "<span class=\"an-m\" data-char=\"m-point\" aria-hidden=\"true\"></span>" +
+      "<a class=\"an-go\" href=\"" + esc(href) + "\">Get a ping when a new pop-up lands near you</a>" +
+      "<button type=\"button\" class=\"an-x\" aria-label=\"Not now\">&times;</button>";
+    fillChars(el);
+    document.body.appendChild(el);
+    placeFollow(el);
+    alertsUp = el;
+    el.querySelector(".an-go").addEventListener("click", function () { metric("alerts_nudge_tap"); });
+    el.querySelector(".an-x").addEventListener("click", hideAlerts);
+    el._t = setTimeout(hideAlerts, 12000);
+  }
 
   // Exposed for tests only.
   window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
