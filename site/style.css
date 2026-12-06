@@ -928,3 +928,19 @@ body.card-open .frow1 { visibility: hidden; }
   background: none; color: var(--deep); border: 0; box-shadow: none; max-width: none; }
 .pwa-update-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
 html:not(.upd-ok) .pwa-update, html:not(.upd-ok) .pwa-upd-wrap { visibility: hidden; }
+
+/* ---------- ux/1206 round 2: "N pop-ups today near you", one line under the day chips ---------- */
+.mm-nearstrip { position: fixed; z-index: 640; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center;
+  max-width: calc(100vw - 24px); box-sizing: border-box; border-radius: var(--pill); background: var(--panel); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+  touch-action: pan-y; animation: ns-in .38s var(--spring) both; }
+.mm-nearstrip.out { animation: ns-out .22s ease-in both; }
+@keyframes ns-in { from { transform: translate(-50%, -10px) scale(.94); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes ns-out { to { transform: translate(-50%, -8px); opacity: 0; } }
+.ns-go { display: block; line-height: 40px; min-height: 40px; padding: 0 4px 0 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.ns-n { color: var(--deep); font-weight: 800; font-variant-numeric: tabular-nums; min-width: 1ch; }
+.ns-dot { display: inline-block; vertical-align: 1px; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--pink-edge); box-shadow: 0 0 0 0 color-mix(in srgb, var(--pink-edge) 55%, transparent); animation: ns-ping 1.6s ease-out 2; }
+@keyframes ns-ping { to { box-shadow: 0 0 0 8px transparent; } }
+.ns-x { flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--muted); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.ns-go:focus-visible, .ns-x:focus-visible { outline: 3px solid var(--focus, var(--deep)); outline-offset: 2px; }
+body.card-open .mm-nearstrip, body.show-list .mm-nearstrip { display: none; }
+body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); }

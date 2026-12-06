@@ -2372,7 +2372,7 @@
       $("near").setAttribute("aria-pressed", "true");
       if (state.view === "list") setView("map");
       var town = cityNear(state.userLoc);
-      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); });
+      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); nearStrip(); });
     }, function () {
       oops("No location, no problem. Type a zip or a city.", ["Enter a zip", typeZip]);
     }, { timeout: 10000, maximumAge: 300000 });
@@ -3348,6 +3348,90 @@
       ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.classList && n.classList.contains("pwa-update")) dress(n); }); });
     }).observe(document.body, { childList: true });
   })();
+
+  // ---------- "N pop-ups today near you" (ux/1206) ----------
+  // One line under the day chips, only when the visitor's place is already known (Near me or a zip this visit, or the place
+  // Near me or a zip remembered last time; never a location ask of its own) and pop-ups happen today within 40 km of it.
+  // Tap: Today plus a move to that place. Dismissed with x or a sideways swipe, for this visit only.
+  var STRIP_KEY = "matchamap.nearstrip", stripEl = null, STRIP_MI = 40 / 1.609;
+  function stripOff() { try { return !!sessionStorage.getItem(STRIP_KEY); } catch (e) { return false; } }
+  function stripPlace() {
+    if (state.userLoc) return state.userLoc;
+    try { var p = PL && PL.read(localStorage); if (p && (p.how === "near" || p.how === "zip") && isFinite(p.lat) && isFinite(p.lng)) return [p.lat, p.lng]; } catch (e) { /* nothing remembered */ }
+    return null;
+  }
+  function todayNear(ll) {
+    var n = 0;
+    Object.keys(items).forEach(function (k) {
+      var it = items[k], d = it.data;
+      if (it.kind !== "e" || !d || !it.ll || !matchesChip(d, "today")) return;
+      var s = liveStatus(d); if (s === "past" || s === "cancelled") return;
+      if (miles(ll, it.ll) <= STRIP_MI) n++;
+    });
+    return n;
+  }
+  function stripHide(how) {
+    var el = stripEl; if (!el) return;
+    stripEl = null;
+    if (how) { try { sessionStorage.setItem(STRIP_KEY, how); } catch (e) { /* hidden for now anyway */ } }
+    el.classList.add("out");
+    setTimeout(function () { el.remove(); }, calm() ? 0 : 240);
+  }
+  function countUp(node, to) {
+    if (calm() || to < 2 || !window.requestAnimationFrame) { node.textContent = String(to); return; }
+    var t0 = 0;
+    (function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 400), e = 1 - Math.pow(1 - k, 3);
+      node.textContent = String(Math.max(1, Math.round(to * e)));
+      if (k < 1) requestAnimationFrame(step);
+    })(0);
+    requestAnimationFrame(function (t) { t0 = t; });
+  }
+  function nearStrip() {
+    if (stripOff() || !introDone) return;
+    var ll = stripPlace(), n = ll ? todayNear(ll) : 0;
+    var done = state.chip === "today" && !state.day && !!state.userLoc; // already showing what the strip offers
+    if (!n || done) { if (stripEl) stripHide(); return; }
+    if (stripEl) { stripEl.querySelector(".ns-n").textContent = String(n); stripEl.querySelector(".ns-w").textContent = n === 1 ? " pop-up today near you" : " pop-ups today near you"; return; }
+    var el = document.createElement("div");
+    el.className = "mm-nearstrip";
+    el.innerHTML = "<button type=\"button\" class=\"ns-go\"><span class=\"ns-dot\" aria-hidden=\"true\"></span><b class=\"ns-n\">0</b><span class=\"ns-w\">" + (n === 1 ? " pop-up today near you" : " pop-ups today near you") + "</span></button>" +
+      "<button type=\"button\" class=\"ns-x\" aria-label=\"Hide\">&times;</button>";
+    var f = document.querySelector(".filters");
+    (f && f.parentNode ? f.parentNode : document.body).insertBefore(el, f ? f.nextSibling : null);
+    stripEl = el;
+    countUp(el.querySelector(".ns-n"), n);
+    el.querySelector(".ns-x").addEventListener("click", function () { stripHide("x"); });
+    el.querySelector(".ns-go").addEventListener("click", function () {
+      if (el._swiped) return;
+      metric("near_strip_tap");
+      var at = stripPlace();
+      state.chip = "today"; state.day = "";
+      applyFilters();
+      if (state.view === "list" && !wide.matches) setView("map");
+      if (at) moveMap({ center: lngLat(at), zoom: 10 });
+      stripHide();
+    });
+    // a sideways swipe: the pill follows the finger, past 70 px it leaves
+    var x0 = null;
+    el.addEventListener("pointerdown", function (ev) { if (ev.pointerType === "mouse") return; x0 = ev.clientX; el._swiped = false; });
+    el.addEventListener("pointermove", function (ev) {
+      if (x0 == null) return;
+      var dx = ev.clientX - x0;
+      if (Math.abs(dx) > 8) { el._swiped = true; el.style.transform = "translateX(calc(-50% + " + Math.round(dx) + "px))"; el.style.opacity = String(Math.max(0, 1 - Math.abs(dx) / 160)); }
+    });
+    function up(ev) {
+      if (x0 == null) return;
+      var dx = (ev.clientX || x0) - x0; x0 = null;
+      if (Math.abs(dx) > 70) { stripHide("swipe"); return; }
+      el.style.transform = ""; el.style.opacity = "";
+      setTimeout(function () { el._swiped = false; }, 0);
+    }
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+  }
+  map.on("idle", function () { if (!stripOff()) setTimeout(nearStrip, 300); });
 
   // Exposed for tests only.
   window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
