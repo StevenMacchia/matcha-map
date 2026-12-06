@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- p04 drink, mock built from the whisk'd row of 2026-12-06 (data/events.json 554c8af7cba5): on a Usucha page the drink engine's strawberry matcha latte (a name on the row's menu) drawn as the hero, running off the right and bottom edges; the name, label, day, time and venue in the left column; Mattie happy in the signature. Not in captions.json. Headline words: 7.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, with a drink drawing: whisk'd at Rose Ave Bakery, 2633 Connecticut Ave, Washington DC, Sunday 6 December 2026, 9am-3pm
+     (data/events.json 554c8af7cba5, confirmed, validated, source ma.to/event/rose-ave-bakery-x-whiskd-pop-up-06-dec-2026, "its holiday drinks menu"; handle whiskdtea from the row).
+     Drinks are the row's menu: hojicha latte, strawberry matcha latte, affogato. No website in site/data/brands.json, so no logo or photo: the name in type as they write it
+     (whisk’d) on a Usucha field, one drawing, the drink engine's strawberry matcha latte, crossing the seam; Mattie is the signature. Map: a real crop of matchamap.app
+     at 38.924543,-77.051771 z15.2 (assets/map-dc-roseave.png), the pin at the centre of a hard-edged rectangle, nothing redrawn. Canvas 1080x1920, type between 290 and 1580.
+     Headline words: 9 (Holiday drinks, Pop-up today, Sunday 6 December, Check @whiskdtea first); the name, time, venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .drink { left: 430px; top: 260px; width: 860px; height: 1180px; }
+  .kicker { left: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .name { left: 60px; top: 136px; font-size: 180px; line-height: 1; white-space: nowrap; }
+  .day { left: 68px; top: 400px; font-size: 64px; line-height: 1.1; white-space: nowrap; }
+  .time { left: 62px; top: 560px; font-size: 120px; line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; color: var(--matcha); }
+  .venue { left: 70px; top: 820px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+  .place { left: 72px; top: 980px; white-space: nowrap; }
+  .sig { left: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <div class="drink"><!--drink:strawberry matcha latte--></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>whisk’d</p>
+  <p class="disp it day" data-blk>Sunday<br>6 December</p>
+  <p class="disp time" data-blk>9am–<br>3pm</p>
+  <p class="disp it venue" data-blk>Rose Ave<br>Bakery</p>
+  <p class="label place" data-blk>Washington DC</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

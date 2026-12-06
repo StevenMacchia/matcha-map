@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- d01: full-bleed photo, type in an Ink wash at the bottom edge, signature bottom right.
+<!-- p07 photo band: their own photo cut to a thin full-width band across the middle of a Cream page (natural colour, no wash, no type on it); the name huge above it, the street as a Fraunces line and their hours below; Mattie whisking in the signature. Street and hours as their own homepage prints them today (see the notes below). Recomposed 2026-12-06 so no two of the day's pieces match. Headline words: 5 (Featured shop, Cinsei, Cincinnati, OH); street and hours are the listing.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): d01: full-bleed photo, type in an Ink wash at the bottom edge, signature bottom right.
      Featured shop: Cinsei, 32 E 13th St, Cincinnati OH 45202 (data/shops.json, name CinSei, tier shop, website cinsei.com, instagram cin.sei; the site writes the name
      Cinsei). Address, hours and drinks as their own homepage prints them today (cinsei.com: "Mon: Closed, Tue–Fri 9–3, Sat 9–5, Sun 9–4"; the data row's Sa 11-17, Su 12-16
      is older and not used. Café menu: Matcha Latte, Hojicha Latte w/ French Vanilla, Strawberry Matcha, Pistachio Matcha Latte, Usucha). Picked from the shop compositions
@@ -8,18 +9,20 @@
      full bleed, natural colour, cropped from the top so most of the record sleeves on their counter fall below the frame; the only wash Ink at the bottom edge where the type sits. No logo, no drawing. Words on the image: 5 (Featured shop, Cinsei, Cincinnati, OH). -->
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
 <style>
-  .photo { left: 0; top: 0; width: 1080px; height: 1600px; object-fit: cover; object-position: 52% 0%; display: block; }
-  .wash { left: 0; top: 1050px; width: 1080px; height: 300px; background: linear-gradient(rgba(42,29,22,0), rgba(42,29,22,.55)); }
-  .kicker { left: 72px; top: 1092px; color: var(--cream); }
-  .city { right: 72px; top: 1092px; color: var(--cream); text-align: right; white-space: nowrap; }
-  .name { left: 66px; top: 1140px; font-size: 150px; line-height: 1; color: var(--cream); white-space: nowrap; }
-  .sig { right: 72px; top: 1262px; color: var(--cream); }
+  .kicker { left: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .city { right: 72px; top: 80px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .name { left: 56px; top: 150px; font-size: 280px; line-height: 0.9; white-space: nowrap; }
+  .photo { left: 0; top: 470px; width: 1080px; height: 380px; object-fit: cover; object-position: 50% 30%; display: block; }
+  .street { left: 66px; top: 900px; font-size: 110px; line-height: 1; white-space: nowrap; }
+  .hours { left: 72px; top: 1040px; font: 500 40px/1.3 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .sig { right: 72px; top: 1240px; color: var(--ink); }
 </style></head>
 <body><div class="canvas">
-  <img class="photo" src="assets/cinsei-photo.jpg" alt="">
-  <div class="wash"></div>
   <p class="label kicker" data-blk>Featured shop</p>
   <p class="label city" data-blk>Cincinnati, OH</p>
   <p class="disp it name" data-blk>Cinsei</p>
-  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="photo" src="assets/cinsei-photo.jpg" alt="">
+  <p class="disp street" data-blk>32 E 13th St</p>
+  <p class="hours" data-blk>Tue–Fri 9–3, Sat 9–5, Sun 9–4</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
 </div></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- p05 clock, mock built from the UNLABELED row of 2026-12-06 (data/events.json 63a8a7d445da): the time as two lines of huge Matcha numerals filling the top of a Cream page, the name, day, venue and town small under a rule; Mattie walking in the signature. Not in captions.json. Headline words: 6.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, no drinks: UNLABELED Coffee and Matcha at Kuns Park, 1600 Bonita Ave, La Verne CA, Sunday 6 December 2026, 8am-2pm
+     (data/events.json 63a8a7d445da, confirmed, validated; handle unlabeled.coffee from the row). The brand link in site/data/brands.json is a Google form, not a website,
+     so no logo or photo: the name in type as they write it; the row names no drinks, so the drinks block is left off and Mattie walks across the seam (the signature is the
+     name alone). Map: a real crop of matchamap.app at 34.103786,-117.778782 z15.2 (assets/map-laverne-kuns.png), the pin at the centre of a wide hard-edged strip.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 9 (Coffee and matcha, Pop-up today, Sunday 6 December, Check @unlabeled.coffee first). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .time { left: 36px; top: 60px; font-size: 400px; line-height: 0.8; font-weight: 600; color: var(--matcha); letter-spacing: -0.05em; white-space: nowrap;
+          font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; }
+  .rule { left: 72px; top: 800px; width: 936px; color: var(--ink); }
+  .name { left: 66px; top: 830px; font-size: 110px; line-height: 1; white-space: nowrap; }
+  .kicker { left: 72px; top: 970px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 1030px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .venue { right: 72px; top: 1030px; font-size: 64px; line-height: 1; white-space: nowrap; text-align: right; }
+  .place { right: 72px; top: 1110px; white-space: nowrap; text-align: right; }
+  .sig { left: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="disp time" data-blk>8am<br>–2pm</p>
+  <div class="rule"></div>
+  <p class="disp it name" data-blk>UNLABELED</p>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it day" data-blk>Sunday 6 Dec</p>
+  <p class="disp it venue" data-blk>Kuns Park</p>
+  <p class="label place" data-blk>La Verne CA</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-walk1" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

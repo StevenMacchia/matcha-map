@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- s12 diagonal, mock built from the amatō row of 2026-12-06 (data/events.json 9fd5e7a10b36): the page split on a slant, the real map crop above the seam (moved up 330 px so its centre, the pin, sits in the map field), the venue and street in the Cream wedge under the seam on the right, the rest of the facts below; Mattie peeks over the seam and the signature is the name alone. Not in captions.json. Headline words: 9.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo: amatō at Maynard Crossing, 1283 NW Maynard Rd, Cary NC, Sunday 6 December 2026, 10:30am-3pm
+     (data/events.json 9fd5e7a10b36, kind cafe but titled "amatō Pop-Up at Maynard Crossing", confirmed, validated, source ma.to/event/amato-pop-up-at-maynard-crossing-06-dec-2026;
+     handle amatosweetlover from the row). Same page as story-20261205-amato-sat (s01): no website, so the name in type on Usucha with the macron drawn over the o,
+     Mattie walks across the seam and the signature is the name alone; the row names no drinks, so the sub line is the ma.to text (Japanese-inspired drinks) and no drinks block.
+     Map: a real crop of matchamap.app at 35.785461,-78.810009 z15.2 taken today (assets/map-cary-maynard-1206.png), the pin at the centre of a wide strip, nothing redrawn.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 9 (Pop-up today, Japanese-inspired drinks, Sunday 6 December, Check @amatosweetlover first). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .mapd { left: 0; top: -330px; width: 1080px; height: 1920px; display: block; clip-path: polygon(0 0, 1080px 0, 1080px 1030px, 0 1330px); }
+  .label { font-size: 40px; }
+  .mattie { left: 120px; top: 846px; width: 180px; height: 107px; }
+  .venue { right: 72px; top: 872px; font-size: 60px; line-height: 1; white-space: nowrap; text-align: right; }
+  .addr { right: 72px; top: 950px; font-size: 40px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .kicker { left: 72px; top: 1030px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 1022px; color: var(--ink); }
+  .name { left: 62px; top: 1086px; font-size: 140px; line-height: 1; white-space: nowrap; }
+  .name .o { position: relative; }
+  .name .o::after { content: ""; position: absolute; left: 0.1em; width: 0.32em; top: 0.34em; height: 0.065em; background: currentColor; border-radius: 0.035em; }
+  .sub { left: 72px; top: 1236px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 1296px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1366px; font-size: 120px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .check { left: 72px; top: 1524px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="mapd" src="assets/map-cary-maynard-1206.png" alt="">
+  <svg class="mattie" viewBox="0 0 64 38" data-blk><use href="#m-peek" width="64" height="38"/></svg>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>amat<span class="o">o</span></p>
+  <p class="label sub" data-blk>Japanese-inspired drinks</p>
+  <p class="disp it day" data-blk>Sunday 6 December</p>
+  <p class="disp time" data-blk>10:30am–3pm</p>
+  <p class="disp it venue" data-blk>Maynard Crossing</p>
+  <p class="body addr" data-blk>1283 NW Maynard Rd, Cary NC</p>
+  <p class="label check" data-blk>Check @amatosweetlover first</p>
+</div></body></html>

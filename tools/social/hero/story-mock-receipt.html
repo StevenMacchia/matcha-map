@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- s14 receipt, mock built from the Himori Cafe row of 2026-12-06 (data/events.json 267ceaeba0ad): a Usucha page read like a ticket stub, the facts stacked as rows with a small Matcha label on the left and the value on the right, hairline rules between, tabular figures; a wide map window at the foot. No boxes. Mattie waving in the signature. Not in captions.json. Headline words: 4; the rows are the listing.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, with a drink drawing: Himori Cafe with Doré (the row title, "Hīmori x Doré Holiday Pop-Up") at Beauty Shop (MKT Heights), 600 N Shepherd Dr Ste 134,
+     Houston TX 77007, Sunday 6 December 2026, 12pm-4pm (data/events.json 267ceaeba0ad, confirmed, validated, source ma.to/event/himori-x-dore-holiday-pop-up-06-dec-2026; handle himoricafe.htx
+     from the row). Drinks from the row's menu: popcorn matcha, merry berry matcha. The brand link is a beacons.ai page, not its own site, so no logo or photo: the name in
+     type as the row's brand field writes it, one drawing, the drink engine's merry berry matcha; Mattie is the signature. Map: a real crop of matchamap.app at
+     29.781923,-95.408255 z15.2 (assets/map-houston-mkt.png), the pin at the centre of a hard-edged rectangle. Canvas 1080x1920, type between 290 and 1580.
+     Headline words: 9 (With Doré, Pop-up today, Sunday 6 December, Check @himoricafe.htx first); the name, time, venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .canvas { background: var(--usucha); }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 258px; color: var(--ink); }
+  .kicker { right: 72px; top: 270px; color: var(--hojicha); white-space: nowrap; text-align: right; }
+  .name { left: 62px; top: 340px; font-size: 128px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 486px; color: var(--matcha); white-space: nowrap; }
+  .r { left: 72px; width: 936px; border-top: 2px solid var(--ink); }
+  .k { left: 72px; color: var(--matcha); font: 600 40px/1.2 "Instrument Sans", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-stretch: 85%; }
+  .v { left: 330px; width: 678px; font: 500 44px/1.2 "Instrument Sans", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  .map { left: 72px; top: 1300px; width: 936px; height: 260px; overflow: hidden; }
+  .map img { position: absolute; left: -72px; top: -830px; width: 1080px; height: 1920px; display: block; }
+</style></head>
+<body><div class="canvas">
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-wave" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Himori Cafe</p>
+  <p class="label sub" data-blk>With Doré</p>
+  <div class="r" style="top:580px"></div><p class="k" style="top:600px" data-blk>Day</p><p class="v" style="top:596px" data-blk>Sunday 6 December</p>
+  <div class="r" style="top:676px"></div><p class="k" style="top:696px" data-blk>Time</p><p class="v" style="top:692px" data-blk>12–4pm</p>
+  <div class="r" style="top:772px"></div><p class="k" style="top:792px" data-blk>Where</p><p class="v" style="top:788px" data-blk>Beauty Shop, MKT Heights</p>
+  <div class="r" style="top:868px"></div><p class="k" style="top:888px" data-blk>Street</p><p class="v" style="top:884px" data-blk>600 N Shepherd Dr Ste 134<br>Houston TX</p>
+  <div class="r" style="top:1018px"></div><p class="k" style="top:1038px" data-blk>Pours</p><p class="v" style="top:1034px" data-blk>Popcorn matcha<br>Merry berry matcha</p>
+  <div class="r" style="top:1168px"></div><p class="k" style="top:1188px" data-blk>Check</p><p class="v" style="top:1184px" data-blk>@himoricafe.htx first</p>
+  <div class="map"><img src="assets/map-houston-mkt.png" alt=""></div>
+</div></body></html>

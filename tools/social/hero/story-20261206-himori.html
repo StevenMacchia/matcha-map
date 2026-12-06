@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- s01, pop-up today, no photo, with a drink drawing: Himori Cafe with Doré (the row title, "Hīmori x Doré Holiday Pop-Up") at Beauty Shop (MKT Heights), 600 N Shepherd Dr Ste 134,
+<!-- s10 Ink: an Ink page with Cream type, the brand name as the hero in two huge lines, the time in Usucha, a square map window beside the second line; no drawing, Mattie excited in the signature at the top. Recomposed 2026-12-06 so no two of the day's pieces match. Headline words: 9.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, with a drink drawing: Himori Cafe with Doré (the row title, "Hīmori x Doré Holiday Pop-Up") at Beauty Shop (MKT Heights), 600 N Shepherd Dr Ste 134,
      Houston TX 77007, Sunday 6 December 2026, 12pm-4pm (data/events.json 267ceaeba0ad, confirmed, validated, source ma.to/event/himori-x-dore-holiday-pop-up-06-dec-2026; handle himoricafe.htx
      from the row). Drinks from the row's menu: popcorn matcha, merry berry matcha. The brand link is a beacons.ai page, not its own site, so no logo or photo: the name in
      type as the row's brand field writes it, one drawing, the drink engine's merry berry matcha; Mattie is the signature. Map: a real crop of matchamap.app at
@@ -8,37 +9,33 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
 <style>
   .canvas { height: 1920px; }
-  .field { left: 0; top: 0; width: 1080px; height: 740px; background: var(--usucha); }
-  .sig { left: 72px; top: 290px; color: var(--ink); }
-  .name { left: 64px; top: 400px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .canvas { background: var(--ink); color: var(--cream); }
   .label { font-size: 40px; }
-  .sub { left: 72px; top: 590px; color: var(--matcha); white-space: nowrap; }
-  .drink { left: 720px; top: 560px; width: 290px; height: 297px; }
-  .kicker { left: 72px; top: 784px; color: var(--matcha); }
-  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
-  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
-  .venue { left: 70px; top: 1146px; font-size: 64px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
-  .drinks { left: 72px; top: 1330px; width: 516px; font: 500 40px/1.3 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--ink); }
-  .drinks span { display: block; }
-  .map { left: 600px; top: 1290px; width: 408px; height: 236px; overflow: hidden; }
-  .map img { position: absolute; left: -336px; top: -842px; width: 1080px; height: 1920px; display: block; }
-  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+  .kicker { left: 72px; top: 270px; color: var(--usucha); white-space: nowrap; }
+  .sig { right: 72px; top: 258px; color: var(--cream); }
+  .name { left: 56px; top: 340px; font-size: 250px; line-height: 0.92; white-space: nowrap; }
+  .map { left: 668px; top: 640px; width: 340px; height: 340px; overflow: hidden; }
+  .map img { position: absolute; left: -370px; top: -790px; width: 1080px; height: 1920px; display: block; }
+  .sub { left: 72px; top: 900px; color: var(--usucha); white-space: nowrap; }
+  .day { left: 68px; top: 1000px; font-size: 72px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1080px; font-size: 140px; line-height: 1; color: var(--usucha); letter-spacing: -0.035em; white-space: nowrap; }
+  .rule { left: 72px; top: 1236px; width: 936px; color: var(--cream); }
+  .venue { left: 70px; top: 1252px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1326px; font-size: 40px; color: var(--usucha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1394px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .check { left: 72px; top: 1520px; color: var(--cream); white-space: nowrap; }
 </style></head>
 <body><div class="canvas">
-  <div class="field"></div>
-  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
-  <p class="disp it name" data-blk>Himori Cafe</p>
-  <p class="label sub" data-blk>With Doré</p>
-  <div class="drink"><!--drink:merry berry matcha--></div>
   <p class="label kicker" data-blk>Pop-up today</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>Himori<br>Cafe</p>
+  <div class="map"><img src="assets/map-houston-mkt.png" alt=""></div>
+  <p class="label sub" data-blk>With Doré</p>
   <p class="disp it day" data-blk>Sunday 6 December</p>
   <p class="disp time" data-blk>12–4pm</p>
   <div class="rule"></div>
   <p class="disp it venue" data-blk>Beauty Shop, MKT Heights</p>
   <p class="body addr" data-blk>600 N Shepherd Dr Ste 134, Houston TX</p>
-  <p class="drinks" data-blk><span>Popcorn matcha</span><span>Merry berry matcha</span></p>
-  <div class="map"><img src="assets/map-houston-mkt.png" alt=""></div>
+  <p class="drinks" data-blk>Popcorn matcha<br>Merry berry matcha</p>
   <p class="label check" data-blk>Check @himoricafe.htx first</p>
 </div></body></html>

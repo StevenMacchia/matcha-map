@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- s01, pop-up today, no photo, no drinks: Thaiyo & Friends Matcha Market at Day to Day Collective, 2310 Kettner Blvd, San Diego CA 92101, Sunday 6 December 2026,
+<!-- s08 spine: the venue name set vertically up the left edge of a Usucha page, the brand, day, time, street and a map window in the column beside it; Mattie peeks over the top right (he is the drawing, so the signature is the name alone). Recomposed 2026-12-06 so no two of the day's pieces match. Headline words: 8.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, no drinks: Thaiyo & Friends Matcha Market at Day to Day Collective, 2310 Kettner Blvd, San Diego CA 92101, Sunday 6 December 2026,
      11am-3pm (data/events.json 10d8b6b680e2, likely, validated; handle thaiyoandfriends from the row; the row's text: several of San Diego's smaller matcha pop-ups in one place).
      No website on file, so no logo or photo: the name in type. The row's menu names styles, not drinks ("Filipino and Vietnamese inspired matcha"), so the drinks block is left
      off and Mattie walks across the seam; the signature is the name alone. Map: a real crop of matchamap.app at 32.728238,-117.171302 z15.2 (assets/map-sandiego-kettner.png),
@@ -7,35 +8,31 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
 <style>
   .canvas { height: 1920px; }
-  .field { left: 0; top: 0; width: 1080px; height: 740px; background: var(--usucha); }
-  .sig { left: 72px; top: 290px; color: var(--ink); }
-  .name { left: 64px; top: 410px; font-size: 120px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .canvas { background: var(--usucha); }
   .label { font-size: 40px; }
-  .sub { left: 72px; top: 590px; color: var(--matcha); white-space: nowrap; }
-  .mattie { left: 760px; top: 552px; width: 280px; height: 280px; }
-  .kicker { left: 72px; top: 784px; color: var(--matcha); }
-  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
-  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
-  .venue { left: 70px; top: 1146px; font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
-  .map { left: 72px; top: 1300px; width: 936px; height: 212px; overflow: hidden; }
-  .map img { position: absolute; left: -72px; top: -854px; width: 1080px; height: 1920px; display: block; }
-  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+  .spine { left: 52px; top: 262px; height: 1318px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 120px; line-height: 1; white-space: nowrap; color: var(--matcha); text-align: right; }
+  .sig { left: 260px; top: 262px; color: var(--ink); }
+  .mattie { left: 820px; top: 230px; width: 190px; height: 113px; }
+  .name { left: 254px; top: 360px; font-size: 118px; line-height: 0.98; white-space: nowrap; }
+  .sub { left: 260px; top: 610px; color: var(--matcha); white-space: nowrap; }
+  .kicker { left: 260px; top: 720px; color: var(--ink); white-space: nowrap; }
+  .day { left: 256px; top: 776px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .time { left: 250px; top: 860px; font-size: 150px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .addr { left: 260px; top: 1030px; font-size: 44px; line-height: 1.2; white-space: nowrap; }
+  .map { left: 260px; top: 1160px; width: 748px; height: 280px; overflow: hidden; }
+  .map img { position: absolute; left: -166px; top: -820px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 260px; top: 1468px; width: 748px; color: var(--matcha); line-height: 1.1; }
 </style></head>
 <body><div class="canvas">
-  <div class="field"></div>
+  <p class="disp it spine" data-blk>Day to Day Collective</p>
   <div class="sig" data-blk><span>Matcha Map</span></div>
-  <p class="disp it name" data-blk>Thaiyo &amp; Friends</p>
+  <svg class="mattie" viewBox="0 0 64 38" data-blk><use href="#m-peek" width="64" height="38"/></svg>
+  <p class="disp it name" data-blk>Thaiyo &amp;<br>Friends</p>
   <p class="label sub" data-blk>Matcha market</p>
-  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk1" width="64" height="64"/></svg>
   <p class="label kicker" data-blk>Pop-up today</p>
   <p class="disp it day" data-blk>Sunday 6 December</p>
   <p class="disp time" data-blk>11am–3pm</p>
-  <div class="rule"></div>
-  <p class="disp it venue" data-blk>Day to Day Collective</p>
-  <p class="body addr" data-blk>2310 Kettner Blvd, San Diego CA</p>
-  
+  <p class="body addr" data-blk>2310 Kettner Blvd,<br>San Diego CA</p>
   <div class="map"><img src="assets/map-sandiego-kettner.png" alt=""></div>
-  <p class="label check" data-blk>Check @thaiyoandfriends first</p>
+  <p class="label check" data-blk>Check<br>@thaiyoandfriends first</p>
 </div></body></html>

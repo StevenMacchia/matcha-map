@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- s01, pop-up today, no photo, with a drink drawing: Central Matcha at the Texas Farmers' Market at Mueller, 2006 Philomena St, Austin TX 78723,
+<!-- s07 map: the real crop full bleed, the pin at the centre of the page, a Cream wash fading in from the top edge for the name and drinks and from the bottom edge for the day, time, venue and street; no drawing, Mattie pointing in the signature. Recomposed 2026-12-06 so no two of the day's pieces match. Headline words: 7.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, with a drink drawing: Central Matcha at the Texas Farmers' Market at Mueller, 2006 Philomena St, Austin TX 78723,
      Sunday 6 December 2026, 10am-2pm (data/events.json cd6d451cf76d, likely, validated; source centralmatcha.com/pages/find-us, the brand's own page; handle centralmatcha
      from the row). Drinks are the row's menu: matcha shot, iced matcha latte. Their site loads today but shows no logo file or og:image in the page, so the name in type on a
      Usucha field, as yesterday's tomorrow story; one drawing, the drink engine's iced matcha latte; Mattie is the signature. Map: a real crop of matchamap.app at
@@ -8,37 +9,31 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
 <style>
   .canvas { height: 1920px; }
-  .field { left: 0; top: 0; width: 1080px; height: 740px; background: var(--usucha); }
-  .sig { left: 72px; top: 290px; color: var(--ink); }
-  .name { left: 64px; top: 400px; font-size: 136px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .mapfull { left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+  .washT { left: 0; top: 0; width: 1080px; height: 780px; background: linear-gradient(rgba(251,245,233,.92) 0%, rgba(251,245,233,.92) 70%, rgba(251,245,233,0) 100%); }
+  .washB { left: 0; top: 1060px; width: 1080px; height: 860px; background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.92) 22%, rgba(251,245,233,.92) 100%); }
   .label { font-size: 40px; }
-  .sub { left: 72px; top: 590px; color: var(--matcha); white-space: nowrap; }
-  .drink { left: 720px; top: 560px; width: 290px; height: 297px; }
-  .kicker { left: 72px; top: 784px; color: var(--matcha); }
-  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
-  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
-  .venue { left: 70px; top: 1146px; font-size: 58px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
-  .drinks { left: 72px; top: 1330px; width: 516px; font: 500 40px/1.3 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--ink); }
-  .drinks span { display: block; }
-  .map { left: 600px; top: 1290px; width: 408px; height: 236px; overflow: hidden; }
-  .map img { position: absolute; left: -336px; top: -842px; width: 1080px; height: 1920px; display: block; }
-  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+  .sig { left: 72px; top: 262px; color: var(--ink); }
+  .kicker { right: 72px; top: 270px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .name { left: 62px; top: 350px; font-size: 132px; line-height: 1; white-space: nowrap; }
+  .drinks { left: 72px; top: 506px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; color: var(--matcha); }
+  .day { left: 68px; top: 1170px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1240px; font-size: 150px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .venue { left: 70px; top: 1400px; font-size: 52px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1462px; font-size: 40px; color: var(--matcha); white-space: nowrap; }
+  .check { left: 72px; top: 1526px; color: var(--matcha); white-space: nowrap; }
 </style></head>
 <body><div class="canvas">
-  <div class="field"></div>
-  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
-  <p class="disp it name" data-blk>Central Matcha</p>
-  
-  <div class="drink"><!--drink:iced matcha latte--></div>
+  <img class="mapfull" src="assets/map-austin-mueller-1206.png" alt="">
+  <div class="washT"></div>
+  <div class="washB"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
   <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Central Matcha</p>
+  <p class="drinks" data-blk>Matcha shot<br>Iced matcha latte</p>
   <p class="disp it day" data-blk>Sunday 6 December</p>
   <p class="disp time" data-blk>10am–2pm</p>
-  <div class="rule"></div>
   <p class="disp it venue" data-blk>Texas Farmers’ Market at Mueller</p>
   <p class="body addr" data-blk>2006 Philomena St, Austin TX</p>
-  <p class="drinks" data-blk><span>Matcha shot</span><span>Iced matcha latte</span></p>
-  <div class="map"><img src="assets/map-austin-mueller-1206.png" alt=""></div>
   <p class="label check" data-blk>Check @centralmatcha first</p>
 </div></body></html>

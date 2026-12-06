@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- s01, pop-up today, no photo, with a drink drawing: whisk'd at Rose Ave Bakery, 2633 Connecticut Ave, Washington DC, Sunday 6 December 2026, 9am-3pm
+<!-- s09 drink: the drink engine's strawberry matcha latte drawn huge and running off the right edge of a Cream page, the facts in a narrow left column, the time stacked, a map window under the drawing; Mattie whisking in the signature. Recomposed 2026-12-06 so no two of the day's pieces match. Headline words: 9.
+     First version's notes (facts and sources unchanged; the layout lines describe the earlier page): s01, pop-up today, no photo, with a drink drawing: whisk'd at Rose Ave Bakery, 2633 Connecticut Ave, Washington DC, Sunday 6 December 2026, 9am-3pm
      (data/events.json 554c8af7cba5, confirmed, validated, source ma.to/event/rose-ave-bakery-x-whiskd-pop-up-06-dec-2026, "its holiday drinks menu"; handle whiskdtea from the row).
      Drinks are the row's menu: hojicha latte, strawberry matcha latte, affogato. No website in site/data/brands.json, so no logo or photo: the name in type as they write it
      (whisk’d) on a Usucha field, one drawing, the drink engine's strawberry matcha latte, crossing the seam; Mattie is the signature. Map: a real crop of matchamap.app
@@ -8,33 +9,31 @@
 <html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
 <style>
   .canvas { height: 1920px; }
-  .field { left: 0; top: 0; width: 1080px; height: 740px; background: var(--usucha); }
-  .sig { left: 72px; top: 290px; color: var(--ink); }
-  .name { left: 64px; top: 392px; font-size: 170px; line-height: 1; color: var(--ink); white-space: nowrap; }
   .label { font-size: 40px; }
-  .sub { left: 72px; top: 598px; color: var(--matcha); white-space: nowrap; }
-  .drink { left: 720px; top: 560px; width: 290px; height: 297px; }
-  .kicker { left: 72px; top: 784px; color: var(--matcha); }
-  .day { left: 68px; top: 840px; font-size: 80px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .time { left: 60px; top: 936px; font-size: 176px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
-  .rule { left: 72px; top: 1130px; width: 936px; color: var(--ink); }
-  .venue { left: 70px; top: 1146px; font-size: 72px; line-height: 1; color: var(--ink); white-space: nowrap; }
-  .addr { left: 72px; top: 1234px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
-  .drinks { left: 72px; top: 1330px; width: 516px; font: 500 40px/1.3 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--ink); }
+  .drink { left: 470px; top: 300px; width: 800px; height: 820px; }
+  .sig { left: 72px; top: 262px; color: var(--ink); }
+  .name { left: 62px; top: 360px; font-size: 150px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 530px; color: var(--hojicha); white-space: nowrap; }
+  .kicker { left: 72px; top: 640px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 694px; font-size: 68px; line-height: 1.05; white-space: nowrap; }
+  .time { left: 60px; top: 860px; font-size: 136px; line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; color: var(--matcha); }
+  .rule { left: 72px; top: 1136px; width: 470px; color: var(--ink); }
+  .venue { left: 70px; top: 1152px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1226px; width: 480px; font-size: 40px; line-height: 1.2; }
+  .drinks { left: 72px; top: 1350px; width: 480px; font: 500 40px/1.25 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--ink); }
   .drinks span { display: block; }
-  .map { left: 600px; top: 1290px; width: 408px; height: 236px; overflow: hidden; }
-  .map img { position: absolute; left: -336px; top: -842px; width: 1080px; height: 1920px; display: block; }
-  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+  .map { left: 600px; top: 1160px; width: 408px; height: 330px; overflow: hidden; }
+  .map img { position: absolute; left: -336px; top: -795px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1522px; color: var(--matcha); white-space: nowrap; }
 </style></head>
 <body><div class="canvas">
-  <div class="field"></div>
-  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="drink"><!--drink:strawberry matcha latte--></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
   <p class="disp it name" data-blk>whisk’d</p>
   <p class="label sub" data-blk>Holiday drinks</p>
-  <div class="drink"><!--drink:strawberry matcha latte--></div>
   <p class="label kicker" data-blk>Pop-up today</p>
-  <p class="disp it day" data-blk>Sunday 6 December</p>
-  <p class="disp time" data-blk>9am–3pm</p>
+  <p class="disp it day" data-blk>Sunday<br>6 December</p>
+  <p class="disp time" data-blk>9am–<br>3pm</p>
   <div class="rule"></div>
   <p class="disp it venue" data-blk>Rose Ave Bakery</p>
   <p class="body addr" data-blk>2633 Connecticut Ave, Washington DC</p>
