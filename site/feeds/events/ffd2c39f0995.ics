@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Groun Ded pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ffd2c39f0995@matchamap-cu7.pages.dev
+DTSTAMP:20261206T133455Z
+LAST-MODIFIED:20261206T133455Z
+DTSTART:20261213T000000Z
+DTEND:20261213T040000Z
+SUMMARY:Grounded Matcha Launch
+LOCATION:Washington\, DC
+DESCRIPTION:GROUNDED celebrates the launch of the Grounded Matcha\, part of
+  its Earth in Your Cup collection\, grown in Uji\, Kyoto\, Japan.\nMenu: m
+ atcha flight\nDetails not confirmed yet. Check the brand's post before you
+  go.\nMore: https://matchamap.app/e/ffd2c39f0995/
+URL:https://matchamap.app/e/ffd2c39f0995/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

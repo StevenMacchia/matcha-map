@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"seasonscoffee","upcoming":[{"id":"baf42524c31c","day":"Saturday, Dec 12","time":"12–5 PM","place":"CLARA, Sacramento","url":"/e/baf42524c31c/","map":"/?event=baf42524c31c"}],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Watch-list account whose finder lists every event it hosts; only its matcha events are kept."});

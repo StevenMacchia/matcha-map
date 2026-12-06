@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:But First\, Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7e02d412e7d3@matchamap-cu7.pages.dev
+DTSTAMP:20261206T133455Z
+LAST-MODIFIED:20261206T133455Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:Constant Agitation Film Lab Pop-Up
+LOCATION:Chicago\, IL
+DESCRIPTION:Constant Agitation Film Lab hosts a film-supply pop-up at Drip 
+ and Culture in Waukegan from 10am to noon. Disposables\, film and cameras 
+ are available.\nDetails not confirmed yet. Check the brand's post before y
+ ou go.\nMore: https://matchamap.app/e/7e02d412e7d3/
+URL:https://matchamap.app/e/7e02d412e7d3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
