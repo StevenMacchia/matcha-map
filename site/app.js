@@ -3293,12 +3293,12 @@
   // ---------- Share to your story (ux/1206) ----------
   // A button beside each pop-up's Share; site/story.js loads on the first tap and draws a 1080x1920 picture from the card.
   function storyHook(root, it) {
-    if (!root || !it || it.kind !== "e" || root.querySelector(".mm-story")) return;
+    if (!root || !it || it.kind !== "e" || root.querySelector(".mm-storybtn")) return; // mm-story is the card's About section in cards.js, so the button has its own class
     var share = root.querySelector("article.mm-card [data-mm-share]:not(.mm-invite), .acts [data-share]");
     if (!share) return;
     var b = document.createElement("button");
     b.type = "button";
-    b.className = share.classList.contains("mm-act") ? "mm-act mm-story" : "act share mm-story";
+    b.className = share.classList.contains("mm-act") ? "mm-act mm-storybtn" : "act share mm-storybtn";
     b.innerHTML = "<span class=\"ms-m\" data-char=\"m-happy\" aria-hidden=\"true\"></span><span>Story</span>";
     b.setAttribute("aria-label", "Share to your story");
     fillChars(b);

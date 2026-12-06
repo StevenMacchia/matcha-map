@@ -909,17 +909,17 @@ body.card-open .frow1 { visibility: hidden; }
 .ch.idle-yawn .m-yawn { transform-origin: 32px 44.5px; animation: yawn .9s ease-in-out 1 both; }
 
 /* Story: beside Share; Mattie pours while the picture draws */
-.mm-story .ms-m { display: inline-block; width: 22px; height: 22px; vertical-align: -5px; margin-right: 2px; }
-.mm-story .ms-m svg { width: 100%; height: 100%; }
-.mm-story[disabled] { opacity: .8; cursor: progress; }
+.mm-storybtn .ms-m { display: inline-block; width: 22px; height: 22px; vertical-align: -5px; margin-right: 2px; }
+.mm-storybtn .ms-m svg { width: 100%; height: 100%; }
+.mm-storybtn[disabled] { opacity: .8; cursor: progress; }
 /* In the card dock the Story button is a round icon pill (Mattie, label for screen readers only), so I'm going, Directions,
    Calendar and Share keep their room: with five labelled pills the going label was cut on every width (card gate, 2026-12-06). */
-.mm-dock .mm-story { flex: none; width: 2.75rem; padding: 0; justify-content: center; }
-.mm-dock .mm-story .ms-m { width: 1.375rem; height: 1.375rem; margin: 0; vertical-align: middle; }
-.mm-dock .mm-story > span:not(.ms-m) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mm-dock .mm-storybtn { flex: none; width: 2.75rem; padding: 0; justify-content: center; }
+.mm-dock .mm-storybtn .ms-m { width: 1.375rem; height: 1.375rem; margin: 0; vertical-align: middle; }
+.mm-dock .mm-storybtn > span:not(.ms-m) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* The narrowest dock (a 320px phone with large text) has room for the four pills only; Story is still on the page card and in the list. */
-@container mm-dock (max-width: 17.5rem) { .mm-dock .mm-story { display: none; } }
-.mm-story svg.pouring { transform-origin: 50% 80%; animation: whisk .35s ease-in-out infinite alternate; }
+@container mm-dock (max-width: 17.5rem) { .mm-dock .mm-storybtn { display: none; } }
+.mm-storybtn svg.pouring { transform-origin: 50% 80%; animation: whisk .35s ease-in-out infinite alternate; }
 
 /* the update pill: small and quiet under the search bar, never in the first 10 s, dismissable */
 .pwa-upd-wrap { position: fixed; z-index: 690; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center; gap: 2px;
