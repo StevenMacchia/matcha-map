@@ -8,7 +8,6 @@
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* ignore */ } }
   function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; }
   var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  var face = "<svg class=\"pwa-face\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><use href=\"characters.svg#m-base\"></use></svg>";
 
   // ---------- visits (the second visit unlocks the quiet bar) ----------
   var st = load();
@@ -30,10 +29,16 @@
     p.prompt();
     p.userChoice.then(function (c) { if (c && c.outcome === "dismissed") dismiss(); });
   }
+  // ux/1206: same rules and timing; the bar now looks like the follow toast, with a happy Mattie. One nudge at a time: while the
+  // follow toast or the alerts row is up (app.js), the bar waits.
+  var waitT = 0;
   function showBar() {
     st = load();
     if (bar || !deferred || standalone || (st.visits || 0) < 2 || (st.dismissed && Date.now() - st.dismissed < 30 * DAY)) return;
-    bar = el("div", "pwa-bar", face + "<span class=\"pwa-msg\">Keep Matcha Map on your home screen.</span><button type=\"button\" class=\"pwa-go\">Add</button><button type=\"button\" class=\"pwa-x\" aria-label=\"Not now\">&times;</button>");
+    if (document.querySelector(".mm-follow, .mm-alnudge")) { clearTimeout(waitT); waitT = setTimeout(showBar, 3000); return; }
+    bar = el("div", "pwa-bar pwa-nice", "<svg class=\"pwa-face\" viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><use href=\"characters.svg#m-happy\"></use></svg>" +
+      "<p class=\"pwa-msg\">Add Matcha Map to your home screen for one-tap pop-ups</p>" +
+      "<div class=\"pwa-acts\"><button type=\"button\" class=\"pwa-go\">Add</button><button type=\"button\" class=\"pwa-x\">Not now</button></div>");
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Install");
     bar.querySelector(".pwa-go").addEventListener("click", ask);
