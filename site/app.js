@@ -3167,6 +3167,71 @@
     }
   }
 
+  // ---------- follow loop (ux/1206) ----------
+  // Once per device, never on load: after a second card in the visit, or the first I'm going, Directions or Calendar tap,
+  // a small toast with Mattie waving asks for a follow on Instagram. matchamap.follow keeps "seen" or "followed".
+  var FOLLOW_KEY = "matchamap.follow", IG_URL = "https://www.instagram.com/matchamap.app/", followT = 0, followUp = null;
+  function metric(k, v) { try { if (window.mmMetric) window.mmMetric(k, v); } catch (e) { /* counting never breaks a page */ } }
+  function followDone() { try { return !!localStorage.getItem(FOLLOW_KEY); } catch (e) { return true; } }
+  function followMark(v) { try { localStorage.setItem(FOLLOW_KEY, v); } catch (e) { /* asked once this visit anyway */ } }
+  function followSoon() {
+    if (followUp || followT || followDone() || navigator.webdriver && params.get("follow") !== "1") return;
+    followT = setTimeout(function wait() {
+      // a phone card covers the bottom: wait until it closes, so the toast never sits on a card's buttons
+      if (!wide.matches && document.body.classList.contains("card-open")) { followT = setTimeout(wait, 800); return; }
+      showFollow();
+    }, 1200);
+  }
+  function placeFollow(el) {
+    var g = $("list-grip"), r = g && g.getBoundingClientRect();
+    var bottom = !wide.matches && r && r.top > window.innerHeight * 0.4 ? window.innerHeight - r.top + 10 : 16;
+    el.style.bottom = "calc(" + Math.round(bottom) + "px + env(safe-area-inset-bottom))";
+  }
+  function hideFollow(how) {
+    var el = followUp; if (!el) return;
+    clearTimeout(el._t);
+    followUp = null;
+    el.classList.add("out");
+    setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
+    if (how === "later") metric("follow_later");
+  }
+  function showFollow() {
+    if (followUp || followDone()) return;
+    followMark("seen");
+    var el = document.createElement("div");
+    el.className = "mm-follow";
+    el.setAttribute("role", "status");
+    el.innerHTML = "<span class=\"mf-m\" data-char=\"m-wave\" aria-hidden=\"true\"></span>" +
+      "<p class=\"mf-t\">Like this? Follow <b>@matchamap.app</b> for daily pop-ups</p>" +
+      "<div class=\"mf-a\"><a class=\"mf-go\" href=\"" + IG_URL + "\" target=\"_blank\" rel=\"noopener\">Follow</a>" +
+      "<button type=\"button\" class=\"mf-later\">Not now</button></div>";
+    fillChars(el);
+    document.body.appendChild(el);
+    placeFollow(el);
+    followUp = el;
+    var svg = el.querySelector(".mf-m svg");
+    if (svg) setTimeout(function () { animOnce(svg, "wave"); }, 280);
+    el.querySelector(".mf-go").addEventListener("click", function () { followMark("followed"); metric("follow_tap"); hideFollow(); });
+    el.querySelector(".mf-later").addEventListener("click", function () { hideFollow("later"); });
+    el._t = setTimeout(function () { hideFollow(); }, 12000);
+    metric("follow_shown");
+  }
+  var cardsSeen = {};
+  document.addEventListener("mm:card", function (ev) {
+    var k = ev.detail && ev.detail.key, it = k && items[k];
+    if (!it || (it.kind !== "e" && it.kind !== "s")) return;
+    cardsSeen[k] = 1;
+    var n = 0;
+    try { var s = JSON.parse(sessionStorage.getItem("matchamap.cards") || "{}"); s[k] = 1; sessionStorage.setItem("matchamap.cards", JSON.stringify(s)); n = Object.keys(s).length; } catch (e) { n = Object.keys(cardsSeen).length; }
+    if (n >= 2) followSoon();
+  });
+  document.addEventListener("click", function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var g = t.closest("[data-mm-going]");
+    if (g) { followSoon(); return; }
+    if (t.closest(".mm-act-go, .mm-shop-go, .act.pri, a[href*='feeds/events/']")) followSoon();
+  });
+
   // Exposed for tests only.
   window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
 })();

@@ -868,3 +868,21 @@ body.card-open .frow1 { visibility: hidden; }
 .home-index:not(:has(.hix-h))::before { content: "Matcha pop-ups by city"; display: block; font-size: 14px; font-weight: 800; color: var(--muted); margin: 14px 0 6px; }
 .home-index a { color: var(--muted); display: inline-block; padding: 4px 0; }
 .home-index a:hover { color: var(--deep); }
+
+/* ---------- ux/1206: follow toast, Mattie moments, Story button, the quiet update pill ----------
+   Transform and opacity only; html.rm (calm) already turns every animation and transition off. */
+.mm-follow { position: fixed; z-index: 720; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); box-sizing: border-box;
+  display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 10px 12px 10px 8px;
+  border-radius: 18px; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); border: 1.5px solid var(--line);
+  transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
+.mm-follow.out { animation: mf-out .24s ease-in both; }
+@keyframes mf-in { from { transform: translate(-50%, 24px) scale(.96); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+@keyframes mf-out { to { transform: translate(-50%, 16px); opacity: 0; } }
+.mf-m { grid-row: 1 / 3; width: 52px; height: 52px; display: block; }
+.mf-m svg { width: 100%; height: 100%; }
+.mf-t { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.mf-t b { color: var(--deep); }
+.mf-a { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.mf-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; }
+.mf-later { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
+.mf-go:focus-visible, .mf-later:focus-visible { outline: 3px solid var(--focus, var(--deep)); outline-offset: 2px; }
