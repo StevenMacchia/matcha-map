@@ -11,6 +11,7 @@ import { FOLLOW_HTML, esc, ldScript, eventLd, isUpcoming, isApprox, timeText, da
 export { weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR }; // the window rule lives in gen-pages.js (city pages link here too)
 import { cityCardHtml, renderCards, MAX_OG_BYTES } from "./gen-og.js";
 import { drinkLookup, drinkSlug, drinkName, slugify } from "../site/search.js";
+import { patchState, updateRegistry, writeRedirects, dirsWithIndex } from "./seo-lib.js";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -243,8 +244,14 @@ export function run({ root = ROOT, now = new Date() } = {}) {
     hasOg: (n) => fs.existsSync(path.join(site, "og", n)),
     hasFeed: (k) => fs.existsSync(path.join(site, "feeds", `${k}.ics`)),
   });
+  const onDisk = dirsWithIndex(path.join(site, "weekend")); // published before this run: a weekend page missing now gets a 301 (rule 3)
   fs.rmSync(path.join(site, "weekend"), { recursive: true, force: true });
   for (const [p, text] of out.files) { const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
+  // the weekend registry: each page's city page when that page exists (the key is <slug>-<st>), so a city that stops earning a
+  // weekend page sends the old address to its city page instead of a 404 (2026-12-06: /weekend/durham-nc/ was a 404 with impressions)
+  const cityOf = (k) => { const m = /^(.+)-([a-z]{2})$/.exec(k); return m && fs.existsSync(path.join(site, "city", m[2], m[1], "index.html")) ? `${m[2]}/${m[1]}` : ""; };
+  const current = Object.fromEntries([...out.files.keys()].map((p) => /^weekend\/([^/]+)\/index\.html$/.exec(p)).filter(Boolean).map((m) => [m[1], cityOf(m[1])]));
+  writeRedirects(root, patchState(root, (s) => { s.registry = s.registry || {}; s.registry.weekends = { ...Object.fromEntries(onDisk.map((k) => [k, cityOf(k)])), ...(s.registry.weekends || {}) }; return updateRegistry(s, "weekends", current, onDisk); }));
   return out;
 }
 

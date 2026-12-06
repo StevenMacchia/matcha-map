@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import { buildSite, loadData, eventLd, weekendKeys, timeText, dayKey, patchIndex, homeHead, LIMITS, isUpcoming, cityIndexable, admitPace, richness, PACE_ADMIT, parseOpeningHours, openingHoursSpec, hoursText, shopLd, loadCities, citiesBlock, CITIES_START, CITIES_END, NEARBY_KM, km as kmBetween, seoAttr, stateIndexable, makeCityLocator } from "../tools/gen-pages.js";
-import { buildEventPages } from "../tools/gen-event-pages.js";
+import { buildEventPages, keepsPage, PAST_DAYS } from "../tools/gen-event-pages.js";
 import { run as runExtras } from "../tools/gen-sitemap-extras.js";
 import { updateRegistry, redirectsText, parseRedirects, parseSitemap, readSitemapRows, REDIRECT_CAP, wordsOutside, MIN_WORDS } from "../tools/seo-lib.js";
 import { weekendWindow, inWindow } from "../tools/gen-weekend.js";
@@ -817,6 +817,13 @@ test("_redirects: a page published before and not generated now keeps its addres
   const eo = buildEventPages({ events: [ev({}), ev({ city: "Cary", lat: 35.79, lng: -78.78 })], sources: [], now: NOW, known, cap: "2026-11-25" });
   assert.deepEqual(Object.values(eo.registry.events).sort(), ["", "nc/raleigh"], "Cary has no page in this tree: the home page");
   assert.equal(Object.keys(eo.stamps).length, 2);
+  // a pop-up that ended within PAST_DAYS keeps its page and says so; one older than that, or cancelled, gets none (2026-12-06)
+  const up = ev({}), past = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" }), old = ev({ start: "2026-07-01T11:00:00-04:00", end: "2026-07-01T15:00:00-04:00" }), canc = ev({ status: "cancelled" });
+  const po = buildEventPages({ events: [up, past, old, canc], sources: [], now: NOW, known, cap: "2026-11-25" });
+  assert.deepEqual([...po.files.keys()].sort(), [`e/${up.id}/index.html`, `e/${past.id}/index.html`].sort(), "upcoming and recent past have pages; old and cancelled do not");
+  assert.match(po.files.get(`e/${past.id}/index.html`), /This pop-up was on Friday, Nov 20 in Raleigh, NC and has ended/);
+  assert.doesNotMatch(po.files.get(`e/${up.id}/index.html`), /has ended/);
+  assert.ok(keepsPage(past, NOW.getTime()) && !keepsPage(old, NOW.getTime()) && !keepsPage(canc, NOW.getTime()) && PAST_DAYS >= 90);
   // two pages with one title and one description get apart
   const twin = buildEventPages({ events: [ev({ venue: "Books & Co" }), ev({ venue: "Corner Cafe" }), ev({})], sources: [], now: NOW });
   const titles = [...twin.files.values()].map((h) => /<title>(.*?)<\/title>/.exec(h)[1]);

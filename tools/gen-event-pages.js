@@ -1,4 +1,4 @@
-// npm run event-pages: one tiny page per upcoming pop-up at site/e/<event-id>/index.html, so a shared link has its own
+// npm run event-pages: one page per pop-up, upcoming or ended within PAST_DAYS, at site/e/<event-id>/index.html, so a shared link has its own
 // title, description and preview image, and the full card from site/cards.js rendered server-side (verdict, picture,
 // drinks, hours, place, calendar and share, posts, brand story, also nearby), so the link works with no JavaScript. A
 // button opens the pop-up on the map (/?event=<id>). Runs at the end of `npm run ingest`, after pages.
@@ -56,6 +56,8 @@ export function moreHtml(e, x) {
   const kind = e.kind === "class" ? "matcha class" : e.kind === "market" ? "matcha stall at a market" : "matcha pop-up";
   const ps = [`${brand} has a ${kind} ${where}${day ? ` on ${day}` : ""}${time ? `, ${time}` : ""}.${approx ? " The exact spot is not posted yet." : ""}`];
   // an unvalidated event is published as unconfirmed and has no pin (owner, 2026-12-03); the card's badge carries the same label
+  // an ended pop-up says so first; its next dates and the weekend nearby follow (2026-12-06, see PAST_DAYS)
+  if (!isUpcoming(e, x.now.getTime())) ps.unshift(`This pop-up was on ${day}${place ? ` in ${place}` : ""} and has ended. The brand's next dates and other pop-ups near here are listed below when we have them.`);
   if (e.validated === false) ps.push("Not confirmed yet: we could not confirm the date and place from the post, so this pop-up has no pin on the map. Check the post before you go.");
   if (e.hours && !/^all day$/i.test(e.hours)) ps.push(`Hours as posted: ${cut(e.hours, 80)}.`.replace(/\.\.$/, "."));
   const notes = [...new Set(((e.flyer && e.flyer.notes) || []).map((n) => String(n).trim()).filter(Boolean))].filter((n) => !String(e.hours || "").toLowerCase().includes(n.toLowerCase()));
@@ -189,6 +191,19 @@ ${more}</main>
 `;
 }
 
+// A page outlives its pop-up (2026-12-06). Search Console showed a third of the site's impressions landing on event pages that
+// became 301s the morning after the pop-up (Glimpse Matcha in Portland: 112 impressions, then a redirect to the city page), and the
+// site's impressions fell by 95% the day the Thanksgiving-weekend pages redirected. A pop-up that ended within PAST_DAYS keeps its
+// page, title and address, says it has ended, and points at the brand's next dates and this weekend nearby. Older than that, or
+// cancelled, it leaves the way it always did: a 301 to its city page (docs/SEO-RULES.md, rule 3).
+export const PAST_DAYS = 120;
+export function keepsPage(e, nowMs) {
+  if (!e || e.status === "cancelled") return false;
+  const st = Date.parse(e.start);
+  if (isNaN(st)) return false;
+  return isUpcoming(e, nowMs) || st >= nowMs - PAST_DAYS * 864e5;
+}
+
 // known: { cities: Set of "st/slug" for city pages that exist, brands: Set of handles with a brand page, locate(e) -> city or null }
 export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null }) {
   const srcById = new Map(sources.map((s) => [s.id, s]));
@@ -211,7 +226,7 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
     weekendHref: (e) => { const c = known && known.locate && known.locate(e); const k = c && `${c.slug}-${c.state.toLowerCase()}`; return k && known.weekends && known.weekends.has(k) ? `/weekend/${k}/` : ""; },
   };
   const files = new Map(), stamps = {}, registry = {};
-  const listed = events.filter((e) => e.id && /^[a-z0-9]{6,32}$/i.test(e.id) && isUpcoming(e, now.getTime()));
+  const listed = events.filter((e) => e.id && /^[a-z0-9]{6,32}$/i.test(e.id) && keepsPage(e, now.getTime()));
   // titles and descriptions must be unique across pages: a repeat gets the venue, the time or the id's first six letters
   const bump = (list, base, tags) => {
     const seen = new Map();

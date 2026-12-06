@@ -27,7 +27,7 @@ export function patchState(root, fn) {
 }
 
 // ---- the registry and _redirects ----
-const PREFIX = { events: "/e/", brands: "/brand/" };
+const PREFIX = { events: "/e/", brands: "/brand/", weekends: "/weekend/" }; // a weekend page a city no longer earns 301s to the city page (2026-12-06), never a 404
 // current: { "<id or slug>": "<st>/<city slug>" or "" } for the pages generated now. A page published before and not generated now gets
 // a 301 line (to its city page when known, else the home page); a page generated now loses any 301 line it had.
 export function updateRegistry(state, kind, current, existing = []) {
