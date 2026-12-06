@@ -3,6 +3,96 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/cinsei-photo.jpg",
+      "post": "post-20261206-cinsei",
+      "what": "Cinsei photo: two people behind the café counter in front of a dark blue tiled wall under the orange mural, one with a manga volume, one with an iced matcha (their site image, 2048x1365, unaltered; cropped on the page only)",
+      "source": "https://cinsei.com/cdn/shop/files/Cinsei-Matcha-cafe-us-open_10.jpg",
+      "page": "https://cinsei.com/",
+      "fetched": "2026-12-06",
+      "licence": "Brand’s own promotional image from its site, used to feature the shop; credit ‘Photo: @cin.sei (cinsei.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/rikyu-storefront.webp",
+      "post": "story-20261206-rikyu",
+      "what": "Rikyu Matcha Café storefront: the hanging rikyū sign under the awning on Lytton Avenue (their homepage image, served as WebP 1500x2250 by Squarespace, unaltered)",
+      "source": "https://images.squarespace-cdn.com/content/v1/696870e5e7e00611abb516d3/764c3b3c-4153-47a6-b167-301f38338917/7I0A8342.jpg?format=1500w",
+      "page": "https://www.rikyucafe.com/",
+      "fetched": "2026-12-06",
+      "licence": "Brand’s own promotional image from its site, used to feature the shop; credit ‘Photo: @rikyupaloalto (rikyucafe.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-cary-maynard-1206.png",
+      "post": "story-20261206-amato",
+      "what": "Real crop of matchamap.app at 35.785461,-78.810009 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=35.785461,-78.810009,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-dc-roseave.png",
+      "post": "story-20261206-whiskd, story-20261206-whiskd-mon",
+      "what": "Real crop of matchamap.app at 38.924543,-77.051771 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=38.924543,-77.051771,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-houston-mkt.png",
+      "post": "story-20261206-himori",
+      "what": "Real crop of matchamap.app at 29.781923,-95.408255 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=29.781923,-95.408255,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-austin-mueller-1206.png",
+      "post": "story-20261206-centralmatcha",
+      "what": "Real crop of matchamap.app at 30.299843,-97.702653 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=30.299843,-97.702653,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-laverne-kuns.png",
+      "post": "story-20261206-unlabeled",
+      "what": "Real crop of matchamap.app at 34.103786,-117.778782 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=34.103786,-117.778782,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-sandiego-kettner.png",
+      "post": "story-20261206-thaiyo",
+      "what": "Real crop of matchamap.app at 32.728238,-117.171302 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=32.728238,-117.171302,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-paloalto-lytton.png",
+      "post": "story-20261206-rikyu",
+      "what": "Real crop of matchamap.app at 37.444614,-122.165171 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=37.444614,-122.165171,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-sandiego.png",
+      "post": "post-20261206-sandiego",
+      "what": "Real crop of matchamap.app over San Diego at 32.765,-117.155 z11.4, 1080x1350, 77 pins in view, app chrome hidden with build.mjs MAP_ONLY, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=32.765,-117.155,11.4",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-06",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
       "file": "assets/mottcha-logo.png",
       "post": "post-20261204-mottcha",
       "what": "Mott Cha logo: their mascot hugging a boba pearl over the green Mott Cha wordmark (their site image, 1080x1080 on a white square); the outer white made transparent and cropped to the art, the art itself not altered",

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- ref-city, city feature: San Diego. Picked from the city compositions left after the five newest posts (p03 used): ref-city, d07, d08; random index 0.
+     The hero is a real crop of the live map (matchamap.app at 32.765,-117.155 z11.4, 77 pins in view, assets/map-sandiego.png, taken today), app chrome hidden,
+     nothing redrawn or recoloured. One line of type over a Cream wash at the bottom edge. The count (52 places in San Diego in data/shops.json today: 7 matcha shops,
+     45 that serve it) goes in the caption, with three shops and their streets from the same file. Words on the image: 2. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 880px; width: 1080px; height: 470px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.86) 45%, rgba(251,245,233,.96) 100%); }
+  .city { left: 60px; top: 1052px; font-size: 180px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .sig { right: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-sandiego.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>San Diego</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
