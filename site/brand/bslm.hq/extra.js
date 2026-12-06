@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"bslm.hq","upcoming":[{"id":"e7881c9f0b13","day":"Saturday, Dec 12","time":"All day","place":"Dallas, TX","url":"/e/e7881c9f0b13/","map":"/?event=e7881c9f0b13"}],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"✷ 2601 State Highway 121, Lewisville TX ✷ GRAND OPENING RSVP ↙"});

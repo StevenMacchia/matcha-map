@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:50640659c9cd@matchamap-cu7.pages.dev
-DTSTAMP:20261205T181742Z
-LAST-MODIFIED:20261205T181742Z
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261205T213400Z
 DTSTART:20261206T160000Z
 DTEND:20261206T210000Z
 SUMMARY:Matcha at the Winter Classic Vendor Village\, DTL Annandale
@@ -20,6 +20,24 @@ DESCRIPTION:A matcha vendor at the Winter Classic Vendor Village during DTL
  40659c9cd/
 URL:https://matchamap.app/e/50640659c9cd/
 GEO:38.829515;-77.197392
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:0994c21b5f64@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261205T213400Z
+DTSTART:20261206T200000Z
+DTEND:20261206T213000Z
+SUMMARY:Yogalates + Matcha Pop Up
+LOCATION:Museum of Contemporary Art Arlington\, 3550 Wilson Blvd\, Arlingto
+ n\, VA
+DESCRIPTION:A 60-minute Yogalates class with Chelsea Estevez followed by a 
+ matcha pop-up from Preferred Matcha Tea Company and a gallery stroll. Brin
+ g a mat and water.\nMenu: preferred matcha tea company matcha\nMore: https
+ ://matchamap.app/e/0994c21b5f64/
+URL:https://matchamap.app/e/0994c21b5f64/
+GEO:38.881688;-77.102090
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

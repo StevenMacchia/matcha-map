@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Market Studios pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e522189d49b9@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261206T074902Z
+DTSTART:20261206T230000Z
+DTEND:20261207T010000Z
+SUMMARY:Market Studios matcha pop-up at Friends X Collective
+LOCATION:Friends X Collective\, 2310 Kettner Blvd\, San Diego\, CA
+DESCRIPTION:Your favorite market is baaaaack\nDetails not confirmed yet. Ch
+ eck the brand's post before you go.\nMore: https://matchamap.app/e/e522189
+ d49b9/
+URL:https://matchamap.app/e/e522189d49b9/
+GEO:32.728238;-117.171302
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

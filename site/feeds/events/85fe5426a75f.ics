@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:After School Coffee House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:85fe5426a75f@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261205T234902Z
+DTSTART:20261213T170000Z
+DTEND:20261213T190000Z
+SUMMARY:After School Coffee House pop-up
+LOCATION:Arlington\, VA
+DESCRIPTION:Reposting. Damn typo.\nDetails not confirmed yet. Check the bra
+ nd's post before you go.\nMore: https://matchamap.app/e/85fe5426a75f/
+URL:https://matchamap.app/e/85fe5426a75f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"camaircases","upcoming":[{"id":"8bf8cdbce234","day":"Saturday, Dec 5","time":"12–5 PM","place":"La Jolla, CA","url":"/e/8bf8cdbce234/","map":"/?event=8bf8cdbce234"}],"drinks":[],"price":null,"story":"by @camillekutz ♡ Los Angeles, California ★ “holiday kisses” out now 💋ྀིྀི popup @aviatornationlajolla 12.5✩"});
+mmBrandExtra({"v":1,"brand":"camaircases","upcoming":[],"drinks":[],"price":null,"story":"by @camillekutz ♡ Los Angeles, California ★ “holiday kisses” out now 💋ྀིྀི popup @aviatornationlajolla 12.5✩"});

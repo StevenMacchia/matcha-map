@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Farmersmarketfinds pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9c4bf56a6a28@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261205T194901Z
+DTSTART:20261220T230000Z
+DTEND:20261221T010000Z
+SUMMARY:Farmersmarketfinds matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:Dallas! We're excited to announce we'll be at dallasfarmersmark
+ et DECEMBER 20th!!!\nDetails not confirmed yet. Check the brand's post bef
+ ore you go.\nMore: https://matchamap.app/e/9c4bf56a6a28/
+URL:https://matchamap.app/e/9c4bf56a6a28/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

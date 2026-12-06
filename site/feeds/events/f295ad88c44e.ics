@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f295ad88c44e@matchamap-cu7.pages.dev
+DTSTAMP:20261206T113856Z
+LAST-MODIFIED:20261206T054903Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Pie pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:Comment “run” and we’ll send you the link to NEXT WEEKEND
+ ’s zoomiesrunclub in Nashville!\nDetails not confirmed yet. Check the br
+ and's post before you go.\nMore: https://matchamap.app/e/f295ad88c44e/
+URL:https://matchamap.app/e/f295ad88c44e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
