@@ -3204,7 +3204,7 @@
   // ---------- follow loop (ux/1206) ----------
   // Once per device, never on load: after a second card in the visit, or the first I'm going, Directions or Calendar tap,
   // a small toast with Mattie waving asks for a follow on Instagram. matchamap.follow keeps "seen" or "followed".
-  var FOLLOW_KEY = "matchamap.follow", IG_URL = "https://www.instagram.com/matchamap.app/", followT = 0, followUp = null;
+  var FOLLOW_KEY = "matchamap.follow", IG_URL = "https://www.instagram.com/matcha.map.app/", followT = 0, followUp = null;
   function metric(k, v) { try { if (window.mmMetric) window.mmMetric(k, v); } catch (e) { /* counting never breaks a page */ } }
   function followDone() { try { return !!localStorage.getItem(FOLLOW_KEY); } catch (e) { return true; } }
   function followMark(v) { try { localStorage.setItem(FOLLOW_KEY, v); } catch (e) { /* asked once this visit anyway */ } }
@@ -3237,7 +3237,7 @@
     el.className = "mm-follow";
     el.setAttribute("role", "status");
     el.innerHTML = "<span class=\"mf-m\" data-char=\"m-wave\" aria-hidden=\"true\"></span>" +
-      "<p class=\"mf-t\">Like this? Follow <b>@matchamap.app</b> for daily pop-ups</p>" +
+      "<p class=\"mf-t\">Like this? Follow <b>@matcha.map.app</b> for daily pop-ups</p>" +
       "<div class=\"mf-a\"><a class=\"mf-go\" href=\"" + IG_URL + "\" target=\"_blank\" rel=\"noopener\">Follow</a>" +
       "<button type=\"button\" class=\"mf-later\">Not now</button></div>";
     fillChars(el);
@@ -3356,7 +3356,7 @@
       return S.make({ brand: e.brand || "", when: whenText(e), venue: e.venue || "", city: [e.city, e.state].filter(Boolean).join(", "), art: art, mattie: SYM["m-happy"] });
     }).then(function (res) {
       setFace("m-happy");
-      if (res === "saved") showNote("Saved. Post it to your story and tag @matchamap.app");
+      if (res === "saved") showNote("Saved. Post it to your story and tag @matcha.map.app");
     }).catch(function () { setFace("m-happy"); say("Could not make the picture"); })
       .then(function () { btn.disabled = false; var s = face && face.querySelector("svg"); if (s) animOnce(s, "pop"); });
   }

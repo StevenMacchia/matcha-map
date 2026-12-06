@@ -184,7 +184,7 @@ export function keepEvent(e, { sourceIds = null } = {}) {
   if (isPseudoId(e.source_id) && !judge(e).keep) return false;
   // Any find that is not a source of its own (watch-list accounts, hashtag finds, review items) needs a matcha signal in brand or text.
   // A source in data/sources.json is a brand record (kind popup, category matcha) and is the signal itself.
-  // A picture sent to the map on purpose (ingest/mentions.js: a mention of @matchamap.app, a direct message, the site's flyer form, a tray
+  // A picture sent to the map on purpose (ingest/mentions.js: a mention of @matcha.map.app, a direct message, the site's flyer form, a tray
   // screenshot of a roster account's story): the sending is the signal; a story flyer often prints no matcha word, and without this the
   // next watch run would clean the event silently.
   const tagged = MENTION.has(e.via);

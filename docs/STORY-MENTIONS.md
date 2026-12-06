@@ -10,8 +10,8 @@ The evidence rule is the same for every door: `validated_by: "ocr"` when the pic
 
 | Door | How a picture reaches us | Event `via` | New account `how_found` | Command |
 |---|---|---|---|---|
-| 1. Story mention | A brand tags @matchamap.app in its story. Meta's `messages` webhook carries a `story_mention`. | `mention` | `mention` | hourly, `npm run mentions` |
-| 2. Direct message | Anyone sends @matchamap.app a picture, or shares a post or a story, by DM. Meta's `messages` webhook carries an `image`, `ig_post`, `share`, `story`, `ig_story`... attachment. | `dm` | `dm` | hourly, same run |
+| 1. Story mention | A brand tags @matcha.map.app in its story. Meta's `messages` webhook carries a `story_mention`. | `mention` | `mention` | hourly, `npm run mentions` |
+| 2. Direct message | Anyone sends @matcha.map.app a picture, or shares a post or a story, by DM. Meta's `messages` webhook carries an `image`, `ig_post`, `share`, `story`, `ig_story`... attachment. | `dm` | `dm` | hourly, same run |
 | 3. The site's form | Anyone uploads one or many pictures at `matchamap.app/add/` ("Send us a pop-up flyer and it goes on the map", linked from the map's Show menu). | `intake` | `intake` | hourly, same run |
 | 4. The tray | A person with the tray account swipes the story tray, screenshots flyers with dates, drops them in a folder. | `tray` | `tray` | `node ingest/mentions.js --from-dir <folder>` |
 
@@ -131,7 +131,7 @@ From the setup page (https://developers.facebook.com/documentation/instagram-pla
 
 ### Subscribing the Page
 
-With Facebook Login the app must also be subscribed on the Page linked to @matchamap.app (setup page):
+With Facebook Login the app must also be subscribed on the Page linked to @matcha.map.app (setup page):
 
 ```
 POST https://graph.facebook.com/<version>/<FACEBOOK_PAGE_ID>/subscribed_apps?subscribed_fields=<WEBHOOK_FIELDS>&access_token=<PAGE_ACCESS_TOKEN>
@@ -142,7 +142,7 @@ POST https://graph.facebook.com/<version>/<FACEBOOK_PAGE_ID>/subscribed_apps?sub
 ## Our side
 
 ```
-brand tags @matchamap.app in a story
+brand tags @matcha.map.app in a story
   -> Meta POST https://matchamap.app/webhooks/instagram   (signed, X-Hub-Signature-256)
   -> functions/webhooks/instagram.js: verify, keep the mentions, KV INTAKE mention:<id>, 200
   -> hourly: npm run hourly = watch, then mentions
@@ -272,7 +272,7 @@ A screenshot of a story Steven drops in chat goes through the identical reader a
 | `INTAKE_TOKEN` | Pages secret and `.env` | Already set for the intake. Gates `/api/mentions`. |
 | `INTAKE_URL` | `.env` | `https://matchamap.app`. The reader is off without it. |
 | `INSTAGRAM_TOKEN`, `INSTAGRAM_BUSINESS_ID` | `.env` | Already there (the watch's). Used for `mentioned_media` and, with `pages_show_list`, to ask for the Page token. |
-| `INSTAGRAM_PAGE_TOKEN` | `.env`, optional | A Page access token for the Page linked to @matchamap.app, carrying `instagram_manage_messages`. Without it the reader asks `/me/accounts` once a run. |
+| `INSTAGRAM_PAGE_TOKEN` | `.env`, optional | A Page access token for the Page linked to @matcha.map.app, carrying `instagram_manage_messages`. Without it the reader asks `/me/accounts` once a run. |
 | `TRAY_DIR` | `.env` or the task's environment, optional | A watched tray folder. The default run reads it after the webhook and the site's flyers. |
 
 By door:

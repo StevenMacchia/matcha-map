@@ -14,7 +14,7 @@ The map reads Instagram only through the Graph API, and the Graph API has two bl
 So there are two asks, and the `ask` column says which applies:
 
 - **Switch to Creator or Business** (free, one toggle in Settings). Then the map reads their posts every day. Asked of personal accounts and of accounts we have no handle for yet.
-- **Tag @matchamap.app in pop-up stories and posts.** A tagged story reaches us as a mention (the story-mentions pipeline, being built on branch `story-mentions`). Asked of everyone.
+- **Tag @matcha.map.app in pop-up stories and posts.** A tagged story reaches us as a mention (the story-mentions pipeline, being built on branch `story-mentions`). Asked of everyone.
 
 `why_unread` gives the reason today: personal account, no channel (no Instagram handle proved, or TikTok only), quiet (Graph reads it but no pop-up post in 90 days, or the watch dropped it for no matcha), or stories only (Graph reads its posts, not its stories).
 
@@ -28,15 +28,15 @@ So there are two asks, and the `ask` column says which applies:
 
 One pass, in the CSV's order:
 
-1. Pick the message. Personal account or no handle (`ask` starts with "both"): message (a). Business or Creator (`ask` is "tag @matchamap.app"): message (b).
-2. Pick the channel from `contact`. An email: send the email version to `email`. A form only: paste the email version into the form at `form`. "Instagram DM only": send the DM from @matchamap.app or your own account. "No handle or contact found": search the name in the Instagram app first; send only if the account is plainly theirs (same name and city).
+1. Pick the message. Personal account or no handle (`ask` starts with "both"): message (a). Business or Creator (`ask` is "tag @matcha.map.app"): message (b).
+2. Pick the channel from `contact`. An email: send the email version to `email`. A form only: paste the email version into the form at `form`. "Instagram DM only": send the DM from @matcha.map.app or your own account. "No handle or contact found": search the name in the Instagram app first; send only if the account is plainly theirs (same name and city).
 3. Mark it: `node tools/outreach.js --mark <handle> sent`.
 
-When they answer, mark it again: `replied` (they wrote back), `switched` (now Creator or Business; the hourly watch reads it from its next run), `tagging` (they tagged @matchamap.app). Add `--note "<text>"` for anything worth keeping. Every mark sets `status_on` and appends `outreach <day>: <status>` to the account's notes in `data/roster.json`, so a reply becomes roster state. `node tools/outreach.js --report` prints the counts by metro and status.
+When they answer, mark it again: `replied` (they wrote back), `switched` (now Creator or Business; the hourly watch reads it from its next run), `tagging` (they tagged @matcha.map.app). Add `--note "<text>"` for anything worth keeping. Every mark sets `status_on` and appends `outreach <day>: <status>` to the account's notes in `data/roster.json`, so a reply becomes roster state. `node tools/outreach.js --report` prints the counts by metro and status.
 
 Rules for sending, as in `docs/OUTREACH.md`: one message per account, at most one nudge after two weeks, and fix or take down anything a brand asks the same day (`/data-deletion/`). Accounts with `ask` "none yet: check first" get no message until the check in their note is done.
 
-**Timing.** The tag ask pays off once the story-mentions pipeline is live. Until it ships, a tagged story still lands in @matchamap.app's mentions, where Steven can add the date by hand. The switch ask works today.
+**Timing.** The tag ask pays off once the story-mentions pipeline is live. Until it ships, a tagged story still lands in @matcha.map.app's mentions, where Steven can add the date by hand. The switch ask works today.
 
 ## The messages
 
@@ -44,19 +44,19 @@ Each under 70 words, plain, no emoji. Email subject for both emails: `Your pop-u
 
 **(a) Instagram DM, personal account** (62 words)
 
-> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. The map can only read Instagram accounts set to Creator or Business, so it misses your dates. Switching is free: Settings, Account type and tools, Switch to professional account. Tagging @matchamap.app in your pop-up stories helps too. Thanks either way.
+> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. The map can only read Instagram accounts set to Creator or Business, so it misses your dates. Switching is free: Settings, Account type and tools, Switch to professional account. Tagging @matcha.map.app in your pop-up stories helps too. Thanks either way.
 
 **(b) Instagram DM, Business or Creator account** (65 words)
 
-> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. The map reads your posts but not your stories, so it misses dates you only share there. If you tag @matchamap.app in your pop-up stories and posts, the date and place get onto the map. Nothing to sign up for. Thanks either way.
+> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. The map reads your posts but not your stories, so it misses dates you only share there. If you tag @matcha.map.app in your pop-up stories and posts, the date and place get onto the map. Nothing to sign up for. Thanks either way.
 
 **(c1) Email, personal account** (60 words)
 
-> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. It can only read Instagram accounts set to Creator or Business, and yours is personal, so it misses your dates. Switching is free: Settings, Account type and tools. Tagging @matchamap.app in your pop-up stories helps too. Thanks, Steven
+> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. It can only read Instagram accounts set to Creator or Business, and yours is personal, so it misses your dates. Switching is free: Settings, Account type and tools. Tagging @matcha.map.app in your pop-up stories helps too. Thanks, Steven
 
 **(c2) Email, Business or Creator account** (64 words)
 
-> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. It reads your Instagram posts but not your stories, so it misses dates you only share there. If you tag @matchamap.app in your pop-up stories and posts, the date and place get onto the map. No sign-up and no cost. Thanks, Steven
+> Hi, I'm Steven. I run Matcha Map (matchamap.app), a free map of matcha pop-ups that people use to find one near them. It reads your Instagram posts but not your stories, so it misses dates you only share there. If you tag @matcha.map.app in your pop-up stories and posts, the date and place get onto the map. No sign-up and no cost. Thanks, Steven
 
 For a market, host or organizer, change "your pop-up stories" to "your market stories" or "stories about pop-ups you host".
 

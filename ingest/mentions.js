@@ -1,4 +1,4 @@
-// npm run mentions: read the Instagram mentions of @matchamap.app that the webhook stored (docs/STORY-MENTIONS.md) and write their events.
+// npm run mentions: read the Instagram mentions of @matcha.map.app that the webhook stored (docs/STORY-MENTIONS.md) and write their events.
 // A step of the hourly run after the watch (ingest/hourly.js) and of the daily run (ingest/daily.js), like every child with no model:
 // MATCHA_NO_MODEL=1 and no model keys, whatever .env holds.
 //
@@ -60,8 +60,8 @@ export const NO_OWNER = "no account to credit: the picture shows no story header
 // The doors into this one reader (docs/STORY-MENTIONS.md): the event's via, the roster's how_found and the watch list's found_via for a new
 // account, and the words read_from.owner carries.
 export const DOORS = {
-  mention: { how: "mention", owner: () => "the account's own story (it tagged @matchamap.app)" },
-  dm: { how: "dm", owner: () => "sent to @matchamap.app by direct message" },
+  mention: { how: "mention", owner: () => "the account's own story (it tagged @matcha.map.app)" },
+  dm: { how: "dm", owner: () => "sent to @matcha.map.app by direct message" },
   intake: { how: "intake", owner: (name) => `sent through matchamap.app/add/${name ? ` (${name})` : ""}`.slice(0, 80) },
   tray: { how: "tray", owner: (name) => `tray screenshot ${name || ""}`.trim().slice(0, 80) },
   connected: { how: "connected", owner: () => "the account's own story (the account connected its Instagram to Matcha Map)" },
@@ -237,7 +237,7 @@ export function outcomeOf(r) {
 }
 
 // ---- the ledger, the watch list and the roster -------------------------------------------------------------------------------------------------
-export function loadLedger(file = LEDGER) { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return { note: "Every Instagram mention of @matchamap.app the reader saw (story, caption or comment) and what came of it. Written by ingest/mentions.js (docs/STORY-MENTIONS.md). No picture, no picture address and no message text is kept.", updated: null, mentions: [] }; } }
+export function loadLedger(file = LEDGER) { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return { note: "Every Instagram mention of @matcha.map.app the reader saw (story, caption or comment) and what came of it. Written by ingest/mentions.js (docs/STORY-MENTIONS.md). No picture, no picture address and no message text is kept.", updated: null, mentions: [] }; } }
 export function saveLedger(l, { file = LEDGER, now = new Date() } = {}) {
   l.updated = new Date(now).toISOString();
   l.mentions = l.mentions.slice(-LEDGER_MAX);
@@ -252,7 +252,7 @@ export const seen = (l, id) => l.mentions.some((m) => m.id === id && m.outcome !
 
 // A new account: on the watch list as a candidate (its first Graph read is due at once) and on the roster, how_found and found_via the door
 // it came through (mention, dm, intake, tray).
-const NOTES = { connected: "connected its Instagram at matchamap.app/connect/", mention: "tagged @matchamap.app on Instagram", dm: "a flyer of theirs was sent to @matchamap.app by direct message", intake: "a flyer of theirs was sent through matchamap.app/add/", tray: "found in a story screenshot (the tray)" };
+const NOTES = { connected: "connected its Instagram at matchamap.app/connect/", mention: "tagged @matcha.map.app on Instagram", dm: "a flyer of theirs was sent to @matcha.map.app by direct message", intake: "a flyer of theirs was sent through matchamap.app/add/", tray: "found in a story screenshot (the tray)" };
 export function addAccount(handle, { wl, roster, link, brand = null, city = null, state = null, now = new Date(), how = "mention" }) {
   const added = { watch: false, roster: false };
   if (!handle || OWN_HANDLE.test(handle)) return added;
@@ -325,7 +325,7 @@ export async function runWebhook({ env = process.env, now = new Date(), dry = fa
         const id = idOf(m);
         const row = { id, kind: m.kind, received: rec.received, posted: m.timestamp, via: "webhook" };
         if (seen(ledger, id)) continue; // a retried delivery of a mention already read
-        if (m.kind === "comment") { readings.push({ row, result: { candidates: [], why: "a comment that names @matchamap.app, not an announcement" } }); continue; }
+        if (m.kind === "comment") { readings.push({ row, result: { candidates: [], why: "a comment that names @matcha.map.app, not an announcement" } }); continue; }
         if (m.kind === "story" && Date.parse(m.timestamp) + STORY_MS < now.getTime()) { readings.push({ row, result: { candidates: [], why: "expired: the story ended before it was read" } }); continue; }
         if (m.kind === "dm" && DM_VIDEO.has(m.attachment_type)) { readings.push({ row: { ...row, attachment: m.attachment_type }, result: { candidates: [], why: `a ${m.attachment_type.replace("ig_", "")}: no picture to read` } }); continue; }
         if (m.kind === "dm" && !m.media_url) { readings.push({ row: { ...row, attachment: m.attachment_type }, result: { candidates: [], why: "no picture address (a view-once picture, or none sent)" } }); continue; }

@@ -45,7 +45,7 @@ StreetFoodFinder (streetfoodfinder.com, run by 8 Socks, LLC) publishes food-truc
 
 **What would open it, in order:**
 
-1. Each truck's own channel. Little House Lattes and Matcha Matchi have no own site found. A truck that tags @matchamap.app, or turns its Instagram into a Business or Creator account, is read through Graph like any brand (docs/OUTREACH-TRIANGLE.md).
+1. Each truck's own channel. Little House Lattes and Matcha Matchi have no own site found. A truck that tags @matcha.map.app, or turns its Instagram into a Business or Creator account, is read through Graph like any brand (docs/OUTREACH-TRIANGLE.md).
 2. Written permission from 8 Socks, LLC for a non-commercial schedule read of named trucks, or a partner feed. The terms mention "ecosystem partners" with their own rules for content use. Steven asks; a lane never does.
 3. With permission, the finder plan:
    - `ingest/lib/sites/streetfoodfinder.js`: given a truck page URL, read the upcoming stops (date, start and end time, spot name, street address) from the page's schedule or calendar tab, through `ingest/lib/fetch.js` (robots, one request a second).

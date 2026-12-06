@@ -19,7 +19,7 @@
           "platform": { "enum": ["instagram", "tiktok"] },
           "source_id": { "type": ["string", "null"], "description": "id in data/sources.json; null until promoted." },
           "status": { "enum": ["candidate", "watching", "quiet", "unreadable", "dropped"] },
-          "found_via": { "enum": ["seed", "mention", "hashtag", "search", "manual", "overture", "shop", "dm", "intake", "tray"], "description": "dm, intake and tray: a flyer of the account's reached ingest/mentions.js by direct message, the site's flyer form or a story screenshot (docs/STORY-MENTIONS.md); mention there means it tagged @matchamap.app.shop: a data/shops.json row in a target city carried the handle (ingest/lib/watchlist.js seedShops); found_from is the row's source_url." },
+          "found_via": { "enum": ["seed", "mention", "hashtag", "search", "manual", "overture", "shop", "dm", "intake", "tray"], "description": "dm, intake and tray: a flyer of the account's reached ingest/mentions.js by direct message, the site's flyer form or a story screenshot (docs/STORY-MENTIONS.md); mention there means it tagged @matcha.map.app.shop: a data/shops.json row in a target city carried the handle (ingest/lib/watchlist.js seedShops); found_from is the row's source_url." },
           "shop_rank": { "type": "integer", "minimum": 0, "maximum": 2, "description": "Read order among shop candidates: 0 tier shop or a name, note or site naming pop-ups, collabs, markets or events; 1 serves; 2 a chain of 11 rows or more." },
           "found_from": { "type": ["string", "null"], "description": "A handle, a hashtag, or a URL." },
           "first_seen": { "type": "string", "format": "date-time" },

@@ -1,4 +1,4 @@
-// npm run social [-- --date YYYY-MM-DD] [--force] [--no-site]: the day's @matchamap.app outbox.
+// npm run social [-- --date YYYY-MM-DD] [--force] [--no-site]: the day's @matcha.map.app outbox.
 // Plans the day (tools/social/plan.js), draws every post (tools/social/render.js) and writes tools/brand/outbox/<date>/:
 //   INDEX.md          one line per post: time, type, file, caption, tags, where to paste it
 //   plan.json         the plan as data (publish.js reads it)
@@ -69,7 +69,7 @@ export function socialIndexHtml(date, items) {
 <header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="/">Open the map</a></header>
 <main class="pg-main pg-wide">
 <h1>Matcha Map on Instagram, ${escH(date)}</h1>
-<p class="pg-intro">The day's drawn posts. Follow <a href="https://www.instagram.com/matchamap.app/" rel="noopener">@matchamap.app</a> for them as they go up.</p>
+<p class="pg-intro">The day's drawn posts. Follow <a href="https://www.instagram.com/matcha.map.app/" rel="noopener">@matcha.map.app</a> for them as they go up.</p>
 <div class="so-grid">
 ${figs}
 </div>

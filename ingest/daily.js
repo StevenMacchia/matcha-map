@@ -1,7 +1,7 @@
 // npm run daily: the once-a-day run (docs/DAILY-RUN.md). The Windows task "Matcha Map daily" starts it at 13:00 local time.
 // Steps, in order, each its own child process (one crash never stops the run; a failed step is recorded and the next still runs):
 //   pull (tools/sync-checkout.js: a fast-forward to origin/main that first unions or discards what the watch task or a stranded run left dirty), discover, watch,
-//   mentions (ingest/mentions.js: the Instagram mentions of @matchamap.app the webhook stored, docs/STORY-MENTIONS.md; soft),
+//   mentions (ingest/mentions.js: the Instagram mentions of @matcha.map.app the webhook stored, docs/STORY-MENTIONS.md; soft),
 //   roster-check (ingest/roster.js --check all: the pop-up roster's non-Graph channels, docs/ROSTER.md; soft), ingest, yelp-leads (once a UTC day), overture (if the adapter exists), deepen (new shops only),
 //   pages (only when yelp-leads, overture or deepen changed the data), seo-gate (the nine SEO rules, tools/seo-gate.js), smoke,
 //   coverage (tools/coverage-board.js: pop-up coverage of the 737 target cities, soft), report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
@@ -33,7 +33,7 @@ export const YELP_ARGS = ["ingest/shops-keyed.js", "--provider", "yelp", "--limi
 const SCRIPTS = {
   discover: ["ingest/lib/discover.js"],
   watch: ["ingest/watch.js"],
-  // the Instagram mentions of @matchamap.app the webhook stored (docs/STORY-MENTIONS.md): story pictures read in memory, events written; off
+  // the Instagram mentions of @matcha.map.app the webhook stored (docs/STORY-MENTIONS.md): story pictures read in memory, events written; off
   // without INTAKE_URL and INTAKE_TOKEN; soft
   mentions: ["ingest/mentions.js"],
   // the pop-up roster (docs/ROSTER.md): every due account's own site, Linktree or Beacons, Luma ICS, ma.to, venue and market pages, through the
