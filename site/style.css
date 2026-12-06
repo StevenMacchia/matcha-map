@@ -980,3 +980,10 @@ body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); 
 .rm .lc-n::before { content: none; }
 /* dark check (2026-12-06): the strip, nudges, toast and Story pill read well on the dark tokens; the update pill kept to one line */
 .pwa-upd-wrap .pwa-update { white-space: nowrap; }
+/* the largest browser font on a 320px phone: Directions dropped its icon so its word stays inside the pill (overflow check, 2026-12-06) */
+@container mm-dock (max-width: 13rem) {
+  .mm-dock .mm-act-go .mm-i { display: none; }
+  .mm-dock .mm-act-go { padding: .5rem .5rem; }
+}
+/* the strip wraps to a second line rather than run past its pill on a narrow phone with a large font */
+.ns-go { min-width: 0; white-space: normal; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; text-align: left; }
