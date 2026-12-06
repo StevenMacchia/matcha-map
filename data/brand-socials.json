@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-06T13:33:58.595Z",
+ "updated": "2026-12-06T17:49:03.078Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -4118,6 +4118,60 @@
    }
   },
   {
+   "id": "goldenguideorg",
+   "brand": "golden guide / aanhpi events + community",
+   "source_id": "goldenguideorg",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "goldenguideorg",
+     "from": "https://ma.to/venue/goldenguideorg",
+     "checked": "2026-12-06"
+    },
+    "website": {
+     "value": "http://goldenguide.org",
+     "from": "graph:website",
+     "checked": "2026-12-06"
+    },
+    "mato": {
+     "value": "goldenguideorg",
+     "from": "https://ma.to/venue/goldenguideorg",
+     "checked": "2026-12-06"
+    },
+    "newsletter": {
+     "value": "https://goldenguide.substack.com",
+     "from": "http://goldenguide.org",
+     "checked": "2026-12-06"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-06",
+     "where": [
+      "http://goldenguide.org 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-06",
+     "where": [
+      "http://goldenguide.org 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/goldenguideorg": {
+     "status": 200,
+     "checked": "2026-12-06"
+    },
+    "http://goldenguide.org": {
+     "status": 200,
+     "checked": "2026-12-06"
+    }
+   }
+  },
+  {
    "id": "grean-matcha",
    "brand": "Grean Matcha",
    "source_id": "grean-matcha",
@@ -4275,25 +4329,34 @@
      "value": "groun.ded",
      "from": "https://ma.to/venue/groun.ded",
      "checked": "2026-12-06"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/groundedplants",
+     "from": "graph:website",
+     "checked": "2026-12-06"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-06",
      "where": [
-      "no page to read"
+      "https://linktr.ee/groundedplants robots"
      ]
     },
     "luma": {
      "checked": "2026-12-06",
      "where": [
-      "no page to read"
+      "https://linktr.ee/groundedplants robots"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/groun.ded": {
      "status": 200,
+     "checked": "2026-12-06"
+    },
+    "https://linktr.ee/groundedplants": {
+     "status": "robots",
      "checked": "2026-12-06"
     }
    }
@@ -5876,12 +5939,12 @@
     "instagram": {
      "value": "hokoristl",
      "from": "graph:username",
-     "checked": "2026-12-03"
+     "checked": "2026-12-06"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/hokoristl",
      "from": "graph:website",
-     "checked": "2026-12-03"
+     "checked": "2026-12-06"
     }
    },
    "misses": {
@@ -5962,47 +6025,6 @@
     "https://linktr.ee/houstonisforthegirlsmarket": {
      "status": "robots",
      "checked": "2026-12-01"
-    }
-   }
-  },
-  {
-   "id": "ig:innoutfriendsrunclub",
-   "brand": "innoutfriendsrunclub",
-   "source_id": null,
-   "city": "Arcadia",
-   "state": "CA",
-   "status": "watching",
-   "channels": {
-    "instagram": {
-     "value": "innoutfriendsrunclub",
-     "from": "data/watchlist.json",
-     "checked": "2026-12-06"
-    }
-   },
-   "misses": {
-    "eventbrite": {
-     "checked": "2026-12-06",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-06",
-     "where": [
-      "no page to read"
-     ]
-    },
-    "mato": {
-     "checked": "2026-12-06",
-     "where": [
-      "https://ma.to/venue/innoutfriendsrunclub 404"
-     ]
-    }
-   },
-   "read": {
-    "https://ma.to/venue/innoutfriendsrunclub": {
-     "status": 404,
-     "checked": "2026-12-06"
     }
    }
   },
@@ -7108,7 +7130,7 @@
     "instagram": {
      "value": "naru.boston",
      "from": "graph:username",
-     "checked": "2026-12-05"
+     "checked": "2026-12-06"
     }
    },
    "leads": [
@@ -7632,7 +7654,7 @@
     "instagram": {
      "value": "ratio.matcha.mpls",
      "from": "graph:username",
-     "checked": "2026-12-03"
+     "checked": "2026-12-06"
     }
    },
    "misses": {
@@ -7673,7 +7695,7 @@
     "instagram": {
      "value": "resident.cha",
      "from": "graph:username",
-     "checked": "2026-12-05"
+     "checked": "2026-12-06"
     }
    },
    "misses": {
@@ -12249,12 +12271,12 @@
     "instagram": {
      "value": "moment.of.tea",
      "from": "graph:username",
-     "checked": "2026-12-05"
+     "checked": "2026-12-06"
     },
     "website": {
      "value": "https://motlinkinbio.netlify.app",
      "from": "graph:website",
-     "checked": "2026-12-05"
+     "checked": "2026-12-06"
     }
    },
    "misses": {
@@ -14444,24 +14466,33 @@
      "value": "seasonscoffee",
      "from": "https://ma.to/venue/seasonscoffee",
      "checked": "2026-12-06"
+    },
+    "website": {
+     "value": "http://seasonscoffeeroasters.com",
+     "from": "graph:website",
+     "checked": "2026-12-06"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-06",
      "where": [
-      "no page to read"
+      "http://seasonscoffeeroasters.com 200"
      ]
     },
     "luma": {
      "checked": "2026-12-06",
      "where": [
-      "no page to read"
+      "http://seasonscoffeeroasters.com 200"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/seasonscoffee": {
+     "status": 200,
+     "checked": "2026-12-06"
+    },
+    "http://seasonscoffeeroasters.com": {
      "status": 200,
      "checked": "2026-12-06"
     }
@@ -15384,7 +15415,7 @@
     "instagram": {
      "value": "teesmatcha25",
      "from": "graph:username",
-     "checked": "2026-12-05"
+     "checked": "2026-12-06"
     }
    },
    "misses": {
@@ -17097,5 +17128,5 @@
    }
   }
  ],
- "read_at": "2026-12-06T13:33:58.595Z"
+ "read_at": "2026-12-06T15:49:02.703Z"
 }
