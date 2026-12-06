@@ -3224,6 +3224,7 @@
     var n = 0;
     try { var s = JSON.parse(sessionStorage.getItem("matchamap.cards") || "{}"); s[k] = 1; sessionStorage.setItem("matchamap.cards", JSON.stringify(s)); n = Object.keys(s).length; } catch (e) { n = Object.keys(cardsSeen).length; }
     if (n >= 2) followSoon();
+    storyHook(ev.detail.root, it);
   });
   document.addEventListener("click", function (ev) {
     var t = ev.target; if (!t || !t.closest) return;
@@ -3231,6 +3232,47 @@
     if (g) { followSoon(); return; }
     if (t.closest(".mm-act-go, .mm-shop-go, .act.pri, a[href*='feeds/events/']")) followSoon();
   });
+
+  // ---------- Share to your story (ux/1206) ----------
+  // A button beside each pop-up's Share; site/story.js loads on the first tap and draws a 1080x1920 picture from the card.
+  function storyHook(root, it) {
+    if (!root || !it || it.kind !== "e" || root.querySelector(".mm-story")) return;
+    var share = root.querySelector("article.mm-card [data-mm-share]:not(.mm-invite), .acts [data-share]");
+    if (!share) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = share.classList.contains("mm-act") ? "mm-act mm-story" : "act share mm-story";
+    b.innerHTML = "<span class=\"ms-m\" data-char=\"m-happy\" aria-hidden=\"true\"></span><span>Story</span>";
+    b.setAttribute("aria-label", "Share to your story");
+    fillChars(b);
+    share.insertAdjacentElement("afterend", b);
+    b.addEventListener("click", function () { storyShare(b, it.data, root); });
+  }
+  var storyP = null;
+  function storyShare(btn, e, root) {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    var face = btn.querySelector(".ms-m");
+    function setFace(n) { if (!face) return; face.innerHTML = ""; face.setAttribute("data-char", n); fillChars(btn); var s = face.querySelector("svg"); if (s && n === "m-pour") s.classList.add("pouring"); }
+    setFace("m-pour");
+    metric("story_share");
+    if (!storyP) storyP = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = "story.js?v=1206"; s.onload = function () { window.MatchaStory ? ok(window.MatchaStory) : no(new Error("story")); }; s.onerror = no; document.head.appendChild(s);
+    });
+    var art = root.querySelector(".mm-hero-art, .mm-th-art, img.mm-cup-art, .mm-hero-drawn svg, .ph-drawn svg");
+    storyP.then(function (S) {
+      return S.make({ brand: e.brand || "", when: whenText(e), venue: e.venue || "", city: [e.city, e.state].filter(Boolean).join(", "), art: art, mattie: SYM["m-happy"] });
+    }).then(function (res) {
+      setFace("m-happy");
+      if (res === "saved") showNote("Saved. Post it to your story and tag @matchamap.app");
+    }).catch(function () { setFace("m-happy"); say("Could not make the picture"); })
+      .then(function () { btn.disabled = false; var s = face && face.querySelector("svg"); if (s) animOnce(s, "pop"); });
+  }
+  function showNote(text) {
+    var n = $("note"); if (!n) { say(text); return; }
+    n.textContent = text; n.hidden = false;
+    clearTimeout(showNote.t); showNote.t = setTimeout(function () { n.hidden = true; }, 4000);
+  }
 
   // Exposed for tests only.
   window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };

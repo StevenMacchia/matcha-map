@@ -886,3 +886,9 @@ body.card-open .frow1 { visibility: hidden; }
 .mf-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; }
 .mf-later { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
 .mf-go:focus-visible, .mf-later:focus-visible { outline: 3px solid var(--focus, var(--deep)); outline-offset: 2px; }
+
+/* Story: beside Share; Mattie pours while the picture draws */
+.mm-story .ms-m { display: inline-block; width: 22px; height: 22px; vertical-align: -5px; margin-right: 2px; }
+.mm-story .ms-m svg { width: 100%; height: 100%; }
+.mm-story[disabled] { opacity: .8; cursor: progress; }
+.mm-story svg.pouring { transform-origin: 50% 80%; animation: whisk .35s ease-in-out infinite alternate; }
