@@ -310,7 +310,7 @@ test("sitemap lists the home page, every city and brand page, with lastmod from 
   assert.ok(locs.includes(SITE_URL + "/city/nc/raleigh/"));
   assert.ok(locs.includes(SITE_URL + "/brand/moonbeematcha/"));
   assert.match(sm, /<lastmod>2026-11-25<\/lastmod>/);
-  assert.equal(page(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+  assert.equal(page(out, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /*?city=\nDisallow: /*?*from=\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 });
 
 test("brand pages: a brand with a pop-up on file (validated or not) is indexable and in the sitemap; a brand with none keeps its page, noindex,follow, out of the sitemap (2026-12-03)", () => {
@@ -493,10 +493,11 @@ test("every committed generated page has a canonical, Open Graph and Twitter tag
   }
 });
 
-test("robots allows everything and names the sitemap", () => {
+test("robots allows every page, closes only the ?city= and &from= query forms, and names the sitemap (2026-12-06)", () => {
   const r = fs.readFileSync(new URL("../site/robots.txt", import.meta.url), "utf8");
   assert.match(r, /User-agent: [*]/);
-  assert.doesNotMatch(r, /Disallow: *[^ \r\n]/);
+  const dis = [...r.matchAll(/^Disallow: *(.*)$/gm)].map((m) => m[1].trim()).sort();
+  assert.deepEqual(dis, ["/*?*from=", "/*?city="]);
   assert.match(r, /Sitemap: https:[/][/][^ \r\n]+[/]sitemap[.]xml/);
 });
 

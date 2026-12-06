@@ -1062,7 +1062,9 @@ export function buildSite(d) {
   const brandsNoindex = urls.filter((u) => u.noindex).length;
   for (let i = urls.length - 1; i >= 0; i--) if (urls[i].noindex) urls.splice(i, 1);
   const sitemaps = sitemapFiles(urls.map((u) => ({ loc: u.loc, lastmod: u.lastmod || lastmod })), d.sitemap);
-  const robots = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+  // ?city= and &from= are the query-string forms of the home, add and alerts pages that every city page links; Search Console had 1,226 of them
+  // crawled as duplicates by 2026-12-06. They were never indexable (canonical to the bare page); now they are not crawled either.
+  const robots = `User-agent: *\nAllow: /\nDisallow: /*?city=\nDisallow: /*?*from=\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   const pageBytes = sizeOf();
   for (const [n, xml] of sitemaps) files.set(n, xml);
   // which city and brand pages exist, for the live app (site/cards-app.js links "More in <city>" and the brand name only to a page that is there)
