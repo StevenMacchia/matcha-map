@@ -2074,9 +2074,10 @@
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
     el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : "Nothing here yet";
+    lastListN = n;
     document.body.classList.toggle("list-none", !n && !past && !others);
   }
-  var nearestKey = "";
+  var nearestKey = "", lastListN = 0;
   function rangeWords() { return !dated() ? "" : state.day ? " on this day" : " " + (RANGE_WORDS[state.chip] || "on these dates"); }
   function placeWord(it) { var d = it.data || {}; return d.city || d.home_city || it.name || "a pop-up"; }
   function emptyCopy(near, vis) {
@@ -2372,7 +2373,7 @@
       $("near").setAttribute("aria-pressed", "true");
       if (state.view === "list") setView("map");
       var town = cityNear(state.userLoc);
-      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); nearStrip(); });
+      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); nearStrip(); alertsSoon(town); });
     }, function () {
       oops("No location, no problem. Type a zip or a city.", ["Enter a zip", typeZip]);
     }, { timeout: 10000, maximumAge: 300000 });
@@ -3178,7 +3179,7 @@
     if (followUp || followT || followDone() || navigator.webdriver && params.get("follow") !== "1") return;
     followT = setTimeout(function wait() {
       // a phone card covers the bottom: wait until it closes, so the toast never sits on a card's buttons
-      if (!wide.matches && document.body.classList.contains("card-open")) { followT = setTimeout(wait, 800); return; }
+      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy()) { followT = setTimeout(wait, 800); return; }
       showFollow();
     }, 1200);
   }
@@ -3197,6 +3198,7 @@
   }
   function showFollow() {
     if (followUp || followDone()) return;
+    if (nudgeBusy()) { followT = 0; followSoon(); return; }
     followMark("seen");
     var el = document.createElement("div");
     el.className = "mm-follow";
@@ -3432,6 +3434,48 @@
     el.addEventListener("pointercancel", up);
   }
   map.on("idle", function () { if (!stripOff()) setTimeout(nearStrip, 300); });
+
+  // ---------- the alerts nudge (ux/1206) ----------
+  // One nudge at a time: the follow toast, this row and the install bar (pwa.js checks the same classes) never share the screen.
+  function nudgeBusy() { return !!document.querySelector(".mm-follow, .mm-alnudge, .pwa-bar"); }
+  // After Near me lands with at least one pop-up listed, once per device: a quiet row on top of the sheet, Mattie pointing,
+  // to the alerts page for the nearest listed city (the slug the alerts picker uses), else the plain alerts page.
+  var ALERTS_KEY = "matchamap.alerts-nudge", alertsUp = null;
+  function alertsSeen() { try { return !!localStorage.getItem(ALERTS_KEY); } catch (e) { return true; } }
+  function citySlug(c) { return c[1] === "DC" ? "washington-dc" : String(c[0]).toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(c[1]).toLowerCase(); }
+  function alertsSoon(town) {
+    if (alertsUp || alertsSeen() || !lastListN) return;
+    var tries = 0;
+    (function wait() {
+      if (alertsUp || alertsSeen()) return;
+      if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
+      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || state.view === "list") { setTimeout(wait, 800); return; }
+      showAlerts(town);
+    })();
+  }
+  function hideAlerts() {
+    var el = alertsUp; if (!el) return;
+    clearTimeout(el._t); alertsUp = null;
+    el.classList.add("out");
+    setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
+  }
+  function showAlerts(town) {
+    try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { return; }
+    var href = "/alerts/" + (town ? "?city=" + encodeURIComponent(citySlug(town)) : "");
+    var el = document.createElement("div");
+    el.className = "mm-alnudge";
+    el.setAttribute("role", "status");
+    el.innerHTML = "<span class=\"an-m\" data-char=\"m-point\" aria-hidden=\"true\"></span>" +
+      "<a class=\"an-go\" href=\"" + esc(href) + "\">Get a ping when a new pop-up lands near you</a>" +
+      "<button type=\"button\" class=\"an-x\" aria-label=\"Not now\">&times;</button>";
+    fillChars(el);
+    document.body.appendChild(el);
+    placeFollow(el);
+    alertsUp = el;
+    el.querySelector(".an-go").addEventListener("click", function () { metric("alerts_nudge_tap"); });
+    el.querySelector(".an-x").addEventListener("click", hideAlerts);
+    el._t = setTimeout(hideAlerts, 12000);
+  }
 
   // Exposed for tests only.
   window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
