@@ -3233,6 +3233,63 @@
     if (t.closest(".mm-act-go, .mm-shop-go, .act.pri, a[href*='feeds/events/']")) followSoon();
   });
 
+  // ---------- Mattie moments (ux/1206) ----------
+  // I'm going: an excited Mattie hops off the button with a few foam dots rising. Transform and opacity only; nothing in calm mode.
+  document.addEventListener("mm:going", function (ev) {
+    var d = ev.detail || {}; if (!d.going || !d.id) return;
+    var b = document.querySelector("[data-mm-going=\"" + String(d.id).replace(/[^\w-]/g, "") + "\"]");
+    if (b) goingCheer(b);
+  });
+  function goingCheer(btn) {
+    if (calm()) return;
+    var r = btn.getBoundingClientRect(), box = document.createElement("span");
+    box.className = "mm-cheer";
+    box.setAttribute("aria-hidden", "true");
+    box.style.left = Math.round(r.left + 18) + "px"; box.style.top = Math.round(r.top - 6) + "px";
+    var dots = "";
+    for (var i = 0; i < 5; i++) dots += "<i style=\"--dx:" + (i * 9 - 18) + "px;animation-delay:" + (i * 50) + "ms\"></i>";
+    box.innerHTML = "<span class=\"mc-m\" data-char=\"m-excited\"></span>" + dots;
+    fillChars(box);
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 950);
+  }
+  // The sheet handle: once per visit, when pop-ups in view happen today, a tiny Mattie peeks over it with the count.
+  var peekDone = false;
+  try { peekDone = !!sessionStorage.getItem("matchamap.peek"); } catch (e) { peekDone = true; }
+  function peekToday() {
+    if (peekDone || wide.matches || !introDone || openKey) return;
+    var grip = $("list-grip"); if (!grip || document.body.classList.contains("show-list")) return;
+    var b = map.getBounds && map.getBounds(), n = 0;
+    if (!b) return;
+    Object.keys(items).forEach(function (k) {
+      var it = items[k];
+      if (it.kind === "e" && it.data && matchesChip(it.data, "today") && liveStatus(it.data) !== "past" && liveStatus(it.data) !== "cancelled" && b.contains(lngLat(it.ll))) n++;
+    });
+    if (!n) return;
+    peekDone = true;
+    try { sessionStorage.setItem("matchamap.peek", "1"); } catch (e) { /* once is enough */ }
+    var p = document.createElement("span");
+    p.className = "mm-peek";
+    p.setAttribute("aria-hidden", "true");
+    p.innerHTML = "<span class=\"mp-m\" data-char=\"m-peek\"></span><span class=\"mp-n\">" + n + " today</span>";
+    fillChars(p);
+    grip.parentNode.appendChild(p);
+    setTimeout(function () { p.classList.add("out"); setTimeout(function () { p.remove(); }, 300); }, 4200);
+  }
+  map.on("idle", function () { if (!peekDone) setTimeout(peekToday, 600); });
+  // Idle: after 25 s with no input, the header Mattie yawns once, then breathes on.
+  var idleT = 0;
+  function idleReset() { clearTimeout(idleT); idleT = setTimeout(idleYawn, 25000); }
+  function idleYawn() {
+    if (calm() || document.hidden || !SYM["m-sleepy"]) return;
+    var cur = hdr.querySelector("svg"); if (!cur) return;
+    var sl = drawChar("m-sleepy", "idle-yawn");
+    hdr.replaceChild(sl, cur);
+    setTimeout(function () { if (sl.parentNode === hdr) hdr.replaceChild(cur, sl); }, 950);
+  }
+  ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (t) { document.addEventListener(t, idleReset, { passive: true, capture: true }); });
+  idleReset();
+
   // ---------- Share to your story (ux/1206) ----------
   // A button beside each pop-up's Share; site/story.js loads on the first tap and draws a 1080x1920 picture from the card.
   function storyHook(root, it) {

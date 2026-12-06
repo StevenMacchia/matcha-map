@@ -887,6 +887,27 @@ body.card-open .frow1 { visibility: hidden; }
 .mf-later { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 700; cursor: pointer; }
 .mf-go:focus-visible, .mf-later:focus-visible { outline: 3px solid var(--focus, var(--deep)); outline-offset: 2px; }
 
+/* I'm going: an excited Mattie hops up off the button, five foam dots rise and fade (about 900 ms) */
+.mm-cheer { position: fixed; z-index: 760; width: 0; height: 0; pointer-events: none; }
+.mc-m { position: absolute; left: -20px; top: -40px; width: 40px; height: 40px; animation: mc-hop .85s var(--spring) both; }
+.mc-m svg { width: 100%; height: 100%; }
+.mm-cheer i { position: absolute; left: -5px; top: -14px; width: 10px; height: 10px; border-radius: 50%; background: var(--foam); border: 1.5px solid var(--edge); opacity: 0; animation: mc-foam .8s ease-out both; }
+@keyframes mc-hop { 0% { transform: translateY(14px) scale(.6); opacity: 0; } 30% { transform: translateY(-16px) scale(1.08, .94); opacity: 1; } 55% { transform: translateY(-4px) scale(.96, 1.04); } 80% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+@keyframes mc-foam { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(var(--dx, 0), -58px) scale(1.1); opacity: 0; } }
+
+/* the sheet handle: a tiny Mattie peeks over it with today's count, once a visit */
+.mm-peek { position: absolute; z-index: 4; right: 72px; top: -30px; display: flex; align-items: flex-end; gap: 4px; pointer-events: none; animation: peek-in .5s var(--spring) both; }
+.mm-peek.out { animation: mf-out2 .3s ease-in both; }
+@keyframes mf-out2 { to { transform: translateY(20px); opacity: 0; } }
+.mp-m { display: block; width: 46px; height: 28px; }
+.mp-m svg { width: 100%; height: 100%; display: block; }
+.mp-n { margin-bottom: 4px; padding: 2px 9px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; white-space: nowrap; }
+@media (min-width: 900px) { .mm-peek { display: none; } }
+
+/* idle: the header Mattie yawns once */
+.ch.idle-yawn { transform-origin: 50% 100%; }
+.ch.idle-yawn .m-yawn { transform-origin: 32px 44.5px; animation: yawn .9s ease-in-out 1 both; }
+
 /* Story: beside Share; Mattie pours while the picture draws */
 .mm-story .ms-m { display: inline-block; width: 22px; height: 22px; vertical-align: -5px; margin-right: 2px; }
 .mm-story .ms-m svg { width: 100%; height: 100%; }
