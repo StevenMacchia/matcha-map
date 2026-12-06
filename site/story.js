@@ -92,7 +92,7 @@
     if (mattie && !art) { var room = cy + ch - 40 - y, m = Math.max(260, Math.min(520, room)); g.drawImage(mattie, W / 2 - m / 2, y + (room - m) / 2, m, m); }
     else if (mattie) g.drawImage(mattie, W / 2 - 120, cy + ch - 110, 240, 240);
     g.fillStyle = C.ink; g.font = "800 72px " + FONT; g.fillText("matchamap.app", W / 2, 1745);
-    g.fillStyle = C.muted; g.font = "700 44px " + FONT; g.fillText("tag @matchamap.app", W / 2, 1815);
+    g.fillStyle = C.muted; g.font = "700 44px " + FONT; g.fillText("tag @matcha.map.app", W / 2, 1815);
     return cv;
   }
   function slug(s) { return String(s || "matcha").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "matcha"; }

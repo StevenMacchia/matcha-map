@@ -62,7 +62,7 @@ function stubs({ records, username = "testbrand", link = LINK, flyer = null, med
     calls.graph.push(url);
     if (u.pathname.endsWith("/me/accounts")) return res({ data: [{ id: "PAGE1", access_token: "PAGE-TOKEN", instagram_business_account: { id: "99" } }] });
     if (u.searchParams.get("fields") === "from,story") { assert.equal(u.searchParams.get("access_token"), "PAGE-TOKEN"); return res({ id: "m", from: { id: "1234567890123456", username }, story: { mention: { link, id: "3500000000000000001" } } }); }
-    if (/mentioned_media/.test(u.searchParams.get("fields") || "")) return res({ mentioned_media: { username: mediaUser, caption: "pop-up with @matchamap.app", media_type: "IMAGE", media_url: "https://scontent.example/x.jpg", timestamp: "2026-12-05T14:00:00+0000", id: "18000000000000222" }, id: "99" });
+    if (/mentioned_media/.test(u.searchParams.get("fields") || "")) return res({ mentioned_media: { username: mediaUser, caption: "pop-up with @matcha.map.app", media_type: "IMAGE", media_url: "https://scontent.example/x.jpg", timestamp: "2026-12-05T14:00:00+0000", id: "18000000000000222" }, id: "99" });
     throw new Error(`unexpected Graph call ${url}`);
   };
   const imageHttp = async (url) => { calls.image++; assert.match(url, /^https:\/\/lookaside\.fbsbx\.com\//); return { ok: true, status: 200, headers: new Map(), arrayBuffer: async () => flyer.buffer.slice(flyer.byteOffset, flyer.byteOffset + flyer.length) }; };

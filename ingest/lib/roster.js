@@ -16,7 +16,7 @@ export const SWEEP_LOG = "data/sweeps/log.md";
 
 export const KINDS = ["brand", "host", "market", "venue", "organizer"];
 export const STATUSES = ["active", "quiet", "unreadable", "dropped", "candidate"];
-// mention, dm, intake and tray: the doors of ingest/mentions.js (docs/STORY-MENTIONS.md): the account tagged @matchamap.app, a flyer of its
+// mention, dm, intake and tray: the doors of ingest/mentions.js (docs/STORY-MENTIONS.md): the account tagged @matcha.map.app, a flyer of its
 // was sent to us by direct message or through the site's form, or a person's story screenshot showed it (the tray).
 export const HOW_FOUND = ["hashtag", "host lineup", "mention", "market page", "own site", "hand", "watch list", "finder", "sweep", "dm", "intake", "tray", "connected"];
 // Channels. Read by --check: ownsite (ingest/lib/sites/ownsites.js), linktree and beacons (sites/linktree.js; linktr.ee's robots.txt shuts

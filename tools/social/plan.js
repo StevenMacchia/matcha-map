@@ -1,4 +1,4 @@
-// node tools/social/plan.js [--date YYYY-MM-DD] [--json]: the day's @matchamap.app posts, chosen from the data.
+// node tools/social/plan.js [--date YYYY-MM-DD] [--json]: the day's @matcha.map.app posts, chosen from the data.
 // The date is the day the posts go out (default tomorrow in America/New_York, since the daily run makes the next day's
 // outbox). 2 to 3 feed posts and 2 to 3 stories, in this order of value: the day's pop-ups in the city with the most,
 // "This weekend in <City>" (posting days Thursday and Friday), a new-shop spotlight, a series reminder, then other

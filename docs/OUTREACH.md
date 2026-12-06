@@ -1,6 +1,6 @@
 # Host outreach kit (Population lane, rung P3, 2026-11-23)
 
-The December 2026 campaign (switch to Creator or Business, tag @matchamap.app) has its own list, messages and status tool: `docs/OUTREACH-2026-12.md`.
+The December 2026 campaign (switch to Creator or Business, tag @matcha.map.app) has its own list, messages and status tool: `docs/OUTREACH-2026-12.md`.
 
 The aim: brands post their own dates to Matcha Map, so the map stops depending on what the open web publishes (which is almost nothing; see `docs/DISCOVERY-YIELD.md`). Sending is Steven's, by hand, from his own accounts. Nothing here messages anyone, and nothing should be bulk-sent or automated.
 

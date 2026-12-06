@@ -1,4 +1,4 @@
-# Daily Instagram posts (@matchamap.app)
+# Daily Instagram posts (@matcha.map.app)
 
 Steven, 2026-11-23: two to three posts and two to three stories every day, repeatable, tagging the brands. This is the machine that makes them. It never posts on its own.
 

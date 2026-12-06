@@ -92,7 +92,7 @@ export const P = {
   how: "Matcha Map collects pop-ups that brands post publicly, on their own sites, in event listings and on Instagram, matches each one to a day and a place, and puts them on one map. Dates come from those posts, so check the post before you go. When a brand has not said where, the page says so instead of guessing.",
   credit: `Every pop-up belongs to its brand: <a href="/brand/amatosweetlover/">amato</a>, Saiko Matcha, <a href="/brand/balancedaf-wellness/">BalancedAF Wellness (Matcha MayFest)</a>, <a href="/brand/framematcha/">Frame Matcha</a>, <a href="/brand/habibtea-raleigh/">HabibTea</a>, <a href="/brand/iriscoffeelab/">Iris Coffee Lab</a>, <a href="/brand/little-house-lattes/">Little House Lattes</a>, <a href="/brand/saikomatchahouse/">Saikō Matcha House</a>.`,
   foot: "Matcha Map is a free map of matcha pop-ups across America. Map data © OpenStreetMap contributors.",
-  follow: `Follow <a href="https://www.instagram.com/matchamap.app/" rel="noopener">@matchamap.app</a> on Instagram for new pop-ups.`,
+  follow: `Follow <a href="https://www.instagram.com/matcha.map.app/" rel="noopener">@matcha.map.app</a> on Instagram for new pop-ups.`,
 };
 export const esc = (s) => String(s).replace(/&(?!amp;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // The page's <head> as generated (meta, canonical, Open Graph); the JSON-LD blocks are unchanged and left out of the mocks for size.
