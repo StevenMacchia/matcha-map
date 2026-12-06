@@ -1391,7 +1391,7 @@
     refocus(back);
   });
 
-  function moveMap(opts, done) {
+  function moveMap(opts, done, walk) {
     var tc = opts.center ? maplibregl.LngLat.convert(opts.center) : null;
     if (tc && outsideUS(tc.lng, tc.lat)) openWorld();
     // Listen first: jumpTo fires moveend before it returns.
@@ -1405,6 +1405,7 @@
       opts.duration = Math.round(Math.min(2000, 650 + 260 * Math.log2(1 + d / 5) + 90 * dz));
       opts.easing = function (t) { var s = t * t * (3 - 2 * t), o = 1 - Math.pow(1 - t, 3); return 0.45 * s + 0.55 * o; };
       map.flyTo(opts);
+      if (walk) mattieWalk(opts.duration); // Near me and a search: a small Mattie walks the bottom edge while the map flies (ux/1206)
       // motion.js draws a short petal trail for a long flight and a puff where it lands (N7).
       if (opts.duration > 900) { announce("fly", { duration: opts.duration }); map.once("moveend", function () { announce("arrive", { center: map.getCenter() }); }); }
     }
@@ -2074,6 +2075,8 @@
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
     el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : "Nothing here yet";
+    // ux/1206: a jump of more than 2 rolls the number (old digits slide up, new slide in); the old one is CSS-only, so the text stays exact
+    if (n && lastListN && Math.abs(n - lastListN) > 2 && !calm()) el.innerHTML = "<span class=\"lc-n\" data-old=\"" + (+lastListN) + "\">" + (+n) + "</span>" + esc(el.textContent.slice(String(n).length));
     lastListN = n;
     document.body.classList.toggle("list-none", !n && !past && !others);
   }
@@ -2221,9 +2224,38 @@
     map.on("moveend", sync);
     sync();
   }
+  // ux/1206: the same small Mattie walks along the bottom edge while the map flies on Near me or a search (m-walk1 and m-walk2
+  // every 180 ms), then hops off when the flight ends. Transform and opacity only; nothing in calm mode.
+  var walkI = 0, walkT = 0;
+  function walkFace(h, n) { var y = h.querySelector(".hop-y"); if (!y) return; y.innerHTML = ""; y.setAttribute("data-char", n); fillChars(h); }
+  function walkEnd() {
+    var h = $("hop"); clearInterval(walkI); clearTimeout(walkT); walkI = 0;
+    if (!h || !h.classList.contains("walk")) return;
+    walkFace(h, "m-excited");
+    h.classList.add("off");
+    walkT = setTimeout(function () { h.hidden = true; h.className = "hop"; h.style.cssText = ""; }, 620);
+  }
+  function mattieWalk(dur) {
+    var h = $("hop"), mp = $("map-panel");
+    if (calm() || !h || !mp || dur < 600) return;
+    clearInterval(walkI); clearTimeout(walkT);
+    var g = $("list-grip"), pr = mp.getBoundingClientRect(), gr = g && g.getBoundingClientRect();
+    var bottom = !wide.matches && gr && gr.top > 0 && gr.top < pr.bottom ? pr.bottom - gr.top + 2 : 10;
+    h.className = "hop walk"; h.hidden = false;
+    h.style.cssText = "bottom:" + Math.round(bottom) + "px;transition:none;transform:translateX(0)";
+    walkFace(h, "m-walk1");
+    var k = 0;
+    walkI = setInterval(function () { walkFace(h, ++k % 2 ? "m-walk2" : "m-walk1"); }, 180);
+    void h.offsetWidth;
+    h.style.transition = "transform " + dur + "ms linear";
+    h.style.transform = "translateX(" + Math.round(Math.min(pr.width, 600) * 0.5) + "px)";
+    map.once("moveend", walkEnd);
+    walkT = setTimeout(walkEnd, dur + 400);
+  }
   function hop() {
     if (calm()) return;
     var h = $("hop");
+    if (h.classList.contains("walk")) return;
     h.hidden = false;
     animOnce(h, "go");
     setTimeout(function () { h.hidden = true; }, 820);
@@ -2373,7 +2405,7 @@
       $("near").setAttribute("aria-pressed", "true");
       if (state.view === "list") setView("map");
       var town = cityNear(state.userLoc);
-      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); nearStrip(); alertsSoon(town); });
+      moveMap({ center: lngLat(state.userLoc), zoom: 10 }, function () { animOnce(el, "ping"); renderList(true); rememberHere("near", town ? town[0] + ", " + town[1] : "near you"); nearStrip(); alertsSoon(town); }, true);
     }, function () {
       oops("No location, no problem. Type a zip or a city.", ["Enter a zip", typeZip]);
     }, { timeout: 10000, maximumAge: 300000 });
@@ -2413,7 +2445,7 @@
     if (state.view === "list") setView("map");
     var opts = { center: lngLat(state.userLoc), zoom: isFinite(zoom) && zoom ? zoom : 10 };
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
-    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); });
+    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); }, true);
   }
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
@@ -2614,6 +2646,7 @@
     fillChars(viewDlg);
     viewOpener = document.activeElement;
     viewDlg.showModal();
+    var vm = viewDlg.querySelector(".vp-m svg"); if (vm) setTimeout(function () { animOnce(vm, "wave"); }, 300); // Mattie waves once as the card appears (ux/1206)
     var usual = viewDlg.querySelector("[data-pick=\"all\"]");
     if (usual) usual.focus();
     viewForce = false;

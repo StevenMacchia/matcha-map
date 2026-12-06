@@ -966,3 +966,17 @@ body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); 
 .pwa-nice .pwa-go { min-height: 44px; padding: 0 20px; border: 0; }
 .pwa-nice .pwa-x { width: auto; height: auto; min-height: 44px; padding: 0 12px; border-radius: var(--pill); font-size: inherit; font-weight: 700; }
 @media (max-width: 640px) { .pwa-bar.pwa-nice { width: calc(100vw - 24px); } .pwa-nice .pwa-msg { font-size: 14.5px; } }
+
+/* ---------- ux/1206 round 2: Mattie moments ---------- */
+/* a small Mattie walks the bottom edge of the map while it flies (Near me, a search), then hops off */
+.hop.walk { top: auto; right: auto; left: 12px; width: 34px; height: 34px; z-index: 502; will-change: transform; }
+.hop.walk.off .hop-y { animation: walk-off .6s var(--spring) forwards; }
+@keyframes walk-off { 0% { transform: none; opacity: 1; } 40% { transform: translateY(-26px) rotate(-10deg); opacity: 1; } 100% { transform: translate(16px, -6px) scale(.6); opacity: 0; } }
+/* the sheet handle's count rolls when it jumps by more than 2: the old number slides up and out, the new one rises in */
+.lc-n { position: relative; display: inline-block; animation: lc-in .42s var(--spring) both; }
+.lc-n::before { content: attr(data-old); position: absolute; left: 0; top: 0; animation: lc-out .42s ease-in both; pointer-events: none; }
+@keyframes lc-in { from { transform: translateY(.7em); } to { transform: none; } }
+@keyframes lc-out { from { transform: translateY(-.7em); opacity: 1; } to { transform: translateY(-1.6em); opacity: 0; } }
+.rm .lc-n::before { content: none; }
+/* dark check (2026-12-06): the strip, nudges, toast and Story pill read well on the dark tokens; the update pill kept to one line */
+.pwa-upd-wrap .pwa-update { white-space: nowrap; }
