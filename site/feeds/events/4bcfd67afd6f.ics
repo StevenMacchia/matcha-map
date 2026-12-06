@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mellobun Cafe x Matte Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4bcfd67afd6f@matchamap-cu7.pages.dev
+DTSTAMP:20261206T133455Z
+LAST-MODIFIED:20261206T133455Z
+DTSTART:20261212T190000Z
+DTEND:20261213T010000Z
+SUMMARY:Mellobun Pop-Up at Makers Mart
+LOCATION:Scottish Rite Center\, 6151 H Street\, Sacramento\, CA
+DESCRIPTION:Mellobun Cafe appears at Makers Mart in Sacramento for a Saturd
+ ay-only pop-up during the 12/12 weekend\, inside the Scottish Rite Center.
+ \nMenu: cookie\, hojicha\nMore: https://matchamap.app/e/4bcfd67afd6f/
+URL:https://matchamap.app/e/4bcfd67afd6f/
+GEO:38.569003;-121.426618
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

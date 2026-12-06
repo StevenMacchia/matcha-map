@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-# Query-string variants of the home, add and alerts pages (?city=, &from=) are links, not pages: Search Console had 1,226 of them crawled as duplicates by 2026-12-06.
 Disallow: /*?city=
 Disallow: /*?*from=
 
