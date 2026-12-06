@@ -913,3 +913,11 @@ body.card-open .frow1 { visibility: hidden; }
 .mm-story .ms-m svg { width: 100%; height: 100%; }
 .mm-story[disabled] { opacity: .8; cursor: progress; }
 .mm-story svg.pouring { transform-origin: 50% 80%; animation: whisk .35s ease-in-out infinite alternate; }
+
+/* the update pill: small and quiet under the search bar, never in the first 10 s, dismissable */
+.pwa-upd-wrap { position: fixed; z-index: 690; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center; gap: 2px;
+  padding: 0 2px 0 0; border-radius: var(--pill); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); animation: fade .3s ease-out both; }
+.pwa-upd-wrap .pwa-update { position: static !important; transform: none; bottom: auto !important; min-height: 36px; padding: 6px 12px; font-size: 13px; font-weight: 700;
+  background: none; color: var(--deep); border: 0; box-shadow: none; max-width: none; }
+.pwa-update-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
+html:not(.upd-ok) .pwa-update, html:not(.upd-ok) .pwa-upd-wrap { visibility: hidden; }

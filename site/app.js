@@ -3331,6 +3331,24 @@
     clearTimeout(showNote.t); showNote.t = setTimeout(function () { n.hidden = true; }, 4000);
   }
 
+  // ---------- the update pill (ux/1206) ----------
+  // site/pwa.js offers "New version, tap to refresh"; here it waits out the first 10 s, sits small under the search bar and can be dismissed.
+  setTimeout(function () { rootEl.classList.add("upd-ok"); }, 10000);
+  (function () {
+    function dress(u) {
+      if (u._x) return; u._x = 1;
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "pwa-update-x"; x.setAttribute("aria-label", "Dismiss update"); x.innerHTML = "&times;";
+      var w = document.createElement("div"); w.className = "pwa-upd-wrap";
+      u.insertAdjacentElement("beforebegin", w); w.appendChild(u); w.appendChild(x);
+      x.addEventListener("click", function () { w.remove(); });
+    }
+    var u0 = document.querySelector(".pwa-update"); if (u0) dress(u0);
+    if (window.MutationObserver) new MutationObserver(function (ms) {
+      ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.classList && n.classList.contains("pwa-update")) dress(n); }); });
+    }).observe(document.body, { childList: true });
+  })();
+
   // Exposed for tests only.
   window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
 })();
