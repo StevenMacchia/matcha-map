@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- d07, city feature as a list: Portland, Oregon. The live map crop sits at 16% opacity on Cream as texture behind the city word and the rows. Map: a real crop of
+     matchamap.app at 45.5125,-122.655 z12.4 taken 2026-12-07 (assets/map-portland.png, 49 pins), not redrawn, only faded as the design doc allows for texture.
+     Rows: every Portland OR row of data/shops.json with tier shop on 2026-12-07, five in all, streets as the data gives them (Southwest/Northeast abbreviated):
+     Junbi Matcha 8007 SE 13th Ave; Mako Matcha Mill 414 SW 13th Ave; Premium Matcha Cafe Maiko 3416 SE Cesar Estrada Chavez Blvd; Project Matcha 555 NE Couch St;
+     Yunomi Matcha 304 NE 28th Ave. Count line from the same file: 36 Portland rows, 5 tier shop, 30 serves (one untiered, not counted).
+     Mattie peeking in the signature. Words on the image: 9 (Matcha shops on the map, Portland, 30 more pour it); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; opacity: .16; }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .city { left: 56px; top: 140px; font-size: 230px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 470px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--ink); padding: 14px 0 16px; }
+  .b { font: 600 48px/1.15 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { font: 500 40px/1.2 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--matcha); white-space: nowrap; }
+  .more { left: 72px; top: 1196px; font-size: 64px; line-height: 1; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-portland.png" alt="">
+  <p class="label kicker" data-blk>Matcha shops on the map</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-peek" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Portland</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Junbi Matcha</span><span class="v">8007 SE 13th Ave</span></div>
+    <div class="row"><span class="b">Mako Matcha Mill</span><span class="v">414 SW 13th Ave</span></div>
+    <div class="row"><span class="b">Premium Matcha Cafe Maiko</span><span class="v">3416 SE Cesar Estrada Chavez Blvd</span></div>
+    <div class="row"><span class="b">Project Matcha</span><span class="v">555 NE Couch St</span></div>
+    <div class="row"><span class="b">Yunomi Matcha</span><span class="v">304 NE 28th Ave</span></div>
+  </div>
+  <p class="disp it more" data-blk>30 more pour it</p>
+</div></body></html>

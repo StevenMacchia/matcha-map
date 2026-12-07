@@ -2,6 +2,91 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261207-whiskd",
+      "format": "story",
+      "design": "s14",
+      "kind": "popup",
+      "date": "2026-12-07",
+      "title": "Story: pop-up today, whisk’d with Oatly, Rose Ave Bakery, Washington DC, Mon 7 Dec",
+      "collab": [
+        "whiskdtea"
+      ],
+      "tag": [
+        "whiskdtea"
+      ],
+      "location": "Rose Ave Bakery, 2633 Connecticut Ave NW, Washington",
+      "alt": "Story on a pale green page laid out like a ticket stub. At the top, Matcha Map with its whisking cup mascot and the label Pop-up today, then whisk’d in large italic and With Oatly. Ruled rows with small green labels: Day, Monday 7 December; Time, 9am to 3pm in large green numerals; Where, Rose Ave Bakery; Street, 2633 Connecticut Ave NW, Washington DC; Check, @whiskdtea first. Under the rows, a wide window of the live map with the whisk’d pin on the bakery.",
+      "caption": "whisk’d is at Rose Ave Bakery today, Monday December 7, 9am–3pm, with Oatly: matcha and a collaboration item, until they run out. 2633 Connecticut Ave NW, Washington DC 20008.\n\nTimes can change, so check @whiskdtea before you go. More pop-ups on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchawashington #washingtonfood #matchalatte #matchatime"
+    },
+    {
+      "id": "story-20261207-cube",
+      "format": "story",
+      "design": "s03",
+      "kind": "new",
+      "date": "2026-12-07",
+      "title": "Story: new on the map, Cube Coffee, Ellicott City MD",
+      "collab": [
+        "cubecoffeemd"
+      ],
+      "tag": [
+        "cubecoffeemd"
+      ],
+      "location": "Cube Coffee, 8492 Baltimore National Pike, Ellicott City",
+      "alt": "Story with Cube Coffee’s own photo across the top two thirds: two iced matcha lattes on a wooden table inside the café, shelves and the counter behind. Below on cream: New on the map, Cube Coffee in large type, Ellicott City, MD in green italic, 8492 Baltimore National Pike, and their hours, Monday to Thursday 8am to 10pm, Friday and Saturday 8am to midnight, Sunday 9am to 10pm. On the right, Matcha Map with its excited cup mascot over a small square of the live map with the Cube Coffee pin at its centre.",
+      "caption": "New on the map: Cube Coffee, 8492 Baltimore National Pike, Suite 106, Ellicott City MD 21043, in the Normandy Shopping Center. Ceremonial matcha on the menu, like the iced vanilla cloud matcha, iced mango matcha and blueberry pancake matcha.\n\nOpen Monday to Thursday 8am–10pm, Friday and Saturday 8am–midnight, Sunday 9am–10pm.\n\nSay hi to @cubecoffeemd. matchamap.app\n\nPhoto: @cubecoffeemd (thecubecoffee.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaellicottcity #ellicottcityfood #cafehopping #shopsmall"
+    },
+    {
+      "id": "post-20261207-lattesyndrome",
+      "format": "post",
+      "design": "p05",
+      "kind": "popup",
+      "date": "2026-12-07",
+      "title": "Pop-up Thursday: Latte Syndrome at Me Va Con, Oakland, Thu 10 Dec",
+      "collab": [
+        "latte_syndrome"
+      ],
+      "tag": [
+        "latte_syndrome"
+      ],
+      "location": "Me Va Con Vietnamese Kitchen, 6101 Telegraph Ave, Oakland",
+      "alt": "Cream page with the time as the hero: 10am and –4pm in two lines of very large green numerals. Under a rule: Latte Syndrome in italic, the label Pop-up Thursday, Thursday 10 Dec on the left and Me Va Con on the right, 6101 Telegraph Ave, Oakland beneath, and Matcha Map with its walking cup mascot at the bottom left.",
+      "caption": "Latte Syndrome sets up on the sidewalk in front of Me Va Con Vietnamese Kitchen this Thursday, December 10, 10am–4pm. 6101 Telegraph Ave, Oakland CA 94609. Matcha and Vietnamese coffee: the strawberry matcha einspanner, banana matcha and caramelized banana matcha are on the list, and they are back the next Thursday, December 17, same time.\n\nTimes can change, so check @latte_syndrome before you go. More pop-ups on matchamap.app\n\n#matcha #matchapopup #matchamap #matchaoakland #oaklandfood #popupshop #icedmatcha"
+    },
+    {
+      "id": "post-20261207-checafe",
+      "format": "post",
+      "design": "p06",
+      "kind": "new",
+      "date": "2026-12-07",
+      "title": "Featured shop: Chè & Café, Minneapolis",
+      "collab": [
+        "checafemn"
+      ],
+      "tag": [
+        "checafemn"
+      ],
+      "location": "Chè & Café, 2743 Nicollet Ave, Minneapolis",
+      "alt": "Pale green page with the street address as the hero: 2743, Nicollet, Ave in three very large upright lines. Above, the label Featured shop. Below, Chè & Café in green italic, Minneapolis, MN on the right, their hours Wed to Mon 11am to 8pm, closed Tue, and Matcha Map with its pouring cup mascot at the bottom right.",
+      "caption": "Chè & Café is new on the map: Vietnamese phin coffee, chè and a whole matcha section on Nicollet Avenue. Try the matcha crème brûlée, matcha pistachio cream or mango matcha latte.\n\n2743 Nicollet Ave, Minneapolis MN 55408. Open Wednesday to Monday 11am–8pm, closed Tuesday.\n\nSay hi to @checafemn. More shops on matchamap.app\n\n#matcha #matchapopup #matchamap #matchaminneapolis #minneapolisfood #matchadrinks #localeats"
+    },
+    {
+      "id": "post-20261207-portland",
+      "format": "post",
+      "design": "d07",
+      "kind": "city",
+      "date": "2026-12-07",
+      "title": "City feature: Portland",
+      "collab": [],
+      "tag": [
+        "junbimatcha",
+        "makomatchamill",
+        "yunomimatcha"
+      ],
+      "location": "Portland, Oregon",
+      "alt": "Cream page with the live map of Portland faded behind as texture. At the top, Matcha shops on the map and Matcha Map with its peeking cup mascot, then Portland in large italic. Five ruled rows, each a shop and its street: Junbi Matcha, 8007 SE 13th Ave; Mako Matcha Mill, 414 SW 13th Ave; Premium Matcha Cafe Maiko, 3416 SE Cesar Estrada Chavez Blvd; Project Matcha, 555 NE Couch St; Yunomi Matcha, 304 NE 28th Ave. At the foot, 30 more pour it in green italic.",
+      "caption": "Portland has five matcha shops on the map and 30 more places that pour it.\n\nJunbi Matcha, 8007 SE 13th Ave\nMako Matcha Mill, 414 SW 13th Ave\nPremium Matcha Cafe Maiko, 3416 SE Cesar Estrada Chavez Blvd\nProject Matcha, 555 NE Couch St\nYunomi Matcha, 304 NE 28th Ave\n\nEvery pin, with hours, on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaportland #portlandfood #matchalover #greentea"
+    },
+    {
       "id": "story-20261206-amato",
       "format": "story",
       "design": "s11",

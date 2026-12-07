@@ -3,6 +3,42 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/cube-photo.jpg",
+      "post": "story-20261207-cube",
+      "what": "Cube Coffee photo: two iced matcha lattes on a wooden table inside the café, shelves and the counter behind (their site image, 750x1000, unaltered; cropped on the page only)",
+      "source": "https://thecubecoffee.com/img/news-matcha-duo.jpg",
+      "page": "https://www.thecubecoffee.com/",
+      "fetched": "2026-12-07",
+      "licence": "Brand’s own promotional image from its site, used to feature the shop; credit ‘Photo: @cubecoffeemd (thecubecoffee.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-dc-roseave-1207.png",
+      "post": "story-20261207-whiskd",
+      "what": "Real crop of matchamap.app at 38.924543,-77.051771 z15.2, app chrome hidden with build.mjs MAP_ONLY, the pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=38.924543,-77.051771,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-07",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-ellicottcity-cube.png",
+      "post": "story-20261207-cube",
+      "what": "Real crop of matchamap.app at 39.285587,-76.80862 z15.2, app chrome hidden with build.mjs MAP_ONLY, the Cube Coffee pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=39.285587,-76.80862,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-07",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/map-portland.png",
+      "post": "post-20261207-portland",
+      "what": "Live map screenshot, Portland OR, 45.5125,-122.655 zoom 12.4, 49 pins, app chrome hidden with build.mjs MAP_ONLY, used at 16% as texture",
+      "source": "https://matchamap.app/?at=45.5125,-122.655,12.4",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-07",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
       "file": "assets/cinsei-photo.jpg",
       "post": "post-20261206-cinsei",
       "what": "Cinsei photo: two people behind the café counter in front of a dark blue tiled wall under the orange mural, one with a manga volume, one with an iced matcha (their site image, 2048x1365, unaltered; cropped on the page only)",
