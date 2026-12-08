@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shop Lavecina pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9b45297b108d@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
+DTSTART:20261212T170000Z
+DTEND:20261212T210000Z
+SUMMARY:XI-VALVA CAFE Pop-Up
+LOCATION:La Vecina\, 628 N Ave\, Los Angeles\, CA
+DESCRIPTION:XI-VALVA CAFE returns to La Vecina for a coffee pop-up on Decem
+ ber 12 as part of the shop’s December pop-up calendar. Serving coffee\, 
+ matcha and more from 9 AM to 1 PM.\nMore: https://matchamap.app/e/9b45297b
+ 108d/
+URL:https://matchamap.app/e/9b45297b108d/
+GEO:33.851439;-118.385289
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

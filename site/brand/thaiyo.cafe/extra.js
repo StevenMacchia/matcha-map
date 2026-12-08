@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"thaiyo.cafe","upcoming":[],"drinks":[],"price":null,"story":"San Diego's Favorite Pop Up Cha-fé🌱 YOUR NEXT THAIYO FIX ⬇️ 📆12/06 📍Matcha Market (2310 Kettner Blvd) ⏰11 AM -3 PM Follow @thaiyoandfriends for more!🫧"});
+mmBrandExtra({"v":1,"brand":"thaiyo.cafe","upcoming":[],"drinks":[],"price":null,"story":"San Diego's Favorite Pop Up Cha-fé🌱 YOUR NEXT THAIYO FIX ⬇️ 📆12/10 📍7612 Linda Vista Rd ⏰10 AM - 3 PM Follow @thaiyoandfriends for more!🫧"});

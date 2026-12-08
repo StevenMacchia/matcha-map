@@ -7,41 +7,9 @@ X-WR-CALNAME:Matcha Map: Portland\, OR
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:b5118a9f017b@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T182131Z
-DTSTART:20261206T180000Z
-DTEND:20261206T230000Z
-SUMMARY:Pearl District Culinary Farmers Market Holiday Edit
-LOCATION:Pearl District Culinary Farmers Market\, 327 NW 10th Ave\, Portlan
- d\, OR 97209\, Portland\, OR
-DESCRIPTION:A matcha and coffee stand at the Sunday holiday edition of the 
- Pearl District farmers market. Grab a matcha to sip while you browse.\nLik
- ely\, not fully confirmed.\nMore: https://matchamap.app/e/b5118a9f017b/
-URL:https://matchamap.app/e/b5118a9f017b/
-GEO:45.525697;-122.681434
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:6106a758e5cf@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T182131Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Sonder Matcha pop-up
-LOCATION:Portland\, OR
-DESCRIPTION:So honored to be making matcha at tuilesfromthecrypt very first
-  pop up at langbaanpdx.\nDetails not confirmed yet. Check the brand's post
-  before you go.\nMore: https://matchamap.app/e/6106a758e5cf/
-URL:https://matchamap.app/e/6106a758e5cf/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:b60fa6d46ec0@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T133455Z
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Tea Loft pop-up at Tea Loft. We
@@ -55,11 +23,11 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4d94d0997726@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T182131Z
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
 DTSTART:20261212T000000Z
 DTEND:20261212T020000Z
-SUMMARY:Tea Loft Community Pop-Up
+SUMMARY:Tea Loft pop-up at Tea Loft. We
 LOCATION:Portland\, OR
 DESCRIPTION:Tea Loft hosts the Saturday session of its December 12–13 com
  munity pop-up\, with local makers and small businesses set up inside the c
@@ -71,8 +39,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ba6a09901f3b@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T133455Z
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Tea Loft pop-up at Tea Loft. We
@@ -86,8 +54,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:b90b2726088e@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T182131Z
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261207T184101Z
 DTSTART:20261213T180000Z
 DTEND:20261213T230000Z
 SUMMARY:Pearl District Culinary Farmers Market Holiday Edit
@@ -103,8 +71,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8596036981a8@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T182131Z
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
 DTSTART:20261231T180000Z
 DTEND:20270101T020000Z
 SUMMARY:Glimpse Matcha pop-up
@@ -114,6 +82,23 @@ DESCRIPTION:Korean and Burmese duo specialty matcha cafe in Portland\, OR\n
 URL:https://matchamap.app/e/8596036981a8/
 GEO:45.526323;-122.681431
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:3dd6471069cd@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Sonder Matcha pop-up
+LOCATION:Portland\, OR
+DESCRIPTION:Unfortunately I won’t be able to make the persimmon matcha fo
+ r this weekends pop ups\, but I am going to bring back my Blueberry Earl G
+ rey flavor that was super popular in the summer but also could…\nMenu: b
+ lueberry\nDetails not confirmed yet. Check the brand's post before you go.
+ \nMore: https://matchamap.app/e/3dd6471069cd/
+URL:https://matchamap.app/e/3dd6471069cd/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

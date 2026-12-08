@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"333.matcha","upcoming":[{"id":"28a4309980a4","day":"Sunday, Dec 6","time":"12–4 PM","place":"Dallas, TX","url":"/e/28a4309980a4/","map":"/?event=28a4309980a4"}],"drinks":[],"price":null,"story":"matcha + espresso for everyone 🍃🫂 powered by @333spacedallas friday, saturday + sunday | 11 to 5 meet us @ 1015 w davis st"});
+mmBrandExtra({"v":1,"brand":"333.matcha","upcoming":[],"drinks":[],"price":null,"story":"matcha + espresso for everyone 🍃🫂 powered by @333spacedallas friday, saturday + sunday | 11 to 5 meet us @ 1015 w davis st"});

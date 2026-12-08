@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:502b4881ad84@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T094903Z
+DTSTART:20261210T233000Z
+DTEND:20261211T023000Z
+SUMMARY:Downtown Dallas\, Inc. pop-up at Dock Local
+LOCATION:Dallas\, TX
+DESCRIPTION:Here’s your Downtown Dallas Weekly Round-Up: December 6–12\
+ nPrice: from $10\nDetails not confirmed yet. Check the brand's post before
+  you go.\nMore: https://matchamap.app/e/502b4881ad84/
+URL:https://matchamap.app/e/502b4881ad84/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

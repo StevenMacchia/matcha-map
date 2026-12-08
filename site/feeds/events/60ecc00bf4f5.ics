@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Body By Lagree Society pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:60ecc00bf4f5@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261207T204901Z
+DTSTART:20261213T180000Z
+DTEND:20261213T220000Z
+SUMMARY:Body By Lagree Society matcha pop-up at Dec 12
+LOCATION:Austin\, TX
+DESCRIPTION:We had the sweetest morning with bblsociety.satx Thank you to e
+ veryone who stopped by\, sipped with us\, and made our morning so special.
+ \nDetails not confirmed yet. Check the brand's post before you go.\nMore: 
+ https://matchamap.app/e/60ecc00bf4f5/
+URL:https://matchamap.app/e/60ecc00bf4f5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

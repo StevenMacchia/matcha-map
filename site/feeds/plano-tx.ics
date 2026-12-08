@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Plano\, TX
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2c0fcb09118a@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T024902Z
+DTSTART:20261212T170000Z
+DTEND:20261212T210000Z
+SUMMARY:Delklab Utd matcha pop-up
+LOCATION:1820 Coit Rd Suite 125\, Plano\, TX
+DESCRIPTION:try out our new winter menu options\, including our CRÈME BRÛ
+ LÉE MATCHA\, made with our housemade crème brûlée syrup and foam at ou
+ r next pop-up THIS SATURDAY FROM 11AM-3PM @ SUPER PLAYER ARCADE\nLikely\, 
+ not fully confirmed.\nMore: https://matchamap.app/e/2c0fcb09118a/
+URL:https://matchamap.app/e/2c0fcb09118a/
+GEO:33.026374;-96.768592
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

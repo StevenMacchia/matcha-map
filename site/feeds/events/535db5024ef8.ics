@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mellobun Cafe x Matte Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:535db5024ef8@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261207T184101Z
+DTSTART:20261227T170000Z
+DTEND:20261227T210000Z
+SUMMARY:Mellobun Pop-Up at Binchoyaki
+LOCATION:Binchoyaki\, 2226 10th St\, Sacramento\, CA
+DESCRIPTION:Mellobun Cafe returns to Binchoyaki in Sacramento for another p
+ op-up.\nMenu: cookie\, hojicha\, pastry\nMore: https://matchamap.app/e/535
+ db5024ef8/
+URL:https://matchamap.app/e/535db5024ef8/
+GEO:38.566437;-121.499585
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

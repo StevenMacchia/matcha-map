@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:615c8f7e0004@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
+DTSTART:20261217T230000Z
+DTEND:20261218T010000Z
+SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+LOCATION:1348 4th St\, Washington\, DC
+DESCRIPTION:From the Vault returns to VVV December 17th! Join us for an int
+ imate\, ticketed designer vintage experience featuring archival pieces fro
+ m the world’s most iconic fashion houses. Tickets linked in bio\nLikely\
+ , not fully confirmed.\nMore: https://matchamap.app/e/615c8f7e0004/
+URL:https://matchamap.app/e/615c8f7e0004/
+GEO:38.910063;-76.998807
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

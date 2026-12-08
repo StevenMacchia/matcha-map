@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-08",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Washington",
+      "tag": "Today",
+      "date": "2026-12-08",
+      "city": "Seattle",
+      "state": "WA",
+      "region": null,
+      "link": "https://matchamap.app/city/wa/seattle/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaseattle",
+        "#seattlefood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Today in Washington: Saintcha Matcha.\n\nMore matcha in Washington: https://matchamap.app/city/wa/seattle/\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:WA",
+        "rows": [
+          {
+            "id": "d147713d3262",
+            "brand": "Saintcha Matcha",
+            "kind": "popup",
+            "sub": "11 am to 3 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Washington",
+        "title": "Today in Washington",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Saintcha Matcha"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-washington",
+      "style": "garden",
+      "image_url": "https://matchamap.app/social/2026-12-08/01-story-location-washington.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Seattle",
+      "tag": "Today",
+      "date": "2026-12-08",
+      "city": "Seattle",
+      "state": "WA",
+      "region": null,
+      "link": "https://matchamap.app/city/wa/seattle/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaseattle",
+        "#seattlefood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Today in Seattle. Saintcha Matcha (@saintcha.co) is popping up in Seattle, WA, today, Tuesday, December 8, 11 am to 3 pm.\n\nOn the menu: pastry.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Seattle on the map: https://matchamap.app/city/wa/seattle/\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "saintcha.co"
+      ],
+      "brands": [
+        "saintcha.co"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:WA",
+        "rows": [
+          {
+            "id": "d147713d3262",
+            "brand": "Saintcha Matcha",
+            "kind": "popup",
+            "sub": "11 am to 3 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Washington",
+        "title": "Today in Washington",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Saintcha Matcha"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "d147713d3262",
+          "brand": "Saintcha Matcha",
+          "handle": "saintcha.co",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Seattle",
+          "state": "WA",
+          "day": "2026-12-08",
+          "time": "11 am to 3 pm",
+          "pour": null,
+          "menu": [
+            "pastry"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-seattle",
+      "style": "garden",
+      "image_url": "https://matchamap.app/social/2026-12-08/02-story-today-seattle.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Carbon Coffee",
+      "tag": "Featured shop",
+      "date": "2026-12-08",
+      "city": "Aurora",
+      "state": "CO",
+      "region": null,
+      "link": "https://matchamap.app/city/co/aurora/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaaurora",
+        "#aurorafood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "Featured: Carbon Coffee (@carboncoffeebar) in Aurora, CO. 12230 E Colfax Ave.\n\nWhat they pour: Matcha & Tea, Matcha Coffee Equipment Drinkware, Rocky's Matcha Houjicha 20G, Rocky’s Matcha.\n\nFind it and more matcha spots in Aurora: https://matchamap.app/city/co/aurora/\n\n#matcha #matchapopup #matchamap #matchaaurora #aurorafood #matchalatte #matchalover\n",
+      "user_tags": [
+        {
+          "username": "carboncoffeebar",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "carboncoffeebar"
+      ],
+      "brands": [
+        "carboncoffeebar"
+      ],
+      "shopId": "brand:web-carbon-coffee-co-aurora-12230-e-colfax-ave-7d86a5",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "CO/aurora",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-carbon-coffee-co-aurora-12230-e-colfax-ave-7d86a5",
+        "name": "Carbon Coffee",
+        "handle": "carboncoffeebar",
+        "city": "Aurora",
+        "state": "CO",
+        "address": "12230 E Colfax Ave",
+        "drinks": [
+          "Matcha & Tea",
+          "Rocky's Matcha Houjicha 20G",
+          "All Matcha",
+          "Rocky’s Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha & Tea",
+              "plain": false
+            },
+            {
+              "name": "Matcha Coffee Equipment Drinkware",
+              "plain": false
+            },
+            {
+              "name": "Rocky's Matcha Houjicha 20G",
+              "plain": false
+            },
+            {
+              "name": "Rocky’s Matcha",
+              "plain": false
+            }
+          ],
+          "more": 0
+        },
+        "tier": "shop",
+        "seen": "2026-12-03"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-carbon-coffee",
+      "style": "confetti",
+      "image_url": "https://matchamap.app/social/2026-12-08/03-feed-featured-shop-carbon-coffee.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in North Carolina",
+      "tag": "New on the map",
+      "date": "2026-12-08",
+      "city": "Charlotte",
+      "state": "NC",
+      "region": null,
+      "link": "https://matchamap.app/city/nc/charlotte/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchacharlotte",
+        "#charlottefood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New in North Carolina: Gotcha Matcha & Espresso Three Wells Fargo.\n\nMore matcha in North Carolina: https://matchamap.app/city/nc/charlotte/\n\n#matcha #matchapopup #matchamap #matchacharlotte #charlottefood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:NC",
+        "rows": [
+          {
+            "id": "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+            "brand": "Gotcha Matcha & Espresso Three Wells Fargo",
+            "kind": "cafe",
+            "sub": "Charlotte, NC",
+            "drinks": []
+          }
+        ],
+        "place": "North Carolina",
+        "title": "New in North Carolina",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Gotcha Matcha & Espresso Three Wells Fargo"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-north-carolina",
+      "style": "washi",
+      "image_url": "https://matchamap.app/social/2026-12-08/04-story-location-north-carolina.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Gotcha Matcha & Espresso Three Wells Fargo",
+      "tag": "New on the map",
+      "date": "2026-12-08",
+      "city": "Charlotte",
+      "state": "NC",
+      "region": null,
+      "link": "https://matchamap.app/city/nc/charlotte/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchacharlotte",
+        "#charlottefood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "New on the map: Gotcha Matcha & Espresso Three Wells Fargo (@gotchamatchaclt) in Charlotte, NC. 401 S Tryon Street Suite 140.\n\nMatcha on the menu: Gotcha Matcha Latte, Matcha Soda, Matcha Strawberry Lemonade, Pina Colada Matcha.\n\nFind it and more matcha spots in Charlotte: https://matchamap.app/city/nc/charlotte/\n\n#matcha #matchapopup #matchamap #matchacharlotte #charlottefood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [
+        "gotchamatchaclt"
+      ],
+      "brands": [
+        "gotchamatchaclt"
+      ],
+      "shopId": "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+      "group": {
+        "key": "s:NC",
+        "rows": [
+          {
+            "id": "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+            "brand": "Gotcha Matcha & Espresso Three Wells Fargo",
+            "kind": "cafe",
+            "sub": "Charlotte, NC",
+            "drinks": []
+          }
+        ],
+        "place": "North Carolina",
+        "title": "New in North Carolina",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Gotcha Matcha & Espresso Three Wells Fargo"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+        "name": "Gotcha Matcha & Espresso Three Wells Fargo",
+        "handle": "gotchamatchaclt",
+        "city": "Charlotte",
+        "state": "NC",
+        "address": "401 S Tryon Street Suite 140",
+        "drinks": [
+          "Gotcha Matcha Latte",
+          "Matcha Soda",
+          "Matcha Strawberry Lemonade",
+          "Pina Colada Matcha"
+        ],
+        "pour": {
+          "items": [],
+          "more": 0
+        },
+        "tier": "shop",
+        "seen": "2026-12-01"
+      },
+      "n": "05",
+      "name": "05-story-shop-gotcha-matcha-espresso-three-wells-fargo",
+      "style": "washi",
+      "image_url": "https://matchamap.app/social/2026-12-08/05-story-shop-gotcha-matcha-espresso-three-wells-fargo.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "caffeine.depot",
+      "carboncoffeebar",
+      "gotchamatchaclt",
+      "match_a_chicago",
+      "saintcha.co",
+      "thematchaduo"
+    ],
+    "shops": [
+      "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+      "brand:web-carbon-coffee-co-aurora-12230-e-colfax-ave-7d86a5"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "confetti"
+      ],
+      "story": [
+        "garden",
+        "washi"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-carbon-coffee-co-aurora-12230-e-colfax-ave-7d86a5",
+      "metro": "CO/aurora",
+      "city": null
+    }
+  }
+}

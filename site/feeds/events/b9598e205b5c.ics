@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ritual Grounds pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b9598e205b5c@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Ritual Grounds pop-up
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:THE FAIREST MENU OF ALL\nMenu: latte\, cold foam\, einspanner\,
+  ube\, cherry\, chocolate\nDetails not confirmed yet. Check the brand's po
+ st before you go.\nMore: https://matchamap.app/e/b9598e205b5c/
+URL:https://matchamap.app/e/b9598e205b5c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

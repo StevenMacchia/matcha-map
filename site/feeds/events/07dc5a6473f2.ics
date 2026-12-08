@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Espresso pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:07dc5a6473f2@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Espresso matcha pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Saturdays in PB look like this. Matcha\, espresso\, good people
+  and the occasional very good dog. Who's coming this weekend?\nDetails not
+  confirmed yet. Check the brand's post before you go.\nMore: https://match
+ amap.app/e/07dc5a6473f2/
+URL:https://matchamap.app/e/07dc5a6473f2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

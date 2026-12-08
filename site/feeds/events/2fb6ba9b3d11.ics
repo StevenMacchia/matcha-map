@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shop Lavecina pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2fb6ba9b3d11@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
+DTSTART:20261220T170000Z
+DTEND:20261220T210000Z
+SUMMARY:Xi Valva Coffee Pop-Up
+LOCATION:La Vecina\, 628 N Ave\, Los Angeles\, CA
+DESCRIPTION:Xi Valva closes out its December run at La Vecina in Highland P
+ ark with the last of three pop-up dates\, serving coffee\, matcha and more
+  from 9 AM to 1 PM.\nMore: https://matchamap.app/e/2fb6ba9b3d11/
+URL:https://matchamap.app/e/2fb6ba9b3d11/
+GEO:33.851439;-118.385289
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

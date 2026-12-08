@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:FOLAKE Coffee + Matcha Cart pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0792e47b033a@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
+DTSTART:20261209T045900Z
+DTEND:20261209T065900Z
+SUMMARY:FOLAKE Coffee + Matcha Cart pop-up
+LOCATION:Washington\, DC
+DESCRIPTION:Not your ordinary holiday sweetness.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/079
+ 2e47b033a/
+URL:https://matchamap.app/e/0792e47b033a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

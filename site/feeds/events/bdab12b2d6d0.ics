@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Colbo Nyc pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bdab12b2d6d0@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T034902Z
+DTSTART:20261212T160000Z
+DTEND:20261213T000000Z
+SUMMARY:with tea launch at colbo
+LOCATION:colbo\, 51 Orchard Street\, New York\, NY
+DESCRIPTION:The colbo space hosts a holiday weekend celebrating the launch 
+ of 'with tea.' The cafe hosts \, serving a selection of herbal teas\, matc
+ ha and cookies by Books are available for purchase along with…\nMenu: co
+ okie\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/bdab12b
+ 2d6d0/
+URL:https://matchamap.app/e/bdab12b2d6d0/
+GEO:40.716549;-73.991225
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

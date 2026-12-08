@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Blue Rooster Art Supplies pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:82f44060490f@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Blue Rooster Art Supplies pop-up
+LOCATION:Los Angeles\, CA
+DESCRIPTION:Starting the weekend of our Holiday Sale December 5th\, cozysco
+ ffee will be popping-up at our PASADENA location from 10AM-4PM.\nDetails n
+ ot confirmed yet. Check the brand's post before you go.\nMore: https://mat
+ chamap.app/e/82f44060490f/
+URL:https://matchamap.app/e/82f44060490f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

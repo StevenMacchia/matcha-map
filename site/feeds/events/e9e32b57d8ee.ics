@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jiaren Cafe: Coffee\, Boba & Events pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e9e32b57d8ee@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T094903Z
+DTSTART:20261231T170000Z
+DTEND:20261231T220000Z
+SUMMARY:Jiaren Cafe: Coffee\, Boba & Events pop-up
+LOCATION:San Francisco\, CA
+DESCRIPTION:A little change to our holiday hours!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/e9
+ e32b57d8ee/
+URL:https://matchamap.app/e/e9e32b57d8ee/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

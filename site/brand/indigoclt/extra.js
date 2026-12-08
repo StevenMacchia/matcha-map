@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"indigoclt","upcoming":[],"drinks":[{"slug":"latte","name":"Latte","art":"/art/drinks/latte.svg"}],"price":null,"story":"@indigo4thward @indigoclt Curating delicious experiences one pour at a time. 644 N Church St Charlotte NC 28202"});

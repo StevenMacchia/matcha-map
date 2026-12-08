@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:After School Coffee House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5be8602af0f9@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T004902Z
+DTSTART:20261219T160000Z
+DTEND:20261219T200000Z
+SUMMARY:Matcha & Coffee Pop-Up
+LOCATION:Arlington\, VA
+DESCRIPTION:Gallery Matcha and After School Coffeehouse join for a one-day 
+ matcha and coffee pop-up at alas eius. Drinks are served from 11 a.m. to 3
+  p.m.\nDetails not confirmed yet. Check the brand's post before you go.\nM
+ ore: https://matchamap.app/e/5be8602af0f9/
+URL:https://matchamap.app/e/5be8602af0f9/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

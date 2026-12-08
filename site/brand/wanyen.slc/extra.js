@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"wanyen.slc","upcoming":[],"drinks":[],"price":null,"story":"Your new fav Asian inspired Ice cream & Dessert Cafe Mon-Tues: Closed Wed-Thurs, Sun: 12–9:00PM Fri-Sat: 12–10:00PM 📍378 W Broadway Salt Lake City, UT"});
+mmBrandExtra(null);

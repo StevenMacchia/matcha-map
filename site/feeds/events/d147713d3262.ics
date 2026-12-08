@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saintcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d147713d3262@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T094903Z
+DTSTART:20261208T190000Z
+DTEND:20261208T230000Z
+SUMMARY:Saintcha Matcha pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Celebrate the season with your favorite matcha\, delightful pas
+ tries\, and enchanting floral creations\nMenu: pastry\nDetails not confirm
+ ed yet. Check the brand's post before you go.\nMore: https://matchamap.app
+ /e/d147713d3262/
+URL:https://matchamap.app/e/d147713d3262/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

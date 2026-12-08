@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LEEV Matcha Atelier pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:aad2f6ff0863@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T094903Z
+DTSTART:20261213T223000Z
+DTEND:20261214T003000Z
+SUMMARY:LEEV Matcha Atelier pop-up at LEEV
+LOCATION:Las Vegas\, NV
+DESCRIPTION:So many of you have been messaging us asking for another matcha
+  class—thank you for loving The Art of Matcha!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/aa
+ d2f6ff0863/
+URL:https://matchamap.app/e/aad2f6ff0863/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

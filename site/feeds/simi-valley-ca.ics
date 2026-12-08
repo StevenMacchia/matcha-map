@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Simi Valley\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:99dec7554535@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART:20261212T210000Z
+DTEND:20261213T010000Z
+SUMMARY:Cafemanatcha matcha pop-up
+LOCATION:Simi Valley\, CA
+DESCRIPTION:matcha popup at the open book in simi on saturday\, make sure t
+ o stop by! :)\nDetails not confirmed yet. Check the brand's post before yo
+ u go.\nMore: https://matchamap.app/e/99dec7554535/
+URL:https://matchamap.app/e/99dec7554535/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

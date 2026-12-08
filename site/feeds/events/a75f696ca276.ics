@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Prosperitea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a75f696ca276@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Prosperitea pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Come on by one of our popups this week to give our new Osmanthu
+ s Oolong syrup a try!\nMenu: hojicha latte\, banana\, milk tea\, strawberr
+ y\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
+  https://matchamap.app/e/a75f696ca276/
+URL:https://matchamap.app/e/a75f696ca276/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

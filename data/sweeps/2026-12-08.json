@@ -1,0 +1,128 @@
+{
+ "date": "2026-12-08",
+ "runs": [
+  {
+   "at": "2026-12-08 06:39 ET",
+   "file": "2026-12-08-apply.json",
+   "metros": [
+    "triangle",
+    "new-york",
+    "los-angeles",
+    "chicago",
+    "dallas",
+    "houston"
+   ],
+   "checked": 34,
+   "newAccounts": 3,
+   "candidates": 3,
+   "written": 1,
+   "merged": 0,
+   "reproved": 1,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "matchadna",
+     "grandteaimports",
+     "thedangspot"
+    ],
+    "updated": [
+     "matcha-reserve",
+     "wild-orchard",
+     "wmatcha-club-new-york",
+     "midorimatcha"
+    ],
+    "checked": [
+     "matchadna",
+     "grandteaimports",
+     "matcha-reserve",
+     "wild-orchard",
+     "wmatcha-club-new-york",
+     "midorimatcha",
+     "thedangspot"
+    ],
+    "placeholders": [
+     {
+      "from": "matcha-dna",
+      "into": "matchadna",
+      "by": "handle"
+     },
+     {
+      "from": "midori-matcha",
+      "into": "midorimatcha",
+      "by": "handle"
+     },
+     {
+      "from": "the-dang-spot",
+      "into": "thedangspot",
+      "by": "handle"
+     }
+    ]
+   },
+   "watchlist_candidates": [
+    "matchadna",
+    "grandteaimports",
+    "thedangspot"
+   ],
+   "events": [
+    {
+     "brand": "Homecoming Matcha",
+     "title": "Chinatown Holiday Market",
+     "start": "2026-12-11T12:00:00-05:00",
+     "end": "2026-12-11T20:00:00-05:00",
+     "venue": "Welcome to Chinatown Hub",
+     "address": "115 Bowery",
+     "city": "New York",
+     "state": "NY",
+     "source_url": "https://ma.to/event/chinatown-holiday-market-2026-11-dec-2026",
+     "quote": "Friday, 11 December / 12:00–20:00 / 115 Bowery, New York, NY",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/chinatown-holiday-market-2026-11-dec-2026",
+     "id": "c3ca0256c470",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Dallas Matcha Club x La Maison Bleue",
+     "handle": "dallasmatcha",
+     "title": "DMC x La Maison Bleue Matcha Winter Market",
+     "start": "2026-12-13T11:00:00-06:00",
+     "end": "2026-12-13T15:00:00-06:00",
+     "venue": "La Maison Bleue (LMB Cafe)",
+     "address": "2700 Old Denton Rd Unit 112",
+     "city": "Carrollton",
+     "state": "TX",
+     "source_url": "https://luma.com/i02wvgov",
+     "quote": "DMC x La Maison Bleue Matcha Winter Market | Sunday, December 13th 11:00 AM - 3:00 PM | La Maison Bleue (LMB Cafe) 2700 Old Denton Rd Unit 112, Carrollton, TX 75007 | a lineup of local vendors, festive treats, matcha, and fun for everyone",
+     "validated_by": "sweep",
+     "validated_from": "https://api.lu.ma/ics/get?entity=calendar&id=cal-sxBvK5vLkXMIU9z",
+     "id": "88ebbf99b672",
+     "result": "reproved",
+     "why": "note from https://api.lu.ma/ics/get?entity=calendar&id=cal-sxBvK5vLkXMIU9z",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: The three no-channel rows (balancedaf-wellness, little-house-lattes, matcha-matchi): fresh searches by name found no own site, ICS, market page or handle for any of them.",
+    "triangle: No dated matcha pop-up in the Triangle for Dec 8-20 found: searches surfaced only an Eventbrite Chapel Hill listing (Dec 6, Yujo Matcha at Center of Order and Experimentation, year not shown, already past) and LittleFoot Matcha's move to 228 Fayetteville St (tentatively Dec 29), neither a pop-up in window. Holiday market vendor lists and Mazay ka Matcha's December schedule (Instagram only) not readable.",
+    "new-york: Instagram handles unproved for Homecoming Matcha, Matcha Reserve, Wild Orchard, WMatcha Club, Dream Tea NYC; craftmap Dream Tea pages 429'd so the two Dream Tea events need a re-read",
+    "new-york: No Brooklyn Flea, Smorgasburg, Artists & Fleas, Bryant Park or Grand Central vendor list naming matcha was found; ma.to/events/new-york had no matcha events Dec 8-20",
+    "los-angeles: No dated matcha pop-ups found for LA 12-08..12-20; ma.to midorimatcha shows none; KOLLAB Matcha-Con page is a past event and its Luma calendar showed no upcoming events",
+    "los-angeles: buji-bevs, josun-matcha, addventures-matcha-meetup: no handle or channel found via search; Smorgasburg LA calendar and vendor list not read (redirected to smorgasburg.com/calendar)",
+    "chicago: No dated matcha pop-up Dec 8-20 found for Chicago; ma.to/events/chicago showed no matcha events and ma.to/venue/match_a_chicago says 'No dates announced right now'",
+    "chicago: hawa-cafe, hyiro-matcha, homebody.chi, matchamootea: no own site or channel found (hyiro and matchamootea return nothing in search); chicagomatchaclub crowdwork page shows 'No shows found'",
+    "chicago: Christkindlmarket vendor map not published; Wicker Park Merry Makers (Dec 12-13) and Randolph Street Market (Dec 12) have no vendor lists readable",
+    "dallas: No handles found via search for elvn-matcha, mo-matcha-dallas, natures-press, unity-matcha, bonsai-dallas (roster has bonsai.dtx), koicha (search tool does not return Instagram profiles; no own sites found)",
+    "dallas: No vendor names published for the Dec 13 winter market; ma.to Dallas page showed no matcha events for Dec 8",
+    "houston: No dated matcha pop-ups found Dec 8-20; ma.to/events/houston showed no matcha events; himoricafe.htx ma.to page says no dates announced (last: Sun 6 Dec Himori x Dore holiday pop-up)",
+    "houston: No channels found for ahrymatcha, matchee-houston, umami.matchahtx (searches returned nothing; ma.to/venue/ahrymatcha is 404)",
+    "new-york: Dream Tea NYC holiday stints (Columbus Circle Dec 1-31, Time Out Market Dumbo Dec 14-20) seen only in a search summary; thecraftmap.com pages returned 429, so not written.",
+    "new-york: Homecoming Matcha (Chinatown Holiday Market lineup) has no proved handle.",
+    "chicago: Nichi Matcha (South Loop, Friday pop-up per a Time Out search summary) has no proved handle.",
+    "houston: Pour Decisions Craft (Heights craft beer, matcha and coffee shop, Community Impact snippet) has no proved handle."
+   ]
+  }
+ ]
+}

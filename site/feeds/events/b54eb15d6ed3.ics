@@ -8,17 +8,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:b54eb15d6ed3@matchamap-cu7.pages.dev
-DTSTAMP:20261206T182131Z
-LAST-MODIFIED:20261206T133455Z
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T094903Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:J O Y  F L O W E R  P O T pop-up at Joy Flower Pot
-LOCATION:New York\, NY
-DESCRIPTION:December at Joy Flower Pot for your review\nMenu: cake\nDetails
-  not confirmed yet. Check the brand's post before you go.\nMore: https://m
- atchamap.app/e/b54eb15d6ed3/
+LOCATION:Joy Flower Pot\, 713 Lorimer Street\, New York\, NY
+DESCRIPTION:December at Joy Flower Pot for your review\nMenu: cake\nLikely\
+ , not fully confirmed.\nMore: https://matchamap.app/e/b54eb15d6ed3/
 URL:https://matchamap.app/e/b54eb15d6ed3/
-STATUS:TENTATIVE
+GEO:40.718158;-73.950215
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

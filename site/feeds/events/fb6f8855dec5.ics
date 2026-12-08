@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Musteatinmycity pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fb6f8855dec5@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Musteatinmycity matcha pop-up
+LOCATION:Washington DC\, DC
+DESCRIPTION:Menu drop for 12/13 DC Bound Vintage Market! Come enjoy our new
+  holiday specials this Sunday\nMenu: biscoff banana pudding\, ube crush\, 
+ signature matcha latte\nDetails not confirmed yet. Check the brand's post 
+ before you go.\nMore: https://matchamap.app/e/fb6f8855dec5/
+URL:https://matchamap.app/e/fb6f8855dec5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

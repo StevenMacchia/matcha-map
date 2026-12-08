@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Kannapolis\, NC
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:158b46512c8b@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Concord matcha pop-up
+LOCATION:Kannapolis\, NC
+DESCRIPTION:last chance this saturday in kannapolis + sunday in waxhaw we h
+ ope to see you!\nDetails not confirmed yet. Check the brand's post before 
+ you go.\nMore: https://matchamap.app/e/158b46512c8b/
+URL:https://matchamap.app/e/158b46512c8b/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:ef15f09805a4@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Concord matcha pop-up
+LOCATION:Kannapolis\, NC
+DESCRIPTION:last chance this saturday in kannapolis + sunday in waxhaw we h
+ ope to see you!\nDetails not confirmed yet. Check the brand's post before 
+ you go.\nMore: https://matchamap.app/e/ef15f09805a4/
+URL:https://matchamap.app/e/ef15f09805a4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

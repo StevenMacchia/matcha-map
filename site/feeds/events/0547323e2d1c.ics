@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Uncertified Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0547323e2d1c@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T084902Z
+DTSTART:20261220T150000Z
+DTEND:20261220T200000Z
+SUMMARY:Uncertified Cafe matcha pop-up
+LOCATION:Newport News\, VA
+DESCRIPTION:Grab these caffeinated favorites while you can\nMenu: gingerbre
+ ad chai\, xmas cookie matcha\nDetails not confirmed yet. Check the brand's
+  post before you go.\nMore: https://matchamap.app/e/0547323e2d1c/
+URL:https://matchamap.app/e/0547323e2d1c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

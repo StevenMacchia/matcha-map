@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Magic pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9003889a03d0@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261207T144902Z
+DTSTART:20261219T160000Z
+DTEND:20261219T210000Z
+SUMMARY:Magic matcha pop-up at Blooms Market
+LOCATION:Atlanta\, GA
+DESCRIPTION:a little holiday magic is blooming!\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/9003
+ 889a03d0/
+URL:https://matchamap.app/e/9003889a03d0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Hometeam pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:155555fb67f8@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T094903Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:The Hometeam pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:A classic detail done right. This release brings back the embro
+ idered “23” on the heel\, a taller patent leather mudguard\, and Jumpm
+ an Jam branding on the tongue.\nDetails not confirmed yet. Check the brand
+ 's post before you go.\nMore: https://matchamap.app/e/155555fb67f8/
+URL:https://matchamap.app/e/155555fb67f8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

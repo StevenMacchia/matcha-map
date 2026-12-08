@@ -494,5 +494,39 @@
         "neon"
       ]
     }
+  },
+  "2026-12-08": {
+    "brands": [
+      "caffeine.depot",
+      "carboncoffeebar",
+      "gotchamatchaclt",
+      "match_a_chicago",
+      "saintcha.co",
+      "thematchaduo"
+    ],
+    "shops": [
+      "brand:web-gotcha-matcha-espresso-three-wells-fargo-nc-ch-568ce3",
+      "brand:web-carbon-coffee-co-aurora-12230-e-colfax-ave-7d86a5"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-carbon-coffee-co-aurora-12230-e-colfax-ave-7d86a5",
+      "metro": "CO/aurora",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "confetti"
+      ],
+      "story": [
+        "garden",
+        "washi"
+      ]
+    }
   }
 }

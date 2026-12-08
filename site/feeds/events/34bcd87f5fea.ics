@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Provenance 2524 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:34bcd87f5fea@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261207T204901Z
+DTSTART:20261212T170000Z
+DTEND:20261212T200000Z
+SUMMARY:Provenance 2524 matcha pop-up at Provenance
+LOCATION:Shreveport\, LA
+DESCRIPTION:Join us in celebrating provenance2524 grand opening next Saturd
+ ay\, December 12th from 11am to 2pm\nMenu: cookie\, lavender\nDetails not 
+ confirmed yet. Check the brand's post before you go.\nMore: https://matcha
+ map.app/e/34bcd87f5fea/
+URL:https://matchamap.app/e/34bcd87f5fea/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shop Lavecina pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f0cc3ffe192e@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
+DTSTART:20261213T170000Z
+DTEND:20261213T210000Z
+SUMMARY:Shop Lavecina pop-up at Neighborhood Shop
+LOCATION:Neighborhood Shop\, Los Angeles\, CA
+DESCRIPTION:We’re finishing the year with a great lineup to start your mo
+ rnings.\nDetails not confirmed yet. Check the brand's post before you go.\
+ nMore: https://matchamap.app/e/f0cc3ffe192e/
+URL:https://matchamap.app/e/f0cc3ffe192e/
+GEO:33.959572;-118.448188
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

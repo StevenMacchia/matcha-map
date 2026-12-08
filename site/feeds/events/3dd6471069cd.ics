@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sonder Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3dd6471069cd@matchamap-cu7.pages.dev
+DTSTAMP:20261208T113917Z
+LAST-MODIFIED:20261208T074902Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Sonder Matcha pop-up
+LOCATION:Portland\, OR
+DESCRIPTION:Unfortunately I won’t be able to make the persimmon matcha fo
+ r this weekends pop ups\, but I am going to bring back my Blueberry Earl G
+ rey flavor that was super popular in the summer but also could…\nMenu: b
+ lueberry\nDetails not confirmed yet. Check the brand's post before you go.
+ \nMore: https://matchamap.app/e/3dd6471069cd/
+URL:https://matchamap.app/e/3dd6471069cd/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

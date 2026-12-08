@@ -1,0 +1,88 @@
+{
+ "date": "2026-12-07",
+ "runs": [
+  {
+   "at": "2026-12-07 06:39 ET",
+   "file": "2026-12-07-apply.json",
+   "metros": [
+    "triangle",
+    "charlotte",
+    "baltimore",
+    "st-louis",
+    "san-antonio",
+    "austin"
+   ],
+   "checked": 24,
+   "newAccounts": 1,
+   "candidates": 2,
+   "written": 0,
+   "merged": 0,
+   "reproved": 1,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "saintmatchacafe"
+    ],
+    "updated": [
+     "moment.of.tea"
+    ],
+    "checked": [
+     "saintmatchacafe",
+     "moment.of.tea"
+    ],
+    "placeholders": [
+     {
+      "from": "saint-matcha-cafe",
+      "into": "saintmatchacafe",
+      "by": "handle"
+     }
+    ]
+   },
+   "watchlist_candidates": [
+    "saintmatchacafe",
+    "honeymoonspiritlounge"
+   ],
+   "events": [
+    {
+     "brand": "Crème Coffee & Social",
+     "handle": "cremesatx",
+     "title": "Mats & Matcha",
+     "start": "2026-12-19T00:00:00-06:00",
+     "end": "2026-12-19T00:00:00-06:00",
+     "venue": "The Creamery District",
+     "address": "875 E Ashby Pl",
+     "city": "San Antonio",
+     "state": "TX",
+     "source_url": "https://ma.to/event/mats-matcha-19-dec-2026",
+     "quote": "Mats & Matcha · Saturday, 19 December · The Creamery District · 875 E Ashby Pl, San Antonio, TX",
+     "notes": "pilates class by Pilates Platinum, $15 ticket includes matcha, every third Saturday (page description); no time printed; quote joins the page lines as printed",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/mats-matcha-19-dec-2026",
+     "id": "4e2f68e7aabd",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/mats-matcha-19-dec-2026; filled end",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: The three no-channel placeholders (balancedaf-wellness, little-house-lattes, matcha-matchi): searches found no own site, ICS or handle for any.",
+    "triangle: No matcha pop-up event Dec 7-20 found; ma.to/events/raleigh printed only Dec 7 events (none matcha); ma.to/events/durham returned 404; amato (ma.to/venue/amatosweetlover) says no dates announced; holiday market vendor lists not read.",
+    "charlotte: No matcha vendor named on any Charlotte December market page read: Makers Market CLT lists Dec 8, 12, 13, 18, 19, 20 events but no vendor names (vendor hub makersmarketclt.com/vendor-hub not read); Mistletoe Market at Camp North End is on ma.to Charlotte for Dec 7 with no vendor list found (campnorthend.com/events fetch returned unrelated content).",
+    "charlotte: No Instagram handle provable for jyuuni-matcha or brue-coffee-charlotte; ma.to Charlotte page showed no matcha events on 2026-12-07. Other markets seen in search only (no vendor lists): Charlotte Holiday Artisan Market Dec 11-13, Olde Mecklenburg Christmas Market Dec 11-13, POP.culture/Miracle on 26th Dec 19-20 at Urban District Market.",
+    "baltimore: Aura & Lattes has no proved Instagram handle, site or ICS; Banner gives only 'follow on Instagram'",
+    "baltimore: No matcha vendor named on any Dec 7-20 Baltimore holiday market page read: Station North Holiday Market (Dec 12, drinks: Babe Beans, Blueprint Sweet Tea, Doppio, Milloh), Christmas Village vendor list (only True Honey Teas), ma.to/events/baltimore (13 events Dec 7, none matcha)",
+    "st-louis: airamatchastudio: web search found no site, Luma, or ma.to page",
+    "st-louis: ma.to/events/st-louis returned 404",
+    "st-louis: No matcha vendor named in any St. Louis holiday market page found for Dec 7-20 (21c Dec 12 market and Merry Makers list no matcha)",
+    "san-antonio: No channel found for saintcloudmatcha (search returns nothing for the name; only a TikTok source on file)",
+    "san-antonio: Roster row 'stickers' looks like junk (hashtag find, Graph 400, lng -122.3 not Texas); no channel exists, suggest dropping",
+    "san-antonio: Hemisfair Holidays (Dec 5,6,12,13,19,20) and Pearl night markets (Dec 9,16) publish no vendor lists naming matcha vendors; ma.to/events/san-antonio showed only Dec 7 events, none matcha",
+    "austin: No handle or site found for chai-and-cha (Daily Texan article thedailytexan.com/2026/07/16/whisked-with-chai-cha/ names founders Tarnoor Kaur and Linda Nguyen, not read for a handle), horai-and-co, or mori-matcha (Axios/CBS say schedule is in its Instagram bio, no handle printed).",
+    "austin: No matcha vendor lineups for Dec 7-20 found: thefrontmarket.com/lineups and /popups list nothing for December; ma.to/events/austin showed only 7 Dec listings with no matcha; Mueller vendor page lists Central Matcha only with no dates; Zach Holiday Market (Dec 12, 19), East Austin Holiday Market, HoliGAY, Violet Crown market Dec 12 had no vendor lists read.",
+    "candidates held back (no handle proved, or already on the roster): framematcha, iriscoffeelab, trianglepopup, jyuuni-matcha, brue-coffee-charlotte, aura-and-lattes, theequitea, honeycoffeematcha, springdalegeneral, matcha yall"
+   ]
+  }
+ ]
+}
