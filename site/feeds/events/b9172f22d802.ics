@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:FUJIYA HAWAIʻI | MOCHI in HONOLULU 🍡 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b9172f22d802@matchamap-cu7.pages.dev
+DTSTAMP:20261208T184607Z
+LAST-MODIFIED:20261208T184607Z
+DTSTART:20261223T190000Z
+DTEND:20261224T030000Z
+SUMMARY:FUJIYA HAWAIʻI | MOCHI in HONOLULU 🍡 pop-up
+LOCATION:Honolulu\, HI
+DESCRIPTION:Make it a Mochi Christmas!\nMenu: chocolate\, brownie\, black s
+ esame mochi\, cookie\, dango\, strawberry\nDetails not confirmed yet. Chec
+ k the brand's post before you go.\nMore: https://matchamap.app/e/b9172f22d
+ 802/
+URL:https://matchamap.app/e/b9172f22d802/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

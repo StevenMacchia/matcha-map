@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NOK108 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:88b9b45f1b0d@matchamap-cu7.pages.dev
+DTSTAMP:20261208T184607Z
+LAST-MODIFIED:20261208T184607Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:NOK108 pop-up
+LOCATION:Charlottesville\, VA
+DESCRIPTION:A little recap of our Thursdays at fralinmuseumuva\nDetails not
+  confirmed yet. Check the brand's post before you go.\nMore: https://match
+ amap.app/e/88b9b45f1b0d/
+URL:https://matchamap.app/e/88b9b45f1b0d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

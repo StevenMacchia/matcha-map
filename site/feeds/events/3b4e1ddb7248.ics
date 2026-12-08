@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UNLABELED Coffee and Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3b4e1ddb7248@matchamap-cu7.pages.dev
+DTSTAMP:20261208T184607Z
+LAST-MODIFIED:20261208T184607Z
+DTSTART:20261212T153000Z
+DTEND:20261212T220000Z
+SUMMARY:UNLABELED Coffee and Matcha pop-up at Kuns Park
+LOCATION:Kuns Park\, La Verne\, CA
+DESCRIPTION:Catch us at Kuns Park this Thursday through Sunday (12/10–12/
+ 13)! Come say hi\, grab your favorites\, and hang out with us in La Verne.
+  See you there!\nLikely\, not fully confirmed.\nMore: https://matchamap.ap
+ p/e/3b4e1ddb7248/
+URL:https://matchamap.app/e/3b4e1ddb7248/
+GEO:34.104221;-117.778071
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

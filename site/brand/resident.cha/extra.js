@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"resident.cha","upcoming":[],"drinks":[],"price":null,"story":"Matcha & Tea 🫖🌿Montclair, NJ Farmers Market ☀️ Saturdays | 9–1 PM 🍵 NYC & NJ events • corporate • popups ↓ dm for inquiries!"});
+mmBrandExtra({"v":1,"brand":"resident.cha","upcoming":[],"drinks":[],"price":null,"story":"Matcha & Tea 🫖🌿 Montclair, NJ Farmers Market ☀️Saturdays | 9–1 PM 🍵 NYC & NJ events • corporate • popups ↓ dm for inquiries!"});

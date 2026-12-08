@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"oohmamimatcha","upcoming":[],"drinks":[],"price":null,"story":"Pour into You Founder-led Matcha Brand Farm Direct from Uji Japan to ATL Pop Ups + Partnerships"});
+mmBrandExtra({"v":1,"brand":"oohmamimatcha","upcoming":[{"id":"8f0722f6e721","day":"Saturday, Dec 12","time":"9 AM–2 PM","place":"Atlanta, GA","url":"/e/8f0722f6e721/","map":"/?event=8f0722f6e721"}],"drinks":[],"price":null,"story":"Pour into You Founder-led Matcha Brand Farm Direct from Uji Japan to ATL Pop Ups + Partnerships"});

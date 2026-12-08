@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matchatrailer pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a4653d2d357e@matchamap-cu7.pages.dev
+DTSTAMP:20261208T184607Z
+LAST-MODIFIED:20261208T144902Z
+DTSTART:20261213T133000Z
+DTEND:20261213T183000Z
+SUMMARY:Matchatrailer matcha pop-up at Cormac
+LOCATION:Cormac\, Charleston\, SC
+DESCRIPTION:Come get the last sip of this season at our usual spot : Cormac
+  apartments \, Charleston .\nLikely\, not fully confirmed.\nMore: https://
+ matchamap.app/e/a4653d2d357e/
+URL:https://matchamap.app/e/a4653d2d357e/
+GEO:32.813584;-79.950306
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

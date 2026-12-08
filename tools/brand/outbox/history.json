@@ -528,5 +528,38 @@
         "washi"
       ]
     }
+  },
+  "2026-12-09": {
+    "brands": [
+      "caphinmpls",
+      "eatbananadaddy",
+      "joon.miami",
+      "mngocafe"
+    ],
+    "shops": [
+      "brand:web-caphin-mn-minneapolis-4503-france-ave-s-f98bf5",
+      "brand:web-banana-daddy-fl-miami-3415-ne-1st-ave-d83a89",
+      "brand:web-mngo-cafe-ca-san-diego-4176-convoy-st-6245cf"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-mngo-cafe-ca-san-diego-4176-convoy-st-6245cf",
+      "metro": "CA/san-diego",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "diner"
+      ],
+      "story": [
+        "confetti",
+        "frost"
+      ]
+    }
   }
 }

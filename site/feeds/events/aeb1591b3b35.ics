@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Creamed | HTX pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:aeb1591b3b35@matchamap-cu7.pages.dev
+DTSTAMP:20261208T184607Z
+LAST-MODIFIED:20261208T184607Z
+DTSTART:20261227T150000Z
+DTEND:20261227T170000Z
+SUMMARY:Creamed | HTX pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:A little late with this month’s menu\, but we had to make sur
+ e it was worth the wait!\nDetails not confirmed yet. Check the brand's pos
+ t before you go.\nMore: https://matchamap.app/e/aeb1591b3b35/
+URL:https://matchamap.app/e/aeb1591b3b35/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"junbistlouis","upcoming":[],"drinks":[],"price":null,"story":"junbi - St. Louis’ first matcha café 🍵 Prepare Daringly® with our matcha Coming soon 6372 Delmar Blvd, University City MO"});
+mmBrandExtra({"v":1,"brand":"junbistlouis","upcoming":[{"id":"93d3468b6d4f","day":"Saturday, Dec 12","time":"1–4 PM","place":"St. Louis, MO","url":"/e/93d3468b6d4f/","map":"/?event=93d3468b6d4f"}],"drinks":[],"price":null,"story":"junbi - St. Louis’ first matcha café 🍵 Prepare Daringly® with our matcha Coming soon 6372 Delmar Blvd, University City MO"});

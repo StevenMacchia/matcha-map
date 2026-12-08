@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Junbi St. Louis pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:93d3468b6d4f@matchamap-cu7.pages.dev
+DTSTAMP:20261208T184607Z
+LAST-MODIFIED:20261208T184607Z
+DTSTART:20261212T190000Z
+DTEND:20261212T220000Z
+SUMMARY:Junbi St. Louis pop-up
+LOCATION:St. Louis\, MO
+DESCRIPTION:Your daily matcha ritual just got better.\nDetails not confirme
+ d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
+ e/93d3468b6d4f/
+URL:https://matchamap.app/e/93d3468b6d4f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
