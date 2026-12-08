@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- ref-city, city feature: Atlanta. The hero is a real crop of the live map (matchamap.app at 33.795,-84.405 z11.7, taken 2026-12-08, 57 pins in view,
+     assets/map-atlanta.png, Vinings and Buckhead down to downtown and the West End), app chrome hidden, nothing redrawn or recoloured. One line of type over a
+     Cream wash at the bottom edge. Counts for the caption from data/shops.json on 2026-12-08: 23 Atlanta GA rows, 1 tier shop (The Postcard), 22 that serve it.
+     Atlanta has not had a city feature in the last 30 days. Mattie pointing in the signature. Words on the image: 1. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 880px; width: 1080px; height: 470px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.86) 45%, rgba(251,245,233,.96) 100%); }
+  .city { left: 60px; top: 1040px; font-size: 220px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .sig { right: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-atlanta.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>Atlanta</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

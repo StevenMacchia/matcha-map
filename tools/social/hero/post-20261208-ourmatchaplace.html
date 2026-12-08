@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- d04: tall photo right, the shop's name set vertically down the left column, town, street and hours under it, signature bottom left.
+     Featured shop, new on the map: Our Matcha Place, 42072 5th Street Suite 105, Temecula CA 92590 (data/shops.json, tier shop, first read 2026-12-01, instagram
+     ourmatchaplace, website ourmatchaplace.com, which links @ourmatchaplace). Address and hours as their own site prints them on 2026-12-08 (ourmatchaplace.com
+     footer: "Monday - Saturday: 9:00am - 5:30pm, Sunday: 10am - 5:30pm"; the data row says the same). Drinks from their own order menu
+     (our-matcha-place.square.site, Matcha Teas): Lychee Matcha Refresher, Coconut Cloud Matcha Refresher, Ceremonial Matcha Americano (caption).
+     Photo: their own photo from the Drinks page, an iced matcha latte in their cup balanced on a crystal pink heel against a pink wall
+     (assets/ourmatchaplace-photo.jpg, 2420x3025, credits.json), as a hard-edged 640x1350 rectangle, natural colour. No logo, no drawing: the name is the type.
+     Mattie sleepy in the signature. Words on the image: 9 (Our Matcha Place, Temecula, street, hours line). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 440px; top: 0; width: 640px; height: 1350px; object-fit: cover; object-position: 50% 40%; display: block; }
+  .kicker { left: 72px; top: 76px; width: 330px; color: var(--matcha); }
+  .vert { left: 60px; top: 150px; font-size: 128px; line-height: 1.05; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .city { left: 72px; top: 940px; font-size: 72px; line-height: 1; color: var(--matcha); white-space: nowrap; }
+  .addr { left: 72px; top: 1036px; font: 600 40px/1.2 "Instrument Sans", sans-serif; font-stretch: 85%; color: var(--ink); white-space: nowrap; }
+  .hours { left: 72px; top: 1090px; font: 500 36px/1.25 "Instrument Sans", sans-serif; font-stretch: 85%; color: var(--ink); white-space: nowrap; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/ourmatchaplace-photo.jpg" alt="">
+  <p class="disp it vert" data-blk>Our Matcha<br>Place</p>
+  <p class="disp it city" data-blk>Temecula</p>
+  <p class="addr" data-blk>42072 5th St</p>
+  <p class="hours" data-blk>Mon–Sat 9–5:30<br>Sun 10–5:30</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-sleepy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

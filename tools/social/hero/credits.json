@@ -3,6 +3,42 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/gozen-photo-a.jpg",
+      "post": "story-20261208-gozenkamicha",
+      "what": "Gozen Kamicha photo: matcha soft serve in a waffle cone with a Gozen Kamicha sleeve on white (their site image, 2281x1521, unaltered; cropped on the page only)",
+      "source": "https://static.wixstatic.com/media/581434_4eb7b58173b34faa86763581d2a406b9~mv2.jpg",
+      "page": "https://www.gozenkamichaphoenix.com/",
+      "fetched": "2026-12-08",
+      "licence": "Brand’s own promotional image from its site, used to feature the shop; credit ‘Photo: @gozenkamicha_phoenix (gozenkamichaphoenix.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-chandler-gozen.png",
+      "post": "story-20261208-gozenkamicha",
+      "what": "Real crop of matchamap.app at 33.336398,-111.858986 z15.2, app chrome hidden with build.mjs MAP_ONLY, the Gozen Kamicha pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=33.336398,-111.858986,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-08",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/ourmatchaplace-photo.jpg",
+      "post": "post-20261208-ourmatchaplace",
+      "what": "Our Matcha Place photo: an iced matcha latte in their logo cup balanced on a crystal pink heel against a pink wall (their Drinks page image, 2420x3025, unaltered; cropped on the page only)",
+      "source": "https://images.squarespace-cdn.com/content/v1/689228a9696b6b5ebd2686a2/16d328ff-de4f-44c8-b8a7-bbe5c6d5895f/Matcha+on+Shoe.jpg?format=2500w",
+      "page": "https://ourmatchaplace.com/drinks",
+      "fetched": "2026-12-08",
+      "licence": "Brand’s own promotional image from its site, used to feature the shop; credit ‘Photo: @ourmatchaplace (ourmatchaplace.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-atlanta.png",
+      "post": "post-20261208-atlanta",
+      "what": "Real crop of matchamap.app at 33.795,-84.405 z11.7 (1080x1350, 57 pins), app chrome hidden with build.mjs MAP_ONLY, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=33.795,-84.405,11.7",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-08",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
       "file": "assets/cube-photo.jpg",
       "post": "story-20261207-cube",
       "what": "Cube Coffee photo: two iced matcha lattes on a wooden table inside the café, shelves and the counter behind (their site image, 750x1000, unaltered; cropped on the page only)",
