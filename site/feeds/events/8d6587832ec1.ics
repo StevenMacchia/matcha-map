@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LATTE lab. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8d6587832ec1@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T191332Z
+DTSTART:20261212T173000Z
+DTEND:20261212T200000Z
+SUMMARY:LATTE lab. pop-up
+LOCATION:Denver\, CO
+DESCRIPTION:Your Saturday caffeine stop just got an upgrade!\nMenu: latte\n
+ Details not confirmed yet. Check the brand's post before you go.\nMore: ht
+ tps://matchamap.app/e/8d6587832ec1/
+URL:https://matchamap.app/e/8d6587832ec1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

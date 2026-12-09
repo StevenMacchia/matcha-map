@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"heartinseoul_seattle","upcoming":[],"drinks":[],"price":null,"story":"💥Korean street food truck in Seattle 💙Made from scratch w/ the finest ingredients 💛Fresh vegan kimchi & banchan 💚Catering that lights up every party!"});

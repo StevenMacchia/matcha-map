@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Honour Coffee | Coffee & Acai Shop pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:49526b0f8487@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T191332Z
+DTSTART:20261213T160000Z
+DTEND:20261213T180000Z
+SUMMARY:Bangkok Sweetheart Pop-Up
+LOCATION:Honour Coffee\, 451 Stinson Blvd\, Minneapolis\, MN
+DESCRIPTION:Gourmet cinnamon rolls and sweet rolls are brought in for a wal
+ k-in pop-up at Honour Coffee\, made to pair with the shop's coffee and mat
+ cha.\nMore: https://matchamap.app/e/49526b0f8487/
+URL:https://matchamap.app/e/49526b0f8487/
+GEO:44.994740;-93.226245
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

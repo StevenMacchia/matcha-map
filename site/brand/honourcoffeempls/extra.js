@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"honourcoffeempls","upcoming":[{"id":"49526b0f8487","day":"Sunday, Dec 13","time":"10 AM–12 PM","place":"Honour Coffee, Minneapolis","url":"/e/49526b0f8487/","map":"/?event=49526b0f8487"}],"drinks":[],"price":null,"story":"🤎 locally-led experiences + coffee, acai, raw juice 🪩 home of @locallovemarkets 📍 minneapolis, mn"});

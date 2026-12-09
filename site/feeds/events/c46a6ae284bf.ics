@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Audo House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c46a6ae284bf@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T191332Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:One Bowl\, Three Hands: An Intimate Matcha Gathering
+LOCATION:Audo House\, 62 Laight Street\, New York\, NY
+DESCRIPTION:An intimate gathering of matcha\, modern kaiseki\, and handmade
+  teaware\, told through the hands that make them.\nPrice: $50\nLikely\, no
+ t fully confirmed.\nMore: https://matchamap.app/e/c46a6ae284bf/
+URL:https://matchamap.app/e/c46a6ae284bf/
+GEO:40.720527;-74.009396
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

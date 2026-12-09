@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-09T10:49:02.324Z",
+ "updated": "2026-12-09T18:59:57.895Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -976,7 +976,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/boondockscoffeeroasters",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -1795,12 +1795,12 @@
     "instagram": {
      "value": "centralmatcha",
      "from": "graph:username",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     },
     "website": {
      "value": "http://centralmatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -2090,7 +2090,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/christinessagoatx",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -4887,6 +4887,55 @@
    }
   },
   {
+   "id": "honourcoffeempls",
+   "brand": "Honour Coffee | Coffee & Acai Shop",
+   "source_id": "honourcoffeempls",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "honourcoffeempls",
+     "from": "https://ma.to/venue/honourcoffeempls",
+     "checked": "2026-12-09"
+    },
+    "website": {
+     "value": "http://www.honourcoffeempls.com",
+     "from": "graph:website",
+     "checked": "2026-12-09"
+    },
+    "mato": {
+     "value": "honourcoffeempls",
+     "from": "https://ma.to/venue/honourcoffeempls",
+     "checked": "2026-12-09"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://www.honourcoffeempls.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://www.honourcoffeempls.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/honourcoffeempls": {
+     "status": 200,
+     "checked": "2026-12-09"
+    },
+    "http://www.honourcoffeempls.com": {
+     "status": 200,
+     "checked": "2026-12-09"
+    }
+   }
+  },
+  {
    "id": "horai-and-co",
    "brand": "Horai & Co",
    "source_id": "horai-and-co",
@@ -5951,6 +6000,61 @@
    }
   },
   {
+   "id": "ig:drinkmuracha",
+   "brand": "MURACHA | First Harvest Matcha",
+   "source_id": null,
+   "city": "Atlanta",
+   "state": "GA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "drinkmuracha",
+     "from": "http://drinkmuracha.com",
+     "checked": "2026-12-09"
+    },
+    "website": {
+     "value": "http://drinkmuracha.com",
+     "from": "graph:website",
+     "checked": "2026-12-09"
+    },
+    "tiktok": {
+     "value": "drinkmuracha",
+     "from": "http://drinkmuracha.com",
+     "checked": "2026-12-09"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://drinkmuracha.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://drinkmuracha.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-09",
+     "where": [
+      "https://ma.to/venue/drinkmuracha 404"
+     ]
+    }
+   },
+   "read": {
+    "http://drinkmuracha.com": {
+     "status": 200,
+     "checked": "2026-12-09"
+    },
+    "https://ma.to/venue/drinkmuracha": {
+     "status": 404,
+     "checked": "2026-12-09"
+    }
+   }
+  },
+  {
    "id": "ig:frescacafe",
    "brand": "FRESCA Cafè and Gelato",
    "source_id": null,
@@ -6100,6 +6204,56 @@
    }
   },
   {
+   "id": "ig:heartinseoul_seattle",
+   "brand": "Heart in Seoul",
+   "source_id": null,
+   "city": "Seattle",
+   "state": "WA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "heartinseoul_seattle",
+     "from": "http://heartinseoulseattle.com",
+     "checked": "2026-12-09"
+    },
+    "website": {
+     "value": "http://heartinseoulseattle.com",
+     "from": "graph:website",
+     "checked": "2026-12-09"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://heartinseoulseattle.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://heartinseoulseattle.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-09",
+     "where": [
+      "https://ma.to/venue/heartinseoul_seattle 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/heartinseoul_seattle": {
+     "status": 200,
+     "checked": "2026-12-09"
+    },
+    "http://heartinseoulseattle.com": {
+     "status": 200,
+     "checked": "2026-12-09"
+    }
+   }
+  },
+  {
    "id": "ig:hokoristl",
    "brand": "Hokori Bakery",
    "source_id": null,
@@ -6110,12 +6264,12 @@
     "instagram": {
      "value": "hokoristl",
      "from": "graph:username",
-     "checked": "2026-12-06"
+     "checked": "2026-12-09"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/hokoristl",
      "from": "graph:website",
-     "checked": "2026-12-06"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -7333,12 +7487,12 @@
     "instagram": {
      "value": "metroleaguefitteds",
      "from": "graph:username",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     },
     "website": {
      "value": "https://www.hometeamsea.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -7388,7 +7542,7 @@
     "website": {
      "value": "https://www.mitchiematcha.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     },
     "mato": {
      "value": "mitchie_matcha",
@@ -8056,7 +8210,7 @@
     "instagram": {
      "value": "ratio.matcha.mpls",
      "from": "graph:username",
-     "checked": "2026-12-06"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -8097,7 +8251,7 @@
     "instagram": {
      "value": "resident.cha",
      "from": "graph:username",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -8124,6 +8278,56 @@
     "https://ma.to/venue/resident.cha": {
      "status": 404,
      "checked": "2026-12-05"
+    }
+   }
+  },
+  {
+   "id": "ig:rootedmatchava",
+   "brand": "Rooted Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "rootedmatchava",
+     "from": "graph:username",
+     "checked": "2026-12-09"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/rootedmatchava",
+     "from": "graph:website",
+     "checked": "2026-12-09"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-09",
+     "where": [
+      "https://linktr.ee/rootedmatchava robots"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-09",
+     "where": [
+      "https://linktr.ee/rootedmatchava robots"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-09",
+     "where": [
+      "https://ma.to/venue/rootedmatchava 404"
+     ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/rootedmatchava": {
+     "status": "robots",
+     "checked": "2026-12-09"
+    },
+    "https://ma.to/venue/rootedmatchava": {
+     "status": 404,
+     "checked": "2026-12-09"
     }
    }
   },
@@ -8193,7 +8397,7 @@
     "website": {
      "value": "http://www.saintmatchacafe.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -8709,7 +8913,7 @@
     "instagram": {
      "value": "thematchamode",
      "from": "graph:username",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -8925,6 +9129,56 @@
     "https://linktr.ee/unapologeticallyplussizemarket": {
      "status": "robots",
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:waikikibeachwalk",
+   "brand": "Waikiki Beach Walk",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "waikikibeachwalk",
+     "from": "http://www.waikikibeachwalk.com",
+     "checked": "2026-12-09"
+    },
+    "website": {
+     "value": "http://www.waikikibeachwalk.com",
+     "from": "graph:website",
+     "checked": "2026-12-09"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://www.waikikibeachwalk.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-09",
+     "where": [
+      "http://www.waikikibeachwalk.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-09",
+     "where": [
+      "https://ma.to/venue/waikikibeachwalk 200"
+     ]
+    }
+   },
+   "read": {
+    "http://www.waikikibeachwalk.com": {
+     "status": 200,
+     "checked": "2026-12-09"
+    },
+    "https://ma.to/venue/waikikibeachwalk": {
+     "status": 200,
+     "checked": "2026-12-09"
     }
    }
   },
@@ -9239,12 +9493,12 @@
     "instagram": {
      "value": "yelpbayarea",
      "from": "graph:username",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     },
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -9835,7 +10089,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/jiarencafe",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -10979,7 +11233,7 @@
     "instagram": {
      "value": "luannescoffee",
      "from": "graph:username",
-     "checked": "2026-12-02"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -12978,7 +13232,7 @@
     "website": {
      "value": "https://www.jiarencafe.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     },
     "mato": {
      "value": "moodymatcharitual",
@@ -14936,6 +15190,46 @@
    }
   },
   {
+   "id": "saltywedge",
+   "brand": "Saltywedge",
+   "source_id": "saltywedge",
+   "city": "Houston",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "saltywedge",
+     "from": "https://ma.to/venue/saltywedge",
+     "checked": "2026-12-09"
+    },
+    "mato": {
+     "value": "saltywedge",
+     "from": "https://ma.to/venue/saltywedge",
+     "checked": "2026-12-09"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-09",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-09",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/saltywedge": {
+     "status": 200,
+     "checked": "2026-12-09"
+    }
+   }
+  },
+  {
    "id": "searchinghighwithlo",
    "brand": "Lauren Washington | Food+Travel Creator",
    "source_id": "searchinghighwithlo",
@@ -14995,7 +15289,7 @@
     "website": {
      "value": "http://seasonscoffeeroasters.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-09"
     }
    },
    "misses": {
@@ -17713,5 +18007,5 @@
    }
   }
  ],
- "read_at": "2026-12-09T08:49:02.362Z"
+ "read_at": "2026-12-09T18:59:57.895Z"
 }

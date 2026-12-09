@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Green Bean Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:38ce8484ef59@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T191332Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Green Bean Matcha pop-up at Studio Fit Tampa
+LOCATION:Tampa\, FL
+DESCRIPTION:Need a green bean pick me up?\nDetails not confirmed yet. Check
+  the brand's post before you go.\nMore: https://matchamap.app/e/38ce8484ef
+ 59/
+URL:https://matchamap.app/e/38ce8484ef59/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

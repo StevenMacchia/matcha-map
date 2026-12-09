@@ -561,5 +561,45 @@
         "frost"
       ]
     }
+  },
+  "2026-12-10": {
+    "brands": [
+      "almamatcha",
+      "greatharvestbreadco",
+      "heirloomraleigh",
+      "lolosnaturalscbdthc",
+      "matchayaso",
+      "morethan.matcha",
+      "oohmamimatcha",
+      "pochamatcha",
+      "shogunmatcha",
+      "umami.matchahtx"
+    ],
+    "shops": [
+      "brand:web-lolo-s-naturals-cbd-thc-la-bunkie-113-chevy-ln-e6648b",
+      "brand:web-great-harvest-bread-co-nc-cary-1240-nw-maynard-eccb9a",
+      "brand:web-heirloom-brewshop-nc-raleigh-219-s-west-st-d599ca"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 1,
+        "story": 1
+      }
+    },
+    "feat": {
+      "shop": "brand:web-heirloom-brewshop-nc-raleigh-219-s-west-st-d599ca",
+      "metro": "NC/raleigh",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "garden",
+        "neon"
+      ],
+      "story": [
+        "frost",
+        "diner"
+      ]
+    }
   }
 }

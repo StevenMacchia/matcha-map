@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saltywedge pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bae971732493@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T191332Z
+DTSTART:20261219T170000Z
+DTEND:20261219T210000Z
+SUMMARY:Umami Matcha Pop-Up: Regent Square
+LOCATION:M. Vincé Nail Spa – Regent Square\, 3515 W Dallas St #600\, Hou
+ ston\, TX
+DESCRIPTION:Umami's matcha pop-up sets up at M. Vincé Nail Spa in Regent S
+ quare\, with snackbarhtx joining. Everyone is welcome during the 11 AM–3
+  PM pop-up.\nMore: https://matchamap.app/e/bae971732493/
+URL:https://matchamap.app/e/bae971732493/
+GEO:29.757109;-95.404904
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

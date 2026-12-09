@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Merri Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9be8926d502c@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T191332Z
+DTSTART:20261213T000000Z
+DTEND:20261213T020000Z
+SUMMARY:merri Final Event at Rose Ave
+LOCATION:Rose Ave Bakery\, Washington\, DC
+DESCRIPTION:merri hosts its final event of the year at Rose Ave Bakery. 50%
+  of all sales go toward Liang Jie Cai's GoFundMe\, with Rose Ave Bakery ma
+ tching the donation.\nLikely\, not fully confirmed.\nMore: https://matcham
+ ap.app/e/9be8926d502c/
+URL:https://matchamap.app/e/9be8926d502c/
+GEO:38.924543;-77.051771
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

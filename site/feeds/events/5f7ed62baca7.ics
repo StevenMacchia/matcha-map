@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Firstharvestmatcha Co pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5f7ed62baca7@matchamap-cu7.pages.dev
+DTSTAMP:20261209T191332Z
+LAST-MODIFIED:20261209T154902Z
+DTSTART:20261219T173000Z
+DTEND:20261219T193000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up at The Beauty Studio
+LOCATION:Ludlow\, MA
+DESCRIPTION:Two locations. One day. DOUBLE the hand-whisked matcha for West
+ ern Mass!\nMenu: hojicha\nDetails not confirmed yet. Check the brand's pos
+ t before you go.\nMore: https://matchamap.app/e/5f7ed62baca7/
+URL:https://matchamap.app/e/5f7ed62baca7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
