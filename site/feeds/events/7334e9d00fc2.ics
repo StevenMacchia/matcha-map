@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PIP coffee+clay pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7334e9d00fc2@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261216T003000Z
+DTEND:20261216T023000Z
+SUMMARY:PIP coffee+clay pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:Chandler! Are you ready for another craft collective? This time
+  we will be getting festive with the holidays right around the corner! Swi
+ pe for more info\nDetails not confirmed yet. Check the brand's post before
+  you go.\nMore: https://matchamap.app/e/7334e9d00fc2/
+URL:https://matchamap.app/e/7334e9d00fc2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

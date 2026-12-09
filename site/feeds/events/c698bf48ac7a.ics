@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Amor pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c698bf48ac7a@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T004903Z
+DTSTART:20270109T160000Z
+DTEND:20270109T180000Z
+SUMMARY:Matcha Amor pop-up
+LOCATION:Fairfield\, CT
+DESCRIPTION:REGISTRATION IS OFFICIALLY OPEN! (Open to anyone in the United 
+ States\nMenu: matcha amor\nDetails not confirmed yet. Check the brand's po
+ st before you go.\nMore: https://matchamap.app/e/c698bf48ac7a/
+URL:https://matchamap.app/e/c698bf48ac7a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

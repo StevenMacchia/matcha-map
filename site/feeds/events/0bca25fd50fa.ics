@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sunspire Cafe™ | Premium Mobile Espresso & Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0bca25fd50fa@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T084902Z
+DTSTART:20261220T140000Z
+DTEND:20261220T190000Z
+SUMMARY:Sunspire Cafe™ | Premium Mobile Espresso & Matcha Bar pop-up
+LOCATION:120 Lefante Way\, Bayonne\, NJ
+DESCRIPTION:Come celebrate the holidays with us this December!\nMenu: hojic
+ ha\nMore: https://matchamap.app/e/0bca25fd50fa/
+URL:https://matchamap.app/e/0bca25fd50fa/
+GEO:40.668832;-74.107666
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

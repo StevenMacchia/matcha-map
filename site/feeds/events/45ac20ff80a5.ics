@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Hometeam pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:45ac20ff80a5@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:The Hometeam pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Inspired by the mythical Icelandic horse\, the 66° NORTH TOR U
+ LTRA LO transitions seamlessly across landscapes\, embodying effortless fl
+ ow and adaptability.\nDetails not confirmed yet. Check the brand's post be
+ fore you go.\nMore: https://matchamap.app/e/45ac20ff80a5/
+URL:https://matchamap.app/e/45ac20ff80a5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

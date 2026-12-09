@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-09",
+ "runs": [
+  {
+   "at": "2026-12-09 06:43 ET",
+   "file": "2026-12-09-apply.json",
+   "metros": [
+    "triangle",
+    "atlanta",
+    "washington",
+    "philadelphia",
+    "miami",
+    "phoenix"
+   ],
+   "checked": 22,
+   "newAccounts": 0,
+   "candidates": 2,
+   "written": 1,
+   "merged": 0,
+   "reproved": 1,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "drinkmuracha"
+    ],
+    "checked": [
+     "drinkmuracha"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "mimimatchamiami",
+    "drinkalmatcha"
+   ],
+   "events": [
+    {
+     "brand": "Muracha",
+     "handle": "drinkmuracha",
+     "title": "Muracha Matcha Pop-Up",
+     "start": "2026-12-12T11:00:00-05:00",
+     "end": "2026-12-12T14:00:00-05:00",
+     "venue": "Bella Cucina",
+     "address": "288 Buckhead Avenue NE",
+     "city": "Atlanta",
+     "state": "GA",
+     "source_url": "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026",
+     "quote": "When: Saturday, December 12th | 11am - 2pm Where: 288 Buckhead Avenue, Atlanta 30305 in Buckhead Village",
+     "validated_by": "sweep",
+     "validated_from": "https://bellacucina.com/products/muracha-matcha-pop-up-saturday-december-12th-2026",
+     "id": "2287dfcffd8f",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Shogun Matcha",
+     "handle": "shogunmatcha",
+     "title": "Shōgun Matcha at Nobu Hotel Atlanta",
+     "start": "2026-12-20T11:00:00-05:00",
+     "end": "2026-12-20T14:00:00-05:00",
+     "venue": "Nobu Hotel Atlanta",
+     "address": "3520 Peachtree Rd NE",
+     "city": "Atlanta",
+     "state": "GA",
+     "source_url": "https://ma.to/event/shogun-matcha-at-nobu-hotel-atlanta-20-dec-2026",
+     "quote": "Nobu Hotel Atlanta Sunday, 20 December 11:00–14:00",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/shogun-matcha-at-nobu-hotel-atlanta-20-dec-2026",
+     "id": "d26ffe3e6493",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/shogun-matcha-at-nobu-hotel-atlanta-20-dec-2026",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "Triangle: Daily coffee•matcha (mobile trailer, 4308 Wake Forest Rd, Raleigh) has no proved handle; its schedule is on StreetFoodFinder, whose robots.txt and terms shut us out. Durham Craft Market Holiday Market (Dec 13), Cary Night Market (Dec 13), Fenton Holiday Maker's Market (Dec 19) publish no vendor lists found.",
+    "Miami: MatchaFest Miami (Dec 12, Wynwood Marketplace) names no vendor lineup on matchafest.com; the biggest matcha gathering of the window with zero vendors on file from it.",
+    "Phoenix: no dated matcha pop-up found on any non-Meta page for Dec 9-20; middle-child-matcha and neighbor-matcha still have no handle or channel. Tempe Marketplace Makers Hive has no vendor list.",
+    "Philadelphia: Northern Liberties pop-up markets (Dec 12-13), HANDMADE at Fleisher and West Craft Fest publish no vendor names; no matcha pop-up found for the window. Matcha Maiko is named as a YeShi Chinatown Night Market vendor (no handle).",
+    "Washington: Gallery Matcha (3211 O St NW) poured at the Dec 6 Royal Sonesta vintage pop-up; no handle proved. marketsformakers.com (lists a 'Matchami' vendor) answers browsers but not our crawler, so it was not read."
+   ]
+  }
+ ]
+}

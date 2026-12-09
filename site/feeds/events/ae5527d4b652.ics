@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ae5527d4b652@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261220T180000Z
+DTEND:20261221T000000Z
+SUMMARY:Pie pop-up at Chicago Athletic Association
+LOCATION:Chicago Athletic Association\, Chicago\, IL
+DESCRIPTION:Bring a big bag. Downtown. Dec 20.\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/ae552
+ 7d4b652/
+URL:https://matchamap.app/e/ae5527d4b652/
+GEO:41.881886;-87.625219
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

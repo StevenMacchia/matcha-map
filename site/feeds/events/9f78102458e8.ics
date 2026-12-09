@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Creamed | HTX pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9f78102458e8@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261211T150000Z
+DTEND:20261211T170000Z
+SUMMARY:Creamed | HTX pop-up at captures the sweetness of the holiday
+LOCATION:Houston\, TX
+DESCRIPTION:A little late with this month’s menu\, but we had to make sur
+ e it was worth the wait!\nMenu: cake\, chocolate\, pastry\, caramel\, chee
+ secake\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/9f78102458e8/
+URL:https://matchamap.app/e/9f78102458e8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

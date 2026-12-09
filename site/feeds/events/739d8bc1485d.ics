@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saintcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:739d8bc1485d@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261213T193000Z
+DTEND:20261213T233000Z
+SUMMARY:Saintcha Matcha pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Saintcha is teaming up with _njkitchen_ at seoul_bowl Come grab
+  your favorite matcha and pair it with some delicious tiramisu and korean 
+ bowls\nMenu: tiramisu\nDetails not confirmed yet. Check the brand's post b
+ efore you go.\nMore: https://matchamap.app/e/739d8bc1485d/
+URL:https://matchamap.app/e/739d8bc1485d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mango pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:feeafec61b1e@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261220T160000Z
+DTEND:20261220T210000Z
+SUMMARY:Mango matcha pop-up at Momoko Mart at Atlanta Chinatown
+LOCATION:Chamblee\, GA
+DESCRIPTION:Don’t miss your chance to try stillcafeatl their matcha is SO
+  delicious 10/10 and they even give you the option to adjust your matcha a
+ nd sweetness levels sip yummy matcha\, shop small for the…\nMenu: ice ma
+ tcha latte\, mango matcha latte\, strawberry matcha latte\, yuzu matcha\, 
+ tonic\, tiramisu\nDetails not confirmed yet. Check the brand's post before
+  you go.\nMore: https://matchamap.app/e/feeafec61b1e/
+URL:https://matchamap.app/e/feeafec61b1e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

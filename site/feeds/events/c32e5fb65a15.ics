@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Daily Dosa Cafe Matcha Pop-Up pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c32e5fb65a15@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261213T131500Z
+DTEND:20261213T183000Z
+SUMMARY:Daily Dosa Cafe Matcha Pop-Up pop-up at Body Alive
+LOCATION:Body Alive\, 1600 W Lane\, Columbus\, OH
+DESCRIPTION:Matcha & Pilates?\nMenu: hojicha latte\, cookie\, vanilla\nLike
+ ly\, not fully confirmed.\nMore: https://matchamap.app/e/c32e5fb65a15/
+URL:https://matchamap.app/e/c32e5fb65a15/
+GEO:40.007656;-83.052987
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

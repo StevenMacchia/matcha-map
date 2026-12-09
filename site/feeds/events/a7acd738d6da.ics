@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Firstharvestmatcha Co pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a7acd738d6da@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261219T143000Z
+DTEND:20261219T163000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up at LOVELO Cycle & Strength
+LOCATION:LOVELO Cycle & Strength\, 120 Westfield St\, West Springfield\, MA
+DESCRIPTION:We’re so excited to announce that First Harvest Matcha Co. is
+  popping up at LOVELO Cycle & Strength in West Springfield!\nMenu: hojicha
+  latte\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/a7acd
+ 738d6da/
+URL:https://matchamap.app/e/a7acd738d6da/
+GEO:42.107613;-72.687491
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

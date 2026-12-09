@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Funky Town Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:12051c8badec@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261225T160000Z
+DTEND:20261225T180000Z
+SUMMARY:Funky Town Matcha pop-up at Ma & Coffee Bar
+LOCATION:Fort Worth\, TX
+DESCRIPTION:Every Friday in December indyclover_fortworth\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/12051c8badec/
+URL:https://matchamap.app/e/12051c8badec/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:94db9e61d33d@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261212T163000Z
+DTEND:20261212T220000Z
+SUMMARY:Pie pop-up at The Maison
+LOCATION:Chicago\, IL
+DESCRIPTION:theflexnflyfoundation is bringing together entrepreneurs\, inno
+ vators\, changemakers\, and community leaders for an inspiring day of conn
+ ection\, collaboration\, and purpose-driven action.\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /94db9e61d33d/
+URL:https://matchamap.app/e/94db9e61d33d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

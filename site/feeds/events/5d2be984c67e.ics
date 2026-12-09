@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cafe Monet Art & Clay Studio pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5d2be984c67e@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261216T233000Z
+DTEND:20261217T013000Z
+SUMMARY:Cafe Monet Art & Clay Studio pop-up
+LOCATION:Austin\, TX
+DESCRIPTION:Calling all Noah Kahan fans!\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/5d2be984c67
+ e/
+URL:https://matchamap.app/e/5d2be984c67e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

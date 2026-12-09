@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Muracha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2287dfcffd8f@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T114335Z
+DTSTART:20261212T160000Z
+DTEND:20261212T190000Z
+SUMMARY:Muracha Matcha Pop-Up
+LOCATION:Bella Cucina\, 288 Buckhead Avenue\, Atlanta\, GA
+DESCRIPTION:Muracha Matcha Pop-Up. When: Saturday\, December 12th | 11am - 
+ 2pm Where: 288 Buckhead Avenue\, Atlanta 30305 in Buckhead Village\nMore: 
+ https://matchamap.app/e/2287dfcffd8f/
+URL:https://matchamap.app/e/2287dfcffd8f/
+GEO:33.838296;-84.378420
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

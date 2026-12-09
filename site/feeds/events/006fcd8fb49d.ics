@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:006fcd8fb49d@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261217T010000Z
+DTEND:20261217T050000Z
+SUMMARY:Pie pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:"I don't have anyone to go with" isn't an excuse anymore. Ice B
+ reak\, Wed 12/16.\nDetails not confirmed yet. Check the brand's post befor
+ e you go.\nMore: https://matchamap.app/e/006fcd8fb49d/
+URL:https://matchamap.app/e/006fcd8fb49d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:NoriNori HTX pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e91337be91d1@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T104902Z
+DTSTART:20261211T220000Z
+DTEND:20261212T000000Z
+SUMMARY:NoriNori HTX pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:It’s Chef Cong’s (congvng ) birthday today! Thank you to ev
+ eryone that came out last Saturday!\nPrice: $1–70\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /e91337be91d1/
+URL:https://matchamap.app/e/e91337be91d1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

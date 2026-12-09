@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hotel Saint Augustine pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:52e5ad09116f@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261220T160000Z
+DTEND:20261220T180000Z
+SUMMARY:Hotel Saint Augustine pop-up at Hotel Saint Augustine. An
+LOCATION:Houston\, TX
+DESCRIPTION:As the seasons shift\, take a moment to pause. Join us on Decem
+ ber 20 at 10AM for a Winter Solstice Sound Bath accompanied by live guitar
+  at Hotel Saint Augustine.\nPrice: $30\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/52e5ad09116f
+ /
+URL:https://matchamap.app/e/52e5ad09116f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

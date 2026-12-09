@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fuelpdx pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4c0fc83df497@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Fuelpdx matcha pop-up at Find us at Fubonn Shopping Center
+LOCATION:Portland\, OR
+DESCRIPTION:Winter specials are here at Fuel!\nMenu: lemon\nDetails not con
+ firmed yet. Check the brand's post before you go.\nMore: https://matchamap
+ .app/e/4c0fc83df497/
+URL:https://matchamap.app/e/4c0fc83df497/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

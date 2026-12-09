@@ -7,8 +7,23 @@ X-WR-CALNAME:Matcha Map: Irving\, TX
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:e782cb2e1c27@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261213T160000Z
+DTEND:20261213T170000Z
+SUMMARY:Coffee December matcha pop-up
+LOCATION:1429 N Belt Line Rd\, Irving\, TX
+DESCRIPTION:Matcha and Coffee December pop ups\nMenu: iced matcha latte\nLi
+ kely\, not fully confirmed.\nMore: https://matchamap.app/e/e782cb2e1c27/
+URL:https://matchamap.app/e/e782cb2e1c27/
+GEO:32.829808;-96.993865
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:1b926be52308@matchamap-cu7.pages.dev
-DTSTAMP:20261208T184607Z
+DTSTAMP:20261209T114335Z
 LAST-MODIFIED:20261207T204901Z
 DTSTART:20261219T170000Z
 DTEND:20261219T200000Z
@@ -21,6 +36,21 @@ DESCRIPTION:ur sign to try my absolutely delicious delectable pbj matcha <3
  re: https://matchamap.app/e/1b926be52308/
 URL:https://matchamap.app/e/1b926be52308/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:589ce88ac79c@matchamap-cu7.pages.dev
+DTSTAMP:20261209T114335Z
+LAST-MODIFIED:20261209T094902Z
+DTSTART:20261220T170000Z
+DTEND:20261220T210000Z
+SUMMARY:Coffee December matcha pop-up
+LOCATION:1429 N Belt Line Rd\, Irving\, TX
+DESCRIPTION:Matcha and Coffee December pop ups\nMenu: iced matcha latte\nLi
+ kely\, not fully confirmed.\nMore: https://matchamap.app/e/589ce88ac79c/
+URL:https://matchamap.app/e/589ce88ac79c/
+GEO:32.829808;-96.993865
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

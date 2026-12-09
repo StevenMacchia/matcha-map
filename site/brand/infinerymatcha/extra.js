@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"infinerymatcha","upcoming":[],"drinks":[],"price":null,"story":"✨ Matcha that brings joy and love to all ✨ Owner: @raqisdmvdiary 🥰 VA and MD (DMV based)📍 12/05: @novanitemarket ❄️"});
+mmBrandExtra({"v":1,"brand":"infinerymatcha","upcoming":[],"drinks":[],"price":null,"story":"✨ Matcha that brings joy and love to all ✨ Owner: @raqisdmvdiary 🥰 VA and MD (DMV based)📍 12/10: @madcutemarket ❄️"});
