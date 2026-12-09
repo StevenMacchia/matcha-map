@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- s12 diagonal, pop-up tomorrow: Latte Syndrome at Me Va Con Vietnamese Kitchen (sidewalk pop-up), 6101 Telegraph Ave, Oakland CA 94609, Thursday 10 December 2026, 10am-4pm
+     (data/events.json 3dc79823194b: kind popup, likely, validated manual from the brand's own account, start and end both clock times; hours field "10am-4pm"; handle latte_syndrome from the row).
+     Drinks from the row's menu: strawberry matcha einspanner, banana matcha, caramelized banana matcha. No website in site/data/brands.json, so no logo or photo: the name is set in type.
+     Map: a real crop of matchamap.app at 37.847453,-122.261154 z15.2 taken 2026-12-09 (assets/map-oakland-mevacon-1209.png), moved up 480 px so its centre, the Latte Syndrome pin, sits in the map field above the slanted seam; nothing redrawn.
+     Mattie peeks over the seam (m-peek) and the signature is the name alone. No drawing. Canvas 1080x1920, type between 722 and 1548.
+     Headline words: 6 (Pop-up tomorrow, Thursday 10 December, Check first); venue, street, time and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .mapd { left: 0; top: -480px; width: 1080px; height: 1920px; display: block; clip-path: polygon(0 0, 1080px 0, 1080px 1030px, 0 1330px); }
+  .label { font-size: 40px; }
+  .mattie { left: 110px; top: 700px; width: 180px; height: 107px; }
+  .venue { right: 72px; top: 722px; font-size: 64px; line-height: 1; white-space: nowrap; text-align: right; }
+  .addr { right: 72px; top: 802px; font-size: 40px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .kicker { left: 72px; top: 884px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 876px; color: var(--ink); }
+  .name { left: 62px; top: 940px; font-size: 124px; line-height: 1; white-space: nowrap; letter-spacing: -0.02em; }
+  .day { left: 68px; top: 1090px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1162px; font-size: 120px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .pours { left: 72px; top: 1318px; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .check { left: 72px; top: 1500px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="mapd" src="assets/map-oakland-mevacon-1209.png" alt="">
+  <svg class="mattie" viewBox="0 0 64 38" data-blk><use href="#m-peek" width="64" height="38"/></svg>
+  <p class="disp it venue" data-blk>Me Va Con</p>
+  <p class="body addr" data-blk>6101 Telegraph Ave, Oakland CA</p>
+  <p class="label kicker" data-blk>Pop-up tomorrow</p>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>Latte Syndrome</p>
+  <p class="disp it day" data-blk>Thursday 10 December</p>
+  <p class="disp time" data-blk>10am–4pm</p>
+  <div class="pours" data-blk>Strawberry matcha einspanner<br>Banana matcha<br>Caramelized banana matcha</div>
+  <p class="label check" data-blk>Check @latte_syndrome first</p>
+</div></body></html>

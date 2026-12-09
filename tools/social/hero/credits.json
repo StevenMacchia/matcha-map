@@ -3,6 +3,51 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/map-oakland-mevacon-1209.png",
+      "post": "story-20261209-lattesyndrome",
+      "what": "Real crop of matchamap.app at 37.847453,-122.261154 z15.2, app chrome hidden with build.mjs MAP_ONLY, the Latte Syndrome pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=37.847453,-122.261154,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-09",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/giot-photo.jpg",
+      "post": "story-20261209-giot",
+      "what": "GIOT Cream Coffee photo: their Double cream matcha in a clear glass on black (their menu image, 800x800, unaltered; cropped on the page only)",
+      "source": "https://giotcoffee.com/images/menu/matcha/double.jpg",
+      "page": "https://www.giotcoffee.com/menu/matcha",
+      "fetched": "2026-12-09",
+      "licence": "Brand’s own promotional image from its site, used to feature the shop; credit ‘Photo: @giot.creamcoffee (giotcoffee.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-richfield-giot.png",
+      "post": "story-20261209-giot",
+      "what": "Real crop of matchamap.app at 44.882488,-93.308304 z15.2, app chrome hidden with build.mjs MAP_ONLY, the GIOT pin at the centre, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=44.882488,-93.308304,15.2",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-09",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
+      "file": "assets/heirloom-logo.png",
+      "post": "post-20261209-heirloom",
+      "what": "Heirloom wordmark, warm brown capitals on transparent, 1000x193 (site files)",
+      "source": "https://irp.cdn-website.com/b105e58d/dms3rep/multi/heirloom-Name.png",
+      "page": "https://heirloom-raleigh.com/",
+      "fetched": "2026-12-09",
+      "licence": "Brand’s own logo from its own site, unaltered (nominative use); credit ‘Logo: @heirloomraleigh (heirloom-raleigh.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/map-washington.png",
+      "post": "post-20261209-washington",
+      "what": "Real crop of matchamap.app at 38.905,-77.03 z11.6 (1080x1350, 75 pins in view), app chrome hidden with build.mjs MAP_ONLY, nothing redrawn or recoloured",
+      "source": "https://matchamap.app/?at=38.905,-77.03,11.6",
+      "page": "https://matchamap.app",
+      "fetched": "2026-12-09",
+      "licence": "Our own map. Map data © OpenStreetMap contributors (ODbL), tiles by OpenFreeMap; credit in the caption."
+    },
+    {
       "file": "assets/gozen-photo-a.jpg",
       "post": "story-20261208-gozenkamicha",
       "what": "Gozen Kamicha photo: matcha soft serve in a waffle cone with a Gozen Kamicha sleeve on white (their site image, 2281x1521, unaltered; cropped on the page only)",

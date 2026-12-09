@@ -2,6 +2,87 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261209-lattesyndrome",
+      "format": "story",
+      "design": "s12",
+      "kind": "tomorrow",
+      "date": "2026-12-09",
+      "title": "Story: pop-up tomorrow, Latte Syndrome at Me Va Con, Oakland",
+      "collab": [
+        "latte_syndrome"
+      ],
+      "tag": [
+        "latte_syndrome"
+      ],
+      "location": "Me Va Con Vietnamese Kitchen, 6101 Telegraph Ave, Oakland",
+      "alt": "Story split on a slant: above the seam, a real Matcha Map crop of North Oakland streets with the Latte Syndrome pin near Telegraph Avenue; below it a cream page. A small matcha cup mascot peeks over the seam on the left. Me Va Con in dark italic and 6101 Telegraph Ave, Oakland CA in green on the right. Then Pop-up tomorrow, Latte Syndrome in large italic, Thursday 10 December, 10am to 4pm very large, three drinks: strawberry matcha einspanner, banana matcha, caramelized banana matcha, and Check @latte_syndrome first. Matcha Map in small serif type.",
+      "caption": "Tomorrow, Thursday 10 December, 10am–4pm: Latte Syndrome sets up on the sidewalk in front of Me Va Con Vietnamese Kitchen, 6101 Telegraph Ave, Oakland CA 94609. Strawberry matcha einspanner, banana matcha and caramelized banana matcha, plus Vietnamese coffee.\n\nTimes can change, so check @latte_syndrome before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaoakland #oaklandfood #icedmatcha #popupshop"
+    },
+    {
+      "id": "story-20261209-giot",
+      "format": "story",
+      "design": "s03",
+      "kind": "new",
+      "date": "2026-12-09",
+      "title": "Story: new on the map, GIOT Cream Coffee, Richfield MN",
+      "collab": [
+        "giot.creamcoffee"
+      ],
+      "tag": [
+        "giot.creamcoffee"
+      ],
+      "location": "GIOT Cream Coffee, 6627 Penn Ave S, Richfield",
+      "alt": "Story with GIOT Cream Coffee’s own photo across the top: their Double cream matcha in a clear glass on black, a pale green matcha cream top dusted with matcha powder over a deep green middle and milk at the bottom. Below on cream: New on the map, GIOT Cream Coffee in large type, Richfield, MN in green italic, 6627 Penn Ave S, and their hours, Monday to Thursday 8am to 6pm, Friday 8am to 7pm, Saturday and Sunday 10am to 5pm. On the right, Matcha Map with its waving cup mascot over a square of the live map with the GIOT pin at its centre.",
+      "caption": "New on the map: GIOT Cream Coffee, 6627 Penn Ave S, Richfield MN 55423. Vietnamese coffee and a whole cream matcha list: sakura strawberry, tiramisu, ube, banoffee and the double, plus jasmine oolong, earl grey lavender and osmanthus matcha lattes.\n\nOpen Monday to Thursday 8am–6pm, Friday 8am–7pm, Saturday and Sunday 10am–5pm.\n\nSay hi to @giot.creamcoffee. matchamap.app\n\nPhoto: @giot.creamcoffee (giotcoffee.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matcharichfield #richfieldfood #matchalatte #cafehopping"
+    },
+    {
+      "id": "post-20261209-shogun",
+      "format": "post",
+      "design": "ref-popup",
+      "kind": "popup",
+      "date": "2026-12-09",
+      "title": "Pop-up Saturday: Shōgun Matcha at Nobu Hotel Atlanta",
+      "collab": [
+        "shogunmatcha"
+      ],
+      "tag": [
+        "shogunmatcha"
+      ],
+      "location": "Nobu Hotel Atlanta, 3520 Peachtree Rd NE, Atlanta",
+      "alt": "Type on a cream page: Shōgun Matcha in green italic across the top, Pop-up in small green capitals, Saturday in large dark italic, a huge green numeral 12 with December set vertically beside it, a thin rule, 4 to 7pm in large type and Nobu Hotel Atlanta in italic. A walking matcha cup mascot bottom right and Matcha Map bottom left.",
+      "caption": "Shōgun Matcha is pouring in the lobby of Nobu Hotel Atlanta this Saturday, 12 December, 4–7pm. 3520 Peachtree Rd NE, Atlanta GA 30326, in Buckhead. Hand-whisked matcha from Uji: a matcha latte, the New Yorker matcha latte, their Geisha blend and hojicha. Walk-ins welcome.\n\nTimes can change, so check @shogunmatcha before you go. matchamap.app\n\n#matcha #matchapopup #matchamap #matchaatlanta #atlantafood #matchatime #weekendplans"
+    },
+    {
+      "id": "post-20261209-heirloom",
+      "format": "post",
+      "design": "d02",
+      "kind": "shop",
+      "date": "2026-12-09",
+      "title": "Featured shop: Heirloom Brewshop, Raleigh",
+      "collab": [
+        "heirloomraleigh"
+      ],
+      "tag": [
+        "heirloomraleigh"
+      ],
+      "location": "Heirloom Brewshop, 219 S West St, Raleigh",
+      "alt": "A pale green page. Featured shop in small green capitals top left, Matcha Map with its pouring cup mascot top right. Heirloom’s own wordmark in warm brown capitals, Raleigh in large dark italic, and a drawing of an iced matcha drink with a cream top and a striped straw crossing a thin rule. Below the rule two columns: Pours, Matcha Latte, Matcha Tonic, Matcha Cloud; Address, 219 S West St, Raleigh, NC 27603.",
+      "caption": "Heirloom Brewshop, 219 S West St, Raleigh NC 27603. A café and restaurant with Southeast Asian food and ceremonial-grade matcha: matcha latte, matcha tonic, matcha lemonade and a matcha cloud, plus a matcha-misu and a matcha affogato for dessert.\n\nHours as their site lists them: breakfast 8–11am, lunch 11am–2pm, dinner 5–9pm Wednesday to Sunday.\n\nSay hi to @heirloomraleigh. matchamap.app\n\nLogo: @heirloomraleigh (heirloom-raleigh.com)\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #matchadrinks #localeats"
+    },
+    {
+      "id": "post-20261209-washington",
+      "format": "post",
+      "design": "d08",
+      "kind": "city",
+      "date": "2026-12-09",
+      "title": "City feature: Washington DC",
+      "collab": [],
+      "tag": [],
+      "location": "Washington, District of Columbia",
+      "alt": "The live Matcha Map over Washington DC and its edges, from Bethesda and Silver Spring down to Alexandria, green cup pins clustered downtown and a few dated pop-up pins; a cream wash down the left edge holds City feature in green capitals and Washington set vertically in very large dark italic, with Matcha Map and its pointing cup mascot bottom left.",
+      "caption": "Washington DC on the map today: 33 places in the city, 4 matcha shops and 29 cafés that pour it, plus the pop-ups on the day they happen. Start with Ms. Matcha at 1441 U St NW, or one of the three Spot of Tea shops (2101 P St NW, 3210 Grace St NW, 1309 5th St NE).\n\nZoom in on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchawashington #washingtonfood #matchalover #shopsmall"
+    },
+    {
       "id": "story-20261208-gozenkamicha",
       "format": "story",
       "design": "s13",

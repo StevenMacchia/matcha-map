@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- d02, featured shop on a quiet Usucha page: Heirloom Brewshop, 219 S West St, Raleigh NC 27603 (data/shops.json brand:web-heirloom-brewshop-nc-raleigh-219-s-west-st-d599ca,
+     tier serves, instagram heirloomraleigh in the row and linked from their own site). Address from their own site today (heirloom-raleigh.com footer and /contact).
+     Hours: the site prints them by service only (heirloom-raleigh.com/weddings: breakfast "served 8am-11am", lunch "served 11am-2pm", dinner "Served 5pm - 9pm (Wed - Sunday)"),
+     so the caption gives them that way and the image carries none. Matcha from their own drink menu (same page): Matcha Latte $7, Matcha Tonic $7, Matcha Lemonade $7, Matcha Cloud $8.
+     Their own wordmark (heirloom-Name.png from the site's files, 1000x193, assets/heirloom-logo.png, credits.json) set 700 px wide so the letters span about 550 px and start on the 72 px margin (the file has clear space built in), its own colour.
+     The drink engine's Matcha Cloud, a name on their menu, is the one drawing and crosses the rule. Mattie pours in the signature.
+     Words on the image: 6 (Featured shop, Raleigh, Pours, Address); the drinks and the address are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .logo { left: 2px; top: 300px; width: 700px; height: auto; display: block; }
+  .city { left: 66px; top: 620px; font-size: 132px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .rule { left: 72px; top: 900px; width: 936px; color: var(--ink); }
+  .drink { left: 730px; top: 620px; width: 280px; height: 286px; }
+  .h { top: 944px; color: var(--matcha); }
+  .h1 { left: 72px; } .h2 { left: 600px; }
+  .col { top: 1004px; width: 456px; }
+  .c1 { left: 72px; } .c2 { left: 600px; }
+  .col p { margin: 0; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-pour" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/heirloom-logo.png" alt="Heirloom" data-blk>
+  <p class="disp it city" data-blk>Raleigh</p>
+  <div class="rule"></div>
+  <div class="drink"><!--drink:Matcha Cloud--></div>
+  <p class="label h h1" data-blk>Pours</p>
+  <p class="label h h2" data-blk>Address</p>
+  <div class="col c1" data-blk><p>Matcha Latte</p><p>Matcha Tonic</p><p>Matcha Cloud</p></div>
+  <div class="col c2" data-blk><p>219 S West St</p><p>Raleigh, NC 27603</p></div>
+</div></body></html>

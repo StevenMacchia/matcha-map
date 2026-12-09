@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- d08: the live map full bleed with a Cream wash down the LEFT edge, the city word set vertically in that wash, label above it, signature bottom left.
+     City: Washington DC. Map: assets/map-washington.png (matchamap.app at 38.905,-77.03 z11.6, 75 pins in view, app chrome hidden with build.mjs MAP_ONLY,
+     taken 2026-12-09, credited in credits.json), nothing redrawn or recoloured; the wash is Cream, 96% at the edge fading to 0 by 480 px. Counts in the caption from
+     data/shops.json on 2026-12-09 (city Washington, state DC: 33 places, 4 tier shop, 29 that serve it). Not featured as a city in the last 30 days.
+     Mattie points in the signature. Words on the image: 3 (City feature, Washington). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 0; width: 480px; height: 1350px;
+          background: linear-gradient(to right, rgba(251,245,233,.96) 0%, rgba(251,245,233,.88) 40%, rgba(251,245,233,0) 100%); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .city { left: 60px; top: 150px; font-size: 200px; line-height: 1; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-washington.png" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>City feature</p>
+  <p class="disp it city" data-blk>Washington</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
