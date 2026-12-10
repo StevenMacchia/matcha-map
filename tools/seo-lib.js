@@ -117,7 +117,12 @@ const FOLLOW_RE = /<p class="pg-follow">[\s\S]*?<\/p>/;
 const LOGO_RE = /<img class="pg-logo"[^>]*>/g;
 // the feature-use beacon in the head (2026-12-10, so event, city, brand, state and weekend pages count their taps) is set aside too
 const METRICS_RE = /<script defer src="\/metrics\.js"><\/script>\r?\n/;
-const asBefore = (html) => html.replace(METRICS_RE, "").replace(FOLLOW_RE, "").replace(LOGO_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
+// the static pages own stylesheet (2026-12-10, speed pass 3: static.css, plus static-cards.css on event pages, in place of style.css,
+// pages.css and cards.css) and the third font preload are head-only too
+const FONT_800_RE = /<link rel="preload" href="\/fonts\/mplus-rounded-1c-latin-800\.woff2"[^>]*>\r?\n/;
+const STATIC_CSS_RE = /<link rel="stylesheet" href="\/static\.css(?:\?v=[\w-]*)?">(\r?\n)(?:<link rel="stylesheet" href="\/static-cards\.css(?:\?v=[\w-]*)?">(\r?\n))?/;
+const staticAsBefore = (html) => html.replace(STATIC_CSS_RE, (m, a, b) => `<link rel="stylesheet" href="/style.css">${a}<link rel="stylesheet" href="/pages.css">${a}` + (b ? `<link rel="stylesheet" href="/cards.css">${b}` : ""));
+const asBefore = (html) => staticAsBefore(html.replace(FONT_800_RE, "")).replace(METRICS_RE, "").replace(FOLLOW_RE, "").replace(LOGO_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
 const tokens = (t) => t.replace(UPDATED_RE, `$1 ${UPDATED}`).replace(WIN_RE, WIN);
 
 // ---- what a search engine reads from a page (the city-page freeze, test/city-page-seo-freeze.test.js) ----
