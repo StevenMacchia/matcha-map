@@ -406,7 +406,9 @@ function nearbyHtml(e, ctx) {
   if (!near.length) return "";
   return `<section class="mm-sec mm-nearby"><h4 class="mm-h">Also nearby</h4><ul class="mm-nlist">${near.map((o) => `<li>${rowHtml(o, { ...ctx, rowTag: "a", mini: true })}</li>`).join("")}</ul></section>`;
 }
-const nameOf = (e, b) => cut(e.brand || (b && b.name) || "Matcha pop-up", 60);
+// a name that arrives as an Instagram display name ("Cookbook Courtyard | DC Events & Food Community") shows its first part
+// (UX audit 2026-12-10, item 11); the data keeps the whole name
+const nameOf = (e, b) => cut(String(e.brand || (b && b.name) || "Matcha pop-up").split(/\s+[|•]\s+/)[0] || "Matcha pop-up", 60);
 
 // The going strip (social wave, S1 and S2): "I'm going" with the live count, and "Invite a friend". Rendered hidden;
 // site/rsvp.js shows it once the API answers, so a page without the API has no half-working button. Not on static
