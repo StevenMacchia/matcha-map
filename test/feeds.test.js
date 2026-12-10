@@ -108,7 +108,7 @@ test("event page: own title, canonical, og:image order, Event JSON-LD, the full 
   assert.equal(ld["@type"], "Event");
   assert.equal(ld.startDate, "2026-12-05T11:00:00-06:00");
   assert.ok(Buffer.byteLength(html) < 20000);
-  assert.equal(ogImage(oldOne), "https://cdn.example/x.jpg");
+  assert.equal(ogImage(oldOne), "https://matchamap.app/og.png", "a remote picture is never the share image (2026-12-10)");
   assert.match(ogImage(timed, { hasArt: () => true }), /\/art\/events\/aaaaaa000001\.svg$/);
   assert.match(ogImage({ ...timed, image: { local: "img/events/z.jpg" } }, { hasArt: () => true }), /\/img\/events\/z\.jpg$/);
 });
@@ -116,7 +116,7 @@ test("event page: own title, canonical, og:image order, Event JSON-LD, the full 
 test("buildEventPages: one page per upcoming event and per pop-up ended within PAST_DAYS, none older (2026-12-06)", () => {
   const out = buildEventPages({ events: [timed, allDay, past], sources: [], now: NOW });
   assert.deepEqual([...out.files.keys()].sort(), ["e/aaaaaa000001/index.html", "e/aaaaaa000002/index.html", `e/${past.id}/index.html`]);
-  assert.match(out.files.get(`e/${past.id}/index.html`), /has ended/);
+  assert.match(out.files.get(`e/${past.id}/index.html`), /<p>Ended [A-Z][a-z]+ \d+, \d{4}\. / /* 2026-12-10: the date with its year */);
   const old = { ...past, id: "aaaaaa000099", start: "2026-06-01T11:00:00-05:00", end: "2026-06-01T15:00:00-05:00" };
   const o2 = buildEventPages({ events: [timed, old], sources: [], now: NOW });
   assert.deepEqual([...o2.files.keys()], ["e/aaaaaa000001/index.html"]);

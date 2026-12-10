@@ -429,7 +429,7 @@ test("city pages carry an ItemList of upcoming events; brand pages carry an Orga
   const org = b.find((x) => x["@type"] === "Organization");
   assert.equal(org.url, SITE_URL + "/brand/moonbeematcha/");
   assert.ok(org.sameAs.includes("https://www.instagram.com/moonbeematcha/") && org.sameAs.includes("https://moonbee.example"));
-  assert.equal(org.logo, "https://img.example/m.jpg");
+  assert.equal(org.logo, undefined, "a remote picture is never the logo (2026-12-10): only a file on this site");
   for (const [p, html] of out.files) if (p.endsWith(".html")) for (const n of ldOf(html)) checkShape(n, p);
 });
 
@@ -594,7 +594,7 @@ test("Nearby: pop-ups outside the city's own list within 64 km, nearest first, a
   const sect = /<h2>Pop-ups near Apex<\/h2>([\s\S]*?)<\/section>/.exec(h)[1];
   const rows = [...sect.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   assert.equal(rows.length, 2, "Raleigh's and Cary's pop-ups, not the one 170 km away");
-  assert.match(rows[0], /Cary Cup[\s\S]*Cary, NC · \d+ miles?[\s\S]*href="\/e\/aaaaaa/);
+  assert.match(rows[0], /href="\/e\/aaaaaa[^"]*">Cary Cup, [A-Z][a-z]{2} [A-Z][a-z]{2} \d+<\/a>[\s\S]*Cary, NC · \d+ miles?/); // the link names brand and day (2026-12-10)
   assert.match(rows[1], /Moonbee[\s\S]*Raleigh, NC/);
   assert.ok(!sect.includes("Far away") && !sect.includes("Tinyville"));
   // the city's own pop-ups are not repeated in its Nearby section
@@ -647,7 +647,7 @@ test("FAQ: four questions (a fifth on an indexed page), FAQPage JSON-LD only whe
   const no = items(page(buildSite(data([ev({})])), "city/nc/cary/index.html"));
   assert.match(no[0][1], /^No\. Nothing is listed in Cary, NC for this weekend \(Nov 27 to Nov 29\)\. The nearest pop-up is Moonbee in Raleigh, NC, \d+ miles? away, on Sat Nov 28\.$/);
   const shops = items(page(buildSite(data([], { shops: [shopRow({ id: "a" }), shopRow({ id: "b", name: "Second", lat: 35.82 })] })), "city/nc/raleigh/index.html"));
-  assert.match(shops[1][1], /^2 verified matcha cafes and shops are listed within 15 miles of Raleigh, NC\. The closest is Green Cup\.$/);
+  assert.match(shops[1][1], /^2 verified matcha cafes and shops are listed within 15 miles of Raleigh, NC\. The closest is Green Cup, open Mon-Fri 8 AM-5 PM; Sat 9 AM-3 PM\.$/); // with its hours (2026-12-10)
 });
 
 test("calls to action: alerts for the city (slug-st) and the add page", () => {
@@ -826,8 +826,8 @@ test("_redirects: a page published before and not generated now keeps its addres
   const up = ev({}), past = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" }), old = ev({ start: "2026-07-01T11:00:00-04:00", end: "2026-07-01T15:00:00-04:00" }), canc = ev({ status: "cancelled" });
   const po = buildEventPages({ events: [up, past, old, canc], sources: [], now: NOW, known, cap: "2026-11-25" });
   assert.deepEqual([...po.files.keys()].sort(), [`e/${up.id}/index.html`, `e/${past.id}/index.html`].sort(), "upcoming and recent past have pages; old and cancelled do not");
-  assert.match(po.files.get(`e/${past.id}/index.html`), /This pop-up was on Friday, Nov 20 in Raleigh, NC and has ended/);
-  assert.doesNotMatch(po.files.get(`e/${up.id}/index.html`), /has ended/);
+  assert.match(po.files.get(`e/${past.id}/index.html`), /Ended November 20, 2026\. This pop-up was on Friday, Nov 20 in Raleigh, NC\./ /* 2026-12-10 */);
+  assert.doesNotMatch(po.files.get(`e/${up.id}/index.html`), /Ended /);
   assert.ok(keepsPage(past, NOW.getTime()) && !keepsPage(old, NOW.getTime()) && !keepsPage(canc, NOW.getTime()) && PAST_DAYS >= 90);
   // two pages with one title and one description get apart
   const twin = buildEventPages({ events: [ev({ venue: "Books & Co" }), ev({ venue: "Corner Cafe" }), ev({})], sources: [], now: NOW });

@@ -7,20 +7,26 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./site-url.js";
 import { cardHtml } from "../site/cards.js";
-import { esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
+import { titleName, withMatcha, STATE_NAMES, stateHref, PAST_DAYS as PAST_DAYS_, keepsEventPage, esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
 import { patchState, readState, updateRegistry, writeRedirects, dirsWithIndex, stampOf } from "./seo-lib.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
+import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' https: data:; style-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'";
 
-// og:image: the event's photo, else site/art/events/<id>.svg when it exists, else the shared card.
-export function ogImage(e, { hasArt = () => false } = {}) {
+// og:image, only ever a file on this site (2026-12-10): 906 event pages pointed at a signed Instagram or Facebook address that expires
+// within days (a blank card in a DM), and some at AVIF hotlinks that Facebook and X do not draw. In order: the event's own photo copied
+// here, its drawn scene (site/art/events/<id>.svg), the brand's own picture hosted here (site/img/shops), the city's share card
+// (site/og/city-<slug>-<st>.png), the site card.
+export function ogImage(e, { hasArt = () => false, brandPic = () => "", cityOg = () => "" } = {}) {
   if (e.image && e.image.local) return `${SITE_URL}/${e.image.local}`;
-  if (e.image && /^https?:\/\//.test(e.image.url || "")) return e.image.url;
-  if (/^https?:\/\//.test(e.image_url || "")) return e.image_url;
   if (hasArt(e.id)) return `${SITE_URL}/art/events/${e.id}.svg`;
+  const b = brandPic(e);
+  if (b) return `${SITE_URL}/${b}`;
+  const c = cityOg(e);
+  if (c) return `${SITE_URL}/${c}`;
   return `${SITE_URL}/og.png`;
 }
 
@@ -43,6 +49,14 @@ const ROSTER_KIND = { venue: "a venue", market: "a market", host: "a host", orga
 const shortName = (s) => String(s || "").split(/\s+[|•·]\s+/)[0].trim();
 const venueOf = (e) => (e.venue && !/^(tbd|tba)$/i.test(e.venue) ? String(e.venue).split(/\s+[|•·]\s+/)[0].trim() : "");
 
+// An ended pop-up's date as a reader writes it, with the year ("November 15, 2026"), and the brand's next pop-up (2026-12-10).
+export const endedDate = (e) => { const st = Date.parse(e.start); return isNaN(st) ? "" : new Intl.DateTimeFormat("en-US", { timeZone: e.tz || "America/New_York", month: "long", day: "numeric", year: "numeric" }).format(st); };
+export function nextOf(e, upcoming, srcById) {
+  const h = eventHandle(e, srcById);
+  if (!h) return null;
+  return upcoming.filter((o) => o.id !== e.id && eventHandle(o, srcById) === h && !isNaN(Date.parse(o.start))).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0] || null;
+}
+const nextText = (o, tz) => `${shortDayOf(o, o.tz || tz)}${o.city || o.state ? ` in ${[o.city, o.state].filter(Boolean).join(", ")}` : ""}`;
 // x: { srcById, brandHref(h), cityRef(e) -> { href, name } | "", weekendHref(e) -> href | "", shops: verified rows with a point,
 //      roster: Map("st|name" -> account), venueCount: Map("st|city|venue" -> n), upcoming: every upcoming event paged, now }
 export function moreHtml(e, x) {
@@ -57,7 +71,8 @@ export function moreHtml(e, x) {
   const ps = [`${brand} has a ${kind} ${where}${day ? ` on ${day}` : ""}${time ? `, ${time}` : ""}.${approx ? " The exact spot is not posted yet." : ""}`];
   // an unvalidated event is published as unconfirmed and has no pin (owner, 2026-12-03); the card's badge carries the same label
   // an ended pop-up says so first; its next dates and the weekend nearby follow (2026-12-06, see PAST_DAYS)
-  if (!isUpcoming(e, x.now.getTime())) ps.unshift(`This pop-up was on ${day}${place ? ` in ${place}` : ""} and has ended. The brand's next dates and other pop-ups near here are listed below when we have them.`);
+  // 2026-12-10: the date with its year, and the brand's next date when it has one
+  if (!isUpcoming(e, x.now.getTime())) { const nx = nextOf(e, x.upcoming, x.srcById); ps.unshift(`Ended ${endedDate(e)}. This ${e.kind === "class" ? "class" : "pop-up"} was on ${day}${place ? ` in ${place}` : ""}. ${nx ? `The next ${brand} pop-up is on ${nextText(nx, tz)}.` : `No next date from ${brand} is posted yet.`}`); }
   if (e.validated === false) ps.push("Not confirmed yet: we could not confirm the date and place from the post, so this pop-up has no pin on the map. Check the post before you go.");
   if (e.hours && !/^all day$/i.test(e.hours)) ps.push(`Hours as posted: ${cut(e.hours, 80)}.`.replace(/\.\.$/, "."));
   const notes = [...new Set(((e.flyer && e.flyer.notes) || []).map((n) => String(n).trim()).filter(Boolean))].filter((n) => !String(e.hours || "").toLowerCase().includes(n.toLowerCase()));
@@ -123,35 +138,57 @@ export function moreHtml(e, x) {
 // card: extra context for cardHtml ({ art, brands, events, now }); base, page layout and links are set here.
 // tag: { title, desc } suffixes for the rare pop-up whose title or description another page repeats (docs/SEO-RULES.md, rule 4).
 // The title leads with the brand (its name before any "|" of an Instagram bio, 2026-12-05), then the day and the town.
+// 2026-12-10: the brand as titleName() writes it ("Glimpse Matcha pop-up", no emoji or handles); a placeholder brand ("Event", from a
+// hashtag read) gives way to the venue, else to "Matcha pop-up".
 export function eventTitle(e, sources = new Map()) {
   const place = [e.city, e.state].filter(Boolean).join(", ");
-  return `${shortName(brandNameOf(e, sources))} matcha pop-up, ${shortDayOf(e, e.tz || "America/New_York")}, ${e.city || place}`;
+  let name = titleName(shortName(brandNameOf(e, sources)));
+  if (/^(event|a matcha brand)$/i.test(name)) name = titleName(venueOf(e)) || "";
+  const head = name ? withMatcha(name, "pop-up") : "Matcha pop-up";
+  return `${head}, ${shortDayOf(e, e.tz || "America/New_York")}, ${e.city || place}`;
 }
 // The description, at most 158 characters with any uniqueness tag (docs/SEO-2026-12.md): the brand and the place, the day and time,
 // then the menu and the price as posted while they fit. Before 2026-12-05 it was the day, the place, menu and price cut at 280.
 export const DESC_MAX = 158;
-export function eventDesc(e, { brand, day, time, room = DESC_MAX }) {
+// ended: { next } for a pop-up that has ended (2026-12-10): "<brand> matcha pop-up at <place>. Ended November 15, 2026. Next from <brand>:
+// Fri Dec 11 in Arlington, VA." The menu and price follow as they fit, as for an upcoming one.
+export function eventDesc(e, { brand, day, time, room = DESC_MAX, ended = null }) {
   const place = [e.city, e.state].filter(Boolean).join(", "), v = venueOf(e);
   const at = isApprox(e) ? `in ${place || "town"} (place not posted yet)` : v ? `at ${[v, place].filter(Boolean).join(", ")}` : e.address ? `at ${[e.address, place].filter(Boolean).join(", ")}` : `in ${place || "town"}`;
+  if (ended) {
+    let s = cut(`${shortName(brand)} ${e.kind === "class" ? "matcha class" : "matcha pop-up"} ${at}. Ended ${endedDate(e)}.`, room);
+    if (ended.next) for (const t of [` Next from ${shortName(brand)}: ${nextText(ended.next, e.tz)}.`, ` Next: ${nextText(ended.next, e.tz)}.`]) if ((s + t).length <= room) { s += t; break; }
+    return s;
+  }
   let s = cut(`${shortName(brand)} ${e.kind === "class" ? "matcha class" : "matcha pop-up"} ${at}. ${day}, ${e.all_day ? "all day" : time}.`, room);
   const menu = (Array.isArray(e.menu) ? e.menu : []).filter((m) => typeof m === "string" && m.trim()).map((m) => m.replace(/\s+/g, " ").trim());
   for (let n = Math.min(5, menu.length); n > 0; n--) { const t = `${s} Menu: ${menu.slice(0, n).join(", ")}.`; if (t.length <= room) { s = t; break; } }
   if (e.price) { const t = `${s} Price: ${String(e.price).replace(/\s+/g, " ").trim().replace(/\.$/, "")}.`; if (t.length <= room) s = t; }
   return s;
 }
-export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "" } = {}) {
+// The trail above the card and its BreadcrumbList (2026-12-10): Matcha Map › state hub › city page › this pop-up, each step only when
+// that page exists. trail: [[name, path], ...] without the home and the pop-up itself.
+function crumbOf(trail, title, canonical) {
+  const steps = [["Matcha Map", "/"], ...trail];
+  const html = `<nav class="pg-crumb" aria-label="Breadcrumb">${steps.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a> <span aria-hidden="true">›</span> `).join("")}<span>${esc(title)}</span></nav>`;
+  const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...steps.map(([name, h]) => [name, SITE_URL + h]), [title, canonical]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
+  return { html, ld };
+}
+export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "", trail = [], og = {} } = {}) {
   const brand = brandNameOf(e, sources);
   const day = dayLabel(dayKey(Date.parse(e.start), e.tz || "America/New_York"));
   const time = timeText(e, e.tz);
   const title = eventTitle(e, sources) + (tag.title || "");
-  const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length }) + (tag.desc || "");
+  const ended = card.now && !isUpcoming(e, card.now.getTime()) ? { next: nextOf(e, card.events || [], sources) } : null;
+  const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length, ended }) + (tag.desc || "");
   const canonical = `${SITE_URL}/e/${e.id}/`;
-  const img = ogImage(e, { hasArt });
+  const img = ogImage(e, { hasArt, ...og });
   const s = sources.get(e.source_id) || {};
   const handle = eventHandle(e, sources);
   const site = /^https?:\/\//i.test(s.website || "") ? s.website : "";
   const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt }), url: canonical };
   const go = e.validated === false ? "/" : `/?event=${e.id}`; // an unvalidated event has no pin (owner, 2026-12-03): the button opens the map
+  const crumb = crumbOf(trail, title, canonical);
   return `<!doctype html>
 <html lang="en" class="pg">
 <head>
@@ -179,10 +216,12 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
 <link rel="stylesheet" href="/pages.css">
 <link rel="stylesheet" href="/cards.css">
 ${ldScript(ld)}
+${ldScript(crumb.ld)}
 </head>
 <body class="pg">
 <header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="${go}">${e.validated === false ? "Open the map" : "See it on the map"}</a></header>
 <main class="pg-main pg-card">
+${crumb.html}
 <h1 class="pg-sr">${esc(title)}</h1>
 ${cardHtml(e, { ...card, sources: card.sources || [...sources.values()], base: "/", page: true, absolute: true, eventHref: (id) => `/e/${id}/` })}
 ${more}</main>
@@ -197,17 +236,18 @@ ${more}</main>
 // site's impressions fell by 95% the day the Thanksgiving-weekend pages redirected. A pop-up that ended within PAST_DAYS keeps its
 // page, title and address, says it has ended, and points at the brand's next dates and this weekend nearby. Older than that, or
 // cancelled, it leaves the way it always did: a 301 to its city page (docs/SEO-RULES.md, rule 3).
-export const PAST_DAYS = 120;
-export function keepsPage(e, nowMs) {
-  if (!e || e.status === "cancelled") return false;
-  const st = Date.parse(e.start);
-  if (isNaN(st)) return false;
-  return isUpcoming(e, nowMs) || st >= nowMs - PAST_DAYS * 864e5;
-}
+// The rule itself sits in gen-pages.js (keepsEventPage) since 2026-12-10, so the city, brand and weekend pages link exactly these pages.
+export const PAST_DAYS = PAST_DAYS_;
+export const keepsPage = keepsEventPage;
 
 // known: { cities: Set of "st/slug" for city pages that exist, brands: Set of handles with a brand page, locate(e) -> city or null }
-export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null }) {
+// brandPics: Map(handle -> path under site/ of the brand's own picture); cityOgs: Set of "<slug>-<st>" with a share card in site/og.
+export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null, brandPics = new Map(), cityOgs = new Set() }) {
   const srcById = new Map(sources.map((s) => [s.id, s]));
+  const og = {
+    brandPic: (e) => brandPics.get(eventHandle(e, srcById)) || "",
+    cityOg: (e) => { const c = known && known.locate && known.locate(e), k = c && `${c.slug}-${c.state.toLowerCase()}`; return k && cityOgs.has(k) ? `og/city-${k}.png` : ""; },
+  };
   const card = { now, art, brands, sources, events: events.filter((e) => isUpcoming(e, now.getTime())) };
   if (known) {
     card.cityHref = (e) => { const c = known.locate && known.locate(e); return c && known.cities.has(`${c.state.toLowerCase()}/${c.slug}`) ? { href: "/" + cityPath(c), name: c.name } : ""; };
@@ -228,6 +268,15 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   };
   const files = new Map(), stamps = {}, registry = {};
   const listed = events.filter((e) => e.id && /^[a-z0-9]{6,32}$/i.test(e.id) && keepsPage(e, now.getTime()));
+  // the breadcrumb's state hub and city page, each only when its page exists (known.states, known.cities)
+  const trailOf = (e) => {
+    const c = known && known.locate && known.locate(e), out = [];
+    const st = String((c && c.state) || e.state || "").toUpperCase();
+    if (STATE_NAMES[st] && known && known.states && known.states.has(st.toLowerCase())) out.push([STATE_NAMES[st], "/" + stateHref(st)]);
+    const ref = card.cityHref ? card.cityHref(e) : "";
+    if (ref) out.push([`${ref.name}, ${c.state}`, ref.href]);
+    return out;
+  };
   // titles and descriptions must be unique across pages: a repeat gets the venue, the time or the id's first six letters
   const bump = (list, base, tags) => {
     const seen = new Map();
@@ -241,11 +290,11 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
     }
     return out;
   };
-  const tTitle = bump(listed, (e) => eventTitle(e, srcById), (e) => [e.venue ? ` at ${e.venue}` : "", ` (${timeText(e, e.tz)})`, ` (${e.id.slice(-6)})`]);
+  const tTitle = bump(listed, (e) => eventTitle(e, srcById), (e) => [titleName(e.venue) ? ` at ${titleName(e.venue)}` : "", ` (${timeText(e, e.tz)})`, ` (${e.id.slice(-6)})`]);
   const descOf = (e) => eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id) } }).match(/<meta name="description" content="([^"]*)"/)[1];
   const tDesc = bump(listed, descOf, (e) => [` Ref ${e.id.slice(-6)}.`]);
   for (const e of listed) {
-    const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx) });
+    const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx), trail: trailOf(e), og });
     const key = `e/${e.id}`, computed = newestDay([e], cap || now.toISOString().slice(0, 10));
     stamps[key] = stampOf({ key, html, computed, prev, gate });
     files.set(`e/${e.id}/index.html`, html);
@@ -255,7 +304,8 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   return { files, counts: { pages: files.size }, stamps, registry: { events: registry } };
 }
 
-export function run({ root = ROOT, now = new Date() } = {}) {
+// What buildEventPages reads from the tree (run() and the tests share it, so a test can build every page in memory).
+export function eventInputs({ root = ROOT, now = new Date() } = {}) {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
   const ev = read("site/data/events.json");
   const sources = read("data/sources.json");
@@ -266,12 +316,19 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const cityDirs = new Set(); for (const st of listDirs(path.join(root, "site", "city"))) for (const sl of listDirs(path.join(root, "site", "city", st))) cityDirs.add(`${st}/${sl}`);
   // a weekend page that earned its index (an empty weekend is noindex and is not linked)
   const weekends = new Set(listDirs(path.join(root, "site", "weekend")).filter((d) => { const f = path.join(root, "site", "weekend", d, "index.html"); return fs.existsSync(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(f, "utf8")); }));
-  const known = { cities: cityDirs, brands: new Set(listDirs(path.join(root, "site", "brand"))), locate: makeCityLocator(read("data/cities.json").cities), weekends };
+  const known = { states: new Set(listDirs(path.join(root, "site", "state"))), cities: cityDirs, brands: new Set(listDirs(path.join(root, "site", "brand"))), locate: makeCityLocator(read("data/cities.json").cities), weekends };
   const prev = opt("data/pages-lastmod.json") || {};
+  // the brands' own pictures hosted here (data/shop-images.json, the photo else the logo) and the city share cards on disk
+  const brandPics = new Map([...shopImageRefs(root).brands].map(([h, r]) => [h, `img/shops/${r.photo || r.logo}`]));
+  const cityOgs = new Set(fs.existsSync(path.join(root, "site/og")) ? fs.readdirSync(path.join(root, "site/og")).filter((n) => /^city-.*\.png$/.test(n)).map((n) => n.slice(5, -4)) : []);
+  return { brandPics, cityOgs, events: pagedNow(ev.events, now), allEvents: ev.events, sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, gate: (readState(root) || {}).pages || {}, cap: String(ev.generated || "").slice(0, 10),
+    shops: (() => { try { return readSiteShops(root).shops || []; } catch { return []; } })(), roster: (opt("data/roster.json") || {}).accounts || [] };
+}
+export function run({ root = ROOT, now = new Date() } = {}) {
   const site = path.join(root, "site");
   const onDisk = dirsWithIndex(path.join(site, "e")); // published before this run: an event page missing now gets a 301 (rule 3)
-  const out = buildEventPages({ events: pagedNow(ev.events, now), allEvents: ev.events, sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, gate: (readState(root) || {}).pages || {}, cap: String(ev.generated || "").slice(0, 10),
-    shops: (() => { try { return readSiteShops(root).shops || []; } catch { return []; } })(), roster: (opt("data/roster.json") || {}).accounts || [] });
+  const inp = eventInputs({ root, now }), prev = inp.prev;
+  const out = buildEventPages(inp);
   fs.rmSync(path.join(site, "e"), { recursive: true, force: true });
   for (const [p, text] of out.files) { const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
   // the event pages' {hash, lastmod} sit in data/pages-lastmod.json beside the city pages' (gen-pages.js keeps these keys when it rewrites the file)

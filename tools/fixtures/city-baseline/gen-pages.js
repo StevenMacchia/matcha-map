@@ -1,5 +1,15 @@
 // FROZEN COPY of tools/gen-pages.js at 963dba358 (2026-11-27), the city and state pages as Google last saw them. Only the three import paths differ.
 // test/city-page-seo-freeze.test.js builds the site with this and with tools/gen-pages.js on the same data and diffs what a search engine reads.
+// Deliberate SEO text changes made since, in both generators so the freeze keeps proving the look changed nothing else (each marked
+// "SEO 2026-12-10" where it sits):
+//   - 2026-12-10, the shop answer in the questions gives the closest shop's opening hours when they parse (shopHours, cityFaq).
+//   - 2026-12-10, neighbouring city pages: the shops in the city (own town, or within 5 km) come first and the rest sit under Nearby;
+//     shop-only pages say "in" or "near" by that split, a page with shops and no pop-up gets one intro sentence of its own, and the
+//     CafeOrCoffeeShop markup covers the city's own shops (splitShops, shopsSentence, shopsIntro, shopsSection, cityPage, buildSite).
+//   - 2026-12-10, shop-only city pages (no upcoming pop-up, three or more shops): title, H1, lead and description name the shops
+//     (shopOnly, shopsSentence, shopOnlyDesc, shopOnlyTitle, shopNamesOf, cityLead).
+//   - 2026-12-10, internal links: each pop-up row links its own page /e/<id>/ by brand and day; the Nearby rows name brand and day in
+//     the link instead of "Details" (eventCard, nearbySection, keepsEventPage, eventPageLink).
 // npm run pages: write the static, indexable layer into site/: one page per city (site/city/<st>/<slug>/), one per brand
 // (site/brand/<handle>/), sitemap.xml, robots.txt, and the SEO head of the home page. Runs at the end of `npm run ingest`
 // (never from watch). The pages load no map; they link into the app with ?city=, ?event= and ?brand=.
@@ -224,6 +234,15 @@ export function eventLd(e, ctx) {
 export const seenDay = (e) => { const d = String(e.last_seen || e.first_seen || "").slice(0, 10); return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d) ? d : ""; };
 export const newestDay = (events, cap) => events.map(seenDay).filter((d) => d && d <= cap).sort().pop() || cap;
 export const eventPageId = (e) => (e.id && /^[a-z0-9]{6,32}$/i.test(e.id) ? e.id : "");
+// SEO 2026-12-10: the same as tools/gen-pages.js keepsEventPage and eventPageLink
+const PAST_DAYS = 120;
+function keepsEventPage(e, nowMs) {
+  if (!e || e.status === "cancelled" || !eventPageId(e)) return false;
+  const st = Date.parse(e.start);
+  if (isNaN(st)) return false;
+  return isUpcoming(e, nowMs) || st >= nowMs - PAST_DAYS * 864e5;
+}
+const eventPageLink = (e, brand, tz) => `<a href="/e/${esc(e.id)}/">${esc(`${brand}, ${shortDayOf(e, tz)}`)}</a>`;
 export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 // ---- html ----
@@ -285,12 +304,13 @@ function eventCard(e, ctx) {
   const link = eventLink(e);
   const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
+  const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : ""; // SEO 2026-12-10
   return `<li class="pg-ev">
 <h3>${head}</h3>
 <p class="pg-when">${ctx.day ? esc(ctx.day) + " \u00b7 " : ""}${esc(timeText(e, ctx.tz))}</p>
 <p class="pg-where">${esc(place)}</p>
 ${menu}${note}
-<p class="pg-links">${link ? `<a href="${esc(link)}" rel="noopener">See the post</a>` : ""}${mapLink("event=" + encodeURIComponent(e.id))}</p>
+<p class="pg-links">${page ? page + " " : ""}${link ? `<a href="${esc(link)}" rel="noopener">See the post</a>` : ""}${page && ctx.pageOnly ? "" : mapLink("event=" + encodeURIComponent(e.id))}</p>
 </li>`;
 }
 
@@ -440,6 +460,52 @@ export function shopLd(s) {
   return ld;
 }
 
+// ---- shop-only city pages (SEO 2026-12-10, audit item 2) ----
+// A page with no upcoming pop-up that earns its index on shops (three or more verified, rule 1) says what it has: its title, H1, lead and
+// description name the shops instead of the pop-up it lacks. names: the shops' names nearest first, chain cafés left out, each once.
+export const shopOnly = (ups, shops) => !ups && shops >= SEO_RULE.shops;
+export const shopNamesOf = (sh) => [...new Set(sh.filter((r) => String(r.s.tier || "") === "shop" || !r.s.chain).map((r) => String(r.s.name || "").trim()).filter(Boolean))];
+// Neighbouring city pages listed the same shops (2026-12-10, audit item 3: 653 pairs of indexable pages had identical shop lists). A
+// page now tells its own shops from its neighbours': in the city when the shop's own town is the city or it sits within IN_TOWN_KM,
+// nearby for the rest within 25 km. Counts, data-seo and the index rule still read every shop within 25 km.
+export const IN_TOWN_KM = 5;
+export function splitShops(c, sh) {
+  const isIn = (r) => (r.s.state === c.state && norm(r.s.city) === norm(c.name)) || r.km <= IN_TOWN_KM;
+  return { inTown: sh.filter(isIn), near: sh.filter((r) => !isIn(r)) };
+}
+// "Green Cup in Mesa": a nearby shop with its own town when the row has one
+const shopTownsOf = (c, rows) => [...new Set(rows.filter((r) => String(r.s.tier || "") === "shop" || !r.s.chain).map((r) => { const n = String(r.s.name || "").trim(), t = String(r.s.city || "").trim(); return n && (t && norm(t) !== norm(c.name) ? `${n} in ${t}` : n); }).filter(Boolean))];
+// "3 matcha shops in Gilbert, AZ: A, B and C. 9 more are within 15 miles." or, with none in the city itself, "No matcha shop is listed in
+// Chandler itself; 4 matcha shops are within 15 miles, including A in Mesa and B in Gilbert."
+export function shopsSentence(c, label, shIn, shNear, k = 3) {
+  const nIn = shIn.length, nNear = shNear.length, is = (n) => (n === 1 ? "is" : "are");
+  if (nIn) {
+    const list = shopNamesOf(shIn).slice(0, k);
+    const head = !list.length ? `${plural(nIn, "matcha shop")} ${is(nIn)} listed in ${label}.` : list.length >= nIn ? `${plural(nIn, "matcha shop")} in ${label}: ${andList(list)}.` : `${plural(nIn, "matcha shop")} in ${label}, including ${andList(list)}.`;
+    return nNear ? `${head} ${nNear} more ${is(nNear)} within ${NEAR_MI} miles.` : head;
+  }
+  const named = shopTownsOf(c, shNear).slice(0, k);
+  return `${plural(nNear, "matcha shop")} near ${label}, none in ${c.name} itself${!named.length ? "" : named.length >= nNear ? `: ${andList(named)}` : `, including ${andList(named)}`}.`; // the label keeps two Farmingtons apart (rule 4)
+}
+export function shopOnlyDesc(c, label, shIn, shNear) {
+  for (let k = 3; k >= 0; k--) { const s = `${shopsSentence(c, label, shIn, shNear, k)} Pop-ups appear here when a brand posts one.`; if (s.length <= 158 || k === 0) return clip(s, 158); }
+}
+export const shopWord = (nIn) => `Matcha shops ${nIn ? "in" : "near"}`;
+export const shopOnlyTitle = (label, nIn) => `${shopWord(nIn)} ${label}: hours and pop-ups`;
+// The one sentence under the lead of a page with shops and no pop-up, from its own rows and its state: the towns its nearby shops are in,
+// and how many cities of the state list a shop. stateShops: cities of the state with at least one shop within 25 km.
+export function shopsIntro(c, shNear, stateShops, nIn = 1) {
+  const towns = new Map();
+  for (const r of shNear) { const t = String(r.s.city || "").trim(); if (t && norm(t) !== norm(c.name)) towns.set(t, (towns.get(t) || 0) + 1); }
+  const top = [...towns].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3).map(([t, n]) => `${t} (${n})`);
+  const st = STATE_NAMES[c.state] || c.state;
+  const tail = stateShops > 1 ? `${c.name} is one of ${stateShops} cities in ${st} with a matcha shop listed.` : `${c.name} is the only city in ${st} with a matcha shop listed.`;
+  // none of its own: the closest one, its town and its distance, which differ from every neighbour's page
+  const r = shNear[0], town = r && String(r.s.city || "").trim();
+  if (!nIn && r) return `The closest is ${String(r.s.name || "").trim()}${town && norm(town) !== norm(c.name) ? ` in ${town}` : ""}, ${miText(r.km)} away; ${tail}`;
+  return top.length ? `The nearby shops are in ${andList(top)}; ${tail}` : tail;
+}
+
 // ---- city copy: lead, FAQ ----
 // f: { ups, shops, brands, nearest: { it, km } | null }  (counts, and the nearest pop-up outside the city's own)
 export function cityLead(c, f) {
@@ -449,6 +515,10 @@ export function cityLead(c, f) {
     if (f.shops) rest.push(plural(f.shops, "matcha shop"));
     if (f.brands) rest.push(plural(f.brands, "brand") + " based here");
     return `${plural(f.ups, "upcoming matcha pop-up")} in ${label}${rest.length ? ", " + andList(rest) : ""}, updated ${UPDATED}.`;
+  }
+  if (shopOnly(f.ups, f.shops) && f.shIn) { // SEO 2026-12-10: the shops first, its own before its neighbours'
+    const e = f.nearest && f.nearest.km <= NEARBY_KM ? f.nearest.it.e : null;
+    return `${shopsSentence(c, label, f.shIn, f.shNear)} ${e ? `No pop-up is listed here right now. The nearest is in ${[e.city, e.state].filter(Boolean).join(", ")}, ${miText(f.nearest.km)} away (${f.nearest.it.brand}, ${shortDayOf(e, c.tz)}).` : `No pop-up is listed within ${NEARBY_MI} miles right now.`}`;
   }
   if (f.nearest && f.nearest.km <= NEARBY_KM) {
     const e = f.nearest.it.e;
@@ -468,7 +538,7 @@ export function cityFaq(c, f) {
   else if (f.nearest && f.nearest.km <= NEARBY_KM) a1 = `No. Nothing is listed in ${label} for this weekend (${when}). The nearest pop-up is ${f.nearest.it.brand} in ${[f.nearest.it.e.city, f.nearest.it.e.state].filter(Boolean).join(", ")}, ${miText(f.nearest.km)} away, on ${shortDayOf(f.nearest.it.e, c.tz)}.`;
   else a1 = `No. Nothing is listed within ${NEARBY_MI} miles of ${label} for this weekend (${when}).`;
   const a2 = f.shops
-    ? `${f.shops === 1 ? "1 verified matcha cafe or shop is" : `${f.shops} verified matcha cafes and shops are`} listed within ${NEAR_MI} miles of ${label}. The closest is ${f.firstShop}.`
+    ? `${f.shops === 1 ? "1 verified matcha cafe or shop is" : `${f.shops} verified matcha cafes and shops are`} listed within ${NEAR_MI} miles of ${label}. The closest is ${f.firstShop}${f.firstHours ? `, open ${f.firstHours}` : ""}.`
     : `No matcha shop is listed within ${NEAR_MI} miles of ${label}.`;
   const near = f.ups.length ? `${plural(f.ups.length, "upcoming pop-up")} ${is(f.ups.length)} on the map for it today.` : f.nearbyN ? `Nothing is listed there yet, and ${plural(f.nearbyN, "pop-up")} ${is(f.nearbyN)} within ${NEARBY_MI} miles.` : `Nothing is listed there or within ${NEARBY_MI} miles yet, so an alert is how you hear when one appears.`;
   const faq = [
@@ -481,6 +551,8 @@ export function cityFaq(c, f) {
   if (f.indexable && f.near3 && f.near3.length) faq.push({ q: `Where else can I look near ${c.name}?`, a: `The closest listed cities to ${label} are ${andList(f.near3.map((n) => `${n.x.name}, ${n.x.state} (${miText(n.km)})`))}. ${f.nearbyN ? `${plural(f.nearbyN, "pop-up")} ${is(f.nearbyN)} listed within ${NEARBY_MI} miles of ${c.name}.` : `Nothing is listed within ${NEARBY_MI} miles of ${c.name} yet.`}` });
   return faq;
 }
+// SEO 2026-12-10: the closest shop's opening hours, when they parse, for the shop answer
+const shopHours = (r) => { const rules = r && parseOpeningHours(r.s.opening_hours); return rules ? hoursText(rules) : ""; };
 export const faqLd = (items) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
 const faqHtml = (items, name) => `<section class="pg-faq"><h2>Questions</h2>\n${items.map((x) => `<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("\n")}\n</section>\n`;
 
@@ -518,8 +590,8 @@ function weekendBlock(c, wk, win) {
   return `<section class="pg-wk"><h2>This weekend in ${esc(c.name)}</h2>\n<p>${esc(plural(wk.length, "matcha pop-up"))} ${wk.length === 1 ? "is" : "are"} listed for ${WIN}: ${esc(names)}${wk.length > 3 ? " and more" : ""}. <a href="/weekend/${esc(c.slug)}-${c.state.toLowerCase()}/">See this weekend in ${esc(c.name)}</a></p></section>\n`;
 }
 
-function shopsSection(c, sh) {
-  const shown = sh.slice(0, NEARBY_MAX);
+function shopsSection(c, sh, inSet = null) {
+  const all = sh.slice(0, NEARBY_MAX), shown = inSet ? all.filter((r) => inSet.has(r)) : all, near = inSet ? all.filter((r) => !inSet.has(r)) : []; // SEO 2026-12-10
   const li = ({ s, km: dd }) => {
     const w = safeUrl(s.website);
     const rules = parseOpeningHours(s.opening_hours);
@@ -529,6 +601,7 @@ function shopsSection(c, sh) {
   // one group per tier value as it appears in the rows; rows with no tier go last under "Other"
   const tiers = [...new Set(shown.map(({ s }) => String(s.tier || "")))].sort((p, q) => (p === "") - (q === "") || p.localeCompare(q));
   const groups = tiers.map((t) => `<h3 class="pg-day">${esc(t ? t.charAt(0).toUpperCase() + t.slice(1) : "Other")}</h3>\n<ul class="pg-list pg-shops">\n${shown.filter(({ s }) => String(s.tier || "") === t).map(li).join("\n")}\n</ul>`);
+  if (near.length) groups.push(`<h3 class="pg-day">Nearby</h3>\n<ul class="pg-list pg-shops">\n${near.map(li).join("\n")}\n</ul>`); // SEO 2026-12-10
   return `<section><h2>Matcha cafes and shops in ${esc(c.name)}</h2>\n${groups.join("\n")}${sh.length > NEARBY_MAX ? `<p class="pg-dim">The nearest ${NEARBY_MAX} of ${sh.length}.</p>` : ""}</section>\n`;
 }
 
@@ -537,7 +610,7 @@ function nearbySection(c, nb) {
   const items = nb.map(({ it, km: dd }) => {
     const e = it.e, where = [e.city, e.state].filter(Boolean).join(", ");
     const href = eventPageId(e) ? `/e/${esc(e.id)}/` : `/?event=${encodeURIComponent(e.id)}`;
-    return `<li><strong>${esc(it.brand)}</strong> <span class="pg-dim">${esc(shortDayOf(e, c.tz))} · ${esc(where)} · ${esc(miText(dd))}</span> <a href="${href}">Details</a></li>`;
+    return `<li><strong><a href="${href}">${esc(`${it.brand}, ${shortDayOf(e, c.tz)}`)}</a></strong> <span class="pg-dim">${esc(where)} · ${esc(miText(dd))}</span></li>`; // SEO 2026-12-10
   });
   return `<section><h2>Pop-ups near ${esc(c.name)}</h2>\n<ul class="pg-list pg-shops">\n${items.join("\n")}\n</ul></section>\n`;
 }
@@ -545,19 +618,23 @@ function nearbySection(c, nb) {
 /// One city page: { html, lastDay, secs, win }. The date text is the UPDATED token and the weekend window the WIN token until buildSite
 // hashes the page. secs: the page's sections as text, hashed apart so the gate can say which one moved (docs/SEO-RULES.md, rule 2).
 function cityPage(c, x) {
-  const { d, ups, sh, home, nearby, nearest, near3, indexable, label, counts } = x;
+  const { d, ups, sh: shByKm, home, nearby, nearest, near3, indexable, label, counts } = x;
+  // SEO 2026-12-10: the shops in the city first, then the nearby ones (splitShops); every count still reads all of them
+  const { inTown: shIn, near: shNear } = splitShops(c, shByKm), sh = [...shIn, ...shNear], inSet = new Set(shIn);
+  const introText = ups.length ? cityIntro(c, ups, c.tz) : sh.length ? shopsIntro(c, shNear, x.stateShops || 0, shIn.length) : "";
   const key = `${c.slug}-${c.state.toLowerCase()}`;
   const today = dayKey(x.nowMs, c.tz), win = weekendWindow(x.nowMs, c.tz);
   const wk = ups.filter((it) => it.e.id && inWindow(it.e, win.keys, c.tz));
-  const lead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest });
-  const faq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest, shops: sh.length, firstShop: sh[0] && sh[0].s.name, nearbyN: x.nearbyTotal, brands: home.length, near3, indexable });
+  const only = shopOnly(ups.length, sh.length); // SEO 2026-12-10
+  const lead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest, shIn, shNear });
+  const faq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest, shops: sh.length, firstShop: shByKm[0] && shByKm[0].s.name, firstHours: shopHours(shByKm[0]), nearbyN: x.nearbyTotal, brands: home.length, near3, indexable });
   const credited = new Map();
   const secs = { lead: "", events: "", shops: "", brands: "", nearby: "", faq: "", rest: "" };
   const add = (k, html) => { secs[k] += html; };
   add("lead", `${crumbHtml([["Matcha Map", "/"], [STATE_NAMES[c.state] || c.state, "/" + stateHref(c.state)]], label)}
-<h1>Matcha pop-ups in ${esc(label)}</h1>
+<h1>${only ? shopWord(shIn.length) : "Matcha pop-ups in"} ${esc(label)}</h1>
 <p class="pg-lead">${esc(lead)}</p>
-${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}<p class="pg-sub" data-boiler>${indexable && !ups.length ? `Updated ${UPDATED}. ` : ""}${mapLink("city=" + key, "Open " + c.name + " on the map")}</p>
+${introText ? `<p class="pg-intro">${esc(introText)}</p>\n` : ""}<p class="pg-sub" data-boiler>${indexable && !ups.length ? `Updated ${UPDATED}. ` : ""}${mapLink("city=" + key, "Open " + c.name + " on the map")}</p>
 `);
   if (!ups.length) add("lead", `<p class="pg-dim" data-boiler>Dates come from each brand's own posts, so check the post before you go.</p>\n`);
   if (wk.length) add("events", weekendBlock(c, wk, win));
@@ -567,13 +644,13 @@ ${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}
       b += `<h3 class="pg-day">${esc(g.label)}</h3>\n<ul class="pg-list">\n`;
       for (const it of g.items) {
         credited.set(it.brand, it.handle);
-        b += eventCard(it.e, { tz: c.tz, heading: it.brand, brandHandle: it.handle }) + "\n";
+        b += eventCard(it.e, { tz: c.tz, heading: it.brand, brandHandle: it.handle, nowMs: x.nowMs }) + "\n"; // SEO 2026-12-10
       }
       b += `</ul>\n`;
     }
     add("events", b + `</section>\n`);
   }
-  if (sh.length) add("shops", shopsSection(c, sh));
+  if (sh.length) add("shops", shopsSection(c, sh, inSet));
   if (home.length) {
     let b = `<section><h2>Brands based in ${esc(c.name)}</h2>\n<ul class="pg-chips">\n`;
     for (const h of home) { credited.set(h.name, h.slug); b += `<li>${h.picture && indexable ? `<img src="${esc(h.picture)}" alt="" width="32" height="32" loading="lazy"> ` : ""}<a href="/brand/${esc(h.slug)}/">${esc(h.name)}</a>${h.instagram ? ` <a class="pg-dim" href="https://www.instagram.com/${esc(h.instagram)}/" rel="noopener">@${esc(h.instagram)}</a>` : ""}${followersText(h.followers) ? ` <span class="pg-dim">${followersText(h.followers)}</span>` : ""}</li>\n`; }
@@ -590,8 +667,8 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
 </section>`);
   const body = Object.values(secs).join("");
 
-  const title = `Matcha pop-ups in ${label}: this weekend and upcoming`;
-  const desc = clip(lead.replace(UPDATED, x.updatedText), 158).replace(x.updatedText, UPDATED);
+  const title = only ? shopOnlyTitle(label, shIn.length) : `Matcha pop-ups in ${label}: this weekend and upcoming`; // SEO 2026-12-10
+  const desc = only ? shopOnlyDesc(c, label, shIn, shNear) : clip(lead.replace(UPDATED, x.updatedText), 158).replace(x.updatedText, UPDATED);
   const canonical = `${SITE_URL}/${cityPath(c)}`;
   const ld = [crumbLd([["Matcha Map", SITE_URL + "/"], [STATE_NAMES[c.state] || c.state, `${SITE_URL}/${stateHref(c.state)}`], [label, canonical]])];
   // Standalone Event blocks carry an image, same fallback as the ItemList below: photo, drawn art, then the site card.
@@ -604,7 +681,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
     const ev = eventLd(it.e, evCtx(it));
     return { "@type": "ListItem", position: i + 1, item: { ...ev, url: `${SITE_URL}/e/${it.e.id}/`, location: { ...ev.location, address: { "@type": "PostalAddress", addressLocality: c.name, addressRegion: c.state } } } };
   }) });
-  for (const { s } of sh.slice(0, NEARBY_MAX)) { const l = shopLd(s); if (l) ld.push({ "@context": "https://schema.org", ...l }); }
+  for (const { s } of shIn.slice(0, NEARBY_MAX)) { const l = shopLd(s); if (l) ld.push({ "@context": "https://schema.org", ...l }); } // SEO 2026-12-10: the city's own shops only
   if (indexable) ld.push(faqLd(faq)); // a noindex page keeps the questions on the page and drops the markup, to stay under 6 KB
   const ogKey = `city-${key}`;
   const image = d.cityOg && d.cityOg.has(ogKey) ? `${SITE_URL}/og/${ogKey}.png` : undefined;
@@ -748,6 +825,8 @@ export function buildSite(d) {
     if (!homeBrands.has(k)) homeBrands.set(k, []);
     homeBrands.get(k).push(b);
   }
+  const stateShopCities = new Map(); // SEO 2026-12-10
+  for (const c of cities) if (nearShops.has(cityKey(c))) stateShopCities.set(c.state, (stateShopCities.get(c.state) || 0) + 1);
   const shopsByState = new Map();
   for (const s of shops) if (s.state) shopsByState.set(s.state, (shopsByState.get(s.state) || 0) + 1);
 
@@ -819,7 +898,7 @@ export function buildSite(d) {
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length });
+    const pg = cityPage(c, { stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }
