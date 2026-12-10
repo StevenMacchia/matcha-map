@@ -520,7 +520,7 @@ export function shopsSentence(c, label, shIn, shNear, k = 3) {
     return nNear ? `${head} ${nNear} more ${is(nNear)} within ${NEAR_MI} miles.` : head;
   }
   const named = shopTownsOf(c, shNear).slice(0, k);
-  return `No matcha shop is listed in ${c.name} itself; ${plural(nNear, "matcha shop")} ${is(nNear)} within ${NEAR_MI} miles${!named.length ? "" : named.length >= nNear ? `: ${andList(named)}` : `, including ${andList(named)}`}.`;
+  return `${plural(nNear, "matcha shop")} near ${label}, none in ${c.name} itself${!named.length ? "" : named.length >= nNear ? `: ${andList(named)}` : `, including ${andList(named)}`}.`; // the label keeps two Farmingtons apart (rule 4)
 }
 export function shopOnlyDesc(c, label, shIn, shNear) {
   for (let k = 3; k >= 0; k--) { const s = `${shopsSentence(c, label, shIn, shNear, k)} Pop-ups appear here when a brand posts one.`; if (s.length <= 158 || k === 0) return clip(s, 158); }
@@ -529,12 +529,15 @@ export const shopWord = (nIn) => `Matcha shops ${nIn ? "in" : "near"}`;
 export const shopOnlyTitle = (label, nIn) => `${shopWord(nIn)} ${label}: hours and pop-ups`;
 // The one sentence under the lead of a page with shops and no pop-up, from its own rows and its state: the towns its nearby shops are in,
 // and how many cities of the state list a shop. stateShops: cities of the state with at least one shop within 25 km.
-export function shopsIntro(c, shNear, stateShops) {
+export function shopsIntro(c, shNear, stateShops, nIn = 1) {
   const towns = new Map();
   for (const r of shNear) { const t = String(r.s.city || "").trim(); if (t && norm(t) !== norm(c.name)) towns.set(t, (towns.get(t) || 0) + 1); }
   const top = [...towns].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3).map(([t, n]) => `${t} (${n})`);
   const st = STATE_NAMES[c.state] || c.state;
   const tail = stateShops > 1 ? `${c.name} is one of ${stateShops} cities in ${st} with a matcha shop listed.` : `${c.name} is the only city in ${st} with a matcha shop listed.`;
+  // none of its own: the closest one, its town and its distance, which differ from every neighbour's page
+  const r = shNear[0], town = r && String(r.s.city || "").trim();
+  if (!nIn && r) return `The closest is ${String(r.s.name || "").trim()}${town && norm(town) !== norm(c.name) ? ` in ${town}` : ""}, ${miText(r.km)} away; ${tail}`;
   return top.length ? `The nearby shops are in ${andList(top)}; ${tail}` : tail;
 }
 
@@ -685,7 +688,7 @@ function cityPage(c, x) {
   const { d, ups, sh: shByKm, home, nearby, nearest, near3, indexable, label, counts } = x;
   // SEO 2026-12-10: the shops in the city first, then the nearby ones (splitShops); every count still reads all of them
   const { inTown: shIn, near: shNear } = splitShops(c, shByKm), sh = [...shIn, ...shNear], inSet = new Set(shIn);
-  const introText = ups.length ? cityIntro(c, ups, c.tz) : sh.length ? shopsIntro(c, shNear, x.stateShops || 0) : "";
+  const introText = ups.length ? cityIntro(c, ups, c.tz) : sh.length ? shopsIntro(c, shNear, x.stateShops || 0, shIn.length) : "";
   const key = `${c.slug}-${c.state.toLowerCase()}`;
   const today = dayKey(x.nowMs, c.tz), win = weekendWindow(x.nowMs, c.tz);
   const wk = ups.filter((it) => it.e.id && inWindow(it.e, win.keys, c.tz));

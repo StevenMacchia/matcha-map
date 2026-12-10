@@ -143,8 +143,8 @@ test("neighbouring city pages: each leads with its own shops, puts the rest unde
     assert.match(a, /data-seo="u0 s3 /); assert.match(b, /data-seo="u0 s3 /); // counts and index unchanged
     assert.doesNotMatch(b, /name="robots" content="noindex/);
     assert.match(headOf(b).title, /^Matcha shops near Westburg, NC/);
-    assert.match(headOf(b).lead, /^No matcha shop is listed in Westburg itself; 3 matcha shops are within 15 miles: Leaf House in Shopburg, Green Cup in Shopburg and Whisk Room in Shopburg\./);
-    assert.match(b, /<p class="pg-intro">The nearby shops are in Shopburg \(3\); Westburg is one of \d+ cities in North Carolina with a matcha shop listed\.<\/p>/);
+    assert.match(headOf(b).lead, /^3 matcha shops near Westburg, NC, none in Westburg itself: Leaf House in Shopburg, Green Cup in Shopburg and Whisk Room in Shopburg\./);
+    assert.match(b, /<p class="pg-intro">The closest is Leaf House in Shopburg, \d+ miles? away; Westburg is one of \d+ cities in North Carolina with a matcha shop listed\.<\/p>/);
     assert.match(b, /<h3 class="(pg-day|town)">Nearby<\/h3>/);
     assert.equal(ldOf(a).filter((x) => x["@type"] === "CafeOrCoffeeShop").length, 3, "its own shops");
     assert.equal(ldOf(b).filter((x) => x["@type"] === "CafeOrCoffeeShop").length, 0, "not its neighbour's");
