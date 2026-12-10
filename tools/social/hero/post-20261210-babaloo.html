@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- d01 full-bleed photo, type in an Ink wash at the bottom edge, signature bottom right.
+     Featured shop, new on the map: Babaloo Coffee Club, 1425 Winnifred St, Suite 117, Charlotte NC 28203, South End (data/shops.json brand:web-babaloo-coffee-club-nc-charlotte-1425-winnifre-3ab2d1:
+     tier shop, first read 2026-12-03, website babaloocoffeeclub.com, instagram babaloocoffeeclub, also linked from the site). Address and hours read today on their own homepage
+     ("South End, 1425 Winnifred St, Suite 117, Charlotte, NC 28203. Hours Monday - Friday 7:00am - 6:00pm, Saturday - Sunday 8:00am - 6:00pm"); drinks from their own menu page
+     (babaloocoffeeclub.com/menu: Strawberry Matcha "a best seller", Banana Brûlée Matcha, Mango Sticky Rice Matcha, all First Harvest matcha from Yame), caption only.
+     Photo: their own photo from the homepage, a barista pouring whisked matcha into a Babaloo cup of milk (assets/babaloo-matcha-pour.jpg), full bleed at 1400 px wide (scaled, not cropped in the file) so the cup sits right of centre and the logo keeps to the dark counter on the left, natural colour.
+     Logo: their own off-white wordmark "Babaloo, Coffee & Matcha Club" from the site header (assets/babaloo-logo-white.webp, 943x450), large lockup at 420 px, unaltered.
+     The only wash is Ink at the bottom edge, 55% fading to 0 inside 300 px, under the type. Picked d01 over d03 (dealt first) so the post does not sit on Cream between two Cream posts.
+     No drawing; Mattie happy is the signature. Words on the image: 4 (Featured shop, Charlotte, NC) plus the logo. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 0; top: -380px; width: 1400px; height: 1867px; display: block; }
+  .wash { left: 0; top: 1050px; width: 1080px; height: 300px; background: linear-gradient(rgba(42,29,22,0), rgba(42,29,22,.55)); }
+  .kicker { left: 72px; top: 1000px; color: var(--cream); }
+  .city { left: 72px; top: 1268px; color: var(--cream); white-space: nowrap; }
+  .logo { left: 72px; top: 1052px; width: 420px; height: auto; display: block; }
+  .sig { right: 72px; top: 1262px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/babaloo-matcha-pour.jpg" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <p class="label city" data-blk>Charlotte, NC</p>
+  <img class="logo" src="assets/babaloo-logo-white.webp" alt="Babaloo Coffee and Matcha Club" data-blk>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

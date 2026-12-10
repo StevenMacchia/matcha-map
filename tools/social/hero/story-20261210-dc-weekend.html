@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- s02, this weekend in one city, a listing over the faded map. Washington, DC and its Virginia side, Saturday 12 and Sunday 13 December 2026.
+     Rows from data/events.json (all validated, none "unsure", both times clock times; Eastern):
+       0d5fac88a3d2 Kyru, Sat 10am-3pm, Little Saigon Social at Culture DC, 2002 Fenwick St (confirmed, ma.to; Kyru's own December caption puts it at Fenwick St NE)
+       0001653c8057 After School Coffee House, Sat 10am-3pm, the same Little Saigon Social at Culture DC (confirmed, ma.to)
+       e6c14c5ba8ab Jane Coffee and Matcha, Sat 10am-4pm, VER STUDIO Holiday Bazaar, 5169 MacArthur Blvd (confirmed, ma.to)
+       8e516037be45 After School Coffee House, Sat 11am-1pm, Jones Road Beauty Georgetown grand opening, 3207 M St NW (likely, ma.to; the brand's flyer reads 3207 M St NW, 11AM-1PM)
+       f65a032fa24f Kyru, Sun 7-9:30pm, Arc'teryx VIP Shop Night, 1961 Chain Bridge Rd, Tysons VA (confirmed, ma.to; RSVP, a drink with a qualifying purchase per Kyru's caption)
+     Left off: the After School Sunday rows (confidence unsure), whisk'd in Lorton (unsure, no street), Kyru's Richmond row (no end time), and the all-day rows.
+     Map: a real crop of matchamap.app at 38.905,-77.105 z10.7 taken 2026-12-10 (assets/map-dc-1210.png, 112 pins) at 18% as texture, nothing redrawn.
+     Mattie walking is the signature. Canvas 1080x1920, type between 290 and 1580. Headline words: 8 (This weekend, Washington, DC, Check each account first);
+     the day heads and rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .map { left: 0; top: 0; width: 1080px; height: 1920px; display: block; opacity: .18; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 290px; color: var(--matcha); }
+  .city { left: 64px; top: 338px; font-size: 128px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 500px; width: 936px; }
+  .dayh { font-family: "Fraunces", serif; font-style: italic; font-weight: 400; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+          font-size: 64px; line-height: 1; color: var(--matcha); margin: 0; padding: 0 0 18px; white-space: nowrap; }
+  .dayh.second { padding-top: 40px; }
+  .row { display: grid; grid-template-columns: 240px 1fr; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 14px 0 16px; }
+  .row:last-child { border-bottom: 2px solid var(--ink); }
+  .t { font-family: "Fraunces", serif; font-weight: 500; font-variation-settings: "opsz" 144, "SOFT" 60; font-size: 52px; line-height: 1.1; color: var(--ink); white-space: nowrap; letter-spacing: -0.02em; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { grid-column: 1 / -1; font: 500 40px/1.2 "Instrument Sans", sans-serif; font-stretch: 92%; color: var(--matcha); white-space: nowrap; padding-top: 6px; }
+  .check { left: 72px; top: 1456px; color: var(--matcha); white-space: nowrap; }
+  .sig { left: 72px; top: 1508px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-dc-1210.png" alt="">
+  <p class="label kicker" data-blk>This weekend</p>
+  <p class="disp it city" data-blk>Washington, DC</p>
+  <div class="list" data-blk>
+    <p class="dayh">Saturday 12</p>
+    <div class="row"><span class="t">10am–3pm</span><span class="b">Kyru</span><span class="v">Little Saigon Social, Culture DC, 2002 Fenwick St NE</span></div>
+    <div class="row"><span class="t">10am–3pm</span><span class="b">After School Coffee House</span><span class="v">Little Saigon Social, Culture DC, 2002 Fenwick St NE</span></div>
+    <div class="row"><span class="t">10am–4pm</span><span class="b">Jane Coffee and Matcha</span><span class="v">VER STUDIO Holiday Bazaar, 5169 MacArthur Blvd</span></div>
+    <div class="row"><span class="t">11am–1pm</span><span class="b">After School Coffee House</span><span class="v">Jones Road Beauty, 3207 M St NW, Georgetown</span></div>
+    <p class="dayh second">Sunday 13</p>
+    <div class="row"><span class="t">7–9:30pm</span><span class="b">Kyru, VIP shop night</span><span class="v">Arc’teryx, 1961 Chain Bridge Rd, Tysons</span></div>
+  </div>
+  <p class="label check" data-blk>Check each account first</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-walk1" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

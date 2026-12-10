@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- d09 weekend roundup as a grid of city rows: city in Fraunces italic left, brand and venue in the middle, day and time right, a rule over each row;
+     Mattie walks in bottom right (m-walk2), so the signature is the name alone. Weekend of Saturday 12 and Sunday 13 December 2026, outside DC (the DC weekend is today's story)
+     and outside Atlanta and Charlotte (today's other two posts). Brands with no entry in captions.json; rows validated, not "unsure", both times clock times:
+       Seattle, Tsukime Matcha Bar at the Occidental Square Flea, 117 S Washington St, Sat 12-1pm (data/events.json 0ee8a18059de; read again today on tsukimematcha.com/popups:
+         "Saturday, December 12, 2026 12:00 PM 1:00 PM, 117 South Washington Street")
+       Miami, numu matcha at Matcha Fest, Wynwood Marketplace, 2250 NW 2nd Ave, Sat 12-5pm (bad3d8a928eb, confirmed, the brand's caption; general admission $18)
+       Shelton CT, Matcha Amor at Core Pilates, 375 Bridgeport Ave, Sat 8am-2pm (5580b72a102a, confirmed, the brand's caption)
+       Columbus, Daily Dosa Cafe at Body Alive, 1600 W Lane Ave, Upper Arlington, Sun 8:15am-1:30pm (c32e5fb65a15, likely, the brand's caption)
+     Left off: rows with addresses shifted between dates (Formastudios), a row whose city and description disagree (Caffeine Depot), rows for the same brand in two states (drinkmatchapop),
+     classes, venues and cafés. Words on the image: 4 (This weekend, 12–13 December); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .head { left: 64px; top: 124px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 360px; width: 936px; }
+  .row { display: grid; grid-template-columns: 250px 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 18px 0 22px; }
+  .row:last-child { border-bottom: 2px solid var(--ink); }
+  .c { font: italic 400 64px/1.05 "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; color: var(--ink); }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--ink); opacity: .78; }
+  .t { font: 600 40px/1.2 "Instrument Sans", sans-serif; color: var(--matcha); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .mattie { left: 820px; top: 1124px; width: 200px; height: 200px; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>This weekend</p>
+  <p class="disp it head" data-blk>12–13 December</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="c">Shelton</span><div><div class="b">Matcha Amor</div><div class="v">Core Pilates, 375 Bridgeport Ave</div></div><span class="t">Sat 8–2</span></div>
+    <div class="row"><span class="c">Seattle</span><div><div class="b">Tsukime Matcha Bar</div><div class="v">Occidental Square Flea</div></div><span class="t">Sat 12–1</span></div>
+    <div class="row"><span class="c">Miami</span><div><div class="b">numu matcha</div><div class="v">Matcha Fest, Wynwood</div></div><span class="t">Sat 12–5</span></div>
+    <div class="row"><span class="c">Columbus</span><div><div class="b">Daily Dosa Cafe</div><div class="v">Body Alive, Lane Ave</div></div><span class="t">Sun 8:15–1:30</span></div>
+  </div>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk2" width="64" height="64"/></svg>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+</div></body></html>

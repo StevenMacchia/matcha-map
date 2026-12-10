@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- s13 photo strip, new on the map: Coffee Story by Barakah Brews, 2222 S Havana St, Unit A1, Aurora CO 80014 (data/shops.json brand:web-coffee-story-by-barakah-brews-co-aurora-2222-s-178d71,
+     tier shop, first read 2026-12-03, inside the seven-day window, instagram coffeestory_co, website coffeestoryco.com, also linked from the site's header).
+     Address and hours as their own homepage prints them today (coffeestoryco.com, Visit Coffee Story in Aurora: "Sunday to Thursday 8am to 11pm, Friday and Saturday 8am to midnight"; the data row says the same).
+     Matcha from their own menu page (coffeestoryco.com/menu/, Tea & Matcha): Matcha Latte, Strawberry Matcha, Ube Matcha, Orange Blossom Matcha, Honey Lavender Matcha (caption only).
+     Photo: their own photo from the homepage of a wooden tray with an iced matcha latte, an iced coffee and two desserts (assets/coffeestory-tray.jpg, credits.json), as a tall
+     hard-edged strip down the right side, natural colour. Their logo is black and red on transparent and would vanish on Ink, so the name is set in type.
+     Map: a real crop of matchamap.app at 39.675768,-104.865608 z15.2 taken 2026-12-10 (assets/map-aurora-havana.png), the pin at the centre of a hard-edged square (left -300, top -720).
+     Recorded as s13: every composition whose kinds include new (s03, s13) was used in the last fifteen stories, so the list was refilled from the one used longest ago (s13, 2026-12-08).
+     No drawing; Mattie whisking is the signature. Canvas 1080x1920, type between 270 and 1580. Headline words: 6 (New on the map, Coffee Story, Aurora); street and hours are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .canvas { background: var(--ink); color: var(--cream); }
+  .photo { left: 600px; top: 0; width: 480px; height: 1920px; object-fit: cover; object-position: 50% 50%; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--usucha); white-space: nowrap; }
+  .name { left: 60px; top: 330px; font-size: 150px; line-height: 0.95; white-space: nowrap; }
+  .city { left: 66px; top: 640px; font-size: 88px; line-height: 1; white-space: nowrap; color: var(--usucha); }
+  .addr { left: 72px; top: 770px; font: 600 44px/1.2 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .hours { left: 72px; top: 836px; font: 500 40px/1.3 "Instrument Sans", sans-serif; color: var(--usucha); white-space: nowrap; }
+  .map { left: 72px; top: 990px; width: 480px; height: 440px; overflow: hidden; }
+  .map img { position: absolute; left: -300px; top: -740px; width: 1080px; height: 1920px; display: block; }
+  .sig { left: 72px; top: 1490px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/coffeestory-tray.jpg" alt="">
+  <p class="label kicker" data-blk>New on the map</p>
+  <p class="disp it name" data-blk>Coffee<br>Story</p>
+  <p class="disp it city" data-blk>Aurora, CO</p>
+  <p class="addr" data-blk>2222 S Havana St</p>
+  <p class="hours" data-blk>Sun–Thu 8am–11pm<br>Fri–Sat 8am–midnight</p>
+  <div class="map"><img src="assets/map-aurora-havana.png" alt=""></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
