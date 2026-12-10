@@ -291,3 +291,90 @@ cards) are pixel-identical, apart from two differences that the old code shows r
 the stacking order of two overlapping shop pins).
 Left for later: the full `events.json` (298 KB) still loads at start for the event cards; `shops.json` (182 KB) keeps its long
 ids because links and saved state use them.
+
+## Speed pass 2 (2026-12-10, branch imp/speed)
+
+From the audit of 2026-12-10 (live build `mm-26070ab496`): the home page was back over its own-origin budget (live gate 1.88 MB
+against 1.80 MB), mostly from the full `events.json`. One commit per item.
+
+### Item 1: the map loads a card file, not the whole events.json
+
+`site/app.js` fetched `data/events.json` after the slim list on every home view, to swap in the card text by id. That file had
+grown to 4,263,237 bytes raw (1,426 events, every pipeline field): 403,743 B Brotli q5 on the local server, 646,310 B on the
+live site (Cloudflare's on-the-fly Brotli is lighter than q11).
+
+What the map reads from an event (`site/app.js`, `cards.js`, `shopcard.js`, `story.js`, `series.js`, `search.js` and the rest of
+`site/*.js`): the slim fields, plus `country`, the full `menu`, `description`, `posts`, `links`, `evidence`, `source_url`,
+`price`, `pay`, `zip`, and `image` with `local`, `url`, `credit`, `width`, `height`. `image.url` stays: about 960 of the 1,255
+events have no local copy and the card shows the remote picture. `image_url` is a copy of `image.url` and is kept only on the
+11 events without one. No site script reads `source_text`, `validated_from`, `validated_by`, `validated_quote`, `read_from`,
+`extracted_by`, `first_seen`, `last_seen`, `via`, `flyer`, `hold`, `reproved` or `validated`.
+
+Which events: the pins and list are validated only (events-slim.json), and the Recent toggle and a `?event=` link open any of
+them, past ones included, with "Was <date>" and no time limit in the app. The data already ends there: the ingest drops an event
+30 days after it ends (`KEEP_PAST_DAYS`, `ingest/lib/write.js`). Both files now apply that same cut at the data's `generated`
+time (`onMap` in `tools/slim-events.js`), so they always hold the same ids.
+
+- `tools/slim-events.js` (run by `npm run pages`, `npm run feeds` and the daily page step) also writes
+  `site/data/events-cards.json`: those events with those fields, a whitelist, so a new pipeline field stays off the wire until
+  a card reads it.
+- `site/app.js` lands `data/events-cards.json` (the whole `events.json` only if that fails); `site/pwa.js` reads the offline
+  "last saved" date from `events-slim.json`, which the page already has.
+- `site/data/events.json` and `data/events.json` stay whole: the page generators, the gates, the social plan and the promote page
+  read them. Renaming the served file was not done on purpose: eight generators and the promote page read
+  `site/data/events.json`, and the promote page needs the unvalidated events too.
+- `test/slim-events.test.js`: the card file has the pins' ids, none of the pipeline fields, no event past the window, the same
+  card text as `events.json`, and the window equals the ingest's.
+
+| File the home page fetches after the list | Raw | Brotli q5 (local server) | Brotli q11 |
+|---|--:|--:|--:|
+| Before: `data/events.json` | 4,263,237 B | 403,743 B | 347,168 B |
+| After: `data/events-cards.json` | 1,779,015 B | 254,605 B | 225,185 B |
+
+Local gate (all four pages, after item 1): home 86, LCP 1.8 s, TBT 375 ms, 3.97 MB, own origin 1,424 KB (budget 1,800 KB);
+city 98, state 99, brand 99. Not done: per-state card files fetched when a card opens (the audit's first choice) would take
+the rest off the first view; it needs `showCard` to wait per state, in the card code another builder owns today.
+
+### Item 2: every home stylesheet in the head; the card sheets off the first paint
+
+`motion.css`, `cards.css`, `shopcard.css` and `shell.css` were linked at the top of `<body>`; Chrome pauses the parser at each
+one, so they loaded one after another (the audit's repeat visit: 380 to 1,034 ms, first paint 1,132 ms). All six now sit in the
+head in the same order (the cascade is unchanged). `cards.css` and `shopcard.css` carry `media="print" data-mm-late`: they
+download at once without holding the first paint, and `theme.js` sets them to `all` on their load event (the page's policy
+allows no inline `onload`). Nothing on the first screen uses their rules (checked: no `mm-*`, `pg-*` or `sheet-grip` class in
+the static HTML), and a card can only open after the scripts, which wait for the paint. Not done: the two font preloads the
+audit suggested, outside the tags this pass may touch in `index.html`.
+
+Browser check (local, 390x844): all seven stylesheets requested together at 58 ms, both card sheets switched to `all`, a
+`?event=` card opens styled with its description from `events-cards.json`, and `events.json` is not requested. Local gate:
+home 88, FCP 1.8 to 1.6 s, LCP 1.8 s, own origin 1,424 KB; city 90 (TBT 378 ms on one run, a shared-machine swing; 98 on the
+item 1 run), state 99, brand 99.
+
+### Item 3: the service worker answers versioned shell files from its cache
+
+The worker precached the shell under addresses without `?v=` (`cache: "reload"`, 46 files, about 600 KB Brotli on a first
+visit) while the page asked for the `?v=` copies, so the shell came down twice, and on a repeat visit every shell file went
+back to the network (`cache: "no-cache"`), the head `theme.js` included (180 to 279 ms in the audit).
+
+- `tools/sw-version.js` (the first step of `npm run deploy`) now also writes `VERSIONED` in `site/sw.js`: the files index.html
+  links with `?v=`, in page order, and hashes them with the shell, so a changed file always changes the address.
+- Install stores those files under `<file>?v=<VERSION>` through the HTTP cache (the page has just fetched those addresses);
+  unversioned shell files are still reloaded.
+- A request whose query is exactly this worker's `?v=<VERSION>` for one of those files is answered from the cache. Anything
+  else keeps the old rules: unversioned paths (static pages' `/style.css`, `/theme.js`, the modules' `cards.js` and
+  `search.js`) are network-first, and a page newer than the worker asks for a `?v=` the worker does not own, which goes to the
+  network until the new worker takes over (pwa.js's update path is unchanged). The 2026-11-22 rule holds: a file is only
+  served from the cache under the hash of its own bytes.
+
+Check (headless Chrome, local, 390x844): the shell cache holds `/app.js?v=…`, `/theme.js?v=…`, `/cards.css?v=…` and the rest;
+on the reload, every head stylesheet and script came from the worker in 3 to 24 ms, first paint at 84 ms. Local gate: home 86,
+own origin 1,427 KB (Lighthouse runs a first visit, so the gain is on repeat visits), city 99, state 99, brand 99.
+
+### Item 4: a return visit to a remembered zip does not download every US zip code
+
+`openRemembered` looked the saved zip up again in `data/zips.json` (1,035,281 B raw, 232,304 B Brotli q5, 250 KB live) on
+every visit that last landed on a zip, although `site/place.js` had stored that landing's spot, zoom and label. It now lands
+from the saved place when the saved label ends with that zip (a place saved from something else still looks the zip up).
+`zips.json` loads only when a zip is typed or linked. Check (headless Chrome, local, 390x844): typing 27601 fetched
+`zips.json` once and landed on "Raleigh, NC 27601"; the reload opened on the same label and You marker with no `zips.json`
+request. Local gate: home 86, own origin 1,425 KB (Lighthouse has no saved place), city 92, state 99, brand 99.

@@ -3009,8 +3009,9 @@
       return it;
     });
     pairAtShop();
-    // Slim data: fetch the full records now (they carry description, posts, evidence, photo URLs).
-    if (data.slim) fullP = getJSON("data/events.json").then(landFull).catch(function () { /* the slim records stay */ }).then(function () { fullDone = true; });
+    // Slim data: fetch the card records now (description, posts, evidence, photo URLs; tools/slim-events.js). The whole
+    // events.json (4 MB of pipeline fields no card reads) is only the fallback.
+    if (data.slim) fullP = getJSON("data/events-cards.json").catch(function () { return getJSON("data/events.json"); }).then(landFull).catch(function () { /* the slim records stay */ }).then(function () { fullDone = true; });
     else fullDone = true;
     buildBrands(res[1] || []);
     setupHawaii();
@@ -3053,7 +3054,8 @@
     var saved = null;
     try { saved = PL && PL.read(localStorage); } catch (e) { saved = null; }
     var zip = /^\d{5}$/.test(zs);
-    if (saved && saved.how === "zip" && zip) { openedFrom = saved; goZip(zs, true, saved.zoom); syncWhole(); return; }
+    // the saved place already holds the zip's spot and label: no zips.json (1 MB) on a return visit; it loads when a zip is typed
+    if (saved && saved.how === "zip" && zip) { openedFrom = saved; if (saved.label.slice(-5) === zs) landAt([saved.lat, saved.lng], saved.label, zs, true, "zip", saved.zoom); else goZip(zs, true, saved.zoom); syncWhole(); return; }
     if (saved && outsideUS(saved.lng, saved.lat)) openWorld(); // a visit that ended abroad opens there
     if (saved) { openedFrom = saved; map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom }); clearTimeout(moveT); renderList(false); syncWhole(); return; }
     if (zip) goZip(zs, true); else askNear();

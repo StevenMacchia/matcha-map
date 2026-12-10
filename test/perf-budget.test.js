@@ -88,3 +88,23 @@ test("pins and list rows use the pin copy of this site's event pictures (img/eve
   const missing = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !have.has(f.replace(/\.[^.]+$/, "") + ".webp"));
   assert.deepEqual(missing, [], "npm run images writes the pin copies");
 });
+
+test("every home stylesheet is in the head, in cascade order; the card sheets do not hold the first paint", () => {
+  const html = fs.readFileSync("site/index.html", "utf8");
+  const head = html.slice(0, html.indexOf("</head>")), body = html.slice(html.indexOf("</head>"));
+  assert.doesNotMatch(body, /<link[^>]+rel="stylesheet"/, "a stylesheet in the body pauses the parser one file at a time");
+  const order = [...head.matchAll(/<link rel="stylesheet" href="([a-z]+)\.css/g)].map((m) => m[1]);
+  assert.deepEqual(order, ["style", "pwa", "motion", "cards", "shopcard", "shell"]);
+  for (const f of ["cards", "shopcard"]) assert.match(head, new RegExp(`href="${f}\\.css[^"]*" media="print" data-mm-late>`));
+  assert.doesNotMatch(html, /\son(load|error)=/, "the policy allows no inline handlers");
+  const theme = fs.readFileSync("site/theme.js", "utf8");
+  assert.match(theme, /link\[data-mm-late\]/);
+  assert.match(theme, /media = "all"/);
+});
+
+test("a return visit to a remembered zip lands from the saved place, without zips.json", () => {
+  const js = fs.readFileSync("site/app.js", "utf8");
+  const fn = js.slice(js.indexOf("function openRemembered"), js.indexOf("function viewParam"));
+  assert.match(fn, /saved\.how === "zip" && zip\) \{[^\n]*landAt\(\[saved\.lat, saved\.lng\], saved\.label, zs, true, "zip", saved\.zoom\)/);
+  assert.match(fn, /else goZip\(zs, true, saved\.zoom\)/, "a saved place that is not this zip's still looks the zip up");
+});
