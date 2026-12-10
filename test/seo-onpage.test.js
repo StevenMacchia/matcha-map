@@ -232,3 +232,13 @@ test("brand pages with none upcoming: the description says how many on file, the
   const u = buildSite(data([ev({})])).files.get("brand/moonbeematcha/index.html");
   assert.match(/<meta name="description" content="(.*?)">/.exec(u)[1], /^Moonbee, Tinyville, NC: 1 upcoming matcha pop-up\./);
 });
+
+test("noindex brand titles: no doubled matcha, no emoji, the same way as the indexable ones", () => {
+  const watchlist = { accounts: [{ handle: "aokomatcha", name: "Aoko Matcha 🍵", platform: "instagram" }, { handle: "plainleaf", name: "Plain Leaf", platform: "instagram" }, { handle: "twin.a", name: "Twin Matcha", platform: "instagram" }, { handle: "twin.b", name: "Twin Matcha", platform: "instagram" }] };
+  const out = buildSite(data([ev({})], { watchlist }));
+  const t = (slug) => /<title>(.*?)<\/title>/.exec(out.files.get(`brand/${slug}/index.html`))[1];
+  assert.equal(t("aokomatcha"), "Aoko Matcha pop-ups: dates and places");
+  assert.equal(t("plainleaf"), "Plain Leaf matcha pop-ups: dates and places");
+  assert.equal(t("twin.a"), "Twin Matcha pop-ups (@twin.a): dates and places");
+  assert.match(out.files.get("brand/aokomatcha/index.html"), /<meta name="robots" content="noindex/);
+});

@@ -1123,7 +1123,8 @@ export function buildSite(d) {
   // the name a brand page's head carries: an indexable page (a pop-up on file) uses the name before any "|" of an Instagram bio
   // ("Admari | Modern Tea Merchants" -> "Admari", 2026-12-05, docs/SEO-2026-12.md); a noindex page keeps its head as it was
   // 2026-12-10: and without emoji, symbols, handles or a trailing "Pop-Up" (titleName)
-  const headName = (b) => (b.events.length > 0 ? titleName(b.name) || b.slug : b.name);
+  // 2026-12-10, later: a noindex page's head the same way (116 of them read "Aoko Matcha matcha pop-ups"); its own name when nothing is left
+  const headName = (b) => (b.events.length > 0 ? titleName(b.name) || b.slug : titleName(b.name) || b.name);
   const brandNames = new Map();
   for (const b of brandPages) brandNames.set(norm(headName(b)), (brandNames.get(norm(headName(b))) || 0) + 1);
   const brandCity = {}; // slug -> "st/city slug" of its home city page: where a removed brand page is sent
@@ -1160,7 +1161,7 @@ export function buildSite(d) {
     body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(b.name)} has posted publicly. Everything here belongs to ${esc(b.name)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
     const hn = headName(b);
     const tag = brandNames.get(norm(hn)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
-    const title = indexable ? `${withMatcha(hn + tag, "pop-ups")}: dates and places` : `${hn}${tag} matcha pop-ups: dates and places`;
+    const title = `${withMatcha(hn, "pop-ups")}${tag}: dates and places`; // the handle after the words, so "matcha" is never doubled around it
     const descText = `${hn}${tag}${home ? ", " + home : ""}: ${ups.length ? plural(ups.length, "upcoming matcha pop-up") : "no upcoming pop-ups posted right now"}. Dates, places and links on Matcha Map.`;
     const desc = pastF ? brandPastDesc(`${hn}${tag}`, home, pastF, b.instagram) : indexable ? clip(descText, 158) : descText.slice(0, 154); // an indexable page's description ends on a whole word
     const canonical = `${SITE_URL}/brand/${b.slug}/`;
