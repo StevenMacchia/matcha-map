@@ -110,3 +110,16 @@ test("a handle brand is written as a name (tidy), a written name is left alone",
   assert.equal(tidy(ev({ brand: "mrs.stript", source_id: "tiktok:mrs.stript" })).brand, "Mrs Stript");
   assert.equal(tidy(ev({ brand: "Cube Tea Studio", source_id: "x" })).brand, "Cube Tea Studio");
 });
+
+// ---- venue fragments (quality audit, 2026-12-10) -------------------------------------------------
+test("a venue read on past a sentence end is cut to the name, real names with a period stay", () => {
+  const cases = [
+    ["Admari. Consider", "Admari"], ["Seasons. Every", "Seasons"], ["Tea Loft. We", "Tea Loft"], ["Hotel Saint Augustine. An", "Hotel Saint Augustine"],
+    ["The Sen. Happy Holidays", "The Sen"], ["St. James Market", "St. James Market"], ["Dr. Tea", "Dr. Tea"], ["St. Noir Cafe", "St. Noir Cafe"],
+    ["M. Vincé Nail Spa - The Woodlands", "M. Vincé Nail Spa - The Woodlands"], ["Songbird Coffee and Tea House", "Songbird Coffee and Tea House"],
+  ];
+  for (const [v, want] of cases) assert.equal(tidy(ev({ venue: v })).venue, want, v);
+  const t = tidy(ev({ venue: "Tea Loft. We", title: "Tea Loft pop-up at Tea Loft. We" }));
+  assert.equal(t.title, "Tea Loft pop-up at Tea Loft");
+  assert.equal(tidy(ev({ venue: "Admari. Consider", title: "Holiday market" })).title, "Holiday market", "a title not built from the venue is left alone");
+});

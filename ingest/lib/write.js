@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { SOCIAL_POST, postsFrom, postTimeOf } from "./extract.js";
+import { SOCIAL_POST, postsFrom, postTimeOf, cutVenueFragment } from "./extract.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { PLACEHOLDER_VENUE, tidyCity } from "./names.js";
@@ -201,6 +201,16 @@ export function keepEvent(e, { sourceIds = null } = {}) {
 const SITE_LISTING = /^(eventbrite|allevents|meetup):/;
 // One event per page: the page's own date is the event's date.
 export const EVENT_PAGE = /^https?:\/\/(?:www\.)?(?:eventbrite\.[a-z.]+\/e\/|ma\.to\/event\/|(?:luma\.com|lu\.ma)\/(?!calendar|user|discover|explore)[\w-]+\/?$|meetup\.com\/[^/]+\/events\/\d+|allevents\.in\/[^/]+\/[^/]+\/\d+)/i;
+// A venue read on past a sentence end ("Admari. Consider") is cut to the name; a title the extractor built from it ("... pop-up at
+// Admari. Consider") is cut the same way. Only shortens (quality audit, 2026-12-10; tools/retidy-events.js --venues ran it over stored rows).
+export function tidyVenue(e) {
+  if (!e.venue) return e;
+  const v = cutVenueFragment(e.venue);
+  if (v === e.venue) return e;
+  const t = String(e.title || "");
+  return { ...e, venue: v, title: t.endsWith(` at ${e.venue}`) ? t.slice(0, t.length - e.venue.length) + v : e.title };
+}
+
 // Soften what is probably wrong without dropping it: a placeholder venue ("Cafe of the day") is blanked and the event marked
 // unsure; a listing whose only matcha word sits inside a long run of vendor names is an organizer event, unsure.
 export function tidy(e) {
@@ -208,6 +218,7 @@ export function tidy(e) {
   // A handle is not a brand name: "bujimatcha" reads as "Buji Matcha" (ingest/lib/names.js).
   if (o.brand && displayName(o.brand) !== o.brand) o = { ...o, brand: displayName(o.brand) };
   if (PLACEHOLDER_VENUE.test(String(o.venue || "").trim())) o = { ...o, venue: "", confidence: "unsure" };
+  o = tidyVenue(o);
   // A start at local midnight is a date with no time given, however a reader flagged it (ingest/lib/dedupe.js untimed): all-day, no
   // end. Every stored row passes here on each write, so a row an older reader saved as timed at 00:00 is put right on the next run.
   if (!o.all_day && /T00:00:00/.test(String(o.start || ""))) o = { ...o, all_day: true, end: null };

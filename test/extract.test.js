@@ -328,3 +328,11 @@ test("two dates with their own times are not a range", () => {
   assert.deepEqual(days(r), ["2026-12-19", "2026-12-21"]);
   assert.ok(r.every((x) => x.range === false));
 });
+
+test("an 'at <venue>' name stops at a sentence end, abbreviations and initials go on (quality audit, 2026-12-10)", () => {
+  assert.equal(ex("Pop-up Sat Nov 28 at Admari. Consider stopping by")[0].venue, "Admari");
+  assert.equal(ex("Sat Nov 28 at Tea Loft. We will have matcha")[0].venue, "Tea Loft");
+  assert.equal(ex("Sat Nov 28 at Seasons. Every drink is matcha")[0].venue, "Seasons");
+  assert.equal(ex("Sat Nov 28 at St. James Market from 10am")[0].venue, "St. James Market");
+  assert.equal(ex("Sat Nov 28 at Dr. Tea. See you there")[0].venue, "Dr. Tea");
+});

@@ -263,8 +263,24 @@ function findVenue(text, own) {
 }
 
 // Every place a text names, with its position: @mentions that are not the source's own, "at Capitalized Words", street addresses.
-// A month or weekday word ends the name: "at Village District Dec 5" is Village District.
-const RE_AT = new RegExp(`\\bat\\s+((?:[A-Z][\\w'&.-]*)(?:\\s+(?:&\\s+)?(?!${MON}\\b|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\\b)[A-Z][\\w'&.-]*){0,3})`, "g");
+// A month or weekday word ends the name: "at Village District Dec 5" is Village District. So does a sentence end: a word ending in "."
+// is the name's last word unless it is an abbreviation or an initial ("St. James Market", "Dr. Tea", "M. Vincé"), so "at Admari.
+// Consider ..." is Admari (quality audit, 2026-12-10: 30 venues like "Seasons. Every" and "Tea Loft. We").
+const NAME_ABBR = "(?:St|Ste|Mt|Dr|Ft|Jr|Sr|Mr|Mrs|Ms|Co|Inc|Ltd|Bros|Ave|Blvd|Rd|No|[A-Z])";
+const NAME_GOES_ON = `(?:(?<!\\.)|(?<=(?<![\\w.])${NAME_ABBR}\\.))`;
+const RE_AT = new RegExp(`\\bat\\s+((?:[A-Z][\\w'&.-]*)(?:${NAME_GOES_ON}\\s+(?:&\\s+)?(?!${MON}\\b|(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\\b)[A-Z][\\w'&.-]*){0,3})`, "g");
+
+// A stored venue that ran on past a sentence end -> the name alone: "Admari. Consider" is "Admari", "Hotel Saint Augustine. An" is
+// "Hotel Saint Augustine"; "St. Noir Cafe" and "M. Vincé Nail Spa" stay. It only shortens (the writer's tidy runs it on every row).
+const RE_ABBR_END = new RegExp(`(?:^|[^\\w.])${NAME_ABBR}$`);
+export function cutVenueFragment(v) {
+  const s = String(v ?? "");
+  for (const m of s.matchAll(/\.\s+/g)) {
+    const head = s.slice(0, m.index);
+    if (!RE_ABBR_END.test(head)) return head.trim();
+  }
+  return s;
+}
 function placesIn(text, own) {
   const ownSet = new Set((own || []).filter(Boolean).map((h) => h.toLowerCase()));
   const out = [];
