@@ -71,3 +71,17 @@ test("shop-only city pages: title, H1, description and lead name the shops, not 
   const r = headOf(buildSite(data([ev({})], { shops: SHOPS3 })).files.get("city/nc/raleigh/index.html"));
   assert.match(r.title, /^Matcha pop-ups in Raleigh, NC: this weekend and upcoming$/);
 });
+
+test("ended event pages: description and first paragraph say Ended with the year and name the brand's next date; the title holds", () => {
+  const past = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" }), next = ev({ city: "Cary", lat: 35.79, lng: -78.78 }), lone = ev({ handle: "solo", source_id: "solo", brand: "Solo Tea", start: "2026-11-21T11:00:00-05:00", end: "2026-11-21T15:00:00-05:00" });
+  const out = buildEventPages({ events: [past, next, lone], sources: SOURCES, now: NOW, cap: "2026-11-25" });
+  const h = out.files.get(`e/${past.id}/index.html`);
+  const desc = /<meta name="description" content="(.*?)">/.exec(h)[1];
+  assert.match(desc, /^Moonbee matcha pop-up at Books &amp; Co, Raleigh, NC\. Ended November 20, 2026\. Next from Moonbee: Sat Nov 28 in Cary, NC\.$/);
+  assert.match(h, /<p>Ended November 20, 2026\. This pop-up was on Friday, Nov 20 in Raleigh, NC\. The next Moonbee pop-up is on Sat Nov 28 in Cary, NC\.<\/p>/);
+  assert.match(/<title>(.*?)<\/title>/.exec(h)[1], /^Moonbee matcha pop-up, Fri Nov 20, Raleigh/);
+  const l = out.files.get(`e/${lone.id}/index.html`);
+  assert.match(/<meta name="description" content="(.*?)">/.exec(l)[1], /Ended November 21, 2026\.$/);
+  assert.match(l, /No next date from Solo Tea is posted yet\./);
+  assert.doesNotMatch(out.files.get(`e/${next.id}/index.html`), /Ended /);
+});

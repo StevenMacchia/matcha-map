@@ -43,6 +43,14 @@ const ROSTER_KIND = { venue: "a venue", market: "a market", host: "a host", orga
 const shortName = (s) => String(s || "").split(/\s+[|•·]\s+/)[0].trim();
 const venueOf = (e) => (e.venue && !/^(tbd|tba)$/i.test(e.venue) ? String(e.venue).split(/\s+[|•·]\s+/)[0].trim() : "");
 
+// An ended pop-up's date as a reader writes it, with the year ("November 15, 2026"), and the brand's next pop-up (2026-12-10).
+export const endedDate = (e) => { const st = Date.parse(e.start); return isNaN(st) ? "" : new Intl.DateTimeFormat("en-US", { timeZone: e.tz || "America/New_York", month: "long", day: "numeric", year: "numeric" }).format(st); };
+export function nextOf(e, upcoming, srcById) {
+  const h = eventHandle(e, srcById);
+  if (!h) return null;
+  return upcoming.filter((o) => o.id !== e.id && eventHandle(o, srcById) === h && !isNaN(Date.parse(o.start))).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0] || null;
+}
+const nextText = (o, tz) => `${shortDayOf(o, o.tz || tz)}${o.city || o.state ? ` in ${[o.city, o.state].filter(Boolean).join(", ")}` : ""}`;
 // x: { srcById, brandHref(h), cityRef(e) -> { href, name } | "", weekendHref(e) -> href | "", shops: verified rows with a point,
 //      roster: Map("st|name" -> account), venueCount: Map("st|city|venue" -> n), upcoming: every upcoming event paged, now }
 export function moreHtml(e, x) {
@@ -57,7 +65,8 @@ export function moreHtml(e, x) {
   const ps = [`${brand} has a ${kind} ${where}${day ? ` on ${day}` : ""}${time ? `, ${time}` : ""}.${approx ? " The exact spot is not posted yet." : ""}`];
   // an unvalidated event is published as unconfirmed and has no pin (owner, 2026-12-03); the card's badge carries the same label
   // an ended pop-up says so first; its next dates and the weekend nearby follow (2026-12-06, see PAST_DAYS)
-  if (!isUpcoming(e, x.now.getTime())) ps.unshift(`This pop-up was on ${day}${place ? ` in ${place}` : ""} and has ended. The brand's next dates and other pop-ups near here are listed below when we have them.`);
+  // 2026-12-10: the date with its year, and the brand's next date when it has one
+  if (!isUpcoming(e, x.now.getTime())) { const nx = nextOf(e, x.upcoming, x.srcById); ps.unshift(`Ended ${endedDate(e)}. This ${e.kind === "class" ? "class" : "pop-up"} was on ${day}${place ? ` in ${place}` : ""}. ${nx ? `The next ${brand} pop-up is on ${nextText(nx, tz)}.` : `No next date from ${brand} is posted yet.`}`); }
   if (e.validated === false) ps.push("Not confirmed yet: we could not confirm the date and place from the post, so this pop-up has no pin on the map. Check the post before you go.");
   if (e.hours && !/^all day$/i.test(e.hours)) ps.push(`Hours as posted: ${cut(e.hours, 80)}.`.replace(/\.\.$/, "."));
   const notes = [...new Set(((e.flyer && e.flyer.notes) || []).map((n) => String(n).trim()).filter(Boolean))].filter((n) => !String(e.hours || "").toLowerCase().includes(n.toLowerCase()));
@@ -130,9 +139,16 @@ export function eventTitle(e, sources = new Map()) {
 // The description, at most 158 characters with any uniqueness tag (docs/SEO-2026-12.md): the brand and the place, the day and time,
 // then the menu and the price as posted while they fit. Before 2026-12-05 it was the day, the place, menu and price cut at 280.
 export const DESC_MAX = 158;
-export function eventDesc(e, { brand, day, time, room = DESC_MAX }) {
+// ended: { next } for a pop-up that has ended (2026-12-10): "<brand> matcha pop-up at <place>. Ended November 15, 2026. Next from <brand>:
+// Fri Dec 11 in Arlington, VA." The menu and price follow as they fit, as for an upcoming one.
+export function eventDesc(e, { brand, day, time, room = DESC_MAX, ended = null }) {
   const place = [e.city, e.state].filter(Boolean).join(", "), v = venueOf(e);
   const at = isApprox(e) ? `in ${place || "town"} (place not posted yet)` : v ? `at ${[v, place].filter(Boolean).join(", ")}` : e.address ? `at ${[e.address, place].filter(Boolean).join(", ")}` : `in ${place || "town"}`;
+  if (ended) {
+    let s = cut(`${shortName(brand)} ${e.kind === "class" ? "matcha class" : "matcha pop-up"} ${at}. Ended ${endedDate(e)}.`, room);
+    if (ended.next) for (const t of [` Next from ${shortName(brand)}: ${nextText(ended.next, e.tz)}.`, ` Next: ${nextText(ended.next, e.tz)}.`]) if ((s + t).length <= room) { s += t; break; }
+    return s;
+  }
   let s = cut(`${shortName(brand)} ${e.kind === "class" ? "matcha class" : "matcha pop-up"} ${at}. ${day}, ${e.all_day ? "all day" : time}.`, room);
   const menu = (Array.isArray(e.menu) ? e.menu : []).filter((m) => typeof m === "string" && m.trim()).map((m) => m.replace(/\s+/g, " ").trim());
   for (let n = Math.min(5, menu.length); n > 0; n--) { const t = `${s} Menu: ${menu.slice(0, n).join(", ")}.`; if (t.length <= room) { s = t; break; } }
@@ -152,7 +168,8 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
   const day = dayLabel(dayKey(Date.parse(e.start), e.tz || "America/New_York"));
   const time = timeText(e, e.tz);
   const title = eventTitle(e, sources) + (tag.title || "");
-  const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length }) + (tag.desc || "");
+  const ended = card.now && !isUpcoming(e, card.now.getTime()) ? { next: nextOf(e, card.events || [], sources) } : null;
+  const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length, ended }) + (tag.desc || "");
   const canonical = `${SITE_URL}/e/${e.id}/`;
   const img = ogImage(e, { hasArt });
   const s = sources.get(e.source_id) || {};

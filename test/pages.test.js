@@ -826,8 +826,8 @@ test("_redirects: a page published before and not generated now keeps its addres
   const up = ev({}), past = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" }), old = ev({ start: "2026-07-01T11:00:00-04:00", end: "2026-07-01T15:00:00-04:00" }), canc = ev({ status: "cancelled" });
   const po = buildEventPages({ events: [up, past, old, canc], sources: [], now: NOW, known, cap: "2026-11-25" });
   assert.deepEqual([...po.files.keys()].sort(), [`e/${up.id}/index.html`, `e/${past.id}/index.html`].sort(), "upcoming and recent past have pages; old and cancelled do not");
-  assert.match(po.files.get(`e/${past.id}/index.html`), /This pop-up was on Friday, Nov 20 in Raleigh, NC and has ended/);
-  assert.doesNotMatch(po.files.get(`e/${up.id}/index.html`), /has ended/);
+  assert.match(po.files.get(`e/${past.id}/index.html`), /Ended November 20, 2026\. This pop-up was on Friday, Nov 20 in Raleigh, NC\./ /* 2026-12-10 */);
+  assert.doesNotMatch(po.files.get(`e/${up.id}/index.html`), /Ended /);
   assert.ok(keepsPage(past, NOW.getTime()) && !keepsPage(old, NOW.getTime()) && !keepsPage(canc, NOW.getTime()) && PAST_DAYS >= 90);
   // two pages with one title and one description get apart
   const twin = buildEventPages({ events: [ev({ venue: "Books & Co" }), ev({ venue: "Corner Cafe" }), ev({})], sources: [], now: NOW });
