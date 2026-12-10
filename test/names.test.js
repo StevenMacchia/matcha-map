@@ -29,3 +29,19 @@ test("a venue that is a handle or a placeholder is shown as the city", () => {
   assert.equal(placeOf(e("")), "Austin, TX");
   assert.ok(PLACEHOLDER_VENUE.test("Spot of the Week") && !PLACEHOLDER_VENUE.test("Cafe of Dreams"));
 });
+
+test("an account name with bio text after a bar is cut to the name, trailing symbols dropped (quality audit, 2026-12-10)", async () => {
+  const { nameOnly, displayName: dn, brandOf: bo } = await import("../ingest/lib/names.js");
+  const cases = [
+    ["Admari | Modern Tea Merchants", "Admari"], ["Forbidden Fruit | Creative Wellness", "Forbidden Fruit"], ["Cathy | Bay Area Foodie ♡", "Cathy"],
+    ["AUSTEA | Smoothie, Real Fruit Tea, Matcha & Boba in Austin", "AUSTEA"], ["BEYOND | Juicery+Eatery ™", "BEYOND"],
+    ["Atlanta Chinatown • 亞特蘭大中國城", "Atlanta Chinatown"], ["Dessert Before Dinner ❀", "Dessert Before Dinner"],
+    ["Songbird Coffee  & Tea House ☕", "Songbird Coffee & Tea House"],
+    ["MATCH | A", "MATCH | A"], ["Kyru", "Kyru"], ["Joon (Persian matcha and coffee)", "Joon (Persian matcha and coffee)"], ["☕", "☕"],
+  ];
+  for (const [n, want] of cases) assert.equal(nameOnly(n), want, n);
+  assert.equal(dn("Admari | Modern Tea Merchants"), "Admari");
+  assert.equal(dn("bujimatcha"), "Buji Matcha", "a handle is still prettified");
+  assert.equal(bo({ brand: "admaritea", handle: "admaritea", auto_name: "Admari | Modern Tea Merchants" }), "Admari");
+  assert.equal(bo({ brand: "Cathy | Bay Area Foodie ♡", handle: "bayarea_matcha" }), "Cathy");
+});

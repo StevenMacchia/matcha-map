@@ -123,3 +123,9 @@ test("a venue read on past a sentence end is cut to the name, real names with a 
   assert.equal(t.title, "Tea Loft pop-up at Tea Loft");
   assert.equal(tidy(ev({ venue: "Admari. Consider", title: "Holiday market" })).title, "Holiday market", "a title not built from the venue is left alone");
 });
+
+test("a brand with bio text is cut to the name and a title built from it follows (quality audit, 2026-12-10)", () => {
+  const t = tidy(ev({ brand: "Admari | Modern Tea Merchants", title: "Admari | Modern Tea Merchants pop-up at Admari" }));
+  assert.deepEqual([t.brand, t.title], ["Admari", "Admari pop-up at Admari"]);
+  assert.equal(tidy(ev({ brand: "Cathy | Bay Area Foodie ♡", title: "Holiday market" })).title, "Holiday market");
+});

@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { readNote, looksLikeHandle } from "./mato-city.js";
-import { displayName, isHandleShaped, cleanHandle } from "./names.js";
+import { displayName, isHandleShaped, cleanHandle, nameOnly } from "./names.js";
 
 export const FILE = "data/watchlist.json";
 // role "host": a market, park, food hall or district that hosts pop-ups; its posts are credited to the brands they name (ingest/lib/hashtags.js hostItems).
@@ -136,7 +136,7 @@ export function recordGraph(acc, facts, now = new Date()) {
   delete acc.graph_error; delete acc.graph_error_at;
   if (acc.status === UNREADABLE) { acc.status = acc.unreadable_prior || "candidate"; delete acc.unreadable_prior; delete acc.unreadable_at; }
   if (facts) {
-    if (facts.name) acc.name = facts.name;
+    if (facts.name) acc.name = nameOnly(facts.name); // the account name without bio text after "|" (names.js nameOnly)
     for (const k of ["website", "profile_picture_url", "followers_count"]) if (facts[k] != null) acc[k] = facts[k];
     if (facts.profile_picture_url) acc.profile_picture_at = acc.graph_checked_at; // Meta's url expires in days; the card shows it only while this read is fresh
     if (Array.isArray(facts.recent) && facts.recent.length) acc.recent = facts.recent.slice(0, 3);

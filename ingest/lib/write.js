@@ -201,6 +201,17 @@ export function keepEvent(e, { sourceIds = null } = {}) {
 const SITE_LISTING = /^(eventbrite|allevents|meetup):/;
 // One event per page: the page's own date is the event's date.
 export const EVENT_PAGE = /^https?:\/\/(?:www\.)?(?:eventbrite\.[a-z.]+\/e\/|ma\.to\/event\/|(?:luma\.com|lu\.ma)\/(?!calendar|user|discover|explore)[\w-]+\/?$|meetup\.com\/[^/]+\/events\/\d+|allevents\.in\/[^/]+\/[^/]+\/\d+)/i;
+// The brand as a name (names.js displayName): a handle is prettified, bio text after "|" and trailing symbols are cut ("Admari | Modern
+// Tea Merchants" is Admari). A title the extractor built from the old brand ("Admari | Modern Tea Merchants pop-up at Admari") takes
+// the new one (quality audit, 2026-12-10; tools/retidy-events.js --brands ran it over stored rows).
+export function tidyBrand(e) {
+  if (!e.brand) return e;
+  const b = displayName(e.brand);
+  if (b === e.brand) return e;
+  const t = String(e.title || "");
+  return { ...e, brand: b, title: t.startsWith(`${e.brand} `) ? b + t.slice(e.brand.length) : e.title };
+}
+
 // A venue read on past a sentence end ("Admari. Consider") is cut to the name; a title the extractor built from it ("... pop-up at
 // Admari. Consider") is cut the same way. Only shortens (quality audit, 2026-12-10; tools/retidy-events.js --venues ran it over stored rows).
 export function tidyVenue(e) {
@@ -216,7 +227,7 @@ export function tidyVenue(e) {
 export function tidy(e) {
   let o = e;
   // A handle is not a brand name: "bujimatcha" reads as "Buji Matcha" (ingest/lib/names.js).
-  if (o.brand && displayName(o.brand) !== o.brand) o = { ...o, brand: displayName(o.brand) };
+  o = tidyBrand(o);
   if (PLACEHOLDER_VENUE.test(String(o.venue || "").trim())) o = { ...o, venue: "", confidence: "unsure" };
   o = tidyVenue(o);
   // A start at local midnight is a date with no time given, however a reader flagged it (ingest/lib/dedupe.js untimed): all-day, no
