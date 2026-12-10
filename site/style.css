@@ -733,6 +733,25 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 .chip.day { display: inline-flex; align-items: center; color: var(--ink); cursor: pointer; }
 .chip.day input { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; }
 .chip.day:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Pick a date (UX audit 2026-12-10, item 12): on a phone the row holds Today, Tomorrow, Weekend, Any date and this chip; the rest open
+   under it. On a wider screen the box is not a box: its chips sit in the row. */
+.more-btn { display: none; }
+.date-more { display: contents; }
+@media (max-width: 640px) {
+  .more-btn { display: inline-flex; align-items: center; }
+  html .filters .chip { padding: 0 12px; }
+  .filters { gap: 6px !important; }
+  .filters .chip.show { gap: 4px; }
+  .more-btn::after { content: ""; width: 7px; height: 7px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .more-btn[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg); }
+  html .filters .more-btn.set { background: var(--accent); border-color: var(--stk); color: var(--accent-ink); font-weight: 800; }
+  .date-more { display: none; }
+  .date-more.open { position: fixed; z-index: 720; right: 12px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: calc(100vw - 24px);
+    box-sizing: border-box; padding: 10px; border-radius: 22px; background: var(--panel); box-shadow: var(--e2, 0 8px 24px rgba(59,46,39,.18)); }
+  .date-more.open .chip { box-shadow: none; border: 1.5px solid var(--edge); }
+  .date-more.open .chip.day > span { display: inline; }
+  .date-more .chip[data-chip][aria-pressed="true"], .date-more .chip#recent[aria-pressed="true"] { background: var(--accent); border-color: var(--stk); }
+}
 .chip.day.set { background: var(--accent); border-color: var(--stk); color: var(--accent-ink); box-shadow: 2px 3px 0 var(--stk); }
 .chip.near[aria-pressed="true"] { background: var(--foam); border-color: var(--accent); }
 .zip-clear { position: relative; z-index: 2; flex: none; width: 36px; height: 36px; margin: 0 4px 0 -44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }

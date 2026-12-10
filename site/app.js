@@ -106,6 +106,7 @@
     if (!chip && state.day) return s.key === state.day;
     switch (chip || state.chip) {
       case "today": return s.key === today;
+      case "tomorrow": return s.key === dateKey(addDays(now, 1));
       case "sat": return s.key === dateKey(satOf(now));
       case "sun": return s.key === dateKey(sunOf(now));
       case "week": return s.key >= today && s.key <= dateKey(addDays(now, 6));
@@ -2069,8 +2070,8 @@
     sliceIn(list, listRest.splice(0));
     listDone(list);
   }
-  var NEXT_RANGE = { today: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
-  var RANGE_WORDS = { today: "today", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
+  var NEXT_RANGE = { today: ["weekend", "See this weekend"], tomorrow: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
+  var RANGE_WORDS = { today: "today", tomorrow: "tomorrow", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
   // The count on the phone list's grip: verdict first, a few words.
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
@@ -2139,9 +2140,15 @@
 
   // ---------- filters ----------
   var ink = document.querySelector(".chip-ink");
+  // Phones (UX audit 2026-12-10, item 12): five date chips in the row, Today, Tomorrow, Weekend, Any date and Pick a date, so
+  // Weekend is in sight at 390 px; Pick a date opens the rest (Sat, Sun, Week, Recent, a day). On a wider screen #date-more is
+  // display: contents and its chips sit in the row as before. A chip inside it marks the Pick a date chip instead (it takes its name).
+  var moreBtn = $("date-more-btn"), moreBox = $("date-more"), moreHome = moreBox && moreBox.parentNode, moreNext = moreBox && moreBox.nextSibling;
+  var phoneChips = window.matchMedia("(max-width: 640px)");
+  function inMore(t) { return !!(t && moreBox && phoneChips.matches && moreBox.contains(t)); }
   function moveInk() {
     var t = state.day ? null : document.querySelector("[data-chip][aria-pressed=\"true\"]");
-    if (!t || !t.offsetWidth) { ink.classList.add("off"); return; }
+    if (!t || !t.offsetWidth || inMore(t)) { ink.classList.add("off"); return; }
     ink.classList.remove("off");
     ink.classList.toggle("pink", t.getAttribute("data-chip") === "today");
     ink.style.width = t.offsetWidth + "px";
@@ -2166,7 +2173,15 @@
     document.documentElement.classList.toggle("mm-dated", dt);
     var sub = $("list-sub"); if (sub) sub.hidden = !(dt && typeof shopsOn !== "undefined" && shopsOn);
     // a chosen date in view: the row scrolls sideways on a phone (not for Any date, the default, so Today and Weekend stay in sight)
-    var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]"), row = on && on.parentNode;
+    var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]");
+    if (moreBtn) {
+      var inner = state.day ? $("day").parentNode : moreBox.querySelector("[data-chip][aria-pressed=\"true\"]"), ph = inner && inner.querySelector(".ph-only");
+      var word = state.day ? $("day-label").textContent : inner ? (ph || inner).textContent : state.recent ? "Recent" : "Pick a date";
+      moreBtn.classList.toggle("set", !!inner || state.recent);
+      if (moreBtn.textContent !== word) moreBtn.textContent = word;
+      if (inMore(on)) on = moreBtn;
+    }
+    var row = on && on.parentNode;
     if (row && on.offsetWidth && (on.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth || on.offsetLeft < row.scrollLeft)) row.scrollLeft = Math.max(0, on.offsetLeft - 12);
     moveInk();
   }
@@ -2190,7 +2205,29 @@
     b.addEventListener("click", function () { state.chip = b.getAttribute("data-chip"); state.day = ""; applyFilters(); });
   });
   $("recent").addEventListener("click", function () { state.recent = !state.recent; applyFilters(); });
-  $("day").addEventListener("change", function () { state.day = $("day").value; applyFilters(); });
+  $("day").addEventListener("change", function () { state.day = $("day").value; closeMore(); applyFilters(); });
+  function moreOpen() { return !!(moreBox && moreBox.classList.contains("open")); }
+  function closeMore(focus) {
+    if (!moreOpen()) return;
+    moreBox.classList.remove("open"); moreBtn.setAttribute("aria-expanded", "false");
+    moreBox.style.top = "";
+    moreHome.insertBefore(moreBox, moreNext); // back in the row (the row is masked and scrolls, so the open list lives on the body)
+    if (focus) moreBtn.focus();
+  }
+  function openMore() {
+    var r = moreBtn.getBoundingClientRect();
+    document.body.appendChild(moreBox);
+    moreBox.style.top = Math.round(r.bottom + 8) + "px";
+    moreBox.classList.add("open"); moreBtn.setAttribute("aria-expanded", "true");
+    var f = moreBox.querySelector("[aria-pressed=\"true\"]") || moreBox.querySelector(".chip:not([hidden])"); if (f && f.focus) f.focus();
+  }
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () { if (moreOpen()) closeMore(); else openMore(); });
+    moreBox.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("button.chip")) setTimeout(closeMore, 0); });
+    document.addEventListener("click", function (ev) { if (moreOpen() && !moreBox.contains(ev.target) && !moreBtn.contains(ev.target)) closeMore(); }, true);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && moreOpen()) closeMore(true); });
+    phoneChips.addEventListener("change", function () { closeMore(); syncChips(); });
+  }
   $("day-clear").addEventListener("click", function () { state.chip = "any"; state.day = ""; applyFilters(); $("day").focus(); });
   $("empty-any").addEventListener("click", function () { state.chip = this.getAttribute("data-next") || "any"; state.day = ""; applyFilters(); });
   $("empty-near").addEventListener("click", function () {
@@ -2971,7 +3008,7 @@
 
   try {
     var saved = JSON.parse(localStorage.getItem("matchamap.filter") || "null");
-    if (saved && ["today", "sat", "sun", "weekend", "week", "any"].indexOf(saved.chip) >= 0) state.chip = saved.chip;
+    if (saved && ["today", "tomorrow", "sat", "sun", "weekend", "week", "any"].indexOf(saved.chip) >= 0) state.chip = saved.chip;
     if (wide.matches && (state.chip === "sat" || state.chip === "sun")) state.chip = "weekend";
   } catch (e) { /* ignore */ }
   syncChips();

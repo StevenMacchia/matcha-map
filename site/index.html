@@ -71,13 +71,17 @@
   <span class="chip-ink" aria-hidden="true"></span>
   <button type="button" id="show-btn" class="chip show" aria-expanded="false" aria-controls="show-pop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Show<span id="show-n" class="show-n" hidden></span></button>
   <button type="button" class="chip" data-chip="today" aria-pressed="false">Today</button>
+  <button type="button" class="chip" data-chip="tomorrow" aria-pressed="false">Tomorrow</button>
   <button type="button" class="chip" data-chip="weekend" aria-pressed="false"><span class="lg-only">This weekend</span><span class="ph-only">Weekend</span></button>
+  <button type="button" class="chip" data-chip="any" aria-pressed="true">Any date</button>
+  <button type="button" id="date-more-btn" class="chip more-btn" aria-expanded="false" aria-controls="date-more">Pick a date</button>
+  <div id="date-more" class="date-more" role="group" aria-label="More dates">
   <button type="button" class="chip ph-only" data-chip="sat" aria-pressed="false">Sat</button>
   <button type="button" class="chip ph-only" data-chip="sun" aria-pressed="false">Sun</button>
   <button type="button" class="chip" data-chip="week" aria-pressed="false"><span class="lg-only">Next 7 days</span><span class="ph-only">Week</span></button>
-  <button type="button" class="chip" data-chip="any" aria-pressed="true">Any date</button>
   <button type="button" class="chip" id="recent" aria-pressed="false">Recent</button>
   <label class="chip day"><span id="day-label">Pick a day</span><input type="date" id="day" aria-label="Pick a day"></label>
+  </div>
   <button type="button" id="day-clear" class="chip clear" aria-label="Clear date, show any date" hidden>&times;</button>
 </div>
 <div id="show-pop" class="show-pop" role="group" aria-label="What to show" hidden>
