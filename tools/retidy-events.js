@@ -5,18 +5,20 @@
 //   node tools/retidy-events.js --brands   bio text after a bar in brand names ("Admari | Modern Tea Merchants" -> "Admari"): the
 //                                          events' brand and title, and the names in data/sources.json (+ site copy), data/watchlist.json
 //                                          and site/data/brands.json (then npm run pages rebuilds the brand shards and pages)
+//   node tools/retidy-events.js --dedupe   fold duplicates with ingest/lib/dedupe.js as the writer does (nothing else of the writer runs)
 //   add --dry to print without writing
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { tidyVenue, tidyBrand } from "../ingest/lib/write.js";
 import { nameOnly } from "../ingest/lib/names.js";
+import { mergeDuplicateEvents } from "../ingest/lib/dedupe.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
 const FIXES = { "--venues": tidyVenue, "--brands": tidyBrand };
 const fixes = Object.entries(FIXES).filter(([k]) => args.has(k)).map(([, f]) => f);
-if (!fixes.length) { console.error(`name a tidy: ${Object.keys(FIXES).join(" ")}`); process.exit(1); }
+if (!fixes.length && !args.has("--dedupe")) { console.error(`name a tidy: ${Object.keys(FIXES).join(" ")}`); process.exit(1); }
 
 export function retidy(events, fns) {
   const lines = [];
@@ -36,7 +38,14 @@ for (const rel of ["data/events.json", "site/data/events.json"]) {
   const r = retidy(doc.events || [], fixes);
   console.log(`${rel}: ${r.changed} rows changed`);
   for (const l of r.lines) console.log("  " + l);
-  if (!args.has("--dry") && r.changed) fs.writeFileSync(p, JSON.stringify({ ...doc, events: r.events }, null, 2) + "\n");
+  let events = r.events, folded = 0;
+  if (args.has("--dedupe")) {
+    const dd = mergeDuplicateEvents(events);
+    for (const m of dd.merged) console.log(`  folded ${m.dropped} into ${m.kept}: ${m.brand}, ${m.day}, ${m.city}`);
+    console.log(`${rel}: ${dd.merged.length} duplicates folded`);
+    events = dd.events; folded = dd.merged.length;
+  }
+  if (!args.has("--dry") && (r.changed || folded)) fs.writeFileSync(p, JSON.stringify({ ...doc, events }, null, 2) + "\n");
 }
 
 // Names kept outside the events: each listed key of each record goes through nameOnly.

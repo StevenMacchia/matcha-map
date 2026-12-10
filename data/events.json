@@ -2279,78 +2279,6 @@
       "validated": true
     },
     {
-      "id": "9f6bd0a7ebb8",
-      "brand": "Boxi Park",
-      "source_id": "boxiparklakenona",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "boxiparklakenona",
-      "source_url": "https://www.instagram.com/p/DfnDESmjGrm/",
-      "title": "Boxi Park pop-up at Boxi",
-      "start": "2026-11-14T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Boxi",
-      "address": "",
-      "city": "Orlando",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 28.373189,
-      "lng": -81.278165,
-      "geocode_source": "nominatim-venue",
-      "approx": false,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-09T23:49:02.650Z",
-      "first_seen": "2026-12-09T23:49:02.650Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/904122882_18351665257271682_3352619531569142946_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=IKH64muqddkQ7kNvwF3f-9J&_nc_oc=AdruDsRzwFikC2QxXjgqZ8Wqb0BHoQctswDAkpFhpQguDt07NgHMcYWKkhxge_c8duk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVs5vgfG2kctpGRkYQNZV0HnxaXKKXyMDf7GPwTczxAQw&oe=6B1FB961",
-        "local": null,
-        "credit": "@boxiparklakenona",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/904122882_18351665257271682_3352619531569142946_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=IKH64muqddkQ7kNvwF3f-9J&_nc_oc=AdruDsRzwFikC2QxXjgqZ8Wqb0BHoQctswDAkpFhpQguDt07NgHMcYWKkhxge_c8duk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVs5vgfG2kctpGRkYQNZV0HnxaXKKXyMDf7GPwTczxAQw&oe=6B1FB961",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DfnDESmjGrm/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Four days only feels a little rude, but we'll allow it",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/boxiparklakenona/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DfnDESmjGrm/"
-      ],
-      "series": null,
-      "source_text": "Four days only feels a little rude, but we'll allow it 😉 El Perrero is popping up at Boxi Nov. 12th-15th with Venezuelan-style hot dogs. Save this for your weekend plans and catch El Perrero at Boxi Park all weekend long",
-      "hold": "one post spread over days it does not name (a date range)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "caption venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "Nov 12th - Nov 15th"
-        ]
-      },
-      "validated": false
-    },
-    {
       "id": "a0d1dfef01f4",
       "brand": "Culture Wave Collective",
       "source_id": "culturewavecollective",
@@ -4206,10 +4134,10 @@
       "state": "FL",
       "country": "US",
       "zip": null,
-      "lat": 28.4087,
-      "lng": -81.2548,
-      "geocode_source": "none",
-      "approx": true,
+      "lat": 28.373189,
+      "lng": -81.278165,
+      "geocode_source": "nominatim-venue",
+      "approx": false,
       "confidence": "unsure",
       "status": "past",
       "last_seen": "2026-12-09T23:49:02.650Z",
@@ -4231,7 +4159,7 @@
       },
       "menu": [],
       "price": null,
-      "description": "Saturday belongs to the dogs!",
+      "description": "Four days only feels a little rude, but we'll allow it",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/boxiparklakenona/",
@@ -4240,7 +4168,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/DfhgOwflw_w/"
+        "https://www.instagram.com/p/DfhgOwflw_w/",
+        "https://www.instagram.com/p/DfnDESmjGrm/"
       ],
       "series": null,
       "source_text": "Saturday belongs to the dogs! 🐶 Pup Party hits Barxi Park Nov. 14 with a photo booth, bandanas, dog treat bar, pet photographer, Poodle & Pooch Rescue and paw print crafts. No pup? No problem. Pups, Pumpkins & Pints runs Nov. 12–15, plus we've got Lost In Paris Band coming in from out of state on",
@@ -4726,68 +4655,6 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/p/DeHsfAiPLe7/",
       "validated_quote": "Nov 15th",
-      "validated": true
-    },
-    {
-      "id": "4db86b5afa2a",
-      "brand": "Himori Cafe",
-      "source_id": "himori-cafe",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "himoricafe.htx",
-      "source_url": "https://www.instagram.com/p/DfSgCb6m_3U/",
-      "title": "Himori Cafe pop-up at HIMORICAFEHTX",
-      "start": "2026-11-15T00:00:00-06:00",
-      "end": null,
-      "tz": "America/Chicago",
-      "all_day": true,
-      "venue": "@HIMORICAFEHTX",
-      "address": "",
-      "city": "Houston",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 29.7857,
-      "lng": -95.3888,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-02T09:25:02.259Z",
-      "first_seen": "2026-12-02T09:25:02.259Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/888319658_17895258066682455_795678981543802993_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=nWP7JAjboQEQ7kNvwHgjY_3&_nc_oc=AdqxkyzglxKZAzkYgHY72MfmGhyKeru-KTB0y-NLDiG1ute5uugdBYZ5PmDAkHUS_Ns&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=v3PZnzo0c1RFfyvLHLc_aw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXeU-eP-rZjVLILP2YxNj9Mn_0gf2YdoC0xfBvRTPSgRg&oe=6B15BCE3",
-        "local": null,
-        "credit": "@himoricafe.htx",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/888319658_17895258066682455_795678981543802993_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=nWP7JAjboQEQ7kNvwHgjY_3&_nc_oc=AdqxkyzglxKZAzkYgHY72MfmGhyKeru-KTB0y-NLDiG1ute5uugdBYZ5PmDAkHUS_Ns&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=v3PZnzo0c1RFfyvLHLc_aw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXeU-eP-rZjVLILP2YxNj9Mn_0gf2YdoC0xfBvRTPSgRg&oe=6B15BCE3",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DfSgCb6m_3U/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Hello, November! Take a look at where you can find us this month.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/himoricafe.htx/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DfSgCb6m_3U/"
-      ],
-      "series": null,
-      "source_text": "with Tomi. Bring 3 or more canned food donations and receive 15% off your Himori order plus 10% off on all beautiful pieces from Tomi 🤍 💄 November 15 — Himori x J.Aimer x The Beauty Shop Enjoy shopping with 15% off all beauty and jewelry products while grabbing your favorite Himori drinks! 🛍️",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DfSgCb6m_3U/",
-      "validated_quote": "November 15",
       "validated": true
     },
     {
@@ -10217,68 +10084,6 @@
       "validated": true
     },
     {
-      "id": "eea72dd09d01",
-      "brand": "Himori Cafe",
-      "source_id": "himori-cafe",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "himoricafe.htx",
-      "source_url": "https://www.instagram.com/p/DfSgCb6m_3U/",
-      "title": "Himori Cafe pop-up at HIMORICAFEHTX",
-      "start": "2026-11-21T00:00:00-06:00",
-      "end": null,
-      "tz": "America/Chicago",
-      "all_day": true,
-      "venue": "@HIMORICAFEHTX",
-      "address": "",
-      "city": "Houston",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 29.7857,
-      "lng": -95.3888,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-02T09:25:02.259Z",
-      "first_seen": "2026-12-02T09:25:02.259Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/888319658_17895258066682455_795678981543802993_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=nWP7JAjboQEQ7kNvwHgjY_3&_nc_oc=AdqxkyzglxKZAzkYgHY72MfmGhyKeru-KTB0y-NLDiG1ute5uugdBYZ5PmDAkHUS_Ns&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=v3PZnzo0c1RFfyvLHLc_aw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXeU-eP-rZjVLILP2YxNj9Mn_0gf2YdoC0xfBvRTPSgRg&oe=6B15BCE3",
-        "local": null,
-        "credit": "@himoricafe.htx",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/888319658_17895258066682455_795678981543802993_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=nWP7JAjboQEQ7kNvwHgjY_3&_nc_oc=AdqxkyzglxKZAzkYgHY72MfmGhyKeru-KTB0y-NLDiG1ute5uugdBYZ5PmDAkHUS_Ns&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=v3PZnzo0c1RFfyvLHLc_aw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXeU-eP-rZjVLILP2YxNj9Mn_0gf2YdoC0xfBvRTPSgRg&oe=6B15BCE3",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DfSgCb6m_3U/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Hello, November! Take a look at where you can find us this month.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/himoricafe.htx/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DfSgCb6m_3U/"
-      ],
-      "series": null,
-      "source_text": "x J.Aimer x The Beauty Shop Enjoy shopping with 15% off all beauty and jewelry products while grabbing your favorite Himori drinks! 🛍️ November 21 & 22 — Himori x Gerry’s Grill Join us at our monthly pop-up with Gerry’s Grill for a weekend of good food, matcha, Vietnamese coffee, and local",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DfSgCb6m_3U/",
-      "validated_quote": "November 21 & 22",
-      "validated": true
-    },
-    {
       "id": "88a5d6aa6121",
       "brand": "Sonder Matcha",
       "source_id": "sonder-matcha-pdx",
@@ -13546,68 +13351,6 @@
       "source_text": null,
       "hold": "web page reading from before the explicit-date fix of 2026-12-01 (unproven until the page is read again)",
       "validated": false
-    },
-    {
-      "id": "a34da5c3bb09",
-      "brand": "Himori Cafe",
-      "source_id": "himori-cafe",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "himoricafe.htx",
-      "source_url": "https://www.instagram.com/p/DfSgCb6m_3U/",
-      "title": "Himori Cafe pop-up at HIMORICAFEHTX",
-      "start": "2026-11-22T00:00:00-06:00",
-      "end": null,
-      "tz": "America/Chicago",
-      "all_day": true,
-      "venue": "@HIMORICAFEHTX",
-      "address": "",
-      "city": "Houston",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 29.7857,
-      "lng": -95.3888,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-02T09:25:02.259Z",
-      "first_seen": "2026-12-02T09:25:02.259Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/888319658_17895258066682455_795678981543802993_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=nWP7JAjboQEQ7kNvwHgjY_3&_nc_oc=AdqxkyzglxKZAzkYgHY72MfmGhyKeru-KTB0y-NLDiG1ute5uugdBYZ5PmDAkHUS_Ns&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=v3PZnzo0c1RFfyvLHLc_aw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXeU-eP-rZjVLILP2YxNj9Mn_0gf2YdoC0xfBvRTPSgRg&oe=6B15BCE3",
-        "local": null,
-        "credit": "@himoricafe.htx",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/888319658_17895258066682455_795678981543802993_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=nWP7JAjboQEQ7kNvwHgjY_3&_nc_oc=AdqxkyzglxKZAzkYgHY72MfmGhyKeru-KTB0y-NLDiG1ute5uugdBYZ5PmDAkHUS_Ns&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=v3PZnzo0c1RFfyvLHLc_aw&_nc_ct=RQosPBUKFQIAAAA&oh=00_AQXeU-eP-rZjVLILP2YxNj9Mn_0gf2YdoC0xfBvRTPSgRg&oe=6B15BCE3",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DfSgCb6m_3U/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Hello, November! Take a look at where you can find us this month.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/himoricafe.htx/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DfSgCb6m_3U/"
-      ],
-      "series": null,
-      "source_text": "x J.Aimer x The Beauty Shop Enjoy shopping with 15% off all beauty and jewelry products while grabbing your favorite Himori drinks! 🛍️ November 21 & 22 — Himori x Gerry’s Grill Join us at our monthly pop-up with Gerry’s Grill for a weekend of good food, matcha, Vietnamese coffee, and local",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DfSgCb6m_3U/",
-      "validated_quote": "November 21 & 22",
-      "validated": true
     },
     {
       "id": "ab882cb49899",
@@ -19682,12 +19425,12 @@
       "category": "matcha",
       "handle": "boxiparklakenona",
       "source_url": "https://www.instagram.com/reel/DfP-qohl95i/",
-      "title": "Boxi Park pop-up at Boxi",
-      "start": "2026-11-25T00:00:00-05:00",
+      "title": "Boxi Park pop-up at Drinksgiving Party",
+      "start": "2026-11-25T18:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Boxi",
+      "all_day": false,
+      "venue": "Drinksgiving Party",
       "address": "",
       "city": "Orlando",
       "state": "FL",
@@ -19718,7 +19461,7 @@
       },
       "menu": [],
       "price": null,
-      "description": "Everybody’s back in town. You know what that means",
+      "description": "Thanksgiving week means we're starting the fun EARLY this Wednesday",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/boxiparklakenona/",
@@ -19728,7 +19471,8 @@
       "pay": null,
       "evidence": [
         "https://www.instagram.com/reel/DfP-qohl95i/",
-        "https://www.instagram.com/p/DgHLrWPl_Tu/"
+        "https://www.instagram.com/p/DgHLrWPl_Tu/",
+        "https://www.instagram.com/p/DgFv8xPlw82/"
       ],
       "series": null,
       "source_text": "Weekend | Nov. 5–8 🍻 Pups, Pumpkins & Pints | Nov. 12-15 🐾 Pup Party | Nov. 14 ⚽️ Futbol & Fiesta | Nov. 19-22 🎶 Latin Night | Nov. 21 🍸 Drinksgiving | Nov. 25 🍂 Holiday Harvest | Nov. 25–29 Swipe, save, and tell us which one we’re seeing you at. (Or just all of them. we support that too 🤭)",
@@ -20391,81 +20135,6 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/reel/DgLu5lKyLZN/",
       "validated_quote": "11/25",
-      "validated": true
-    },
-    {
-      "id": "b01338398e1d",
-      "brand": "Boxi Park",
-      "source_id": "boxiparklakenona",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "boxiparklakenona",
-      "source_url": "https://www.instagram.com/p/DgFv8xPlw82/",
-      "title": "Boxi Park pop-up at Drinksgiving Party",
-      "start": "2026-11-25T18:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "Drinksgiving Party",
-      "address": "",
-      "city": "Orlando",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 28.4087,
-      "lng": -81.2548,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-09T23:49:02.650Z",
-      "first_seen": "2026-12-08T23:49:02.306Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/923915352_18353350639271682_7839970235541421380_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=rOrRtNMBG6cQ7kNvwFVRFjs&_nc_oc=AdqTrVgnhmjzX_lHGyGfNL87Aic-i7ooGmhl9Uw1YeKIx4N86-5i_dEYMPyXJZTqP5s&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXTNyur7-u9VMmfsrxU7gYDb77aqrgjBOnrGTzZVtknkg&oe=6B1FB17B",
-        "local": null,
-        "credit": "@boxiparklakenona",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/923915352_18353350639271682_7839970235541421380_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=rOrRtNMBG6cQ7kNvwFVRFjs&_nc_oc=AdqTrVgnhmjzX_lHGyGfNL87Aic-i7ooGmhl9Uw1YeKIx4N86-5i_dEYMPyXJZTqP5s&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXTNyur7-u9VMmfsrxU7gYDb77aqrgjBOnrGTzZVtknkg&oe=6B1FB17B",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgFv8xPlw82/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Thanksgiving week means we're starting the fun EARLY this Wednesday",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/boxiparklakenona/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgFv8xPlw82/"
-      ],
-      "series": null,
-      "source_text": "Thanksgiving week means we're starting the fun EARLY this Wednesday 🍂 🍸 Drinksgiving Night 21+ | Nov. 25 (ticketed event - link in bio to purchase) 🦃 CLOSEDThanksgiving Day | Nov. 26 🧡 Holiday Harvest fun | Nov. 27–29 Live music, fall games, photo booth, family activities, and plenty to do once",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "flyer",
-        "place": "caption venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "11/25 DRINKSGIVING PARTY",
-          "11/25 DJ RICK GZ - 6PM - 12AM"
-        ]
-      },
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DgFv8xPlw82/",
-      "validated_quote": "Nov. 25",
       "validated": true
     },
     {
@@ -24494,12 +24163,12 @@
       "category": "matcha",
       "handle": "boxiparklakenona",
       "source_url": "https://ma.to/event/before-its-gone-alive-coffee-28-nov-2026",
-      "title": "Before It's Gone: Alive Coffee",
+      "title": "Boxi Park pop-up at Fall Games All Day",
       "start": "2026-11-28",
       "end": null,
       "tz": "America/New_York",
       "all_day": false,
-      "venue": "Boxi Park",
+      "venue": "Fall Games All Day",
       "address": "",
       "city": "Orlando",
       "state": "FL",
@@ -24511,7 +24180,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "past",
-      "last_seen": "2026-12-08T18:46:07.628Z",
+      "last_seen": "2026-12-09T23:49:02.650Z",
       "first_seen": "2026-11-27T13:00:01.991Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -24916,78 +24585,6 @@
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/matcha-at-the-art-gallery-tickets-2005493222214",
       "validated": true
-    },
-    {
-      "id": "72b55ca90f99",
-      "brand": "Boxi Park",
-      "source_id": "boxiparklakenona",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "boxiparklakenona",
-      "source_url": "https://www.instagram.com/p/DgFv8xPlw82/",
-      "title": "Boxi Park pop-up at Fall Games All Day",
-      "start": "2026-11-28T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Fall Games All Day",
-      "address": "",
-      "city": "Orlando",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 28.4087,
-      "lng": -81.2548,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-09T23:49:02.650Z",
-      "first_seen": "2026-12-08T23:49:02.306Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/923915352_18353350639271682_7839970235541421380_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=rOrRtNMBG6cQ7kNvwFVRFjs&_nc_oc=AdqTrVgnhmjzX_lHGyGfNL87Aic-i7ooGmhl9Uw1YeKIx4N86-5i_dEYMPyXJZTqP5s&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXTNyur7-u9VMmfsrxU7gYDb77aqrgjBOnrGTzZVtknkg&oe=6B1FB17B",
-        "local": null,
-        "credit": "@boxiparklakenona",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/923915352_18353350639271682_7839970235541421380_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=rOrRtNMBG6cQ7kNvwFVRFjs&_nc_oc=AdqTrVgnhmjzX_lHGyGfNL87Aic-i7ooGmhl9Uw1YeKIx4N86-5i_dEYMPyXJZTqP5s&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXTNyur7-u9VMmfsrxU7gYDb77aqrgjBOnrGTzZVtknkg&oe=6B1FB17B",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgFv8xPlw82/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Thanksgiving week means we're starting the fun EARLY this Wednesday",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/boxiparklakenona/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgFv8xPlw82/"
-      ],
-      "series": null,
-      "source_text": "🍂 🍸 Drinksgiving Night 21+ | Nov. 25 (ticketed event - link in bio to purchase) 🦃 CLOSEDThanksgiving Day | Nov. 26 🧡 Holiday Harvest fun | Nov. 27–29 Live music, fall games, photo booth, family activities, and plenty to do once the leftovers kick in. Swipe for the holiday week lineup. We’ll",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "flyer venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "11/28 FALL GAMES ALL DAY"
-        ]
-      },
-      "validated": false
     },
     {
       "id": "833368044402",
@@ -41660,9 +41257,9 @@
       "category": "matcha",
       "handle": "mysticmoonmarkets",
       "source_url": "https://ma.to/event/mystic-moon-vintage-art-market-05-dec-2026",
-      "title": "mystic moon Vintage + Art Market",
-      "start": "2026-12-05",
-      "end": null,
+      "title": "mystic moon  ☆  orlando art + vintage markets pop-up",
+      "start": "2026-12-05T13:00:00-05:00",
+      "end": "2026-12-05T18:00:00-05:00",
       "tz": "America/New_York",
       "all_day": false,
       "venue": "Audubon Park",
@@ -41677,7 +41274,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "past",
-      "last_seen": "2026-12-05T23:49:02.291Z",
+      "last_seen": "2026-12-10T01:49:02.366Z",
       "first_seen": "2026-12-02T18:31:48.220Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -41688,9 +41285,9 @@
         "width": 517,
         "height": 640
       },
-      "image_url": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/943715852_18038313377912487_743458146181065811_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DL1HbLvlp4oQ7kNvwH8FZj2&_nc_oc=Adqh8S5V42BGq-HHzBMbt1BZXtUu6Y64re-hxJkYayKoyxwaI8w6VwP6_cbnUEr9ffw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=QAFd0ZfLuC5ROye7BJ_e8w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUcKBUBmAq56nbrX0ZgXn_9qpqoweCbBs4EUM9xEollWg&oe=6B1FD564",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/DggPyMXo7Na/",
         "tiktok": null,
         "other": "https://ma.to/event/mystic-moon-vintage-art-market-05-dec-2026"
       },
@@ -41705,7 +41302,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/mystic-moon-vintage-art-market-05-dec-2026"
+        "https://ma.to/event/mystic-moon-vintage-art-market-05-dec-2026",
+        "https://www.instagram.com/p/DggPyMXo7Na/"
       ],
       "series": null,
       "source_text": null,
@@ -41780,11 +41378,11 @@
       "source_id": "colbo-nyc",
       "kind": "venue",
       "category": "matcha",
-      "handle": null,
+      "handle": "colbo.nyc",
       "source_url": "https://ma.to/event/masha-tea-weekend-at-colbo-05-dec-2026",
       "title": "Masha Tea Weekend at Colbo",
-      "start": "2026-12-05",
-      "end": null,
+      "start": "2026-12-05T11:00:00-05:00",
+      "end": "2026-12-05T19:00:00-05:00",
       "tz": "America/New_York",
       "all_day": false,
       "venue": "Colbo",
@@ -41799,7 +41397,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "past",
-      "last_seen": "2026-12-05T18:17:42.954Z",
+      "last_seen": "2026-12-06T01:49:02.051Z",
       "first_seen": "2026-12-05T13:37:25.044Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -41810,9 +41408,9 @@
         "width": 512,
         "height": 640
       },
-      "image_url": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944738210_18496082812105918_1657262079382385295_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=TkGI086En_MQ7kNvwHYRy-v&_nc_oc=AdoFpEIEnCYn74SegTEUlJ6gAUwhw3pPCHYQKxwnRuySyuMOyqyn1oKk9u4A_FII1gM&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=u7C86BAhjs91NzEgYcZttw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU5d0OUAc5s2g6CTteKxB4Hx2m7zSMkitBBJl8ux1Jhsg&oe=6B1A7C97",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/Dgkc7mIkYX-/",
         "tiktok": null,
         "other": "https://ma.to/event/masha-tea-weekend-at-colbo-05-dec-2026"
       },
@@ -41829,7 +41427,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/masha-tea-weekend-at-colbo-05-dec-2026"
+        "https://ma.to/event/masha-tea-weekend-at-colbo-05-dec-2026",
+        "https://www.instagram.com/p/Dgkc7mIkYX-/"
       ],
       "series": null,
       "source_text": null,
@@ -42453,71 +42052,6 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/p/DgftJvzmqn3/",
       "validated_quote": "December 5",
-      "validated": true
-    },
-    {
-      "id": "40925f965df3",
-      "brand": "Alma Matcha",
-      "source_id": "alma-matcha",
-      "kind": "cafe",
-      "category": "matcha",
-      "handle": "almamatcha",
-      "source_url": "https://www.instagram.com/reel/DgIjIFBuX9u/",
-      "title": "Alma Matcha pop-up at The Atelier",
-      "start": "2026-12-05T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "The Atelier",
-      "address": "",
-      "city": "Fort Lauderdale",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 26.1412,
-      "lng": -80.1467,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-10T01:49:02.366Z",
-      "first_seen": "2026-12-02T18:31:48.220Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/924194312_933410333072485_2364882614066381260_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-Pv1iOX3MmAQ7kNvwHG9RTC&_nc_oc=AdplNYTnAAMMFmxCgRKr_Wnj-mbt2TA9Ufl0s-FwEel0vJm_JU5m3nuWRELyV7H07Pk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=SWHpd_gCvTlG1jISdLYrIg&_nc_tpa=Q5bMBQKjj9r5KlitvAmpY0936_C1-IIvCs5AOvZuwtxkV6xcTBOqHW7K37dPQ0Dki6-Juf_R_ZqsmskkrQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQU6IjvpZcAo2oNuDpTRxMrUDp3jwagmkgTkQusmYOyE4A&oe=6B1FE9CA",
-        "local": null,
-        "credit": "@almamatcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/924194312_933410333072485_2364882614066381260_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-Pv1iOX3MmAQ7kNvwHG9RTC&_nc_oc=AdplNYTnAAMMFmxCgRKr_Wnj-mbt2TA9Ufl0s-FwEel0vJm_JU5m3nuWRELyV7H07Pk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=SWHpd_gCvTlG1jISdLYrIg&_nc_tpa=Q5bMBQKjj9r5KlitvAmpY0936_C1-IIvCs5AOvZuwtxkV6xcTBOqHW7K37dPQ0Dki6-Juf_R_ZqsmskkrQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQU6IjvpZcAo2oNuDpTRxMrUDp3jwagmkgTkQusmYOyE4A&oe=6B1FE9CA",
-      "posts": {
-        "instagram": "https://www.instagram.com/reel/DgIjIFBuX9u/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cookie",
-        "cold foam"
-      ],
-      "price": null,
-      "description": "12 days. 12 reasons to come together",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/almamatcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/reel/DgIjIFBuX9u/"
-      ],
-      "series": null,
-      "source_text": "decor is up❄️ 12/2 · Comp coco and marshmallows all day 12/3 · Matcha Omakase at The Atelier 12/4 · After Hours Vinyl Bar with connectrecordshop 12/5 · Holiday Cookie Decorating with stackedcookiecompany 12/6 · The Gift of Alma - discounts & branded gift wrapping available in store 12/7 · Chef",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/reel/DgIjIFBuX9u/",
-      "validated_quote": "12/5",
       "validated": true
     },
     {
@@ -46324,70 +45858,6 @@
       "validated": true
     },
     {
-      "id": "cef4d653b4fa",
-      "brand": "Colbo Nyc",
-      "source_id": "colbo-nyc",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "colbo.nyc",
-      "source_url": "https://www.instagram.com/p/Dgkc7mIkYX-/",
-      "title": "Colbo Nyc pop-up",
-      "start": "2026-12-05T11:00:00-05:00",
-      "end": "2026-12-05T19:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "New York",
-      "state": "NY",
-      "country": "US",
-      "zip": null,
-      "lat": 40.6627,
-      "lng": -73.9387,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-06T01:49:02.051Z",
-      "first_seen": "2026-12-06T01:49:02.051Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944738210_18496082812105918_1657262079382385295_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=TkGI086En_MQ7kNvwHYRy-v&_nc_oc=AdoFpEIEnCYn74SegTEUlJ6gAUwhw3pPCHYQKxwnRuySyuMOyqyn1oKk9u4A_FII1gM&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=u7C86BAhjs91NzEgYcZttw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU5d0OUAc5s2g6CTteKxB4Hx2m7zSMkitBBJl8ux1Jhsg&oe=6B1A7C97",
-        "local": null,
-        "credit": "@colbo.nyc",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944738210_18496082812105918_1657262079382385295_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=TkGI086En_MQ7kNvwHYRy-v&_nc_oc=AdoFpEIEnCYn74SegTEUlJ6gAUwhw3pPCHYQKxwnRuySyuMOyqyn1oKk9u4A_FII1gM&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=u7C86BAhjs91NzEgYcZttw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU5d0OUAc5s2g6CTteKxB4Hx2m7zSMkitBBJl8ux1Jhsg&oe=6B1A7C97",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/Dgkc7mIkYX-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cookie"
-      ],
-      "price": null,
-      "description": "this weekend in the space",
-      "links": {
-        "website": "https://shop.colbo.nyc",
-        "instagram": "https://www.instagram.com/colbo.nyc/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/Dgkc7mIkYX-/"
-      ],
-      "series": null,
-      "source_text": "this weekend in the space— ringing in the holidays featuring goods made by friends to celebrate the launch of 'with tea,' mashateas will guest in the cafe serving a selection of herbal teas + matcha + cookies by sachettesbakery books available for purchase along w/ timeless, gift-ready pieces from",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/Dgkc7mIkYX-/",
-      "validated_quote": "this weekend",
-      "validated": true
-    },
-    {
       "id": "09ae39780351",
       "brand": "matte matcha bar",
       "source_id": "mattematchabar",
@@ -46523,12 +45993,12 @@
       "category": "matcha",
       "handle": "almamatcha",
       "source_url": "https://allevents.in/fort-lauderdale/holiday-cookie-decorating/4700031123554516",
-      "title": "Holiday Cookie Decorating",
+      "title": "Alma Matcha pop-up at The Atelier",
       "start": "2026-12-05T12:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
       "all_day": false,
-      "venue": "Alma Matcha",
+      "venue": "The Atelier",
       "address": "",
       "city": "Fort Lauderdale",
       "state": "FL",
@@ -46540,8 +46010,8 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-12-05T23:49:02.291Z",
-      "first_seen": "2026-12-04T18:00:05.147Z",
+      "last_seen": "2026-12-10T01:49:02.366Z",
+      "first_seen": "2026-12-02T18:31:48.220Z",
       "extracted_by": "rule",
       "via": "allevents",
       "image": {
@@ -46558,7 +46028,8 @@
         "other": "https://allevents.in/fort-lauderdale/holiday-cookie-decorating/4700031123554516"
       },
       "menu": [
-        "cookie"
+        "cookie",
+        "cold foam"
       ],
       "price": null,
       "description": "Our holiday cookie decorating event is officially SOLD OUT Thank you to everyone who grabbed a spot! We can’t wait to frost and sip matcha with you. See you Saturday!",
@@ -46571,7 +46042,8 @@
       "pay": null,
       "evidence": [
         "https://allevents.in/fort-lauderdale/holiday-cookie-decorating/4700031123554516",
-        "https://www.instagram.com/reel/DgfumqDOobz/"
+        "https://www.instagram.com/reel/DgfumqDOobz/",
+        "https://www.instagram.com/reel/DgIjIFBuX9u/"
       ],
       "series": null,
       "source_text": null,
@@ -47234,68 +46706,6 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/p/DgkqHmyiVFM/",
       "validated_quote": "12/05",
-      "validated": true
-    },
-    {
-      "id": "2e5bbff73ef6",
-      "brand": "mystic moon  ☆  orlando art + vintage markets",
-      "source_id": "mysticmoonmarkets",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "mysticmoonmarkets",
-      "source_url": "https://www.instagram.com/p/DggPyMXo7Na/",
-      "title": "mystic moon  ☆  orlando art + vintage markets pop-up",
-      "start": "2026-12-05T13:00:00-05:00",
-      "end": "2026-12-05T18:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Orlando",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 28.4087,
-      "lng": -81.2548,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-10T01:49:02.366Z",
-      "first_seen": "2026-12-02T18:31:48.220Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/943715852_18038313377912487_743458146181065811_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DL1HbLvlp4oQ7kNvwH8FZj2&_nc_oc=Adqh8S5V42BGq-HHzBMbt1BZXtUu6Y64re-hxJkYayKoyxwaI8w6VwP6_cbnUEr9ffw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=QAFd0ZfLuC5ROye7BJ_e8w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUcKBUBmAq56nbrX0ZgXn_9qpqoweCbBs4EUM9xEollWg&oe=6B1FD564",
-        "local": null,
-        "credit": "@mysticmoonmarkets",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/943715852_18038313377912487_743458146181065811_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DL1HbLvlp4oQ7kNvwH8FZj2&_nc_oc=Adqh8S5V42BGq-HHzBMbt1BZXtUu6Y64re-hxJkYayKoyxwaI8w6VwP6_cbnUEr9ffw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=QAFd0ZfLuC5ROye7BJ_e8w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUcKBUBmAq56nbrX0ZgXn_9qpqoweCbBs4EUM9xEollWg&oe=6B1FD564",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DggPyMXo7Na/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "don’t miss the last mystic moon of 2026! this saturday 12/5 from 1-6 pm loboscoffeeroasters JOIN US AND BRING UR DOGS !!!!!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/mysticmoonmarkets/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DggPyMXo7Na/"
-      ],
-      "series": null,
-      "source_text": "don’t miss the last mystic moon of 2026!💫 this saturday 12/5 from 1-6 pm loboscoffeeroasters JOIN US 👽💚🌈♻️🪐💋AND BRING UR DOGS !!!!! 3000 CORRINE DR FREE PARKING @ the audubon park school ⭐️",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DggPyMXo7Na/",
-      "validated_quote": "12/5",
       "validated": true
     },
     {
@@ -49599,10 +49009,10 @@
       "source_id": "colbo-nyc",
       "kind": "venue",
       "category": "matcha",
-      "handle": null,
+      "handle": "colbo.nyc",
       "source_url": "https://ma.to/event/masha-tea-weekend-book-signing-06-dec-2026",
       "title": "Masha Tea Weekend & Book Signing",
-      "start": "2026-12-06",
+      "start": "2026-12-06T14:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
       "all_day": false,
@@ -49618,7 +49028,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "past",
-      "last_seen": "2026-12-06T18:21:31.040Z",
+      "last_seen": "2026-12-07T15:49:02.036Z",
       "first_seen": "2026-12-05T13:37:25.044Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -49629,9 +49039,9 @@
         "width": 512,
         "height": 640
       },
-      "image_url": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/917008433_18495627607105918_3562779429804646132_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=F_9QWt05WOgQ7kNvwHB1ajS&_nc_oc=AdqtSpPNDQ6xv7sGAUXTX8Q0uiUPVSU-fDLY_lDcK--zAnPdDYW4eBgBQV1QP2TipbU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=skQJwhF_JCG1MiyKtEsppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWjKSYa_Si-O3BmyP2seWEDuCRFQYEkxhRGEs7GraRJjw&oe=6B1CC292",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/Dgc0WDOIECp/",
         "tiktok": null,
         "other": "https://ma.to/event/masha-tea-weekend-book-signing-06-dec-2026"
       },
@@ -49648,7 +49058,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/masha-tea-weekend-book-signing-06-dec-2026"
+        "https://ma.to/event/masha-tea-weekend-book-signing-06-dec-2026",
+        "https://www.instagram.com/p/Dgc0WDOIECp/"
       ],
       "series": null,
       "source_text": null,
@@ -54822,77 +54233,6 @@
       "validated": true
     },
     {
-      "id": "dee72eba97a6",
-      "brand": "Colbo Nyc",
-      "source_id": "colbo-nyc",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "colbo.nyc",
-      "source_url": "https://www.instagram.com/p/Dgc0WDOIECp/",
-      "title": "Colbo Nyc pop-up",
-      "start": "2026-12-06T14:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "New York",
-      "state": "NY",
-      "country": "US",
-      "zip": null,
-      "lat": 40.6627,
-      "lng": -73.9387,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-07T15:49:02.036Z",
-      "first_seen": "2026-12-06T01:49:02.051Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/917008433_18495627607105918_3562779429804646132_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=F_9QWt05WOgQ7kNvwHB1ajS&_nc_oc=AdqtSpPNDQ6xv7sGAUXTX8Q0uiUPVSU-fDLY_lDcK--zAnPdDYW4eBgBQV1QP2TipbU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=skQJwhF_JCG1MiyKtEsppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWjKSYa_Si-O3BmyP2seWEDuCRFQYEkxhRGEs7GraRJjw&oe=6B1CC292",
-        "local": null,
-        "credit": "@colbo.nyc",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/917008433_18495627607105918_3562779429804646132_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=F_9QWt05WOgQ7kNvwHB1ajS&_nc_oc=AdqtSpPNDQ6xv7sGAUXTX8Q0uiUPVSU-fDLY_lDcK--zAnPdDYW4eBgBQV1QP2TipbU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=skQJwhF_JCG1MiyKtEsppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWjKSYa_Si-O3BmyP2seWEDuCRFQYEkxhRGEs7GraRJjw&oe=6B1CC292",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/Dgc0WDOIECp/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cookie"
-      ],
-      "price": null,
-      "description": "have a cup of tea w/ us",
-      "links": {
-        "website": "https://shop.colbo.nyc",
-        "instagram": "https://www.instagram.com/colbo.nyc/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/Dgc0WDOIECp/"
-      ],
-      "series": null,
-      "source_text": "joining us all weekend in the café, serving a curated selection of loose teas and matcha, w/ cookies from sachettesbakery stop by this sunday, December 6th @ 2pm to find Maria signing copies of 'With Tea' in the shop beyond the weekend, we’ll be carrying Masha Teas' curation of tea-time essentials",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account"
-      },
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/Dgc0WDOIECp/",
-      "validated_quote": "December 6th",
-      "validated": true
-    },
-    {
       "id": "7b1e80be36bf",
       "brand": "KARA CAFÉ",
       "source_id": "karacafeusa",
@@ -55615,7 +54955,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "past",
-      "last_seen": "2026-12-06T19:49:02.684Z",
+      "last_seen": "2026-12-10T10:49:02.640Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "via": "eventbrite",
@@ -55634,7 +54974,9 @@
       },
       "menu": [
         "onigiri",
-        "wagyu beef"
+        "wagyu beef",
+        "latte",
+        "leev matcha atelier"
       ],
       "price": "$44.52",
       "description": "Discover the art of Japanese matcha through guided tastings, hands-on whisking, and an intimate experience hosted by LEEV's founder.",
@@ -55647,89 +54989,13 @@
       "pay": null,
       "evidence": [
         "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2005041353663",
-        "https://www.instagram.com/p/DggzPJBMe0z/"
+        "https://www.instagram.com/p/DggzPJBMe0z/",
+        "https://www.instagram.com/p/Df594ICMtVC/"
       ],
       "series": null,
       "source_text": null,
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2005041353663",
-      "validated": true
-    },
-    {
-      "id": "748046f8a7df",
-      "brand": "LEEV Matcha Atelier",
-      "source_id": "leev-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "leev_matcha",
-      "source_url": "https://www.instagram.com/p/Df594ICMtVC/",
-      "title": "LEEV Matcha Atelier pop-up at LEEV",
-      "start": "2026-12-06T14:00:00-08:00",
-      "end": "2026-12-06T15:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "LEEV",
-      "address": "",
-      "city": "Las Vegas",
-      "state": "NV",
-      "country": "US",
-      "zip": null,
-      "lat": 36.2335,
-      "lng": -115.264,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-10T10:49:02.640Z",
-      "first_seen": "2026-12-03T14:25:02.599Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/913393630_17913421623584015_5432040266544001130_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=pHZUcAFUeBgQ7kNvwGc2kVB&_nc_oc=AdoEgZJ9EdfDNSLPDDN6CMGGPzL_e5Xo9l7C-0DM17_AzvPR-CsTpNzyyoWfnAkB-jo&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQVjLLhAqEKRMwvfNJiC_DhmGbSGq9z2xoTfmmfJ_rbqZg&oe=6B206222",
-        "local": null,
-        "credit": "@leev_matcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/913393630_17913421623584015_5432040266544001130_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=pHZUcAFUeBgQ7kNvwGc2kVB&_nc_oc=AdoEgZJ9EdfDNSLPDDN6CMGGPzL_e5Xo9l7C-0DM17_AzvPR-CsTpNzyyoWfnAkB-jo&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQVjLLhAqEKRMwvfNJiC_DhmGbSGq9z2xoTfmmfJ_rbqZg&oe=6B206222",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/Df594ICMtVC/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "latte",
-        "leev matcha atelier"
-      ],
-      "price": "$40",
-      "description": "The Art of Matcha",
-      "links": {
-        "website": "https://leev_artofmatcha.eventbrite.com",
-        "instagram": "https://www.instagram.com/leev_matcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/Df594ICMtVC/"
-      ],
-      "series": null,
-      "source_text": "to explore matcha beyond the latte. Whether you’re new to matcha or a longtime enthusiast, we’d love to share this experience with you. Sunday, December 6 | 2–3 PM ➡️ SOLD OUT 📍 LEEV Matcha Atelier 🎟️ $40 per person Sunday, December 6 | 2–3 PM ➡️ TICKETS AVAILABLE NOW 📍 LEEV Matcha Atelier 🎟️",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "caption venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "SUN, DEC 6, 2026 2:00 - 3:00 PM PST LEEV MATCHA ATELIER"
-        ]
-      },
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/Df594ICMtVC/",
-      "validated_quote": "December 6",
       "validated": true
     },
     {
@@ -57625,71 +56891,6 @@
       "validated": true
     },
     {
-      "id": "74b460ad6a4f",
-      "brand": "Alma Matcha",
-      "source_id": "alma-matcha",
-      "kind": "cafe",
-      "category": "matcha",
-      "handle": "almamatcha",
-      "source_url": "https://www.instagram.com/reel/DgIjIFBuX9u/",
-      "title": "Alma Matcha pop-up at The Atelier",
-      "start": "2026-12-08T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "The Atelier",
-      "address": "",
-      "city": "Fort Lauderdale",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 26.1412,
-      "lng": -80.1467,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "past",
-      "last_seen": "2026-12-10T01:49:02.366Z",
-      "first_seen": "2026-12-02T18:31:48.220Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/924194312_933410333072485_2364882614066381260_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-Pv1iOX3MmAQ7kNvwHG9RTC&_nc_oc=AdplNYTnAAMMFmxCgRKr_Wnj-mbt2TA9Ufl0s-FwEel0vJm_JU5m3nuWRELyV7H07Pk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=SWHpd_gCvTlG1jISdLYrIg&_nc_tpa=Q5bMBQKjj9r5KlitvAmpY0936_C1-IIvCs5AOvZuwtxkV6xcTBOqHW7K37dPQ0Dki6-Juf_R_ZqsmskkrQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQU6IjvpZcAo2oNuDpTRxMrUDp3jwagmkgTkQusmYOyE4A&oe=6B1FE9CA",
-        "local": null,
-        "credit": "@almamatcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/924194312_933410333072485_2364882614066381260_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-Pv1iOX3MmAQ7kNvwHG9RTC&_nc_oc=AdplNYTnAAMMFmxCgRKr_Wnj-mbt2TA9Ufl0s-FwEel0vJm_JU5m3nuWRELyV7H07Pk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=SWHpd_gCvTlG1jISdLYrIg&_nc_tpa=Q5bMBQKjj9r5KlitvAmpY0936_C1-IIvCs5AOvZuwtxkV6xcTBOqHW7K37dPQ0Dki6-Juf_R_ZqsmskkrQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQU6IjvpZcAo2oNuDpTRxMrUDp3jwagmkgTkQusmYOyE4A&oe=6B1FE9CA",
-      "posts": {
-        "instagram": "https://www.instagram.com/reel/DgIjIFBuX9u/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cookie",
-        "cold foam"
-      ],
-      "price": null,
-      "description": "12 days. 12 reasons to come together",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/almamatcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/reel/DgIjIFBuX9u/"
-      ],
-      "series": null,
-      "source_text": "stackedcookiecompany 12/6 · The Gift of Alma - discounts & branded gift wrapping available in store 12/7 · Chef Curated Dinner Party at miso_ftl 12/8 · Let It Snow - complimentary cold foam all day 12/9 · Matcha & Movement II with iconpilates_ 12/10 · Matcha Omakase II at The Atelier 12/11 ·",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/reel/DgIjIFBuX9u/",
-      "validated_quote": "12/8",
-      "validated": true
-    },
-    {
       "id": "c5e496588317",
       "brand": "Hotel Saint Augustine",
       "source_id": "hotelsaintaugustine",
@@ -57941,14 +57142,14 @@
       "source_id": "allevents:alma-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "almamatcha",
       "source_url": "https://allevents.in/fort-lauderdale/let-it-snow-free-cold-foam-at-alma-matcha/4700031116139754",
       "title": "Let It Snow! Free Cold Foam at Alma Matcha",
       "start": "2026-12-08T07:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
       "all_day": false,
-      "venue": "Alma Matcha",
+      "venue": "The Atelier",
       "address": "",
       "city": "Fort Lauderdale",
       "state": "FL",
@@ -57960,8 +57161,8 @@
       "approx": true,
       "confidence": "unsure",
       "status": "past",
-      "last_seen": "2026-12-04T18:00:05.147Z",
-      "first_seen": "2026-12-04T18:00:05.147Z",
+      "last_seen": "2026-12-10T01:49:02.366Z",
+      "first_seen": "2026-12-02T18:31:48.220Z",
       "extracted_by": "rule",
       "via": "allevents",
       "image": {
@@ -57971,26 +57172,28 @@
         "width": null,
         "height": null
       },
-      "image_url": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/924194312_933410333072485_2364882614066381260_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=-Pv1iOX3MmAQ7kNvwHG9RTC&_nc_oc=AdplNYTnAAMMFmxCgRKr_Wnj-mbt2TA9Ufl0s-FwEel0vJm_JU5m3nuWRELyV7H07Pk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=SWHpd_gCvTlG1jISdLYrIg&_nc_tpa=Q5bMBQKjj9r5KlitvAmpY0936_C1-IIvCs5AOvZuwtxkV6xcTBOqHW7K37dPQ0Dki6-Juf_R_ZqsmskkrQ&_nc_ct=FQQ1Ciw8FQoVDAAAAA&oh=00_AQU6IjvpZcAo2oNuDpTRxMrUDp3jwagmkgTkQusmYOyE4A&oe=6B1FE9CA",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/reel/DgIjIFBuX9u/",
         "tiktok": null,
         "other": "https://allevents.in/fort-lauderdale/let-it-snow-free-cold-foam-at-alma-matcha/4700031116139754"
       },
       "menu": [
-        "cold foam"
+        "cold foam",
+        "cookie"
       ],
       "price": null,
-      "description": null,
+      "description": "12 days. 12 reasons to come together",
       "links": {
         "website": null,
-        "instagram": null,
+        "instagram": "https://www.instagram.com/almamatcha/",
         "tiktok": null
       },
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://allevents.in/fort-lauderdale/let-it-snow-free-cold-foam-at-alma-matcha/4700031116139754"
+        "https://allevents.in/fort-lauderdale/let-it-snow-free-cold-foam-at-alma-matcha/4700031116139754",
+        "https://www.instagram.com/reel/DgIjIFBuX9u/"
       ],
       "series": null,
       "source_text": null,
@@ -62329,78 +61532,6 @@
       "validated": true
     },
     {
-      "id": "1a57ad1e116b",
-      "brand": "Boxi Park",
-      "source_id": "boxiparklakenona",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "boxiparklakenona",
-      "source_url": "https://www.instagram.com/p/DgppN_mF4lv/",
-      "title": "Boxi Park pop-up at Ice & Easy Home Alone",
-      "start": "2026-12-11T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Ice & Easy Home Alone",
-      "address": "",
-      "city": "Orlando",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 28.4087,
-      "lng": -81.2548,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-09T23:49:02.650Z",
-      "first_seen": "2026-12-08T23:49:02.306Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948798307_18354964384271682_6709059966843127088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=5NAYClRHyecQ7kNvwEjpt20&_nc_oc=AdrZQjVzoPc720UJfk-Tj12YQSNAXPoXoPbcedA_Z3e08qoXBRfDrYtCIQfvbTZ-Hqk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXRx19uvKWTtDiTl5lzxLagC-7hCdBee7DOrRVuNYLPEw&oe=6B1FC059",
-        "local": null,
-        "credit": "@boxiparklakenona",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948798307_18354964384271682_6709059966843127088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=5NAYClRHyecQ7kNvwEjpt20&_nc_oc=AdrZQjVzoPc720UJfk-Tj12YQSNAXPoXoPbcedA_Z3e08qoXBRfDrYtCIQfvbTZ-Hqk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXRx19uvKWTtDiTl5lzxLagC-7hCdBee7DOrRVuNYLPEw&oe=6B1FC059",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgppN_mF4lv/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "This weekend, Boxi goes full Home Alone (Minus the burglars )",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/boxiparklakenona/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgppN_mF4lv/"
-      ],
-      "series": null,
-      "source_text": "This weekend, Boxi goes full Home Alone (Minus the burglars 👀) A Very Boxi Christmas runs Dec. 10–13 with live music Thursday-Sunday, Home Alone on the big screen Friday, a holiday obstacle course Saturday, and ornament decorating for the kids on Sunday. There's no shortage of fun around the park",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "flyer venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "12/11 ICE & EASY HOME ALONE SUNDAE"
-        ]
-      },
-      "validated": false
-    },
-    {
       "id": "49d20c0025f7",
       "brand": "Boxi Park",
       "source_id": "boxiparklakenona",
@@ -62408,12 +61539,12 @@
       "category": "matcha",
       "handle": "boxiparklakenona",
       "source_url": "https://www.instagram.com/p/Dguw8Qtl5KT/",
-      "title": "Boxi Park pop-up at Boxi",
+      "title": "Boxi Park pop-up at Ice & Easy Home Alone",
       "start": "2026-12-11T00:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
       "all_day": true,
-      "venue": "Boxi",
+      "venue": "Ice & Easy Home Alone",
       "address": "",
       "city": "Orlando",
       "state": "FL",
@@ -62436,7 +61567,7 @@
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/951315959_18355187362271682_5834107527172546163_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ZAkxO-5-QtsQ7kNvwEkR7Rk&_nc_oc=AdrWEfT9_s1nYqYMr4Wz35uRHEmJ_Gj-dlgF8TEp4OQHYUIwmgq6d1PZCzBf6KUiWvA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUalwqcYI2MDwepcrU4erx8C4lVUd_zmkcAkMaVCOryxw&oe=6B1FA171",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948798307_18354964384271682_6709059966843127088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=5NAYClRHyecQ7kNvwEjpt20&_nc_oc=AdrZQjVzoPc720UJfk-Tj12YQSNAXPoXoPbcedA_Z3e08qoXBRfDrYtCIQfvbTZ-Hqk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXRx19uvKWTtDiTl5lzxLagC-7hCdBee7DOrRVuNYLPEw&oe=6B1FC059",
       "posts": {
         "instagram": "https://www.instagram.com/p/Dguw8Qtl5KT/",
         "tiktok": null,
@@ -62444,7 +61575,7 @@
       },
       "menu": [],
       "price": null,
-      "description": "The more toppings, the better",
+      "description": "This weekend, Boxi goes full Home Alone (Minus the burglars )",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/boxiparklakenona/",
@@ -62453,7 +61584,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/Dguw8Qtl5KT/"
+        "https://www.instagram.com/p/Dguw8Qtl5KT/",
+        "https://www.instagram.com/p/DgppN_mF4lv/"
       ],
       "series": null,
       "source_text": "The more toppings, the better 🌭 El Perrero is BACK at Boxi Dec. 10–13, serving up loaded Venezuelan-style hot dogs for this week’s Before It’s Gone pop-up! Send this to someone you want to try El Perrero with this weekend 👀",
@@ -64621,67 +63753,6 @@
       "validated": true
     },
     {
-      "id": "554db4457c7f",
-      "brand": "Kyru",
-      "source_id": "kyrumatcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "kyrumatcha",
-      "source_url": "https://ma.to/event/little-saigon-social-12-dec-2026",
-      "title": "Little Saigon Social",
-      "start": "2026-12-12",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "Kyru",
-      "address": "",
-      "city": "Washington",
-      "state": "DC",
-      "country": "US",
-      "zip": null,
-      "lat": 38.9042,
-      "lng": -77.0165,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T10:49:02.640Z",
-      "first_seen": "2026-12-05T13:37:25.044Z",
-      "extracted_by": "rule",
-      "via": "mato",
-      "image": {
-        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/a24a3b9fea4027834b546958179f4bb36a73f8d9e8e29ea4f0f10e226689539d-original.webp",
-        "local": "img/events/554db4457c7f.webp",
-        "credit": "@kyrumatcha",
-        "width": 720,
-        "height": 405
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://ma.to/event/little-saigon-social-12-dec-2026"
-      },
-      "menu": [],
-      "price": null,
-      "description": "Little Saigon Social is a community gathering with a drink line-up; Bún Bò Huế Coffee is the third featured drink. The social takes place on 12.12.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/kyrumatcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://ma.to/event/little-saigon-social-12-dec-2026"
-      ],
-      "series": null,
-      "source_text": null,
-      "validated_by": "finder",
-      "validated_from": "https://ma.to/event/little-saigon-social-12-dec-2026",
-      "validated": true
-    },
-    {
       "id": "33f1a0714b12",
       "brand": "Downtown Dallas, Inc.",
       "source_id": "downtown-dallas",
@@ -64883,78 +63954,6 @@
       "validated": true
     },
     {
-      "id": "110403385eec",
-      "brand": "Boxi Park",
-      "source_id": "boxiparklakenona",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "boxiparklakenona",
-      "source_url": "https://www.instagram.com/p/DgppN_mF4lv/",
-      "title": "Boxi Park pop-up at Photo Booth -.all Day",
-      "start": "2026-12-12T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Photo Booth -.all Day",
-      "address": "",
-      "city": "Orlando",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 28.4087,
-      "lng": -81.2548,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-09T23:49:02.650Z",
-      "first_seen": "2026-12-07T22:49:02.853Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948798307_18354964384271682_6709059966843127088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=5NAYClRHyecQ7kNvwEjpt20&_nc_oc=AdrZQjVzoPc720UJfk-Tj12YQSNAXPoXoPbcedA_Z3e08qoXBRfDrYtCIQfvbTZ-Hqk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXRx19uvKWTtDiTl5lzxLagC-7hCdBee7DOrRVuNYLPEw&oe=6B1FC059",
-        "local": null,
-        "credit": "@boxiparklakenona",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948798307_18354964384271682_6709059966843127088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=5NAYClRHyecQ7kNvwEjpt20&_nc_oc=AdrZQjVzoPc720UJfk-Tj12YQSNAXPoXoPbcedA_Z3e08qoXBRfDrYtCIQfvbTZ-Hqk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXRx19uvKWTtDiTl5lzxLagC-7hCdBee7DOrRVuNYLPEw&oe=6B1FC059",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgppN_mF4lv/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "This weekend, Boxi goes full Home Alone (Minus the burglars )",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/boxiparklakenona/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgppN_mF4lv/"
-      ],
-      "series": null,
-      "source_text": "This weekend, Boxi goes full Home Alone (Minus the burglars 👀) A Very Boxi Christmas runs Dec. 10–13 with live music Thursday-Sunday, Home Alone on the big screen Friday, a holiday obstacle course Saturday, and ornament decorating for the kids on Sunday. There's no shortage of fun around the park",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "flyer venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "12/12 PHOTO BOOTH -.ALL DAY"
-        ]
-      },
-      "validated": false
-    },
-    {
       "id": "158b46512c8b",
       "brand": "Concord",
       "source_id": "hashtag:concord",
@@ -65146,12 +64145,12 @@
       "category": "matcha",
       "handle": "boxiparklakenona",
       "source_url": "https://www.instagram.com/p/Dguw8Qtl5KT/",
-      "title": "Boxi Park pop-up at Boxi",
+      "title": "Boxi Park pop-up at Photo Booth -.all Day",
       "start": "2026-12-12T00:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
       "all_day": true,
-      "venue": "Boxi",
+      "venue": "Photo Booth -.all Day",
       "address": "",
       "city": "Orlando",
       "state": "FL",
@@ -65164,7 +64163,7 @@
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-09T23:49:02.650Z",
-      "first_seen": "2026-12-09T23:49:02.650Z",
+      "first_seen": "2026-12-07T22:49:02.853Z",
       "extracted_by": "rule",
       "via": "graph",
       "image": {
@@ -65174,7 +64173,7 @@
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/951315959_18355187362271682_5834107527172546163_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ZAkxO-5-QtsQ7kNvwEkR7Rk&_nc_oc=AdrWEfT9_s1nYqYMr4Wz35uRHEmJ_Gj-dlgF8TEp4OQHYUIwmgq6d1PZCzBf6KUiWvA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUalwqcYI2MDwepcrU4erx8C4lVUd_zmkcAkMaVCOryxw&oe=6B1FA171",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948798307_18354964384271682_6709059966843127088_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=5NAYClRHyecQ7kNvwEjpt20&_nc_oc=AdrZQjVzoPc720UJfk-Tj12YQSNAXPoXoPbcedA_Z3e08qoXBRfDrYtCIQfvbTZ-Hqk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=UtFlC7wKGfGt3cO8H8qdiA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXRx19uvKWTtDiTl5lzxLagC-7hCdBee7DOrRVuNYLPEw&oe=6B1FC059",
       "posts": {
         "instagram": "https://www.instagram.com/p/Dguw8Qtl5KT/",
         "tiktok": null,
@@ -65182,7 +64181,7 @@
       },
       "menu": [],
       "price": null,
-      "description": "The more toppings, the better",
+      "description": "This weekend, Boxi goes full Home Alone (Minus the burglars )",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/boxiparklakenona/",
@@ -65191,7 +64190,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/Dguw8Qtl5KT/"
+        "https://www.instagram.com/p/Dguw8Qtl5KT/",
+        "https://www.instagram.com/p/DgppN_mF4lv/"
       ],
       "series": null,
       "source_text": "The more toppings, the better 🌭 El Perrero is BACK at Boxi Dec. 10–13, serving up loaded Venezuelan-style hot dogs for this week’s Before It’s Gone pop-up! Send this to someone you want to try El Perrero with this weekend 👀",
@@ -67645,7 +66645,7 @@
         "kyru matcha"
       ],
       "price": "free",
-      "description": "Postcards to Home is a Little Saigon Social market at Culture DC. Each vendor’s postcard city celebrates a place in Việt Nam.",
+      "description": "Little Saigon Social is a community gathering with a drink line-up; Bún Bò Huế Coffee is the third featured drink. The social takes place on 12.12.",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/kyrumatcha/",
@@ -67654,7 +66654,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/little-saigon-social-12-dec-2026-2"
+        "https://ma.to/event/little-saigon-social-12-dec-2026-2",
+        "https://ma.to/event/little-saigon-social-12-dec-2026"
       ],
       "series": null,
       "source_text": null,
@@ -68460,81 +67461,6 @@
       "validated": true
     },
     {
-      "id": "0c557ba9bf5e",
-      "brand": "After School Coffee House",
-      "source_id": "after-school-coffee-house",
-      "kind": "popup",
-      "category": "coffee",
-      "handle": "afterschoolcoffeehouse",
-      "source_url": "https://www.instagram.com/p/DgaYjmhxrLn/",
-      "title": "After School Coffee House pop-up",
-      "start": "2026-12-12T11:00:00-05:00",
-      "end": "2026-12-12T13:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "",
-      "address": "3207 M St",
-      "city": "Arlington",
-      "state": "VA",
-      "country": "US",
-      "zip": null,
-      "lat": 38.876933,
-      "lng": -77.089309,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T01:49:02.366Z",
-      "first_seen": "2026-12-05T23:49:02.291Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/938632691_17976703416189611_3284729225170794991_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=UU0Do1y0oowQ7kNvwFruAg6&_nc_oc=Adrsh3_9yQGg6KuPLhnTrFQeVU7xAPdaTKYd6TVk-SiMKoNS2KZU1jXatKxMGodUW2M&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=_u5L-14OsmzkE5Dqe5iQUA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWb6uxx_hPRUYLjOWM-TObIjMo4Xf_PVdU47Z_xVzQjXg&oe=6B1FD432",
-        "local": null,
-        "credit": "@afterschoolcoffeehouse",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/938632691_17976703416189611_3284729225170794991_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=UU0Do1y0oowQ7kNvwFruAg6&_nc_oc=Adrsh3_9yQGg6KuPLhnTrFQeVU7xAPdaTKYd6TVk-SiMKoNS2KZU1jXatKxMGodUW2M&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=_u5L-14OsmzkE5Dqe5iQUA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWb6uxx_hPRUYLjOWM-TObIjMo4Xf_PVdU47Z_xVzQjXg&oe=6B1FD432",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgaYjmhxrLn/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Reposting. Damn typo.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/afterschoolcoffeehouse/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgaYjmhxrLn/"
-      ],
-      "series": null,
-      "source_text": "Reposting. Damn typo. DECEMBER JONES ROAD GRAND OPENING 3207 M St NW 12/11- 12/12 Service Time: 11AM - 1PM 12/13 Service Time: 12 PM - 2 PM 12/12 LITTLE SAIGON SOCIAL 2006 Fenwick St NE - 3PM 12/11-12",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "flyer",
-        "time": "flyer",
-        "place": "address",
-        "brand": "posting account"
-      },
-      "flyer": {
-        "rows": [
-          "12/11-12",
-          "3207 M St NW"
-        ]
-      },
-      "validated_by": "ocr",
-      "validated_from": "https://www.instagram.com/p/DgaYjmhxrLn/",
-      "validated_quote": "12/11-12",
-      "validated": true
-    },
-    {
       "id": "2287dfcffd8f",
       "brand": "Muracha",
       "source_id": "drinkmuracha",
@@ -68973,7 +67899,8 @@
       "pay": null,
       "evidence": [
         "https://ma.to/event/jones-road-georgetown-grand-opening-12-dec-2026",
-        "https://www.instagram.com/p/DgdCSSWkXVD/"
+        "https://www.instagram.com/p/DgdCSSWkXVD/",
+        "https://www.instagram.com/p/DgaYjmhxrLn/"
       ],
       "series": null,
       "source_text": null,
@@ -69996,7 +68923,7 @@
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-10T08:49:02.406Z",
-      "first_seen": "2026-12-07T06:49:02.725Z",
+      "first_seen": "2026-12-04T03:25:02.455Z",
       "extracted_by": "rule",
       "via": "graph",
       "image": {
@@ -70024,7 +68951,8 @@
       "pay": null,
       "evidence": [
         "https://www.instagram.com/p/DgjAg_9J4LY/",
-        "https://www.instagram.com/p/Dgn9ow3EXtu/"
+        "https://www.instagram.com/p/Dgn9ow3EXtu/",
+        "https://www.instagram.com/p/DggCHhQJufh/"
       ],
       "series": null,
       "source_text": "#matcha Sun, Dec 6 9:00 AM - 2:00 PM Wed, Dec 9 8:30 AM - 3:00 PM - BX Thu, Dec 10 8:30 AM - 3:00 PM Fri, Dec 11 8:30 AM - 3:00 PM Sat, Dec 12 MatchaFest 12:00 PM - 5:00 PM Fri, Dec 11 8:30 AM - 3:00 PM Thu, Dec 10 8:30 AM - 3:00 PM Fri, Dec 11 8:30 AM - 3:00 PM BX Thu, Dec 10 8:30 AM -",
@@ -70710,80 +69638,6 @@
       "source_text": null,
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/xi-valva-cafe-pop-up-12-dec-2026",
-      "validated": true
-    },
-    {
-      "id": "ad346b868f03",
-      "brand": "Joon (Persian matcha and coffee)",
-      "source_id": "joon-miami",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "joon.miami",
-      "source_url": "https://www.instagram.com/p/DggCHhQJufh/",
-      "title": "Joon (Persian matcha and coffee) pop-up at Joon",
-      "start": "2026-12-12T12:00:00-05:00",
-      "end": "2026-12-12T17:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "Joon",
-      "address": "",
-      "city": "Miami",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 25.7752,
-      "lng": -80.2086,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T08:49:02.406Z",
-      "first_seen": "2026-12-04T03:25:02.455Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940432211_18137110576781101_5643908205117870018_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=m2zFA3-VLdEQ7kNvwHvfool&_nc_oc=Adrhj4j94npCH5lVL3myMbKkPVTZzXm20Dw60nAGBeQqyKTq4G66g4C8xYqKEty-0Kc&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=pSwpgfyhx8HLgScRa4h4cg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXrPPoY8Tb-FeeFk1NxYsfoCFuz9WbQ8aD8AwLTC-VyKA&oe=6B20205C",
-        "local": null,
-        "credit": "@joon.miami",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940432211_18137110576781101_5643908205117870018_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=m2zFA3-VLdEQ7kNvwHvfool&_nc_oc=Adrhj4j94npCH5lVL3myMbKkPVTZzXm20Dw60nAGBeQqyKTq4G66g4C8xYqKEty-0Kc&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=pSwpgfyhx8HLgScRa4h4cg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXrPPoY8Tb-FeeFk1NxYsfoCFuz9WbQ8aD8AwLTC-VyKA&oe=6B20205C",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DggCHhQJufh/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Wynwood, we’re coming for you!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/joon.miami/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DggCHhQJufh/"
-      ],
-      "series": null,
-      "source_text": "Wynwood, we’re coming for you! Excited to announce that Joon will be thematchafest Miami, serving up our signature Persian inspired matcha & moka. December 12 | 12-5PM 📍Wynwood Marketplace Come sip, stay a little & meet us at Joon 🌷 #joonmiami #matchafest #miami",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "caption venue",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "WYNWOOD MARKETPLACE"
-        ]
-      },
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DggCHhQJufh/",
-      "validated_quote": "December 12",
       "validated": true
     },
     {
@@ -75244,68 +74098,6 @@
       "validated": true
     },
     {
-      "id": "ba6a09901f3b",
-      "brand": "Tea Loft",
-      "source_id": "tea-loft",
-      "kind": "cafe",
-      "category": "matcha",
-      "handle": "tealoftshop",
-      "source_url": "https://www.instagram.com/p/DgdfvvRh6Fd/",
-      "title": "Tea Loft pop-up at Tea Loft",
-      "start": "2026-12-13T00:00:00-08:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": true,
-      "venue": "Tea Loft",
-      "address": "",
-      "city": "Portland",
-      "state": "OR",
-      "country": "US",
-      "zip": null,
-      "lat": 45.537,
-      "lng": -122.65,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-09T00:49:03.118Z",
-      "first_seen": "2026-12-02T21:25:02.404Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940653265_17953248612355385_2480174993456277959_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=zPgnlMz5nfQQ7kNvwHzoTG_&_nc_oc=AdrfVV1OcW0CQNHMiNFB0QxzzMMzHiZfKRzCGPdouB8gjtAcvebftEmXgwPvystmP9g&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=-cso9t5PsrbmdGs-cjaN1A&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVohKwv0WvAS_eoy5_8dIDwawB1dMxYcauGnH8SqCb9jA&oe=6B1E5FA5",
-        "local": null,
-        "credit": "@tealoftshop",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/940653265_17953248612355385_2480174993456277959_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=zPgnlMz5nfQQ7kNvwHzoTG_&_nc_oc=AdrfVV1OcW0CQNHMiNFB0QxzzMMzHiZfKRzCGPdouB8gjtAcvebftEmXgwPvystmP9g&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=-cso9t5PsrbmdGs-cjaN1A&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVohKwv0WvAS_eoy5_8dIDwawB1dMxYcauGnH8SqCb9jA&oe=6B1E5FA5",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgdfvvRh6Fd/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Our space, your craft, one local community.",
-      "links": {
-        "website": "https://tealoftshop.com",
-        "instagram": "https://www.instagram.com/tealoftshop/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgdfvvRh6Fd/"
-      ],
-      "series": null,
-      "source_text": "Our space, your craft, one local community. 🤎 We’re opening our doors December 12–13 to small businesses and local makers for a community pop-up at Tea Loft. We want our café to be a place where people connect, discover something new, and support the businesses that make Portland special. If you’re",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DgdfvvRh6Fd/",
-      "validated_quote": "December 12–13",
-      "validated": true
-    },
-    {
       "id": "ba80c0b1d84e",
       "brand": "Glimpse Matcha",
       "source_id": "glimpse-matcha-popup",
@@ -78263,7 +77055,7 @@
       "category": "matcha",
       "handle": "tealoftshop",
       "source_url": "https://www.instagram.com/p/DgvSzjNB1YD/",
-      "title": "Tea Loft pop-up",
+      "title": "Tea Loft pop-up at Tea Loft",
       "start": "2026-12-13T12:00:00-08:00",
       "end": "2026-12-13T16:00:00-08:00",
       "tz": "America/Los_Angeles",
@@ -78281,7 +77073,7 @@
       "confidence": "confirmed",
       "status": "upcoming",
       "last_seen": "2026-12-10T03:49:02.456Z",
-      "first_seen": "2026-12-09T19:13:32.462Z",
+      "first_seen": "2026-12-02T21:25:02.404Z",
       "extracted_by": "rule",
       "via": "graph",
       "image": {
@@ -78302,7 +77094,7 @@
         "cookiefiendpdx - cookies"
       ],
       "price": null,
-      "description": "Shop local, sip slow.",
+      "description": "Our space, your craft, one local community.",
       "links": {
         "website": "https://tealoftshop.com",
         "instagram": "https://www.instagram.com/tealoftshop/",
@@ -78311,7 +77103,8 @@
       "hours": "until sold out",
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/DgvSzjNB1YD/"
+        "https://www.instagram.com/p/DgvSzjNB1YD/",
+        "https://www.instagram.com/p/DgdfvvRh6Fd/"
       ],
       "series": null,
       "source_text": "celebrate creativity, and support our local community. Come sip, shop, and spread a little local love this holiday season. 🎁 🗓️ Sunday, December 13 ⏰ 12–4 PM (or until sold out) 📍 4214 N Mississippi Ave, Portland, OR 97217 Bring a friend, support small businesses, and spend your Sunday with",
@@ -78429,72 +77222,11 @@
         "width": 460,
         "height": 230
       },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006077383456"
-      },
-      "menu": [],
-      "price": null,
-      "description": null,
-      "links": {
-        "website": "https://leev_artofmatcha.eventbrite.com",
-        "instagram": "https://www.instagram.com/leev_matcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006077383456"
-      ],
-      "series": null,
-      "source_text": null,
-      "validated_by": "finder",
-      "validated_from": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006077383456",
-      "validated": true
-    },
-    {
-      "id": "aad2f6ff0863",
-      "brand": "LEEV Matcha Atelier",
-      "source_id": "leev-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "leev_matcha",
-      "source_url": "https://www.instagram.com/p/DgqGbNxghNs/",
-      "title": "LEEV Matcha Atelier pop-up at LEEV",
-      "start": "2026-12-13T14:30:00-08:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "LEEV",
-      "address": "",
-      "city": "Las Vegas",
-      "state": "NV",
-      "country": "US",
-      "zip": null,
-      "lat": 36.2335,
-      "lng": -115.264,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T10:49:02.640Z",
-      "first_seen": "2026-12-07T21:49:02.692Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/947900640_17916079338584015_5648666233614814820_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=cbZaEypu3loQ7kNvwGDl-cP&_nc_oc=AdoqoAzI5IS0vpul5bbGUF40KRekbxyGxROyxnkaWNPHhi9_e6jBExr3RspwtN7iSIw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQUOuFSprRC-4ySfhKCP0dljtqACBbrjGat0sPfd36ti5Q&oe=6B204BBC",
-        "local": null,
-        "credit": "@leev_matcha",
-        "width": null,
-        "height": null
-      },
       "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/947900640_17916079338584015_5648666233614814820_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=cbZaEypu3loQ7kNvwGDl-cP&_nc_oc=AdoqoAzI5IS0vpul5bbGUF40KRekbxyGxROyxnkaWNPHhi9_e6jBExr3RspwtN7iSIw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQUOuFSprRC-4ySfhKCP0dljtqACBbrjGat0sPfd36ti5Q&oe=6B204BBC",
       "posts": {
         "instagram": "https://www.instagram.com/p/DgqGbNxghNs/",
         "tiktok": null,
-        "other": null
+        "other": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006077383456"
       },
       "menu": [],
       "price": null,
@@ -78507,13 +77239,13 @@
       "hours": null,
       "pay": null,
       "evidence": [
+        "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006077383456",
         "https://www.instagram.com/p/DgqGbNxghNs/"
       ],
       "series": null,
-      "source_text": "us asking for another matcha class—thank you for loving The Art of Matcha! 🍵 Tickets are now live for our next founder-led tasting at LEEV on December 13 at 2:30 PM. We’re keeping this class intimate, with space for just 6 guests. We’d love to have you join us. Reserve your spot through the link",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DgqGbNxghNs/",
-      "validated_quote": "December 13",
+      "source_text": null,
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006077383456",
       "validated": true
     },
     {
@@ -78631,9 +77363,9 @@
         "width": 512,
         "height": 640
       },
-      "image_url": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/950701943_17916712989483743_2173567707369388750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=kwqvHZj1_GgQ7kNvwGFFIYF&_nc_oc=AdoGoBSDwqi3YBPG3xi37Ri8Kg8A9WVd4MxwWuvXg5Er-6WcifYJ7Astt802Fb5S_yU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4wMk6_Yr0WYiacMYW8f5kA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU1MLQ1DyWTbxmX9wYpN0tRlZG_EAb4KdIm34bjuPRZcg&oe=6B203E0C",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/Dgss2yEpVZO/",
         "tiktok": null,
         "other": "https://ma.to/event/kyru-x-arcteryx-vip-shop-night-13-dec-2026"
       },
@@ -78649,7 +77381,8 @@
       "pay": null,
       "evidence": [
         "https://ma.to/event/kyru-x-arcteryx-vip-shop-night-13-dec-2026",
-        "https://ma.to/event/arcteryx-vip-shop-night-13-dec-2026"
+        "https://ma.to/event/arcteryx-vip-shop-night-13-dec-2026",
+        "https://www.instagram.com/p/Dgss2yEpVZO/"
       ],
       "series": null,
       "source_text": null,
@@ -78720,68 +77453,6 @@
       "source_text": null,
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/holiday-cookie-buffet-14-dec-2026",
-      "validated": true
-    },
-    {
-      "id": "b2012e9cf299",
-      "brand": "Kyru",
-      "source_id": "kyrumatcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "kyrumatcha",
-      "source_url": "https://www.instagram.com/p/Dgss2yEpVZO/",
-      "title": "Kyru pop-up at Arc",
-      "start": "2026-12-13T19:00:00-05:00",
-      "end": "2026-12-13T21:30:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "Arc",
-      "address": "1961 Chain Bridge Rd",
-      "city": "Washington",
-      "state": "DC",
-      "country": "US",
-      "zip": null,
-      "lat": 38.926005,
-      "lng": -77.09638,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T10:49:02.640Z",
-      "first_seen": "2026-12-08T22:49:02.284Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/950701943_17916712989483743_2173567707369388750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=kwqvHZj1_GgQ7kNvwGFFIYF&_nc_oc=AdoGoBSDwqi3YBPG3xi37Ri8Kg8A9WVd4MxwWuvXg5Er-6WcifYJ7Astt802Fb5S_yU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4wMk6_Yr0WYiacMYW8f5kA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU1MLQ1DyWTbxmX9wYpN0tRlZG_EAb4KdIm34bjuPRZcg&oe=6B203E0C",
-        "local": null,
-        "credit": "@kyrumatcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/950701943_17916712989483743_2173567707369388750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=kwqvHZj1_GgQ7kNvwGFFIYF&_nc_oc=AdoGoBSDwqi3YBPG3xi37Ri8Kg8A9WVd4MxwWuvXg5Er-6WcifYJ7Astt802Fb5S_yU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4wMk6_Yr0WYiacMYW8f5kA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU1MLQ1DyWTbxmX9wYpN0tRlZG_EAb4KdIm34bjuPRZcg&oe=6B203E0C",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/Dgss2yEpVZO/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": "$200",
-      "description": "KYRU x ARC’TERYX",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/kyrumatcha/",
-        "tiktok": null
-      },
-      "hours": "until sold out",
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/Dgss2yEpVZO/"
-      ],
-      "series": null,
-      "source_text": "KYRU x ARC’TERYX Join us at Arc’teryx Tysons Corner for VIP Shop Night this Sunday from 7:00 PM to 9:30 PM. Enjoy exclusive deals, food, and drinks from the team! The first 100 purchases over $200 will receive a complimentary beverage, while supplies last. 📍 1961 Chain Bridge Rd, Spc K4AU, Tysons,",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/Dgss2yEpVZO/",
-      "validated_quote": "this Sunday",
       "validated": true
     },
     {
@@ -86768,12 +85439,12 @@
       "category": "matcha",
       "handle": "joon.miami",
       "source_url": "https://www.instagram.com/p/DgQpH_5kmat/",
-      "title": "Joon (Persian matcha and coffee) pop-up at joon",
+      "title": "Joon (Persian matcha and coffee) pop-up at MatchaFest",
       "start": "2026-12-22T00:00:00-05:00",
       "end": null,
       "tz": "America/New_York",
       "all_day": true,
-      "venue": "joon",
+      "venue": "MatchaFest",
       "address": "",
       "city": "Miami",
       "state": "FL",
@@ -86806,7 +85477,7 @@
         "cookie"
       ],
       "price": null,
-      "description": "One of each, please. it’s the holidays.",
+      "description": "a gingerbread moka for me and a Persian sugar cookie matcha for… also me",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/joon.miami/",
@@ -86816,7 +85487,8 @@
       "pay": null,
       "evidence": [
         "https://www.instagram.com/p/DgQpH_5kmat/",
-        "https://www.instagram.com/reel/DgvGqIrRfiW/"
+        "https://www.instagram.com/reel/DgvGqIrRfiW/",
+        "https://www.instagram.com/p/DgtWdMupSNk/"
       ],
       "series": null,
       "source_text": "One of each, please. it’s the holidays. 🤎 The Persian Sugar Cookie Matcha & the Gingerbread Date Moka drop december 2nd and will be available through december 22nd. 🍪 - - - #joonmiami",
@@ -86835,77 +85507,6 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/p/DgQpH_5kmat/",
       "validated_quote": "december 22nd",
-      "validated": true
-    },
-    {
-      "id": "4d91289acd89",
-      "brand": "Joon (Persian matcha and coffee)",
-      "source_id": "joon-miami",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "joon.miami",
-      "source_url": "https://www.instagram.com/p/DgtWdMupSNk/",
-      "title": "Joon (Persian matcha and coffee) pop-up at MatchaFest",
-      "start": "2026-12-22T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "MatchaFest",
-      "address": "",
-      "city": "Miami",
-      "state": "FL",
-      "country": "US",
-      "zip": null,
-      "lat": 25.7752,
-      "lng": -80.2086,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T08:49:02.406Z",
-      "first_seen": "2026-12-09T08:49:02.362Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948754034_18137969506781101_7054152353241113106_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=bDqk2OQttLMQ7kNvwHbtgtv&_nc_oc=AdoIFTnBPrAHLekuhCyCeTGl-zegfMpk655-GFAQs2VKkfIBCbM9F9V72SUH9KNQD38&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=pSwpgfyhx8HLgScRa4h4cg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWF1wa_n-5OEX1_utR6DT6jKt1Eo--MzViw4MjMHGdt0g&oe=6B201FC3",
-        "local": null,
-        "credit": "@joon.miami",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948754034_18137969506781101_7054152353241113106_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=bDqk2OQttLMQ7kNvwHbtgtv&_nc_oc=AdoIFTnBPrAHLekuhCyCeTGl-zegfMpk655-GFAQs2VKkfIBCbM9F9V72SUH9KNQD38&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=pSwpgfyhx8HLgScRa4h4cg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWF1wa_n-5OEX1_utR6DT6jKt1Eo--MzViw4MjMHGdt0g&oe=6B201FC3",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgtWdMupSNk/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cookie"
-      ],
-      "price": null,
-      "description": "a gingerbread moka for me and a Persian sugar cookie matcha for… also me",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/joon.miami/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgtWdMupSNk/"
-      ],
-      "series": null,
-      "source_text": "moka for me and a Persian sugar cookie matcha for… also me🎄 our date gingerbread moka and persian sugar cookie matcha are here through december 22 🤎🍵 see you guys this week for at home pickups wednesday through friday, and at MatchaFest on saturday!! - - #joonmiami #holidaymenu",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "caption venue",
-        "brand": "posting account"
-      },
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DgtWdMupSNk/",
-      "validated_quote": "december 22",
       "validated": true
     },
     {
@@ -89935,67 +88536,6 @@
       "validated": true
     },
     {
-      "id": "684313822e3c",
-      "brand": "Kyru",
-      "source_id": "kyrumatcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "kyrumatcha",
-      "source_url": "https://ma.to/event/kyru-at-vintage-vintage-vintage-02-jan-2027",
-      "title": "Kyru at Vintage Vintage Vintage",
-      "start": "2027-01-02",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "Vintage Vintage Vintage DC",
-      "address": "",
-      "city": "Washington",
-      "state": "DC",
-      "country": "US",
-      "zip": null,
-      "lat": 38.9042,
-      "lng": -77.0165,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T10:49:02.640Z",
-      "first_seen": "2026-12-02T09:25:02.259Z",
-      "extracted_by": "rule",
-      "via": "mato",
-      "image": {
-        "url": "https://mato.s3.us-east-1.amazonaws.com/instagram/post-image/3eebcd0b1b34ec3a7aa8c7f45ac8739e1628c6a5bd9669a5811148a961dfef3f-original.webp",
-        "local": "img/events/684313822e3c.webp",
-        "credit": "@kyrumatcha",
-        "width": 480,
-        "height": 640
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://ma.to/event/kyru-at-vintage-vintage-vintage-02-jan-2027"
-      },
-      "menu": [],
-      "price": null,
-      "description": "Kyru, a Virginia-based specialty café concept, hosts a pop-up at Vintage Vintage Vintage DC on January 2. Café drinks are served during the visit.",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/kyrumatcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://ma.to/event/kyru-at-vintage-vintage-vintage-02-jan-2027"
-      ],
-      "series": null,
-      "source_text": null,
-      "validated_by": "finder",
-      "validated_from": "https://ma.to/event/kyru-at-vintage-vintage-vintage-02-jan-2027",
-      "validated": true
-    },
-    {
       "id": "4a5c658e3668",
       "brand": "Halo Venue",
       "source_id": "eventbrite:halo-venue",
@@ -90096,7 +88636,7 @@
       "posts": {
         "instagram": "https://www.instagram.com/p/Df5yacRpXrJ",
         "tiktok": null,
-        "other": null
+        "other": "https://ma.to/event/kyru-at-vintage-vintage-vintage-02-jan-2027"
       },
       "menu": [
         "banana matcha"
@@ -91534,68 +90074,6 @@
       "validated": true
     },
     {
-      "id": "d53435efb88d",
-      "brand": "LEEV Matcha Atelier",
-      "source_id": "leev-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "leev_matcha",
-      "source_url": "https://www.instagram.com/p/DgvSh7iSeSj/",
-      "title": "LEEV Matcha Atelier pop-up at LEEV",
-      "start": "2027-01-17T14:30:00-08:00",
-      "end": "2027-01-17T15:30:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "LEEV",
-      "address": "",
-      "city": "Las Vegas",
-      "state": "NV",
-      "country": "US",
-      "zip": null,
-      "lat": 36.2335,
-      "lng": -115.264,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-10T10:49:02.640Z",
-      "first_seen": "2026-12-09T22:49:02.442Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/952350242_17916335490584015_5367920860331708954_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=JubtbI3Fg-0Q7kNvwGk0hIF&_nc_oc=Adpu4yrQxJzlj8B7PIxPLtFY-QKYnaQiVMiSbuZauTZeM9iHecEgZHCFX9BsVvbs2kI&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQWxCjOKZQ-EEUqH7s5Rcsgi6TLOe6cK6vqOsoELlRV0-Q&oe=6B205E90",
-        "local": null,
-        "credit": "@leev_matcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/952350242_17916335490584015_5367920860331708954_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=JubtbI3Fg-0Q7kNvwGk0hIF&_nc_oc=Adpu4yrQxJzlj8B7PIxPLtFY-QKYnaQiVMiSbuZauTZeM9iHecEgZHCFX9BsVvbs2kI&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQWxCjOKZQ-EEUqH7s5Rcsgi6TLOe6cK6vqOsoELlRV0-Q&oe=6B205E90",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgvSh7iSeSj/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "Our next Art of Matcha class is happening Sunday, January 17, from 2:30–3:30 PM at LEEV. Join us for a founder-led matcha tasting and a closer look at the flavors and care behind each cup.",
-      "links": {
-        "website": "https://leev_artofmatcha.eventbrite.com",
-        "instagram": "https://www.instagram.com/leev_matcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgvSh7iSeSj/"
-      ],
-      "series": null,
-      "source_text": "Our next Art of Matcha class is happening Sunday, January 17, from 2:30–3:30 PM at LEEV. Join us for a founder-led matcha tasting and a closer look at the flavors and care behind each cup. 🍵 Limited tickets available—get yours through the link in our bio.",
-      "validated_by": "caption",
-      "validated_from": "https://www.instagram.com/p/DgvSh7iSeSj/",
-      "validated_quote": "January 17",
-      "validated": true
-    },
-    {
       "id": "f5af0810387d",
       "brand": "Leev Matcha Atelier",
       "source_id": "leev-matcha-atelier",
@@ -91631,15 +90109,15 @@
         "width": 460,
         "height": 230
       },
-      "image_url": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/952350242_17916335490584015_5367920860331708954_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMiJ9&_nc_ohc=JubtbI3Fg-0Q7kNvwGk0hIF&_nc_oc=Adpu4yrQxJzlj8B7PIxPLtFY-QKYnaQiVMiSbuZauTZeM9iHecEgZHCFX9BsVvbs2kI&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=j8YfzV1q3L6wMaRRGkaQdQ&_nc_ct=FQQ1CCw8FQoVAgAAAA&oh=00_AQWxCjOKZQ-EEUqH7s5Rcsgi6TLOe6cK6vqOsoELlRV0-Q&oe=6B205E90",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/DgvSh7iSeSj/",
         "tiktok": null,
         "other": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006340064141"
       },
       "menu": [],
       "price": null,
-      "description": null,
+      "description": "Our next Art of Matcha class is happening Sunday, January 17, from 2:30–3:30 PM at LEEV. Join us for a founder-led matcha tasting and a closer look at the flavors and care behind each cup.",
       "links": {
         "website": "https://leev_artofmatcha.eventbrite.com",
         "instagram": "https://www.instagram.com/leev_matcha/",
@@ -91648,7 +90126,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006340064141"
+        "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006340064141",
+        "https://www.instagram.com/p/DgvSh7iSeSj/"
       ],
       "series": null,
       "source_text": null,
