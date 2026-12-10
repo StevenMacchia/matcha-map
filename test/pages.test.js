@@ -647,7 +647,7 @@ test("FAQ: four questions (a fifth on an indexed page), FAQPage JSON-LD only whe
   const no = items(page(buildSite(data([ev({})])), "city/nc/cary/index.html"));
   assert.match(no[0][1], /^No\. Nothing is listed in Cary, NC for this weekend \(Nov 27 to Nov 29\)\. The nearest pop-up is Moonbee in Raleigh, NC, \d+ miles? away, on Sat Nov 28\.$/);
   const shops = items(page(buildSite(data([], { shops: [shopRow({ id: "a" }), shopRow({ id: "b", name: "Second", lat: 35.82 })] })), "city/nc/raleigh/index.html"));
-  assert.match(shops[1][1], /^2 verified matcha cafes and shops are listed within 15 miles of Raleigh, NC\. The closest is Green Cup\.$/);
+  assert.match(shops[1][1], /^2 verified matcha cafes and shops are listed within 15 miles of Raleigh, NC\. The closest is Green Cup, open Mon-Fri 8 AM-5 PM; Sat 9 AM-3 PM\.$/); // with its hours (2026-12-10)
 });
 
 test("calls to action: alerts for the city (slug-st) and the add page", () => {

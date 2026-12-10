@@ -164,3 +164,12 @@ test("home page: a plain intro, links to the weekend and state hubs, only indexa
   assert.match(h, /<p id="updated" class="credit">Last updated Dec 10, 2026\.<\/p>/);
   assert.equal(patchIndex(h, cities, { ranked: out.homeCities, generated: "2026-12-10T09:00:00Z" }), h, "idempotent");
 });
+
+test("brand pages tie each Event block to the pop-up's own page; the shop answer gives the closest shop's hours", () => {
+  const up = ev({});
+  const out = buildSite(data([up], { shops: SHOPS3.map((s, i) => (i === 0 ? { ...s, opening_hours: "Mo-Fr 08:00-17:00" } : s)) }));
+  const evLd = ldOf(out.files.get("brand/moonbeematcha/index.html")).filter((x) => x["@type"] === "Event");
+  assert.deepEqual(evLd.map((x) => x.url), [`https://matchamap.app/e/${up.id}/`]);
+  const faq = ldOf(out.files.get("city/nc/shopburg/index.html")).find((x) => x["@type"] === "FAQPage");
+  assert.match(faq.mainEntity[1].acceptedAnswer.text, /The closest is Green Cup, open Mon-Fri 8 AM-5 PM\.$/);
+});
