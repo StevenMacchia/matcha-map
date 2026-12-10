@@ -147,6 +147,20 @@ export function eventLink(e) {
 }
 const imgUrl = (e) => (e.image && (e.image.local ? `${SITE_URL}/${e.image.local}` : safeUrl(e.image.url))) || safeUrl(e.image_url) || "";
 
+// A brand's name as a title carries it (2026-12-10, audit item 6): the part before any "|" of an Instagram bio, no emoji or symbols, no
+// "@handle", no trailing "Pop-Up", and a name set all in capitals in title case. The name itself, never a new word.
+export function titleName(raw) {
+  const orig = String(raw || "").trim();
+  let s = orig.split(/\s+[|•·]\s+/)[0];
+  s = s.replace(/\(\s*@[\w.]+\s*\)/g, " ").replace(/(^|\s)@[\w.]+/g, " ");
+  s = s.replace(/[\p{Extended_Pictographic}\p{So}\p{Sk}\p{Co}\u200d\ufe0e\ufe0f\u20e3]/gu, " ");
+  s = s.replace(/\s+/g, " ").trim().replace(/[\s\-–—:,]*\bpop[\s-]?ups?$/i, "");
+  s = s.replace(/^[\s\-–—:,.!*~_+]+|[\s\-–—:,!*~_+]+$/g, "").replace(/\s+/g, " ").trim();
+  if (/\s/.test(s) && s === s.toUpperCase() && s.replace(/[^\p{L}]/gu, "").length > 6) s = s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+  return s; // "" when nothing but emoji and handles was left: the caller falls back
+}
+// "<name> matcha pop-ups", without "matcha" twice when the name already ends in it ("Glimpse Matcha pop-ups")
+export const withMatcha = (name, rest) => `${name}${/\bmatcha$/i.test(name) ? "" : " matcha"} ${rest}`;
 export function brandNameOf(e, srcById) { return e.brand || (srcById.get(e.source_id) || {}).brand || "A matcha brand"; }
 export function eventHandle(e, srcById) {
   const s = srcById.get(e.source_id);
@@ -1004,7 +1018,8 @@ export function buildSite(d) {
   const brandPages = [...brands.values()].sort((a, b) => a.slug.localeCompare(b.slug));
   // the name a brand page's head carries: an indexable page (a pop-up on file) uses the name before any "|" of an Instagram bio
   // ("Admari | Modern Tea Merchants" -> "Admari", 2026-12-05, docs/SEO-2026-12.md); a noindex page keeps its head as it was
-  const headName = (b) => (b.events.length > 0 ? String(b.name).split(/\s+[|•·]\s+/)[0].trim() || b.name : b.name);
+  // 2026-12-10: and without emoji, symbols, handles or a trailing "Pop-Up" (titleName)
+  const headName = (b) => (b.events.length > 0 ? titleName(b.name) || b.slug : b.name);
   const brandNames = new Map();
   for (const b of brandPages) brandNames.set(norm(headName(b)), (brandNames.get(norm(headName(b))) || 0) + 1);
   const brandCity = {}; // slug -> "st/city slug" of its home city page: where a removed brand page is sent
@@ -1025,7 +1040,7 @@ export function buildSite(d) {
       return eventCard(x.e, { tz: (c && c.tz) || x.e.tz, heading: x.e.title || x.brand, brand: x.brand, day: dayLabel(dayKey(Date.parse(x.e.start), x.e.tz || (c && c.tz))), brandHandle: "", nowMs, pageOnly: true });
     }).join("\n");
     let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(b.name)}</span></nav>
-<h1>${esc(b.name)}</h1>
+<h1>${esc(headName(b))}</h1>
 <p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : "No upcoming pop-ups are posted right now."}</p>
 <p class="pg-sub">${links.join(" \u00b7 ")}${links.length ? "<br>" : ""}${mapLink("brand=" + encodeURIComponent(b.slug), "See " + b.name + " on the map")}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
 `;
@@ -1040,7 +1055,7 @@ export function buildSite(d) {
     body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(b.name)} has posted publicly. Everything here belongs to ${esc(b.name)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
     const hn = headName(b);
     const tag = brandNames.get(norm(hn)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
-    const title = `${hn}${tag} matcha pop-ups: dates and places`;
+    const title = indexable ? `${withMatcha(hn + tag, "pop-ups")}: dates and places` : `${hn}${tag} matcha pop-ups: dates and places`;
     const descText = `${hn}${tag}${home ? ", " + home : ""}: ${ups.length ? plural(ups.length, "upcoming matcha pop-up") : "no upcoming pop-ups posted right now"}. Dates, places and links on Matcha Map.`;
     const desc = indexable ? clip(descText, 158) : descText.slice(0, 154); // an indexable page's description ends on a whole word
     const canonical = `${SITE_URL}/brand/${b.slug}/`;

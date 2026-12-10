@@ -85,3 +85,26 @@ test("ended event pages: description and first paragraph say Ended with the year
   assert.match(l, /No next date from Solo Tea is posted yet\./);
   assert.doesNotMatch(out.files.get(`e/${next.id}/index.html`), /Ended /);
 });
+
+// emoji, pictographs and symbols that must never reach a title, og:title or H1
+const SYMBOL = /[\p{Extended_Pictographic}\p{So}\p{Sk}\u2122\u00ae\u00a9]/u;
+test("titles: no doubled matcha, no emoji or symbols in title, og:title or H1, a placeholder brand gives way", async () => {
+  const { titleName, withMatcha } = await import("../tools/gen-pages.js");
+  assert.equal(withMatcha(titleName("Glimpse Matcha"), "pop-ups"), "Glimpse Matcha pop-ups");
+  assert.equal(withMatcha(titleName("Daily Dosa Cafe Matcha Pop-Up"), "pop-ups"), "Daily Dosa Cafe Matcha pop-ups");
+  assert.equal(titleName("AIRBRUSH PHONE CASES ☆"), "Airbrush Phone Cases");
+  assert.equal(titleName("The HUB 🦬"), "The HUB");
+  assert.equal(titleName("Kumo (@kumo.tea)"), "Kumo");
+  assert.equal(titleName("Sunspire Cafe™ Bayonne"), "Sunspire Cafe Bayonne");
+  const sources = [{ id: "g", brand: "Glimpse Matcha ✨", instagram: "glimpsematcha", kind: "popup" }, { id: "h", brand: "The HUB 🦬 | Bison Cafe", instagram: "thehub", kind: "popup" }];
+  const evs = [ev({ brand: "Glimpse Matcha ✨", source_id: "g", handle: "glimpsematcha" }), ev({ brand: "The HUB 🦬 | Bison Cafe", source_id: "h", handle: "thehub" }), ev({ brand: "Event", source_id: "hashtag:event", handle: null, venue: "Corner Cafe ☕" })];
+  const site = buildSite({ ...data(evs), sources });
+  const g = site.files.get("brand/glimpsematcha/index.html");
+  assert.match(g, /<title>Glimpse Matcha pop-ups: dates and places<\/title>/);
+  const pages = buildEventPages({ events: evs, sources, now: NOW, cap: "2026-11-25" });
+  const titles = [...pages.files.values()].map((h) => /<title>(.*?) \| Matcha Map<\/title>/.exec(h)[1]);
+  assert.deepEqual(titles.map((t) => t.split(",")[0]).sort(), ["Corner Cafe matcha pop-up", "Glimpse Matcha pop-up", "The HUB matcha pop-up"]);
+  for (const h of [...pages.files.values(), g, site.files.get("brand/thehub/index.html")]) {
+    for (const re of [/<title>(.*?)<\/title>/, /property="og:title" content="(.*?)"/, /<h1[^>]*>([\s\S]*?)<\/h1>/]) assert.doesNotMatch(re.exec(h)[1], SYMBOL, re.exec(h)[1]);
+  }
+});

@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./site-url.js";
 import { cardHtml } from "../site/cards.js";
-import { STATE_NAMES, stateHref, PAST_DAYS as PAST_DAYS_, keepsEventPage, esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
+import { titleName, withMatcha, STATE_NAMES, stateHref, PAST_DAYS as PAST_DAYS_, keepsEventPage, esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
 import { patchState, readState, updateRegistry, writeRedirects, dirsWithIndex, stampOf } from "./seo-lib.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
@@ -132,9 +132,14 @@ export function moreHtml(e, x) {
 // card: extra context for cardHtml ({ art, brands, events, now }); base, page layout and links are set here.
 // tag: { title, desc } suffixes for the rare pop-up whose title or description another page repeats (docs/SEO-RULES.md, rule 4).
 // The title leads with the brand (its name before any "|" of an Instagram bio, 2026-12-05), then the day and the town.
+// 2026-12-10: the brand as titleName() writes it ("Glimpse Matcha pop-up", no emoji or handles); a placeholder brand ("Event", from a
+// hashtag read) gives way to the venue, else to "Matcha pop-up".
 export function eventTitle(e, sources = new Map()) {
   const place = [e.city, e.state].filter(Boolean).join(", ");
-  return `${shortName(brandNameOf(e, sources))} matcha pop-up, ${shortDayOf(e, e.tz || "America/New_York")}, ${e.city || place}`;
+  let name = titleName(shortName(brandNameOf(e, sources)));
+  if (/^(event|a matcha brand)$/i.test(name)) name = titleName(venueOf(e)) || "";
+  const head = name ? withMatcha(name, "pop-up") : "Matcha pop-up";
+  return `${head}, ${shortDayOf(e, e.tz || "America/New_York")}, ${e.city || place}`;
 }
 // The description, at most 158 characters with any uniqueness tag (docs/SEO-2026-12.md): the brand and the place, the day and time,
 // then the menu and the price as posted while they fit. Before 2026-12-05 it was the day, the place, menu and price cut at 280.
@@ -273,7 +278,7 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
     }
     return out;
   };
-  const tTitle = bump(listed, (e) => eventTitle(e, srcById), (e) => [e.venue ? ` at ${e.venue}` : "", ` (${timeText(e, e.tz)})`, ` (${e.id.slice(-6)})`]);
+  const tTitle = bump(listed, (e) => eventTitle(e, srcById), (e) => [titleName(e.venue) ? ` at ${titleName(e.venue)}` : "", ` (${timeText(e, e.tz)})`, ` (${e.id.slice(-6)})`]);
   const descOf = (e) => eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id) } }).match(/<meta name="description" content="([^"]*)"/)[1];
   const tDesc = bump(listed, descOf, (e) => [` Ref ${e.id.slice(-6)}.`]);
   for (const e of listed) {
