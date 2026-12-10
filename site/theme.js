@@ -34,6 +34,18 @@ window.mmJSON = function (u, o) {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap); else swap();
 })();
+// The near-you question (UX pass, 2026-12-10) is the largest thing on a phone's first screen, and app.js opened it only
+// after the data had loaded, so Lighthouse counted the largest paint at 9.9 s on the live site that evening. The head knows
+// the same conditions (a narrow screen, no remembered place or zip, no link parameters), so the question is shown with the
+// first paint; app.js's askNear() finds it open and still hides it on an answer.
+(function () {
+  try {
+    if (window.matchMedia("(min-width: 900px)").matches || location.search || location.hash) return;
+    if (localStorage.getItem("matchamap.place") || localStorage.getItem("matchamap.zip")) return;
+  } catch (e) { return; }
+  function show() { var b = document.getElementById("peek-ask"); if (!b) return; b.hidden = false; document.body.classList.add("asking"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
+})();
 // The home page's scripts (speed pass, 2026-11-29): index.html lists them as <script type="mm/after-paint" src>, which the
 // browser neither fetches nor runs; this runs them in page order, the way `defer` did, once the first paint is on screen. So the
 // header, the chips, the search box and the list line paint before about a second of script on a phone, and the stylesheets

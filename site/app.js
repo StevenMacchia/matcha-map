@@ -3042,7 +3042,7 @@
     var at = viewParam(params.get("at"));
     if (at) { map.jumpTo({ center: [at[1], at[0]], zoom: at[2] }); clearTimeout(moveT); rememberHere("link", "a shared view"); }
     go(); // sources added later by addData (style.load) start from the same lists
-    if (!at && !applyDeepLink()) openRemembered(zs);
+    if (!at && !applyDeepLink()) openRemembered(zs); else unask();
     loadShops();
     loadExtras();
     mountSearchSoon(res[1] || []);
@@ -3055,6 +3055,7 @@
     try { saved = PL && PL.read(localStorage); } catch (e) { saved = null; }
     var zip = /^\d{5}$/.test(zs);
     // the saved place already holds the zip's spot and label: no zips.json (1 MB) on a return visit; it loads when a zip is typed
+    if (saved || zip) unask(); // theme.js may have opened the question with the first paint
     if (saved && saved.how === "zip" && zip) { openedFrom = saved; if (saved.label.slice(-5) === zs) landAt([saved.lat, saved.lng], saved.label, zs, true, "zip", saved.zoom); else goZip(zs, true, saved.zoom); syncWhole(); return; }
     if (saved && outsideUS(saved.lng, saved.lat)) openWorld(); // a visit that ended abroad opens there
     if (saved) { openedFrom = saved; map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom }); clearTimeout(moveT); renderList(false); syncWhole(); return; }
@@ -3062,6 +3063,7 @@
   }
   // A phone with no remembered place and no link (UX audit 2026-12-10, item 1): the list peek asks the one question, with
   // Near me and a zip field. An answer turns on This weekend (the visitor chose it; the default date stays) and goes there.
+  function unask() { var box = $("peek-ask"); if (box) box.hidden = true; document.body.classList.remove("asking"); }
   function askNear() {
     var box = $("peek-ask");
     if (!box || wide.matches) return;
