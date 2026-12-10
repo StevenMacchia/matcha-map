@@ -2,7 +2,7 @@
 // city pages, the home page). Small fixtures, like test/pages.test.js.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSite, makeCityLocator } from "../tools/gen-pages.js";
+import { buildSite, makeCityLocator, eventLd } from "../tools/gen-pages.js";
 import { buildEventPages } from "../tools/gen-event-pages.js";
 
 const cities = [
@@ -241,4 +241,25 @@ test("noindex brand titles: no doubled matcha, no emoji, the same way as the ind
   assert.equal(t("plainleaf"), "Plain Leaf matcha pop-ups: dates and places");
   assert.equal(t("twin.a"), "Twin Matcha pop-ups (@twin.a): dates and places");
   assert.match(out.files.get("brand/aokomatcha/index.html"), /<meta name="robots" content="noindex/);
+});
+
+test("event JSON-LD: url, the PNG card as the first image, eventStatus, and offers only from a posted price or free", () => {
+  const priced = ev({ price: "$8" }), range = ev({ price: "$5–10" }), from = ev({ price: "from $18" }), vague = ev({ price: "pay what you can" }), free = ev({ price: "free" }), none = ev({});
+  const all = [priced, range, from, vague, free, none];
+  const out = buildEventPages({ events: all, sources: SOURCES, now: NOW, hasArt: () => ({ width: 640, height: 400 }), pngs: new Set(all.map((e) => e.id)), cap: "2026-11-25" });
+  const ldFor = (e) => ldOf(out.files.get(`e/${e.id}/index.html`)).find((x) => x["@type"] === "Event");
+  for (const e of all) {
+    const ld = ldFor(e);
+    assert.equal(ld.url, `https://matchamap.app/e/${e.id}/`);
+    assert.equal(ld.eventStatus, "https://schema.org/EventScheduled");
+    assert.deepEqual(ld.image[0], { "@type": "ImageObject", url: `https://matchamap.app/og/e/${e.id}.png`, width: 1200, height: 630 });
+  }
+  assert.deepEqual(ldFor(priced).offers, { "@type": "Offer", price: "8", priceCurrency: "USD", url: `https://matchamap.app/e/${priced.id}/` });
+  assert.deepEqual(ldFor(range).offers, { "@type": "AggregateOffer", lowPrice: "5", priceCurrency: "USD", highPrice: "10", url: `https://matchamap.app/e/${range.id}/` });
+  assert.equal(ldFor(from).offers.lowPrice, "18");
+  assert.equal(ldFor(free).offers.price, "0");
+  assert.equal(ldFor(vague).offers, undefined, "no offer from a price that is not a number");
+  assert.equal(ldFor(none).offers, undefined);
+  // a cancelled pop-up has no page; its JSON-LD elsewhere says so
+  assert.equal(eventLd(ev({ status: "cancelled" }), { brand: "Moonbee" }).eventStatus, "https://schema.org/EventCancelled");
 });

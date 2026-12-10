@@ -171,6 +171,19 @@ export function eventHandle(e, srcById) {
 // ---- JSON-LD ----
 const FREE = /^\s*(free|free entry|free admission|no cover|no charge)\s*[.!]?\s*$/i;
 export const isFree = (e) => typeof e.price === "string" && FREE.test(e.price);
+// A price as the post states it in dollars, for an event in the US (2026-12-10): "$8" -> { price }, "$5–10" -> { low, high },
+// "from $18" -> { low }. Anything else ("$10 + tax", "pay what you can") gives nothing: no offer is written from a guess.
+const AMT = "(\\d{1,4}(?:\\.\\d{1,2})?)";
+export function priceOf(e) {
+  const p = typeof e.price === "string" ? e.price.replace(/\s+/g, " ").trim().replace(/\.$/, "") : "";
+  if (!p || (e.country && e.country !== "US")) return null;
+  let m = new RegExp(`^\\$ ?${AMT}$`).exec(p);
+  if (m) return { price: m[1] };
+  m = new RegExp(`^\\$ ?${AMT} ?[–—-] ?\\$? ?${AMT}$`).exec(p);
+  if (m && +m[2] > +m[1]) return { low: m[1], high: m[2] };
+  m = new RegExp(`^from \\$ ?${AMT}$`, "i").exec(p);
+  return m ? { low: m[1] } : null;
+}
 const imgObj = (url, size) => {
   const o = { "@type": "ImageObject", url };
   if (size && Number(size.width) > 0 && Number(size.height) > 0) { o.width = Number(size.width); o.height = Number(size.height); }
@@ -240,8 +253,16 @@ export function eventLd(e, ctx) {
     if (eventPageId(e)) ld.offers.url = `${SITE_URL}/e/${e.id}/`;
     const seen = /^\d{4}-\d{2}-\d{2}/.exec(String(e.first_seen || ""));
     if (seen) ld.offers.validFrom = seen[0];
+  } else {
+    // a posted price (2026-12-10): the amount, the currency and the event page; no availability, which the post does not state
+    const pr = priceOf(e);
+    if (pr) {
+      ld.offers = pr.price ? { "@type": "Offer", price: pr.price, priceCurrency: "USD" } : { "@type": "AggregateOffer", lowPrice: pr.low, priceCurrency: "USD", ...(pr.high ? { highPrice: pr.high } : {}) };
+      if (eventPageId(e)) ld.offers.url = `${SITE_URL}/e/${e.id}/`;
+    }
   }
-  ld.image = [eventImage(e, ctx.art)];
+  // the event page's share card first when it has one (ctx.png, 1200x630, tools/og-events.js), then the scene or the site card
+  ld.image = ctx.png ? [imgObj(ctx.png, { width: 1200, height: 630 }), eventImage(e, ctx.art)] : [eventImage(e, ctx.art)];
   ld.description = eventSentence(e, ctx.brand);
   return ld;
 }

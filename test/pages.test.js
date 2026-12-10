@@ -274,7 +274,9 @@ test("Event JSON-LD: a timed, an all-day and a free pop-up each state only what 
   assert.deepEqual({ ...free.offers, url: undefined }, { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock", url: undefined, validFrom: "2026-11-20" });
   assert.match(free.offers.url, /\/e\/aaaaaa\d{6}\/$/);
   assert.equal(free.isAccessibleForFree, true);
-  assert.equal(eventLd(ev({ price: "$25", first_seen: "2026-11-20" }), ctx).offers, undefined);
+  // 2026-12-10, later: a price the post states in dollars gives an Offer with that amount (no availability, which the post does not state)
+  assert.deepEqual({ ...eventLd(ev({ price: "$25", first_seen: "2026-11-20" }), ctx).offers, url: undefined }, { "@type": "Offer", price: "25", priceCurrency: "USD", url: undefined });
+  assert.equal(eventLd(ev({ price: "$25 + tax", first_seen: "2026-11-20" }), ctx).offers, undefined, "a price that is not a plain amount gives no offer");
   // a brand with no site, page or Instagram still names itself; a cancelled event says so; a place not posted says "in", not "at"
   const bare = eventLd(ev({ status: "cancelled", approx: true, venue: "", address: "", geocode_source: "none" }), { brand: "M" });
   assert.deepEqual(bare.performer, { "@type": "Organization", name: "M" });
@@ -405,7 +407,10 @@ test("Event JSON-LD: postal code, geo, free offers only when the data says free,
   assert.deepEqual(e.location.geo, { "@type": "GeoCoordinates", latitude: 35.8, longitude: -78.6 });
   assert.equal(e.offers.price, "0");
   assert.equal(e.offers.availability, "https://schema.org/InStock");
-  assert.equal(eventLd(ev({ price: "$15" }), { brand: "M" }).offers, undefined, "no invented prices");
+  // 2026-12-10, later: the posted price is the data's, so it becomes an Offer; a price that is not a plain dollar amount still gives none
+  assert.equal(eventLd(ev({ price: "$15" }), { brand: "M" }).offers.price, "15");
+  assert.equal(eventLd(ev({ price: "donation" }), { brand: "M" }).offers, undefined, "no invented prices");
+  assert.equal(eventLd(ev({}), { brand: "M" }).offers, undefined, "no invented prices");
   assert.equal(eventLd(ev({ price: null }), { brand: "M" }).offers, undefined);
   assert.equal(eventLd(ev({ status: "cancelled" }), { brand: "M" }).eventStatus, "https://schema.org/EventCancelled");
   const ap = eventLd(ev({ approx: true, venue: "", address: "", zip: "27601", geocode_source: "none" }), { brand: "M" });

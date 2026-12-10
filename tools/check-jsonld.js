@@ -47,6 +47,13 @@ function checkNode(node, at, err, stats) {
     if (node.image === undefined) err(`${at}: Event without image`);
     if (!node.performer || !node.performer.name) err(`${at}: Event without performer`);
   }
+  // an offer states a number and a currency (2026-12-10: offers from a posted price, not only free pop-ups)
+  if (t === "Offer" || t === "AggregateOffer") {
+    const num = (v) => typeof v === "string" && /^\d+(\.\d{1,2})?$/.test(v);
+    if (!/^[A-Z]{3}$/.test(String(node.priceCurrency || ""))) err(`${at}: ${t} without a currency`);
+    if (t === "Offer" && !num(node.price)) err(`${at}: Offer price is not a number (${node.price})`);
+    if (t === "AggregateOffer" && (!num(node.lowPrice) || (node.highPrice != null && !(num(node.highPrice) && +node.highPrice >= +node.lowPrice)))) err(`${at}: AggregateOffer prices (${node.lowPrice} to ${node.highPrice})`);
+  }
   if (t === "Organization") {
     stats.orgs++;
     if (!node.name) err(`${at}: Organization without name`);

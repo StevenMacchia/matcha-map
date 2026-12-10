@@ -196,7 +196,7 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
   const s = sources.get(e.source_id) || {};
   const handle = eventHandle(e, sources);
   const site = /^https?:\/\//i.test(s.website || "") ? s.website : "";
-  const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt }), url: canonical };
+  const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt, png: /\/og\/e\/[^/]+\.png$/.test(img) ? img : "" }), url: canonical };
   const go = e.validated === false ? "/" : `/?event=${e.id}`; // an unvalidated event has no pin (owner, 2026-12-03): the button opens the map
   const crumb = crumbOf(trail, title, canonical);
   return `<!doctype html>
