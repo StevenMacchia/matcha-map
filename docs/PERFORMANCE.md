@@ -291,3 +291,46 @@ cards) are pixel-identical, apart from two differences that the old code shows r
 the stacking order of two overlapping shop pins).
 Left for later: the full `events.json` (298 KB) still loads at start for the event cards; `shops.json` (182 KB) keeps its long
 ids because links and saved state use them.
+
+## Speed pass 2 (2026-12-10, branch imp/speed)
+
+From the audit of 2026-12-10 (live build `mm-26070ab496`): the home page was back over its own-origin budget (live gate 1.88 MB
+against 1.80 MB), mostly from the full `events.json`. One commit per item.
+
+### Item 1: the map loads a card file, not the whole events.json
+
+`site/app.js` fetched `data/events.json` after the slim list on every home view, to swap in the card text by id. That file had
+grown to 4,263,237 bytes raw (1,426 events, every pipeline field): 403,743 B Brotli q5 on the local server, 646,310 B on the
+live site (Cloudflare's on-the-fly Brotli is lighter than q11).
+
+What the map reads from an event (`site/app.js`, `cards.js`, `shopcard.js`, `story.js`, `series.js`, `search.js` and the rest of
+`site/*.js`): the slim fields, plus `country`, the full `menu`, `description`, `posts`, `links`, `evidence`, `source_url`,
+`price`, `pay`, `zip`, and `image` with `local`, `url`, `credit`, `width`, `height`. `image.url` stays: about 960 of the 1,255
+events have no local copy and the card shows the remote picture. `image_url` is a copy of `image.url` and is kept only on the
+11 events without one. No site script reads `source_text`, `validated_from`, `validated_by`, `validated_quote`, `read_from`,
+`extracted_by`, `first_seen`, `last_seen`, `via`, `flyer`, `hold`, `reproved` or `validated`.
+
+Which events: the pins and list are validated only (events-slim.json), and the Recent toggle and a `?event=` link open any of
+them, past ones included, with "Was <date>" and no time limit in the app. The data already ends there: the ingest drops an event
+30 days after it ends (`KEEP_PAST_DAYS`, `ingest/lib/write.js`). Both files now apply that same cut at the data's `generated`
+time (`onMap` in `tools/slim-events.js`), so they always hold the same ids.
+
+- `tools/slim-events.js` (run by `npm run pages`, `npm run feeds` and the daily page step) also writes
+  `site/data/events-cards.json`: those events with those fields, a whitelist, so a new pipeline field stays off the wire until
+  a card reads it.
+- `site/app.js` lands `data/events-cards.json` (the whole `events.json` only if that fails); `site/pwa.js` reads the offline
+  "last saved" date from `events-slim.json`, which the page already has.
+- `site/data/events.json` and `data/events.json` stay whole: the page generators, the gates, the social plan and the promote page
+  read them. Renaming the served file was not done on purpose: eight generators and the promote page read
+  `site/data/events.json`, and the promote page needs the unvalidated events too.
+- `test/slim-events.test.js`: the card file has the pins' ids, none of the pipeline fields, no event past the window, the same
+  card text as `events.json`, and the window equals the ingest's.
+
+| File the home page fetches after the list | Raw | Brotli q5 (local server) | Brotli q11 |
+|---|--:|--:|--:|
+| Before: `data/events.json` | 4,263,237 B | 403,743 B | 347,168 B |
+| After: `data/events-cards.json` | 1,779,015 B | 254,605 B | 225,185 B |
+
+Local gate (all four pages, after item 1): home 86, LCP 1.8 s, TBT 375 ms, 3.97 MB, own origin 1,424 KB (budget 1,800 KB);
+city 98, state 99, brand 99. Not done: per-state card files fetched when a card opens (the audit's first choice) would take
+the rest off the first view; it needs `showCard` to wait per state, in the card code another builder owns today.

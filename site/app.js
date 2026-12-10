@@ -2999,8 +2999,9 @@
       return it;
     });
     pairAtShop();
-    // Slim data: fetch the full records now (they carry description, posts, evidence, photo URLs).
-    if (data.slim) fullP = getJSON("data/events.json").then(landFull).catch(function () { /* the slim records stay */ }).then(function () { fullDone = true; });
+    // Slim data: fetch the card records now (description, posts, evidence, photo URLs; tools/slim-events.js). The whole
+    // events.json (4 MB of pipeline fields no card reads) is only the fallback.
+    if (data.slim) fullP = getJSON("data/events-cards.json").catch(function () { return getJSON("data/events.json"); }).then(landFull).catch(function () { /* the slim records stay */ }).then(function () { fullDone = true; });
     else fullDone = true;
     buildBrands(res[1] || []);
     setupHawaii();
