@@ -51,3 +51,23 @@ test("internal links: every event page, ended ones too, carries a trail to its s
   const h = buildEventPages({ events: [cary], sources: SOURCES, now: NOW, known, cap: "2026-11-25" }).files.get(`e/${cary.id}/index.html`);
   assert.deepEqual(ldOf(h).find((x) => x["@type"] === "BreadcrumbList").itemListElement.length, 3);
 });
+
+// three verified shops within 25 km of Shopburg and no pop-up: the page earns its index on shops (rule 1)
+const SHOPS3 = [{ id: "s1", name: "Green Cup", lat: 35.21, lng: -80.8, address: "5 Oak St", verified: true }, { id: "s3", name: "Leaf House", lat: 35.22, lng: -80.82, address: "7 Elm St", verified: true }, { id: "s4", name: "Whisk Room", lat: 35.19, lng: -80.79, address: "9 Pine St", verified: true }];
+const headOf = (h) => ({ title: /<title>(.*?)<\/title>/.exec(h)[1], desc: /<meta name="description" content="(.*?)">/.exec(h)[1], h1: /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h)[1].replace(/<[^>]+>/g, ""), lead: /<p class="pg-lead">(.*?)<\/p>/.exec(h)[1] });
+
+test("shop-only city pages: title, H1, description and lead name the shops, not the pop-up the page lacks", () => {
+  for (const v2 of [null, true]) {
+    const h = buildSite({ ...data([], { shops: SHOPS3 }), v2 }).files.get("city/nc/shopburg/index.html");
+    assert.doesNotMatch(h, /name="robots" content="noindex/);
+    const x = headOf(h);
+    assert.match(x.title, /^Matcha shops near Shopburg, NC: hours and pop-ups$/);
+    assert.match(x.h1, /Matcha shops near\s+Shopburg, NC/);
+    assert.match(x.desc, /^3 matcha shops near Shopburg, NC: Green Cup, Whisk Room and Leaf House\. Pop-ups appear here when a brand posts one\.$/);
+    assert.match(x.lead, /^3 matcha shops near Shopburg, NC: /);
+    assert.ok(x.desc.length <= 158);
+  }
+  // a page with a pop-up keeps the pop-up title
+  const r = headOf(buildSite(data([ev({})], { shops: SHOPS3 })).files.get("city/nc/raleigh/index.html"));
+  assert.match(r.title, /^Matcha pop-ups in Raleigh, NC: this weekend and upcoming$/);
+});

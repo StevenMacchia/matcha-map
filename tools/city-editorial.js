@@ -147,7 +147,7 @@ export function cityBodyEditorial(H, x) {
   let b = `<section class="lede${art ? "" : " nomap"}">
 ${art ? `<div class="hero${crop ? "" : " is-drawn"}">${art}${mattie}</div>\n` : ""}<div class="intro">
 ${crumb}
-${art ? "" : mattie}<h1><span class="k">Matcha pop-ups in</span> <span class="city">${H.esc(label)}</span></h1>
+${art ? "" : mattie}<h1><span class="k">${H.esc(x.h1k || "Matcha pop-ups in")}</span> <span class="city">${H.esc(label)}</span></h1>
 <p class="pg-lead">${H.esc(lead)}</p>
 ${intro ? `<p class="pg-intro">${H.esc(intro)}</p>\n` : ""}<p class="pg-sub door" data-boiler>${indexable && !ups.length ? `<span class="upd">Updated ${x.UPDATED}.</span> ` : ""}${mapLinkHtml}</p>
 ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own posts, so check the post before you go.</p>\n` : ""}</div>

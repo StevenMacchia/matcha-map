@@ -481,6 +481,21 @@ export function shopLd(s) {
   return ld;
 }
 
+// ---- shop-only city pages (SEO 2026-12-10, audit item 2) ----
+// A page with no upcoming pop-up that earns its index on shops (three or more verified, rule 1) says what it has: its title, H1, lead and
+// description name the shops instead of the pop-up it lacks. names: the shops' names nearest first, chain cafés left out, each once.
+export const shopOnly = (ups, shops) => !ups && shops >= SEO_RULE.shops;
+export function shopsSentence(label, n, names, k = 3) {
+  const list = names.slice(0, k);
+  if (!list.length) return `${plural(n, "matcha shop")} ${n === 1 ? "is" : "are"} listed near ${label}.`;
+  return list.length >= n ? `${plural(n, "matcha shop")} near ${label}: ${andList(list)}.` : `${plural(n, "matcha shop")} near ${label}, including ${andList(list)}.`;
+}
+export function shopOnlyDesc(label, n, names) {
+  for (let k = 3; k >= 0; k--) { const s = `${shopsSentence(label, n, names, k)} Pop-ups appear here when a brand posts one.`; if (s.length <= 158 || k === 0) return clip(s, 158); }
+}
+export const shopOnlyTitle = (label) => `Matcha shops near ${label}: hours and pop-ups`;
+export const shopNamesOf = (sh) => [...new Set(sh.filter((r) => String(r.s.tier || "") === "shop" || !r.s.chain).map((r) => String(r.s.name || "").trim()).filter(Boolean))];
+
 // ---- city copy: lead, FAQ ----
 // f: { ups, shops, brands, nearest: { it, km } | null }  (counts, and the nearest pop-up outside the city's own)
 export function cityLead(c, f) {
@@ -490,6 +505,10 @@ export function cityLead(c, f) {
     if (f.shops) rest.push(plural(f.shops, "matcha shop"));
     if (f.brands) rest.push(plural(f.brands, "brand") + " based here");
     return `${plural(f.ups, "upcoming matcha pop-up")} in ${label}${rest.length ? ", " + andList(rest) : ""}, updated ${UPDATED}.`;
+  }
+  if (shopOnly(f.ups, f.shops) && f.shopNames) { // SEO 2026-12-10: the shops first
+    const e = f.nearest && f.nearest.km <= NEARBY_KM ? f.nearest.it.e : null;
+    return `${shopsSentence(label, f.shops, f.shopNames)} ${e ? `No pop-up is listed here right now. The nearest is in ${[e.city, e.state].filter(Boolean).join(", ")}, ${miText(f.nearest.km)} away (${f.nearest.it.brand}, ${shortDayOf(e, c.tz)}).` : `No pop-up is listed within ${NEARBY_MI} miles right now.`}`;
   }
   if (f.nearest && f.nearest.km <= NEARBY_KM) {
     const e = f.nearest.it.e;
@@ -624,14 +643,15 @@ function cityPage(c, x) {
   const key = `${c.slug}-${c.state.toLowerCase()}`;
   const today = dayKey(x.nowMs, c.tz), win = weekendWindow(x.nowMs, c.tz);
   const wk = ups.filter((it) => it.e.id && inWindow(it.e, win.keys, c.tz));
-  const lead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest });
+  const shopNames = shopNamesOf(sh), only = shopOnly(ups.length, sh.length); // SEO 2026-12-10
+  const lead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest, shopNames });
   const faq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest, shops: sh.length, firstShop: sh[0] && sh[0].s.name, nearbyN: x.nearbyTotal, brands: home.length, near3, indexable });
   const credited = new Map();
   const secs = { lead: "", events: "", shops: "", brands: "", nearby: "", faq: "", rest: "" };
   const add = (k, html) => { secs[k] += html; };
   const crumb = crumbHtml([["Matcha Map", "/"], [STATE_NAMES[c.state] || c.state, "/" + stateHref(c.state)]], label);
   add("lead", `${crumb}
-<h1>Matcha pop-ups in ${esc(label)}</h1>
+<h1>${only ? "Matcha shops near" : "Matcha pop-ups in"} ${esc(label)}</h1>
 <p class="pg-lead">${esc(lead)}</p>
 ${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}<p class="pg-sub" data-boiler>${indexable && !ups.length ? `Updated ${UPDATED}. ` : ""}${mapLink("city=" + key, "Open " + c.name + " on the map")}</p>
 `);
@@ -675,8 +695,8 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   if (indexable) add("rest", howHtml);
   const body = Object.values(secs).join("");
 
-  const title = `Matcha pop-ups in ${label}: this weekend and upcoming`;
-  const desc = clip(lead.replace(UPDATED, x.updatedText), 158).replace(x.updatedText, UPDATED);
+  const title = only ? shopOnlyTitle(label) : `Matcha pop-ups in ${label}: this weekend and upcoming`;
+  const desc = only ? shopOnlyDesc(label, sh.length, shopNames) : clip(lead.replace(UPDATED, x.updatedText), 158).replace(x.updatedText, UPDATED);
   const canonical = `${SITE_URL}/${cityPath(c)}`;
   const ld = [crumbLd([["Matcha Map", SITE_URL + "/"], [STATE_NAMES[c.state] || c.state, `${SITE_URL}/${stateHref(c.state)}`], [label, canonical]])];
   // Standalone Event blocks carry an image, same fallback as the ItemList below: photo, drawn art, then the site card.
@@ -698,7 +718,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const v2 = cityBodyEditorial(EH, { nowMs: x.nowMs, moreShops, c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    const v2 = cityBodyEditorial(EH, { h1k: only ? "Matcha shops near" : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
@@ -706,7 +726,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   // based here with their pictures, its label and index state, and the lead and questions as they read with the neighbours set aside
   // (no nearest pop-up elsewhere, no count within 40 miles). A reshuffle of the Nearby list, the nearest pop-up in another town, a
   // count of pop-ups within 40 miles or a brand's follower count changes the page and leaves its lastmod where it was.
-  const neutralLead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest: null });
+  const neutralLead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest: null, shopNames });
   const neutralFaq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest: null, shops: sh.length, firstShop: sh[0] && sh[0].s.name, nearbyN: 0, brands: home.length, near3, indexable });
   const own = subHash(unsign(JSON.stringify([label, indexable, neutralLead, neutralFaq, secs.events, secs.shops, secs.brands.replace(FOLLOWERS_SPAN, "")])));
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys), own };
