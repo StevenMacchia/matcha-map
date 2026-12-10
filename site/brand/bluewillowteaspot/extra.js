@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"bluewillowteaspot","upcoming":[{"id":"a7aa80da0c13","day":"Thursday, Dec 10","time":"3–4 PM","place":"Berkeley, CA","url":"/e/a7aa80da0c13/","map":"/?event=a7aa80da0c13"}],"drinks":[],"price":null,"story":"Sourcing ethically-produced and unique teas from around the world. Berkeley tea house open everyday Wholesale and retail shipping all over the country"});

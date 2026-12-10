@@ -7,40 +7,9 @@ X-WR-CALNAME:Matcha Map: San Diego\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:759127440bad@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T104902Z
-DTSTART;VALUE=DATE:20261209
-DTEND;VALUE=DATE:20261210
-SUMMARY:Kaphé Muna pop-up
-LOCATION:San Diego\, CA
-DESCRIPTION:Tomorrow\, limited quantities. Link in Bio\nDetails not confirm
- ed yet. Check the brand's post before you go.\nMore: https://matchamap.app
- /e/759127440bad/
-URL:https://matchamap.app/e/759127440bad/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:e9ac5d1e42cb@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T094902Z
-DTSTART:20261209T180000Z
-DTEND:20261209T220000Z
-SUMMARY:Prosperitea pop-up
-LOCATION:San Diego\, CA
-DESCRIPTION:Come on by one of our popups this week to give our new Osmanthu
- s Oolong syrup a try!\nMenu: hojicha latte\, banana\, milk tea\, strawberr
- y\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
-  https://matchamap.app/e/e9ac5d1e42cb/
-URL:https://matchamap.app/e/e9ac5d1e42cb/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:b2aa892dbf20@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T094902Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
 DTSTART:20261210T180000Z
 DTEND:20261210T220000Z
 SUMMARY:Prosperitea pop-up
@@ -55,8 +24,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f54b50358bee@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T094902Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
 DTSTART:20261211T180000Z
 DTEND:20261211T220000Z
 SUMMARY:Prosperitea pop-up
@@ -71,7 +40,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:07dc5a6473f2@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
+DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261208T144902Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
@@ -86,25 +55,9 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:0b658c41891d@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T104902Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:Magnaye pop-up
-LOCATION:4456 30th St\, San Diego\, CA
-DESCRIPTION:We’re so grateful for all this year has offered us—and it
- ’s because of our amazing community.\nMenu: banana\nLikely\, not fully c
- onfirmed.\nMore: https://matchamap.app/e/0b658c41891d/
-URL:https://matchamap.app/e/0b658c41891d/
-GEO:32.758372;-117.130572
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:9c0cba7fce4b@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T104902Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Kaphé Muna pop-up
@@ -118,9 +71,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:0b658c41891d@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Magnaye pop-up
+LOCATION:4456 30th St\, San Diego\, CA
+DESCRIPTION:We’re so grateful for all this year has offered us—and it
+ ’s because of our amazing community.\nMenu: banana\nLikely\, not fully c
+ onfirmed.\nMore: https://matchamap.app/e/0b658c41891d/
+URL:https://matchamap.app/e/0b658c41891d/
+GEO:32.758372;-117.130572
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:a75f696ca276@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T094902Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
 DTSTART:20261212T180000Z
 DTEND:20261212T220000Z
 SUMMARY:Prosperitea pop-up
@@ -135,16 +104,17 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0bf2bdaafd9a@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T104902Z
-DTSTART:20261213T000000Z
-DTEND:20261213T020000Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART:20261213T170000Z
+DTEND:20261213T190000Z
 SUMMARY:Magnaye Courtyard Pop-Up
 LOCATION:Magnaye Coffee & Goods\, 4456 30th St\, San Diego\, CA
-DESCRIPTION:Save the date — our winter drink specials are on their way an
- d we’re bringing you a little holiday cheer with our friends leetsy__ & 
- blueberrydozen in Magnaye’s courtyard.\nMenu: banana\nLikely\, not fully
-  confirmed.\nMore: https://matchamap.app/e/0bf2bdaafd9a/
+DESCRIPTION:Magnaye Coffee & Goods hosts a pop-up in the courtyard of its f
+ uture shop at 4456 30th St\, featuring and Enjoy fresh coffee\, matcha\, s
+ avory breakfast\, winter drink specials and the best banana bread…\nMenu
+ : banana\, blueberry\nLikely\, not fully confirmed.\nMore: https://matcham
+ ap.app/e/0bf2bdaafd9a/
 URL:https://matchamap.app/e/0bf2bdaafd9a/
 GEO:32.758372;-117.130572
 STATUS:CONFIRMED
@@ -152,8 +122,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:26a81deb0e0b@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T094902Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
 DTSTART:20261213T180000Z
 DTEND:20261213T220000Z
 SUMMARY:Prosperitea pop-up
@@ -168,8 +138,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e78725b21ed6@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T104902Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Kaphé Muna pop-up at ISD

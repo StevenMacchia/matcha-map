@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Snoopy pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cf8a6e0d92e3@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T094902Z
+DTSTART:20261213T163000Z
+DTEND:20261213T220000Z
+SUMMARY:Snoopy matcha pop-up at MothMilk
+LOCATION:MothMilk\, 8647 Wurzbach Rd\, San Antonio\, TX
+DESCRIPTION:We’ve got a stacked ass week of events at MothMilk\, baddies\
+ nMenu: cake\, latte\nDetails not confirmed yet. Check the brand's post bef
+ ore you go.\nMore: https://matchamap.app/e/cf8a6e0d92e3/
+URL:https://matchamap.app/e/cf8a6e0d92e3/
+GEO:29.522757;-98.571141
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

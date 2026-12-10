@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saint Cloud Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6d7930db53d1@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Saint Cloud Matcha pop-up at Hemisfair
+LOCATION:Hemisfair\, San Antonio\, TX
+DESCRIPTION:Excited to see y’all this Saturday for Holidays at Hemisfair 
+ with thetexasmarket\nDetails not confirmed yet. Check the brand's post bef
+ ore you go.\nMore: https://matchamap.app/e/6d7930db53d1/
+URL:https://matchamap.app/e/6d7930db53d1/
+GEO:29.419853;-98.484082
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,6 +1,6 @@
 Daily run 2026-12-09: ok, 59 new events
 
-Run: 2026-12-09 15:12 ET / 2026-12-09 20:12 UTC. Total 2h 12m.
+Run: 2026-12-09 15:21 ET / 2026-12-09 20:21 UTC. Total 2h 21m.
 
 - Events: 1383 total, 470 upcoming
 - Shops shown: 750
@@ -33,3 +33,10 @@ Steps:
 - smoke: ok 350s
 - perf-gate: ok 274s (perf gate: 4 pages within budget)
 - coverage: ok 0s (- Coverage: 182 of 737 target cities have an upcoming pop-up (242 have any, 205 one in the last 30 days; 36 of 51 states covered, none in AK AL AR DE ID ME MS MT ND NE NH VT WI WV WY))
+- report: ok (docs/DAILY.md)
+- daily-status: ok 0s
+- commit: ok 16s
+- push: ok 11s
+- deploy: ok 33s
+- live-smoke: ok 432s
+- indexnow: ok 2s (indexnow: 2166 pages in the sitemap may be sent; 870 new or with a moved lastmod against .cache/indexnow-state.json; 1 call; indexnow: POST https://api.indexnow.org/indexnow with 870 URLs -> 200)

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Torrance\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b0f1d4417eea@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T094902Z
+DTSTART:20261213T000000Z
+DTEND:20261213T020000Z
+SUMMARY:Maikai Matcha pop-up at Kapatid Kickback
+LOCATION:Torrance\, CA
+DESCRIPTION:Maikai (Hawaiian) - it's all good. Stay caffeinated & enjoy art
+ isanal matcha by maikaimatcha.\nMenu: maple matcha\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ b0f1d4417eea/
+URL:https://matchamap.app/e/b0f1d4417eea/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

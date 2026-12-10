@@ -8,16 +8,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:fee7a805a893@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261204T180005Z
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T014902Z
 DTSTART:20261213T130000Z
-DTEND:20261213T150000Z
+DTEND:20261213T160000Z
 SUMMARY:Alma Matcha Motor Co.
-LOCATION:Fort Lauderdale\, FL
-DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
- .\nMore: https://matchamap.app/e/fee7a805a893/
+LOCATION:Alma Matcha\, 704 NW 6th Ave\, Fort Lauderdale\, FL
+DESCRIPTION:For the love of matcha & motors\nLikely\, not fully confirmed.\
+ nMore: https://matchamap.app/e/fee7a805a893/
 URL:https://matchamap.app/e/fee7a805a893/
-STATUS:TENTATIVE
+GEO:26.131525;-80.149714
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

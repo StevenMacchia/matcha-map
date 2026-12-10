@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SEOUL BOWL 서울보울 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:82459b62e2d6@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART:20261213T193000Z
+DTEND:20261213T233000Z
+SUMMARY:Saintcha x NJ Kitchen Pop-Up
+LOCATION:Seoul Bowl Seattle University\, 722 12th Ave\, Seattle\, WA
+DESCRIPTION:Saintcha\, NJ Kitchen and Seoul Bowl host a Sunday pop-up featu
+ ring Korean bowls\, refreshing matcha and handcrafted tiramisu.\nMenu: tir
+ amisu\, strawberry\, lemon curd\, mango\, classic cocoa\, returning earl g
+ rey matcha\nMore: https://matchamap.app/e/82459b62e2d6/
+URL:https://matchamap.app/e/82459b62e2d6/
+GEO:47.608750;-122.316549
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

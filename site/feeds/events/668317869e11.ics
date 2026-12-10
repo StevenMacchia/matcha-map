@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Culture Wave Collective pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:668317869e11@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261209T234902Z
+DTSTART:20261212T160000Z
+DTEND:20261212T200000Z
+SUMMARY:Culture Wave Collective pop-up at Knock Twice Speakeasy
+LOCATION:Knock Twice Speakeasy\, Detroit\, MI
+DESCRIPTION:This is your LAST CHANCE to participate in the most tasteful br
+ unch day party in Metro Detroit!\nMenu: matcha\, lattes\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/668317869e11/
+URL:https://matchamap.app/e/668317869e11/
+GEO:42.544057;-83.382190
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

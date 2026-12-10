@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:mystic moon  ☆  orlando art + vintage markets pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d4698ea2265c@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T014902Z
+DTSTART:20270130T220000Z
+DTEND:20270131T020000Z
+SUMMARY:mystic moon  ☆  orlando art + vintage markets pop-up
+LOCATION:Ivanhoe Park Brew\, 1300 Alden Rd\, Orlando\, FL
+DESCRIPTION:Marilyn’s Vintage Bash is an Old Hollywood-themed night marke
+ t with more than 20 local vendors offering curated vintage and Y2K pieces\
+ , art\, handmade goods\, matcha\, treats and more.\nPrice: free\nMore: htt
+ ps://matchamap.app/e/d4698ea2265c/
+URL:https://matchamap.app/e/d4698ea2265c/
+GEO:28.561680;-81.373307
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

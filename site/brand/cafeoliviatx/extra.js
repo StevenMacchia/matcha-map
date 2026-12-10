@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"cafeoliviatx","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Chef-driven, ingredients first Breakfast, brunch, lunch & happy hour | Dallas, Addison & Plano"});
+mmBrandExtra({"v":1,"brand":"cafeoliviatx","upcoming":[{"id":"372b9129ac1d","day":"Saturday, Dec 12","time":"9 AM","place":"Dallas, TX","url":"/e/372b9129ac1d/","map":"/?event=372b9129ac1d"}],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"Chef-driven, ingredients first Breakfast, brunch, lunch & happy hour | Dallas, Addison & Plano"});

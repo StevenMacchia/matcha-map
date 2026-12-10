@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Market Studios pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5b5ef65e2ca8@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T094902Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Market Studios matcha pop-up at The St.Philips Plaza
+LOCATION:The St.Philips Plaza\, 4280 N Campbell Ave\, Tucson\, AZ
+DESCRIPTION:you don’t want to miss our final matcha pop-ups of the year!!
+  Philips Plaza market. shop local and treat yourself to a purrfect matcha 
+ see you there!!\nDetails not confirmed yet. Check the brand's post before 
+ you go.\nMore: https://matchamap.app/e/5b5ef65e2ca8/
+URL:https://matchamap.app/e/5b5ef65e2ca8/
+GEO:32.285071;-110.942997
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

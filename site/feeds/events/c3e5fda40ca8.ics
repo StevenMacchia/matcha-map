@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Brighton Bazaar: Curated Pop-Up Market Events 🎪 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c3e5fda40ca8@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T054902Z
+DTSTART:20261218T220000Z
+DTEND:20261219T020000Z
+SUMMARY:The Brighton Bazaar: Curated Pop-Up Market Events 🎪 pop-up at Cy
+ clorama
+LOCATION:Cyclorama\, 406 Western Ave\, Boston\, MA
+DESCRIPTION:Last-minute shoppers\, rejoice! For our final market of 2026\, 
+ we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!\n
+ Price: $5\nDetails not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/c3e5fda40ca8/
+URL:https://matchamap.app/e/c3e5fda40ca8/
+GEO:42.362471;-71.140006
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

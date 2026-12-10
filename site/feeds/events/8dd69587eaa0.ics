@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Isshiki Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8dd69587eaa0@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART:20261212T150000Z
+DTEND:20261212T230000Z
+SUMMARY:Flamingo x Isshiki Smooth Legs Cafe
+LOCATION:New York\, NY
+DESCRIPTION:Flamingo and Isshiki present Smooth Legs Cafe\, a one-day colla
+ boration on Grand Street. The menu features the exclusive Ube Cloud Lavend
+ er Matcha and Strawberry Ube Sando\, $5 each.\nMenu: ube\, cloud lavender 
+ matcha\, strawberry\, sando\nPrice: $5–21\nDetails not confirmed yet. Ch
+ eck the brand's post before you go.\nMore: https://matchamap.app/e/8dd6958
+ 7eaa0/
+URL:https://matchamap.app/e/8dd69587eaa0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

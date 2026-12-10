@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Home Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d4e1a2473246@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T094902Z
+DTSTART:20261212T180000Z
+DTEND:20261212T200000Z
+SUMMARY:Home Cafe matcha pop-up at Adelaide
+LOCATION:Altadena\, CA
+DESCRIPTION:excited to announce first public popup hey.kita.social\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/d4e1a2473246/
+URL:https://matchamap.app/e/d4e1a2473246/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Exit Plan pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c13475363c5a@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T014902Z
+DTSTART:20261213T150000Z
+DTEND:20261213T210000Z
+SUMMARY:The Exit Plan pop-up at a ALL DRINKS ICED
+LOCATION:Richmond\, VA
+DESCRIPTION:more sunday fun!!!\nMenu: the classic\, unflavored matcha with 
+ oat milk\, cookies for santa\, sugar cookie syrup topped with vanilla\, co
+ ld foam and festive sprinkles\, feeling toasty\, rasberry almond syrup top
+ ped vanilla\, cold foam and toasted almonds\nDetails not confirmed yet. Ch
+ eck the brand's post before you go.\nMore: https://matchamap.app/e/c134753
+ 63c5a/
+URL:https://matchamap.app/e/c13475363c5a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

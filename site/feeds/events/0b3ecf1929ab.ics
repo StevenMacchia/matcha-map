@@ -8,18 +8,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:0b3ecf1929ab@matchamap-cu7.pages.dev
-DTSTAMP:20261209T191332Z
-LAST-MODIFIED:20261209T191332Z
-DTSTART;VALUE=DATE:20261210
-DTEND;VALUE=DATE:20261211
-SUMMARY:UNLABELED Coffee and Matcha pop-up at Kuns Park
-LOCATION:Kuns Park\, La Verne\, CA
-DESCRIPTION:Catch us at Kuns Park this Thursday through Sunday (12/10–12/
- 13)! Come say hi\, grab your favorites\, and hang out with us in La Verne.
-  See you there!\nLikely\, not fully confirmed.\nMore: https://matchamap.ap
- p/e/0b3ecf1929ab/
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART:20261210T153000Z
+DTEND:20261210T220000Z
+SUMMARY:Unlabeled Coffee at Kuns Park
+LOCATION:Kuns Park\, 1600 Bonita Ave\, La Verne\, CA
+DESCRIPTION:Unlabeled Coffee and Matcha brings its coffee and matcha van to
+  Kuns Park for a daytime public pop-up. Visitors can stop by for drinks an
+ d hang out in the park.\nMore: https://matchamap.app/e/0b3ecf1929ab/
 URL:https://matchamap.app/e/0b3ecf1929ab/
-GEO:34.104221;-117.778071
+GEO:34.103786;-117.778782
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

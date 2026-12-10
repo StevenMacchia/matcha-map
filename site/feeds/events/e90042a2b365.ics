@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boxi Park pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e90042a2b365@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261209T234902Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Boxi Park pop-up at Boxi
+LOCATION:Boxi\, Orlando\, FL
+DESCRIPTION:This weekend\, Boxi goes full Home Alone (Minus the burglars )\
+ nDetails not confirmed yet. Check the brand's post before you go.\nMore: h
+ ttps://matchamap.app/e/e90042a2b365/
+URL:https://matchamap.app/e/e90042a2b365/
+GEO:28.373189;-81.278165
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
