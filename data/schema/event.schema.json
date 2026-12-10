@@ -239,6 +239,17 @@
           "type": "boolean",
           "description": "validated(event) from ingest/lib/validated.js, written on every event by writeEvents (ingest/lib/write.js). Since 2026-12-03 (owner) every event reaches site/data/events.json and the pages, an unvalidated one shown as unconfirmed; only the map's pins (site/data/events-slim.json), the posting kit and the flyers filter on it. Not in required: records written before it lack it until their next write."
         },
+        "signal": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "text",
+            null
+          ],
+          "description": "\"text\" when the item as read (the whole caption, or the listing's text) printed a matcha word (ingest/lib/pipeline.js, 2026-12-10); null when it did not or the record predates the field. keepEvent (ingest/lib/write.js, ingest/lib/popup-signal.js) publishes a Graph or finder event only with this, a matcha word in its kept text, the account's name or bio, or the account on data/popup-allow.json. Not in required."
+        },
         "hold": {
           "type": "string",
           "minLength": 1,
