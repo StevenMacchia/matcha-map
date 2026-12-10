@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-10T10:49:02.640Z",
+ "updated": "2026-12-10T18:35:04.376Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -1795,12 +1795,12 @@
     "instagram": {
      "value": "centralmatcha",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "website": {
      "value": "http://centralmatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -2382,7 +2382,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/cookbookcourtyard",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -3158,7 +3158,7 @@
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "mato": {
      "value": "downtown_dallas",
@@ -6015,7 +6015,7 @@
     "website": {
      "value": "http://drinkmuracha.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "tiktok": {
      "value": "drinkmuracha",
@@ -7542,7 +7542,7 @@
     "website": {
      "value": "https://www.mitchiematcha.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "mato": {
      "value": "mitchie_matcha",
@@ -8251,7 +8251,7 @@
     "instagram": {
      "value": "resident.cha",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -8292,12 +8292,12 @@
     "instagram": {
      "value": "rootedmatchava",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/rootedmatchava",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -8397,7 +8397,7 @@
     "website": {
      "value": "http://www.saintmatchacafe.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -8518,6 +8518,56 @@
     "https://ma.to/venue/sakumatchaco": {
      "status": 404,
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:salusalomarket",
+   "brand": "SALU SALO MARKET",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "salusalomarket",
+     "from": "http://salusalo.webflow.io",
+     "checked": "2026-12-10"
+    },
+    "website": {
+     "value": "http://salusalo.webflow.io",
+     "from": "graph:website",
+     "checked": "2026-12-10"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-10",
+     "where": [
+      "http://salusalo.webflow.io 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-10",
+     "where": [
+      "http://salusalo.webflow.io 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-10",
+     "where": [
+      "https://ma.to/venue/salusalomarket 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/salusalomarket": {
+     "status": 404,
+     "checked": "2026-12-10"
+    },
+    "http://salusalo.webflow.io": {
+     "status": 200,
+     "checked": "2026-12-10"
     }
    }
   },
@@ -8913,7 +8963,7 @@
     "instagram": {
      "value": "thematchamode",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -9493,12 +9543,12 @@
     "instagram": {
      "value": "yelpbayarea",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -13258,7 +13308,7 @@
     "website": {
      "value": "https://www.jiarencafe.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     },
     "mato": {
      "value": "moodymatcharitual",
@@ -15256,6 +15306,46 @@
    }
   },
   {
+   "id": "saturdaydumplingco",
+   "brand": "Saturdaydumpling Co",
+   "source_id": "saturdaydumplingco",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "saturdaydumplingco",
+     "from": "https://ma.to/venue/saturdaydumplingco",
+     "checked": "2026-12-10"
+    },
+    "mato": {
+     "value": "saturdaydumplingco",
+     "from": "https://ma.to/venue/saturdaydumplingco",
+     "checked": "2026-12-10"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-10",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-10",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/saturdaydumplingco": {
+     "status": 200,
+     "checked": "2026-12-10"
+    }
+   }
+  },
+  {
    "id": "searchinghighwithlo",
    "brand": "Lauren Washington | Food+Travel Creator",
    "source_id": "searchinghighwithlo",
@@ -15315,7 +15405,7 @@
     "website": {
      "value": "http://seasonscoffeeroasters.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-10"
     }
    },
    "misses": {
@@ -18033,5 +18123,5 @@
    }
   }
  ],
- "read_at": "2026-12-10T10:49:02.640Z"
+ "read_at": "2026-12-10T18:35:04.376Z"
 }

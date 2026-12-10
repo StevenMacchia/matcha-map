@@ -1,0 +1,736 @@
+{
+  "date": "2026-12-11",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Texas",
+      "tag": "Today",
+      "date": "2026-12-11",
+      "city": "San Antonio",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/san-antonio/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchasanantonio",
+        "#sanantoniofood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "Today in Texas: Snoopy, Mira Matcha; Sunset Bazaar.\n\nMore matcha in Texas: https://matchamap.app/city/tx/san-antonio/\n\n#matcha #matchapopup #matchamap #matchasanantonio #sanantoniofood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "f1a6d82bed18",
+            "brand": "Snoopy",
+            "kind": "popup",
+            "sub": "12 pm to 7 pm",
+            "drinks": [
+              "cake",
+              "latte"
+            ]
+          },
+          {
+            "id": "735a0581f5ec",
+            "brand": "Mira Matcha",
+            "kind": "cafe",
+            "sub": "10 am to 2 pm",
+            "drinks": []
+          },
+          {
+            "id": "b18be6e0ce94",
+            "brand": "Sunset Bazaar",
+            "kind": "popup",
+            "sub": "5 pm to 8 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Snoopy, Mira Matcha",
+          "Sunset Bazaar"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-texas",
+      "style": "pastel",
+      "image_url": "https://matchamap.app/social/2026-12-11/01-story-location-texas.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in San Antonio",
+      "tag": "Today",
+      "date": "2026-12-11",
+      "city": "San Antonio",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/san-antonio/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchasanantonio",
+        "#sanantoniofood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Today in San Antonio: 2 matcha pop-ups.\n\nSnoopy, 12 pm to 7 pm, MothMilk\nMira Matcha, 10 am to 2 pm, at @sipmiramatcha\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in San Antonio on the map: https://matchamap.app/city/tx/san-antonio/\n\n#matcha #matchapopup #matchamap #matchasanantonio #sanantoniofood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [
+        "sipmiramatcha"
+      ],
+      "brands": [
+        "snoopy",
+        "miramatcha"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "f1a6d82bed18",
+            "brand": "Snoopy",
+            "kind": "popup",
+            "sub": "12 pm to 7 pm",
+            "drinks": [
+              "cake",
+              "latte"
+            ]
+          },
+          {
+            "id": "735a0581f5ec",
+            "brand": "Mira Matcha",
+            "kind": "cafe",
+            "sub": "10 am to 2 pm",
+            "drinks": []
+          },
+          {
+            "id": "b18be6e0ce94",
+            "brand": "Sunset Bazaar",
+            "kind": "popup",
+            "sub": "5 pm to 8 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Snoopy, Mira Matcha",
+          "Sunset Bazaar"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "f1a6d82bed18",
+          "brand": "Snoopy",
+          "handle": null,
+          "venue": "MothMilk",
+          "venueHandle": null,
+          "address": "8647 Wurzbach Rd",
+          "city": "San Antonio",
+          "state": "TX",
+          "day": "2026-12-11",
+          "time": "12 pm to 7 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "cake",
+                "plain": false
+              },
+              {
+                "name": "latte",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "cake",
+            "latte"
+          ],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "735a0581f5ec",
+          "brand": "Mira Matcha",
+          "handle": null,
+          "venue": "",
+          "venueHandle": "sipmiramatcha",
+          "address": "",
+          "city": "San Antonio",
+          "state": "TX",
+          "day": "2026-12-11",
+          "time": "10 am to 2 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "cafe"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-san-antonio",
+      "style": "pastel",
+      "image_url": "https://matchamap.app/social/2026-12-11/02-story-today-san-antonio.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "09:00",
+      "title": "Today in Houston",
+      "tag": "Today",
+      "date": "2026-12-11",
+      "city": "Houston",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/houston/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchahouston",
+        "#houstonfood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in Houston. Sunset Bazaar (@the_sunset_bazaar) is popping up at 16511 Diana Ln, Houston, TX, today, Friday, December 11, 5 pm to 8 pm.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Houston on the map: https://matchamap.app/city/tx/houston/\n\n#matcha #matchapopup #matchamap #matchahouston #houstonfood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [
+        "the_sunset_bazaar"
+      ],
+      "brands": [
+        "the_sunset_bazaar"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "f1a6d82bed18",
+            "brand": "Snoopy",
+            "kind": "popup",
+            "sub": "12 pm to 7 pm",
+            "drinks": [
+              "cake",
+              "latte"
+            ]
+          },
+          {
+            "id": "735a0581f5ec",
+            "brand": "Mira Matcha",
+            "kind": "cafe",
+            "sub": "10 am to 2 pm",
+            "drinks": []
+          },
+          {
+            "id": "b18be6e0ce94",
+            "brand": "Sunset Bazaar",
+            "kind": "popup",
+            "sub": "5 pm to 8 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Snoopy, Mira Matcha",
+          "Sunset Bazaar"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "b18be6e0ce94",
+          "brand": "Sunset Bazaar",
+          "handle": "the_sunset_bazaar",
+          "venue": "",
+          "venueHandle": null,
+          "address": "16511 Diana Ln",
+          "city": "Houston",
+          "state": "TX",
+          "day": "2026-12-11",
+          "time": "5 pm to 8 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "03",
+      "name": "03-story-today-houston",
+      "style": "pastel",
+      "image_url": "https://matchamap.app/social/2026-12-11/03-story-today-houston.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Sweet Garden Japanese Cheesecake",
+      "tag": "Featured shop",
+      "date": "2026-12-11",
+      "city": "Las Vegas",
+      "state": "NV",
+      "region": null,
+      "link": "https://matchamap.app/city/nv/las-vegas/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchalasvegas",
+        "#lasvegasfood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Featured: Sweet Garden Japanese Cheesecake (@sweetgarden_japanesecheesecake) in Las Vegas, NV. 9730 W. Tropicana Ave # 130.\n\nWhat they pour: Double Fromage Cheesecake Matcha, Ceremonial Matcha Milk Tea, Premium Strawberry Matcha, Japanese Matcha Genmaicha, Matcha Cheese Latte, and 6 more.\n\nFind it and more matcha spots in Las Vegas: https://matchamap.app/city/nv/las-vegas/\n\n#matcha #matchapopup #matchamap #matchalasvegas #lasvegasfood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [
+        {
+          "username": "sweetgarden_japanesecheesecake",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "sweetgarden_japanesecheesecake"
+      ],
+      "brands": [
+        "sweetgarden_japanesecheesecake"
+      ],
+      "shopId": "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-aab879",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "NV/las-vegas",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-aab879",
+        "name": "Sweet Garden Japanese Cheesecake",
+        "handle": "sweetgarden_japanesecheesecake",
+        "city": "Las Vegas",
+        "state": "NV",
+        "address": "9730 W. Tropicana Ave # 130",
+        "drinks": [
+          "Double Fromage Cheesecake Matcha",
+          "Ceremonial Matcha Milk Tea",
+          "Premium Strawberry Matcha",
+          "Japanese Matcha Genmaicha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Double Fromage Cheesecake Matcha",
+              "plain": false
+            },
+            {
+              "name": "Ceremonial Matcha Milk Tea",
+              "plain": false
+            },
+            {
+              "name": "Premium Strawberry Matcha",
+              "plain": false
+            },
+            {
+              "name": "Japanese Matcha Genmaicha",
+              "plain": false
+            },
+            {
+              "name": "Matcha Cheese Latte",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-25"
+      },
+      "n": "04",
+      "name": "04-feed-featured-shop-sweet-garden-japanese-cheesecake",
+      "style": "sticker",
+      "image_url": "https://matchamap.app/social/2026-12-11/04-feed-featured-shop-sweet-garden-japanese-cheesecake.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in Virginia",
+      "tag": "New on the map",
+      "date": "2026-12-11",
+      "city": "Falls Church",
+      "state": "VA",
+      "region": null,
+      "link": "https://matchamap.app/city/va/falls-church/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchafallschurch",
+        "#fallschurchfood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "New in Virginia: TeaDM Plus.\n\nMore matcha in Virginia: https://matchamap.app/city/va/falls-church/\n\n#matcha #matchapopup #matchamap #matchafallschurch #fallschurchfood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:VA",
+        "rows": [
+          {
+            "id": "brand:web-teadm-plus-va-falls-church-6779-wilson-blvd-0baa60",
+            "brand": "TeaDM Plus",
+            "kind": "cafe",
+            "sub": "Falls Church, VA",
+            "drinks": [
+              "Matcha",
+              "Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Virginia",
+        "title": "New in Virginia",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "TeaDM Plus"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "05",
+      "name": "05-story-location-virginia",
+      "style": "confetti",
+      "image_url": "https://matchamap.app/social/2026-12-11/05-story-location-virginia.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "TeaDM Plus",
+      "tag": "New on the map",
+      "date": "2026-12-11",
+      "city": "Falls Church",
+      "state": "VA",
+      "region": null,
+      "link": "https://matchamap.app/city/va/falls-church/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchafallschurch",
+        "#fallschurchfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New on the map: TeaDM Plus (@teadmeastcoast) in Falls Church, VA. 6779 Wilson Blvd.\n\nMatcha on the menu: Matcha 6, Matcha, Matcha Latte, Kyoto Matcha.\n\nFind it and more matcha spots in Falls Church: https://matchamap.app/city/va/falls-church/\n\n#matcha #matchapopup #matchamap #matchafallschurch #fallschurchfood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "teadmeastcoast"
+      ],
+      "brands": [
+        "teadmeastcoast"
+      ],
+      "shopId": "brand:web-teadm-plus-va-falls-church-6779-wilson-blvd-0baa60",
+      "group": {
+        "key": "s:VA",
+        "rows": [
+          {
+            "id": "brand:web-teadm-plus-va-falls-church-6779-wilson-blvd-0baa60",
+            "brand": "TeaDM Plus",
+            "kind": "cafe",
+            "sub": "Falls Church, VA",
+            "drinks": [
+              "Matcha",
+              "Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Virginia",
+        "title": "New in Virginia",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "TeaDM Plus"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-teadm-plus-va-falls-church-6779-wilson-blvd-0baa60",
+        "name": "TeaDM Plus",
+        "handle": "teadmeastcoast",
+        "city": "Falls Church",
+        "state": "VA",
+        "address": "6779 Wilson Blvd",
+        "drinks": [
+          "Matcha 6",
+          "Matcha",
+          "Matcha Latte",
+          "Kyoto Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Kyoto Matcha",
+              "plain": false
+            },
+            {
+              "name": "Mango Matcha",
+              "plain": false
+            },
+            {
+              "name": "Banana Matcha",
+              "plain": false
+            }
+          ],
+          "more": 5
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "06",
+      "name": "06-story-shop-teadm-plus",
+      "style": "confetti",
+      "image_url": "https://matchamap.app/social/2026-12-11/06-story-shop-teadm-plus.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "weekend",
+      "time": "13:00",
+      "title": "This weekend in Seattle",
+      "tag": "This weekend",
+      "date": "2026-12-11",
+      "city": "Seattle",
+      "state": "WA",
+      "region": null,
+      "link": "https://matchamap.app/city/wa/seattle/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaseattle",
+        "#seattlefood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "This weekend in Seattle: 4 matcha pop-ups.\n\nStandard Matcha (@standardmatcha), Friday 5 pm to 10 pm, Goodnight Goose\nCupids Matcha, Saturday 11 am to 4 pm, Magnuson Park Hangar 30\nTsukime Matcha Bar (@tsukimematcha), Saturday 12 pm to 1 pm, Occidental Square Flea (Occidental Square)\nFrolic Cafe (@frolic.cafe), Saturday from 10 am, Pipe & Row\nand 1 more on the map\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Seattle on the map: https://matchamap.app/city/wa/seattle/\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #cafehopping #localeats\n",
+      "user_tags": [
+        {
+          "username": "standardmatcha",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "username": "tsukimematcha",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "username": "frolic.cafe",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "standardmatcha",
+        "tsukimematcha",
+        "frolic.cafe"
+      ],
+      "brands": [
+        "standardmatcha",
+        "cupidsmatcha",
+        "tsukimematcha",
+        "frolic.cafe"
+      ],
+      "shopId": null,
+      "group": null,
+      "role": null,
+      "why": "weekend roundup",
+      "metro": null,
+      "events": [
+        {
+          "id": "1a47bced8a36",
+          "brand": "Standard Matcha",
+          "handle": "standardmatcha",
+          "venue": "Goodnight Goose",
+          "venueHandle": null,
+          "address": "",
+          "city": "Seattle",
+          "state": "WA",
+          "day": "2026-12-11",
+          "time": "5 pm to 10 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "matcha",
+                "plain": false
+              },
+              {
+                "name": "hojicha",
+                "plain": false
+              },
+              {
+                "name": "espresso",
+                "plain": false
+              },
+              {
+                "name": "ice cream by myfavoriteicecreamco",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "affogato",
+            "matcha",
+            "hojicha",
+            "espresso"
+          ],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "2def9ec54173",
+          "brand": "Cupids Matcha",
+          "handle": null,
+          "venue": "Magnuson Park Hangar 30",
+          "venueHandle": null,
+          "address": "",
+          "city": "Seattle",
+          "state": "WA",
+          "day": "2026-12-12",
+          "time": "11 am to 4 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "0ee8a18059de",
+          "brand": "Tsukime Matcha Bar",
+          "handle": "tsukimematcha",
+          "venue": "Occidental Square Flea (Occidental Square)",
+          "venueHandle": null,
+          "address": "117 S Washington St, Seattle, WA 98104",
+          "city": "Seattle",
+          "state": "WA",
+          "day": "2026-12-12",
+          "time": "12 pm to 1 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "976646e44f86",
+          "brand": "Frolic Cafe",
+          "handle": "frolic.cafe",
+          "venue": "Pipe & Row",
+          "venueHandle": null,
+          "address": "",
+          "city": "Seattle",
+          "state": "WA",
+          "day": "2026-12-12",
+          "time": "From 10 am",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 1,
+      "shop": null,
+      "n": "07",
+      "name": "07-feed-weekend-seattle",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-11/07-feed-weekend-seattle.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "cupidsmatcha",
+      "daylight.matcha",
+      "frolic.cafe",
+      "miramatcha",
+      "snoopy",
+      "standardmatcha",
+      "sweetgarden_japanesecheesecake",
+      "teadmeastcoast",
+      "the_sunset_bazaar",
+      "tsukimematcha"
+    ],
+    "shops": [
+      "brand:web-teadm-plus-va-falls-church-6779-wilson-blvd-0baa60",
+      "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-aab879"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "sticker",
+        "diner"
+      ],
+      "story": [
+        "pastel",
+        "confetti"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-aab879",
+      "metro": "NV/las-vegas",
+      "city": null
+    }
+  }
+}

@@ -601,5 +601,44 @@
         "diner"
       ]
     }
+  },
+  "2026-12-11": {
+    "brands": [
+      "cupidsmatcha",
+      "daylight.matcha",
+      "frolic.cafe",
+      "miramatcha",
+      "snoopy",
+      "standardmatcha",
+      "sweetgarden_japanesecheesecake",
+      "teadmeastcoast",
+      "the_sunset_bazaar",
+      "tsukimematcha"
+    ],
+    "shops": [
+      "brand:web-teadm-plus-va-falls-church-6779-wilson-blvd-0baa60",
+      "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-aab879"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-sweet-garden-japanese-cheesecake-nv-las-vegas-aab879",
+      "metro": "NV/las-vegas",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "sticker",
+        "diner"
+      ],
+      "story": [
+        "pastel",
+        "confetti"
+      ]
+    }
   }
 }

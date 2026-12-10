@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kyru pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:684313822e3c@matchamap-cu7.pages.dev
+DTSTAMP:20261210T185253Z
+LAST-MODIFIED:20261210T184259Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Kyru at Vintage Vintage Vintage
+LOCATION:Washington\, DC
+DESCRIPTION:Kyru\, a Virginia-based specialty café concept\, hosts a pop-u
+ p at Vintage Vintage Vintage DC on January 2. Café drinks are served duri
+ ng the visit.\nDetails not confirmed yet. Check the brand's post before yo
+ u go.\nMore: https://matchamap.app/e/684313822e3c/
+URL:https://matchamap.app/e/684313822e3c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

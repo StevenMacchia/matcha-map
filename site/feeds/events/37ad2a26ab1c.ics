@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Girlnextdoorflea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:37ad2a26ab1c@matchamap-cu7.pages.dev
+DTSTAMP:20261210T185253Z
+LAST-MODIFIED:20261210T183602Z
+DTSTART:20261212T160000Z
+DTEND:20261212T210000Z
+SUMMARY:Cinderella’s Vintage Castle
+LOCATION:The Sanctuary on Neil\, 618 Neil Ave\, Columbus\, OH
+DESCRIPTION:Girl Next Door Flea transforms The Sanctuary on Neil into Cinde
+ rella’s Vintage Castle.\nPrice: $5–10\nMore: https://matchamap.app/e/3
+ 7ad2a26ab1c/
+URL:https://matchamap.app/e/37ad2a26ab1c/
+GEO:39.974260;-83.010395
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
