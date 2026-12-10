@@ -499,16 +499,44 @@ export function shopLd(s) {
 // A page with no upcoming pop-up that earns its index on shops (three or more verified, rule 1) says what it has: its title, H1, lead and
 // description name the shops instead of the pop-up it lacks. names: the shops' names nearest first, chain cafés left out, each once.
 export const shopOnly = (ups, shops) => !ups && shops >= SEO_RULE.shops;
-export function shopsSentence(label, n, names, k = 3) {
-  const list = names.slice(0, k);
-  if (!list.length) return `${plural(n, "matcha shop")} ${n === 1 ? "is" : "are"} listed near ${label}.`;
-  return list.length >= n ? `${plural(n, "matcha shop")} near ${label}: ${andList(list)}.` : `${plural(n, "matcha shop")} near ${label}, including ${andList(list)}.`;
-}
-export function shopOnlyDesc(label, n, names) {
-  for (let k = 3; k >= 0; k--) { const s = `${shopsSentence(label, n, names, k)} Pop-ups appear here when a brand posts one.`; if (s.length <= 158 || k === 0) return clip(s, 158); }
-}
-export const shopOnlyTitle = (label) => `Matcha shops near ${label}: hours and pop-ups`;
 export const shopNamesOf = (sh) => [...new Set(sh.filter((r) => String(r.s.tier || "") === "shop" || !r.s.chain).map((r) => String(r.s.name || "").trim()).filter(Boolean))];
+// Neighbouring city pages listed the same shops (2026-12-10, audit item 3: 653 pairs of indexable pages had identical shop lists). A
+// page now tells its own shops from its neighbours': in the city when the shop's own town is the city or it sits within IN_TOWN_KM,
+// nearby for the rest within 25 km. Counts, data-seo and the index rule still read every shop within 25 km.
+export const IN_TOWN_KM = 5;
+export function splitShops(c, sh) {
+  const isIn = (r) => (r.s.state === c.state && norm(r.s.city) === norm(c.name)) || r.km <= IN_TOWN_KM;
+  return { inTown: sh.filter(isIn), near: sh.filter((r) => !isIn(r)) };
+}
+// "Green Cup in Mesa": a nearby shop with its own town when the row has one
+const shopTownsOf = (c, rows) => [...new Set(rows.filter((r) => String(r.s.tier || "") === "shop" || !r.s.chain).map((r) => { const n = String(r.s.name || "").trim(), t = String(r.s.city || "").trim(); return n && (t && norm(t) !== norm(c.name) ? `${n} in ${t}` : n); }).filter(Boolean))];
+// "3 matcha shops in Gilbert, AZ: A, B and C. 9 more are within 15 miles." or, with none in the city itself, "No matcha shop is listed in
+// Chandler itself; 4 matcha shops are within 15 miles, including A in Mesa and B in Gilbert."
+export function shopsSentence(c, label, shIn, shNear, k = 3) {
+  const nIn = shIn.length, nNear = shNear.length, is = (n) => (n === 1 ? "is" : "are");
+  if (nIn) {
+    const list = shopNamesOf(shIn).slice(0, k);
+    const head = !list.length ? `${plural(nIn, "matcha shop")} ${is(nIn)} listed in ${label}.` : list.length >= nIn ? `${plural(nIn, "matcha shop")} in ${label}: ${andList(list)}.` : `${plural(nIn, "matcha shop")} in ${label}, including ${andList(list)}.`;
+    return nNear ? `${head} ${nNear} more ${is(nNear)} within ${NEAR_MI} miles.` : head;
+  }
+  const named = shopTownsOf(c, shNear).slice(0, k);
+  return `No matcha shop is listed in ${c.name} itself; ${plural(nNear, "matcha shop")} ${is(nNear)} within ${NEAR_MI} miles${!named.length ? "" : named.length >= nNear ? `: ${andList(named)}` : `, including ${andList(named)}`}.`;
+}
+export function shopOnlyDesc(c, label, shIn, shNear) {
+  for (let k = 3; k >= 0; k--) { const s = `${shopsSentence(c, label, shIn, shNear, k)} Pop-ups appear here when a brand posts one.`; if (s.length <= 158 || k === 0) return clip(s, 158); }
+}
+export const shopWord = (nIn) => `Matcha shops ${nIn ? "in" : "near"}`;
+export const shopOnlyTitle = (label, nIn) => `${shopWord(nIn)} ${label}: hours and pop-ups`;
+// The one sentence under the lead of a page with shops and no pop-up, from its own rows and its state: the towns its nearby shops are in,
+// and how many cities of the state list a shop. stateShops: cities of the state with at least one shop within 25 km.
+export function shopsIntro(c, shNear, stateShops) {
+  const towns = new Map();
+  for (const r of shNear) { const t = String(r.s.city || "").trim(); if (t && norm(t) !== norm(c.name)) towns.set(t, (towns.get(t) || 0) + 1); }
+  const top = [...towns].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3).map(([t, n]) => `${t} (${n})`);
+  const st = STATE_NAMES[c.state] || c.state;
+  const tail = stateShops > 1 ? `${c.name} is one of ${stateShops} cities in ${st} with a matcha shop listed.` : `${c.name} is the only city in ${st} with a matcha shop listed.`;
+  return top.length ? `The nearby shops are in ${andList(top)}; ${tail}` : tail;
+}
 
 // ---- city copy: lead, FAQ ----
 // f: { ups, shops, brands, nearest: { it, km } | null }  (counts, and the nearest pop-up outside the city's own)
@@ -520,9 +548,9 @@ export function cityLead(c, f) {
     if (f.brands) rest.push(plural(f.brands, "brand") + " based here");
     return `${plural(f.ups, "upcoming matcha pop-up")} in ${label}${rest.length ? ", " + andList(rest) : ""}, updated ${UPDATED}.`;
   }
-  if (shopOnly(f.ups, f.shops) && f.shopNames) { // SEO 2026-12-10: the shops first
+  if (shopOnly(f.ups, f.shops) && f.shIn) { // SEO 2026-12-10: the shops first, its own before its neighbours'
     const e = f.nearest && f.nearest.km <= NEARBY_KM ? f.nearest.it.e : null;
-    return `${shopsSentence(label, f.shops, f.shopNames)} ${e ? `No pop-up is listed here right now. The nearest is in ${[e.city, e.state].filter(Boolean).join(", ")}, ${miText(f.nearest.km)} away (${f.nearest.it.brand}, ${shortDayOf(e, c.tz)}).` : `No pop-up is listed within ${NEARBY_MI} miles right now.`}`;
+    return `${shopsSentence(c, label, f.shIn, f.shNear)} ${e ? `No pop-up is listed here right now. The nearest is in ${[e.city, e.state].filter(Boolean).join(", ")}, ${miText(f.nearest.km)} away (${f.nearest.it.brand}, ${shortDayOf(e, c.tz)}).` : `No pop-up is listed within ${NEARBY_MI} miles right now.`}`;
   }
   if (f.nearest && f.nearest.km <= NEARBY_KM) {
     const e = f.nearest.it.e;
@@ -592,8 +620,8 @@ function weekendBlock(c, wk, win) {
   return `<section class="pg-wk"><h2>This weekend in ${esc(c.name)}</h2>\n<p>${esc(plural(wk.length, "matcha pop-up"))} ${wk.length === 1 ? "is" : "are"} listed for ${WIN}: ${esc(names)}${wk.length > 3 ? " and more" : ""}. <a href="/weekend/${esc(c.slug)}-${c.state.toLowerCase()}/">See this weekend in ${esc(c.name)}</a></p></section>\n`;
 }
 
-function shopsSection(c, sh, moreShops = "") {
-  const shown = sh.slice(0, NEARBY_MAX);
+function shopsSection(c, sh, moreShops = "", inSet = null) {
+  const all = sh.slice(0, NEARBY_MAX), shown = inSet ? all.filter((r) => inSet.has(r)) : all, near = inSet ? all.filter((r) => !inSet.has(r)) : []; // SEO 2026-12-10
   const li = ({ s, km: dd }) => {
     const w = safeUrl(s.website);
     const rules = parseOpeningHours(s.opening_hours);
@@ -603,6 +631,7 @@ function shopsSection(c, sh, moreShops = "") {
   // one group per tier value as it appears in the rows; rows with no tier go last under "Other"
   const tiers = [...new Set(shown.map(({ s }) => String(s.tier || "")))].sort((p, q) => (p === "") - (q === "") || p.localeCompare(q));
   const groups = tiers.map((t) => `<h3 class="pg-day">${esc(t ? t.charAt(0).toUpperCase() + t.slice(1) : "Other")}</h3>\n<ul class="pg-list pg-shops">\n${shown.filter(({ s }) => String(s.tier || "") === t).map(li).join("\n")}\n</ul>`);
+  if (near.length) groups.push(`<h3 class="pg-day">Nearby</h3>\n<ul class="pg-list pg-shops">\n${near.map(li).join("\n")}\n</ul>`); // SEO 2026-12-10: the neighbours' shops after the city's own
   return `<section><h2>Matcha cafes and shops in ${esc(c.name)}</h2>\n${groups.join("\n")}${moreShops ? "\n" + moreShops : sh.length > NEARBY_MAX ? `<p class="pg-dim">The nearest ${NEARBY_MAX} of ${sh.length}.</p>` : ""}</section>\n`;
 }
 
@@ -653,21 +682,24 @@ export function editorialHelpers(d, drinks = new Map()) {
 /// One city page: { html, lastDay, secs, win }. The date text is the UPDATED token and the weekend window the WIN token until buildSite
 // hashes the page. secs: the page's sections as text, hashed apart so the gate can say which one moved (docs/SEO-RULES.md, rule 2).
 function cityPage(c, x) {
-  const { d, ups, sh, home, nearby, nearest, near3, indexable, label, counts } = x;
+  const { d, ups, sh: shByKm, home, nearby, nearest, near3, indexable, label, counts } = x;
+  // SEO 2026-12-10: the shops in the city first, then the nearby ones (splitShops); every count still reads all of them
+  const { inTown: shIn, near: shNear } = splitShops(c, shByKm), sh = [...shIn, ...shNear], inSet = new Set(shIn);
+  const introText = ups.length ? cityIntro(c, ups, c.tz) : sh.length ? shopsIntro(c, shNear, x.stateShops || 0) : "";
   const key = `${c.slug}-${c.state.toLowerCase()}`;
   const today = dayKey(x.nowMs, c.tz), win = weekendWindow(x.nowMs, c.tz);
   const wk = ups.filter((it) => it.e.id && inWindow(it.e, win.keys, c.tz));
-  const shopNames = shopNamesOf(sh), only = shopOnly(ups.length, sh.length); // SEO 2026-12-10
-  const lead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest, shopNames });
-  const faq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest, shops: sh.length, firstShop: sh[0] && sh[0].s.name, nearbyN: x.nearbyTotal, brands: home.length, near3, indexable });
+  const only = shopOnly(ups.length, sh.length); // SEO 2026-12-10
+  const lead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest, shIn, shNear });
+  const faq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest, shops: sh.length, firstShop: shByKm[0] && shByKm[0].s.name, nearbyN: x.nearbyTotal, brands: home.length, near3, indexable });
   const credited = new Map();
   const secs = { lead: "", events: "", shops: "", brands: "", nearby: "", faq: "", rest: "" };
   const add = (k, html) => { secs[k] += html; };
   const crumb = crumbHtml([["Matcha Map", "/"], [STATE_NAMES[c.state] || c.state, "/" + stateHref(c.state)]], label);
   add("lead", `${crumb}
-<h1>${only ? "Matcha shops near" : "Matcha pop-ups in"} ${esc(label)}</h1>
+<h1>${only ? shopWord(shIn.length) : "Matcha pop-ups in"} ${esc(label)}</h1>
 <p class="pg-lead">${esc(lead)}</p>
-${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}<p class="pg-sub" data-boiler>${indexable && !ups.length ? `Updated ${UPDATED}. ` : ""}${mapLink("city=" + key, "Open " + c.name + " on the map")}</p>
+${introText ? `<p class="pg-intro">${esc(introText)}</p>\n` : ""}<p class="pg-sub" data-boiler>${indexable && !ups.length ? `Updated ${UPDATED}. ` : ""}${mapLink("city=" + key, "Open " + c.name + " on the map")}</p>
 `);
   if (!ups.length) add("lead", `<p class="pg-dim" data-boiler>Dates come from each brand's own posts, so check the post before you go.</p>\n`);
   const weekendHtml = wk.length ? weekendBlock(c, wk, win) : "";
@@ -688,7 +720,7 @@ ${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}
   const EH = x.H || editorialHelpers(d);
   const pool = sh.filter(notChain), top = sh.length > NEARBY_MAX ? pool.slice(0, NEARBY_MAX) : pool;
   const moreShops = pool.length > top.length ? moreShopsHtml(EH, { c, key }, pool.slice(top.length), sh.length - pool.length) : "";
-  if (sh.length) add("shops", shopsSection(c, sh, moreShops));
+  if (sh.length) add("shops", shopsSection(c, sh, moreShops, inSet));
   if (home.length) {
     let b = `<section><h2>Brands based in ${esc(c.name)}</h2>\n<ul class="pg-chips">\n`;
     for (const h of home) { credited.set(h.name, h.slug); b += `<li>${h.picture && indexable ? `<img src="${esc(h.picture)}" alt="" width="32" height="32" loading="lazy"> ` : ""}<a href="/brand/${esc(h.slug)}/">${esc(h.name)}</a>${h.instagram ? ` <a class="pg-dim" href="https://www.instagram.com/${esc(h.instagram)}/" rel="noopener">@${esc(h.instagram)}</a>` : ""}${followersText(h.followers) ? ` <span class="pg-dim">${followersText(h.followers)}</span>` : ""}</li>\n`; }
@@ -709,8 +741,8 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   if (indexable) add("rest", howHtml);
   const body = Object.values(secs).join("");
 
-  const title = only ? shopOnlyTitle(label) : `Matcha pop-ups in ${label}: this weekend and upcoming`;
-  const desc = only ? shopOnlyDesc(label, sh.length, shopNames) : clip(lead.replace(UPDATED, x.updatedText), 158).replace(x.updatedText, UPDATED);
+  const title = only ? shopOnlyTitle(label, shIn.length) : `Matcha pop-ups in ${label}: this weekend and upcoming`;
+  const desc = only ? shopOnlyDesc(c, label, shIn, shNear) : clip(lead.replace(UPDATED, x.updatedText), 158).replace(x.updatedText, UPDATED);
   const canonical = `${SITE_URL}/${cityPath(c)}`;
   const ld = [crumbLd([["Matcha Map", SITE_URL + "/"], [STATE_NAMES[c.state] || c.state, `${SITE_URL}/${stateHref(c.state)}`], [label, canonical]])];
   // Standalone Event blocks carry an image, same fallback as the ItemList below: photo, drawn art, then the site card.
@@ -723,7 +755,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
     const ev = eventLd(it.e, evCtx(it));
     return { "@type": "ListItem", position: i + 1, item: { ...ev, url: `${SITE_URL}/e/${it.e.id}/`, location: { ...ev.location, address: { "@type": "PostalAddress", addressLocality: c.name, addressRegion: c.state } } } };
   }) });
-  for (const { s } of sh.slice(0, NEARBY_MAX)) { const l = shopLd(s); if (l) ld.push({ "@context": "https://schema.org", ...l }); }
+  for (const { s } of shIn.slice(0, NEARBY_MAX)) { const l = shopLd(s); if (l) ld.push({ "@context": "https://schema.org", ...l }); } // SEO 2026-12-10: the city's own shops only
   if (indexable) ld.push(faqLd(faq)); // a noindex page keeps the questions on the page and drops the markup, to stay under 6 KB
   const ogKey = `city-${key}`;
   const image = d.cityOg && d.cityOg.has(ogKey) ? `${SITE_URL}/og/${ogKey}.png` : undefined;
@@ -732,7 +764,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const v2 = cityBodyEditorial(EH, { h1k: only ? "Matcha shops near" : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    const v2 = cityBodyEditorial(EH, { inSet, h1k: only ? shopWord(shIn.length) : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: introText, indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
@@ -740,8 +772,8 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   // based here with their pictures, its label and index state, and the lead and questions as they read with the neighbours set aside
   // (no nearest pop-up elsewhere, no count within 40 miles). A reshuffle of the Nearby list, the nearest pop-up in another town, a
   // count of pop-ups within 40 miles or a brand's follower count changes the page and leaves its lastmod where it was.
-  const neutralLead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest: null, shopNames });
-  const neutralFaq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest: null, shops: sh.length, firstShop: sh[0] && sh[0].s.name, nearbyN: 0, brands: home.length, near3, indexable });
+  const neutralLead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest: null, shIn, shNear });
+  const neutralFaq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest: null, shops: sh.length, firstShop: shByKm[0] && shByKm[0].s.name, nearbyN: 0, brands: home.length, near3, indexable });
   const own = subHash(unsign(JSON.stringify([label, indexable, neutralLead, neutralFaq, secs.events, secs.shops, secs.brands.replace(FOLLOWERS_SPAN, "")])));
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys), own };
 }
@@ -921,6 +953,8 @@ export function buildSite(d) {
     if (!homeBrands.has(k)) homeBrands.set(k, []);
     homeBrands.get(k).push(b);
   }
+  const stateShopCities = new Map(); // SEO 2026-12-10: how many cities of each state have a shop within 25 km (shopsIntro)
+  for (const c of cities) if (nearShops.has(cityKey(c))) stateShopCities.set(c.state, (stateShopCities.get(c.state) || 0) + 1);
   const shopsByState = new Map();
   for (const s of shops) if (s.state) shopsByState.set(s.state, (shopsByState.get(s.state) || 0) + 1);
 
@@ -1003,7 +1037,7 @@ export function buildSite(d) {
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
+    const pg = cityPage(c, { stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }

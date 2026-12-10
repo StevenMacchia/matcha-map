@@ -61,10 +61,10 @@ test("shop-only city pages: title, H1, description and lead name the shops, not 
     const h = buildSite({ ...data([], { shops: SHOPS3 }), v2 }).files.get("city/nc/shopburg/index.html");
     assert.doesNotMatch(h, /name="robots" content="noindex/);
     const x = headOf(h);
-    assert.match(x.title, /^Matcha shops near Shopburg, NC: hours and pop-ups$/);
-    assert.match(x.h1, /Matcha shops near\s+Shopburg, NC/);
-    assert.match(x.desc, /^3 matcha shops near Shopburg, NC: Green Cup, Whisk Room and Leaf House\. Pop-ups appear here when a brand posts one\.$/);
-    assert.match(x.lead, /^3 matcha shops near Shopburg, NC: /);
+    assert.match(x.title, /^Matcha shops in Shopburg, NC: hours and pop-ups$/);
+    assert.match(x.h1, /Matcha shops in\s+Shopburg, NC/);
+    assert.match(x.desc, /^3 matcha shops in Shopburg, NC: Green Cup, Whisk Room and Leaf House\. Pop-ups appear here when a brand posts one\.$/);
+    assert.match(x.lead, /^3 matcha shops in Shopburg, NC: /);
     assert.ok(x.desc.length <= 158);
   }
   // a page with a pop-up keeps the pop-up title
@@ -131,4 +131,23 @@ test("share images: no page built from today's data points og:image or twitter:i
   const walk = (d) => { if (!fs.existsSync(d)) return; for (const x of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, x.name); if (x.isDirectory()) walk(f); else if (x.name === "index.html" && CDN.test((/property="og:image" content="([^"]*)"/.exec(fs.readFileSync(f, "utf8")) || [])[1] || "")) bad.push(f); } };
   for (const t of ["city", "state", "brand", "weekend", "world"]) walk(path.join("site", t));
   assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("neighbouring city pages: each leads with its own shops, puts the rest under Nearby, and marks up only its own", () => {
+  // Shopburg's three shops sit in Shopburg; Westburg is 12 km away and lists the same three within 25 km, none its own
+  const two = [...cities, { name: "Westburg", state: "NC", pop: 600, lat: 35.2, lng: -80.93, slug: "westburg", tz: "America/New_York" }];
+  const shops = SHOPS3.map((s) => ({ ...s, city: "Shopburg", state: "NC" }));
+  for (const v2 of [null, true]) {
+    const out = buildSite({ ...data([], { shops, cities: two }), v2 });
+    const a = out.files.get("city/nc/shopburg/index.html"), b = out.files.get("city/nc/westburg/index.html");
+    assert.match(a, /data-seo="u0 s3 /); assert.match(b, /data-seo="u0 s3 /); // counts and index unchanged
+    assert.doesNotMatch(b, /name="robots" content="noindex/);
+    assert.match(headOf(b).title, /^Matcha shops near Westburg, NC/);
+    assert.match(headOf(b).lead, /^No matcha shop is listed in Westburg itself; 3 matcha shops are within 15 miles: Leaf House in Shopburg, Green Cup in Shopburg and Whisk Room in Shopburg\./);
+    assert.match(b, /<p class="pg-intro">The nearby shops are in Shopburg \(3\); Westburg is one of \d+ cities in North Carolina with a matcha shop listed\.<\/p>/);
+    assert.match(b, /<h3 class="(pg-day|town)">Nearby<\/h3>/);
+    assert.equal(ldOf(a).filter((x) => x["@type"] === "CafeOrCoffeeShop").length, 3, "its own shops");
+    assert.equal(ldOf(b).filter((x) => x["@type"] === "CafeOrCoffeeShop").length, 0, "not its neighbour's");
+    assert.notEqual(headOf(a).desc, headOf(b).desc);
+  }
 });

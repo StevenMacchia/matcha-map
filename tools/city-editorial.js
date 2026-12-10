@@ -166,7 +166,9 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
   }
 
   if (sh.length) {
-    const core = list.filter((r) => isCore(r.s)), cafes = list.filter((r) => !isCore(r.s));
+    // SEO 2026-12-10: the city's own places by tier, then the neighbours' under Nearby (gen-pages.js splitShops)
+    const listIn = x.inSet ? list.filter((r) => x.inSet.has(r)) : list, listNear = x.inSet ? list.filter((r) => !x.inSet.has(r)) : [];
+    const core = listIn.filter((r) => isCore(r.s)), cafes = listIn.filter((r) => !isCore(r.s));
     const featured = core.filter((r) => (H.ownImages(r.s.id) || {}).photo).slice(0, 3), listed = core.filter((r) => !featured.includes(r));
     b += `<section class="shops"><h2>Matcha cafes and shops in ${H.esc(c.name)}</h2>\n`;
     if (core.length) {
@@ -174,6 +176,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
       if (listed.length) b += `<ul class="cafes cores" data-rv-list>\n${listed.map((r) => cafeRow(H, x, r)).join("\n")}\n</ul>\n`;
     }
     if (cafes.length) b += `<h3 class="tier${core.length ? " tier2" : ""}">${core.length ? "Also pours matcha" : "Pours matcha"}</h3>\n<ul class="cafes" data-rv-list>\n${cafes.map((r) => cafeRow(H, x, r)).join("\n")}\n</ul>\n`;
+    if (listNear.length) b += `<h3 class="town">Nearby</h3>\n<ul class="cafes" data-rv-list>\n${listNear.map((r) => cafeRow(H, x, r)).join("\n")}\n</ul>\n`;
     if (!list.length) b += `<p class="dim">The cafés near ${H.esc(c.name)} that pour matcha are chains, so they are not listed here. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
     else if (x.moreShops) b += x.moreShops; // every other place, by town (moreShopsHtml)
     else if (pool.length > list.length) b += `<p class="dim">The nearest ${list.length} of ${pool.length}. <a href="${cityHref}" data-tomap data-boiler>Open ${H.esc(c.name)} on the live map</a></p>\n`;
