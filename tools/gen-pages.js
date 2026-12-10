@@ -797,6 +797,30 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
 // From brands.json (its Instagram bio, its home city) and its own events (every one kept on file, past and upcoming): how many and
 // over which dates, the cities, the venues it returns to, and the drinks its posts name. Nothing that is not in the data.
 const titleWords = (s) => String(s).replace(/(^|[\s-])([a-z])/g, (m, a, c) => a + c.toUpperCase());
+// A brand page with pop-ups on file and none upcoming (2026-12-10, later: 76 indexable brand pages described themselves as "no upcoming
+// pop-ups posted right now"): how many it has on file, the day of the last one with its year, the places it appeared at (venues, else
+// towns, newest first) and where to watch for the next one. Only what the events say. pastFacts feeds the lead and the description.
+const longDate = (e, tz) => { const t = Date.parse(e.start); return isNaN(t) ? "" : new Intl.DateTimeFormat("en-US", { timeZone: tz || "America/New_York", month: "long", day: "numeric", year: "numeric" }).format(t); };
+export function brandPastFacts(b, locate) {
+  const evs = b.events.filter((x) => !x.up && !isNaN(Date.parse(x.e.start))).sort((p, q) => Date.parse(q.e.start) - Date.parse(p.e.start));
+  if (!evs.length) return null;
+  const tz = (e) => e.tz || ((locate && locate(e)) || {}).tz || "America/New_York";
+  const venues = [], towns = [];
+  for (const x of evs) {
+    const v = isApprox(x.e) ? "" : String(x.e.venue || "").split(/\s+[|•·]\s+/)[0].trim(), t = [x.e.city, x.e.state].filter(Boolean).join(", ");
+    if (v && v.replace(/[^\p{L}\p{N}]/gu, "").length >= 3 && !venues.some((y) => norm(y) === norm(v))) venues.push(v); // a one-letter venue is a misread
+    if (x.e.city && !towns.includes(x.e.city)) towns.push(x.e.city);
+    else if (!x.e.city && t && !towns.includes(t)) towns.push(t);
+  }
+  return { n: evs.length, last: longDate(evs[0].e, tz(evs[0].e)), venues, towns };
+}
+export function brandPastDesc(head, home, p, insta, max = 158) {
+  const follow = insta ? " Follow on Instagram for the next date." : " Dates, places and links on Matcha Map.";
+  const base = `${head}${home ? ", " + home : ""}: ${plural(p.n, "past matcha pop-up")} on file${p.last ? `, the last on ${p.last}` : ""}`;
+  for (const [list, word] of [[p.venues, "at"], [p.towns, "in"]]) for (let k = Math.min(3, list.length); k > 0; k--) { const t = `${base}, ${word} ${andList(list.slice(0, k))}.${follow}`; if (t.length <= max) return t; }
+  const t = `${base}.${follow}`;
+  return t.length <= max ? t : clip(`${base}.`, max);
+}
 function brandAbout(b, { ups, facts, locate }) {
   const f = facts || {}, name = b.name;
   const evs = b.events.slice().sort((p, q) => Date.parse(p.e.start) - Date.parse(q.e.start)).filter((x) => !isNaN(Date.parse(x.e.start)));
@@ -1112,6 +1136,7 @@ export function buildSite(d) {
     // pages had been indexable with nothing listed, most of them shops that joined the watch list on 2026-11-29).
     const indexable = b.events.length > 0;
     const home = [b.city, b.state].filter(Boolean).join(", ");
+    const pastF = indexable && !ups.length ? brandPastFacts(b, locate) : null; // 2026-12-10, later: none upcoming, say what is on file
     const hc = cityByName.get(`${b.state}|${norm(b.city)}`);
     const tt = b.tiktok ? (safeUrl(b.tiktok) || "https://www.tiktok.com/@" + String(b.tiktok).replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")) : "";
     const links = [b.instagram ? `<a href="https://www.instagram.com/${esc(b.instagram)}/" rel="noopener">Instagram @${esc(b.instagram)}</a>` : "", tt ? `<a href="${esc(tt)}" rel="noopener">TikTok</a>` : "", b.website ? `<a href="${esc(b.website)}" rel="noopener">Website</a>` : ""].filter(Boolean);
@@ -1121,7 +1146,7 @@ export function buildSite(d) {
     }).join("\n");
     let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(b.name)}</span></nav>
 <h1>${esc(headName(b))}</h1>
-<p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : "No upcoming pop-ups are posted right now."}</p>
+<p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : pastF && pastF.last ? esc(`No upcoming pop-up is posted right now; the last was on ${pastF.last}.${b.instagram ? " Follow on Instagram for the next date." : ""}`) : "No upcoming pop-ups are posted right now."}</p>
 <p class="pg-sub">${links.join(" \u00b7 ")}${links.length ? "<br>" : ""}${mapLink("brand=" + encodeURIComponent(b.slug), "See " + b.name + " on the map")}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
 `;
     // an indexable brand page (a pop-up on file) says what we hold about the brand in words a crawler reads without the script; a
@@ -1137,7 +1162,7 @@ export function buildSite(d) {
     const tag = brandNames.get(norm(hn)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
     const title = indexable ? `${withMatcha(hn + tag, "pop-ups")}: dates and places` : `${hn}${tag} matcha pop-ups: dates and places`;
     const descText = `${hn}${tag}${home ? ", " + home : ""}: ${ups.length ? plural(ups.length, "upcoming matcha pop-up") : "no upcoming pop-ups posted right now"}. Dates, places and links on Matcha Map.`;
-    const desc = indexable ? clip(descText, 158) : descText.slice(0, 154); // an indexable page's description ends on a whole word
+    const desc = pastF ? brandPastDesc(`${hn}${tag}`, home, pastF, b.instagram) : indexable ? clip(descText, 158) : descText.slice(0, 154); // an indexable page's description ends on a whole word
     const canonical = `${SITE_URL}/brand/${b.slug}/`;
     const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Matcha Map", item: SITE_URL + "/" },

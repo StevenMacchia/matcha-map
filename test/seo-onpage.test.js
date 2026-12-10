@@ -218,3 +218,17 @@ test("past pop-ups here: every ended event page built from the data on file has 
   const orphans = [...evs.files.keys()].map((p) => p.split("/")[1]).filter((id) => ended.has(id) && !to.has(id));
   assert.deepEqual(orphans.slice(0, 10), [], `${orphans.length} event pages with no inbound link`);
 });
+
+test("brand pages with none upcoming: the description says how many on file, the last date with its year, where, and to follow on Instagram", () => {
+  const a = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00", venue: "Books & Co" });
+  const b = ev({ start: "2026-11-14T11:00:00-05:00", end: "2026-11-14T15:00:00-05:00", venue: "Lucky Bean", city: "Cary", lat: 35.79, lng: -78.78 });
+  const h = buildSite(data([a, b])).files.get("brand/moonbeematcha/index.html");
+  const desc = /<meta name="description" content="(.*?)">/.exec(h)[1].replace(/&amp;/g, "&");
+  assert.equal(desc, "Moonbee, Tinyville, NC: 2 past matcha pop-ups on file, the last on November 20, 2026, at Books & Co and Lucky Bean. Follow on Instagram for the next date.");
+  assert.ok(desc.length <= 158);
+  assert.match(h, /<p class="pg-lead">Matcha pop-up brand based in Tinyville, NC\. No upcoming pop-up is posted right now; the last was on November 20, 2026\. Follow on Instagram for the next date\.<\/p>/);
+  assert.match(h, /<title>Moonbee matcha pop-ups: dates and places<\/title>/, "the title holds");
+  // one upcoming: the description is as it was
+  const u = buildSite(data([ev({})])).files.get("brand/moonbeematcha/index.html");
+  assert.match(/<meta name="description" content="(.*?)">/.exec(u)[1], /^Moonbee, Tinyville, NC: 1 upcoming matcha pop-up\./);
+});
