@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import { shopImageRefs } from "../shops/image-refs.js";
 import path from "node:path";
+import { nameOnly } from "../names.js";
 
 export const OUT = "site/data/brands.json";
 export const MAX_BYTES = 400 * 1024;
@@ -44,7 +45,7 @@ export function brandEntry(acc, source, now = new Date()) {
     .map((r) => ({ permalink: r.permalink, image_url: r.image_url, timestamp: r.timestamp || null, caption: cut(r.caption, 80) }));
   const { picture, at } = freshPicture(acc, now);
   return {
-    handle: acc.handle, name: acc.name || source?.auto_name || source?.brand || acc.handle,
+    handle: acc.handle, name: nameOnly(acc.name || source?.auto_name || source?.brand || acc.handle), // bio text after "|" cut (names.js)
     website: acc.website || null, followers: Number.isFinite(acc.followers_count) ? acc.followers_count : null,
     bio: cleanBio(acc.bio), picture,
     home_city: source?.home_city || null, home_state: source?.home_state || null, kind: source?.kind || null,
@@ -57,7 +58,7 @@ export function brandEntry(acc, source, now = new Date()) {
 // not a real handle); source_id and source_only say so. Nothing is guessed: picture and followers stay empty until a read gives them.
 export function sourceEntry(s) {
   return {
-    handle: s.instagram ? String(s.instagram) : String(s.id).replace(/[^A-Za-z0-9._]+/g, "_"), name: s.auto_name || s.brand || s.id,
+    handle: s.instagram ? String(s.instagram) : String(s.id).replace(/[^A-Za-z0-9._]+/g, "_"), name: nameOnly(s.auto_name || s.brand || s.id),
     website: s.website || null, followers: null, bio: cleanBio(s.about), picture: null,
     home_city: s.home_city || null, home_state: s.home_state || null, kind: s.kind || null, recent: [], source_id: s.id, source_only: true,
   };

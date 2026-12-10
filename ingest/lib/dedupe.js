@@ -20,10 +20,22 @@ export function richer(a, b) {
   return isEmpty(a) ? b ?? null : a;
 }
 const CONF = ["unsure", "likely", "confirmed"];
-const norm = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "");
+// Accents are folded before the compare: "amatō" and "Amato" are one brand (quality audit, 2026-12-10).
+const fold_ = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const norm = (s) => fold_(s).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "");
 const normVenue = (v) => String(v || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, " ").trim();
 const placed = (e) => !e.approx && typeof e.lat === "number" && typeof e.lng === "number";
-const hasPlaceText = (e) => !!String(e.venue || e.address || "").trim();
+const placeKey = (v) => fold_(v).toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, "");
+// A venue that is only the brand's own name or handle ("Joon" for Joon (Persian matcha and coffee), @joon.miami) names no place: the
+// reader took the brand for the venue (quality audit, 2026-12-10).
+const brandVenue = (e) => {
+  const k = placeKey(e.venue);
+  if (!k) return false;
+  const b = placeKey(e.brand), h = placeKey(e.handle);
+  return k === b || k === h || (k.length >= 3 && (b.startsWith(k) || h.startsWith(k)));
+};
+const venueOf = (e) => (brandVenue(e) ? "" : String(e.venue || "").trim());
+const hasPlaceText = (e) => !!(venueOf(e) || String(e.address || "").trim());
 
 export function meters(a, b) {
   const R = 6371000, rad = (d) => (d * Math.PI) / 180;
@@ -37,14 +49,14 @@ export function sameBrand(a, b) {
 }
 
 // Two venue texts name the same place when either is blank, they match, or one contains the other (handles and "(market name)" suffixes count).
-const placeKey = (v) => String(v || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, "");
 function sameNamedPlace(a, b) {
-  const xs = [a.venue, a.address].map(placeKey).filter(Boolean), ys = [b.venue, b.address].map(placeKey).filter(Boolean);
+  const xs = [venueOf(a), a.address].map(placeKey).filter(Boolean), ys = [venueOf(b), b.address].map(placeKey).filter(Boolean);
   if (!xs.length || !ys.length) return true;
   return xs.some((x) => ys.some((y) => x === y || (Math.min(x.length, y.length) >= 6 && (x.includes(y) || y.includes(x)))));
 }
 // A start at local midnight with no end is a date with no time given, however the flag says.
-const untimed = (e) => e.all_day || /T00:00(:00)?([+-]|Z)/.test(String(e.start));
+// A bare date ("2027-01-02", stored by a finder with no time) is untimed too (quality audit, 2026-12-10: Kyru's ma.to row).
+const untimed = (e) => e.all_day || /T00:00(:00)?([+-]|Z)/.test(String(e.start)) || /^\d{4}-\d\d-\d\d$/.test(String(e.start));
 
 // The street of a row, number and first name word ("190 Court St" and "190 Court" are "190court"); "" when it prints none.
 export const streetKey = (e) => { const m = /\b(\d{1,5})\s+(?:[NSEW]\.?\s+)?([A-Za-z]+)/.exec(String(e.address || "") || String(e.venue || "")); return m ? `${m[1]}${m[2].toLowerCase()}` : ""; };
@@ -69,9 +81,12 @@ export function isDuplicate(a, b) {
   if (!sameBrand(a, b)) return (isListing(a) || isListing(b)) && a.state === b.state && sameStreet(a, b) && timesFit;
   // The same minute counts when the place texts cannot disagree: one prints only a street and the other only a venue name ("810 King St"
   // and "Sephora Old Town Alexandria"), one names no place, or the names match. Two named venues that differ stay two stops.
-  const streetOnly = (e) => !String(e.venue || "").trim() && !!String(e.address || "").trim(), venueOnly = (e) => !!String(e.venue || "").trim() && !String(e.address || "").trim();
+  const streetOnly = (e) => !venueOf(e) && !!String(e.address || "").trim(), venueOnly = (e) => !!venueOf(e) && !String(e.address || "").trim();
   const placesAgree = placeless(a) || placeless(b) || (streetOnly(a) && venueOnly(b)) || (venueOnly(a) && streetOnly(b)) || (sameNamedPlace(a, b) && norm(a.city) === norm(b.city));
   if ((sameMinute(a, b) && placesAgree) || (sameStreet(a, b) && a.state === b.state && timesFit)) return true;
+  // The same street at the same minute is one stop whatever city or state each row filed it under (Kyru at 1961 Chain Bridge Rd in
+  // "Tysons, VA" and "Washington, DC"; After School Coffee House at 3207 M St in Arlington and Washington).
+  if (sameMinute(a, b) && sameStreet(a, b)) return true;
   // Another city of the same state: the same only when one row names no place (a city guessed from the brand's home or the metro).
   if (norm(a.city) !== norm(b.city) || a.state !== b.state) return a.state === b.state && (placeless(a) || placeless(b)) && timesFit;
   if (!untimed(a) && !untimed(b) && Math.abs(Date.parse(a.start) - Date.parse(b.start)) > 3 * 3600000) return false;
@@ -101,7 +116,9 @@ function fold(a, b) {
   o.posts = richer(a.posts, b.posts);
   o.links = richer(a.links, b.links);
   if (!a.image && b.image) o.image = b.image;
-  if (a.all_day && b.all_day === false && String(b.start).slice(0, 10) === String(a.start).slice(0, 10)) { o.start = b.start; o.all_day = false; }
+  if (untimed(a) && !untimed(b) && String(b.start).slice(0, 10) === String(a.start).slice(0, 10)) { o.start = b.start; o.all_day = false; }
+  // The kept row's venue is only its brand's name ("Alma Matcha" on its own listing) and the other names the place: take the place.
+  if (brandVenue(a) && venueOf(b)) o.venue = b.venue;
   if (!placed(a) && placed(b)) Object.assign(o, { lat: b.lat, lng: b.lng, approx: false, geocode_source: b.geocode_source, venue: a.venue || b.venue, address: a.address || b.address, zip: a.zip || b.zip });
   if (!a.series && b.series) o.series = b.series;
   // the same pop-up, same day and place: b's page prints the date (ingest/lib/validate.js)

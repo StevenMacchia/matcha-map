@@ -21,16 +21,33 @@ export function prettyHandle(handle) {
   return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
-// The name to show for a brand: a written name as it is, a handle-shaped one prettified.
-export const displayName = (name) => (isHandleShaped(name) && !/[A-Z].*[a-z]|\d/.test(name) ? prettyHandle(name) : String(name || "").trim());
+// An account name with its bio glued on -> the name: "Admari | Modern Tea Merchants" is Admari, "Cathy | Bay Area Foodie ♡" is Cathy,
+// "Atlanta Chinatown • 亞特蘭大中國城" is Atlanta Chinatown; trailing decorative symbols (emoji, ♡, ❀, ™) are dropped. The name is cut
+// only when the part before the bar has two or more characters and the part after is more than a letter ("MATCH | A" stays). It
+// only shortens (quality audit, 2026-12-10: 154 brand pages carried bio text in the title).
+const BIO_BAR = /\s*\|+\s*|\s+[•·–—]\s+/;
+const DECOR_END = /[\s\p{So}\p{Sk}\p{Cn}\uFE0F\u200D\u2122\u00AE\u00A9]+$/u;
+export function nameOnly(name) {
+  let s = String(name ?? "").trim();
+  const m = BIO_BAR.exec(s);
+  if (m) {
+    const head = s.slice(0, m.index).trim(), rest = s.slice(m.index + m[0].length).trim();
+    if (head.replace(DECOR_END, "").length >= 2 && /[\p{L}\p{N}]/u.test(head) && rest.length > 1) s = head;
+  }
+  const bare = s.replace(DECOR_END, "");
+  return /[\p{L}\p{N}]/u.test(bare) ? bare : s;
+}
+
+// The name to show for a brand: a written name as it is (bio text and trailing symbols cut, nameOnly), a handle-shaped one prettified.
+export const displayName = (name) => (isHandleShaped(name) && !/[A-Z].*[a-z]|\d/.test(name) ? prettyHandle(name) : nameOnly(name));
 
 // brand, then auto_name (the account's own name from the Graph API), then the handle made readable.
 export function brandOf(o = {}) {
   const brand = String(o.brand || "").trim();
   const handle = cleanHandle(o.handle || o.instagram);
   const handleLike = !brand || brand.toLowerCase() === handle.toLowerCase();
-  if (!handleLike) return brand;
-  return String(o.auto_name || "").trim() || prettyHandle(brand || handle);
+  if (!handleLike) return nameOnly(brand);
+  return nameOnly(o.auto_name) || prettyHandle(brand || handle);
 }
 
 // A venue that is really a handle, or a placeholder such as "Cafe of the day", is not a place.

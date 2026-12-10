@@ -134,3 +134,14 @@ test("brand extras: upcoming dates, distinct drinks with art, price range", () =
   assert.equal(priceRange(["free"]).text, "Free");
   assert.equal(priceRange(["ask"]), null);
 });
+
+test("weekend pages: a brand links to its brand page only when that page exists; the event's Details link stays (quality audit, 2026-12-10)", () => {
+  const list = [events[0], ev({ brand: "Event", source_id: "hashtag:matchapopup", handle: "event" })];
+  const out = buildWeekend({ events: list, cities, sources, art, now: NOW, hasBrand: (h) => h === "moonbeematcha" });
+  const r = out.files.get("weekend/raleigh-nc/index.html");
+  assert.match(r, /href="\/brand\/moonbeematcha\/"/);
+  assert.doesNotMatch(r, /href="\/brand\/event\/"/);
+  assert.match(r, /<h3>Event<\/h3>/);
+  assert.match(r, new RegExp(`href="/e/${list[1].id}/"`));
+  assert.match(buildWeekend({ events: list, cities, sources, art, now: NOW }).files.get("weekend/raleigh-nc/index.html"), /href="\/brand\/event\/"/, "without the check the handle is linked as before");
+});

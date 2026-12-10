@@ -328,3 +328,28 @@ test("two dates with their own times are not a range", () => {
   assert.deepEqual(days(r), ["2026-12-19", "2026-12-21"]);
   assert.ok(r.every((x) => x.range === false));
 });
+
+test("an 'at <venue>' name stops at a sentence end, abbreviations and initials go on (quality audit, 2026-12-10)", () => {
+  assert.equal(ex("Pop-up Sat Nov 28 at Admari. Consider stopping by")[0].venue, "Admari");
+  assert.equal(ex("Sat Nov 28 at Tea Loft. We will have matcha")[0].venue, "Tea Loft");
+  assert.equal(ex("Sat Nov 28 at Seasons. Every drink is matcha")[0].venue, "Seasons");
+  assert.equal(ex("Sat Nov 28 at St. James Market from 10am")[0].venue, "St. James Market");
+  assert.equal(ex("Sat Nov 28 at Dr. Tea. See you there")[0].venue, "Dr. Tea");
+});
+
+// Times (quality audit, 2026-12-10).
+test("two dates joined by '&' share the time printed after the second", () => {
+  const out = ex("📅 Saturday, December 12 & Sunday, December 13 ⏰ 12–4 PM 📍 NoriNori 9938 Bellaire Blvd Ste G, Houston, TX 77036");
+  assert.deepEqual(out.map((e) => [e.start.slice(0, 16), e.all_day]), [["2026-12-12T12:00", false], ["2026-12-13T12:00", false]]);
+});
+test("a day the text gives a time for is not also an all-day row", () => {
+  const out = ex("This Thursday will be our last pop-up at the Fralin Museum until February! See you this Thursday, 10 AM–2 PM!", { published_at: "2026-11-22T15:00:00Z" });
+  assert.equal(out.length, 1);
+  assert.equal(out[0].all_day, false);
+  assert.match(out[0].start, /T10:00/);
+});
+test("an end at or before the start ('4PM-12AM') is on the next day", () => {
+  const [e] = ex("Late night matcha Thu Dec 31, 4PM-12AM at Boba Hall");
+  assert.match(e.start, /^2026-12-31T16:00/);
+  assert.match(e.end, /^2027-01-01T00:00/);
+});

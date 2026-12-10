@@ -26,6 +26,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const LIMITS = { files: 20000, bytes: 60 * 1024 * 1024 };
 export const NEAR_KM = 25; // a pop-up or shop this close belongs to the city
 export const NEARBY_KM = 64; // 40 miles: the Nearby section and the index rule reach this far
+export const NEAR_CITY_KM = 161; // 100 miles: how far an indexed page looks for an indexed city to name under "Nearby cities"
 export const NEARBY_MAX = 12;
 export const STATE_NAMES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "Washington, DC", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
 export const stateHref = (st) => `state/${String(st).toLowerCase()}/`;
@@ -912,10 +913,17 @@ export function buildSite(d) {
     const words = new Set(norm(c.name).split(" "));
     return `${c.name} (${c.slug.split("-").filter((w) => !words.has(w)).join(" ") || c.slug}), ${c.state}`;
   };
-  const near3Of = (c) => {
+  // An indexed page's "Nearby cities" name indexed cities: the nearest three indexed ones within NEAR_CITY_KM; the plain nearest three
+  // only when no indexed city is that close (quality audit, 2026-12-10: 147 indexed pages linked only noindex neighbours). `live` is the
+  // set of cities indexed this run; a noindex page keeps the plain nearest three.
+  const near3Of = (c, live = null) => {
+    if (live) { const idx = nearestOf(c, (x) => live.has(x)).filter((n) => n.km <= NEAR_CITY_KM); if (idx.length) return idx; }
+    return nearestOf(c);
+  };
+  const nearestOf = (c, ok = () => true) => {
     const best = [];
     for (const x of cities) {
-      if (x === c) continue;
+      if (x === c || !ok(x)) continue;
       const dd = km(c, x);
       if (best.length < 3 || dd < best[best.length - 1].km) { best.push({ x, km: dd }); best.sort((a, b) => a.km - b.km); if (best.length > 3) best.pop(); }
     }
@@ -952,10 +960,11 @@ export function buildSite(d) {
   }
   const pace = admitPace(prep.filter((p) => p.earned).map((p) => ({ key: p.key, score: p.score })), d.priorIndexable || null, d.paceCap ?? PACE_ADMIT);
   tally.admitted = pace.fresh;
+  const liveCities = new Set(prep.filter((p) => p.earned && pace.admitted.has(p.key)).map((p) => p.c)); // indexed this run (near3Of)
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
+    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }

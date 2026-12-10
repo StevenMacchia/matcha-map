@@ -2,7 +2,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { SOCIAL_POST, postsFrom, postTimeOf } from "./extract.js";
+import { SOCIAL_POST, postsFrom, postTimeOf, cutVenueFragment } from "./extract.js";
 import { hasMatcha } from "../adapters/mato.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { PLACEHOLDER_VENUE, tidyCity } from "./names.js";
@@ -11,7 +11,7 @@ import { displayName } from "./names.js";
 import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
-import { STATES as US_STATES } from "./tz.js";
+import { STATES as US_STATES, zonedIso } from "./tz.js";
 import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
 import { readerOf, markValidated, MENTION } from "./validated.js";
@@ -201,16 +201,66 @@ export function keepEvent(e, { sourceIds = null } = {}) {
 const SITE_LISTING = /^(eventbrite|allevents|meetup):/;
 // One event per page: the page's own date is the event's date.
 export const EVENT_PAGE = /^https?:\/\/(?:www\.)?(?:eventbrite\.[a-z.]+\/e\/|ma\.to\/event\/|(?:luma\.com|lu\.ma)\/(?!calendar|user|discover|explore)[\w-]+\/?$|meetup\.com\/[^/]+\/events\/\d+|allevents\.in\/[^/]+\/[^/]+\/\d+)/i;
+// The brand as a name (names.js displayName): a handle is prettified, bio text after "|" and trailing symbols are cut ("Admari | Modern
+// Tea Merchants" is Admari). A title the extractor built from the old brand ("Admari | Modern Tea Merchants pop-up at Admari") takes
+// the new one (quality audit, 2026-12-10; tools/retidy-events.js --brands ran it over stored rows).
+export function tidyBrand(e) {
+  if (!e.brand) return e;
+  const b = displayName(e.brand);
+  if (b === e.brand) return e;
+  const t = String(e.title || "");
+  return { ...e, brand: b, title: t.startsWith(`${e.brand} `) ? b + t.slice(e.brand.length) : e.title };
+}
+
+// A venue read on past a sentence end ("Admari. Consider") is cut to the name; a title the extractor built from it ("... pop-up at
+// Admari. Consider") is cut the same way. Only shortens (quality audit, 2026-12-10; tools/retidy-events.js --venues ran it over stored rows).
+export function tidyVenue(e) {
+  if (!e.venue) return e;
+  const v = cutVenueFragment(e.venue);
+  if (v === e.venue) return e;
+  const t = String(e.title || "");
+  return { ...e, venue: v, title: t.endsWith(` at ${e.venue}`) ? t.slice(0, t.length - e.venue.length) + v : e.title };
+}
+
+// Times a reader stored wrong (quality audit, 2026-12-10; tools/retidy-events.js --times ran it over stored rows):
+//  - a bare date start ("2027-01-02", a finder with no time) is a date with no time: all-day at local midnight, no end;
+//  - an end before the start on the same day ("4PM-12AM" stored 16:00 to 00:00) is on the next day; an end at the start or on an
+//    earlier day says nothing and is dropped;
+//  - a row whose end is more than 14 days after its start is a season, not one pop-up: it is marked unsure (no dates are made up).
+export const MAX_SPAN_DAYS = 14;
+const nextDayIso = (iso) => {
+  const m = /^(\d{4})-(\d\d)-(\d\d)(T.*)$/.exec(iso);
+  const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + 1));
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}${m[4]}`;
+};
+export function tidyTimes(e) {
+  let o = e;
+  const bare = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String(o.start || ""));
+  if (bare) o = { ...o, start: o.tz ? zonedIso(o.tz, +bare[1], +bare[2], +bare[3], 0, 0) : o.start, all_day: true, end: null };
+  if (o.end) {
+    const s = Date.parse(o.start), en = Date.parse(o.end);
+    if (isFinite(s) && isFinite(en) && en <= s) {
+      const sameDay = /T/.test(String(o.end)) && String(o.end).slice(0, 10) === String(o.start).slice(0, 10);
+      const next = sameDay && en < s ? nextDayIso(String(o.end)) : null;
+      o = { ...o, end: next && Date.parse(next) > s && Date.parse(next) - s <= 86400000 ? next : null };
+    }
+  }
+  if (o.end && Date.parse(o.end) - Date.parse(o.start) > MAX_SPAN_DAYS * 86400000 && o.confidence !== "unsure") o = { ...o, confidence: "unsure" };
+  return o;
+}
+
 // Soften what is probably wrong without dropping it: a placeholder venue ("Cafe of the day") is blanked and the event marked
 // unsure; a listing whose only matcha word sits inside a long run of vendor names is an organizer event, unsure.
 export function tidy(e) {
   let o = e;
   // A handle is not a brand name: "bujimatcha" reads as "Buji Matcha" (ingest/lib/names.js).
-  if (o.brand && displayName(o.brand) !== o.brand) o = { ...o, brand: displayName(o.brand) };
+  o = tidyBrand(o);
   if (PLACEHOLDER_VENUE.test(String(o.venue || "").trim())) o = { ...o, venue: "", confidence: "unsure" };
+  o = tidyVenue(o);
   // A start at local midnight is a date with no time given, however a reader flagged it (ingest/lib/dedupe.js untimed): all-day, no
   // end. Every stored row passes here on each write, so a row an older reader saved as timed at 00:00 is put right on the next run.
   if (!o.all_day && /T00:00:00/.test(String(o.start || ""))) o = { ...o, all_day: true, end: null };
+  o = tidyTimes(o);
   if (SITE_LISTING.test(String(o.source_id || ""))) {
     const d = String(o.description || "");
     const list = (d.match(/@\w/g) || []).length > 8 || d.split(",").length > 9;

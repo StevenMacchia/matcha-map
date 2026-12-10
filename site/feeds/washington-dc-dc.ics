@@ -55,22 +55,6 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:554db4457c7f@matchamap-cu7.pages.dev
-DTSTAMP:20261210T104902Z
-LAST-MODIFIED:20261210T104902Z
-DTSTART:20261212T000000Z
-DTEND:20261212T020000Z
-SUMMARY:Little Saigon Social
-LOCATION:Washington\, DC
-DESCRIPTION:Little Saigon Social is a community gathering with a drink line
- -up\; Bún Bò Huế Coffee is the third featured drink. The social takes 
- place on 12.12.\nDetails not confirmed yet. Check the brand's post before 
- you go.\nMore: https://matchamap.app/e/554db4457c7f/
-URL:https://matchamap.app/e/554db4457c7f/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:6a3764b4572e@matchamap-cu7.pages.dev
 DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261210T104902Z
@@ -125,11 +109,11 @@ DTSTART:20261212T150000Z
 DTEND:20261212T200000Z
 SUMMARY:Little Saigon Social: Postcards
 LOCATION:Culture DC\, 2006 Fenwick St\, Washington\, DC
-DESCRIPTION:Postcards to Home is a Little Saigon Social market at Culture D
- C. Each vendor’s postcard city celebrates a place in Việt Nam.\nMenu: 
- tamtam restaurant\, roll play\, rose ave bakery\, knead by na\, phê vietn
- amese coffee\, after school coffee house\, kyru matcha\nPrice: free\nMore:
-  https://matchamap.app/e/0d5fac88a3d2/
+DESCRIPTION:Little Saigon Social is a community gathering with a drink line
+ -up\; Bún Bò Huế Coffee is the third featured drink. The social takes 
+ place on 12.12.\nMenu: tamtam restaurant\, roll play\, rose ave bakery\, k
+ nead by na\, phê vietnamese coffee\, after school coffee house\, kyru mat
+ cha\nPrice: free\nMore: https://matchamap.app/e/0d5fac88a3d2/
 URL:https://matchamap.app/e/0d5fac88a3d2/
 GEO:38.914912;-76.985043
 STATUS:CONFIRMED
@@ -174,8 +158,7 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261209T234902Z
 DTSTART:20261212T160000Z
 DTEND:20261212T180000Z
-SUMMARY:Cookbook Courtyard | DC Events & Food Community pop-up at Union Mar
- ket
+SUMMARY:Cookbook Courtyard pop-up at Union Market
 LOCATION:THE ROW at Union Market\, Washington\, DC
 DESCRIPTION:The Cookie Swap returns for a holiday morning at THE ROW at Uni
  on Market\, hosted by Tiny Basket by Cookbook Courtyard.\nMenu: cookie\, c
@@ -192,8 +175,7 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261209T234902Z
 DTSTART:20261212T160000Z
 DTEND:20261212T180000Z
-SUMMARY:Cookbook Courtyard | DC Events & Food Community pop-up at Union Mar
- ket Tiny Basket
+SUMMARY:Cookbook Courtyard pop-up at Union Market Tiny Basket
 LOCATION:Washington\, DC
 DESCRIPTION:Last year’s Cookie Swap was such a BLAST! This year\, we’re
   taking the festivities to THE ROW at unionmarketdc right by our new pop u
@@ -210,8 +192,7 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261210T014902Z
 DTSTART:20261212T170000Z
 DTEND:20261213T000000Z
-SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up at Vintage Vinta
- ge Vintage
+SUMMARY:VINTAGE VINTAGE VINTAGE pop-up at Vintage Vintage Vintage
 LOCATION:Vintage Vintage Vintage\, Washington\, DC
 DESCRIPTION:kaylacurated will be popping up at Vintage Vintage Vintage on S
  aturday\, December 12th from 12pm - 7pm! Be sure to stop by and shop from 
@@ -221,23 +202,6 @@ DESCRIPTION:kaylacurated will be popping up at Vintage Vintage Vintage on S
 URL:https://matchamap.app/e/3229fe0fe8e5/
 GEO:38.910037;-76.998740
 STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:9be8926d502c@matchamap-cu7.pages.dev
-DTSTAMP:20261210T104902Z
-LAST-MODIFIED:20261210T104902Z
-DTSTART:20261213T000000Z
-DTEND:20261213T020000Z
-SUMMARY:merri Final Event at Rose Ave
-LOCATION:Rose Ave Bakery\, Washington\, DC
-DESCRIPTION:merri hosts its final event of the year at Rose Ave Bakery. 50%
-  of all sales go toward Liang Jie Cai's GoFundMe\, with Rose Ave Bakery ma
- tching the donation.\nLikely\, not fully confirmed.\nMore: https://matcham
- ap.app/e/9be8926d502c/
-URL:https://matchamap.app/e/9be8926d502c/
-GEO:38.924543;-77.051771
-STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
@@ -254,6 +218,23 @@ DESCRIPTION:GROUNDED celebrates the launch of the Grounded Matcha\, part of
   go.\nMore: https://matchamap.app/e/ffd2c39f0995/
 URL:https://matchamap.app/e/ffd2c39f0995/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:9be8926d502c@matchamap-cu7.pages.dev
+DTSTAMP:20261210T104902Z
+LAST-MODIFIED:20261210T104902Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:merri Final Event at Rose Ave
+LOCATION:Rose Ave Bakery\, Washington\, DC
+DESCRIPTION:merri hosts its final event of the year at Rose Ave Bakery. 50%
+  of all sales go toward Liang Jie Cai's GoFundMe\, with Rose Ave Bakery ma
+ tching the donation.\nLikely\, not fully confirmed.\nMore: https://matcham
+ ap.app/e/9be8926d502c/
+URL:https://matchamap.app/e/9be8926d502c/
+GEO:38.924543;-77.051771
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
@@ -335,28 +316,12 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:b2012e9cf299@matchamap-cu7.pages.dev
-DTSTAMP:20261210T104902Z
-LAST-MODIFIED:20261210T104902Z
-DTSTART:20261214T000000Z
-DTEND:20261214T023000Z
-SUMMARY:Kyru pop-up at Arc
-LOCATION:Arc\, 1961 Chain Bridge Rd\, Washington\, DC
-DESCRIPTION:KYRU x ARC’TERYX\nPrice: $200\nDetails not confirmed yet. Che
- ck the brand's post before you go.\nMore: https://matchamap.app/e/b2012e9c
- f299/
-URL:https://matchamap.app/e/b2012e9cf299/
-GEO:38.926005;-77.096380
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:615c8f7e0004@matchamap-cu7.pages.dev
 DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261210T014902Z
 DTSTART:20261217T230000Z
 DTEND:20261218T010000Z
-SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+SUMMARY:VINTAGE VINTAGE VINTAGE pop-up
 LOCATION:1348 4th St\, Washington\, DC
 DESCRIPTION:From the Vault returns to VVV December 17th! Join us for an int
  imate\, ticketed designer vintage experience featuring archival pieces fro
@@ -404,7 +369,7 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261210T014902Z
 DTSTART:20261220T150000Z
 DTEND:20261220T190000Z
-SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+SUMMARY:VINTAGE VINTAGE VINTAGE pop-up
 LOCATION:455 Penn St\, Washington\, DC
 DESCRIPTION:REV YOUR ENGINES!!! VVV’s next car show is happening December
   20th from 10am-2pm! Join us for a mini holiday market\, hot beverages\, &
@@ -438,29 +403,13 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261202T212502Z
 DTSTART:20261223T160000Z
 DTEND:20261224T000000Z
-SUMMARY:Cookbook Courtyard | DC Events & Food Community pop-up
+SUMMARY:Cookbook Courtyard pop-up
 LOCATION:Washington\, DC
 DESCRIPTION:GORGEOUS WEEKEND AHEAD!!!! We are so excited to welcome everyon
  e and to bring exciting vendors to do fun activations + more goodies comin
  g next week\nDetails not confirmed yet. Check the brand's post before you 
  go.\nMore: https://matchamap.app/e/db18aa2a7cfb/
 URL:https://matchamap.app/e/db18aa2a7cfb/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:684313822e3c@matchamap-cu7.pages.dev
-DTSTAMP:20261210T104902Z
-LAST-MODIFIED:20261210T104902Z
-DTSTART:20270102T000000Z
-DTEND:20270102T020000Z
-SUMMARY:Kyru at Vintage Vintage Vintage
-LOCATION:Washington\, DC
-DESCRIPTION:Kyru\, a Virginia-based specialty café concept\, hosts a pop-u
- p at Vintage Vintage Vintage DC on January 2. Café drinks are served duri
- ng the visit.\nDetails not confirmed yet. Check the brand's post before yo
- u go.\nMore: https://matchamap.app/e/684313822e3c/
-URL:https://matchamap.app/e/684313822e3c/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
@@ -504,7 +453,7 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261210T014902Z
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
-SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+SUMMARY:VINTAGE VINTAGE VINTAGE pop-up
 LOCATION:Washington\, DC
 DESCRIPTION:ATTENTION VINTAGE DEALERS\nDetails not confirmed yet. Check the
   brand's post before you go.\nMore: https://matchamap.app/e/f14bc1767e11/
@@ -518,7 +467,7 @@ DTSTAMP:20261210T104902Z
 LAST-MODIFIED:20261210T014902Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
-SUMMARY:VINTAGE VINTAGE VINTAGE | Washington\, D.C. pop-up
+SUMMARY:VINTAGE VINTAGE VINTAGE pop-up
 LOCATION:Washington\, DC
 DESCRIPTION:ATTENTION VINTAGE DEALERS\nDetails not confirmed yet. Check the
   brand's post before you go.\nMore: https://matchamap.app/e/472bc04bc354/

@@ -90,3 +90,40 @@ test("the extractor drops a year-less date more than 150 days ahead of the post,
   const near = run("Matcha pop-up at Ironworks, 651 W 42nd Ave Denver, December 13 from 2 to 5pm");
   assert.ok(near.some((c) => String(c.start).startsWith("2026-12-13")));
 });
+
+// Quality audit, 2026-12-10: pairs the live data showed twice.
+test("same street at the same minute is one stop across a city or state line (Kyru, After School Coffee House)", () => {
+  const kyru = { brand: "Kyru", handle: "kyrumatcha", source_id: "kyrumatcha", start: "2026-12-13T19:00:00-05:00", tz: "America/New_York", address: "1961 Chain Bridge Rd" };
+  const a = ev({ ...kyru, venue: "Arc’teryx Tysons Corner", city: "Tysons", state: "VA", lat: 38.917983, lng: -77.221375, validated_by: "finder" });
+  const b = ev({ ...kyru, venue: "Arc", city: "Washington", state: "DC", lat: 38.926005, lng: -77.09638, validated_by: "caption" });
+  assert.ok(isDuplicate(a, b));
+  const asc = { brand: "After School Coffee House", source_id: "asch", start: "2026-12-12T11:00:00-05:00", address: "3207 M St" };
+  assert.ok(isDuplicate(ev({ ...asc, venue: "", city: "Arlington", state: "VA", approx: true }), ev({ ...asc, venue: "Jones Road Beauty", city: "Washington", state: "DC" })));
+  assert.ok(!isDuplicate(a, ev({ ...kyru, venue: "Arc", city: "Washington", state: "DC", start: "2026-12-13T09:00:00-05:00" })), "another time at that street stays");
+  assert.ok(!isDuplicate(a, ev({ ...kyru, address: "12 Other St", venue: "Elsewhere", city: "Washington", state: "DC", lat: 38.9, lng: -77.0 })), "another street at that minute stays");
+});
+
+test("accents do not split a brand: amatō and Amato are one", () => {
+  assert.ok(isDuplicate(ev({ brand: "amatō" }), ev({ brand: "Amato" })));
+});
+
+test("a venue that is only the brand's name or handle names no place (Joon and MatchaFest)", () => {
+  const joon = { brand: "Joon (Persian matcha and coffee)", handle: "joon.miami", source_id: "joon-miami", city: "Miami", state: "FL", lat: 25.7752, lng: -80.2086, approx: true };
+  assert.ok(isDuplicate(ev({ ...joon, venue: "MatchaFest", start: "2026-12-12T12:00:00-05:00" }), ev({ ...joon, venue: "Joon", start: "2026-12-12T12:00:00-05:00" })));
+  assert.ok(isDuplicate(ev({ ...joon, venue: "joon", all_day: true, start: "2026-12-22T00:00:00-05:00" }), ev({ ...joon, venue: "MatchaFest", all_day: true, start: "2026-12-22T00:00:00-05:00" })));
+  assert.ok(!isDuplicate(ev({ ...joon, venue: "Wynwood Market", all_day: true, start: "2026-12-22T00:00:00-05:00" }), ev({ ...joon, venue: "MatchaFest", all_day: true, start: "2026-12-22T00:00:00-05:00" })), "two real places stay two");
+  // the kept row takes the other's real venue when its own is only the brand
+  const { events } = mergeDuplicateEvents([ev({ ...joon, id: "k", venue: "Joon", start: "2026-12-12T12:00:00-05:00", validated_by: "finder" }), ev({ ...joon, id: "d", venue: "MatchaFest", start: "2026-12-12T12:00:00-05:00" })]);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].venue, "MatchaFest");
+});
+
+test("a bare date start is untimed: it folds into the timed row of that day and takes its time (Kyru, Vintage Vintage Vintage DC)", () => {
+  const k = { handle: "kyrumatcha", venue: "Vintage Vintage Vintage DC", city: "Washington", state: "DC", tz: "America/New_York" };
+  const bare = ev({ ...k, id: "bare", brand: "Kyru", source_id: "kyrumatcha", start: "2027-01-02", approx: true, validated_by: "finder" });
+  const timed = ev({ ...k, id: "timed", brand: "Kyru Matcha", source_id: "kyru-matcha", start: "2027-01-02T11:00:00-05:00", address: "1348 4th St NE", lat: 38.910063, lng: -76.998807 });
+  assert.ok(isDuplicate(bare, timed));
+  const { events } = mergeDuplicateEvents([bare, { ...timed, validated_by: undefined }]);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].start, "2027-01-02T11:00:00-05:00");
+});

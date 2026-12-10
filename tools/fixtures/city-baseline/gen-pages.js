@@ -771,10 +771,16 @@ export function buildSite(d) {
     const words = new Set(norm(c.name).split(" "));
     return `${c.name} (${c.slug.split("-").filter((w) => !words.has(w)).join(" ") || c.slug}), ${c.state}`;
   };
-  const near3Of = (c) => {
+  // Carried over from tools/gen-pages.js on purpose (quality audit, 2026-12-10), like rule 1 before it: an indexed page's "Nearby cities"
+  // name indexed cities within 100 miles when there are any, so the freeze test keeps comparing the template, not this rule.
+  const near3Of = (c, live = null) => {
+    if (live) { const idx = nearestOf(c, (x) => live.has(x)).filter((n) => n.km <= 161); if (idx.length) return idx; }
+    return nearestOf(c);
+  };
+  const nearestOf = (c, ok = () => true) => {
     const best = [];
     for (const x of cities) {
-      if (x === c) continue;
+      if (x === c || !ok(x)) continue;
       const dd = km(c, x);
       if (best.length < 3 || dd < best[best.length - 1].km) { best.push({ x, km: dd }); best.sort((a, b) => a.km - b.km); if (best.length > 3) best.pop(); }
     }
@@ -809,10 +815,11 @@ export function buildSite(d) {
   }
   const pace = admitPace(prep.filter((p) => p.earned).map((p) => ({ key: p.key, score: p.score })), d.priorIndexable || null, d.paceCap ?? PACE_ADMIT);
   tally.admitted = pace.fresh;
+  const liveCities = new Set(prep.filter((p) => p.earned && pace.admitted.has(p.key)).map((p) => p.c));
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length });
+    const pg = cityPage(c, { d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }

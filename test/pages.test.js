@@ -983,3 +983,19 @@ test("a city page's lastmod moves with what it lists, not with its neighbours: a
   const legacy = Object.fromEntries(Object.entries(first.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", v[2]].filter((x) => x !== undefined)]));
   assert.equal(buildSite({ ...data([own, near2, near3]), prevPages: legacy, gatePages: {} }).lastmods["city/nc/raleigh"][1], "2020-01-01");
 });
+
+test("Nearby cities on an indexed page name indexed cities within reach; else the nearest three (quality audit, 2026-12-10)", () => {
+  const durham = { name: "Durham", state: "NC", pop: 280000, lat: 36.0, lng: -78.9, slug: "durham", tz: "America/New_York" };
+  const out = buildSite(data([ev({}), ev({ city: "Durham", lat: 36.0, lng: -78.9 })], { cities: [...cities, durham], shops: SHOPS3 }));
+  const sect = (p) => /<h2>Nearby cities<\/h2>([\s\S]*?)<\/section>/.exec(page(out, p))[1];
+  const links = (p) => [...sect(p).matchAll(/<li><a href="\/city\/nc\/([a-z-]+)\/"/g)].map((m) => m[1]);
+  const indexed = (p) => !/<meta name="robots" content="noindex/.test(page(out, p));
+  assert.ok(indexed("city/nc/raleigh/index.html") && indexed("city/nc/durham/index.html") && !indexed("city/nc/cary/index.html"));
+  assert.deepEqual(links("city/nc/raleigh/index.html"), ["durham"], "Cary is nearer but noindex");
+  assert.ok(links("city/nc/raleigh/index.html").every((s) => indexed(`city/nc/${s}/index.html`)));
+  assert.equal(links("city/nc/cary/index.html").length, 3, "a noindex page keeps the nearest three");
+  // Shopburg is indexed (three shops) with no indexed city within 100 miles: the nearest three stay
+  assert.ok(indexed("city/nc/shopburg/index.html"));
+  assert.equal(links("city/nc/shopburg/index.html").length, 3);
+  assert.match(sect("city/nc/raleigh/index.html"), /href="\/state\/nc\/"/);
+});
