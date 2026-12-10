@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:266022fcf069@matchamap-cu7.pages.dev
+DTSTAMP:20261210T185253Z
+LAST-MODIFIED:20261210T180011Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Hiraya X Stone Age First Open Studio!! W/ Whisk'd Matcha
+LOCATION:Lorton\, VA
+DESCRIPTION:We've been keeping our studio a secret from y'all for too long!
+ !! Grab a matcha from Whisk'd and come hang in our cozy studio with us!\nD
+ etails not confirmed yet. Check the brand's post before you go.\nMore: htt
+ ps://matchamap.app/e/266022fcf069/
+URL:https://matchamap.app/e/266022fcf069/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

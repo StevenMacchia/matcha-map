@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mellobun Cafe x Matte Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:546413626f42@matchamap-cu7.pages.dev
+DTSTAMP:20261210T185253Z
+LAST-MODIFIED:20261210T184259Z
+DTSTART:20261212T190000Z
+DTEND:20261213T010000Z
+SUMMARY:Mellobun x Matte Matcha Pop-Up
+LOCATION:Scottish Rite Masonic Center\, 6151 H St\, Sacramento\, CA
+DESCRIPTION:Mellobun Bakery and Matte Matcha Bar team up for a one-day past
+ ry and matcha pop-up at Makers Mart.\nMenu: pastry\, cookie\, hojicha\, ho
+ ney\nMore: https://matchamap.app/e/546413626f42/
+URL:https://matchamap.app/e/546413626f42/
+GEO:38.569003;-121.426618
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

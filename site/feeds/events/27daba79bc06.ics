@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fresh Cups pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:27daba79bc06@matchamap-cu7.pages.dev
+DTSTAMP:20261210T185253Z
+LAST-MODIFIED:20261210T184259Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Live Music Saturday at Fresh Cups
+LOCATION:Fresh Cups\, 9924 Northeast 185th Street\, Bothell\, WA
+DESCRIPTION:Enjoy live local music with Vietnamese coffee\, ceremonial matc
+ ha\, and fresh pastries at Fresh Cups Bothell.\nMenu: ceremonial\, pastry\
+ nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/27daba79bc06
+ /
+URL:https://matchamap.app/e/27daba79bc06/
+GEO:47.761816;-122.208452
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

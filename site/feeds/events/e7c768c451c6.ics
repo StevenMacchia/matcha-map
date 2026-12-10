@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dallashotspotss pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e7c768c451c6@matchamap-cu7.pages.dev
+DTSTAMP:20261210T185253Z
+LAST-MODIFIED:20261210T183602Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:nūr & Earth Nail Spa Grand Opening
+LOCATION:Earth Nail Spa & nūr coffee bar\, 2626 Howell St Suite 166\, Dall
+ as\, TX
+DESCRIPTION:The Uptown Dallas grand opening brings the second locations of 
+ nūr coffee bar and Earth Nail Spa under one roof.\nPrice: $59–129\nMore
+ : https://matchamap.app/e/e7c768c451c6/
+URL:https://matchamap.app/e/e7c768c451c6/
+GEO:32.798382;-96.803093
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
