@@ -3044,7 +3044,8 @@
     var saved = null;
     try { saved = PL && PL.read(localStorage); } catch (e) { saved = null; }
     var zip = /^\d{5}$/.test(zs);
-    if (saved && saved.how === "zip" && zip) { openedFrom = saved; goZip(zs, true, saved.zoom); syncWhole(); return; }
+    // the saved place already holds the zip's spot and label: no zips.json (1 MB) on a return visit; it loads when a zip is typed
+    if (saved && saved.how === "zip" && zip) { openedFrom = saved; if (saved.label.slice(-5) === zs) landAt([saved.lat, saved.lng], saved.label, zs, true, "zip", saved.zoom); else goZip(zs, true, saved.zoom); syncWhole(); return; }
     if (saved && outsideUS(saved.lng, saved.lat)) openWorld(); // a visit that ended abroad opens there
     if (saved) { openedFrom = saved; map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom }); clearTimeout(moveT); renderList(false); syncWhole(); return; }
     if (zip) goZip(zs, true);

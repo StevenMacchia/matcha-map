@@ -101,3 +101,10 @@ test("every home stylesheet is in the head, in cascade order; the card sheets do
   assert.match(theme, /link\[data-mm-late\]/);
   assert.match(theme, /media = "all"/);
 });
+
+test("a return visit to a remembered zip lands from the saved place, without zips.json", () => {
+  const js = fs.readFileSync("site/app.js", "utf8");
+  const fn = js.slice(js.indexOf("function openRemembered"), js.indexOf("function viewParam"));
+  assert.match(fn, /saved\.how === "zip" && zip\) \{[^\n]*landAt\(\[saved\.lat, saved\.lng\], saved\.label, zs, true, "zip", saved\.zoom\)/);
+  assert.match(fn, /else goZip\(zs, true, saved\.zoom\)/, "a saved place that is not this zip's still looks the zip up");
+});

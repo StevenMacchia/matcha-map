@@ -369,3 +369,12 @@ back to the network (`cache: "no-cache"`), the head `theme.js` included (180 to 
 Check (headless Chrome, local, 390x844): the shell cache holds `/app.js?v=…`, `/theme.js?v=…`, `/cards.css?v=…` and the rest;
 on the reload, every head stylesheet and script came from the worker in 3 to 24 ms, first paint at 84 ms. Local gate: home 86,
 own origin 1,427 KB (Lighthouse runs a first visit, so the gain is on repeat visits), city 99, state 99, brand 99.
+
+### Item 4: a return visit to a remembered zip does not download every US zip code
+
+`openRemembered` looked the saved zip up again in `data/zips.json` (1,035,281 B raw, 232,304 B Brotli q5, 250 KB live) on
+every visit that last landed on a zip, although `site/place.js` had stored that landing's spot, zoom and label. It now lands
+from the saved place when the saved label ends with that zip (a place saved from something else still looks the zip up).
+`zips.json` loads only when a zip is typed or linked. Check (headless Chrome, local, 390x844): typing 27601 fetched
+`zips.json` once and landed on "Raleigh, NC 27601"; the reload opened on the same label and You marker with no `zips.json`
+request. Local gate: home 86, own origin 1,425 KB (Lighthouse has no saved place), city 92, state 99, brand 99.
