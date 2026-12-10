@@ -117,7 +117,9 @@ test("share images: an event page's og:image is a file on this site, in order ph
   assert.equal(ogImage(e), "https://matchamap.app/og.png");
   assert.equal(ogImage(e, { cityOg: () => "og/city-raleigh-nc.png" }), "https://matchamap.app/og/city-raleigh-nc.png");
   assert.equal(ogImage(e, { brandPic: () => "img/shops/abc.webp", cityOg: () => "og/city-raleigh-nc.png" }), "https://matchamap.app/img/shops/abc.webp");
-  assert.equal(ogImage(e, { hasArt: () => true, brandPic: () => "img/shops/abc.webp" }), `https://matchamap.app/art/events/${e.id}.svg`);
+  // 2026-12-10, later: the scene as a PNG card goes first; the SVG is never first (Facebook and X do not draw it)
+  assert.equal(ogImage(e, { hasArt: () => true, brandPic: () => "img/shops/abc.webp" }), "https://matchamap.app/img/shops/abc.webp");
+  assert.equal(ogImage(e, { hasArt: () => true, png: () => true, brandPic: () => "img/shops/abc.webp" }), `https://matchamap.app/og/e/${e.id}.png`);
   assert.equal(ogImage({ ...e, image: { local: "img/events/z.webp" } }, { hasArt: () => true }), "https://matchamap.app/img/events/z.webp");
 });
 
@@ -172,4 +174,21 @@ test("brand pages tie each Event block to the pop-up's own page; the shop answer
   assert.deepEqual(evLd.map((x) => x.url), [`https://matchamap.app/e/${up.id}/`]);
   const faq = ldOf(out.files.get("city/nc/shopburg/index.html")).find((x) => x["@type"] === "FAQPage");
   assert.match(faq.mainEntity[1].acceptedAnswer.text, /The closest is Green Cup, open Mon-Fri 8 AM-5 PM\.$/);
+});
+
+test("share images: no event page's first og:image is an SVG; the scene follows as a second og:image and twitter:image is the PNG", async () => {
+  const { eventInputs, ogImages } = await import("../tools/gen-event-pages.js");
+  const e = ev({});
+  assert.deepEqual(ogImages(e, { hasArt: () => true, png: () => true }), [`https://matchamap.app/og/e/${e.id}.png`, `https://matchamap.app/art/events/${e.id}.svg`]);
+  assert.deepEqual(ogImages(e, { hasArt: () => true }), ["https://matchamap.app/og.png", `https://matchamap.app/art/events/${e.id}.svg`]);
+  const h = buildEventPages({ events: [e], sources: SOURCES, now: NOW, hasArt: () => true, pngs: new Set([e.id]), cap: "2026-11-25" }).files.get(`e/${e.id}/index.html`);
+  assert.deepEqual([...h.matchAll(/property="og:image" content="([^"]*)"/g)].map((m) => m[1]), [`https://matchamap.app/og/e/${e.id}.png`, `https://matchamap.app/art/events/${e.id}.svg`]);
+  assert.equal(/name="twitter:image" content="([^"]*)"/.exec(h)[1], `https://matchamap.app/og/e/${e.id}.png`);
+  // every indexable event page built from the data on file, with no PNG drawn (the case where the SVG could slip to the front)
+  const inp = eventInputs(), bad = [];
+  for (const [p, x] of buildEventPages({ ...inp, pngs: new Set() }).files) {
+    if (/<meta name="robots" content="noindex/.test(x)) continue;
+    if (/\.svg(\?|$)/i.test((/property="og:image" content="([^"]*)"/.exec(x) || [])[1] || "") || /\.svg(\?|$)/i.test((/name="twitter:image" content="([^"]*)"/.exec(x) || [])[1] || "")) bad.push(p);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
 });
