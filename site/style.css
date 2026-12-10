@@ -985,8 +985,8 @@ body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); 
 .pwa-upd-wrap .pwa-update { white-space: nowrap; }
 /* the largest browser font on a 320px phone: Directions dropped its icon so its word stays inside the pill (overflow check, 2026-12-06) */
 @container mm-dock (max-width: 13rem) {
-  .mm-dock .mm-act-go .mm-i { display: none; }
-  .mm-dock .mm-act-go { padding: .5rem .5rem; }
+  .mm-dock .mm-act-go .mm-i, .mm-dock .mm-act-city .mm-i { display: none; }
+  .mm-dock .mm-act-go, .mm-dock .mm-act-city { padding: .5rem .5rem; }
 }
 /* the strip wraps to a second line rather than run past its pill on a narrow phone with a large font */
 .ns-go { min-width: 0; white-space: normal; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; text-align: left; }

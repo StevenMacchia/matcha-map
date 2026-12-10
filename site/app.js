@@ -3304,6 +3304,16 @@
     var t = ev.target; if (!t || !t.closest) return;
     var g = t.closest("[data-mm-going]");
     if (g) { followSoon(); return; }
+    // "Open the city map" on a pop-up with no posted place (cards.js cityMapAct): in the app the map centres on its town
+    // and the card closes, so the visitor sees what else is on there. A modified click keeps the link (city page).
+    var cm = t.closest("[data-mm-city]"), cit = cm && items["e:" + cm.getAttribute("data-mm-city")];
+    if (cit && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && cit.ll) {
+      ev.preventDefault();
+      closeCard(false, "user");
+      if (state.view === "list") setView("map");
+      moveMap({ center: lngLat(cit.ll), zoom: Math.max(Math.min(map.getZoom(), 12), 11) }, null, true);
+      return;
+    }
     if (t.closest(".mm-act-go, .mm-shop-go, .act.pri, a[href*='feeds/events/']")) followSoon();
   });
 
