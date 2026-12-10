@@ -259,6 +259,10 @@
 .mm-daypill { display: inline-flex; align-items: center; padding: .1875rem .75rem; border-radius: 999px; background: var(--pink, #F6B7C7); color: #3B2228; font-size: .8125rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
 .mm-v-now .mm-daypill { background: var(--focus, #D9667F); color: #FFFDF7; }
 .mm-v-past .mm-daypill, .mm-v-cancelled .mm-daypill { background: var(--mm-soft); color: var(--muted, #6B5A4F); }
+/* "Was <date>" (UX audit 2026-12-10, item 6): a past pop-up reads as a note, not a badge; its row and picture step back */
+.mm-v-past .mm-daypill { background: none; padding-left: 0; padding-right: 0; font-weight: 700; font-style: italic; }
+.mm-row.mm-v-past .mm-rv { font-weight: 700; font-style: italic; }
+.mm-row.mm-v-past .mm-th, .mm-card.mm-v-past .mm-strip { opacity: .72; }
 .mm-serpill { display: inline-flex; align-items: center; padding: .0625rem .625rem; border-radius: 999px; border: 1.5px solid var(--line, #DCE7D0); color: var(--deep, #3E6B33); font-size: .75rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
 .mm-daytime { font-size: .9375rem; font-weight: 700; color: var(--ink, #3B2E27); line-height: 1.3; overflow-wrap: anywhere; min-width: 0; }
 .mm-sheet .mm-bname, .mm-compact .mm-bname { font-size: 1.3125rem; line-height: 1.2; color: var(--deep, #3E6B33); overflow-wrap: anywhere; }
