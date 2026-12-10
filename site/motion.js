@@ -9,6 +9,9 @@
   var wide = window.matchMedia("(min-width: 900px)");
   var params = new URLSearchParams(location.search);
   function calm() { return root.classList.contains("rm"); }
+  // petals belong to the opening and the landings: none while a card is open, so nothing drifts over its buttons (UX audit 2026-12-10)
+  var cardUp = false;
+  function quiet() { return calm() || cardUp; }
   function api() { return window.__matcha || {}; }
   function chars() { return window.MatchaChars || null; }
   root.classList.add("mo");
@@ -61,7 +64,7 @@
   // ---------- filters: a few petals drift across the map ----------
   function drift() {
     var A = chars(), panel = $("map-panel");
-    if (calm() || !A || !panel) return;
+    if (quiet() || !A || !panel) return;
     var box = panel.querySelector(".drift");
     if (!box) { box = document.createElement("div"); box.className = "drift"; box.setAttribute("aria-hidden", "true"); panel.appendChild(box); }
     box.innerHTML = "";
@@ -264,7 +267,7 @@
       // A puff from a point: petals thrown up and out, then drifting down (or a few wisps of steam rising).
       burst: function (x, y, o) {
         o = o || {};
-        if (calm() || document.hidden || !ensure()) return;
+        if (quiet() || document.hidden || !ensure()) return;
         var n = Math.min(o.n || 8, 12), sp = o.spread || 1;
         for (var i = 0; i < n; i++) {
           var ang = -Math.PI / 2 + (i / (n - 1 || 1) - 0.5) * 2.4 * sp, v = 120 + Math.random() * 110;
@@ -276,7 +279,7 @@
       },
       // One petal left behind at a point (the flight's trail).
       trail: function (x, y) {
-        if (calm() || document.hidden || !ensure()) return;
+        if (quiet() || document.hidden || !ensure()) return;
         petal(x + (Math.random() - 0.5) * 30, y + (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 40, -30, 0.9);
         go();
       },
@@ -391,6 +394,11 @@
   }
 
   // ---------- wiring ----------
+  document.addEventListener("mm:card", function () {
+    cardUp = true; FX.stop();
+    var d = document.querySelector("#map-panel .drift"); if (d) d.innerHTML = "";
+  });
+  document.addEventListener("mm:cardclose", function () { cardUp = false; });
   document.addEventListener("mm:card", cardIn);
   document.addEventListener("mm:filter", drift);
   document.addEventListener("mm:land", land);

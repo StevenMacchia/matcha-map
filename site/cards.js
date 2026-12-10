@@ -3,8 +3,8 @@
 // string forms (Node runs cardHtml in tools/gen-event-pages.js and test/cards.test.js).
 //
 //   cardHtml(event, ctx)               -> HTML string, the card: the phone sheet (mock A: day, name, When and Where, quote,
-//                                         menu, photo strip, posts, story, nearby, foot, then the pinned going strip and
-//                                         buttons), the desktop pop-up (mock C, no photo) or the static page (ctx.page)
+//                                         menu, photo strip, posts, story, nearby, foot, then the pinned buttons and the
+//                                         going strip under them), the desktop pop-up (mock C, no photo) or the static page (ctx.page)
 //   renderCard(event, ctx)             -> HTMLElement (cardHtml + wired share button and image fallbacks)
 //   rowHtml / renderRow(event, ctx)    -> the compact list row (a <button data-key="e:<id>">, or <a> with ctx.rowTag "a")
 //   brandCardHtml / renderBrandCard(brand, events, ctx)
@@ -423,9 +423,10 @@ function goHtml(e, ctx, v, name, live) {
 // ---- the card ------------------------------------------------------------------------------------------------
 // Three layouts from the same parts. ctx.page: the static /e/<id>/ page (verdict, picture, brand, facts, place, more).
 // ctx.phone false (the desktop map's pop-up, .mm-compact): mock C, short enough to sit under its pin with no scrolling
-// (day, name, when and where, going, one line of quote, menu, buttons, "Full details and photo"); the photo, posts, About
+// (day, name, when and where, one line of quote, menu, buttons, going, "Full details and photo"); the photo, posts, About
 // and Also nearby live on the full page. Otherwise (the phone sheet, .mm-sheet): mock A, facts first, the photo as a strip,
-// and the going strip with the buttons pinned to the bottom of the sheet (.mm-dock).
+// and the buttons pinned to the bottom of the sheet (.mm-dock) with the quieter going strip under them (UX audit 2026-12-10:
+// Directions is the one green thing in reach).
 const cap = (s) => String(s || "").replace(/^\s*([a-z])/, (m, a) => m.toUpperCase());
 // When, in two lines: the time ("1pm to 5pm", "10am until sold out", "All day") and the date.
 function whenLines(e, v) {
@@ -466,7 +467,9 @@ function titleHtml(e, ctx, v, name) {
   const brandTo = h && typeof ctx.brandHref === "function" ? ctx.brandHref(h) : "";
   const meta = join([kind ? `<span class="mm-kind">${esc(kind)}</span>` : "", h ? `<a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>` : ""], "");
   const rule = seriesWords(e.series);
-  return `<header class="mm-top"><p class="mm-dayline"><span class="mm-daypill">${esc(v.day)}</span>${rule ? `<span class="mm-serpill">${esc(rule)}</span>` : ""}${v.time ? `<span class="mm-daytime">${esc(v.time)}</span>` : ""}</p>` +
+  // the time once (UX audit 2026-12-10, item 5): when the When box below already prints it, the day line carries the day only
+  const w = whenLines(e, v), time = v.time && !String(w.main).toLowerCase().includes(String(v.time).toLowerCase()) ? v.time : "";
+  return `<header class="mm-top"><p class="mm-dayline"><span class="mm-daypill">${esc(v.day)}</span>${rule ? `<span class="mm-serpill">${esc(rule)}</span>` : ""}${time ? `<span class="mm-daytime">${esc(time)}</span>` : ""}</p>` +
     `<h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>` +
     `<p class="mm-bmeta">${meta}${confBadge(e.confidence)}</p>${ticketHtml(e)}</header>`;
 }
@@ -548,13 +551,13 @@ export function cardHtml(e, ctx = {}) {
   const go = goHtml(e, ctx, v, name, live), acts = actsHtml(e, ctx, name, live);
   if (compact) {
     const full = id ? `<a class="mm-full" href="${esc(ctx.base || "")}e/${id}/">Full details and photo</a>` : "";
-    return open + titleHtml(e, ctx, v, name) + boxesHtml(e, ctx, v) + go + quoteHtml(plain, ctx, id, 120) + chipsHtml(e, ctx) +
-      `<div class="mm-dock">${acts}</div>${footHtml(e, ctx, id, live, full)}</article>`;
+    return open + titleHtml(e, ctx, v, name) + boxesHtml(e, ctx, v) + quoteHtml(plain, ctx, id, 120) + chipsHtml(e, ctx) +
+      `<div class="mm-dock">${acts}${go}</div>${footHtml(e, ctx, id, live, full)}</article>`;
   }
   return open + titleHtml(e, ctx, v, name) + boxesHtml(e, ctx, v) + quoteHtml(plain, ctx, id, 160) + chipsHtml(e, ctx) +
     stripHtml(e, ctx, v, name) +
     `<div class="mm-more">${postsHtml(e, ctx, b)}${storyHtml(e, ctx, name, b)}${nearbyHtml(e, ctx)}${footHtml(e, ctx, id, live)}</div>` +
-    `<div class="mm-dock">${go}${acts}</div></article>`;
+    `<div class="mm-dock">${acts}${go}</div></article>`;
 }
 
 // ---- the list row --------------------------------------------------------------------------------------------

@@ -3326,18 +3326,22 @@
   idleReset();
 
   // ---------- Share to your story (ux/1206) ----------
-  // A button beside each pop-up's Share; site/story.js loads on the first tap and draws a 1080x1920 picture from the card.
+  // A small text link in the card's foot (UX audit 2026-12-10: the dock keeps three labelled buttons, Directions, Calendar and
+  // Share); site/story.js loads on the first tap and draws a 1080x1920 picture from the card. Older markup without a foot keeps
+  // the button beside its Share.
   function storyHook(root, it) {
     if (!root || !it || it.kind !== "e" || root.querySelector(".mm-storybtn")) return; // mm-story is the card's About section in cards.js, so the button has its own class
-    var share = root.querySelector("article.mm-card [data-mm-share]:not(.mm-invite), .acts [data-share]");
-    if (!share) return;
+    var foot = root.querySelector("article.mm-card .mm-foot");
+    var share = foot ? null : root.querySelector("article.mm-card [data-mm-share]:not(.mm-invite), .acts [data-share]");
+    if (!foot && !share) return;
     var b = document.createElement("button");
     b.type = "button";
-    b.className = share.classList.contains("mm-act") ? "mm-act mm-storybtn" : "act share mm-storybtn";
-    b.innerHTML = "<span class=\"ms-m\" data-char=\"m-happy\" aria-hidden=\"true\"></span><span>Story</span>";
-    b.setAttribute("aria-label", "Share to your story");
+    b.className = foot ? "mm-report mm-storybtn" : share.classList.contains("mm-act") ? "mm-act mm-storybtn" : "act share mm-storybtn";
+    b.innerHTML = "<span class=\"ms-m\" data-char=\"m-happy\" aria-hidden=\"true\"></span><span>" + (foot ? "Share to your story" : "Story") + "</span>";
+    if (!foot) b.setAttribute("aria-label", "Share to your story");
     fillChars(b);
-    share.insertAdjacentElement("afterend", b);
+    if (foot) { var after = foot.querySelector(".mm-promote") || foot.querySelector(".mm-full"); if (after) after.insertAdjacentElement("afterend", b); else foot.insertBefore(b, foot.firstChild); }
+    else share.insertAdjacentElement("afterend", b);
     b.addEventListener("click", function () { storyShare(b, it.data, root); });
   }
   var storyP = null;
