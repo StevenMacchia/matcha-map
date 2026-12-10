@@ -67,9 +67,15 @@ test("what a search engine reads from each city page is identical", () => {
 // gen-pages' own bookkeeping (always false on a row that reaches the sitemap), not something a search engine reads.
 const NOINDEX = /<meta name="robots" content="noindex,follow">/;
 const brandNoindexed = (u) => /\/brand\//.test(u.loc) && NOINDEX.test(after.files.get(`brand/${u.slug}/index.html`) || "");
+// The thin floor for state hubs (gen-pages stateThin, rule 5) also came after the baseline: a hub it holds back (" t" in its data-seo)
+// is noindex here and leaves the sitemap, so its robots tag, data-seo, sitemap row and stamp may differ; nothing else may. Live data
+// decides which hub sits under the floor (2026-12-10: Nevada, after duplicate LEEV rows folded).
+const hubThin = (p) => /data-seo="[^"]* t"/.test(after.files.get(p) || "");
+const hubOf = (u) => { const m = /\/state\/([a-z]{2})\/$/.exec(u.loc); return m ? `state/${m[1]}/index.html` : ""; };
+const heldBack = (u) => brandNoindexed(u) || (!!hubOf(u) && hubThin(hubOf(u)));
 test("the sitemap and every lastmod stamp come out the same", () => {
-  const dropped = before.urls.filter(brandNoindexed);
-  assert.deepEqual(after.urls.map(({ noindex, ...u }) => u), before.urls.filter((u) => !brandNoindexed(u)), "sitemap rows");
+  const dropped = before.urls.filter(heldBack);
+  assert.deepEqual(after.urls.map(({ noindex, ...u }) => u), before.urls.filter((u) => !heldBack(u)), "sitemap rows");
   assert.ok(after.urls.every((u) => u.noindex !== true), "no noindex row in the sitemap");
   const gone = new Set(dropped.map((u) => u.loc));
   const xml = before.files.get("sitemap.xml").split("\n").filter((l) => !gone.has((/<loc>([^<]+)<\/loc>/.exec(l) || [])[1])).join("\n");
@@ -89,10 +95,10 @@ test("state hubs: the new look, and what a search engine reads is identical", ()
     const A = before.files.get(p), B = after.files.get(p);
     if (!isTpl2(B)) bad.push(`${p}: not in the new look`);
     const a = seoParts(A), b = seoParts(B);
-    for (const k of ["seo", "lang", "title", "metas", "links", "h1", "h2", "lead", "intro", "ld", "faq", "hrefs", "text"]) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) bad.push(`${p}: ${k} moved`);
+    for (const k of ["seo", "lang", "title", "metas", "links", "h1", "h2", "lead", "intro", "ld", "faq", "hrefs", "text"]) if (JSON.stringify(a[k]) !== JSON.stringify(b[k]) && !(hubThin(p) && ["seo", "metas", "links"].includes(k))) bad.push(`${p}: ${k} moved`);
   }
   assert.deepEqual(bad.slice(0, 20), []);
-  const moved = Object.keys(before.lastmods).filter((k) => /^state/.test(k) && before.lastmods[k][1] !== (after.lastmods[k] || [])[1]);
+  const moved = Object.keys(before.lastmods).filter((k) => /^state/.test(k) && !hubThin(`${k}/index.html`) && before.lastmods[k][1] !== (after.lastmods[k] || [])[1]);
   assert.deepEqual(moved, [], "state lastmod stamps that moved");
 });
 
@@ -104,11 +110,11 @@ test("migration: a page stored under the plain template keeps its lastmod when i
   assert.ok(grewShops.size > 0 && grewShops.size < 200, `${grewShops.size} pages list more than twelve places`);
   const old = Object.fromEntries(Object.entries(before.lastmods).map(([k, v]) => [k, [v[0], "2020-01-01", v[2]].filter((x) => x !== undefined)]));
   const next = buildSite({ ...data, prevPages: old, v2: true });
-  const moved = Object.keys(old).filter((k) => /^(city|state)\//.test(k) && !grewShops.has(k) && next.lastmods[k][1] !== "2020-01-01");
+  const moved = Object.keys(old).filter((k) => /^(city|state)\//.test(k) && !grewShops.has(k) && !hubThin(`${k}/index.html`) && next.lastmods[k][1] !== "2020-01-01");
   assert.deepEqual(moved.slice(0, 10), [], "city and state stamps that moved");
   // and the next run, against the new look's own hashes, keeps them too
   const again = buildSite({ ...data, prevPages: next.lastmods, v2: true });
-  assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && !grewShops.has(k) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
+  assert.deepEqual(Object.keys(old).filter((k) => /^(city|state)\//.test(k) && !grewShops.has(k) && !hubThin(`${k}/index.html`) && again.lastmods[k][1] !== "2020-01-01").slice(0, 10), []);
 });
 
 // The editorial look (direction A, 2026-12-01) changed some of the template's own words, on purpose. Everything above still holds
