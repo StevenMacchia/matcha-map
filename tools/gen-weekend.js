@@ -7,7 +7,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./site-url.js";
-import { FOLLOW_HTML, esc, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, makeCityLocator, cityPath, loadCities, eventArtSizes, weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR } from "./gen-pages.js";
+import { FOLLOW_HTML, shortDayOf, esc, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, makeCityLocator, cityPath, loadCities, eventArtSizes, weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR } from "./gen-pages.js";
 export { weekendWindow, inWindow, windowText, addDays, SUNDAY_CUTOFF_HOUR }; // the window rule lives in gen-pages.js (city pages link here too)
 import { cityCardHtml, renderCards, MAX_OG_BYTES } from "./gen-og.js";
 import { drinkLookup, drinkSlug, drinkName, slugify } from "../site/search.js";
@@ -88,7 +88,7 @@ function card(it, ctx) {
   return `<li class="wk-ev">${pic ? `<img class="wk-pic" src="${esc(pic)}" alt="" width="96" height="96" loading="lazy">` : `<svg class="wk-pic wk-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg>`}
 <div class="wk-b"><p class="wk-when">${esc(timeText(e, ctx.tz))}</p><h3>${brandHead}</h3>${evTitle}<p class="wk-where">${esc(place)}</p>
 ${chips.length ? `<ul class="wk-chips">${chips.join("")}</ul>` : ""}${note}
-<p class="wk-links"><a href="/e/${esc(e.id)}/">Details</a>${e.validated === false ? "" : `<a href="/?event=${encodeURIComponent(e.id)}">On the map</a>`}</p></div></li>`;
+<p class="wk-links"><a href="/e/${esc(e.id)}/">${esc(`${it.brand}, ${shortDayOf(e, ctx.tz)}`)}</a>${e.validated === false ? "" : `<a href="/?event=${encodeURIComponent(e.id)}">On the map</a>`}</p></div></li>`;
 }
 
 export function cityPage(c, list, win, ctx) {

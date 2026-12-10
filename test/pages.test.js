@@ -594,7 +594,7 @@ test("Nearby: pop-ups outside the city's own list within 64 km, nearest first, a
   const sect = /<h2>Pop-ups near Apex<\/h2>([\s\S]*?)<\/section>/.exec(h)[1];
   const rows = [...sect.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1]);
   assert.equal(rows.length, 2, "Raleigh's and Cary's pop-ups, not the one 170 km away");
-  assert.match(rows[0], /Cary Cup[\s\S]*Cary, NC · \d+ miles?[\s\S]*href="\/e\/aaaaaa/);
+  assert.match(rows[0], /href="\/e\/aaaaaa[^"]*">Cary Cup, [A-Z][a-z]{2} [A-Z][a-z]{2} \d+<\/a>[\s\S]*Cary, NC · \d+ miles?/); // the link names brand and day (2026-12-10)
   assert.match(rows[1], /Moonbee[\s\S]*Raleigh, NC/);
   assert.ok(!sect.includes("Far away") && !sect.includes("Tinyville"));
   // the city's own pop-ups are not repeated in its Nearby section

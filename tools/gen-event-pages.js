@@ -7,7 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE_URL } from "./site-url.js";
 import { cardHtml } from "../site/cards.js";
-import { esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
+import { STATE_NAMES, stateHref, PAST_DAYS as PAST_DAYS_, keepsEventPage, esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
 import { patchState, readState, updateRegistry, writeRedirects, dirsWithIndex, stampOf } from "./seo-lib.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
@@ -139,7 +139,15 @@ export function eventDesc(e, { brand, day, time, room = DESC_MAX }) {
   if (e.price) { const t = `${s} Price: ${String(e.price).replace(/\s+/g, " ").trim().replace(/\.$/, "")}.`; if (t.length <= room) s = t; }
   return s;
 }
-export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "" } = {}) {
+// The trail above the card and its BreadcrumbList (2026-12-10): Matcha Map › state hub › city page › this pop-up, each step only when
+// that page exists. trail: [[name, path], ...] without the home and the pop-up itself.
+function crumbOf(trail, title, canonical) {
+  const steps = [["Matcha Map", "/"], ...trail];
+  const html = `<nav class="pg-crumb" aria-label="Breadcrumb">${steps.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a> <span aria-hidden="true">›</span> `).join("")}<span>${esc(title)}</span></nav>`;
+  const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...steps.map(([name, h]) => [name, SITE_URL + h]), [title, canonical]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
+  return { html, ld };
+}
+export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "", trail = [] } = {}) {
   const brand = brandNameOf(e, sources);
   const day = dayLabel(dayKey(Date.parse(e.start), e.tz || "America/New_York"));
   const time = timeText(e, e.tz);
@@ -152,6 +160,7 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
   const site = /^https?:\/\//i.test(s.website || "") ? s.website : "";
   const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt }), url: canonical };
   const go = e.validated === false ? "/" : `/?event=${e.id}`; // an unvalidated event has no pin (owner, 2026-12-03): the button opens the map
+  const crumb = crumbOf(trail, title, canonical);
   return `<!doctype html>
 <html lang="en" class="pg">
 <head>
@@ -178,10 +187,12 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
 <link rel="stylesheet" href="/pages.css">
 <link rel="stylesheet" href="/cards.css">
 ${ldScript(ld)}
+${ldScript(crumb.ld)}
 </head>
 <body class="pg">
 <header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="${go}">${e.validated === false ? "Open the map" : "See it on the map"}</a></header>
 <main class="pg-main pg-card">
+${crumb.html}
 <h1 class="pg-sr">${esc(title)}</h1>
 ${cardHtml(e, { ...card, sources: card.sources || [...sources.values()], base: "/", page: true, absolute: true, eventHref: (id) => `/e/${id}/` })}
 ${more}</main>
@@ -196,13 +207,9 @@ ${more}</main>
 // site's impressions fell by 95% the day the Thanksgiving-weekend pages redirected. A pop-up that ended within PAST_DAYS keeps its
 // page, title and address, says it has ended, and points at the brand's next dates and this weekend nearby. Older than that, or
 // cancelled, it leaves the way it always did: a 301 to its city page (docs/SEO-RULES.md, rule 3).
-export const PAST_DAYS = 120;
-export function keepsPage(e, nowMs) {
-  if (!e || e.status === "cancelled") return false;
-  const st = Date.parse(e.start);
-  if (isNaN(st)) return false;
-  return isUpcoming(e, nowMs) || st >= nowMs - PAST_DAYS * 864e5;
-}
+// The rule itself sits in gen-pages.js (keepsEventPage) since 2026-12-10, so the city, brand and weekend pages link exactly these pages.
+export const PAST_DAYS = PAST_DAYS_;
+export const keepsPage = keepsEventPage;
 
 // known: { cities: Set of "st/slug" for city pages that exist, brands: Set of handles with a brand page, locate(e) -> city or null }
 export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null }) {
@@ -227,6 +234,15 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   };
   const files = new Map(), stamps = {}, registry = {};
   const listed = events.filter((e) => e.id && /^[a-z0-9]{6,32}$/i.test(e.id) && keepsPage(e, now.getTime()));
+  // the breadcrumb's state hub and city page, each only when its page exists (known.states, known.cities)
+  const trailOf = (e) => {
+    const c = known && known.locate && known.locate(e), out = [];
+    const st = String((c && c.state) || e.state || "").toUpperCase();
+    if (STATE_NAMES[st] && known && known.states && known.states.has(st.toLowerCase())) out.push([STATE_NAMES[st], "/" + stateHref(st)]);
+    const ref = card.cityHref ? card.cityHref(e) : "";
+    if (ref) out.push([`${ref.name}, ${c.state}`, ref.href]);
+    return out;
+  };
   // titles and descriptions must be unique across pages: a repeat gets the venue, the time or the id's first six letters
   const bump = (list, base, tags) => {
     const seen = new Map();
@@ -244,7 +260,7 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   const descOf = (e) => eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id) } }).match(/<meta name="description" content="([^"]*)"/)[1];
   const tDesc = bump(listed, descOf, (e) => [` Ref ${e.id.slice(-6)}.`]);
   for (const e of listed) {
-    const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx) });
+    const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx), trail: trailOf(e) });
     const key = `e/${e.id}`, computed = newestDay([e], cap || now.toISOString().slice(0, 10));
     stamps[key] = stampOf({ key, html, computed, prev, gate });
     files.set(`e/${e.id}/index.html`, html);
@@ -265,7 +281,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const cityDirs = new Set(); for (const st of listDirs(path.join(root, "site", "city"))) for (const sl of listDirs(path.join(root, "site", "city", st))) cityDirs.add(`${st}/${sl}`);
   // a weekend page that earned its index (an empty weekend is noindex and is not linked)
   const weekends = new Set(listDirs(path.join(root, "site", "weekend")).filter((d) => { const f = path.join(root, "site", "weekend", d, "index.html"); return fs.existsSync(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(f, "utf8")); }));
-  const known = { cities: cityDirs, brands: new Set(listDirs(path.join(root, "site", "brand"))), locate: makeCityLocator(read("data/cities.json").cities), weekends };
+  const known = { states: new Set(listDirs(path.join(root, "site", "state"))), cities: cityDirs, brands: new Set(listDirs(path.join(root, "site", "brand"))), locate: makeCityLocator(read("data/cities.json").cities), weekends };
   const prev = opt("data/pages-lastmod.json") || {};
   const site = path.join(root, "site");
   const onDisk = dirsWithIndex(path.join(site, "e")); // published before this run: an event page missing now gets a 301 (rule 3)

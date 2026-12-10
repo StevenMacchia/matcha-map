@@ -30,10 +30,12 @@ function eventRow(H, x, it) {
   const note = e.confidence === "unsure" ? `<p class="note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
   const head = it.handle ? `<a href="/brand/${H.esc(it.handle)}/">${H.esc(it.brand)}</a>` : H.esc(it.brand);
   const map = EVENT_ID.test(String(e.id || "")) ? `<a href="${toMap(H.esc(x.key), "event=" + encodeURIComponent(e.id))}">See on the map</a>` : "";
+  // the pop-up's own page, named by brand and day (2026-12-10), when it has one
+  const page = x.nowMs != null && H.keepsEventPage(e, x.nowMs) ? H.eventPageLink(e, it.brand, x.c.tz) + " " : "";
   return `<li class="ev">
 <p class="t">${H.esc(H.timeText(e, x.c.tz))}</p>
 <div class="who"><h4>${head}</h4><p class="where">${where}</p>${menu}${note}</div>
-<p class="go">${link ? `<a href="${H.esc(link)}" rel="noopener">See the post</a> ` : ""}${map}</p>
+<p class="go">${page}${link ? `<a href="${H.esc(link)}" rel="noopener">See the post</a> ` : ""}${map}</p>
 </li>`;
 }
 
@@ -180,7 +182,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
 
   if (home.length) b += `<section class="brands" data-rv><h2>Brands based in ${H.esc(c.name)}</h2>\n<ul>\n${home.map((h) => `<li><a href="/brand/${H.esc(h.slug)}/">${H.esc(h.name)}</a>${h.instagram ? ` <a class="ig" href="https://www.instagram.com/${H.esc(h.instagram)}/" rel="noopener">@${H.esc(h.instagram)}</a>` : ""}${H.followersText(h.followers) ? ` <span class="f">${H.followersText(h.followers)}</span>` : ""}</li>`).join("\n")}\n</ul></section>\n`;
   b += nearby.length
-    ? `<section class="near" data-rv><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul>\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : toMap(H.esc(key), "event=" + encodeURIComponent(e.id)); return `<li><strong>${H.esc(it.brand)}</strong> <span>${H.esc(H.shortDayOf(e, c.tz))} · ${H.esc(where)} · ${H.esc(H.miText(dd))}</span> <a href="${href}">Details</a></li>`; }).join("\n")}\n</ul></section>\n`
+    ? `<section class="near" data-rv><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul>\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : toMap(H.esc(key), "event=" + encodeURIComponent(e.id)); return `<li><strong><a href="${href}">${H.esc(`${it.brand}, ${H.shortDayOf(e, c.tz)}`)}</a></strong> <span>${H.esc(where)} · ${H.esc(H.miText(dd))}</span></li>`; }).join("\n")}\n</ul></section>\n`
     : `<section class="near"><h2>Pop-ups near ${H.esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${H.NEARBY_MI} miles.</p></section>\n`;
   b += faqHtml.replace(/^<section class="pg-faq">/, '<section class="pg-faq" data-rv>') + ctaHtml + nearbyCitiesHtml.replace(/^<section>/, '<section class="cities" data-rv>') + (indexable ? howHtml.replace(/^<section class="pg-how" data-boiler>/, '<section class="pg-how" data-boiler data-rv>') : "");
   b += `<a class="cv-sticky" href="${cityHref}">Open the map</a>\n`;

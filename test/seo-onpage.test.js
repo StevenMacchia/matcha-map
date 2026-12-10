@@ -1,0 +1,53 @@
+// On-page SEO fixes of 2026-12-10 (audit: internal links, shop-only city pages, ended event pages, titles, share images, neighbouring
+// city pages, the home page). Small fixtures, like test/pages.test.js.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildSite, makeCityLocator } from "../tools/gen-pages.js";
+import { buildEventPages } from "../tools/gen-event-pages.js";
+
+const cities = [
+  { name: "Raleigh", state: "NC", pop: 500000, lat: 35.8, lng: -78.6, slug: "raleigh", tz: "America/New_York" },
+  { name: "Cary", state: "NC", pop: 180000, lat: 35.79, lng: -78.78, slug: "cary", tz: "America/New_York" },
+  { name: "Tinyville", state: "NC", pop: 900, lat: 36.9, lng: -80.1, slug: "tinyville", tz: "America/New_York" },
+  { name: "Shopburg", state: "NC", pop: 800, lat: 35.2, lng: -80.8, slug: "shopburg", tz: "America/New_York" },
+  { name: "Quietton", state: "NC", pop: 700, lat: 34.0, lng: -79.0, slug: "quietton", tz: "America/New_York" },
+];
+const NOW = new Date("2026-11-25T15:00:00Z"); // a Wednesday; the weekend is Nov 28 and 29
+let n = 0;
+export const ev = (o) => ({ id: "bbbbbb" + String(++n).padStart(6, "0"), brand: "Moonbee", source_id: "moonbee", handle: "moonbeematcha", title: "Moonbee pop-up", start: "2026-11-28T11:00:00-05:00", end: "2026-11-28T15:00:00-05:00", tz: "America/New_York", all_day: false, venue: "Books & Co", address: "1 Main St", city: "Raleigh", state: "NC", lat: 35.8, lng: -78.6, approx: false, confidence: "likely", status: "upcoming", menu: ["strawberry matcha"], posts: { instagram: "https://www.instagram.com/p/XYZ/" }, via: "mato", ...o });
+const SOURCES = [{ id: "moonbee", brand: "Moonbee", instagram: "moonbeematcha", home_city: "Tinyville", home_state: "NC", kind: "popup", website: "https://moonbee.example" }];
+const data = (events, extra = {}) => ({ now: NOW, generated: "2026-11-25T14:00:00Z", cities, events, sources: SOURCES, shops: [], watchlist: { accounts: [] }, ...extra });
+const ldOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1].replace(/\\u003c/g, "<")));
+
+test("internal links: brand pages link each pop-up's own page by brand and day, never /?event= for one that has a page", () => {
+  const up = ev({}), past = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" }), old = ev({ start: "2026-07-01T11:00:00-04:00", end: "2026-07-01T15:00:00-04:00" });
+  const out = buildSite(data([up, past, old]));
+  const b = out.files.get("brand/moonbeematcha/index.html");
+  assert.match(b, new RegExp(`<a href="/e/${up.id}/">Moonbee, Sat Nov 28</a>`));
+  assert.match(b, new RegExp(`<a href="/e/${past.id}/">Moonbee, Fri Nov 20</a>`), "an ended pop-up within 120 days is linked from Past pop-ups");
+  assert.ok(!b.includes(`/?event=${up.id}`) && !b.includes(`/?event=${past.id}`), "no /?event= link for a pop-up with a page");
+  assert.ok(!b.includes(`/e/${old.id}/`) && b.includes(`/?event=${old.id}`), "a pop-up past 120 days has no page and keeps the map link");
+  // the city page: each row links the pop-up's page by brand and day; no link reads "Details"
+  for (const v2 of [null, true]) {
+    const c = buildSite({ ...data([up, ev({ city: "Cary", lat: 35.79, lng: -78.78 })]), v2 }).files.get("city/nc/raleigh/index.html");
+    assert.match(c, new RegExp(`<a href="/e/${up.id}/">Moonbee, Sat Nov 28</a>`), `v2 ${v2}`);
+    assert.doesNotMatch(c, />Details</);
+  }
+});
+
+test("internal links: every event page, ended ones too, carries a trail to its state hub and city page and a BreadcrumbList", () => {
+  const up = ev({}), past = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" });
+  const known = { states: new Set(["nc"]), cities: new Set(["nc/raleigh"]), brands: new Set(["moonbeematcha"]), locate: makeCityLocator(cities) };
+  const out = buildEventPages({ events: [up, past], sources: SOURCES, now: NOW, known, cap: "2026-11-25" });
+  for (const e of [up, past]) {
+    const h = out.files.get(`e/${e.id}/index.html`);
+    assert.match(h, /<nav class="pg-crumb" aria-label="Breadcrumb"><a href="\/">Matcha Map<\/a> <span aria-hidden="true">›<\/span> <a href="\/state\/nc\/">North Carolina<\/a> <span aria-hidden="true">›<\/span> <a href="\/city\/nc\/raleigh\/">Raleigh, NC<\/a>/);
+    assert.ok(h.includes('href="/brand/moonbeematcha/"'), "the brand page");
+    const crumb = ldOf(h).find((x) => x["@type"] === "BreadcrumbList");
+    assert.deepEqual(crumb.itemListElement.map((x) => x.item), ["https://matchamap.app/", "https://matchamap.app/state/nc/", "https://matchamap.app/city/nc/raleigh/", `https://matchamap.app/e/${e.id}/`]);
+  }
+  // no city page: the trail skips it
+  const cary = ev({ city: "Cary", lat: 35.79, lng: -78.78 });
+  const h = buildEventPages({ events: [cary], sources: SOURCES, now: NOW, known, cap: "2026-11-25" }).files.get(`e/${cary.id}/index.html`);
+  assert.deepEqual(ldOf(h).find((x) => x["@type"] === "BreadcrumbList").itemListElement.length, 3);
+});

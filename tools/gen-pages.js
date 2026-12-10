@@ -234,6 +234,17 @@ export function eventLd(e, ctx) {
 export const seenDay = (e) => { const d = String(e.last_seen || e.first_seen || "").slice(0, 10); return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d) ? d : ""; };
 export const newestDay = (events, cap) => events.map(seenDay).filter((d) => d && d <= cap).sort().pop() || cap;
 export const eventPageId = (e) => (e.id && /^[a-z0-9]{6,32}$/i.test(e.id) ? e.id : "");
+// Which pop-ups have a page at /e/<id>/ (tools/gen-event-pages.js keepsPage, docs/SEO-RULES.md rule 3): upcoming, or ended within
+// PAST_DAYS, never cancelled. Lives here so the city, brand and weekend pages link exactly the event pages that exist.
+export const PAST_DAYS = 120;
+export function keepsEventPage(e, nowMs) {
+  if (!e || e.status === "cancelled" || !eventPageId(e)) return false;
+  const st = Date.parse(e.start);
+  if (isNaN(st)) return false;
+  return isUpcoming(e, nowMs) || st >= nowMs - PAST_DAYS * 864e5;
+}
+// A link to a pop-up's own page that says what it is: the brand and the day ("Glimpse Matcha, Sat Dec 13"), never "Details".
+export const eventPageLink = (e, brand, tz) => `<a href="/e/${esc(e.id)}/">${esc(`${brand}, ${shortDayOf(e, tz)}`)}</a>`;
 export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 // ---- html ----
@@ -304,18 +315,22 @@ ${body}
 
 const mapLink = (q, text) => `<a class="pg-btn" href="/?${q}">${esc(text || "See on the map")}</a>`;
 
+// ctx: { tz, heading, brandHandle, day, brand, nowMs, pageOnly }. With nowMs, a pop-up that has its own page links it by brand and day
+// (2026-12-10: 860 of 1,290 event pages had no link from any page). pageOnly (brand pages): the page link replaces "See on the map"
+// (/?event= is the home page under another address); a pop-up without a page keeps the map link.
 function eventCard(e, ctx) {
   const place = isApprox(e) || !e.venue ? "Place not posted yet" : e.venue + (e.address ? ` \u00b7 ${e.address}` : "");
   const menu = Array.isArray(e.menu) && e.menu.length ? `<p class="pg-menu">Menu: ${esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
   const link = eventLink(e);
   const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
+  const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : "";
   return `<li class="pg-ev">
 <h3>${head}</h3>
 <p class="pg-when">${ctx.day ? esc(ctx.day) + " \u00b7 " : ""}${esc(timeText(e, ctx.tz))}</p>
 <p class="pg-where">${esc(place)}</p>
 ${menu}${note}
-<p class="pg-links">${link ? `<a href="${esc(link)}" rel="noopener">See the post</a>` : ""}${mapLink("event=" + encodeURIComponent(e.id))}</p>
+<p class="pg-links">${page ? page + " " : ""}${link ? `<a href="${esc(link)}" rel="noopener">See the post</a>` : ""}${page && ctx.pageOnly ? "" : mapLink("event=" + encodeURIComponent(e.id))}</p>
 </li>`;
 }
 
@@ -563,7 +578,7 @@ function nearbySection(c, nb) {
   const items = nb.map(({ it, km: dd }) => {
     const e = it.e, where = [e.city, e.state].filter(Boolean).join(", ");
     const href = eventPageId(e) ? `/e/${esc(e.id)}/` : `/?event=${encodeURIComponent(e.id)}`;
-    return `<li><strong>${esc(it.brand)}</strong> <span class="pg-dim">${esc(shortDayOf(e, c.tz))} · ${esc(where)} · ${esc(miText(dd))}</span> <a href="${href}">Details</a></li>`;
+    return `<li><strong><a href="${href}">${esc(`${it.brand}, ${shortDayOf(e, c.tz)}`)}</a></strong> <span class="pg-dim">${esc(where)} · ${esc(miText(dd))}</span></li>`;
   });
   return `<section><h2>Pop-ups near ${esc(c.name)}</h2>\n<ul class="pg-list pg-shops">\n${items.join("\n")}\n</ul></section>\n`;
 }
@@ -572,7 +587,7 @@ function nearbySection(c, nb) {
 // a shop's own logo file (data/shop-images.json, docs/IMAGES.md), read once
 let OWN_LOGOS = null;
 const ownLogo = (id) => ((OWN_LOGOS ||= shopImageRefs(".").shops).get(id) || {}).logo || "";
-const H = { ownLogo, esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, KM_PER_MI, NEARBY_MI, NEAR_MI };
+const H = { ownLogo, esc, timeText, isApprox, eventLink, shortDayOf, miText, plural, parseOpeningHours, hoursText, safeUrl, followersText, eventPageId, keepsEventPage, eventPageLink, KM_PER_MI, NEARBY_MI, NEAR_MI };
 let IMAGE_REFS = null;
 const imageRefs = () => (IMAGE_REFS ||= shopImageRefs("."));
 let SHEET = null;
@@ -629,7 +644,7 @@ ${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}
       b += `<h3 class="pg-day">${esc(g.label)}</h3>\n<ul class="pg-list">\n`;
       for (const it of g.items) {
         credited.set(it.brand, it.handle);
-        b += eventCard(it.e, { tz: c.tz, heading: it.brand, brandHandle: it.handle }) + "\n";
+        b += eventCard(it.e, { tz: c.tz, heading: it.brand, brandHandle: it.handle, nowMs: x.nowMs }) + "\n";
       }
       b += `</ul>\n`;
     }
@@ -683,7 +698,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const v2 = cityBodyEditorial(EH, { moreShops, c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    const v2 = cityBodyEditorial(EH, { nowMs: x.nowMs, moreShops, c, key, label, lead, intro: ups.length ? cityIntro(c, ups, c.tz) : "", indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
@@ -987,7 +1002,7 @@ export function buildSite(d) {
     const links = [b.instagram ? `<a href="https://www.instagram.com/${esc(b.instagram)}/" rel="noopener">Instagram @${esc(b.instagram)}</a>` : "", tt ? `<a href="${esc(tt)}" rel="noopener">TikTok</a>` : "", b.website ? `<a href="${esc(b.website)}" rel="noopener">Website</a>` : ""].filter(Boolean);
     const cards = (list) => list.map((x) => {
       const c = locate(x.e);
-      return eventCard(x.e, { tz: (c && c.tz) || x.e.tz, heading: x.e.title || x.brand, day: dayLabel(dayKey(Date.parse(x.e.start), x.e.tz || (c && c.tz))), brandHandle: "" });
+      return eventCard(x.e, { tz: (c && c.tz) || x.e.tz, heading: x.e.title || x.brand, brand: x.brand, day: dayLabel(dayKey(Date.parse(x.e.start), x.e.tz || (c && c.tz))), brandHandle: "", nowMs, pageOnly: true });
     }).join("\n");
     let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(b.name)}</span></nav>
 <h1>${esc(b.name)}</h1>

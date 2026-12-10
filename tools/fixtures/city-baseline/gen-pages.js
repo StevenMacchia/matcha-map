@@ -1,5 +1,9 @@
 // FROZEN COPY of tools/gen-pages.js at 963dba358 (2026-11-27), the city and state pages as Google last saw them. Only the three import paths differ.
 // test/city-page-seo-freeze.test.js builds the site with this and with tools/gen-pages.js on the same data and diffs what a search engine reads.
+// Deliberate SEO text changes made since, in both generators so the freeze keeps proving the look changed nothing else (each marked
+// "SEO 2026-12-10" where it sits):
+//   - 2026-12-10, internal links: each pop-up row links its own page /e/<id>/ by brand and day; the Nearby rows name brand and day in
+//     the link instead of "Details" (eventCard, nearbySection, keepsEventPage, eventPageLink).
 // npm run pages: write the static, indexable layer into site/: one page per city (site/city/<st>/<slug>/), one per brand
 // (site/brand/<handle>/), sitemap.xml, robots.txt, and the SEO head of the home page. Runs at the end of `npm run ingest`
 // (never from watch). The pages load no map; they link into the app with ?city=, ?event= and ?brand=.
@@ -224,6 +228,15 @@ export function eventLd(e, ctx) {
 export const seenDay = (e) => { const d = String(e.last_seen || e.first_seen || "").slice(0, 10); return /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d) ? d : ""; };
 export const newestDay = (events, cap) => events.map(seenDay).filter((d) => d && d <= cap).sort().pop() || cap;
 export const eventPageId = (e) => (e.id && /^[a-z0-9]{6,32}$/i.test(e.id) ? e.id : "");
+// SEO 2026-12-10: the same as tools/gen-pages.js keepsEventPage and eventPageLink
+const PAST_DAYS = 120;
+function keepsEventPage(e, nowMs) {
+  if (!e || e.status === "cancelled" || !eventPageId(e)) return false;
+  const st = Date.parse(e.start);
+  if (isNaN(st)) return false;
+  return isUpcoming(e, nowMs) || st >= nowMs - PAST_DAYS * 864e5;
+}
+const eventPageLink = (e, brand, tz) => `<a href="/e/${esc(e.id)}/">${esc(`${brand}, ${shortDayOf(e, tz)}`)}</a>`;
 export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
 
 // ---- html ----
@@ -285,12 +298,13 @@ function eventCard(e, ctx) {
   const link = eventLink(e);
   const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
+  const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : ""; // SEO 2026-12-10
   return `<li class="pg-ev">
 <h3>${head}</h3>
 <p class="pg-when">${ctx.day ? esc(ctx.day) + " \u00b7 " : ""}${esc(timeText(e, ctx.tz))}</p>
 <p class="pg-where">${esc(place)}</p>
 ${menu}${note}
-<p class="pg-links">${link ? `<a href="${esc(link)}" rel="noopener">See the post</a>` : ""}${mapLink("event=" + encodeURIComponent(e.id))}</p>
+<p class="pg-links">${page ? page + " " : ""}${link ? `<a href="${esc(link)}" rel="noopener">See the post</a>` : ""}${page && ctx.pageOnly ? "" : mapLink("event=" + encodeURIComponent(e.id))}</p>
 </li>`;
 }
 
@@ -537,7 +551,7 @@ function nearbySection(c, nb) {
   const items = nb.map(({ it, km: dd }) => {
     const e = it.e, where = [e.city, e.state].filter(Boolean).join(", ");
     const href = eventPageId(e) ? `/e/${esc(e.id)}/` : `/?event=${encodeURIComponent(e.id)}`;
-    return `<li><strong>${esc(it.brand)}</strong> <span class="pg-dim">${esc(shortDayOf(e, c.tz))} · ${esc(where)} · ${esc(miText(dd))}</span> <a href="${href}">Details</a></li>`;
+    return `<li><strong><a href="${href}">${esc(`${it.brand}, ${shortDayOf(e, c.tz)}`)}</a></strong> <span class="pg-dim">${esc(where)} · ${esc(miText(dd))}</span></li>`; // SEO 2026-12-10
   });
   return `<section><h2>Pop-ups near ${esc(c.name)}</h2>\n<ul class="pg-list pg-shops">\n${items.join("\n")}\n</ul></section>\n`;
 }
@@ -567,7 +581,7 @@ ${ups.length ? `<p class="pg-intro">${esc(cityIntro(c, ups, c.tz))}</p>\n` : ""}
       b += `<h3 class="pg-day">${esc(g.label)}</h3>\n<ul class="pg-list">\n`;
       for (const it of g.items) {
         credited.set(it.brand, it.handle);
-        b += eventCard(it.e, { tz: c.tz, heading: it.brand, brandHandle: it.handle }) + "\n";
+        b += eventCard(it.e, { tz: c.tz, heading: it.brand, brandHandle: it.handle, nowMs: x.nowMs }) + "\n"; // SEO 2026-12-10
       }
       b += `</ul>\n`;
     }
