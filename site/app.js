@@ -2452,7 +2452,7 @@
     if (state.view === "list") setView("map");
     var opts = { center: lngLat(state.userLoc), zoom: isFinite(zoom) && zoom ? zoom : 10 };
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
-    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); }, true);
+    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); alertsSoon(cityNear(state.userLoc)); }, true);
   }
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
@@ -3298,6 +3298,7 @@
     var n = 0;
     try { var s = JSON.parse(sessionStorage.getItem("matchamap.cards") || "{}"); s[k] = 1; sessionStorage.setItem("matchamap.cards", JSON.stringify(s)); n = Object.keys(s).length; } catch (e) { n = Object.keys(cardsSeen).length; }
     if (n >= 2) followSoon();
+    if (it.kind === "e" && it.ll) alertsSoon(cityNear(it.ll)); // a card chose a city too (UX audit item 8); the row waits for the card to close
     storyHook(ev.detail.root, it);
   });
   document.addEventListener("click", function (ev) {
@@ -3524,8 +3525,9 @@
   // ---------- the alerts nudge (ux/1206) ----------
   // One nudge at a time: the follow toast, this row and the install bar (pwa.js checks the same classes) never share the screen.
   function nudgeBusy() { return !!document.querySelector(".mm-follow, .mm-alnudge, .pwa-bar"); }
-  // After Near me lands with at least one pop-up listed, once per device: a quiet row on top of the sheet, Mattie pointing,
-  // to the alerts page for the nearest listed city (the slug the alerts picker uses), else the plain alerts page.
+  // After a city is chosen (Near me, a zip or city search, or a pop-up's card; UX audit 2026-12-10, item 8) with at least one
+  // pop-up listed, once per device: a quiet row on top of the list peek, Mattie pointing, to the alerts page for the nearest
+  // listed city (the slug the alerts picker uses), else the plain alerts page. Until then it came after Near me only.
   var ALERTS_KEY = "matchamap.alerts-nudge", alertsUp = null;
   function alertsSeen() { try { return !!localStorage.getItem(ALERTS_KEY); } catch (e) { return true; } }
   function citySlug(c) { return c[1] === "DC" ? "washington-dc" : String(c[0]).toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(c[1]).toLowerCase(); }
@@ -3535,7 +3537,8 @@
     (function wait() {
       if (alertsUp || alertsSeen()) return;
       if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
-      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || state.view === "list") { setTimeout(wait, 800); return; }
+      var dlg = document.querySelector("dialog[open]"); // the first-visit picker or About: the row waits under no dialog
+      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || dlg || state.view === "list") { setTimeout(wait, 800); return; }
       showAlerts(town);
     })();
   }

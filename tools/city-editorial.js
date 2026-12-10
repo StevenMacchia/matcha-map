@@ -130,6 +130,11 @@ export function cityBodyEditorial(H, x) {
   const { c, key, label, lead, intro, indexable, ups, groups, wk, sh, shown, home, nearby, faqHtml, crumb, mapLinkHtml, ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml } = x;
   const cityHref = toMap(H.esc(key), "city=" + H.esc(key));
   const crop = H.crop(c);
+  // "Get alerts for <city>" sits under the lead, beside the map link, as a quieter second button (UX audit 2026-12-10, item 8: it was
+  // at the foot of a 14,600 px page). Same link and words as gen-pages.js writes in the calls to action; the rest of that row stays below.
+  const ALERTS_A = /\s?<a class="pg-btn" href="\/alerts\/[^"]*">[^<]*<\/a>/;
+  const alertsA = (ALERTS_A.exec(ctaHtml) || [""])[0].trim().replace('class="pg-btn"', 'class="pg-btn door-alerts"');
+  const restCta = ctaHtml.replace(ALERTS_A, "").replace(/(<p class="pg-cta"[^>]*>)\s+/, "$1");
   const pool = sh.filter(notChain), list = shown.length < sh.length ? pool.slice(0, shown.length) : pool;
   let art = "";
   if (crop) art = `<a class="hero-map" href="${cityHref}" aria-label="Open ${H.esc(c.name)} on the map" data-tomap><img src="${crop}" alt="" width="1080" height="1350" fetchpriority="high" decoding="async"></a>`;
@@ -149,7 +154,7 @@ ${art ? `<div class="hero${crop ? "" : " is-drawn"}">${art}${mattie}</div>\n` : 
 ${crumb}
 ${art ? "" : mattie}<h1><span class="k">${H.esc(x.h1k || "Matcha pop-ups in")}</span> <span class="city">${H.esc(label)}</span></h1>
 <p class="pg-lead">${H.esc(lead)}</p>
-${intro ? `<p class="pg-intro">${H.esc(intro)}</p>\n` : ""}<p class="pg-sub door" data-boiler>${indexable && !ups.length ? `<span class="upd">Updated ${x.UPDATED}.</span> ` : ""}${mapLinkHtml}</p>
+${intro ? `<p class="pg-intro">${H.esc(intro)}</p>\n` : ""}<p class="pg-sub door" data-boiler>${indexable && !ups.length ? `<span class="upd">Updated ${x.UPDATED}.</span> ` : ""}${mapLinkHtml}${alertsA ? " " + alertsA : ""}</p>
 ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own posts, so check the post before you go.</p>\n` : ""}</div>
 </section>
 `;
@@ -187,7 +192,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
   b += nearby.length
     ? `<section class="near" data-rv><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul>\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : toMap(H.esc(key), "event=" + encodeURIComponent(e.id)); return `<li><strong><a href="${href}">${H.esc(`${it.brand}, ${H.shortDayOf(e, c.tz)}`)}</a></strong> <span>${H.esc(where)} · ${H.esc(H.miText(dd))}</span></li>`; }).join("\n")}\n</ul></section>\n`
     : `<section class="near"><h2>Pop-ups near ${H.esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${H.NEARBY_MI} miles.</p></section>\n`;
-  b += faqHtml.replace(/^<section class="pg-faq">/, '<section class="pg-faq" data-rv>') + ctaHtml + nearbyCitiesHtml.replace(/^<section>/, '<section class="cities" data-rv>') + (indexable ? howHtml.replace(/^<section class="pg-how" data-boiler>/, '<section class="pg-how" data-boiler data-rv>') : "");
+  b += faqHtml.replace(/^<section class="pg-faq">/, '<section class="pg-faq" data-rv>') + restCta + nearbyCitiesHtml.replace(/^<section>/, '<section class="cities" data-rv>') + (indexable ? howHtml.replace(/^<section class="pg-how" data-boiler>/, '<section class="pg-how" data-boiler data-rv>') : "");
   b += `<a class="cv-sticky" href="${cityHref}">Open the map</a>\n`;
   return b;
 }
