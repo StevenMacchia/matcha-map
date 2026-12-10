@@ -1037,12 +1037,14 @@ export function buildSite(d) {
   }
   const pace = admitPace(prep.filter((p) => p.earned).map((p) => ({ key: p.key, score: p.score })), d.priorIndexable || null, d.paceCap ?? PACE_ADMIT);
   tally.admitted = pace.fresh;
+  const homeCities = []; // the indexable city pages, for the home page's city links (patchIndex)
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
     const pg = cityPage(c, { stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
+    if (indexable) homeCities.push({ c, ups: ups.length });
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }
     if (!stateRows.has(c.state)) stateRows.set(c.state, []);
     stateRows.get(c.state).push({ c, ups, shops: sh.length, brands: home.length });
@@ -1161,7 +1163,8 @@ export function buildSite(d) {
   files.set("data/pages.json", JSON.stringify(pagesIndex));
   files.set("robots.txt", robots);
   const nCity = [...files.keys()].filter((p) => p.startsWith("city/")).length;
-  return { files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, brandsIndexable: [...files.keys()].filter((p) => p.startsWith("brand/")).length - brandsNoindex, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
+  homeCities.sort((a, b) => b.ups - a.ups || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name));
+  return { homeCities, files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, brandsIndexable: [...files.keys()].filter((p) => p.startsWith("brand/")).length - brandsNoindex, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
 }
 
 // ---- home head (between the markers in site/index.html) ----
@@ -1188,16 +1191,27 @@ const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // The 50 biggest cities as links, for the home body. The site session places <!-- cities:start --> and <!-- cities:end -->; no markers, no block.
 export const CITIES_START = "<!-- cities:start -->";
 export const CITIES_END = "<!-- cities:end -->";
-export function citiesBlock(cities, n = 50) {
-  const top = [...cities].filter((c) => !c.extra).sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name)).slice(0, n);
-  return `<ul class="pg-chips">\n${top.map((c) => `<li><a href="/${cityPath(c)}">${esc(c.name)}, ${esc(c.state)}</a></li>`).join("\n")}\n</ul>`;
+// home: { ranked: [{ c, ups }] } from buildSite (counts.homeCities): only the indexable city pages, the most upcoming pop-ups first, then
+// the most people (2026-12-10, audit item 4: 8 of the 50 biggest cities linked from the home were noindex). Without it, the 50 biggest.
+export const HOME_INTRO = "Matcha Map is a free map of matcha pop-ups and matcha shops across America, read from what brands post. Pick a day to see who is pouring near you, or open a city below for its pop-ups, shops and hours.";
+export function citiesBlock(cities, n = 50, home = null) {
+  const top = home && home.ranked ? home.ranked.slice(0, n).map((r) => r.c) : [...cities].filter((c) => !c.extra).sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name)).slice(0, n);
+  const chips = `<ul class="pg-chips">\n${top.map((c) => `<li><a href="/${cityPath(c)}">${esc(c.name)}, ${esc(c.state)}</a></li>`).join("\n")}\n</ul>`;
+  if (!home) return chips;
+  // what a crawler reads before the map's script runs: what the site is, how to use it, and the two hubs
+  return `<p class="hix-intro">${esc(HOME_INTRO)}</p>\n<p class="hix-hubs"><a href="/weekend/">Matcha pop-ups this weekend</a> · <a href="/state/">Matcha pop-ups by state</a></p>\n<p class="hix-h">Matcha pop-ups by city</p>\n${chips}`;
 }
-export function patchIndex(html, cities = []) {
+// The "Last updated" line under About, written at build from the data's own date; the app rewrites it the same way once it loads.
+const UPDATED_RE = /<p id="updated" class="credit">[^<]*<\/p>/;
+export const updatedLine = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : `Last updated ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}.`; };
+export function patchIndex(html, cities = [], home = null) {
   const block = homeHead();
   let out = html.includes(SEO_START)
     ? html.replace(new RegExp(reEsc(SEO_START) + "[\\s\\S]*?" + reEsc(SEO_END)), () => block)
     : html.replace(/<title>[^<]*<\/title>\s*<meta name="description"[^>]*>/, () => block);
-  if (out.includes(CITIES_START) && out.includes(CITIES_END)) out = out.replace(new RegExp(reEsc(CITIES_START) + "[\\s\\S]*?" + reEsc(CITIES_END)), () => `${CITIES_START}\n${citiesBlock(cities)}\n${CITIES_END}`);
+  if (out.includes(CITIES_START) && out.includes(CITIES_END)) out = out.replace(new RegExp(reEsc(CITIES_START) + "[\\s\\S]*?" + reEsc(CITIES_END)), () => `${CITIES_START}\n${citiesBlock(cities, 50, home)}\n${CITIES_END}`);
+  const line = home && home.generated ? updatedLine(home.generated) : "";
+  if (line) out = out.replace(UPDATED_RE, () => `<p id="updated" class="credit">${esc(line)}</p>`);
   return out;
 }
 
@@ -1247,7 +1261,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
     s.queue = { updated: new Date(now).toISOString().slice(0, 10), cap: data.paceCap, admitted: out.counts.admitted, queued: out.counts.queued, next: out.counts.queue.slice(0, 10) };
   }));
   const ix = path.join(site, "index.html");
-  const html = fs.readFileSync(ix, "utf8"), next = patchIndex(html, data.cities);
+  const html = fs.readFileSync(ix, "utf8"), next = patchIndex(html, data.cities, { ranked: out.homeCities, generated: data.generated });
   if (next !== html) fs.writeFileSync(ix, next);
   return out;
 }

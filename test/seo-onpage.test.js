@@ -151,3 +151,16 @@ test("neighbouring city pages: each leads with its own shops, puts the rest unde
     assert.notEqual(headOf(a).desc, headOf(b).desc);
   }
 });
+
+test("home page: a plain intro, links to the weekend and state hubs, only indexable cities ranked by pop-ups, a real Last updated line", async () => {
+  const { patchIndex, CITIES_START, CITIES_END } = await import("../tools/gen-pages.js");
+  const out = buildSite(data([ev({}), ev({}), ev({ city: "Cary", lat: 35.79, lng: -78.78 })]));
+  const html = `<head><title>x</title>\n<meta name="description" content="y"></head><body><nav class="home-index">${CITIES_START}\nold\n${CITIES_END}</nav><p id="updated" class="credit">Last updated unknown.</p></body>`;
+  const h = patchIndex(html, cities, { ranked: out.homeCities, generated: "2026-12-10T09:00:00Z" });
+  assert.match(h, /<p class="hix-intro">Matcha Map is a free map of matcha pop-ups and matcha shops across America/);
+  assert.ok(h.includes('<a href="/weekend/">') && h.includes('<a href="/state/">'));
+  const linked = [...h.matchAll(/<li><a href="\/city\/nc\/([a-z-]+)\/">/g)].map((m) => m[1]);
+  assert.deepEqual(linked, ["raleigh", "cary"], "indexable only, most pop-ups first");
+  assert.match(h, /<p id="updated" class="credit">Last updated Dec 10, 2026\.<\/p>/);
+  assert.equal(patchIndex(h, cities, { ranked: out.homeCities, generated: "2026-12-10T09:00:00Z" }), h, "idempotent");
+});
