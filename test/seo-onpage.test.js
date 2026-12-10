@@ -192,3 +192,29 @@ test("share images: no event page's first og:image is an SVG; the scene follows 
   }
   assert.deepEqual(bad.slice(0, 10), []);
 });
+
+test("past pop-ups here: an ended pop-up whose page no brand page links is listed on its city page, closed, by brand and day", () => {
+  const lone = ev({ id: "cccccc000001", brand: "Pop Shop ✨", source_id: "nobody", handle: "", start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" });
+  const linked = ev({ start: "2026-11-21T11:00:00-05:00", end: "2026-11-21T15:00:00-05:00" }); // Moonbee has a brand page
+  const old = ev({ id: "cccccc000002", brand: "Pop Shop", source_id: "nobody", handle: "", start: "2026-06-01T11:00:00-04:00", end: "2026-06-01T15:00:00-04:00" }); // past 120 days: no page
+  for (const v2 of [null, true]) {
+    const c = buildSite({ ...data([ev({}), lone, linked, old]), v2 }).files.get("city/nc/raleigh/index.html");
+    assert.match(c, /<details><summary>Past pop-ups here \(1\)<\/summary>/, `v2 ${v2}`);
+    assert.ok(c.includes(`<li><a href="/e/${lone.id}/">Pop Shop, Fri Nov 20</a></li>`), `v2 ${v2}`);
+    assert.ok(!c.includes(`/e/${linked.id}/`) && !c.includes(`/e/${old.id}/`), "the brand page links it, or it has no page");
+  }
+  assert.doesNotMatch(buildSite(data([ev({})])).files.get("city/nc/raleigh/index.html"), /Past pop-ups here/, "nothing to list, no section");
+});
+
+test("past pop-ups here: every ended event page built from the data on file has a link from another page", async () => {
+  const { loadData, isUpcoming } = await import("../tools/gen-pages.js");
+  const { eventInputs } = await import("../tools/gen-event-pages.js");
+  const d = loadData({ now: new Date() });
+  const site = buildSite({ ...d, prevPages: {}, gatePages: {} }), inp = eventInputs(), evs = buildEventPages(inp);
+  const to = new Set();
+  for (const [p, h] of [...site.files, ...evs.files]) { if (!/index\.html$/.test(p)) continue; const self = (/^e\/([^/]+)\//.exec(p) || [])[1]; for (const m of h.matchAll(/href="\/e\/([a-z0-9]+)\/"/gi)) if (m[1] !== self) to.add(m[1]); }
+  // the ended ones (an upcoming pop-up is also linked from its weekend page, which gen-weekend.js builds and this test does not)
+  const ended = new Set(inp.events.filter((e) => !isUpcoming(e, inp.now.getTime())).map((e) => e.id));
+  const orphans = [...evs.files.keys()].map((p) => p.split("/")[1]).filter((id) => ended.has(id) && !to.has(id));
+  assert.deepEqual(orphans.slice(0, 10), [], `${orphans.length} event pages with no inbound link`);
+});

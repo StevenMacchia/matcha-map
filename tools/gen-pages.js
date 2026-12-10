@@ -688,6 +688,13 @@ export function editorialHelpers(d, drinks = new Map()) {
 
 /// One city page: { html, lastDay, secs, win }. The date text is the UPDATED token and the weekend window the WIN token until buildSite
 // hashes the page. secs: the page's sections as text, hashed apart so the gate can say which one moved (docs/SEO-RULES.md, rule 2).
+// "Past pop-ups here": the ended pop-ups whose page no brand page links (buildSite pastByCity), as plain links in a closed list.
+// the brand as the titles write it (no emoji, handles or bio after a "|"); a placeholder brand reads "Matcha pop-up"
+const pastName = (it) => { let n = titleName(String(it.brand || "").split(/\s+[|•·]\s+/)[0]); if (!n || /^(event|a matcha brand)$/i.test(n)) n = titleName(isApprox(it.e) ? "" : it.e.venue || "") || "Matcha pop-up"; return clip(n, 48); }; // as the event page's title names it, at most 48 characters
+function pastSection(c, list) {
+  if (!list.length) return "";
+  return `<section class="pg-past"><details><summary>Past pop-ups here (${list.length})</summary>\n<ul class="pg-list">\n${list.map((it) => `<li>${eventPageLink(it.e, pastName(it), it.e.tz || c.tz)}</li>`).join("\n")}\n</ul></details></section>\n`;
+}
 function cityPage(c, x) {
   const { d, ups, sh: shByKm, home, nearby, nearest, near3, indexable, label, counts } = x;
   // SEO 2026-12-10: the shops in the city first, then the nearby ones (splitShops); every count still reads all of them
@@ -735,7 +742,8 @@ ${introText ? `<p class="pg-intro">${esc(introText)}</p>\n` : ""}<p class="pg-su
   }
   add("nearby", nearby.length ? nearbySection(c, nearby) : `<section><h2>Pop-ups near ${esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${NEARBY_MI} miles.</p></section>\n`);
   const faqBlock = faqHtml(faq, c.name);
-  add("faq", faqBlock);
+  const pastHtml = pastSection(c, x.past || []);
+  add("faq", pastHtml + faqBlock);
   const ctaHtml = `<p class="pg-cta" data-boiler><a class="pg-btn" href="/alerts/?city=${esc(key)}">Get alerts for ${esc(c.name)}</a> <a class="pg-btn" href="/add/">Add your pop-up</a> <a class="pg-btn" href="/add/?city=${esc(key)}">Report a pop-up we missed</a>${indexable ? ` <a class="pg-btn" href="${feedOf(d, c)}">Calendar feed</a>` : ""}</p>\n`;
   add("rest", ctaHtml);
   const nearbyCitiesHtml = `<section><h2>Nearby cities</h2>\n<ul class="pg-chips">\n${near3.map((n) => `<li><a href="/${cityPath(n.x)}">${esc(n.x.name)}, ${esc(n.x.state)}</a> <span class="pg-dim">${miText(n.km)}</span></li>`).join("\n")}\n</ul>\n<p class="pg-sub"><a href="/${stateHref(c.state)}">All matcha pop-ups in ${esc(STATE_NAMES[c.state] || c.state)}</a></p></section>\n`;
@@ -771,7 +779,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const v2 = cityBodyEditorial(EH, { inSet, h1k: only ? shopWord(shIn.length) : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: introText, indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    const v2 = cityBodyEditorial(EH, { pastHtml, inSet, h1k: only ? shopWord(shIn.length) : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: introText, indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
@@ -781,7 +789,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   // count of pop-ups within 40 miles or a brand's follower count changes the page and leaves its lastmod where it was.
   const neutralLead = cityLead(c, { label, ups: ups.length, shops: sh.length, brands: home.length, nearest: null, shIn, shNear });
   const neutralFaq = cityFaq(c, { label, when: WIN, win, wk, ups, nearest: null, shops: sh.length, firstShop: shByKm[0] && shByKm[0].s.name, firstHours: shopHours(shByKm[0]), nearbyN: 0, brands: home.length, near3, indexable });
-  const own = subHash(unsign(JSON.stringify([label, indexable, neutralLead, neutralFaq, secs.events, secs.shops, secs.brands.replace(FOLLOWERS_SPAN, "")])));
+  const own = subHash(unsign(JSON.stringify([label, indexable, neutralLead, neutralFaq, secs.events, secs.shops, secs.brands.replace(FOLLOWERS_SPAN, "")].concat(pastHtml ? [pastHtml] : []))));
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys), own };
 }
 
@@ -931,6 +939,7 @@ export function buildSite(d) {
   // unvalidated one arrives with confidence "unsure" (ingest/lib/validated.js asPublished), so its card and note say unconfirmed.
   const byCity = new Map();
   const allUp = []; // every upcoming pop-up with a point: the Nearby section and the nearest-pop-up sentence read it
+  const endedKept = []; // every ended pop-up that keeps its page (keepsEventPage): the city pages' "Past pop-ups here" reads it
   for (const raw of d.events) {
     // Same cleaning as the flyers: a handle is never shown as the brand, and a handle or placeholder venue is blanked.
     const hnd = raw.handle || (srcById.get(raw.source_id) || {}).instagram;
@@ -940,9 +949,28 @@ export function buildSite(d) {
     const c = up ? locate(e) : null;
     const info = { e, up, brand: b ? b.name : brandNameOf(e, srcById), handle: b ? b.slug : "", insta: b && b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", website: b ? b.website : "" };
     if (b) b.events.push(info);
+    if (!up && keepsEventPage(e, nowMs)) endedKept.push(info);
     if (c) { const k = cityKey(c); if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(info); }
     if (up && isFinite(e.lat) && isFinite(e.lng) && e.lat != null && e.lng != null) allUp.push(info);
   }
+
+  // Past pop-ups here (2026-12-10, later): an ended pop-up keeps its page for PAST_DAYS, and its brand page links it under "Past pop-ups
+  // kept on file" (the 20 newest). One whose brand has no page here, or that is past its brand's 20 newest, had no link from any page
+  // (173 of them on 2026-12-10): its city page lists it, newest first, in a closed list of plain links (brand and day).
+  const brandLinked = new Set();
+  for (const b of brands.values()) for (const x of b.events.filter((y) => !y.up).sort((a, c) => Date.parse(c.e.start) - Date.parse(a.e.start)).slice(0, 20)) brandLinked.add(x.e.id);
+  const pastByCity = new Map();
+  for (const info of endedKept) {
+    if (brandLinked.has(info.e.id)) continue;
+    // a town with no city page of its own: the nearest city page within 80 km (Port Jefferson, NY and Katy, TX on 2026-12-10)
+    let c = locate(info.e);
+    if (!c && isFinite(info.e.lat) && isFinite(info.e.lng) && info.e.lat != null && info.e.lng != null) { let best = 80; for (const x of cities) { const dd = km(x, info.e); if (dd < best) { best = dd; c = x; } } }
+    if (!c) continue;
+    const k = cityKey(c);
+    if (!pastByCity.has(k)) pastByCity.set(k, []);
+    pastByCity.get(k).push(info);
+  }
+  for (const list of pastByCity.values()) list.sort((a, b) => Date.parse(b.e.start) - Date.parse(a.e.start) || (a.e.id < b.e.id ? -1 : 1));
 
   // Every city gets a page. Whether search engines may index it is cityIndexable()'s call; a noindex page still renders in full.
   const nearShops = new Map();
@@ -1019,6 +1047,7 @@ export function buildSite(d) {
   };
 
   const drinks = new Map(), EH = editorialHelpers(d, drinks);
+  const k0 = cityKey;
   const v2On = (key) => d.v2 === true || (d.v2 instanceof Set && d.v2.has(key.slice(5))); // key is "city/nc/raleigh"
   const tally = { indexable: 0, noindex: 0, queued: 0, admitted: 0, byState: {}, stateThin: [] };
   const stateRows = new Map();
@@ -1053,7 +1082,7 @@ export function buildSite(d) {
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
+    const pg = cityPage(c, { past: pastByCity.get(k0(c)) || [], stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) homeCities.push({ c, ups: ups.length });

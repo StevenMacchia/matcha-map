@@ -10,6 +10,8 @@
 //     (shopOnly, shopsSentence, shopOnlyDesc, shopOnlyTitle, shopNamesOf, cityLead).
 //   - 2026-12-10, internal links: each pop-up row links its own page /e/<id>/ by brand and day; the Nearby rows name brand and day in
 //     the link instead of "Details" (eventCard, nearbySection, keepsEventPage, eventPageLink).
+//   - 2026-12-10, later: "Past pop-ups here", a closed list of links to the ended pop-ups whose page no brand page links (173 such
+//     pages had no inbound link), just before the questions (pastName, pastSection, cityPage, buildSite pastByCity).
 // npm run pages: write the static, indexable layer into site/: one page per city (site/city/<st>/<slug>/), one per brand
 // (site/brand/<handle>/), sitemap.xml, robots.txt, and the SEO head of the home page. Runs at the end of `npm run ingest`
 // (never from watch). The pages load no map; they link into the app with ?city=, ?event= and ?brand=.
@@ -617,6 +619,22 @@ function nearbySection(c, nb) {
 
 /// One city page: { html, lastDay, secs, win }. The date text is the UPDATED token and the weekend window the WIN token until buildSite
 // hashes the page. secs: the page's sections as text, hashed apart so the gate can say which one moved (docs/SEO-RULES.md, rule 2).
+// SEO 2026-12-10: the same as tools/gen-pages.js pastName and pastSection (titleName copied as it stands there)
+function titleName(raw) {
+  const orig = String(raw || "").trim();
+  let s = orig.split(/\s+[|•·]\s+/)[0];
+  s = s.replace(/\(\s*@[\w.]+\s*\)/g, " ").replace(/(^|\s)@[\w.]+/g, " ");
+  s = s.replace(/[\p{Extended_Pictographic}\p{So}\p{Sk}\p{Co}\u200d\ufe0e\ufe0f\u20e3]/gu, " ");
+  s = s.replace(/\s+/g, " ").trim().replace(/[\s\-–—:,]*\bpop[\s-]?ups?$/i, "");
+  s = s.replace(/^[\s\-–—:,.!*~_+]+|[\s\-–—:,!*~_+]+$/g, "").replace(/\s+/g, " ").trim();
+  if (/\s/.test(s) && s === s.toUpperCase() && s.replace(/[^\p{L}]/gu, "").length > 6) s = s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
+  return s;
+}
+const pastName = (it) => { let n = titleName(String(it.brand || "").split(/\s+[|•·]\s+/)[0]); if (!n || /^(event|a matcha brand)$/i.test(n)) n = titleName(isApprox(it.e) ? "" : it.e.venue || "") || "Matcha pop-up"; return clip(n, 48); }; // as the event page's title names it, at most 48 characters
+function pastSection(c, list) {
+  if (!list.length) return "";
+  return `<section class="pg-past"><details><summary>Past pop-ups here (${list.length})</summary>\n<ul class="pg-list">\n${list.map((it) => `<li>${eventPageLink(it.e, pastName(it), it.e.tz || c.tz)}</li>`).join("\n")}\n</ul></details></section>\n`;
+}
 function cityPage(c, x) {
   const { d, ups, sh: shByKm, home, nearby, nearest, near3, indexable, label, counts } = x;
   // SEO 2026-12-10: the shops in the city first, then the nearby ones (splitShops); every count still reads all of them
@@ -657,7 +675,7 @@ ${introText ? `<p class="pg-intro">${esc(introText)}</p>\n` : ""}<p class="pg-su
     add("brands", b + `</ul></section>\n`);
   }
   add("nearby", nearby.length ? nearbySection(c, nearby) : `<section><h2>Pop-ups near ${esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${NEARBY_MI} miles.</p></section>\n`);
-  add("faq", faqHtml(faq, c.name));
+  add("faq", pastSection(c, x.past || []) + faqHtml(faq, c.name)); // SEO 2026-12-10
   add("rest", `<p class="pg-cta" data-boiler><a class="pg-btn" href="/alerts/?city=${esc(key)}">Get alerts for ${esc(c.name)}</a> <a class="pg-btn" href="/add/">Add your pop-up</a> <a class="pg-btn" href="/add/?city=${esc(key)}">Report a pop-up we missed</a>${indexable ? ` <a class="pg-btn" href="${feedOf(d, c)}">Calendar feed</a>` : ""}</p>\n`);
   add("rest", `<section><h2>Nearby cities</h2>\n<ul class="pg-chips">\n${near3.map((n) => `<li><a href="/${cityPath(n.x)}">${esc(n.x.name)}, ${esc(n.x.state)}</a> <span class="pg-dim">${miText(n.km)}</span></li>`).join("\n")}\n</ul>\n<p class="pg-sub"><a href="/${stateHref(c.state)}">All matcha pop-ups in ${esc(STATE_NAMES[c.state] || c.state)}</a></p></section>\n`);
   // a page with nothing listed (noindex) keeps one line, so the thin set stays under 6 KB
@@ -796,6 +814,7 @@ export function buildSite(d) {
   // events: upcoming ones by city, all of them by brand
   const byCity = new Map();
   const allUp = []; // every upcoming pop-up with a point: the Nearby section and the nearest-pop-up sentence read it
+  const endedKept = []; // SEO 2026-12-10: every ended pop-up that keeps its page
   for (const raw of d.events) {
     // Same cleaning as the flyers: a handle is never shown as the brand, and a handle or placeholder venue is blanked.
     const hnd = raw.handle || (srcById.get(raw.source_id) || {}).instagram;
@@ -805,9 +824,26 @@ export function buildSite(d) {
     const c = up ? locate(e) : null;
     const info = { e, up, brand: b ? b.name : brandNameOf(e, srcById), handle: b ? b.slug : "", insta: b && b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", website: b ? b.website : "" };
     if (b) b.events.push(info);
+    if (!up && keepsEventPage(e, nowMs)) endedKept.push(info); // SEO 2026-12-10
     if (c) { const k = cityKey(c); if (!byCity.has(k)) byCity.set(k, []); byCity.get(k).push(info); }
     if (up && isFinite(e.lat) && isFinite(e.lng) && e.lat != null && e.lng != null) allUp.push(info);
   }
+
+  // SEO 2026-12-10: the ended pop-ups no brand page links (its 20 newest past ones), by the city they sit in
+  const brandLinked = new Set();
+  for (const b of brands.values()) for (const x of b.events.filter((y) => !y.up).sort((a, c) => Date.parse(c.e.start) - Date.parse(a.e.start)).slice(0, 20)) brandLinked.add(x.e.id);
+  const pastByCity = new Map();
+  for (const info of endedKept) {
+    if (brandLinked.has(info.e.id)) continue;
+    // a town with no city page of its own: the nearest city page within 80 km (Port Jefferson, NY and Katy, TX on 2026-12-10)
+    let c = locate(info.e);
+    if (!c && isFinite(info.e.lat) && isFinite(info.e.lng) && info.e.lat != null && info.e.lng != null) { let best = 80; for (const x of cities) { const dd = km(x, info.e); if (dd < best) { best = dd; c = x; } } }
+    if (!c) continue;
+    const k = cityKey(c);
+    if (!pastByCity.has(k)) pastByCity.set(k, []);
+    pastByCity.get(k).push(info);
+  }
+  for (const list of pastByCity.values()) list.sort((a, b) => Date.parse(b.e.start) - Date.parse(a.e.start) || (a.e.id < b.e.id ? -1 : 1));
 
   // Every city gets a page. Whether search engines may index it is cityIndexable()'s call; a noindex page still renders in full.
   const nearShops = new Map();
@@ -898,7 +934,7 @@ export function buildSite(d) {
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length });
+    const pg = cityPage(c, { past: pastByCity.get(cityKey(c)) || [], stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) { urls.push({ loc: `${SITE_URL}/${cityPath(c)}`, lastmod: st.lm }); tally.indexable++; tally.byState[c.state] = (tally.byState[c.state] || 0) + 1; } else { tally.noindex++; if (queued) tally.queued++; }
