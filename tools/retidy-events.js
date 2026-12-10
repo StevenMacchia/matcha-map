@@ -5,18 +5,19 @@
 //   node tools/retidy-events.js --brands   bio text after a bar in brand names ("Admari | Modern Tea Merchants" -> "Admari"): the
 //                                          events' brand and title, and the names in data/sources.json (+ site copy), data/watchlist.json
 //                                          and site/data/brands.json (then npm run pages rebuilds the brand shards and pages)
+//   node tools/retidy-events.js --times    bare-date starts, ends before the start, rows spanning more than 14 days (write.js tidyTimes)
 //   node tools/retidy-events.js --dedupe   fold duplicates with ingest/lib/dedupe.js as the writer does (nothing else of the writer runs)
 //   add --dry to print without writing
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { tidyVenue, tidyBrand } from "../ingest/lib/write.js";
+import { tidyVenue, tidyBrand, tidyTimes } from "../ingest/lib/write.js";
 import { nameOnly } from "../ingest/lib/names.js";
 import { mergeDuplicateEvents } from "../ingest/lib/dedupe.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = new Set(process.argv.slice(2));
-const FIXES = { "--venues": tidyVenue, "--brands": tidyBrand };
+const FIXES = { "--venues": tidyVenue, "--brands": tidyBrand, "--times": tidyTimes };
 const fixes = Object.entries(FIXES).filter(([k]) => args.has(k)).map(([, f]) => f);
 if (!fixes.length && !args.has("--dedupe")) { console.error(`name a tidy: ${Object.keys(FIXES).join(" ")}`); process.exit(1); }
 
