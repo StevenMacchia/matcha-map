@@ -93,7 +93,7 @@ test("weekend pages: nothing in the window gives a friendly, noindex page per ci
   assert.match(r, /href="\/add\/"[^>]*>Add your pop-up/);
   assert.match(r, /href="\/feeds\/raleigh-nc\.ics"/);
   assert.match(r, /rel="icon"/);
-  assert.doesNotMatch(buildWeekend({ events: [events[2]], cities, sources, now: NOW }).files.get("weekend/raleigh-nc/index.html"), /.ics/);
+  assert.doesNotMatch(buildWeekend({ events: [events[2]], cities, sources, now: NOW }).files.get("weekend/raleigh-nc/index.html"), /\.ics/);
 });
 test("sitemap extras: leaves noindex (empty weekend) pages out", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sm-"));

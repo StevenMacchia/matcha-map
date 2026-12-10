@@ -115,7 +115,9 @@ const FONT_LINK_OLD = '<link rel="stylesheet" href="https://fonts.googleapis.com
 const FOLLOW_RE = /<p class="pg-follow">[\s\S]*?<\/p>/;
 // a shop's or brand's own logo beside a listing (2026-11-28, docs/IMAGES.md) is an <img class="pg-logo" alt="">: it carries no words and no link, and is set aside the same way
 const LOGO_RE = /<img class="pg-logo"[^>]*>/g;
-const asBefore = (html) => html.replace(FOLLOW_RE, "").replace(LOGO_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
+// the feature-use beacon in the head (2026-12-10, so event, city, brand, state and weekend pages count their taps) is set aside too
+const METRICS_RE = /<script defer src="\/metrics\.js"><\/script>\r?\n/;
+const asBefore = (html) => html.replace(METRICS_RE, "").replace(FOLLOW_RE, "").replace(LOGO_RE, "").replace(FONT_PRELOADS_RE, FONT_LINK_OLD).replace("style-src 'self';", "style-src 'self' https://fonts.googleapis.com;").replace("font-src 'self';", "font-src https://fonts.gstatic.com;");
 const tokens = (t) => t.replace(UPDATED_RE, `$1 ${UPDATED}`).replace(WIN_RE, WIN);
 
 // ---- what a search engine reads from a page (the city-page freeze, test/city-page-seo-freeze.test.js) ----
