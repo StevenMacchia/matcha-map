@@ -195,6 +195,10 @@ function to24(h, mi, mer) {
   return { h: hh, mi: mi || 0 };
 }
 const MER = "(am|pm|a\\.m\\.|p\\.m\\.)";
+// What may stand between two dates that share one time: "&", "and", a comma, a weekday ("December 12 & Sunday, December 13").
+const DATE_JOINER = /^[\s,&+]*(?:and\b)?[\s,&]*(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?)?\s*$/i;
+// The calendar day after {y, mo, d}.
+const nextDay = ({ y, mo, d }) => { const t = new Date(Date.UTC(y, mo - 1, d + 1)); return { y: t.getUTCFullYear(), mo: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
 const mer = (s) => (s ? (s[0].toLowerCase() === "a" ? "am" : "pm") : null);
 
 // Find a time (range or single) in a short segment. Returns {start,end,untilSoldOut} or null.
@@ -401,7 +405,14 @@ export function extract(raw, ctx = {}) {
     dates.forEach((g, i) => {
       const after = text.slice(g.end, dates[i + 1] ? dates[i + 1].start : g.end + 140);
       const before = text.slice(Math.max(i ? dates[i - 1].end : 0, g.start - 50), g.start);
-      const t0 = findTime(after) || findTime(before) || globalTime;
+      let t0 = findTime(after) || findTime(before) || globalTime;
+      // "Saturday, December 12 & Sunday, December 13 ⏰ 12–4 PM": a date joined to the next by "&", "and" or a comma shares the time
+      // printed after the last of them (quality audit, 2026-12-10: the first day was stored all day).
+      for (let j = i; !t0 && dates[j + 1] && DATE_JOINER.test(text.slice(dates[j].end, dates[j + 1].start)); j++) {
+        const nx = dates[j + 1];
+        if (!DATE_JOINER.test(text.slice(nx.end, dates[j + 2] ? dates[j + 2].start : nx.end))) t0 = findTime(text.slice(nx.end, dates[j + 2] ? dates[j + 2].start : nx.end + 140));
+        else if (!dates[j + 2]) t0 = findTime(text.slice(nx.end, nx.end + 140));
+      }
       // A time that starts at local midnight ("ring in 2027 at midnight", "giveaway ends at midnight") is not when a pop-up opens: the
       // row is a date with no time (the data rule in test/enrich-events.test.js; ingest/lib/dedupe.js untimed reads it the same way).
       const t = t0 && (t0.start.h || t0.start.mi) ? t0 : null;
@@ -417,7 +428,9 @@ export function extract(raw, ctx = {}) {
         if (rel && (raw.noRelative || !raw.published_at || cmpDays(d, today) < 0)) continue;
         const base = { explicit: !rel, timed: !!t, rel, weak: g.kind === "weekday" || g.kind === "weekend", from: rel ? "relative" : "explicit", quote: text.slice(g.start, g.end), range: !!d.range, place: near, text: textAround(text, g) };
         if (t) {
-          slots.push({ ...base, start: zonedIso(tz, d.y, d.mo, d.d, t.start.h, t.start.mi), end: t.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null, all_day: false });
+          // An end at or before the start ("4PM-12AM", "8pm-2am") is on the next day.
+          const e1 = t.end && t.end.h * 60 + t.end.mi <= t.start.h * 60 + t.start.mi ? nextDay(d) : d;
+          slots.push({ ...base, start: zonedIso(tz, d.y, d.mo, d.d, t.start.h, t.start.mi), end: t.end ? zonedIso(tz, e1.y, e1.mo, e1.d, t.end.h, t.end.mi) : null, all_day: false });
         } else {
           slots.push({ ...base, start: zonedIso(tz, d.y, d.mo, d.d, 0, 0), end: null, all_day: true });
         }
@@ -425,11 +438,13 @@ export function extract(raw, ctx = {}) {
     });
   }
 
-  // De-dupe slots by start.
+  // De-dupe slots by start. A day the text gives a time for is not also an all-day slot ("This Thursday ... See you this Thursday,
+  // 10 AM–2 PM!" is one timed pop-up; quality audit, 2026-12-10).
   const seen = new Set();
+  const timedDays = new Set(slots.filter((s) => !s.all_day).map((s) => s.start.slice(0, 10)));
   const out = [];
   for (const s of slots) {
-    if (seen.has(s.start)) continue;
+    if (seen.has(s.start) || (s.all_day && timedDays.has(s.start.slice(0, 10)))) continue;
     seen.add(s.start);
     // A multi-stop post: this date's own place (its street's city and state when it prints them), else the post's.
     const addr = s.place ? s.place.addr : postAddr;

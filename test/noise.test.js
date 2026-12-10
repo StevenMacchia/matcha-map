@@ -129,3 +129,16 @@ test("a brand with bio text is cut to the name and a title built from it follows
   assert.deepEqual([t.brand, t.title], ["Admari", "Admari pop-up at Admari"]);
   assert.equal(tidy(ev({ brand: "Cathy | Bay Area Foodie ♡", title: "Holiday market" })).title, "Holiday market");
 });
+
+test("times: a bare date is all-day at local midnight, an end before the start moves to the next day or goes, a season is unsure", async () => {
+  const { tidyTimes } = await import("../ingest/lib/write.js");
+  const t = (o) => tidyTimes(ev({ tz: "America/New_York", confidence: "confirmed", ...o }));
+  assert.deepEqual([t({ start: "2027-01-02", all_day: false }).start, t({ start: "2027-01-02" }).all_day, t({ start: "2027-01-02", end: "2027-01-02T15:00:00-05:00" }).end], ["2027-01-02T00:00:00-05:00", true, null]);
+  assert.equal(t({ start: "2026-12-11T16:00:00-06:00", end: "2026-12-11T00:00:00-06:00" }).end, "2026-12-12T00:00:00-06:00");
+  assert.equal(t({ start: "2026-12-31T20:00:00-05:00", end: "2026-12-31T02:00:00-05:00" }).end, "2027-01-01T02:00:00-05:00");
+  assert.equal(t({ start: "2026-12-11T10:00:00-05:00", end: "2026-12-11T10:00:00-05:00" }).end, null, "an end at the start says nothing");
+  assert.equal(t({ start: "2026-12-05T12:30:00-05:00", end: "2026-12-05" }).end, null, "a bare-date end before the start goes");
+  const season = t({ start: "2026-12-06T10:00:00-06:00", end: "2027-03-21T18:00:00-05:00" });
+  assert.deepEqual([season.start, season.end, season.confidence], ["2026-12-06T10:00:00-06:00", "2027-03-21T18:00:00-05:00", "unsure"]);
+  assert.equal(t({ start: "2026-12-06T10:00:00-06:00", end: "2026-12-07T18:00:00-06:00" }).confidence, "confirmed", "a two-day row stays");
+});
