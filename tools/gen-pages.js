@@ -338,7 +338,8 @@ function eventCard(e, ctx) {
   const place = isApprox(e) || !e.venue ? "Place not posted yet" : e.venue + (e.address ? ` \u00b7 ${e.address}` : "");
   const menu = Array.isArray(e.menu) && e.menu.length ? `<p class="pg-menu">Menu: ${esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
   const link = eventLink(e);
-  const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
+  // UX audit 2026-12-10, item 9: "check the post" is said once in the section's subtitle; an unconfirmed row keeps three quiet words
+  const note = e.confidence === "unsure" ? `<p class="pg-note">Date not confirmed</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
   const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : "";
   return `<li class="pg-ev">

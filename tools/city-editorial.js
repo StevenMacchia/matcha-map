@@ -27,7 +27,9 @@ function eventRow(H, x, it) {
   const approx = H.isApprox(e) || !e.venue;
   const where = approx ? "Place not posted yet" : `${H.esc(e.venue)}${e.address ? ` <span>· ${H.esc(e.address)}</span>` : ""}`;
   const menu = Array.isArray(e.menu) && e.menu.length ? `<p class="menu">Menu: ${H.esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
-  const note = e.confidence === "unsure" ? `<p class="note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
+  // UX audit 2026-12-10, item 9: the "check the post" sentence sits once under Upcoming pop-ups; a row whose date is not confirmed
+  // keeps three quiet words, the same as the app's list says (it was the whole sentence on 20 of 32 rows in Washington, DC)
+  const note = e.confidence === "unsure" ? `<p class="note">Date not confirmed</p>` : "";
   const head = it.handle ? `<a href="/brand/${H.esc(it.handle)}/">${H.esc(it.brand)}</a>` : H.esc(it.brand);
   const map = EVENT_ID.test(String(e.id || "")) ? `<a href="${toMap(H.esc(x.key), "event=" + encodeURIComponent(e.id))}">See on the map</a>` : "";
   // the pop-up's own page, named by brand and day (2026-12-10), when it has one
