@@ -84,3 +84,10 @@ test("parseQuery reads ?q= and ?drink=", () => {
   assert.equal(parseQuery("?q=" + "x".repeat(300)).q.length, 80);
   assert.equal(parseQuery("?drink=%3Cscript%3E").drink, "script");
 });
+
+test("a five-digit query is one 'Go to <zip>' row; fewer digits give none (UX audit 2026-12-10)", async () => {
+  const { zipGroups } = await import("../site/search.js");
+  assert.deepEqual(zipGroups("20001"), [{ type: "zip", label: "Zip code", items: [{ type: "zip", id: "20001", title: "Go to 20001" }] }]);
+  assert.deepEqual(zipGroups(" 20001 "), zipGroups("20001"));
+  for (const q of ["2000", "200011", "2000a", ""]) assert.deepEqual(zipGroups(q), [], q);
+});

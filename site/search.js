@@ -174,6 +174,12 @@ export function search(index, q, { limits = {} } = {}) {
   return out;
 }
 
+// A five-digit query is a zip: one row that goes there (the host's onPick gets { type: "zip", id }).
+export function zipGroups(q) {
+  const z = String(q || "").trim();
+  return /^\d{5}$/.test(z) ? [{ type: "zip", label: "Zip code", items: [{ type: "zip", id: z, title: "Go to " + z }] }] : [];
+}
+
 // ---- the widget ----
 function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
 let uid = 0;
@@ -198,7 +204,7 @@ export function mountSearch(slot, opts = {}) {
   function thumb(it) {
     if (it.type === "drink" && it.art) { const im = el("img", "srch-th"); im.alt = ""; im.loading = "lazy"; im.width = 40; im.height = 48; im.src = `${o.artBase}drinks/${it.art}.svg`; return im; }
     const s = el("span", "srch-ic srch-ic-" + it.type); s.setAttribute("aria-hidden", "true");
-    s.textContent = it.type === "event" ? "★" : it.type === "brand" ? "❀" : it.type === "city" ? "●" : "☕";
+    s.textContent = it.type === "event" ? "★" : it.type === "brand" ? "❀" : it.type === "city" || it.type === "zip" ? "●" : "☕";
     return s;
   }
   function setActive(i) {
@@ -211,15 +217,18 @@ export function mountSearch(slot, opts = {}) {
   function close() { pop.hidden = true; input.setAttribute("aria-expanded", "false"); setActive(-1); }
   function pick(it) {
     close();
-    input.value = it.title;
+    input.value = it.type === "zip" ? it.id : it.title;
     try { o.onPick({ type: it.type, id: it.id }); } catch (e) { /* the host handles its own errors */ }
   }
   function render() {
     pop.textContent = ""; flat = []; active = -1;
     const q = input.value;
     if (!normalize(q)) { close(); live.textContent = ""; return; }
-    const groups = search(index, q);
-    if (!groups.length) pop.appendChild(el("p", "srch-none", "Nothing matches “" + q.trim() + "”. Try a brand, a drink or a city."));
+    // a zip (UX audit 2026-12-10, item 4): five digits are one row, "Go to <zip>"; fewer digits ask for the rest, never "nothing matches"
+    const digits = /^\s*(\d{1,5})\s*$/.exec(q);
+    const groups = digits ? zipGroups(digits[1]) : search(index, q);
+    if (digits && !groups.length) pop.appendChild(el("p", "srch-none", "Type all five digits of the zip."));
+    else if (!groups.length) pop.appendChild(el("p", "srch-none", "Nothing matches “" + q.trim() + "”. Try a brand, a drink or a city."));
     for (const g of groups) {
       const sec = el("div", "srch-grp"); sec.setAttribute("role", "group");
       const h = el("p", "srch-h", g.label); h.id = id + "-g-" + g.type; sec.setAttribute("aria-labelledby", h.id); sec.appendChild(h);

@@ -2935,6 +2935,7 @@
         else if (p.type === "city") { var c = window.MatchaDeepLink && window.MatchaDeepLink.findCityBySlug(window.CITY_LIST, p.id); if (c) landAt([c[2], c[3]], c[0] + ", " + c[1], "", false); }
         else if (p.type === "brand") { var k = brandKeyOf(String(p.id).toLowerCase()); if (k) flyTo(k); }
         else if (p.type === "drink") showOnly(S.filterByDrink(events, p.id, r[1]), String(p.id).replace(/-/g, " "));
+        else if (p.type === "zip" && /^\d{5}$/.test(p.id)) { goZip(p.id, false); var si = slot.querySelector(".srch-in"); if (si && !wide.matches) si.blur(); }
       }
     });
     window.mmSearch = mm;
@@ -2944,7 +2945,8 @@
     if (box && near) slot.insertBefore(box, near);
     var inp = slot.querySelector(".srch-in");
     if (inp) inp.placeholder = wide.matches ? "Search brands, drinks, cities or a zip" : "Brand, drink, city";
-    if (inp) inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && /^\d{5}$/.test(inp.value.trim())) { ev.preventDefault(); goZip(inp.value.trim(), false); } });
+    // a zip's Enter is the search box's own "Go to <zip>" row (search.js); this catches a box that never rendered it
+    if (inp) inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.defaultPrevented && /^\d{5}$/.test(inp.value.trim())) { ev.preventDefault(); goZip(inp.value.trim(), false); } });
     var drink = params.get("drink");
     if (drink && mm && mm.applyQuery) mm.applyQuery({ drink: drink });
     // the tap that focused the zip field lands in the search box, with anything typed so far
