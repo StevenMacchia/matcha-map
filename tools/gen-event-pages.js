@@ -10,17 +10,23 @@ import { cardHtml } from "../site/cards.js";
 import { titleName, withMatcha, STATE_NAMES, stateHref, PAST_DAYS as PAST_DAYS_, keepsEventPage, esc, shortDayOf, makeCityLocator, cityPath, ldScript, eventLd, isUpcoming, isApprox, timeText, dayLabel, dayKey, brandNameOf, eventHandle, eventArtSizes, newestDay, km, weekendWindow, inWindow, handleSlug, parseOpeningHours, hoursText } from "./gen-pages.js";
 import { patchState, readState, updateRegistry, writeRedirects, dirsWithIndex, stampOf } from "./seo-lib.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
+import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; img-src 'self' https: data:; style-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'";
 
-// og:image: the event's photo, else site/art/events/<id>.svg when it exists, else the shared card.
-export function ogImage(e, { hasArt = () => false } = {}) {
+// og:image, only ever a file on this site (2026-12-10): 906 event pages pointed at a signed Instagram or Facebook address that expires
+// within days (a blank card in a DM), and some at AVIF hotlinks that Facebook and X do not draw. In order: the event's own photo copied
+// here, its drawn scene (site/art/events/<id>.svg), the brand's own picture hosted here (site/img/shops), the city's share card
+// (site/og/city-<slug>-<st>.png), the site card.
+export function ogImage(e, { hasArt = () => false, brandPic = () => "", cityOg = () => "" } = {}) {
   if (e.image && e.image.local) return `${SITE_URL}/${e.image.local}`;
-  if (e.image && /^https?:\/\//.test(e.image.url || "")) return e.image.url;
-  if (/^https?:\/\//.test(e.image_url || "")) return e.image_url;
   if (hasArt(e.id)) return `${SITE_URL}/art/events/${e.id}.svg`;
+  const b = brandPic(e);
+  if (b) return `${SITE_URL}/${b}`;
+  const c = cityOg(e);
+  if (c) return `${SITE_URL}/${c}`;
   return `${SITE_URL}/og.png`;
 }
 
@@ -168,7 +174,7 @@ function crumbOf(trail, title, canonical) {
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...steps.map(([name, h]) => [name, SITE_URL + h]), [title, canonical]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
   return { html, ld };
 }
-export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "", trail = [] } = {}) {
+export function eventPage(e, { sources = new Map(), hasArt = () => false, card = {}, tag = {}, more = "", trail = [], og = {} } = {}) {
   const brand = brandNameOf(e, sources);
   const day = dayLabel(dayKey(Date.parse(e.start), e.tz || "America/New_York"));
   const time = timeText(e, e.tz);
@@ -176,7 +182,7 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
   const ended = card.now && !isUpcoming(e, card.now.getTime()) ? { next: nextOf(e, card.events || [], sources) } : null;
   const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length, ended }) + (tag.desc || "");
   const canonical = `${SITE_URL}/e/${e.id}/`;
-  const img = ogImage(e, { hasArt });
+  const img = ogImage(e, { hasArt, ...og });
   const s = sources.get(e.source_id) || {};
   const handle = eventHandle(e, sources);
   const site = /^https?:\/\//i.test(s.website || "") ? s.website : "";
@@ -234,8 +240,13 @@ export const PAST_DAYS = PAST_DAYS_;
 export const keepsPage = keepsEventPage;
 
 // known: { cities: Set of "st/slug" for city pages that exist, brands: Set of handles with a brand page, locate(e) -> city or null }
-export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null }) {
+// brandPics: Map(handle -> path under site/ of the brand's own picture); cityOgs: Set of "<slug>-<st>" with a share card in site/og.
+export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null, brandPics = new Map(), cityOgs = new Set() }) {
   const srcById = new Map(sources.map((s) => [s.id, s]));
+  const og = {
+    brandPic: (e) => brandPics.get(eventHandle(e, srcById)) || "",
+    cityOg: (e) => { const c = known && known.locate && known.locate(e), k = c && `${c.slug}-${c.state.toLowerCase()}`; return k && cityOgs.has(k) ? `og/city-${k}.png` : ""; },
+  };
   const card = { now, art, brands, sources, events: events.filter((e) => isUpcoming(e, now.getTime())) };
   if (known) {
     card.cityHref = (e) => { const c = known.locate && known.locate(e); return c && known.cities.has(`${c.state.toLowerCase()}/${c.slug}`) ? { href: "/" + cityPath(c), name: c.name } : ""; };
@@ -282,7 +293,7 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   const descOf = (e) => eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id) } }).match(/<meta name="description" content="([^"]*)"/)[1];
   const tDesc = bump(listed, descOf, (e) => [` Ref ${e.id.slice(-6)}.`]);
   for (const e of listed) {
-    const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx), trail: trailOf(e) });
+    const html = eventPage(e, { sources: srcById, hasArt, card, tag: { title: tTitle.get(e.id), desc: tDesc.get(e.id) }, more: moreHtml(e, mx), trail: trailOf(e), og });
     const key = `e/${e.id}`, computed = newestDay([e], cap || now.toISOString().slice(0, 10));
     stamps[key] = stampOf({ key, html, computed, prev, gate });
     files.set(`e/${e.id}/index.html`, html);
@@ -292,7 +303,8 @@ export function buildEventPages({ events, sources = [], now = new Date(), hasArt
   return { files, counts: { pages: files.size }, stamps, registry: { events: registry } };
 }
 
-export function run({ root = ROOT, now = new Date() } = {}) {
+// What buildEventPages reads from the tree (run() and the tests share it, so a test can build every page in memory).
+export function eventInputs({ root = ROOT, now = new Date() } = {}) {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
   const ev = read("site/data/events.json");
   const sources = read("data/sources.json");
@@ -305,10 +317,17 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const weekends = new Set(listDirs(path.join(root, "site", "weekend")).filter((d) => { const f = path.join(root, "site", "weekend", d, "index.html"); return fs.existsSync(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(f, "utf8")); }));
   const known = { states: new Set(listDirs(path.join(root, "site", "state"))), cities: cityDirs, brands: new Set(listDirs(path.join(root, "site", "brand"))), locate: makeCityLocator(read("data/cities.json").cities), weekends };
   const prev = opt("data/pages-lastmod.json") || {};
+  // the brands' own pictures hosted here (data/shop-images.json, the photo else the logo) and the city share cards on disk
+  const brandPics = new Map([...shopImageRefs(root).brands].map(([h, r]) => [h, `img/shops/${r.photo || r.logo}`]));
+  const cityOgs = new Set(fs.existsSync(path.join(root, "site/og")) ? fs.readdirSync(path.join(root, "site/og")).filter((n) => /^city-.*\.png$/.test(n)).map((n) => n.slice(5, -4)) : []);
+  return { brandPics, cityOgs, events: pagedNow(ev.events, now), allEvents: ev.events, sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, gate: (readState(root) || {}).pages || {}, cap: String(ev.generated || "").slice(0, 10),
+    shops: (() => { try { return readSiteShops(root).shops || []; } catch { return []; } })(), roster: (opt("data/roster.json") || {}).accounts || [] };
+}
+export function run({ root = ROOT, now = new Date() } = {}) {
   const site = path.join(root, "site");
   const onDisk = dirsWithIndex(path.join(site, "e")); // published before this run: an event page missing now gets a 301 (rule 3)
-  const out = buildEventPages({ events: pagedNow(ev.events, now), allEvents: ev.events, sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, gate: (readState(root) || {}).pages || {}, cap: String(ev.generated || "").slice(0, 10),
-    shops: (() => { try { return readSiteShops(root).shops || []; } catch { return []; } })(), roster: (opt("data/roster.json") || {}).accounts || [] });
+  const inp = eventInputs({ root, now }), prev = inp.prev;
+  const out = buildEventPages(inp);
   fs.rmSync(path.join(site, "e"), { recursive: true, force: true });
   for (const [p, text] of out.files) { const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
   // the event pages' {hash, lastmod} sit in data/pages-lastmod.json beside the city pages' (gen-pages.js keeps these keys when it rewrites the file)

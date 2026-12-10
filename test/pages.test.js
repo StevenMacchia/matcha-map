@@ -429,7 +429,7 @@ test("city pages carry an ItemList of upcoming events; brand pages carry an Orga
   const org = b.find((x) => x["@type"] === "Organization");
   assert.equal(org.url, SITE_URL + "/brand/moonbeematcha/");
   assert.ok(org.sameAs.includes("https://www.instagram.com/moonbeematcha/") && org.sameAs.includes("https://moonbee.example"));
-  assert.equal(org.logo, "https://img.example/m.jpg");
+  assert.equal(org.logo, undefined, "a remote picture is never the logo (2026-12-10): only a file on this site");
   for (const [p, html] of out.files) if (p.endsWith(".html")) for (const n of ldOf(html)) checkShape(n, p);
 });
 

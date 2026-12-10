@@ -1065,8 +1065,9 @@ export function buildSite(d) {
     const org = { "@context": "https://schema.org", "@type": "Organization", name: b.name, url: canonical };
     const same = [b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", b.website, b.tiktok ? (safeUrl(b.tiktok) || "https://www.tiktok.com/@" + String(b.tiktok).replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")) : ""].filter(Boolean);
     if (same.length) org.sameAs = same;
-    const logo = d.brandPictures && d.brandPictures.get(b.slug);
-    if (logo) org.logo = logo;
+    // the logo only when it is a file on this site (2026-12-10): the Instagram picture address is signed and expires within days
+    const own = d.images === false ? null : imageRefs().brands.get(b.slug);
+    if (own && (own.logo || own.photo)) org.logo = `${SITE_URL}/img/shops/${own.logo || own.photo}`;
     ld.push(org);
     for (const it of ups) ld.push({ "@context": "https://schema.org", ...eventLd(it.e, { brand: it.brand, insta: b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", website: b.website, brandPage: canonical, art: (id) => (d.eventArt && d.eventArt.has(id) ? (d.eventArt.get ? d.eventArt.get(id) || true : true) : false) }) });
     const bs = stamp(`brand/${b.slug}`, shell({ title, desc, canonical, ld, body, noindex: !indexable }), newestDay(b.events.map((x) => x.e), lastmod));

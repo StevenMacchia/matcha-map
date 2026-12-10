@@ -108,3 +108,26 @@ test("titles: no doubled matcha, no emoji or symbols in title, og:title or H1, a
     for (const re of [/<title>(.*?)<\/title>/, /property="og:title" content="(.*?)"/, /<h1[^>]*>([\s\S]*?)<\/h1>/]) assert.doesNotMatch(re.exec(h)[1], SYMBOL, re.exec(h)[1]);
   }
 });
+
+const CDN = /(cdninstagram\.com|fbcdn\.net)/;
+test("share images: an event page's og:image is a file on this site, in order photo, scene, brand picture, city card, site card", async () => {
+  const { ogImage } = await import("../tools/gen-event-pages.js");
+  const e = ev({ image: { url: "https://scontent.cdninstagram.com/v/x.jpg?oe=1" }, image_url: "https://x.fbcdn.net/y.jpg" });
+  assert.equal(ogImage(e), "https://matchamap.app/og.png");
+  assert.equal(ogImage(e, { cityOg: () => "og/city-raleigh-nc.png" }), "https://matchamap.app/og/city-raleigh-nc.png");
+  assert.equal(ogImage(e, { brandPic: () => "img/shops/abc.webp", cityOg: () => "og/city-raleigh-nc.png" }), "https://matchamap.app/img/shops/abc.webp");
+  assert.equal(ogImage(e, { hasArt: () => true, brandPic: () => "img/shops/abc.webp" }), `https://matchamap.app/art/events/${e.id}.svg`);
+  assert.equal(ogImage({ ...e, image: { local: "img/events/z.webp" } }, { hasArt: () => true }), "https://matchamap.app/img/events/z.webp");
+});
+
+test("share images: no page built from today's data points og:image or twitter:image at an Instagram or Facebook CDN", async () => {
+  const fs = await import("node:fs"), path = await import("node:path");
+  const { eventInputs } = await import("../tools/gen-event-pages.js");
+  const bad = [];
+  // every event page, built in memory from the data on file (the committed site/e/ may predate this rule until the next npm run pages)
+  for (const [p, h] of buildEventPages(eventInputs()).files) if (CDN.test((/property="og:image" content="([^"]*)"/.exec(h) || [])[1] || "") || CDN.test((/name="twitter:image" content="([^"]*)"/.exec(h) || [])[1] || "")) bad.push(p);
+  // and every other built page on disk
+  const walk = (d) => { if (!fs.existsSync(d)) return; for (const x of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, x.name); if (x.isDirectory()) walk(f); else if (x.name === "index.html" && CDN.test((/property="og:image" content="([^"]*)"/.exec(fs.readFileSync(f, "utf8")) || [])[1] || "")) bad.push(f); } };
+  for (const t of ["city", "state", "brand", "weekend", "world"]) walk(path.join("site", t));
+  assert.deepEqual(bad.slice(0, 10), []);
+});
