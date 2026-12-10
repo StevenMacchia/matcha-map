@@ -185,6 +185,9 @@ body { background: var(--canvas); }
   .grip-row { position: sticky; top: 0; z-index: 3; }
   .list-grip { padding-right: 60px; }
   .list-count { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line in the 68 px peek; a long "(14 dates)" tail trims */
+  .list-sub { max-width: 100%; margin-top: -5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--muted); }
+  .list-sub[hidden] { display: none; }
+  body.show-list .list-sub { display: none; }
   #ig-sheet { position: absolute; z-index: 4; top: 11px; right: 12px; width: 44px; height: 44px; box-shadow: none; border: 1px solid var(--chipline); }
 }
 @media (min-width: 900px) { #ig-sheet { display: none; } }
@@ -307,3 +310,29 @@ dialog.vpick p { margin: 0 0 14px; font-size: 16px; font-weight: 700; color: var
 }
 @keyframes vp-hop { from { opacity: 0; transform: translate(-50%, 18px) scale(.8); } to { opacity: 1; transform: translateX(-50%); } }
 html.rm dialog.vpick .vp-m { animation: none !important; }
+
+/* ---------- a date chip on: shops step back (UX audit 2026-12-10, item 2) ----------
+   Shops (and brand pins, which carry no date either) have no dates, so while Today, Sat, Sun, Weekend, Week or a picked day
+   is on, their pins, shop-only stacks and names fade and the dated pop-ups read first. They stay tappable; Any date brings
+   them back to full strength. Pop-ups are never faded. */
+html.mm-dated .mk-sh > .mk-in, html.mm-dated .mk-br > .mk-in, html.mm-dated .mk-cl.cl-sh > .mk-in, html.mm-dated .mk-cl.cl-br > .mk-in, html.mm-dated .mk-cl.cl-shops > .mk-in, html.mm-dated .mk-lbl.lb-s { opacity: .32; filter: saturate(.35); transition: opacity .3s ease, filter .3s ease; }
+html.mm-dated .mk-sh:hover > .mk-in, html.mm-dated .mk-sh:focus-visible > .mk-in, html.mm-dated .mk-sh.sel > .mk-in,
+html.mm-dated .mk-br:hover > .mk-in, html.mm-dated .mk-br:focus-visible > .mk-in, html.mm-dated .mk-cl.cl-shops:hover > .mk-in { opacity: 1; filter: none; }
+
+/* ---------- the peek's one question on a first phone visit (UX audit 2026-12-10, item 1) ----------
+   No remembered place and no link: the list peek asks "Pop-ups near you this weekend?" with Near me and a zip field, in
+   place of the count. The peek grows to hold the row while it asks; an answer (or opening the list) puts it back. */
+@media (max-width: 899px) {
+  body.asking { --peek: calc(112px + env(safe-area-inset-bottom)); }
+  body.asking .list-count, body.asking .list-sub, body.asking #ig-sheet { visibility: hidden; }
+  .peek-ask { position: absolute; z-index: 4; left: 12px; right: 12px; top: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .peek-ask[hidden], body.show-list .peek-ask { display: none; }
+  .pa-q { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--deep); text-align: center; }
+  .pa-row { display: flex; align-items: center; gap: 8px; }
+  .pa-near, .pa-go { min-height: 44px; padding: 0 16px; border-radius: var(--pill); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .pa-near { border: 1.5px solid var(--deep); background: var(--accent); color: var(--accent-ink, #1F2E1B); }
+  .pa-go { border: 1.5px solid var(--chipline); background: var(--panel); color: var(--deep); padding: 0 14px; }
+  .pa-zip { width: 6.5em; min-height: 44px; box-sizing: border-box; padding: 0 14px; border-radius: var(--pill); border: 1.5px solid var(--chipline); background: var(--canvas); color: var(--ink); font: inherit; font-size: 16px; }
+  .pa-zip[aria-invalid="true"] { border-color: var(--focus, #D9667F); }
+}
+@media (min-width: 900px) { .peek-ask { display: none !important; } }

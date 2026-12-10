@@ -69,9 +69,9 @@
   <span class="chip-ink" aria-hidden="true"></span>
   <button type="button" id="show-btn" class="chip show" aria-expanded="false" aria-controls="show-pop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M7 12h10M10 17h4"/></svg>Show<span id="show-n" class="show-n" hidden></span></button>
   <button type="button" class="chip" data-chip="today" aria-pressed="false">Today</button>
+  <button type="button" class="chip" data-chip="weekend" aria-pressed="false"><span class="lg-only">This weekend</span><span class="ph-only">Weekend</span></button>
   <button type="button" class="chip ph-only" data-chip="sat" aria-pressed="false">Sat</button>
   <button type="button" class="chip ph-only" data-chip="sun" aria-pressed="false">Sun</button>
-  <button type="button" class="chip" data-chip="weekend" aria-pressed="false"><span class="lg-only">This weekend</span><span class="ph-only">Weekend</span></button>
   <button type="button" class="chip" data-chip="week" aria-pressed="false"><span class="lg-only">Next 7 days</span><span class="ph-only">Week</span></button>
   <button type="button" class="chip" data-chip="any" aria-pressed="true">Any date</button>
   <button type="button" class="chip" id="recent" aria-pressed="false">Recent</button>
@@ -126,7 +126,8 @@
 <main class="main">
   <section id="list-panel" class="list-panel" aria-label="List of pins on the map" tabindex="-1">
     <div class="grip-row">
-    <button type="button" id="list-grip" class="list-grip" aria-expanded="false" aria-controls="list"><span class="grip-bar" aria-hidden="true"></span><span id="list-count" class="list-count">Pop-ups in view</span><span class="grip-hint" aria-hidden="true"></span></button>
+    <button type="button" id="list-grip" class="list-grip" aria-expanded="false" aria-controls="list"><span class="grip-bar" aria-hidden="true"></span><span id="list-count" class="list-count">Pop-ups in view</span><span id="list-sub" class="list-sub" hidden>Shops are faded while a date is on</span><span class="grip-hint" aria-hidden="true"></span></button>
+    <div id="peek-ask" class="peek-ask" role="group" aria-labelledby="pa-q" hidden><p id="pa-q" class="pa-q">Pop-ups near you this weekend?</p><div class="pa-row"><button type="button" id="pa-near" class="pa-near">Near me</button><input id="pa-zip" class="pa-zip" type="text" inputmode="numeric" maxlength="5" placeholder="or a zip" aria-label="Zip code" autocomplete="postal-code" enterkeyhint="go"><button type="button" id="pa-go" class="pa-go">Go</button></div></div>
     <a href="https://www.instagram.com/matcha.map.app/" id="ig-sheet" class="disc icon-btn ig-btn" target="_blank" rel="noopener" aria-label="Matcha Map on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.3" cy="6.7" r="1.2"/></svg></a>
     </div>
     <div id="empty" class="empty" hidden>

@@ -806,7 +806,7 @@
       inner.querySelectorAll(".pn-av, .pn-st").forEach(function (fe, i) { if (faces[i]) fe.setAttribute("data-fkey", faces[i].key); });
       fillChars(inner);
       num = inner.querySelector(".hd-n, .pn-fan");
-      el.className = "mk mk-cl cl-dg cl-stack" + (p.fan ? " cl-fan" : " cl-cell");
+      el.className = "mk mk-cl cl-dg cl-stack" + (p.fan ? " cl-fan" : " cl-cell") + (dgg.keys.every(function (k) { return k.charAt(0) !== "e"; }) ? " cl-shops" : ""); // no pop-up in it: fades under a date chip (shell.css)
       bobPhase(inner, p.key);
     }
     el.appendChild(inner);
@@ -2161,6 +2161,13 @@
     var dp = parts(state.day + "T00:00");
     $("day-label").textContent = dp ? DAYS[new Date(dp.y, dp.mo - 1, dp.d).getDay()] + " " + MONTHS[dp.mo - 1] + " " + dp.d : "Pick a day";
     $("day-clear").hidden = !state.day;
+    // a date chip on: shops (no dates) fade so the dated pop-ups read first, and the peek says so (UX audit 2026-12-10, item 2)
+    var dt = !!state.day || state.chip !== "any";
+    document.documentElement.classList.toggle("mm-dated", dt);
+    var sub = $("list-sub"); if (sub) sub.hidden = !(dt && typeof shopsOn !== "undefined" && shopsOn);
+    // a chosen date in view: the row scrolls sideways on a phone (not for Any date, the default, so Today and Weekend stay in sight)
+    var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]"), row = on && on.parentNode;
+    if (row && on.offsetWidth && (on.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth || on.offsetLeft < row.scrollLeft)) row.scrollLeft = Math.max(0, on.offsetLeft - 12);
     moveInk();
   }
   // The phone chips carry the coming weekend's dates ("Sat 28", "Sun 29"); on a wide screen they are hidden, so a saved
@@ -2607,6 +2614,7 @@
     if (c) { if (t.checked) show.c[c] = true; else delete show.c[c]; }
     saveLayers();
     syncShow();
+    syncChips(); // the "shops are faded" line follows the Shops switch
     closeCard(true);
     refreshEvents(true);
   });
@@ -3048,7 +3056,32 @@
     if (saved && saved.how === "zip" && zip) { openedFrom = saved; goZip(zs, true, saved.zoom); syncWhole(); return; }
     if (saved && outsideUS(saved.lng, saved.lat)) openWorld(); // a visit that ended abroad opens there
     if (saved) { openedFrom = saved; map.jumpTo({ center: [saved.lng, saved.lat], zoom: saved.zoom }); clearTimeout(moveT); renderList(false); syncWhole(); return; }
-    if (zip) goZip(zs, true);
+    if (zip) goZip(zs, true); else askNear();
+  }
+  // A phone with no remembered place and no link (UX audit 2026-12-10, item 1): the list peek asks the one question, with
+  // Near me and a zip field. An answer turns on This weekend (the visitor chose it; the default date stays) and goes there.
+  function askNear() {
+    var box = $("peek-ask");
+    if (!box || wide.matches) return;
+    box.hidden = false; document.body.classList.add("asking");
+    var done = function () { box.hidden = true; document.body.classList.remove("asking"); };
+    var weekend = function () { if (state.chip !== "weekend" || state.day) { state.chip = "weekend"; state.day = ""; applyFilters(); } };
+    var zipIn = $("pa-zip");
+    var goZ = function () {
+      var z = (zipIn.value || "").trim();
+      if (!/^\d{5}$/.test(z)) { zipIn.focus(); zipIn.setAttribute("aria-invalid", "true"); return; }
+      zipIn.removeAttribute("aria-invalid"); zipIn.blur();
+      done(); weekend(); goZip(z, false);
+    };
+    $("pa-near").addEventListener("click", function () { done(); weekend(); $("near").click(); });
+    $("pa-go").addEventListener("click", goZ);
+    zipIn.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); goZ(); } });
+    zipIn.addEventListener("input", function () { zipIn.value = zipIn.value.replace(/\D/g, "").slice(0, 5); zipIn.removeAttribute("aria-invalid"); });
+    // any other way of choosing a place or opening the list answers it too
+    $("list-grip").addEventListener("click", done);
+    document.addEventListener("mm:land", done);
+    document.addEventListener("mm:card", done);
+    wide.addEventListener("change", done);
   }
   // "lat,lng,zoom" with the lower 48 and Hawaii in range and a zoom from 3 to 16, else null.
   function viewParam(v) {
