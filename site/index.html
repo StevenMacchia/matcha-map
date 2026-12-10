@@ -34,13 +34,15 @@
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <link rel="stylesheet" href="style.css?v=mm-183c6fbcda">
 <link rel="stylesheet" href="pwa.css?v=mm-183c6fbcda">
+<!-- motion.css: the cinematic layer (rung 32, N7); shell.css: the round 2 layout. The card sheets come after motion.css and before
+     shell.css, as before, but as media="print" so they never hold the first paint (nothing on the first screen uses them);
+     theme.js turns them on once loaded (data-mm-late; the policy allows no inline onload). -->
+<link rel="stylesheet" href="motion.css?v=mm-183c6fbcda">
+<link rel="stylesheet" href="cards.css?v=mm-183c6fbcda" media="print" data-mm-late>
+<link rel="stylesheet" href="shopcard.css?v=mm-183c6fbcda" media="print" data-mm-late>
+<link rel="stylesheet" href="shell.css?v=mm-183c6fbcda">
 </head>
 <body>
-<!-- rung 32 and N7: the cinematic layer. motion.css is linked here so the head stays one owner's; shell.css is the round 2 layout. -->
-<link rel="stylesheet" href="motion.css?v=mm-183c6fbcda">
-<link rel="stylesheet" href="cards.css?v=mm-183c6fbcda">
-<link rel="stylesheet" href="shopcard.css?v=mm-183c6fbcda">
-<link rel="stylesheet" href="shell.css?v=mm-183c6fbcda">
 <a class="skiplink" href="#list-panel">Skip to the list</a>
 
 <header class="bar">

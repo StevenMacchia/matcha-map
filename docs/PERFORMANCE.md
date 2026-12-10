@@ -334,3 +334,18 @@ time (`onMap` in `tools/slim-events.js`), so they always hold the same ids.
 Local gate (all four pages, after item 1): home 86, LCP 1.8 s, TBT 375 ms, 3.97 MB, own origin 1,424 KB (budget 1,800 KB);
 city 98, state 99, brand 99. Not done: per-state card files fetched when a card opens (the audit's first choice) would take
 the rest off the first view; it needs `showCard` to wait per state, in the card code another builder owns today.
+
+### Item 2: every home stylesheet in the head; the card sheets off the first paint
+
+`motion.css`, `cards.css`, `shopcard.css` and `shell.css` were linked at the top of `<body>`; Chrome pauses the parser at each
+one, so they loaded one after another (the audit's repeat visit: 380 to 1,034 ms, first paint 1,132 ms). All six now sit in the
+head in the same order (the cascade is unchanged). `cards.css` and `shopcard.css` carry `media="print" data-mm-late`: they
+download at once without holding the first paint, and `theme.js` sets them to `all` on their load event (the page's policy
+allows no inline `onload`). Nothing on the first screen uses their rules (checked: no `mm-*`, `pg-*` or `sheet-grip` class in
+the static HTML), and a card can only open after the scripts, which wait for the paint. Not done: the two font preloads the
+audit suggested, outside the tags this pass may touch in `index.html`.
+
+Browser check (local, 390x844): all seven stylesheets requested together at 58 ms, both card sheets switched to `all`, a
+`?event=` card opens styled with its description from `events-cards.json`, and `events.json` is not requested. Local gate:
+home 88, FCP 1.8 to 1.6 s, LCP 1.8 s, own origin 1,424 KB; city 90 (TBT 378 ms on one run, a shared-machine swing; 98 on the
+item 1 run), state 99, brand 99.

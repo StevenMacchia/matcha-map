@@ -88,3 +88,16 @@ test("pins and list rows use the pin copy of this site's event pictures (img/eve
   const missing = fs.readdirSync(dir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !have.has(f.replace(/\.[^.]+$/, "") + ".webp"));
   assert.deepEqual(missing, [], "npm run images writes the pin copies");
 });
+
+test("every home stylesheet is in the head, in cascade order; the card sheets do not hold the first paint", () => {
+  const html = fs.readFileSync("site/index.html", "utf8");
+  const head = html.slice(0, html.indexOf("</head>")), body = html.slice(html.indexOf("</head>"));
+  assert.doesNotMatch(body, /<link[^>]+rel="stylesheet"/, "a stylesheet in the body pauses the parser one file at a time");
+  const order = [...head.matchAll(/<link rel="stylesheet" href="([a-z]+)\.css/g)].map((m) => m[1]);
+  assert.deepEqual(order, ["style", "pwa", "motion", "cards", "shopcard", "shell"]);
+  for (const f of ["cards", "shopcard"]) assert.match(head, new RegExp(`href="${f}\\.css[^"]*" media="print" data-mm-late>`));
+  assert.doesNotMatch(html, /\son(load|error)=/, "the policy allows no inline handlers");
+  const theme = fs.readFileSync("site/theme.js", "utf8");
+  assert.match(theme, /link\[data-mm-late\]/);
+  assert.match(theme, /media = "all"/);
+});

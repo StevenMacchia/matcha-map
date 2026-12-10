@@ -19,6 +19,21 @@ window.mmJSON = function (u, o) {
   l.rel = "stylesheet"; l.href = "vendor/maplibre-gl-4.7.1/maplibre-gl.css";
   document.head.appendChild(l);
 })();
+// The card stylesheets (cards.css, shopcard.css) are linked in the head with media="print" and data-mm-late, in their place in
+// the cascade, so they download without holding the first paint (nothing on the first screen uses them: a card opens only after
+// the scripts, which wait for the paint). This turns them on once loaded; the policy allows no inline onload.
+(function () {
+  if (!document.querySelectorAll) return;
+  function on(l) { l.media = "all"; }
+  function swap() {
+    var ls = document.querySelectorAll("link[data-mm-late]");
+    for (var i = 0; i < ls.length; i++) {
+      if (ls[i].sheet) on(ls[i]);
+      else { ls[i].addEventListener("load", on.bind(null, ls[i])); ls[i].addEventListener("error", on.bind(null, ls[i])); }
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", swap); else swap();
+})();
 // The home page's scripts (speed pass, 2026-11-29): index.html lists them as <script type="mm/after-paint" src>, which the
 // browser neither fetches nor runs; this runs them in page order, the way `defer` did, once the first paint is on screen. So the
 // header, the chips, the search box and the list line paint before about a second of script on a phone, and the stylesheets
