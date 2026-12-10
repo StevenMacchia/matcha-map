@@ -349,3 +349,23 @@ Browser check (local, 390x844): all seven stylesheets requested together at 58 m
 `?event=` card opens styled with its description from `events-cards.json`, and `events.json` is not requested. Local gate:
 home 88, FCP 1.8 to 1.6 s, LCP 1.8 s, own origin 1,424 KB; city 90 (TBT 378 ms on one run, a shared-machine swing; 98 on the
 item 1 run), state 99, brand 99.
+
+### Item 3: the service worker answers versioned shell files from its cache
+
+The worker precached the shell under addresses without `?v=` (`cache: "reload"`, 46 files, about 600 KB Brotli on a first
+visit) while the page asked for the `?v=` copies, so the shell came down twice, and on a repeat visit every shell file went
+back to the network (`cache: "no-cache"`), the head `theme.js` included (180 to 279 ms in the audit).
+
+- `tools/sw-version.js` (the first step of `npm run deploy`) now also writes `VERSIONED` in `site/sw.js`: the files index.html
+  links with `?v=`, in page order, and hashes them with the shell, so a changed file always changes the address.
+- Install stores those files under `<file>?v=<VERSION>` through the HTTP cache (the page has just fetched those addresses);
+  unversioned shell files are still reloaded.
+- A request whose query is exactly this worker's `?v=<VERSION>` for one of those files is answered from the cache. Anything
+  else keeps the old rules: unversioned paths (static pages' `/style.css`, `/theme.js`, the modules' `cards.js` and
+  `search.js`) are network-first, and a page newer than the worker asks for a `?v=` the worker does not own, which goes to the
+  network until the new worker takes over (pwa.js's update path is unchanged). The 2026-11-22 rule holds: a file is only
+  served from the cache under the hash of its own bytes.
+
+Check (headless Chrome, local, 390x844): the shell cache holds `/app.js?v=…`, `/theme.js?v=…`, `/cards.css?v=…` and the rest;
+on the reload, every head stylesheet and script came from the worker in 3 to 24 ms, first paint at 84 ms. Local gate: home 86,
+own origin 1,427 KB (Lighthouse runs a first visit, so the gain is on repeat visits), city 99, state 99, brand 99.

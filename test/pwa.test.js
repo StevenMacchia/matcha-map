@@ -51,3 +51,20 @@ test("sw.js and pwa.js parse; the service worker never touches tiles or Instagra
   assert.ok(sw.includes("url.origin !== self.location.origin"), "cross-origin requests are left to the network");
   assert.ok(!/tiles\.openfreemap|cdninstagram|fbcdn/.test(sw));
 });
+
+test("the worker precaches index.html's ?v= addresses and answers only its own version from the cache", () => {
+  const src = read("sw.js"), html = read("index.html");
+  const ctx = {};
+  vm.runInNewContext(src.slice(0, src.indexOf('self.addEventListener("install"')), ctx);
+  assert.ok(ctx.VERSIONED.length > 10, "tools/sw-version.js writes VERSIONED from index.html");
+  for (const u of ctx.VERSIONED) {
+    assert.ok(exists(u), "missing from site/: " + u);
+    assert.ok(html.includes(`"${u.slice(1)}?v=`), u + " is linked by index.html with ?v=");
+  }
+  assert.ok(ctx.VERSIONED.includes("/app.js") && ctx.VERSIONED.includes("/theme.js"));
+  assert.match(src, /new Request\(u \+ V\)/, "versioned files are stored under the address the page asks for");
+  assert.match(src, /url\.search === V && versioned\(url\.pathname\)/, "cache first only for this worker's own ?v=");
+  assert.match(src, /cache: "reload"/, "unversioned shell files are still reloaded at install");
+  // tools/sw-version.js hashes every versioned file, so a changed file always changes the address
+  assert.match(fs.readFileSync(path.join(SITE, "..", "tools", "sw-version.js"), "utf8"), /versioned\.filter\(\(u\) => !shell\.includes\(u\)\)/);
+});
