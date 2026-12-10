@@ -160,7 +160,7 @@ export function titleName(raw) {
   return s; // "" when nothing but emoji and handles was left: the caller falls back
 }
 // "<name> matcha pop-ups", without "matcha" twice when the name already ends in it ("Glimpse Matcha pop-ups")
-export const withMatcha = (name, rest) => `${name}${/\bmatcha$/i.test(name) ? "" : " matcha"} ${rest}`;
+export const withMatcha = (name, rest) => `${name}${/matcha$/i.test(name) ? "" : " matcha"} ${rest}`;
 export function brandNameOf(e, srcById) { return e.brand || (srcById.get(e.source_id) || {}).brand || "A matcha brand"; }
 export function eventHandle(e, srcById) {
   const s = srcById.get(e.source_id);

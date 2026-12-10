@@ -95,6 +95,7 @@ test("titles: no doubled matcha, no emoji or symbols in title, og:title or H1, a
   assert.equal(titleName("AIRBRUSH PHONE CASES ☆"), "Airbrush Phone Cases");
   assert.equal(titleName("The HUB 🦬"), "The HUB");
   assert.equal(titleName("Kumo (@kumo.tea)"), "Kumo");
+  assert.equal(withMatcha("333Matcha", "pop-ups"), "333Matcha pop-ups");
   assert.equal(titleName("Sunspire Cafe™ Bayonne"), "Sunspire Cafe Bayonne");
   const sources = [{ id: "g", brand: "Glimpse Matcha ✨", instagram: "glimpsematcha", kind: "popup" }, { id: "h", brand: "The HUB 🦬 | Bison Cafe", instagram: "thehub", kind: "popup" }];
   const evs = [ev({ brand: "Glimpse Matcha ✨", source_id: "g", handle: "glimpsematcha" }), ev({ brand: "The HUB 🦬 | Bison Cafe", source_id: "h", handle: "thehub" }), ev({ brand: "Event", source_id: "hashtag:event", handle: null, venue: "Corner Cafe ☕" })];
