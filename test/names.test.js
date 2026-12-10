@@ -36,7 +36,7 @@ test("an account name with bio text after a bar is cut to the name, trailing sym
     ["Admari | Modern Tea Merchants", "Admari"], ["Forbidden Fruit | Creative Wellness", "Forbidden Fruit"], ["Cathy | Bay Area Foodie ♡", "Cathy"],
     ["AUSTEA | Smoothie, Real Fruit Tea, Matcha & Boba in Austin", "AUSTEA"], ["BEYOND | Juicery+Eatery ™", "BEYOND"],
     ["Atlanta Chinatown • 亞特蘭大中國城", "Atlanta Chinatown"], ["Dessert Before Dinner ❀", "Dessert Before Dinner"],
-    ["Songbird Coffee  & Tea House ☕", "Songbird Coffee & Tea House"],
+    ["Songbird Coffee  & Tea House ☕", "Songbird Coffee  & Tea House"],
     ["MATCH | A", "MATCH | A"], ["Kyru", "Kyru"], ["Joon (Persian matcha and coffee)", "Joon (Persian matcha and coffee)"], ["☕", "☕"],
   ];
   for (const [n, want] of cases) assert.equal(nameOnly(n), want, n);

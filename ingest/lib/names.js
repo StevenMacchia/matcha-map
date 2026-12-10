@@ -28,7 +28,7 @@ export function prettyHandle(handle) {
 const BIO_BAR = /\s*\|+\s*|\s+[•·–—]\s+/;
 const DECOR_END = /[\s\p{So}\p{Sk}\p{Cn}\uFE0F\u200D\u2122\u00AE\u00A9]+$/u;
 export function nameOnly(name) {
-  let s = String(name ?? "").replace(/\s+/g, " ").trim();
+  let s = String(name ?? "").trim();
   const m = BIO_BAR.exec(s);
   if (m) {
     const head = s.slice(0, m.index).trim(), rest = s.slice(m.index + m[0].length).trim();
