@@ -168,7 +168,7 @@ export function indexPage(rows, win, ctx) {
 }
 
 // ---- the build ----
-export function buildWeekend({ events, cities = [], sources = [], art = null, now = new Date(), hasArt = () => false, hasFile = () => false, hasOg = () => false, hasFeed = () => false }) {
+export function buildWeekend({ events, cities = [], sources = [], art = null, now = new Date(), hasArt = () => false, hasFile = () => false, hasOg = () => false, hasFeed = () => false, hasBrand = null }) {
   const nowMs = now instanceof Date ? now.getTime() : Date.parse(now);
   const srcById = new Map(sources.map((s) => [s.id, s]));
   const locate = makeCityLocator(cities);
@@ -181,7 +181,11 @@ export function buildWeekend({ events, cities = [], sources = [], art = null, no
     if (!key) continue;
     const city = c ? { ...c, key } : { key, name: e.city, state: e.state, slug: slugify(e.city), tz: e.tz || "America/New_York" };
     const s = srcById.get(e.source_id);
-    const info = { e, brand: brandNameOf(e, srcById), handle: eventHandle(e, srcById), insta: s && s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: s && s.website ? s.website : "" };
+    // A brand link only to a brand page that exists (hasBrand: the run passes the brand folders gen-pages wrote): a hashtag find's
+    // placeholder brand ("Event", "Magic") has a handle but no page, so its name is printed plain (quality audit, 2026-12-10: 20 broken
+    // weekend links). The event's own Details link stays.
+    const h = eventHandle(e, srcById);
+    const info = { e, brand: brandNameOf(e, srcById), handle: h && (!hasBrand || hasBrand(h)) ? h : "", insta: s && s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: s && s.website ? s.website : "" };
     if (!upByCity.has(key)) upByCity.set(key, { city, n: 0 });
     upByCity.get(key).n++;
     const win = weekendWindow(nowMs, city.tz);
@@ -243,6 +247,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
     hasFile: (p) => fs.existsSync(path.join(root, p)),
     hasOg: (n) => fs.existsSync(path.join(site, "og", n)),
     hasFeed: (k) => fs.existsSync(path.join(site, "feeds", `${k}.ics`)),
+    hasBrand: (h) => fs.existsSync(path.join(site, "brand", h, "index.html")),
   });
   const onDisk = dirsWithIndex(path.join(site, "weekend")); // published before this run: a weekend page missing now gets a 301 (rule 3)
   fs.rmSync(path.join(site, "weekend"), { recursive: true, force: true });
