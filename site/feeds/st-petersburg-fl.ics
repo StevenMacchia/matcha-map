@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:b9598e205b5c@matchamap-cu7.pages.dev
-DTSTAMP:20261211T132941Z
-LAST-MODIFIED:20261211T132941Z
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T182013Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Ritual Grounds pop-up
@@ -18,6 +18,81 @@ DESCRIPTION:THE FAIREST MENU OF ALL\nMenu: latte\, cold foam\, einspanner\,
   ube\, cherry\, chocolate\nDetails not confirmed yet. Check the brand's po
  st before you go.\nMore: https://matchamap.app/e/b9598e205b5c/
 URL:https://matchamap.app/e/b9598e205b5c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:01745bcc733b@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Ube Cloud Matcha at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nMenu: ube cloud matcha\n
+ Details not confirmed yet. Check the brand's post before you go.\nMore: ht
+ tps://matchamap.app/e/01745bcc733b/
+URL:https://matchamap.app/e/01745bcc733b/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:228e2c780710@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Strawberry Cloud Matcha at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nMenu: strawberry cloud m
+ atcha\nDetails not confirmed yet. Check the brand's post before you go.\nM
+ ore: https://matchamap.app/e/228e2c780710/
+URL:https://matchamap.app/e/228e2c780710/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:322a9dbb49b0@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Pink Coconut Matcha Cloud at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nMenu: coconut matcha\nDe
+ tails not confirmed yet. Check the brand's post before you go.\nMore: http
+ s://matchamap.app/e/322a9dbb49b0/
+URL:https://matchamap.app/e/322a9dbb49b0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:a5d556eedebe@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Uma Matcha Beverages at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/a5
+ d556eedebe/
+URL:https://matchamap.app/e/a5d556eedebe/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:fbfd4b782e06@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:OG Matcha Latte at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nMenu: latte\nDetails not
+  confirmed yet. Check the brand's post before you go.\nMore: https://match
+ amap.app/e/fbfd4b782e06/
+URL:https://matchamap.app/e/fbfd4b782e06/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

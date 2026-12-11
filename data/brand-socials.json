@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-11T13:28:49.457Z",
+ "updated": "2026-12-11T16:49:02.760Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -656,24 +656,33 @@
      "value": "bakedon8th",
      "from": "https://ma.to/venue/bakedon8th",
      "checked": "2026-12-11"
+    },
+    "website": {
+     "value": "https://www.bakedon8th.com",
+     "from": "graph:website",
+     "checked": "2026-12-11"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-11",
      "where": [
-      "no page to read"
+      "https://www.bakedon8th.com 200"
      ]
     },
     "luma": {
      "checked": "2026-12-11",
      "where": [
-      "no page to read"
+      "https://www.bakedon8th.com 200"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/bakedon8th": {
+     "status": 200,
+     "checked": "2026-12-11"
+    },
+    "https://www.bakedon8th.com": {
      "status": 200,
      "checked": "2026-12-11"
     }
@@ -1835,12 +1844,12 @@
     "instagram": {
      "value": "centralmatcha",
      "from": "graph:username",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     },
     "website": {
      "value": "http://centralmatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -6150,7 +6159,7 @@
   },
   {
    "id": "ig:drinkmuracha",
-   "brand": "MURACHA | First Harvest Matcha",
+   "brand": "MURACHA",
    "source_id": null,
    "city": "Atlanta",
    "state": "GA",
@@ -6164,7 +6173,7 @@
     "website": {
      "value": "http://drinkmuracha.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     },
     "tiktok": {
      "value": "drinkmuracha",
@@ -7727,7 +7736,7 @@
   },
   {
    "id": "ig:mitchie_matcha",
-   "brand": "Mitchie Matcha | Cafe & Private Events",
+   "brand": "Mitchie Matcha",
    "source_id": null,
    "city": null,
    "state": null,
@@ -7741,7 +7750,7 @@
     "website": {
      "value": "https://www.mitchiematcha.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     },
     "mato": {
      "value": "mitchie_matcha",
@@ -8456,7 +8465,7 @@
     "instagram": {
      "value": "resident.cha",
      "from": "graph:username",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -8497,12 +8506,12 @@
     "instagram": {
      "value": "rootedmatchava",
      "from": "graph:username",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/rootedmatchava",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -8602,7 +8611,7 @@
     "website": {
      "value": "http://www.saintmatchacafe.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -8742,7 +8751,7 @@
     "website": {
      "value": "http://salusalo.webflow.io",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -9108,6 +9117,47 @@
    }
   },
   {
+   "id": "ig:swirlymatcha",
+   "brand": "Swirly Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "swirlymatcha",
+     "from": "graph:username",
+     "checked": "2026-12-11"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-11",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-11",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-11",
+     "where": [
+      "https://ma.to/venue/swirlymatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/swirlymatcha": {
+     "status": 404,
+     "checked": "2026-12-11"
+    }
+   }
+  },
+  {
    "id": "ig:thaiyo.cafe",
    "brand": "Thaiyo Cafe",
    "source_id": null,
@@ -9159,7 +9209,7 @@
   },
   {
    "id": "ig:thematchamode",
-   "brand": "The Matcha Mode | Pop-up & Private Events",
+   "brand": "The Matcha Mode",
    "source_id": null,
    "city": null,
    "state": null,
@@ -9168,7 +9218,7 @@
     "instagram": {
      "value": "thematchamode",
      "from": "graph:username",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -9748,12 +9798,12 @@
     "instagram": {
      "value": "yelpbayarea",
      "from": "graph:username",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     },
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -13513,7 +13563,7 @@
     "website": {
      "value": "https://www.jiarencafe.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     },
     "mato": {
      "value": "moodymatcharitual",
@@ -15610,7 +15660,7 @@
     "website": {
      "value": "http://seasonscoffeeroasters.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-11"
     }
    },
    "misses": {
@@ -17102,7 +17152,7 @@
     "website": {
      "value": "https://www.thematchabarx.com",
      "from": "graph:website",
-     "checked": "2026-12-08"
+     "checked": "2026-12-11"
     },
     "mato": {
      "value": "thematchabarx",
@@ -18328,5 +18378,5 @@
    }
   }
  ],
- "read_at": "2026-12-11T13:28:49.457Z"
+ "read_at": "2026-12-11T14:49:02.876Z"
 }

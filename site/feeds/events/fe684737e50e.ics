@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Signet Studio Co pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fe684737e50e@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T174903Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Signet Studio Co matcha pop-up
+LOCATION:Nashville\, TN
+DESCRIPTION:THIS SATURDAY ONLY // come to our east location & find out if y
+ ou made the naughty or nice list (free with purchase of drink)!\nDetails n
+ ot confirmed yet. Check the brand's post before you go.\nMore: https://mat
+ chamap.app/e/fe684737e50e/
+URL:https://matchamap.app/e/fe684737e50e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

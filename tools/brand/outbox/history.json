@@ -640,5 +640,49 @@
         "confetti"
       ]
     }
+  },
+  "2026-12-12": {
+    "brands": [
+      "audohouse",
+      "bonteahouse",
+      "fuelpdx",
+      "glimpsematchapopup",
+      "isshikimatcha",
+      "janecoffeeandmatcha",
+      "kyrumatcha",
+      "machsmatcha",
+      "magic",
+      "matchaevent",
+      "milkandhoneypremiumtea",
+      "numumatcha",
+      "tealoftshop",
+      "tenzomatcha",
+      "thematchafest",
+      "wynwood_marketplace"
+    ],
+    "shops": [
+      "brand:web-milk-honey-premium-tea-ca-glendora-208-n-glend-e1fe6d",
+      "brand:web-bon-tea-house-va-centreville-5718-pickwick-roa-28e9b8"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-bon-tea-house-va-centreville-5718-pickwick-roa-28e9b8",
+      "metro": "VA/manassas-park",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "comic"
+      ],
+      "story": [
+        "editorial",
+        "frost"
+      ]
+    }
   }
 }

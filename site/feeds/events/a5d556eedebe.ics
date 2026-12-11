@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Uma Matcha Beverages pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a5d556eedebe@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Uma Matcha Beverages at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/a5
+ d556eedebe/
+URL:https://matchamap.app/e/a5d556eedebe/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

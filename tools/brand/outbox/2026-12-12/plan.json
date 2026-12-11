@@ -1,0 +1,511 @@
+{
+  "date": "2026-12-12",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Florida",
+      "tag": "Today",
+      "date": "2026-12-12",
+      "city": "Miami",
+      "state": "FL",
+      "region": null,
+      "link": "https://matchamap.app/city/fl/miami/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchamiami",
+        "#miamifood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Today in Florida: numu matcha, Wynwood Marketplace, Matcha Fest.\n\nMore matcha in Florida: https://matchamap.app/city/fl/miami/\n\n#matcha #matchapopup #matchamap #matchamiami #miamifood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:FL",
+        "rows": [
+          {
+            "id": "bad3d8a928eb",
+            "brand": "numu matcha",
+            "kind": "popup",
+            "sub": "12 pm to 5 pm",
+            "drinks": []
+          },
+          {
+            "id": "b16a0a63cd59",
+            "brand": "Wynwood Marketplace",
+            "kind": "popup",
+            "sub": "From 10 am",
+            "drinks": []
+          },
+          {
+            "id": "418913353e26",
+            "brand": "Matcha Fest",
+            "kind": "festival",
+            "sub": "12 pm to 5 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Florida",
+        "title": "Today in Florida",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "numu matcha, Wynwood Marketplace, Matcha Fest"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-florida",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-12/01-story-location-florida.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Miami",
+      "tag": "Today",
+      "date": "2026-12-12",
+      "city": "Miami",
+      "state": "FL",
+      "region": null,
+      "link": "https://matchamap.app/city/fl/miami/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchamiami",
+        "#miamifood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in Miami: 4 matcha pop-ups.\n\nnumu matcha (@numumatcha), 12 pm to 5 pm\nWynwood Marketplace (@wynwood_marketplace), from 10 am\nMatcha Fest (@thematchafest), 12 pm to 5 pm\nMagic (@magic), all day, Wynwood Market\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Miami on the map: https://matchamap.app/city/fl/miami/\n\n#matcha #matchapopup #matchamap #matchamiami #miamifood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [
+        "numumatcha",
+        "wynwood_marketplace",
+        "thematchafest",
+        "magic"
+      ],
+      "brands": [
+        "numumatcha",
+        "wynwood_marketplace",
+        "thematchafest",
+        "magic"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:FL",
+        "rows": [
+          {
+            "id": "bad3d8a928eb",
+            "brand": "numu matcha",
+            "kind": "popup",
+            "sub": "12 pm to 5 pm",
+            "drinks": []
+          },
+          {
+            "id": "b16a0a63cd59",
+            "brand": "Wynwood Marketplace",
+            "kind": "popup",
+            "sub": "From 10 am",
+            "drinks": []
+          },
+          {
+            "id": "418913353e26",
+            "brand": "Matcha Fest",
+            "kind": "festival",
+            "sub": "12 pm to 5 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Florida",
+        "title": "Today in Florida",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "numu matcha, Wynwood Marketplace, Matcha Fest"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "bad3d8a928eb",
+          "brand": "numu matcha",
+          "handle": "numumatcha",
+          "venue": "",
+          "venueHandle": null,
+          "address": "2250 NW 2nd Ave",
+          "city": "Miami",
+          "state": "FL",
+          "day": "2026-12-12",
+          "time": "12 pm to 5 pm",
+          "pour": null,
+          "menu": [
+            "onigiri"
+          ],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "b16a0a63cd59",
+          "brand": "Wynwood Marketplace",
+          "handle": "wynwood_marketplace",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Miami",
+          "state": "FL",
+          "day": "2026-12-12",
+          "time": "From 10 am",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "418913353e26",
+          "brand": "Matcha Fest",
+          "handle": "thematchafest",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "Miami",
+          "state": "FL",
+          "day": "2026-12-12",
+          "time": "12 pm to 5 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "festival"
+        },
+        {
+          "id": "0d67a3178979",
+          "brand": "Magic",
+          "handle": "magic",
+          "venue": "Wynwood Market",
+          "venueHandle": null,
+          "address": "",
+          "city": "Miami",
+          "state": "FL",
+          "day": "2026-12-12",
+          "time": "All day",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-miami",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-12/02-story-today-miami.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Bon Tea House",
+      "tag": "Featured shop",
+      "date": "2026-12-12",
+      "city": "Manassas Park",
+      "state": "VA",
+      "region": null,
+      "link": "https://matchamap.app/city/va/manassas-park/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchamanassaspark",
+        "#manassasparkfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Featured: Bon Tea House (@bonteahouse) in Manassas Park, VA. 5718 Pickwick Road.\n\nWhat they pour: MATCHA LATTE (hot/iced), matcha, milk, unsweetened, MATCHA LIMEADE (iced), matcha, fresh lime, sweetened, MATCHACANO (hot/iced), and 6 more.\n\nFind it and more matcha spots in Manassas Park: https://matchamap.app/city/va/manassas-park/\n\n#matcha #matchapopup #matchamap #matchamanassaspark #manassasparkfood #cafehopping #localeats\n",
+      "user_tags": [
+        {
+          "username": "bonteahouse",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "bonteahouse"
+      ],
+      "brands": [
+        "bonteahouse"
+      ],
+      "shopId": "brand:web-bon-tea-house-va-centreville-5718-pickwick-roa-28e9b8",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "VA/manassas-park",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-bon-tea-house-va-centreville-5718-pickwick-roa-28e9b8",
+        "name": "Bon Tea House",
+        "handle": "bonteahouse",
+        "city": "Manassas Park",
+        "state": "VA",
+        "address": "5718 Pickwick Road",
+        "drinks": [
+          "MATCHA LATTE (hot/iced)",
+          "matcha, milk, unsweetened",
+          "MATCHA LIMEADE (iced)",
+          "matcha, fresh lime, sweetened"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "MATCHA LATTE (hot/iced)",
+              "plain": false
+            },
+            {
+              "name": "matcha, milk, unsweetened",
+              "plain": false
+            },
+            {
+              "name": "MATCHA LIMEADE (iced)",
+              "plain": false
+            },
+            {
+              "name": "matcha, fresh lime, sweetened",
+              "plain": false
+            },
+            {
+              "name": "MATCHACANO (hot/iced)",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-bon-tea-house",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-12/03-feed-featured-shop-bon-tea-house.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in California",
+      "tag": "New on the map",
+      "date": "2026-12-12",
+      "city": "Pomona",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/pomona/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchapomona",
+        "#pomonafood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "New in California: Milk & Honey Premium Tea.\n\nMore matcha in California: https://matchamap.app/city/ca/pomona/\n\n#matcha #matchapopup #matchamap #matchapomona #pomonafood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-milk-honey-premium-tea-ca-glendora-208-n-glend-e1fe6d",
+            "brand": "Milk & Honey Premium Tea",
+            "kind": "cafe",
+            "sub": "Pomona, CA",
+            "drinks": [
+              "Butterfly Matcha Lemonade",
+              "Matcha Jasmine Latte"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "New in California",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Milk & Honey Premium Tea"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-california",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-12/04-story-location-california.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Milk & Honey Premium Tea",
+      "tag": "New on the map",
+      "date": "2026-12-12",
+      "city": "Pomona",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/pomona/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchapomona",
+        "#pomonafood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New on the map: Milk & Honey Premium Tea (@milkandhoneypremiumtea) in Pomona, CA. 208 N Glendora Ave.\n\nMatcha on the menu: Butterfly Matcha Lemonade, Matcha Jasmine Latte, Matcha, Matcha Latte (iced or hot).\n\nFind it and more matcha spots in Pomona: https://matchamap.app/city/ca/pomona/\n\n#matcha #matchapopup #matchamap #matchapomona #pomonafood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "milkandhoneypremiumtea"
+      ],
+      "brands": [
+        "milkandhoneypremiumtea"
+      ],
+      "shopId": "brand:web-milk-honey-premium-tea-ca-glendora-208-n-glend-e1fe6d",
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-milk-honey-premium-tea-ca-glendora-208-n-glend-e1fe6d",
+            "brand": "Milk & Honey Premium Tea",
+            "kind": "cafe",
+            "sub": "Pomona, CA",
+            "drinks": [
+              "Butterfly Matcha Lemonade",
+              "Matcha Jasmine Latte"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "New in California",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Milk & Honey Premium Tea"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-milk-honey-premium-tea-ca-glendora-208-n-glend-e1fe6d",
+        "name": "Milk & Honey Premium Tea",
+        "handle": "milkandhoneypremiumtea",
+        "city": "Pomona",
+        "state": "CA",
+        "address": "208 N Glendora Ave",
+        "drinks": [
+          "Butterfly Matcha Lemonade",
+          "Matcha Jasmine Latte",
+          "Matcha",
+          "Matcha Latte (iced or hot)"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Butterfly Matcha Lemonade",
+              "plain": false
+            },
+            {
+              "name": "Matcha Jasmine Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte (iced or hot)",
+              "plain": false
+            },
+            {
+              "name": "Matcha + milk + syrup of choice",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "05",
+      "name": "05-story-shop-milk-honey-premium-tea",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-12/05-story-shop-milk-honey-premium-tea.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "audohouse",
+      "bonteahouse",
+      "fuelpdx",
+      "glimpsematchapopup",
+      "isshikimatcha",
+      "janecoffeeandmatcha",
+      "kyrumatcha",
+      "machsmatcha",
+      "magic",
+      "matchaevent",
+      "milkandhoneypremiumtea",
+      "numumatcha",
+      "tealoftshop",
+      "tenzomatcha",
+      "thematchafest",
+      "wynwood_marketplace"
+    ],
+    "shops": [
+      "brand:web-milk-honey-premium-tea-ca-glendora-208-n-glend-e1fe6d",
+      "brand:web-bon-tea-house-va-centreville-5718-pickwick-roa-28e9b8"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "comic"
+      ],
+      "story": [
+        "editorial",
+        "frost"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-bon-tea-house-va-centreville-5718-pickwick-roa-28e9b8",
+      "metro": "VA/manassas-park",
+      "city": null
+    }
+  }
+}

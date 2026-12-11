@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:5c2da2a1241f@matchamap-cu7.pages.dev
-DTSTAMP:20261211T132941Z
-LAST-MODIFIED:20261211T132941Z
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T182013Z
 DTSTART:20261211T140000Z
 DTEND:20261211T220000Z
 SUMMARY:Callaté x Baked on 8th Pop-Up
@@ -21,6 +21,22 @@ DESCRIPTION:Callaté Coffee + Tea joins Baked on 8th for a one-day collabor
 URL:https://matchamap.app/e/5c2da2a1241f/
 GEO:36.137855;-86.778396
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:fe684737e50e@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T174903Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Signet Studio Co matcha pop-up
+LOCATION:Nashville\, TN
+DESCRIPTION:THIS SATURDAY ONLY // come to our east location & find out if y
+ ou made the naughty or nice list (free with purchase of drink)!\nDetails n
+ ot confirmed yet. Check the brand's post before you go.\nMore: https://mat
+ chamap.app/e/fe684737e50e/
+URL:https://matchamap.app/e/fe684737e50e/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

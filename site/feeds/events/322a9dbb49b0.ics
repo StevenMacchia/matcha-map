@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pink Coconut Matcha Cloud pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:322a9dbb49b0@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T181249Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Pink Coconut Matcha Cloud at Uma Matcha
+LOCATION:St. Petersburg\, FL
+DESCRIPTION:Listed on the Uma Matcha vendor page.\nMenu: coconut matcha\nDe
+ tails not confirmed yet. Check the brand's post before you go.\nMore: http
+ s://matchamap.app/e/322a9dbb49b0/
+URL:https://matchamap.app/e/322a9dbb49b0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

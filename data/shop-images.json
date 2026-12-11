@@ -74136,9 +74136,22 @@
   "http://reddaisycafe.com/": {
    "host": "reddaisycafe.com",
    "brand": "reddaisycafe.com",
-   "fetched_at": "2026-12-07T19:07:13.339Z",
-   "status": "error: HTTP 429",
-   "logo": null,
+   "fetched_at": "2026-12-11T18:40:15.428Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.reddaisycafe.com/uploads/b/c8022220-18c3-11f1-911e-4991e6a5d00f/icon_180x180_ios_NzM0Nz.png?width=180",
+    "page_url": "http://reddaisycafe.com/",
+    "fetched_at": "2026-12-11T18:40:19.970Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 5792,
+    "sha": "756605585ed8438b7a765f6af4aebda53190ff16bf25ceb7863c44a25404dbf9",
+    "file": "756605585ed8.logo.webp"
+   },
    "photo": null,
    "rejected": []
   },
@@ -75104,7 +75117,7 @@
   "http://thehumblelush@gmail.com/": {
    "host": "gmail.com",
    "brand": "gmail.com",
-   "fetched_at": "2026-12-07T19:07:16.620Z",
+   "fetched_at": "2026-12-11T18:40:15.962Z",
    "status": "error: Request cannot be constructed from a URL that includes credentials: http://thehu",
    "logo": null,
    "photo": null,
@@ -75269,7 +75282,7 @@
   "http://whiteoakcoffee.com/": {
    "host": "whiteoakcoffee.com",
    "brand": "whiteoakcoffee.com",
-   "fetched_at": "2026-12-07T19:07:17.031Z",
+   "fetched_at": "2026-12-11T18:40:16.300Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -76150,7 +76163,7 @@
   "https://1shotcafe.com/": {
    "host": "1shotcafe.com",
    "brand": "1shotcafe.com",
-   "fetched_at": "2026-12-07T19:07:20.588Z",
+   "fetched_at": "2026-12-11T18:40:19.858Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -77374,7 +77387,7 @@
   "https://www.bunkhousehotels.com/hotel-saint-augustine": {
    "host": "bunkhousehotels.com",
    "brand": "bunkhousehotels.com",
-   "fetched_at": "2026-12-07T19:07:13.402Z",
+   "fetched_at": "2026-12-11T18:40:15.430Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -78643,7 +78656,7 @@
   "http://www.minsmatcha.com/": {
    "host": "minsmatcha.com",
    "brand": "minsmatcha.com",
-   "fetched_at": "2026-12-07T19:07:13.881Z",
+   "fetched_at": "2026-12-11T18:40:15.430Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -80385,7 +80398,7 @@
   "http://wefunder.com/yummy": {
    "host": "wefunder.com",
    "brand": "wefunder.com",
-   "fetched_at": "2026-12-07T19:07:16.869Z",
+   "fetched_at": "2026-12-11T18:40:15.963Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -80563,7 +80576,7 @@
   "https://bookshop.org/shop/rootsbooks": {
    "host": "bookshop.org",
    "brand": "bookshop.org",
-   "fetched_at": "2026-12-07T19:07:14.109Z",
+   "fetched_at": "2026-12-11T18:40:15.430Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -82475,7 +82488,7 @@
   "http://founderscoffee.appfront.app/%23": {
    "host": "founderscoffee.appfront.app",
    "brand": "appfront.app",
-   "fetched_at": "2026-12-07T19:07:14.177Z",
+   "fetched_at": "2026-12-11T18:40:15.604Z",
    "status": "error: HTTP 404",
    "logo": null,
    "photo": null,
@@ -82663,7 +82676,7 @@
   "http://info@themcmcoffee.com/": {
    "host": "themcmcoffee.com",
    "brand": "themcmcoffee.com",
-   "fetched_at": "2026-12-07T19:07:14.375Z",
+   "fetched_at": "2026-12-11T18:40:15.854Z",
    "status": "error: Request cannot be constructed from a URL that includes credentials: http://info@",
    "logo": null,
    "photo": null,
@@ -91940,10 +91953,37 @@
   "https://downtownlongbeach.org/": {
    "host": "downtownlongbeach.org",
    "brand": "downtownlongbeach.org",
-   "fetched_at": "2026-12-07T19:07:20.715Z",
-   "status": "error: HTTP 403",
-   "logo": null,
-   "photo": null,
+   "fetched_at": "2026-12-11T18:40:23.447Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://downtownlongbeach.org/wp-content/uploads/DLBA-Logo_Horizontal_Full-Color.png",
+    "page_url": "https://downtownlongbeach.org/",
+    "fetched_at": "2026-12-11T18:40:26.774Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 56,
+    "src_width": 2678,
+    "src_height": 783,
+    "bytes": 7940,
+    "sha": "479ebfe6e078f802260f2213d48b0a24fcf8d3aa163046da1442a08e895e0478",
+    "file": "479ebfe6e078.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://downtownlongbeach.org/wp-content/uploads/Bike-Share.jpg",
+    "page_url": "https://downtownlongbeach.org/",
+    "fetched_at": "2026-12-11T18:40:29.936Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 374,
+    "src_width": 1600,
+    "src_height": 1068,
+    "bytes": 19004,
+    "sha": "53da462d6301bf122df381b2e8fbacfd8cf083e6aa498e6b74d58c004950bd22",
+    "file": "53da462d6301.webp",
+    "thumb": "t/53da462d6301.webp"
+   },
    "rejected": []
   },
   "https://downtownlincoln.org/haymarket": {
@@ -97683,7 +97723,7 @@
   "http://sunnysips.fr/products/blender-portable": {
    "host": "sunnysips.fr",
    "brand": "sunnysips.fr",
-   "fetched_at": "2026-12-07T19:07:16.547Z",
+   "fetched_at": "2026-12-11T18:40:15.946Z",
    "status": "error: fetch failed",
    "logo": null,
    "photo": null,
@@ -98676,8 +98716,8 @@
   "https://ourkakaako.com/hnm/": {
    "host": "ourkakaako.com",
    "brand": "ourkakaako.com",
-   "fetched_at": "2026-12-07T19:08:17.501Z",
-   "status": "error: HTTP 504",
+   "fetched_at": "2026-12-11T18:40:27.152Z",
+   "status": "error: The operation was aborted due to timeout",
    "logo": null,
    "photo": null,
    "rejected": []
@@ -106758,37 +106798,21 @@
    "host": "craverapp.com",
    "brand": "craverapp.com",
    "fetched_at": "2026-12-10T19:11:50.486Z",
-   "status": "ok",
-   "logo": {
-    "source_url": "https://www.getcraver.com/wp-content/uploads/2025/05/Craver_Logo_colour_horizontal-1.png",
-    "page_url": "https://www.craverapp.com/apps/almostheavendesserts",
-    "fetched_at": "2026-12-10T19:11:51.233Z",
-    "kind": "logo",
-    "via": "json-ld logo",
-    "width": 192,
-    "height": 44,
-    "src_width": 395,
-    "src_height": 91,
-    "bytes": 3414,
-    "sha": "1ea5f5682be127775dfa8d378c610c7ae3c7fb990d51cf075074f122183989ab",
-    "file": "1ea5f5682be1.logo.webp"
-   },
-   "photo": {
-    "source_url": "https://www.getcraver.com/wp-content/uploads/2025/05/OG-Image.jpg",
-    "page_url": "https://www.craverapp.com/apps/almostheavendesserts",
-    "fetched_at": "2026-12-10T19:11:54.393Z",
-    "kind": "photo",
-    "via": "og:image",
-    "width": 560,
-    "height": 315,
-    "src_width": 1920,
-    "src_height": 1080,
-    "bytes": 15358,
-    "sha": "71a3933bbdcf1edb42b74767a964fcb93aea46e8e26b7196484071223997168e",
-    "file": "71a3933bbdcf.webp",
-    "thumb": "t/71a3933bbdcf.webp"
-   },
-   "rejected": []
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.getcraver.com/wp-content/uploads/2025/05/Craver_Logo_colour_horizontal-1.png",
+     "reason": "same picture under different brands"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.getcraver.com/wp-content/uploads/2025/05/OG-Image.jpg",
+     "reason": "same picture under different brands"
+    }
+   ]
   },
   "https://www.criobru.com.au/": {
    "host": "criobru.com.au",
@@ -107296,6 +107320,3044 @@
      "kind": "photo",
      "url": "https://static1.squarespace.com/static/574efd5837013b939ab02fce/t/5aaac84e0e2e72851ef8d33f/1795188911155/",
      "reason": "too small"
+    }
+   ]
+  },
+  "http://www.omgtea.com/": {
+   "host": "omgtea.com",
+   "brand": "omgtea.com",
+   "fetched_at": "2026-12-11T18:40:16.333Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.omgtea.com/assets/images/omgtea-white.png",
+     "reason": "flat colour"
+    }
+   ]
+  },
+  "http://salusalo.webflow.io/": {
+   "host": "salusalo.webflow.io",
+   "brand": "webflow.io",
+   "fetched_at": "2026-12-11T18:40:15.855Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://cdn.prod.website-files.com/6a47c8e1ed9964fb437bb568/6a47c94279bb58e168cee4d3_ssm%20logo.jpg",
+    "page_url": "http://salusalo.webflow.io/",
+    "fetched_at": "2026-12-11T18:40:17.744Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 3234,
+    "sha": "2dbb56a145aa9605fc48e3f2411f2b161ca2fe5d85ae6d313a824e89cfb67ecd",
+    "file": "2dbb56a145aa.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://cdn.prod.website-files.com/6a47c8e1ed9964fb437bb568/6a6ed10e0b6b45baec9cf5ca_ssm%20about%20us%20v2.gif",
+     "reason": "gif"
+    },
+    {
+     "kind": "photo",
+     "url": "https://cdn.prod.website-files.com/6a47c8e1ed9964fb437bb568/6a489bc7f200933aba5a7d69_her%20day%20out.jpg",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://casamahome.com/book-appointment": {
+   "host": "casamahome.com",
+   "brand": "casamahome.com",
+   "fetched_at": "2026-12-11T18:40:15.593Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://casamahome.com/wp-content/uploads/2025/05/cropped-casama-home-favico-2-180x180.png",
+    "page_url": "http://casamahome.com/book-appointment",
+    "fetched_at": "2026-12-11T18:40:23.447Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 7326,
+    "sha": "808751bd1f0cc1380c3595a5025f944966032a71e3697c2643a33d434cd66007",
+    "file": "808751bd1f0c.logo.webp"
+   },
+   "photo": null,
+   "rejected": []
+  },
+  "https://birdieslattes.com/gift-cards": {
+   "host": "birdieslattes.com",
+   "brand": "birdieslattes.com",
+   "fetched_at": "2026-12-11T18:40:19.971Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/688931f495d5ca42f21f81fa/606bda6b-cce5-49fe-88de-7c62e9d25260/DSC03208-Enhanced-NR.jpg?format=2500w",
+    "page_url": "https://birdieslattes.com/gift-cards",
+    "fetched_at": "2026-12-11T18:40:23.768Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 23018,
+    "sha": "da4ab42b0d4637535cd582323002cc8665256b3418cd73229eb13af3bbc92492",
+    "file": "da4ab42b0d46.webp",
+    "thumb": "t/da4ab42b0d46.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/688931f495d5ca42f21f81fa/t/688a1b7488d7b07acdff6793/1796992278104/",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://www.thekue757.com/": {
+   "host": "thekue757.com",
+   "brand": "thekue757.com",
+   "fetched_at": "2026-12-11T18:40:19.661Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://static.wixstatic.com/media/cec60b_dfe7f23662244bdd8783a8077e58fd05~mv2.jpg/v1/fit/w_2500,h_1330,al_c/cec60b_dfe7f23662244bdd8783a8077e58fd05~mv2.jpg",
+    "page_url": "http://www.thekue757.com/",
+    "fetched_at": "2026-12-11T18:40:26.367Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 421,
+    "src_width": 1771,
+    "src_height": 1330,
+    "bytes": 18106,
+    "sha": "88a1f059f09cac94fa4a03f23e1119f511f607365b3611e9f59ed1b3ff06b742",
+    "file": "88a1f059f09c.webp",
+    "thumb": "t/88a1f059f09c.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://static.wixstatic.com/media/cec60b_08ce9c022c4643839fb4c8ba01a32242%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/cec60b_08ce9c022c4643839fb4c8ba01a32242%7Emv2.png",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://static.wixstatic.com/media/cec60b_08ce9c022c4643839fb4c8ba01a32242%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/cec60b_08ce9c022c4643839fb4c8ba01a32242%7Emv2.png",
+     "reason": "flat colour"
+    }
+   ]
+  },
+  "https://gleam.io/zBwuS/eat-with-us-an-onyx-giveaway": {
+   "host": "gleam.io",
+   "brand": "gleam.io",
+   "fetched_at": "2026-12-11T18:40:26.367Z",
+   "status": "error: HTTP 403",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://form.jotform.com/263427166019054": {
+   "host": "form.jotform.com",
+   "brand": "jotform.com",
+   "fetched_at": "2026-12-11T18:40:23.768Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://cdn.jotfor.ms/assets/img/favicons/favicon-2021-light%402x.png",
+    "page_url": "https://form.jotform.com/263427166019054",
+    "fetched_at": "2026-12-11T18:40:24.075Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 288,
+    "src_height": 288,
+    "bytes": 2712,
+    "sha": "974b447701e8f339ae789e6712573f09ddd9006522e26a9c1f193b1202640ad3",
+    "file": "974b447701e8.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://cdn.jotfor.ms/assets/img/landing/opengraph.png",
+    "page_url": "https://form.jotform.com/263427166019054",
+    "fetched_at": "2026-12-11T18:40:27.152Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 294,
+    "src_width": 1200,
+    "src_height": 630,
+    "bytes": 9716,
+    "sha": "525eb1e285941e59ded11030ca1dad4e433fde098a895a7666c89d39f6726a14",
+    "file": "525eb1e28594.webp",
+    "thumb": "t/525eb1e28594.webp"
+   },
+   "rejected": []
+  },
+  "https://ceremonymatcha.com/": {
+   "host": "ceremonymatcha.com",
+   "brand": "ceremonymatcha.com",
+   "fetched_at": "2026-12-11T18:40:20.073Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://ceremonymatcha.com/cdn/shop/files/MATCHAsmaller.png?crop=center&height=250&v=1652176046&width=250",
+    "page_url": "https://ceremonymatcha.com/",
+    "fetched_at": "2026-12-11T18:40:23.843Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 250,
+    "src_height": 250,
+    "bytes": 10542,
+    "sha": "1bdb0e5409615df40f576dc1ec498be0972aba0345387ebd802fdbc509880a25",
+    "file": "1bdb0e540961.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://ceremonymatcha.com/cdn/shop/files/steelwarm.jpg?v=1747059700&width=2750",
+    "page_url": "https://ceremonymatcha.com/",
+    "fetched_at": "2026-12-11T18:40:28.530Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 784,
+    "src_width": 2750,
+    "src_height": 3850,
+    "bytes": 12484,
+    "sha": "115301bda674711c381498abaa2e605331aa58ef5e4a8f7a474a91c7a0b0f1df",
+    "file": "115301bda674.webp",
+    "thumb": "t/115301bda674.webp"
+   },
+   "rejected": []
+  },
+  "https://tix.africa/discover/hs-wellness-retreat": {
+   "host": "tix.africa",
+   "brand": "tix.africa",
+   "fetched_at": "2026-12-11T18:40:28.531Z",
+   "status": "error: HTTP 403",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.blankstreet.com/en-US/thesleeve": {
+   "host": "blankstreet.com",
+   "brand": "blankstreet.com",
+   "fetched_at": "2026-12-11T18:40:28.594Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://res.cloudinary.com/blank-street/image/upload/v1687957456/web/BlankStreet_Favicon_ihzdxu.png",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://res.cloudinary.com/blank-street/image/upload/v1796356454/web/sleeve_ugg/Homepage_hero_countdown_desktop_placeholder_a2tqgg.png",
+     "reason": "platform default"
+    }
+   ]
+  },
+  "https://www.discoverygreen.com/": {
+   "host": "discoverygreen.com",
+   "brand": "discoverygreen.com",
+   "fetched_at": "2026-12-11T18:40:29.936Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.discoverygreen.com/wp-content/uploads/2022/06/discovery-green-01.svg",
+    "page_url": "https://www.discoverygreen.com/",
+    "fetched_at": "2026-12-11T18:40:33.262Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 56,
+    "src_width": 251,
+    "src_height": 74,
+    "bytes": 2950,
+    "sha": "6a3530d259cd61dd6d3d3bb855a6d2391e12a9eba9d97f971fd5eb33d89559ca",
+    "file": "6a3530d259cd.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.discoverygreen.com/wp-content/uploads/2022/10/og-1.png",
+    "page_url": "https://www.discoverygreen.com/",
+    "fetched_at": "2026-12-11T18:40:36.400Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 452,
+    "src_width": 1200,
+    "src_height": 969,
+    "bytes": 28526,
+    "sha": "8230a400040739f07127cfc13fe147b5885388602500dbaa17feb6df18486f7f",
+    "file": "8230a4000407.webp",
+    "thumb": "t/8230a4000407.webp"
+   },
+   "rejected": []
+  },
+  "https://www.discoverstcharles.com/": {
+   "host": "discoverstcharles.com",
+   "brand": "discoverstcharles.com",
+   "fetched_at": "2026-12-11T18:40:28.879Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_pad,h_160,q_75,w_250/v1/clients/stcharles/City_Logo_with_CVB_tag_0f18c92b-da3c-44c2-b7ae-46c22bb0df6a.png",
+    "page_url": "https://www.discoverstcharles.com/",
+    "fetched_at": "2026-12-11T18:40:35.437Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 123,
+    "src_width": 250,
+    "src_height": 160,
+    "bytes": 5992,
+    "sha": "766787459f3d7c7f7b4c770342c461e2747943bda2665665d3001111c253cc51",
+    "file": "766787459f3d.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_1200,q_75,w_1200/v1/clients/stcharles-redesign/Main_Street_1_of_1_8_7785a9d0-5b26-40eb-84d1-a146daa52850.jpg",
+    "page_url": "https://www.discoverstcharles.com/",
+    "fetched_at": "2026-12-11T18:40:38.517Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1200,
+    "src_height": 800,
+    "bytes": 41334,
+    "sha": "0fa020a8451940e4c7b3ed4843f49ddd11914a0bf191bb9d45ff591d08d2adf6",
+    "file": "0fa020a84519.webp",
+    "thumb": "t/0fa020a84519.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.discoverstcharles.com/includes/public/assets/shared/logo.svg",
+     "reason": "too small"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.discoverstcharles.com/includes/public/assets/shared/logos/logo-header.svg",
+     "reason": "flat colour"
+    }
+   ]
+  },
+  "https://ohchamatcha.com/products/the-merry-matcha-gift-box-%F0%9F%8E%80": {
+   "host": "ohchamatcha.com",
+   "brand": "ohchamatcha.com",
+   "fetched_at": "2026-12-11T18:40:26.434Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://ohchamatcha.com/cdn/shop/files/OCMC_Lock_Up_Logo_Colour_1080x.png?v=1758848896",
+    "page_url": "https://ohchamatcha.com/products/the-merry-matcha-gift-box-%F0%9F%8E%80",
+    "fetched_at": "2026-12-11T18:40:30.158Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 192,
+    "src_width": 1080,
+    "src_height": 1080,
+    "bytes": 6406,
+    "sha": "128f5517fb68f1bb3dd1afa220f539ab820f34ea99977c196f21ac79beef30cb",
+    "file": "128f5517fb68.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://ohchamatcha.com/cdn/shop/files/20200516_182009-01-01_590x_884766d0-1b6b-4d4c-8f8c-c9b528d40d52_1200x.jpg?v=1619718664",
+    "page_url": "https://ohchamatcha.com/products/the-merry-matcha-gift-box-%F0%9F%8E%80",
+    "fetched_at": "2026-12-11T18:40:42.801Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 560,
+    "src_width": 590,
+    "src_height": 590,
+    "bytes": 13284,
+    "sha": "7de9025a24dd56288c7f481271adb5d857f15f01e48545aa726535ad1db63d7d",
+    "file": "7de9025a24dd.webp",
+    "thumb": "t/7de9025a24dd.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://ohchamatcha.com/cdn/shop/files/OCMC_Lock_Up_Logo_Colour.png?v=1758848896",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "http://ohchamatcha.com/cdn/shop/files/OCMC_Lock_Up_Logo_Colour.png?v=1758848896",
+     "reason": "photo is the logo"
+    }
+   ]
+  },
+  "https://www.downtownakron.com/": {
+   "host": "downtownakron.com",
+   "brand": "downtownakron.com",
+   "fetched_at": "2026-12-11T18:40:36.400Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownakron.com/apple-touch-icon.png",
+    "page_url": "https://www.downtownakron.com/",
+    "fetched_at": "2026-12-11T18:40:39.762Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 4598,
+    "sha": "74382572af9e7a2a2f09db19e5ea28d8cb6f0f27230190d70b197f68dcb4e19c",
+    "file": "74382572af9e.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://img.ctykit.com/cdn/oh-akron/images/acf-2025-400x400.png",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://img.ctykit.com/cdn/oh-akron/images/corbinfndtn2_400x400.png",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.downtowncs.com/": {
+   "host": "downtowncs.com",
+   "brand": "downtowncs.com",
+   "fetched_at": "2026-12-11T18:40:42.292Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtowncs.com/wp-content/uploads/2022/06/Downtown-Partnership-Logo.svg",
+    "page_url": "https://www.downtowncs.com/",
+    "fetched_at": "2026-12-11T18:40:46.060Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 100,
+    "src_width": 123,
+    "src_height": 64,
+    "bytes": 9556,
+    "sha": "96ea6361b6fe887886634b82013486f532f4e6728da1cec305b57d7e6f6a218f",
+    "file": "96ea6361b6fe.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtowncs.com/wp-content/uploads/2022/02/Dreamstime-Downtown-resized.jpg",
+    "page_url": "https://www.downtowncs.com/",
+    "fetched_at": "2026-12-11T18:40:49.248Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1125,
+    "src_height": 750,
+    "bytes": 37186,
+    "sha": "f4e80cba1e3d44bbb3579ba31a88289184234da1a44f44e53a3dd26d42dccb13",
+    "file": "f4e80cba1e3d.webp",
+    "thumb": "t/f4e80cba1e3d.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtowndc.org/holiday-market/": {
+   "host": "downtowndc.org",
+   "brand": "downtowndc.org",
+   "fetched_at": "2026-12-11T18:40:42.801Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtowndc.org/wp-content/uploads/2025/08/cropped-New-DDCBID-Favicon-180x180.png",
+    "page_url": "https://www.downtowndc.org/holiday-market/",
+    "fetched_at": "2026-12-11T18:40:46.010Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 8366,
+    "sha": "54162344d3033a4f07c0dc6bbe535fbc0c75b13de67f44c4f6e4d564efeb55ac",
+    "file": "54162344d303.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtowndc.org/wp-content/uploads/2025/12/2025_11_23_DowntownDC_HolidayMarket-094-scaled.jpg",
+    "page_url": "https://www.downtowndc.org/holiday-market/",
+    "fetched_at": "2026-12-11T18:40:49.272Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 420,
+    "src_width": 2560,
+    "src_height": 1922,
+    "bytes": 39874,
+    "sha": "183ffeca9394ce952b0a74e0c3e625a84b0e6720add1c5ff8363966f7f3ad094",
+    "file": "183ffeca9394.webp",
+    "thumb": "t/183ffeca9394.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtowneauclaire.org/": {
+   "host": "downtowneauclaire.org",
+   "brand": "downtowneauclaire.org",
+   "fetched_at": "2026-12-11T18:40:43.065Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/06cd3e_9925ae9aa9f847b480dbf9d187b3f4ec%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/06cd3e_9925ae9aa9f847b480dbf9d187b3f4ec%7Emv2.png",
+    "page_url": "https://www.downtowneauclaire.org/",
+    "fetched_at": "2026-12-11T18:40:43.272Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 3190,
+    "sha": "1c860da3a65169363e6a43428c0e159331e345967973ef55758df428f40d3ccf",
+    "file": "1c860da3a651.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/0057d6_b7c095902474465696e3c9cc9e7a82c8%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/0057d6_b7c095902474465696e3c9cc9e7a82c8%7Emv2.jpg",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/0057d6_27600a76781e41f68c369d54b7354769~mv2.jpg",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtowncanton.com/": {
+   "host": "downtowncanton.com",
+   "brand": "downtowncanton.com",
+   "fetched_at": "2026-12-11T18:40:38.517Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtowncanton.com/wp-content/uploads/2024/01/Downtown-Canton-Favicon-300x300.webp",
+    "page_url": "https://www.downtowncanton.com/",
+    "fetched_at": "2026-12-11T18:40:43.757Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 300,
+    "src_height": 300,
+    "bytes": 9596,
+    "sha": "a8ea616aa947c3b9636de0047de92b7ecaa9f3835912623928a35b8864bfed6e",
+    "file": "a8ea616aa947.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtowncanton.com/wp-content/uploads/2026/11/KDC-Dec-13-EB.png",
+    "page_url": "https://www.downtowncanton.com/",
+    "fetched_at": "2026-12-11T18:40:50.668Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 280,
+    "src_width": 2160,
+    "src_height": 1080,
+    "bytes": 32554,
+    "sha": "2d989669b8561d4575d7ac5723f4dce6bdaf41cc57e531605ba59749c9b3d53c",
+    "file": "2d989669b856.webp",
+    "thumb": "t/2d989669b856.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.downtowncanton.com/wp-content/uploads/2024/10/DCP-Logo-Horizontal-Social-Preview-Image-1200-x-630.webp",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtownfortcollins.com/": {
+   "host": "downtownfortcollins.com",
+   "brand": "downtownfortcollins.com",
+   "fetched_at": "2026-12-11T18:40:49.501Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://downtownfortcollins.com/apple-touch-icon.png?v=2",
+    "page_url": "https://www.downtownfortcollins.com/",
+    "fetched_at": "2026-12-11T18:40:52.709Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 4382,
+    "sha": "8058d8064dceb369a67363d0ee71d92da95f5f0a1fae424ca049618404da4f44",
+    "file": "8058d8064dce.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://img.ctykit.com/cdn/co-fort-collins/images/crowd-in-old-town-square-at-night-credit-robb-williamson-2016-v1.jpg",
+    "page_url": "https://www.downtownfortcollins.com/",
+    "fetched_at": "2026-12-11T18:40:52.984Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2400,
+    "src_height": 1600,
+    "bytes": 39562,
+    "sha": "5a6fc91ee3965444c8cc8eee410bfa1faafc4f11120311ce41226fd2d0c01c90",
+    "file": "5a6fc91ee396.webp",
+    "thumb": "t/5a6fc91ee396.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownfresno.org/": {
+   "host": "downtownfresno.org",
+   "brand": "downtownfresno.org",
+   "fetched_at": "2026-12-11T18:40:50.668Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownfresno.org/apple-touch-icon.png",
+    "page_url": "https://www.downtownfresno.org/",
+    "fetched_at": "2026-12-11T18:40:53.961Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 1918,
+    "sha": "7f584d91d66f1b0f19b67d3eb005de84f03c4addd42423a920d1fe584cdc8dd1",
+    "file": "7f584d91d66f.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://img.ctykit.com/cdn/ca-fresno/images/2026christmasparade-announcement.png",
+    "page_url": "https://www.downtownfresno.org/",
+    "fetched_at": "2026-12-11T18:40:56.173Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 700,
+    "src_width": 1080,
+    "src_height": 1350,
+    "bytes": 35146,
+    "sha": "7b1f9e7290503f8b529850ce9953171e90868d26eb631c1b5ead1df4aeef05fb",
+    "file": "7b1f9e729050.webp",
+    "thumb": "t/7b1f9e729050.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtowneugene.com/": {
+   "host": "downtowneugene.com",
+   "brand": "downtowneugene.com",
+   "fetched_at": "2026-12-11T18:40:49.248Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtowneugene.com/wp-content/uploads/2016/12/logo.jpg",
+    "page_url": "https://www.downtowneugene.com/",
+    "fetched_at": "2026-12-11T18:40:52.849Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 207,
+    "src_width": 195,
+    "src_height": 210,
+    "bytes": 5090,
+    "sha": "e08624c568f616c5654e02527c721a4c82198917bc7b1e2b894a89402f5e1522",
+    "file": "e08624c568f6.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtowneugene.com/wp-content/uploads/2019/08/Town-Square_01.jpg",
+    "page_url": "https://www.downtowneugene.com/",
+    "fetched_at": "2026-12-11T18:40:56.311Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1080,
+    "src_height": 720,
+    "bytes": 61246,
+    "sha": "bf14e8aceb8128b41a621fc9b335d5747b106b0a5b510a47785091fae0948e13",
+    "file": "bf14e8aceb81.webp",
+    "thumb": "t/bf14e8aceb81.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownfresno.org/things-to-do/market-on-kern": {
+   "host": "downtownfresno.org",
+   "brand": "downtownfresno.org",
+   "fetched_at": "2026-12-11T18:40:52.984Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownfresno.org/apple-touch-icon.png",
+    "page_url": "https://www.downtownfresno.org/things-to-do/market-on-kern",
+    "fetched_at": "2026-12-11T18:41:00.161Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 1918,
+    "sha": "7f584d91d66f1b0f19b67d3eb005de84f03c4addd42423a920d1fe584cdc8dd1",
+    "file": "7f584d91d66f.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://img.ctykit.com/cdn/ca-fresno/images/tr:w-1800/pge-symbol.png",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtownevansville.com/": {
+   "host": "downtownevansville.com",
+   "brand": "downtownevansville.com",
+   "fetched_at": "2026-12-11T18:40:49.272Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.downtownevansville.com/_assets_/images/touch-icon-iphone.png",
+     "reason": "blocked by robots.txt"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.downtownevansville.com/_assets_/images/touch-icon-ipad2.png",
+     "reason": "blocked by robots.txt"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.downtownevansville.com/_assets_/images/touch-icon-iphone4.png",
+     "reason": "blocked by robots.txt"
+    },
+    {
+     "kind": "photo",
+     "url": "https://cms2.revize.com/revize/evansville/_assets_/images/logo.png",
+     "reason": "blocked by robots.txt"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.downtownevansville.com/_assets_/images/slider-caption.png",
+     "reason": "blocked by robots.txt"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.downtownevansville.com/images/edit/permissions.jpg",
+     "reason": "blocked by robots.txt"
+    }
+   ]
+  },
+  "https://www.downtownjoplin.com/": {
+   "host": "downtownjoplin.com",
+   "brand": "downtownjoplin.com",
+   "fetched_at": "2026-12-11T18:41:00.309Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownjoplin.com/wp-content/uploads/2015/12/DJA-logo-temp-without.png",
+    "page_url": "https://www.downtownjoplin.com/",
+    "fetched_at": "2026-12-11T18:41:03.586Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 73,
+    "src_width": 1907,
+    "src_height": 721,
+    "bytes": 5506,
+    "sha": "6ee157c0afa05bafc8ff562943dbacaf0c625a59bdbeeb30aff135c86f4dff76",
+    "file": "6ee157c0afa0.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownjoplin.com/wp-content/uploads/2026/11/website.png",
+    "page_url": "https://www.downtownjoplin.com/",
+    "fetched_at": "2026-12-11T18:41:06.698Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1080,
+    "src_height": 1080,
+    "bytes": 35286,
+    "sha": "8c38e718df3b9ef400098c41fe7800b355832dbaf3d434ee67c9b1cf71daa472",
+    "file": "8c38e718df3b.webp",
+    "thumb": "t/8c38e718df3b.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.downtownjoplin.com/wp-content/uploads/2015/12/DJA-logo-temp-without.png",
+     "reason": "photo is the logo"
+    }
+   ]
+  },
+  "https://www.downtownjacksontn.com/": {
+   "host": "downtownjacksontn.com",
+   "brand": "downtownjacksontn.com",
+   "fetched_at": "2026-12-11T18:40:56.311Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/62cf42389950fd54e5d0876c/df5e1e37-d8a4-4442-8cad-1ae979dae31e/images.png?format=2500w",
+    "page_url": "https://www.downtownjacksontn.com/",
+    "fetched_at": "2026-12-11T18:41:01.119Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 44,
+    "src_width": 2500,
+    "src_height": 568,
+    "bytes": 3872,
+    "sha": "d3c5ab90411221d1ffd4d6c654df9b3b0feaac60a6452bde6bd01382dc927b2e",
+    "file": "d3c5ab904112.logo.webp"
+   },
+   "photo": {
+    "source_url": "http://static1.squarespace.com/static/62cf42389950fd54e5d0876c/t/631b9a2eb08ce6029527d34f/1662753373566/downtown-13.jpeg?format=1500w",
+    "page_url": "https://www.downtownjacksontn.com/",
+    "fetched_at": "2026-12-11T18:41:07.207Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1500,
+    "src_height": 843,
+    "bytes": 35012,
+    "sha": "aa3dc25da8a36236c66f550c8b3191550eefc47a63b699bf08c20ae2f20d5912",
+    "file": "aa3dc25da8a3.webp",
+    "thumb": "t/aa3dc25da8a3.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownlongmont.com/": {
+   "host": "downtownlongmont.com",
+   "brand": "downtownlongmont.com",
+   "fetched_at": "2026-12-11T18:41:07.207Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownlongmont.com/apple-touch-icon.png?v=1",
+    "page_url": "https://www.downtownlongmont.com/",
+    "fetched_at": "2026-12-11T18:41:10.437Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2060,
+    "sha": "5a3a56bdc1d79c75735317962700d629dca8dd2bea97958c80fb29399abef431",
+    "file": "5a3a56bdc1d7.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://ctycms.com/co-longmont/Welcome-text.svg",
+     "reason": "svg"
+    },
+    {
+     "kind": "photo",
+     "url": "https://ctycms.com/co-longmont/co_oedit_pr_cci_white.svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "https://www.downtowngrowers.org/": {
+   "host": "downtowngrowers.org",
+   "brand": "downtowngrowers.org",
+   "fetched_at": "2026-12-11T18:40:56.173Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/67c6222bd563be36c9ccac8d/cfcf9310-2ad7-4d9c-86a7-677435dcc551/30th+Logo.png?format=1500w",
+    "page_url": "https://www.downtowngrowers.org/",
+    "fetched_at": "2026-12-11T18:40:57.400Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 1200,
+    "src_height": 1200,
+    "bytes": 12864,
+    "sha": "bbcefdff481b9f47e486fabd26028681e9f24582e7dfc5869e8d866966c6b494",
+    "file": "bbcefdff481b.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/67c6222bd563be36c9ccac8d/e2e6342c-4a72-4df8-8720-a0e8931a1218/2025.band.burque.jazz.bandits.4.JPG?format=2500w",
+    "page_url": "https://www.downtowngrowers.org/",
+    "fetched_at": "2026-12-11T18:41:10.473Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 420,
+    "src_width": 2500,
+    "src_height": 1875,
+    "bytes": 75806,
+    "sha": "33c7b907b2f40ef4913739edc8fc8e3e3d47c8782c986b6ce35bbdd1f2e91b00",
+    "file": "33c7b907b2f4.webp",
+    "thumb": "t/33c7b907b2f4.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/67c6222bd563be36c9ccac8d/t/69c0a8c979ce0922263e3708/1774233801080/30th+Logo.png?format=1500w",
+     "reason": "photo is the logo"
+    }
+   ]
+  },
+  "https://www.downtownkirkwood.com/": {
+   "host": "downtownkirkwood.com",
+   "brand": "downtownkirkwood.com",
+   "fetched_at": "2026-12-11T18:41:06.474Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://static.parastorage.com/client/pfavico.ico",
+     "reason": "platform default"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.downtownkirkwood.com/quality_auto/DK-logo-white.png",
+     "reason": "HTTP 404"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/357ed5_bd78b0ea3b404ba98398b1c8e7e06fec~mv2.png/v1/fill/w_2500,h_1875,al_c/357ed5_bd78b0ea3b404ba98398b1c8e7e06fec~mv2.png",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/357ed5_6cf8c58f15fb411eb46af6685358e01e~mv2.png",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/357ed5_e1e4eaaee10149bf98dbab81f5feddc5~mv2.jpg/v1/fill/w_123,h_163,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/357ed5_e1e4eaaee10149bf98dbab81f5feddc5~mv2.jpg",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.downtownknoxville.org/": {
+   "host": "downtownknoxville.org",
+   "brand": "downtownknoxville.org",
+   "fetched_at": "2026-12-11T18:41:06.698Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownknoxville.org/media/images/app-icon.jpeg",
+    "page_url": "https://www.downtownknoxville.org/",
+    "fetched_at": "2026-12-11T18:41:13.532Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 4654,
+    "sha": "e45eb5a162b0b6c967ab9949c83a8502193cdcab24a7105fe0b408af505b5927",
+    "file": "e45eb5a162b0.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownknoxville.org/lib/image/manager/Social_Cards/Video_Thumbnail_2020.jpg",
+    "page_url": "https://www.downtownknoxville.org/",
+    "fetched_at": "2026-12-11T18:41:16.591Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1280,
+    "src_height": 720,
+    "bytes": 18064,
+    "sha": "54fe27f4817d3d615fe0436b2f047a135061d178e0af80f84ed3e3b253a67f1f",
+    "file": "54fe27f4817d.webp",
+    "thumb": "t/54fe27f4817d.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownmesa.com/": {
+   "host": "downtownmesa.com",
+   "brand": "downtownmesa.com",
+   "fetched_at": "2026-12-11T18:41:16.265Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://downtownmesa.com/apple-touch-icon.png",
+    "page_url": "https://www.downtownmesa.com/",
+    "fetched_at": "2026-12-11T18:41:19.648Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 5374,
+    "sha": "5f9a94cee84db66cfc0a7a916c90af8fb14442a4ff78cb3fc27a7ba457aaf76e",
+    "file": "5f9a94cee84d.logo.webp"
+   },
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.downtownmobile.org/": {
+   "host": "downtownmobile.org",
+   "brand": "downtownmobile.org",
+   "fetched_at": "2026-12-11T18:41:16.591Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownmobile.org/wp-content/uploads/2026/07/DMA-Stacked-logo.svg",
+    "page_url": "https://www.downtownmobile.org/",
+    "fetched_at": "2026-12-11T18:41:19.785Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 127,
+    "src_width": 299,
+    "src_height": 197,
+    "bytes": 3790,
+    "sha": "9e0e9cafb44ebfaba8d2c201d78528a439363d3761666a0c5f6035e1e2cd876b",
+    "file": "9e0e9cafb44e.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownmobile.org/wp-content/uploads/2026/09/BID_Share.webp",
+    "page_url": "https://www.downtownmobile.org/",
+    "fetched_at": "2026-12-11T18:41:22.859Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 317,
+    "src_width": 1200,
+    "src_height": 680,
+    "bytes": 7934,
+    "sha": "3ffe1b0326cb0a4a4219054da4d4664b2db6f85a20e294bb069b364b86eebdf7",
+    "file": "3ffe1b0326cb.webp",
+    "thumb": "t/3ffe1b0326cb.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownnaperville.com/": {
+   "host": "downtownnaperville.com",
+   "brand": "downtownnaperville.com",
+   "fetched_at": "2026-12-11T18:41:19.648Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://downtownnaperville.com/wp-content/uploads/2022/09/og-image.png",
+    "page_url": "https://www.downtownnaperville.com/",
+    "fetched_at": "2026-12-11T18:41:23.597Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 192,
+    "src_width": 1200,
+    "src_height": 1200,
+    "bytes": 3070,
+    "sha": "c8cd7ed41a055e092bd592e32c244cc3a5204833406ac07cf6f27626c6370234",
+    "file": "c8cd7ed41a05.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://downtownnaperville.com/wp-content/uploads/2023/05/Barber-Haus-615x800.jpg",
+    "page_url": "https://www.downtownnaperville.com/",
+    "fetched_at": "2026-12-11T18:41:26.748Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 728,
+    "src_width": 615,
+    "src_height": 800,
+    "bytes": 31424,
+    "sha": "6221b9cd98c9847174d7daacfb8d22cb2f7dfdf356b99f994835d61d65ba91eb",
+    "file": "6221b9cd98c9.webp",
+    "thumb": "t/6221b9cd98c9.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://downtownnaperville.com/wp-content/uploads/2022/09/og-image.png",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://downtownnaperville.com/wp-content/themes/dna/img/illustration-wheel.svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "https://www.downtownlorain.com/": {
+   "host": "downtownlorain.com",
+   "brand": "downtownlorain.com",
+   "fetched_at": "2026-12-11T18:41:10.437Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/63c5bc189d7dcc7264e7b417/2df0e2ab-5d06-4591-b831-9e66f8f7b3d7/Heritage+Ohio+Logo.png?format=2500w",
+    "page_url": "https://www.downtownlorain.com/",
+    "fetched_at": "2026-12-11T18:41:25.868Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 75,
+    "src_width": 906,
+    "src_height": 356,
+    "bytes": 5110,
+    "sha": "f0c9503a2aafb2822879d235f4ec61e6b32f8dfdbfba9bdebdcbc9921c6bf901",
+    "file": "f0c9503a2aaf.logo.webp"
+   },
+   "photo": {
+    "source_url": "http://static1.squarespace.com/static/63c5bc189d7dcc7264e7b417/t/663925ae0695b361642dbb26/1782137258512/Bridge+2.jpg?format=1500w",
+    "page_url": "https://www.downtownlorain.com/",
+    "fetched_at": "2026-12-11T18:41:32.202Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 500,
+    "height": 333,
+    "src_width": 500,
+    "src_height": 333,
+    "bytes": 15304,
+    "sha": "397975385fd55ec2f70768afac5e86c67f418bb8bf56f056d724f6bd9cbc9b18",
+    "file": "397975385fd5.webp",
+    "thumb": "t/397975385fd5.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/63c5bc189d7dcc7264e7b417/ea672d50-1db6-4b14-a42c-c1d32f0623d4/mainstreet_lorain_horizontal_lockup_logo_reverse_rgb_1080px%4072ppi.png?format=1500w",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/63c5bc189d7dcc7264e7b417/7f6da9a6-aeec-4a74-b76d-163311f1dc1c/mainstreet_lorain_horizontal_lockup_logo_reverse_rgb_1080px%4072ppi.png?format=1500w",
+     "reason": "flat colour"
+    }
+   ]
+  },
+  "https://www.downtownrochestermn.com/": {
+   "host": "downtownrochestermn.com",
+   "brand": "downtownrochestermn.com",
+   "fetched_at": "2026-12-11T18:41:32.202Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownrochestermn.com/apple-touch-icon.png",
+    "page_url": "https://www.downtownrochestermn.com/",
+    "fetched_at": "2026-12-11T18:41:35.370Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2072,
+    "sha": "0bcd7b1a69566461f56829e4911d8556da2a955d4f133cb71222ecdf95ffee34",
+    "file": "0bcd7b1a6956.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://img.ctykit.com/cdn/mn-rochester/images/tr:w-1800/img-1183.jpg",
+    "page_url": "https://www.downtownrochestermn.com/",
+    "fetched_at": "2026-12-11T18:41:35.564Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1800,
+    "src_height": 1200,
+    "bytes": 32470,
+    "sha": "7430c3337ac97e541be56144b6c9d8ecbbae6bee43cebff2d4c94136a4ea913c",
+    "file": "7430c3337ac9.webp",
+    "thumb": "t/7430c3337ac9.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownokc.com/": {
+   "host": "downtownokc.com",
+   "brand": "downtownokc.com",
+   "fetched_at": "2026-12-11T18:41:22.859Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://downtownokc.com/wp-content/uploads/2025/04/357388756_760803985792392_4034455204627201330_n-300x300.jpg",
+    "page_url": "https://www.downtownokc.com/",
+    "fetched_at": "2026-12-11T18:41:26.463Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 300,
+    "src_height": 300,
+    "bytes": 3130,
+    "sha": "33f7c30d4f2bb46bcc63dac1585ded8eb56a221d94fafb70c039e5b4157984ab",
+    "file": "33f7c30d4f2b.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://downtownokc.com/wp-content/uploads/2019/02/event_topper.png",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://downtownokc.com/wp-content/uploads/2026/11/LOB-2026.png",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://downtownokc.com/wp-content/uploads/2026/11/DID-General.png",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.downtownrs.com/": {
+   "host": "downtownrs.com",
+   "brand": "downtownrs.com",
+   "fetched_at": "2026-12-11T18:41:35.567Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://images.locable.com/eyJidWNrZXQiOiJpbXBhY3QtcHJvZHVjdGlvbiIsImtleSI6Il9vcmlnaW5hbHMvMmQzMjE0NzgtZTcxMC00NTlmLWI2OTMtMjdiODZjNWUwZGEyL1pvdHRpei5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjE5MjB9LCJ0b0Zvcm1hdCI6IndlYnAiLCJ3ZWJwIjp7Imxvc2xlc3MiOnRydWUsInF1YWxpdHkiOjgwLCJmb3JjZSI6dHJ1ZX19fQ==",
+    "page_url": "https://www.downtownrs.com/",
+    "fetched_at": "2026-12-11T18:41:36.804Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1920,
+    "src_height": 1080,
+    "bytes": 28020,
+    "sha": "a94688c828e31843447f5bb50f385ab5c41c874f431499ad7e7f54da1d9dba21",
+    "file": "a94688c828e3.webp",
+    "thumb": "t/a94688c828e3.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownop.org/": {
+   "host": "downtownop.org",
+   "brand": "downtownop.org",
+   "fetched_at": "2026-12-11T18:41:26.749Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/65f1f3ec14981e66377be4e7/c96570a2-965a-4655-9c31-6704ec0bd573/Logo-Downtown-Overland-Park-Horizontal-Blue.png?format=1500w",
+    "page_url": "https://www.downtownop.org/",
+    "fetched_at": "2026-12-11T18:41:35.206Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 70,
+    "src_width": 1500,
+    "src_height": 550,
+    "bytes": 7234,
+    "sha": "b6177f8e0c6adea4b2a39d7e895033859a96cd3dc2ab705a1c92905dc7ae1295",
+    "file": "b6177f8e0c6a.logo.webp"
+   },
+   "photo": {
+    "source_url": "http://static1.squarespace.com/static/65f1f3ec14981e66377be4e7/t/66d09f8e04a7187e513dfd13/1724948366596/Downtown-Overland-Park-Sharing-Image.jpg?format=1500w",
+    "page_url": "https://www.downtownop.org/",
+    "fetched_at": "2026-12-11T18:41:41.262Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 293,
+    "src_width": 1200,
+    "src_height": 628,
+    "bytes": 12132,
+    "sha": "eb777a5927e4ba505096902af25d4d1efe90397947a221468d7edcdff5709608",
+    "file": "eb777a5927e4.webp",
+    "thumb": "t/eb777a5927e4.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownsby.com/": {
+   "host": "downtownsby.com",
+   "brand": "downtownsby.com",
+   "fetched_at": "2026-12-11T18:41:41.262Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://s3.amazonaws.com/bb-cms/AppData/Websites/1180/Images/ui/apple-touch-icon.png",
+    "page_url": "https://www.downtownsby.com/",
+    "fetched_at": "2026-12-11T18:41:42.100Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 9748,
+    "sha": "8d282adccd241266c35469300968cb7f02c144fbfad5fe67ff20183aca8722f2",
+    "file": "8d282adccd24.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://s3.amazonaws.com/bb-cms/AppData/Websites/1180/Images/downtown-map.jpg",
+    "page_url": "https://www.downtownsby.com/",
+    "fetched_at": "2026-12-11T18:41:45.255Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 363,
+    "src_width": 900,
+    "src_height": 583,
+    "bytes": 32432,
+    "sha": "032898c0a43f8c95858c55e6b3029e2beb2abdd6eb65963563714c1d7eba11b0",
+    "file": "032898c0a43f.webp",
+    "thumb": "t/032898c0a43f.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownsac.org/": {
+   "host": "downtownsac.org",
+   "brand": "downtownsac.org",
+   "fetched_at": "2026-12-11T18:41:36.804Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownsac.org/wp-content/uploads/2024/07/android-chrome-512x512-1-300x300.png",
+    "page_url": "https://www.downtownsac.org/",
+    "fetched_at": "2026-12-11T18:41:40.141Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 300,
+    "src_height": 300,
+    "bytes": 6584,
+    "sha": "ee8156b1904ae460884130b7d8d4211031189679279defe7c25d678ee5e75405",
+    "file": "ee8156b1904a.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownsac.org/wp-content/uploads/fly-images/3644/Website_Homepage_LiveMusic_1-2520x1680-c.jpg",
+    "page_url": "https://www.downtownsac.org/",
+    "fetched_at": "2026-12-11T18:41:47.456Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 9504,
+    "src_height": 6336,
+    "bytes": 18408,
+    "sha": "3497d10becad6c2ac981e6b8463b257488e8aaa8078b2920c4a76a33d3845f6a",
+    "file": "3497d10becad.webp",
+    "thumb": "t/3497d10becad.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.downtownsac.org/wp-content/uploads/2024/07/Profile-Pictures_Profile-Pic.png",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtownloveland.org/": {
+   "host": "downtownloveland.org",
+   "brand": "downtownloveland.org",
+   "fetched_at": "2026-12-11T18:41:10.473Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/661fecab7369390a31553554/c664f19c-e25e-4816-afeb-2c85419aa480/IMG_4610.JPG?format=2500w",
+    "page_url": "https://www.downtownloveland.org/",
+    "fetched_at": "2026-12-11T18:41:47.549Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 35698,
+    "sha": "e89c9b2f441bdc689eb4f745e412271079f280c545172bac32e25fd3a8b5d849",
+    "file": "e89c9b2f441b.webp",
+    "thumb": "t/e89c9b2f441b.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/661fecab7369390a31553554/d3d2f1e8-c284-4299-97dc-5861e2b951a7/iHeartMedia_SemiStacked_Logo_white.png?format=2500w",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/661fecab7369390a31553554/117ca938-ea5b-447c-961e-87e8a84d8859/vl-logo.png?format=2500w",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/661fecab7369390a31553554/9a7526ab-58d8-4451-9606-1cfd93387f5a/all+white+_+text+logo+%402x.png?format=2500w",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/661fecab7369390a31553554/t/661fef997bba5b6dc5d68642/1713368985406/Horizontal_Full+Color.png?format=1500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtownrogersfarmersmarket.com/": {
+   "host": "downtownrogersfarmersmarket.com",
+   "brand": "downtownrogersfarmersmarket.com",
+   "fetched_at": "2026-12-11T18:41:35.564Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6a074b6d6c1da74877c93b43/ee871938-781e-44d1-af9c-59d9c8f76d2b/Downtown+Rogers+FM+Logo_Main+version.png?format=1500w",
+    "page_url": "https://www.downtownrogersfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:41:44.268Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 528,
+    "src_height": 528,
+    "bytes": 17028,
+    "sha": "c7a7e82aba5392a8dffb2b74489c3a9f8f290366fe00c800bedd32834035cc84",
+    "file": "c7a7e82aba53.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6a074b6d6c1da74877c93b43/14a0d0d3-e67e-49af-859b-52db82fa8def/DSC02999.jpg?format=2500w",
+    "page_url": "https://www.downtownrogersfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:41:56.557Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 505,
+    "src_width": 2500,
+    "src_height": 2256,
+    "bytes": 67334,
+    "sha": "7c2f0c7e5ec2f5a697c429df283d075812d7e1a5b87079902929f82197621b87",
+    "file": "7c2f0c7e5ec2.webp",
+    "thumb": "t/7c2f0c7e5ec2.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/6a074b6d6c1da74877c93b43/t/6a1da6ab433cc03ab9ec35f5/1780328107983/Downtown+Rogers+FM+Logo_Main+version.png?format=1500w",
+     "reason": "photo is the logo"
+    }
+   ]
+  },
+  "https://www.downtownsouthbend.com/": {
+   "host": "downtownsouthbend.com",
+   "brand": "downtownsouthbend.com",
+   "fetched_at": "2026-12-11T18:41:47.457Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/fddc6c_9f63d19e9962445aa2d89329f7acdff0%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/fddc6c_9f63d19e9962445aa2d89329f7acdff0%7Emv2.png",
+    "page_url": "https://www.downtownsouthbend.com/",
+    "fetched_at": "2026-12-11T18:41:47.692Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 3536,
+    "sha": "9a98fd0e1b23d27b75ec7d1860c417bb262c3cd271a4a46c310687d8908fab71",
+    "file": "9a98fd0e1b23.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/d7631f_e3383ecab1dd40ccbd6129bce4761b7f~mv2.jpg/v1/fill/w_134,h_96,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/d7631f_e3383ecab1dd40ccbd6129bce4761b7f~mv2.jpg",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/fddc6c_8e6639232f814d6faef491f6bd098803~mv2.jpg/v1/fill/w_600,h_600,al_c/fddc6c_8e6639232f814d6faef491f6bd098803~mv2.jpg",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtownstockton.org/": {
+   "host": "downtownstockton.org",
+   "brand": "downtownstockton.org",
+   "fetched_at": "2026-12-11T18:41:56.557Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownstockton.org/wp-content/uploads/2019/04/DSA-logo-orange.svg",
+    "page_url": "https://www.downtownstockton.org/",
+    "fetched_at": "2026-12-11T18:42:00.332Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 138,
+    "src_width": 587,
+    "src_height": 421,
+    "bytes": 5478,
+    "sha": "4359066a51a045c09208d3d681be19163f85e3b06af135a1c11da995097f0866",
+    "file": "4359066a51a0.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownstockton.org/wp-content/uploads/2026/12/Holiday-Boutique-2026-1080-1350.png",
+    "page_url": "https://www.downtownstockton.org/",
+    "fetched_at": "2026-12-11T18:42:03.674Z",
+    "kind": "photo",
+    "via": "json-ld image",
+    "width": 560,
+    "height": 700,
+    "src_width": 1080,
+    "src_height": 1350,
+    "bytes": 52456,
+    "sha": "25f3d98ef222fd1d0259eb4905646ad395f24c1ca0350f5e05319674777e23d8",
+    "file": "25f3d98ef222.webp",
+    "thumb": "t/25f3d98ef222.webp"
+   },
+   "rejected": []
+  },
+  "https://www.downtownslc.org/": {
+   "host": "downtownslc.org",
+   "brand": "downtownslc.org",
+   "fetched_at": "2026-12-11T18:41:45.255Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/670d9b42adf2454bb327ee37/eb5ef33d-5f9f-4650-a38c-efdf7478caf1/dta_primary_logo_2.png?format=1500w",
+    "page_url": "https://www.downtownslc.org/",
+    "fetched_at": "2026-12-11T18:41:53.361Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 223,
+    "src_width": 1500,
+    "src_height": 1744,
+    "bytes": 8872,
+    "sha": "95bff5a5d68e1a2a45988dc05de55344908ca607927ee11f3bf18d452a5405bd",
+    "file": "95bff5a5d68e.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/670d9b42adf2454bb327ee37/0c636570-0a3a-4b6a-8a7e-b48fbbfe9d74/economic_benchmark_three_women_mural_walking.jpg?format=2500w",
+    "page_url": "https://www.downtownslc.org/",
+    "fetched_at": "2026-12-11T18:42:06.032Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 314,
+    "src_width": 2500,
+    "src_height": 1400,
+    "bytes": 39818,
+    "sha": "9a35eff813819043b2bce6d72c0e7403c0f32e8d069f090b4f0bfd4bf2ab80a4",
+    "file": "9a35eff81381.webp",
+    "thumb": "t/9a35eff81381.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/670d9b42adf2454bb327ee37/t/6725084110310f3e747b36ab/1730480193988/dta_primary_logo_2.png?format=1500w",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/670d9b42adf2454bb327ee37/t/6725084110310f3e747b36ab/1796323359910/",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.downtownspringfield.org/": {
+   "host": "downtownspringfield.org",
+   "brand": "downtownspringfield.org",
+   "fetched_at": "2026-12-11T18:41:47.550Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/55d2a6_3fbaa3e92dbf4e9e9404bf13e2185a6f%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/55d2a6_3fbaa3e92dbf4e9e9404bf13e2185a6f%7Emv2.png",
+    "page_url": "https://www.downtownspringfield.org/",
+    "fetched_at": "2026-12-11T18:41:53.741Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 7834,
+    "sha": "97a76c700906180465f8b7b5a38277b1bf740b5e604e2ee9e0df16d6a6f1118c",
+    "file": "97a76c700906.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/db9cd8_b810298e4e9a4b4a8373c13123c0dcc4f000.jpg/v1/fill/w_120,h_67,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/db9cd8_b810298e4e9a4b4a8373c13123c0dcc4f000.jpg",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/db9cd8_533baa777112455280f5f619d0d7e760f000.jpg/v1/fill/w_108,h_61,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/db9cd8_533baa777112455280f5f619d0d7e760f000.jpg",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.downtowntempe.com/": {
+   "host": "downtowntempe.com",
+   "brand": "downtowntempe.com",
+   "fetched_at": "2026-12-11T18:42:03.318Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtowntempe.com/apple-touch-icon.png?v=1",
+    "page_url": "https://www.downtowntempe.com/",
+    "fetched_at": "2026-12-11T18:42:06.536Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2096,
+    "sha": "0928cd89b12fb8a8bccfd7c5c39212d82a41645cd611cc49e120932e793ef557",
+    "file": "0928cd89b12f.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://img.ctykit.com/cdn/az-tempe/images/social-sharing-1200x600.jpg",
+    "page_url": "https://www.downtowntempe.com/",
+    "fetched_at": "2026-12-11T18:42:06.939Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 280,
+    "src_width": 1200,
+    "src_height": 600,
+    "bytes": 37400,
+    "sha": "1f67bc5ea5b1e41e303cca6889dc149e636821baac882d9588c3476aeff62e27",
+    "file": "1f67bc5ea5b1.webp",
+    "thumb": "t/1f67bc5ea5b1.webp"
+   },
+   "rejected": []
+  },
+  "https://www.dungeonsndrafts.com/": {
+   "host": "dungeonsndrafts.com",
+   "brand": "dungeonsndrafts.com",
+   "fetched_at": "2026-12-11T18:42:06.940Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.downtownwestbrook.com/": {
+   "host": "downtownwestbrook.com",
+   "brand": "downtownwestbrook.com",
+   "fetched_at": "2026-12-11T18:42:03.674Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownwestbrook.com/wp-content/uploads/2020/07/dtw.png",
+    "page_url": "https://www.downtownwestbrook.com/",
+    "fetched_at": "2026-12-11T18:42:07.402Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 201,
+    "src_width": 743,
+    "src_height": 779,
+    "bytes": 21286,
+    "sha": "02d9fb26395e3b85611a3d7f22a9b33213daa7f455e3abcda6ce99e94521de67",
+    "file": "02d9fb26395e.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownwestbrook.com/wp-content/themes/glacial/images/art-walk-2026.jpg",
+    "page_url": "https://www.downtownwestbrook.com/",
+    "fetched_at": "2026-12-11T18:42:10.677Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 865,
+    "src_width": 1165,
+    "src_height": 1800,
+    "bytes": 79738,
+    "sha": "750c1909ab056746d8144c34ad9e7a4e33766fed9118befd2d5f0d7b8ff6b873",
+    "file": "750c1909ab05.webp",
+    "thumb": "t/750c1909ab05.webp"
+   },
+   "rejected": []
+  },
+  "https://www.dsmpartnership.com/desmoinesfarmersmarket": {
+   "host": "dsmpartnership.com",
+   "brand": "dsmpartnership.com",
+   "fetched_at": "2026-12-11T18:42:06.551Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.dsmpartnership.com/images/site/greater-des-moines-partnership-logo.png",
+    "page_url": "https://www.dsmpartnership.com/desmoinesfarmersmarket",
+    "fetched_at": "2026-12-11T18:42:10.568Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 52,
+    "src_width": 251,
+    "src_height": 68,
+    "bytes": 5102,
+    "sha": "31eef100ef5ef777a2593f7a233e911eb2271dbc5d18533030784dd512b9bb41",
+    "file": "31eef100ef5e.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.dsmpartnership.com/desmoinesfarmersmarket/filesimages/Social/DTFM_Generic4_Web_Social.png",
+    "page_url": "https://www.dsmpartnership.com/desmoinesfarmersmarket",
+    "fetched_at": "2026-12-11T18:42:14.015Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 293,
+    "src_width": 1200,
+    "src_height": 627,
+    "bytes": 33654,
+    "sha": "83fd15bc4f930df1c394e72af1d4c153a25bab89ebb246d5af280d516ea0adbd",
+    "file": "83fd15bc4f93.webp",
+    "thumb": "t/83fd15bc4f93.webp"
+   },
+   "rejected": []
+  },
+  "https://www.eastafricancoffeehouse.com/location": {
+   "host": "eastafricancoffeehouse.com",
+   "brand": "eastafricancoffeehouse.com",
+   "fetched_at": "2026-12-11T18:42:07.255Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static1.squarespace.com/static/680b00cbfb306558f8562fc1/t/6b120fae9c84720766ab34bb/1796345774179/02-logo-full.png",
+    "page_url": "https://www.eastafricancoffeehouse.com/location",
+    "fetched_at": "2026-12-11T18:42:07.938Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 117,
+    "src_width": 776,
+    "src_height": 473,
+    "bytes": 9294,
+    "sha": "a2d07e9faa0bb1890d4ae21d7c0828168c7d172d248f1c24300c456b28a0f285",
+    "file": "a2d07e9faa0b.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://static1.squarespace.com/static/680b00cbfb306558f8562fc1/t/6b1218edec10577f09f3d572/1796348141643/43-storefront.jpg",
+    "page_url": "https://www.eastafricancoffeehouse.com/location",
+    "fetched_at": "2026-12-11T18:42:14.048Z",
+    "kind": "photo",
+    "via": "json-ld image",
+    "width": 560,
+    "height": 300,
+    "src_width": 560,
+    "src_height": 300,
+    "bytes": 22358,
+    "sha": "db7f939a2b29049e8c77941be0d0586fb81bb232edb58ee8ad6a51e403aa057d",
+    "file": "db7f939a2b29.webp",
+    "thumb": "t/db7f939a2b29.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/680b00cbfb306558f8562fc1/t/68497dcf75155346ce9f73dd/1749646799843/Group+72.png?format=1500w",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.downtownws.com/": {
+   "host": "downtownws.com",
+   "brand": "downtownws.com",
+   "fetched_at": "2026-12-11T18:42:06.033Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownws.com/wp-content/uploads/2025/01/defed81ccc0af1c441bb58adc73c5e88.png",
+    "page_url": "https://www.downtownws.com/",
+    "fetched_at": "2026-12-11T18:42:09.937Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 164,
+    "src_width": 180,
+    "src_height": 164,
+    "bytes": 6880,
+    "sha": "2115765b2d4742fdbdbe95d64a79c8f39d778283e50c4df75df4682ebece9dfd",
+    "file": "2115765b2d47.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.downtownws.com/wp-content/uploads/2025/01/401d07fdaa33ab664a8373eaa8836ab6-scaled.jpeg",
+    "page_url": "https://www.downtownws.com/",
+    "fetched_at": "2026-12-11T18:42:16.232Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 315,
+    "src_width": 2560,
+    "src_height": 1438,
+    "bytes": 39606,
+    "sha": "371e12b85194e916a5498d0c2f127dc78649d9c1b81f690694240e796328e59e",
+    "file": "371e12b85194.webp",
+    "thumb": "t/371e12b85194.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.downtownws.com/wp-content/uploads/2025/03/treasure-hunt-e1742319153359.png",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.edmondok.gov/365/farmers-market": {
+   "host": "edmondok.gov",
+   "brand": "edmondok.gov",
+   "fetched_at": "2026-12-11T18:42:10.678Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.edmondok.gov/ImageRepository/Document?documentID=8424",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.edmondok.gov/ImageRepository/Document?documentID=3892",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.eriedowntown.com/": {
+   "host": "eriedowntown.com",
+   "brand": "eriedowntown.com",
+   "fetched_at": "2026-12-11T18:42:14.048Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.eriedowntown.com/assets/LogoImages/Main-Logo-Full-Color.png",
+    "page_url": "https://www.eriedowntown.com/",
+    "fetched_at": "2026-12-11T18:42:18.655Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 75,
+    "src_width": 227,
+    "src_height": 89,
+    "bytes": 3948,
+    "sha": "a1979a943ffa70e056ab5a653e2414335f62e83dcffe16a4cee123a09b22bfc1",
+    "file": "a1979a943ffa.logo.webp"
+   },
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.ekibenbaltimore.com/": {
+   "host": "ekibenbaltimore.com",
+   "brand": "ekibenbaltimore.com",
+   "fetched_at": "2026-12-11T18:42:14.015Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6a2836608ab7df49897a68e9/8b8f1e92-d29e-4946-bd70-aa79fc48ac2f/Ekiben_Logo_Black_Web.png?format=1500w",
+    "page_url": "https://www.ekibenbaltimore.com/",
+    "fetched_at": "2026-12-11T18:42:14.251Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 84,
+    "src_width": 893,
+    "src_height": 392,
+    "bytes": 5642,
+    "sha": "0813b221226f7eab3c6a41cb44c5312a22dd75c8e0b91470e1573638917c7ad9",
+    "file": "0813b221226f.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6a2836608ab7df49897a68e9/bc7a0d6b-c3bc-4ac6-8373-bd70072df854/FSAssortedItemsEkiben2026FULL-6.jpg?format=2500w",
+    "page_url": "https://www.ekibenbaltimore.com/",
+    "fetched_at": "2026-12-11T18:42:44.606Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 840,
+    "src_width": 2001,
+    "src_height": 3000,
+    "bytes": 51360,
+    "sha": "79024048dfc5bce5e279480dc193baba6effe1a0ba94d03a870474d2d955c757",
+    "file": "79024048dfc5.webp",
+    "thumb": "t/79024048dfc5.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/6a2836608ab7df49897a68e9/t/6a4c001ef82e7b141143af08/1783365662090/Ekiben_Social_Image.jpg?format=1500w",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/6a2836608ab7df49897a68e9/ec85de7f-45f6-4878-bb4c-6aa0bfafa359/Awards+Background.jpg?format=2500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.eudorabrewing.com/": {
+   "host": "eudorabrewing.com",
+   "brand": "eudorabrewing.com",
+   "fetched_at": "2026-12-11T18:42:17.677Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5e554358ec330939ab9c0b46/1582656018549-7341VWSWWS442XTKZ6LE/eudora.font.logo.green+webstore.jpg?format=1500w",
+    "page_url": "https://www.eudorabrewing.com/",
+    "fetched_at": "2026-12-11T18:42:23.306Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 144,
+    "src_width": 200,
+    "src_height": 150,
+    "bytes": 5608,
+    "sha": "4c6d4c5a84318dcb48831cbde95bc3e8ca19c314c20fc0417b2fe0f5a66a90e3",
+    "file": "4c6d4c5a8431.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5e554358ec330939ab9c0b46/1582683075381-D3THZ1ZRQOU9S68UXWTN/Eudora+Brewing+Kettering+Taproom?format=2500w",
+    "page_url": "https://www.eudorabrewing.com/",
+    "fetched_at": "2026-12-11T18:42:47.805Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 840,
+    "src_width": 2500,
+    "src_height": 3750,
+    "bytes": 88036,
+    "sha": "1016ed8f15dbd63cb3ac54f428b897ad468169058bea08dd635f26426cf7d2e1",
+    "file": "1016ed8f15db.webp",
+    "thumb": "t/1016ed8f15db.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/5e554358ec330939ab9c0b46/t/5e556a12dd18c843a5f05060/1582656020227/eudora.font.logo.green+webstore.jpg?format=1500w",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.fallsparkfarmersmarket.com/": {
+   "host": "fallsparkfarmersmarket.com",
+   "brand": "fallsparkfarmersmarket.com",
+   "fetched_at": "2026-12-11T18:42:44.606Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.fallsparkfarmersmarket.com/wp-content/uploads/2023/04/cropped-fpfmfavicon-180x180.png",
+    "page_url": "https://www.fallsparkfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:42:47.962Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 8180,
+    "sha": "ed8a19f91ea361ceb78cb604d8176baec34e65ace02218c8f8e0116401f18aca",
+    "file": "ed8a19f91ea3.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.fallsparkfarmersmarket.com/wp-content/uploads/bb-plugin/cache/flowerclub-square-1024x1024-square-aa40ee4f16d7251021264c0717c97e4a-.jpg",
+    "page_url": "https://www.fallsparkfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:42:51.185Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1024,
+    "src_height": 1024,
+    "bytes": 30518,
+    "sha": "58e84a0edcdaa5f0da95da18cca2b198f5797ec2a0a5ba4d514e62b24102f9bc",
+    "file": "58e84a0edcda.webp",
+    "thumb": "t/58e84a0edcda.webp"
+   },
+   "rejected": []
+  },
+  "https://www.essexartcenter.org/": {
+   "host": "essexartcenter.org",
+   "brand": "essexartcenter.org",
+   "fetched_at": "2026-12-11T18:42:16.232Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6450483931975f55a89aaf7f/689f0ff6-a62a-437f-a014-e158f42a30e5/2020_04_EAC_Logo_BlackLogo+%281%29.png?format=1500w",
+    "page_url": "https://www.essexartcenter.org/",
+    "fetched_at": "2026-12-11T18:42:17.280Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 117,
+    "src_width": 1500,
+    "src_height": 911,
+    "bytes": 7000,
+    "sha": "d466bc7ce399d6309c638697f32c0ee7d44fd23a2dbaa7bbab8ffc95af3873bb",
+    "file": "d466bc7ce399.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6450483931975f55a89aaf7f/880d5936-6fb4-4542-8015-fc16a2fc027c/Essex+Art+Center+Reiki+2026-0823.jpg?format=2500w",
+    "page_url": "https://www.essexartcenter.org/",
+    "fetched_at": "2026-12-11T18:42:54.579Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 9468,
+    "sha": "9ec0c2a68f7de76af5f31480e7fd4536cb7f07afa4609ebc965f217f6b6ab04c",
+    "file": "9ec0c2a68f7d.webp",
+    "thumb": "t/9ec0c2a68f7d.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/6450483931975f55a89aaf7f/t/6ab91e5ae1f8fa289bd8e8a5/1790516826808/2020_04_EAC_Logo_BlackLogo+%281%29.png?format=1500w",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/6450483931975f55a89aaf7f/t/6ab91e5ae1f8fa289bd8e8a5/1796981989714/",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.farmfreshri.org/": {
+   "host": "farmfreshri.org",
+   "brand": "farmfreshri.org",
+   "fetched_at": "2026-12-11T18:42:47.806Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://farmfreshri.org/wp-content/uploads/dynamik-gen/theme/images/footer-logo.png",
+    "page_url": "https://www.farmfreshri.org/",
+    "fetched_at": "2026-12-11T18:42:51.560Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 123,
+    "src_width": 332,
+    "src_height": 212,
+    "bytes": 10256,
+    "sha": "dce393e7433673767d9a394b94b7b3740be26e71793496cabafe032c6d4691f2",
+    "file": "dce393e74336.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.farmfreshri.org/wp-content/uploads/2017/10/home_farmers-market.jpg",
+    "page_url": "https://www.farmfreshri.org/",
+    "fetched_at": "2026-12-11T18:42:54.701Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 420,
+    "src_width": 800,
+    "src_height": 600,
+    "bytes": 44898,
+    "sha": "096d58cea239bad04e50aa3ad1aa656dcf8207d0ffbaf1421189544b57028660",
+    "file": "096d58cea239.webp",
+    "thumb": "t/096d58cea239.webp"
+   },
+   "rejected": []
+  },
+  "https://www.fentonnc.com/": {
+   "host": "fentonnc.com",
+   "brand": "fentonnc.com",
+   "fetched_at": "2026-12-11T18:42:54.701Z",
+   "status": "error: HTTP 403",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.factoryfarmersmarket.com/": {
+   "host": "factoryfarmersmarket.com",
+   "brand": "factoryfarmersmarket.com",
+   "fetched_at": "2026-12-11T18:42:18.655Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6961652399425c0d1673239d/72cd33f5-c068-4b54-a37b-a0e4a6645546/FULL+COLOR+FFM+Logo.png?format=1500w",
+    "page_url": "https://www.factoryfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:42:26.358Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 281,
+    "src_width": 1500,
+    "src_height": 2195,
+    "bytes": 15390,
+    "sha": "658260ca813095103871b5a4ad328aa87b4ad2ab83043cb379293ab35b21ce73",
+    "file": "658260ca8130.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6961652399425c0d1673239d/1c3fdd9c-b83c-47b4-b287-5070f707d592/240612_165949_Factory%40Franklin_FarmersMarket_KSP.jpg?format=2500w",
+    "page_url": "https://www.factoryfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:42:57.533Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 30574,
+    "sha": "138533f79644707a13b4a4d6f359251c4c1f34ccfa7a63232145a87310bf72e6",
+    "file": "138533f79644.webp",
+    "thumb": "t/138533f79644.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/6961652399425c0d1673239d/t/6961781c11ee6226cc737557/1767995420435/FULL+COLOR+FFM+Logo.png?format=1500w",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/6961652399425c0d1673239d/t/6961781c11ee6226cc737557/1793298615198/",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.fayettevillefarmersmarket.org/": {
+   "host": "fayettevillefarmersmarket.org",
+   "brand": "fayettevillefarmersmarket.org",
+   "fetched_at": "2026-12-11T18:42:51.185Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.fayettevillefarmersmarket.org/wp-content/uploads/2015-SS-FFM-Logo.png",
+    "page_url": "https://www.fayettevillefarmersmarket.org/",
+    "fetched_at": "2026-12-11T18:42:55.649Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 109,
+    "src_width": 467,
+    "src_height": 264,
+    "bytes": 4218,
+    "sha": "6bc48a295081ed4ec9408cb9ac611dc7dfdbe0ca50cee13b4b38dbde71842196",
+    "file": "6bc48a295081.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.fayettevillefarmersmarket.org/wp-content/uploads/Holiday-Market-2026-1-2.png",
+    "page_url": "https://www.fayettevillefarmersmarket.org/",
+    "fetched_at": "2026-12-11T18:42:58.901Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1199,
+    "src_height": 1199,
+    "bytes": 42784,
+    "sha": "55e3aa64fe7289be05e3cfed3acfad9372b28fad8abbc8ef94f1ac68b55ccb02",
+    "file": "55e3aa64fe72.webp",
+    "thumb": "t/55e3aa64fe72.webp"
+   },
+   "rejected": []
+  },
+  "https://www.ferrybuildingmarketplace.com/": {
+   "host": "ferrybuildingmarketplace.com",
+   "brand": "ferrybuildingmarketplace.com",
+   "fetched_at": "2026-12-11T18:42:54.796Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.ferrybuildingmarketplace.com/wp-content/themes/ferry-building-child/favicon/apple-touch-icon.png",
+    "page_url": "https://www.ferrybuildingmarketplace.com/",
+    "fetched_at": "2026-12-11T18:43:01.046Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2632,
+    "sha": "43f70623be66b1fdb9dc7bc88e339cba9bfa7800c9a4508e1e4eb724d2680a9f",
+    "file": "43f70623be66.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.ferrybuildingmarketplace.com/wp-content/uploads/Ferry-Building-_-Featured.jpg",
+    "page_url": "https://www.ferrybuildingmarketplace.com/",
+    "fetched_at": "2026-12-11T18:43:04.144Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1080,
+    "src_height": 607,
+    "bytes": 28660,
+    "sha": "31a53592c31aa6754f79bd18dd14a929013983f277c1cfbdacb20b702f8544c0",
+    "file": "31a53592c31a.webp",
+    "thumb": "t/31a53592c31a.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.ferrybuildingmarketplace.com/wp-content/uploads/Vertical-Logo.svg",
+     "reason": "flat colour"
+    }
+   ]
+  },
+  "https://www.fdrseamarket.com/": {
+   "host": "fdrseamarket.com",
+   "brand": "fdrseamarket.com",
+   "fetched_at": "2026-12-11T18:42:54.579Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6203ee72f005df51ed5fed80/c53275f2-32e6-45f2-a1f9-1b353a633fed/food-and-wine-logo.jpeg?format=2500w",
+    "page_url": "https://www.fdrseamarket.com/",
+    "fetched_at": "2026-12-11T18:43:00.815Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 38,
+    "src_width": 2500,
+    "src_height": 500,
+    "bytes": 2140,
+    "sha": "d8290c5e9f00acc4cf9c7f0cfc62691570461fc008575edf0722b5d9fee3230f",
+    "file": "d8290c5e9f00.logo.webp"
+   },
+   "photo": {
+    "source_url": "http://static1.squarespace.com/static/6203ee72f005df51ed5fed80/t/62192eb92690f544907848d5/1645817529848/Retro+Stripe+Rainbow+Love+Is+Love+Instagram+Post++%289%29.png?format=1500w",
+    "page_url": "https://www.fdrseamarket.com/",
+    "fetched_at": "2026-12-11T18:43:06.879Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1080,
+    "src_height": 1080,
+    "bytes": 26420,
+    "sha": "82dd1db3aa08e652eb666f2fd4c3b8b4499f74a3de14b2215a589ff073a94c5b",
+    "file": "82dd1db3aa08.webp",
+    "thumb": "t/82dd1db3aa08.webp"
+   },
+   "rejected": []
+  },
+  "https://www.firetrucker.com/": {
+   "host": "firetrucker.com",
+   "brand": "firetrucker.com",
+   "fetched_at": "2026-12-11T18:42:58.901Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/2a70cd_721cba91008047168ebbe999ed9ba6c9%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/2a70cd_721cba91008047168ebbe999ed9ba6c9%7Emv2.png",
+    "page_url": "https://www.firetrucker.com/",
+    "fetched_at": "2026-12-11T18:42:59.117Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 9134,
+    "sha": "fd1e6df367edd663259ffea0e10728da7a48fc6523b6093350f91a64612193a0",
+    "file": "fd1e6df367ed.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/2a70cd_721cba91008047168ebbe999ed9ba6c9%7Emv2.png/v1/fit/w_2500,h_1330,al_c/2a70cd_721cba91008047168ebbe999ed9ba6c9%7Emv2.png",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/ff8c58_83928e430a6a4c19b7ed46bdcfb42548~mv2.jpg",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/ff8c58_e628542984d140f6b24f219d8645d6e2~mv2.jpg/v1/fill/w_147,h_114,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/ff8c58_e628542984d140f6b24f219d8645d6e2~mv2.jpg",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.fieldandfestival.com/": {
+   "host": "fieldandfestival.com",
+   "brand": "fieldandfestival.com",
+   "fetched_at": "2026-12-11T18:42:57.533Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/62acde5c2f8f0010aa63cd8b/ac5b3e7a-f338-42cf-a6c2-c4fac0b18b57/Field+%26+Festival+%281%29.png?format=2500w",
+    "page_url": "https://www.fieldandfestival.com/",
+    "fetched_at": "2026-12-11T18:43:03.827Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 40,
+    "src_width": 1920,
+    "src_height": 400,
+    "bytes": 2658,
+    "sha": "898b838e52f4a80054817d682282c9ca133cf4ae8875974ac63df713c8326f5f",
+    "file": "898b838e52f4.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/62acde5c2f8f0010aa63cd8b/2eb3ba0b-38fc-436e-8513-3bc8581f6d50/2024-11-30+Mpls+Craft+Market-Wagners-Darin+Kamnetz-127.jpg?format=2500w",
+    "page_url": "https://www.fieldandfestival.com/",
+    "fetched_at": "2026-12-11T18:43:13.024Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 43546,
+    "sha": "b75ab5f694e427eabce11381258f32f52457c630e82056ce010c1219308fc8d9",
+    "file": "b75ab5f694e4.webp",
+    "thumb": "t/b75ab5f694e4.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/62acde5c2f8f0010aa63cd8b/t/6acfc8ee1f51976dbfeac5eb/1792002286870/MCM_FieldFestival_2026_IG.png?format=1500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.flintfarmersmarket.com/": {
+   "host": "flintfarmersmarket.com",
+   "brand": "flintfarmersmarket.com",
+   "fetched_at": "2026-12-11T18:43:06.879Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.flintfarmersmarket.com/wp-content/uploads/2024/05/Flint_Farmers_Market_Logo.webp",
+    "page_url": "https://www.flintfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:43:10.910Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 102,
+    "src_width": 792,
+    "src_height": 422,
+    "bytes": 11594,
+    "sha": "154ef95582c20e933100d5f3053df6361f54a400a56ec189b6ce88f3685443e7",
+    "file": "154ef95582c2.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.flintfarmersmarket.com/wp-content/uploads/2024/05/Flint_Farmers_Market_Logo-1.webp",
+    "page_url": "https://www.flintfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:43:14.156Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 233,
+    "src_width": 1920,
+    "src_height": 800,
+    "bytes": 28476,
+    "sha": "a5f4f7beac3130cb5aaada5ebe28551e4dd7644d3cfcf5b111bd1355bdf48ecb",
+    "file": "a5f4f7beac31.webp",
+    "thumb": "t/a5f4f7beac31.webp"
+   },
+   "rejected": []
+  },
+  "https://www.fortworthstockyards.org/": {
+   "host": "fortworthstockyards.org",
+   "brand": "fortworthstockyards.org",
+   "fetched_at": "2026-12-11T18:43:14.156Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.fortworthstockyards.org/sites/default/files/2022-04/Fort-Worth-Stockyards-logo.png",
+    "page_url": "https://www.fortworthstockyards.org/",
+    "fetched_at": "2026-12-11T18:43:17.333Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 124,
+    "src_width": 400,
+    "src_height": 259,
+    "bytes": 8324,
+    "sha": "5d5e5edd92c7083412ba627a059ef065af1343c725daee96017230f89419af43",
+    "file": "5d5e5edd92c7.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.fortworthstockyards.org/sites/default/files/2022-04/Stokcyards%20Homepage%20Slider%20%3D%20bbt.jpeg",
+    "page_url": "https://www.fortworthstockyards.org/",
+    "fetched_at": "2026-12-11T18:43:20.388Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 414,
+    "src_width": 2000,
+    "src_height": 1478,
+    "bytes": 20202,
+    "sha": "2f6a9b67a0c1edf26bc8bbe9e9b08a61c50dd38428bd901b807259d5492017c8",
+    "file": "2f6a9b67a0c1.webp",
+    "thumb": "t/2f6a9b67a0c1.webp"
+   },
+   "rejected": []
+  },
+  "https://www.fishersartscouncil.org/": {
+   "host": "fishersartscouncil.org",
+   "brand": "fishersartscouncil.org",
+   "fetched_at": "2026-12-11T18:43:04.144Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/673601_9feb05ef057a4871b044766cde4dddb9%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/673601_9feb05ef057a4871b044766cde4dddb9%7Emv2.png",
+    "page_url": "https://www.fishersartscouncil.org/",
+    "fetched_at": "2026-12-11T18:43:08.180Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 12604,
+    "sha": "dfe7344c8834a74ea25699ad9218895a8428eee646ea6acf274290859ed62f5b",
+    "file": "dfe7344c8834.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/673601_fc4770fd04244556ae09dc370a284df8~mv2.png",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/673601_e63a3535d59b4bb5b91d247d53bbe66e~mv2.jpg/v1/fill/w_147,h_61,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/673601_e63a3535d59b4bb5b91d247d53bbe66e~mv2.jpg",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.forgottenstarbrewing.com/": {
+   "host": "forgottenstarbrewing.com",
+   "brand": "forgottenstarbrewing.com",
+   "fetched_at": "2026-12-11T18:43:13.025Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/508bbd_81dbd61192d34660999286352d232f5c%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/508bbd_81dbd61192d34660999286352d232f5c%7Emv2.png",
+    "page_url": "https://www.forgottenstarbrewing.com/",
+    "fetched_at": "2026-12-11T18:43:17.664Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 4318,
+    "sha": "385e8909e9ef894e7ba6426dc5622035277902d950945783dfc9f73bdaa6ddac",
+    "file": "385e8909e9ef.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/f0cdb0_6d6b94d7c70740e398a483fa04c5bb53f000.jpg/v1/fill/w_122,h_68,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/f0cdb0_6d6b94d7c70740e398a483fa04c5bb53f000.jpg",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.forgottenstarbrewing.com/%22'",
+     "reason": "HTTP 404"
+    }
+   ]
+  },
+  "https://www.fmbrewing.com/": {
+   "host": "fmbrewing.com",
+   "brand": "fmbrewing.com",
+   "fetched_at": "2026-12-11T18:43:11.538Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/69c5d9f8c17f150b8f1817f8/1774574078994-I4602OQTDTWOK986T0KA/FM_Mermaid_FullColor_WhiteType.png?format=2500w",
+    "page_url": "https://www.fmbrewing.com/",
+    "fetched_at": "2026-12-11T18:43:19.474Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 188,
+    "src_width": 1829,
+    "src_height": 1791,
+    "bytes": 11478,
+    "sha": "041b12aae24440d313480232e0edfefea01026a7b4cd40a3e0590b21e67de6dd",
+    "file": "041b12aae244.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/69c5d9f8c17f150b8f1817f8/bd161414-3aab-4cb7-8464-a11d34028898/IMG_3475+2.jpg?format=2500w",
+    "page_url": "https://www.fmbrewing.com/",
+    "fetched_at": "2026-12-11T18:43:28.638Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 700,
+    "src_width": 1639,
+    "src_height": 2048,
+    "bytes": 77578,
+    "sha": "5b57d8fbd1db1815ce53b0f70abc5864f1b67715d3a0add009f80b042ada2fb9",
+    "file": "5b57d8fbd1db.webp",
+    "thumb": "t/5b57d8fbd1db.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/69c5d9f8c17f150b8f1817f8/1774574082400-IGQS0JIXS3AWE8OUHNEV/Wordmark-FirstMagnitudeBrewingCompany_website.png?format=1500w",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/69c5d9f8c17f150b8f1817f8/t/69c5da02c17f150b8f1819d4/1770928153426/Wordmark-FirstMagnitudeBrewingCompany_website.png?format=1500w",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.freighthousefarmersmarket.com/": {
+   "host": "freighthousefarmersmarket.com",
+   "brand": "freighthousefarmersmarket.com",
+   "fetched_at": "2026-12-11T18:43:20.878Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/ec6b41_5e61a7cb223d4d5baf5cf09c734c7d27%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/ec6b41_5e61a7cb223d4d5baf5cf09c734c7d27%7Emv2.png",
+    "page_url": "https://www.freighthousefarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:43:27.079Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 10932,
+    "sha": "18fbdd2ea380582a2f41be69bbf19e2c1b8135c38fb42301b2a97af5acbae46c",
+    "file": "18fbdd2ea380.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://static.wixstatic.com/media/1e178f_8d48eb3bc8084cf0b78674dd941fae88~mv2.jpg/v1/fill/w_960,h_651,al_c/1e178f_8d48eb3bc8084cf0b78674dd941fae88~mv2.jpg",
+    "page_url": "https://www.freighthousefarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:43:30.156Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 380,
+    "src_width": 960,
+    "src_height": 651,
+    "bytes": 40618,
+    "sha": "fe422b922f02e4aa5c9b283c3647eca7092dda9cb03ee0edbec658d250b71c0e",
+    "file": "fe422b922f02.webp",
+    "thumb": "t/fe422b922f02.webp"
+   },
+   "rejected": []
+  },
+  "https://www.fremontmarket.com/": {
+   "host": "fremontmarket.com",
+   "brand": "fremontmarket.com",
+   "fetched_at": "2026-12-11T18:43:24.227Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/525cb790e4b05530bc9a80b5/57f9170d-afd0-4133-bed8-72ce78bbda7a/IMG_0120.jpeg?format=2500w",
+    "page_url": "https://www.fremontmarket.com/",
+    "fetched_at": "2026-12-11T18:43:31.632Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 420,
+    "src_width": 2500,
+    "src_height": 1875,
+    "bytes": 30886,
+    "sha": "79051f57b276c6a797cc8a38b3c79df70518e0884b6d1f21c6177b8cb77c2351",
+    "file": "79051f57b276.webp",
+    "thumb": "t/79051f57b276.webp"
+   },
+   "rejected": []
+  },
+  "https://www.gardenattheflea.com/": {
+   "host": "gardenattheflea.com",
+   "brand": "gardenattheflea.com",
+   "fetched_at": "2026-12-11T18:43:30.156Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://i0.wp.com/gardenattheflea.com/wp-content/uploads/2019/02/garden-web.png?fit=710%2C594&ssl=1",
+    "page_url": "https://www.gardenattheflea.com/",
+    "fetched_at": "2026-12-11T18:43:33.656Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 161,
+    "src_width": 710,
+    "src_height": 594,
+    "bytes": 27308,
+    "sha": "2fd7892c7e5c6514094bc0787afd167f9630e2abd7fd3dbd4cf211725a1d2c58",
+    "file": "2fd7892c7e5c.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://i0.wp.com/gardenattheflea.com/wp-content/uploads/2022/07/food_truck_back.jpg?w=1600&ssl=1",
+    "page_url": "https://www.gardenattheflea.com/",
+    "fetched_at": "2026-12-11T18:43:37.559Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1600,
+    "src_height": 1600,
+    "bytes": 50002,
+    "sha": "c84233c870b2826b42ef39a402bdb878de986fe7185394e702dc1ab4fc60949e",
+    "file": "c84233c870b2.webp",
+    "thumb": "t/c84233c870b2.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://i0.wp.com/gardenattheflea.com/wp-content/uploads/2019/02/garden-web.png?fit=710%2C594&ssl=1",
+     "reason": "photo is the logo"
+    }
+   ]
+  },
+  "https://www.gcdowntown.com/": {
+   "host": "gcdowntown.com",
+   "brand": "gcdowntown.com",
+   "fetched_at": "2026-12-11T18:43:31.632Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.gcdowntown.com/wp-content/uploads/2022/08/logo.png",
+    "page_url": "https://www.gcdowntown.com/",
+    "fetched_at": "2026-12-11T18:43:36.841Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 59,
+    "src_width": 852,
+    "src_height": 262,
+    "bytes": 7002,
+    "sha": "0f55b16fde0fb5757ac7357e83304fbf66c7f65d023dda05e8e1856289730a2e",
+    "file": "0f55b16fde0f.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.gcdowntown.com/wp-content/uploads/2023/10/product.png",
+    "page_url": "https://www.gcdowntown.com/",
+    "fetched_at": "2026-12-11T18:43:40.007Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 536,
+    "height": 808,
+    "src_width": 536,
+    "src_height": 808,
+    "bytes": 53972,
+    "sha": "e4f43663b0c8b6b0abceb9348913232fd07dc4f85fe43c134b71a35a82b705c8",
+    "file": "e4f43663b0c8.webp",
+    "thumb": "t/e4f43663b0c8.webp"
+   },
+   "rejected": []
+  },
+  "https://www.getcraver.com/apps/fairgrounds/": {
+   "host": "getcraver.com",
+   "brand": "getcraver.com",
+   "fetched_at": "2026-12-11T18:43:37.560Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.getcraver.com/wp-content/uploads/2025/05/Craver_Logo_colour_horizontal-1.png",
+     "reason": "same picture under different brands"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.getcraver.com/wp-content/uploads/2025/05/OG-Image.jpg",
+     "reason": "same picture under different brands"
+    }
+   ]
+  },
+  "https://www.good4lifemarkets.com/taylorsville": {
+   "host": "good4lifemarkets.com",
+   "brand": "good4lifemarkets.com",
+   "fetched_at": "2026-12-11T18:43:44.268Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://img1.wsimg.com/isteam/ip/eb4b653e-5b82-473e-b877-c37ca86b9efa/blob-50cfae6.png/:/rs=w:180,h:180,m",
+    "page_url": "https://www.good4lifemarkets.com/taylorsville",
+    "fetched_at": "2026-12-11T18:43:44.641Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 12488,
+    "sha": "915a906004127ed95e889e10bdab1497fa429b5b93c194cde523522aea3c1e4b",
+    "file": "915a90600412.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://media.gettyimages.com/id/1363446167/video/abstract-of-nature-background.jpg?b=1&s=640x640&k=20&c=U2YgURZkNLY39yoGsH9FMGql5HQ1t6p7SLZXGNVQ1qk=",
+     "reason": "banned or stock host"
+    }
+   ]
+  },
+  "https://www.grandcentralmarket.com/": {
+   "host": "grandcentralmarket.com",
+   "brand": "grandcentralmarket.com",
+   "fetched_at": "2026-12-11T18:43:44.641Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.gibsonmill.com/": {
+   "host": "gibsonmill.com",
+   "brand": "gibsonmill.com",
+   "fetched_at": "2026-12-11T18:43:40.007Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/77c73e_16d497b9f28a42e6aeef8aacf505b8f1%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/77c73e_16d497b9f28a42e6aeef8aacf505b8f1%7Emv2.jpg",
+    "page_url": "https://www.gibsonmill.com/",
+    "fetched_at": "2026-12-11T18:43:40.218Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 5068,
+    "sha": "c2560826aa3a0647363d0ea7f20b3f10caeefc27b8fd95cd3dd319f79c7e1709",
+    "file": "c2560826aa3a.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/11062b_0378bbfd746c4ba6977d8fc1b17364ed~mv2.jpg/v1/fill/w_147,h_95,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Tacos%20With%20Sides.jpg",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/77c73e_40b9487e1bd54e409eed411d7e3d209b~mv2.jpg/v1/fill/w_138,h_92,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/MAY25-The-Depot_A-Collection-of-Various-Antiques-with-Customers__TimRobison-768x512.jpg",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.franklincountyfarmersmarket.org/": {
+   "host": "franklincountyfarmersmarket.org",
+   "brand": "franklincountyfarmersmarket.org",
+   "fetched_at": "2026-12-11T18:43:20.388Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/57b4fd22d1758e84f3ef0ce4/1500929777303-3NI6BXGBYLEGO9YVM7ON/FarmersMarket_2017Logo.png?format=1500w",
+    "page_url": "https://www.franklincountyfarmersmarket.org/",
+    "fetched_at": "2026-12-11T18:43:25.519Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 164,
+    "src_width": 1390,
+    "src_height": 1184,
+    "bytes": 11636,
+    "sha": "7cd65b179296f3f5df560bfd84b789653f77e33b4512a5bd4b2bd032dee15516",
+    "file": "7cd65b179296.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/57b4fd22d1758e84f3ef0ce4/b29ea3de-f5c7-4ddf-b7cd-941d2f1cabd2/Location+of+the+203+Holmes+St+Market+Pavilion+with+respect+to+the+404+Wilkinson+Blvd+Pavilion+%283%29.jpg?format=2500w",
+    "page_url": "https://www.franklincountyfarmersmarket.org/",
+    "fetched_at": "2026-12-11T18:43:46.701Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 448,
+    "src_width": 2500,
+    "src_height": 2000,
+    "bytes": 34896,
+    "sha": "2b9f149891addf4ebd1bab14a9558a4946270f8e61112f7538edcff61b0c1d45",
+    "file": "2b9f149891ad.webp",
+    "thumb": "t/2b9f149891ad.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/57b4fd22d1758e84f3ef0ce4/t/59765ef1f7e0ab45006f7afa/1500929793041/FarmersMarket_2017Logo.png?format=1500w",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/57b4fd22d1758e84f3ef0ce4/t/59765ef1f7e0ab45006f7afa/1797006226385/",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.greeleydowntown.com/": {
+   "host": "greeleydowntown.com",
+   "brand": "greeleydowntown.com",
+   "fetched_at": "2026-12-11T18:43:46.701Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/301e1d_5ce95f7eaf954e7ea33848c16fc6db37%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/301e1d_5ce95f7eaf954e7ea33848c16fc6db37%7Emv2.png",
+    "page_url": "https://www.greeleydowntown.com/",
+    "fetched_at": "2026-12-11T18:43:49.722Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 3602,
+    "sha": "952bb55b01d6e2ed95c16f9a338bc2acbdc41134640d7f5fafb3a5de1c45c964",
+    "file": "952bb55b01d6.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://static.wixstatic.com/media/301e1d_7774507ff08742cd88d91bdb8ad465d4%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/301e1d_7774507ff08742cd88d91bdb8ad465d4%7Emv2.jpg",
+    "page_url": "https://www.greeleydowntown.com/",
+    "fetched_at": "2026-12-11T18:43:52.839Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 409,
+    "src_width": 1200,
+    "src_height": 876,
+    "bytes": 56990,
+    "sha": "e871a8938af5c14ce67d6513b54fdafad3232c141e9af17cd493e3651ba68b66",
+    "file": "e871a8938af5.webp",
+    "thumb": "t/e871a8938af5.webp"
+   },
+   "rejected": []
+  },
+  "https://www.greatneighborhoods.org/covington-farmers-market/": {
+   "host": "greatneighborhoods.org",
+   "brand": "greatneighborhoods.org",
+   "fetched_at": "2026-12-11T18:43:46.694Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.greatneighborhoods.org/wp-content/uploads/fbrfg/apple-touch-icon-180x180.png?v=A00BjNwW4x",
+    "page_url": "https://www.greatneighborhoods.org/covington-farmers-market/",
+    "fetched_at": "2026-12-11T18:43:51.987Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 1724,
+    "sha": "2487cd52e7e892a01408f06478367accfb21ece164f475b81e95e8af601b7bf9",
+    "file": "2487cd52e7e8.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.greatneighborhoods.org/wp-content/uploads/2025/05/CFM-Outdoor-Location-Map-Updated.png",
+    "page_url": "https://www.greatneighborhoods.org/covington-farmers-market/",
+    "fetched_at": "2026-12-11T18:43:55.167Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 469,
+    "src_width": 940,
+    "src_height": 788,
+    "bytes": 26854,
+    "sha": "693de9bc98cb32c1a4f006aeb89085cb6589522decd92026fba4dd338a48e7d1",
+    "file": "693de9bc98cb.webp",
+    "thumb": "t/693de9bc98cb.webp"
+   },
+   "rejected": []
+  },
+  "https://www.fultonstreetmarket.org/": {
+   "host": "fultonstreetmarket.org",
+   "brand": "fultonstreetmarket.org",
+   "fetched_at": "2026-12-11T18:43:28.638Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/636be7b7f91c7f7f8d051cf2/d1a90219-0567-4d26-adbf-1ced6d47a934/GrandRapidsMICOC_8761_Grand+Rapids+-Member-+Logo.png?format=2500w",
+    "page_url": "https://www.fultonstreetmarket.org/",
+    "fetched_at": "2026-12-11T18:43:49.643Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 1500,
+    "src_height": 1500,
+    "bytes": 6350,
+    "sha": "823cda23f9f785c71a7f4f944b27d33d3e952b020499b2b0b06e654bde7a9919",
+    "file": "823cda23f9f7.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/636be7b7f91c7f7f8d051cf2/51db22e5-55c9-49c5-9e44-7080af903c89/DSC04737.JPG?format=2500w",
+    "page_url": "https://www.fultonstreetmarket.org/",
+    "fetched_at": "2026-12-11T18:43:57.190Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 840,
+    "src_width": 2500,
+    "src_height": 3750,
+    "bytes": 51308,
+    "sha": "f552c23492075e9a9ab5b28006c77ee4e65f542a4da6646b07711648767792ae",
+    "file": "f552c2349207.webp",
+    "thumb": "t/f552c2349207.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/636be7b7f91c7f7f8d051cf2/a1425c0e-6e96-4391-a181-84ba7261793f/FSM-Wordmark-Stack-White.png?format=1500w",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://images.squarespace-cdn.com/content/v1/636be7b7f91c7f7f8d051cf2/2b8354e2-7d64-445d-8d59-8366c98e10d9/FSM-Logo%2BTagline1-White.png?format=2500w",
+     "reason": "flat colour"
+    }
+   ]
+  },
+  "https://www.greshamfarmersmarket.com/": {
+   "host": "greshamfarmersmarket.com",
+   "brand": "greshamfarmersmarket.com",
+   "fetched_at": "2026-12-11T18:43:52.839Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/b76802_b77eae02071849c496a310f9c8aa3596%7Emv2.jpg/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/b76802_b77eae02071849c496a310f9c8aa3596%7Emv2.jpg",
+    "page_url": "https://www.greshamfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:43:56.029Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 16574,
+    "sha": "6d0b371f1fbf9ba28889cdf99ccf0a5b2b0e088f7eda0f8b36c7f0ea6ba12587",
+    "file": "6d0b371f1fbf.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://static.wixstatic.com/media/b76802_28bc9e1bc29d4208bd2b1b2f296b4c06%7Emv2_d_2448_2448_s_4_2.jpg/v1/fit/w_2500,h_1330,al_c/b76802_28bc9e1bc29d4208bd2b1b2f296b4c06%7Emv2_d_2448_2448_s_4_2.jpg",
+    "page_url": "https://www.greshamfarmersmarket.com/",
+    "fetched_at": "2026-12-11T18:43:59.153Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1330,
+    "src_height": 1330,
+    "bytes": 70942,
+    "sha": "0706b12bac5b896e51986b7939ead7d55a03ebd559285568b61e363e5559b652",
+    "file": "0706b12bac5b.webp",
+    "thumb": "t/0706b12bac5b.webp"
+   },
+   "rejected": []
+  },
+  "https://www.groucommunity.com/": {
+   "host": "groucommunity.com",
+   "brand": "groucommunity.com",
+   "fetched_at": "2026-12-11T18:43:59.153Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.groucommunity.com/img/logo-espresso.png",
+    "page_url": "https://www.groucommunity.com/",
+    "fetched_at": "2026-12-11T18:44:03.840Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 61,
+    "src_width": 3445,
+    "src_height": 1095,
+    "bytes": 4740,
+    "sha": "b6b2b3a3532b1a938967909eb9fa9c122042d739611735ec06acc4417a3d998d",
+    "file": "b6b2b3a3532b.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.groucommunity.com/img/og/home-spread.jpg",
+    "page_url": "https://www.groucommunity.com/",
+    "fetched_at": "2026-12-11T18:44:06.987Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 294,
+    "src_width": 1200,
+    "src_height": 630,
+    "bytes": 26400,
+    "sha": "2ea7504468159036db49a579ebbe30d75524aadc26970f109009c0132c8ab16e",
+    "file": "2ea750446815.webp",
+    "thumb": "t/2ea750446815.webp"
+   },
+   "rejected": []
+  },
+  "https://www.gritcollab.com/": {
+   "host": "gritcollab.com",
+   "brand": "gritcollab.com",
+   "fetched_at": "2026-12-11T18:43:57.190Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/86cebe_845869b9f79946e5980f64d60fd17046%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/86cebe_845869b9f79946e5980f64d60fd17046%7Emv2.png",
+    "page_url": "https://www.gritcollab.com/",
+    "fetched_at": "2026-12-11T18:44:02.303Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2454,
+    "sha": "2345efb0127b0f064b30cecd0b4a91578e5be0b46b8bf42b0cabd53ece734ed7",
+    "file": "2345efb0127b.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://static.wixstatic.com/media/a9e406_46f71ed141a4420982108059821bcbec~mv2.jpg/v1/fit/w_804,h_536,q_90,enc_avif,quality_auto/a9e406_46f71ed141a4420982108059821bcbec~mv2.jpg",
+    "page_url": "https://www.gritcollab.com/",
+    "fetched_at": "2026-12-11T18:44:08.892Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 804,
+    "src_height": 535,
+    "bytes": 17904,
+    "sha": "56e26d4a2a6480efbf2eb9cee7413e906f4e510c4c8e603d2c08fdfccd762717",
+    "file": "56e26d4a2a64.webp",
+    "thumb": "t/56e26d4a2a64.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/86cebe_845869b9f79946e5980f64d60fd17046~mv2.png",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.gravelandgrind.com/": {
+   "host": "gravelandgrind.com",
+   "brand": "gravelandgrind.com",
+   "fetched_at": "2026-12-11T18:43:45.248Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5e9e3f99a252394abd1b2a2b/1620132170309-KD6JFS3BN9TW7HIH4HFG/Logo+bitmap+4-4-21.png?format=1500w",
+    "page_url": "https://www.gravelandgrind.com/",
+    "fetched_at": "2026-12-11T18:43:52.651Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 61,
+    "src_width": 403,
+    "src_height": 127,
+    "bytes": 7366,
+    "sha": "6ac9001d4a57329944725fcac7353170a0a2ce6fc1b4b4670e4ba100b62a59a1",
+    "file": "6ac9001d4a57.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5e9e3f99a252394abd1b2a2b/43225c5a-9dc1-4856-ad3b-c03ef36be530/bike+path+shirt.jpeg?format=2500w",
+    "page_url": "https://www.gravelandgrind.com/",
+    "fetched_at": "2026-12-11T18:44:12.232Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 747,
+    "src_width": 2500,
+    "src_height": 3333,
+    "bytes": 42220,
+    "sha": "632df6b2d7af2e5cf104626bc7617736d0e8f609550fc03d044b4905e5bc1aee",
+    "file": "632df6b2d7af.webp",
+    "thumb": "t/632df6b2d7af.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/5e9e3f99a252394abd1b2a2b/t/60b1c5c3fd010268532a8545/1622263237417/Logo%252Bbitmap%252B4-4-21.jpg?format=1500w",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/5e9e3f99a252394abd1b2a2b/t/6091414a6631896e21611298/1794148372855/",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.greylinestation.com/": {
+   "host": "greylinestation.com",
+   "brand": "greylinestation.com",
+   "fetched_at": "2026-12-11T18:43:55.167Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5f9847e4fb11d672fcf817c7/1603816973019-RQTAGS1M7APAHTKGCHRD/Greyline+Logo.png?format=1500w",
+    "page_url": "https://www.greylinestation.com/",
+    "fetched_at": "2026-12-11T18:44:02.981Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 58,
+    "src_width": 1500,
+    "src_height": 457,
+    "bytes": 5874,
+    "sha": "d949bfe1028bb2b53fc2180612041afed1488e834d2089d3f9f57a361780e5ea",
+    "file": "d949bfe1028b.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5f9847e4fb11d672fcf817c7/ada267b2-74b4-4dbd-b0f3-9111098ce440/DSC00693.jpg?format=2500w",
+    "page_url": "https://www.greylinestation.com/",
+    "fetched_at": "2026-12-11T18:44:19.320Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 24522,
+    "sha": "4f1282de551dc0291760f11859479991ce90ba3160722ea03edb452cc8ca6e96",
+    "file": "4f1282de551d.webp",
+    "thumb": "t/4f1282de551d.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/5f9847e4fb11d672fcf817c7/t/5f984e0ceb5d797fd21ce530/1603816979490/Greyline+Logo.png?format=1500w",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/5f9847e4fb11d672fcf817c7/t/5f984e0ceb5d797fd21ce530/1779120155704/",
+     "reason": "looks like a logo"
     }
    ]
   }
@@ -111331,7 +114393,7 @@
   "sacpearls": "http://www.pearlsboba.com/apply",
   "qatra.coffee": "http://www.qatracoffee.com/",
   "redarrowcoffee": "http://www.redarrowcoffee.com/parties",
-  "rootsplantsandcoffee": "http://www.rootsplantsandcoffeehop.com/",
+  "rootsplantsandcoffee": "https://form.jotform.com/263427166019054",
   "taitealincoln": "http://www.nhathuyllc.com/",
   "nili.nyc": "http://www.nilibk.com/",
   "saxbys": "http://www.saxbyscoffee.com/store/category/gift-shop",
@@ -111392,7 +114454,7 @@
   "blackhillsfarmersmarket": "http://www.blackhillsfarmersmarket.org/",
   "bixbyknolls": "https://bixbyknollsinfo.com/",
   "bloomingtonhandmademarket": "https://bloomingtonhandmademarket.com/",
-  "birdieslattes": "https://birdieslattes.com/roadtoeagle",
+  "birdieslattes": "https://birdieslattes.com/gift-cards",
   "asalidessertscafe": "https://bit.ly/Asali_ThanksgivingPreorders",
   "downtownboulder": "https://boulderdowntown.com/",
   "bluehousebakerybryantar": "https://bluehousebakery.com/",
@@ -111423,7 +114485,7 @@
   "rinightmarket": "http://www.rinightmarket.com/",
   "missoulapeoplesmarket": "http://www.missoulapeoplesmarket.org/",
   "queencreekfamily": "http://www.queencreekfamilymarket.com/",
-  "thefactoryfarmersmarket": "https://bit.ly/49sKaIM",
+  "thefactoryfarmersmarket": "https://www.factoryfarmersmarket.com/",
   "houseof.nagomi": "http://www.thenagomi.com/",
   "butternotescafe": "https://butternotescafe.com/tickets",
   "warwickmall": "http://www.warwickmall.com/retailershiring",
@@ -111937,7 +114999,91 @@
   "deckedoutdet": "https://www.deckedoutdetroit.com/",
   "discovergilbert": "https://www.discovergilbert.com/",
   "deviajuicebar": "https://www.deviajuicebar.com/careers",
-  "depot.park": "https://www.depotpark.org/"
+  "depot.park": "https://www.depotpark.org/",
+  "omgtea": "http://www.omgtea.com/",
+  "salusalomarket": "http://salusalo.webflow.io/",
+  "casamastudio": "http://casamahome.com/book-appointment",
+  "the__kue": "http://www.thekue757.com/",
+  "onyxcoffeelab": "https://gleam.io/zBwuS/eat-with-us-an-onyx-giveaway",
+  "ceremonymatcha": "https://ceremonymatcha.com/",
+  "hs.wellness.studio": "https://tix.africa/discover/hs-wellness-retreat",
+  "blankstreet": "https://www.blankstreet.com/en-US/thesleeve",
+  "discoverygreen": "https://www.discoverygreen.com/",
+  "discoverstcharlesmo": "https://www.discoverstcharles.com/",
+  "ohchamatcha.kl": "https://ohchamatcha.com/products/the-merry-matcha-gift-box-%F0%9F%8E%80",
+  "downtownakronpartnership": "https://www.downtownakron.com/",
+  "downtown_cs": "https://www.downtowncs.com/",
+  "downtowndcholidaymarket": "https://www.downtowndc.org/holiday-market/",
+  "downtowneauclaire": "https://www.downtowneauclaire.org/",
+  "downtowncantonpartnership": "https://www.downtowncanton.com/",
+  "downtownfoco": "https://www.downtownfortcollins.com/",
+  "downtownfresno": "https://www.downtownfresno.org/",
+  "dwntwneug": "https://www.downtowneugene.com/",
+  "themarketonkern": "https://www.downtownfresno.org/things-to-do/market-on-kern",
+  "downtownevansvilleindiana": "https://www.downtownevansville.com/",
+  "joplinempiremarket": "https://www.downtownjoplin.com/",
+  "downtownjacksontn": "https://www.downtownjacksontn.com/",
+  "owndowntownlongmont": "https://www.downtownlongmont.com/",
+  "downtowngrowers": "https://www.downtowngrowers.org/",
+  "downtownkirkwood": "https://www.downtownkirkwood.com/",
+  "downtownknox": "https://www.downtownknoxville.org/",
+  "downtownmesa": "https://www.downtownmesa.com/",
+  "downtown_mobile": "https://www.downtownmobile.org/",
+  "downtown_naperville": "https://www.downtownnaperville.com/",
+  "mainstreetlorain": "https://www.downtownlorain.com/",
+  "downtownrochestermn": "https://www.downtownrochestermn.com/",
+  "downtownokc": "https://www.downtownokc.com/",
+  "downtownrswy": "https://www.downtownrs.com/",
+  "downtownop": "https://www.downtownop.org/",
+  "downtownsalisburymd": "https://www.downtownsby.com/",
+  "downtownsac": "https://www.downtownsac.org/",
+  "dtown_loveland": "https://www.downtownloveland.org/",
+  "downtownrogersfarmersmarket": "https://www.downtownrogersfarmersmarket.com/",
+  "dtsouthbend": "https://www.downtownsouthbend.com/",
+  "downtownstockton": "https://www.downtownstockton.org/",
+  "downtownslc": "https://www.downtownslc.org/",
+  "downtownspi_inc": "https://www.downtownspringfield.org/",
+  "downtowntempe": "https://www.downtowntempe.com/",
+  "dungeons.n.drafts.phl": "https://www.dungeonsndrafts.com/",
+  "downtownwestbrook": "https://www.downtownwestbrook.com/",
+  "dtfarmersmarket": "https://www.dsmpartnership.com/desmoinesfarmersmarket",
+  "eastafricancoffeehouse": "https://www.eastafricancoffeehouse.com/location",
+  "downtownwinstonsalem": "https://www.downtownws.com/",
+  "edmond_farmers_market": "https://www.edmondok.gov/365/farmers-market",
+  "eriedowntown": "https://www.eriedowntown.com/",
+  "ekibenbaltimore": "https://www.ekibenbaltimore.com/",
+  "eudorabrewingcompany": "https://www.eudorabrewing.com/",
+  "fallsparkfarmersmarket": "https://www.fallsparkfarmersmarket.com/",
+  "essexartcenter": "https://www.essexartcenter.org/",
+  "farmfreshri": "https://www.farmfreshri.org/",
+  "fentonnc": "https://www.fentonnc.com/",
+  "fayettevillefarmersmarket": "https://www.fayettevillefarmersmarket.org/",
+  "ferrybuilding": "https://www.ferrybuildingmarketplace.com/",
+  "seamarket_fdrpark": "https://www.fdrseamarket.com/",
+  "firetruckerbrewery": "https://www.firetrucker.com/",
+  "mplscraftmkt": "https://www.fieldandfestival.com/",
+  "flintfarmersmarket": "https://www.flintfarmersmarket.com/",
+  "fortworthstockyards": "https://www.fortworthstockyards.org/",
+  "fishersartscouncil": "https://www.fishersartscouncil.org/",
+  "forgottenstarbrewing": "https://www.forgottenstarbrewing.com/",
+  "fmbrewing": "https://www.fmbrewing.com/",
+  "freighthousefarmersmarket": "https://www.freighthousefarmersmarket.com/",
+  "fremontsundaymarket": "https://www.fremontmarket.com/",
+  "gardenattheflea": "https://www.gardenattheflea.com/",
+  "gcdowntown_vision": "https://www.gcdowntown.com/",
+  "ourfairgrounds": "https://www.getcraver.com/apps/fairgrounds/",
+  "taylorsville.farmersmarket": "https://www.good4lifemarkets.com/taylorsville",
+  "grandcentralmarketla": "https://www.grandcentralmarket.com/",
+  "gibsonmillconcord": "https://www.gibsonmill.com/",
+  "franklincountyfarmersmarket": "https://www.franklincountyfarmersmarket.org/",
+  "downtowngreeley": "https://www.greeleydowntown.com/",
+  "covingtonfarmersmarket": "https://www.greatneighborhoods.org/covington-farmers-market/",
+  "fultonstmarket": "https://www.fultonstreetmarket.org/",
+  "greshamfarmersmarket": "https://www.greshamfarmersmarket.com/",
+  "groucoffee": "https://www.groucommunity.com/",
+  "gritcollab": "https://www.gritcollab.com/",
+  "gravelandgrind": "https://www.gravelandgrind.com/",
+  "greylinestation": "https://www.greylinestation.com/"
  },
  "defaults": {
   "logo:c9f6881b2cbb0d5945e80f686aa5904d8f6249903818dc8a2828e1955598b367": [
@@ -112119,7 +115265,15 @@
   "photo:9cde80f335173ea7368b4074131e6fea7c3cd4ca3fdc5730b61dd06988146fc9": [
    "a.co",
    "amazon.com"
+  ],
+  "logo:1ea5f5682be127775dfa8d378c610c7ae3c7fb990d51cf075074f122183989ab": [
+   "craverapp.com",
+   "getcraver.com"
+  ],
+  "photo:71a3933bbdcf1edb42b74767a964fcb93aea46e8e26b7196484071223997168e": [
+   "craverapp.com",
+   "getcraver.com"
   ]
  },
- "generated": "2026-12-10T19:13:05.893Z"
+ "generated": "2026-12-11T18:44:20.188Z"
 }

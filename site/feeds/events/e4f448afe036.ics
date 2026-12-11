@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lakenonaevents pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e4f448afe036@matchamap-cu7.pages.dev
+DTSTAMP:20261211T182013Z
+LAST-MODIFIED:20261211T154902Z
+DTSTART:20261211T220000Z
+DTEND:20261212T010000Z
+SUMMARY:Lakenonaevents matcha pop-up at The Northlake Farmers Market
+LOCATION:Orlando\, FL
+DESCRIPTION:friday plans? grab your bestie and come get matcha with us\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/e4f448afe036/
+URL:https://matchamap.app/e/e4f448afe036/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
