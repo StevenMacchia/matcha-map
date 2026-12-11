@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caffeine Depot pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f8e92ba8bd54@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261213T190000Z
+DTEND:20261214T020000Z
+SUMMARY:Caffeine Depot at Winter Wonder
+LOCATION:South Hall\, 435 S. Market Street\, San Francisco\, CA
+DESCRIPTION:Made's Winter Wonder market in South Hall. Visit the booth for 
+ exclusive merch\, with every purchase supporting the brand's permanent sto
+ re build for 2027. New winter drinks will also be available.\nMenu: banana
+  tiramisu\, einspanner\, vanilla\, blueberry\, salted caramel\, latte\, ch
+ ocolate\, strawberry\nLikely\, not fully confirmed.\nMore: https://matcham
+ ap.app/e/f8e92ba8bd54/
+URL:https://matchamap.app/e/f8e92ba8bd54/
+GEO:37.750162;-122.443282
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

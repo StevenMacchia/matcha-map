@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Slushyyyy pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:459b260a6ba3@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T094902Z
+DTSTART:20261211T140000Z
+DTEND:20261211T160000Z
+SUMMARY:Matcha Slushyyyy pop-up at Birdie's
+LOCATION:Birdie's\, 1300 S Telegraph Rd\, Dearborn\, MI
+DESCRIPTION:Another POP-UP coming your way\nMenu: honey cloud\, raspberry\,
+  dirty matcha\nLikely\, not fully confirmed.\nMore: https://matchamap.app/
+ e/459b260a6ba3/
+URL:https://matchamap.app/e/459b260a6ba3/
+GEO:42.297007;-83.271244
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

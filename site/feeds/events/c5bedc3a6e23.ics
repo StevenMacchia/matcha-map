@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PotteryChicago pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c5bedc3a6e23@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T114902Z
+DTSTART:20261223T170000Z
+DTEND:20261223T190000Z
+SUMMARY:PotteryChicago pop-up at Pick Up By
+LOCATION:Chicago\, IL
+DESCRIPTION:Chicago keeps this time of year busy. Holidays\, travel\, and e
+ verything in between\, but don’t worry\, there’s always room for potte
+ ry.\nMenu: matcha bowl\, garlic grater bowl\, pet bowl\, lemon juicer\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/c5bedc3a6e23/
+URL:https://matchamap.app/e/c5bedc3a6e23/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"tenzo-matcha","upcoming":[{"id":"5780250f8f13","day":"Saturday, Dec 12","time":"11 AM–5 PM","place":"GATHER, New York","url":"/e/5780250f8f13/","map":"/?event=5780250f8f13"}],"drinks":[],"price":null,"story":"Matcha brand; one dated giveaway pop-up seen."});

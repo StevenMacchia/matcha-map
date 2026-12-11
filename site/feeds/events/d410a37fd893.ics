@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:nami matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d410a37fd893@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T094902Z
+DTSTART:20261212T180000Z
+DTEND:20261213T000000Z
+SUMMARY:nami matcha pop-up
+LOCATION:Mount Prospect\, IL
+DESCRIPTION:a very comforting banana brulee matcha from fleurwpg ft. namima
+ tcha (use code: “Czeska15”\nMenu: mango sago\, banana brulee\, sea sal
+ t maple\, whipped cookie butter\, sugar cookie\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/d410
+ a37fd893/
+URL:https://matchamap.app/e/d410a37fd893/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

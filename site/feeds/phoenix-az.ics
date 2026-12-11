@@ -7,8 +7,40 @@ X-WR-CALNAME:Matcha Map: Phoenix\, AZ
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:d91b799ad822@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261211T230000Z
+DTEND:20261212T020000Z
+SUMMARY:Merry Matcha Bowl Workshop
+LOCATION:Songbird Coffee & Tea House\, 812 N 3rd St\, Phoenix\, AZ
+DESCRIPTION:Join us for a Merry Matcha Bowls workshop with fruitbatceramics
+ .\nMenu: matcha bowl\nPrice: $65\nMore: https://matchamap.app/e/d91b799ad8
+ 22/
+URL:https://matchamap.app/e/d91b799ad822/
+GEO:33.457024;-112.070282
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:6d069e21ef90@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261212T170000Z
+DTEND:20261212T210000Z
+SUMMARY:Gouter Goods Birthday Bash
+LOCATION:Goûter Goods Studio\, 2027 E Sheridan St\, Phoenix\, AZ
+DESCRIPTION:Goûter Goods hosts its birthday celebration at the vintage stu
+ dio during the final Second(hand) Saturdays there.\nLikely\, not fully con
+ firmed.\nMore: https://matchamap.app/e/6d069e21ef90/
+URL:https://matchamap.app/e/6d069e21ef90/
+GEO:33.474572;-112.037786
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:f3e1a64173bd@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
+DTSTAMP:20261211T132941Z
 LAST-MODIFIED:20261205T194901Z
 DTSTART:20261213T170000Z
 DTEND:20261213T210000Z
@@ -24,7 +56,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:737927f5d5ed@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
+DTSTAMP:20261211T132941Z
 LAST-MODIFIED:20261205T194901Z
 DTSTART:20261215T170000Z
 DTEND:20261215T210000Z
@@ -40,8 +72,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7334e9d00fc2@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T104902Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T114902Z
 DTSTART:20261216T003000Z
 DTEND:20261216T023000Z
 SUMMARY:PIP coffee+clay pop-up
@@ -51,6 +83,23 @@ DESCRIPTION:Chandler! Are you ready for another craft collective? This time
  pe for more info\nDetails not confirmed yet. Check the brand's post before
   you go.\nMore: https://matchamap.app/e/7334e9d00fc2/
 URL:https://matchamap.app/e/7334e9d00fc2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:501c80a52453@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T114902Z
+DTSTART:20261231T010000Z
+DTEND:20261231T030000Z
+SUMMARY:PIP coffee+clay pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:Craft Collective is coming back to Phoenix And this time we are
+  creating new years resolutions through mood boards and art cards Come cra
+ ft with us and enjoy a fun night out and some delicious drinks\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/501c80a52453/
+URL:https://matchamap.app/e/501c80a52453/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

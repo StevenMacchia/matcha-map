@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Groun Ded pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fecd8e57e7ba@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T064902Z
+DTSTART:20261213T150000Z
+DTEND:20261213T190000Z
+SUMMARY:Groun Ded pop-up at Grounded As
+LOCATION:Washington\, DC
+DESCRIPTION:December at Grounded\nDetails not confirmed yet. Check the bran
+ d's post before you go.\nMore: https://matchamap.app/e/fecd8e57e7ba/
+URL:https://matchamap.app/e/fecd8e57e7ba/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Joon (Persian matcha and coffee) pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ad346b868f03@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Joon (Persian matcha and coffee) pop-up at Joon
+LOCATION:Miami\, FL
+DESCRIPTION:West Kendall\, you made our Saturday We spent the morning pouri
+ ng matcha and moka\, meeting new faces\, and hearing “wait\, can I try y
+ ours?” across the cart.\nMenu: cookie\nPrice: $15\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /ad346b868f03/
+URL:https://matchamap.app/e/ad346b868f03/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

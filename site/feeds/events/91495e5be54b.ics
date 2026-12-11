@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Luxury Salon Suites pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:91495e5be54b@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T094902Z
+DTSTART:20261212T170000Z
+DTEND:20261212T200000Z
+SUMMARY:Luxury Salon Suites matcha pop-up
+LOCATION:150 W. Main Street Suite 400\, Richardson\, TX
+DESCRIPTION:gachomatcha will be at labri_salons_wellness this Saturday 11-2
+ !!!! I know I’ll be getting two lychee matchas\, but they also have othe
+ r flavors too\nMenu: lychee\nMore: https://matchamap.app/e/91495e5be54b/
+URL:https://matchamap.app/e/91495e5be54b/
+GEO:32.950751;-96.731800
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

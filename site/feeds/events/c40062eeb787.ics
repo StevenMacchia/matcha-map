@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:VINTAGE VINTAGE VINTAGE pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c40062eeb787@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T014902Z
+DTSTART:20261212T170000Z
+DTEND:20261213T000000Z
+SUMMARY:VINTAGE VINTAGE VINTAGE pop-up at Vintage Vintage Vintage
+LOCATION:1348 4th St\, Washington\, DC
+DESCRIPTION:kaylacurated will be popping up at Vintage Vintage Vintage on S
+ aturday\, December 12th from 12pm - 7pm! Be sure to stop by and shop from 
+ their collection of handmade ceramics!!!\nLikely\, not fully confirmed.\nM
+ ore: https://matchamap.app/e/c40062eeb787/
+URL:https://matchamap.app/e/c40062eeb787/
+GEO:38.910063;-76.998807
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

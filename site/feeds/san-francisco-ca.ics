@@ -7,33 +7,16 @@ X-WR-CALNAME:Matcha Map: San Francisco\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:b0b1ade3a91a@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T184259Z
-DTSTART:20261210T170000Z
-DTEND:20261210T220000Z
-SUMMARY:Regional Farmers Market
-LOCATION:San Francisco\, CA
-DESCRIPTION:Regional Farmers Market hosts Caffeine Depot's pop-up from 9AM-
- 2PM. Caffeine Depot serves drinks at the market\, including its new winter
-  drinks.\nDetails not confirmed yet. Check the brand's post before you go.
- \nMore: https://matchamap.app/e/b0b1ade3a91a/
-URL:https://matchamap.app/e/b0b1ade3a91a/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:b0104c732fac@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T184259Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
 DTSTART:20261212T190000Z
 DTEND:20261213T020000Z
 SUMMARY:Winter Wonder by S.J.Made
 LOCATION:South Hall\, 435 S. Market Street\, San Francisco\, CA
 DESCRIPTION:Made takes place in South Hall at 435 S. Market Street in San J
- ose. The event runs Dec 12-13. Caffeine Depot hosts a drink pop-up during 
- the 11AM-6PM event\, with its new winter drinks available.\nLikely\, not f
- ully confirmed.\nMore: https://matchamap.app/e/b0104c732fac/
+ ose. The event runs Dec 12-13.\nLikely\, not fully confirmed.\nMore: https
+ ://matchamap.app/e/b0104c732fac/
 URL:https://matchamap.app/e/b0104c732fac/
 GEO:37.750162;-122.443282
 STATUS:CONFIRMED
@@ -41,8 +24,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f1800ac32d25@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T184259Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
 DTSTART:20261212T200000Z
 DTEND:20261212T223000Z
 SUMMARY:Matcha Social Hour
@@ -54,9 +37,28 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:f8e92ba8bd54@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261213T190000Z
+DTEND:20261214T020000Z
+SUMMARY:Caffeine Depot at Winter Wonder
+LOCATION:South Hall\, 435 S. Market Street\, San Francisco\, CA
+DESCRIPTION:Made's Winter Wonder market in South Hall. Visit the booth for 
+ exclusive merch\, with every purchase supporting the brand's permanent sto
+ re build for 2027. New winter drinks will also be available.\nMenu: banana
+  tiramisu\, einspanner\, vanilla\, blueberry\, salted caramel\, latte\, ch
+ ocolate\, strawberry\nLikely\, not fully confirmed.\nMore: https://matcham
+ ap.app/e/f8e92ba8bd54/
+URL:https://matchamap.app/e/f8e92ba8bd54/
+GEO:37.750162;-122.443282
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:7929f818ef91@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T184259Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
 DTSTART:20261215T160000Z
 DTEND:20261215T210000Z
 SUMMARY:Kaiser Farmers Market
@@ -70,9 +72,25 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:c39ef37443de@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261217T170000Z
+DTEND:20261217T220000Z
+SUMMARY:Regional Farmers Market
+LOCATION:San Francisco\, CA
+DESCRIPTION:Regional Farmers Market hosts Caffeine Depot's pop-up from 9AM-
+ 2PM. Caffeine Depot serves drinks at the market\, including its new winter
+  drinks.\nDetails not confirmed yet. Check the brand's post before you go.
+ \nMore: https://matchamap.app/e/c39ef37443de/
+URL:https://matchamap.app/e/c39ef37443de/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:fb89096a0bde@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T184259Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
 DTSTART:20261220T190000Z
 DTEND:20261221T000000Z
 SUMMARY:Maum Holiday Market
@@ -88,8 +106,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:eb14e0db5935@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T184259Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Stonemill Matcha pop-up
@@ -103,8 +121,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e9e32b57d8ee@matchamap-cu7.pages.dev
-DTSTAMP:20261210T185253Z
-LAST-MODIFIED:20261210T154902Z
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T034902Z
 DTSTART:20261231T170000Z
 DTEND:20261231T220000Z
 SUMMARY:Jiaren Cafe: Coffee\, Boba & Events pop-up

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"camaircases","upcoming":[{"id":"076c13cf89f3","day":"Thursday, Dec 10","time":"12 PM","place":"Los Angeles, CA","url":"/e/076c13cf89f3/","map":"/?event=076c13cf89f3"}],"drinks":[],"price":null,"story":"by @camillekutz ♡ Los Angeles, California ★ x @indianolacollective drops 12/10🎄 popup @drinkatmoscoffee 12/19 💝☕️"});
+mmBrandExtra({"v":1,"brand":"camaircases","upcoming":[],"drinks":[],"price":null,"story":"by @camillekutz ♡ Los Angeles, California ★ x @indianolacollective out now🎄 popup @drinkatmoscoffee 12/19 💝☕️"});

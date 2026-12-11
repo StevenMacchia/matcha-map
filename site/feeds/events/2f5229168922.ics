@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CommonWealth Coffeehouse pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2f5229168922@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:CommonWealth Coffeehouse pop-up
+LOCATION:San Antonio\, TX
+DESCRIPTION:Cozy season in a cup.\nMenu: latte\, chocolate\, honey\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/2f5229168922/
+URL:https://matchamap.app/e/2f5229168922/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

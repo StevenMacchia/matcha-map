@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PotteryChicago pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1d19120cc6e2@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T114902Z
+DTSTART:20261223T200000Z
+DTEND:20261223T220000Z
+SUMMARY:PotteryChicago pop-up at Between And
+LOCATION:Chicago\, IL
+DESCRIPTION:Chicago keeps this time of year busy. Holidays\, travel\, and e
+ verything in between\, but don’t worry\, there’s always room for potte
+ ry.\nMenu: matcha bowl\, lemon\nDetails not confirmed yet. Check the brand
+ 's post before you go.\nMore: https://matchamap.app/e/1d19120cc6e2/
+URL:https://matchamap.app/e/1d19120cc6e2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

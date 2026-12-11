@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"bakedon8th","upcoming":[{"id":"5c2da2a1241f","day":"Friday, Dec 11","time":"8 AM–4 PM","place":"Baked on 8th, Nashville","url":"/e/5c2da2a1241f/","map":"/?event=5c2da2a1241f"}],"drinks":[],"price":null,"story":"Watch-list account whose finder lists every event it hosts; only its matcha events are kept."});

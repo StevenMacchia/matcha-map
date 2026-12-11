@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tea Loft pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b236bab0d0aa@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261213T200000Z
+DTEND:20261214T000000Z
+SUMMARY:Tea Loft Vendor Day
+LOCATION:Tea Loft\, 4214 N Mississippi Ave\, Portland\, OR
+DESCRIPTION:Tea Loft hosts a community pop-up featuring local small busines
+ ses and makers.\nMenu: brownie\, cookie\, anhbanhpdx — homemade brownies
+ \, cookiefiendpdx - cookies\nMore: https://matchamap.app/e/b236bab0d0aa/
+URL:https://matchamap.app/e/b236bab0d0aa/
+GEO:45.554150;-122.675364
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

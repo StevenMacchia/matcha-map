@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Amato pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fc5b627a4e3e@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261213T150000Z
+DTEND:20261213T220000Z
+SUMMARY:amatō at Moore Square Winterfaire
+LOCATION:Moore Square\, 201 S. Blount St\, Raleigh\, NC
+DESCRIPTION:amatō's pop-up at Moore Square Winterfaire serves Chocolate Wo
+ nderland\, a hot chocolate made with Belgian dark chocolate and finished w
+ ith house-made marshmallow fluff toasted to golden perfection.\nMenu: choc
+ olate\, latte\nMore: https://matchamap.app/e/fc5b627a4e3e/
+URL:https://matchamap.app/e/fc5b627a4e3e/
+GEO:35.758138;-78.637276
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

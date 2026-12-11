@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:whisk'd pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7c48ffea5996@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261211T160000Z
+DTEND:20261211T210000Z
+SUMMARY:Hiraya Studio Holiday Menu Drop
+LOCATION:Lorton\, VA
+DESCRIPTION:Hiraya Studio opens with a holiday menu by whisk’d\, served 1
+ 1am-4pm.\nMenu: mango cold foam\, hojicha latte\, strawberry matcha\nDetai
+ ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
+ /matchamap.app/e/7c48ffea5996/
+URL:https://matchamap.app/e/7c48ffea5996/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

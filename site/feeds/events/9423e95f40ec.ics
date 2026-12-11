@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Himori Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9423e95f40ec@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Hīmori Cafe x SnackBar Pop-Up
+LOCATION:NoriNori\, 9938 Bellaire Blvd Ste G\, Houston\, TX
+DESCRIPTION:Hīmori Cafe and SnackBar host a pop-up at NoriNori. Hīmori Ca
+ fe serves signature matcha and Vietnamese coffee\, including new holiday f
+ lavors.\nMenu: mochi\, cheesecake\nMore: https://matchamap.app/e/9423e95f4
+ 0ec/
+URL:https://matchamap.app/e/9423e95f40ec/
+GEO:29.705207;-95.555793
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

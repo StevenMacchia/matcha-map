@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:whisk'd pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2fea93d9093e@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261211T150000Z
+DTEND:20261211T190000Z
+SUMMARY:Skin Pharm Holiday Open House
+LOCATION:Skin Pharm Arlington\, 3901 Fairfax Dr Ste. 510\, Arlington\, VA
+DESCRIPTION:Skin Pharm Arlington hosts its Holiday Open House\, with whisk
+ ’d joining to serve complimentary matcha while supplies last. An RSVP li
+ nk is available through Skin Pharm.\nMore: https://matchamap.app/e/2fea93d
+ 9093e/
+URL:https://matchamap.app/e/2fea93d9093e/
+GEO:38.882872;-77.107141
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

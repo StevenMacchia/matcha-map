@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Balance Me Out pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0a979c40bef1@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261221T230000Z
+DTEND:20261222T010000Z
+SUMMARY:Balance Me Out pop-up at Balance Coffee Shop
+LOCATION:Sacramento\, CA
+DESCRIPTION:December to Remember balancecoffeeshop\nMenu: banana\, chocolat
+ e\, coconut\, croissant\, blueberry\, lemon\, cake\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ 0a979c40bef1/
+URL:https://matchamap.app/e/0a979c40bef1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

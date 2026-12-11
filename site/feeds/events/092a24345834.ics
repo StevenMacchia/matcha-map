@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Good Company pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:092a24345834@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T094902Z
+DTSTART:20261219T000000Z
+DTEND:20261219T020000Z
+SUMMARY:Good Company matcha pop-up
+LOCATION:Lubbock\, TX
+DESCRIPTION:A bonfire\, good company\, and a warm (or iced!) matcha. We’l
+ l be bringing the matcha bar to Brews & Bonfires on December 18. Hope to s
+ ee you there!\nDetails not confirmed yet. Check the brand's post before yo
+ u go.\nMore: https://matchamap.app/e/092a24345834/
+URL:https://matchamap.app/e/092a24345834/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

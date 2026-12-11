@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:books ✷ gifts ✷ gatherings pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:181f82f59c00@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261212T180000Z
+DTEND:20261212T210000Z
+SUMMARY:Conscious Cafe Pop-Up at Tall Tales
+LOCATION:Tall Tales\, 3131 Adams Ave\, San Diego\, CA
+DESCRIPTION:Conscious Cafe pops up at Tall Tales\, the bookshop and gift sh
+ op on Adams Ave\, for a cozy Saturday morning of chai and literature.\nMen
+ u: cafe's signature masala chai\, indian cold coffee\, handcrafted matcha\
+ , served alongside the shop's books\, gifts\nMore: https://matchamap.app/e
+ /181f82f59c00/
+URL:https://matchamap.app/e/181f82f59c00/
+GEO:32.763175;-117.126669
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

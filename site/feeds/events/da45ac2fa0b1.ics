@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Roots Bookstore & Market pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:da45ac2fa0b1@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T004902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Roots Bookstore & Market pop-up at Roots
+LOCATION:Roots\, Miami\, FL
+DESCRIPTION:Any chance we get to help highlight genuine talent in our own b
+ ackyard\, we’re grateful to do it. December 12th\, we’re back with Roo
+ ts Unplugged featuring one of the hottest out the crib\, bushyb__.\nDetail
+ s not confirmed yet. Check the brand's post before you go.\nMore: https://
+ matchamap.app/e/da45ac2fa0b1/
+URL:https://matchamap.app/e/da45ac2fa0b1/
+GEO:26.011610;-80.148513
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

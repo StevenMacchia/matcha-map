@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Downtown Dallas\, Inc. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2c4187c1ad3b@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Downtown Dallas\, Inc. pop-up at Main Street Garden
+LOCATION:1902 Main St\, Dallas\, TX
+DESCRIPTION:CultureMap City Rink Presented by fossil\, glides on now throug
+ h January 5! Don’t miss your opportunity to skate into some holiday magi
+ c this season!\nPrice: $9–65\nLikely\, not fully confirmed.\nMore: https
+ ://matchamap.app/e/2c4187c1ad3b/
+URL:https://matchamap.app/e/2c4187c1ad3b/
+GEO:32.781340;-96.795492
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

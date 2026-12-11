@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Lunti Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3aed2620130d@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T094902Z
+DTSTART:20261212T200000Z
+DTEND:20261212T220000Z
+SUMMARY:Lunti Matcha pop-up at Adobo Shack
+LOCATION:Vancouver\, WA
+DESCRIPTION:Bigger sips\, same price!\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/3aed2620130d/
+URL:https://matchamap.app/e/3aed2620130d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

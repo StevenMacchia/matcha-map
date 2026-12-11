@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:642e4b274fc7@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T114902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Pie pop-up at Each Stop
+LOCATION:Chicago\, IL
+DESCRIPTION:Queens' most chaotic 5K is here thriiverunclub hits Astoria thi
+ s Sat 12/12: a 5K + bar crawl from Pig Beach\, 5 stops\, a margarita at ea
+ ch\, and DJ Pipe on the truck. Grinch fits encouraged\nDetails not confirm
+ ed yet. Check the brand's post before you go.\nMore: https://matchamap.app
+ /e/642e4b274fc7/
+URL:https://matchamap.app/e/642e4b274fc7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:mystic moon  ☆  orlando art + vintage markets pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:162f2bf0b6aa@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261213T180000Z
+DTEND:20261213T220000Z
+SUMMARY:mystic moon  ☆  orlando art + vintage markets pop-up
+LOCATION:Ivanhoe Village Farmers Market\, 1300 Alden Rd\, Orlando\, FL
+DESCRIPTION:The Ivanhoe Village Farmers Market brings together local farmer
+ s selling fresh fruits\, vegetables and honey with bakers and cooks offeri
+ ng sourdough\, sweet treats\, matcha and coffee with homemade…\nMenu: ho
+ ney\nMore: https://matchamap.app/e/162f2bf0b6aa/
+URL:https://matchamap.app/e/162f2bf0b6aa/
+GEO:28.562518;-81.372121
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

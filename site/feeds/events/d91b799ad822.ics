@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Songbird Coffee  & Tea House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d91b799ad822@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261211T230000Z
+DTEND:20261212T020000Z
+SUMMARY:Merry Matcha Bowl Workshop
+LOCATION:Songbird Coffee & Tea House\, 812 N 3rd St\, Phoenix\, AZ
+DESCRIPTION:Join us for a Merry Matcha Bowls workshop with fruitbatceramics
+ .\nMenu: matcha bowl\nPrice: $65\nMore: https://matchamap.app/e/d91b799ad8
+ 22/
+URL:https://matchamap.app/e/d91b799ad822/
+GEO:33.457024;-112.070282
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

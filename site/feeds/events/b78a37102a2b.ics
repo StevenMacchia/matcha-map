@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MATCH | A pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b78a37102a2b@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261213T010000Z
+DTEND:20261213T040000Z
+SUMMARY:Find Your Match Cocktail Night
+LOCATION:MATCH-A Boystown\, 3715 N Halsted St\, Chicago\, IL
+DESCRIPTION:Find Your Match is a one-night cocktail bar takeover with a bli
+ nd-date twist\, celebrating the grand opening of MATCH-A Boystown.\nLikely
+ \, not fully confirmed.\nMore: https://matchamap.app/e/b78a37102a2b/
+URL:https://matchamap.app/e/b78a37102a2b/
+GEO:41.949617;-87.649394
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

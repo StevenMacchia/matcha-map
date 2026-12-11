@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PotteryChicago pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c7474786238d@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T114902Z
+DTSTART:20261227T170000Z
+DTEND:20261227T190000Z
+SUMMARY:PotteryChicago pop-up at Glaze The Whole Set
+LOCATION:Chicago\, IL
+DESCRIPTION:Good morning! It’s Sunday morning\, which means we’re 2 wee
+ ks away from the start of our December Matcha Lovers Pottery Course\nMenu:
+  matcha bowl\nPrice: $150\nDetails not confirmed yet. Check the brand's po
+ st before you go.\nMore: https://matchamap.app/e/c7474786238d/
+URL:https://matchamap.app/e/c7474786238d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

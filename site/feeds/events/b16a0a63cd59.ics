@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wynwood Marketplace pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b16a0a63cd59@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T130002Z
+DTSTART:20261212T150000Z
+DTEND:20261212T170000Z
+SUMMARY:Matcha & Miles Run/Walk
+LOCATION:Miami\, FL
+DESCRIPTION:5-mile walk hosted with Run Little Havana at Wynwood Marketplac
+ e\, alongside MatchaFest Miami. The run and walk start at 10AM on Saturday
+ \, December 12. Everyone is welcome.\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/b16a0a63cd59/
+URL:https://matchamap.app/e/b16a0a63cd59/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

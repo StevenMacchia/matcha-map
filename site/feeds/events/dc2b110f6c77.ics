@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Browardcountyfl pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:dc2b110f6c77@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T094902Z
+DTSTART:20261220T123000Z
+DTEND:20261220T190000Z
+SUMMARY:Browardcountyfl matcha pop-up
+LOCATION:7071 W Commercial Blvd\, Tamarac\, FL
+DESCRIPTION:you asked\, santa delivered\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/dc2b110f6c77
+ /
+URL:https://matchamap.app/e/dc2b110f6c77/
+GEO:26.193970;-80.245021
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

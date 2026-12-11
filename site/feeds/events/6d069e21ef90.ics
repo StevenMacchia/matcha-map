@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Courtneys Bakehouse pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6d069e21ef90@matchamap-cu7.pages.dev
+DTSTAMP:20261211T132941Z
+LAST-MODIFIED:20261211T132941Z
+DTSTART:20261212T170000Z
+DTEND:20261212T210000Z
+SUMMARY:Gouter Goods Birthday Bash
+LOCATION:Goûter Goods Studio\, 2027 E Sheridan St\, Phoenix\, AZ
+DESCRIPTION:Goûter Goods hosts its birthday celebration at the vintage stu
+ dio during the final Second(hand) Saturdays there.\nLikely\, not fully con
+ firmed.\nMore: https://matchamap.app/e/6d069e21ef90/
+URL:https://matchamap.app/e/6d069e21ef90/
+GEO:33.474572;-112.037786
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
