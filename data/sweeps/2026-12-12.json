@@ -90,6 +90,111 @@
     "baltimore: Equitea (Remington matcha cafe, began as a 2025 pop-up, wmar2news) has no proved Instagram handle; ma.to's Sistah's Sweets 'MELT: Dessert Collaboration' Dec 12 left out: no venue, time or matcha on the listing",
     "san-antonio: ma.to/venue/sipmiramatcha names Craftmas Wonderland (Dec 12, Berry to Bean Coffee House) and Eternal Valentine (Dec 18, Eternal Morning Coffee) with no address and no proof Mira vends; not written"
    ]
+  },
+  {
+   "at": "2026-12-12 11:27 ET",
+   "file": "2026-12-12-weekend-triangle-apply.json",
+   "metros": [
+    "triangle"
+   ],
+   "checked": 21,
+   "newAccounts": 0,
+   "candidates": 1,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 1,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "habibtea.xo"
+    ],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "harumatcha.nc"
+   ],
+   "events": [
+    {
+     "brand": "Ivory Roast Cafe",
+     "title": "Ivory Roast Cafe at Holiday Tox Experience (Clearskin & Wellness Aesthetics)",
+     "start": "2026-12-12T10:00:00-05:00",
+     "venue": "Clearskin & Wellness Aesthetics",
+     "address": "6216 Fayetteville Rd",
+     "city": "Durham",
+     "state": "NC",
+     "source_url": "https://baselocal.com/nc/durham/events/this-weekend/",
+     "quote": "10am | Holiday Tox Experience | Durham | · | 6216 Fayetteville Rd ... Ivory Roast Cafe will be on-site serving coffee and matcha drinks.",
+     "validated_by": "sweep",
+     "validated_from": "https://baselocal.com/nc/durham/events/this-weekend/",
+     "notes": "Listed under the page's 'Saturday, December 12' heading; the quoted lines themselves do not print the day. A coffee cart serving matcha at a med-spa event; no end time printed; handle not proved.",
+     "id": "4b7904593775",
+     "hold": "the quoted line does not print 2026-12-12",
+     "result": "unconfirmed",
+     "why": "the quoted line does not print 2026-12-12",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "Saikō Matcha House (Raleigh): reported popping up today, but no allowed page prints a Dec 12 or 13 date: own site lists only Nov 27-28, ma.to venue 404, Village District events and Shop Local Raleigh weekend list silent, and Graph reads the account as unreadable (personal), so the watch never sees its posts.",
+    "Moore Square Winterfaire (Dec 11-13, ~90 shops on Eventeny) and Triangle Pop-Up markets (Raleigh Iron Works Dec 12, Handcrafted Holiday Market Dec 19-20, Fenton Dec 19) publish no matcha vendor; food trucks and drink vendors are not listed.",
+    "Durham: Durham Craft Holiday Market (DCP, Dec 13), Patchwork Holiday Market (Dec 12-13) and DFM Winter Market publish no vendor lists; brewery calendars (Ponysaurus, Fullsteam, Durty Bull, Bhavana) not read.",
+    "Brands with no readable channel and no schedule: harumatcha.nc, framematcha, mazaykamatcha (own post says its last day for the year was Dec 5), balancedaf-wellness, little-house-lattes, matcha-matchi; ma.to venue pages 404 for six handles.",
+    "Cary/Apex/Wake Forest/Garner markets (Cary Night Market Dec 18, Stars Hollow at The Studio Apex Dec 12, Deck the Halls Garner Dec 12, Bottle Theory Apex Dec 16) publish no vendor lists naming matcha."
+   ]
+  },
+  {
+   "at": "2026-12-12 11:34 ET",
+   "file": "2026-12-12-weekend-triangle-apply-2.json",
+   "metros": [
+    "triangle"
+   ],
+   "checked": 2,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 1,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "harumatcha.nc",
+     "makrs"
+    ],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "Haru Matcha",
+     "handle": "harumatcha.nc",
+     "title": "harumatcha.nc pop-up at Bell Jones Franklin",
+     "start": "2026-12-08T12:00:00-05:00",
+     "end": "2026-12-08T15:00:00-05:00",
+     "venue": "Bell Jones Franklin",
+     "address": "930 Vintage Jones Way",
+     "city": "Raleigh",
+     "state": "NC",
+     "source_url": "https://www.instagram.com/reel/DgshXWDCSfh/",
+     "quote": "harumatcha.nc is popping up at Bell Jones Franklin TODAY from 12 PM–3 PM!",
+     "validated_by": "sweep",
+     "validated_from": "https://www.instagram.com/reel/DgshXWDCSfh/",
+     "notes": "Caption fetched by the watch (Graph API); 'TODAY' resolved from the post's own timestamp 2026-12-08T17:31:42Z (12:31 PM ET, Tue Dec 8). The caption does not print the date, so expected unconfirmed. Street address from the Bell Partners property listing (bellpartnersinc.com/properties/bell-jones-franklin/) via search, not from the caption.",
+     "id": "ad1a21c762e4",
+     "hold": "the quoted line does not print 2026-12-08",
+     "result": "unconfirmed",
+     "why": "the quoted line does not print 2026-12-08",
+     "changed": true
+    }
+   ],
+   "holes": []
   }
  ]
 }

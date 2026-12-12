@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-12T16:20:08.983Z",
+ "updated": "2026-12-12T16:34:15.882Z",
  "accounts": [
   {
    "handle": "_b",
@@ -50637,7 +50637,7 @@
     "watchlist",
     "sweep"
    ],
-   "notes": "sweep 2026-12-05: mobile tea tap cart for parties (Matcha MayFest vendor, May 2026); the site prints no public dates on 2026-12-05",
+   "notes": "sweep 2026-12-05: mobile tea tap cart for parties (Matcha MayFest vendor, May 2026); the site prints no public dates on 2026-12-05 | sweep 2026-12-12: habibtea.online links to instagram.com/habibtea.xo, proving the handle; same brand as placeholder habibtea-raleigh. No dated lines on the site; it says dates are posted on its socials.",
    "watch_status": "candidate",
    "lat": 35.8319,
    "lng": -78.641,
@@ -51569,6 +51569,36 @@
     "watchlist"
    ],
    "notes": "",
+   "watch_status": "candidate"
+  },
+  {
+   "handle": "harumatcha.nc",
+   "name": "harumatcha.nc",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": "Raleigh",
+   "state": "NC",
+   "how_found": "sweep",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/DgshXWDCSfh/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2026-12-08",
+   "events_found": 1,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist",
+    "sweep"
+   ],
+   "notes": "sweep 2026-12-12: Named in a #matchapopup caption that the hourly watch fetched through the Graph API (posted 2026-12-08 17:31 UTC, apparently by the Bell Jones Franklin apartments in Raleigh). The hashtag pipeline credited the post to #RoomMatcha instead. No own site, Linktree snippet or ma.to page found by search o",
    "watch_status": "candidate"
   },
   {
@@ -72461,6 +72491,11 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-11T18:12:49.940Z",
      "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
+    },
+    "market_page#2": {
+     "url": "https://www.makrs.com/moore-square-winterfaire",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -72470,9 +72505,10 @@
    "source_id": null,
    "from": [
     "watchlist",
-    "hosts"
+    "hosts",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2026-12-12: Winterfaire page as a second market page, so the check reads its lineup once one is posted (none printed as of 2026-12-12; Eventeny list names no matcha vendor).",
    "watch_status": "watching",
    "lat": 35.9779,
    "lng": -78.8981,
@@ -137020,7 +137056,7 @@
   "unknown": {
    "unreadable": 1012,
    "dropped": 664,
-   "candidate": 381,
+   "candidate": 382,
    "active": 54
   },
   "philadelphia": {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T16:20:08.983Z",
+  "generated": "2026-12-12T16:34:15.882Z",
   "events": [
     {
       "id": "593626a436f2",
@@ -58764,6 +58764,60 @@
       "validated": true
     },
     {
+      "id": "ad1a21c762e4",
+      "brand": "Haru Matcha",
+      "source_id": "harumatcha-nc",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "harumatcha.nc",
+      "source_url": "https://www.instagram.com/reel/DgshXWDCSfh/",
+      "title": "harumatcha.nc pop-up at Bell Jones Franklin",
+      "start": "2026-12-08T12:00:00-05:00",
+      "end": "2026-12-08T15:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Bell Jones Franklin",
+      "address": "930 Vintage Jones Way",
+      "city": "Raleigh",
+      "state": "NC",
+      "country": "US",
+      "zip": null,
+      "lat": 35.766395,
+      "lng": -78.726157,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "past",
+      "last_seen": "2026-12-12T16:34:15.882Z",
+      "first_seen": "2026-12-12T16:34:15.882Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/DgshXWDCSfh/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [],
+      "price": null,
+      "description": "harumatcha.nc pop-up at Bell Jones Franklin. harumatcha.nc is popping up at Bell Jones Franklin TODAY from 12 PM–3 PM!",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/harumatcha.nc/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.instagram.com/reel/DgshXWDCSfh/"
+      ],
+      "series": null,
+      "source_text": "harumatcha.nc is popping up at Bell Jones Franklin TODAY from 12 PM–3 PM!",
+      "hold": "the quoted line does not print 2026-12-08",
+      "validated": false
+    },
+    {
       "id": "f5a631586519",
       "brand": "Room Matcha",
       "source_id": "hashtag:room-matcha",
@@ -69128,7 +69182,7 @@
       "geocode_source": "nominatim-venue",
       "approx": false,
       "confidence": "unsure",
-      "status": "upcoming",
+      "status": "past",
       "last_seen": "2026-12-12T13:30:14.364Z",
       "first_seen": "2026-12-12T13:30:14.364Z",
       "extracted_by": "rule",
@@ -70060,6 +70114,61 @@
       "validated": true
     },
     {
+      "id": "4b7904593775",
+      "brand": "Ivory Roast Cafe",
+      "source_id": "sweep:ivory-roast-cafe",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://baselocal.com/nc/durham/events/this-weekend/",
+      "title": "Ivory Roast Cafe at Holiday Tox Experience (Clearskin & Wellness Aesthetics)",
+      "start": "2026-12-12T10:00:00-05:00",
+      "end": null,
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Clearskin & Wellness Aesthetics",
+      "address": "6216 Fayetteville Rd",
+      "city": "Durham",
+      "state": "NC",
+      "country": "US",
+      "zip": null,
+      "lat": 35.914226,
+      "lng": -78.93297,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-12T16:27:46.849Z",
+      "first_seen": "2026-12-12T16:27:46.849Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://baselocal.com/nc/durham/events/this-weekend/"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Ivory Roast Cafe at Holiday Tox Experience (Clearskin & Wellness Aesthetics). 10am | Holiday Tox Experience | Durham | · | 6216 Fayetteville Rd ...",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://baselocal.com/nc/durham/events/this-weekend/"
+      ],
+      "series": null,
+      "source_text": "10am | Holiday Tox Experience | Durham | · | 6216 Fayetteville Rd ... Ivory Roast Cafe will be on-site serving coffee and matcha drinks.",
+      "validated_by": "manual",
+      "validated_from": "https://baselocal.com/nc/durham/events/this-weekend/",
+      "validated": true
+    },
+    {
       "id": "8dd69587eaa0",
       "brand": "Isshiki Matcha",
       "source_id": "isshiki-matcha",
@@ -70770,8 +70879,6 @@
       ],
       "series": null,
       "source_text": null,
-      "validated_by": "finder",
-      "validated_from": "https://ma.to/event/amato-at-moore-square-winterfaire-12-dec-2026",
       "reproved": [
         {
           "on": "2026-12-12",
@@ -70779,6 +70886,8 @@
           "quote": "Saturday, 12 December - amatō at Moore Square Winterfaire - 11:00 to 21:00"
         }
       ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/amato-at-moore-square-winterfaire-12-dec-2026",
       "validated": true
     },
     {
@@ -79585,8 +79694,6 @@
       ],
       "series": null,
       "source_text": null,
-      "validated_by": "finder",
-      "validated_from": "https://ma.to/event/amato-at-moore-square-winterfaire-13-dec-2026-1",
       "reproved": [
         {
           "on": "2026-12-12",
@@ -79594,6 +79701,8 @@
           "quote": "Sunday, 13 December - amatō at Moore Square Winterfaire - 10:00 to 17:00"
         }
       ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/amato-at-moore-square-winterfaire-13-dec-2026-1",
       "validated": true
     },
     {
