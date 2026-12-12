@@ -338,7 +338,8 @@ function eventCard(e, ctx) {
   const place = isApprox(e) || !e.venue ? "Place not posted yet" : e.venue + (e.address ? ` \u00b7 ${e.address}` : "");
   const menu = Array.isArray(e.menu) && e.menu.length ? `<p class="pg-menu">Menu: ${esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
   const link = eventLink(e);
-  const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
+  // UX audit 2026-12-10, item 9: "check the post" is said once in the section's subtitle; an unconfirmed row keeps three quiet words
+  const note = e.confidence === "unsure" ? `<p class="pg-note">Date not confirmed</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
   const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : "";
   return `<li class="pg-ev">
@@ -1097,11 +1098,13 @@ export function buildSite(d) {
 `;
     // an indexable brand page (a pop-up on file) says what we hold about the brand in words a crawler reads without the script; a
     // noindex brand page stays as it was (docs/SEO-2026-12.md)
+    // UX audit 2026-12-10, item 10: the dates first, right under the header (a visitor from a brand link wants "when and where next");
+    // the paragraphs about the brand follow, unchanged
+    if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${cards(ups)}\n</ul></section>\n`;
     if (indexable) body += brandAbout(b, { ups, facts: d.brandFacts && d.brandFacts.get(b.slug), locate });
     // N8: next dates, drinks with art and the story, from extra.json when `npm run brand-extras` wrote one
     body += `<div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
 `;
-    if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${cards(ups)}\n</ul></section>\n`;
     if (past.length) body += `<section><h2>Past pop-ups kept on file</h2>\n<ul class="pg-list">\n${cards(past)}\n</ul></section>\n`;
     body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(b.name)} has posted publicly. Everything here belongs to ${esc(b.name)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
     const hn = headName(b);

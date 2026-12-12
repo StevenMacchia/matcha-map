@@ -302,7 +302,9 @@ function eventCard(e, ctx) {
   const place = isApprox(e) || !e.venue ? "Place not posted yet" : e.venue + (e.address ? ` \u00b7 ${e.address}` : "");
   const menu = Array.isArray(e.menu) && e.menu.length ? `<p class="pg-menu">Menu: ${esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
   const link = eventLink(e);
-  const note = e.confidence === "unsure" ? `<p class="pg-note">Date read from a post and not confirmed. Check the post before you go.</p>` : "";
+  // 2026-12-10 (UX audit item 9): "check the post" is said once under Upcoming pop-ups; an unconfirmed row keeps three quiet words,
+  // not the whole sentence. Changed here as in tools/gen-pages.js, so the freeze keeps proving everything else unchanged.
+  const note = e.confidence === "unsure" ? `<p class="pg-note">Date not confirmed</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
   const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : ""; // SEO 2026-12-10
   return `<li class="pg-ev">

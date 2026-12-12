@@ -106,6 +106,7 @@
     if (!chip && state.day) return s.key === state.day;
     switch (chip || state.chip) {
       case "today": return s.key === today;
+      case "tomorrow": return s.key === dateKey(addDays(now, 1));
       case "sat": return s.key === dateKey(satOf(now));
       case "sun": return s.key === dateKey(sunOf(now));
       case "week": return s.key >= today && s.key <= dateKey(addDays(now, 6));
@@ -2069,8 +2070,8 @@
     sliceIn(list, listRest.splice(0));
     listDone(list);
   }
-  var NEXT_RANGE = { today: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
-  var RANGE_WORDS = { today: "today", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
+  var NEXT_RANGE = { today: ["weekend", "See this weekend"], tomorrow: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
+  var RANGE_WORDS = { today: "today", tomorrow: "tomorrow", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
   // The count on the phone list's grip: verdict first, a few words.
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
@@ -2139,9 +2140,15 @@
 
   // ---------- filters ----------
   var ink = document.querySelector(".chip-ink");
+  // Phones (UX audit 2026-12-10, item 12): five date chips in the row, Today, Tomorrow, Weekend, Any date and Pick a date, so
+  // Weekend is in sight at 390 px; Pick a date opens the rest (Sat, Sun, Week, Recent, a day). On a wider screen #date-more is
+  // display: contents and its chips sit in the row as before. A chip inside it marks the Pick a date chip instead (it takes its name).
+  var moreBtn = $("date-more-btn"), moreBox = $("date-more"), moreHome = moreBox && moreBox.parentNode, moreNext = moreBox && moreBox.nextSibling;
+  var phoneChips = window.matchMedia("(max-width: 640px)");
+  function inMore(t) { return !!(t && moreBox && phoneChips.matches && moreBox.contains(t)); }
   function moveInk() {
     var t = state.day ? null : document.querySelector("[data-chip][aria-pressed=\"true\"]");
-    if (!t || !t.offsetWidth) { ink.classList.add("off"); return; }
+    if (!t || !t.offsetWidth || inMore(t)) { ink.classList.add("off"); return; }
     ink.classList.remove("off");
     ink.classList.toggle("pink", t.getAttribute("data-chip") === "today");
     ink.style.width = t.offsetWidth + "px";
@@ -2166,7 +2173,15 @@
     document.documentElement.classList.toggle("mm-dated", dt);
     var sub = $("list-sub"); if (sub) sub.hidden = !(dt && typeof shopsOn !== "undefined" && shopsOn);
     // a chosen date in view: the row scrolls sideways on a phone (not for Any date, the default, so Today and Weekend stay in sight)
-    var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]"), row = on && on.parentNode;
+    var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]");
+    if (moreBtn) {
+      var inner = state.day ? $("day").parentNode : moreBox.querySelector("[data-chip][aria-pressed=\"true\"]"), ph = inner && inner.querySelector(".ph-only");
+      var word = state.day ? $("day-label").textContent : inner ? (ph || inner).textContent : state.recent ? "Recent" : "Pick a date";
+      moreBtn.classList.toggle("set", !!inner || state.recent);
+      if (moreBtn.textContent !== word) moreBtn.textContent = word;
+      if (inMore(on)) on = moreBtn;
+    }
+    var row = on && on.parentNode;
     if (row && on.offsetWidth && (on.offsetLeft + on.offsetWidth > row.scrollLeft + row.clientWidth || on.offsetLeft < row.scrollLeft)) row.scrollLeft = Math.max(0, on.offsetLeft - 12);
     moveInk();
   }
@@ -2190,7 +2205,29 @@
     b.addEventListener("click", function () { state.chip = b.getAttribute("data-chip"); state.day = ""; applyFilters(); });
   });
   $("recent").addEventListener("click", function () { state.recent = !state.recent; applyFilters(); });
-  $("day").addEventListener("change", function () { state.day = $("day").value; applyFilters(); });
+  $("day").addEventListener("change", function () { state.day = $("day").value; closeMore(); applyFilters(); });
+  function moreOpen() { return !!(moreBox && moreBox.classList.contains("open")); }
+  function closeMore(focus) {
+    if (!moreOpen()) return;
+    moreBox.classList.remove("open"); moreBtn.setAttribute("aria-expanded", "false");
+    moreBox.style.top = "";
+    moreHome.insertBefore(moreBox, moreNext); // back in the row (the row is masked and scrolls, so the open list lives on the body)
+    if (focus) moreBtn.focus();
+  }
+  function openMore() {
+    var r = moreBtn.getBoundingClientRect();
+    document.body.appendChild(moreBox);
+    moreBox.style.top = Math.round(r.bottom + 8) + "px";
+    moreBox.classList.add("open"); moreBtn.setAttribute("aria-expanded", "true");
+    var f = moreBox.querySelector("[aria-pressed=\"true\"]") || moreBox.querySelector(".chip:not([hidden])"); if (f && f.focus) f.focus();
+  }
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () { if (moreOpen()) closeMore(); else openMore(); });
+    moreBox.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("button.chip")) setTimeout(closeMore, 0); });
+    document.addEventListener("click", function (ev) { if (moreOpen() && !moreBox.contains(ev.target) && !moreBtn.contains(ev.target)) closeMore(); }, true);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && moreOpen()) closeMore(true); });
+    phoneChips.addEventListener("change", function () { closeMore(); syncChips(); });
+  }
   $("day-clear").addEventListener("click", function () { state.chip = "any"; state.day = ""; applyFilters(); $("day").focus(); });
   $("empty-any").addEventListener("click", function () { state.chip = this.getAttribute("data-next") || "any"; state.day = ""; applyFilters(); });
   $("empty-near").addEventListener("click", function () {
@@ -2452,7 +2489,7 @@
     if (state.view === "list") setView("map");
     var opts = { center: lngLat(state.userLoc), zoom: isFinite(zoom) && zoom ? zoom : 10 };
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
-    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); }, true);
+    else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); alertsSoon(cityNear(state.userLoc)); }, true);
   }
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
@@ -2971,7 +3008,7 @@
 
   try {
     var saved = JSON.parse(localStorage.getItem("matchamap.filter") || "null");
-    if (saved && ["today", "sat", "sun", "weekend", "week", "any"].indexOf(saved.chip) >= 0) state.chip = saved.chip;
+    if (saved && ["today", "tomorrow", "sat", "sun", "weekend", "week", "any"].indexOf(saved.chip) >= 0) state.chip = saved.chip;
     if (wide.matches && (state.chip === "sat" || state.chip === "sun")) state.chip = "weekend";
   } catch (e) { /* ignore */ }
   syncChips();
@@ -3298,12 +3335,23 @@
     var n = 0;
     try { var s = JSON.parse(sessionStorage.getItem("matchamap.cards") || "{}"); s[k] = 1; sessionStorage.setItem("matchamap.cards", JSON.stringify(s)); n = Object.keys(s).length; } catch (e) { n = Object.keys(cardsSeen).length; }
     if (n >= 2) followSoon();
+    if (it.kind === "e" && it.ll) alertsSoon(cityNear(it.ll)); // a card chose a city too (UX audit item 8); the row waits for the card to close
     storyHook(ev.detail.root, it);
   });
   document.addEventListener("click", function (ev) {
     var t = ev.target; if (!t || !t.closest) return;
     var g = t.closest("[data-mm-going]");
     if (g) { followSoon(); return; }
+    // "Open the city map" on a pop-up with no posted place (cards.js cityMapAct): in the app the map centres on its town
+    // and the card closes, so the visitor sees what else is on there. A modified click keeps the link (city page).
+    var cm = t.closest("[data-mm-city]"), cit = cm && items["e:" + cm.getAttribute("data-mm-city")];
+    if (cit && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && cit.ll) {
+      ev.preventDefault();
+      closeCard(false, "user");
+      if (state.view === "list") setView("map");
+      moveMap({ center: lngLat(cit.ll), zoom: Math.max(Math.min(map.getZoom(), 12), 11) }, null, true);
+      return;
+    }
     if (t.closest(".mm-act-go, .mm-shop-go, .act.pri, a[href*='feeds/events/']")) followSoon();
   });
 
@@ -3514,8 +3562,9 @@
   // ---------- the alerts nudge (ux/1206) ----------
   // One nudge at a time: the follow toast, this row and the install bar (pwa.js checks the same classes) never share the screen.
   function nudgeBusy() { return !!document.querySelector(".mm-follow, .mm-alnudge, .pwa-bar"); }
-  // After Near me lands with at least one pop-up listed, once per device: a quiet row on top of the sheet, Mattie pointing,
-  // to the alerts page for the nearest listed city (the slug the alerts picker uses), else the plain alerts page.
+  // After a city is chosen (Near me, a zip or city search, or a pop-up's card; UX audit 2026-12-10, item 8) with at least one
+  // pop-up listed, once per device: a quiet row on top of the list peek, Mattie pointing, to the alerts page for the nearest
+  // listed city (the slug the alerts picker uses), else the plain alerts page. Until then it came after Near me only.
   var ALERTS_KEY = "matchamap.alerts-nudge", alertsUp = null;
   function alertsSeen() { try { return !!localStorage.getItem(ALERTS_KEY); } catch (e) { return true; } }
   function citySlug(c) { return c[1] === "DC" ? "washington-dc" : String(c[0]).toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(c[1]).toLowerCase(); }
@@ -3525,7 +3574,8 @@
     (function wait() {
       if (alertsUp || alertsSeen()) return;
       if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
-      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || state.view === "list") { setTimeout(wait, 800); return; }
+      var dlg = document.querySelector("dialog[open]"); // the first-visit picker or About: the row waits under no dialog
+      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || dlg || state.view === "list") { setTimeout(wait, 800); return; }
       showAlerts(town);
     })();
   }

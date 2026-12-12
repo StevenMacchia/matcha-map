@@ -54,6 +54,10 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 .ed .door .pg-btn:hover { background: var(--ink); color: var(--cream); }
 .ed .door .pg-btn::after { content: "\2192"; display: inline-block; margin-left: .55em; transition: transform .3s var(--ease-out, ease); }
 .ed .door .pg-btn:hover::after, .ed .door .pg-btn:focus-visible::after { transform: translateX(5px); }
+/* the alerts link beside the map link (UX audit 2026-12-10, item 8): the same shape, outlined, so the map stays the first door */
+.ed .door .door-alerts { background: transparent; color: var(--matcha); box-shadow: inset 0 0 0 1.5px var(--matcha); }
+.ed .door .door-alerts:hover { background: var(--matcha); color: var(--cream); }
+.ed .door .door-alerts::after { content: none; }
 .ed .lede .dim { margin-top: 12px; }
 
 /* sections: a hairline of Ink and a serif head */
@@ -82,7 +86,7 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 .ed .ev .where { font-size: 16px; }
 .ed .ev .where span { color: var(--soft); }
 .ed .ev .menu { font-size: 15px; color: var(--soft); }
-.ed .ev .note { font-size: 14px; font-style: italic; color: var(--hojicha); margin-top: 2px; }
+.ed .ev .note { font-size: 13px; font-style: italic; color: var(--hojicha); margin-top: 2px; }
 .ed .go { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 15px; font-weight: 500; }
 .ed .go a { color: var(--matcha); text-decoration-color: rgba(62, 107, 53, .4); padding: 4px 0; }
 .ed .pic { margin-top: 12px; overflow: hidden; }

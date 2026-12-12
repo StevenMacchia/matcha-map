@@ -94,11 +94,26 @@ test("a card with only a date and a city still has every frame", () => {
 });
 
 test("approximate place: a gentle note, no Directions", () => {
-  const html = cardHtml(ev({ approx: true, venue: "", address: "" }), { now: NOW });
-  assert.match(html, /Near Houston/);
+  const html = cardHtml(ev({ approx: true, venue: "Kohiko Coffee", address: "" }), { now: NOW });
+  assert.match(html, /Kohiko Coffee/);
   assert.match(html, /Exact spot not posted yet/);
   assert.doesNotMatch(html, /Directions/);
+  assert.match(html, /maps\/search\//); // a venue name still finds the place
   assert.match(cardHtml(ev(), { now: NOW }), /maps\/dir\/\?api=1&amp;destination=29\.76,-95\.37/);
+});
+
+test("no place posted: one action, Open the city map, on the sheet, the pop-up and the page (UX audit item 7)", () => {
+  const e = ev({ approx: true, venue: "TBD", address: "" });
+  const cityHref = () => ({ href: "/city/tx/houston/", name: "Houston" });
+  for (const ctx of [{ phone: true }, { phone: false }, { page: true, base: "/" }]) {
+    const html = cardHtml(e, { now: NOW, cityHref, ...ctx });
+    assert.match(html, /Place not posted yet/);
+    assert.match(html, /class="mm-act mm-act-city" href="\/city\/tx\/houston\/" data-mm-city="aaaaaa000001"[^>]*>.*?Open the city map/);
+    assert.doesNotMatch(html, /Directions|maps\/search\/|maps\/dir\/|Exact spot/);
+    assert.equal((html.match(/Open the city map/g) || []).length, 1);
+  }
+  // no city page: the map at this pop-up
+  assert.match(cardHtml(e, { now: NOW, phone: true }), /mm-act-city" href="\?event=aaaaaa000001"/);
 });
 
 test("facts, confidence, posts and brand story", () => {

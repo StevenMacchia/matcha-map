@@ -116,7 +116,7 @@
 .mm-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 6px; }
 .mm-act { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 2px; border-radius: 16px; text-decoration: none; font-size: 12.5px; font-weight: 800; color: var(--ink, #3B2E27) !important; transition: transform .12s ease; }
 .mm-act .mm-i { box-sizing: content-box; width: 22px; height: 22px; padding: 11px; border-radius: 50%; background: var(--foam, #E6F2DC); border: 2px solid var(--edge, #6E9A5E); color: var(--deep, #3E6B33); }
-.mm-act-go .mm-i { background: var(--accent, #8CBF7A); color: var(--accent-ink, #1F2E1B); border-color: var(--deep, #3E6B33); }
+.mm-act-go .mm-i, .mm-act-city .mm-i { background: var(--accent, #8CBF7A); color: var(--accent-ink, #1F2E1B); border-color: var(--deep, #3E6B33); }
 .mm-act:hover .mm-i { background: var(--accent, #8CBF7A); }
 .mm-act:active { transform: scale(.94); }
 
@@ -259,6 +259,10 @@
 .mm-daypill { display: inline-flex; align-items: center; padding: .1875rem .75rem; border-radius: 999px; background: var(--pink, #F6B7C7); color: #3B2228; font-size: .8125rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
 .mm-v-now .mm-daypill { background: var(--focus, #D9667F); color: #FFFDF7; }
 .mm-v-past .mm-daypill, .mm-v-cancelled .mm-daypill { background: var(--mm-soft); color: var(--muted, #6B5A4F); }
+/* "Was <date>" (UX audit 2026-12-10, item 6): a past pop-up reads as a note, not a badge; its row and picture step back */
+.mm-v-past .mm-daypill { background: none; padding-left: 0; padding-right: 0; font-weight: 700; font-style: italic; }
+.mm-row.mm-v-past .mm-rv { font-weight: 700; font-style: italic; }
+.mm-row.mm-v-past .mm-th, .mm-card.mm-v-past .mm-strip { opacity: .72; }
 .mm-serpill { display: inline-flex; align-items: center; padding: .0625rem .625rem; border-radius: 999px; border: 1.5px solid var(--line, #DCE7D0); color: var(--deep, #3E6B33); font-size: .75rem; font-weight: 800; line-height: 1.3; white-space: nowrap; }
 .mm-daytime { font-size: .9375rem; font-weight: 700; color: var(--ink, #3B2E27); line-height: 1.3; overflow-wrap: anywhere; min-width: 0; }
 .mm-sheet .mm-bname, .mm-compact .mm-bname { font-size: 1.3125rem; line-height: 1.2; color: var(--deep, #3E6B33); overflow-wrap: anywhere; }
@@ -279,6 +283,8 @@
 .mm-box-where .mm-box-main .mm-i { width: 1rem; height: 1rem; margin-top: .1875rem; color: var(--focus, #D9667F); }
 .mm-box-where .mm-box-main span { min-width: 0; }
 .mm-box-sub { font-size: .8125rem; font-weight: 600; line-height: 1.35; color: var(--muted, #6B5A4F); }
+/* no place posted (UX audit item 7): the line reads as a plain fact, not a place name */
+.mm-box-none .mm-box-main { font-weight: 700; color: var(--muted, #6B5A4F); }
 .mm-box .mm-note { margin-top: .125rem; font-size: .75rem; font-weight: 600; line-height: 1.35; color: var(--muted, #6B5A4F); font-style: italic; }
 
 /* the quote */
@@ -344,9 +350,11 @@
 .mm-dock .mm-act, .mm-compact .mm-dock .mm-act { position: relative; flex: 1 0 auto; flex-direction: row; justify-content: center; align-items: center; gap: .375rem; min-width: 0; min-height: 2.75rem; padding: .5rem .875rem;
   border-radius: 999px; border: 1.5px solid var(--edge, #6E9A5E); background: var(--panel, #FFFDF7); color: var(--deep, #3E6B33) !important; font-size: .9375rem; font-weight: 800; line-height: 1.2; white-space: nowrap; text-decoration: none; }
 .mm-dock .mm-act .mm-i, .mm-compact .mm-dock .mm-act .mm-i { box-sizing: border-box; width: 1.125rem; height: 1.125rem; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
-.mm-dock .mm-act-go, .mm-compact .mm-dock .mm-act-go { flex: 1.6 0 auto; background: var(--accent, #8CBF7A); border-color: var(--deep, #3E6B33); color: var(--accent-ink, #1F2E1B) !important; box-shadow: 0 2px 0 var(--deep, #3E6B33); }
+.mm-dock .mm-act-go, .mm-compact .mm-dock .mm-act-go, .mm-dock .mm-act-city, .mm-compact .mm-dock .mm-act-city { flex: 1.6 0 auto; background: var(--accent, #8CBF7A); border-color: var(--deep, #3E6B33); color: var(--accent-ink, #1F2E1B) !important; box-shadow: 0 2px 0 var(--deep, #3E6B33); }
 .mm-dock .mm-act:hover { background: var(--foam, #E6F2DC); }
-.mm-dock .mm-act-go:hover { background: var(--deep, #3E6B33); color: var(--canvas, #FBF6EA) !important; }
+/* "Open the city map" is longer than Directions: its own row, Calendar and Share under it */
+.mm-dock .mm-act-city, .mm-compact .mm-dock .mm-act-city { flex-basis: 100%; }
+.mm-dock .mm-act-go:hover, .mm-dock .mm-act-city:hover { background: var(--deep, #3E6B33); color: var(--canvas, #FBF6EA) !important; }
 @container mm-go (max-width: 24rem) {
   .mm-invite span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mm-sheet .mm-invite, .mm-compact .mm-invite { padding: .5rem; }
@@ -358,11 +366,12 @@
    pills pad less. Under 15rem (a 320 px phone at a 20 px base font) Calendar and Share keep only the icon, the label stays
    for screen readers. */
 @container mm-dock (max-width: 26rem) {
-  .mm-dock .mm-act:not(.mm-act-go) .mm-i { display: none; }
+  .mm-dock .mm-act:not(.mm-act-go):not(.mm-act-city) .mm-i { display: none; }
+
   .mm-dock .mm-act { font-size: .875rem; }
 }
 @container mm-dock (max-width: 21rem) {
-  .mm-dock .mm-act-go .mm-i { display: none; }
+  .mm-dock .mm-act-go .mm-i, .mm-dock .mm-act-city .mm-i { display: none; }
   .mm-dock .mm-act { padding: .5rem .625rem; }
 }
 @container mm-dock (max-width: 15rem) {

@@ -345,16 +345,27 @@ function factsHtml(e) {
   return `<dl class="mm-facts">${f.map(([i, k, v]) => `<div class="mm-fact">${ICON[i]}<dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 }
 function mapsSearch(e) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(join([e.venue, e.address, e.city, e.state], ", ")); }
+// A pop-up with no posted place, only its town (UX audit 2026-12-10, item 7): no Directions or map search that lands on the
+// middle of town. The card says "Place not posted yet" and offers one way on, "Open the city map": the city page where one
+// exists, else the map at this pop-up's town. In the app a click centres the map on the town instead (app.js, data-mm-city).
+export function noPlace(e) { return isApprox(e) && !e.address && !(e.venue && !/^(tbd|tba)$/i.test(String(e.venue).trim())); }
+function cityMapAct(e, ctx) {
+  const id = safeId(e.id), ref = typeof ctx.cityHref === "function" ? ctx.cityHref(e) : "";
+  const to = (ref && ref.href) || (typeof ref === "string" ? ref : "") || (id ? `${ctx.base || ""}?event=${id}` : `${ctx.base || ""}`);
+  return `<a class="mm-act mm-act-city" href="${esc(to)}"${id ? ` data-mm-city="${id}"` : ""}>${ICON.map}<span>Open the city map</span></a>`;
+}
 function placeHtml(e, ctx, name) {
   const approx = isApprox(e), city = cityState(e), base = ctx.base || "", id = safeId(e.id);
   let lines;
-  if (approx) lines = `<p class="mm-pname">${esc(e.venue && !/^(tbd|tba)$/i.test(e.venue) ? e.venue : "Near " + (cityOf(e, ctx) || "town"))}</p><p class="mm-paddr">${esc(city)}</p><p class="mm-approx">Exact spot not posted yet. The pin sits near the middle of ${esc(cityOf(e, ctx) || "town")}.</p>`;
+  if (noPlace(e)) lines = `<p class="mm-pname">Place not posted yet</p>${city ? `<p class="mm-paddr">${esc(city)}</p>` : ""}`;
+  else if (approx) lines = `<p class="mm-pname">${esc(e.venue && !/^(tbd|tba)$/i.test(e.venue) ? e.venue : "Near " + (cityOf(e, ctx) || "town"))}</p><p class="mm-paddr">${esc(city)}</p><p class="mm-approx">Exact spot not posted yet. The pin sits near the middle of ${esc(cityOf(e, ctx) || "town")}.</p>`;
   else lines = `<p class="mm-pname">${esc(e.venue || e.address || city || "Place to come")}</p>${e.venue && e.address ? `<p class="mm-paddr">${esc(e.address)}</p>` : ""}${city && (e.venue || e.address) ? `<p class="mm-paddr">${esc(join([e.city, join([e.state, e.zip], " ")], ", "))}</p>` : ""}`;
   // at a shop's address (app.js pairs them): the shop, a tap away
   if (ctx.shopAt && ctx.shopAt.name) lines += `<p class="mm-atshop">Inside <a href="?shop=${encodeURIComponent(String(ctx.shopAt.id || ""))}" data-shop="${esc(String(ctx.shopAt.id || ""))}">${esc(cut(String(ctx.shopAt.name), 60))}</a>, ${ctx.shopAt.tier === "serves" ? "matcha on the menu" : "matcha shop"}</p>`;
   const acts = [];
-  if (!approx && hasLL(e)) acts.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
-  if (e.venue || e.address || e.city) acts.push(`<a class="mm-act" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
+  if (noPlace(e)) acts.push(cityMapAct(e, ctx));
+  else if (!approx && hasLL(e)) acts.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
+  if (!noPlace(e) && (e.venue || e.address || e.city)) acts.push(`<a class="mm-act" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
   const live = !/^(past|cancelled)$/.test(dayWord(e, ctx.now || new Date()).kind);
   if (id && live) acts.push(`<a class="mm-act" href="${esc(base)}feeds/events/${id}.ics">${ICON.cal}<span>Calendar</span></a>`);
   if (id) acts.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + (e.kind === "class" ? " matcha class" : " matcha pop-up"))}">${ICON.share}<span>Share</span></a>`);
@@ -442,17 +453,18 @@ function whenLines(e, v) {
 function whereLines(e, ctx) {
   // some venues arrive as a whole Instagram bio ("Tulip Cafe | Coffee Shop | Catering ..."): the box keeps the first part
   const venue = e.venue && !/^(tbd|tba)$/i.test(e.venue) ? cut(String(e.venue).split(/\s+[|•·]\s+/)[0], ctx.compact ? 34 : 60) : "", approx = isApprox(e);
-  const main = approx ? venue || "Near " + (cityOf(e, ctx) || "town") : venue || e.address || cityState(e) || "Place to come";
+  const none = noPlace(e);
+  const main = none ? "Place not posted yet" : approx ? venue || "Near " + (cityOf(e, ctx) || "town") : venue || e.address || cityState(e) || "Place to come";
   let dist = distanceText(e, ctx);
   if (!dist && typeof ctx.dist === "number" && isFinite(ctx.dist) && ctx.dist >= 0 && ctx.dist * 1.609344 <= FAR_KM) dist = (approx ? "about " : "") + milesText(ctx.dist * 1.609344, ctx);
   const city = main === cityState(e) ? "" : cityState(e);
-  return { main, sub: join([city, dist]), approx };
+  return { main, sub: join([city, dist]), approx: approx && !none, none };
 }
 function boxesHtml(e, ctx, v) {
   const w = whenLines(e, v), p = whereLines(e, ctx);
   return `<dl class="mm-boxes">` +
     `<div class="mm-box mm-box-when"><dt>When</dt><dd class="mm-box-main">${esc(w.main)}</dd>${w.sub ? `<dd class="mm-box-sub">${esc(w.sub)}</dd>` : ""}</div>` +
-    `<div class="mm-box mm-box-where"><dt>Where</dt><dd class="mm-box-main">${ICON.pin}<span>${esc(p.main)}</span></dd>${p.sub ? `<dd class="mm-box-sub">${esc(p.sub)}</dd>` : ""}` +
+    `<div class="mm-box mm-box-where${p.none ? " mm-box-none" : ""}"><dt>Where</dt><dd class="mm-box-main">${ICON.pin}<span>${esc(p.main)}</span></dd>${p.sub ? `<dd class="mm-box-sub">${esc(p.sub)}</dd>` : ""}` +
     `${p.approx ? `<dd class="mm-note">Exact spot not posted yet</dd>` : ""}${atShopHtml(ctx, p.main)}</div></dl>`;
 }
 // At a shop's address (app.js pairs them): the shop, a tap away. When the venue already is the shop, just the way in.
@@ -496,7 +508,8 @@ export function fitQuotes(root) {
 // The buttons: one filled (Directions, or Map when the spot is approximate), then Calendar and Share.
 function actsHtml(e, ctx, name, live) {
   const approx = isApprox(e), base = ctx.base || "", id = safeId(e.id), a = [];
-  if (!approx && hasLL(e)) a.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
+  if (noPlace(e)) a.push(cityMapAct(e, ctx));
+  else if (!approx && hasLL(e)) a.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
   else if (e.venue || e.address || e.city) a.push(`<a class="mm-act mm-act-go" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
   if (id && live) a.push(`<a class="mm-act" href="${esc(base)}feeds/events/${id}.ics">${ICON.cal}<span>Calendar</span></a>`);
   if (id) a.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + (e.kind === "class" ? " matcha class" : " matcha pop-up"))}">${ICON.share}<span>Share</span></a>`);

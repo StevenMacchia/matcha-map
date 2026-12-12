@@ -652,7 +652,12 @@ test("FAQ: four questions (a fifth on an indexed page), FAQPage JSON-LD only whe
 
 test("calls to action: alerts for the city (slug-st) and the add page", () => {
   const h = page(buildSite(data([ev({})])), "city/nc/raleigh/index.html");
-  assert.match(h, /<a class="pg-btn" href="\/alerts\/\?city=raleigh-nc">Get alerts for Raleigh<\/a>/);
+  assert.match(h, /<a class="pg-btn( door-alerts)?" href="\/alerts\/\?city=raleigh-nc">Get alerts for Raleigh<\/a>/);
+  // the new look puts it under the lead, beside the map link, once (UX audit 2026-12-10, item 8)
+  const h2 = page(buildSite({ ...data([ev({})]), v2: true }), "city/nc/raleigh/index.html");
+  assert.match(h2, /<p class="pg-sub door" data-boiler>.*<a class="pg-btn door-alerts" href="\/alerts\/\?city=raleigh-nc">Get alerts for Raleigh<\/a><\/p>/);
+  assert.equal((h2.match(/Get alerts for Raleigh<\/a>/g) || []).length, 1);
+  assert.match(h2, /<p class="pg-cta" data-boiler><a class="pg-btn" href="\/add\/">Add your pop-up<\/a>/);
   assert.match(h, /<a class="pg-btn" href="\/add\/">Add your pop-up<\/a>/);
 });
 
