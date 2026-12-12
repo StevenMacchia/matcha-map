@@ -266,8 +266,12 @@ export function applyEventRule(accounts, idx, now = new Date()) {
 // The matcha test is the account's own (Triangle fix 1, 2026-12-12): its handle, its Graph name or bio, or the caption that named it popping up
 // (acc.quote, set by addPopupMentions) count as well as its posts. Before, a brand another account announced was dropped on its own 12 posts.
 export const accountSaysMatcha = (acc, hasMatcha) => /matcha/i.test(String(acc.handle || "")) || hasMatcha(acc.name) || hasMatcha(acc.bio) || hasMatcha(acc.quote);
-export function dropIfNoMatcha(acc, items, hasMatcha, now = new Date(), posts = 25) {
-  if (acc.status !== "candidate" || isShopCandidate(acc) || !items.length || items.some((m) => hasMatcha(m.text) || hasMatcha(m.ocr_text)) || accountSaysMatcha(acc, hasMatcha)) return false;
+// Never a host, market, organizer or venue (Triangle fix 3, 2026-12-12): an account behind other people's pop-ups rarely says matcha in its
+// own posts (popupraleigh, shoplocalraleigh, trianglepopup and raleighironworks were dropped that way). kind: the account's roster kind.
+export const HOST_KINDS = new Set(["host", "market", "organizer", "venue"]);
+export const hostLike = (acc, kind = null) => acc.role === HOST || HOST_KINDS.has(kind);
+export function dropIfNoMatcha(acc, items, hasMatcha, now = new Date(), posts = 25, { kind = null } = {}) {
+  if (acc.status !== "candidate" || isShopCandidate(acc) || hostLike(acc, kind) || !items.length || items.some((m) => hasMatcha(m.text) || hasMatcha(m.ocr_text)) || accountSaysMatcha(acc, hasMatcha)) return false;
   acc.status = "dropped";
   acc.notes = `no matcha in last ${posts} posts`; // 25 on a full read, 12 on a light one
   acc.dropped_at = new Date(now).toISOString();

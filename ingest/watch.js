@@ -164,7 +164,10 @@ async function main() {
   const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
   // Known matcha brands a host's post or vendor-list flyer may name (Triangle fix 2): sources, the watch list's matcha brands, the roster's.
-  const matchaBrands = wlib.matchaBrandIndex({ accounts: wl.accounts, sources, roster: (() => { try { return JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts || []; } catch { return []; } })() });
+  const rosterRows = (() => { try { return JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts || []; } catch { return []; } })();
+  const matchaBrands = wlib.matchaBrandIndex({ accounts: wl.accounts, sources, roster: rosterRows });
+  // Roster kinds: a host, market, organizer or venue is never dropped for "no matcha" (Triangle fix 3).
+  const rosterKind = new Map(rosterRows.filter((r) => r.handle && r.kind).map((r) => [String(r.handle).toLowerCase(), r.kind]));
   // Mention candidates: @handles in non-host accounts' own pop-up and event posts, added capped at the end of the run (wlib.addMentions).
   const mentionFinds = [];
   // "X is popping up" accounts named in any read (a brand's, a host's, a hashtag post): queued for their own Graph read (wlib.addPopupMentions).
@@ -219,7 +222,7 @@ async function main() {
     if (wantsGraph && ran) {
       wlib.recordGraph(acc, facts, now);
       if (real && wlib.setAutoName(real, acc)) namesSet++;
-      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12)) { dropped++; notes.set(acc.handle, acc.notes); return; }
+      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12, { kind: rosterKind.get(acc.handle.toLowerCase()) })) { dropped++; notes.set(acc.handle, acc.notes); return; }
     }
     if (!real && acc.name) source = { ...source, brand: brandOf({ brand: source.brand, handle: acc.handle, auto_name: acc.name }) };
     else if (real) source = { ...source, brand: brandOf({ brand: real.brand, handle: real.instagram, auto_name: real.auto_name }) };

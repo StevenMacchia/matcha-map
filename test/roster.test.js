@@ -117,7 +117,7 @@ test("sync: the watch's state on every row (quiet, unreadable, dropped with its 
 });
 
 // ---- plan -------------------------------------------------------------------------------------------------------------------------
-test("--plan: Triangle first, then the longest unchecked; dropped rows monthly; rows with no readable channel listed apart", () => {
+test("--plan: Triangle first, then the longest unchecked; dropped rows weekly (was monthly until 2026-12-12); rows with no readable channel listed apart", () => {
   const row = (handle, metro, status, checked, extra = {}) => ({ ...R.newRow({ handle, status, metro }), metro, channels: { ownsite: { url: `https://${handle}.test/`, last_checked: checked } }, ...extra });
   const roster = { accounts: [
     row("other-new", "atlanta", "active", ago(30)),
@@ -125,12 +125,13 @@ test("--plan: Triangle first, then the longest unchecked; dropped rows monthly; 
     row("other-old", "atlanta", "unreadable", ago(200)),
     row("tri", "triangle", "candidate", ago(25)),
     row("fresh", "triangle", "active", ago(2)),
-    row("drop-recent", "atlanta", "dropped", ago(240), { dropped_reason: "x" }),
+    row("drop-recent", "atlanta", "dropped", ago(120), { dropped_reason: "x" }),
+    row("drop-week", "atlanta", "dropped", ago(170), { dropped_reason: "x" }),
     row("drop-old", "atlanta", "dropped", ago(800), { dropped_reason: "x" }),
     { ...R.newRow({ handle: "graph-only", status: "active" }), metro: "atlanta", channels: { graph: { readable: true, last_checked: ago(1) } } },
   ] };
   const p = R.plan(roster, { now: NOW });
-  assert.deepEqual(p.due.map((r) => r.handle), ["tri", "other-never", "drop-old", "other-old", "other-new"]);
+  assert.deepEqual(p.due.map((r) => r.handle), ["tri", "other-never", "drop-old", "other-old", "drop-week", "other-new"]);
   assert.deepEqual(p.waiting.map((r) => r.handle).sort(), ["drop-recent", "fresh"]);
   assert.deepEqual(p.noChannel.map((r) => r.handle), ["graph-only"]);
   assert.deepEqual(R.plan(roster, { metro: "triangle", now: NOW }).due.map((r) => r.handle), ["tri"]);

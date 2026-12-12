@@ -1,6 +1,6 @@
 // node ingest/roster.js: the pop-up roster (docs/ROSTER.md), data/roster.json. No model, no Graph call, no Meta or TikTok host.
 //   --seed                 sync the roster from the watch list, data/hosts.json, data/sources.json and the brand-socials records, and write it
-//   --plan [metro|all]     today's check list: every active, quiet, candidate and unreadable account (dropped ones monthly) with its channels
+//   --plan [metro|all]     today's check list: every active, quiet, candidate and unreadable account (dropped ones weekly) with its channels
 //                          and when each was last checked, Triangle first, then the longest unchecked; then the accounts with no channel to read
 //   --check [metro|all]    read the due accounts' non-Graph channels through the existing finders (own site, Linktree or Beacons, Luma ICS,
 //                          ma.to, venue and market pages, ICS feeds), write every dated find through the same pipeline and publish gate as the
@@ -158,7 +158,8 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
   const stamp = new Date(now).toISOString();
   for (const row of due) {
     const base = baseSource(row, srcById);
-    const host = row.kind !== "brand" && row.kind !== "organizer";
+    // A host, market, venue or organizer (Triangle fix 3: organizers too): its lines are credited to the brand they name, never to itself.
+    const host = row.kind !== "brand";
     const mine = [];
     for (const ch of R.readable(row)) {
       const r = await readChannel(ch, row, base, ctx);
