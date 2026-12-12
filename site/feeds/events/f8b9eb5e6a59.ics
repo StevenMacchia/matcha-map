@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Fest pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f8b9eb5e6a59@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T014903Z
+DTSTART:20261212T170000Z
+DTEND:20261212T220000Z
+SUMMARY:Matcha Fest pop-up at Wynwood Marketplace
+LOCATION:Wynwood Marketplace\, 2250 Nw 2nd Ave\, Miami\, FL
+DESCRIPTION:MIAMI\, one more surprise before tomorrow!\nMenu: matcha kari\,
+  matcha kari on the matcha making class\, boba bowl\, keii matcha\, the ma
+ tcha edit\, ceremonial\nMore: https://matchamap.app/e/f8b9eb5e6a59/
+URL:https://matchamap.app/e/f8b9eb5e6a59/
+GEO:25.799277;-80.199124
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

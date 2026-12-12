@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ricky Ly pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3ffb90bba118@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T014903Z
+DTSTART:20261225T170000Z
+DTEND:20261226T020000Z
+SUMMARY:Ricky Ly pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:New Butter Chicken Burgers & Wings by UCF?!\nPrice: $8.99–100
+ \nDetails not confirmed yet. Check the brand's post before you go.\nMore: 
+ https://matchamap.app/e/3ffb90bba118/
+URL:https://matchamap.app/e/3ffb90bba118/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Matcha Edit pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8386a47b7eaa@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T014903Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:The Matcha Edit pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:The Matcha Edit will be at thematchafest this Saturday\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/8386a47b7eaa/
+URL:https://matchamap.app/e/8386a47b7eaa/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

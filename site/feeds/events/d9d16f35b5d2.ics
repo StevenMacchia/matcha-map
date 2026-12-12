@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Fest pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d9d16f35b5d2@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T014903Z
+DTSTART:20261212T184500Z
+DTEND:20261212T204500Z
+SUMMARY:Matcha Fest pop-up at Pilates
+LOCATION:Pilates\, Miami\, FL
+DESCRIPTION:Miami\, bring your mat! A little matcha\, a little movement. We
+ 're bringing FREE Mat Pilates to MatchaFest Miami with hotworxmiamiwynwood
+ !\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
+  https://matchamap.app/e/d9d16f35b5d2/
+URL:https://matchamap.app/e/d9d16f35b5d2/
+GEO:25.886986;-80.130495
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

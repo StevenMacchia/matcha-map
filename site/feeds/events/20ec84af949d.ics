@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Yogacommunity pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:20ec84af949d@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Yogacommunity matcha pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:hey there\, it’s Ryn. I run a plant-based mini cafe here in A
+ Z and share what I’m making\, testing\, and loving - matcha\, creative d
+ rinks and yummy snacks.\nDetails not confirmed yet. Check the brand's post
+  before you go.\nMore: https://matchamap.app/e/20ec84af949d/
+URL:https://matchamap.app/e/20ec84af949d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

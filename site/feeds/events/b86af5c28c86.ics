@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Korii Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b86af5c28c86@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART:20261212T160000Z
+DTEND:20261212T180000Z
+SUMMARY:Korii Matcha pop-up
+LOCATION:19800 Hawthorne Blvd\, Torrance\, CA
+DESCRIPTION:Holiday Matcha Pop-Up Alert!\nMenu: classic matcha latte\, coco
+ nut cloud matcha\, cookie butter matcha\nLikely\, not fully confirmed.\nMo
+ re: https://matchamap.app/e/b86af5c28c86/
+URL:https://matchamap.app/e/b86af5c28c86/
+GEO:33.852607;-118.352217
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

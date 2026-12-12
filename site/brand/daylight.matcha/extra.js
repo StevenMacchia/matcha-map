@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"daylight.matcha","upcoming":[{"id":"b0d2320a80d2","day":"Friday, Dec 11","time":"All day","place":"Los Angeles, CA","url":"/e/b0d2320a80d2/","map":"/?event=b0d2320a80d2"}],"drinks":[],"price":null,"story":"Japanese tea for modern rituals 🌿 From Kyoto to your cup."});
+mmBrandExtra({"v":1,"brand":"daylight.matcha","upcoming":[],"drinks":[],"price":null,"story":"Japanese tea for modern rituals 🌿 From Kyoto to your cup."});

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Umami Matcha HTX pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:aee02a788b23@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART:20261219T170000Z
+DTEND:20261219T210000Z
+SUMMARY:Umami Matcha HTX pop-up at M. Vincé Nail Spa
+LOCATION:M. Vincé Nail Spa\, 9595 Six Pines Dr\, The Woodlands\, TX
+DESCRIPTION:Let’s make Miso Biscoff Matcha with me!\nMenu: caramel\nLikel
+ y\, not fully confirmed.\nMore: https://matchamap.app/e/aee02a788b23/
+URL:https://matchamap.app/e/aee02a788b23/
+GEO:30.163491;-95.466775
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

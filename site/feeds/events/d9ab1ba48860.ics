@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boxi Park pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d9ab1ba48860@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T004902Z
+DTSTART:20261231T210000Z
+DTEND:20270101T010000Z
+SUMMARY:Boxi Park pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:Lake Nona\, we've got your New Year's Eve plans covered\nPrice:
+  $15–55\nDetails not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/d9ab1ba48860/
+URL:https://matchamap.app/e/d9ab1ba48860/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

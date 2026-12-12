@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Koya Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c834707615bc@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Koya Matcha pop-up at DC Bound Vintage
+LOCATION:Washington DC\, DC
+DESCRIPTION:Banana cookie butter syrup + matcha + biscoff banana pudding = 
+ the ultimate dessert drink\nMenu: banana cookie\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/c83
+ 4707615bc/
+URL:https://matchamap.app/e/c834707615bc/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

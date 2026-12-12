@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Do Not Disturb pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:018a8303a50c@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T130002Z
+DTSTART:20261213T110000Z
+DTEND:20261213T130000Z
+SUMMARY:Chai &#038\; Chill
+LOCATION:Atlanta\, GA
+DESCRIPTION:&lt\;p&gt\;Stop by Do Not Disturb every second Sunday of the mo
+ nth to enjoy a complimentary chai or matcha beverage.&lt\;/p&gt\;\\n\nMenu
+ : chai\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/018a8303a50c/
+URL:https://matchamap.app/e/018a8303a50c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

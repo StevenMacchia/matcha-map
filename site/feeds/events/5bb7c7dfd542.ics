@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Atlanta Chinatown pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5bb7c7dfd542@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART:20261212T170000Z
+DTEND:20261212T230000Z
+SUMMARY:Manga Lamp Workshop
+LOCATION:Atlanta\, GA
+DESCRIPTION:The Manga Lamp Workshop is hosted by at Momoko Mart. Participan
+ ts choose four pages from any manga\, cut them close to the spine with a b
+ lade\, and can refine the edges with scissors or trimmers.\nPrice: $30\nDe
+ tails not confirmed yet. Check the brand's post before you go.\nMore: http
+ s://matchamap.app/e/5bb7c7dfd542/
+URL:https://matchamap.app/e/5bb7c7dfd542/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

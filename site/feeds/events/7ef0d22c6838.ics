@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Clover + Maven pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7ef0d22c6838@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART:20261212T170000Z
+DTEND:20261212T200000Z
+SUMMARY:Baked & Merry
+LOCATION:Clover + Maven\, Austin\, TX
+DESCRIPTION:Baked & Merry is the holiday edition of Clover + Maven's monthl
+ y bake sale. \, alongside a matcha bar served by shadō matcha.\nMenu: bro
+ wnie\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/7ef0d22
+ c6838/
+URL:https://matchamap.app/e/7ef0d22c6838/
+GEO:30.267287;-97.693555
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

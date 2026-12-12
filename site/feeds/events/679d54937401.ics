@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:FOLAKE Coffee + Matcha Cart pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:679d54937401@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART:20261212T133000Z
+DTEND:20261212T163000Z
+SUMMARY:FOLAKE Coffee + Matcha Cart pop-up at Lululemon
+LOCATION:Lululemon\, Washington\, DC
+DESCRIPTION:A little matcha. A little holiday magic.\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /679d54937401/
+URL:https://matchamap.app/e/679d54937401/
+GEO:38.875193;-77.000942
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PIP coffee+clay pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:38f9a96c97d2@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T124902Z
+DTSTART:20261231T010000Z
+DTEND:20261231T030000Z
+SUMMARY:PIP coffee+clay pop-up at The Cafe
+LOCATION:Phoenix\, AZ
+DESCRIPTION:Craft Collective is coming back to Phoenix And this time we are
+  creating new years resolutions through mood boards and art cards Come cra
+ ft with us and enjoy a fun night out and some delicious drinks\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/38f9a96c97d2/
+URL:https://matchamap.app/e/38f9a96c97d2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

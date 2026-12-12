@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kinsco pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d6f4c71e0294@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART:20261213T010000Z
+DTEND:20261213T040000Z
+SUMMARY:Matcha & Mingle Mixer
+LOCATION:HAIBAYÔ\, 1132 W Argyle St\, Chicago\, IL
+DESCRIPTION:Matcha & Mingle Mixer brings Mylai Matcha and Kinsco together a
+ t HAIBAYÔ for a social evening. Features free s’mores\, pastries\, a sp
+ otlight party\, board games\, matcha\, and music.\nMenu: pastry\nPrice: fr
+ ee\nMore: https://matchamap.app/e/d6f4c71e0294/
+URL:https://matchamap.app/e/d6f4c71e0294/
+GEO:41.973435;-87.659159
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

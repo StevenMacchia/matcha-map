@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PIP coffee+clay pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b7249151f2d1@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T124902Z
+DTSTART:20261216T003000Z
+DTEND:20261216T023000Z
+SUMMARY:PIP coffee+clay pop-up
+LOCATION:44 W Erie St\, Chandler\, AZ
+DESCRIPTION:Chandler! Are you ready for another craft collective? This time
+  we will be getting festive with the holidays right around the corner! Swi
+ pe for more info\nMore: https://matchamap.app/e/b7249151f2d1/
+URL:https://matchamap.app/e/b7249151f2d1/
+GEO:33.310629;-111.843385
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

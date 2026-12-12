@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ca1f618432e5@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Chicago Pottery Class: Make Your Own Matcha Bowl
+LOCATION:Color Cocktail Factory\, 1142 West 18th Street\, Chicago\, IL
+DESCRIPTION:Learn beginner wheel throwing as you shape a ceramic matcha bow
+ l at Color Cocktail Factory in Pilsen\, Chicago.\nMenu: matcha bowl\nLikel
+ y\, not fully confirmed.\nMore: https://matchamap.app/e/ca1f618432e5/
+URL:https://matchamap.app/e/ca1f618432e5/
+GEO:41.858057;-87.655114
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

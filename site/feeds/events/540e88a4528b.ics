@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CommonWealth Coffeehouse pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:540e88a4528b@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T124902Z
+DTSTART:20261219T150000Z
+DTEND:20261219T210000Z
+SUMMARY:CommonWealth Coffeehouse pop-up at CommonWealth Coffeehouse & Bistr
+ o
+LOCATION:CommonWealth Coffeehouse & Bistro\, 20079 Stone Oak Pkwy Unit 3100
+ \, San Antonio\, TX
+DESCRIPTION:Come spend your Saturday with us at CommonWealth Coffeehouse & 
+ Bistro!\nMenu: latte\nLikely\, not fully confirmed.\nMore: https://matcham
+ ap.app/e/540e88a4528b/
+URL:https://matchamap.app/e/540e88a4528b/
+GEO:29.642465;-98.488022
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

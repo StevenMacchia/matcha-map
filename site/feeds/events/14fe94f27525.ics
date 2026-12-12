@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hawaii’s First Luxury Mobile Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:14fe94f27525@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART:20261227T220000Z
+DTEND:20261228T000000Z
+SUMMARY:Hawaii’s First Luxury Mobile Matcha Bar pop-up at AMiDi
+LOCATION:Honolulu\, HI
+DESCRIPTION:Heyyy\, our Christmas drinks have finally arrived at AMiDi! Ava
+ ilable from 12.12.2026\nMenu: peppermint creamy matcha\, choco mallow crea
+ my matcha\, gingerbread matcha\nDetails not confirmed yet. Check the brand
+ 's post before you go.\nMore: https://matchamap.app/e/14fe94f27525/
+URL:https://matchamap.app/e/14fe94f27525/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

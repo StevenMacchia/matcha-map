@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Vale Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4106d8ac94b3@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T124902Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Vale Matcha pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:For your consideration this weekend… may we suggest a sugar a
+ nd frosting rim for your sugar cookie latte?\nMenu: cookie\, latte\nDetail
+ s not confirmed yet. Check the brand's post before you go.\nMore: https://
+ matchamap.app/e/4106d8ac94b3/
+URL:https://matchamap.app/e/4106d8ac94b3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -8,18 +8,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ba80c0b1d84e@matchamap-cu7.pages.dev
-DTSTAMP:20261211T182013Z
-LAST-MODIFIED:20261211T182013Z
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T084902Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Glimpse Matcha pop-up
 LOCATION:433 NW 10th Ave\, Portland\, OR
 DESCRIPTION:this week we are hosting shortforisland and yokayoka_stationery
- \nDetails not confirmed yet. Check the brand's post before you go.\nMore: 
- https://matchamap.app/e/ba80c0b1d84e/
+ \nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/ba80c0b1d84
+ e/
 URL:https://matchamap.app/e/ba80c0b1d84e/
 GEO:45.526323;-122.681431
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

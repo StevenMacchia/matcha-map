@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bykismat pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:925daded1b65@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART:20261213T130000Z
+DTEND:20261213T190000Z
+SUMMARY:Bykismat matcha pop-up at Amal Pilates
+LOCATION:Amal Pilates\, 312 Coney Island Ave\, Brooklyn\, NY
+DESCRIPTION:A Sunday of Pilates & matcha.\nMenu: latte\nLikely\, not fully 
+ confirmed.\nMore: https://matchamap.app/e/925daded1b65/
+URL:https://matchamap.app/e/925daded1b65/
+GEO:40.650159;-73.972056
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

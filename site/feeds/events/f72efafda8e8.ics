@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:After School Coffee House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f72efafda8e8@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:After School Coffee House pop-up at Little Saigon Social
+LOCATION:Arlington\, VA
+DESCRIPTION:New maegae_official metal whisks. Come see how they whisk in pe
+ rson tomorrow at Little Saigon Social.\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/f72efafda8e8
+ /
+URL:https://matchamap.app/e/f72efafda8e8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

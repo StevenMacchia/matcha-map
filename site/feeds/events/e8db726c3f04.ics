@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sushi pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e8db726c3f04@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261211T214903Z
+DTSTART:20261212T180000Z
+DTEND:20261212T220000Z
+SUMMARY:Sushi matcha pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:What’s better than a sushi date with matcha and dessert\, all
+  in one spot?\nMenu: mochi\, cheesecake\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/e8db726c3f0
+ 4/
+URL:https://matchamap.app/e/e8db726c3f04/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

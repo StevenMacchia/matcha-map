@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Perfect Pear Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:efd7ce7c9645@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART:20261212T200000Z
+DTEND:20261212T230000Z
+SUMMARY:Perfect Pear Matcha at a holiday crafting party\, Art Block Buildin
+ g
+LOCATION:Art Block Building\, studio 202\, 710 13th St\, San Diego\, CA
+DESCRIPTION:A free holiday crafting party (RSVP required) with a matcha pop
+ -up by Perfect Pear Matcha.\nLikely\, not fully confirmed.\nMore: https://
+ matchamap.app/e/efd7ce7c9645/
+URL:https://matchamap.app/e/efd7ce7c9645/
+GEO:32.712967;-117.153098
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

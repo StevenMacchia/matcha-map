@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Espresso Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8962cf0481ea@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T094902Z
+DTSTART:20261213T123000Z
+DTEND:20261213T153000Z
+SUMMARY:Classico by espressobar matcha pop-up at El Patron Center
+LOCATION:El Patron Center\, 709 A Rivergate Pkwy\, Goodlettsville\, TN
+DESCRIPTION:Find us at our weekend pop-ups and have a little taste of our H
+ olliday menú\nDetails not confirmed yet. Check the brand's post before yo
+ u go.\nMore: https://matchamap.app/e/8962cf0481ea/
+URL:https://matchamap.app/e/8962cf0481ea/
+GEO:36.306205;-86.703372
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cookbook Courtyard pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ed4657534a01@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T004902Z
+DTSTART:20261213T160000Z
+DTEND:20261213T180000Z
+SUMMARY:Cookbook Courtyard pop-up at Tiny Basket
+LOCATION:Washington\, DC
+DESCRIPTION:The weekend fun at Tiny Basket continues! After our iconic Cook
+ ie Swap this coming Saturday\, we’re welcoming stitchkitschstudios this 
+ Sunday for the cutest little pop-up!\nMenu: cookie\nDetails not confirmed 
+ yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
+ ed4657534a01/
+URL:https://matchamap.app/e/ed4657534a01/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

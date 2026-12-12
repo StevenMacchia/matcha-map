@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:UNIG Vintage pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:57a86066bfc4@matchamap-cu7.pages.dev
+DTSTAMP:20261212T133014Z
+LAST-MODIFIED:20261212T133014Z
+DTSTART:20261212T180000Z
+DTEND:20261212T230000Z
+SUMMARY:Clovery x Kaphé Muna Pop-Up
+LOCATION:9823 Mira Mesa Blvd\, 9823 Mira Mesa Blvd\, San Diego\, CA
+DESCRIPTION:A holiday sip n’ shop at a vintage store at 9823 Mira Mesa Bl
+ vd in San Diego\, with matcha\, coffee\, pastries and Christmas shopping.\
+ nMenu: pastry\, latte\, cookie\, scone\, banana\, caramel\, peach\, mango\
+ nMore: https://matchamap.app/e/57a86066bfc4/
+URL:https://matchamap.app/e/57a86066bfc4/
+GEO:32.916612;-117.113715
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T18:00:03.547Z",
+  "generated": "2026-12-11T23:49:02.842Z",
   "items": [
     {
       "brand": "Jane Coffee and Matcha",
@@ -1114,6 +1114,36 @@
       "notes": "held: one post spread over days it does not name (a date range) (id 56bb69678f5c)"
     },
     {
+      "brand": "Butteredbatter Bakery",
+      "title": "Butteredbatter Bakery matcha pop-up",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "city": "Washington DC",
+      "state": "DC",
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "approx": true,
+      "source_id": "hashtag:butteredbatter-bakery",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/Dg0iDu0Boda/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dg0iDu0Boda/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "winter menu drops tomorrow, order for pickup starts next week .",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/reel/Dg0iDu0Boda/"
+      ],
+      "source_text": "winter menu drops tomorrow, order for pickup starts next week ❄️🎄. #butteredbatterbakery #matchapopup #matcha #washingtondc #dmv",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 93f1a401dcd9)"
+    },
+    {
       "brand": "Cafe of the Day",
       "title": "Matcha + Meetup: NYC | Teachers Edition",
       "start": "2026-12-12T00:00:00-05:00",
@@ -2053,6 +2083,43 @@
       "source_text": "and I can’t wait to announce fun flavours i’ve been dreaming about 🤩 our popup will be in collaboration with _rikacheesegarden.ca_ this weekend Dec 12 and Dec 13 from 12PM-6PM 🍵 our flavours: • 🥭 Mango Sago (customer fav!) • 🍌🍞Banana Brulee • 🍵Sea Salt Maple • 🍪 Whipped Cookie Butter (my",
       "hold": "hashtag post with no printed place",
       "notes": "pin at the city centre; held: hashtag post with no printed place (id d410a37fd893)"
+    },
+    {
+      "brand": "Sushi",
+      "handle": "sushi",
+      "title": "Sushi matcha pop-up",
+      "start": "2026-12-12T12:00:00-06:00",
+      "end": "2026-12-12T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.7857,
+      "lng": -95.3888,
+      "approx": true,
+      "source_id": "hashtag:sushi",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/Dg0S1fmG8F8/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dg0S1fmG8F8/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "mochi",
+        "cheesecake"
+      ],
+      "description": "What’s better than a sushi date with matcha and dessert, all in one spot?",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958141253_17900615526682455_6854588108261843166_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=oyU1wAjgaJMQ7kNvwGfjLUq&_nc_oc=AdpXkprul8ixa4jurYu8I7WmBtFro8uPJTMHcOvITxj5vthW4atRUuWfxD-9jtkpvsE&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=LcMT77tRLQwEZti4KwUYNA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUuLjQPmD6tzYHRcqEZrpF7M66ajZ8LsC2kS42V3OtrYA&oe=6B224BB5",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/Dg0S1fmG8F8/"
+      ],
+      "source_text": "coffee, featuring our new holiday flavors, while SnackBar brings her viral mochi Basque cheesecake and other delicious desserts. 📅 Saturday, December 12 & Sunday, December 13 ⏰ 12–4 PM 📍 NoriNori 9938 Bellaire Blvd Ste G, Houston, TX 77036 Bring your friends and come hang out with us 🩵",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id e8db726c3f04)"
     },
     {
       "brand": "Corgi",
@@ -3404,7 +3471,7 @@
         "ceremonial"
       ],
       "description": "HOLIDAY PSA",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948652568_18006826689002129_6143689676877442988_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cj78xz5skOgQ7kNvwG1o6Bz&_nc_oc=AdpZrEdiYUjv_EtkhA1xSgi6gXE2xQshfrpt7UKbKYsiFXeUdF1jPDmuGvG4jPSizQw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=a_zb_r4QZalPyoL1GB1CpA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWmFTfNWLysvMVsRcvRzwlFW1IZPN9UazgSgjsGwrKH4g&oe=6B21BA19",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948652568_18006826689002129_6143689676877442988_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cj78xz5skOgQ7kNvwG1o6Bz&_nc_oc=AdpZrEdiYUjv_EtkhA1xSgi6gXE2xQshfrpt7UKbKYsiFXeUdF1jPDmuGvG4jPSizQw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=d9yTLgQxbPhLJipIismpHQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUqYHk6s3aDALNOtpkpzSKN_nUlz9t-9jlss64OlR2yTQ&oe=6B2262D9",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -3505,7 +3572,7 @@
         "ceremonial"
       ],
       "description": "HOLIDAY PSA",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948652568_18006826689002129_6143689676877442988_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cj78xz5skOgQ7kNvwG1o6Bz&_nc_oc=AdpZrEdiYUjv_EtkhA1xSgi6gXE2xQshfrpt7UKbKYsiFXeUdF1jPDmuGvG4jPSizQw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=a_zb_r4QZalPyoL1GB1CpA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWmFTfNWLysvMVsRcvRzwlFW1IZPN9UazgSgjsGwrKH4g&oe=6B21BA19",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/948652568_18006826689002129_6143689676877442988_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=cj78xz5skOgQ7kNvwG1o6Bz&_nc_oc=AdpZrEdiYUjv_EtkhA1xSgi6gXE2xQshfrpt7UKbKYsiFXeUdF1jPDmuGvG4jPSizQw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=d9yTLgQxbPhLJipIismpHQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUqYHk6s3aDALNOtpkpzSKN_nUlz9t-9jlss64OlR2yTQ&oe=6B2262D9",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -3574,7 +3641,7 @@
       },
       "price": "$5",
       "description": "Last-minute shoppers, rejoice! For our final market of 2026, we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mGs5AezxGXMQ7kNvwEUxVy0&_nc_oc=AdqelNP-54KIHr5VLaqPc16-rSVQ9ExUd7Do7Er-S67n_jPK3P3M02Gd2Tbweo_KDKA&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=o9_mAs2bTUotoFyukS3lhg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX-ZQSH5RnQzEw7oGkisgcaOmyCmMSku1sICpaTfU4JEQ&oe=6B215F7F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=aQq6jQA7QXdapRf7kCyZsA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXusil3TG-vd0496BgDelxrodvT9AShaLulX1wIZVSj2Q&oe=6B22407F",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -3606,7 +3673,7 @@
         "other": null
       },
       "description": "A bonfire, good company, and a warm (or iced!) matcha. We’ll be bringing the matcha bar to Brews & Bonfires on December 18. Hope to see you there!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958777055_17902342491682671_5449155454095222253_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=FqIBnZlZ3f4Q7kNvwFoWLcy&_nc_oc=Adrb57dDLlibxNhuQHK2j3klMDvLW7glvhSBxWBcMRYY_-hZhjkAzentmJ2embp1wlU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=r8PSWN3eTVix2Da3xa-agw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVMzl3mFfBuWHYxreNVxVZ_6tgOZR24eO_jW3HHbSTziA&oe=6B21FAB4",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958777055_17902342491682671_5449155454095222253_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=FqIBnZlZ3f4Q7kNvwFoWLcy&_nc_oc=Adrb57dDLlibxNhuQHK2j3klMDvLW7glvhSBxWBcMRYY_-hZhjkAzentmJ2embp1wlU&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=LcMT77tRLQwEZti4KwUYNA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQW4iptCzokoRSLi2NSOfXlcGQ0DOwVYAo4sFpHtt39dWQ&oe=6B2232F4",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -3881,7 +3948,7 @@
       },
       "price": "$5",
       "description": "Last-minute shoppers, rejoice! For our final market of 2026, we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mGs5AezxGXMQ7kNvwEUxVy0&_nc_oc=AdqelNP-54KIHr5VLaqPc16-rSVQ9ExUd7Do7Er-S67n_jPK3P3M02Gd2Tbweo_KDKA&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=o9_mAs2bTUotoFyukS3lhg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX-ZQSH5RnQzEw7oGkisgcaOmyCmMSku1sICpaTfU4JEQ&oe=6B215F7F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=aQq6jQA7QXdapRf7kCyZsA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXusil3TG-vd0496BgDelxrodvT9AShaLulX1wIZVSj2Q&oe=6B22407F",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -4121,7 +4188,7 @@
       },
       "price": "$5",
       "description": "Last-minute shoppers, rejoice! For our final market of 2026, we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mGs5AezxGXMQ7kNvwEUxVy0&_nc_oc=AdqelNP-54KIHr5VLaqPc16-rSVQ9ExUd7Do7Er-S67n_jPK3P3M02Gd2Tbweo_KDKA&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=o9_mAs2bTUotoFyukS3lhg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX-ZQSH5RnQzEw7oGkisgcaOmyCmMSku1sICpaTfU4JEQ&oe=6B215F7F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=aQq6jQA7QXdapRf7kCyZsA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXusil3TG-vd0496BgDelxrodvT9AShaLulX1wIZVSj2Q&oe=6B22407F",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -4156,7 +4223,7 @@
         "other": null
       },
       "description": "5 HOLIDAY POP-UPS YOU NEED TO VISIT IN DALLAS",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/937793591_1736081957867691_6164465726195720598_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ysrDrk_FlAgQ7kNvwEyRPRi&_nc_oc=AdrEVlxHF321KRn3FTBQSpiOTs5UPIZkzH4zIMz82775oFCaX-KmmyGn4ovay8x3Emw&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=J9UwIYp9-9tsNQYTA5ReUQ&_nc_tpa=Q5bMBQJuXPKvA7vpl4Q06nl-lC33p4o__0aqyl3Xlgi_DDRYxhjAT2lXeoSaTSswtu8n4x88kbfktMTELA&_nc_ct=FQQ1Ciw8FQoVCgAAAA&oh=00_AQVeEG_FuJ4PgLBmoeLyPeQp6fPlcSKUCqVVo5cAA7Is3Q&oe=6B2181DA",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/937793591_1736081957867691_6164465726195720598_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ysrDrk_FlAgQ7kNvwEyRPRi&_nc_oc=AdrEVlxHF321KRn3FTBQSpiOTs5UPIZkzH4zIMz82775oFCaX-KmmyGn4ovay8x3Emw&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=DVpuMTehve-7JEy9kxIVkA&_nc_tpa=Q5bMBQJcwdiiJgsyIXFZw667wFG5TeED0mxpOMQqBXJRhwx3SqlTUW5Y0Dj8CvrPeEsdhDRgqNRl8amlNA&_nc_ct=FQQ1Ciw8FQoVCgAAAA&oh=00_AQUU6pXnvn5JfetYsMFO0oOegkIsUwhW3iw-tjirt5NTQg&oe=6B222A9A",
       "confidence": "confirmed",
       "extracted_by": "rule",
       "via": "graph",
@@ -4255,7 +4322,7 @@
         "other": null
       },
       "description": "5 HOLIDAY POP-UPS YOU NEED TO VISIT IN DALLAS",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/902825662_18113890859350387_1145031650740653074_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=A2NAULLXlIkQ7kNvwGdHd8z&_nc_oc=Ado0GqPMMHgRtSmYDca2d6DokmE-kaT0z56VptCsQLE31iVMfZcGlDj0Nf8_QJ1sDVU&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=J9UwIYp9-9tsNQYTA5ReUQ&_nc_tpa=Q5bMBQLgbluDSjuCAmAP6C4VY75YdzgLy4LtLnqP189T9WWpZ3GRMc5APRoCvcAEePoZGYDgIDWXfZy7IA&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWAfXr0v8d-i9Yid5Z3P2uTfFFaBdcx4wjmvPtzyy0yxg&oe=6B217CC4",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/902825662_18113890859350387_1145031650740653074_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=A2NAULLXlIkQ7kNvwGdHd8z&_nc_oc=Ado0GqPMMHgRtSmYDca2d6DokmE-kaT0z56VptCsQLE31iVMfZcGlDj0Nf8_QJ1sDVU&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=DVpuMTehve-7JEy9kxIVkA&_nc_tpa=Q5bMBQL2vPy3izIYWp8EMuE5NE4BmUv0rQGmkx4R0E7anTuF7gs80ixPzvqph8vlHpkWWRteMe9o5zlMmg&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQWx0K3rRbixjcNLmFj8zAEQlUFqqpHUbYwy8Ydz_veSBA&oe=6B222584",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -4333,7 +4400,7 @@
       ],
       "price": "$150",
       "description": "Good morning! It’s Sunday morning, which means we’re 2 weeks away from the start of our December Matcha Lovers Pottery Course",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mgAcSHED8tAQ7kNvwGrVxrY&_nc_oc=AdrSuaYkY9Da1OfmI1zzYEXfxbqwsMBEA-U8UmjDDyXmWx8bVq6_8mywr9gWDVKB8p8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=JCLWJscXtNIIN4INel97GA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVL8qSXk9_lAhvNxgC2eT0y_hBYJOLA6pDDkheKpYvXOQ&oe=6B21AF17",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mgAcSHED8tAQ7kNvwGrVxrY&_nc_oc=AdrSuaYkY9Da1OfmI1zzYEXfxbqwsMBEA-U8UmjDDyXmWx8bVq6_8mywr9gWDVKB8p8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=bt75W7DFnV2JgIlKHuHisw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQURYKDxsMMdf8mxqTgh6QuqZjF-kix4iDJDhac7AhaY8w&oe=6B2257D7",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -4409,8 +4476,8 @@
         "https://www.instagram.com/p/DgP_WOPlaX9/"
       ],
       "source_text": "ALL Santa + SNOWDAY combo packages when you book by TONIGHT, November 10, at 11:59 PM! Even peak weekends are included! 📅 DATES: November 13, 2026 – January 3, 2027 📍 LOCATION: Galleria Dallas | 13350 Dallas Pkwy, Dallas, TX 75240 🎟️ TICKETS: snowdaydallas.com Tag your holiday adventure crew",
-      "hold": "one post spread over days it does not name (a date range)",
-      "notes": "held: one post spread over days it does not name (a date range) (id ba4b56c8ce79)"
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
+      "notes": "held: a stored post whose kept text prints no date for this day (a fresh read of the post checks it again) (id ba4b56c8ce79)"
     },
     {
       "brand": "Ricky Ly",
@@ -4479,7 +4546,7 @@
       ],
       "price": "$150",
       "description": "Good morning! It’s Sunday morning, which means we’re 2 weeks away from the start of our December Matcha Lovers Pottery Course",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mgAcSHED8tAQ7kNvwGrVxrY&_nc_oc=AdrSuaYkY9Da1OfmI1zzYEXfxbqwsMBEA-U8UmjDDyXmWx8bVq6_8mywr9gWDVKB8p8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=JCLWJscXtNIIN4INel97GA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVL8qSXk9_lAhvNxgC2eT0y_hBYJOLA6pDDkheKpYvXOQ&oe=6B21AF17",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mgAcSHED8tAQ7kNvwGrVxrY&_nc_oc=AdrSuaYkY9Da1OfmI1zzYEXfxbqwsMBEA-U8UmjDDyXmWx8bVq6_8mywr9gWDVKB8p8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=bt75W7DFnV2JgIlKHuHisw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQURYKDxsMMdf8mxqTgh6QuqZjF-kix4iDJDhac7AhaY8w&oe=6B2257D7",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
@@ -4546,14 +4613,14 @@
         "other": null
       },
       "description": "5 HOLIDAY POP-UPS YOU NEED TO VISIT IN DALLAS",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/930797792_18114284717350387_5056854244522586324_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fGRuXR0YwjMQ7kNvwHXKGsE&_nc_oc=AdqckiK2S-t206nzQaVvQPRqol8yh3rJXEcf6cx6cCgFU6I6vfnRAiyJVAOU3VZhnk0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=J9UwIYp9-9tsNQYTA5ReUQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUZ2SPbD5lCBs1X93ogGlRHdTpGucySi14DDD_R8eD_3g&oe=6B217EC1",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/930797792_18114284717350387_5056854244522586324_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fGRuXR0YwjMQ7kNvwHXKGsE&_nc_oc=AdqckiK2S-t206nzQaVvQPRqol8yh3rJXEcf6cx6cCgFU6I6vfnRAiyJVAOU3VZhnk0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=DVpuMTehve-7JEy9kxIVkA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV2KYsQIvhc1o-y44SDKU4hGcQPDkY4Zjs4WIaaFRxNVw&oe=6B222781",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
       "evidence": [
         "https://www.instagram.com/p/DgP_WOPlaX9/"
       ],
-      "source_text": "HOLIDAY PHOTO OPS SANTA’S ENCHANTED TRAIN EXPERIENCE Q GALLERIA DALLAS 13350 DALLAS PKWY 4 DALLAS HOLIDAY POP-UPS 0 2 +5 NOW THROUGH JANUARY 6, 2027 ( FESTIVE COCKTAILS HOLIDAY DECOR PIZZA & BITES LOWER GREENVILLE UPTOWN TROPHY CLUB ( 4 DALLAS HOLIDAY POP-UPS 03 7, 77 NOVEM BER 27 - JANU",
+      "source_text": "IMMERSIVE HOLIDAY PHOTO OPS SANTA’S ENCHANTED TRAIN EXPERIENCE Q GALLERIA DALLAS 13350 DALLAS PKWY 4 DALLAS HOLIDAY POP-UPS 0 2 NOW THROUGH JANUARY 6, 2027 ( FESTIVE COCKTAILS HOLIDAY DECOR PIZZA & BITES LOWER GREENVILLE UPTOWN TROPHY CLUB ( DALLAS HOLIDAY POP-UPS 0 NOW THROUGH JANUARY 6, 2027 qr",
       "hold": "date read from the picture without passing the OCR checks",
       "notes": "pin at the city centre; held: date read from the picture without passing the OCR checks (id 86fec186f7b9)"
     },
@@ -4828,7 +4895,7 @@
       ],
       "price": "$150",
       "description": "Good morning! It’s Sunday morning, which means we’re 2 weeks away from the start of our December Matcha Lovers Pottery Course",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mgAcSHED8tAQ7kNvwGrVxrY&_nc_oc=AdrSuaYkY9Da1OfmI1zzYEXfxbqwsMBEA-U8UmjDDyXmWx8bVq6_8mywr9gWDVKB8p8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=JCLWJscXtNIIN4INel97GA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVL8qSXk9_lAhvNxgC2eT0y_hBYJOLA6pDDkheKpYvXOQ&oe=6B21AF17",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mgAcSHED8tAQ7kNvwGrVxrY&_nc_oc=AdrSuaYkY9Da1OfmI1zzYEXfxbqwsMBEA-U8UmjDDyXmWx8bVq6_8mywr9gWDVKB8p8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=bt75W7DFnV2JgIlKHuHisw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQURYKDxsMMdf8mxqTgh6QuqZjF-kix4iDJDhac7AhaY8w&oe=6B2257D7",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
