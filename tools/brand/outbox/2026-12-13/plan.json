@@ -1,0 +1,517 @@
+{
+  "date": "2026-12-13",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Washington, DC",
+      "tag": "Today",
+      "date": "2026-12-13",
+      "city": "Washington",
+      "state": "DC",
+      "region": null,
+      "link": "https://matchamap.app/city/dc/washington-dc/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchawashington",
+        "#washingtonfood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in Washington, DC: Merri Matcha, Koya Matcha, Koya Matcha House.\n\nMore matcha in Washington, DC: https://matchamap.app/city/dc/washington-dc/\n\n#matcha #matchapopup #matchamap #matchawashington #washingtonfood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:DC",
+        "rows": [
+          {
+            "id": "9be8926d502c",
+            "brand": "Merri Matcha",
+            "kind": "popup",
+            "sub": "All day",
+            "drinks": []
+          },
+          {
+            "id": "c834707615bc",
+            "brand": "Koya Matcha",
+            "kind": "popup",
+            "sub": "All day",
+            "drinks": [
+              "banana cookie"
+            ]
+          },
+          {
+            "id": "07564c685e43",
+            "brand": "Koya Matcha House",
+            "kind": "popup",
+            "sub": "From 1 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Washington, DC",
+        "title": "Today in Washington, DC",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Merri Matcha, Koya Matcha, Koya Matcha House"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-washington-dc",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-13/01-story-location-washington-dc.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Washington",
+      "tag": "Today",
+      "date": "2026-12-13",
+      "city": "Washington",
+      "state": "DC",
+      "region": null,
+      "link": "https://matchamap.app/city/dc/washington-dc/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchawashington",
+        "#washingtonfood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Today in Washington: 4 matcha pop-ups.\n\nMerri Matcha (@merrimatcha), all day, Rose Ave Bakery\nKoya Matcha, all day, DC Bound Vintage\nKoya Matcha House, from 1 pm, Dock5\nCeleste Matcha Haven (@celeste.matcha.haven), 12 pm to 5 pm, Chanel\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Washington on the map: https://matchamap.app/city/dc/washington-dc/\n\n#matcha #matchapopup #matchamap #matchawashington #washingtonfood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [
+        "merrimatcha",
+        "celeste.matcha.haven"
+      ],
+      "brands": [
+        "merrimatcha",
+        "koyamatcha",
+        "koyamatchahouse",
+        "celeste.matcha.haven"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:DC",
+        "rows": [
+          {
+            "id": "9be8926d502c",
+            "brand": "Merri Matcha",
+            "kind": "popup",
+            "sub": "All day",
+            "drinks": []
+          },
+          {
+            "id": "c834707615bc",
+            "brand": "Koya Matcha",
+            "kind": "popup",
+            "sub": "All day",
+            "drinks": [
+              "banana cookie"
+            ]
+          },
+          {
+            "id": "07564c685e43",
+            "brand": "Koya Matcha House",
+            "kind": "popup",
+            "sub": "From 1 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Washington, DC",
+        "title": "Today in Washington, DC",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Merri Matcha, Koya Matcha, Koya Matcha House"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "9be8926d502c",
+          "brand": "Merri Matcha",
+          "handle": "merrimatcha",
+          "venue": "Rose Ave Bakery",
+          "venueHandle": null,
+          "address": "",
+          "city": "Washington",
+          "state": "DC",
+          "day": "2026-12-13",
+          "time": "All day",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "c834707615bc",
+          "brand": "Koya Matcha",
+          "handle": null,
+          "venue": "DC Bound Vintage",
+          "venueHandle": null,
+          "address": "",
+          "city": "Washington",
+          "state": "DC",
+          "day": "2026-12-13",
+          "time": "All day",
+          "pour": {
+            "items": [
+              {
+                "name": "banana cookie",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "banana cookie"
+          ],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "07564c685e43",
+          "brand": "Koya Matcha House",
+          "handle": null,
+          "venue": "Dock5",
+          "venueHandle": null,
+          "address": "1309 5th Street",
+          "city": "Washington",
+          "state": "DC",
+          "day": "2026-12-13",
+          "time": "From 1 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "1a8b5eafbbf8",
+          "brand": "Celeste Matcha Haven",
+          "handle": "celeste.matcha.haven",
+          "venue": "Chanel",
+          "venueHandle": null,
+          "address": "",
+          "city": "Washington",
+          "state": "DC",
+          "day": "2026-12-13",
+          "time": "12 pm to 5 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-washington",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-13/02-story-today-washington.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Oromo Cafe Lincoln Square",
+      "tag": "Featured shop",
+      "date": "2026-12-13",
+      "city": "Chicago",
+      "state": "IL",
+      "region": null,
+      "link": "https://matchamap.app/city/il/chicago/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchachicago",
+        "#chicagofood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "Featured: Oromo Cafe Lincoln Square (@oromocafe) in Chicago, IL. 4703 N Lincoln Ave.\n\nWhat they pour: Matcha ↗, Pistachio + Matcha, Matcha + Rose Latte, Matcha Latte, Matcha tea + organic dairy, and 5 more.\n\nFind it and more matcha spots in Chicago: https://matchamap.app/city/il/chicago/\n\n#matcha #matchapopup #matchamap #matchachicago #chicagofood #weekendplans #matchadrinks\n",
+      "user_tags": [
+        {
+          "username": "oromocafe",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "oromocafe"
+      ],
+      "brands": [
+        "oromocafe"
+      ],
+      "shopId": "brand:web-oromo-cafe-lincoln-square-il-chicago-4703-n-li-d3e59c",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "IL/chicago",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-oromo-cafe-lincoln-square-il-chicago-4703-n-li-d3e59c",
+        "name": "Oromo Cafe Lincoln Square",
+        "handle": "oromocafe",
+        "city": "Chicago",
+        "state": "IL",
+        "address": "4703 N Lincoln Ave",
+        "drinks": [
+          "Matcha",
+          "Pistachio + Matcha",
+          "Matcha + Rose Latte",
+          "Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha ↗",
+              "plain": false
+            },
+            {
+              "name": "Pistachio + Matcha",
+              "plain": false
+            },
+            {
+              "name": "Matcha + Rose Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha tea + organic dairy",
+              "plain": false
+            }
+          ],
+          "more": 5
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-oromo-cafe-lincoln-square",
+      "style": "neon",
+      "image_url": "https://matchamap.app/social/2026-12-13/03-feed-featured-shop-oromo-cafe-lincoln-square.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in New York",
+      "tag": "New on the map",
+      "date": "2026-12-13",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New in New York: Spot Dessert Bar.\n\nMore matcha in New York: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:NY",
+        "rows": [
+          {
+            "id": "brand:web-spot-dessert-bar-ny-new-york-13-st-marks-place-9eb73d",
+            "brand": "Spot Dessert Bar",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Matcha Lava",
+              "Matcha Lava Cookie"
+            ]
+          }
+        ],
+        "place": "New York",
+        "title": "New in New York",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Spot Dessert Bar"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-new-york",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-13/04-story-location-new-york.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Spot Dessert Bar",
+      "tag": "New on the map",
+      "date": "2026-12-13",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New on the map: Spot Dessert Bar (@spotdessertbar) in New York, NY. 13 St. Marks Place.\n\nMatcha on the menu: Matcha Lava, Matcha Lava Cookie, Coco Matcha Cloud, Persimmon Matcha Latte.\n\nFind it and more matcha spots in New York: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [
+        "spotdessertbar"
+      ],
+      "brands": [
+        "spotdessertbar"
+      ],
+      "shopId": "brand:web-spot-dessert-bar-ny-new-york-13-st-marks-place-9eb73d",
+      "group": {
+        "key": "s:NY",
+        "rows": [
+          {
+            "id": "brand:web-spot-dessert-bar-ny-new-york-13-st-marks-place-9eb73d",
+            "brand": "Spot Dessert Bar",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Matcha Lava",
+              "Matcha Lava Cookie"
+            ]
+          }
+        ],
+        "place": "New York",
+        "title": "New in New York",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Spot Dessert Bar"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-spot-dessert-bar-ny-new-york-13-st-marks-place-9eb73d",
+        "name": "Spot Dessert Bar",
+        "handle": "spotdessertbar",
+        "city": "New York",
+        "state": "NY",
+        "address": "13 St. Marks Place",
+        "drinks": [
+          "Matcha Lava",
+          "Matcha Lava Cookie",
+          "Coco Matcha Cloud",
+          "Persimmon Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha Lava",
+              "plain": false
+            },
+            {
+              "name": "Matcha Lava Cookie",
+              "plain": false
+            },
+            {
+              "name": "Coco Matcha Cloud",
+              "plain": false
+            },
+            {
+              "name": "Persimmon Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha, milk, fresh persimmon",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "05",
+      "name": "05-story-shop-spot-dessert-bar",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-13/05-story-shop-spot-dessert-bar.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "celeste.matcha.haven",
+      "findyourexitplan",
+      "formastudios.tx",
+      "greenbeanmatcha",
+      "himoricafe.htx",
+      "kano.sushimarket",
+      "koyamatcha",
+      "koyamatchahouse",
+      "merrimatcha",
+      "midoriseicha",
+      "oromocafe",
+      "spotdessertbar"
+    ],
+    "shops": [
+      "brand:web-spot-dessert-bar-ny-new-york-13-st-marks-place-9eb73d",
+      "brand:web-oromo-cafe-lincoln-square-il-chicago-4703-n-li-d3e59c"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "neon"
+      ],
+      "story": [
+        "diner",
+        "comic"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-oromo-cafe-lincoln-square-il-chicago-4703-n-li-d3e59c",
+      "metro": "IL/chicago",
+      "city": null
+    }
+  }
+}

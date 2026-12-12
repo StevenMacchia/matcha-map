@@ -684,5 +684,45 @@
         "frost"
       ]
     }
+  },
+  "2026-12-13": {
+    "brands": [
+      "celeste.matcha.haven",
+      "findyourexitplan",
+      "formastudios.tx",
+      "greenbeanmatcha",
+      "himoricafe.htx",
+      "kano.sushimarket",
+      "koyamatcha",
+      "koyamatchahouse",
+      "merrimatcha",
+      "midoriseicha",
+      "oromocafe",
+      "spotdessertbar"
+    ],
+    "shops": [
+      "brand:web-spot-dessert-bar-ny-new-york-13-st-marks-place-9eb73d",
+      "brand:web-oromo-cafe-lincoln-square-il-chicago-4703-n-li-d3e59c"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-oromo-cafe-lincoln-square-il-chicago-4703-n-li-d3e59c",
+      "metro": "IL/chicago",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "neon"
+      ],
+      "story": [
+        "diner",
+        "comic"
+      ]
+    }
   }
 }

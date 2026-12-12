@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shōgun Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0596dd7fc753@matchamap-cu7.pages.dev
+DTSTAMP:20261212T181643Z
+LAST-MODIFIED:20261212T180847Z
+DTSTART:20261213T163000Z
+DTEND:20261213T203000Z
+SUMMARY:Shogun Matcha pop-up at Momoko Mart
+LOCATION:Atlanta\, GA
+DESCRIPTION:Momoko Mart and Bearly Awake Coffee host a one-day pop-up with 
+ a chasen charm workshop and a returning Banana Bread Tiramisu drink.\nMenu
+ : banana\, tiramisu\, vanilla\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/0596dd7fc753/
+URL:https://matchamap.app/e/0596dd7fc753/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

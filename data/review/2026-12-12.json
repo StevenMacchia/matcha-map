@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T16:27:46.849Z",
+  "generated": "2026-12-12T18:00:03.378Z",
   "items": [
     {
       "brand": "Studio Bubby",
@@ -509,22 +509,54 @@
       "approx": false,
       "source_id": "eventbrite:audo-house",
       "kind": "popup",
-      "source_url": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784914674",
+      "source_url": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784915677",
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784914674"
+        "other": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784915677"
       },
       "description": "An intimate gathering of matcha, modern kaiseki, and handmade teaware, told through the hands that make them.",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "eventbrite",
       "evidence": [
-        "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784914674"
+        "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784915677"
       ],
       "validated_by": "finder",
-      "validated_from": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784914674",
+      "validated_from": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784915677",
       "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Bella Cucina",
+      "title": "Muracha Matcha Pop-Up | Saturday, December 12th, 2026",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Bella Cucina",
+      "address": "288 Buckhead Avenue",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.838296,
+      "lng": -84.37842,
+      "approx": false,
+      "source_id": "eventbrite:bella-cucina",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493"
+      },
+      "description": "Take a break from holiday hustle with Muracha and Bella Cucina. Sip on matcha from the bar and shop Muracha products and tools.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493",
+      "notes": "found by eventbrite; dropped: better source has it"
     },
     {
       "brand": "Boxi Park",
@@ -592,33 +624,33 @@
     },
     {
       "brand": "Cafe of the Day",
-      "title": "Matcha + Meetup: Charlotte Creatives (Giving Back Edition)",
+      "title": "Matcha + Meetup: Baltimore (Giving Back Edition)",
       "start": "2026-12-12T00:00:00-05:00",
       "tz": "America/New_York",
       "all_day": true,
       "venue": "Cafe of the Day",
-      "city": "Charlotte",
-      "state": "NC",
-      "lat": 35.209,
-      "lng": -80.831,
+      "city": "Baltimore",
+      "state": "MD",
+      "lat": 39.3,
+      "lng": -76.6105,
       "approx": true,
       "source_id": "eventbrite:cafe-of-the-day",
       "kind": "organizer",
-      "source_url": "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1974540668292",
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512"
+        "other": "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1974540668292"
       },
-      "description": "Join us for brunch or coffee at different cafe. Build your community while supporting local businesses and giving back to people in need.",
+      "description": "Join us for brunch or coffee at different cafe. Build your community while supporting local businesses, and giving back to people in need.",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "eventbrite",
       "evidence": [
-        "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512"
+        "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1974540668292"
       ],
       "validated_by": "finder",
-      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-charlotte-creatives-giving-back-edition-tickets-1988352720512",
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-baltimore-giving-back-edition-tickets-1974540668292",
       "notes": "found by eventbrite; pin at the city centre"
     },
     {
@@ -685,6 +717,104 @@
       ],
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/matcha-latte-latte-candle-making-class-tickets-2005270875168",
+      "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Matcha event",
+      "title": "Hiraya X Stone Age First Open Studio!! W/ Whisk'd Matcha",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "address": "8350 Terminal Road",
+      "city": "Lorton",
+      "state": "VA",
+      "zip": "22079",
+      "lat": 38.694635,
+      "lng": -77.219993,
+      "approx": true,
+      "source_id": "eventbrite:event",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/hiraya-x-stone-age-first-open-studio-w-whiskd-matcha-tickets-2005933080843",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/hiraya-x-stone-age-first-open-studio-w-whiskd-matcha-tickets-2005933080843"
+      },
+      "description": "We've been keeping our studio a secret from y'all for too long!!! Grab a matcha from Whisk'd and come hang in our cozy studio with us!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/hiraya-x-stone-age-first-open-studio-w-whiskd-matcha-tickets-2005933080843"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/hiraya-x-stone-age-first-open-studio-w-whiskd-matcha-tickets-2005933080843",
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Momoko Mart @ Chinatown",
+      "title": "Bliss’d & Whisk’d",
+      "start": "2026-12-12T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Momoko Mart @ Chinatown",
+      "address": "5389 New Peachtree Road",
+      "city": "Atlanta",
+      "state": "GA",
+      "zip": "30341",
+      "lat": 33.7629,
+      "lng": -84.4227,
+      "approx": true,
+      "source_id": "eventbrite:momoko-mart-chinatown",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208"
+      },
+      "description": "Join Momoko Mart and Bliss’d for an interactive matcha experience where good drinks, good company, and a little creativity come together.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/blissd-whiskd-tickets-2005575466208",
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Ellie's Café & Tea Room",
+      "title": "Matcha + Meetup: Plano | Benefits for The Birthday Party Project",
+      "start": "2026-12-12T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "venue": "Ellie's Café & Tea Room",
+      "address": "800 North Central Expressway",
+      "city": "Plano",
+      "state": "TX",
+      "zip": "75074",
+      "lat": 33.003557,
+      "lng": -96.707415,
+      "approx": false,
+      "source_id": "eventbrite:ellie-s-cafe-tea-room",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-plano-benefits-for-the-birthday-party-project-tickets-2001706389696",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-plano-benefits-for-the-birthday-party-project-tickets-2001706389696"
+      },
+      "description": "Make new friends over brunch or coffee while supporting small businesses and giving back to non-profit, The Birthday Party Project.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-plano-benefits-for-the-birthday-party-project-tickets-2001706389696"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-plano-benefits-for-the-birthday-party-project-tickets-2001706389696",
       "notes": "found by eventbrite"
     },
     {
@@ -757,6 +887,39 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/unlabeled-coffee-at-kuns-park-12-dec-2026",
       "notes": "found by mato"
+    },
+    {
+      "brand": "Babaloo Coffee & Matcha Club",
+      "handle": "babaloocoffeeclub",
+      "title": "Toy Drive & Ugly Sweater Social",
+      "start": "2026-12-12T09:00:00-05:00",
+      "end": "2026-12-12T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Babaloo Coffee & Matcha Club",
+      "city": "Charlotte",
+      "state": "NC",
+      "lat": 35.209,
+      "lng": -80.831,
+      "approx": true,
+      "source_id": "babaloocoffeeclub",
+      "kind": "popup",
+      "source_url": "https://ma.to/event/5k-toy-drive-ugly-sweater-social-12-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/5k-toy-drive-ugly-sweater-social-12-dec-2026"
+      },
+      "description": "The Toy Drive & Ugly Sweater Social takes place at Babaloo Coffee & Matcha Club in South End. A 5K run led by with Carolina Run begins at 9 AM and welcomes all paces.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/5k-toy-drive-ugly-sweater-social-12-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/5k-toy-drive-ugly-sweater-social-12-dec-2026",
+      "notes": "found by mato; pin at the city centre"
     },
     {
       "brand": "Babaloo Coffee Club",
@@ -1059,6 +1222,43 @@
       "approx": false,
       "source_id": "mato:unigvintage",
       "kind": "popup",
+      "source_url": "https://ma.to/event/holiday-sip-n-shop-12-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/holiday-sip-n-shop-12-dec-2026"
+      },
+      "menu": [
+        "pastry"
+      ],
+      "description": "A holiday sip n’ shop at a vintage store at 9823 Mira Mesa Blvd in San Diego, with matcha, coffee, pastries and Christmas shopping.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/holiday-sip-n-shop-12-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/holiday-sip-n-shop-12-dec-2026",
+      "notes": "found by mato"
+    },
+    {
+      "brand": "Unigvintage",
+      "handle": "unigvintage",
+      "title": "Holiday Sip n’ Shop",
+      "start": "2026-12-12T10:00:00-08:00",
+      "end": "2026-12-12T15:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "9823 Mira Mesa Blvd",
+      "address": "9823 Mira Mesa Blvd",
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.916612,
+      "lng": -117.113715,
+      "approx": false,
+      "source_id": "unigvintage",
+      "kind": "venue",
       "source_url": "https://ma.to/event/holiday-sip-n-shop-12-dec-2026",
       "posts": {
         "instagram": null,
@@ -1659,6 +1859,43 @@
       "notes": "found by mato; pin at the city centre"
     },
     {
+      "brand": "Littlelions Social Club",
+      "handle": "littlelions_socialclub",
+      "title": "Xucha Matcha Pop-Up",
+      "start": "2026-12-12T16:00:00-08:00",
+      "end": "2026-12-12T21:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Little Lions Social Club",
+      "city": "Los Angeles",
+      "state": "CA",
+      "lat": 34.0194,
+      "lng": -118.4108,
+      "approx": true,
+      "source_id": "littlelions-socialclub",
+      "kind": "venue",
+      "source_url": "https://ma.to/event/xucha-matcha-pop-up-12-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/xucha-matcha-pop-up-12-dec-2026"
+      },
+      "menu": [
+        "red bean",
+        "black sesame"
+      ],
+      "description": "Xucha Matcha serves a matcha pop-up at Little Lions Social Club. The menu includes red bean, black sesame and coco condensed matchas. RSVP for matcha is available via Partiful.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/xucha-matcha-pop-up-12-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/xucha-matcha-pop-up-12-dec-2026",
+      "notes": "found by mato; pin at the city centre"
+    },
+    {
       "brand": "Groun Ded",
       "handle": "groun.ded",
       "title": "Grounded Matcha Launch",
@@ -1866,6 +2103,37 @@
       "source_text": "The more toppings, the better 🌭 El Perrero is BACK at Boxi Dec. 10–13, serving up loaded Venezuelan-style hot dogs for this week’s Before It’s Gone pop-up! Send this to someone you want to try El Perrero with this weekend 👀",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "held: one post spread over days it does not name (a date range) (id e90042a2b365)"
+    },
+    {
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: Pittsburgh Creatives (Giving Back Edition)",
+      "start": "2026-12-13T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Cafe of the Day",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "lat": 40.4399,
+      "lng": -79.9757,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-pittsburgh-creatives-giving-back-edition-tickets-1988353060529",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-pittsburgh-creatives-giving-back-edition-tickets-1988353060529"
+      },
+      "description": "Join us for brunch or coffee at different cafe. Build your community while supporting local businesses and giving back to people in need.",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-pittsburgh-creatives-giving-back-edition-tickets-1988353060529"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-pittsburgh-creatives-giving-back-edition-tickets-1988353060529",
+      "notes": "found by eventbrite; pin at the city centre"
     },
     {
       "brand": "KINKA",
@@ -3460,7 +3728,7 @@
         "other": null
       },
       "description": "A little change to our holiday hours!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/946702326_18382912972300973_7976940681184075456_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KDoU2B0r6IwQ7kNvwGMp1EQ&_nc_oc=Adpj69p9SrSsSiR2Ln1SiDGS7Rt0ZPT0GLStqN2DwELIVEEF8yYCfY3ZMpr9MfpiwEI&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=OgPvliuhasDge0NHAYYATA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVo8Nm_c9LitAQ4s5rfRsGYv0Y6vngDtfc6eEl7rO2v5g&oe=6B227C21",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/946702326_18382912972300973_7976940681184075456_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KDoU2B0r6IwQ7kNvwGMp1EQ&_nc_oc=Adpj69p9SrSsSiR2Ln1SiDGS7Rt0ZPT0GLStqN2DwELIVEEF8yYCfY3ZMpr9MfpiwEI&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=qUNgdEjEihm_Jsd2OxsNuA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVA3lKlHR2M5K2Bh7Hr9J3j0glY83XYMuNujTx79TeFAQ&oe=6B235D21",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",
