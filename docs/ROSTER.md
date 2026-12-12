@@ -91,13 +91,13 @@ A sync fills only blank fields and adds channels. A name, kind, note or channel 
 
 **How its status moves.** Where an account is on the watch list, its status is the watch's: `watching` becomes `active`, and `quiet`, `unreadable`, `dropped` and `candidate` keep their names. So the watch's rules move it: 90 days with no pop-up makes it quiet, "Invalid user id" makes it unreadable, and a dropped account keeps the watch's reason. A `hand.status` (with its why) wins over the watch's. A brand record with no social handle is `active`, or `dropped` when its source is inactive.
 
-**How it is checked.** Any row with a readable channel is due when that channel's last check is 20 hours old or more. A dropped row is due once every 30 days.
+**How it is checked.** Any row with a readable channel is due when that channel's last check is 20 hours old or more. A dropped row is due once every 7 days (every 30 days until 2026-12-12).
 
 `--plan` lists due rows with the Triangle first, then the longest unchecked (never-read first). Among rows checked equally long ago, the ones the watch cannot read through Graph come before Graph-readable active ones. Rows with no channel `--check` can read are listed apart: they are the sweep's work.
 
 `--check` reads every due Triangle row, then up to 150 more (`--accounts`, or the `ROSTER_ACCOUNTS_PER_RUN` env var).
 
-**How it leaves.** It does not. A dropped row stays, with its reason, and is checked monthly, so an account that comes back is seen.
+**How it leaves.** It does not. A dropped row stays, with its reason, and is checked weekly, so an account that comes back is seen.
 
 ## What --check writes
 
@@ -174,4 +174,49 @@ node ingest/roster.js --plan triangle            # today's check list for a metr
 node ingest/roster.js --check triangle --from 2026-12-05 --to 2026-12-13
 node ingest/roster.js --apply sweep.json         # the sweep's proposals
 node ingest/roster.js --rotation 2026-12-05      # the sweep's five metros that day
+node ingest/roster.js --seed-mentions [--dry]    # one-off: cached captions of 14 days -> accounts named popping up, queued
 ```
+
+## Triangle fixes, 2026-12-12
+
+Why: the Triangle's pop-ups were mostly missed. The diagnosis that day found 7 Instagram pop-up brands on file for the Triangle: amatosweetlover, littlefootmatcha, framematcha, mazaykamatcha, habibtea.xo, saikomatchahouse and cortadoraleigh. Only 5 of them can be read through Graph; saikomatchahouse and cortadoraleigh are personal accounts. The 8 live Triangle hashtags had kept 1 event in 49 runs (2,137 posts). The 21 hosts and markets on the list got the light read: 12 posts, no pictures, so no OCR, and 0 hits in four days. The organizers that publish vendor lineups had been dropped for "no matcha in last 12 posts". Three rules changed, and the Triangle was seeded.
+
+1. **"X is popping up" accounts become brands.** A post can come from an account's own read, a host's or organizer's read, or a hashtag post. When it names another account as the one popping up, that account joins the watch list as a candidate: `found_via: "mention"`, `found_from` set to the post's permalink, and `quote` set to the caption line. Its roster row is `kind: brand`, `how_found: mention`, with the same `found_from` and `quote`. The pattern is `hashtags.js popupHandles`, and these phrasings count: "@x is popping up", "featuring @x", "vendor lineup: @a @b" and "come see @x today". On hashtag edges, where Meta strips the "@", a bare handle in the announce or featuring slot counts too.
+   - The account is due for a Graph read at once (tier 1).
+   - It is queued only in these cases (`watchlist.js addPopupMentions`, at most 40 a run):
+     - the caption or its picture text says matcha;
+     - the handle says matcha;
+     - the account announces itself.
+     A lineup entry needs the matcha word on its own line.
+   - On a hashtag post, the account popping up is credited with the event, not a brand-looking hashtag. On 2026-12-08, harumatcha.nc's Bell Jones Franklin post went to #RoomMatcha.
+   - The matcha test that can drop a candidate is now the account's own. Any of these counts: its handle, its Graph name or bio, the caption that named it, or its posts' picture text (`accountSaysMatcha`). The poster's matcha does not count.
+   - `node ingest/roster.js --seed-mentions [--cache dir] [--dry]` replays the last 14 days of cached captions (`.cache/hashtag-posts.jsonl`, `.cache/ocr-posts.jsonl`) once.
+2. **Hosts and markets get the full read with OCR.** These watching hosts get the full read with pictures, so their vendor-list flyers are OCR'd like a brand's posts (`watchlist.js graphHeavy`, `hostFull`):
+   - every host, market, organizer and venue in the Triangle;
+   - by default, the top-25 metros' hosts too.
+   `WATCH_HOST_FULL` sets the scope: `triangle`, `priority` (the default), `all` or `off`.
+   - The number of Graph calls is unchanged. To give back the heavier reads' weight in Meta's total_time, quiet shop candidates with no hit are read every two weeks instead of weekly (`QUIET_SHOP_HOURS`). That is about 45 fewer reads a day.
+   - `hostItems` reads the caption and the picture text together. A post or flyer that names a known matcha brand credits each brand it names, at the host's place. A known brand is any of these, matched by handle or by name, accents ignored (`matchaBrandIndex`):
+     - a source;
+     - a watch-list account whose handle or name says matcha, or that has had a hit;
+     - a roster brand that says matcha.
+   - A one-site host's name is the venue. The date must still be printed by the caption or the flyer (validated `ocr` for the flyer's day), so a flyer with no date makes no event.
+   - `roster.js --check` uses the same rule on host pages.
+3. **Organizers are never dropped for "no matcha".** `dropIfNoMatcha` no longer applies to a watch-list host or to a roster kind of host, market, organizer or venue.
+   - popupraleigh, shoplocalraleigh, trianglepopup and raleighironworks are now in `data/hosts.json`, so the next watch re-admits them as watching hosts.
+   - A dropped roster row's pages are read weekly. Before, they were read every 30 days.
+   - Organizers' page lines are credited to the brand they name, like a host's.
+
+**Triangle seed** (`.cache/sweeps/2026-12-12-triangle-seed.json`, applied with `--apply`, logged in `data/sweeps/2026-12-12.json`):
+- **New:** harumatcha.nc. Steven named it. Its quote is the caption of the Dec 8 #matchapopup post. No non-Meta page was found for it, so it has no `checked_by_hand`.
+- **Updated, with a quote from a non-Meta page:**
+  - saikomatchahouse (its own site). Graph cannot read it: it is not a business or creator account. The site is its channel.
+  - amatosweetlover (ma.to)
+  - littlefootmatcha (WhatNow)
+  - mazaykamatcha (INDY Week; the page prints no handle)
+  - iriscoffeelab (Raleigh Magazine, as a venue)
+  - makrs. Its Moore Square Winterfaire page is now a `market_page`.
+- **Not added:**
+  - Green Ritual Matcha: on an undated vendor list, with no handle and no city.
+  - Frame Matcha: only a search-snippet listing.
+  - habibtea.xo and cortadoraleigh: no non-Meta page found.

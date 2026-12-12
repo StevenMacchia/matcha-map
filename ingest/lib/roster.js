@@ -36,7 +36,9 @@ export const forbidden = (u) => FORBIDDEN_HOST.test(hostOf(u));
 // Cadence: a due account's checked channels are read once a day (20 h, so a 06:30 run and a 13:00 run on consecutive days both count);
 // a dropped account once a month.
 export const DAILY_HOURS = 20;
-export const DROPPED_DAYS = 30;
+// A dropped row's pages are read weekly (Triangle fix 3, 2026-12-12; was every 30 days): organizers dropped by the watch's matcha rule post their
+// vendor lists a week or two ahead, so a monthly read missed a whole holiday season.
+export const DROPPED_DAYS = 7;
 
 // ---- metros ---------------------------------------------------------------------------------------------------------------------------
 // The Triangle, then the 25 largest US metropolitan areas (Census 2023 MSA estimates; the Bay Area counts San Jose with San Francisco).
@@ -247,6 +249,7 @@ export function sync(roster, { watchlist = [], hosts = [], sources = [], socials
     addFrom(r, "watchlist");
     fill(r, "source_id", a.source_id);
     fill(r, "name", a.name);
+    fill(r, "quote", a.quote); // the caption line that named a mention candidate popping up (watchlist.js addPopupMentions)
     applyWatch(r, a);
     place(r, a);
     const role = r.kind;

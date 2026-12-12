@@ -12308,6 +12308,72 @@
       "checked": "2026-12-03",
       "aliases": [],
       "notes": "Handle read from the instagram.com/southendclt link on its own events page (Miracle on Bland St Holiday Market at Seoul Food). District organization whose calendar lists the neighbourhood's pop-up markets; no matcha vendor named, low confidence. gap-metros lane 2026-12-03."
+    },
+    {
+      "name": "Raleigh Iron Works",
+      "handle": "raleighironworks",
+      "city": "Raleigh",
+      "state": "NC",
+      "address": "2200 Atlantic Ave, Raleigh, NC 27604",
+      "website": "https://raleighironworks.com/",
+      "schedule_kind": "ics",
+      "schedule_url": "https://raleighironworks.com/events/?ical=1",
+      "source_url": "https://raleighironworks.com/",
+      "checked": "2026-12-05",
+      "notes": "Re-admitted 2026-12-12 (Triangle fix 3): the watch had dropped it for no matcha in its last 12 posts, but it hosts markets (Matcha MayFest, May 2026; The Market at RIW monthly; Triangle Pop-Up's Holiday Market Dec 12). Handle from its own site, which links instagram.com/raleighironworks; address from visitraleigh.com/listing/raleigh-iron-works/77964/.",
+      "aliases": [
+        "Raleigh Iron Works"
+      ]
+    },
+    {
+      "name": "Triangle Pop-Up",
+      "handle": "trianglepopup",
+      "city": "Raleigh",
+      "state": "NC",
+      "address": null,
+      "website": "https://www.trianglepopup.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.trianglepopup.com/events",
+      "source_url": "https://www.trianglepopup.com/",
+      "checked": "2026-12-05",
+      "notes": "Re-admitted 2026-12-12 (Triangle fix 3): an organizer of free maker markets across the Triangle (NCMA, Raleigh Iron Works, Fenton, the Fairgrounds), dropped by the watch for no matcha in its last 12 posts. Handle from its own site's link. No one street: its markets move, so no address.",
+      "aliases": [
+        "Triangle Pop-Up",
+        "Triangle Pop Up"
+      ]
+    },
+    {
+      "name": "Pop-Up Raleigh",
+      "handle": "popupraleigh",
+      "city": "Raleigh",
+      "state": "NC",
+      "address": null,
+      "website": "https://popupraleigh.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://popupraleigh.com/holiday-pop-up-market/",
+      "source_url": "https://popupraleigh.com/holiday-pop-up-market/",
+      "checked": "2026-12-04",
+      "notes": "Re-admitted 2026-12-12 (Triangle fix 3): runs the Holiday Pop-Up Market (AC Hotel North Hills) with a printed vendor list; dropped by the watch for no matcha in its last 12 posts. Handle from instagram.com/popupraleigh in the raw HTML of its own page. Not the same organizer as Triangle Pop-Up.",
+      "aliases": [
+        "Pop-Up Raleigh",
+        "Popup Raleigh"
+      ]
+    },
+    {
+      "name": "Shop Local Raleigh",
+      "handle": "shoplocalraleigh",
+      "city": "Raleigh",
+      "state": "NC",
+      "address": null,
+      "website": "https://shoplocalraleigh.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://shoplocalraleigh.org/jolly-raleigh-holiday-market-2",
+      "source_url": "https://shoplocalraleigh.org/holidays-at-the-hollow/",
+      "checked": "2026-12-04",
+      "notes": "Re-admitted 2026-12-12 (Triangle fix 3): runs the Jolly Raleigh Holiday Market and Holidays at the Hollow, each printing a dated vendor list (Saiko Matcha House among the December vendors); dropped by the watch for no matcha in its last 12 posts. Handle from instagram.com/shoplocalraleigh in its own pages' HTML.",
+      "aliases": [
+        "Shop Local Raleigh"
+      ]
     }
   ],
   "notFound": [

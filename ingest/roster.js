@@ -1,6 +1,6 @@
 // node ingest/roster.js: the pop-up roster (docs/ROSTER.md), data/roster.json. No model, no Graph call, no Meta or TikTok host.
 //   --seed                 sync the roster from the watch list, data/hosts.json, data/sources.json and the brand-socials records, and write it
-//   --plan [metro|all]     today's check list: every active, quiet, candidate and unreadable account (dropped ones monthly) with its channels
+//   --plan [metro|all]     today's check list: every active, quiet, candidate and unreadable account (dropped ones weekly) with its channels
 //                          and when each was last checked, Triangle first, then the longest unchecked; then the accounts with no channel to read
 //   --check [metro|all]    read the due accounts' non-Graph channels through the existing finders (own site, Linktree or Beacons, Luma ICS,
 //                          ma.to, venue and market pages, ICS feeds), write every dated find through the same pipeline and publish gate as the
@@ -11,6 +11,8 @@
 //                          unconfirmed (why) or rejected (why). The same file applied twice changes nothing the second time.
 //   --rotation [YYYY-MM-DD] the five metros of the sweep's rotation for a day
 //   --follow-list [metro|all] the handles the tray account follows, one a line (every Instagram row but dropped ones and placeholders)
+//   --seed-mentions [--cache dir] one-off: the cached captions of the last 14 days (hashtag posts, picture reads) put the accounts they name
+//                          popping up on the watch list as mention candidates (no network)
 //   --merge-placeholders   every hyphenated key (a placeholder: no Instagram handle has a hyphen) whose name matches one proved row is
 //                          merged into that row and removed; the rest are marked graph_readable: false, "no handle proved; key is a placeholder"
 // Flags: --limit N (rows a plan prints, default 60), --accounts N (non-Triangle accounts a check reads, default ROSTER_ACCOUNTS_PER_RUN or 150),
@@ -26,7 +28,7 @@ import { isDuplicate } from "./lib/dedupe.js";
 import { readEvents, writeEvents, eventId, asClassIfClass, keepEvent, endMs, KEEP_PAST_DAYS } from "./lib/write.js";
 import { validated } from "./lib/validated.js";
 import { VFIELDS } from "./lib/validate.js";
-import { hostItems } from "./lib/hashtags.js";
+import { hostItems, popupHandles } from "./lib/hashtags.js";
 import { hasMatcha } from "./adapters/mato.js";
 import { findCity, loadCities } from "./lib/cities.js";
 import { acquire, waitFor } from "./lib/runlock.js";
@@ -149,13 +151,15 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
   const wl = dry ? { accounts: [] } : wlib.load();
   const known = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => String(s.instagram || "").toLowerCase()).filter(Boolean)]);
   const names = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
+  const brands = wlib.matchaBrandIndex({ accounts: (dry ? wlib.load() : wl).accounts, sources, roster: roster.accounts || [] });
   const ctx = { fetcher, now, dry, existing, sources, ownsitesState };
   const all = [], byRow = new Map(), chStats = {};
   let candidates = 0;
   const stamp = new Date(now).toISOString();
   for (const row of due) {
     const base = baseSource(row, srcById);
-    const host = row.kind !== "brand" && row.kind !== "organizer";
+    // A host, market, venue or organizer (Triangle fix 3: organizers too): its lines are credited to the brand they name, never to itself.
+    const host = row.kind !== "brand";
     const mine = [];
     for (const ch of R.readable(row)) {
       const r = await readChannel(ch, row, base, ctx);
@@ -172,7 +176,7 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
       if (r.credited) groups = r.items.map((raw) => ({ raw, source: raw.source_hint || base }));
       else if (host) {
         const acc = { handle: row.handle, name: row.name, city: row.city, state: row.state, address: row.address || null };
-        const hi = hostItems(acc, r.items, { known, names });
+        const hi = hostItems(acc, r.items, { known, names, brands });
         groups = hi.items.map((it) => ({ raw: { ...it.raw, validation: "finder", noRelative: true }, source: it.source, who: it.who }));
         for (const it of hi.items) if (!dry && it.who?.candidate && wlib.addCandidate(wl, { handle: it.who.candidate.handle, found_via: "mention", found_from: `@${row.handle}`, notes: String(it.raw.text || "").slice(0, 160) }, now)) candidates++;
       } else {
@@ -452,6 +456,37 @@ export function applyLine(e) {
 }
 
 // ---- main -----------------------------------------------------------------------------------------------------------------------------
+// ---- --seed-mentions (Triangle fix 1, 2026-12-12) -------------------------------------------------------------------------------------
+// One-off replay: the captions cached in the last 14 days (.cache/hashtag-posts.jsonl from the hashtag harvest, .cache/ocr-posts.jsonl from the
+// account and hashtag picture reads) go through the "X is popping up" rule (hashtags.js popupHandles), and the accounts they name join the watch
+// list as mention candidates (watchlist.js addPopupMentions), due for a Graph read on the next watch. No network, no Graph call: cache files only.
+export const SEED_DAYS = 14;
+export function readJsonl(file) { try { return fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { return null; } }
+export function seedMentions({ cacheDir = ".cache", now = new Date(), wl = wlib.load(), cap = 200 } = {}) {
+  const cut = new Date(now).getTime() - SEED_DAYS * 86400e3;
+  const tags = readJsonl(path.join(cacheDir, "hashtag-posts.jsonl")), pics = readJsonl(path.join(cacheDir, "ocr-posts.jsonl"));
+  if (!tags && !pics) return { readable: false, posts: 0, finds: [], added: [], skipped: 0 };
+  const known = new Set(wl.accounts.map((a) => a.handle.toLowerCase()));
+  const posts = new Map(); // permalink -> {caption, bare, poster, ocr}
+  for (const r of tags || []) if (r.permalink && Date.parse(r.at || r.timestamp) >= cut) posts.set(r.permalink, { caption: r.caption, bare: true, poster: null, ocr: "" });
+  for (const r of pics || []) {
+    if (!r.permalink || !(Date.parse(r.timestamp || r.at) >= cut)) continue;
+    const p = posts.get(r.permalink) || { caption: r.caption, bare: String(r.from || "").startsWith("tag:"), poster: r.handle ? String(r.handle).toLowerCase() : null, ocr: "" };
+    if (!p.poster && r.handle && !String(r.from || "").startsWith("tag:")) p.poster = String(r.handle).toLowerCase();
+    p.ocr += " " + (r.reading?.text || "");
+    posts.set(r.permalink, p);
+  }
+  const finds = [];
+  for (const [permalink, p] of posts) {
+    for (const m of popupHandles(p.caption, { bare: p.bare })) {
+      if (m.handle === p.poster || known.has(m.handle)) continue;
+      finds.push(wlib.popupFind(m, { text: p.caption, ocr: p.ocr, found_from: permalink, hasMatcha, tagMatcha: p.bare && /#\w*matcha/i.test(String(p.caption || "")) }));
+    }
+  }
+  const { added, skipped } = wlib.addPopupMentions(wl, finds, { now, cap });
+  return { readable: true, posts: posts.size, finds, added, skipped, wl };
+}
+
 const argOf = (argv, f, fb = null) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : fb; };
 
 async function main() {
@@ -479,6 +514,22 @@ async function main() {
     for (const e of run.events) say(applyLine(e));
     if (summary.unchanged) say(`nothing changed: everything in ${path.basename(file)} is already on file; nothing written`);
     if (dry) say("(dry: nothing written)");
+    return;
+  }
+  if (argv.includes("--seed-mentions")) {
+    const cacheDir = argOf(argv, "--cache", ".cache");
+    const r = seedMentions({ cacheDir, now });
+    if (!r.readable) { say(`seed-mentions: no cached captions under ${cacheDir} (.cache/hashtag-posts.jsonl, .cache/ocr-posts.jsonl); nothing queued`); return; }
+    say(`seed-mentions: ${r.posts} cached posts of the last ${SEED_DAYS} days, ${r.finds.length} accounts named popping up, ${r.added.length} queued for a Graph read${r.added.length ? ` (${r.added.map((h) => "@" + h).join(", ")})` : ""}, ${r.skipped} not queued`);
+    for (const f of r.finds) say(`  @${f.handle.padEnd(28)} ${f.why.padEnd(9)} ${f.matcha ? "matcha" : "      "} ${f.found_from}  "${f.quote.slice(0, 90)}"`);
+    if (dry) { say("(dry: nothing written)"); return; }
+    if (r.added.length) {
+      wlib.save(r.wl, { now });
+      const roster = loadRoster();
+      R.sync(roster, { ...inputs(), now });
+      saveRoster(roster, { now });
+      say(`wrote data/watchlist.json and ${R.FILE}`);
+    }
     return;
   }
   const roster = loadRoster();
@@ -526,7 +577,7 @@ async function main() {
     } finally { release(); }
     return;
   }
-  console.error("usage: node ingest/roster.js --seed | --plan [metro|all] | --check [metro|all] | --apply <file> | --merge-placeholders | --rotation [YYYY-MM-DD] | --follow-list [metro|all]");
+  console.error("usage: node ingest/roster.js --seed | --plan [metro|all] | --check [metro|all] | --apply <file> | --seed-mentions [--cache dir] | --merge-placeholders | --rotation [YYYY-MM-DD] | --follow-list [metro|all]");
   process.exit(2);
 }
 

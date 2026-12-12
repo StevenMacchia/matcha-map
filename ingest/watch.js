@@ -17,7 +17,7 @@ import { createFetcher } from "./lib/fetch.js";
 import { createGeocoder } from "./lib/geocode.js";
 import { processItems, dedupeCandidates, finalize } from "./lib/pipeline.js";
 import { readEvents, writeEvents, passesWatchRule, hasPopupIntent, hasEventIntent, asClassIfClass } from "./lib/write.js";
-import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, slotReserve, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield, junkReason, isGenericTag } from "./lib/hashtags.js";
+import { harvest, RUN_CALLS, funnelLine, loadConfig, planTags, tagDue, slotReserve, retireJunk, candidateFunnel, candidateLine, hostItems, homeFromText, popupHandles, rotationPool, loadCoverage, stateOfTag, everyWeek, topYield, junkReason, isGenericTag } from "./lib/hashtags.js";
 import { findDates, refDate } from "./lib/extract.js";
 import { findCity, loadCities } from "./lib/cities.js";
 import { planWatch, formatPlan, hashtagBudget, slotHold, pace, createPacer, skipLine, usageLine, estimate, MIN_RUN_CALLS, DEFAULT_COST, USAGE_WAIT_MS } from "./lib/plan.js";
@@ -163,8 +163,15 @@ async function main() {
   const known = new Set(readEvents().map((e) => e.id));
   const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
+  // Known matcha brands a host's post or vendor-list flyer may name (Triangle fix 2): sources, the watch list's matcha brands, the roster's.
+  const rosterRows = (() => { try { return JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts || []; } catch { return []; } })();
+  const matchaBrands = wlib.matchaBrandIndex({ accounts: wl.accounts, sources, roster: rosterRows });
+  // Roster kinds: a host, market, organizer or venue is never dropped for "no matcha" (Triangle fix 3).
+  const rosterKind = new Map(rosterRows.filter((r) => r.handle && r.kind).map((r) => [String(r.handle).toLowerCase(), r.kind]));
   // Mention candidates: @handles in non-host accounts' own pop-up and event posts, added capped at the end of the run (wlib.addMentions).
   const mentionFinds = [];
+  // "X is popping up" accounts named in any read (a brand's, a host's, a hashtag post): queued for their own Graph read (wlib.addPopupMentions).
+  const popupFinds = [];
   const today0 = refDate(now, "America/New_York");
   const mentionRules = { known: knownHandles, own: OWN_HANDLE, junkReason, isGenericTag, hasMatcha, hasPopupIntent: hasEventIntent, dated: (t) => findDates(t, today0).length > 0 };
   let waiting = 0, graphErrors = 0, unreadable = 0, dropped = 0, namesSet = 0, inGraph = false, guessReads = 0;
@@ -211,10 +218,11 @@ async function main() {
       inGraph = false;
       warn(`${acc.handle}: ${e.message}`); notes.set(acc.handle, `failed: ${e.message}`); return;
     }
+    if (wantsGraph && ran && acc.platform === "instagram") popupFinds.push(...wlib.popupMentionsIn(acc, items, { known: knownHandles, popupHandles, hasMatcha }));
     if (wantsGraph && ran) {
       wlib.recordGraph(acc, facts, now);
       if (real && wlib.setAutoName(real, acc)) namesSet++;
-      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12)) { dropped++; notes.set(acc.handle, acc.notes); return; }
+      if (wlib.dropIfNoMatcha(acc, items, hasMatcha, now, wlib.graphHeavy(acc, now) ? 25 : 12, { kind: rosterKind.get(acc.handle.toLowerCase()) })) { dropped++; notes.set(acc.handle, acc.notes); return; }
     }
     if (!real && acc.name) source = { ...source, brand: brandOf({ brand: source.brand, handle: acc.handle, auto_name: acc.name }) };
     else if (real) source = { ...source, brand: brandOf({ brand: real.brand, handle: real.instagram, auto_name: real.auto_name }) };
@@ -222,7 +230,7 @@ async function main() {
     if (!searchOnly) live.push(source.id); // search snippets are not a full listing: a missing post must not decay its events
     if (acc.role === wlib.HOST) {
       // A host (market, park, food hall, district): only its matcha pop-up posts, each credited to the brand its caption names, placed at the host.
-      const hi = hostItems(acc, items, { known: knownHandles, names: nameMap });
+      const hi = hostItems(acc, items, { known: knownHandles, names: nameMap, brands: matchaBrands });
       let found = 0, fresh = 0, popupAt = null;
       const brands = [];
       for (const it of hi.items) {
@@ -287,6 +295,10 @@ async function main() {
     const h = await harvest({ now, env, rate: counted, room: () => counted.spent < hashEnd, left: () => hashEnd - counted.spent, wl, sources, events: readEvents(), dry, ocrSample: ctx.ocrSample });
     tagStats = h.stats;
     candidates.push(...h.candidates);
+    // Before the hashtag accounts: an account a post says is popping up joins as a mention (found_from the post), not as a hashtag find.
+    const hp = wlib.addPopupMentions(wl, h.popups || [], { now });
+    for (const x of hp.added) knownHandles.add(x.toLowerCase());
+    if ((h.popups || []).length) info(`popping-up mentions in hashtag posts: ${h.popups.length} named, ${hp.added.length} queued for a Graph read${hp.added.length ? ` (${hp.added.map((x) => "@" + x).join(", ")})` : ""}`);
     for (const a of h.accounts) if (wlib.addCandidate(wl, { handle: a.handle, found_via: a.found_via, found_from: a.found_from, notes: a.evidence, guess: a.guess }, now)) knownHandles.add(a.handle.toLowerCase());
   }
 
@@ -324,6 +336,10 @@ async function main() {
   info(`\n${pad("handle", 28)} ${pad("status", 9)} ${pad("hits", 5)} ${pad("next check", 17)} note`);
   for (const a of due.slice(0, 60)) info(`${pad("@" + a.handle, 28)} ${pad(a.status, 9)} ${pad(a.hits, 5)} ${pad((wlib.nextCheck(a, now) || "-").slice(0, 16).replace("T", " "), 17)} ${notes.get(a.handle) || ""}`);
   if (due.length > 60) info(`... and ${due.length - 60} more`);
+  { // "X is popping up" accounts first: they are named as the pop-up, so they take the list before the plain mentions
+    const pm = wlib.addPopupMentions(wl, popupFinds, { now });
+    info(`popping-up mentions: ${popupFinds.length} named this run, ${pm.added.length} queued for a Graph read${pm.added.length ? ` (${pm.added.map((h) => "@" + h).join(", ")})` : ""}, ${pm.skipped} not queued (no matcha word, or over the cap)`);
+  }
   { // mention candidates, capped (a dry run counts them and writes nothing)
     const m = wlib.addMentions(wl, mentionFinds, { now, write: !dry });
     info(`mentions: ${mentionFinds.length} new @handles in pop-up posts this run, ${m.added.length} added as candidates${m.added.length ? ` (${m.added.map((h) => "@" + h).join(", ")})` : ""}, ${m.waited} waiting for a later run`);

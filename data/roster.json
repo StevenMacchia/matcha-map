@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-12T16:34:15.882Z",
+ "updated": "2026-12-12T17:00:05.388Z",
  "accounts": [
   {
    "handle": "_b",
@@ -3684,9 +3684,10 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2026-12-12: Triangle seed 2026-12-12: ma.to lists Moore Square Winterfaire Dec 11 to 13 and Maynard Crossing pop-ups Dec 4 to 6.",
    "watch_status": "watching",
    "lat": 35.8304,
    "lng": -78.6241,
@@ -51576,7 +51577,7 @@
    "name": "harumatcha.nc",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "triangle",
    "city": "Raleigh",
    "state": "NC",
    "how_found": "sweep",
@@ -51598,8 +51599,10 @@
     "watchlist",
     "sweep"
    ],
-   "notes": "sweep 2026-12-12: Named in a #matchapopup caption that the hourly watch fetched through the Graph API (posted 2026-12-08 17:31 UTC, apparently by the Bell Jones Franklin apartments in Raleigh). The hashtag pipeline credited the post to #RoomMatcha instead. No own site, Linktree snippet or ma.to page found by search o",
-   "watch_status": "candidate"
+   "notes": "sweep 2026-12-12: Named in a #matchapopup caption that the hourly watch fetched through the Graph API (posted 2026-12-08 17:31 UTC, apparently by the Bell Jones Franklin apartments in Raleigh). The hashtag pipeline credited the post to #RoomMatcha instead. No own site, Linktree snippet or ma.to page found by search o | sweep 2026-12-12: Triangle seed 2026-12-12: named by the owner; the line is the caption of a #matchapopup post read through the Graph hashtag edge on 2026-12-08 (the watch credited it to #RoomMatcha). No non-Meta page found for it yet (searches for Haru Matcha in Raleigh, Durham",
+   "watch_status": "candidate",
+   "lat": 35.8319,
+   "lng": -78.641
   },
   {
    "handle": "harvyshappydayz",
@@ -57821,9 +57824,10 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2026-12-12: Triangle seed 2026-12-12: Raleigh Magazine's matcha guide prints @iriscoffeelab; it hosted the Frame x Iris Matcha Pop-Up (downtownraleigh.org event listing, search snippet). A venue that hosts matcha pop-ups.",
    "watch_status": "watching",
    "lat": 35.8319,
    "lng": -78.641,
@@ -68166,9 +68170,10 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2026-12-12: Triangle seed 2026-12-12: pop-up window at 234 Fayetteville St, moving to a café nearby (WhatNow); littlefootmatcha.com links instagram.com/littlefootmatcha.",
    "watch_status": "watching",
    "lat": 35.7771,
    "lng": -78.6396,
@@ -72508,7 +72513,7 @@
     "hosts",
     "sweep"
    ],
-   "notes": "sweep 2026-12-12: Winterfaire page as a second market page, so the check reads its lineup once one is posted (none printed as of 2026-12-12; Eventeny list names no matcha vendor).",
+   "notes": "sweep 2026-12-12: Winterfaire page as a second market page, so the check reads its lineup once one is posted (none printed as of 2026-12-12; Eventeny list names no matcha vendor). | sweep 2026-12-12: Triangle seed 2026-12-12: the Moore Square Winterfaire page (Dec 11 to 13, 70+ vendors, none named on the page) was not a channel (diagnosis hole). amatō is there per ma.to.",
    "watch_status": "watching",
    "lat": 35.9779,
    "lng": -78.8981,
@@ -78557,7 +78562,7 @@
     "brand-socials",
     "watchlist"
    ],
-   "notes": "Hayaa Hyder's matcha cart (roster web row mazay-ka-matcha). The site's app bundle (mazaykamatcha.com/assets/index-BBHcfKCR.js) links https://www.instagram.com/mazaykamatcha; its Upcoming Events list loads at runtime, not in the HTML | no own site, Linktree or Luma found 2026-12-05 | Instagram handle not proved by a page: INDY Week (indyweek.com/news/culture/food/character-studies-hayaa-hyder-mazay-ka-matcha/, 2026-07-13) says customers find it on Instagram but prints no handle; the Taste of Asia NC booth map (tasteofasia-nc.org/booth-map-with-directory.pdf) lists 'Mazay Ka Matcha' at booth A15, Moore Square, Sat Oct 3 2026, with no handle; a web search summary named @mazaykamatcha (Instagram) and @mazay.ka.matcha (TikTok) from TikTok listing pages, which are not opened, so neither is recorded | also found by: own site | placeholder row mazay-ka-matcha merged in 2026-12-05",
+   "notes": "Hayaa Hyder's matcha cart (roster web row mazay-ka-matcha). The site's app bundle (mazaykamatcha.com/assets/index-BBHcfKCR.js) links https://www.instagram.com/mazaykamatcha; its Upcoming Events list loads at runtime, not in the HTML | no own site, Linktree or Luma found 2026-12-05 | Instagram handle not proved by a page: INDY Week (indyweek.com/news/culture/food/character-studies-hayaa-hyder-mazay-ka-matcha/, 2026-07-13) says customers find it on Instagram but prints no handle; the Taste of Asia NC booth map (tasteofasia-nc.org/booth-map-with-directory.pdf) lists 'Mazay Ka Matcha' at booth A15",
    "lat": 35.8364,
    "lng": -78.839,
    "checked_by_hand": "2026-12-05",
@@ -97069,7 +97074,8 @@
    "source_id": null,
    "from": [
     "sweep",
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "handle proved by instagram.com/popupraleigh in the raw HTML of popupraleigh.com/holiday-pop-up-market/; Holiday Pop-Up Market Sun Dec 6 11-4 at Level 7, AC Hotel North Hills (search snippet); page showed the 2025 vendor list tonight, no matcha; not the same organizer as Triangle Pop-Up (trianglepopu",
    "lat": 35.8319,
@@ -100179,7 +100185,8 @@
    "source_id": null,
    "from": [
     "sweep",
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "handle proved by its own site (raleighironworks.com links instagram.com/raleighironworks, 'Follow on Instagram') and by visitraleigh.com/listing/raleigh-iron-works/77964/; 2200 Atlantic Ave; hosted Matcha MayFest (May 2026) and The Market at RIW monthly",
    "lat": 35.8319,
@@ -100191,7 +100198,8 @@
    },
    "checked_by_hand": "2026-12-05",
    "watch_status": "dropped",
-   "dropped_reason": "no matcha in last 12 posts"
+   "dropped_reason": "no matcha in last 12 posts",
+   "address": "2200 Atlantic Ave, Raleigh, NC 27604"
   },
   {
    "handle": "ralphlaurencafe",
@@ -104955,9 +104963,10 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2026-12-12: Triangle seed 2026-12-12: the site links instagram.com/saikomatchahouse in its footer and lists its pop-ups (Nov 27 MODE and Nov 28 Maeve, both at The Village District). Graph cannot read the account (Invalid user id: not a business or creator account), so the watch never sees its posts; its own sit",
    "watch_status": "unreadable",
    "lat": 35.789,
    "lng": -78.6586,
@@ -109334,7 +109343,8 @@
    "source_id": null,
    "from": [
     "sweep",
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "handle proved by instagram.com/shoplocalraleigh in the raw HTML of its own pages; runs the Jolly Raleigh Holiday Market (Dec 5, The Exchange Raleigh) and Holidays at the Hollow (Dec 4, Smoky Hollow), both printing a dated 2026 vendor list; the two December matcha vendors in this sweep (Saiko Matcha ",
    "lat": 35.8319,
@@ -127573,7 +127583,8 @@
    "status": "active",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "",
    "watch_status": "dropped",
@@ -137056,7 +137067,7 @@
   "unknown": {
    "unreadable": 1012,
    "dropped": 664,
-   "candidate": 382,
+   "candidate": 381,
    "active": 54
   },
   "philadelphia": {
@@ -137153,7 +137164,7 @@
   "triangle": {
    "active": 31,
    "quiet": 23,
-   "candidate": 4,
+   "candidate": 5,
    "unreadable": 5,
    "dropped": 4
   },
