@@ -9,7 +9,7 @@ import { validationFor, gateEvents } from "./validate.js";
 import { SITE_ORDER } from "./sites/common.js";
 import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, writeEvents, endMs, KEEP_PAST_DAYS, holdForReview, readOverridesFile } from "./write.js";
 import { readerOf, readerOfRaw } from "./validated.js";
-import { hasMatchaWord } from "./popup-signal.js"; // signal: "text" when the item as read (the whole caption or listing) prints a matcha word; keepEvent reads it (docs/VALIDATION.md)
+import { textSignal } from "./popup-signal.js"; // signal: "text" when the candidate's own text prints a strong matcha word, or the whole caption does and made one candidate; keepEvent reads it (docs/VALIDATION.md)
 import { timeForDay, timeText } from "./flyer.js";
 import { zonedIso } from "./tz.js";
 
@@ -148,7 +148,7 @@ export async function itemToCandidates(raw0, source, now, handle) {
   // via: the reader of this reading (ingest/lib/validated.js), from the raw item when it knows (Graph media, a paste), else from the fields.
   const viaRaw = readerOfRaw(raw, source);
   return cands.map((c) => {
-    const o = { ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null, signal: hasMatchaWord(raw.text, raw.description, raw.tags, raw.hints?.title) ? "text" : null };
+    const o = { ...c, ...rich, ...filled(c), ...(mato ? { kind: matoKind(c.title), category: "matcha" } : { kind: source.kind || "popup", category: source.category || "matcha" }), brand: source.brand, image_url: raw.media_type ? raw.image_url || null : null, source_id: source.id, handle: raw.handle || handle || null, signal: textSignal(c, [raw.text, raw.description, raw.tags, raw.hints?.title], { single: cands.length === 1 }) };
     o.via = viaRaw || readerOf(o);
     if (fl) { o.read_from = flyerReadFrom(o, raw0, fl, { timeFromFlyer: timed.has(o.start), placeFromFlyer: placeFromFlyer || dayVenue.has(o.start) }); const fd = flyerDetail(fl, String(o.start).slice(0, 10)); if (fd) o.flyer = fd; }
     return o;

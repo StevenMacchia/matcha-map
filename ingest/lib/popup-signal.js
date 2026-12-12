@@ -9,7 +9,8 @@
 // The rule, applied in write.js keepEvent() to Graph-sourced and finder-sourced events only (hashtag finds, mentions, hand entries and
 // series rows have rules of their own):
 //   - a Graph-sourced event (via graph, graph-ocr) needs a matcha word in the post text (the caption as read, stamped `signal: "text"`
-//     at candidate time; else the kept text: title, description, source_text, menu), or in the account's name (brand, handle, the source
+//     at candidate time by textSignal(); else the kept text: title, description, source_text, menu; in text only the strong words,
+//     STRONG_WORD and the drink names, since 2026-12-12), or in the account's name (brand, handle, the source
 //     record's brand and id; "MATCH | A" counts, the letters squashed) or its bio (data/watchlist.json `bio`, data/sources.json `about`),
 //     or the account is in data/popup-allow.json;
 //   - a finder-sourced event (a via in validated.js FINDER, or a pseudo-source id such as eventbrite:, allevents:, mato:) needs the same
@@ -29,6 +30,18 @@ import { SITE_ORDER } from "./sites/common.js";
 // names of data/drinks.json (quality.js hasSignal). "tea" and "cha" as words only ("Prosperitea" is a brand name: see squash below).
 export const MATCHA_WORD = /matcha|抹茶|hojicha|genmaicha|usucha|koicha|\bwhisk|\btea\b|\bcha\b/i;
 export const hasMatchaWord = (...parts) => { const t = parts.filter(Boolean).join(" | "); return MATCHA_WORD.test(t) || hasSignal(t); };
+// The strong words, for a post's or a listing's text (2026-12-12): matcha and its kinds, and the drink names. "tea", "cha" and "whisk"
+// alone count only in an account's name or bio: Downtown Dallas, Inc.'s round-up kept five hotel rows on "Holiday Tea at The French
+// Room", and a coffee shop's "International Tea Day" three.
+export const STRONG_WORD = /matcha|抹茶|hojicha|genmaicha|usucha|koicha/i;
+export const hasStrongWord = (...parts) => { const t = parts.filter(Boolean).join(" | "); return STRONG_WORD.test(t) || hasSignal(t); };
+// textSignal(candidate, caption, {single}) -> "text" | null, the candidate-time stamp (pipeline.js): a strong word in the candidate's own
+// text (its title, description, source_text window, menu), or in the whole caption when the caption made one candidate. A multi-stop
+// caption (a round-up) stamps only the stop whose own window prints it.
+export function textSignal(c, caption = [], { single = true } = {}) {
+  if (hasStrongWord(c.title, c.description, c.source_text, ...(c.menu || []))) return "text";
+  return single && hasStrongWord(...caption) ? "text" : null;
+}
 // A name with its letters run together: "MATCH | A" -> "matcha", "Prosperi-tea" -> "prosperitea". In the squashed form only "matcha" and
 // its kinds anywhere, or "tea" / "cha" ending the name (a tea pun: Prosperitea), since "tea" inside a name would hit "steak".
 const SQUASHED = /matcha|hojicha|genmaicha|usucha|koicha|(?:tea|cha)$/i;
@@ -79,7 +92,7 @@ export function accountOf(e, data = signalData()) {
 export const REASONS = {
   noPlace: "a finder row with no venue and no street address",
   placeholder: "a placeholder brand (\"Matcha event\") with no venue and no address",
-  noWord: "no matcha word in the post or listing text, the account's name or its bio, and the account is not on data/popup-allow.json",
+  noWord: "no matcha word in the post or listing text (tea, cha or whisk alone count only in the account's name or bio), the account's name or its bio, and the account is not on data/popup-allow.json",
 };
 
 // popupSignal(e, data) -> {ok: true, by: "other" | "text" | "stamp" | "name" | "bio" | "allow"} | {ok: false, reason}.
@@ -98,7 +111,7 @@ export function popupSignal(e, data = signalData()) {
   if (finder && !graph && !hasPlace(e)) return account && !acc.pseudo ? { ok: true, by: account } : { ok: false, reason: REASONS.noPlace };
   if (e.signal === "text") return { ok: true, by: "stamp" };
   const text = graph ? [e.title, e.description, e.source_text, ...(e.menu || [])] : [e.title, e.description, ...(e.menu || [])];
-  if (hasMatchaWord(...text)) return { ok: true, by: "text" };
+  if (hasStrongWord(...text)) return { ok: true, by: "text" };
   if (account) return { ok: true, by: account };
   return { ok: false, reason: REASONS.noWord };
 }

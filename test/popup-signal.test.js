@@ -2,7 +2,7 @@
 // post or a finder row is published only when something says matcha. Rows are the real ones the city pages carried on 2026-12-06.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { popupSignal, isPopup, hasMatchaWord, nameHasMatcha, squash, buildSignalData, accountOf, REASONS } from "../ingest/lib/popup-signal.js";
+import { popupSignal, isPopup, hasMatchaWord, hasStrongWord, textSignal, nameHasMatcha, squash, buildSignalData, accountOf, REASONS } from "../ingest/lib/popup-signal.js";
 import { keepEvent, mergeEvents, clean } from "../ingest/lib/write.js";
 import { itemToCandidates } from "../ingest/lib/pipeline.js";
 
@@ -51,6 +51,15 @@ test("a Graph post of an account with no matcha word in post, name or bio is not
 test("the post text, the account's name, its bio, the candidate-time stamp or the allow list each publish it", () => {
   assert.equal(popupSignal(graph({ description: "Matcha pop-up with the Downtown Dallas holiday market" }), DATA).by, "text");
   assert.equal(popupSignal(graph({ source_text: "Dec 10: hojicha and matcha lattes at Dock Local" }), DATA).by, "text");
+  // tea, cha and whisk alone are not the post's word (2026-12-12): the round-up's "Holiday Tea at The French Room" kept five hotel rows
+  for (const t of ["Holiday Tea at The French Room November 4", "12/15 International Tea Day Drink Tea and Play", "cha cha bar night", "whisk the eggs"]) {
+    assert.deepEqual(popupSignal(graph({ source_text: t }), DATA), { ok: false, reason: REASONS.noWord }, t);
+    assert.equal(hasStrongWord(t), false, t);
+  }
+  assert.equal(hasStrongWord("strawberry matcha latte"), true);
+  assert.equal(hasStrongWord("抹茶ラテ"), true);
+  // but a name or a bio still counts them: a tea house's bio
+  assert.equal(popupSignal(graph({ source_id: "sip-plano", brand: "Sip", handle: "sipplano", description: "pop-up at the market" }), buildSignalData({ sources: [{ id: "sip-plano", brand: "Sip", instagram: "sipplano" }], watchlist: [{ handle: "sipplano", bio: "a tea house in Plano" }] })).by, "bio");
   assert.equal(popupSignal(graph({ menu: ["strawberry matcha"] }), DATA).by, "text");
   assert.equal(popupSignal(graph({ signal: "text" }), DATA).by, "stamp"); // the whole caption printed it, outside the kept first line and date window
   assert.equal(popupSignal(graph({ source_id: "match-a-chicago", brand: "MATCH | A", handle: "match_a_chicago", description: "MATCH-A × FELLOW mug drop" }), DATA).by, "name");
@@ -103,6 +112,14 @@ test("keepEvent and mergeEvents apply it to the real accounts of 2026-12-06, and
   const r = mergeEvents([clean(data())], [], { now, liveSourceIds: [] });
   assert.equal(r.events.length, 0);
   assert.equal(r.stats.cleaned, 1);
+});
+
+test("textSignal: the candidate's own text, or the whole caption of a one-stop post; a round-up stamps only the matcha stop", () => {
+  const cap = ["Weekly round-up: Holiday Tea at The French Room Jan 10; matcha pop-up at Dock Local Jan 12"];
+  assert.equal(textSignal({ title: "pop-up at The French Room", source_text: "Holiday Tea at The French Room Jan 10" }, cap, { single: false }), null);
+  assert.equal(textSignal({ title: "pop-up at Dock Local", source_text: "matcha pop-up at Dock Local Jan 12" }, cap, { single: false }), "text");
+  assert.equal(textSignal({ title: "pop-up at The French Room", source_text: "Holiday Tea at The French Room Jan 10" }, cap, { single: true }), "text");
+  assert.equal(textSignal({ title: "pop-up", source_text: "" }, ["see you Saturday"], { single: true }), null);
 });
 
 test("the candidate carries signal: text when the whole caption printed a matcha word, and null when it did not", async () => {
