@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- p02, pop-up brand calendar, name in type: Matte Matcha Bar with Mellobun, Sacramento and Elk Grove, December. Rows from data/events.json, all confirmed and validated, kind popup, Pacific times:
+       546413626f42 / a85478b4d03f Sat 12 Dec 11am-5pm Scottish Rite Masonic Center (Makers Mart), 6151 H St, Sacramento CA 95819
+       d4413b2c8e28 Sat 19 Dec 9am-1pm Ever After Wine, 9639 E Stockton Blvd, Elk Grove
+       9b174e127954 Sun 20 Dec 9am-1pm Binchoyaki, 2226 10th St, Sacramento
+       197abc51841c Wed 23 Dec 9am-1pm Ever After Wine, 9639 E Stockton Blvd, Elk Grove (holiday pre-order pickups and walk-ups)
+       535db5024ef8 Sun 27 Dec 9am-1pm Binchoyaki, 2226 10th St, Sacramento
+     Handles: mattematchabar (site/data/brands.json, "pop-up only: SAT - SUN ... hand-whisked & in-house syrups by @mellobunbakery") and mellobunbakery (the rows and mellobunbakery.com).
+     Pour line: the rows' menu (specialty matcha drinks, latte, hojicha) and mellobunbakery.com, read 2026-12-12 ("handcrafting each pastry and matcha latte", "salt breads, croissants,
+     and cinnamon rolls", "We are now popping up alongside Matte Matcha Bar"). Their site's only logo is a small label graphic, so the name is set in type; no photo, no drawing.
+     Picked: p02 (a brand with three or more usable December dates). Dates differ, so the dated rows of post-mock-shogun.html. Signature once, top right.
+     Words on the image: 8 (Pop-up calendar, Matte Matcha, Sacramento, December, with Mellobun); the five rows and the pour line are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .name { left: 62px; top: 150px; font-size: 120px; line-height: 1; color: var(--matcha); white-space: nowrap; }
+  .city { left: 62px; top: 272px; font-size: 120px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .month { left: 72px; top: 410px; color: var(--ink); white-space: nowrap; }
+  .month i { font-style: normal; color: var(--matcha); }
+  .list { left: 72px; top: 478px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 220px 1fr; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 12px 0 14px; }
+  .d { font-family: "Fraunces", serif; font-weight: 500; font-variation-settings: "opsz" 144, "SOFT" 60; font-size: 56px; line-height: 1; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { grid-column: 2; font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--matcha); white-space: nowrap; padding-top: 2px; }
+  .pour { left: 72px; top: 1160px; width: 936px; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up calendar</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>Matte Matcha</p>
+  <p class="disp it city" data-blk>Sacramento</p>
+  <p class="label month" data-blk>December <i>with Mellobun</i></p>
+  <div class="list" data-blk>
+    <div class="row"><span class="d">Sat 12</span><span class="b">Scottish Rite Center</span><span class="v">11am–5pm · 6151 H St, Sacramento</span></div>
+    <div class="row"><span class="d">Sat 19</span><span class="b">Ever After Wine</span><span class="v">9am–1pm · 9639 E Stockton Blvd, Elk Grove</span></div>
+    <div class="row"><span class="d">Sun 20</span><span class="b">Binchoyaki</span><span class="v">9am–1pm · 2226 10th St, Sacramento</span></div>
+    <div class="row"><span class="d">Wed 23</span><span class="b">Ever After Wine</span><span class="v">9am–1pm · 9639 E Stockton Blvd, Elk Grove</span></div>
+    <div class="row"><span class="d">Sun 27</span><span class="b">Binchoyaki</span><span class="v">9am–1pm · 2226 10th St, Sacramento</span></div>
+  </div>
+  <p class="pour" data-blk>Matcha lattes and hojicha from Matte Matcha Bar, salt bread and croissants from Mellobun.</p>
+</div></body></html>

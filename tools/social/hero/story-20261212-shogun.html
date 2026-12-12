@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- s16 host, pop-up today (starts 4pm, so "today", not "tonight"): Shōgun Matcha in the lobby of Nobu Hotel Atlanta, 3520 Peachtree Rd NE, Atlanta GA 30326, Saturday 12 December 2026, 4-7pm
+     (data/events.json f527a53f934a, likely, validated, kind popup, handle shogunmatcha; the row's text: "hand-whisked matcha from Uji in the lobby of Nobu Hotel Atlanta in Buckhead ... walk-ins welcome").
+     Drinks are the row's menu: matcha latte, New Yorker matcha latte, geisha blend (hojicha is the fourth, left to the caption). Logo: their own brush wordmark from shogunuji.com
+     (assets/shogun-logo.png, already in credits.json, unaltered) at the small lockup. Picked from the story compositions left after the last fifteen stories (s04, s05, s16; random deal gave s16 to this row):
+     Mattie points at a map window, no drink drawing, the signature is the name alone. Map: a real crop of matchamap.app at 33.854307,-84.363451 z15.2 taken 2026-12-12
+     (assets/map-atlanta-nobu-1212.png, 6 pins), the pin at the centre of the window. Headline words: 8 (Pop-up today, Saturday 12 December, Check @shogunmatcha first); time, venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 262px; color: var(--ink); }
+  .kicker { right: 72px; top: 270px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .logo { left: 64px; top: 350px; width: 300px; height: auto; display: block; }
+  .mattie { left: 40px; top: 600px; width: 400px; height: 400px; }
+  .map { left: 468px; top: 380px; width: 540px; height: 640px; overflow: hidden; }
+  .map img { position: absolute; left: -270px; top: -640px; width: 1080px; height: 1920px; display: block; }
+  .day { left: 68px; top: 1070px; font-size: 72px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1150px; font-size: 160px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; color: var(--matcha); }
+  .drinks { left: 540px; top: 1160px; width: 468px; font: 500 40px/1.25 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--ink); }
+  .drinks span { display: block; }
+  .rule { left: 72px; top: 1340px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1356px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1432px; font-size: 40px; white-space: nowrap; }
+  .check { left: 72px; top: 1508px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <img class="logo" src="assets/shogun-logo.png" alt="Shōgun Matcha" data-blk>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-point" width="64" height="64"/></svg>
+  <div class="map"><img src="assets/map-atlanta-nobu-1212.png" alt=""></div>
+  <p class="disp it day" data-blk>Saturday 12 December</p>
+  <p class="disp time" data-blk>4–7pm</p>
+  <p class="drinks" data-blk><span>Matcha latte</span><span>New Yorker matcha latte</span><span>Geisha blend</span></p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Nobu Hotel Atlanta, lobby</p>
+  <p class="body addr" data-blk>3520 Peachtree Rd NE, Atlanta GA</p>
+  <p class="label check" data-blk>Check @shogunmatcha first</p>
+</div></body></html>

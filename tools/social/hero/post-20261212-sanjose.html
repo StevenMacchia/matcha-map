@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- p03, city feature on a real map crop: San Jose. Map: a real crop of matchamap.app at 37.322,-121.905 z11.3, 1080x1350, taken 2026-12-12 (assets/map-sanjose.png, 114 pins in view,
+     app chrome hidden with build.mjs MAP_ONLY), pins and labels as the app draws them; Cream wash at the bottom edge only. Counts from data/shops.json on 2026-12-12, city San Jose CA:
+     4 matcha shops (tier shop) and 50 cafés that pour it (the other 50 of 54). Three to start, tier shop rows with their streets: Maruwu Seicha 100 N Almaden Ave (downtown),
+     Izumi Matcha 3005 Silver Creek Rd, Matcha Ren 675 Saratoga Ave (the fourth, matcha LOVE, shares Matcha Ren's address). Picked: p03, the only city composition left after the last
+     fifteen posts. San Jose has not had a city feature (San Francisco did on 2026-12-03). Mattie whisks in the signature, top left on the map.
+     Words on the image: 4 (San Jose, Three to start); the counts line and the three rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 660px; width: 1080px; height: 690px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.88) 32%, rgba(251,245,233,.97) 100%); }
+  .sig { left: 72px; top: 64px; color: var(--ink); }
+  .city { left: 60px; top: 760px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .counts { left: 72px; top: 930px; color: var(--matcha); white-space: nowrap; }
+  .start { left: 72px; top: 1004px; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 1056px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 12px 0 14px; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-sanjose.png" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>San Jose</p>
+  <p class="body counts" data-blk>4 matcha shops · 50 cafés that pour it</p>
+  <p class="label start" data-blk>Three to start</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Maruwu Seicha</span><span class="v">100 N Almaden Ave</span></div>
+    <div class="row"><span class="b">Izumi Matcha</span><span class="v">3005 Silver Creek Rd</span></div>
+    <div class="row"><span class="b">Matcha Ren</span><span class="v">675 Saratoga Ave</span></div>
+  </div>
+</div></body></html>

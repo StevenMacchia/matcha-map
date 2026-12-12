@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- s05, pop-up today: Tsukime Matcha Bar at the Occidental Square Flea, 117 S Washington St, Seattle WA 98104, Saturday 12 December 2026, 12-1pm
+     (data/events.json 0ee8a18059de, likely, validated, kind popup, handle tsukimematcha; source tsukimematcha.com/popups, read 2026-12-12: "Dec 12 Occidental Flea Market,
+     Saturday, December 12, 2026, 12:00 PM 1:00 PM, 117 South Washington Street Seattle, WA, 98104"). The row's menu lines (chocolate, hojicha) are not named drinks and their site's
+     menu is the summer one, so no drinks block; their logo sits in the drinks spot instead. Photo: their own, matcha poured over an iced latte on the cart
+     (assets/tsukime-pour.webp, tsukimematcha.com homepage image on their Squarespace CDN), full bleed to 900, natural colour, an Ink wash only at the top edge for the signature.
+     Logo: their own moon-and-whisk badge (assets/tsukime-logo.webp, the site header), unaltered, small lockup. Picked from the story compositions left after the last fifteen stories (s05, the only one of them with a photo).
+     Map: a real crop of matchamap.app at 47.600799,-122.333732 z15.2 taken 2026-12-12 (assets/map-seattle-occidental-1212.png, 12 pins), the pin at the centre of the square inset.
+     Headline words: 7 (Pop-up today, Saturday 12 December, Check @tsukimematcha first); name, time, venue and street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .photo { left: 0; top: 0; width: 1080px; height: 900px; object-fit: cover; object-position: 50% 45%; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(rgba(42,29,22,.5), rgba(42,29,22,0)); }
+  .sig { left: 72px; top: 290px; color: var(--cream); }
+  .map { left: 648px; top: 480px; width: 360px; height: 360px; overflow: hidden; }
+  .map img { position: absolute; left: -360px; top: -780px; width: 1080px; height: 1920px; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 940px; color: var(--matcha); }
+  .name { left: 66px; top: 990px; font-size: 120px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .day { left: 70px; top: 1130px; font-size: 60px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .time { left: 60px; top: 1200px; font-size: 136px; line-height: 0.92; color: var(--ink); letter-spacing: -0.035em; white-space: nowrap; }
+  .logo { left: 788px; top: 950px; width: 220px; height: auto; display: block; }
+  .rule { left: 72px; top: 1344px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1360px; font-size: 64px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { left: 72px; top: 1438px; font-size: 44px; color: var(--matcha); white-space: nowrap; }
+  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/tsukime-pour.webp" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="map"><img src="assets/map-seattle-occidental-1212.png" alt=""></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Tsukime</p>
+  <img class="logo" src="assets/tsukime-logo.webp" alt="Tsukime Matcha Bar" data-blk>
+  <p class="disp it day" data-blk>Saturday 12 December</p>
+  <p class="disp time" data-blk>12–1pm</p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Occidental Square Flea</p>
+  <p class="body addr" data-blk>117 S Washington St, Seattle WA</p>
+  <p class="label check" data-blk>Check @tsukimematcha first</p>
+</div></body></html>

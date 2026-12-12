@@ -3,6 +3,78 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/map-dc-macarthur-1212.png",
+      "post": "story-20261212-janecoffee",
+      "what": "Real crop of matchamap.app at 38.926417,-77.102517,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 1 pins; the jane coffee and matcha pin at VER STUDIO at the centre",
+      "source": "https://matchamap.app/?at=38.926417,-77.102517,15.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-12",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/map-atlanta-nobu-1212.png",
+      "post": "story-20261212-shogun",
+      "what": "Real crop of matchamap.app at 33.854307,-84.363451,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 6 pins; the cluster at Nobu Hotel Atlanta at the centre (the app labels the cluster Atlanta Chinatown +3)",
+      "source": "https://matchamap.app/?at=33.854307,-84.363451,15.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-12",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/map-seattle-occidental-1212.png",
+      "post": "story-20261212-tsukime",
+      "what": "Real crop of matchamap.app at 47.600799,-122.333732,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 12 pins; the Tsukime Matcha Bar pin at Occidental Square at the centre",
+      "source": "https://matchamap.app/?at=47.600799,-122.333732,15.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-12",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/map-laverne-kuns-1212.png",
+      "post": "story-20261212-unlabeled-sun",
+      "what": "Real crop of matchamap.app at 34.103786,-117.778782,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 2 pins; the UNLABELED pin at Kuns Park at the centre",
+      "source": "https://matchamap.app/?at=34.103786,-117.778782,15.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-12",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/map-sanjose.png",
+      "post": "post-20261212-sanjose",
+      "what": "Real crop of matchamap.app at 37.322,-121.905,11.3, 1080x1350, app chrome hidden with build.mjs MAP_ONLY, 114 pins; San Jose, shown full bleed",
+      "source": "https://matchamap.app/?at=37.322,-121.905,11.3",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-12",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/tsukime-pour.webp",
+      "post": "story-20261212-tsukime",
+      "what": "Tsukime Matcha Bar photo: a gloved hand pours whisked matcha from a bowl into an iced latte, a second iced matcha beside it (homepage image, 1000x1498, unaltered; cropped on the page only)",
+      "source": "https://images.squarespace-cdn.com/content/v1/68b65b6ee4c2642b27c3e745/4fc6226f-bc3c-4a3a-84e1-21eda3368e0f/pour2long.png?format=1000w",
+      "page": "https://www.tsukimematcha.com/",
+      "fetched": "2026-12-12",
+      "licence": "Brand’s own promotional image from its site, used to feature the pop-up; credit ‘Photo and logo: @tsukimematcha (tsukimematcha.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/tsukime-logo.webp",
+      "post": "story-20261212-tsukime",
+      "what": "Tsukime Matcha Bar logo: crescent moon, whisk and leaf over TSUKIME MATCHA BAR and 月恵 in a cream oval, 612x724 (site header file)",
+      "source": "https://images.squarespace-cdn.com/content/v1/68b65b6ee4c2642b27c3e745/d19b8d6c-450c-44b3-9f56-22a7ca69527c/logo.png?format=1500w",
+      "page": "https://www.tsukimematcha.com/",
+      "fetched": "2026-12-12",
+      "licence": "Brand’s own logo from its own site, unaltered (nominative use); credit ‘Photo and logo: @tsukimematcha (tsukimematcha.com)’. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/matchaandcreme-drinks.jpg",
+      "post": "post-20261212-matchaandcreme",
+      "what": "Matcha & Creme photo: four iced drinks in their branded cups on a white counter, two matcha lattes and two coffees (site gallery image, 1192x1595, unaltered; cropped square on the page only)",
+      "source": "https://cdn01.s4shops.com/skytabweb/uploads/74ac8b26-2ff6-f011-8d4d-6045bdb46edc/5975d4c1-74f9-f011-8d4d-6045bdb46edc.jpeg",
+      "page": "https://www.matchaandcreme.com/",
+      "fetched": "2026-12-12",
+      "licence": "Brand’s own promotional image from its site (their ordering-site CDN), used to feature the shop; credit ‘Photo: @matchaandcreme (matchaandcreme.com)’. Not a licence grant: remove on request."
+    },
+    {
       "file": "assets/babaloo-matcha-pour.jpg",
       "post": "post-20261210-babaloo",
       "what": "Babaloo Coffee Club photo: a barista pours whisked matcha into a Babaloo cup of milk and ice (their homepage image, 1800x2400, unaltered; scaled on the page only)",

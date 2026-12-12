@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- p08 inset, featured shop: Matcha & Creme, 10455 N Central Expy, Dallas TX 75231 (data/shops.json, tier shop, website matchaandcreme.com, instagram matchaandcreme, read 2026-11-23).
+     Address and hours as their own homepage prints them today (matchaandcreme.com, read 2026-12-12: "Visit Us 10455 N CENTRAL EXPY, DALLAS, TX 75231, US ... 7AM-6PM"; no days given, so the
+     hours are printed as the site has them). Drinks from the same page's menu: Cardamom Matcha Latte ("matcha and milk infused with our house-made cardamom syrup"), Jasmine Matcha Cloud,
+     and the winter menu's Banana Bread Matcha (ceremonial Yame matcha); data/shops.json menu.items agrees on the first two. Photo: their own, four of their iced drinks in branded cups on a counter
+     (assets/matchaandcreme-drinks.jpg, the gallery on matchaandcreme.com, their Shift4/SkyTab CDN), a hard-edged square, natural colour, no wash. Their logo file is a wordmark on a solid black
+     rectangle, which would read as a box on the Ink field, so the name is set in type. Picked from the post compositions left after the last fifteen posts whose needs it meets
+     (shuffled p04, p10, d10, p08; p08 taken as the one that carries the shop's own photo, which the featured-shop brief asks for). No drawing. Signature once, bottom right.
+     Words on the image: 6 (Featured shop, Matcha & Creme, Dallas, TX); drinks, street and hours are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--ink); color: var(--cream); }
+  .photo { left: 432px; top: 72px; width: 576px; height: 576px; object-fit: cover; object-position: 50% 62%; display: block; }
+  .kicker { left: 72px; top: 80px; color: var(--usucha); white-space: nowrap; }
+  .city { left: 72px; top: 136px; color: var(--cream); white-space: nowrap; }
+  .drinks { left: 72px; top: 300px; width: 336px; font: 500 40px/1.2 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--cream); }
+  .drinks span { display: block; padding: 12px 0 14px; border-top: 2px solid var(--usucha); }
+  .name { left: 52px; top: 700px; font-size: 210px; line-height: 0.92; white-space: nowrap; }
+  .street { left: 72px; top: 1120px; font: 500 44px/1.2 "Instrument Sans", sans-serif; white-space: nowrap; color: var(--usucha); }
+  .hours { left: 72px; top: 1180px; font: 500 44px/1.2 "Instrument Sans", sans-serif; white-space: nowrap; color: var(--usucha); }
+  .sig { right: 72px; top: 1240px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/matchaandcreme-drinks.jpg" alt="">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <p class="label city" data-blk>Dallas, TX</p>
+  <p class="drinks" data-blk><span>Cardamom matcha latte</span><span>Jasmine matcha cloud</span><span>Banana bread matcha</span></p>
+  <p class="disp it name" data-blk>Matcha &amp;<br>Creme</p>
+  <p class="street" data-blk>10455 N Central Expy</p>
+  <p class="hours" data-blk>7am–6pm</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-wave" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
