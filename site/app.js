@@ -3575,7 +3575,8 @@
       if (alertsUp || alertsSeen()) return;
       if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
       var dlg = document.querySelector("dialog[open]"); // the first-visit picker or About: the row waits under no dialog
-      if ((!wide.matches && document.body.classList.contains("card-open")) || nudgeBusy() || dlg || state.view === "list") { setTimeout(wait, 800); return; }
+      // any open card, at any width: on a 1024 screen the nudge sat on the card foot (card gate, 2026-12-12)
+      if (document.body.classList.contains("card-open") || document.querySelector(".card-open, #sheet:not([hidden])") || nudgeBusy() || dlg || state.view === "list") { setTimeout(wait, 800); return; }
       showAlerts(town);
     })();
   }
