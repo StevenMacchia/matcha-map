@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-12",
+ "runs": [
+  {
+   "at": "2026-12-12 11:20 ET",
+   "file": "2026-12-12-apply.json",
+   "metros": [
+    "triangle",
+    "charlotte",
+    "baltimore",
+    "st-louis",
+    "san-antonio",
+    "austin"
+   ],
+   "checked": 26,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 0,
+   "reproved": 2,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "amatō",
+     "handle": "amatosweetlover",
+     "title": "amatō at Moore Square Winterfaire",
+     "start": "2026-12-12T11:00:00-05:00",
+     "end": "2026-12-12T21:00:00-05:00",
+     "venue": "Moore Square",
+     "address": "201 S. Blount Street",
+     "city": "Raleigh",
+     "state": "NC",
+     "source_url": "https://ma.to/venue/amatosweetlover",
+     "quote": "Saturday, 12 December - amatō at Moore Square Winterfaire - 11:00 to 21:00",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/venue/amatosweetlover",
+     "notes": "Address from raleighnc.gov Winterfaire page (https://raleighnc.gov/parks-and-recreation/events/moore-square-winterfaire-1); ma.to/events/raleigh describes it as Japanese-inspired dessert and matcha pop-up.",
+     "id": "09e8f7513a83",
+     "result": "reproved",
+     "why": "note from https://ma.to/venue/amatosweetlover",
+     "changed": true
+    },
+    {
+     "brand": "amatō",
+     "handle": "amatosweetlover",
+     "title": "amatō at Moore Square Winterfaire",
+     "start": "2026-12-13T10:00:00-05:00",
+     "end": "2026-12-13T17:00:00-05:00",
+     "venue": "Moore Square",
+     "address": "201 S. Blount Street",
+     "city": "Raleigh",
+     "state": "NC",
+     "source_url": "https://ma.to/venue/amatosweetlover",
+     "quote": "Sunday, 13 December - amatō at Moore Square Winterfaire - 10:00 to 17:00",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/venue/amatosweetlover",
+     "notes": "Address from raleighnc.gov Winterfaire page.",
+     "id": "fc5b627a4e3e",
+     "result": "reproved",
+     "why": "note from https://ma.to/venue/amatosweetlover",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: Moore Square Winterfaire (MAKRS, 70+ vendors) vendor list at makrs.com/moore-square-winterfaire not read; other matcha vendors there unknown",
+    "triangle: Holiday markets Dec 12-20 (Durham Central Park Holiday Market Dec 13, Holiday Patchwork Market Dec 12-13, Bottle Theory Apex Dec 16, Handcrafted Holiday Market Dec 19-20) publish no vendor lists",
+    "triangle: Mazay ka Matcha (Morrisville cart): no handle, schedule, or ICS found; luma.com/4tqzc63f is a past Dallas event with no calendar ICS",
+    "triangle: three no-channel placeholders (balancedaf-wellness, little-house-lattes, matcha-matchi) still without a channel",
+    "charlotte: Makers Market CLT vendor hub (makersmarketclt.com/vendor-hub) returned only a title, no vendor list readable; no matcha vendor named for Dec 12-20 markets.",
+    "charlotte: No Instagram handle provable for Bru (brue-coffee-charlotte) or Jyuuni; ma.to/events/charlotte on Dec 12 lists 18 events, none a matcha pop-up (Babaloo Toy Drive and Indigo Plants & Spades Holiday Social Dec 13 are community/market events at matcha venues, matcha not mentioned).",
+    "baltimore: Aura & Lattes: no handle/site found again (2 searches)",
+    "baltimore: No matcha vendor named on any Dec 12-20 Baltimore market page; MELT listing prints no time, venue or matcha mention (no time printed; place not printed)",
+    "st-louis: airamatchastudio: still no site, Luma or ma.to found",
+    "st-louis: No matcha vendor named for City Foundry Tinsel Town Dec 12 and Dec 19 (60+ vendors, none named on cf-events page)",
+    "st-louis: tgfarmersmarket calendar shows no dates in Dec; Junbi site lists no December pop-ups",
+    "san-antonio: saintcloudmatcha: still no site/channel; searches return only Saint Cloud FL/MN",
+    "san-antonio: ma.to/venue/sipmiramatcha lists Craftmas Wonderland (Sat 12 Dec 11:00-15:00, Berry to Bean Coffee House) and Eternal Valentine (Fri 18 Dec 11:00-15:00, Eternal Morning Coffee) as Markets; unclear whether Mira vends, no address printed, not listed as events",
+    "san-antonio: No vendor lists for Pearl/Hemisfair/Commonwealth markets name matcha vendors; Mira's own site returned only a title (page truncated)",
+    "austin: No handle or own site for mori-matcha, horai-and-co, chai-and-cha: Axios says Mori's schedule is in its Instagram bio with no handle printed; Daily Texan (thedailytexan.com/2026/07/16/whisked-with-chai-cha/) mentions a Chai & Cha Instagram with no handle, plans about one pop-up a month in fall 2026.",
+    "austin: No matcha vendor found at Dec 12-20 Austin markets: ma.to/events/austin (Dec 12 only, 18 listings) has no matcha; thefrontmarket.com/lineups has nothing for December; Zach Holiday Market (Dec 12, 19), Holiday Little House Market (Dec 12) list no matcha vendor; Mueller vendor page has Central Matcha without dates.",
+    "baltimore: Equitea (Remington matcha cafe, began as a 2025 pop-up, wmar2news) has no proved Instagram handle; ma.to's Sistah's Sweets 'MELT: Dessert Collaboration' Dec 12 left out: no venue, time or matcha on the listing",
+    "san-antonio: ma.to/venue/sipmiramatcha names Craftmas Wonderland (Dec 12, Berry to Bean Coffee House) and Eternal Valentine (Dec 18, Eternal Morning Coffee) with no address and no proof Mira vends; not written"
+   ]
+  }
+ ]
+}

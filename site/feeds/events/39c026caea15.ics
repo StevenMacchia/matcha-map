@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:🅤🅝🅘🅖 pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:39c026caea15@matchamap-cu7.pages.dev
+DTSTAMP:20261212T162008Z
+LAST-MODIFIED:20261212T144902Z
+DTSTART:20261212T180000Z
+DTEND:20261213T030000Z
+SUMMARY:Clovery x Kaphé Muna Pop-Up
+LOCATION:9823 Mira Mesa Blvd\, 9823 Mira Mesa Blvd\, San Diego\, CA
+DESCRIPTION:start the holiday season at our sip n’ shop with our lovely f
+ riends kaphemuna and theeclovery this Saturday 12/12 from 10A-3P you don
+ ’t want to miss out on their drinks and pastries!!!!\nMenu: pastry\, lat
+ te\, cookie\, scone\, banana\, caramel\, peach\, mango\nLikely\, not fully
+  confirmed.\nMore: https://matchamap.app/e/39c026caea15/
+URL:https://matchamap.app/e/39c026caea15/
+GEO:32.916612;-117.113715
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

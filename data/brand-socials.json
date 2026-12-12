@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-12T13:29:07.877Z",
+ "updated": "2026-12-12T15:49:02.683Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -655,7 +655,7 @@
     "website": {
      "value": "https://babaloocoffeeclub.com",
      "from": "graph:website",
-     "checked": "2026-12-10"
+     "checked": "2026-12-12"
     },
     "mato": {
      "value": "babaloocoffeeclub",
@@ -6222,7 +6222,7 @@
     "website": {
      "value": "http://drinkmuracha.com",
      "from": "graph:website",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     },
     "tiktok": {
      "value": "drinkmuracha",
@@ -6308,6 +6308,55 @@
     "https://frescacafe.com": {
      "status": 0,
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:glasswingshop",
+   "brand": "Glasswing",
+   "source_id": null,
+   "city": "Seattle",
+   "state": "WA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "glasswingshop",
+     "from": "https://ma.to/venue/glasswingshop",
+     "checked": "2026-12-12"
+    },
+    "website": {
+     "value": "http://glasswingshop.com",
+     "from": "graph:website",
+     "checked": "2026-12-12"
+    },
+    "mato": {
+     "value": "glasswingshop",
+     "from": "https://ma.to/venue/glasswingshop",
+     "checked": "2026-12-12"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-12",
+     "where": [
+      "http://glasswingshop.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-12",
+     "where": [
+      "http://glasswingshop.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/glasswingshop": {
+     "status": 200,
+     "checked": "2026-12-12"
+    },
+    "http://glasswingshop.com": {
+     "status": 200,
+     "checked": "2026-12-12"
     }
    }
   },
@@ -6471,12 +6520,12 @@
     "instagram": {
      "value": "hokoristl",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-12"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/hokoristl",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -6667,12 +6716,12 @@
     "instagram": {
      "value": "jaz.matcha",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-12"
     },
     "website": {
      "value": "https://www.namimatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-09"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -7849,7 +7898,7 @@
     "website": {
      "value": "https://www.mitchiematcha.com",
      "from": "graph:website",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     },
     "mato": {
      "value": "mitchie_matcha",
@@ -8523,7 +8572,7 @@
     "instagram": {
      "value": "ratio.matcha.mpls",
      "from": "graph:username",
-     "checked": "2026-12-09"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -8710,7 +8759,7 @@
     "website": {
      "value": "http://www.saintmatchacafe.com",
      "from": "graph:website",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -9235,7 +9284,7 @@
     "instagram": {
      "value": "swirlymatcha",
      "from": "graph:username",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -9326,7 +9375,7 @@
     "instagram": {
      "value": "thematchamode",
      "from": "graph:username",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -9906,12 +9955,12 @@
     "instagram": {
      "value": "yelpbayarea",
      "from": "graph:username",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     },
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     }
    },
    "misses": {
@@ -11646,25 +11695,34 @@
      "value": "littlelions_socialclub",
      "from": "https://ma.to/venue/littlelions_socialclub",
      "checked": "2026-12-12"
+    },
+    "website": {
+     "value": "https://app.cowlendar.com",
+     "from": "graph:website",
+     "checked": "2026-12-12"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-12",
      "where": [
-      "no page to read"
+      "https://app.cowlendar.com 404"
      ]
     },
     "luma": {
      "checked": "2026-12-12",
      "where": [
-      "no page to read"
+      "https://app.cowlendar.com 404"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/littlelions_socialclub": {
      "status": 200,
+     "checked": "2026-12-12"
+    },
+    "https://app.cowlendar.com": {
+     "status": 404,
      "checked": "2026-12-12"
     }
    }
@@ -13739,7 +13797,7 @@
     "website": {
      "value": "https://www.jiarencafe.com",
      "from": "graph:website",
-     "checked": "2026-12-11"
+     "checked": "2026-12-12"
     },
     "mato": {
      "value": "moodymatcharitual",
@@ -17838,24 +17896,33 @@
      "value": "unigvintage",
      "from": "https://ma.to/venue/unigvintage",
      "checked": "2026-12-12"
+    },
+    "website": {
+     "value": "http://unigvintage.com",
+     "from": "graph:website",
+     "checked": "2026-12-12"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-12",
      "where": [
-      "no page to read"
+      "http://unigvintage.com 200"
      ]
     },
     "luma": {
      "checked": "2026-12-12",
      "where": [
-      "no page to read"
+      "http://unigvintage.com 200"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/unigvintage": {
+     "status": 200,
+     "checked": "2026-12-12"
+    },
+    "http://unigvintage.com": {
      "status": 200,
      "checked": "2026-12-12"
     }
@@ -18594,5 +18661,5 @@
    }
   }
  ],
- "read_at": "2026-12-12T13:29:07.877Z"
+ "read_at": "2026-12-12T14:49:02.718Z"
 }
