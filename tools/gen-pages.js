@@ -18,6 +18,7 @@ import { sitemapFiles, writeSitemaps, readState, patchState, updateRegistry, wri
 // a brand's follower count beside its name on a city page ("12.3k followers"): it changes by the day and is not the page's content
 const FOLLOWERS_SPAN = / <span class="pg-dim">[0-9.]+[km]? followers<\/span>/g;
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
+import { staticHref, writeStatic } from "./gen-static-css.js"; // the static pages' own stylesheet (speed pass 3), not the map app's style.css
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // 2026-11-27: the new city look weighs 29.6 MB for all pages (was 24.0); Cloudflare Pages caps files, not total bytes.
@@ -333,8 +334,8 @@ ${hero ? `<link rel="preload" href="${hero}" as="image" fetchpriority="high">\n`
 ` : `<script src="/theme.js"></script>
 <link rel="preload" href="/fonts/mplus-rounded-1c-latin-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/mplus-rounded-1c-latin-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/pages.css">
+<link rel="preload" href="/fonts/mplus-rounded-1c-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${staticHref()}">
 ${tpl2 ? `<link rel="stylesheet" href="/city.css?v=${CITY_CSS_V}">\n` : ""}`}${ld.map(ldScript).join("\n")}
 </head>
 ${ed ? `<body class="ed">
@@ -1346,6 +1347,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const isSitemap = (p) => /^sitemap(-\d+)?\.xml$/.test(p);
   for (const [p, text] of out.files) { if (isSitemap(p)) continue; const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
   writeSitemaps(site, new Map([...out.files].filter(([p]) => isSitemap(p))));
+  if (root === ROOT) writeStatic(); // site/static.css, the file these pages link (built from the sources, so a test tree skips it)
   writeRedirects(root, patchState(root, (s) => {
     updateRegistry(s, "brands", out.registry.brands, onDisk);
     // what the daily report and the gate print about the queue; the gate's own keys (indexable, pages) move only when it passes

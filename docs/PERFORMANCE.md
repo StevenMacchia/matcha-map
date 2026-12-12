@@ -378,3 +378,47 @@ from the saved place when the saved label ends with that zip (a place saved from
 `zips.json` loads only when a zip is typed or linked. Check (headless Chrome, local, 390x844): typing 27601 fetched
 `zips.json` once and landed on "Raleigh, NC 27601"; the reload opened on the same label and You marker with no `zips.json`
 request. Local gate: home 86, own origin 1,425 KB (Lighthouse has no saved place), city 92, state 99, brand 99.
+
+### Lesson from the round 1 hotfix (2026-12-10): a largest-paint candidate never waits for app.js or the data
+
+After round 1 the live gate scored the home page 50 with a 9.9 s largest paint. The near-you question (`#peek-ask`) is the
+largest element on a phone's first screen, and `app.js` only un-hid it after the data had loaded, so the largest paint waited
+for every script and every data file. The fix (main 7c44768204) shows it from `theme.js` in the head with the first paint when
+the screen is narrow, no place or zip is stored and the address has no query or hash; local gate after it: 87, largest paint
+1.8 s. The rule: whatever can be the biggest thing on the first screen is rendered in the static markup or from the head
+script, never by app.js or after a fetch. Check the gate's largest-paint element after any change to the first screen.
+
+## Speed pass 3 (2026-12-10, branch imp2/speed)
+
+### Item 1: the state hub's largest paint, and the static pages' own stylesheet
+
+The largest paint on `/state/nc/` is the about paragraph (`.cv-about p`), text: no picture to size or prioritise. Lighthouse put
+75% of it in render delay, held by the head's render-blocking files, the biggest of which was the map app's `style.css`
+(91,524 B raw, 19.8 KB Brotli, 798 rule blocks) for a page that uses about a fifth of it.
+
+- `tools/gen-static-css.js` (`npm run static-css`; also run from `gen-pages.js` `run()` and by `npm run deploy`) writes
+  `site/static.css`: the `style.css` rules the static pages can use, in source order, then `pages.css` whole. A rule stays when,
+  for one of its selectors, every class, id and element it names appears in what makes those pages: the four page builders and
+  every module they import, plus the scripts the pages load (`theme.js`, `metrics.js`, `brand-extras.js`, `cards-page.js` and
+  its imports). Pseudo-classes, `:not()`, `:has()` and attribute selectors (the dark theme's `[data-theme]` too) are ignored when
+  matching, so hover, focus, open and dark rules stay with their element; a class built from data (`cvt${n}`) counts through its
+  prefix. It reads sources only, so the file changes with the code, never with the day's data. Comments are dropped and
+  whitespace collapsed; nothing is reordered. 151 of 798 blocks kept: 24,165 B raw, 5.6 KB Brotli, against 21.2 KB for
+  `style.css` plus `pages.css`.
+- `shell()` in `tools/gen-pages.js` (state, brand and world pages) links `/static.css?v=<content hash>` in place of `/style.css`
+  and `/pages.css`, and preloads the 800 weight beside 500 and 700 (the header's name is 800 on every page; it was found only
+  after the stylesheet parsed).
+- `tools/seo-lib.js` sets the new head lines aside when a page is hashed, as it did for the font preloads in November, so this
+  moves no lastmod (checked on brand, state and world pages: the hash with the old head equals the hash with the new one).
+- `test/static-css.test.js`: the committed files equal what the generator writes (edit `style.css`, `pages.css` or `cards.css`,
+  then run `npm run static-css`), and every class, id and element in the built state, brand, world, event and weekend pages is
+  one the generator knows.
+
+| `/state/nc/`, local gate | Perf | FCP | LCP | Render-blocking |
+|---|--:|--:|--:|---|
+| Before | 99 | 1.5 s | 1.8 s | theme.js, style.css 20.1 KB, pages.css, city.css |
+| After | 100 | 0.9 s | 1.5 s | theme.js, static.css 5.9 KB, city.css |
+
+Screenshots (headless Chrome, full page, 390 and 1440, light and dark; four state pages, three brand pages, three world pages)
+are pixel-identical before and after. The state index differed by a few hundred pixels between the two builds from the day's
+data; the same build with the old stylesheet links put back is identical too.
