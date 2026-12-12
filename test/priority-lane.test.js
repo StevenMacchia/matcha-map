@@ -58,10 +58,11 @@ test("markPriority: the row's own city and state (any case), Instagram only; wat
   assert.ok(!wl.isDue({ ...by.host, last_checked: iso(NOW - 11 * H) }, NOW));
 });
 
-test("graphHeavy: the fast lane reads more often, not heavier; active brands keep the full read, hosts never", () => {
+test("graphHeavy: the fast lane reads more often, not heavier; active brands keep the full read, Triangle hosts too (Triangle fix 2, 2026-12-12)", () => {
   const list = [acc("idle", { city: "Raleigh", state: "NC" }), acc("hot", { city: "Raleigh", state: "NC", last_post_with_popup: iso(NOW - 2 * D) }), acc("hosthot", { role: "host", city: "Raleigh", state: "NC", last_post_with_popup: iso(NOW - 2 * D) })];
   wl.markPriority(list, places, NOW);
-  assert.deepEqual(list.map((a) => wl.graphHeavy(a, NOW)), [false, true, false]);
+  assert.deepEqual(list.map((a) => wl.graphHeavy(a, NOW)), [false, true, true]);
+  assert.equal(wl.graphHeavy(list[2], NOW, "off"), false);
   // outside the lane the rule is the old one: watching, not a host, and 24 h by a recent hit or an upcoming event
   assert.equal(wl.graphHeavy(acc("x", { last_post_with_popup: iso(NOW - 2 * D) }), NOW), true);
   assert.equal(wl.graphHeavy(acc("y", { next_event: "2026-11-30" }), NOW), false);

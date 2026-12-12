@@ -75,7 +75,7 @@ test("a shop candidate reads at 72 h, goes quiet after two reads with no dated p
   wl.recordCheck(a, { now: NOW });
   assert.deepEqual([a.status, a.cadence_hours, a.checks], ["candidate", 72, 1]);
   wl.recordCheck(a, { now: new Date(NOW.getTime() + 72 * 3600000) });
-  assert.deepEqual([a.status, a.cadence_hours], ["quiet", 168]);
+  assert.deepEqual([a.status, a.cadence_hours], ["quiet", wl.QUIET_SHOP_HOURS]); // every two weeks since 2026-12-12 (Triangle fix 2)
   // the plain candidate rule would have dropped it after 60 days; a shop never is
   const old = wl.newAccount({ handle: "oldshop", found_via: "shop", status: "candidate" }, new Date("2026-08-01T00:00:00Z"));
   wl.recordCheck(old, { now: NOW }); wl.recordCheck(old, { now: NOW });

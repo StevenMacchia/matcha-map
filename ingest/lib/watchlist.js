@@ -9,6 +9,7 @@ export const FILE = "data/watchlist.json";
 // role "host": a market, park, food hall or district that hosts pop-ups; its posts are credited to the brands they name (ingest/lib/hashtags.js hostItems).
 export const HOST = "host";
 const HOUR = 3600000, DAY = 86400000;
+export const QUIET_SHOP_HOURS = 336;     // a quiet shop candidate with no hit: every two weeks (its reads pay for the hosts' full reads, graphHeavy)
 export const QUIET_AFTER_DAYS = 90;      // watching -> quiet after this long with no hit
 export const DROP_CANDIDATE_DAYS = 60;   // candidate with no hit this long -> dropped
 export const RECENT_HIT_DAYS = 30;
@@ -58,6 +59,7 @@ export const isActive = (acc, now = new Date()) => acc.status === "watching" && 
 // quiet. The priority fast lane (acc.priority, set by markPriority: the Triangle or a top-25 metro): a watching account is read every 24h, and
 // every 12h while it is active.
 export function cadenceFor(acc, now = new Date()) {
+  if (acc.status === "quiet" && isShopCandidate(acc) && !(acc.hits > 0)) return QUIET_SHOP_HOURS;
   if (acc.status === "quiet" || acc.status === UNREADABLE || isStaleCandidate(acc)) return 168;
   if (acc.status === "watching" && acc.priority) return isActive(acc, now) ? PRIORITY_ACTIVE_HOURS : 24;
   if (isActive(acc, now)) return 24;
@@ -68,7 +70,21 @@ export function cadenceFor(acc, now = new Date()) {
 // the accounts whose next post is likely a pop-up and whose pictures the map shows. Candidates, hosts, shop candidates and the other watching
 // accounts get the light read (12 posts, four fields; ingest/adapters/instagram-graph.js MEDIA_LIGHT), which weighs less in Meta's total_time.
 // A priority account that is not active stays on the light read: the fast lane reads it more often, not heavier.
-export const graphHeavy = (acc, now = new Date()) => acc.role !== HOST && isActive(acc, now);
+//
+// Hosts (Triangle fix 2, 2026-12-12): a watching host, market, organizer or venue in the Triangle, and one in a top-25 metro (acc.priority), gets
+// the full read too, so its vendor-list flyers are read by the OCR like a brand's posts (the light read carries no picture, so a flyer naming a
+// matcha brand was never seen: 0 hits from the 19 Triangle hosts in four days). The count of Graph calls is unchanged (one a read, the pacer's
+// allowance as before); the full read weighs more in Meta's total_time, which the pacer measures (X-App-Usage) and sizes each run by. To give
+// that weight back, a quiet shop candidate (637 on 2026-12-12, read weekly: about 91 light reads a day) is read every two weeks (QUIET_SHOP_HOURS),
+// about 45 reads a day fewer, more than the 111 priority hosts' reads move from light to full. WATCH_HOST_FULL: "triangle" (Triangle hosts only),
+// "priority" (the default: Triangle and top-25 metro hosts), "all" (every watching host), "off" (no host full read).
+export const HOST_FULL_MODES = ["off", "triangle", "priority", "all"];
+export const hostFullMode = (env = process.env) => (HOST_FULL_MODES.includes(env.WATCH_HOST_FULL) ? env.WATCH_HOST_FULL : "priority");
+export function hostFull(acc, mode = hostFullMode()) {
+  if (acc.role !== HOST || acc.status !== "watching" || mode === "off") return false;
+  return mode === "all" || acc.priority === "triangle" || (mode === "priority" && !!acc.priority);
+}
+export const graphHeavy = (acc, now = new Date(), mode = hostFullMode()) => (acc.role === HOST ? hostFull(acc, mode) : isActive(acc, now));
 
 // ---- the priority fast lane (capture lane, 2026-12-01) -------------------------------------------------------------------------------------
 // Steven, 2026-12-01: catch more pop-ups every day in the major cities and the Triangle. The priority set is every account whose city and state
@@ -657,6 +673,46 @@ export function mentionsIn(acc, items, rules = {}) {
     }
   }
   return [...best.values()];
+}
+
+// ---- known matcha brands, for a host's flyer (Triangle fix 2, 2026-12-12) -------------------------------------------------------------
+// The brands a host's post or vendor-list flyer may name: every brand record in data/sources.json (not a venue or organizer), every account on
+// the watch list that is not a host or a shop and whose handle or name says matcha or that has had a hit, and every roster row of kind brand
+// whose handle or name says matcha. -> [{handle, name, keys}]: keys are the handle and, for a name of 6 letters or more that is two words or
+// says matcha, the name with accents and punctuation dropped. A host's own handle never names a vendor (hostItems skips it).
+export const nameKeyOf = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+export function matchaBrandIndex({ accounts = [], sources = [], roster = [] } = {}) {
+  const by = new Map();
+  const put = (handle, name) => {
+    const h = norm(handle).toLowerCase();
+    if (!h || h.includes("-") || h.length < 3) return;
+    const cur = by.get(h) || { handle: h, name: name || null, keys: new Set([h]) };
+    if (!cur.name && name) cur.name = name;
+    const k = nameKeyOf(name);
+    if (k.replace(/ /g, "").length >= 6 && (k.includes(" ") || /matcha/.test(k)) && k !== "matcha") cur.keys.add(k);
+    by.set(h, cur);
+  };
+  for (const s of sources) if (s?.instagram && s.kind !== "venue" && s.kind !== "organizer") put(s.instagram, s.brand);
+  for (const a of accounts) {
+    if (!a?.handle || a.platform !== "instagram" || a.role === HOST || isShopCandidate(a) || a.status === "dropped" || a.guess) continue;
+    if (/matcha/i.test(`${a.handle} ${a.name || ""}`) || a.hits > 0 || a.source_id) put(a.handle, a.name);
+  }
+  for (const r of roster) if (r?.kind === "brand" && (r.platform || "instagram") === "instagram" && /matcha/i.test(`${r.handle} ${r.name || ""}`)) put(r.handle, r.name);
+  return [...by.values()].map((b) => ({ ...b, keys: [...b.keys] }));
+}
+// The known brands a text names: a handle as a whole token (with or without "@"), or a brand name as whole words. -> [{handle, name, how}].
+export function brandsNamed(text, brands = []) {
+  const t = String(text || "").toLowerCase(), words = ` ${nameKeyOf(text)} `;
+  const out = [];
+  for (const b of brands) {
+    let how = null;
+    for (const k of b.keys) {
+      if (k === b.handle) { const re = new RegExp(`(?<![\\w.])@?${k.replace(/[.]/g, "\\.")}(?![\\w])`); if (re.test(t)) { how = "handle"; break; } }
+      else if (words.includes(` ${k} `)) { how = "name"; break; }
+    }
+    if (how) out.push({ handle: b.handle, name: b.name, how });
+  }
+  return out;
 }
 
 // ---- "X is popping up" accounts (Triangle fix 1, 2026-12-12) -------------------------------------------------------------------------

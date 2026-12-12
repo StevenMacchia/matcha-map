@@ -26,7 +26,7 @@ import { STATES } from "./tz.js";
 import { TEXT_CITY_STATE } from "./sites/common.js";
 import { loadCities, findCity, EXTRA_CITIES } from "./cities.js";
 import { prettyHandle } from "./names.js";
-import { slug, loadHosts, popupFind } from "./watchlist.js";
+import { slug, loadHosts, popupFind, brandsNamed } from "./watchlist.js";
 import { warn, info } from "./log.js";
 import { createPostOcr, hashtagOcrReason } from "./ocr.js";
 import { openSample, addCounts } from "./ocr-sample.js";
@@ -559,11 +559,31 @@ export function creditFor(text, host, { known = new Set(), names = new Map() } =
 // the brand the caption names (instagram:<handle>, or the brand's slug when no handle is named) and placed at the host: its city and state, and its
 // street address when it is one site (a park, a market, a food hall; a district has none). A matcha post naming no brand is counted, not kept.
 // host = the watch-list account {handle, name, city, state, address}.
-export function hostItems(host, items, { known = new Set(), names = new Map() } = {}) {
+// Triangle fix 2 (2026-12-12): the post's picture text (raw.ocr_text, read on the host's full read) counts with its caption, and a post or flyer
+// that names one or more known matcha brands (brands: watchlist.js matchaBrandIndex) credits each of them, at the host's place, even when it
+// never says "matcha" itself (a vendor lineup). The date still comes from the caption or the flyer (pipeline.js; validate.js marks a flyer's
+// day "ocr" only when the picture printed it), so a flyer with no date makes no event.
+const VENDOR_WORDS = /\bvendors?\b|line-?up|\bmakers\b|\bmarket\b|\bpop[\s-]?ups?\b|popping up|\bfeaturing\b/i;
+export function hostItems(host, items, { known = new Set(), names = new Map(), brands = [] } = {}) {
   const out = [];
   let unnamed = 0;
+  const self = String(host.handle || "").toLowerCase(), selfName = letters(host.name);
+  const place = (r) => ({ ...(r.hints || {}), ...(host.city ? { city: host.city } : {}), ...(host.state ? { state: host.state } : {}), ...(host.address ? { address: host.address } : {}) });
+  const sourceFor = (key, brand, handle) => ({ id: `instagram:${key}`, brand, home_city: host.city || "", home_state: host.state || "", website: null, instagram: handle || null, tiktok: null, schedule_url: null, schedule_kind: "manual", adapter: "manual", active: true, kind: "popup", category: "matcha" });
   for (const r of items) {
-    if (!hasMatcha(r.text) || !hasEventIntent(r.text)) continue;
+    const text = [r.text, r.ocr_text].filter(Boolean).join("\n");
+    const named = brands.length ? brandsNamed(text, brands).filter((b) => b.handle !== self && letters(b.name) !== selfName) : [];
+    if (named.length && (hasEventIntent(text) || VENDOR_WORDS.test(text) || r.validation === "ocr")) {
+      for (const b of named) {
+        const brand = names.get(b.handle) || b.name || prettyHandle(b.handle);
+        const who = { handle: b.handle, brand, how: `known brand (${b.how})`, candidate: null, rejects: [] };
+        // A one-site host is the place (its name as the venue), so another vendor the lineup names is never read as the venue. An organizer whose
+        // markets move (no address) leaves the venue to the caption or the flyer.
+        out.push({ source: sourceFor(b.handle, brand, b.handle), raw: { ...r, handle: b.handle, hints: { ...place(r), ...(host.name && host.address && !r.hints?.venue ? { venue: host.name } : {}) } }, who });
+      }
+      continue;
+    }
+    if (!hasMatcha(text) || !hasEventIntent(text)) continue;
     const who = creditFor(r.text, host, { known, names });
     if (!who) { unnamed++; continue; }
     const key = String(who.handle || slug(who.brand)).toLowerCase();

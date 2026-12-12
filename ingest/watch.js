@@ -163,6 +163,8 @@ async function main() {
   const known = new Set(readEvents().map((e) => e.id));
   const knownHandles = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => (s.instagram || "").toLowerCase()).filter(Boolean)]);
   const nameMap = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
+  // Known matcha brands a host's post or vendor-list flyer may name (Triangle fix 2): sources, the watch list's matcha brands, the roster's.
+  const matchaBrands = wlib.matchaBrandIndex({ accounts: wl.accounts, sources, roster: (() => { try { return JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts || []; } catch { return []; } })() });
   // Mention candidates: @handles in non-host accounts' own pop-up and event posts, added capped at the end of the run (wlib.addMentions).
   const mentionFinds = [];
   // "X is popping up" accounts named in any read (a brand's, a host's, a hashtag post): queued for their own Graph read (wlib.addPopupMentions).
@@ -225,7 +227,7 @@ async function main() {
     if (!searchOnly) live.push(source.id); // search snippets are not a full listing: a missing post must not decay its events
     if (acc.role === wlib.HOST) {
       // A host (market, park, food hall, district): only its matcha pop-up posts, each credited to the brand its caption names, placed at the host.
-      const hi = hostItems(acc, items, { known: knownHandles, names: nameMap });
+      const hi = hostItems(acc, items, { known: knownHandles, names: nameMap, brands: matchaBrands });
       let found = 0, fresh = 0, popupAt = null;
       const brands = [];
       for (const it of hi.items) {

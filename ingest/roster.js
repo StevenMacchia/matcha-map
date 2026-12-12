@@ -151,6 +151,7 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
   const wl = dry ? { accounts: [] } : wlib.load();
   const known = new Set([...wl.accounts.map((a) => a.handle.toLowerCase()), ...sources.map((s) => String(s.instagram || "").toLowerCase()).filter(Boolean)]);
   const names = new Map(wl.accounts.filter((a) => a.name).map((a) => [a.handle.toLowerCase(), a.name]));
+  const brands = wlib.matchaBrandIndex({ accounts: (dry ? wlib.load() : wl).accounts, sources, roster: roster.accounts || [] });
   const ctx = { fetcher, now, dry, existing, sources, ownsitesState };
   const all = [], byRow = new Map(), chStats = {};
   let candidates = 0;
@@ -174,7 +175,7 @@ export async function runCheck(roster, { metro = "all", now = new Date(), dry = 
       if (r.credited) groups = r.items.map((raw) => ({ raw, source: raw.source_hint || base }));
       else if (host) {
         const acc = { handle: row.handle, name: row.name, city: row.city, state: row.state, address: row.address || null };
-        const hi = hostItems(acc, r.items, { known, names });
+        const hi = hostItems(acc, r.items, { known, names, brands });
         groups = hi.items.map((it) => ({ raw: { ...it.raw, validation: "finder", noRelative: true }, source: it.source, who: it.who }));
         for (const it of hi.items) if (!dry && it.who?.candidate && wlib.addCandidate(wl, { handle: it.who.candidate.handle, found_via: "mention", found_from: `@${row.handle}`, notes: String(it.raw.text || "").slice(0, 160) }, now)) candidates++;
       } else {
