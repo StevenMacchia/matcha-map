@@ -109,7 +109,9 @@ test("event page: own title, canonical, og:image order, Event JSON-LD, the full 
   assert.equal(ld.startDate, "2026-12-05T11:00:00-06:00");
   assert.ok(Buffer.byteLength(html) < 20000);
   assert.equal(ogImage(oldOne), "https://matchamap.app/og.png", "a remote picture is never the share image (2026-12-10)");
-  assert.match(ogImage(timed, { hasArt: () => true }), /\/art\/events\/aaaaaa000001\.svg$/);
+  // 2026-12-10, later: the drawn scene goes first as its PNG card (site/og/e/<id>.png); the SVG is never the first image
+  assert.match(ogImage(timed, { hasArt: () => true, png: () => true }), /\/og\/e\/aaaaaa000001\.png$/);
+  assert.equal(ogImage(timed, { hasArt: () => true }), "https://matchamap.app/og.png");
   assert.match(ogImage({ ...timed, image: { local: "img/events/z.jpg" } }, { hasArt: () => true }), /\/img\/events\/z\.jpg$/);
 });
 

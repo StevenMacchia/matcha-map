@@ -2,7 +2,7 @@
 // city pages, the home page). Small fixtures, like test/pages.test.js.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildSite, makeCityLocator } from "../tools/gen-pages.js";
+import { buildSite, makeCityLocator, eventLd } from "../tools/gen-pages.js";
 import { buildEventPages } from "../tools/gen-event-pages.js";
 
 const cities = [
@@ -117,7 +117,9 @@ test("share images: an event page's og:image is a file on this site, in order ph
   assert.equal(ogImage(e), "https://matchamap.app/og.png");
   assert.equal(ogImage(e, { cityOg: () => "og/city-raleigh-nc.png" }), "https://matchamap.app/og/city-raleigh-nc.png");
   assert.equal(ogImage(e, { brandPic: () => "img/shops/abc.webp", cityOg: () => "og/city-raleigh-nc.png" }), "https://matchamap.app/img/shops/abc.webp");
-  assert.equal(ogImage(e, { hasArt: () => true, brandPic: () => "img/shops/abc.webp" }), `https://matchamap.app/art/events/${e.id}.svg`);
+  // 2026-12-10, later: the scene as a PNG card goes first; the SVG is never first (Facebook and X do not draw it)
+  assert.equal(ogImage(e, { hasArt: () => true, brandPic: () => "img/shops/abc.webp" }), "https://matchamap.app/img/shops/abc.webp");
+  assert.equal(ogImage(e, { hasArt: () => true, png: () => true, brandPic: () => "img/shops/abc.webp" }), `https://matchamap.app/og/e/${e.id}.png`);
   assert.equal(ogImage({ ...e, image: { local: "img/events/z.webp" } }, { hasArt: () => true }), "https://matchamap.app/img/events/z.webp");
 });
 
@@ -172,4 +174,92 @@ test("brand pages tie each Event block to the pop-up's own page; the shop answer
   assert.deepEqual(evLd.map((x) => x.url), [`https://matchamap.app/e/${up.id}/`]);
   const faq = ldOf(out.files.get("city/nc/shopburg/index.html")).find((x) => x["@type"] === "FAQPage");
   assert.match(faq.mainEntity[1].acceptedAnswer.text, /The closest is Green Cup, open Mon-Fri 8 AM-5 PM\.$/);
+});
+
+test("share images: no event page's first og:image is an SVG; the scene follows as a second og:image and twitter:image is the PNG", async () => {
+  const { eventInputs, ogImages } = await import("../tools/gen-event-pages.js");
+  const e = ev({});
+  assert.deepEqual(ogImages(e, { hasArt: () => true, png: () => true }), [`https://matchamap.app/og/e/${e.id}.png`, `https://matchamap.app/art/events/${e.id}.svg`]);
+  assert.deepEqual(ogImages(e, { hasArt: () => true }), ["https://matchamap.app/og.png", `https://matchamap.app/art/events/${e.id}.svg`]);
+  const h = buildEventPages({ events: [e], sources: SOURCES, now: NOW, hasArt: () => true, pngs: new Set([e.id]), cap: "2026-11-25" }).files.get(`e/${e.id}/index.html`);
+  assert.deepEqual([...h.matchAll(/property="og:image" content="([^"]*)"/g)].map((m) => m[1]), [`https://matchamap.app/og/e/${e.id}.png`, `https://matchamap.app/art/events/${e.id}.svg`]);
+  assert.equal(/name="twitter:image" content="([^"]*)"/.exec(h)[1], `https://matchamap.app/og/e/${e.id}.png`);
+  // every indexable event page built from the data on file, with no PNG drawn (the case where the SVG could slip to the front)
+  const inp = eventInputs(), bad = [];
+  for (const [p, x] of buildEventPages({ ...inp, pngs: new Set() }).files) {
+    if (/<meta name="robots" content="noindex/.test(x)) continue;
+    if (/\.svg(\?|$)/i.test((/property="og:image" content="([^"]*)"/.exec(x) || [])[1] || "") || /\.svg(\?|$)/i.test((/name="twitter:image" content="([^"]*)"/.exec(x) || [])[1] || "")) bad.push(p);
+  }
+  assert.deepEqual(bad.slice(0, 10), []);
+});
+
+test("past pop-ups here: an ended pop-up whose page no brand page links is listed on its city page, closed, by brand and day", () => {
+  const lone = ev({ id: "cccccc000001", brand: "Pop Shop ✨", source_id: "nobody", handle: "", start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00" });
+  const linked = ev({ start: "2026-11-21T11:00:00-05:00", end: "2026-11-21T15:00:00-05:00" }); // Moonbee has a brand page
+  const old = ev({ id: "cccccc000002", brand: "Pop Shop", source_id: "nobody", handle: "", start: "2026-06-01T11:00:00-04:00", end: "2026-06-01T15:00:00-04:00" }); // past 120 days: no page
+  for (const v2 of [null, true]) {
+    const c = buildSite({ ...data([ev({}), lone, linked, old]), v2 }).files.get("city/nc/raleigh/index.html");
+    assert.match(c, /<details><summary>Past pop-ups here \(1\)<\/summary>/, `v2 ${v2}`);
+    assert.ok(c.includes(`<li><a href="/e/${lone.id}/">Pop Shop, Fri Nov 20</a></li>`), `v2 ${v2}`);
+    assert.ok(!c.includes(`/e/${linked.id}/`) && !c.includes(`/e/${old.id}/`), "the brand page links it, or it has no page");
+  }
+  assert.doesNotMatch(buildSite(data([ev({})])).files.get("city/nc/raleigh/index.html"), /Past pop-ups here/, "nothing to list, no section");
+});
+
+test("past pop-ups here: every ended event page built from the data on file has a link from another page", async () => {
+  const { loadData, isUpcoming } = await import("../tools/gen-pages.js");
+  const { eventInputs } = await import("../tools/gen-event-pages.js");
+  const d = loadData({ now: new Date() });
+  const site = buildSite({ ...d, prevPages: {}, gatePages: {} }), inp = eventInputs(), evs = buildEventPages(inp);
+  const to = new Set();
+  for (const [p, h] of [...site.files, ...evs.files]) { if (!/index\.html$/.test(p)) continue; const self = (/^e\/([^/]+)\//.exec(p) || [])[1]; for (const m of h.matchAll(/href="\/e\/([a-z0-9]+)\/"/gi)) if (m[1] !== self) to.add(m[1]); }
+  // the ended ones (an upcoming pop-up is also linked from its weekend page, which gen-weekend.js builds and this test does not)
+  const ended = new Set(inp.events.filter((e) => !isUpcoming(e, inp.now.getTime())).map((e) => e.id));
+  const orphans = [...evs.files.keys()].map((p) => p.split("/")[1]).filter((id) => ended.has(id) && !to.has(id));
+  assert.deepEqual(orphans.slice(0, 10), [], `${orphans.length} event pages with no inbound link`);
+});
+
+test("brand pages with none upcoming: the description says how many on file, the last date with its year, where, and to follow on Instagram", () => {
+  const a = ev({ start: "2026-11-20T11:00:00-05:00", end: "2026-11-20T15:00:00-05:00", venue: "Books & Co" });
+  const b = ev({ start: "2026-11-14T11:00:00-05:00", end: "2026-11-14T15:00:00-05:00", venue: "Lucky Bean", city: "Cary", lat: 35.79, lng: -78.78 });
+  const h = buildSite(data([a, b])).files.get("brand/moonbeematcha/index.html");
+  const desc = /<meta name="description" content="(.*?)">/.exec(h)[1].replace(/&amp;/g, "&");
+  assert.equal(desc, "Moonbee, Tinyville, NC: 2 past matcha pop-ups on file, the last on November 20, 2026, at Books & Co and Lucky Bean. Follow on Instagram for the next date.");
+  assert.ok(desc.length <= 158);
+  assert.match(h, /<p class="pg-lead">Matcha pop-up brand based in Tinyville, NC\. No upcoming pop-up is posted right now; the last was on November 20, 2026\. Follow on Instagram for the next date\.<\/p>/);
+  assert.match(h, /<title>Moonbee matcha pop-ups: dates and places<\/title>/, "the title holds");
+  // one upcoming: the description is as it was
+  const u = buildSite(data([ev({})])).files.get("brand/moonbeematcha/index.html");
+  assert.match(/<meta name="description" content="(.*?)">/.exec(u)[1], /^Moonbee, Tinyville, NC: 1 upcoming matcha pop-up\./);
+});
+
+test("noindex brand titles: no doubled matcha, no emoji, the same way as the indexable ones", () => {
+  const watchlist = { accounts: [{ handle: "aokomatcha", name: "Aoko Matcha 🍵", platform: "instagram" }, { handle: "plainleaf", name: "Plain Leaf", platform: "instagram" }, { handle: "twin.a", name: "Twin Matcha", platform: "instagram" }, { handle: "twin.b", name: "Twin Matcha", platform: "instagram" }] };
+  const out = buildSite(data([ev({})], { watchlist }));
+  const t = (slug) => /<title>(.*?)<\/title>/.exec(out.files.get(`brand/${slug}/index.html`))[1];
+  assert.equal(t("aokomatcha"), "Aoko Matcha pop-ups: dates and places");
+  assert.equal(t("plainleaf"), "Plain Leaf matcha pop-ups: dates and places");
+  assert.equal(t("twin.a"), "Twin Matcha pop-ups (@twin.a): dates and places");
+  assert.match(out.files.get("brand/aokomatcha/index.html"), /<meta name="robots" content="noindex/);
+});
+
+test("event JSON-LD: url, the PNG card as the first image, eventStatus, and offers only from a posted price or free", () => {
+  const priced = ev({ price: "$8" }), range = ev({ price: "$5–10" }), from = ev({ price: "from $18" }), vague = ev({ price: "pay what you can" }), free = ev({ price: "free" }), none = ev({});
+  const all = [priced, range, from, vague, free, none];
+  const out = buildEventPages({ events: all, sources: SOURCES, now: NOW, hasArt: () => ({ width: 640, height: 400 }), pngs: new Set(all.map((e) => e.id)), cap: "2026-11-25" });
+  const ldFor = (e) => ldOf(out.files.get(`e/${e.id}/index.html`)).find((x) => x["@type"] === "Event");
+  for (const e of all) {
+    const ld = ldFor(e);
+    assert.equal(ld.url, `https://matchamap.app/e/${e.id}/`);
+    assert.equal(ld.eventStatus, "https://schema.org/EventScheduled");
+    assert.deepEqual(ld.image[0], { "@type": "ImageObject", url: `https://matchamap.app/og/e/${e.id}.png`, width: 1200, height: 630 });
+  }
+  assert.deepEqual(ldFor(priced).offers, { "@type": "Offer", price: "8", priceCurrency: "USD", url: `https://matchamap.app/e/${priced.id}/` });
+  assert.deepEqual(ldFor(range).offers, { "@type": "AggregateOffer", lowPrice: "5", priceCurrency: "USD", highPrice: "10", url: `https://matchamap.app/e/${range.id}/` });
+  assert.equal(ldFor(from).offers.lowPrice, "18");
+  assert.equal(ldFor(free).offers.price, "0");
+  assert.equal(ldFor(vague).offers, undefined, "no offer from a price that is not a number");
+  assert.equal(ldFor(none).offers, undefined);
+  // a cancelled pop-up has no page; its JSON-LD elsewhere says so
+  assert.equal(eventLd(ev({ status: "cancelled" }), { brand: "Moonbee" }).eventStatus, "https://schema.org/EventCancelled");
 });

@@ -194,7 +194,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
   b += nearby.length
     ? `<section class="near" data-rv><h2>Pop-ups near ${H.esc(c.name)}</h2>\n<ul>\n${nearby.map(({ it, km: dd }) => { const e = it.e, where = [e.city, e.state].filter(Boolean).join(", "); const href = H.eventPageId(e) ? `/e/${H.esc(e.id)}/` : toMap(H.esc(key), "event=" + encodeURIComponent(e.id)); return `<li><strong><a href="${href}">${H.esc(`${it.brand}, ${H.shortDayOf(e, c.tz)}`)}</a></strong> <span>${H.esc(where)} · ${H.esc(H.miText(dd))}</span></li>`; }).join("\n")}\n</ul></section>\n`
     : `<section class="near"><h2>Pop-ups near ${H.esc(c.name)}</h2><p data-boiler>Nothing listed yet within ${H.NEARBY_MI} miles.</p></section>\n`;
-  b += faqHtml.replace(/^<section class="pg-faq">/, '<section class="pg-faq" data-rv>') + restCta + nearbyCitiesHtml.replace(/^<section>/, '<section class="cities" data-rv>') + (indexable ? howHtml.replace(/^<section class="pg-how" data-boiler>/, '<section class="pg-how" data-boiler data-rv>') : "");
+  b += (x.pastHtml || "") + faqHtml.replace(/^<section class="pg-faq">/, '<section class="pg-faq" data-rv>') + restCta + nearbyCitiesHtml.replace(/^<section>/, '<section class="cities" data-rv>') + (indexable ? howHtml.replace(/^<section class="pg-how" data-boiler>/, '<section class="pg-how" data-boiler data-rv>') : "");
   b += `<a class="cv-sticky" href="${cityHref}">Open the map</a>\n`;
   return b;
 }

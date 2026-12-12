@@ -11,6 +11,8 @@ import { titleName, withMatcha, STATE_NAMES, stateHref, PAST_DAYS as PAST_DAYS_,
 import { patchState, readState, updateRegistry, writeRedirects, dirsWithIndex, stampOf } from "./seo-lib.js";
 import { readSiteShops } from "../ingest/lib/site-shops.js";
 import { shopImageRefs } from "../ingest/lib/shops/image-refs.js";
+import { eventOgOnDisk } from "./og-events.js";
+import { spawnSync } from "node:child_process";
 import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -20,14 +22,22 @@ const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsi
 // within days (a blank card in a DM), and some at AVIF hotlinks that Facebook and X do not draw. In order: the event's own photo copied
 // here, its drawn scene (site/art/events/<id>.svg), the brand's own picture hosted here (site/img/shops), the city's share card
 // (site/og/city-<slug>-<st>.png), the site card.
-export function ogImage(e, { hasArt = () => false, brandPic = () => "", cityOg = () => "" } = {}) {
+// 2026-12-10, later: the drawn scene as a PNG (site/og/e/<id>.png, tools/og-events.js), since Facebook and X do not draw an SVG. The
+// SVG itself is never the first image; it follows as a second og:image (ogImages).
+export function ogImage(e, { hasArt = () => false, brandPic = () => "", cityOg = () => "", png = () => false } = {}) {
   if (e.image && e.image.local) return `${SITE_URL}/${e.image.local}`;
-  if (hasArt(e.id)) return `${SITE_URL}/art/events/${e.id}.svg`;
+  if (hasArt(e.id) && png(e.id)) return `${SITE_URL}/og/e/${e.id}.png`;
   const b = brandPic(e);
   if (b) return `${SITE_URL}/${b}`;
   const c = cityOg(e);
   if (c) return `${SITE_URL}/${c}`;
   return `${SITE_URL}/og.png`;
+}
+// Every og:image, first one first: the one above, then the drawn scene as SVG when the page has one (for the readers that draw SVG).
+export function ogImages(e, o = {}) {
+  const first = ogImage(e, o), out = [first];
+  if (o.hasArt && o.hasArt(e.id)) { const svg = `${SITE_URL}/art/events/${e.id}.svg`; if (svg !== first) out.push(svg); }
+  return out;
 }
 
 // ---- what we know, below the card (docs/SEO-2026-12.md) ----
@@ -182,11 +192,11 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
   const ended = card.now && !isUpcoming(e, card.now.getTime()) ? { next: nextOf(e, card.events || [], sources) } : null;
   const desc = eventDesc(e, { brand, day, time, room: DESC_MAX - (tag.desc || "").length, ended }) + (tag.desc || "");
   const canonical = `${SITE_URL}/e/${e.id}/`;
-  const img = ogImage(e, { hasArt, ...og });
+  const imgs = ogImages(e, { hasArt, ...og }), img = imgs[0];
   const s = sources.get(e.source_id) || {};
   const handle = eventHandle(e, sources);
   const site = /^https?:\/\//i.test(s.website || "") ? s.website : "";
-  const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt }), url: canonical };
+  const ld = { "@context": "https://schema.org", ...eventLd(e, { brand, insta: e.handle ? `https://www.instagram.com/${e.handle}/` : s.instagram ? `https://www.instagram.com/${String(s.instagram).replace(/^@/, "")}/` : "", website: site, brandPage: handle && card.brandHref && card.brandHref(handle) ? `${SITE_URL}/brand/${handle}/` : "", art: hasArt, png: /\/og\/e\/[^/]+\.png$/.test(img) ? img : "" }), url: canonical };
   const go = e.validated === false ? "/" : `/?event=${e.id}`; // an unvalidated event has no pin (owner, 2026-12-03): the button opens the map
   const crumb = crumbOf(trail, title, canonical);
   return `<!doctype html>
@@ -204,7 +214,7 @@ export function eventPage(e, { sources = new Map(), hasArt = () => false, card =
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
-<meta property="og:image" content="${esc(img)}">
+${imgs.map((u) => `<meta property="og:image" content="${esc(u)}">`).join("\n")}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -242,9 +252,11 @@ export const keepsPage = keepsEventPage;
 
 // known: { cities: Set of "st/slug" for city pages that exist, brands: Set of handles with a brand page, locate(e) -> city or null }
 // brandPics: Map(handle -> path under site/ of the brand's own picture); cityOgs: Set of "<slug>-<st>" with a share card in site/og.
-export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null, brandPics = new Map(), cityOgs = new Set() }) {
+// pngs: Set of event ids whose scene is drawn as a PNG share card in site/og/e (tools/og-events.js).
+export function buildEventPages({ events, sources = [], now = new Date(), hasArt = () => false, art = null, brands = null, known = null, prev = {}, gate = {}, cap = "", shops = [], roster = [], allEvents = null, brandPics = new Map(), cityOgs = new Set(), pngs = new Set() }) {
   const srcById = new Map(sources.map((s) => [s.id, s]));
   const og = {
+    png: (id) => pngs.has(id),
     brandPic: (e) => brandPics.get(eventHandle(e, srcById)) || "",
     cityOg: (e) => { const c = known && known.locate && known.locate(e), k = c && `${c.slug}-${c.state.toLowerCase()}`; return k && cityOgs.has(k) ? `og/city-${k}.png` : ""; },
   };
@@ -321,13 +333,22 @@ export function eventInputs({ root = ROOT, now = new Date() } = {}) {
   // the brands' own pictures hosted here (data/shop-images.json, the photo else the logo) and the city share cards on disk
   const brandPics = new Map([...shopImageRefs(root).brands].map(([h, r]) => [h, `img/shops/${r.photo || r.logo}`]));
   const cityOgs = new Set(fs.existsSync(path.join(root, "site/og")) ? fs.readdirSync(path.join(root, "site/og")).filter((n) => /^city-.*\.png$/.test(n)).map((n) => n.slice(5, -4)) : []);
-  return { brandPics, cityOgs, events: pagedNow(ev.events, now), allEvents: ev.events, sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, gate: (readState(root) || {}).pages || {}, cap: String(ev.generated || "").slice(0, 10),
+  return { brandPics, cityOgs, pngs: eventOgOnDisk(root), events: pagedNow(ev.events, now), allEvents: ev.events, sources, now, hasArt, art: opt("site/art/index.json"), brands: opt("site/data/brands.json"), known, prev, gate: (readState(root) || {}).pages || {}, cap: String(ev.generated || "").slice(0, 10),
     shops: (() => { try { return readSiteShops(root).shops || []; } catch { return []; } })(), roster: (opt("data/roster.json") || {}).accounts || [] };
 }
 export function run({ root = ROOT, now = new Date() } = {}) {
   const site = path.join(root, "site");
   const onDisk = dirsWithIndex(path.join(site, "e")); // published before this run: an event page missing now gets a 301 (rule 3)
-  const inp = eventInputs({ root, now }), prev = inp.prev;
+  let inp = eventInputs({ root, now });
+  // the share cards first (a child process, so run() stays synchronous for its callers), then the pages read which exist
+  if (process.env.MATCHA_NO_OG !== "1") {
+    const ids = inp.events.filter((e) => keepsPage(e, now.getTime()) && inp.hasArt(e.id)).map((e) => e.id);
+    const r = spawnSync(process.execPath, [path.join(ROOT, "tools", "og-events.js")], { cwd: root, env: { ...process.env, OG_ROOT: root }, input: ids.join("\n"), encoding: "utf8", timeout: 30 * 60000 });
+    if (r.stdout) process.stdout.write(r.stdout);
+    if (r.status !== 0) console.warn("event share images: " + (r.error ? r.error.message : (r.stderr || "").trim().split("\n").pop()));
+    inp = { ...inp, pngs: eventOgOnDisk(root) };
+  }
+  const prev = inp.prev;
   const out = buildEventPages(inp);
   fs.rmSync(path.join(site, "e"), { recursive: true, force: true });
   for (const [p, text] of out.files) { const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
