@@ -26,7 +26,7 @@ import { STATES } from "./tz.js";
 import { TEXT_CITY_STATE } from "./sites/common.js";
 import { loadCities, findCity, EXTRA_CITIES } from "./cities.js";
 import { prettyHandle } from "./names.js";
-import { slug, loadHosts } from "./watchlist.js";
+import { slug, loadHosts, popupFind } from "./watchlist.js";
 import { warn, info } from "./log.js";
 import { createPostOcr, hashtagOcrReason } from "./ocr.js";
 import { openSample, addCounts } from "./ocr-sample.js";
@@ -411,6 +411,13 @@ function handleShape(tok, { allowCo = false } = {}) {
   return (tok.length >= 6 && BRAND_END.test(tok)) || (allowCo && /[a-z]{3}co$/.test(tok)) || (allowCo && tok.length >= 7 && /matcha|cafe/.test(tok));
 }
 const BEFORE = /^\s*[-–—]?\s*(?:pop[\s-]?ups?|x)\b/i;
+// "harumatcha.nc is popping up at ...", "@x will be serving ...": the token is the account announcing itself (Triangle fix, 2026-12-12). It ranks
+// above a token that is also a hashtag: on 2026-12-08 a #matchapopup post was credited to #RoomMatcha over the handle that was popping up.
+export const ANNOUNCE_AFTER = /^\s*(?:is|are|will be|['’]s|['’]ll be)\s+(?:popping|pop(?:ping)?[\s-]?up|back|serving|pulling up|coming|setting up|bringing|slinging|pouring)/i;
+// "featuring @x", "come see @x today", "special guest @x": the account named is the pop-up.
+export const FEATURE_BEFORE = /(?:\bfeaturing|\bfeat\.?|\bft\.|\bspecial guests?|\bcome (?:see|visit|find|say hi to|support)|\bcatch|\bstop by and see)\s*:?\s*$/i;
+// "vendor lineup: @a @b", "this week's vendors: @a @b", "makers include @a": every account named after it, up to a blank line.
+export const LINEUP = /\b(?:vendor (?:lineup|line-up|list)|vendors|lineup|line-up|makers|featured vendors?)\b\s*(?::|-|–|—|include|are|for)/gi;
 const AFTER = /(?:\b(?:at|from|with|by)|thanks to|thank you)\s+$/i;
 
 // -> {token, why} | null. why: "known" (on the watch list or in sources), "tag" (also a hashtag in this caption), "slot" (in a pop-up slot), "shape" (looks like a handle).
@@ -425,6 +432,7 @@ function bareMention(text, known, hashtags, rejects = []) {
     toks.push({ tok, i: m.index, end: m.index + tok.length });
   }
   for (const t of toks) if (known.has(t.tok) && t.tok.length >= 4 && !GENERIC.has(t.tok)) return { token: t.tok, why: "known" };
+  for (const t of toks) if (ANNOUNCE_AFTER.test(text.slice(t.end, t.end + 30)) && handleShape(t.tok, { allowCo: true }) && !junkReason(t.tok)) return { token: t.tok, why: "announce" };
   for (const t of toks) if (hashtags.has(t.tok) && t.tok.length >= 4 && !GENERIC.has(t.tok) && !placeOfTag(t.tok)) return { token: t.tok, why: "tag" };
   for (const t of toks) {
     const slot = BEFORE.test(text.slice(t.end, t.end + 14)) || AFTER.test(text.slice(Math.max(0, t.i - 14), t.i));
@@ -460,6 +468,39 @@ function weakTag(caption, queried) {
   return null;
 }
 
+// ---- "X is popping up" handles (Triangle fix 1, 2026-12-12) ----------------------------------------------------------------------------
+// The accounts a caption says are popping up: "@x is popping up", "featuring @x", "vendor lineup: @a @b", "come see @x today". On the hashtag
+// edges Meta strips the "@", so bare: true also takes a handle-shaped token in the announce or featuring slot. -> [{handle, quote, why}], one per
+// handle (why "announce" | "featuring" | "lineup"); quote is the caption line that names it. Never our own account or a too-short token.
+const POP_AT = /(?<![\w.@/+-])@([A-Za-z0-9][A-Za-z0-9._]{1,28})/g;
+const lineOf = (text, i) => { const a = text.lastIndexOf("\n", i) + 1, b = text.indexOf("\n", i); return text.slice(a, b < 0 ? undefined : b).replace(/\s+/g, " ").trim().slice(0, 200); };
+export function popupHandles(caption, { bare = false, own = /^matcha[._]?map/i } = {}) {
+  const text = String(caption || "");
+  const out = new Map();
+  const put = (h0, i, why) => {
+    const h = String(h0).replace(/[._]+$/, "").toLowerCase();
+    if (h.replace(/[^a-z]/g, "").length < 3 || own.test(h) || out.has(h)) return;
+    out.set(h, { handle: h, quote: lineOf(text, i), why });
+  };
+  const lineups = [...text.matchAll(LINEUP)].map((m) => { const end = text.indexOf("\n\n", m.index); return [m.index, end < 0 ? text.length : end]; });
+  for (const m of text.matchAll(POP_AT)) {
+    const i = m.index, end = i + m[0].length;
+    if (ANNOUNCE_AFTER.test(text.slice(end, end + 30))) put(m[1], i, "announce");
+    else if (FEATURE_BEFORE.test(text.slice(Math.max(0, i - 30), i))) put(m[1], i, "featuring");
+    else if (lineups.some(([a, b]) => i > a && i < b)) put(m[1], i, "lineup");
+  }
+  if (bare) {
+    const plain = text.replace(/#[A-Za-z0-9_]+/g, (x) => " ".repeat(x.length));
+    for (const m of plain.matchAll(/(?<![\w.@#/+-])([a-z_][a-z0-9._]{2,29})(?![\w@])/g)) {
+      const tok = m[1].replace(/[._]+$/, ""), i = m.index, end = i + tok.length;
+      if (!handleShape(tok, { allowCo: true }) || junkReason(tok)) continue;
+      if (ANNOUNCE_AFTER.test(plain.slice(end, end + 30))) put(tok, i, "announce");
+      else if (FEATURE_BEFORE.test(plain.slice(Math.max(0, i - 30), i))) put(tok, i, "featuring");
+    }
+  }
+  return [...out.values()];
+}
+
 const handleOfName = (name) => String(name).toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 30);
 
 // attribute(caption, {known, queried, names}) -> {handle, brand, how, candidate, rejects} | null.
@@ -474,13 +515,18 @@ export function attribute(caption, { known = new Set(), queried = [], names = ne
   const rejects = [];
   const mentions = [...text.matchAll(/(?<![\w.@/+-])@([A-Za-z0-9][A-Za-z0-9._]{1,28})/g)].map((m) => m[1].replace(/\.+$/, "")).filter((h) => h.length >= 3 && /[a-z]/i.test(h));
   const onList = mentions.find((h) => known.has(h.toLowerCase()));
-  const handle = onList || mentions[0];
+  // The account the caption says is popping up wins over the first one named (often the venue: "@bjf this Saturday! @x is popping up").
+  const announced = onList ? null : popupHandles(text).find((p) => p.why === "announce")?.handle;
+  const handle = onList || (announced && mentions.find((h) => h.toLowerCase() === announced)) || mentions[0];
   if (handle) {
     // An explicit @mention is an account someone typed: only a too-short one is turned down (a host such as @durhamfarmersmarket is real).
     const j = !onList && handle.replace(/[^a-z]/gi, "").length < 4 ? "short" : null;
     if (j) rejects.push({ token: handle.toLowerCase(), why: j });
     return { handle, brand: names.get(handle.toLowerCase()) || prettyHandle(handle), how: onList ? "known mention" : "mention", candidate: j ? null : { handle, guess: false }, rejects };
   }
+  // A bare handle the caption says is popping up (Meta strips the "@" on hashtag edges) wins over a brand-looking hashtag.
+  const ann = popupHandles(text, { bare: true }).find((p) => p.why === "announce");
+  if (ann) return { handle: known.has(ann.handle) ? ann.handle : null, brand: names.get(ann.handle) || prettyHandle(ann.handle), how: "bare", why: "announce", candidate: { handle: ann.handle, guess: false }, rejects };
   const tag = brandTag(text, queried, rejects);
   if (tag) return { handle: null, brand: names.get(tag) || prettyHandle(tag), how: "hashtag", candidate: { handle: tag, guess: false }, rejects };
   const hashtags = new Set([...text.matchAll(/#([A-Za-z0-9_]{3,40})/g)].map((m) => m[1].toLowerCase()));
@@ -960,7 +1006,7 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   const sample = [];
   // Posts already attached to an event of a real source: that brand's own read owns them.
   const owned = new Set(events.filter((e) => !String(e.source_id).startsWith("hashtag:")).map((e) => shortcodeOf(e.posts?.instagram)).filter(Boolean));
-  const seen = new Set(), candidates = [], accounts = [], added = new Set();
+  const seen = new Set(), candidates = [], accounts = [], popups = [], added = new Set();
   // Post pictures (ocr-menus lane, round 4): read inside the posts this harvest already has (media_url from recent_media and top_media), never
   // a Graph call. postOcr: null turns it off, or a createPostOcr to share; WATCH_OCR=0 turns it off too.
   // ocrSample: the watch's own (one file, one writer a run); a harvest run on its own opens and saves its own.
@@ -1039,6 +1085,8 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
           accounts.push({ handle: h, found_via: "hashtag", found_from: p.permalink, evidence: String(p.caption || "").slice(0, 160), guess: false });
         }
       }
+      // "X is popping up" accounts (Triangle fix 1): queued for their own Graph read as mention candidates, whoever posted.
+      if (!again) for (const m of popupHandles(p.caption, { bare: true })) popups.push(popupFind(m, { text: p.caption, found_from: p.permalink, hasMatcha, tagMatcha: a.matcha }));
       if (a.place) funnel.place++;
       // OCR stages per tag (ocr-yield lane): pictures read, and what they printed.
       const ocrStages = (raw) => { const o = raw?.ocr_stage; if (!o || again) return; stage("ocr read"); for (const k of ["text", "date", "time", "place", "brand", "menu"]) if (o[k]) stage(`ocr ${k}`); };
@@ -1098,5 +1146,5 @@ export async function harvest({ now = new Date(), env = process.env, http = fetc
   info(`hashtags: ${stats.tags} of ${stats.due} due tags read (${stats.fixedRead} of ${stats.fixedDue} fixed${stats.held ? `, ${stats.held} others held for them` : ""}), ${stats.skipped} not due yet (fixed tags every ${HARVEST_GAP_HOURS} h, rotation tags weekly), ${stats.posts} posts, ${stats.kept} dated US posts${stats.stopped ? " (rate limit: stopped)" : ""}`);
   info(funnelLine(funnel));
   info(candidateLine({ proposed: funnel.proposed, kept: funnel.accounts, reasons: funnel.reasons }));
-  return { candidates, accounts, stats };
+  return { candidates, accounts, stats, popups };
 }

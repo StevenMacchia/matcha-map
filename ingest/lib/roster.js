@@ -247,6 +247,7 @@ export function sync(roster, { watchlist = [], hosts = [], sources = [], socials
     addFrom(r, "watchlist");
     fill(r, "source_id", a.source_id);
     fill(r, "name", a.name);
+    fill(r, "quote", a.quote); // the caption line that named a mention candidate popping up (watchlist.js addPopupMentions)
     applyWatch(r, a);
     place(r, a);
     const role = r.kind;
