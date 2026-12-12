@@ -1,0 +1,12 @@
+{
+  "about": "Accounts that are matcha pop-ups although neither their name nor their bio prints a matcha word (ingest/lib/popup-signal.js, docs/VALIDATION.md 'Accounts that are not matcha pop-ups', 2026-12-10). Keyed by the data/sources.json id or the Instagram handle. Add one only after reading the account's own site or bio; say where you looked in `checked`. A Graph post or finder row of an account here publishes without a matcha word in its text.",
+  "accounts": {
+    "himori-cafe": {
+      "handle": "himoricafe.htx",
+      "name": "Hīmori Cafe | Houston, Texas",
+      "why": "Houston mobile matcha pop-up collective (matcha pop-ups at Gerry's Grill and MKT The Heights, data/sources.json notes); its bio says only 🍵 Next Pop-Up, and its posts name the host and the sweets, not the drink.",
+      "checked": "data/watchlist.json bio and data/roster.json (found through a matcha hashtag reel, 2026-11); no website on file",
+      "added": "2026-12-10"
+    }
+  }
+}

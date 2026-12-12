@@ -15,6 +15,7 @@ import { STATES as US_STATES, zonedIso } from "./tz.js";
 import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
 import { readerOf, markValidated, MENTION } from "./validated.js";
+import { popupSignal } from "./popup-signal.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -43,7 +44,7 @@ export function computeStatus(e, now) {
 const stepDown = (c, n) => CONF[Math.max(0, CONF.indexOf(c) - n)];
 
 // Fields of the schema, in a stable order, so candidates carry no extra keys.
-const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "source_text", "hold", "read_from", "flyer", "reproved"];
+const FIELDS = ["id", "brand", "source_id", "kind", "category", "handle", "source_url", "title", "start", "end", "tz", "all_day", "venue", "address", "city", "state", "country", "region", "zip", "lat", "lng", "geocode_source", "approx", "confidence", "status", "last_seen", "first_seen", "extracted_by", "via", "image", "image_url", "posts", "menu", "price", "description", "links", "hours", "pay", "evidence", "series", "validated_by", "validated_from", "validated_quote", "source_text", "hold", "read_from", "flyer", "reproved", "signal"];
 const emptyPosts = () => ({ instagram: null, tiktok: null, other: null });
 const emptyLinks = () => ({ website: null, instagram: null, tiktok: null });
 const DEFAULTS = { country: () => "US", approx: () => false, menu: () => [], posts: emptyPosts, links: emptyLinks, kind: () => "popup", category: () => "matcha", evidence: () => [] };
@@ -195,6 +196,10 @@ export function keepEvent(e, { sourceIds = null } = {}) {
   if (e.state && countryOf(e) === "US" && !US_STATES.includes(String(e.state))) return false;
   if (GENERIC_TITLE.test(String(e.title || "").trim()) && hasNoBrand(e)) return false;
   if (sourceIds && !tagged && isWatchPseudo(e, sourceIds) && !passesWatchRule([e.title, e.description, e.brand, e.venue, (e.menu || []).join(" ")], e)) return false;
+  // Is the thing dated matcha at all (ingest/lib/popup-signal.js, 2026-12-10)? A Graph post needs a matcha word in the caption, the account's
+  // name or its bio (or the account on data/popup-allow.json); a finder row needs one in its title or description and a venue or street. A
+  // data/sources.json id is no longer the signal by itself: the brand-socials lane adds venue accounts there (Downtown Dallas, Inc., a run club).
+  if (!popupSignal(e).ok) return false;
   return true;
 }
 

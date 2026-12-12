@@ -126,3 +126,89 @@ The kept row is the validated one and, among those, the finder's (a richness bon
 ## The place a post's picture prints
 
 `raw.ocr_place` (ocr-menus lane, commit 0e43c17e9): the trusted line of a post's picture that prints a street, a grid address, a "City, ST 12345" line or an @/at/location: venue, set when the caption prints no street. `pipeline.js ocrPlaceHints` turns it into the extractor's place hints only when the caption read gives no venue and no street, and the text is read again; the caption's own place always wins. A hashtag post whose caption (or picture) prints its date then has a printed place, and leaves the "hashtag post with no printed place" hold. A time is never a venue ("at 5pm").
+
+## Accounts that are not matcha pop-ups (2026-12-10)
+
+On 2026-12-06 a pull of the next 14 days showed city pages carrying accounts that are not matcha pop-ups: Downtown Dallas, Inc. (7 dates, its weekly round-up of downtown events), SHE’S INVITED—Twin Cities Community (8 dates, no venue), JESSNAJEM | Australian Leather Studio (leather workshops, New York), Dog Moms of Los Angeles (Eventbrite), GLY Solutions and Bella Cucina (Atlanta), and rows titled "Matcha event" with no brand and no venue. Of 107 brands with a pop-up in the window, 39 had no matcha word in the name.
+
+**Cause.** Two gaps in the junk rules of `ingest/lib/write.js` `keepEvent`: (1) any id in `data/sources.json` counted as the matcha signal itself ("a brand record"), but since 2026-12-02 the brand-socials lane (`tools/brand-socials.js`) adds watch-list accounts that have an event finder as sources of kind `venue` with the note "only its matcha events are kept", a filter that existed for the finder adapters (`needsMatchaFilter` in mato, eventbrite, linktree, ownsites) and never for the account's Graph posts; so every dated post of Downtown Dallas, Inc., Boxi Park, Pie or a run club became a pop-up. (2) A finder row needed matcha somewhere in title, description, venue or brand (`quality.js judge`), so a cookie class at "Matcha Boba House" and a storytelling night organized by "Dasher & Crank / Matcha Café" passed, and a listing with no venue and no organizer got the placeholder brand "Matcha event" (`ingest/lib/sites/common.js pseudoSource`).
+
+**The rule** (`ingest/lib/popup-signal.js` `popupSignal`, applied in `keepEvent`, so a row that fails is never written and a stored one is cleaned at the next merge; it is not a hold, since a hold still lists the event on the pages as unconfirmed):
+
+| source | published only when |
+|---|---|
+| a Graph post (`via` graph or graph-ocr) | a matcha word in the post text (the whole caption as read, stamped `signal: "text"` on the candidate in `pipeline.js`; on a stored row the kept text: title, description, `source_text`, menu), or in the account's name (brand, handle, the source record's brand and id, the watch-list name; letters squashed, so "MATCH \| A" counts) or its bio (`data/watchlist.json` `bio`, `data/sources.json` `about`), or the account is on `data/popup-allow.json` |
+| a finder row (`via` in `validated.js` FINDER, or a pseudo-source id such as `eventbrite:`, `allevents:`, `meetup:`, `mato:`) | the same word in its title or description, and a venue or a street address. When the finder read a `data/sources.json` account's own calendar (Mira Matcha's "Craftmas Wonderland" on ma.to, Caffeine Depot's market dates), the account's name and bio count too, and a missing place is waived for such an account (whisk'd's "Holiday Studio Popup", enso matcha's site), since the map already lists a city-only event as "without a place yet". A listing site's organizer name is never the word, and the venue's name is not the listing's word. |
+| any row whose brand is the finder placeholder ("Matcha event", "Matcha pop-up", empty) with no venue and no address | never |
+| hashtag finds, mentions, direct messages, flyers, hand entries, sweeps, pastes, series rows | untouched: their own rules (the watch-list rule, the mention doors, the gate) |
+
+The matcha words are the owner's list (matcha, 抹茶, whisk, tea, cha, as words) plus the kinds the finders already use (hojicha, genmaicha, usucha, koicha) and the drink names of `data/drinks.json` (`quality.js hasSignal`). A name counts with its letters run together ("MATCH | A", "M A T C H A") and when it ends in tea or cha (Prosperitea).
+
+**Allow list.** `data/popup-allow.json`, keyed by the source id or the Instagram handle, for a real matcha pop-up whose name and bio print no matcha word; each entry says where it was checked. One entry on 2026-12-10: Himori Cafe (Houston pop-up collective; bio "🍵 Next Pop-Up", found through a matcha hashtag reel). Checked and not added: Kinsco (linktr.ee/kinsco: pastry pop-ups, no matcha), Amatō (ma.to page: "Japanese-inspired dessert and drink pop-up", no matcha named; its sources.json note says matcha pop-ups, so the owner may add it), Creamed | HTX (cheesecakes), Magnaye (coffee and goods).
+
+**Tests.** `test/popup-signal.test.js`: the words, the squashed names, each path that publishes (text, stamp, name, bio, allow list), the finder place rule and its waiver, the placeholder brand, the untouched sources, `keepEvent` and `mergeEvents` on the real Downtown Dallas row, and the `signal` stamp from `itemToCandidates`. `test/noise.test.js`'s "brunch or coffee" meetup fixture gained a venue (a finder row needs one now), and `test/write.test.js` counts 41 keys (`signal` joined FIELDS and `data/schema/event.schema.json`).
+
+**Tool.** `node tools/listing-quality.js [--days N] [--json]` lists what the rule removes from `data/events.json` in the next N days, one account per block with its rows, the reason and its bio, so a drop can be vetoed (add the account to `data/popup-allow.json`).
+
+### Before and after (2026-12-10, `data/events.json` of commit f4fc7cd629, every upcoming event)
+
+| | before | after |
+|---|---|---|
+| upcoming events | 497 | 379 |
+| of them from Graph posts or finders | 408 | 290 |
+| accounts with an upcoming event | 232 | 209 |
+| rows removed, next 14 days | | 99 rows from 39 accounts |
+| rows removed, all upcoming | | 118 rows from 41 accounts |
+| validated upcoming events (the map's pins, `site/data/events-slim.json`) | 454 | 350 |
+| URLs in `site/sitemap.xml` after `npm run pages` | 2306 | 1964 |
+| rows in `data/events.json`, past ones included | 1426 | 1089 |
+
+The after column is a local rebuild (the filtered `data/events.json` written with `writeEvents`, then `npm run pages`, 278 s); the generated files were restored and not committed, since the daily run rewrites them on its next pass and applies the rule itself through `mergeEvents`.
+
+Accounts the rule removes (all upcoming rows; "what it is" from the account's bio, its posts and its own site or listing page, never from Instagram itself):
+
+| account | source id | via | city | rows | reason | what it is |
+|---|---|---|---|---|---|---|
+| Boxi Park | `boxiparklakenona` | graph | Orlando | 7 | no matcha word | food hall and bar, Lake Nona |
+| Creamed \| HTX | `creamedtx` | graph | Houston | 7 | no matcha word | dessert pop-up (cheesecakes, pastries) sold through Hotplate |
+| Downtown Dallas, Inc. | `downtown-dallas` | graph | Dallas | 7 | no matcha word | downtown association; its weekly round-up of city events |
+| Pie | `pie` | graph | Chicago | 7 | no matcha word | a social app; its holiday market |
+| SHE’S INVITED—Twin Cities Community💌 | `shesinvited` | graph | Minneapolis | 7 | no matcha word | women's community; parties and craft nights, no venue |
+| Japan Village | `japanvillagebrooklyn` | graph | New York | 6 | no matcha word | Japanese food hall; craft fair, jewelry pop-up |
+| Seasons Coffee | `seasonscoffee` | graph | Sacramento | 6 | no matcha word | specialty coffee cafe |
+| J O Y F L O W E R P O T | `joyflowerpotnyc` | graph | New York | 5 | no matcha word | flower and coffee shop; comedy, readings, a cake pop-up |
+| NoriNori HTX | `norinorihtx` | graph | Houston | 5 | no matcha word | sushi restaurant that hosts Himori Cafe (Himori's own rows stay) |
+| VINTAGE VINTAGE VINTAGE \| Washington, D.C. | `vintagevintagevintage-dc` | graph | Washington | 5 | no matcha word | vintage clothing collective; a ceramics pop-up, a ticketed vintage night |
+| Atlanta Chinatown • 亞特蘭大中國城 | `atlchinatown` | mato/graph | Atlanta | 3 | no matcha word | Chinatown mall; lamp workshop, holiday market |
+| Cookbook Courtyard \| DC Events & Food Community | `cookbookcourtyard` | mato/graph | Washington | 3 | no matcha word | DC food events group; cookie swap |
+| Dov&Company | `dovandcompany` | graph | Washington | 3 | no matcha word | craft shop; weekly craft events (its two rows that say matcha stay) |
+| Filo Cafe | `filo-cafe` | graph | North Bethesda | 3 | no matcha word | Filipino cafe that hosts guest pop-ups (a matcha guest's post names matcha and stays) |
+| JESSNAJEM \| Australian Leather Studio | `jessnajem` | graph | New York | 3 | no matcha word | leather workshops |
+| mystic moon ☆ orlando art + vintage markets | `mysticmoonmarkets` | mato/graph | Orlando | 3 | no matcha word | vintage and art markets (its row that says matcha stays) |
+| PotteryChicago | `potterychicago` | graph | Chicago | 3 | no matcha word | pottery studio |
+| The Brighton Bazaar: Curated Pop-Up Market Events 🎪 | `thebrightonbazaar` | graph | Boston | 3 | no matcha word | vendor market organizer, Boston |
+| Blue Rooster Art Supplies | `blueroosterart` | graph | Los Angeles | 2 | no matcha word | art supply shop |
+| CommonWealth Coffeehouse | `commonwealth-coffeehouse` | graph | San Antonio | 2 | no matcha word | coffeehouse; vendor market day |
+| FUJIYA HAWAIʻI \| MOCHI in HONOLULU 🍡 | `fujiyahawaii` | graph | Honolulu | 2 | no matcha word | mochi shop; Christmas pick-up days |
+| The Hometeam | `h-o-m-e-t-e-a-m` | graph | Seattle | 2 | no matcha word | sneaker and apparel shop; raffles and drops |
+| Kinsco | `kinsco-cafe` | graph | Chicago | 2 | no matcha word | pastry pop-ups (cookie box); linktr.ee/kinsco never mentions matcha |
+| Miami Run Club | `miamirunclub` | graph | Miami | 2 | no matcha word | run club |
+| Bella Cucina | `shopbellacucina` | graph | Atlanta | 2 | no matcha word | kitchen goods shop |
+| Sistahs’Sweets Cupcakes🧁 | `sistahsweets` | graph | Baltimore | 2 | no matcha word | cupcake shop (its row that says matcha stays) |
+| Roots Bookstore & Market | `therootsbooksandmarket` | graph | Miami | 2 | no matcha word | bookstore; read-a-thon and music night |
+| Dasher & Crank / Matcha Café | `allevents:dasher-crank-matcha-cafe` | allevents | Miami | 1 | no matcha word | storytelling night at a cafe; the organizer name is the only matcha word |
+| Matcha event | `allevents:event` | allevents | New York | 1 | placeholder brand, no place | placeholder brand, no venue |
+| SugarbyShelly | `allevents:sugarbyshelly` | allevents | Ashland | 1 | no matcha word | cookie class; matcha only in the venue name (Matcha Boba House) |
+| Amato | `amato-raleigh` | graph | Raleigh | 1 | no matcha word | Japanese dessert and drink pop-up, Cary NC; neither its bio nor its ma.to page names matcha, while its sources.json note says matcha pop-ups: a veto candidate |
+| Cafe Monet Art & Clay Studio | `cafe-monet-studio` | graph | Austin | 1 | no matcha word | paint-your-own-pottery studio |
+| Café OLIVIA | `cafeoliviatx` | graph | Dallas | 1 | no matcha word | restaurant; a free Pilates class |
+| AIRBRUSH PHONE CASES ☆ | `camaircases` | graph | Los Angeles | 1 | no matcha word | airbrushed phone cases; a drop |
+| Hotel Saint Augustine | `hotelsaintaugustine` | graph | Houston | 1 | no matcha word | hotel; a sound bath |
+| Magnaye | `magnaye-sd` | graph | San Diego | 1 | no matcha word | coffee and goods shop; a latte art class |
+| Nerdy 30s Ladies of Portland | `meetup:nerdy-30s-ladies-of-portland` | meetup | Troutdale | 1 | no venue or street | meetup at a bookstore, no venue on the listing |
+| PIP coffee+clay | `pipcoffeeclay` | graph | Phoenix | 1 | no matcha word | ceramics studio with a cafe |
+| Lauren Washington \| Food+Travel Creator | `searchinghighwithlo` | graph | Houston | 1 | no matcha word | food creator account |
+| Shop Lavecina | `shop-lavecina` | graph | Los Angeles | 1 | no matcha word | neighbourhood grocery |
+| Ricky Ly | `tastychomps` | graph | Orlando | 1 | no matcha word | food blogger account |
+
+Not covered here: hashtag finds whose brand is a hashtag word ("Snoopy", "Market Studios", "Believe"; `ingest/lib/hashtags.js`, accuracy-audit cause 10); venue accounts whose bio names a matcha tenant by a handle that does not spell the word (Roots Bookstore & Market's bio names @thematcheditmiami, The Matcha Edit's cafe inside the store; its read-a-thon and music night fall, The Matcha Edit's own account is read on its own); and whether the brand-socials lane should keep adding `venue` accounts to `data/sources.json` at all.
