@@ -331,7 +331,13 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 .mm-q::before { content: "“"; position: absolute; left: .625rem; top: .25rem; font-size: 1.875rem; font-weight: 800; line-height: 1; color: var(--pink-edge, #D98CA2); }
 .mm-q-text { font-size: var(--t2, .9375rem); line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%; }
 .mm-compact .mm-q-text { -webkit-line-clamp: 1; line-clamp: 1; font-size: var(--t1, .8125rem); }
-.mm-q-more { align-self: flex-end; font-size: var(--t1, .8125rem); font-weight: 800; line-height: 1.3; color: var(--deep, #3E6B33); }
+/* the quote's "more" sat alone on a third line under the two-line clamp; it now ends the second line, over a short fade of
+   the quote's own (opaque) face, so the quote is two lines tall with or without it. Quiet: small, 700, the deep green. */
+.mm-sheet .mm-q { --mm-qbg: color-mix(in srgb, #4B3426 6%, var(--panel, #FFFDF7)); background: var(--mm-qbg); }
+:root[data-theme="dark"] .mm-sheet .mm-q { --mm-qbg: color-mix(in srgb, #FFF8EA 6%, var(--panel, #223026)); }
+.mm-q-more { position: absolute; right: .875rem; bottom: .625rem; padding-left: 2.25rem; font-size: var(--t1, .8125rem); font-weight: 700; line-height: calc(var(--t2, .9375rem) * 1.45); white-space: nowrap; color: var(--deep, #3E6B33); text-underline-offset: 2px;
+  background: linear-gradient(to right, transparent, var(--mm-qbg, var(--panel, #FFFDF7)) 2rem); }
+.mm-q-more[hidden] { display: none; }
 
 /* the menu: one row that scrolls sideways, fading at the right edge */
 .mm-sheet .mm-menu, .mm-compact .mm-menu { gap: .375rem; }
