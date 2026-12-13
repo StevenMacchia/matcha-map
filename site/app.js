@@ -2836,7 +2836,7 @@
 
   // ---------- opening moment (N7) ----------
   // First visit in a session: the map settles in (a fade and a slight zoom), Mattie hops into his disc and the pins drop
-  // in a wave from the centre out, with one puff of petals. About 1.5 s from the first map
+  // in a wave from the centre out, with one puff of petals. About 1.1 s (at most 1.5 s) from the first map
   // frame; any tap, key or wheel skips it; sessionStorage keeps it from replaying. Repeat visits and calm mode: a fade.
   var SEEN = "matchamap.opened", rootEl = document.documentElement;
   var firstVisit = params.get("intro") === "1";
@@ -2875,6 +2875,9 @@
       var m = hdr.getBoundingClientRect();
       if (window.MatchaFX && m.width) window.MatchaFX.burst(m.left + m.width / 2, m.top + m.height / 2, { n: 9, kind: "petal", spread: 1 });
     }, 420));
+    // motion.js says when the last pin has risen (mm:intro-settled, about 1.1 s; design wave 2, finding 17): the opening
+    // ends there. The 1.5 s timer stays as the failsafe for a page without motion.js or a pin that never rises.
+    document.addEventListener("mm:intro-settled", endIntro, { once: true });
     introTimers.push(setTimeout(endIntro, 1500));
   }
   // The opening starts on the map's first full frame, or 1.2 s after the map is made whatever happens (makeMap).
