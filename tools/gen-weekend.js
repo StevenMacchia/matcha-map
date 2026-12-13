@@ -114,7 +114,8 @@ export function cityPage(c, list, win, ctx) {
   let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">›</span> <a href="/weekend/">This weekend</a> <span aria-hidden="true">›</span> <span>${esc(label)}</span></nav>
 <h1>${esc(title)}</h1>
 <p class="pg-lead">${esc(windowText(win.keys))}, ${esc(label)}.</p>
-<p class="wk-actions"><a class="pg-btn" href="/?city=${esc(key)}">See ${esc(c.name)} on the map</a><a class="pg-btn" href="/feeds/${esc(key)}.ics">Add to calendar</a><a class="pg-btn" href="/add/">Know one we missed?</a></p>
+<p class="wk-actions"><a class="pg-btn pri" href="/?city=${esc(key)}">See ${esc(c.name)} on the map</a></p>
+<p class="wk-quiet"><a href="/feeds/${esc(key)}.ics">Add to calendar</a> · <a href="/add/">Know one we missed?</a></p>
 `;
   let last = "";
   for (const it of list) {
