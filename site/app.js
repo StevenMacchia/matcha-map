@@ -3324,8 +3324,9 @@
     oops(navigator.onLine === false ? "You are offline and nothing was saved yet." : "Could not load pop-ups.", ["Try again", function () { location.reload(); }], navigator.onLine === false ? "m-sleepy" : "");
   }).then(function () {
     // "Brewing…" stays until the map has painted too (design wave 3, finding 2): it hid with the data, and a slow map left a
-    // blank cream panel for up to 1.7 s. A map that never loads (a style that fails) lets it go at 10 s.
-    Promise.race([mapReady, new Promise(function (ok) { setTimeout(ok, 10000); })]).then(function () { $("loading").hidden = true; });
+    // blank cream panel for up to 1.7 s. A map that never loads (a style that fails) lets it go at 10 s. A tab that loads
+    // hidden gets no animation frames, so the map's first load waits for the tab: there the loader goes with the data.
+    Promise.race([mapReady, new Promise(function (ok) { setTimeout(ok, document.hidden ? 0 : 10000); })]).then(function () { $("loading").hidden = true; });
   });
   // Swap each slim record for its full one, in place by id: same item object, same key, same pin and row.
   function landFull(full) {

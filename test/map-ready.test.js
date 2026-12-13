@@ -13,8 +13,8 @@ test("mapReady resolves on the first map load, and at once with no WebGL", () =>
   assert.match(APP, /classList\.add\("nomap"\);\n\s+mapReadyOk\(\);/);
 });
 
-test("the loader hides after the data and the map, or at 10 s; at once when the data fails", () => {
-  assert.match(APP, /Promise\.race\(\[mapReady, new Promise\(function \(ok\) \{ setTimeout\(ok, 10000\); \}\)\]\)\.then\(function \(\) \{ \$\("loading"\)\.hidden = true; \}\);/);
+test("the loader hides after the data and the map, or at 10 s (with the data in a hidden tab); at once when the data fails", () => {
+  assert.match(APP, /Promise\.race\(\[mapReady, new Promise\(function \(ok\) \{ setTimeout\(ok, document\.hidden \? 0 : 10000\); \}\)\]\)\.then\(function \(\) \{ \$\("loading"\)\.hidden = true; \}\);/);
   assert.match(APP, /\}\)\.catch\(function \(\) \{\n\s+\$\("loading"\)\.hidden = true;\n\s+oops\(/);
   assert.doesNotMatch(APP, /window\.__dbg/, "the debug leftover is gone");
   // a ?q= zip on the first load must not drop the boot loader when the zip list lands
