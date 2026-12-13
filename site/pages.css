@@ -85,8 +85,8 @@ body:has(> .pg-card) > .pg-top { max-width: 1100px; }
    the name centred), then the dates as rows, the whole row the link. */
 .pg-bh { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--e1, var(--pg-e1)); padding: 0 16px 18px; margin: 4px 0 8px; text-align: center; overflow: hidden; }
 .pg-bband { display: grid; place-items: center; height: 104px; margin: 0 -16px 0; background-color: var(--foam); background-image: var(--pat); }
-.pg-bband.t1 { background-color: #FCE8EE; } .pg-bband.t2 { background-color: #FBEBDD; }
-:root[data-theme="dark"] .pg-bband.t1 { background-color: #33282C; } :root[data-theme="dark"] .pg-bband.t2 { background-color: #352D24; }
+.pg-bband.pg-bt1 { background-color: #FCE8EE; } .pg-bband.pg-bt2 { background-color: #FBEBDD; }
+:root[data-theme="dark"] .pg-bband.pg-bt1 { background-color: #33282C; } :root[data-theme="dark"] .pg-bband.pg-bt2 { background-color: #352D24; }
 .pg-bav { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-top: 52px; border-radius: 50%; overflow: hidden; background: var(--panel); border: 3px solid var(--mo, #4B3426); box-shadow: 0 4px 0 var(--mo, #4B3426); font-size: 40px; font-weight: 800; color: var(--deep); }
 :root[data-theme="dark"] .pg-bav { border-color: #DCEBC9; box-shadow: 0 4px 0 #0E150F; }
 .pg-bav img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }

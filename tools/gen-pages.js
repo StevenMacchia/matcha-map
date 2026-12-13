@@ -1189,7 +1189,7 @@ export function buildSite(d) {
     const igLink = b.instagram && !ups.length ? `<a class="pg-btn pri" href="https://www.instagram.com/${esc(b.instagram)}/" rel="noopener">Follow @${esc(b.instagram)}</a>` : "";
     const pills = ups.length ? links : links.slice(b.instagram ? 1 : 0);
     let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(dn)}</span></nav>
-<div class="pg-bh"><div class="pg-bband t${tintOf(b.slug)}"><span class="pg-bav" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" width="92" height="92" decoding="async">` : esc(initial)}</span></div>
+<div class="pg-bh"><div class="pg-bband ${["pg-bt0", "pg-bt1", "pg-bt2"][tintOf(b.slug)]}"><span class="pg-bav" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" width="92" height="92" decoding="async">` : esc(initial)}</span></div>
 <h1>${esc(dn)}</h1>
 <p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : pastF && pastF.last ? esc(`No upcoming pop-up is posted right now; the last was on ${pastF.last}.${b.instagram ? " Follow on Instagram for the next date." : ""}`) : "No upcoming pop-ups are posted right now."}</p>
 ${pills.length ? `<p class="pg-sub pg-blinks">${pills.join("")}</p>\n` : ""}<p class="pg-bgo">${mapLink("brand=" + encodeURIComponent(b.slug), "See " + dn + " on the map").replace('class="pg-btn"', `class="pg-btn${ups.length ? " pri" : ""}"`)}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
