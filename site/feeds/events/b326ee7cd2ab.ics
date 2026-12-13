@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:KEM x Bà Thảo's Kitchen pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b326ee7cd2ab@matchamap-cu7.pages.dev
+DTSTAMP:20261213T131327Z
+LAST-MODIFIED:20261213T131327Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:KEM x Bà Thảo's Kitchen pop-up at the Welcome to Chinatown Holid
+ ay Market
+LOCATION:New York\, NY
+DESCRIPTION:KEM x Bà Thảo's Kitchen pop-up at the Welcome to Chinatown H
+ oliday Market. Dec 18–20: KEM x Bà Thảo's Kitchen.\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/b326ee7cd2ab/
+URL:https://matchamap.app/e/b326ee7cd2ab/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -103,6 +103,106 @@
     "dallas: DMC x La Maison Bleue Dec 13 (on file, 88ebbf99b672) not relisted: the sweep quote was built from ICS fields, not a printed line.",
     "candidates not filed (no handle proved by a page): Nichi Matcha (chicago), Mu Bean and Dream Tea NYC (new-york), MAUM Market at ROW DTLA (los-angeles), Oishii, Chasen Matcha Bar, 333Matcha, underground_mrkt (dallas), Ceremonial Tea House (houston); yukiyabakery (triangle) has no matcha mention."
    ]
+  },
+  {
+   "at": "2026-12-13 08:13 ET",
+   "file": "2026-12-13-weekend-apply.json",
+   "metros": [
+    "triangle",
+    "new-york",
+    "los-angeles",
+    "chicago",
+    "dallas",
+    "houston"
+   ],
+   "checked": 3,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 3,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "amatosweetlover",
+     "makrs"
+    ],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "KEM x Bà Thảo's Kitchen",
+     "title": "KEM x Bà Thảo's Kitchen pop-up at the Welcome to Chinatown Holiday Market",
+     "start": "2026-12-18T00:00:00-05:00",
+     "end": null,
+     "all_day": true,
+     "venue": "Welcome to Chinatown Holiday Market (Small Business Innovation Hub)",
+     "address": "115 Bowery",
+     "city": "New York",
+     "state": "NY",
+     "source_url": "https://secretnyc.co/?p=420035",
+     "quote": "Dec 18–20: KEM x Bà Thảo's Kitchen. A dual pop-up featuring KEM’s Asian-inspired cream tops for coffee and matcha alongside homestyle Vietnamese dishes from a mother-daughter cooking duo",
+     "validated_by": "sweep",
+     "validated_from": "https://secretnyc.co/?p=420035",
+     "id": "97764e1fa8a3",
+     "hold": "the quoted line does not name the place",
+     "result": "unconfirmed",
+     "why": "the quoted line does not name the place",
+     "changed": true
+    },
+    {
+     "brand": "KEM x Bà Thảo's Kitchen",
+     "title": "KEM x Bà Thảo's Kitchen pop-up at the Welcome to Chinatown Holiday Market",
+     "start": "2026-12-19T00:00:00-05:00",
+     "end": null,
+     "all_day": true,
+     "venue": "Welcome to Chinatown Holiday Market (Small Business Innovation Hub)",
+     "address": "115 Bowery",
+     "city": "New York",
+     "state": "NY",
+     "source_url": "https://secretnyc.co/?p=420035",
+     "quote": "Dec 18–20: KEM x Bà Thảo's Kitchen. A dual pop-up featuring KEM’s Asian-inspired cream tops for coffee and matcha alongside homestyle Vietnamese dishes from a mother-daughter cooking duo",
+     "validated_by": "sweep",
+     "validated_from": "https://secretnyc.co/?p=420035",
+     "id": "ebc8010739c9",
+     "hold": "the quoted line does not print 2026-12-19",
+     "result": "unconfirmed",
+     "why": "the quoted line does not print 2026-12-19",
+     "changed": true
+    },
+    {
+     "brand": "KEM x Bà Thảo's Kitchen",
+     "title": "KEM x Bà Thảo's Kitchen pop-up at the Welcome to Chinatown Holiday Market",
+     "start": "2026-12-20T00:00:00-05:00",
+     "end": null,
+     "all_day": true,
+     "venue": "Welcome to Chinatown Holiday Market (Small Business Innovation Hub)",
+     "address": "115 Bowery",
+     "city": "New York",
+     "state": "NY",
+     "source_url": "https://secretnyc.co/?p=420035",
+     "quote": "Dec 18–20: KEM x Bà Thảo's Kitchen. A dual pop-up featuring KEM’s Asian-inspired cream tops for coffee and matcha alongside homestyle Vietnamese dishes from a mother-daughter cooking duo",
+     "validated_by": "sweep",
+     "validated_from": "https://secretnyc.co/?p=420035",
+     "id": "b326ee7cd2ab",
+     "hold": "the quoted line does not print 2026-12-20",
+     "result": "unconfirmed",
+     "why": "the quoted line does not print 2026-12-20",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "new-york: KEM (cream tops for coffee and matcha) has no handle or own page proved; the secretnyc line prints Dec 18-20 but not the hours, and welcometochinatown.com (the market page) disallows AI agents in robots.txt, so it was not read",
+    "triangle: no matcha vendor named for Dec 19-20 at Triangle Pop-Up Handcrafted Holiday Market (Fenton, Cary; NC State Fairgrounds) or Raleigh Twilight Market (Makrs, Smoky Hollow); Eventeny page for the Handcrafted market shows no vendor list",
+    "triangle: balancedaf-wellness, little-house-lattes, matcha-matchi still have no channel; LittleFoot Matcha moves to 228 Fayetteville St (target Dec 29) - a cafe, not a pop-up",
+    "houston: Houston Christmas Market & Winter Festival at Discovery Green (Dec 18-20 per thecraftmap) has no vendor list published",
+    "los-angeles: Smorgasburg LA holiday Sundays at ROW DTLA and Chocolate Dispensary Holiday Market (Dec 19) name no matcha vendor; dallas and chicago: no dated matcha pop-up found for Dec 13-27 beyond what is on file"
+   ]
   }
  ]
 }

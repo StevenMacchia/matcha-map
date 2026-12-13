@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-13T11:39:03.261Z",
+ "updated": "2026-12-13T13:13:27.980Z",
  "accounts": [
   {
    "handle": "_b",
@@ -3755,7 +3755,7 @@
     "brand-socials",
     "sweep"
    ],
-   "notes": "sweep 2026-12-12: Triangle seed 2026-12-12: ma.to lists Moore Square Winterfaire Dec 11 to 13 and Maynard Crossing pop-ups Dec 4 to 6.",
+   "notes": "sweep 2026-12-12: Triangle seed 2026-12-12: ma.to lists Moore Square Winterfaire Dec 11 to 13 and Maynard Crossing pop-ups Dec 4 to 6. | sweep 2026-12-13: vendor at Moore Square Winterfaire (Makrs), Dec 11-13",
    "watch_status": "watching",
    "lat": 35.8304,
    "lng": -78.6241,
@@ -32619,7 +32619,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T10:49:02.736Z",
+     "last_checked": "2026-12-13T12:49:03.298Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -48598,7 +48598,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T22:49:03.258Z",
+     "last_checked": "2026-12-13T12:49:03.298Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66969,7 +66969,7 @@
    "found_from": "https://www.instagram.com/lattelab.official,",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T22:49:03.258Z",
+     "last_checked": "2026-12-13T12:49:03.298Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -73106,7 +73106,7 @@
     "hosts",
     "sweep"
    ],
-   "notes": "sweep 2026-12-12: Winterfaire page as a second market page, so the check reads its lineup once one is posted (none printed as of 2026-12-12; Eventeny list names no matcha vendor). | sweep 2026-12-12: Triangle seed 2026-12-12: the Moore Square Winterfaire page (Dec 11 to 13, 70+ vendors, none named on the page) was not a channel (diagnosis hole). amatō is there per ma.to.",
+   "notes": "sweep 2026-12-12: Winterfaire page as a second market page, so the check reads its lineup once one is posted (none printed as of 2026-12-12; Eventeny list names no matcha vendor). | sweep 2026-12-12: Triangle seed 2026-12-12: the Moore Square Winterfaire page (Dec 11 to 13, 70+ vendors, none named on the page) was not a channel (diagnosis hole). amatō is there per ma.to. | sweep 2026-12-13: Eventeny event pages print the vendor list with spaces; Raleigh Twilight Market is 3rd Saturday (Dec 19, 5:30-9:30pm, Smoky Hollow) with no vendor list yet",
    "watch_status": "watching",
    "lat": 35.9779,
    "lng": -78.8981,
@@ -80367,7 +80367,7 @@
    "found_from": "http://hometeamsea.com/products.json?limit=250",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T10:49:02.736Z",
+     "last_checked": "2026-12-13T12:49:03.298Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87649,7 +87649,7 @@
    "found_from": "ma.to/boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T22:49:03.258Z",
+     "last_checked": "2026-12-13T12:49:03.298Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -114818,7 +114818,7 @@
    "found_from": "https://www.instagram.com/reel/DghjlaMw0B5/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T12:49:02.489Z",
+     "last_checked": "2026-12-13T12:49:03.298Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
