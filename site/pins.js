@@ -59,7 +59,9 @@
   // the site's cup (cards.js CUP), small
   var CUP = "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 13h20l-2.2 19a3 3 0 0 1-3 2.6h-9.6a3 3 0 0 1-3-2.6z\" fill=\"#FFFDF7\" stroke=\"#4B3426\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M11.2 20h17.6l-1.2 11.6a2.4 2.4 0 0 1-2.4 2.1h-10.4a2.4 2.4 0 0 1-2.4-2.1z\" fill=\"#8CBF7A\"/><path d=\"M8.5 13h23\" stroke=\"#4B3426\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>";
   // inner: the picture, or the fallback markup app.js hands in (drawn art, already safe markup it built itself)
-  function art(photo, drawn) { var u = src(photo); return "<span class=\"pn-ph\">" + (u ? (remote(u) ? (drawn || "") : "") + img(u) : drawn || "") + "</span>"; }
+  // keep: the drawn art stays under a picture on this site too (the class ticket, finding 12: it shows while the picture loads,
+  // and in place of a picture that is a flat text card)
+  function art(photo, drawn, keep) { var u = src(photo); return "<span class=\"pn-ph\">" + (u ? (remote(u) || keep ? (drawn || "") : "") + img(u) : drawn || "") + "</span>"; }
   // data-id: the place's own id, after the class so the markup reads the same with or without it
   function idAttr(id) { id = id == null ? "" : String(id); return id ? " data-id=\"" + esc(id) + "\"" : ""; }
   function wrap(kind, body, id) { return "<span class=\"pn-ground\" aria-hidden=\"true\"></span><span class=\"pn-bob\"><span class=\"pn pn-" + kind + "\"" + idAttr(id) + ">" + body + "</span></span>"; }
@@ -77,7 +79,7 @@
   function popPin(o) {
     o = o || {};
     var n = +o.going || 0;
-    return wrap("pu" + (o.ticket ? " tk" : "") + (o.today ? " today" : ""), (o.today ? "<span class=\"pn-pulse\" aria-hidden=\"true\"></span><span class=\"pn-pulse b\" aria-hidden=\"true\"></span>" : "") + art(o.photo, o.drawn) + (o.ticket ? TICKET : "") +
+    return wrap("pu" + (o.ticket ? " tk" : "") + (o.today ? " today" : ""), (o.today ? "<span class=\"pn-pulse\" aria-hidden=\"true\"></span><span class=\"pn-pulse b\" aria-hidden=\"true\"></span>" : "") + art(o.photo, o.drawn, o.ticket) + (o.ticket ? TICKET : "") +
       (o.pill ? "<span class=\"pn-pill bx\">" + esc(o.pill) + "</span>" : "") + (n >= 1 ? goingHTML(n) : "") + (o.shop ? "<span class=\"pn-cup bx\" aria-hidden=\"true\">" + CUP + "</span>" : ""), o.id);
   }
   function goingHTML(n) { n = Math.floor(+n || 0); return n >= 1 ? "<span class=\"pn-going bx\">" + n + " going</span>" : ""; }
@@ -268,6 +270,43 @@
     var t5 = now(), r2 = function (x) { return Math.round(x * 100) / 100; };
     stat.lastPass = r2(t5 - t0); stat.parts = { find: r2(t1 - t0), measure: r2(t2 - t1), boxes: r2(t3 - t2), collide: r2(t4 - t3), apply: r2(t5 - t4), measured: need.length, pins: cand.length };
   }
+  // The class ticket's picture (wave 2, audit-design-2 finding 12): pins.css fits it whole on cream with a 4 px inset, so a
+  // logo is never cropped ("december." read "lecembe"). A picture about square (0.6 to 1.6) whose 16 x 16 sample is mostly one
+  // colour (TK_FLAT of the pixels within 28 of the commonest colour) is a text card: the pin shows the drawn art under it instead
+  // (.tk-flat on the .pn), never a letter. A picture from another site cannot be sampled (the canvas is tainted): it stays fitted.
+  var TK_FLAT = 0.72;
+  function flatShare(data) {
+    var b = {}, top = -1, tn = 0, n = 0, i, k;
+    for (i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 128) continue;
+      k = (data[i] >> 4) * 256 + (data[i + 1] >> 4) * 16 + (data[i + 2] >> 4);
+      b[k] = (b[k] || 0) + 1; n++; if (b[k] > tn) { tn = b[k]; top = k; }
+    }
+    if (!n) return 0;
+    // the share of pixels within 28 of the commonest colour (the middle of its bucket), so paper grain counts as the paper
+    var r0 = (top >> 8) * 16 + 8, g0 = ((top >> 4) & 15) * 16 + 8, b0 = (top & 15) * 16 + 8, near = 0;
+    for (i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 128) continue;
+      var dr = data[i] - r0, dg = data[i + 1] - g0, db = data[i + 2] - b0;
+      if (dr * dr + dg * dg + db * db <= 784) near++;
+    }
+    return near / n;
+  }
+  function tkFit(mk) {
+    var im = mk && mk.querySelector ? mk.querySelector(".pn-pu.tk .pn-ph > img") : null;
+    if (!im || im.__mmTk) return;
+    im.__mmTk = 1;
+    var go = function () {
+      var w = im.naturalWidth, h = im.naturalHeight, pn = im.closest(".pn");
+      if (!w || !h || !pn || w / h < 0.6 || w / h > 1.6) return;
+      try {
+        var c = document.createElement("canvas"); c.width = c.height = 16;
+        var x = c.getContext("2d"); x.drawImage(im, 0, 0, 16, 16);
+        if (flatShare(x.getImageData(0, 0, 16, 16).data) >= TK_FLAT && pn.querySelector(".pn-ph > :not(img)")) pn.classList.add("tk-flat");
+      } catch (e) { /* another site's picture: stays fitted */ }
+    };
+    if (im.complete && im.naturalWidth) go(); else im.addEventListener("load", go, { once: true });
+  }
   function attach(map) {
     if (!map || map.__mmPins || typeof map.getContainer !== "function") return false;
     map.__mmPins = true;
@@ -280,14 +319,14 @@
     zoom(); map.on("zoom", zoom); map.on("zoomend", zoom);
     farDots(map); map.on("styledata", function () { farDots(map); });
     var cc = map.getCanvasContainer ? map.getCanvasContainer() : box;
-    Array.prototype.forEach.call(cc.querySelectorAll(".mk"), stamp);
+    Array.prototype.forEach.call(cc.querySelectorAll(".mk"), function (mk) { stamp(mk); tkFit(mk); });
     // one pass per frame at most, never mid-zoom (positions move then; the zoom end runs it)
     var raf = 0, soon = function () { if (raf || !root.requestAnimationFrame) return; raf = root.requestAnimationFrame(function () { raf = 0; if (!(map.isZooming && map.isZooming())) pass(map); }); };
     map.on("zoomend", soon); map.on("moveend", soon); map.on("resize", function () { map.__mmVB = null; soon(); });
     if (root.MutationObserver) {
       new root.MutationObserver(function (list) {
         var any = false;
-        for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) { var n = list[i].addedNodes[j]; stamp(n); any = true; }
+        for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) { var n = list[i].addedNodes[j]; stamp(n); tkFit(n); any = true; }
         for (var q = 0; q < list.length; q++) if (list[q].removedNodes.length) any = true;
         if (any) soon();
       }).observe(cc, { childList: true });
@@ -314,5 +353,5 @@
     if (n < 240) root.setTimeout(function () { wait(n + 1); }, 250);
   })(0);
 
-  root.MatchaPins = { attach: attach, pass: pass, stat: stat, FAN_Z: FAN_Z, BEAD_Z: BEAD_Z, FAR_Z: FAR_Z, farDots: farDots, photoImg: function (u) { u = src(u); return u ? img(u) : ""; }, cityPin: cityPin, shopPin: shopPin, popPin: popPin, brandPin: brandPin, stackPin: stackPin, hoodPin: hoodPin, goingHTML: goingHTML, dayPill: dayPill, phase: phase, src: src, esc: esc };
+  root.MatchaPins = { attach: attach, flatShare: flatShare, TK_FLAT: TK_FLAT, pass: pass, stat: stat, FAN_Z: FAN_Z, BEAD_Z: BEAD_Z, FAR_Z: FAR_Z, farDots: farDots, photoImg: function (u) { u = src(u); return u ? img(u) : ""; }, cityPin: cityPin, shopPin: shopPin, popPin: popPin, brandPin: brandPin, stackPin: stackPin, hoodPin: hoodPin, goingHTML: goingHTML, dayPill: dayPill, phase: phase, src: src, esc: esc };
 })(typeof window !== "undefined" ? window : this);

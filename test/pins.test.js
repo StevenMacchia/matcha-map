@@ -188,3 +188,18 @@ test("wave 2 (11, 34): joined pop-ups leave the layout, the stronger carries the
   assert.doesNotMatch(js, /\son[a-z]+=/i, "no inline handler");
 });
 
+test("wave 2 (12): the class ticket keeps its drawn art under a picture, fitted whole on cream; a flat text card shows the art", () => {
+  const html = P.popPin({ photo: "img/events/a.jpg", drawn: "<svg class=\"dc\"></svg>", ticket: true, pill: "Today" });
+  assert.match(html, /<span class="pn-ph"><svg class="dc"><\/svg><img src="img\/events\/pins\/a\.webp"/);
+  assert.doesNotMatch(P.popPin({ photo: "img/events/a.jpg", drawn: "<svg class=\"dc\"></svg>" }), /class="dc"/, "a plain pop-up keeps only its picture");
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.pn-pu\.tk \.pn-ph > img \{[^}]*object-fit: contain; \}/);
+  assert.match(css, /\.pn-pu\.tk \.pn-ph > img\.ld, \.pn-pu\.tk \.pn-ph > img:not\(\[data-pic\]\) \{ padding: 4px; background: var\(--panel\); \}/);
+  assert.match(css, /\.pn-pu\.tk\.tk-flat \.pn-ph > img \{ display: none; \}/);
+  assert.match(css, /\.pn-pu\.tk \.dc-thumb \.dc-ink \{ display: none; \}/, "never a letter on the ticket");
+  const flat = new Uint8ClampedArray(16 * 16 * 4).map((_, i) => (i % 4 === 3 ? 255 : 236 + (i % 7)));
+  assert.ok(P.flatShare(flat) >= P.TK_FLAT, "paper with grain is flat");
+  let s = 3; const noisy = new Uint8ClampedArray(16 * 16 * 4).map((_, i) => (i % 4 === 3 ? 255 : (s = (s * 16807) % 2147483647) % 256));
+  assert.ok(P.flatShare(noisy) < 0.2, "a photo is not");
+});
+
