@@ -234,6 +234,10 @@
   };
   var map = new PreMap($("map"));
   map.size();
+  // Resolves on the map's first full frame (design wave 3, finding 2): the loader stays up until then, and motion.js keys its
+  // failsafe to it (window.__matcha.mapReady). A browser with no WebGL resolves it at once (makeMap's catch).
+  var mapReadyOk, mapReady = new Promise(function (ok) { mapReadyOk = ok; });
+  map.once("load", function () { mapReadyOk(); });
   function makeMap() {
     if (!map.isPre) return;
     var pre = map, real;
@@ -241,6 +245,7 @@
       real = new maplibregl.Map(Object.assign({ container: "map", style: styleUrl(), center: pre.c, zoom: pre.z, maxBounds: rangeFor(homeZoom(pre)) }, MAP_OPTS));
     } catch (e) { // no WebGL
       document.documentElement.classList.add("nomap");
+      mapReadyOk();
       playIntro();
       return;
     }
@@ -2525,9 +2530,10 @@
   var zipsP = null;
   function loadZips() {
     if (!zipsP) {
-      var ld = $("loading");
+      var ld = $("loading"), boot = !ld.hidden; // a ?q= zip on the first load: the boot loader is still up and waits for the map
       ld.hidden = false;
-      zipsP = fetch("data/zips.json").then(function (r) { if (!r.ok) throw new Error("zips"); return r.json(); }).then(function (z) { ld.hidden = true; return z; }, function (err) { ld.hidden = true; zipsP = null; throw err; });
+      var drop = function () { if (!boot) ld.hidden = true; };
+      zipsP = fetch("data/zips.json").then(function (r) { if (!r.ok) throw new Error("zips"); return r.json(); }).then(function (z) { drop(); return z; }, function (err) { drop(); zipsP = null; throw err; });
     }
     return zipsP;
   }
@@ -3172,9 +3178,14 @@
     setupWhole();
     // a breath between reading the data and building the list keeps each under a long task on a phone (N7c)
     return new Promise(function (ok) { setTimeout(ok, 0); }).then(function () { firstList(res); });
-  }).catch(function (DBGERR) { window.__dbg = String(DBGERR && DBGERR.stack);
+  }).catch(function () {
+    $("loading").hidden = true;
     oops(navigator.onLine === false ? "You are offline and nothing was saved yet." : "Could not load pop-ups.", ["Try again", function () { location.reload(); }], navigator.onLine === false ? "m-sleepy" : "");
-  }).then(function () { $("loading").hidden = true; });
+  }).then(function () {
+    // "Brewing…" stays until the map has painted too (design wave 3, finding 2): it hid with the data, and a slow map left a
+    // blank cream panel for up to 1.7 s. A map that never loads (a style that fails) lets it go at 10 s.
+    Promise.race([mapReady, new Promise(function (ok) { setTimeout(ok, 10000); })]).then(function () { $("loading").hidden = true; });
+  });
   // Swap each slim record for its full one, in place by id: same item object, same key, same pin and row.
   function landFull(full) {
     var byId = {};
@@ -3780,5 +3791,5 @@
     return { top: top, right: sr.right, bottom: pr.bottom, left: sr.left, width: sr.width, height: Math.max(0, pr.bottom - top) };
   }
   // Exposed for tests, and popRect for pins.js.
-  window.__matcha = { popRect: popRect, v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
+  window.__matcha = { popRect: popRect, mapReady: mapReady, v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
 })();
