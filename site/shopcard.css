@@ -76,8 +76,11 @@
 .mm-shop-pill:hover { border-color: var(--edge, #6E9A5E); }
 .mm-shop-go:active, .mm-shop-pill:active { transform: scale(.96); }
 /* the narrowest phones: one row, Website and Share round and icon only (named by aria-label), so the row is in the
-   sheet's first view even at a 20 px default font */
-@media (max-width: 359px) {
+   sheet's first view even at a 20 px default font. 28 (design audit 3): the width is in em, so a visitor's larger default font
+   gets this compact layout on wider phones too (22.4375em is 359 px at 16 px, 449 px at 20 px: 360 to 430 px phones with a
+   20 px font), and the name stops at two lines (the whole name is the heading's title). */
+@media (max-width: 22.4375em) {
+  .mm-shop-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   /* a serves card at 320 by 568 with the 20 px font (Factory Tea Bar): a two-line name, two kind lines and a two-line address put Directions 6 px under the fold; the head sits tighter here */
   .mm-shop { gap: 8px; }
   .mm-shop-name { font-size: 1rem; }

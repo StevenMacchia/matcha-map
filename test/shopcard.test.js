@@ -172,3 +172,18 @@ test("shopcard: the address never repeats the city it already names", async () =
   assert.equal(addressLine({ address: "234 Fayetteville St", city: "Raleigh", state: "NC" }, {}), "234 Fayetteville St, Raleigh, NC");
   assert.equal(addressLine({ address: "", city: "Raleigh", state: "NC" }, {}), "Raleigh, NC");
 });
+
+test("a long shop name stops at two lines in the compact phone layout, which a 20 px font also gets; the heading keeps the whole name (design audit 3, 28)", async () => {
+  const fs = await import("node:fs");
+  const { shopCardHtml: card } = await import("../site/shopcard.js");
+  const long = "La Croissanteria Paris / Cafeteria, Desayunos, Almuerzos Y Meriendas. The Best Coffee, Matcha And Croissants.";
+  const h = card({ id: "s1", name: long, lat: 39.47, lng: -0.38 });
+  assert.match(h, /<h3 class="mm-shop-name" title="La Croissanteria Paris \/ Cafeteria, Desayunos, Almuerzos Y Meriendas\. The Best Coffee, Matcha And Croissants\.">/);
+  assert.match(card({ id: "s2", name: "Kame", lat: 1, lng: 2 }), /<h3 class="mm-shop-name">Kame<\/h3>/, "a short name needs no title");
+  assert.doesNotMatch(card({ id: "s3", name: "<b>" + long, lat: 1, lng: 2 }), /<b>/);
+  const css = fs.readFileSync(new URL("../site/shopcard.css", import.meta.url), "utf8");
+  const m = /@media \(max-width: 22\.4375em\) \{([^]*?)\n\}/.exec(css);
+  assert.ok(m, "the compact layout is keyed to the default font (359 px at 16 px)");
+  assert.match(m[1], /\.mm-shop-name \{[^}]*-webkit-line-clamp: 2/);
+  assert.match(m[1], /\.mm-shop-pill span \{ display: none; \}/, "Website and Share go round and icon only");
+});
