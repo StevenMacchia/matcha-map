@@ -1355,8 +1355,12 @@
       if (window.MatchaRsvp) window.MatchaRsvp.hydrate(box);
       if (window.MatchaFeatured) window.MatchaFeatured.paint(box);
       box.querySelector(".pop-close").addEventListener("click", function () { var back = cardOpener; closeCard(false, "user"); refocus(back); });
+      // The tip sits 8 px over the selected pin, from its measured height (design wave 3, finding 18): the fixed -96 assumed a
+      // tall ticket and left 45 px of empty map over a stack pin. The old constants stay for a pin that is not on the map.
+      popPinH = selPinH(it);
+      var off0 = it.kind === "e" ? [0, it.approx ? -50 : -96] : it.kind === "s" ? [0, -34] : [NUDGE, NUDGE - 24];
       popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: "26rem", focusAfterOpen: false, className: "mm-pop",
-        anchor: "bottom", offset: it.kind === "e" ? [0, it.approx ? -50 : -96] : it.kind === "s" ? [0, -34] : [NUDGE, NUDGE - 24] }) // clear of the selected pin, which grows a third
+        anchor: "bottom", offset: popPinH ? [it.kind === "b" ? NUDGE : 0, -(popPinH + 8)] : off0 })
         .setLngLat(lngLat(it.ll)).setDOMContent(box).addTo(map);
       // Keep the whole card on screen: nudge the map down when the card would run off the top.
       var pr = popup.getElement().getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect();
@@ -1386,6 +1390,25 @@
       announce("card", { root: body, phone: true, key: key });
       pinAboveSheet(it);
     }
+  }
+  // The selected pin's height above its point in px, grown by the selected scale (1.2 from the bottom), with its date pill.
+  // A date inside a stack (a series at one venue, a ?event= link to it) measures the stack it is drawn in, which does not
+  // grow. 0 when nothing is drawn for it (a pin off the map): the old fixed offsets then. Desktop only.
+  var popPinH = 0;
+  function selPinH(it) {
+    var rec = live[it.key], own = !!(rec && rec.el && rec.el.isConnected), el = own ? rec.el : null;
+    if (!el) Object.keys(live).some(function (k) { var r = live[k], g = r.dg && densG[r.dg]; if (g && g.keys && g.keys.indexOf(it.key) >= 0 && r.el.isConnected) { el = r.el; return true; } return false; });
+    if (!el && pinOpener && pinOpener.isConnected) el = pinOpener;
+    if (!el) return 0;
+    try {
+      // a stack's own box holds its folded members; what shows is its face and its count
+      var p = map.project(lngLat(it.ll)), cr = map.getContainer().getBoundingClientRect(), y = cr.top + p.y, b = el.getBoundingClientRect(), top = own ? b.top : Infinity;
+      el.querySelectorAll(own ? ".pn, .pn-pill" : ".mk-in, .hd-n, .pn-fan, .pn-cn").forEach(function (c) { var r = c.getBoundingClientRect(); if (r.height) top = Math.min(top, r.top); });
+      if (!isFinite(top)) top = b.top;
+      var h = y - top;
+      if (!isFinite(h) || h < 6 || h > 140) return 0;
+      return Math.round(own ? h + 0.2 * Math.min(h, b.height) : h);
+    } catch (e) { return 0; }
   }
   // The phone sheet's resting top on screen: motion.js sets its peek (--sy) as the card opens, before the slide ends.
   function sheetRestTop(sh) {
@@ -3882,7 +3905,7 @@
       var pe = popup.getElement();
       if (!pe || !pe.isConnected) return null;
       var r = pe.getBoundingClientRect();
-      return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height };
+      return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height, pinH: popPinH };
     }
     var sh = $("sheet");
     if (!sh || sh.hidden || !sh.parentNode) return null;
