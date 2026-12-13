@@ -19,8 +19,8 @@ window.mmJSON = function (u, o) {
   l.rel = "stylesheet"; l.href = "vendor/maplibre-gl-4.7.1/maplibre-gl.css";
   document.head.appendChild(l);
 })();
-// The card stylesheets (cards.css, shopcard.css) are linked in the head with media="print" and data-mm-late, in their place in
-// the cascade, so they download without holding the first paint (nothing on the first screen uses them: a card opens only after
+// The late stylesheets (cards.css, shopcard.css, pins.css) are linked in the head with media="print" and data-mm-late, in their place in
+// the cascade, so they download without holding the first paint (nothing on the first screen uses them: a card or pin paints only after
 // the scripts, which wait for the paint). This turns them on once loaded; the policy allows no inline onload.
 (function () {
   if (!document.querySelectorAll) return;
