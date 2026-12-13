@@ -159,9 +159,15 @@
 .mm-row { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink, #3B2E27); background: var(--panel, #FFFDF7); border: 1px solid var(--chipline, var(--line, #DCE7D0)); border-radius: var(--r-card, 18px); padding: 9px 14px 9px 9px; cursor: pointer; text-decoration: none; box-shadow: var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
 .mm-row:is(button, a) { transition: transform .18s var(--out, cubic-bezier(.2, .8, .2, 1)), box-shadow .18s ease, border-color .15s ease, background-color .15s ease; }
 @media (hover: hover) { .mm-row:is(button, a):hover { transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A); } }
-.mm-row:is(button, a).hl { transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A); }
-.mm-row:is(button, a).is-sel { border-color: var(--accent, #8CBF7A); background: color-mix(in srgb, var(--foam, #E6F2DC) 40%, var(--panel, #FFFDF7)); box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
-.mm-row:is(button, a).is-sel.hl { box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); }
+/* 23 (design audit 2): the pin-linked row (.hl, set by motion.js) was a faint 1 px border; it now takes a light green tint too.
+   The selected row (.is-sel) is one pink tint and one pink edge on the row's own hairline: no green border and no lift, so it
+   reads as chosen without shouting. A hovered pin still shows on it (.is-sel.hl: the lift and the deeper shadow). */
+.mm-row:is(button, a).hl { transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A); background: color-mix(in srgb, var(--accent, #8CBF7A) 9%, var(--panel, #FFFDF7)); }
+.mm-row:is(button, a).is-sel { background: color-mix(in srgb, var(--pink, #F6B7C7) 16%, var(--panel, #FFFDF7)); box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
+.mm-row:is(button, a).is-sel.hl { background: color-mix(in srgb, var(--pink, #F6B7C7) 16%, var(--panel, #FFFDF7)); box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); }
+/* dark: 16% of the light pink over the green panel turned a muddy grey; the dark pink tone (--mm-t1) keeps it a rose tint */
+:root[data-theme="dark"] .mm-row:is(button, a).is-sel, :root[data-theme="dark"] .mm-row:is(button, a).is-sel.hl { background: color-mix(in srgb, var(--mm-t1) 80%, var(--panel, #223026)); }
+@media (hover: hover) { .mm-row:is(button, a).is-sel:hover { box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); } }
 .mm-row:is(button, a):active { transform: scale(.98); }
 /* reduced motion: the state still shows (border, shadow, tint), with no lift and no tween */
 html.rm .mm-row:is(button, a) { transition: none; }
