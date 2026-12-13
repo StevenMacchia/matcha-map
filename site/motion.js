@@ -436,7 +436,8 @@
       probes = ["var(--peek, 68px)", "calc(var(--chrome, 124px) + 4px)"].map(function (h) {
         var d = document.createElement("div");
         d.setAttribute("aria-hidden", "true");
-        d.style.cssText = "position:absolute;left:0;top:0;width:0;visibility:hidden;pointer-events:none";
+        var st = d.style; // CSSOM properties, never a style attribute (the policy allows no inline style)
+        st.position = "absolute"; st.left = "0"; st.top = "0"; st.width = "0"; st.visibility = "hidden"; st.pointerEvents = "none";
         d.style.height = h;
         lp.appendChild(d);
         return d;
