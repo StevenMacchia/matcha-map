@@ -1012,3 +1012,22 @@ test("Nearby cities on an indexed page name indexed cities within reach; else th
   assert.equal(links("city/nc/shopburg/index.html").length, 3);
   assert.match(sect("city/nc/raleigh/index.html"), /href="\/state\/nc\/"/);
 });
+
+test("design wave 3: a brand page's hero disc is drawn, never a letter; a weekly series is one row with every date linked; the bio is said once", () => {
+  const wk = (d) => ev({ start: `2026-${d}T11:00:00-05:00`, end: `2026-${d}T15:00:00-05:00` });
+  const list = [wk("11-28"), wk("12-05"), wk("12-12"), wk("12-26"), ev({ start: "2026-12-03T09:00:00-05:00", end: "2026-12-03T12:00:00-05:00", venue: "Other Hall" })];
+  const plain = page(buildSite(data(list, { brandFacts: new Map([["moonbeematcha", { bio: "small-batch matcha, weekends" }]]) })), "brand/moonbeematcha/index.html");
+  assert.match(plain, /<span class="pg-bav" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="\/characters\.svg#m-base"\/><\/svg><\/span>/, "no picture, no art: Mattie");
+  assert.doesNotMatch(plain, /class="pg-bav"[^>]*>[A-Za-z0-9]</);
+  const art = page(buildSite(data(list, { eventArt: new Map(list.map((e) => [e.id, true])) })), "brand/moonbeematcha/index.html");
+  assert.match(art, new RegExp(`<img class="pg-bart" src="/art/events/${list[0].id}\\.svg"`), "the next pop-up's drawn scene");
+  // the four Saturdays at Books & Co (7 and 14 days apart) are one row; the Thursday elsewhere stays its own row
+  assert.equal((plain.match(/class="pg-ev pg-row pg-series"/g) || []).length, 1);
+  assert.equal((plain.match(/class="pg-ev pg-row"/g) || []).length, 1);
+  assert.match(plain, /<p class="pg-when">Saturdays · 11 AM–3 PM<\/p>/);
+  for (const e of list.slice(0, 4)) assert.match(plain, new RegExp(`<li><a href="/e/${e.id}/" aria-label="Moonbee, Sat [A-Z][a-z]{2} \\d+">[A-Z][a-z]{2} \\d+</a></li>`));
+  const upSec = plain.slice(plain.indexOf("<h2>Upcoming pop-ups"));
+  assert.ok(upSec.indexOf("Saturdays") < upSec.indexOf("Other Hall"), "groups keep date order by their first date");
+  assert.match(plain, /<div id="brand-extras" class="bx-bio" data-src="extra\.json">/);
+  assert.match(page(buildSite(data(list)), "brand/moonbeematcha/index.html"), /<div id="brand-extras" data-src="extra\.json">/);
+});

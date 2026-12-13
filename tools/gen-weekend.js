@@ -133,7 +133,8 @@ export function cityPage(c, list, win, ctx) {
   return head({ title, desc, canonical, img, ld }) + body + FOOT;
 }
 
-// A city that has pop-ups coming up, just none between this Friday and Sunday: say so kindly and point on (noindex, not in the sitemap).
+// wave 3 (finding 23): the h1 is the page's name (the <title> keeps "nothing posted yet"), sleepy Mattie, one green button
+  // A city that has pop-ups coming up, just none between this Friday and Sunday: say so kindly and point on (noindex, not in the sitemap).
 export function emptyCityPage(c, win, ctx) {
   const key = c.key, label = `${c.name}, ${c.state}`;
   const title = `This weekend in ${c.name}: nothing posted yet`;
@@ -144,11 +145,12 @@ export function emptyCityPage(c, win, ctx) {
     { "@type": "ListItem", position: 2, name: "This weekend", item: SITE_URL + "/weekend/" },
     { "@type": "ListItem", position: 3, name: label, item: canonical }] }];
   const body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">›</span> <a href="/weekend/">This weekend</a> <span aria-hidden="true">›</span> <span>${esc(label)}</span></nav>
-<h1>${esc(title)}</h1>
-<p class="pg-lead">${esc(windowText(win.keys))}, ${esc(label)}.</p>
-<p class="wk-empty">Nothing is posted for ${esc(c.name)} this weekend yet. Brands usually post a few days ahead, so check back midweek. Know one? Add it and everyone here will see it.</p>
-<p class="wk-actions"><a class="pg-btn" href="/add/">Add your pop-up</a>${ctx.hasFeed(key) ? `<a class="pg-btn" href="/feeds/${esc(key)}.ics">${esc(c.name)} calendar feed</a>` : ""}<a class="pg-btn" href="/${cityPath(c)}">All upcoming in ${esc(c.name)}</a></p>
-<p class="pg-sub wk-more"><a href="/?city=${esc(key)}">See ${esc(c.name)} on the map</a> · <a href="/weekend/">Other cities this weekend</a></p>
+<h1>${esc(`This weekend in ${c.name}`)}</h1>
+<p class="pg-lead">${esc(`Nothing posted yet for ${windowText(win.keys)}.`)}</p>
+<div class="wk-none"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-sleepy"/></svg><p>Brands usually post a few days ahead, so check back midweek.</p></div>
+<p class="wk-actions"><a class="pg-btn pri" href="/?city=${esc(key)}">See ${esc(c.name)} on the map</a></p>
+<p class="wk-quiet"><a href="/${cityPath(c)}">All upcoming in ${esc(c.name)}</a> · <a href="/add/">Add your pop-up</a>${ctx.hasFeed(key) ? ` · <a href="/feeds/${esc(key)}.ics">Calendar feed</a>` : ""}</p>
+<p class="pg-sub wk-more"><a href="/weekend/">Other cities this weekend</a></p>
 `;
   return head({ title, desc, canonical, img: `${SITE_URL}/og.png`, ld, noindex: true }) + body + FOOT;
 }
@@ -165,7 +167,11 @@ export function indexPage(rows, win, ctx) {
 <h1>${esc(title)}</h1>
 <p class="pg-lead">${esc(windowText(win.keys))}. Pick a city.</p>
 `;
-  if (rows.length) body += `<ul class="pg-chips wk-cities">\n${rows.map((r) => `<li><a href="/weekend/${esc(r.key)}/">${esc(r.name)}, ${esc(r.state)}</a> <span class="pg-dim">${r.n}</span></li>`).join("\n")}\n</ul>\n`;
+  // wave 3 (finding 25): the six busiest cities as cards (the city's drawn map crop when one is on disk, else Mattie), the rest as pills
+  const crop = (r) => (r.st && r.slug && ctx.hasFile(`site/city-crops/${r.st}/${r.slug}.webp`) ? `/city-crops/${r.st}/${r.slug}.webp` : "");
+  const top = rows.length > 8 ? rows.slice(0, 6) : [], rest = rows.slice(top.length);
+  if (top.length) body += `<ul class="wk-top">\n${top.map((r) => { const src = crop(r); return `<li><a href="/weekend/${esc(r.key)}/">${src ? `<img src="${esc(src)}" alt="" width="540" height="675" loading="lazy" decoding="async">` : `<svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg>`}<span class="wk-tn">${esc(r.name)}, ${esc(r.state)}</span> <span class="wk-tc">${r.n} pop-up${r.n === 1 ? "" : "s"}</span></a></li>`; }).join("\n")}\n</ul>\n`;
+  if (rest.length) body += `<ul class="pg-chips wk-cities">\n${rest.map((r) => `<li><a href="/weekend/${esc(r.key)}/">${esc(r.name)}, ${esc(r.state)}</a> <span class="pg-dim">${r.n}</span></li>`).join("\n")}\n</ul>\n`;
   else body += `<p class="wk-empty">Nothing is posted for this weekend yet. Brands usually post a few days ahead, so check back midweek, or add one you know about.</p>\n`;
   body += `<p class="pg-sub"><a class="pg-btn" href="/">Open the map</a> <a class="pg-btn" href="/add/">Add your pop-up</a></p>\n`;
   return head({ title, desc, canonical, img: `${SITE_URL}/og.png`, ld }) + body + FOOT;
@@ -202,7 +208,7 @@ export function buildWeekend({ events, cities = [], sources = [], art = null, no
   for (const [key, v] of byCity) {
     v.list.sort((a, b) => Date.parse(a.e.start) - Date.parse(b.e.start) || (a.e.id < b.e.id ? -1 : 1));
     files.set(`weekend/${key}/index.html`, cityPage(v.city, v.list, v.win, ctx));
-    rows.push({ key, name: v.city.name, state: v.city.state, n: v.list.length });
+    rows.push({ key, name: v.city.name, state: v.city.state, n: v.list.length, st: String(key.slice(-2)).toLowerCase(), slug: v.city.slug || "" });
     ogJobs.push({ out: `og/weekend-${key}.png`, tag: "This weekend", city: v.city.name, line: plural(v.list.length) });
   }
   for (const [key, v] of upByCity) if (!byCity.has(key)) files.set(`weekend/${key}/index.html`, emptyCityPage(v.city, weekendWindow(nowMs, v.city.tz), ctx));

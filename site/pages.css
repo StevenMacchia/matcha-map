@@ -133,3 +133,30 @@ body:has(> .pg-card) > .pg-top { max-width: 1100px; }
 @media (max-width: 559px) { .pg-pt { display: block; font-size: var(--t1, 13px); font-weight: 700; color: var(--muted); } .pg-pt::before { content: none; } }
 .pg-psub { font-size: var(--t1, 13px); color: var(--muted); overflow-wrap: anywhere; }
 .pg-ppost { flex: none; font-size: var(--t1, 13px); font-weight: 700; color: var(--deep); padding: 12px 0; white-space: nowrap; }
+/* Wave 3 (finding 10): the hero disc is drawn, never a letter: the pop-up's scene cropped to Mattie and the cup, as the app's thumbs
+   crop it, or Mattie on cream */
+.pg-bav img.pg-bart { object-fit: cover; object-position: 100% 50%; transform: scale(1.6); transform-origin: 50% 70%; background: #FBF6EA; }
+.pg-bav > svg { width: 70%; height: 70%; }
+/* Wave 3 (finding 8): a weekly series is one row; its dates are pills, the rest behind "+N" */
+.pg-sdates { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; padding: 0; }
+.pg-sdates a, .pg-smore summary { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: var(--pill); background: var(--foam); border: 1px solid var(--line); color: var(--deep); font-size: var(--t1, 13px); font-weight: 800; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.pg-sdates a:hover, .pg-smore summary:hover { border-color: var(--edge); }
+.pg-smore summary { list-style: none; }
+.pg-smore summary::-webkit-details-marker { display: none; }
+.pg-sdates > li:has(> .pg-smore[open]) { flex-basis: 100%; }
+.pg-smore[open] summary { display: none; }
+.pg-smore .pg-sdates { margin: 0; }
+.pg-series .pg-links a:first-child { color: var(--deep); }
+.pg-series .pg-links a:first-child::after { content: none; }
+/* Wave 3 (finding 22): the about section already quotes the bio, so the extras block does not repeat it */
+#brand-extras.bx-bio .bx-story { display: none; }
+/* Wave 3: a series row is the thumb and title block, then its dates and notes across the whole card */
+.pg-series > .pg-th { grid-row: 1 / span 3; }
+.pg-series > :is(.pg-sdates, .pg-menu, .pg-note, .pg-links) { grid-column: 1 / -1; }
+.pg-series > .pg-sdates { margin-top: 10px; }
+/* Wave 3: the brand page's closing note is a quiet source line, not a section; nothing upcoming puts sleepy Mattie beside the follow button */
+.pg-bh ~ .pg-how { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pg-bh ~ .pg-how h2 { font-size: var(--t2, 15px); margin: 0 0 4px; }
+.pg-bh ~ .pg-how p { margin: 0; font-size: var(--t1, 13px); color: var(--muted); line-height: 1.5; }
+.pg-bempty { flex-direction: row; justify-content: center; gap: 12px; margin: 14px 0 2px; }
+.pg-bempty svg { width: 52px; height: 52px; }

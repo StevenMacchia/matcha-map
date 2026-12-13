@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { weekendWindow, inWindow, buildWeekend, windowText } from "../tools/gen-weekend.js";
+import { weekendWindow, inWindow, buildWeekend, windowText, indexPage, emptyCityPage } from "../tools/gen-weekend.js";
 import { mergeSitemap, parseSitemap, extraPaths } from "../tools/gen-sitemap-extras.js";
 import { buildExtras, priceRange } from "../tools/gen-brand-extras.js";
 
@@ -146,4 +146,22 @@ test("weekend pages: a brand links to its brand page only when that page exists;
   assert.match(r, /<h3>Event<\/h3>/);
   assert.match(r, new RegExp(`href="/e/${list[1].id}/"`));
   assert.match(buildWeekend({ events: list, cities, sources, art, now: NOW }).files.get("weekend/raleigh-nc/index.html"), /href="\/brand\/event\/"/, "without the check the handle is linked as before");
+});
+
+test("design wave 3: an empty weekend page is named in its h1 with sleepy Mattie and one green button; the index puts the six busiest cities on cards", () => {
+  const win = weekendWindow(at("2026-11-25T15:00:00-05:00"), TZ);
+  const c = { key: "raleigh-nc", name: "Raleigh", state: "NC", slug: "raleigh", tz: TZ };
+  const e = emptyCityPage(c, win, { hasFeed: () => false });
+  assert.match(e, /<title>This weekend in Raleigh: nothing posted yet \| Matcha Map<\/title>/, "the title keeps its words");
+  assert.match(e, /<h1>This weekend in Raleigh<\/h1>\s*<p class="pg-lead">Nothing posted yet for Nov 27 to Nov 29\.<\/p>/);
+  assert.match(e, /#m-sleepy/);
+  assert.equal((e.match(/class="pg-btn pri"/g) || []).length, 1);
+  assert.match(e, /<a class="pg-btn pri" href="\/\?city=raleigh-nc">See Raleigh on the map<\/a>/);
+  const rows = Array.from({ length: 10 }, (_, i) => ({ key: `c${i}-nc`, name: `C${i}<b>`, state: "NC", n: 10 - i, st: "nc", slug: `c${i}` }));
+  const idx = indexPage(rows, win, { hasFile: (p) => p === "site/city-crops/nc/c0.webp" });
+  assert.equal((idx.match(/<li><a href="\/weekend\/c\d-nc\/"><(img|svg)/g) || []).length, 6);
+  assert.match(idx, /<img src="\/city-crops\/nc\/c0\.webp" alt=""/);
+  assert.match(idx, /<span class="wk-tn">C0&lt;b&gt;, NC<\/span> <span class="wk-tc">10 pop-ups<\/span>/);
+  assert.equal((idx.match(/<li><a href="\/weekend\/c\d-nc\/">C\d&lt;b&gt;, NC<\/a> <span class="pg-dim">/g) || []).length, 4, "the rest stay pills");
+  assert.doesNotMatch(indexPage(rows.slice(0, 5), win, { hasFile: () => false }), /wk-top/, "a short list stays pills");
 });

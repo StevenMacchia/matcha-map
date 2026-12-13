@@ -60,3 +60,19 @@
 /* Wave 2 (finding 31): air between the list and the links under it; a drawn scene sits whole on foam instead of being cropped */
 .wk-more { margin-top: 16px !important; line-height: 1.6; }
 img.wk-pic[src^="/art/"] { object-fit: contain; padding: 4px; box-sizing: border-box; background: var(--foam); }
+/* Wave 3 (finding 23): an empty weekend page has a face: sleepy Mattie beside one short line */
+.wk-none { display: flex; align-items: center; gap: 14px; margin: 14px 0 4px; max-width: 46ch; }
+.wk-none svg { width: 64px; height: 64px; flex: none; }
+.wk-none p { margin: 0; line-height: 1.5; color: var(--muted); font-weight: 700; }
+/* Wave 3 (finding 25): the six busiest cities as drawn cards, the rest as pills that underline only on hover or focus */
+.wk-top { list-style: none; margin: 14px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.wk-top a { display: flex; flex-direction: column; height: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--e1, var(--pg-e1)); overflow: hidden; color: var(--ink); text-decoration: none; transition: border-color .15s ease; }
+.wk-top a:hover { border-color: var(--accent); }
+.wk-top a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wk-top img, .wk-top svg { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: 50% 45%; background: var(--foam); }
+.wk-top svg { padding: 14px; box-sizing: border-box; }
+.wk-tn { display: block; padding: 10px 12px 0; font-weight: 800; font-size: var(--t2, 15px); line-height: 1.25; overflow-wrap: anywhere; }
+.wk-tc { display: block; padding: 2px 12px 12px; font-size: var(--t1, 13px); font-weight: 700; color: var(--deep); }
+@media (min-width: 720px) { .wk-top { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.wk-cities a { text-decoration: none; color: var(--ink); }
+.wk-cities a:hover, .wk-cities a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
