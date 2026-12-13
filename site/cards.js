@@ -456,14 +456,16 @@ function whereLines(e, ctx) {
   const main = none ? "Place not posted yet" : approx ? venue || "Near " + (cityOf(e, ctx) || "town") : venue || e.address || cityState(e) || "Place to come";
   let dist = distanceText(e, ctx);
   if (!dist && typeof ctx.dist === "number" && isFinite(ctx.dist) && ctx.dist >= 0 && ctx.dist * 1.609344 <= FAR_KM) dist = (approx ? "about " : "") + milesText(ctx.dist * 1.609344, ctx);
-  const city = main === cityState(e) ? "" : cityState(e);
-  return { main, sub: join([city, dist]), approx: approx && !none, none };
+  // 21 (design audit 2): "4.4" and "mi" never part ("New York, NY · 4.4" then "mi" alone in the pop-up's narrow box). The
+  // distance is one unbreakable piece (boxesHtml), and the pop-up drops the state when a distance shares the line.
+  const city = main === cityState(e) ? "" : ctx.compact && dist && e.city && !sameWords(main, e.city, true) ? e.city : cityState(e);
+  return { main, city, dist, sub: join([city, dist]), approx: approx && !none, none };
 }
 function boxesHtml(e, ctx, v) {
   const w = whenLines(e, v), p = whereLines(e, ctx);
   return `<dl class="mm-boxes">` +
     `<div class="mm-box mm-box-when"><dt>When</dt><dd class="mm-box-main">${esc(w.main)}</dd>${w.sub ? `<dd class="mm-box-sub">${esc(w.sub)}</dd>` : ""}</div>` +
-    `<div class="mm-box mm-box-where${p.none ? " mm-box-none" : ""}"><dt>Where</dt><dd class="mm-box-main">${ICON.pin}<span>${esc(p.main)}</span></dd>${p.sub ? `<dd class="mm-box-sub">${esc(p.sub)}</dd>` : ""}` +
+    `<div class="mm-box mm-box-where${p.none ? " mm-box-none" : ""}"><dt>Where</dt><dd class="mm-box-main">${ICON.pin}<span>${esc(p.main)}</span></dd>${p.sub ? `<dd class="mm-box-sub">${join([p.city ? esc(p.city) : "", p.dist ? `<span class="mm-dist">${esc(p.dist)}</span>` : ""])}</dd>` : ""}` +
     `${p.approx ? `<dd class="mm-note">Exact spot not posted yet</dd>` : ""}${atShopHtml(ctx, p.main)}</div></dl>`;
 }
 // At a shop's address (app.js pairs them): the shop, a tap away. When the venue already is the shop, just the way in.

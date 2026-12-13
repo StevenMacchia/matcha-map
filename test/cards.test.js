@@ -377,6 +377,16 @@ test("the row's place line says nothing twice, and keeps a venue that differs fr
   assert.match(rowHtml(ev({ brand: "Studio", venue: "Studio", series: { weekdays: [2] } }), { now: NOW, series: 3 }), /Every Tuesday at Houston/, "a series row falls back to the city");
 });
 
+test("the Where box keeps a distance in one piece, and the pop-up drops the state beside it (design audit 2, 21)", () => {
+  const here = { lat: 29.75, lng: -95.36 };
+  const pop = cardHtml(ev(), { now: NOW, here, phone: false });
+  assert.match(pop, /<dd class="mm-box-sub">Houston · <span class="mm-dist">[\d.]+ mi<\/span><\/dd>/);
+  const sheet = cardHtml(ev(), { now: NOW, here, phone: true });
+  assert.match(sheet, /<dd class="mm-box-sub">Houston, TX · <span class="mm-dist">[\d.]+ mi<\/span><\/dd>/);
+  assert.match(cardHtml(ev(), { now: NOW, phone: true }), /<dd class="mm-box-sub">Houston, TX<\/dd>/, "no distance, no span");
+  assert.match(cardHtml(ev({ city: "<b>x</b>" }), { now: NOW, here, phone: false }), /&lt;b&gt;x&lt;\/b&gt; · <span class="mm-dist">/, "escaped");
+});
+
 test("a list row photo waits unseen over its drawing until it loads (design audit 2, 14)", async () => {
   const fs = await import("node:fs");
   const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
