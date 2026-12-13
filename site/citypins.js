@@ -3,8 +3,14 @@
 // of them, never one more than CAP_MI miles away, so at zoom 5 a metro reads as one pin on its main city and from zoom 7 the
 // suburbs stand on their own. MapLibre's own clustering put a state's pins at the mean of its points and then on its biggest
 // city, which read as "only the top two or three cities" (Steven, 2026-11-23). Pure functions; test/citypins.test.js runs them in node.
+// The whole country on a phone (2026-12-13, audit-design E2): the national tier's overlap merge (opts.mergePx) is raised to
+// NAT_PX (36 px) below NAT_Z on a narrow screen (640 px and under, or opts.narrow), the same rule as density.js.
 (function (root) {
-  var MERGE_PX = 30, CAP_MI = 40;
+  var MERGE_PX = 30, CAP_MI = 40, NAT_Z = 5, NAT_PX = 36;
+  function narrow(opts) {
+    if (opts && opts.narrow != null) return !!opts.narrow;
+    try { return !!(root.matchMedia && root.matchMedia("(max-width: 640px)").matches); } catch (e) { return false; }
+  }
   function miles(a, b) {
     var R = 3958.8, dLat = (b[0] - a[0]) * Math.PI / 180, dLng = (b[1] - a[1]) * Math.PI / 180;
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
@@ -20,6 +26,7 @@
   // Returns pins: [{ ll, city, state, n, cities: [{ city, state, n, ll }], keys }], biggest first, deterministic.
   function cityPins(items, zoom, centroids, opts) {
     var groups = {}, order = [], mpx = opts && opts.mergePx, cap = opts && opts.capMi != null ? opts.capMi : CAP_MI;
+    if (mpx && zoom < NAT_Z && narrow(opts)) mpx = Math.max(mpx, NAT_PX);
     var within = function (lat) { return mpx ? Math.min(cap, mpx * milesPerPx(lat, zoom)) : mergeMiles(lat, zoom); };
     items.forEach(function (it) {
       var e = it.data || {}, ck = (e.city || "") + "|" + (e.state || "");
@@ -49,5 +56,5 @@
     return pins;
   }
 
-  root.MatchaCityPins = { cityPins: cityPins, miles: miles, milesPerPx: milesPerPx, mergeMiles: mergeMiles, MERGE_PX: MERGE_PX, CAP_MI: CAP_MI };
+  root.MatchaCityPins = { cityPins: cityPins, miles: miles, milesPerPx: milesPerPx, mergeMiles: mergeMiles, MERGE_PX: MERGE_PX, CAP_MI: CAP_MI, NAT_Z: NAT_Z, NAT_PX: NAT_PX };
 })(typeof window !== "undefined" ? window : this);

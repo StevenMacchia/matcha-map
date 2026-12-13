@@ -128,3 +128,13 @@ test("the national tier's options: merge only pins that would overlap, never by 
   assert.equal(CP.cityPins([a, b], 4, null, { mergePx: Math.ceil(61 / px), capMi: Infinity }).length, 1, "no radius cap");
   assert.equal(CP.cityPins([a, b], 8, null, { mergePx: 28, capMi: Infinity }).length, 2, "apart once they would not overlap");
 });
+
+test("the whole country on a phone (E2): the national merge is 36 px below zoom 5 on a narrow screen", () => {
+  // San Francisco and Fresno are about 160 miles apart: at zoom 3 that is about 33 px at their latitude (20 px is 96 miles)
+  const two = [item("x1", "San Francisco", "CA", 37.78, -122.42), item("x2", "Fresno", "CA", 36.74, -119.79)];
+  assert.equal(CP.cityPins(two, 3, null, { mergePx: 20, capMi: Infinity, narrow: false }).length, 2);
+  const one = CP.cityPins(two, 3, null, { mergePx: 20, capMi: Infinity, narrow: true });
+  assert.equal(one.length, 1); assert.equal(one[0].n, 2);
+  assert.equal(CP.cityPins(two, 5, null, { mergePx: 24, capMi: Infinity, narrow: true }).length, 2, "from zoom 5 the old rule");
+  assert.equal(CP.cityPins(two, 3, null, { narrow: true }).length, CP.cityPins(two, 3, null).length, "the state and region band (no mergePx) is unchanged");
+});
