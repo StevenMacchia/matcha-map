@@ -3252,7 +3252,7 @@
     var box = slot.querySelector(".srch"), near = $("near");
     if (box && near) slot.insertBefore(box, near);
     var inp = slot.querySelector(".srch-in");
-    if (inp) inp.placeholder = wide.matches ? "Search brands, drinks, cities or a zip" : "Brand, drink, city";
+    if (inp) inp.placeholder = wide.matches ? "Search brands, drinks, cities or a zip" : "Brand or city";
     // a zip's Enter is the search box's own "Go to <zip>" row (search.js); this catches a box that never rendered it
     if (inp) inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.defaultPrevented && /^\d{5}$/.test(inp.value.trim())) { ev.preventDefault(); goZip(inp.value.trim(), false); } });
     var drink = params.get("drink");
