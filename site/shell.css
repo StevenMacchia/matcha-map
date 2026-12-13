@@ -44,6 +44,11 @@ body { background: var(--canvas); }
 .searchbar .go svg, .searchbar .near svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .searchbar .near svg .fill { fill: currentColor; stroke: none; }
 .searchbar:has(.zip:placeholder-shown) .go { display: none; }
+/* Wave 2 #10: Go only submits while typing, so once a place has landed (Clear shows) and the field is not focused it folds away and
+   the field gets its 40 px. It stays in the tab order while the field has focus, and folds 0.25 s late so a tap that blurs the field
+   (iOS gives buttons no focus) still lands on it. */
+.searchbar:has(> .zip-clear:not([hidden])):not(:focus-within) > .go { visibility: hidden; width: 0; min-width: 0; overflow: hidden;
+  transition: visibility 0s .25s, width 0s .25s, min-width 0s .25s; }
 
 .filters .chip { border: 1px solid var(--chipline); background: var(--panel); color: var(--ink); font-size: var(--t2); font-weight: 700; padding: 0 16px; }
 .filters .chip:hover { background: var(--foam); }
@@ -365,7 +370,10 @@ html.mm-dated .mk-br:hover > .mk-in, html.mm-dated .mk-br:focus-visible > .mk-in
 html .filters .more-btn.set, .filters .chip.day.set, .date-more .chip[data-chip][aria-pressed="true"], .filters #recent[aria-pressed="true"] {
   background: var(--foam); border-color: transparent; color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--accent), var(--e1); }
 @media (max-width: 899px) {
-  .filters { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  /* Wave 2 #29: the row fades at both ends; the left 12 px is the row's padding, so at rest nothing is faded there, and once scrolled
+     (theme.js keeps the pressed chip in view) a chip leaving on the left fades too. */
+  .filters { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 28px), transparent);
+    scroll-padding-inline: 12px; }
 }
 
 /* B2: one floating thing at a time on a phone. The top of the map keeps search and chips; the near strip sits on the peek's
@@ -448,3 +456,22 @@ html.mm-dragging :is(.mm-alnudge, .toasts, .tour-btn) { opacity: 0; transition: 
   .tour-btn { transition: opacity .2s ease .24s, visibility 0s .24s; }
   body:has(.mm-nearstrip) .tour-btn { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease, visibility 0s .12s; }
 }
+
+/* Wave 2 #20: World and Hawaii are a quiet 36 px segment; on a phone it sits bottom right, 12 px above the peek and left of the
+   attribution disc, instead of floating mid-map. app.js already hides both from z5 in. The near toast shares that edge, so the segment steps aside while it is up. */
+.geo:is(#hawaii, #world, #whole) { min-height: 36px; height: 36px; font-size: var(--t2); box-shadow: var(--e1); }
+.map-panel:has(#world:not([hidden])) #hawaii:not([hidden]) { box-shadow: inset 1px 0 0 var(--chipline), var(--e1); }
+@media (max-width: 899px) {
+  .geo:is(#hawaii, #world, #whole), .map-panel:has(#hawaii:not([hidden])) #world.geo-world:not([hidden]) { bottom: calc(var(--peek) + 12px); right: 64px; }
+  .map-panel:has(#hawaii:not([hidden])) #world.geo-world:not([hidden]) { right: 164px; } /* in a row with the attribution disc, left of it */
+  body:has(.mm-nearstrip) .geo:is(#hawaii, #world, #whole) { visibility: hidden; }
+}
+
+/* Wave 2 #26 (CSS half): the city index under the list read as a sitemap (80+ underlined 13 px links). Two even columns of plain
+   15 px links, underlined on hover; with the empty card up, each list shows its first 12 and the rest stay in the page for crawlers.
+   A folded "Browse cities" disclosure (lane F's markup, a <details> in .home-index) gets the same quiet summary line. */
+.home-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.home-index a { display: block; padding: 6px 0; font-size: var(--t2); line-height: 1.35; text-decoration: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.home-index a:hover, .home-index a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+body:has(#empty:not([hidden])) .home-index li:nth-child(n+13) { display: none; }
+.home-index summary { min-height: 44px; display: flex; align-items: center; font-size: var(--t2); font-weight: 800; color: var(--deep); cursor: pointer; }

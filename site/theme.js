@@ -78,3 +78,25 @@ window.mmJSON = function (u, o) {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();
+// The chip row scrolls sideways on a phone, so a pressed date chip from the end of the row (or from a link) could sit off-screen.
+// Keep it in view: on load, once the font is in, and whenever a chip is pressed (wave 2, finding 29). Nothing to do on a wide screen.
+(function () {
+  if (!window.MutationObserver) return;
+  function keep() {
+    var f = document.querySelector(".filters");
+    if (!f || f.scrollWidth <= f.clientWidth + 1) return;
+    var c = f.querySelector('.chip[aria-pressed="true"]');
+    // the default "Any date" is left where it is: scrolling to it would push Show, the row's first control, off the left edge
+    if (!c || c.getAttribute("data-chip") === "any" || !c.offsetWidth || c.offsetParent !== f) return;
+    var l = c.offsetLeft - 12, r = c.offsetLeft + c.offsetWidth + 28 - f.clientWidth;
+    if (f.scrollLeft > l) f.scrollLeft = l; else if (f.scrollLeft < r) f.scrollLeft = r;
+  }
+  function start() {
+    var f = document.querySelector(".filters");
+    if (!f) return;
+    keep();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(keep);
+    new MutationObserver(keep).observe(f, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
