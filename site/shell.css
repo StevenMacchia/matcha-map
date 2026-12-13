@@ -81,6 +81,19 @@ body { background: var(--canvas); }
 .row { border-radius: var(--r-card); border: 1px solid var(--chipline); background: var(--panel); box-shadow: var(--e1); }
 .row:not(.past):not(.brandrow) { border-left: 1px solid var(--chipline); }
 .row:not(.past):not(.brandrow) .th { box-shadow: 0 0 0 2px var(--peach); }
+/* Wave 2 #13: a shop row is one 72 px row, like a pop-up row: a 40 px shop tile, the name, one muted line ("Shop · address"),
+   the distance pill top right, and the 3 px mint left edge the two rules above had taken off (:not(.past) matches their weight). */
+.row.shoprow:not(.past) { border-left: 3px solid var(--shmint-edge); min-height: 72px; padding: 8px 12px 8px 10px; gap: 10px; align-items: center; }
+.row.shoprow.shoprow-sv:not(.past) { border-left: 3px dashed var(--shmint-edge); }
+.row.shoprow:not(.past) .th { width: 40px; height: 40px; border-radius: 12px; box-shadow: none; }
+.row.shoprow .th-shop .ch { width: 34px; height: 34px; }
+.row.shoprow .rt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; align-items: center; }
+.row.shoprow .rt > strong { grid-area: 1 / 1 / 2 / 3; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.row.shoprow .rt > .dist { grid-area: 1 / 3; padding: 0 8px; border-radius: var(--pill); border: 1px solid var(--chipline); background: var(--canvas); font-size: var(--t1); font-weight: 800; line-height: 1.45; white-space: nowrap; }
+.row.shoprow .rt > .kindword { grid-area: 2 / 1; margin: 0; font-size: var(--t1); line-height: 1.35; }
+.row.shoprow .rt > span:not(.kindword, .dist, .rownote) { grid-area: 2 / 2 / 3 / 4; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t1); }
+.row.shoprow .rt > span:not(.kindword, .dist, .rownote)::before { content: "· "; }
+.row.shoprow .rownote { display: none; } /* one line; the card still says it */
 .row.brandrow { box-shadow: none; }
 .row .th { width: 60px; height: 60px; border-radius: 14px; }
 .row strong { font-size: var(--t3); line-height: 1.25; }
