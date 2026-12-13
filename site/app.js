@@ -2534,8 +2534,26 @@
     if (zip) { try { localStorage.setItem(ZIP_KEY, zip); } catch (e) { /* ignore */ } }
     if (state.view === "list") setView("map");
     var opts = { center: lngLat(state.userLoc), zoom: isFinite(zoom) && zoom ? zoom : 10 };
+    if (!quiet && !(isFinite(zoom) && zoom) && how !== "page") opts = landFrame(c) || opts;
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
     else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); alertsSoon(cityNear(state.userLoc)); }, true);
+  }
+  // A typed zip or city (or ?q=) frames its pop-ups (design wave 2, finding 24): zoom 10 left the seven NYC pop-ups in a
+  // 120 by 200 px patch of a 1440 map. The 8 nearest upcoming placed pop-ups within 15 mi and the landing point are fitted,
+  // zoom 10 to 13; fewer than 2 nearby, zoom 11 on the point. Never on a return visit (quiet), a city page's link ("page")
+  // or a set zoom: those keep their view.
+  function landFrame(c) {
+    var near = visibleEvents(false).filter(function (it) { return it.data.status !== "past" && it.ll; })
+      .map(function (it) { return { ll: it.ll, d: miles(c, it.ll) }; })
+      .filter(function (x) { return x.d <= 15; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 8);
+    if (near.length < 2) return { center: lngLat(c), zoom: 11 };
+    var b = new maplibregl.LngLatBounds(lngLat(c), lngLat(c));
+    near.forEach(function (x) { b.extend(lngLat(x.ll)); });
+    var side = wide.matches ? 80 : 40, cam = null;
+    // the map's own padding (the chrome on top, the list peek below) is added to this by cameraForBounds
+    try { cam = map.cameraForBounds(b, { padding: { top: wide.matches ? 80 : 56, bottom: wide.matches ? 80 : 24, left: side, right: side } }); } catch (e) { cam = null; }
+    if (!cam || !cam.center || !isFinite(cam.zoom)) return null;
+    return { center: cam.center, zoom: Math.max(10, Math.min(13, cam.zoom)) };
   }
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
