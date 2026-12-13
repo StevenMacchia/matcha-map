@@ -2118,7 +2118,9 @@
   }
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
-    el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : "Nothing here yet";
+    // with the map's empty card up (nothing at all in view) the peek gives the nearest place instead of repeating the card
+    // (design wave 2, finding 27)
+    el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : nearestWords ? "Nearest: " + nearestWords : "Nothing here yet";
     // ux/1206: a jump of more than 2 rolls the number (old digits slide up, new slide in); the old one is CSS-only, so the text stays exact
     if (n && lastListN && Math.abs(n - lastListN) > 2 && !calm()) el.innerHTML = "<span class=\"lc-n\" data-old=\"" + (+lastListN) + "\">" + (+n) + "</span>" + esc(el.textContent.slice(String(n).length));
     lastListN = n;
@@ -2126,21 +2128,22 @@
     if (!n) listUnplaced = 0;
     syncListSub();
   }
-  var nearestKey = "", lastListN = 0;
+  var nearestKey = "", nearestWords = "", lastListN = 0;
   function rangeWords() { return !dated() ? "" : state.day ? " on this day" : " " + (RANGE_WORDS[state.chip] || "on these dates"); }
   function placeWord(it) { var d = it.data || {}; return d.city || d.home_city || it.name || "a pop-up"; }
   function emptyCopy(near, vis) {
     var words = rangeWords();
     var next = dated() ? ((!state.day && NEXT_RANGE[state.chip]) || ["any", "See any date"]) : null;
     var line = (!dated() && near ? "Nothing here yet." : (near ? "Nothing near here" : "Nothing") + words + "."), nb = $("empty-near");
-    nearestKey = "";
+    nearestKey = ""; nearestWords = "";
     if (near) {
       var ref = refPoint(), best = null, bd = Infinity;
       // the nearest thing of any kind: a pop-up, a shop or a brand
       vis.concat(visibleShops(), visibleBrands()).forEach(function (it) { if (!it || !it.ll || (it.data && it.data.status === "past")) return; var d = miles(ref, it.ll); if (d < bd) { bd = d; best = it; } });
       if (best) {
         nearestKey = best.key;
-        line += " Nearest: " + placeWord(best) + ", " + distStr(bd) + ".";
+        nearestWords = placeWord(best) + ", " + distStr(bd);
+        line += " Nearest: " + nearestWords + ".";
       }
     }
     var f = $("empty-feed");
