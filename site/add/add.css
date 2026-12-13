@@ -70,3 +70,11 @@
 .fm-thumbs li { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--foam); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--muted); }
 .fm-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 :root[data-theme="dark"] .fm-drop { background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+/* Wave 3 (finding 24): /add/ is one centred column, its header row the same width; date and time fields in the house colours */
+@media (min-width: 800px) { .fm.fm-c { max-width: 560px; padding-right: 16px; } }
+body:has(> main.fm-c) > .pg-top { max-width: 560px; }
+.fm input[type="date"], .fm input[type="time"] { color-scheme: light; accent-color: var(--deep); }
+:root[data-theme="dark"] .fm input[type="date"], :root[data-theme="dark"] .fm input[type="time"] { color-scheme: dark; }
+.fm input[data-empty]::-webkit-datetime-edit { color: var(--muted); }
+.fm input::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .9; filter: invert(33%) sepia(38%) saturate(640%) hue-rotate(62deg) brightness(.92); }
+:root[data-theme="dark"] .fm input::-webkit-calendar-picker-indicator { filter: none; }

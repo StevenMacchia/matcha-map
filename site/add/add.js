@@ -135,4 +135,10 @@
         btn.disabled = false; btn.textContent = label;
       });
   });
+
+  // wave 3 (finding 24): an empty date or time field reads as a muted hint, like the placeholders beside it
+  Array.prototype.forEach.call(form.querySelectorAll("input[type=date], input[type=time]"), function (el) {
+    var mark = function () { el.toggleAttribute("data-empty", !el.value); };
+    mark(); el.addEventListener("input", mark); el.addEventListener("change", mark);
+  });
 })();
