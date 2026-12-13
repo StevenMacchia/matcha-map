@@ -317,15 +317,17 @@ function heroHtml(e, ctx, v, name) {
 const thumbOf = (u) => { const m = /^(.*\/img\/events\/|img\/events\/)([^/]+\.(?:jpe?g|png|webp))$/i.exec(u); return m ? `${m[1]}pins/${m[2].replace(/\.[^.]+$/, "")}.webp` : ""; };
 const isRemote = (u) => /^https:\/\//i.test(u);
 const picAttr = (u) => (isRemote(u) ? `data-pic="${esc(u)}" fetchpriority="low"` : `src="${esc(u)}"`);
-function avatarHtml(name, pic, cls = "mm-avatar") {
+// under: what shows with no picture (or when it fails). The event card passes its drawn cup (C9: never a letter there).
+function avatarHtml(name, pic, cls = "mm-avatar", under = "") {
   const ch = (String(name || "M").match(/[A-Za-z0-9]/) || ["M"])[0].toUpperCase();
-  return `<span class="${cls} mm-t${hash(name) % 3}" aria-hidden="true"><span class="mm-initial">${esc(ch)}</span>${pic ? `<img ${picAttr(pic)} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span>`;
+  return `<span class="${cls} mm-t${hash(name) % 3}" aria-hidden="true">${under || `<span class="mm-initial">${esc(ch)}</span>`}${pic ? `<img ${picAttr(pic)} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span>`;
 }
 function brandRow(e, ctx, name, b) {
   const h = handleOf(e, ctx), kind = KIND[e.kind] || "";
   const brandTo = h && typeof ctx.brandHref === "function" ? ctx.brandHref(h) : "";
   const meta = join([h ? `<a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>` : "", kind ? `<span class="mm-kind">${esc(kind)}</span>` : ""]);
-  return `<div class="mm-brandrow">${avatarHtml(name, b && safeUrl(b.picture))}<div class="mm-btxt"><h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>${meta ? `<p class="mm-bmeta">${meta}</p>` : ""}</div>${confBadge(e.confidence)}</div>`;
+  const cup = `<span class="mm-avcup">${drinkThumb((Array.isArray(e.menu) && e.menu.find((m) => typeof m === "string" && m.trim())) || "matcha latte", 0, ctx, "mm-cup-art")}</span>`;
+  return `<div class="mm-brandrow">${avatarHtml(name, b && safeUrl(b.picture), "mm-avatar", cup)}<div class="mm-btxt"><h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>${meta ? `<p class="mm-bmeta">${meta}</p>` : ""}</div>${confBadge(e.confidence)}</div>`;
 }
 function chipsHtml(e, ctx) {
   const menu = (Array.isArray(e.menu) ? e.menu : []).filter((m) => typeof m === "string" && m.trim()).slice(0, 8);
@@ -356,21 +358,17 @@ function cityMapAct(e, ctx) {
   return `<a class="mm-act mm-act-city" href="${esc(to)}"${id ? ` data-mm-city="${id}"` : ""}>${ICON.map}<span>Open the city map</span></a>`;
 }
 function placeHtml(e, ctx, name) {
-  const approx = isApprox(e), city = cityState(e), base = ctx.base || "", id = safeId(e.id);
+  const approx = isApprox(e), city = cityState(e);
   let lines;
   if (noPlace(e)) lines = `<p class="mm-pname">Place not posted yet</p>${city ? `<p class="mm-paddr">${esc(city)}</p>` : ""}`;
   else if (approx) lines = `<p class="mm-pname">${esc(e.venue && !/^(tbd|tba)$/i.test(e.venue) ? e.venue : "Near " + (cityOf(e, ctx) || "town"))}</p><p class="mm-paddr">${esc(city)}</p><p class="mm-approx">Exact spot not posted yet. The pin sits near the middle of ${esc(cityOf(e, ctx) || "town")}.</p>`;
   else lines = `<p class="mm-pname">${esc(e.venue || e.address || city || "Place to come")}</p>${e.venue && e.address ? `<p class="mm-paddr">${esc(e.address)}</p>` : ""}${city && (e.venue || e.address) ? `<p class="mm-paddr">${esc(join([e.city, join([e.state, e.zip], " ")], ", "))}</p>` : ""}`;
   // at a shop's address (app.js pairs them): the shop, a tap away
   if (ctx.shopAt && ctx.shopAt.name) lines += `<p class="mm-atshop">Inside <a href="?shop=${encodeURIComponent(String(ctx.shopAt.id || ""))}" data-shop="${esc(String(ctx.shopAt.id || ""))}">${esc(cut(String(ctx.shopAt.name), 60))}</a>, ${ctx.shopAt.tier === "serves" ? "matcha on the menu" : "matcha shop"}</p>`;
-  const acts = [];
-  if (noPlace(e)) acts.push(cityMapAct(e, ctx));
-  else if (!approx && hasLL(e)) acts.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
-  if (!noPlace(e) && (e.venue || e.address || e.city)) acts.push(`<a class="mm-act" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
-  const live = !/^(past|cancelled)$/.test(dayWord(e, ctx.now || new Date()).kind);
-  if (id && live) acts.push(`<a class="mm-act" href="${esc(base)}feeds/events/${id}.ics">${ICON.cal}<span>Calendar</span></a>`);
-  if (id) acts.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + (e.kind === "class" ? " matcha class" : " matcha pop-up"))}">${ICON.share}<span>Share</span></a>`);
-  return `<section class="mm-sec mm-place"><div class="mm-pwrap">${ICON.pin}<div>${lines}</div></div>${acts.length ? `<div class="mm-acts">${acts.join("")}</div>` : ""}</section>`;
+  // C10: the page uses the sheet's pinned-row buttons (one green Directions, then Calendar and Share as outline pills),
+  // so the card speaks one button language everywhere; on a wide page the row sits under Where in the right column
+  const live = !/^(past|cancelled)$/.test(dayWord(e, ctx.now || new Date()).kind), acts = actsHtml(e, ctx, name, live);
+  return `<section class="mm-sec mm-place"><div class="mm-pwrap">${ICON.pin}<div>${lines}</div></div>${acts ? `<div class="mm-dock mm-dock-page">${acts}</div>` : ""}</section>`;
 }
 function postsHtml(e, ctx, b) {
   const P = e.posts || {}, seen = new Set(), list = [];

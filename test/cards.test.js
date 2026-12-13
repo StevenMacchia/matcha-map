@@ -355,3 +355,12 @@ test("a class card says class and gives its ticket page; a pop-up never gets a T
   assert.equal(ticketUrl({ ...cls, kind: "popup" }), "");
   assert.doesNotMatch(cardHtml({ ...cls, kind: "popup" }, { now: new Date("2026-12-12T15:00:00Z"), phone: true }), /mm-tix/);
 });
+
+test("the event page speaks the sheet's button language and draws a cup, never a letter, for a brand with no picture (C9, C10)", () => {
+  const html = cardHtml(ev({ menu: ["hojicha latte"] }), { now: NOW, page: true, base: "/" });
+  assert.match(html, /<section class="mm-sec mm-place">[^]*<div class="mm-dock mm-dock-page"><div class="mm-acts"><a class="mm-act mm-act-go" href="https:\/\/www\.google\.com\/maps\/dir\/[^"]*"[^>]*>[^]*Directions/);
+  assert.match(html, /mm-dock-page[^]*href="\/feeds\/events\/aaaaaa000001\.ics"[^]*data-mm-share/, "then Calendar and Share");
+  assert.doesNotMatch(html, />Map</, "no fourth round button");
+  assert.doesNotMatch(html, /mm-initial/);
+  assert.match(html, /<div class="mm-brandrow"><span class="mm-avatar mm-t\d" aria-hidden="true"><span class="mm-avcup">/);
+});
