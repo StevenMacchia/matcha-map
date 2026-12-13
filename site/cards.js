@@ -499,6 +499,7 @@ function quoteHtml(plain, ctx, id, max) {
 // Shows a quote's "more" link only when the clamp hid part of the text (or cut() already did). Call after the card is in the DOM.
 export function fitQuotes(root) {
   if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll(".mm-strip .mm-hero-img").forEach((img) => { if (img.complete) tallStrip(img); });
   root.querySelectorAll(".mm-q").forEach((q) => {
     const t = q.querySelector(".mm-q-text"), a = q.querySelector(".mm-q-more");
     if (!t || !a) return;
@@ -516,6 +517,12 @@ function actsHtml(e, ctx, name, live) {
   return a.length ? `<div class="mm-acts">${a.join("")}</div>` : "";
 }
 // The photo as a strip: the photo over the event art or the drawn card, or the art alone.
+const TALL = 0.9;
+// Marks a strip .mm-tall once its photo is known to be portrait-ish (height over 0.9 of the width).
+function tallStrip(img) {
+  const s = img && img.closest && img.closest(".mm-strip");
+  if (s && img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth * TALL) s.classList.add("mm-tall");
+}
 function stripHtml(e, ctx, v, name) {
   const art = eventArt(e, ctx), photo = photoOf(e, ctx);
   let under = art ? `<img class="mm-hero-art" src="${esc(art)}" alt="" loading="lazy" decoding="async">` : "";
@@ -531,7 +538,11 @@ function stripHtml(e, ctx, v, name) {
   if (!photo) return `<div class="mm-strip mm-hero mm-hero-${art ? "art" : "drawn"}" role="img" aria-label="${esc("Drawing for " + name)}">${under}</div>`;
   const remote = photo.remote ? ` data-remote="${esc(photo.remote)}"` : "";
   const credit = e.image && e.image.credit ? `<span class="mm-credit">${esc(cut(e.image.credit, 32))}</span>` : "";
-  return `<div class="mm-strip mm-hero mm-hero-photo" role="img" aria-label="${esc("Photo from " + name + "'s post")}">${under}` +
+  // C2: a portrait photo (most posts are 4:5 flyers) is shown whole on its own blurred copy instead of a cut middle band.
+  // Known sizes decide here; otherwise tallStrip() decides when the photo loads. The box is 16:9 either way, so no jump.
+  const W = +(e.image || {}).width, H = +(e.image || {}).height, tall = W > 0 && H > W * TALL;
+  return `<div class="mm-strip mm-hero mm-hero-photo${tall ? " mm-tall" : ""}" role="img" aria-label="${esc("Photo from " + name + "'s post")}">${under}` +
+    `<img class="mm-hero-blur" src="${esc(photo.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${remote}>` +
     `<img class="mm-hero-img" src="${esc(photo.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${remote}>${credit}</div>`;
 }
 // The foot: the host kit for an upcoming pop-up, "More in <city>" when that page exists, and Report a problem.
@@ -768,6 +779,7 @@ export function wire(root, ctx = {}) {
     else if (legacyCopy(copy, a, done, null)) { /* copied */ }
     else if (loc) loc.href = url;
   });
+  root.addEventListener("load", (ev) => { const img = ev.target; if (img && img.tagName === "IMG" && img.classList.contains("mm-hero-img")) tallStrip(img); }, true);
   root.addEventListener("error", (ev) => {
     const img = ev.target;
     if (!img || img.tagName !== "IMG" || !img.closest(".mm-card, .mm-row, .mm-brand")) return;
@@ -776,7 +788,7 @@ export function wire(root, ctx = {}) {
     const remote = img.getAttribute("data-remote");
     if (remote) { img.removeAttribute("data-remote"); img.src = remote; return; }
     const hero = img.closest(".mm-hero-photo");
-    if (hero) { hero.querySelectorAll(".mm-hero-img, .mm-hero-blur, .mm-credit").forEach((x) => x.remove()); hero.classList.remove("mm-hero-photo"); hero.classList.add("mm-hero-art"); return; }
+    if (hero) { hero.querySelectorAll(".mm-hero-img, .mm-hero-blur, .mm-credit").forEach((x) => x.remove()); hero.classList.remove("mm-hero-photo", "mm-tall"); hero.classList.add("mm-hero-art"); return; }
     if (img.matches(".mm-chip-art, .mm-cup-art")) { const s = img.ownerDocument.createElement("span"); s.innerHTML = CUP(TINTS[1]); img.replaceWith(s.firstChild); return; }
     const fig = img.closest(".mm-shop-fig"); // a shop photo that will not load takes its caption with it
     if (fig) { fig.remove(); return; }

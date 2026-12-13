@@ -325,8 +325,14 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 .mm-sheet .mm-chip-art, .mm-sheet .mm-chip .mm-cup, .mm-compact .mm-chip-art, .mm-compact .mm-chip .mm-cup { width: 1.5rem; height: 1.5rem; }
 
 /* the photo strip */
-.mm-strip, .mm-strip.mm-hero-photo { aspect-ratio: 21 / 8; border-radius: var(--mm-r); border: 0; box-shadow: var(--mm-lift); }
+/* C2: 16:9 on a phone (21:8 kept a thin middle band of a 4:5 flyer); a portrait photo (.mm-tall, cards.js) shows whole
+   on its own blurred copy, as on the /e/ page; a landscape one keeps cover. The box never changes size, so no jump. */
+.mm-strip, .mm-strip.mm-hero-photo { aspect-ratio: 16 / 9; border-radius: var(--mm-r); border: 0; box-shadow: var(--mm-lift); }
+@media (min-width: 600px) { .mm-strip, .mm-strip.mm-hero-photo { aspect-ratio: 21 / 8; } }
 .mm-strip .mm-hero-img { object-fit: cover; }
+.mm-strip .mm-hero-blur { display: none; }
+.mm-strip.mm-tall .mm-hero-blur { display: block; }
+.mm-strip.mm-tall .mm-hero-img { object-fit: contain; }
 .mm-strip .mm-hero-art { object-position: 50% 40%; }
 .mm-strip .mm-hero-collage { flex-direction: row; }
 .mm-strip .mm-cupbox { width: 3.75rem; height: 4.5rem; }
@@ -371,6 +377,12 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 /* "Open the city map" is longer than Directions: its own row, Calendar and Share under it */
 .mm-dock .mm-act-city, .mm-compact .mm-dock .mm-act-city { flex-basis: 100%; }
 .mm-dock .mm-act-go:hover, .mm-dock .mm-act-city:hover { background: var(--deep, #3E6B33); color: var(--canvas, #FBF6EA) !important; }
+/* C6: the dock answers a press (the older .mm-act:active scale lost to the dock rules); the green pill sinks into its shadow */
+.mm-dock .mm-act, .mm-compact .mm-dock .mm-act { transition: transform .12s ease, background-color .15s ease, box-shadow .12s ease; }
+.mm-dock .mm-act:active { transform: scale(.96); }
+.mm-dock .mm-act-go:active, .mm-dock .mm-act-city:active { box-shadow: inset 0 2px 0 rgba(0, 0, 0, .12); }
+html.rm .mm-dock .mm-act { transition: none; }
+html.rm .mm-dock .mm-act:active { transform: none; }
 @container mm-go (max-width: 24rem) {
   .mm-invite span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mm-sheet .mm-invite, .mm-compact .mm-invite { padding: .5rem; }

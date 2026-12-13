@@ -61,10 +61,15 @@ test("drink chips: art by slug, by alias and by '<item> matcha', else a cup", ()
 });
 
 test("hero: photo over art, then event art, then drawn, then a drink collage", () => {
-  // the page keeps the big picture; the phone sheet shows the same layers as a strip (photo over art, no blurred copy)
+  // the page keeps the big picture; the phone sheet shows the same layers as a strip (photo over art; the blurred copy
+  // shows only behind a portrait photo, .mm-tall, C2)
   const strip = cardHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg", url: "https://cdn.example/p.jpg", credit: "@moonbee" } }), { now: NOW, art: ART, phone: true });
   assert.match(strip, /class="mm-strip mm-hero mm-hero-photo"[^]*class="mm-hero-art" src="art\/events\/aaaaaa000001\.svg"[^]*class="mm-hero-img" src="img\/events\/aaaaaa000001\.jpg"/);
-  assert.doesNotMatch(strip, /mm-hero-blur/);
+  assert.match(strip, /class="mm-hero-blur" src="img\/events\/aaaaaa000001\.jpg" alt="" loading="lazy"/);
+  assert.doesNotMatch(strip, /mm-tall/, "no known size: the photo decides on load");
+  const tall = cardHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg", width: 1080, height: 1350 } }), { now: NOW, phone: true });
+  assert.match(tall, /class="mm-strip mm-hero mm-hero-photo mm-tall"/, "a 4:5 photo is shown whole");
+  assert.doesNotMatch(cardHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg", width: 1600, height: 900 } }), { now: NOW, phone: true }), /mm-tall/, "a landscape photo keeps cover");
   assert.match(cardHtml(ev({ id: "bbbbbb000002" }), { now: NOW, phone: true, drawn: { card: (e, o) => `<svg id=${o.mode}></svg>` } }), /mm-hero-drawn"><svg id=strip>/);
   assert.doesNotMatch(cardHtml(ev(), { now: NOW, phone: false, art: ART }), /mm-hero|mm-strip/, "no photo in the desktop pop-up");
   const photo = cardHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg", url: "https://cdn.example/p.jpg", credit: "@moonbee" } }), { now: NOW, art: ART, page: true });
@@ -275,7 +280,7 @@ test("renderCard builds an element through the given document and wires it", () 
   const fake = { createElement: () => { const el = { set innerHTML(h) { this.html = h; }, get firstElementChild() { const c = { html: this.html, listeners: [], addEventListener(t) { this.listeners.push(t); } }; made.push(c); return c; } }; return el; } };
   const el = renderCard(ev(), { now: NOW, document: fake });
   assert.match(el.html, /^<article class="mm-card/);
-  assert.deepEqual(el.listeners.sort(), ["click", "error"]);
+  assert.deepEqual(el.listeners.sort(), ["click", "error", "load"]);
   assert.throws(() => renderCard(ev(), { now: NOW }), /needs a document/);
 });
 
