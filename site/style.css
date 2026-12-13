@@ -26,9 +26,9 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-    --canvas: #17211A; --panel: #1F2B22; --ink: #F3EADB; --muted: #C9BDAA; --deep: #B8DFA8;
+    --canvas: #17211A; --panel: #223026; --ink: #F3EADB; --muted: #C9BDAA; --deep: #B8DFA8;
     --accent: #A9D59A; --accent-ink: #142016; --edge: #86B077; --line: #33473A; --foam: #2B3D2F;
-    --pink: #F1C6D2; --pink-edge: #F1C6D2; --peach: #E9C09E; --peach-edge: #E9C09E; --btnfill: #1F2B22;
+    --pink: #F1C6D2; --pink-edge: #F1C6D2; --peach: #E9C09E; --peach-edge: #E9C09E; --btnfill: #223026;
     --brandpin: #8DB57E; --brandpin-edge: #DCEBC9; --focus: #F1A7BA;
     --mf: #CFE3BC;
     --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
