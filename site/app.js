@@ -1373,7 +1373,30 @@
       if (focusIt) $("sheet-close").focus();
       document.body.classList.add("card-open");
       announce("card", { root: body, phone: true, key: key });
+      pinAboveSheet(it);
     }
+  }
+  // The phone sheet's resting top on screen: motion.js sets its peek (--sy) as the card opens, before the slide ends.
+  function sheetRestTop(sh) {
+    var sy = parseFloat(sh.style.getPropertyValue("--sy")) || 0;
+    return sh.parentNode.getBoundingClientRect().bottom - sh.offsetHeight + sy;
+  }
+  // Phone (design wave 2, finding 8): the tapped pin must not end under the card it opens. If the pin's centre is under the
+  // sheet's resting top (or under the chrome), the map eases so the pin sits in the middle of the map left showing. A jump
+  // under calm(); nothing when the pin is already in sight (a card opened from the list lands it there).
+  function pinAboveSheet(it) {
+    if (wide.matches || map.isPre || !it || !it.ll) return;
+    var sh = $("sheet");
+    if (!sh || sh.hidden || !sh.parentNode) return;
+    var sheetTop = sheetRestTop(sh);
+    var cr = map.getContainer().getBoundingClientRect(), visTop = cr.top + (mapPad.top || 0);
+    var rec = live[it.key], y;
+    if (rec && rec.el && rec.el.isConnected) { var b = rec.el.getBoundingClientRect(); y = b.top + b.height / 2; }
+    else y = cr.top + map.project(lngLat(it.ll)).y - 20; // the pin stands on its point
+    if (!isFinite(y) || sheetTop - visTop < 80) return;
+    if (y <= sheetTop - 72 && y >= visTop + 24) return;
+    var d = Math.round(y - (visTop + sheetTop) / 2);
+    if (d) map.panBy([0, d], { duration: calm() ? 0 : 360 });
   }
   var pinOpener = null;
   function refocus(back) {
