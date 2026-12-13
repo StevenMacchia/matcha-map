@@ -2728,7 +2728,8 @@
     themeMeta.setAttribute("content", isDark() ? "#17211A" : "#FBF6EA");
   }
   syncThemeBtn();
-  themeBtn.addEventListener("click", function () {
+  themeBtn.addEventListener("click", function () { if (window.MatchaMotion) window.MatchaMotion.theme(flipTheme); else flipTheme(); }); // motion.js: the View Transition reveal (design A6)
+  function flipTheme() {
     var dark = !isDark();
     if (dark) document.documentElement.setAttribute("data-theme", "dark"); else document.documentElement.removeAttribute("data-theme");
     try { localStorage.setItem("matchamap.theme", dark ? "dark" : "light"); } catch (e) { /* ignore */ }
@@ -2740,7 +2741,7 @@
       map.setStyle(styleUrl(), { diff: false });
       map.once("idle", function () { f.classList.remove("on"); });
     }, 250);
-  });
+  }
 
   // ---------- header Mattie: blink, breathe, glance ----------
   var hdr = $("hdr-mattie");
