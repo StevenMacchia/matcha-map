@@ -130,11 +130,13 @@
 @media (hover: hover){
 .mm-row:is(button, a):hover{transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A);}
 }
-.mm-row:is(button, a).hl{transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A);}
+.mm-row:is(button, a).hl{transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A); background: color-mix(in srgb, var(--accent, #8CBF7A) 9%, var(--panel, #FFFDF7));}
 .mm-row:is(button, a):active{transform: scale(.98);}
 .mm-th{position: relative; flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--mm-t0);}
 .mm-th > img{position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;}
-.mm-th-art{object-position: 66% 60%; transform: scale(1.5); transform-origin: 66% 60%;}
+.mm-row:not(.mm-mini) .mm-th-img{opacity: 0; color: transparent; transition: opacity .16s ease;}
+.mm-row:not(.mm-mini) .mm-th-img.in{opacity: 1;}
+.mm-th-art{object-position: 100% 50%; transform: scale(1.6); transform-origin: 50% 70%;}
 .mm-th-cup{position: absolute; inset: 0; display: grid; place-items: center;}
 .mm-th-cup.mm-t1{background: var(--mm-t1);}
 .mm-th-cup.mm-t2{background: var(--mm-t2);}
@@ -192,9 +194,7 @@
 .mm-th-b{background: transparent; border-radius: 50%; width: 56px; height: 56px;}
 .mm-avatar-row{width: 56px; height: 56px; border-width: 2px;}
 .mm-avatar-row .mm-initial{font-size: 22px;}
-:root[data-theme="dark"] .mm-chip{--mm-cs: #86B077; border-color: var(--mm-cs); box-shadow: 0 2px 0 var(--mm-cs);}
-:root[data-theme="dark"] .mm-chip.mm-t1{--mm-cs: #D79BAE;}
-:root[data-theme="dark"] .mm-chip.mm-t2{--mm-cs: #D4A07A;}
+:root[data-theme="dark"] .mm-chip, :root[data-theme="dark"] .mm-sheet .mm-chip, :root[data-theme="dark"] .mm-compact .mm-chip{border-color: var(--mm-stk); box-shadow: 0 2px 0 var(--mm-stk);}
 :root[data-theme="dark"] .mm-chip.mm-t0{background: #DCEBC9;}
 :root[data-theme="dark"] .mm-chip.mm-t1{background: #F6CFDA;}
 :root[data-theme="dark"] .mm-chip.mm-t2{background: #F4D6BC;}
@@ -246,13 +246,17 @@
 .mm-box-where .mm-box-main .mm-i{width: 1rem; height: 1rem; margin-top: .1875rem; color: var(--focus, #D9667F);}
 .mm-box-where .mm-box-main span{min-width: 0;}
 .mm-box-sub{font-size: var(--t1, .8125rem); font-weight: 600; line-height: 1.35; color: var(--muted, #6B5A4F);}
+.mm-box-sub .mm-dist{white-space: nowrap;}
 .mm-box-none .mm-box-main{font-weight: 700; color: var(--muted, #6B5A4F);}
 .mm-box .mm-note{margin-top: .125rem; font-size: .75rem; font-weight: 600; line-height: 1.35; color: var(--muted, #6B5A4F); font-style: italic;}
 .mm-q{display: flex; flex-direction: column; align-items: flex-start; gap: .125rem; position: relative; padding: .5625rem .875rem .625rem 2rem; border-radius: var(--mm-r); background: var(--mm-soft); min-width: 0;}
 .mm-q::before{content: "“"; position: absolute; left: .625rem; top: .25rem; font-size: 1.875rem; font-weight: 800; line-height: 1; color: var(--pink-edge, #D98CA2);}
 .mm-q-text{font-size: var(--t2, .9375rem); line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%;}
 .mm-compact .mm-q-text{-webkit-line-clamp: 1; line-clamp: 1; font-size: var(--t1, .8125rem);}
-.mm-q-more{align-self: flex-end; font-size: var(--t1, .8125rem); font-weight: 800; line-height: 1.3; color: var(--deep, #3E6B33);}
+.mm-sheet .mm-q{--mm-qbg: color-mix(in srgb, #4B3426 6%, var(--panel, #FFFDF7)); background: var(--mm-qbg);}
+:root[data-theme="dark"] .mm-sheet .mm-q{--mm-qbg: color-mix(in srgb, #FFF8EA 6%, var(--panel, #223026));}
+.mm-q-more{position: absolute; right: .875rem; bottom: .625rem; padding-left: 2.25rem; font-size: var(--t1, .8125rem); font-weight: 700; line-height: calc(var(--t2, .9375rem) * 1.45); white-space: nowrap; color: var(--deep, #3E6B33); text-underline-offset: 2px; background: linear-gradient(to right, transparent, var(--mm-qbg, var(--panel, #FFFDF7)) 2rem);}
+.mm-q-more[hidden]{display: none;}
 .mm-sheet .mm-menu, .mm-compact .mm-menu{gap: .375rem;}
 .mm-sheet .mm-menu .mm-h{font-size: .75rem;}
 .mm-compact .mm-menu .mm-h{position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;}
