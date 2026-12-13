@@ -1373,7 +1373,30 @@
       if (focusIt) $("sheet-close").focus();
       document.body.classList.add("card-open");
       announce("card", { root: body, phone: true, key: key });
+      pinAboveSheet(it);
     }
+  }
+  // The phone sheet's resting top on screen: motion.js sets its peek (--sy) as the card opens, before the slide ends.
+  function sheetRestTop(sh) {
+    var sy = parseFloat(sh.style.getPropertyValue("--sy")) || 0;
+    return sh.parentNode.getBoundingClientRect().bottom - sh.offsetHeight + sy;
+  }
+  // Phone (design wave 2, finding 8): the tapped pin must not end under the card it opens. If the pin's centre is under the
+  // sheet's resting top (or under the chrome), the map eases so the pin sits in the middle of the map left showing. A jump
+  // under calm(); nothing when the pin is already in sight (a card opened from the list lands it there).
+  function pinAboveSheet(it) {
+    if (wide.matches || map.isPre || !it || !it.ll) return;
+    var sh = $("sheet");
+    if (!sh || sh.hidden || !sh.parentNode) return;
+    var sheetTop = sheetRestTop(sh);
+    var cr = map.getContainer().getBoundingClientRect(), visTop = cr.top + (mapPad.top || 0);
+    var rec = live[it.key], y;
+    if (rec && rec.el && rec.el.isConnected) { var b = rec.el.getBoundingClientRect(); y = b.top + b.height / 2; }
+    else y = cr.top + map.project(lngLat(it.ll)).y - 20; // the pin stands on its point
+    if (!isFinite(y) || sheetTop - visTop < 80) return;
+    if (y <= sheetTop - 72 && y >= visTop + 24) return;
+    var d = Math.round(y - (visTop + sheetTop) / 2);
+    if (d) map.panBy([0, d], { duration: calm() ? 0 : 360 });
   }
   var pinOpener = null;
   function refocus(back) {
@@ -1531,8 +1554,9 @@
     var sv = 0;
     list.forEach(function (it) { if (it.serves) sv++; });
     var core = list.length - sv, out = [];
-    if (core) out.push(core + " matcha shop" + (core === 1 ? "" : "s"));
-    if (sv) out.push(sv + " with matcha on the menu");
+    // one line in the 380 px desktop column (design wave 2, finding 28: "… with matcha on the menu" left "menu" alone)
+    if (core) out.push(core + " shop" + (core === 1 ? "" : "s"));
+    if (sv) out.push(sv + " café" + (sv === 1 ? "" : "s") + " with matcha");
     return out.join(" · ");
   }
 
@@ -1991,7 +2015,10 @@
     var unplacedN = up.length - placed.length;
     // One line, count first like the shops heading ("254 pop-ups · 344 dates"); the ones without a place on a quiet second
     // line of their own, so the heading never wraps in a narrow pane (the 800 px fixture in tools/map-gate.js).
-    if (up.length) html += "<li class=\"head pophead\"><span class=\"hd1\">" + up.length + " pop-up" + (up.length === 1 ? "" : "s") + (datesNote ? "<span class=\"n-q\"> · " + dates + " dates</span>" : "") + "</span></li>" + (unplacedN ? "<li class=\"headsub\">" + unplacedN + " without a place yet</li>" : "") + rowsHTML(placed);
+    // On a phone the grip says both (design wave 2, finding 7: the count once before row 1), so the heading is desktop only.
+    listUnplaced = unplacedN;
+    if (up.length && !wide.matches) html += rowsHTML(placed);
+    else if (up.length) html += "<li class=\"head pophead\"><span class=\"hd1\">" + up.length + " pop-up" + (up.length === 1 ? "" : "s") + (datesNote ? "<span class=\"n-q\"> · " + dates + " dates</span>" : "") + "</span></li>" + (unplacedN ? "<li class=\"headsub\">" + unplacedN + " without a place yet</li>" : "") + rowsHTML(placed);
     order.forEach(function (k) {
       var g = groups[k], open = !!apOpen[k], city = g[0].data.city || "this city";
       html += "<li class=\"apgroup\"><button type=\"button\" class=\"aprow\" data-ap-open=\"" + esc(k) + "\" aria-expanded=\"" + open + "\"><span class=\"apl\">" + (placed.length ? g.length + " more" : g.length + " pop-up" + (g.length === 1 ? "" : "s")) + " in " + esc(city) + "</span><span class=\"apq\">place not posted yet</span></button></li>" + (open ? rowsHTML(g, true) : "");
@@ -2078,30 +2105,46 @@
   }
   var NEXT_RANGE = { today: ["weekend", "See this weekend"], tomorrow: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
   var RANGE_WORDS = { today: "today", tomorrow: "tomorrow", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
-  // The count on the phone list's grip: verdict first, a few words.
+  // The count on the phone list's grip: verdict first, a few words. Its second line (#list-sub) says how many have no place
+  // yet, or, with none, that shops are faded on a date; both go in the grip's name, since the phone list has no heading.
+  var listUnplaced = 0;
+  function syncListSub() {
+    var sub = $("list-sub"), g = $("list-grip"), c = $("list-count");
+    if (!sub || !g || !c) return;
+    var dt = !!state.day || state.chip !== "any";
+    var txt = listUnplaced && !document.body.classList.contains("list-none") ? listUnplaced + " without a place yet" : dt && typeof shopsOn !== "undefined" && shopsOn ? "Shops are faded while a date is on" : "";
+    if (sub.textContent !== txt) sub.textContent = txt;
+    sub.hidden = !txt;
+    g.setAttribute("aria-label", c.textContent + (txt ? ". " + txt : ""));
+  }
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
-    el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : "Nothing here yet";
+    // with the map's empty card up (nothing at all in view) the peek gives the nearest place instead of repeating the card
+    // (design wave 2, finding 27)
+    el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : nearestWords ? "Nearest: " + nearestWords : "Nothing here yet";
     // ux/1206: a jump of more than 2 rolls the number (old digits slide up, new slide in); the old one is CSS-only, so the text stays exact
     if (n && lastListN && Math.abs(n - lastListN) > 2 && !calm()) el.innerHTML = "<span class=\"lc-n\" data-old=\"" + (+lastListN) + "\">" + (+n) + "</span>" + esc(el.textContent.slice(String(n).length));
     lastListN = n;
     document.body.classList.toggle("list-none", !n && !past && !others);
+    if (!n) listUnplaced = 0;
+    syncListSub();
   }
-  var nearestKey = "", lastListN = 0;
+  var nearestKey = "", nearestWords = "", lastListN = 0;
   function rangeWords() { return !dated() ? "" : state.day ? " on this day" : " " + (RANGE_WORDS[state.chip] || "on these dates"); }
   function placeWord(it) { var d = it.data || {}; return d.city || d.home_city || it.name || "a pop-up"; }
   function emptyCopy(near, vis) {
     var words = rangeWords();
     var next = dated() ? ((!state.day && NEXT_RANGE[state.chip]) || ["any", "See any date"]) : null;
     var line = (!dated() && near ? "Nothing here yet." : (near ? "Nothing near here" : "Nothing") + words + "."), nb = $("empty-near");
-    nearestKey = "";
+    nearestKey = ""; nearestWords = "";
     if (near) {
       var ref = refPoint(), best = null, bd = Infinity;
       // the nearest thing of any kind: a pop-up, a shop or a brand
       vis.concat(visibleShops(), visibleBrands()).forEach(function (it) { if (!it || !it.ll || (it.data && it.data.status === "past")) return; var d = miles(ref, it.ll); if (d < bd) { bd = d; best = it; } });
       if (best) {
         nearestKey = best.key;
-        line += " Nearest: " + placeWord(best) + ", " + distStr(bd) + ".";
+        nearestWords = placeWord(best) + ", " + distStr(bd);
+        line += " Nearest: " + nearestWords + ".";
       }
     }
     var f = $("empty-feed");
@@ -2139,6 +2182,18 @@
     var b = ev.target.closest("button[data-key]");
     if (b) flyTo(b.getAttribute("data-key"));
   });
+  // The city and country links under the list (index.html's .home-index, written by the page generator) fold into one
+  // closed "Browse cities" disclosure (design wave 2, finding 26): under the empty card on desktop they ran past the fold
+  // as 80+ underlined links, a sitemap. Every link stays in the page, so crawlers and screen readers still have them.
+  (function foldCities() {
+    var nav = document.querySelector(".home-index");
+    if (!nav || nav.querySelector(".hix-more")) return;
+    var d = document.createElement("details"), s = document.createElement("summary");
+    d.className = "hix-more"; s.className = "hix-sum"; s.textContent = "Browse cities";
+    d.appendChild(s);
+    while (nav.firstChild) d.appendChild(nav.firstChild);
+    nav.appendChild(d);
+  })();
   var moveT;
   // a move that started inside the 80 ms (the opening's settle after its jump, a fly after a tap) ends in a moveend of its
   // own: the list waits for that one instead of being built twice
@@ -2177,7 +2232,7 @@
     // a date chip on: shops (no dates) fade so the dated pop-ups read first, and the peek says so (UX audit 2026-12-10, item 2)
     var dt = !!state.day || state.chip !== "any";
     document.documentElement.classList.toggle("mm-dated", dt);
-    var sub = $("list-sub"); if (sub) sub.hidden = !(dt && typeof shopsOn !== "undefined" && shopsOn);
+    syncListSub();
     // a chosen date in view: the row scrolls sideways on a phone (not for Any date, the default, so Today and Weekend stay in sight)
     var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]");
     if (moreBtn) {
@@ -2356,11 +2411,11 @@
     t.textContent = v === "list" ? "Map" : "List";
     t.setAttribute("aria-pressed", String(v === "list"));
     if (v === "map") setTimeout(function () { map.resize(); }, 0);
-    else renderList(true);
+    else { renderList(true); hideAlerts(true); } // the alerts row never floats over the list (finding 6); offered again next visit
   }
   $("view-toggle").addEventListener("click", function () { setView(state.view === "list" ? "map" : "list", "user"); });
   $("list-grip").addEventListener("click", function () { if (!wide.matches) setView(state.view === "list" ? "map" : "list", "user"); });
-  wide.addEventListener("change", function () { closeCard(true); setView("map"); });
+  wide.addEventListener("change", function () { closeCard(true); setView("map"); renderList(false); }); // the list heading is desktop only
 
   // Status line with Mattie looking surprised (sweat drop), for errors and denied location.
   // N7: one clear next action on each note (act = [label, fn]), and a close button.
@@ -2450,7 +2505,7 @@
     navigator.geolocation.getCurrentPosition(function (pos) {
       note.hidden = true;
       clearYou();
-      $("zip").value = "";
+      $("zip").value = ""; $("zip").removeAttribute("title");
       var el = placeYou([pos.coords.latitude, pos.coords.longitude], false);
       $("near").setAttribute("aria-pressed", "true");
       if (state.view === "list") setView("map");
@@ -2488,14 +2543,33 @@
     closeCard(true);
     clearYou();
     state.zip = zip;
-    $("zip").value = label;
+    $("zip").value = fieldWord(label);
+    $("zip").title = label;
     var el = placeYou([c[0], c[1]], true);
     cityFeed(label);
     if (zip) { try { localStorage.setItem(ZIP_KEY, zip); } catch (e) { /* ignore */ } }
     if (state.view === "list") setView("map");
     var opts = { center: lngLat(state.userLoc), zoom: isFinite(zoom) && zoom ? zoom : 10 };
+    if (!quiet && !(isFinite(zoom) && zoom) && how !== "page") opts = landFrame(c) || opts;
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
     else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); alertsSoon(cityNear(state.userLoc)); }, true);
+  }
+  // A typed zip or city (or ?q=) frames its pop-ups (design wave 2, finding 24): zoom 10 left the seven NYC pop-ups in a
+  // 120 by 200 px patch of a 1440 map. The 8 nearest upcoming placed pop-ups within 15 mi and the landing point are fitted,
+  // zoom 10 to 13; fewer than 2 nearby, zoom 11 on the point. Never on a return visit (quiet), a city page's link ("page")
+  // or a set zoom: those keep their view.
+  function landFrame(c) {
+    var near = visibleEvents(false).filter(function (it) { return it.data.status !== "past" && it.ll; })
+      .map(function (it) { return { ll: it.ll, d: miles(c, it.ll) }; })
+      .filter(function (x) { return x.d <= 15; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 8);
+    if (near.length < 2) return { center: lngLat(c), zoom: 11 };
+    var b = new maplibregl.LngLatBounds(lngLat(c), lngLat(c));
+    near.forEach(function (x) { b.extend(lngLat(x.ll)); });
+    var side = wide.matches ? 80 : 40, cam = null;
+    // the map's own padding (the chrome on top, the list peek below) is added to this by cameraForBounds
+    try { cam = map.cameraForBounds(b, { padding: { top: wide.matches ? 80 : 56, bottom: wide.matches ? 80 : 24, left: side, right: side } }); } catch (e) { cam = null; }
+    if (!cam || !cam.center || !isFinite(cam.zoom)) return null;
+    return { center: cam.center, zoom: Math.max(10, Math.min(13, cam.zoom)) };
   }
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
@@ -2521,7 +2595,7 @@
         if (!quiet) zipError("Hmm, that zip is shy"); else { try { localStorage.removeItem(ZIP_KEY); } catch (e) { /* ignore */ } }
         return;
       }
-      var town = cityNear(c);
+      var town = cityNear(c, zip);
       landAt(c, (town ? town[0] + ", " + town[1] + " " : "") + zip, zip, quiet, "zip", zoom);
     }).catch(function () { if (!quiet) zipError("Zip list did not load"); });
   }
@@ -2599,13 +2673,39 @@
     $("zip-clear").hidden = !state.userLoc;
     if (!state.userLoc) $("near").setAttribute("aria-pressed", "false");
   }
-  $("zip-clear").addEventListener("click", function () { clearYou(); $("zip").value = ""; renderList(true); $("zip").focus(); });
-  // The listed city nearest a point, within 30 miles (CITY_LIST is biggest first, so a near tie goes to the bigger city).
-  function cityNear(ll) {
-    var list = window.CITY_LIST || [], best = null, bd = 30;
-    for (var i = 0; i < list.length; i++) { var d = miles(ll, [list[i][2], list[i][3]]); if (d < bd - 2) { bd = d; best = list[i]; } }
-    return best;
+  $("zip-clear").addEventListener("click", function () { clearYou(); $("zip").value = ""; $("zip").removeAttribute("title"); renderList(true); $("zip").focus(); });
+  // The listed city a point belongs to, within 30 miles (design wave 2, finding 9). Nearest centre alone named 10001 (a
+  // centroid rounded into the Hudson) "Union City, NJ": a zip keeps to its own state (the first three digits, USPS ranges),
+  // and distance is weighed by size, dist / (1 + log10(pop)), so a big city's edge beats a small town's middle.
+  var ZIP3 = [[5, "NY"], [6, ""], [10, "MA"], [28, "RI"], [30, "NH"], [39, "ME"], [50, "VT"], [55, "MA"], [56, "VT"], [60, "CT"], [70, "NJ"], [90, ""],
+    [100, "NY"], [150, "PA"], [197, "DE"], [200, "DC"], [201, "VA"], [202, "DC"], [206, "MD"], [220, "VA"], [247, "WV"], [270, "NC"], [290, "SC"],
+    [300, "GA"], [320, "FL"], [340, ""], [342, "FL"], [350, "AL"], [370, "TN"], [386, "MS"], [398, "GA"], [400, "KY"], [430, "OH"], [460, "IN"], [480, "MI"],
+    [500, "IA"], [530, "WI"], [550, "MN"], [569, "DC"], [570, "SD"], [580, "ND"], [590, "MT"], [600, "IL"], [630, "MO"], [660, "KS"], [680, "NE"],
+    [700, "LA"], [716, "AR"], [730, "OK"], [733, "TX"], [734, "OK"], [750, "TX"], [800, "CO"], [820, "WY"], [832, "ID"], [840, "UT"], [850, "AZ"],
+    [870, "NM"], [885, "TX"], [889, "NV"], [900, "CA"], [962, ""], [967, "HI"], [969, ""], [970, "OR"], [980, "WA"], [995, "AK"]];
+  function zipState(zip) {
+    var p = /^\d{5}$/.test(zip || "") ? +zip.slice(0, 3) : -1, st = "";
+    for (var i = 0; i < ZIP3.length && ZIP3[i][0] <= p; i++) st = ZIP3[i][1];
+    return st;
   }
+  function cityNear(ll, zip) {
+    var list = window.CITY_LIST || [], st = zipState(zip);
+    var pick = function (only) {
+      var best = null, bs = Infinity;
+      for (var i = 0; i < list.length; i++) {
+        if (only && list[i][1] !== only) continue;
+        var d = miles(ll, [list[i][2], list[i][3]]);
+        if (d >= 30) continue;
+        var s = d / (1 + Math.log10(Math.max(1, +list[i][4] || 1)));
+        if (s < bs) { bs = s; best = list[i]; }
+      }
+      return best;
+    };
+    return (st && pick(st)) || pick("");
+  }
+  // The search field shows the town alone ("New York"): at 390 px the field has room for about nine letters beside its
+  // buttons. The whole label ("New York, NY 10001") is its title and the Show menu's "Next visit" line.
+  function fieldWord(label) { return String(label || "").replace(/\s+\d{5}$/, "").replace(/,\s*[A-Z]{2}$/, "") || String(label || ""); }
 
   // ---------- show: which kinds and categories ----------
   var showBtn = $("show-btn"), showPop = $("show-pop");
@@ -2797,7 +2897,7 @@
 
   // ---------- opening moment (N7) ----------
   // First visit in a session: the map settles in (a fade and a slight zoom), Mattie hops into his disc and the pins drop
-  // in a wave from the centre out, with one puff of petals. About 1.5 s from the first map
+  // in a wave from the centre out, with one puff of petals. About 1.1 s (at most 1.5 s) from the first map
   // frame; any tap, key or wheel skips it; sessionStorage keeps it from replaying. Repeat visits and calm mode: a fade.
   var SEEN = "matchamap.opened", rootEl = document.documentElement;
   var firstVisit = params.get("intro") === "1";
@@ -2836,6 +2936,9 @@
       var m = hdr.getBoundingClientRect();
       if (window.MatchaFX && m.width) window.MatchaFX.burst(m.left + m.width / 2, m.top + m.height / 2, { n: 9, kind: "petal", spread: 1 });
     }, 420));
+    // motion.js says when the last pin has risen (mm:intro-settled, about 1.1 s; design wave 2, finding 17): the opening
+    // ends there. The 1.5 s timer stays as the failsafe for a page without motion.js or a pin that never rises.
+    document.addEventListener("mm:intro-settled", endIntro, { once: true });
     introTimers.push(setTimeout(endIntro, 1500));
   }
   // The opening starts on the map's first full frame, or 1.2 s after the map is made whatever happens (makeMap).
@@ -3146,14 +3249,24 @@
   // ---------- weekend tour (rung 35) ----------
   // This weekend's placed pop-ups near you (within 60 miles of your place, else in view), one at a time, in time order,
   // with Back and Next. Each step is the usual glide and card; calm mode jumps.
-  var tour = null, tourBtn = null, tourBar = null;
-  function tourList() {
+  // A tour is a city's weekend (design wave 2, finding 15): offered from zoom 9 (a continent-wide "Weekend tour 72" was
+  // offered at zoom 2), and at most TOUR_MAX stops, the nearest ones, still in time order. tourAll() is the whole count.
+  var tour = null, tourBtn = null, tourBar = null, TOUR_Z = 9, TOUR_MAX = 12;
+  function tourAll() {
     var b = map.getBounds();
     return state.events.filter(function (it) {
       var e = it.data;
       if (it.past || it.approx || e.status === "cancelled" || !passesShow(e) || !(matchesChip(e, "weekend") || matchesChip(e, "sat") || matchesChip(e, "sun"))) return false;
       return state.userLoc ? miles(state.userLoc, it.ll) < 60 : b.contains(lngLat(it.ll));
-    }).sort(function (a, c) { return a.data.start < c.data.start ? -1 : 1; }).map(function (it) { return it.key; });
+    });
+  }
+  function tourList(all) {
+    all = all || tourAll();
+    if (all.length > TOUR_MAX) {
+      var ref = refPoint();
+      all = all.map(function (it) { return { it: it, d: miles(ref, it.ll) }; }).sort(function (a, c) { return a.d - c.d; }).slice(0, TOUR_MAX).map(function (x) { return x.it; });
+    }
+    return all.sort(function (a, c) { return a.data.start < c.data.start ? -1 : 1; }).map(function (it) { return it.key; });
   }
   function syncTour() {
     if (!tourBtn) {
@@ -3165,10 +3278,10 @@
       $("map-panel").appendChild(tourBtn);
     }
     if (tour) { tourBtn.hidden = true; return; }
-    var n = map.getZoom() >= LOW_Z ? tourList().length : 0;
+    var n = map.getZoom() >= Math.max(LOW_Z, TOUR_Z) ? tourAll().length : 0, stops = Math.min(n, TOUR_MAX);
     tourBtn.hidden = n < 2;
-    tourBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.5v13l10-6.5z\"/></svg>Weekend tour <span class=\"tn\">" + n + "</span>";
-    tourBtn.setAttribute("aria-label", "Weekend tour, " + n + " pop-ups this weekend");
+    tourBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.5v13l10-6.5z\"/></svg>Weekend tour" + (n > TOUR_MAX ? "" : " <span class=\"tn\">" + (+n) + "</span>");
+    tourBtn.setAttribute("aria-label", n > TOUR_MAX ? "Weekend tour, the " + stops + " nearest pop-ups this weekend" : "Weekend tour, " + n + " pop-ups this weekend");
   }
   map.on("moveend", function () { if (!tour) syncTour(); });
   function startTour() { startTourWith(tourList(), false); }
@@ -3591,7 +3704,7 @@
   function alertsSeen() { try { return !!localStorage.getItem(ALERTS_KEY); } catch (e) { return true; } }
   function citySlug(c) { return c[1] === "DC" ? "washington-dc" : String(c[0]).toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(c[1]).toLowerCase(); }
   function alertsSoon(town) {
-    if (alertsUp || alertsSeen() || !lastListN) return;
+    if (alertsUp || alertsDone || alertsSeen() || !lastListN) return;
     var tries = 0;
     (function wait() {
       if (alertsUp || alertsSeen()) return;
@@ -3602,14 +3715,30 @@
       showAlerts(town);
     })();
   }
-  function hideAlerts() {
+  // The 12 s count runs only while the row can be seen (design wave 2, finding 16): the near strip hides it on a phone,
+  // and a card, the list or another nudge covers it. The device is marked on its first visible frame, not when it is made.
+  var ALERTS_LIFE = 12000, ALERTS_TICK = 250, alertsDone = false;
+  function alertsVisible() {
+    return !document.hidden && state.view !== "list" && !document.body.classList.contains("card-open") &&
+      !(!wide.matches && document.querySelector(".mm-nearstrip")) && !document.querySelector(".mm-follow, .pwa-bar, #sheet:not([hidden]), dialog[open]");
+  }
+  function alertsTick() {
     var el = alertsUp; if (!el) return;
-    clearTimeout(el._t); alertsUp = null;
+    if (!alertsVisible()) return;
+    if (!el._seen) { el._seen = true; try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } }
+    el._left -= ALERTS_TICK;
+    if (el._left <= 0) hideAlerts();
+  }
+  // again: the list opened over it (finding 6), so it goes for this visit and the device is offered it next visit
+  function hideAlerts(again) {
+    var el = alertsUp; if (!el) return;
+    clearInterval(el._t); alertsUp = null; alertsDone = true;
+    if (again === true) { try { localStorage.removeItem(ALERTS_KEY); } catch (e) { /* ignore */ } }
     el.classList.add("out");
     setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
   }
   function showAlerts(town) {
-    try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { return; }
+    try { localStorage.getItem(ALERTS_KEY); } catch (e) { return; } // no storage: never shown, as before
     var href = "/alerts/" + (town ? "?city=" + encodeURIComponent(citySlug(town)) : "");
     var el = document.createElement("div");
     el.className = "mm-alnudge";
@@ -3622,10 +3751,28 @@
     placeFollow(el);
     alertsUp = el;
     el.querySelector(".an-go").addEventListener("click", function () { metric("alerts_nudge_tap"); });
-    el.querySelector(".an-x").addEventListener("click", hideAlerts);
-    el._t = setTimeout(hideAlerts, 12000);
+    el.querySelector(".an-go").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } });
+    el.querySelector(".an-x").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } hideAlerts(); });
+    el._left = ALERTS_LIFE; el._seen = false;
+    el._t = setInterval(alertsTick, ALERTS_TICK);
+    alertsTick();
   }
 
-  // Exposed for tests only.
-  window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
+  // The open card's box in viewport px, or null with no card open (design wave 2, finding 34; pins.js fades the pop-up pins
+  // under it). Desktop: the MapLibre popup's rect. Phone: the sheet at its resting snap (peek or full), not mid-slide.
+  function popRect() {
+    if (!openKey) return null;
+    if (popup) {
+      var pe = popup.getElement();
+      if (!pe || !pe.isConnected) return null;
+      var r = pe.getBoundingClientRect();
+      return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height };
+    }
+    var sh = $("sheet");
+    if (!sh || sh.hidden || !sh.parentNode) return null;
+    var pr = sh.parentNode.getBoundingClientRect(), top = sheetRestTop(sh), sr = sh.getBoundingClientRect();
+    return { top: top, right: sr.right, bottom: pr.bottom, left: sr.left, width: sr.width, height: Math.max(0, pr.bottom - top) };
+  }
+  // Exposed for tests, and popRect for pins.js.
+  window.__matcha = { popRect: popRect, v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
 })();

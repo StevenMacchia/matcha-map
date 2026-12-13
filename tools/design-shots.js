@@ -2,7 +2,15 @@
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import net from "node:net"; import { spawn } from "node:child_process";
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg("--out", "qa/design/2026-11-23"), ONLY = arg("--only"), SIZES = (arg("--sizes", "390x844,1440x900")).split(",").map((s) => s.split("x").map(Number)), THEMES = arg("--themes", "light,dark").split(",");
-const EV = "ea06c1e9874b", BR = "heyteausa";
+// The card, promote and share screens need a live pop-up: the first upcoming placed one in data/events-cards.json (soonest
+// first) that has its /e/ page. A fixed id went past and "card" rendered the home screen (design wave 2).
+const EV = (() => {
+  const j = JSON.parse(fs.readFileSync("site/data/events-cards.json", "utf8")), now = Date.now();
+  const ok = (e) => e && e.id && e.status !== "past" && e.status !== "cancelled" && !e.approx && isFinite(e.lat) && isFinite(e.lng) && Date.parse(e.end || e.start) >= now && fs.existsSync(`site/e/${e.id}/index.html`);
+  const up = (j.events || []).filter(ok).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  if (!up.length) throw new Error("design-shots: no upcoming placed pop-up with an /e/ page in site/data/events-cards.json");
+  return up[0].id;
+})();
 const brand = fs.readdirSync("site/brand")[1];
 const SCREENS = [["home", "/?motion=reduce"], ["card", `/?event=${EV}&motion=reduce`], ["brand", `/brand/${brand}/`], ["promote", `/promote/?event=${EV}`], ["claim", "/claim/"], ["share", `/e/${EV}/`], ["add", "/add/"]];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -116,11 +116,12 @@ test("serves: the Show switch sits under Matcha places, is on by default (the 20
 test("serves: the Shops heading counts both kinds in plain words", () => {
   const w = run({}).words;
   const S = (n, sv) => Array.from({ length: n }, (_, k) => ({ serves: k < sv }));
-  assert.equal(w(S(5, 2)), "3 matcha shops · 2 with matcha on the menu");
-  assert.equal(w(S(2, 1)), "1 matcha shop · 1 with matcha on the menu");
-  assert.equal(w(S(4, 0)), "4 matcha shops");
-  assert.equal(w(S(1, 0)), "1 matcha shop");
-  assert.equal(w(S(3, 3)), "3 with matcha on the menu");
+  // one line in the desktop column (design wave 2, finding 28)
+  assert.equal(w(S(5, 2)), "3 shops · 2 cafés with matcha");
+  assert.equal(w(S(2, 1)), "1 shop · 1 café with matcha");
+  assert.equal(w(S(4, 0)), "4 shops");
+  assert.equal(w(S(1, 0)), "1 shop");
+  assert.equal(w(S(3, 3)), "3 cafés with matcha");
   assert.equal(w([]), "");
   assert.match(APP, /headHTML\(shopsWords\(shopsIn\), 0, "shophead"\)/);
   for (const bad of ["iiawak", "u" + "wu", "etuc", "lrig"].map((x) => [...x].reverse().join(""))) assert.doesNotMatch(block() + HTML, new RegExp("\\b" + bad, "i"));
