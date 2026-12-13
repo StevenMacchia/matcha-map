@@ -2182,6 +2182,18 @@
     var b = ev.target.closest("button[data-key]");
     if (b) flyTo(b.getAttribute("data-key"));
   });
+  // The city and country links under the list (index.html's .home-index, written by the page generator) fold into one
+  // closed "Browse cities" disclosure (design wave 2, finding 26): under the empty card on desktop they ran past the fold
+  // as 80+ underlined links, a sitemap. Every link stays in the page, so crawlers and screen readers still have them.
+  (function foldCities() {
+    var nav = document.querySelector(".home-index");
+    if (!nav || nav.querySelector(".hix-more")) return;
+    var d = document.createElement("details"), s = document.createElement("summary");
+    d.className = "hix-more"; s.className = "hix-sum"; s.textContent = "Browse cities";
+    d.appendChild(s);
+    while (nav.firstChild) d.appendChild(nav.firstChild);
+    nav.appendChild(d);
+  })();
   var moveT;
   // a move that started inside the 80 ms (the opening's settle after its jump, a fly after a tap) ends in a moveend of its
   // own: the list waits for that one instead of being built twice
