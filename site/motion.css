@@ -218,3 +218,78 @@
 .tour-bar.nudge .tb-at { animation: nudge .3s var(--out); }
 @keyframes nudge { from { transform: translateY(6px); opacity: .3; } to { transform: none; opacity: 1; } }
 .card .act.share.done svg { animation: nudge .3s var(--out); }
+
+/* ---------- design round, 2026-12-13 (lane A: the in-between motion; audit A1 to A11) ----------
+   Rules kept: transform and opacity only, no overshoot on chrome (the one bounce is Mattie's, and the cast's drop),
+   nothing new before the map's first frame, and under html.rm each of these is gone or an opacity fade. */
+
+/* A5: calm mode keeps the opacity fades the house rule allows. style.css's blanket .rm * rule switches every animation
+   off with !important; these selectors are more specific, so they win, and they only ever move opacity. */
+.rm .sheet:not([hidden]), .rm .toasts .note:not([hidden]), .rm .mm-alnudge:not(.out), .rm .show-pop.pop-in,
+.rm .mapempty, .rm .list .mm-row, .rm .list .row { animation: mm-fade .18s ease both !important; }
+@keyframes mm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* A1: the phone list sheet follows the finger from its grip row (motion.js); the grip row takes no browser pan */
+@media (max-width: 899px) { .grip-row { touch-action: none; } }
+
+/* A2: the list row and its pin find each other: .hl (hover or focus) and .is-sel (the open card) are set by motion.js;
+   their looks live with the row (cards.css) and the pin (pins.css). */
+
+/* A3: a filter change cross-fades the list (a View Transition scoped to #list, so the map and the chrome stay live),
+   and the count rolls in 180 ms with no spring. */
+::view-transition { pointer-events: none; }
+html.vt-list { view-transition-name: none; }
+html.vt-list #list { view-transition-name: mm-list; }
+html.vt-list::view-transition-group(mm-list) { animation-duration: .22s; animation-timing-function: var(--out); }
+html.vt-list::view-transition-old(mm-list) { animation: mm-vt-out .12s var(--in) both; }
+html.vt-list::view-transition-new(mm-list) { animation: mm-vt-in .22s var(--out) both; }
+@keyframes mm-vt-out { to { opacity: 0; } }
+@keyframes mm-vt-in { from { opacity: 0; transform: translateY(6px); } }
+html.vt-list .list .row-in { animation: none; } /* the cross-fade is the entrance; no stagger on top of it */
+.lc-n { animation: mm-lc-in .18s var(--out) both; }
+.lc-n::before { animation: mm-lc-out .18s var(--in) both; } /* rides the new number's lift, so it leaves 6 px up */
+@keyframes mm-lc-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mm-lc-out { from { transform: translateY(-6px); opacity: 1; } to { transform: translateY(-6px); opacity: 0; } }
+
+/* A4 and A10: the opening goes stage, then cast, then UI. The map fades in shorter and calmer; the empty card, the toasts,
+   the tour pill and the alerts nudge wait until the map is showing (open-go) and then rise 8 px in 240 ms. The hold is
+   filter: opacity() and `translate`, two properties their own entrance animations never touch (an opacity hold would be
+   undone by those animations, and Chrome does not transition a value an animation holds), so nothing replays after it. motion.js lifts the hold after 2.6 s
+   if the opening never starts (mo-free), the same failsafe the map has. */
+:root.opening:not(.open-go) #map { transform: scale(.96); }
+:root.open-go #map { transition: opacity .45s ease, transform .7s var(--out); }
+html.opening:not(.open-go):not(.mo-free) :is(.mapempty, .toasts, .tour-btn, .mm-alnudge) { filter: opacity(0); translate: 0 8px; }
+html.opening.open-go :is(.mapempty, .toasts, .tour-btn, .mm-alnudge) { transition: filter .24s var(--out) .45s, translate .24s var(--out) .45s; }
+
+/* A8: a pin answers the finger at once (the face squeezes in 80 ms), then lets go into its resting or selected scale */
+.mk .pn { transition: transform .3s var(--soft); }
+.mk:active .pn { transform: scale(.9); transition: transform .08s ease; }
+
+/* A7: on a phone the card's pinned row lands last, and Directions settles once after it */
+.sheet .mm-card.enter .mm-dock { animation: cin .3s var(--out) .18s both; }
+.sheet .mm-card.enter .mm-dock .mm-act-go { animation: mm-dock-go .26s var(--out) .26s both; }
+@keyframes mm-dock-go { from { transform: scale(.96); } to { transform: none; } }
+
+/* A11: the chip ink glides on the house ease, no overshoot; in calm mode it jumps and fades in (motion.js) */
+.chip-ink { transition: transform .32s var(--out), width .32s var(--out), background-color .2s ease, opacity .2s ease; }
+
+/* A9: a landing marks the spot. Chasen drops into the you-are-here marker after a search flight (motion.js .wait/.landed),
+   and the ping is one calm ring in the house green instead of two dark ones. */
+.you.ping .ring { border-color: color-mix(in srgb, var(--accent) 50%, transparent); animation: mm-you-ring .9s var(--out) 1; }
+.you.ping .ring.r2 { animation: none; }
+@keyframes mm-you-ring { from { transform: scale(.3); opacity: .6; } to { transform: scale(2.2); opacity: 0; } }
+.you.wait .you-chasen { opacity: 0; }
+.you.landed .you-chasen { transform-origin: 50% 100%; animation: mm-you-drop .62s cubic-bezier(.3, .7, .4, 1) both; }
+@keyframes mm-you-drop {
+  0% { transform: translateX(-50%) translateY(-44px) scale(.86); opacity: 0; }
+  42% { transform: translateX(-50%) scale(1.14, .84); opacity: 1; }
+  64% { transform: translateX(-50%) translateY(-7px) scale(.95, 1.06); }
+  84% { transform: translateX(-50%) scale(1.03, .97); }
+  100% { transform: translateX(-50%); opacity: 1; }
+}
+
+/* A6: the theme switch is a View Transition, the new theme revealed in a circle from the theme disc (motion.js animates
+   the clip); in calm mode a 200 ms cross-fade. Without the API the switch is as before (#mapfade covers the map reload). */
+html.vt-theme::view-transition-old(root), html.vt-theme::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.vt-theme::view-transition-new(root) { z-index: 2; }
+html.vt-fade::view-transition-old(root), html.vt-fade::view-transition-new(root) { animation-duration: .2s; }
