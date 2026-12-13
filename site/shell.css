@@ -194,13 +194,20 @@ html.open-go #map { opacity: 1; transform: none; transition: opacity .7s ease, t
 html.fadein.open-go #map { transition: opacity .3s ease; }
 /* The header, the chips and the list line stay as they first painted (they paint before the scripts run: theme.js); the
    opening is the map settling in, Mattie hopping into his disc and the pins dropping in (speed pass, 2026-11-29). */
-html.opening:not(.open-go) .mark-btn .mark { opacity: 0; transform: translateY(30px) scale(.3); }
-html.open-go .mark-btn .mark { transition: opacity .38s ease .14s, transform .62s var(--spring) .14s; }
+/* Mattie is drawn inline in the disc (index.html), so the disc is never empty; the opening is one small hop in place (wave 2 #18). */
+html.opening.open-go .mark-btn .mark { transform-origin: 50% 100%; animation: mm-hop .38s var(--spring) .14s both; }
+@keyframes mm-hop { 45% { transform: translateY(-7px); } 100% { transform: none; } }
 /* a skipped opening lands at once; a stuck one (a script error) shows everything after 2.6 s */
 html.open-skip *, html.open-skip *::before { transition: none !important; }
 html.open-skip .mk-in { animation: none !important; }
-html.opening:not(.open-go) #map, html.opening:not(.open-go) .mark-btn .mark,
+html.opening:not(.open-go) #map,
 html.fadein:not(.open-go) #map { animation: mm-show 0s 2.6s forwards; }
+/* Wide screens: while the map is still coming, its panel is a soft cream-to-mint wash, not blank cream (wave 2 #33). */
+@media (min-width: 900px) { html.opening:not(.open-go) .map-panel { background: radial-gradient(ellipse at 50% 45%, var(--canvas) 30%, color-mix(in srgb, var(--accent) 12%, var(--canvas))); } }
+/* Loader: the inline Mattie stands in until the chasen is drawn, and the card waits 0.3 s so fast loads never see it (wave 2 #19). */
+.loading { animation: fade .25s ease .3s both; }
+.load-m { display: block; width: 44px; height: 44px; margin: 2px 0 4px; }
+.load-chasen:empty, .load-chasen:not(:empty) + .load-m { display: none; }
 @keyframes mm-show { to { opacity: 1; transform: none; } }
 .rm.fadein.open-go #map { transition: opacity .3s ease !important; }
 
