@@ -2395,7 +2395,7 @@
     t.textContent = v === "list" ? "Map" : "List";
     t.setAttribute("aria-pressed", String(v === "list"));
     if (v === "map") setTimeout(function () { map.resize(); }, 0);
-    else renderList(true);
+    else { renderList(true); hideAlerts(true); } // the alerts row never floats over the list (finding 6); offered again next visit
   }
   $("view-toggle").addEventListener("click", function () { setView(state.view === "list" ? "map" : "list", "user"); });
   $("list-grip").addEventListener("click", function () { if (!wide.matches) setView(state.view === "list" ? "map" : "list", "user"); });
