@@ -1458,6 +1458,11 @@
     "lng": -117.953229,
     "source": "nominatim"
   },
+  "1388 kildaire farm rd cary nc 27511": {
+    "lat": 35.759173,
+    "lng": -78.783817,
+    "source": "nominatim"
+  },
   "13920 sw 47th st 13920 miami fl": {
     "lat": 25.722852,
     "lng": -80.419035,
@@ -3910,6 +3915,10 @@
     "lng": -96.306654,
     "source": "nominatim"
   },
+  "2505 2505 red lodge pl raleigh nc": {
+    "miss": true,
+    "at": 1797144779713
+  },
   "2507 st baltimore md": {
     "lat": 39.313003,
     "lng": -76.642021,
@@ -4144,6 +4153,15 @@
     "lat": 47.832669,
     "lng": -122.270632,
     "source": "nominatim"
+  },
+  "2708 los lagos dr edinburg tx 78542": {
+    "lat": 26.27862,
+    "lng": -98.136141,
+    "source": "nominatim"
+  },
+  "2708 los lagos dr ste 14 edinburg tx 78542": {
+    "miss": true,
+    "at": 1797155491964
   },
   "2711 del paso rd 100 sacramento ca 95835": {
     "miss": true,
@@ -5424,6 +5442,10 @@
     "miss": true,
     "at": 1797094275850
   },
+  "3830 nc 55 highway durham nc 27713": {
+    "miss": true,
+    "at": 1797144778718
+  },
   "3860 worsham ave 325 long beach ca 90808": {
     "miss": true,
     "at": 1795486061083
@@ -5753,6 +5775,11 @@
   "410 peachtree pkwy cumming ga 30041": {
     "lat": 34.152543,
     "lng": -84.17616,
+    "source": "nominatim"
+  },
+  "4100 e heaton ave fresno ca": {
+    "lat": 36.725918,
+    "lng": -119.755829,
     "source": "nominatim"
   },
   "4101 mcgowen st long beach ca 90808": {
@@ -7960,6 +7987,11 @@
     "lng": -73.986699,
     "source": "nominatim"
   },
+  "7419 laguna blvd 180 elk grove ca": {
+    "lat": 38.423515,
+    "lng": -121.414508,
+    "source": "nominatim"
+  },
   "7419 laguna blvd 180 sacramento ca": {
     "lat": 38.42351,
     "lng": -121.416552,
@@ -8121,6 +8153,11 @@
   "7731 menchaca road austin tx 78745": {
     "lat": 30.193816,
     "lng": -97.810912,
+    "source": "nominatim"
+  },
+  "777 s alameda st los angeles ca": {
+    "lat": 34.033625,
+    "lng": -118.241387,
     "source": "nominatim"
   },
   "777 south alameda street los angeles ca 90021": {
@@ -8636,6 +8673,11 @@
   "91 east 3rd street new york ny 10003": {
     "lat": 40.724843,
     "lng": -73.987808,
+    "source": "nominatim"
+  },
+  "91000 lassen drive": {
+    "lat": 38.799179,
+    "lng": -104.769111,
     "source": "nominatim"
   },
   "91107 semead blvd pasadena ca": {
@@ -11004,6 +11046,11 @@
     "miss": true,
     "at": 1796430203854
   },
+  "venue: bellevue seattle wa": {
+    "lat": 47.614422,
+    "lng": -122.192337,
+    "source": "nominatim-venue"
+  },
   "venue: bellevue square bellevue wa": {
     "lat": 47.615655,
     "lng": -122.203677,
@@ -11087,7 +11134,7 @@
   },
   "venue: borski park philadelphia pa": {
     "miss": true,
-    "at": 1796515012931
+    "at": 1797130755786
   },
   "venue: boxi nov orlando fl": {
     "miss": true,
@@ -11163,13 +11210,17 @@
     "miss": true,
     "at": 1795493814771
   },
+  "venue: callate coffee nashville tn": {
+    "miss": true,
+    "at": 1797144776492
+  },
   "venue: cambridge foundry boston ma": {
     "miss": true,
     "at": 1796668247064
   },
   "venue: cannery apartments orlando fl": {
     "miss": true,
-    "at": 1796323502349
+    "at": 1797130749078
   },
   "venue: captures the sweetness of the holiday houston tx": {
     "miss": true,
@@ -11298,6 +11349,10 @@
   "venue: culturemap city rink dallas tx": {
     "miss": true,
     "at": 1796586929108
+  },
+  "venue: culturemap city rink presented dallas tx": {
+    "miss": true,
+    "at": 1797141285245
   },
   "venue: curvlife's pop-up new york ny": {
     "miss": true,
@@ -11448,6 +11503,11 @@
     "miss": true,
     "at": 1796601403863
   },
+  "venue: fifth third bank": {
+    "lat": 40.136289,
+    "lng": -82.99222,
+    "source": "nominatim-venue"
+  },
   "venue: filo cafe north bethesda md": {
     "miss": true,
     "at": 1796063262123
@@ -11488,7 +11548,7 @@
   },
   "venue: full moon blends philadelphia pa": {
     "miss": true,
-    "at": 1796515015098
+    "at": 1797130757793
   },
   "venue: gardens studio orlando fl": {
     "miss": true,
@@ -11543,6 +11603,11 @@
   "venue: grounded as washington dc": {
     "miss": true,
     "at": 1796971829434
+  },
+  "venue: grounded washington dc": {
+    "lat": 38.867137,
+    "lng": -76.988908,
+    "source": "nominatim-venue"
   },
   "venue: grounded: plant shop washington dc": {
     "miss": true,
@@ -11771,6 +11836,10 @@
     "miss": true,
     "at": 1797069041299
   },
+  "venue: kingdom market honolulu hi": {
+    "miss": true,
+    "at": 1797130746112
+  },
   "venue: kinka new york ny": {
     "lat": 40.727571,
     "lng": -73.986896,
@@ -11831,6 +11900,10 @@
   "venue: leev las vegas nv": {
     "miss": true,
     "at": 1796943443005
+  },
+  "venue: libertino cafe miami fl": {
+    "miss": true,
+    "at": 1797130759853
   },
   "venue: lindt fairfield ct": {
     "miss": true,
@@ -12104,6 +12177,10 @@
     "miss": true,
     "at": 1796928580119
   },
+  "venue: nola's ice cream w orlando fl": {
+    "miss": true,
+    "at": 1797130751785
+  },
   "venue: nori nori houston tx": {
     "miss": true,
     "at": 1796680609088
@@ -12189,6 +12266,11 @@
   "venue: panya brooklyn new york ny": {
     "miss": true,
     "at": 1796586924856
+  },
+  "venue: park meadows mall denver co": {
+    "lat": 39.559719,
+    "lng": -104.878512,
+    "source": "nominatim-venue"
   },
   "venue: parkside pharmacy sacramento ca": {
     "lat": 38.536845,
@@ -12347,7 +12429,7 @@
   },
   "venue: roots bookstore & market miami fl": {
     "miss": true,
-    "at": 1796478492486
+    "at": 1797130753622
   },
   "venue: roots collective butterfly garden miami fl": {
     "miss": true,
@@ -12450,14 +12532,22 @@
     "lng": -77.060767,
     "source": "nominatim-venue"
   },
+  "venue: set & dry lancaster ca": {
+    "miss": true,
+    "at": 1797112416891
+  },
   "venue: sf ferry building san francisco ca": {
     "miss": true,
-    "at": 1796522252813
+    "at": 1797155487451
   },
   "venue: shinju sushi chicago il": {
     "lat": 41.799329,
     "lng": -87.59217,
     "source": "nominatim-venue"
+  },
+  "venue: shop keiko (south shore market) honolulu hi": {
+    "miss": true,
+    "at": 1797155490290
   },
   "venue: sky coffee buenos aires miami fl": {
     "lat": 25.793767,
@@ -12897,6 +12987,10 @@
   "venue: we'll meet outside of the cafe washington dc": {
     "miss": true,
     "at": 1795400479358
+  },
+  "venue: wedding square": {
+    "miss": true,
+    "at": 1797144782571
   },
   "venue: welcome to chinatown hub new york ny": {
     "miss": true,

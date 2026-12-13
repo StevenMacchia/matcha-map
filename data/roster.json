@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-12T18:08:47.812Z",
+ "updated": "2026-12-13T11:39:03.261Z",
  "accounts": [
   {
    "handle": "_b",
@@ -45,7 +45,7 @@
    "found_from": "ma.to/philadelphia",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T15:49:02.683Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -338,9 +338,14 @@
    "found_from": "https://www.instagram.com/p/DgEI96tof7I/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://www.mysanantonio.com/botc/%23/gallery?group=563574",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -514,7 +519,7 @@
    "found_from": "https://www.12southfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -802,7 +807,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -985,7 +990,7 @@
    "found_from": "ma.to/philadelphia",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -1416,7 +1421,7 @@
    "found_from": "https://www.7locksbrewing.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -1555,7 +1560,7 @@
    "found_from": "https://904popup.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -1760,7 +1765,7 @@
    "found_from": "https://namimatcha.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -1985,7 +1990,7 @@
    "found_from": "ma.to/miami",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -2166,7 +2171,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -2212,7 +2217,7 @@
    "found_from": "https://www.instagram.com/p/Dgo8XuKxdrS/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T08:49:02.406Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -2339,7 +2344,7 @@
    "found_from": "https://www.instagram.com/reel/DgEI_vpCzFm/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -2515,7 +2520,7 @@
    "found_from": "https://www.instagram.com/p/DcWA6f7I8u_/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T08:49:02.406Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -2974,7 +2979,7 @@
    "found_from": "https://www.instagram.com/p/DfF-PYBkVf5",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -3290,7 +3295,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -3488,7 +3493,7 @@
    "found_from": "https://alteacafe.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -3500,7 +3505,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-11-12",
+   "last_event_found": "2026-11-15",
    "events_found": 0,
    "status": "active",
    "source_id": null,
@@ -3527,7 +3532,7 @@
    "found_from": "https://alvariumbeer.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -3685,6 +3690,36 @@
    "lng": -90.55
   },
   {
+   "handle": "amatchabusiness",
+   "name": "amatchabusiness",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/reel/Dg4bPHBszbw/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "amatosweetlover",
    "name": "amatō",
    "kind": "brand",
@@ -3697,7 +3732,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -4290,7 +4325,7 @@
    "found_from": "https://www.angryinchbrewing.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -4415,6 +4450,36 @@
    "lng": -73.7892
   },
   {
+   "handle": "anniversary",
+   "name": "AnniVersarY",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/p/Dg4G7bFphFI/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-13T09:49:02.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
    "handle": "annkello.kahawa",
    "name": "Annkello Kahawa",
    "kind": "brand",
@@ -4427,7 +4492,7 @@
    "found_from": "https://www.instagram.com/p/DRBCrcdjZU1/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -4729,7 +4794,7 @@
    "found_from": "https://www.instagram.com/p/DfXjvTUgYJ5/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -4802,7 +4867,7 @@
    "found_from": "https://www.apexfarmersmarket.com/market-schedule",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -4901,7 +4966,7 @@
    "found_from": "https://appletondowntown.org/whats-happening/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -5412,7 +5477,7 @@
    "found_from": "https://www.arlingtonheightsfarmersmarket.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -5728,7 +5793,7 @@
    "found_from": "https://www.artistsandfleas.com/williamsburg/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -5842,7 +5907,7 @@
    "found_from": "https://artworksloveland.org/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -6130,7 +6195,7 @@
    "found_from": "https://www.visitokc.com/events/annual-events/asian-night-market-festival",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -6168,7 +6233,7 @@
    "found_from": "http://asiannightmarketjax.godaddysites.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -6236,7 +6301,7 @@
    "found_from": "https://www.assemblyfoodhall.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -6374,7 +6439,7 @@
    "found_from": "ma.to/atlanta",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -6521,7 +6586,7 @@
    "found_from": "https://www.instagram.com/reel/DgdTe44IoVk/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -6906,7 +6971,7 @@
    "found_from": "https://www.instagram.com/p/CDcuF1Cpgas/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -7234,7 +7299,7 @@
    "found_from": "https://www.instagram.com/reel/DgnXzJTxoNw/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -7299,7 +7364,7 @@
    "found_from": "http://babaloocoffeeclub.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -7677,7 +7742,7 @@
    "found_from": "https://www.instagram.com/p/CSE8mRyLVtV/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -7750,7 +7815,7 @@
    "found_from": "ma.to/nashville",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T16:49:02.761Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -7769,7 +7834,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-11",
+   "last_event_found": "2026-12-16",
    "events_found": 4,
    "status": "active",
    "source_id": "bakedon8th",
@@ -8029,7 +8094,7 @@
    "found_from": "ma.to/sacramento",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -8103,6 +8168,36 @@
    "how_found": "hashtag",
    "found_on": "2026-11-29",
    "found_from": "https://www.instagram.com/reel/DgTDEzkogn2/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
+   "handle": "bandung",
+   "name": "bandung",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/reel/Dg4WhRlz328/",
    "channels": {
     "graph": {
      "last_checked": null,
@@ -8226,6 +8321,36 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
+   "handle": "baraparfums",
+   "name": "baraparfums",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/reel/Dg4k1R8INRD/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
   },
   {
    "handle": "barblancatlanta",
@@ -8866,6 +8991,36 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "bartender",
+   "name": "Bartending Society",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/p/CSYME5rFZYI/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-12T21:49:03.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
    "handle": "barworkflow",
    "name": "barworkflow",
    "kind": "brand",
@@ -9229,6 +9384,36 @@
    "address": "13th St & Canyon Blvd, Boulder, CO"
   },
   {
+   "handle": "bdaymatcha",
+   "name": "bdaymatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/p/Dg349TIkuNr/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "beachhippiecoffee",
    "name": "Beach Hippie Coffee",
    "kind": "venue",
@@ -9411,7 +9596,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -10538,7 +10723,7 @@
    "found_from": "https://bentpaddlebrewing.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -10899,7 +11084,7 @@
    "found_from": "https://sustainability.lehigh.edu/bethlehem-farmers-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -11512,7 +11697,7 @@
    "found_from": "https://www.bishopartsdistrict.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -11550,7 +11735,7 @@
    "found_from": "https://bismarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -11695,7 +11880,7 @@
    "found_from": "https://www.brooklynflea.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -11733,7 +11918,7 @@
    "found_from": "https://ma.to/event/manga-lamp-workshop-12-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -11936,7 +12121,7 @@
    "found_from": "https://blackhillsfarmersmarket.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -12376,7 +12561,7 @@
    "found_from": "https://bloomingtonhandmademarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -12482,7 +12667,7 @@
    "found_from": "https://ma.to/event/magnaye-courtyard-pop-up-13-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -12749,7 +12934,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -12825,7 +13010,7 @@
    "found_from": "https://www.instagram.com/p/Bv1ZQN4Hsy0/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -12860,7 +13045,7 @@
    "found_from": "ma.to/berkeley",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -13843,21 +14028,22 @@
    "found_from": "https://www.instagram.com/p/DgEa4xEDgHY/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
+   "last_event_found": "2026-12-09",
    "events_found": 0,
-   "status": "candidate",
+   "status": "active",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "brand-socials"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "watching"
   },
   {
    "handle": "bookings",
@@ -13934,7 +14120,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T16:49:02.761Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -14056,7 +14242,7 @@
    "found_from": "https://www.bostonpublicmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -14095,7 +14281,7 @@
    "found_from": "https://www.bostonwomensmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -14133,7 +14319,7 @@
    "found_from": "https://www.bottleworksdistrict.com/bottleworks-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -14365,7 +14551,7 @@
    "found_from": "ma.to/orlando",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -14411,7 +14597,7 @@
    "found_from": "overture-triangle:Boxyard RTP",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -14723,7 +14909,7 @@
    "found_from": "overture-triangle:BREW | Coffee Bar",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -15663,7 +15849,7 @@
    "found_from": "https://budddairyfoodhall.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -15702,7 +15888,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -16423,7 +16609,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -16498,7 +16684,7 @@
    "found_from": "https://www.instagram.com/p/DfQe0F7uPFN/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -16629,7 +16815,7 @@
    "found_from": "https://www.instagram.com/p/DeUPO1qlkw-/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -16719,7 +16905,7 @@
    "found_from": "roundups",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -16891,7 +17077,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -17161,7 +17347,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -18077,7 +18263,7 @@
    "found_from": "https://www.instagram.com/p/DajpGNEjHkk/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -18280,7 +18466,7 @@
    "found_from": "https://www.instagram.com/p/Df5D4GutZxs/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -18297,6 +18483,36 @@
    "watch_status": "candidate",
    "lat": 33.5722,
    "lng": -112.0901
+  },
+  {
+   "handle": "cafemovil",
+   "name": "Café Móvil",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/Dg3C9CpRxKy/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-12T21:49:03.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "cafemty",
@@ -18371,7 +18587,7 @@
    "found_from": "https://cafeoliviatx.com/menu",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -18609,7 +18825,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -19042,7 +19258,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -19336,7 +19552,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -19694,7 +19910,7 @@
    "found_from": "https://www.instagram.com/p/DcecMz-mOk4/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -19731,7 +19947,7 @@
    "found_from": "ma.to/minneapolis",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20000,7 +20216,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20019,7 +20235,7 @@
    },
    "graph_readable": true,
    "last_event_found": "2026-12-27",
-   "events_found": 22,
+   "events_found": 23,
    "status": "active",
    "source_id": "caribe-and-co",
    "from": [
@@ -20198,7 +20414,7 @@
    "found_from": "https://carrborofarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20307,7 +20523,7 @@
    "found_from": "https://www.caryfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20638,7 +20854,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20684,7 +20900,7 @@
    "found_from": "https://centercityphila.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20709,6 +20925,36 @@
    "lat": 40.0094,
    "lng": -75.1333,
    "address": "100 South Broad Street, Suite 1N, Philadelphia, PA 19110"
+  },
+  {
+   "handle": "centralflmatcha",
+   "name": "centralflmatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/p/Dg27b5dh_Hj/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
   },
   {
    "handle": "centralmarketyork",
@@ -21119,7 +21365,7 @@
    "found_from": "http://www.communityfarmersmarketbg.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -21697,20 +21943,21 @@
    "channels": {
     "graph": {
      "last_checked": null,
-     "readable": null,
-     "by": "the hourly watch (Graph API)"
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "unreadable",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "unreadable"
   },
   {
    "handle": "chapter2coffeeroasters",
@@ -22215,7 +22462,7 @@
    "found_from": "https://www.chelseamarket.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -22351,7 +22598,7 @@
    "found_from": "https://cherrycreeknorth.com/event/cherry-creek-holiday-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -22900,7 +23147,7 @@
    "found_from": "https://frenchmarketchicago.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -22999,7 +23246,7 @@
    "found_from": "https://chinatown-pcdc.org/news-and-events/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -23454,7 +23701,7 @@
    "found_from": "https://www.instagram.com/p/DUxN-kuEpgp/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -23512,7 +23759,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T16:49:02.761Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -23710,7 +23957,7 @@
    "found_from": "https://www.seattlechinatownid.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -23923,7 +24170,7 @@
    "found_from": "https://ma.to/event/holiday-cookie-buffet-14-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -23996,7 +24243,7 @@
    "found_from": "https://www.citygreenonline.org/fall-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -24288,7 +24535,7 @@
    "found_from": "https://www.clarkforkmarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -24655,7 +24902,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T16:49:02.761Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -25075,7 +25322,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -25926,7 +26173,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -25943,7 +26190,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-12",
+   "last_event_found": "2026-12-13",
    "events_found": 11,
    "status": "active",
    "source_id": "colbo-nyc",
@@ -26645,7 +26892,7 @@
    "found_from": "ma.to/san-antonio",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -26764,7 +27011,7 @@
     }
    },
    "graph_readable": false,
-   "last_event_found": "2026-12-12",
+   "last_event_found": "2026-12-13",
    "events_found": 2,
    "status": "unreadable",
    "source_id": null,
@@ -26947,13 +27194,13 @@
    "found_from": "https://www.instagram.com/reel/DgFrjEqSFoE/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-11",
+   "last_event_found": "2026-12-12",
    "events_found": 0,
    "status": "active",
    "source_id": null,
@@ -27051,7 +27298,7 @@
    "found_from": "https://downtowncontainerpark.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -27089,7 +27336,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -27881,7 +28128,7 @@
    "found_from": "ma.to/phoenix",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -27904,7 +28151,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-12",
+   "last_event_found": "2026-12-14",
    "events_found": 8,
    "status": "active",
    "source_id": "courtneysbakehouse",
@@ -28434,7 +28681,7 @@
    "found_from": "ma.to/houston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -28644,7 +28891,7 @@
    "found_from": "https://www.instagram.com/p/DQxWZAkkiVV/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -28748,7 +28995,7 @@
    "found_from": "ma.to/san-antonio",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -29451,7 +29698,7 @@
    "found_from": "ma.to/detroit",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -29937,7 +30184,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -30107,7 +30354,7 @@
    "found_from": "https://dairyblock.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -30235,7 +30482,7 @@
    "found_from": "https://dallasfarmersmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -30304,7 +30551,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T09:49:02.663Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -30349,7 +30596,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -30495,7 +30742,7 @@
    "found_from": "https://danburyfarmersmarket.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -31192,7 +31439,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -31203,8 +31450,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-11",
-   "events_found": 3,
+   "last_event_found": "2026-12-19",
+   "events_found": 4,
    "status": "active",
    "source_id": "daylight-matcha",
    "from": [
@@ -31801,7 +32048,7 @@
    "found_from": "https://www.christkindlmarketdenver.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -31838,7 +32085,7 @@
    "found_from": "https://www.denverunionstation.com/events/urban-markets-at-denver-union-station/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -32089,7 +32336,7 @@
    "found_from": "https://www.destinationcaldwell.com/farm-to-fork/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -32434,7 +32681,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -32713,7 +32960,7 @@
    "found_from": "https://www.instagram.com/dimamatcha/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -32986,7 +33233,7 @@
    "found_from": "https://discoverstcharles.com/things-to-do/shopping/farmers-markets/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -33023,7 +33270,7 @@
    "found_from": "https://www.discoverygreen.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -33739,7 +33986,7 @@
    "found_from": "https://www.instagram.com/reel/DgDugTPzrQq/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -33927,7 +34174,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34043,7 +34290,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34268,7 +34515,7 @@
    "found_from": "https://downtownames.org/farmersmarket",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34492,7 +34739,7 @@
    "found_from": "https://www.downtowncanton.com/events/farmers-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34529,7 +34776,7 @@
    "found_from": "https://downtowncarync.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34643,7 +34890,7 @@
    "found_from": "https://downtowncolumbus.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34717,7 +34964,7 @@
    "found_from": "https://www.downtowndc.org/holiday-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34754,7 +35001,7 @@
    "found_from": "https://www.downtowneauclaire.org/summer-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34939,7 +35186,7 @@
    "found_from": "https://downtownfranklintn.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -35349,7 +35596,7 @@
    "found_from": "https://downtownindy.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -35386,7 +35633,7 @@
    "found_from": "https://downtowniowacity.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -35423,7 +35670,7 @@
    "found_from": "https://www.downtownjacksontn.com/fridays",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -35760,7 +36007,7 @@
    "found_from": "https://downtownlynchburg.com/calendar",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -35985,7 +36232,7 @@
    "found_from": "https://downtownokc.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -36060,7 +36307,7 @@
    "found_from": "https://dtphx.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -36136,7 +36383,7 @@
    "found_from": "overture-triangle:Downtown Raleigh Alliance",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -36212,7 +36459,7 @@
    "found_from": "https://www.downtownrogersfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -37104,7 +37351,7 @@
    "found_from": "https://ma.to/event/little-saigon-social-12-dec-2026-1",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -37172,7 +37419,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -37228,7 +37475,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -37349,7 +37596,7 @@
    "found_from": "https://www.instagram.com/p/De4ypMmtPKV",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -37734,7 +37981,7 @@
    "found_from": "https://www.instagram.com/p/DL3csh0R4_B/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -37883,7 +38130,7 @@
    "found_from": "https://dtjax.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -37996,7 +38243,7 @@
    "found_from": "https://www.downtownloveland.org/signature-events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -38033,7 +38280,7 @@
    "found_from": "https://downtownphoenixfarmersmarket.org/this-saturday-at-the-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -38108,7 +38355,7 @@
    "found_from": "https://dtsf.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -38450,7 +38697,7 @@
    "found_from": "overture-triangle:Durham Central Park",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -38490,7 +38737,7 @@
    "found_from": "https://durhamfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -38560,7 +38807,7 @@
    "found_from": "https://durhamfoodhall.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -38637,7 +38884,7 @@
    "found_from": "https://downtownfrederick.org/event-pro/frederick-city-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -39007,7 +39254,7 @@
    "found_from": "http://www.easternmarket-dc.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -39113,7 +39360,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -40721,7 +40968,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -41339,7 +41586,7 @@
    "found_from": "https://www.essexartcenter.org/holidaymarket",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -42621,7 +42868,7 @@
    "found_from": "https://www.farmersmarketogden.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -42984,7 +43231,7 @@
    "found_from": "https://www.visitraleigh.com/listing/fenton/74357/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43024,7 +43271,7 @@
    "found_from": "https://www.ferrybuildingmarketplace.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43235,7 +43482,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43377,7 +43624,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43495,7 +43742,7 @@
    "found_from": "https://www.firetrucker.com/calendar",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43872,7 +44119,7 @@
    "found_from": "https://www.flintfarmersmarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -44254,6 +44501,36 @@
    "lng": -93.2926
   },
   {
+   "handle": "foam",
+   "name": "foam",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/Dg24saAhdVG/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "focus",
    "name": "Adam James",
    "kind": "brand",
@@ -44302,7 +44579,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -44588,7 +44865,7 @@
    "found_from": "https://foodwise.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -44625,7 +44902,7 @@
    "found_from": "ma.to/boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -44671,7 +44948,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -44929,7 +45206,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45039,7 +45316,7 @@
    "found_from": "https://www.fortworthstockyards.org/events/stockyards-night-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45210,7 +45487,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45318,7 +45595,7 @@
    "found_from": "https://www.615festivals.com/franklinmakersmarket",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45527,7 +45804,7 @@
    "found_from": "https://www.fremontmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45698,7 +45975,7 @@
    "found_from": "https://www.instagram.com/reel/DgD7LGmBihp/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46153,7 +46430,7 @@
    "found_from": "ma.to/honolulu",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46524,7 +46801,7 @@
    "found_from": "https://www.austinasianchamber.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46742,7 +47019,7 @@
    "found_from": "https://www.gardenattheflea.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46879,7 +47156,7 @@
    "found_from": "https://www.instagram.com/p/DWxYIHljm9-/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -47152,7 +47429,7 @@
    "found_from": "https://www.instagram.com/p/DYhmWK6DuxA/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -47181,7 +47458,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -47587,7 +47864,7 @@
    "found_from": "ma.to/columbus",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T09:49:02.663Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -47736,7 +48013,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -47814,7 +48091,7 @@
      "by": "never opened"
     },
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -48155,7 +48432,7 @@
    "found_from": "https://godwinmercado.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -48321,7 +48598,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T10:49:02.736Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -49065,7 +49342,7 @@
    "found_from": "https://www.grandcentralmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -49151,7 +49428,7 @@
    "found_from": "https://grandviewhop.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -49225,7 +49502,7 @@
    "found_from": "https://www.gravelandgrind.com/gravel-and-grind-events-2",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -49293,7 +49570,7 @@
    "found_from": "https://www.instagram.com/p/DggGgc9h3UT/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T05:49:02.373Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -49428,7 +49705,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -49793,14 +50070,14 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": true,
    "last_event_found": "2026-12-24",
-   "events_found": 9,
+   "events_found": 10,
    "status": "active",
    "source_id": "green-times-matcha",
    "from": [
@@ -50195,7 +50472,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -50343,7 +50620,7 @@
    "found_from": "https://groundworklawrence.org/farmersmarket",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -50581,6 +50858,41 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "guayaba",
+   "name": "Guayaba",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/p/Dg32eF0gHz4/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-13T06:49:02.123Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://guayabaa.carrd.co",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
    "handle": "guayoyocafeutah",
    "name": "Guayoyo Café | Latin Coffee Shop | Empanadas",
    "kind": "venue",
@@ -50655,7 +50967,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -50919,6 +51231,41 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "hako",
+   "name": "HAKO",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/reel/Dg4C9NLx5gr/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-13T09:49:02.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://www.hako.al/",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "halfday.cafe",
@@ -51218,7 +51565,7 @@
    "found_from": "https://www.instagram.com/p/DTLig3lgUQy/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -51689,7 +52036,7 @@
    "found_from": "https://www.harrisoncenter.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -51762,7 +52109,7 @@
    "found_from": "https://www.instagram.com/reel/DgshXWDCSfh/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T16:49:02.761Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -51775,7 +52122,7 @@
    },
    "graph_readable": true,
    "last_event_found": "2026-12-11",
-   "events_found": 4,
+   "events_found": 9,
    "status": "active",
    "source_id": null,
    "from": [
@@ -51970,7 +52317,7 @@
    "found_from": "http://xyevents.com.my/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T18:59:57.895Z",
+     "last_checked": "2026-12-12T19:49:02.706Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -52072,7 +52419,7 @@
    "found_from": "https://www.creativehaverhill.org/haverhill-art-walk",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -52228,7 +52575,7 @@
    "found_from": "https://www.haycampbrewing.com/upcomingevents",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -52482,7 +52829,7 @@
    "found_from": "https://www.instagram.com/reel/DgUF6qLoC2o/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -52571,7 +52918,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T09:49:02.663Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -52826,7 +53173,7 @@
    "found_from": "https://www.instagram.com/reel/DgwdTEVSeWx/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T09:49:02.499Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -53037,7 +53384,7 @@
    "found_from": "https://hemisfair.org/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -53110,7 +53457,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -53726,7 +54073,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -53912,7 +54259,7 @@
    "found_from": "https://www.atpearl.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -54469,7 +54816,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -54941,7 +55288,7 @@
    "found_from": "ma.to/minneapolis",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T20:49:03.302Z",
+     "last_checked": "2026-12-12T21:49:03.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -55015,7 +55362,7 @@
    "found_from": "https://www.hopeartistevillage.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -55163,7 +55510,7 @@
    "found_from": "https://ma.to/event/matcha-pop-up-at-gerrys-grill-22-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -55704,7 +56051,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -55753,7 +56100,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -55823,7 +56170,7 @@
    "found_from": "https://www.eventbrite.com/o/haraz-coffee-house-fishtown-121972224478",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -56788,7 +57135,7 @@
    "found_from": "https://downtownidahofalls.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -56825,7 +57172,7 @@
    "found_from": "https://www.idahofallsfarmersmarket.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -57332,7 +57679,7 @@
    "found_from": "https://indiancreekplaza.com/calendar",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -57370,7 +57717,7 @@
    "found_from": "ma.to/charlotte",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -57477,7 +57824,7 @@
    "found_from": "https://ma.to/event/common-hours-cafe-pop-up-day-1-2026-11-12",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -57985,7 +58332,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -58157,7 +58504,7 @@
    "found_from": "https://ma.to/event/guava-loaf-at-isamatchaco-14-feb-2027",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -58323,7 +58670,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -58884,7 +59231,7 @@
    "found_from": "ma.to/atlanta",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -58923,7 +59270,7 @@
    "found_from": "https://www.instagram.com/p/DWCBf9Kkouu/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -59019,7 +59366,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -59063,7 +59410,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -59357,7 +59704,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -59780,7 +60127,7 @@
    "found_from": "https://www.instagram.com/reel/DgCjBgMyiKt/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -59845,7 +60192,7 @@
    "found_from": "https://ma.to/event/nyc-leather-workshop-22-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60092,7 +60439,7 @@
    "found_from": "ma.to/san-francisco",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T16:49:02.761Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60429,7 +60776,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -60525,7 +60872,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60925,7 +61272,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -61068,7 +61415,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -61101,7 +61448,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -61451,7 +61798,7 @@
    "found_from": "https://www.instagram.com/p/DEIF7D_PVSI/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -61875,7 +62222,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -61937,13 +62284,13 @@
    "found_from": "https://www.instagram.com/reel/DgIbki0RwXe/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-06",
+   "last_event_found": "2026-12-12",
    "events_found": 1,
    "status": "active",
    "source_id": null,
@@ -62416,7 +62763,7 @@
    "found_from": "https://www.instagram.com/p/DgkyERpppFS/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -62824,7 +63171,7 @@
    "found_from": "https://www.instagram.com/p/DctoaVgRbZ0/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -63168,7 +63515,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -63248,7 +63595,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -63588,7 +63935,7 @@
    "found_from": "https://www.klydewarrenpark.org/events-programming",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -64478,7 +64825,7 @@
    "found_from": "https://namimatcha.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -65031,7 +65378,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -65149,7 +65496,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -65415,7 +65762,7 @@
    "found_from": "https://www.instagram.com/p/Dgxp2PNN7mG/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T21:49:03.265Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -65625,7 +65972,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -65730,7 +66077,7 @@
    "found_from": "https://lafayettevillageraleigh.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66524,7 +66871,7 @@
    "found_from": "https://ma.to/event/moonchildland-local-love-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66545,6 +66892,35 @@
    ],
    "notes": "",
    "watch_status": "watching"
+  },
+  {
+   "handle": "latasita.md",
+   "name": "la tasita",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/p/DdH0VvCEQd1/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-12T21:49:03.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "latte_syndrome",
@@ -66593,7 +66969,7 @@
    "found_from": "https://www.instagram.com/lattelab.official,",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T10:49:02.736Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66632,7 +67008,7 @@
    "found_from": "https://laughingsunbrewing.com/live-music-and-events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66798,7 +67174,7 @@
    "found_from": "https://www.instagram.com/p/DKkMT9yxWOo/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -67077,7 +67453,7 @@
    "found_from": "https://ma.to/event/magnaye-courtyard-pop-up-13-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -67106,7 +67482,7 @@
    "found_from": "https://neon.reviewjournal.com/?p=3332667",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -67625,7 +68001,7 @@
    "found_from": "https://libertypublicmarketsd.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -67961,7 +68337,7 @@
    "found_from": "ma.to/columbus",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -67973,7 +68349,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-11",
+   "last_event_found": "2026-12-12",
    "events_found": 0,
    "status": "active",
    "source_id": null,
@@ -68027,7 +68403,7 @@
    "found_from": "ma.to/berkeley",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T09:49:02.663Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -68331,7 +68707,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -68378,7 +68754,7 @@
    "found_from": "https://www.instagram.com/reel/DgE1MC4xOJP/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -68444,7 +68820,7 @@
    "found_from": "https://www.littleitalysd.com/events/mercato",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -68481,7 +68857,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -68530,7 +68906,7 @@
    "found_from": "http://luamatcha.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T18:59:57.895Z",
+     "last_checked": "2026-12-12T19:49:02.706Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -68917,7 +69293,7 @@
    "found_from": "https://lodo.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -70102,7 +70478,7 @@
    "found_from": "https://www.instagram.com/p/DKF6Wpvhd_P/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -70281,6 +70657,36 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "lucknow",
+   "name": "lucknow",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/Dg28jTySjSN/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "lucknowcafes",
    "name": "Luck-now Cafe",
    "kind": "brand",
@@ -70422,7 +70828,7 @@
    "found_from": "https://luckystariowa.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -70584,7 +70990,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -70936,7 +71342,7 @@
    "found_from": "https://lynchburgcommunitymarket.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -71070,7 +71476,7 @@
    "found_from": "https://www.instagram.com/p/DgePEu2Bh7K/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T01:49:02.366Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -71288,7 +71694,7 @@
    "found_from": "https://ma.to/event/sip-shop-market-at-mitchie-matcha-10-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -71388,7 +71794,7 @@
    "found_from": "https://ma.to/event/tres-matcha-tres-fleur-4-pm-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -71766,7 +72172,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -71810,7 +72216,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -72217,7 +72623,7 @@
    "found_from": "https://www.mainstreetwaterloo.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -72598,7 +73004,7 @@
    "found_from": "https://www.makersmarketclt.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -72673,7 +73079,7 @@
    "found_from": "https://makrs.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -72720,7 +73126,7 @@
    "found_from": "https://www.honolulumagazine.com/?p=659814",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -73562,7 +73968,7 @@
    "found_from": "https://www.instagram.com/p/DgES4QZlU5B/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -73638,7 +74044,7 @@
    "found_from": "https://www.marketinthealley.com/pages/locations",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -73675,7 +74081,7 @@
    "found_from": "https://www.instagram.com/reel/DgqJ4QhNdX1/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -73716,7 +74122,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -73975,7 +74381,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -74293,7 +74699,7 @@
    "found_from": "https://www.instagram.com/reel/DgrKtb3TxHO/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -74323,7 +74729,7 @@
    "found_from": "https://www.instagram.com/p/DZWgSo2zf0P/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -74556,7 +74962,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -74741,7 +75147,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -74847,7 +75253,7 @@
    "found_from": "https://www.instagram.com/p/DgGmL2qmEfd/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -75108,7 +75514,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -75350,7 +75756,7 @@
    "found_from": "https://www.instagram.com/p/DMY0ia_zGKF/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -75547,7 +75953,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -75624,7 +76030,7 @@
    "found_from": "https://www.instagram.com/p/ChpMBQmghW1/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -76274,7 +76680,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -76391,7 +76797,7 @@
    "found_from": "https://www.instagram.com/p/DH1NCalJiCZ/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -76607,7 +77013,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -76730,6 +77136,35 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "matchakari",
+   "name": "MATCHA.COM",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/reel/Dg3wtM8tfmj/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-13T06:49:02.123Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "matchakay",
    "name": "KHAI.,ST",
    "kind": "brand",
@@ -76772,7 +77207,7 @@
    "found_from": "https://www.instagram.com/reel/DgoL0KhTiAT/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T03:49:02.456Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -77020,7 +77455,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -77531,7 +77966,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -78329,9 +78764,9 @@
    "name": "matchaworkshop",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "houston",
+   "city": "Houston",
+   "state": "TX",
    "how_found": "hashtag",
    "found_on": "2026-11-24",
    "found_from": "https://www.instagram.com/p/DfZV9gAn7CZ/",
@@ -78344,15 +78779,17 @@
     }
    },
    "graph_readable": false,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2026-12-14",
+   "events_found": 1,
    "status": "unreadable",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "lat": 29.7662,
+   "lng": -95.365
   },
   {
    "handle": "matchayourwaytochristmas",
@@ -78580,7 +79017,7 @@
    "found_from": "https://ma.to/event/bloom-brew-pop-up-market-29-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -78728,7 +79165,7 @@
      "last_status": "ok, 2 pages, 0 dated lines"
     },
     "graph": {
-     "last_checked": "2026-12-12T09:49:02.663Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -79266,7 +79703,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -79430,7 +79867,7 @@
    "found_from": "https://melrosetradingpost.org/plan-your-visit/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -79820,7 +80257,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -80134,7 +80571,7 @@
    "found_from": "ma.to/miami",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -80761,7 +81198,7 @@
    "found_from": "https://midtownfarmers.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -80869,7 +81306,7 @@
    "found_from": "https://midtownokc.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -81321,7 +81758,7 @@
    "found_from": "https://millerbeacharts.org/market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -81726,7 +82163,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -82051,7 +82488,7 @@
    "found_from": "https://www.missouladowntown.com/downtown-tonight/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -82088,7 +82525,7 @@
    "found_from": "https://www.missoulapeoplesmarket.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -82399,7 +82836,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -83002,21 +83439,27 @@
    "found_from": "https://www.cincinnatimagazine.com/feed/",
    "channels": {
     "graph": {
-     "last_checked": null,
-     "readable": null,
+     "last_checked": "2026-12-12T19:49:02.706Z",
+     "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://modelgroup.net",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "dropped",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "modern_makers_mart",
@@ -83371,7 +83814,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -84089,7 +84532,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -84163,7 +84606,7 @@
    "found_from": "https://downtownraleigh.org/go/morgan-street-food-hall",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -84896,7 +85339,7 @@
    "found_from": "https://mslamakers.com/missoula-makers-markets",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -84963,7 +85406,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -84992,7 +85435,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -85384,7 +85827,7 @@
    "found_from": "https://www.instagram.com/reel/DgdZrsxsuZX/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -85641,7 +86084,7 @@
    "found_from": "https://mydowntowncamden.com/events-and-programs/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -85678,7 +86121,7 @@
    "found_from": "https://www.instagram.com/p/DVeSFHeEUYW/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -85784,7 +86227,7 @@
    "found_from": "ma.to/orlando",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -85814,6 +86257,35 @@
    "watch_status": "watching",
    "lat": 28.5646,
    "lng": -81.3427
+  },
+  {
+   "handle": "nagomimatcha",
+   "name": "Nagomi",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/p/DcjBarwOkiL/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-12T21:49:03.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "nails",
@@ -85892,7 +86364,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -85997,7 +86469,7 @@
    "found_from": "https://www.instagram.com/p/C6MOP50rP8N/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -86273,7 +86745,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -86305,7 +86777,7 @@
    "found_from": "https://www.nashvillefarmersmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -86526,7 +86998,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -86684,7 +87156,7 @@
    "found_from": "https://www.nearsouthsidefw.org/open-streets",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87177,7 +87649,7 @@
    "found_from": "ma.to/boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T10:49:02.736Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87259,7 +87731,7 @@
    "found_from": "https://newbritainroots.org/market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87326,7 +87798,7 @@
    "found_from": "https://newrochelledowntown.com/new-rochelle-grand-market-2/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87946,7 +88418,7 @@
    "found_from": "https://www.noblesvillecreates.org/upcoming-events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87984,7 +88456,7 @@
    "found_from": "https://www.noblesvillemainstreet.org/farmers-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -88183,7 +88655,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -88637,7 +89109,7 @@
    "found_from": "ma.to/houston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -88774,7 +89246,7 @@
    "found_from": "https://northmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -89282,7 +89754,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -89374,7 +89846,7 @@
    "found_from": "https://www.instagram.com/reel/DgTwqgZA0cy/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -89628,7 +90100,7 @@
    "found_from": "https://www.instagram.com/p/DUXYAA5CDCL/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -90519,7 +90991,7 @@
    "found_from": "https://offthegrid.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -90717,7 +91189,7 @@
    "found_from": "https://www.instagram.com/p/B9p5xl5hWcf/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -91002,7 +91474,7 @@
    "found_from": "https://oldemeckbrew.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -91419,7 +91891,7 @@
    "found_from": "https://www.omnibrewing.com/location/maple-grove",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -91672,7 +92144,7 @@
    "found_from": "https://www.instagram.com/p/Cy8ni3TrpdH/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -91891,7 +92363,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -91929,7 +92401,7 @@
    "found_from": "https://ma.to/event/mochi-matcha-fest-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -91959,7 +92431,7 @@
    "found_from": "http://ooika.co/about",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -92131,7 +92603,7 @@
    "found_from": "https://www.optimisthall.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -92639,7 +93111,7 @@
    "found_from": "https://www.instagram.com/p/DdsVlRkj7Sj/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -92824,21 +93296,27 @@
    "found_from": "https://ma.to/event/5k-toy-drive-ugly-sweater-social-12-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": null,
-     "readable": null,
+     "last_checked": "2026-12-12T19:49:02.706Z",
+     "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/ourbridgeforkids",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "dropped",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "ourfairgrounds",
@@ -92891,7 +93369,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -93309,7 +93787,7 @@
    "found_from": "https://publicspaceone.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -94193,7 +94671,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -94297,7 +94775,7 @@
    "found_from": "overture-triangle:Paul & Jack Bakery and Cafe",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -94608,7 +95086,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -95130,7 +95608,7 @@
    "found_from": "https://www.instagram.com/p/DgoJbTZytBd/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T03:49:02.456Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -95263,7 +95741,7 @@
    "found_from": "https://www.madeinphila.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -95889,7 +96367,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -95960,7 +96438,7 @@
    "found_from": "https://www.pikeplacemarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -96194,7 +96672,7 @@
    "found_from": "https://www.tiktok.com/@bribwillis/video/7707339141754768654",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -96331,7 +96809,7 @@
    "found_from": "ma.to/phoenix",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -96450,7 +96928,7 @@
    "found_from": "https://www.instagram.com/p/DTaZBDrjXFF/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -96655,7 +97133,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -97755,7 +98233,7 @@
    "found_from": "ma.to/atlanta",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -97799,7 +98277,7 @@
    "found_from": "https://www.posthtx.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -98023,7 +98501,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -98073,7 +98551,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -98353,7 +98831,7 @@
    "found_from": "https://www.instagram.com/p/DZJWQblDN1g/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -99004,7 +99482,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -99188,7 +99666,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -99851,7 +100329,7 @@
    "found_from": "https://www.queencreekfamilymarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -99889,7 +100367,7 @@
    "found_from": "https://queensnightmarket.com/vendors",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -100021,7 +100499,7 @@
    "found_from": "https://www.rabbitholefwtx.com/happenings",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -100157,7 +100635,7 @@
    "found_from": "https://racinefarmersmarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -100546,7 +101024,7 @@
    "found_from": "https://randolphstreetmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -100834,7 +101312,7 @@
    "found_from": "https://readingterminalmarket.org/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -101016,7 +101494,7 @@
    "found_from": "https://www.instagram.com/p/Df7dpPeFYej",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -102499,7 +102977,7 @@
    "found_from": "https://www.rinightmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -102536,7 +103014,7 @@
    "found_from": "https://rinoartdistrict.org/do/matchasanya-pop-up-at-point-creative-supplies",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -102573,7 +103051,7 @@
    "found_from": "https://www.riolakefront.com/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -102641,7 +103119,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -102991,7 +103469,7 @@
    "found_from": "https://marketspread.com/market/9833/riverside-arts-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -103029,7 +103507,7 @@
    "found_from": "https://riversideepicenter.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -103247,7 +103725,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -103547,7 +104025,7 @@
    "found_from": "https://dtphx.org/do/sidewalk-saturdays-artisan-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -103585,7 +104063,7 @@
    "found_from": "https://www.instagram.com/p/DgvITbux2Ba/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -103913,7 +104391,7 @@
    "found_from": "https://www.rowdtla.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -104374,7 +104852,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -104388,13 +104866,14 @@
    "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "dropped",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "rusticpiepizza",
@@ -104545,7 +105024,7 @@
    "found_from": "https://www.rvgrowersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -104644,7 +105123,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -105288,7 +105767,7 @@
    "found_from": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -105332,7 +105811,7 @@
    "found_from": "https://www.tiktok.com/@saintcloudmatcha/video/7708554261285686541",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -105516,7 +105995,7 @@
    "found_from": "https://www.instagram.com/p/Deb6z_xFrIY/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -105854,7 +106333,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T09:49:02.663Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -106960,7 +107439,7 @@
    "found_from": "https://www.saucedmarket.com/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107071,7 +107550,7 @@
    "found_from": "https://www.instagram.com/p/DQS78L8jIGE/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -107316,7 +107795,7 @@
    "found_from": "https://www.travelok.com/listings/view.profile/id.36853",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107414,7 +107893,7 @@
    "found_from": "https://scrantonpublicmarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107518,7 +107997,7 @@
    "found_from": "https://www.sdmademarkets.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107621,7 +108100,7 @@
    "found_from": "https://www.fdrseamarket.com/location-map",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107734,7 +108213,7 @@
    "found_from": "ma.to/houston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107853,7 +108332,7 @@
    "found_from": "https://luma.com/tm45uatr",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107980,7 +108459,7 @@
    "found_from": "https://www.seattlefarmersmarkets.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -108091,7 +108570,7 @@
    "found_from": "https://namimatcha.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -108222,7 +108701,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -108412,6 +108891,40 @@
    "address": "574 Indian St, Savannah, GA 31401"
   },
   {
+   "handle": "setanddry",
+   "name": "Set & Dry Hair Salon",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/p/Dg3F907k_ya/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-12T21:49:03.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://www.setanddry.com/",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "setsugekka",
    "name": "setsugekka",
    "kind": "brand",
@@ -108484,7 +108997,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -109014,7 +109527,7 @@
    "found_from": "ma.to/minneapolis",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -109258,7 +109771,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -109325,7 +109838,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -109369,7 +109882,7 @@
    "found_from": "https://shopandseeklv.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -109444,7 +109957,7 @@
    "found_from": "ma.to/atlanta",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -109715,7 +110228,7 @@
    "found_from": "overture-triangle:The Village District",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -110125,7 +110638,7 @@
    "found_from": "https://www.siouxcityfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -110225,7 +110738,7 @@
    "found_from": "https://www.instagram.com/p/DgDsXTVRgKj/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -110360,7 +110873,7 @@
    "found_from": "https://ma.to/event/moonchildland-local-love-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -110815,7 +111328,7 @@
    "found_from": "ma.to/baltimore",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -111246,7 +111759,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -111383,7 +111896,7 @@
    "found_from": "https://www.smorgasburg.com/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -111458,7 +111971,7 @@
    "found_from": "https://rowdtla.com/collective/smorgasburg",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -111625,7 +112138,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -111918,7 +112431,7 @@
    "found_from": "https://www.instagram.com/p/C1dw6v6OWKf/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -112049,7 +112562,7 @@
    "found_from": "https://www.sokybg.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -112221,7 +112734,7 @@
    "found_from": "https://www.instagram.com/p/Df8kWmzm0NZ",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -112298,7 +112811,7 @@
    "found_from": "ma.to/phoenix",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -112471,7 +112984,7 @@
    "found_from": "https://www.instagram.com/p/C_G86f3OWma/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -112735,7 +113248,7 @@
    "found_from": "https://southendclt.org/do/miracle-on-bland-st-holiday-market-at-seoul-food-south-end-3",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -112772,7 +113285,7 @@
    "found_from": "https://www.athertonmillandmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -113074,7 +113587,7 @@
    "found_from": "https://www.sowaboston.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -113246,7 +113759,7 @@
    "found_from": "https://ma.to/events/palo-alto/anytime/markets",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T18:59:57.895Z",
+     "last_checked": "2026-12-12T19:49:02.706Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -113582,7 +114095,7 @@
    "found_from": "https://sanpedrosquaremarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -113824,7 +114337,7 @@
    "found_from": "https://www.instagram.com/p/DSHGTkKlBxk/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -113967,7 +114480,7 @@
    "found_from": "https://www.discoverslu.com/events/standard-matcha/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -113978,8 +114491,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-11",
-   "events_found": 2,
+   "last_event_found": "2026-12-12",
+   "events_found": 3,
    "status": "active",
    "source_id": "standard-matcha-seattle",
    "from": [
@@ -114268,7 +114781,7 @@
    "found_from": "https://www.artsquest.org/where-we-are/steelstacks/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -114563,7 +115076,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -114891,15 +115404,15 @@
    "name": "strawmatchabar",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "houston",
+   "city": "Pearland",
+   "state": "TX",
    "how_found": "hashtag",
    "found_on": "2026-11-23",
    "found_from": "https://www.instagram.com/p/DeQEGz3IBjm/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -114919,7 +115432,9 @@
     "brand-socials"
    ],
    "notes": "",
-   "watch_status": "watching"
+   "watch_status": "watching",
+   "lat": 29.5557,
+   "lng": -95.323
   },
   {
    "handle": "straydogscoffee",
@@ -115107,7 +115622,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -115771,7 +116286,7 @@
    "found_from": "https://summervilledream.org/farmers-market.html",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T19:49:02.104Z",
+     "last_checked": "2026-12-12T21:49:03.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -115953,7 +116468,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -116028,7 +116543,7 @@
    "found_from": "https://www.instagram.com/reel/Dgn0NjNzeYI/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T03:49:02.456Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -116213,7 +116728,7 @@
    "found_from": "https://sunsetmercantilesf.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -116281,7 +116796,7 @@
    "found_from": "https://www.instagram.com/reel/DgGfPt8NC2r/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -116471,7 +116986,7 @@
    "found_from": "https://www.swamprabbitcafe.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -117024,7 +117539,7 @@
    "found_from": "https://sweetwatertowncenter.com/news-and-events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -117459,6 +117974,36 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "taghamatcha",
+   "name": "taghamatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/Dg25xtOIlt8/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "taitealincoln",
    "name": "Tai Tea x The V Kitchen",
    "kind": "venue",
@@ -117662,7 +118207,7 @@
    "found_from": "https://www.instagram.com/p/DHeeRH0txMl/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -117809,6 +118354,36 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "tampico",
+   "name": "tampico",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/Dg2tNYlSwrw/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "tanaka_pdx",
    "name": "TANAKA",
    "kind": "venue",
@@ -117859,7 +118434,7 @@
    "found_from": "https://www.tangledupinhue.com/artist-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -118075,7 +118650,7 @@
    "found_from": "ma.to/orlando",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -118421,21 +118996,22 @@
    "found_from": "https://ma.to/event/5k-toy-drive-ugly-sweater-social-12-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": null,
-     "readable": null,
+     "last_checked": "2026-12-12T19:49:02.706Z",
+     "readable": true,
      "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "dropped",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "tea_jar_mansfield",
@@ -119022,7 +119598,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -119102,7 +119678,7 @@
    "found_from": "https://www.instagram.com/p/DbgB7h_jry8/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -119304,7 +119880,7 @@
    "found_from": "https://www.instagram.com/p/DVyqkOQjvuv/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -119803,7 +120379,7 @@
    "found_from": "https://www.instagram.com/reel/DfVOCQDSXZM",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -120167,7 +120743,7 @@
    "found_from": "https://texasfarmersmarket.org/mueller",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -120242,7 +120818,7 @@
    "found_from": "https://www.instagram.com/p/DeIbtgFC8EY/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-06T02:49:02.646Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -120277,7 +120853,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T22:49:03.036Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -120385,20 +120961,21 @@
    "channels": {
     "graph": {
      "last_checked": null,
-     "readable": null,
-     "by": "the hourly watch (Graph API)"
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "unreadable",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "unreadable"
   },
   {
    "handle": "the___teabar",
@@ -120413,7 +120990,7 @@
    "found_from": "https://namimatcha.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -121836,7 +122413,7 @@
    "found_from": "https://www.instagram.com/p/Dgww1S0k0fy/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T09:49:02.499Z",
+     "last_checked": "2026-12-13T10:49:02.225Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -122195,7 +122772,7 @@
    "found_from": "https://blackfarmersmkt.org/the-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -122383,7 +122960,7 @@
    "found_from": "ma.to/boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -122743,21 +123320,27 @@
    "found_from": "https://ma.to/event/kaphe-muna-x-the-clovery-pop-up-15-nov-2026-1",
    "channels": {
     "graph": {
-     "last_checked": null,
-     "readable": null,
+     "last_checked": "2026-12-12T19:49:02.706Z",
+     "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "http://linktr.ee/theclovery",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "dropped",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "theee_devan",
@@ -122840,7 +123423,7 @@
    "found_from": "https://factoryatfranklin.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -122878,7 +123461,7 @@
    "found_from": "https://www.factoryfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T20:49:02.583Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123043,7 +123626,7 @@
    "found_from": "https://thefrontmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123184,7 +123767,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T03:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123319,7 +123902,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123501,7 +124084,7 @@
    "found_from": "https://www.thelittlegrandmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123642,7 +124225,7 @@
    "found_from": "https://downtownmemphis.com/do/matcha-mornings",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-10T00:49:02.428Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123791,7 +124374,7 @@
    "found_from": "https://epmcad.org/experience-art/art-and-farmers-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123933,6 +124516,36 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "thematchaedit",
+   "name": "thematchaedit",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-13",
+   "found_from": "https://www.instagram.com/reel/Dg4GtKghJpq/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "thematchaeditmiami",
    "name": "Matcha Edit",
    "kind": "brand",
@@ -123945,7 +124558,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123983,7 +124596,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -124081,7 +124694,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -124253,7 +124866,7 @@
    "found_from": "https://themonarchogden.com/happenings/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -124329,7 +124942,7 @@
    "found_from": "https://marketspread.com/market/21779/nashville-black-market/events/89538/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -124501,7 +125114,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -124817,7 +125430,7 @@
    "found_from": "ma.to/miami",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -124923,7 +125536,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -125489,7 +126102,7 @@
    "found_from": "https://www.wharfdc.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -126047,7 +126660,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -126403,7 +127016,7 @@
    "found_from": "https://www.timeout.com/time-out-market-boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -126672,7 +127285,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -127631,7 +128244,7 @@
    "found_from": "https://transfercofoodhall.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -128241,7 +128854,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T08:49:02.740Z",
+     "last_checked": "2026-12-13T09:49:02.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -129250,7 +129863,7 @@
    "found_from": "https://www.instagram.com/p/Det_6jLlvag/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -129424,7 +130037,7 @@
    "found_from": "ma.to/minneapolis",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -129693,7 +130306,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T14:49:02.718Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -129737,7 +130350,7 @@
    "found_from": "https://unionmarketdc.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -129941,7 +130554,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -130089,7 +130702,7 @@
    "found_from": "https://www.uptownankeny.org/farmers-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -130231,7 +130844,7 @@
    "found_from": "https://udmmilldistrict.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -130585,7 +131198,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -130673,7 +131286,7 @@
    "found_from": "https://valleyjunction.com/farmers-market/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -131124,6 +131737,40 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "velourasmatcha",
+   "name": "VELŌURA",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-12",
+   "found_from": "https://www.instagram.com/reel/Dg2715GIHp8/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-12T21:49:03.158Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://Velourasmatcha.com",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "velvetmatcha",
@@ -131763,7 +132410,7 @@
    "found_from": "https://villagewgvl.com/our-events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -131861,7 +132508,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -132142,7 +132789,7 @@
    "found_from": "https://www.visitnorthhills.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -132831,7 +133478,7 @@
    "found_from": "ma.to/honolulu",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T20:49:03.302Z",
+     "last_checked": "2026-12-12T21:49:03.158Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -132848,7 +133495,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-11",
+   "last_event_found": "2026-12-12",
    "events_found": 0,
    "status": "active",
    "source_id": null,
@@ -132922,7 +133569,7 @@
    "found_from": "https://www.warwickmall.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T22:49:02.442Z",
+     "last_checked": "2026-12-12T22:49:03.258Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -133067,7 +133714,7 @@
    "found_from": "https://waterloourbanfarmersmarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-09T23:49:02.650Z",
+     "last_checked": "2026-12-13T00:49:02.115Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -133342,7 +133989,7 @@
    "found_from": "https://ma.to/event/apple-of-my-eye-wearealchemycollective-pop-up-2026-10-31",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -133534,7 +134181,7 @@
    "found_from": "https://www.instagram.com/reel/Dge8qCJTjBE/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T06:49:02.571Z",
+     "last_checked": "2026-12-13T07:49:02.367Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -133662,7 +134309,7 @@
    "found_from": "https://www.westcoastcraft.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T03:49:02.892Z",
+     "last_checked": "2026-12-13T05:49:02.144Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134094,7 +134741,7 @@
    "found_from": "ma.to/minneapolis",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134216,7 +134863,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T12:49:02.782Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134397,7 +135044,7 @@
    "found_from": "overture-triangle:White Oak Coffee",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T02:49:03.033Z",
+     "last_checked": "2026-12-13T04:49:02.138Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134857,7 +135504,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -135494,7 +136141,7 @@
    "found_from": "ma.to/miami",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T01:49:03.274Z",
+     "last_checked": "2026-12-13T02:49:02.154Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -135889,7 +136536,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T00:49:02.812Z",
+     "last_checked": "2026-12-13T01:49:02.122Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -135974,7 +136621,7 @@
    "found_from": "https://namimatcha.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-12T04:49:02.602Z",
+     "last_checked": "2026-12-13T06:49:02.123Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -136376,7 +137023,7 @@
    "found_from": "https://www.instagram.com/p/CF75sIbJj-w/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -137086,7 +137733,7 @@
    "found_from": "https://www.instagram.com/p/B1jGGQCgxZ_/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-05T20:49:01.935Z",
+     "last_checked": "2026-12-12T20:49:02.909Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -137411,9 +138058,9 @@
  ],
  "counts": {
   "unknown": {
-   "unreadable": 1012,
-   "dropped": 664,
-   "candidate": 387,
+   "unreadable": 1023,
+   "dropped": 674,
+   "candidate": 384,
    "active": 54
   },
   "philadelphia": {
@@ -137478,9 +138125,9 @@
   },
   "houston": {
    "quiet": 12,
-   "active": 14,
+   "active": 15,
    "candidate": 6,
-   "unreadable": 8,
+   "unreadable": 9,
    "dropped": 4
   },
   "washington": {

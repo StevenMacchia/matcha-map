@@ -1,0 +1,108 @@
+{
+ "date": "2026-12-13",
+ "runs": [
+  {
+   "at": "2026-12-13 06:39 ET",
+   "file": "2026-12-13-apply.json",
+   "metros": [
+    "triangle",
+    "new-york",
+    "los-angeles",
+    "chicago",
+    "dallas",
+    "houston"
+   ],
+   "checked": 22,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 1,
+   "reproved": 1,
+   "unconfirmed": 1,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "amatō",
+     "handle": "amatosweetlover",
+     "title": "amatō at Moore Square Winterfaire",
+     "start": "2026-12-13T10:00:00-05:00",
+     "end": "2026-12-13T17:00:00-05:00",
+     "venue": "Moore Square Winterfaire",
+     "address": "",
+     "city": "Raleigh",
+     "state": "NC",
+     "source_url": "https://ma.to/venue/amatosweetlover",
+     "quote": "Next listed event: amatō at Moore Square Winterfaire (2026-12-13).",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/venue/amatosweetlover/markdown",
+     "id": "fc5b627a4e3e",
+     "result": "unconfirmed",
+     "why": "matches fc5b627a4e3e on file, which is kept as it is; this quote does not prove it again: the quoted line does not print 2026-12-13",
+     "changed": false
+    },
+    {
+     "brand": "Unlabeled Coffee",
+     "handle": "unlabeled.coffee",
+     "title": "Unlabeled Coffee at Kuns Park",
+     "start": "2026-12-13T08:00:00-08:00",
+     "end": "2026-12-13T14:00:00-08:00",
+     "venue": "Kuns Park",
+     "address": "",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://ma.to/venue/unlabeled.coffee",
+     "quote": "1 upcoming event from UNLABELED in Los Angeles, including Unlabeled Coffee at Kuns Park on Sun 13 Dec.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/venue/unlabeled.coffee",
+     "id": "b85e3b3a3438",
+     "result": "reproved",
+     "why": "note from https://ma.to/venue/unlabeled.coffee",
+     "changed": true
+    },
+    {
+     "brand": "Mu Bean",
+     "title": "Chelsea New Year Pop-Up Shop (Eastwest Artistry), complimentary matcha",
+     "start": "2026-12-27T13:00:00-05:00",
+     "end": "2026-12-27T19:00:00-05:00",
+     "venue": "The Lobby Bar & Garden",
+     "address": "518 West 27th Street",
+     "city": "New York",
+     "state": "NY",
+     "source_url": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+     "quote": "Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop! 🍵✨ 📅 Sunday, December 27 · 1–7 PM 📍 The Lobby Bar & Garden · 518 W 27th St, Lower Level, NYC",
+     "validated_by": "sweep",
+     "validated_from": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+     "id": "55ab58fdf593",
+     "into": "1a0db8889222",
+     "result": "merged",
+     "why": "note from https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: No matcha pop-up found in Triangle for Dec 14-27; ma.to/events/raleigh lists only Dec 13 events, ma.to/events/durham is 404",
+    "triangle: Still no channel for balancedaf-wellness, little-house-lattes, matcha-matchi (searches return nothing); amatō Maynard Crossing regular pop-up has no printed schedule beyond Instagram",
+    "new-york: No dated matcha-brand pop-ups Dec 13-26 found: ma.to/events/new-york lists only Farm.One pastry pop-up and a Zen breakfast (Dec 13), Chelsea Market events page lists no matcha, Chinatown Holiday Market (115 Bowery) vendor list not published beyond Grand Tea & Imports",
+    "new-york: Handles unproved for Mu Bean, Dream Tea NYC; Columbus Circle Holiday Market vendor page (craftmap) returns 429 so Dream Tea's 2026 dates are unconfirmed",
+    "los-angeles: No matcha vendor lists for ROW DTLA MAUM Market (Dec 19), Smorgasburg LA Sundays (smorgasburg.com/calendar 404) or Grand Central Market events; no dated matcha pop-ups found Dec 14-27 in LA/OC.",
+    "los-angeles: buji-bevs, josun-matcha, addventures-matcha-meetup still have no channel found; Kettl Tea Los Feliz matcha classes (Dec 18, 27 per ClassBento snippet) are classes, not pop-ups.",
+    "chicago: No dated Chicago matcha pop-up Dec 13-27 found: ma.to/events/chicago shows no matcha events and ma.to/venue/match_a_chicago says 'No dates announced right now'.",
+    "chicago: homebody.chi has no own site or channel (the only source is a Particl post); Christkindlmarket and Randolph Street Market vendor lists show no matcha vendor.",
+    "dallas: No matcha vendor lists published for Dallas Farmers Market Dec 13-26 events, ma.to Dallas (Dec 13 only, no matcha) or Underground Market; no dated matcha pop-up found for Dec 14-27",
+    "dallas: Handles for Oishii, Chasen Matcha Bar, 333Matcha, Bonsai and Natures Press schedules live only on Instagram; no own sites found",
+    "houston: No dated Houston matcha pop-ups Dec 13-27 found: ma.to/events/houston (Dec 13) lists none; Snowflake Market at POST and Holiday Market in the Garden pages name no matcha vendors",
+    "houston: Discovery Green Christmas Market (Dec 18-20 per a search snippet) vendor list not read; no channels found for ahrymatcha, matchee-houston, umami.matchahtx",
+    "dallas: DMC x La Maison Bleue Dec 13 (on file, 88ebbf99b672) not relisted: the sweep quote was built from ICS fields, not a printed line.",
+    "candidates not filed (no handle proved by a page): Nichi Matcha (chicago), Mu Bean and Dream Tea NYC (new-york), MAUM Market at ROW DTLA (los-angeles), Oishii, Chasen Matcha Bar, 333Matcha, underground_mrkt (dallas), Ceremonial Tea House (houston); yukiyabakery (triangle) has no matcha mention."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Community pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:aa38a25b8eb0@matchamap-cu7.pages.dev
+DTSTAMP:20261213T113903Z
+LAST-MODIFIED:20261213T094902Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Community matcha pop-up at Vang Pao Elementary School
+LOCATION:Vang Pao Elementary School\, 4100 E Heaton Ave\, Fresno\, CA
+DESCRIPTION:come celebrate HNY with us!! love community events like this th
+ at bring everyone together come watch live performances and support small 
+ businesses\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/aa38a25b8eb0/
+URL:https://matchamap.app/e/aa38a25b8eb0/
+GEO:36.725918;-119.755829
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
