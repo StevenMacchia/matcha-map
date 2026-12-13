@@ -106,3 +106,18 @@ html.rm .mk.hl:not(.sel) .pn { transform: none; }
   .nz0 .pn-many + .pn-cn { inset: 0; width: auto; height: auto; min-width: 0; padding: 0; display: grid; place-items: center; border: 0; box-shadow: none; background: none; font-size: 13px; font-weight: 800; color: var(--deep); }
   .nz0 .pn-city.pn-many.k-e + .pn-cn { color: var(--pu-ink, #9A4B33); }
 }
+
+/* ---------- Wave 2, finding 3: the whole country shows its pop-ups ----------
+   Below zoom 7 the map container carries "mm-far" (MatchaPins.attach) and shops and cafés do not draw: single shop and
+   brand pins, stacks of shops and the national tier's shop discs. A brand disc with a count stays. The selected or lit pin
+   stays. The soft "Matcha on the menu" dots start at zoom 7 too (pins.js farDots, a GL layer). From 7 to 9 (app.js .nz2)
+   a shop disc is a 6 px bead at 60% (8 px when it holds more than one place), with a 44 px tap target. */
+.mm-far .mk-sh:not(.sel):not(.hl), .mm-far .mk-br:not(.sel):not(.hl), .mm-far .mk-cl.cl-sh, .mm-far .mk-cl.cl-shops:not(.hl),
+.mm-far .mk-cl.cl-nt.k-s:not(.hl), .mm-far .mk-cl.cl-nt.k-b:not(:has(.pn-many)) { display: none; }
+.nz2 .mk-cl.cl-nt.k-s:not(:hover):not(:focus-visible):not(.hl) { width: 6px; height: 6px; opacity: .6; }
+.nz2 .mk-cl.cl-nt.k-s:not(:hover):not(:focus-visible):not(.hl):has(.pn-many) { width: 8px; height: 8px; }
+.nz2 .mk-cl.cl-nt.k-s:not(:hover):not(:focus-visible):not(.hl)::before { content: ""; position: absolute; inset: -19px; }
+.nz2 .mk-cl.cl-nt.k-s:not(:hover):not(:focus-visible):not(.hl) .pn-city { border: 0; background: var(--edge); box-shadow: 0 0 0 1px var(--panel); }
+.nz2 .mk-cl.cl-nt.k-s:not(:hover):not(:focus-visible):not(.hl) :is(.pn-ph, .pn-cn) { display: none; }
+:root[data-theme="dark"] .nz2 .mk-cl.cl-nt.k-s:not(:hover):not(:focus-visible):not(.hl) .pn-city { background: #86B077; }
+

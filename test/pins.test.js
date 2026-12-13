@@ -145,3 +145,33 @@ test("design update 2026-12-13: pins.css loads after shell.css, beads keep a 44 
   assert.match(css, /\.mk\.hl \{ z-index: 25 !important; \}/);
   assert.doesNotMatch(css, /url\(|@import|@font-face/, "no outside file");
 });
+
+// Wave 2 (audit-design-2, 2026-12-13): findings 3, 11, 12, 23 and 34.
+const fakeMap = (z, layer) => {
+  const cls = new Set(), on = {};
+  const box = { classList: { toggle: (c, v) => (v ? cls.add(c) : cls.delete(c)), contains: (c) => cls.has(c) }, addEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0, right: 390, bottom: 844 }) };
+  const m = { z, layer, set: [], getContainer: () => box, getCanvasContainer: () => ({ querySelectorAll: () => [] }), getZoom: () => m.z, on: (e, f) => ((on[e] = on[e] || []).push(f)),
+    fire: (e) => (on[e] || []).forEach((f) => f()), getLayer: (id) => (id === "svd-dots" ? m.layer : undefined),
+    setLayerZoomRange: (id, a, b) => { m.layer.minzoom = a; m.layer.maxzoom = b; m.set.push("range"); }, setPaintProperty: (id, k) => m.set.push(k) };
+  return { m, cls };
+};
+
+test("wave 2 (3): mm-far on the map container below zoom 7, mm-bead below 13, and the soft dots start at zoom 7", () => {
+  const { m, cls } = fakeMap(3.2, { minzoom: 0, maxzoom: 9.6 });
+  assert.equal(P.FAR_Z, 7);
+  assert.equal(P.attach(m), true);
+  assert.ok(cls.has("mm-far") && cls.has("mm-bead"));
+  assert.equal(m.layer.minzoom, 7); assert.equal(m.layer.maxzoom, 9.6);
+  assert.deepEqual(m.set.slice(), ["range", "circle-radius", "circle-opacity"]);
+  m.z = 8; m.fire("zoom"); assert.ok(!cls.has("mm-far") && cls.has("mm-bead"));
+  m.z = 14; m.fire("zoomend"); assert.ok(!cls.has("mm-far") && !cls.has("mm-bead"));
+  assert.equal(P.farDots(m), false, "applied once; a style reload brings the layer back at its old range and it is applied again");
+  m.layer = { minzoom: 0, maxzoom: 9.6 }; m.fire("styledata"); assert.equal(m.layer.minzoom, 7);
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.mm-far \.mk-sh:not\(\.sel\):not\(\.hl\), \.mm-far \.mk-br:not\(\.sel\):not\(\.hl\)[^{]*\.mm-far \.mk-cl\.cl-nt\.k-s:not\(\.hl\)[^{]*\{ display: none; \}/);
+  assert.doesNotMatch(css, /\.mm-far[^{]*(\.mk-ev|\.k-e|\.cl-ev)[^{]*\{ display: none/, "a pop-up always draws");
+  // the zoom 7 to 9 shop bead: 6 px with a 19 px hit area each side, 44 px
+  assert.match(css, /\.nz2 \.mk-cl\.cl-nt\.k-s:not\(:hover\):not\(:focus-visible\):not\(\.hl\) \{ width: 6px; height: 6px; opacity: \.6; \}/);
+  assert.match(css, /\.nz2 \.mk-cl\.cl-nt\.k-s:not\(:hover\):not\(:focus-visible\):not\(\.hl\)::before \{ content: ""; position: absolute; inset: -19px; \}/);
+});
+

@@ -115,7 +115,21 @@
   // through window.__matcha.map when that appears. It keeps "mm-bead" on the map container below BEAD_Z (a class toggle only
   // when the side changes) and stamps data-id on each new single pin from the marker's data-key ("e:<id>" -> "<id>"),
   // for pins built without o.id. Groups (mk-cl) never get one: the list must not light a stack as one place.
-  var BEAD_Z = 13;
+  // Wave 2 (audit-design-2 finding 3): below FAR_Z the container also carries "mm-far" and shops and cafés do not draw at all
+  // (pins.css), so the national view shows the pop-ups, not a dust of green dots. The soft dots of "Matcha on the menu" are a
+  // GL layer app.js adds (svd-dots); its zoom range starts at FAR_Z and it fades in to 60%, at 6 px (farDots, re-applied after a
+  // style reload, since app.js adds the layer again).
+  var BEAD_Z = 13, FAR_Z = 7, DOTS = "svd-dots";
+  function farDots(map) {
+    var l = map.getLayer && map.getLayer(DOTS);
+    if (!l || l.minzoom === FAR_Z) return false;
+    try {
+      map.setLayerZoomRange(DOTS, FAR_Z, l.maxzoom == null ? 24 : l.maxzoom);
+      map.setPaintProperty(DOTS, "circle-radius", ["interpolate", ["linear"], ["zoom"], FAR_Z, 3, 8.5, 3.5, 9.4, 4.5]);
+      map.setPaintProperty(DOTS, "circle-opacity", ["interpolate", ["linear"], ["zoom"], FAR_Z, 0, FAR_Z + 0.4, 0.6, 8.6, 0.6, 9.4, 0]);
+    } catch (e) { return false; }
+    return true;
+  }
   function stamp(mk) {
     if (!mk || !mk.classList || !mk.classList.contains("mk") || mk.classList.contains("mk-cl")) return;
     var key = mk.getAttribute("data-key") || "", pn = mk.querySelector(".pn");
@@ -124,9 +138,14 @@
   function attach(map) {
     if (!map || map.__mmPins || typeof map.getContainer !== "function") return false;
     map.__mmPins = true;
-    var box = map.getContainer(), bead = null;
-    var zoom = function () { var on = map.getZoom() < BEAD_Z; if (on !== bead) { bead = on; box.classList.toggle("mm-bead", on); } };
+    var box = map.getContainer(), bead = null, far = null;
+    var zoom = function () {
+      var z = map.getZoom(), on = z < BEAD_Z, f = z < FAR_Z;
+      if (on !== bead) { bead = on; box.classList.toggle("mm-bead", on); }
+      if (f !== far) { far = f; box.classList.toggle("mm-far", f); }
+    };
     zoom(); map.on("zoom", zoom); map.on("zoomend", zoom);
+    farDots(map); map.on("styledata", function () { farDots(map); });
     var cc = map.getCanvasContainer ? map.getCanvasContainer() : box;
     Array.prototype.forEach.call(cc.querySelectorAll(".mk"), stamp);
     if (root.MutationObserver) new root.MutationObserver(function (list) {
@@ -141,5 +160,5 @@
     if (n < 240) root.setTimeout(function () { wait(n + 1); }, 250);
   })(0);
 
-  root.MatchaPins = { attach: attach, BEAD_Z: BEAD_Z, photoImg: function (u) { u = src(u); return u ? img(u) : ""; }, cityPin: cityPin, shopPin: shopPin, popPin: popPin, brandPin: brandPin, stackPin: stackPin, hoodPin: hoodPin, goingHTML: goingHTML, dayPill: dayPill, phase: phase, src: src, esc: esc };
+  root.MatchaPins = { attach: attach, BEAD_Z: BEAD_Z, FAR_Z: FAR_Z, farDots: farDots, photoImg: function (u) { u = src(u); return u ? img(u) : ""; }, cityPin: cityPin, shopPin: shopPin, popPin: popPin, brandPin: brandPin, stackPin: stackPin, hoodPin: hoodPin, goingHTML: goingHTML, dayPill: dayPill, phase: phase, src: src, esc: esc };
 })(typeof window !== "undefined" ? window : this);
