@@ -601,6 +601,16 @@ function thumbHtml(e, ctx, name) {
   const img = photo ? `<img class="mm-th-img" ${tb ? `src="${esc(tb)}" data-full="${esc(photo.src)}"` : picAttr(photo.src)} alt="" width="68" height="68" loading="lazy" decoding="async" referrerpolicy="no-referrer"${photo.remote ? ` data-remote="${esc(photo.remote)}"` : ""}>` : "";
   return `<span class="mm-th" aria-hidden="true">${under}${img}</span>`;
 }
+// 22 (design audit 2): the row's place line says nothing twice. "The Lobby Bar & Garden · The Lobby Bar & Garden" and
+// "New York · New York" lose the copy. Two strings are the same when they match with punctuation, spacing, accents and
+// "&"/"and" folded; case is folded only for place names (anyCase), never against the title, because a venue can differ
+// from a brand by case alone and mean something else ("MoMA" for the brand "Moma").
+const foldWords = (s, anyCase) => { const t = String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); return anyCase ? t.toLowerCase() : t; };
+export function sameWords(a, b, anyCase = false) { const x = foldWords(a, anyCase); return !!x && x === foldWords(b, anyCase); }
+function rowVenue(e, ctx, name) {
+  const v = e.venue && !/^(tbd|tba)$/i.test(String(e.venue).trim()) ? String(e.venue) : "";
+  return v && !sameWords(v, name) ? v : "";
+}
 // ctx.series (a number, the dates it stands for): the row stands for the event's whole series (the list with no date
 // filter): "<rule> at <venue> · until <Mon D>" under the name and a "series" word in the day line; it opens this date.
 export function rowHtml(e, ctx = {}) {
@@ -608,8 +618,9 @@ export function rowHtml(e, ctx = {}) {
   const id = safeId(e.id), b = brandOf(e, ctx), name = nameOf(e, b), v = verdict(e, { ...ctx, here: null });
   const dist = distanceText(e, ctx), approx = isApprox(e);
   const rule = ctx.series ? seriesWords(e.series) : "";
-  const at = approx ? "Near " + (cityOf(e, ctx) || "town") : e.venue || cityOf(e, ctx);
-  const place = rule ? join([rule + (at ? (approx ? ", " + at.toLowerCase() : " at " + at) : ""), seriesUntil(e.series)]) : approx ? "Near " + (cityOf(e, ctx) || "town") : join([e.venue, cityOf(e, ctx)]);
+  const venue = rowVenue(e, ctx, name), city = cityOf(e, ctx);
+  const at = approx ? "Near " + (city || "town") : venue || city;
+  const place = rule ? join([rule + (at ? (approx ? ", " + at.toLowerCase() : " at " + at) : ""), seriesUntil(e.series)]) : approx ? "Near " + (city || "town") : join([venue, sameWords(venue, city, true) ? "" : city]);
   const menu = (Array.isArray(e.menu) ? e.menu : []).slice(0, 3);
   const kind = KIND[e.kind] && e.kind !== "popup" ? `<span class="mm-kind">${esc(KIND[e.kind])}</span>` : "";
   // a projected series date (read from the rule, not posted on its own) keeps its "likely" dot on the expanded rows

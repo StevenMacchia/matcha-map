@@ -365,6 +365,18 @@ test("the event page speaks the sheet's button language and draws a cup, never a
   assert.match(html, /<div class="mm-brandrow"><span class="mm-avatar mm-t\d" aria-hidden="true"><span class="mm-avcup">/);
 });
 
+test("the row's place line says nothing twice, and keeps a venue that differs from the name by case (design audit 2, 22)", () => {
+  const place = (o) => { const m = /<span class="mm-rp">([^]*?)<\/span><\/span>/.exec(rowHtml(ev(o), { now: NOW })) || /<span class="mm-rp">(.*?)<\/span>/.exec(rowHtml(ev(o), { now: NOW })); return m ? text(m[1]) : ""; };
+  assert.equal(place({ brand: "The Lobby Bar & Garden", venue: "The Lobby Bar & Garden", city: "New York" }), "New York", "venue = name");
+  assert.equal(place({ brand: "The Lobby Bar and Garden", venue: "The Lobby Bar & Garden!", city: "New York" }), "New York", "punctuation and & folded");
+  assert.equal(place({ brand: "KinKa", venue: "New York", city: "New York" }), "New York", "venue = city");
+  assert.equal(place({ brand: "KinKa", venue: "new york", city: "New York" }), "new york", "a place name folds case");
+  assert.equal(place({ brand: "Moma", venue: "MoMA", city: "New York" }), "MoMA · New York", "a venue that differs by case alone is kept");
+  assert.equal(place({ brand: "Colbo Nyc", venue: "colbo", city: "New York" }), "colbo · New York");
+  assert.equal(place({ venue: "TBD", city: "Houston" }), "Houston", "a TBD venue is not a place");
+  assert.match(rowHtml(ev({ brand: "Studio", venue: "Studio", series: { weekdays: [2] } }), { now: NOW, series: 3 }), /Every Tuesday at Houston/, "a series row falls back to the city");
+});
+
 test("a list row photo waits unseen over its drawing until it loads (design audit 2, 14)", async () => {
   const fs = await import("node:fs");
   const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
