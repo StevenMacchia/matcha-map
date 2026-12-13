@@ -53,7 +53,7 @@
 /* ---- brand row ---- */
 .mm-brandrow { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .mm-btxt { min-width: 0; flex: 1; }
-.mm-bname { font-size: var(--t4, 1.3125rem); font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.mm-bname { font-size: 19px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
 .mm-bmeta { font-size: 14px; color: var(--muted, #6B5A4F); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .mm-bmeta a { color: inherit; font-weight: 700; text-decoration: none; }
 .mm-bmeta a:hover { text-decoration: underline; }
@@ -259,6 +259,7 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 /* ---- static pop-up pages (/e/<id>/) ---- */
 /* C10: the page's buttons are the sheet's pinned row (.mm-dock pills), in flow under Where, not pinned */
 .mm-dock-page { margin-top: .25rem; }
+.mm-page .mm-bname { font-size: var(--t4, 1.3125rem); }
 .pg-main.pg-card { max-width: 1100px; }
 .pg-card > .mm-card { margin: 4px auto 0; border: 2px solid var(--line, #DCE7D0); box-shadow: var(--shadow, 0 8px 24px rgba(75,52,38,.10)); }
 .pg-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px !important; }
@@ -337,7 +338,7 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 .mm-strip, .mm-strip.mm-hero-photo { aspect-ratio: 16 / 9; border-radius: var(--mm-r); border: 0; box-shadow: var(--mm-lift); }
 @media (min-width: 600px) { .mm-strip, .mm-strip.mm-hero-photo { aspect-ratio: 21 / 8; } }
 .mm-strip .mm-hero-img { object-fit: cover; }
-.mm-strip .mm-hero-blur { display: none; }
+.mm-strip .mm-hero-blur { display: none; transform: none; } /* unscaled: the strip's box is the edge (the card gate holds absolute boxes to the viewport) */
 .mm-strip.mm-tall .mm-hero-blur { display: block; }
 .mm-strip.mm-tall .mm-hero-img { object-fit: contain; }
 .mm-strip .mm-hero-art { object-position: 50% 40%; }
@@ -442,6 +443,7 @@ html.rm .mm-dock .mm-act:active { transform: none; }
 .mm-foot-c .mm-full { font-size: var(--t1, .8125rem); font-weight: 700; text-decoration: none; padding: .375rem 0; }
 .mm-foot-c .mm-full:hover { text-decoration: underline; }
 .mm-fmenu { position: relative; flex: none; }
+.mm-fmenu:not([open]) > .mm-fpop { display: none; }
 .mm-fmore { list-style: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--mm-soft); color: var(--deep, #3E6B33); cursor: pointer; transition: background-color .15s ease; }
 .mm-fmore::-webkit-details-marker { display: none; }
 .mm-fmore::marker { content: ""; }
