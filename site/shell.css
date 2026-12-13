@@ -480,3 +480,14 @@ body:has(#empty:not([hidden])) .home-index li:nth-child(n+13) { display: none; }
 .hix-more .hix-sum { font-size: var(--t2); text-decoration: none; }
 .hix-more .hix-sum:hover, .hix-more .hix-sum:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .hix-more[open] ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 4px; }
+
+/* Wave 3 #16 (CSS half): at 900 and up app.js mounts the alerts nudge inside #list-panel; it docks as the list column's foot.
+   The panel gives up the foot's 76 px (so the nudge never covers a row, at any scroll), and the nudge sits in that band. The
+   panel is static, so the nudge's box is .main's and the panel's scroll never clips or moves it. placeFollow's inline bottom is
+   for the phone, hence !important. */
+@media (min-width: 900px) {
+  body:not(.card-open) .list-panel:has(> .mm-alnudge) { margin-bottom: 76px; }
+  body:not(.card-open) .list-panel:has(> .mm-alnudge)::after { content: ""; position: absolute; left: 0; bottom: 0; width: 400px; height: 76px; box-sizing: border-box;
+    border-top: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--canvas); }
+  .list-panel > .mm-alnudge { position: absolute; left: 12px; right: auto; bottom: 12px !important; width: 376px; box-shadow: var(--e1); }
+}

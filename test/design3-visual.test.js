@@ -29,3 +29,11 @@ test("wave 3 #4: a selected shop row has one edge, the left border in pink, and 
   assert.match(SHELL, /:root\[data-theme="dark"\] \.row\.shoprow\.is-sel:not\(\.past\) \{ border-left-color: var\(--pink\); \}/);
   assert.ok(SHELL.indexOf(".row.shoprow.is-sel:not(.past)") > SHELL.indexOf(".row.shoprow.shoprow-sv:not(.past)"), "after the dashed edge, so it wins");
 });
+
+test("wave 3 #16: at 900 and up the nudge docks in the list column's foot, never over a row", () => {
+  const m = SHELL.match(/@media \(min-width: 900px\) \{\n  body:not\(\.card-open\) \.list-panel:has\(> \.mm-alnudge\) \{ margin-bottom: (\d+)px; \}[\s\S]*?\.list-panel > \.mm-alnudge \{([^}]*)\}/);
+  assert.ok(m, "the panel gives up the foot while the nudge is in it");
+  assert.match(m[2], /position: absolute/);
+  assert.match(m[2], /bottom: 12px !important/, "beats placeFollow's inline phone bottom");
+  assert.ok(+m[1] >= 64, "the band fits the 52 px nudge with 12 px around it");
+});
