@@ -988,7 +988,10 @@ body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); 
 /* The nudge sits at the bottom centre; an open card's foot is there too on a 1024 screen (card gate, 2026-12-12), so it waits until the card closes. */
 body.card-open .mm-alnudge { display: none; }
 /* Wide screens: the card panel sits over the map's middle, so the nudge goes bottom-left over the list panel instead of bottom centre (card gate at 1024, 2026-12-12). */
-@media (min-width: 900px) { .mm-alnudge { left: 16px; right: auto; transform: none; width: min(360px, calc(100vw - 24px)); } .mm-alnudge.out { transform: none; } }
+@media (min-width: 900px) { .mm-alnudge { left: 16px; right: auto; transform: none; width: min(360px, calc(100vw - 24px)); animation-name: mf-in-wide; } .mm-alnudge.out { animation-name: mf-out-wide; } }
+/* The phone keyframes carry translateX(-50%) and, with fill both, beat transform:none, so wide screens get their own (wave 2 #2). */
+@keyframes mf-in-wide { from { transform: translateY(24px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes mf-out-wide { to { transform: translateY(16px); opacity: 0; } }
 .an-m { flex: none; width: 40px; height: 40px; display: block; }
 .an-m svg { width: 100%; height: 100%; }
 .mm-alnudge:not(.out) .an-m svg { transform-origin: 50% 90%; animation: pop .45s var(--spring) .2s both; }
