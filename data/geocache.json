@@ -624,6 +624,11 @@
     "lng": -96.343742,
     "source": "nominatim"
   },
+  "112 s madison ave dallas tx": {
+    "lat": 32.744858,
+    "lng": -96.826379,
+    "source": "nominatim"
+  },
   "11200 montgomery blvd ne albuquerque nm 87111": {
     "lat": 35.12946,
     "lng": -106.515314,
@@ -2039,6 +2044,16 @@
     "miss": true,
     "at": 1795486707210
   },
+  "17 west 20th street new york ny": {
+    "lat": 40.740409,
+    "lng": -73.992169,
+    "source": "nominatim"
+  },
+  "17 west 20th street new york ny 10011": {
+    "lat": 40.740332,
+    "lng": -73.992193,
+    "source": "nominatim"
+  },
   "1702 bardstown road louisville ky 40205": {
     "lat": 38.229943,
     "lng": -85.703626,
@@ -3072,6 +3087,11 @@
     "lng": -76.610991,
     "source": "nominatim"
   },
+  "209 se green street lee's summit mo 64063": {
+    "lat": 38.913762,
+    "lng": -94.375139,
+    "source": "nominatim"
+  },
   "2097 key boulevard el cerrito ca 94530": {
     "lat": 37.927328,
     "lng": -122.317939,
@@ -3137,6 +3157,11 @@
   "212 broadway ste 1 chula vista ca 91910": {
     "miss": true,
     "at": 1795479780847
+  },
+  "212 e main street riverton wy": {
+    "lat": 43.02472,
+    "lng": -108.388902,
+    "source": "nominatim"
   },
   "212 se 1st st ste 3 gainesville fl 32601": {
     "lat": 29.651968,
@@ -3668,6 +3693,11 @@
     "miss": true,
     "at": 1795486251227
   },
+  "2326 j street sacramento ca": {
+    "lat": 38.575335,
+    "lng": -121.475271,
+    "source": "nominatim"
+  },
   "2326 j street sacramento ca 95816": {
     "lat": 38.575335,
     "lng": -121.475271,
@@ -4132,9 +4162,18 @@
     "lng": -96.907484,
     "source": "nominatim"
   },
+  "2700 old denton rd dallas tx 75007": {
+    "lat": 32.988572,
+    "lng": -96.907484,
+    "source": "nominatim"
+  },
   "2700 old denton rd unit 112 carrollton tx 75007": {
     "miss": true,
     "at": 1796754835430
+  },
+  "2700 old denton rd unit 112 dallas tx 75007": {
+    "miss": true,
+    "at": 1797187445950
   },
   "2700 old denton road dallas tx": {
     "lat": 32.988572,
@@ -4618,6 +4657,11 @@
   "3000 184th st sw ste 941 lynnwood wa 98037": {
     "miss": true,
     "at": 1795486197870
+  },
+  "3000 corrine dr orlando fl": {
+    "lat": 28.567534,
+    "lng": -81.345716,
+    "source": "nominatim"
   },
   "3000 corrine dr orlando fl 32803": {
     "lat": 28.567534,
@@ -5918,6 +5962,11 @@
     "lng": -78.644878,
     "source": "nominatim"
   },
+  "4214 n mississippi ave portland or": {
+    "lat": 45.55415,
+    "lng": -122.675364,
+    "source": "nominatim"
+  },
   "4214 n mississippi ave portland or 97217": {
     "lat": 45.55415,
     "lng": -122.675364,
@@ -5930,6 +5979,11 @@
   "42201 n 41st dr suite 148 anthem az 85086": {
     "miss": true,
     "at": 1795436169957
+  },
+  "4237 alabama street san diego ca": {
+    "lat": 32.754874,
+    "lng": -117.142359,
+    "source": "nominatim"
   },
   "4238 wilson blvd arlington va 22203 arlington va": {
     "lat": 38.879014,
@@ -8373,11 +8427,11 @@
   },
   "812 n 3 st phoenix az": {
     "miss": true,
-    "at": 1796543691662
+    "at": 1797180841029
   },
   "812 n 37 st phoenix az": {
     "miss": true,
-    "at": 1796543689808
+    "at": 1797180837682
   },
   "812 n 3m st phoenix az": {
     "miss": true,
@@ -10907,6 +10961,10 @@
     "miss": true,
     "at": 1796867979943
   },
+  "venue: à la cart sodo orlando fl": {
+    "miss": true,
+    "at": 1797180848445
+  },
   "venue: a paint chicago il": {
     "miss": true,
     "at": 1796814162624
@@ -11342,7 +11400,7 @@
   },
   "venue: commonrags dallas tx": {
     "miss": true,
-    "at": 1796536788706
+    "at": 1797173395471
   },
   "venue: commonwealth san antonio tx": {
     "lat": 29.418774,
@@ -11522,6 +11580,10 @@
   "venue: fathom gallery washington dc": {
     "miss": true,
     "at": 1796720114402
+  },
+  "venue: fe noel little caribbean boston ma": {
+    "miss": true,
+    "at": 1797187571294
   },
   "venue: ferry building san francisco ca": {
     "lat": 37.795549,
@@ -11777,7 +11839,7 @@
   },
   "venue: isd san diego ca": {
     "miss": true,
-    "at": 1796536791788
+    "at": 1797177179399
   },
   "venue: isshiki matcha soho new york ny": {
     "miss": true,
@@ -11838,7 +11900,7 @@
   },
   "venue: joy flower pot new york ny": {
     "miss": true,
-    "at": 1796074157728
+    "at": 1797187574213
   },
   "venue: kaiser farmers market san francisco ca": {
     "miss": true,
@@ -12274,6 +12336,10 @@
     "lng": -122.357027,
     "source": "nominatim-venue"
   },
+  "venue: our holiday pop-up": {
+    "miss": true,
+    "at": 1797180849661
+  },
   "venue: ouri": {
     "miss": true,
     "at": 1795493810764
@@ -12407,6 +12473,11 @@
     "lng": -84.282066,
     "source": "nominatim-venue"
   },
+  "venue: pottery dallas tx": {
+    "lat": 33.137916,
+    "lng": -97.09136,
+    "source": "nominatim-venue"
+  },
   "venue: press box grill dallas tx": {
     "miss": true,
     "at": 1796860669857
@@ -12494,7 +12565,7 @@
   },
   "venue: s turday dallas tx": {
     "miss": true,
-    "at": 1796536786699
+    "at": 1797173393445
   },
   "venue: saintcha seattle wa": {
     "miss": true,
@@ -12783,6 +12854,10 @@
   "venue: the french room dallas tx": {
     "miss": true,
     "at": 1796860673949
+  },
+  "venue: the hampton social dallas tx": {
+    "miss": true,
+    "at": 1797184380497
   },
   "venue: the house on lang orlando fl": {
     "miss": true,

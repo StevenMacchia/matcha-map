@@ -724,5 +724,39 @@
         "comic"
       ]
     }
+  },
+  "2026-12-14": {
+    "brands": [
+      "besteasboba",
+      "pipeandrow",
+      "samsgeneral.store",
+      "sunspirecafe",
+      "thriftywhiskersvintage",
+      "whiskdtea"
+    ],
+    "shops": [
+      "brand:web-besteas-boba-ca-norwalk-13041-rosecrans-ave-su-f89757",
+      "brand:web-sam-s-general-store-ca-calistoga-109-wappo-ave-79d762"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-sam-s-general-store-ca-calistoga-109-wappo-ave-79d762",
+      "metro": "CA/santa-rosa",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "diner"
+      ],
+      "story": [
+        "frost",
+        "garden"
+      ]
+    }
   }
 }

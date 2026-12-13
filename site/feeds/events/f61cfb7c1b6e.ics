@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caribe & Co. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f61cfb7c1b6e@matchamap-cu7.pages.dev
+DTSTAMP:20261213T184408Z
+LAST-MODIFIED:20261213T184408Z
+DTSTART:20261219T180000Z
+DTEND:20261219T230000Z
+SUMMARY:Caribe & Co. pop-up at Fe Noel Little Caribbean
+LOCATION:Boston\, MA
+DESCRIPTION:Surprise popup in Brooklyn THIS SATURDAY 12/19 1-6pm at Fe Noel
+  Little Caribbean for Fete de Noel\nDetails not confirmed yet. Check the b
+ rand's post before you go.\nMore: https://matchamap.app/e/f61cfb7c1b6e/
+URL:https://matchamap.app/e/f61cfb7c1b6e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

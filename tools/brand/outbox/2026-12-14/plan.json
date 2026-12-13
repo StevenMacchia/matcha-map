@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-14",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in New Jersey",
+      "tag": "Today",
+      "date": "2026-12-14",
+      "city": "Bayonne",
+      "state": "NJ",
+      "region": null,
+      "link": "https://matchamap.app/city/nj/bayonne/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchabayonne",
+        "#bayonnefood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Today in New Jersey: Sunspire Cafe.\n\nMore matcha in New Jersey: https://matchamap.app/city/nj/bayonne/\n\n#matcha #matchapopup #matchamap #matchabayonne #bayonnefood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:NJ",
+        "rows": [
+          {
+            "id": "39035d2b2e87",
+            "brand": "Sunspire Cafe",
+            "kind": "popup",
+            "sub": "9 am to 2 pm",
+            "drinks": [
+              "hojicha"
+            ]
+          }
+        ],
+        "place": "New Jersey",
+        "title": "Today in New Jersey",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Sunspire Cafe"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-new-jersey",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-14/01-story-location-new-jersey.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Bayonne",
+      "tag": "Today",
+      "date": "2026-12-14",
+      "city": "Bayonne",
+      "state": "NJ",
+      "region": null,
+      "link": "https://matchamap.app/city/nj/bayonne/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchabayonne",
+        "#bayonnefood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Today in Bayonne. Sunspire Cafe (@sunspirecafe) is popping up at 630 Avenue, Bayonne, NJ, today, Monday, December 14, 9 am to 2 pm.\n\nOn the menu: hojicha.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Bayonne on the map: https://matchamap.app/city/nj/bayonne/\n\n#matcha #matchapopup #matchamap #matchabayonne #bayonnefood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "sunspirecafe"
+      ],
+      "brands": [
+        "sunspirecafe"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:NJ",
+        "rows": [
+          {
+            "id": "39035d2b2e87",
+            "brand": "Sunspire Cafe",
+            "kind": "popup",
+            "sub": "9 am to 2 pm",
+            "drinks": [
+              "hojicha"
+            ]
+          }
+        ],
+        "place": "New Jersey",
+        "title": "Today in New Jersey",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Sunspire Cafe"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "39035d2b2e87",
+          "brand": "Sunspire Cafe",
+          "handle": "sunspirecafe",
+          "venue": "",
+          "venueHandle": null,
+          "address": "630 Avenue",
+          "city": "Bayonne",
+          "state": "NJ",
+          "day": "2026-12-14",
+          "time": "9 am to 2 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "hojicha",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "hojicha"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-bayonne",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-14/02-story-today-bayonne.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Sam's General Store",
+      "tag": "Featured shop",
+      "date": "2026-12-14",
+      "city": "Santa Rosa",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/santa-rosa/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchasantarosa",
+        "#santarosafood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "Featured: Sam's General Store (@samsgeneral.store) in Santa Rosa, CA. 109 Wappo Ave.\n\nWhat they pour: Chai Cardamom Matcha, Iced Chai Cardamom Matcha, Iced Matcha Cha Cha Latte, Iced Matcha Latte, Iced Matcha Maple Sea Salt, and 6 more.\n\nFind it and more matcha spots in Santa Rosa: https://matchamap.app/city/ca/santa-rosa/\n\n#matcha #matchapopup #matchamap #matchasantarosa #santarosafood #matchalatte #matchalover\n",
+      "user_tags": [
+        {
+          "username": "samsgeneral.store",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "samsgeneral.store"
+      ],
+      "brands": [
+        "samsgeneral.store"
+      ],
+      "shopId": "brand:web-sam-s-general-store-ca-calistoga-109-wappo-ave-79d762",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "CA/santa-rosa",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-sam-s-general-store-ca-calistoga-109-wappo-ave-79d762",
+        "name": "Sam's General Store",
+        "handle": "samsgeneral.store",
+        "city": "Santa Rosa",
+        "state": "CA",
+        "address": "109 Wappo Ave",
+        "drinks": [
+          "Chai Cardamom Matcha",
+          "Iced Chai Cardamom Matcha",
+          "Iced Matcha Cha Cha Latte",
+          "Iced Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Chai Cardamom Matcha",
+              "plain": false
+            },
+            {
+              "name": "Iced Chai Cardamom Matcha",
+              "plain": false
+            },
+            {
+              "name": "Iced Matcha Cha Cha Latte",
+              "plain": false
+            },
+            {
+              "name": "Iced Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Iced Matcha Maple Sea Salt",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-sam-s-general-store",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-14/03-feed-featured-shop-sam-s-general-store.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in California",
+      "tag": "New on the map",
+      "date": "2026-12-14",
+      "city": "Fullerton",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/fullerton/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchafullerton",
+        "#fullertonfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New in California: BesTeas Boba.\n\nMore matcha in California: https://matchamap.app/city/ca/fullerton/\n\n#matcha #matchapopup #matchamap #matchafullerton #fullertonfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-besteas-boba-ca-norwalk-13041-rosecrans-ave-su-f89757",
+            "brand": "BesTeas Boba",
+            "kind": "cafe",
+            "sub": "Fullerton, CA",
+            "drinks": [
+              "Ceremonial Matcha Milk Tea",
+              "Dirty Ceremonial Matcha Milk Tea"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "New in California",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "BesTeas Boba"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-california",
+      "style": "garden",
+      "image_url": "https://matchamap.app/social/2026-12-14/04-story-location-california.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "BesTeas Boba",
+      "tag": "New on the map",
+      "date": "2026-12-14",
+      "city": "Fullerton",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/fullerton/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchafullerton",
+        "#fullertonfood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "New on the map: BesTeas Boba (@besteasboba) in Fullerton, CA. 13041 Rosecrans Ave Suite #204.\n\nMatcha on the menu: Ceremonial Matcha Milk Tea, Dirty Ceremonial Matcha Milk Tea, Ceremonial Matcha Latte, Matcha Latte.\n\nFind it and more matcha spots in Fullerton: https://matchamap.app/city/ca/fullerton/\n\n#matcha #matchapopup #matchamap #matchafullerton #fullertonfood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [
+        "besteasboba"
+      ],
+      "brands": [
+        "besteasboba"
+      ],
+      "shopId": "brand:web-besteas-boba-ca-norwalk-13041-rosecrans-ave-su-f89757",
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "brand:web-besteas-boba-ca-norwalk-13041-rosecrans-ave-su-f89757",
+            "brand": "BesTeas Boba",
+            "kind": "cafe",
+            "sub": "Fullerton, CA",
+            "drinks": [
+              "Ceremonial Matcha Milk Tea",
+              "Dirty Ceremonial Matcha Milk Tea"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "New in California",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "BesTeas Boba"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-besteas-boba-ca-norwalk-13041-rosecrans-ave-su-f89757",
+        "name": "BesTeas Boba",
+        "handle": "besteasboba",
+        "city": "Fullerton",
+        "state": "CA",
+        "address": "13041 Rosecrans Ave Suite #204",
+        "drinks": [
+          "Ceremonial Matcha Milk Tea",
+          "Dirty Ceremonial Matcha Milk Tea",
+          "Ceremonial Matcha Latte",
+          "Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Ceremonial Matcha Milk Tea",
+              "plain": false
+            },
+            {
+              "name": "Dirty Ceremonial Matcha Milk Tea",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Strawberry Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Mango Matcha Latte",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "05",
+      "name": "05-story-shop-besteas-boba",
+      "style": "garden",
+      "image_url": "https://matchamap.app/social/2026-12-14/05-story-shop-besteas-boba.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "besteasboba",
+      "pipeandrow",
+      "samsgeneral.store",
+      "sunspirecafe",
+      "thriftywhiskersvintage",
+      "whiskdtea"
+    ],
+    "shops": [
+      "brand:web-besteas-boba-ca-norwalk-13041-rosecrans-ave-su-f89757",
+      "brand:web-sam-s-general-store-ca-calistoga-109-wappo-ave-79d762"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "diner"
+      ],
+      "story": [
+        "frost",
+        "garden"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-sam-s-general-store-ca-calistoga-109-wappo-ave-79d762",
+      "metro": "CA/santa-rosa",
+      "city": null
+    }
+  }
+}

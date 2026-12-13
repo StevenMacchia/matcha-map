@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Atlanta Chinatown pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7bd2429fb1b8@matchamap-cu7.pages.dev
+DTSTAMP:20261213T184408Z
+LAST-MODIFIED:20261213T184408Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Atlanta Chinatown pop-up at Atlanta Chinatown
+LOCATION:Atlanta Chinatown\, Atlanta\, GA
+DESCRIPTION:Happy Holidays Atlanta! Join us THIS Saturday at Atlanta Chinat
+ own for our last Chinatown Market of the year.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/7bd2
+ 429fb1b8/
+URL:https://matchamap.app/e/7bd2429fb1b8/
+GEO:33.890544;-84.299625
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

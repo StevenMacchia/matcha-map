@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tea Loft pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bd9b5a78da25@matchamap-cu7.pages.dev
+DTSTAMP:20261213T184408Z
+LAST-MODIFIED:20261213T184408Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Tea Loft pop-up at Tea Loft
+LOCATION:Tea Loft\, 4214 N Mississippi Ave\, Portland\, OR
+DESCRIPTION:12 Days of Christmas at Tea Loft\nDetails not confirmed yet. Ch
+ eck the brand's post before you go.\nMore: https://matchamap.app/e/bd9b5a7
+ 8da25/
+URL:https://matchamap.app/e/bd9b5a78da25/
+GEO:45.554150;-122.675364
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
