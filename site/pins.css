@@ -102,7 +102,7 @@ html.rm .mk.hl:not(.sel) .pn { transform: none; }
   .nz0 .pn-city.pn-many.k-e { border-color: var(--peach-edge); }
   .nz0 .pn-city.pn-many.k-b { border-color: var(--sage-edge); }
   .nz0 .pn-city.pn-many .pn-ph { display: none; }
-  .nz0 .pn-many + .pn-cn[hidden] { display: grid; }
+  .nz0 .pn-many + .pn-cn[hidden] { display: grid !important; } /* over style.css [hidden] { display: none !important } */
   .nz0 .pn-many + .pn-cn { inset: 0; width: auto; height: auto; min-width: 0; padding: 0; display: grid; place-items: center; border: 0; box-shadow: none; background: none; font-size: 13px; font-weight: 800; color: var(--deep); }
   .nz0 .pn-city.pn-many.k-e + .pn-cn { color: var(--pu-ink, #9A4B33); }
 }
