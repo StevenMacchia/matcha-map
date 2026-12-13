@@ -456,14 +456,16 @@ function whereLines(e, ctx) {
   const main = none ? "Place not posted yet" : approx ? venue || "Near " + (cityOf(e, ctx) || "town") : venue || e.address || cityState(e) || "Place to come";
   let dist = distanceText(e, ctx);
   if (!dist && typeof ctx.dist === "number" && isFinite(ctx.dist) && ctx.dist >= 0 && ctx.dist * 1.609344 <= FAR_KM) dist = (approx ? "about " : "") + milesText(ctx.dist * 1.609344, ctx);
-  const city = main === cityState(e) ? "" : cityState(e);
-  return { main, sub: join([city, dist]), approx: approx && !none, none };
+  // 21 (design audit 2): "4.4" and "mi" never part ("New York, NY · 4.4" then "mi" alone in the pop-up's narrow box). The
+  // distance is one unbreakable piece (boxesHtml), and the pop-up drops the state when a distance shares the line.
+  const city = main === cityState(e) ? "" : ctx.compact && dist && e.city && !sameWords(main, e.city, true) ? e.city : cityState(e);
+  return { main, city, dist, sub: join([city, dist]), approx: approx && !none, none };
 }
 function boxesHtml(e, ctx, v) {
   const w = whenLines(e, v), p = whereLines(e, ctx);
   return `<dl class="mm-boxes">` +
     `<div class="mm-box mm-box-when"><dt>When</dt><dd class="mm-box-main">${esc(w.main)}</dd>${w.sub ? `<dd class="mm-box-sub">${esc(w.sub)}</dd>` : ""}</div>` +
-    `<div class="mm-box mm-box-where${p.none ? " mm-box-none" : ""}"><dt>Where</dt><dd class="mm-box-main">${ICON.pin}<span>${esc(p.main)}</span></dd>${p.sub ? `<dd class="mm-box-sub">${esc(p.sub)}</dd>` : ""}` +
+    `<div class="mm-box mm-box-where${p.none ? " mm-box-none" : ""}"><dt>Where</dt><dd class="mm-box-main">${ICON.pin}<span>${esc(p.main)}</span></dd>${p.sub ? `<dd class="mm-box-sub">${join([p.city ? esc(p.city) : "", p.dist ? `<span class="mm-dist">${esc(p.dist)}</span>` : ""])}</dd>` : ""}` +
     `${p.approx ? `<dd class="mm-note">Exact spot not posted yet</dd>` : ""}${atShopHtml(ctx, p.main)}</div></dl>`;
 }
 // At a shop's address (app.js pairs them): the shop, a tap away. When the venue already is the shop, just the way in.
@@ -601,6 +603,16 @@ function thumbHtml(e, ctx, name) {
   const img = photo ? `<img class="mm-th-img" ${tb ? `src="${esc(tb)}" data-full="${esc(photo.src)}"` : picAttr(photo.src)} alt="" width="68" height="68" loading="lazy" decoding="async" referrerpolicy="no-referrer"${photo.remote ? ` data-remote="${esc(photo.remote)}"` : ""}>` : "";
   return `<span class="mm-th" aria-hidden="true">${under}${img}</span>`;
 }
+// 22 (design audit 2): the row's place line says nothing twice. "The Lobby Bar & Garden · The Lobby Bar & Garden" and
+// "New York · New York" lose the copy. Two strings are the same when they match with punctuation, spacing, accents and
+// "&"/"and" folded; case is folded only for place names (anyCase), never against the title, because a venue can differ
+// from a brand by case alone and mean something else ("MoMA" for the brand "Moma").
+const foldWords = (s, anyCase) => { const t = String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); return anyCase ? t.toLowerCase() : t; };
+export function sameWords(a, b, anyCase = false) { const x = foldWords(a, anyCase); return !!x && x === foldWords(b, anyCase); }
+function rowVenue(e, ctx, name) {
+  const v = e.venue && !/^(tbd|tba)$/i.test(String(e.venue).trim()) ? String(e.venue) : "";
+  return v && !sameWords(v, name) ? v : "";
+}
 // ctx.series (a number, the dates it stands for): the row stands for the event's whole series (the list with no date
 // filter): "<rule> at <venue> · until <Mon D>" under the name and a "series" word in the day line; it opens this date.
 export function rowHtml(e, ctx = {}) {
@@ -608,8 +620,9 @@ export function rowHtml(e, ctx = {}) {
   const id = safeId(e.id), b = brandOf(e, ctx), name = nameOf(e, b), v = verdict(e, { ...ctx, here: null });
   const dist = distanceText(e, ctx), approx = isApprox(e);
   const rule = ctx.series ? seriesWords(e.series) : "";
-  const at = approx ? "Near " + (cityOf(e, ctx) || "town") : e.venue || cityOf(e, ctx);
-  const place = rule ? join([rule + (at ? (approx ? ", " + at.toLowerCase() : " at " + at) : ""), seriesUntil(e.series)]) : approx ? "Near " + (cityOf(e, ctx) || "town") : join([e.venue, cityOf(e, ctx)]);
+  const venue = rowVenue(e, ctx, name), city = cityOf(e, ctx);
+  const at = approx ? "Near " + (city || "town") : venue || city;
+  const place = rule ? join([rule + (at ? (approx ? ", " + at.toLowerCase() : " at " + at) : ""), seriesUntil(e.series)]) : approx ? "Near " + (city || "town") : join([venue, sameWords(venue, city, true) ? "" : city]);
   const menu = (Array.isArray(e.menu) ? e.menu : []).slice(0, 3);
   const kind = KIND[e.kind] && e.kind !== "popup" ? `<span class="mm-kind">${esc(KIND[e.kind])}</span>` : "";
   // a projected series date (read from the rule, not posted on its own) keeps its "likely" dot on the expanded rows
@@ -796,7 +809,14 @@ export function wire(root, ctx = {}) {
     const d = ev.target && ev.target.closest && ev.target.closest(".mm-fmenu[open]");
     if (d) { d.open = false; const s = d.querySelector("summary"); if (s) s.focus(); ev.stopPropagation(); }
   });
-  root.addEventListener("load", (ev) => { const img = ev.target; if (img && img.tagName === "IMG" && img.classList.contains("mm-hero-img")) tallStrip(img); }, true);
+  // 14 (design audit 2: a browser broken-image glyph on drawn row thumbs, and a hard swap): a row photo stays invisible
+  // over its drawn cup until it has loaded, then fades in (.in); one that fails is removed below, so the drawing stays.
+  root.addEventListener("load", (ev) => {
+    const img = ev.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.classList.contains("mm-hero-img")) tallStrip(img);
+    else if (img.classList.contains("mm-th-img") && img.naturalWidth > 0) img.classList.add("in");
+  }, true);
   root.addEventListener("error", (ev) => {
     const img = ev.target;
     if (!img || img.tagName !== "IMG" || !img.closest(".mm-card, .mm-row, .mm-brand")) return;

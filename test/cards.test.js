@@ -364,3 +364,35 @@ test("the event page speaks the sheet's button language and draws a cup, never a
   assert.doesNotMatch(html, /mm-initial/);
   assert.match(html, /<div class="mm-brandrow"><span class="mm-avatar mm-t\d" aria-hidden="true"><span class="mm-avcup">/);
 });
+
+test("the row's place line says nothing twice, and keeps a venue that differs from the name by case (design audit 2, 22)", () => {
+  const place = (o) => { const m = /<span class="mm-rp">([^]*?)<\/span><\/span>/.exec(rowHtml(ev(o), { now: NOW })) || /<span class="mm-rp">(.*?)<\/span>/.exec(rowHtml(ev(o), { now: NOW })); return m ? text(m[1]) : ""; };
+  assert.equal(place({ brand: "The Lobby Bar & Garden", venue: "The Lobby Bar & Garden", city: "New York" }), "New York", "venue = name");
+  assert.equal(place({ brand: "The Lobby Bar and Garden", venue: "The Lobby Bar & Garden!", city: "New York" }), "New York", "punctuation and & folded");
+  assert.equal(place({ brand: "KinKa", venue: "New York", city: "New York" }), "New York", "venue = city");
+  assert.equal(place({ brand: "KinKa", venue: "new york", city: "New York" }), "new york", "a place name folds case");
+  assert.equal(place({ brand: "Moma", venue: "MoMA", city: "New York" }), "MoMA · New York", "a venue that differs by case alone is kept");
+  assert.equal(place({ brand: "Colbo Nyc", venue: "colbo", city: "New York" }), "colbo · New York");
+  assert.equal(place({ venue: "TBD", city: "Houston" }), "Houston", "a TBD venue is not a place");
+  assert.match(rowHtml(ev({ brand: "Studio", venue: "Studio", series: { weekdays: [2] } }), { now: NOW, series: 3 }), /Every Tuesday at Houston/, "a series row falls back to the city");
+});
+
+test("the Where box keeps a distance in one piece, and the pop-up drops the state beside it (design audit 2, 21)", () => {
+  const here = { lat: 29.75, lng: -95.36 };
+  const pop = cardHtml(ev(), { now: NOW, here, phone: false });
+  assert.match(pop, /<dd class="mm-box-sub">Houston · <span class="mm-dist">[\d.]+ mi<\/span><\/dd>/);
+  const sheet = cardHtml(ev(), { now: NOW, here, phone: true });
+  assert.match(sheet, /<dd class="mm-box-sub">Houston, TX · <span class="mm-dist">[\d.]+ mi<\/span><\/dd>/);
+  assert.match(cardHtml(ev(), { now: NOW, phone: true }), /<dd class="mm-box-sub">Houston, TX<\/dd>/, "no distance, no span");
+  assert.match(cardHtml(ev({ city: "<b>x</b>" }), { now: NOW, here, phone: false }), /&lt;b&gt;x&lt;\/b&gt; · <span class="mm-dist">/, "escaped");
+});
+
+test("a list row photo waits unseen over its drawing until it loads (design audit 2, 14)", async () => {
+  const fs = await import("node:fs");
+  const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
+  assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-th-img \{ opacity: 0;[^}]*color: transparent/);
+  assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-th-img\.in \{ opacity: 1; \}/);
+  const js = fs.readFileSync(new URL("../site/cards.js", import.meta.url), "utf8");
+  assert.match(js, /classList\.contains\("mm-th-img"\) && img\.naturalWidth > 0\) img\.classList\.add\("in"\)/);
+  assert.match(rowHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg" } }), { now: NOW }), /<img class="mm-th-img" src="img\/events\/pins\/aaaaaa000001\.webp" data-full="img\/events\/aaaaaa000001\.jpg" alt=""/);
+});
