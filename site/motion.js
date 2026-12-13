@@ -431,8 +431,22 @@
     if (vtTheme) try { vtTheme.skipTransition(); } catch (e) { /* ignore */ }
   }, true);
 
-  // A4: if the opening never gets to open-go (a script error), the held UI shows after 2.6 s, like the map (shell.css)
-  if (root.classList.contains("opening")) setTimeout(function () { root.classList.add("mo-free"); }, 2600);
+  // A4: if the opening never gets to open-go (a script error), the held UI shows anyway. Keyed to the map, not to this
+  // script's parse (design wave 3, finding 5): 1.5 s after the map's first load (window.__matcha.mapReady, app.js; it
+  // resolves at once with no WebGL), at once on a map error before that, and at 8 s whatever happens. A fixed 2.6 s let the
+  // peek ask and the nudge show over a blank map on a slow phone.
+  if (root.classList.contains("opening")) (function () {
+    var freed = false, tries = 0;
+    function free() { if (!freed) { freed = true; root.classList.add("mo-free"); } }
+    setTimeout(free, 8000);
+    (function wait() {
+      if (freed) return;
+      var m = window.__matcha;
+      if (!m || !m.mapReady || typeof m.mapReady.then !== "function") { if (++tries < 160) setTimeout(wait, 50); return; }
+      m.mapReady.then(function () { setTimeout(free, 1500); });
+      try { var mp = m.map; if (mp && typeof mp.once === "function") mp.once("error", free); } catch (e) { /* no map */ }
+    })();
+  })();
 
   // A1: the phone list sheet drags like the card sheet. Pointer drag on the grip row (touch-action: none there), or a
   // touch pull-down on the open list when it is scrolled to the top. It follows the finger with the transition off, at 1/3

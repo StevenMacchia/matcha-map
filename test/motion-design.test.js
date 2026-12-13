@@ -28,7 +28,12 @@ test("view transitions let presses through and any press skips them", () => {
 
 test("the opening holds the UI with properties their own entrances never animate, and has a failsafe", () => {
   assert.match(block, /html\.opening:not\(\.open-go\):not\(\.mo-free\) :is\([^)]*\.mapempty[^)]*\) \{ filter: opacity\(0\); translate: 0 8px; \}/);
-  assert.match(JS, /classList\.add\("mo-free"\); \}, 2600\)/);
+  // wave 3 #5: keyed to the map (mapReady + 1.5 s, a map error, an 8 s cap), not to a fixed 2.6 s from parse
+  assert.match(JS, /function free\(\) \{ if \(!freed\) \{ freed = true; root\.classList\.add\("mo-free"\); \} \}/);
+  assert.match(JS, /setTimeout\(free, 8000\)/);
+  assert.match(JS, /m\.mapReady\.then\(function \(\) \{ setTimeout\(free, 1500\); \}\)/);
+  assert.match(JS, /mp\.once\("error", free\)/);
+  assert.doesNotMatch(JS, /\}, 2600\)/);
 });
 
 test("the theme switch: one hook in app.js, MatchaMotion.theme in motion.js, the plain switch without it", () => {
@@ -47,10 +52,12 @@ test("round 2, finding 1: the segment, the tour pill and the peek ask wait for t
   const hold = /html\.opening:not\(\.open-go\):not\(\.mo-free\) :is\(([^)]*)\) \{ filter: opacity\(0\)/.exec(block);
   const rel = /html\.opening\.open-go :is\(([^)]*)\) \{ transition: filter/.exec(block);
   assert.ok(hold && rel);
-  for (const sel of [".geo", "#peek-ask", ".toasts", ".mm-alnudge", ".mapempty"]) {
+  for (const sel of [".geo", ".toasts", ".mm-alnudge", ".mapempty"]) {
     assert.ok(hold[1].split(/,\s*/).includes(sel), sel + " is held");
     assert.ok(rel[1].split(/,\s*/).includes(sel), sel + " is released");
   }
+  // wave 3 #6: the peek ask is part of the stage, so the phone's peek is never a blank slab during the hold
+  assert.ok(!hold[1].split(/,\s*/).includes("#peek-ask"), "#peek-ask is not held");
 });
 
 test("round 2, finding 4: the chasen drops plainly; only Mattie bounces", () => {

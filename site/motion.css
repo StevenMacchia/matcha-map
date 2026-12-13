@@ -246,22 +246,26 @@ html.vt-list::view-transition-new(mm-list) { animation: mm-vt-in .22s var(--out)
 @keyframes mm-vt-out { to { opacity: 0; } }
 @keyframes mm-vt-in { from { opacity: 0; transform: translateY(6px); } }
 html.vt-list .list .row-in { animation: none; } /* the cross-fade is the entrance; no stagger on top of it */
+/* Wave 3 #27: both numbers stay in the slot through the swap. The new one fades in on its text fill, not on opacity: an
+   opacity fade on .lc-n also faded the old number (its ::before), so mid-roll the slot read blank. */
 .lc-n { animation: mm-lc-in .18s var(--out) both; }
-.lc-n::before { animation: mm-lc-out .18s var(--in) both; } /* rides the new number's lift, so it leaves 6 px up */
-@keyframes mm-lc-in { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
+.lc-n::before { -webkit-text-fill-color: currentcolor; animation: mm-lc-out .18s var(--in) both; } /* rides the new number's lift, so it leaves 6 px up */
+@keyframes mm-lc-in { from { transform: translateY(6px); -webkit-text-fill-color: transparent; } to { transform: none; -webkit-text-fill-color: currentcolor; } }
 @keyframes mm-lc-out { from { transform: translateY(-6px); opacity: 1; } to { transform: translateY(-6px); opacity: 0; } }
 
 /* A4 and A10: the opening goes stage, then cast, then UI. The map fades in shorter and calmer; the empty card, the toasts,
    the tour pill and the alerts nudge wait until the map is showing (open-go) and then rise 8 px in 240 ms. The hold is
    filter: opacity() and `translate`, two properties their own entrance animations never touch (an opacity hold would be
-   undone by those animations, and Chrome does not transition a value an animation holds), so nothing replays after it. motion.js lifts the hold after 2.6 s
-   if the opening never starts (mo-free), the same failsafe the map has. */
+   undone by those animations, and Chrome does not transition a value an animation holds), so nothing replays after it. motion.js lifts the hold 1.5 s after the
+   map's first load (or on a map error, or at 8 s) if the opening never starts (mo-free). */
 :root.opening:not(.open-go) #map { transform: scale(.96); }
 :root.open-go #map { transition: opacity .45s ease, transform .7s var(--out); }
 /* Round 2 (finding 1): the World / Hawaii / Whole map segment (.geo, which also covers the tour pill) and the phone's peek
    ask wait too, so nothing floats over the blank cream map before it paints. */
-html.opening:not(.open-go):not(.mo-free) :is(.mapempty, .toasts, .geo, #peek-ask, .mm-alnudge) { filter: opacity(0); translate: 0 8px; }
-html.opening.open-go :is(.mapempty, .toasts, .geo, #peek-ask, .mm-alnudge) { transition: filter .24s var(--out) .45s, translate .24s var(--out) .45s; }
+/* Wave 3 #6: the phone's peek ask is no longer held. It is part of the stage, and with it hidden the peek was a blank
+   slab for the whole wait; it is what a first visitor reads while the tiles load. */
+html.opening:not(.open-go):not(.mo-free) :is(.mapempty, .toasts, .geo, .mm-alnudge) { filter: opacity(0); translate: 0 8px; }
+html.opening.open-go :is(.mapempty, .toasts, .geo, .mm-alnudge) { transition: filter .24s var(--out) .45s, translate .24s var(--out) .45s; }
 
 /* A8: a pin answers the finger at once (the face squeezes in 80 ms), then lets go into its resting or selected scale */
 .mk .pn { transition: transform .3s var(--soft); }
