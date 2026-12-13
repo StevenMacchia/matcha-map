@@ -2566,23 +2566,75 @@
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
     else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); alertsSoon(cityNear(state.userLoc)); }, true);
   }
-  // A typed zip or city (or ?q=) frames its pop-ups (design wave 2, finding 24): zoom 10 left the seven NYC pop-ups in a
-  // 120 by 200 px patch of a 1440 map. The 8 nearest upcoming placed pop-ups within 15 mi and the landing point are fitted,
-  // zoom 10 to 13; fewer than 2 nearby, zoom 11 on the point. Never on a return visit (quiet), a city page's link ("page")
-  // or a set zoom: those keep their view.
+  // A typed zip or city (or ?q=) frames its pop-ups (design wave 2, finding 24; wave 3, finding 3). Wave 2 fitted the landing
+  // point too, so a zip in Manhattan framed Bayonne and pushed the pop-ups to the map's right edge, some cut off. Now: the 8
+  // nearest upcoming placed pop-ups within 15 mi, minus outliers (kept: within max(3 mi, 2 x the median distance)); with 3 or
+  // more only they are fitted, with fewer the landing point joins them. Every kept pin's box ends up 24 px inside the map's
+  // sides and 56 px below the chrome (the pin stands above its point: its measured height is added on top), and above the
+  // peek on a phone. Fewer than 2 nearby: zoom 11 on the point. Never on a return visit (quiet), a city page's link ("page"),
+  // a shared ?at= view or a set zoom: those keep their view.
   function landFrame(c) {
-    var near = visibleEvents(false).filter(function (it) { return it.data.status !== "past" && it.ll; })
+    var near = visibleEvents(false).filter(function (it) { return it.data.status !== "past" && it.ll && !it.approx; })
       .map(function (it) { return { ll: it.ll, d: miles(c, it.ll) }; })
       .filter(function (x) { return x.d <= 15; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 8);
     if (near.length < 2) return { center: lngLat(c), zoom: 11 };
-    var b = new maplibregl.LngLatBounds(lngLat(c), lngLat(c));
-    near.forEach(function (x) { b.extend(lngLat(x.ll)); });
-    var side = wide.matches ? 80 : 40, cam = null;
-    // the map's own padding (the chrome on top, the list peek below) is added to this by cameraForBounds
-    try { cam = map.cameraForBounds(b, { padding: { top: wide.matches ? 80 : 56, bottom: wide.matches ? 80 : 24, left: side, right: side } }); } catch (e) { cam = null; }
-    if (!cam || !cam.center || !isFinite(cam.zoom)) return null;
-    return { center: cam.center, zoom: Math.max(10, Math.min(13, cam.zoom)) };
+    var keep = keepNear(near), pts = keep.map(function (x) { return x.ll; });
+    if (keep.length < 3) pts.push(c);
+    try {
+      // the panel's box, not the map's: the opening scales the map to .96 while a ?q= link lands
+      var el = map.getContainer(), cr = (el.parentNode || el).getBoundingClientRect(), pad = map.getPadding() || {}, top = 0;
+      // the chrome over the map's top that the map's padding does not already hold (the header and the filters; on a phone the
+      // padding stops at the chips' row, a few px above the filters' bottom edge)
+      document.querySelectorAll(".bar, .filters").forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        if (r.height && r.right > cr.left + 8 && r.left < cr.right && r.bottom < cr.top + cr.height / 2) top = Math.max(top, r.bottom - cr.top);
+      });
+      var pin = pinBox();
+      var cam = frameCam(pts, { w: el.clientWidth, h: el.clientHeight, pad: pad, top: Math.max(0, top - (pad.top || 0)) + 56 + pin.h, bottom: 24,
+        side: 24 + Math.ceil(pin.w / 2) + 8, minZ: 9, maxZ: 13 });
+      return cam ? { center: cam.center, zoom: cam.zoom } : { center: lngLat(keep[0].ll), zoom: 11 };
+    } catch (e) { return { center: lngLat(keep[0].ll), zoom: 11 }; }
   }
+  // The size of a pop-up pin standing above its point, from one on the map (bottom-anchored), else the 46 px ticket and its date pill.
+  function pinBox() {
+    var mk = document.querySelector(".mk.mk-ev.maplibregl-marker-anchor-bottom"), pn = mk && mk.querySelector(".pn");
+    if (pn) { var a = mk.getBoundingClientRect(), b = pn.getBoundingClientRect(); if (b.height > 20 && a.bottom - b.top < 120) return { w: b.width, h: Math.ceil(a.bottom - b.top) }; }
+    return { w: 46, h: 60 };
+  }
+  // ---------- landing frame (pure; test/land-frame.test.js runs this block) ----------
+  // near: [{ ll, d }] sorted by distance. Outliers go: kept are those within max(3 mi, 2 x the median distance). Never empty:
+  // the nearest always passes (its distance is at most the median).
+  function keepNear(near) {
+    var med = near[Math.floor((near.length - 1) / 2)].d, lim = Math.max(3, 2 * med);
+    var keep = near.filter(function (x) { return x.d <= lim; });
+    return keep.length ? keep : near.slice(0, 1);
+  }
+  // pts: [[lat, lng]] pin points. v: { w, h, pad: the map's own padding, top, bottom, side: room each point needs inside the
+  // padded map, minZ, maxZ }. The zoom that fits the points in the room, then the centre that puts the points' middle in the
+  // middle of the room (the map centres its centre in the padded part, so the room's offset from that is moved out). A zoom
+  // clamped up to minZ cannot fit: it steps out by 0.3 until every point is in its room, three steps at most.
+  function frameCam(pts, v) {
+    if (!pts.length || !(v.w > 1) || !(v.h > 1)) return null;
+    var X = function (lng) { return (lng + 180) / 360; };
+    var Y = function (lat) { var s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+    var p = v.pad || {}, pl = p.left || 0, pr = p.right || 0, pt = p.top || 0, pb = p.bottom || 0;
+    var L = pl + v.side, R = v.w - pr - v.side, T = pt + v.top, B = v.h - pb - v.bottom;
+    if (R - L < 40 || B - T < 40) return null;
+    var xs = pts.map(function (q) { return X(q[1]); }), ys = pts.map(function (q) { return Y(q[0]); });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var z = Math.log2(Math.min((R - L) / Math.max(1e-12, (x1 - x0) * 512), (B - T) / Math.max(1e-12, (y1 - y0) * 512)));
+    z = Math.max(v.minZ, Math.min(v.maxZ, z));
+    var mx = (pl + v.w - pr) / 2, my = (pt + v.h - pb) / 2, cam = null;
+    for (var i = 0; i < 4; i++) {
+      var ws = 512 * Math.pow(2, z), cx = (x0 + x1) / 2 - ((L + R) / 2 - mx) / ws, cy = (y0 + y1) / 2 - ((T + B) / 2 - my) / ws;
+      cam = { center: [cx * 360 - 180, 360 / Math.PI * Math.atan(Math.exp((1 - 2 * cy) * Math.PI)) - 90], zoom: z };
+      var ok = xs.every(function (x, k) { var sx = (x - cx) * ws + mx, sy = (ys[k] - cy) * ws + my; return sx >= L - 0.5 && sx <= R + 0.5 && sy >= T - 0.5 && sy <= B + 0.5; });
+      if (ok) break;
+      z -= 0.3;
+    }
+    return cam;
+  }
+  // ---------- end of the landing frame ----------
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
   function cityFeed(label) {
