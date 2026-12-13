@@ -598,17 +598,18 @@ export function rowHtml(e, ctx = {}) {
   const projected = !rule && e.confidence === "likely" && e.series && e.series.projected === true;
   const conf = e.confidence === "confirmed" ? `<span class="mm-dot mm-conf-confirmed" title="${esc(CONFIDENCE.confirmed[1])}"></span>` : e.confidence === "unsure" ? `<span class="mm-dot mm-conf-unsure" title="${esc(CONFIDENCE.unsure[1])}"></span>` :
     projected ? `<span class="mm-dot mm-conf-likely" title="${esc(CONFIDENCE.likely[1])}"></span>` : "";
+  // three lines (C8): the day with the distance at its end, the name, then the kind word and the place on one cut line
   const inner = thumbHtml(e, ctx, name) +
-    `<span class="mm-rt"><span class="mm-rv">${esc(join([v.day, v.time], " "))}${rule ? ` <span class="mm-rser">Series</span>` : ""}</span><span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}${kind}</span>` +
-    (place ? `<span class="mm-rp">${esc(place)}</span>` : "") +
-    (menu.length && !ctx.mini ? `<span class="mm-rm">${menu.map((m) => `<span>${esc(titleCase(cut(m, 24)))}</span>`).join("")}</span>` : "") + `</span>` +
-    (dist ? `<span class="mm-rd">${esc(dist)}</span>` : "");
+    `<span class="mm-rt"><span class="mm-rv"><span class="mm-rvt">${esc(join([v.day, v.time], " "))}</span>${rule ? `<span class="mm-rser">Series</span>` : ""}${dist ? `<span class="mm-rd">${esc(dist)}</span>` : ""}</span>` +
+    `<span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}</span>` +
+    (place || kind ? `<span class="mm-rp">${kind}${esc(place)}</span>` : "") +
+    (menu.length && !ctx.mini ? `<span class="mm-rm">${menu.map((m) => `<span>${esc(titleCase(cut(m, 24)))}</span>`).join("")}</span>` : "") + `</span>`;
   const cls = `mm-row${ctx.mini ? " mm-mini" : ""}${rule ? " mm-series" : ""} mm-v-${v.kind}`;
   if (ctx.rowTag === "a") {
     const href = id ? (typeof ctx.eventHref === "function" ? ctx.eventHref(id) : "?event=" + id) : "#";
-    return `<a class="${cls}" href="${esc(href)}"${id ? ` data-event="${id}"` : ""}>${inner}</a>`;
+    return `<a class="${cls}" href="${esc(href)}"${id ? ` data-event="${id}" data-id="${id}"` : ""}>${inner}</a>`;
   }
-  return `<button type="button" class="${cls}"${id ? ` data-key="e:${id}" data-event="${id}"` : ""}>${inner}</button>`;
+  return `<button type="button" class="${cls}"${id ? ` data-key="e:${id}" data-event="${id}" data-id="${id}"` : ""}>${inner}</button>`;
 }
 
 // ---- the brand card ------------------------------------------------------------------------------------------
@@ -702,7 +703,7 @@ export function brandRowHtml(brand, ctx = {}) {
   const inner = `<span class="mm-th mm-th-b" aria-hidden="true">${avatarHtml(F.name, F.pic, "mm-avatar mm-avatar-row")}</span>` +
     `<span class="mm-rt"><span class="mm-rn"><span class="mm-rname">${esc(F.name)}</span>${F.kind ? `<span class="mm-kind">${esc(F.kind)}</span>` : ""}</span>` +
     (line ? `<span class="mm-rp">${esc(line)}</span>` : "") + `</span>` + (ctx.dist ? `<span class="mm-rd">${esc(ctx.dist)}</span>` : "");
-  return `<button type="button" class="mm-row mm-brow"${id ? ` data-key="b:${esc(id)}"` : ""}>${inner}</button>`;
+  return `<button type="button" class="mm-row mm-brow"${id ? ` data-key="b:${esc(id)}" data-id="${esc(id)}"` : ""}>${inner}</button>`;
 }
 
 // The list's brand section (2026-11-23): "Brands near here" with the count, after the pop-ups and the shops, most

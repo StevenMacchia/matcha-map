@@ -64,11 +64,11 @@ const text = (h) => h.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 
 test("the series row: rule at venue until date, a series word in the day line, the next date's id", () => {
   const h = rowHtml(ev(), { now: NOW, series: 34 });
-  assert.match(text(h), /series/);
+  assert.match(text(h), /Series/);
   assert.ok(h.includes("<span class=\"mm-rname\">Howdy Y&#39;all</span>"));
   assert.match(h, /<span class="mm-rp">Mon to Sat at Central Library · until Jan 4<\/span>/);
   assert.match(h, /data-key="e:aaaaaa000009" data-event="aaaaaa000009"/);
-  assert.doesNotMatch(text(rowHtml(ev(), { now: NOW })), /series|until/, "expanded rows are the dates as before");
+  assert.doesNotMatch(text(rowHtml(ev(), { now: NOW })), /[Ss]eries|until/, "expanded rows are the dates as before");
   assert.match(rowHtml(ev(), { now: NOW }), /mm-dot mm-conf-likely/, "a projected date keeps its likely dot");
   assert.doesNotMatch(rowHtml(ev({ series: null }), { now: NOW }), /mm-conf-likely/);
   assert.match(rowHtml(ev({ series: S([2]) }), { now: NOW, series: 6 }), /Every Tuesday at Central Library<\/span>/, "no until, no until");

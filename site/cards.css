@@ -148,30 +148,46 @@
 .mm-bname-link:hover { text-decoration: underline; }
 .mm-report .mm-i { width: 16px; height: 16px; }
 
-/* ---- list row ---- */
-.mm-row { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink, #3B2E27); background: var(--panel, #FFFDF7); border: 2px solid var(--line, #DCE7D0); border-radius: 20px; padding: 9px 12px 9px 9px; cursor: pointer; text-decoration: none; transition: transform .12s ease, border-color .15s ease; }
-.mm-row:hover { border-color: var(--accent, #8CBF7A); }
-.mm-row:active { transform: scale(.98); }
-.mm-th { position: relative; flex: none; width: 68px; height: 68px; border-radius: 16px; overflow: hidden; background: var(--mm-t0); }
+/* ---- list row ----
+   C8 (design audit 2026-12-13): one hairline instead of the 2 px border, a 64 px picture, the kind word in the day line, so a
+   row is three lines and about 84 px tall and the open list shows seven at 390. C4: data-id ties a row to its pin; motion.js
+   (lane A) sets .hl while the pin is hovered and .is-sel on the selected pin's row. :is(button, a) outranks shell.css's
+   older .mm-row transition, which loads after this file. */
+.mm-row { display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; overflow: hidden; text-align: left; font: inherit; color: var(--ink, #3B2E27); background: var(--panel, #FFFDF7); border: 1px solid var(--chipline, var(--line, #DCE7D0)); border-radius: var(--r-card, 18px); padding: 9px 14px 9px 9px; cursor: pointer; text-decoration: none; box-shadow: var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
+.mm-row:is(button, a) { transition: transform .18s var(--out, cubic-bezier(.2, .8, .2, 1)), box-shadow .18s ease, border-color .15s ease, background-color .15s ease; }
+@media (hover: hover) { .mm-row:is(button, a):hover { transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A); } }
+.mm-row:is(button, a).hl { transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-color: var(--accent, #8CBF7A); }
+.mm-row:is(button, a).is-sel { border-color: var(--accent, #8CBF7A); background: color-mix(in srgb, var(--foam, #E6F2DC) 40%, var(--panel, #FFFDF7)); box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
+.mm-row:is(button, a).is-sel.hl { box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); }
+.mm-row:is(button, a):active { transform: scale(.98); }
+/* reduced motion: the state still shows (border, shadow, tint), with no lift and no tween */
+html.rm .mm-row:is(button, a) { transition: none; }
+html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .mm-row:is(button, a):active { transform: none; }
+.mm-th { position: relative; flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--mm-t0); }
 .mm-th > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mm-th-art { object-position: 66% 60%; transform: scale(1.5); transform-origin: 66% 60%; }
 .mm-th-cup { position: absolute; inset: 0; display: grid; place-items: center; }
 .mm-th-cup.mm-t1 { background: var(--mm-t1); } .mm-th-cup.mm-t2 { background: var(--mm-t2); }
 .mm-th-cup img, .mm-th-cup svg { width: 86%; height: 86%; object-fit: contain; }
 .mm-rt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-.mm-rv { font-size: 13.5px; font-weight: 800; color: var(--deep, #3E6B33); }
+.mm-rv { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; font-size: var(--t1, .8125rem); font-weight: 800; line-height: 1.3; color: var(--deep, #3E6B33); }
+.mm-rvt { min-width: 0; overflow-wrap: anywhere; }
+.mm-rv > .mm-rser { flex: none; margin: 0; font-style: normal; }
+.mm-rp > .mm-kind { margin-right: 6px; vertical-align: 1px; font-style: normal; }
 .mm-row.mm-v-now .mm-rv { color: var(--focus, #D9667F); }
 .mm-row.mm-v-past .mm-rv { color: var(--muted, #6B5A4F); }
-.mm-rn { display: flex; align-items: center; gap: 6px; font-size: 16.5px; font-weight: 800; line-height: 1.25; min-width: 0; }
+.mm-rn { display: flex; align-items: center; gap: 6px; font-size: var(--t3, 1.0625rem); font-weight: 800; line-height: 1.25; min-width: 0; }
 /* the name may take two lines before it is cut (UX audit 2026-12-10, item 11: "Celeste Matcha H…" at 1440) */
 .mm-rn { overflow: hidden; }
 .mm-rname { min-width: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .mm-rn > .mm-dot, .mm-rn > .mm-kind { flex: none; }
-.mm-rp { font-size: 13.5px; color: var(--muted, #6B5A4F); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mm-rp { font-size: var(--t1, .8125rem); font-weight: 500; line-height: 1.35; color: var(--muted, #6B5A4F); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .mm-rgo { font-size: 12.5px; font-weight: 800; color: var(--deep, #3E6B33); white-space: nowrap; }
 .mm-rm { display: flex; gap: 4px; margin-top: 3px; overflow: hidden; }
 .mm-rm span { flex: none; font-size: 11.5px; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--foam, #E6F2DC); color: var(--deep, #3E6B33); }
-.mm-rd { flex: none; align-self: flex-start; font-size: 13px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--canvas, #FBF6EA); border: 2px solid var(--line, #DCE7D0); }
+.mm-rd { flex: none; margin-left: auto; font-style: normal; font-size: var(--t1, .8125rem); font-weight: 800; padding: 0 8px; line-height: 1.45; border-radius: 999px; background: var(--canvas, #FBF6EA); color: var(--ink, #3B2E27); border: 1px solid var(--chipline, var(--line, #DCE7D0)); }
+/* phones: the drinks are on the card; the row stays three lines (C8) */
+@media (max-width: 899px) { .mm-row:not(.mm-mini) .mm-rm { display: none; } }
 .mm-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; }
 .mm-dot.mm-conf-confirmed { background: var(--accent, #8CBF7A); }
 .mm-dot.mm-conf-unsure { background: transparent; border: 2px dashed var(--mm-t1e); }
