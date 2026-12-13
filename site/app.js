@@ -252,6 +252,8 @@
     real.getCanvas().setAttribute("aria-label", "Map of matcha pop-ups. Use arrow keys to pan, plus and minus to zoom.");
     pre.ls.forEach(function (l) { if (l.once) real.once(l.t, l.f); else real.on(l.t, l.f); });
     map = real;
+    // the pin looks (site/pins.js): bead size below BEAD_Z and data-id on pins; attach is idempotent
+    if (window.MatchaPins && window.MatchaPins.attach) window.MatchaPins.attach(real);
     // The opening starts on the map's first full frame, or 1.2 s after the map is made whatever happens.
     setTimeout(playIntro, 1200);
   }
@@ -634,6 +636,8 @@
     return it.kind === "e" ? it.data.brand + ", " + whenText(it.data) + (it.now ? ", happening now" : "") : it.data.brand + ", " + it.data.home_city + ", brand";
   }
   // The pink dot on a pin means "on today" (it was on every upcoming pin, which said nothing).
+  // a pin's data-id: the item's own id, as pins.js attach() would stamp it from data-key ("e:<id>" -> "<id>")
+  function pinId(it) { return String(it && it.key || "").replace(/^[a-z]+:/, ""); }
   function isToday(e) { var s = parts(e.start); return !!s && s.key === dateKey(new Date()); }
   function makePin(it) {
     if (it.kind === "e") it.now = !it.past && !it.approx && happeningNow(it.data);
@@ -646,7 +650,7 @@
     inner.className = "mk-in";
     if (it.kind === "e" && !it.approx && window.MatchaPins) {
       var today = !it.past && isToday(it.data);
-      inner.innerHTML = window.MatchaPins.popPin({ photo: imgSrc(it.data), drawn: artFor(it), pill: window.MatchaPins.dayPill(it.data.start), today: today, going: goingN[it.data.id] || 0, shop: !!atShopOf(it), ticket: it.data.kind === "class" });
+      inner.innerHTML = window.MatchaPins.popPin({ photo: imgSrc(it.data), drawn: artFor(it), pill: window.MatchaPins.dayPill(it.data.start), today: today, going: goingN[it.data.id] || 0, shop: !!atShopOf(it), ticket: it.data.kind === "class", id: pinId(it) });
       if (today) el.classList.add("today");
     } else if (it.kind === "e") {
       if (it.approx) inner.appendChild(ringEl());
@@ -654,7 +658,7 @@
       if (!it.past && !it.approx && isToday(it.data)) { var dot = document.createElement("span"); dot.className = "mk-new"; inner.appendChild(dot); }
       if (it.now) inner.appendChild(steamEl());
     } else if (it.kind === "s") {
-      inner.innerHTML = window.MatchaPins ? window.MatchaPins.shopPin({ photo: it.data.image_url, serves: it.serves, open: shopOpen(it.data), drawn: SHOP_ART }) : "";
+      inner.innerHTML = window.MatchaPins ? window.MatchaPins.shopPin({ photo: it.data.image_url, serves: it.serves, open: shopOpen(it.data), drawn: SHOP_ART, id: pinId(it) }) : "";
       if (!window.MatchaPins) inner.appendChild(drawChar("s-shop"));
       fillChars(inner);
     } else {
@@ -736,10 +740,10 @@
     return b ? (P && P.src(b.picture_local)) || safeUrl(b.picture) : "";
   }
   // a brand pin: the picture in the sage mochi frame, else the drawn card art with the brand's initial
-  function brandPinHTML(it) {
+  function brandPinHTML(it, group) { // group: a city's brand cluster wears its lead's face but no data-id (pins.js: a stack is never one place)
     var P = window.MatchaPins;
     if (!P) return "<span class=\"mochi\"></span>";
-    return P.brandPin({ photo: brandPicUrl(it), drawn: artFor(it) });
+    return P.brandPin({ photo: brandPicUrl(it), drawn: artFor(it), id: group ? "" : pinId(it) });
   }
   function brandPic(mochi, it) {
     var u = brandPicUrl(it);
@@ -784,7 +788,7 @@
     if (src === "ap") { inner.appendChild(ringEl()); inner.appendChild(drawChar("m-base")); }
     else if (src === "br" || src === "bc") { // a city's brands: the pin of its most followed brand with a picture, and the count
       var first = items[p.dg ? (densG[p.key] || {}).lead : p.lead];
-      inner.innerHTML = first ? brandPinHTML(first) : "";
+      inner.innerHTML = first ? brandPinHTML(first, true) : "";
       if (first) el.setAttribute("data-key", first.key);
     }
     else inner.appendChild(drawChar(src === "sh" ? "s-shop" : "c-dango"));
@@ -793,8 +797,10 @@
     inner.appendChild(num);
     var dgg = p.dg && densG[p.key], PN = window.MatchaPins;
     if (p.nt && PN) {
-      var lead = items[p.lead];
-      inner.innerHTML = PN.cityPin({ kind: p.kind, photo: lead ? photoOf(lead) : "", drawn: lead ? natArt(lead) : "", n: p.n, min: p.sm ? 1 : undefined });
+      var lead = items[p.lead], ng = ntG[p.key];
+      // the pink today dot: a pop-up in this merged pin is on today (the same test as the pop-up pin's)
+      var onToday = !!ng && ng.keys.some(function (k) { var it = items[k]; return !!it && it.kind === "e" && !it.past && !it.approx && isToday(it.data); });
+      inner.innerHTML = PN.cityPin({ kind: p.kind, photo: lead ? photoOf(lead) : "", drawn: lead ? natArt(lead) : "", n: p.n, min: p.sm ? 1 : undefined, today: onToday });
       fillChars(inner);
       num = inner.querySelector(".pn-cn") || document.createElement("span");
       el.className = "mk mk-cl cl-nt k-" + p.kind + (p.sm ? " cl-sm" : "");
@@ -1930,7 +1936,7 @@
     }
     if (it.kind === "s") {
       var s = it.data;
-      return "<button type=\"button\" class=\"row shoprow" + (it.serves ? " shoprow-sv" : "") + "\" data-key=\"" + esc(it.key) + "\"><span class=\"th th-shop\" aria-hidden=\"true\" data-char=\"s-shop\"></span><span class=\"rt\"><strong>" + esc(s.name) + "</strong><span class=\"kindword\">" + (it.serves ? "Matcha on the menu" : "Shop") + "</span><span>" +
+      return "<button type=\"button\" class=\"row shoprow" + (it.serves ? " shoprow-sv" : "") + "\" data-key=\"" + esc(it.key) + "\" data-id=\"" + esc(s.id) + "\"><span class=\"th th-shop\" aria-hidden=\"true\" data-char=\"s-shop\"></span><span class=\"rt\"><strong>" + esc(s.name) + "</strong><span class=\"kindword\">" + (it.serves ? "Matcha on the menu" : "Shop") + "</span><span>" +
         esc([s.address, s.city].filter(Boolean).join(", ") || shopAddress(s)) + "</span>" + (typeof s.note === "string" && /\S/.test(s.note) ? "<span class=\"rownote\">" + esc(s.note.trim().slice(0, 60)) + "</span>" : "") + dist + "</span></button>";
     }
     var br = window.MatchaCards && window.MatchaCards.row && window.MatchaCards.row(it, { distText: d != null ? distStr(d) : "" });

@@ -8,7 +8,7 @@
 var VERSION = "mm-183c6fbcda";
 var SHELL_CACHE = VERSION + "-shell", DATA_CACHE = VERSION + "-data", LIB_CACHE = "mm-lib-maplibre-4.7.1";
 var SHELL = ["/index.html", "/style.css", "/motion.css", "/pwa.css", "/app.js", "/motion.js", "/theme.js", "/drawn.js", "/deeplink.js", "/rsvp.js", "/featured.js", "/pwa.js", "/cities.js", "/citypins.js", "/density.js", "/pins.js", "/classday.js", "/pics.js", "/atshop.js", "/place.js", "/series.js", "/characters.svg", "/map-style.json", "/map-style-dark.json", "/manifest.webmanifest", "/ownermenus.js",
-  "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png", "/shell.css", "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "/vendor/maplibre-gl-4.7.1/maplibre-gl.css",
+  "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/apple-touch-icon.png", "/icons/favicon-32.png", "/shell.css", "/pins.css", "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "/vendor/maplibre-gl-4.7.1/maplibre-gl.css",
   "/cards.css", "/cards-app.js", "/cards.js", "/shopcard.js", "/shopcard.css", "/search.js", "/search.css", "/art.js", "/img-helper.js"];
 // The files index.html links with ?v=<VERSION>, in page order. Written by tools/sw-version.js from index.html (never by hand).
 var VERSIONED = ["/theme.js", "/deeplink.js", "/style.css", "/pwa.css", "/motion.css", "/cards.css", "/shopcard.css", "/shell.css", "/vendor/maplibre-gl-4.7.1/maplibre-gl.js", "/cities.js", "/citypins.js", "/density.js", "/pins.js", "/classday.js", "/pics.js", "/atshop.js", "/place.js", "/series.js", "/rsvp.js", "/metrics.js", "/ownermenus.js", "/featured.js", "/drawn.js", "/app.js", "/motion.js", "/cards-app.js", "/pwa.js"];
