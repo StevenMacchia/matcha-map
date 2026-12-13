@@ -41,3 +41,21 @@ test("motion.js writes no style attribute (the policy allows none) and keeps --s
   assert.doesNotMatch(JS, /cssText|setAttribute\("style"/);
   assert.match(JS, /setProperty\("--sy"/);
 });
+
+// Design round 2 (2026-12-13), lane A: findings 1 and 4.
+test("round 2, finding 1: the segment, the tour pill and the peek ask wait for the map with the rest", () => {
+  const hold = /html\.opening:not\(\.open-go\):not\(\.mo-free\) :is\(([^)]*)\) \{ filter: opacity\(0\)/.exec(block);
+  const rel = /html\.opening\.open-go :is\(([^)]*)\) \{ transition: filter/.exec(block);
+  assert.ok(hold && rel);
+  for (const sel of [".geo", "#peek-ask", ".toasts", ".mm-alnudge", ".mapempty"]) {
+    assert.ok(hold[1].split(/,\s*/).includes(sel), sel + " is held");
+    assert.ok(rel[1].split(/,\s*/).includes(sel), sel + " is released");
+  }
+});
+
+test("round 2, finding 4: the chasen drops plainly; only Mattie bounces", () => {
+  const kf = /@keyframes mm-you-drop \{([^\n]*)\}\n/.exec(block);
+  assert.ok(kf, "the landing drop is there");
+  assert.doesNotMatch(kf[1], /scale/);
+  assert.match(block, /\.you\.landed \.you-chasen \{ animation: mm-you-drop \.32s var\(--out\) both; \}/);
+});
