@@ -376,3 +376,45 @@ html .filters .more-btn.set, .filters .chip.day.set, .date-more .chip[data-chip]
 .mapempty .me-acts .linkbtn { flex: 1 1 0; min-width: 0; min-height: 44px; justify-content: center; text-align: center; }
 body:has(.mapempty) .list-sub { display: none; }
 @media (max-width: 899px) { .mapempty { bottom: calc(var(--peek) + 58px) !important; } } /* clear of the map's attribution disc */
+
+/* B3: the desktop header. The tagline goes from 900 px (screen readers keep it); from 1360 px the header and the chips are one
+   72 px bar: wordmark, search, chips (the rarer dates under Pick a date), Instagram, theme. The body becomes a two-row grid and the
+   header a subgrid of it, so the chips sit in the header's row without a markup change; the chips' box spans the full bar height,
+   so app.js's --chrome (the chips' bottom edge) is still the bar's bottom. 1360, not 1200: below it the search field drops
+   under 220 px (wordmark with Chasen, six chips, two discs). 900 to 1359 keep two rows. Without subgrid, two rows everywhere. */
+@media (min-width: 900px) {
+  .brand-words p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (min-width: 1360px) { @supports (grid-template-columns: subgrid) {
+  body { display: grid; grid-template-columns: auto minmax(220px, 440px) minmax(0, 1fr) auto auto; grid-template-rows: auto minmax(0, 1fr); column-gap: 16px; }
+  .bar { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: subgrid; align-items: center; min-height: 72px; padding: 0 20px; }
+  .bar > .brand { grid-column: 1; min-width: max-content; } /* the wordmark and the chips keep their width; the search field gives */
+  .bar > .bar-actions { min-width: max-content; }
+  .bar > .searchbar { grid-column: 2; width: 100%; margin: 0; }
+  .bar > .bar-actions { grid-column: 5; }
+  .filters { grid-column: 4; grid-row: 1; align-self: stretch; padding: 0; border: 0; background: none; overflow: visible; min-width: max-content; }
+  .main { grid-column: 1 / -1; grid-row: 2; }
+  .more-btn { display: inline-flex; align-items: center; }
+  .more-btn::after { content: ""; width: 7px; height: 7px; margin: -3px 0 0 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .more-btn[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg); }
+  .date-more { display: none; }
+  /* the open list hangs under the chips' right end: 20 px of padding, the two 44 px discs and their 4 px gap, the 16 px column gap */
+  .date-more.open { position: fixed; z-index: 720; right: 128px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 360px;
+    padding: 10px; border-radius: 22px; background: var(--panel); box-shadow: var(--e2); }
+  .date-more.open .chip { box-shadow: none; border: 1px solid var(--chipline); }
+} }
+/* under 1600 px the single bar's search is narrow: Near me is its icon (the button keeps its name), so a typed place, its clear
+   and its go still fit in the pill */
+@media (min-width: 1360px) and (max-width: 1599px) { @supports (grid-template-columns: subgrid) {
+  .bar .searchbar .near { padding: 0; width: 40px; }
+  .bar .searchbar .near .lbl { display: none; }
+} }
+
+/* B9: World and Hawaii, when both show, are one segmented pill: two even halves, a 1 px line between, one shadow. */
+.map-panel:has(#hawaii:not([hidden])):has(#world:not([hidden])) .geo:is(#hawaii, #world) { width: 100px; padding: 0 8px; }
+.map-panel:has(#world:not([hidden])) #hawaii:not([hidden]) { border-radius: 0 var(--pill) var(--pill) 0; box-shadow: inset 1px 0 0 var(--chipline), var(--e2); clip-path: inset(-40px -40px -40px 0); }
+.map-panel:has(#hawaii:not([hidden])) #world:not([hidden]) { top: 12px; right: 112px; border-radius: var(--pill) 0 0 var(--pill); clip-path: inset(-40px 0 -40px -40px); }
+@media (max-width: 899px) {
+  .map-panel:has(#hawaii:not([hidden])) #world.geo-world:not([hidden]) { top: auto; bottom: calc(var(--peek) + 66px); }
+  .map-panel:has(#hawaii:not([hidden])):has(#world:not([hidden])) .tour-btn { bottom: calc(var(--peek) + 120px); } /* a 390 row has no room for both */
+}
