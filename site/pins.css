@@ -7,7 +7,7 @@
 /* ---------- E1, E7: shops step back below zoom 13 ----------
    A shop, a brand and a stack of shops only draw as small beads at metro zoom, so the pop-ups (which never bead) are the
    biggest, warmest things on the map. Hover, keyboard focus, selection and the list's link (.hl) bring the full pin back.
-   Sizes: a matcha shop 12 px, a café that serves matcha 8 px, a brand 10 px, a stack of shops two 10 px beads (the audit's 14 px
+   Sizes: a matcha shop 12 px, a café that serves matcha 8 px, a brand 10 px, a stack of shops two 9 px beads (the audit's 14 px
    left pop-ups at 39% of the marker pixels on Manhattan at z11; these reach the 50% target). Every bead's button keeps a
    44 px tap target (::before). Names wait for zoom 13 too. */
 .mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) { width: 12px; height: 12px; }
@@ -28,12 +28,12 @@
 .mm-bead .mk-br:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-ground { display: none; }
 .mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-open { width: 6px; height: 6px; right: -2px; top: -2px; border-width: 1px; }
 /* a stack of shops only: two beads on a skewer, the dango, no count until zoom 13 (a stack with a pop-up in it stays full) */
-.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) { width: 17px; height: 10px; }
-.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl)::before { content: ""; position: absolute; inset: -17px -14px; }
-.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-stack { width: 17px; height: 10px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) { width: 15px; height: 9px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl)::before { content: ""; position: absolute; inset: -18px -15px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-stack { width: 15px; height: 9px; }
 .mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st {
-  width: 10px; height: 10px; border-width: 2px; border-color: color-mix(in srgb, var(--edge) 80%, transparent); background: var(--foam); box-shadow: 0 0 0 1px var(--panel); transform: none; }
-.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st2 { left: 7px; }
+  width: 9px; height: 9px; border-width: 2px; border-color: color-mix(in srgb, var(--edge) 80%, transparent); background: var(--foam); box-shadow: 0 0 0 1px var(--panel); transform: none; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st2 { left: 6px; }
 .mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st .pn-ph,
 .mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-fan,
 .mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-cup,
