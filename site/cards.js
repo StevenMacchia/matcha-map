@@ -796,7 +796,14 @@ export function wire(root, ctx = {}) {
     const d = ev.target && ev.target.closest && ev.target.closest(".mm-fmenu[open]");
     if (d) { d.open = false; const s = d.querySelector("summary"); if (s) s.focus(); ev.stopPropagation(); }
   });
-  root.addEventListener("load", (ev) => { const img = ev.target; if (img && img.tagName === "IMG" && img.classList.contains("mm-hero-img")) tallStrip(img); }, true);
+  // 14 (design audit 2: a browser broken-image glyph on drawn row thumbs, and a hard swap): a row photo stays invisible
+  // over its drawn cup until it has loaded, then fades in (.in); one that fails is removed below, so the drawing stays.
+  root.addEventListener("load", (ev) => {
+    const img = ev.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.classList.contains("mm-hero-img")) tallStrip(img);
+    else if (img.classList.contains("mm-th-img") && img.naturalWidth > 0) img.classList.add("in");
+  }, true);
   root.addEventListener("error", (ev) => {
     const img = ev.target;
     if (!img || img.tagName !== "IMG" || !img.closest(".mm-card, .mm-row, .mm-brand")) return;

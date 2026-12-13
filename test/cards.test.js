@@ -364,3 +364,13 @@ test("the event page speaks the sheet's button language and draws a cup, never a
   assert.doesNotMatch(html, /mm-initial/);
   assert.match(html, /<div class="mm-brandrow"><span class="mm-avatar mm-t\d" aria-hidden="true"><span class="mm-avcup">/);
 });
+
+test("a list row photo waits unseen over its drawing until it loads (design audit 2, 14)", async () => {
+  const fs = await import("node:fs");
+  const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
+  assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-th-img \{ opacity: 0;[^}]*color: transparent/);
+  assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-th-img\.in \{ opacity: 1; \}/);
+  const js = fs.readFileSync(new URL("../site/cards.js", import.meta.url), "utf8");
+  assert.match(js, /classList\.contains\("mm-th-img"\) && img\.naturalWidth > 0\) img\.classList\.add\("in"\)/);
+  assert.match(rowHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg" } }), { now: NOW }), /<img class="mm-th-img" src="img\/events\/pins\/aaaaaa000001\.webp" data-full="img\/events\/aaaaaa000001\.jpg" alt=""/);
+});
