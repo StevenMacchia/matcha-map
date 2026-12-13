@@ -3479,6 +3479,10 @@
   // One line under the day chips, only when the visitor's place is already known (Near me or a zip this visit, or the place
   // Near me or a zip remembered last time; never a location ask of its own) and pop-ups happen today within 40 km of it.
   // Tap: Today plus a move to that place. Dismissed with x or a sideways swipe, for this visit only.
+  // The count is the rows the tap will list, under the same filters as the list (kinds, drinks, unconfirmed, a ?only= set),
+  // never more: on 2026-12-13 it said 2 in the Triangle and the tap showed nothing (a row the matcha-only default hides and
+  // a class with no address, both counted from the raw items). The tap fits the map to those rows and the place, so the
+  // list, which keeps what is in view, holds every one; on a phone the list opens, since a city-only row has no pin.
   var STRIP_KEY = "matchamap.nearstrip", stripEl = null, STRIP_MI = 40 / 1.609;
   function stripOff() { try { return !!sessionStorage.getItem(STRIP_KEY); } catch (e) { return false; } }
   function stripPlace() {
@@ -3487,14 +3491,24 @@
     return null;
   }
   function todayNear(ll) {
-    var n = 0;
-    Object.keys(items).forEach(function (k) {
-      var it = items[k], d = it.data;
-      if (it.kind !== "e" || !d || !it.ll || !matchesChip(d, "today")) return;
-      var s = liveStatus(d); if (s === "past" || s === "cancelled") return;
-      if (miles(ll, it.ll) <= STRIP_MI) n++;
+    return state.events.filter(function (it) {
+      var d = it.data;
+      if (!d || !it.ll || !passesShow(d) || (state.only && !state.only[d.id]) || (!show.un && unplaced(d))) return false;
+      if (d.status === "cancelled" || d.status === "past" || !matchesChip(d, "today")) return false;
+      var s = liveStatus(d); if (s === "past" || s === "cancelled") return false;
+      return miles(ll, it.ll) <= STRIP_MI;
     });
-    return n;
+  }
+  // Where the tap lands: the place and every counted row in view, no closer than zoom 13; the place alone at 10 when
+  // the camera cannot be worked out (a window with no size).
+  function stripCamera(at, rows) {
+    try {
+      var b = new maplibregl.LngLatBounds(lngLat(at), lngLat(at));
+      rows.forEach(function (it) { b.extend(lngLat(it.ll)); });
+      var cam = map.cameraForBounds(b, { padding: { top: 120, bottom: wide.matches ? 60 : 120, left: 48, right: 48 }, maxZoom: 13 });
+      if (cam && cam.center && isFinite(cam.zoom)) return { center: cam.center, zoom: Math.min(13, cam.zoom) };
+    } catch (e) { /* the place alone */ }
+    return { center: lngLat(at), zoom: 10 };
   }
   function stripHide(how) {
     var el = stripEl; if (!el) return;
@@ -3516,7 +3530,7 @@
   }
   function nearStrip() {
     if (stripOff() || !introDone) return;
-    var ll = stripPlace(), n = ll ? todayNear(ll) : 0;
+    var ll = stripPlace(), rows = ll ? todayNear(ll) : [], n = rows.length;
     var done = state.chip === "today" && !state.day && !!state.userLoc; // already showing what the strip offers
     if (!n || done) { if (stripEl) stripHide(); return; }
     if (stripEl) { stripEl.querySelector(".ns-n").textContent = String(n); stripEl.querySelector(".ns-w").textContent = n === 1 ? " pop-up today near you" : " pop-ups today near you"; return; }
@@ -3532,12 +3546,13 @@
     el.querySelector(".ns-go").addEventListener("click", function () {
       if (el._swiped) return;
       metric("near_strip_tap");
-      var at = stripPlace();
+      var at = stripPlace(), rows = at ? todayNear(at) : [];
       state.chip = "today"; state.day = "";
       applyFilters();
-      if (state.view === "list" && !wide.matches) setView("map");
-      if (at) moveMap({ center: lngLat(at), zoom: 10 });
-      stripHide();
+      // on a phone the rows are the surest way there: the list opens once the map has landed
+      var land = function () { if (!wide.matches) { if (state.view !== "list") setView("list"); else renderList(true); } };
+      if (at) moveMap(stripCamera(at, rows), land); else land();
+      stripHide("tap");
     });
     // a sideways swipe: the pill follows the finger, past 70 px it leaves
     var x0 = null;
