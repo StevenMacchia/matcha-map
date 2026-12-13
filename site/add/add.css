@@ -56,3 +56,17 @@
 .fm-menu > .fm-hint { margin: 0 0 10px; }
 .rv-menu { margin: 4px 0 6px; padding-left: 20px; }
 .rv-menu li { word-break: break-word; }
+/* Wave 2 (finding 35): the pictures field is a drawn drop zone, not the browser's "Choose Files". The real input covers the zone at
+   opacity 0, so a tap opens the picker and a dropped file lands on it; the zone carries its focus ring and its error colour. */
+.fm-drop { position: relative; display: flex; align-items: center; gap: 14px; min-height: 104px; padding: 14px 18px; border: 2px dashed var(--edge); border-radius: 16px; background: color-mix(in srgb, var(--accent) 7%, var(--panel)); transition: background-color .15s ease, border-color .15s ease; }
+.fm-drop:hover, .fm-drop.over { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+.fm-drop:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fm-drop:has(input[aria-invalid="true"]) { border-color: var(--focus); }
+.fm .fm-drop input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.fm-drop svg { width: 40px; height: 40px; flex: none; pointer-events: none; }
+.fm-dt { display: flex; flex-direction: column; gap: 2px; min-width: 0; pointer-events: none; }
+.fm-dt b { font-size: 17px; font-weight: 800; color: var(--ink); }
+.fm-thumbs { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; }
+.fm-thumbs li { width: 56px; height: 56px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--foam); display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--muted); }
+.fm-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+:root[data-theme="dark"] .fm-drop { background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }

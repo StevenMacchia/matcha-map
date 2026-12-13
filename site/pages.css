@@ -118,3 +118,15 @@ body:has(> .pg-card) > .pg-top { max-width: 1100px; }
 .pg-row:has(.pg-links a:first-child:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .pg-row .pg-links a:first-child:focus-visible { outline: none; }
 @media (min-width: 640px) { .pg-bh { padding: 0 28px 24px; } .pg-bband { margin: 0 -28px; height: 120px; } .pg-bav { margin-top: 68px; } }
+/* Wave 2 (finding 32): past pop-ups as date rows in one panel, 48px each; what every row shares is the muted line above */
+.pg-pnote { margin: -4px 0 10px; font-size: var(--t1, 13px); font-weight: 700; color: var(--muted); }
+.pg-plist { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--e1, var(--pg-e1)); overflow: hidden; }
+.pg-prow { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px; }
+.pg-prow + .pg-prow { border-top: 1px solid var(--line); }
+.pg-pm { flex: 1; min-width: 0; }
+.pg-prow p { margin: 0; }
+.pg-pd { font-weight: 800; font-size: var(--t2, 15px); }
+.pg-pd a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.pg-pd a:hover { color: var(--deep); }
+.pg-psub { font-size: var(--t1, 13px); color: var(--muted); overflow-wrap: anywhere; }
+.pg-ppost { flex: none; font-size: var(--t1, 13px); font-weight: 700; color: var(--deep); padding: 12px 0; white-space: nowrap; }

@@ -96,6 +96,8 @@ export function cityPage(c, list, win, ctx) {
   const key = c.key;
   const label = `${c.name}, ${c.state}`;
   const n = list.length;
+  // the <title> carries the count; the h1 is the page's name and the count moves to the lead (design wave 2, finding 31: the h1
+  // wrapped with "up" alone at 1440)
   const title = `This weekend in ${c.name}: ${plural(n)}`;
   // the description names up to three brands (each by its name before any "|" of an Instagram bio) and stays within 158 characters
   // (2026-12-05, docs/SEO-2026-12.md): fewer names when three do not fit
@@ -112,8 +114,8 @@ export function cityPage(c, list, win, ctx) {
     { "@type": "ListItem", position: 3, name: label, item: canonical }] }];
   for (const it of list) ld.push({ "@context": "https://schema.org", ...eventLd(it.e, { brand: it.brand, insta: it.insta, website: it.website, brandPage: it.handle ? `${SITE_URL}/brand/${it.handle}/` : "", art: ctx.hasArt }), url: `${SITE_URL}/e/${it.e.id}/` });
   let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">›</span> <a href="/weekend/">This weekend</a> <span aria-hidden="true">›</span> <span>${esc(label)}</span></nav>
-<h1>${esc(title)}</h1>
-<p class="pg-lead">${esc(windowText(win.keys))}, ${esc(label)}.</p>
+<h1>${esc(`This weekend in ${c.name}`)}</h1>
+<p class="pg-lead">${esc(`${plural(n)} in ${label}, ${windowText(win.keys)}.`)}</p>
 <p class="wk-actions"><a class="pg-btn pri" href="/?city=${esc(key)}">See ${esc(c.name)} on the map</a></p>
 <p class="wk-quiet"><a href="/feeds/${esc(key)}.ics">Add to calendar</a> · <a href="/add/">Know one we missed?</a></p>
 `;

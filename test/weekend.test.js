@@ -72,7 +72,9 @@ test("weekend pages: one per city with a pop-up in the window, titled with the c
   assert.equal((r.match(/"@type":"Event"/g) || []).length, 2);
   assert.match(r, /\/art\/drinks\/ube-latte\.svg/);
   assert.doesNotMatch(r, /Texas Whisk/);
-  assert.match(out.files.get("weekend/austin-tx/index.html"), /This weekend in Austin: 1 matcha pop-up</);
+  const au = out.files.get("weekend/austin-tx/index.html");
+  assert.match(au, /<title>This weekend in Austin: 1 matcha pop-up \| Matcha Map<\/title>/);
+  assert.match(au, /<h1>This weekend in Austin<\/h1>\s*<p class="pg-lead">1 matcha pop-up in Austin, TX, /); // the h1 is a name, the count is in the lead
   assert.match(out.files.get("weekend/index.html"), /Raleigh, NC<\/a> <span class="pg-dim">2</);
 });
 test("weekend pages: og image points at the city card once it exists; jobs cover weekend and city cards", () => {

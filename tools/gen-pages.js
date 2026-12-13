@@ -1204,7 +1204,21 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
     // N8: next dates, drinks with art and the story, from extra.json when `npm run brand-extras` wrote one
     body += `<div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
 `;
-    if (past.length) body += `<section><h2>Past pop-ups kept on file</h2>\n<ul class="pg-list">\n${cards(past, "past")}\n</ul></section>\n`;
+    // design wave 2 (2026-12-13, finding 32): past pop-ups as one-line date rows, not a stack of identical cards. What every row
+    // shares ("Place not posted yet", "Date not confirmed") is said once above the list; a row keeps only what is its own.
+    if (past.length) {
+      const pr = past.map((x) => { const c = locate(x.e); return { x, tz: (c && c.tz) || x.e.tz, noPlace: isApprox(x.e) || !x.e.venue, unsure: x.e.confidence === "unsure" }; });
+      const allNoPlace = pr.every((r) => r.noPlace), allUnsure = pr.every((r) => r.unsure);
+      const shared = [allNoPlace ? "Place not posted yet" : "", allUnsure ? "Date not confirmed" : ""].filter(Boolean).join(" \u00b7 ");
+      const generic = (t, br) => { const n = norm(t || ""); return !n || n === norm(br) || n === norm(`${br} pop-up`) || n === norm(`${br} pop up`); };
+      const rows = pr.map(({ x, tz, noPlace, unsure }) => {
+        const e = x.e, time = ` \u00b7 ${timeText(e, tz)}`; // the day keeps the brand beside it (the anchor text event pages are linked by); past 120 days it opens the map instead
+        const kept = keepsEventPage(e, nowMs), link = eventLink(e);
+        const sub = [generic(e.title, x.brand) ? "" : e.title, noPlace ? (allNoPlace ? "" : "Place not posted yet") : e.venue, unsure && !allUnsure ? "Date not confirmed" : ""].filter(Boolean).join(" \u00b7 ");
+        return `<li class="pg-prow"><div class="pg-pm"><p class="pg-pd">${kept ? eventPageLink(e, x.brand, tz) : `<a href="/?event=${encodeURIComponent(e.id)}">${esc(`${x.brand}, ${shortDayOf(e, tz)}`)}</a>`}${esc(time)}</p>${sub ? `<p class="pg-psub">${esc(sub)}</p>` : ""}</div>${link ? `<a class="pg-ppost" href="${esc(link)}" rel="noopener">See the post</a>` : ""}</li>`;
+      }).join("\n");
+      body += `<section><h2>Past pop-ups kept on file</h2>\n${shared ? `<p class="pg-pnote">${esc(shared)}</p>\n` : ""}<ul class="pg-list pg-plist">\n${rows}\n</ul></section>\n`;
+    }
     body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(dn)} has posted publicly. Everything here belongs to ${esc(dn)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
     const hn = headName(b);
     const tag = brandNames.get(norm(hn)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
@@ -1214,7 +1228,7 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
     const canonical = `${SITE_URL}/brand/${b.slug}/`;
     const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Matcha Map", item: SITE_URL + "/" },
-      { "@type": "ListItem", position: 2, name: b.name, item: canonical }] }];
+      { "@type": "ListItem", position: 2, name: dn, item: canonical }] }]; // the trail's name as the page shows it (finding 36)
     const org = { "@context": "https://schema.org", "@type": "Organization", name: b.name, url: canonical };
     const same = [b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", b.website, b.tiktok ? (safeUrl(b.tiktok) || "https://www.tiktok.com/@" + String(b.tiktok).replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")) : ""].filter(Boolean);
     if (same.length) org.sameAs = same;
