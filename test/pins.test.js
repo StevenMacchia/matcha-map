@@ -208,3 +208,10 @@ test("wave 2 (23): the lit pin wears a 3 px mint ring over its lift, a drop-shad
   assert.match(css, /\.mk\.hl:not\(\.sel\) \.pn \{ outline: 3px solid color-mix\(in srgb, var\(--accent\) 55%, transparent\); outline-offset: 1px;/);
   assert.match(css, /\.mk\.hl:not\(\.sel\) \.pn-pu\.tk \{ outline: 0; filter: drop-shadow/);
 });
+
+test("wave 3 (11): a stack or neighbourhood face that falls back to the drawn art shows the cup, never the initial", () => {
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.pn-stack \.pn-st \.dc-thumb \.dc-ink, \.pn-hood \.pn-av \.dc-thumb \.dc-ink \{ display: none; \}/);
+  assert.match(css, /\.pn-stack \.pn-st \.dc-thumb, \.pn-hood \.pn-av \.dc-thumb \{ transform: scale\(1\.2\); transform-origin: 50% 85%; \}/);
+  assert.match(css, /\.mk:hover \.pn-bob[^{]*\{ animation: pn-hop \.45s var\(--out\); \}/, "the pin's hover lift rides the house ease (17)");
+});

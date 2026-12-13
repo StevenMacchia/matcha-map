@@ -51,13 +51,14 @@
 
 /* ---------- E6: the idle bob only on today's pop-ups ----------
    Shops, brands and stacks stand still (the old bob on every pin stopped all at once past 40 pins in view, mid-pan). A pop-up
-   on today keeps a slow 2 px bob, busy view or not. The hop on hover, focus and tap stays. */
+   on today keeps a slow 2 px bob, busy view or not. The 4 px lift on hover, focus and tap stays, on the house ease (only
+   Mattie bounces, wave 3 #17). */
 .pn-bob, .pn-busy .pn-bob { animation: none; }
 .mk-ev.today:not(.past) .pn-bob, .pn-busy .mk-ev.today:not(.past) .pn-bob { animation: pn-bob-today 4.8s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
 @keyframes pn-bob-today { from { transform: translateY(0); } to { transform: translateY(-2px); } }
 .mk:hover .pn-bob, .mk:focus-visible .pn-bob, .mk:active .pn-bob,
 .pn-busy .mk:hover .pn-bob, .pn-busy .mk:active .pn-bob,
-.mk-ev.today:not(.past):hover .pn-bob, .mk-ev.today:not(.past):focus-visible .pn-bob, .mk-ev.today:not(.past):active .pn-bob { animation: pn-hop .45s var(--spring); }
+.mk-ev.today:not(.past):hover .pn-bob, .mk-ev.today:not(.past):focus-visible .pn-bob, .mk-ev.today:not(.past):active .pn-bob { animation: pn-hop .45s var(--out); }
 @media (prefers-reduced-motion: reduce) { .pn-bob { animation: none !important; } }
 
 /* ---------- E4: the selected pin ----------
@@ -159,3 +160,11 @@ html.rm .mk.mm-fan { transition: none; }
 /* ---------- Wave 2, finding 34: pins under the open card step back ----------
    A pop-up pin the open card covers (pins.js, from window.__matcha.popRect()) fades to 35% and lets taps through to the card. */
 .mk.under-card { opacity: .35; pointer-events: none; transition: opacity .18s ease; }
+
+/* ---------- Wave 3, finding 11: no letters on a stack ----------
+   A stack face (36 px, 30 inside its ring) or a neighbourhood face (30 px) that falls back to the drawn card art read as an
+   "M" tile: the art's initial sits top left. The small faces show the cup only: the initial goes and the art is cropped in
+   on Mattie's cup (the drawn thumb is an inline SVG, so a scale about the cup stands in for object-position). A picture is
+   left as it is. Never the initial (C9). */
+.pn-stack .pn-st .dc-thumb .dc-ink, .pn-hood .pn-av .dc-thumb .dc-ink { display: none; }
+.pn-stack .pn-st .dc-thumb, .pn-hood .pn-av .dc-thumb { transform: scale(1.2); transform-origin: 50% 85%; }

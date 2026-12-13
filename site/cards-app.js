@@ -73,8 +73,10 @@ function render(item, ctx) {
 function row(item, ctx) {
   if (item && item.kind === "b" && item.data) return brandRowHtml(item.data, { ...context(ctx), dist: ctx && ctx.distText ? ctx.distText : "" });
   if (!item || item.kind !== "e" || !item.data) return null;
-  // ctx.series: the row stands for a series of that many dates (app.js, the list with no date filter)
-  return rowHtml(item.data, { ...context(ctx), series: ctx && ctx.series > 0 ? ctx.series : 0 });
+  // ctx.series: the row stands for a series of that many dates (app.js, the list with no date filter). item.series: a weekly
+  // repeat app.js folded into this row ({ every, step, until, dates }, design wave 3 finding 7), drawn by cards.js as a group.
+  const grp = item.series && typeof item.series === "object" && !Array.isArray(item.series) ? item.series : null;
+  return rowHtml(item.data, { ...context(ctx), series: ctx && ctx.series > 0 ? ctx.series : 0, group: grp });
 }
 
 // The list's "Brands near here" section (app.js renderList): ctx { open, row(item) }.

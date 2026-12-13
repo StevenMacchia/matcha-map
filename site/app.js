@@ -3907,7 +3907,8 @@
       "<button type=\"button\" class=\"an-x\" aria-label=\"Not now\">&times;</button>";
     fillChars(el);
     // At 900 px and up it docks at the foot of the list column (design wave 3, finding 16): over the map's corner it covered
-    // the last list row. It is the column's last child, which shell.css makes sticky (#list-panel > .mm-alnudge.an-dock).
+    // the last list row. It is the column's last child; shell.css gives the panel's last 76 px to a foot band under the list and
+    // places the nudge there (#list-panel > .mm-alnudge, absolute against .main), so the list's scroll ends above it.
     var lp = wide.matches ? $("list-panel") : null;
     if (lp) { el.classList.add("an-dock"); lp.appendChild(el); }
     else { document.body.appendChild(el); placeFollow(el); }

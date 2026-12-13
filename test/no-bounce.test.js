@@ -28,12 +28,7 @@ const MATTIE = {
   "add/add.css": [".fm-done svg"],                        // "Mattie is on it" after a submission
 };
 // Not Mattie, owned by another lane, still to move to --out. Remove the entry when it moves (the stale check enforces it).
-const PENDING = {
-  "pins.css": [ // wave 3 #17, the integration pass: the pin hover (pins.css loads last, so this one is what runs)
-    ".mk:hover .pn-bob, .mk:focus-visible .pn-bob, .mk:active .pn-bob, .pn-busy .mk:hover .pn-bob, .pn-busy .mk:active .pn-bob, " +
-    ".mk-ev.today:not(.past):hover .pn-bob, .mk-ev.today:not(.past):focus-visible .pn-bob, .mk-ev.today:not(.past):active .pn-bob",
-  ],
-};
+const PENDING = {};
 
 function cssFiles(dir, rel = "") {
   const out = [];
