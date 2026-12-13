@@ -1,0 +1,22 @@
+// Design wave 3, lane B (style.css, shell.css): the CSS rules the audit's findings asked for, checked as source.
+// The renders (cap-r3 drag, cap-int2 shopsel, nyc-1440) are the visual check; these keep the rules from drifting back.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const read = (f) => fs.readFileSync(new URL(`../site/${f}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const STYLE = read("style.css"), SHELL = read("shell.css");
+
+test("wave 3 #1: the drag hide uses filter and visibility, which the mf-in keyframes never touch", () => {
+  const m = SHELL.match(/html\.mm-dragging :is\(\.mm-alnudge, \.toasts, \.tour-btn\) \{([^}]*)\}/);
+  assert.ok(m, "one drag-hide rule for the nudge, toasts and tour pill");
+  assert.match(m[1], /filter: opacity\(0\)/);
+  assert.match(m[1], /visibility: hidden/);
+  assert.match(m[1], /pointer-events: none/);
+  assert.doesNotMatch(m[1], /(^|[\s;])opacity:/, "plain opacity loses to the keyframes' fill");
+  for (const kf of ["mf-in", "mf-in-wide"]) {
+    const k = STYLE.match(new RegExp(`@keyframes ${kf} \\{([^@]*?)\\} \\}`));
+    assert.ok(k, kf);
+    assert.doesNotMatch(k[1], /filter|visibility/, `${kf} must not animate filter or visibility`);
+  }
+});

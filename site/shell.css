@@ -443,8 +443,10 @@ body:has(.mapempty) .list-sub { display: none; }
   .map-panel:has(#hawaii:not([hidden])):has(#world:not([hidden])) .tour-btn { bottom: calc(var(--peek) + 120px); } /* a 390 row has no room for both */
 }
 
-/* Wave 2 #6: while the list or card sheet is being dragged (motion.js sets html.mm-dragging), the floating pills step out of the way. */
-html.mm-dragging :is(.mm-alnudge, .toasts, .tour-btn) { opacity: 0; transition: opacity .12s ease; pointer-events: none; }
+/* Wave 2 #6, fixed in wave 3 #1: while the list or card sheet is being dragged (motion.js sets html.mm-dragging), the floating pills
+   step out of the way. Not opacity: the nudge's and toasts' mf-in ... both keyframes hold opacity 1 and win. Keyframes never touch
+   filter or visibility. Removing the class (drag end or pointercancel) brings them straight back. */
+html.mm-dragging :is(.mm-alnudge, .toasts, .tour-btn) { filter: opacity(0); visibility: hidden; transition: filter .12s ease, visibility 0s .12s; pointer-events: none; }
 
 /* Wave 2 #25: one pill at a time on wide screens too. While the near toast is up the tour pill waits, and it comes back 240 ms after
    the toast leaves (the phone rule above also waits for the alerts nudge; on a wide screen the nudge sits over the list instead). */
