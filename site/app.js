@@ -234,6 +234,10 @@
   };
   var map = new PreMap($("map"));
   map.size();
+  // Resolves on the map's first full frame (design wave 3, finding 2): the loader stays up until then, and motion.js keys its
+  // failsafe to it (window.__matcha.mapReady). A browser with no WebGL resolves it at once (makeMap's catch).
+  var mapReadyOk, mapReady = new Promise(function (ok) { mapReadyOk = ok; });
+  map.once("load", function () { mapReadyOk(); });
   function makeMap() {
     if (!map.isPre) return;
     var pre = map, real;
@@ -241,6 +245,7 @@
       real = new maplibregl.Map(Object.assign({ container: "map", style: styleUrl(), center: pre.c, zoom: pre.z, maxBounds: rangeFor(homeZoom(pre)) }, MAP_OPTS));
     } catch (e) { // no WebGL
       document.documentElement.classList.add("nomap");
+      mapReadyOk();
       playIntro();
       return;
     }
@@ -1350,13 +1355,14 @@
       if (window.MatchaRsvp) window.MatchaRsvp.hydrate(box);
       if (window.MatchaFeatured) window.MatchaFeatured.paint(box);
       box.querySelector(".pop-close").addEventListener("click", function () { var back = cardOpener; closeCard(false, "user"); refocus(back); });
+      // The tip sits 8 px over the selected pin, from its measured height (design wave 3, finding 18): the fixed -96 assumed a
+      // tall ticket and left 45 px of empty map over a stack pin. The old constants stay for a pin that is not on the map.
+      popPinH = selPinH(it);
+      var off0 = it.kind === "e" ? [0, it.approx ? -50 : -96] : it.kind === "s" ? [0, -34] : [NUDGE, NUDGE - 24];
       popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: "26rem", focusAfterOpen: false, className: "mm-pop",
-        anchor: "bottom", offset: it.kind === "e" ? [0, it.approx ? -50 : -96] : it.kind === "s" ? [0, -34] : [NUDGE, NUDGE - 24] }) // clear of the selected pin, which grows a third
+        anchor: "bottom", offset: popPinH ? [it.kind === "b" ? NUDGE : 0, -(popPinH + 8)] : off0 })
         .setLngLat(lngLat(it.ll)).setDOMContent(box).addTo(map);
-      // Keep the whole card on screen: nudge the map down when the card would run off the top.
-      var pr = popup.getElement().getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect();
-      var over = mr.top + 12 - pr.top;
-      if (over > 0) map.panBy([0, -over], { duration: calm() ? 0 : 300 });
+      cardInView(it);
       // a short window scrolls the card inside its box: the fade classes say there is more above or below (cards.css)
       var fade = function () { box.classList.toggle("mm-fade-b", box.scrollHeight - box.clientHeight - box.scrollTop > 2); box.classList.toggle("mm-fade-t", box.scrollTop > 2); };
       box.addEventListener("scroll", fade, { passive: true });
@@ -1381,6 +1387,47 @@
       announce("card", { root: body, phone: true, key: key });
       pinAboveSheet(it);
     }
+  }
+  // The selected pin's height above its point in px, grown by the selected scale (1.2 from the bottom), with its date pill.
+  // A date inside a stack (a series at one venue, a ?event= link to it) measures the stack it is drawn in, which does not
+  // grow. 0 when nothing is drawn for it (a pin off the map): the old fixed offsets then. Desktop only.
+  var popPinH = 0;
+  function selPinH(it) {
+    var rec = live[it.key], own = !!(rec && rec.el && rec.el.isConnected), el = own ? rec.el : null;
+    if (!el) Object.keys(live).some(function (k) { var r = live[k], g = r.dg && densG[r.dg]; if (g && g.keys && g.keys.indexOf(it.key) >= 0 && r.el.isConnected) { el = r.el; return true; } return false; });
+    if (!el && pinOpener && pinOpener.isConnected) el = pinOpener;
+    if (!el) return 0;
+    try {
+      // a stack's own box holds its folded members; what shows is its face and its count
+      var p = map.project(lngLat(it.ll)), cr = map.getContainer().getBoundingClientRect(), y = cr.top + p.y, b = el.getBoundingClientRect(), top = own ? b.top : Infinity;
+      el.querySelectorAll(own ? ".pn, .pn-pill" : ".mk-in, .hd-n, .pn-fan, .pn-cn").forEach(function (c) { var r = c.getBoundingClientRect(); if (r.height) top = Math.min(top, r.top); });
+      if (!isFinite(top)) top = b.top;
+      var h = y - top;
+      if (!isFinite(h) || h < 6 || h > 140) return 0;
+      return Math.round(own ? h + 0.2 * Math.min(h, b.height) : h);
+    } catch (e) { return 0; }
+  }
+  // Desktop (design wave 3, finding 15): a card on a pin near the map's edge was pressed to that edge and covered the city
+  // beside it. When the pin is more than 70% across, or the card is within 16 px of any edge of the map, the map eases so the
+  // pin sits at 45% across and low enough (62% down, more for a tall card) that the whole card shows. A jump under calm().
+  function cardInView(it) {
+    if (!popup || !wide.matches) return;
+    var pe = popup.getElement(), el = map.getContainer();
+    if (!pe) return;
+    var pr = pe.getBoundingClientRect(), mr = el.getBoundingClientRect(), W = el.clientWidth, H = el.clientHeight, p = map.project(lngLat(it.ll));
+    // the top margin clears what floats over the map's top (the near strip, a toast, the tour pill) where it overlaps the
+    // card, where it is now or where the move puts it
+    var M = 16, mt = M, sx = p.x - 0.45 * W;
+    document.querySelectorAll(".mm-nearstrip, .mm-nearstrip > *, .toasts .toast, .tour-btn").forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      if (r.height && r.bottom < mr.top + H / 3 && r.right > Math.min(pr.left, pr.left - sx) && r.left < Math.max(pr.right, pr.right - sx)) mt = Math.max(mt, r.bottom - mr.top + 8);
+    });
+    var near = pr.left < mr.left + M || pr.right > mr.right - M || pr.top < mr.top + mt || pr.bottom > mr.bottom - M;
+    if (!(p.x > 0.7 * W || near) || !isFinite(p.x) || !isFinite(p.y)) return;
+    var tx = 0.45 * W, ty = Math.min(H - 24, Math.max(0.62 * H, (p.y - (pr.top - mr.top)) + mt + 8));
+    var dx = Math.round(p.x - tx), dy = Math.round(p.y - ty);
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+    map.panBy([dx, dy], { duration: calm() ? 0 : 360 });
   }
   // The phone sheet's resting top on screen: motion.js sets its peek (--sy) as the card opens, before the slide ends.
   function sheetRestTop(sh) {
@@ -1982,10 +2029,52 @@
   var apOpen = {}, brandsAll = false;
   // Series rows (site/series.js, design rung 5): with no date filter one row stands for a whole series, at its next date;
   // seriesN holds those rows' keys and how many dates each stands for. A date filter lists every date, as before.
-  var seriesN = {};
+  var seriesN = {}, seriesLed = [];
+  // ---------- weekly repeats (pure; test/repeat-groups.test.js runs this block) ----------
+  // Design wave 3, finding 7: a brand that posts the same weekly pop-up as separate dates (no series in the data) showed as
+  // 10 identical rows. Dates with the same handle, the same venue and the same start time, each 7 or 14 days after the one
+  // before, 3 or more in a run, become one row: the next date (or the open card's date) leads and carries
+  // it.series = { every: "Sun", step: 7, until: "2027-03-07", dates: ["2026-12-06", ...] } for cards.js's date line.
+  // Two different pop-ups at one venue never merge: the handle and the start time must both match. The map keeps every pin.
+  var WD3 = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function repeatKey(e) {
+    var h = String(e.handle || e.source_id || "").toLowerCase().trim(), v = String(e.venue || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    var t = /T(\d\d:\d\d)/.exec(String(e.start || ""));
+    return h && v && t ? h + "|" + v + "|" + t[1] : "";
+  }
+  function dayNum(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : NaN; }
+  // list: event items in list order; lead: the key that should lead its run (the open card). Returns { list, n: { key: dates } }
+  // and sets .series on each run's leading item.
+  function repeatGroups(list, lead) {
+    var by = {}, drop = {}, n = {};
+    list.forEach(function (it) {
+      var k = it && it.data && !(it.data.series && it.data.series.id) ? repeatKey(it.data) : "";
+      if (k) (by[k] = by[k] || []).push(it);
+    });
+    var flush = function (run) {
+      if (run.length < 3) return;
+      var head = run[0], dates = run.map(function (r) { return String(r.data.start).slice(0, 10); }), step = 14;
+      run.forEach(function (r, i) { if (r.key === lead) head = r; if (i && dayNum(r.data.start) - dayNum(run[i - 1].data.start) === 7) step = 7; });
+      head.series = { every: WD3[new Date(dayNum(run[0].data.start) * 864e5).getUTCDay()], step: step, until: dates[dates.length - 1], dates: dates };
+      n[head.key] = run.length;
+      run.forEach(function (r) { if (r !== head) drop[r.key] = 1; });
+    };
+    Object.keys(by).forEach(function (k) {
+      var g = by[k].slice().sort(function (a, b) { return dayNum(a.data.start) - dayNum(b.data.start); }), run = [g[0]];
+      for (var i = 1; i < g.length; i++) {
+        var gap = dayNum(g[i].data.start) - dayNum(g[i - 1].data.start);
+        if (gap === 7 || gap === 14) run.push(g[i]); else { flush(run); run = [g[i]]; }
+      }
+      flush(run);
+    });
+    return { list: list.filter(function (it) { return !drop[it.key]; }), n: n };
+  }
+  // ---------- end of the weekly repeats ----------
   function renderList(stagger) {
     var vis = visibleEvents();
     seriesN = {};
+    seriesLed.forEach(function (it) { delete it.series; });
+    seriesLed = [];
     if (state.apCity) return renderApproxList(vis, stagger);
     // the open card's pop-up counts as in view: a tall card can push its own pin off the map (N7c)
     var evs = vis.filter(function (it) { return it.key === openKey || inView(it.ll); });
@@ -1993,6 +2082,11 @@
     var dates = up.length, MS = window.MatchaSeries;
     if (!dated() && MS) {
       up = MS.group(up).map(function (g) { if (g.series) seriesN[g.it.key] = g.n; return g.it; });
+    }
+    if (!dated()) {
+      var rg = repeatGroups(up, openKey);
+      up = rg.list;
+      Object.keys(rg.n).forEach(function (k) { seriesN[k] = rg.n[k]; seriesLed.push(items[k]); });
     }
     var datesNote = up.length < dates ? " (" + dates + " dates)" : "";
     var past = evs.filter(function (it) { return it.data.status === "past"; });
@@ -2525,9 +2619,10 @@
   var zipsP = null;
   function loadZips() {
     if (!zipsP) {
-      var ld = $("loading");
+      var ld = $("loading"), boot = !ld.hidden; // a ?q= zip on the first load: the boot loader is still up and waits for the map
       ld.hidden = false;
-      zipsP = fetch("data/zips.json").then(function (r) { if (!r.ok) throw new Error("zips"); return r.json(); }).then(function (z) { ld.hidden = true; return z; }, function (err) { ld.hidden = true; zipsP = null; throw err; });
+      var drop = function () { if (!boot) ld.hidden = true; };
+      zipsP = fetch("data/zips.json").then(function (r) { if (!r.ok) throw new Error("zips"); return r.json(); }).then(function (z) { drop(); return z; }, function (err) { drop(); zipsP = null; throw err; });
     }
     return zipsP;
   }
@@ -2560,23 +2655,75 @@
     if (quiet) { map.jumpTo(opts); animOnce(el, "ping"); renderList(false); }
     else moveMap(opts, function () { animOnce(el, "ping"); announce("land", { label: label }); renderList(true); rememberHere(how || (zip ? "zip" : "city"), label); alertsSoon(cityNear(state.userLoc)); }, true);
   }
-  // A typed zip or city (or ?q=) frames its pop-ups (design wave 2, finding 24): zoom 10 left the seven NYC pop-ups in a
-  // 120 by 200 px patch of a 1440 map. The 8 nearest upcoming placed pop-ups within 15 mi and the landing point are fitted,
-  // zoom 10 to 13; fewer than 2 nearby, zoom 11 on the point. Never on a return visit (quiet), a city page's link ("page")
-  // or a set zoom: those keep their view.
+  // A typed zip or city (or ?q=) frames its pop-ups (design wave 2, finding 24; wave 3, finding 3). Wave 2 fitted the landing
+  // point too, so a zip in Manhattan framed Bayonne and pushed the pop-ups to the map's right edge, some cut off. Now: the 8
+  // nearest upcoming placed pop-ups within 15 mi, minus outliers (kept: within max(3 mi, 2 x the median distance)); with 3 or
+  // more only they are fitted, with fewer the landing point joins them. Every kept pin's box ends up 24 px inside the map's
+  // sides and 56 px below the chrome (the pin stands above its point: its measured height is added on top), and above the
+  // peek on a phone. Fewer than 2 nearby: zoom 11 on the point. Never on a return visit (quiet), a city page's link ("page"),
+  // a shared ?at= view or a set zoom: those keep their view.
   function landFrame(c) {
-    var near = visibleEvents(false).filter(function (it) { return it.data.status !== "past" && it.ll; })
+    var near = visibleEvents(false).filter(function (it) { return it.data.status !== "past" && it.ll && !it.approx; })
       .map(function (it) { return { ll: it.ll, d: miles(c, it.ll) }; })
       .filter(function (x) { return x.d <= 15; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 8);
     if (near.length < 2) return { center: lngLat(c), zoom: 11 };
-    var b = new maplibregl.LngLatBounds(lngLat(c), lngLat(c));
-    near.forEach(function (x) { b.extend(lngLat(x.ll)); });
-    var side = wide.matches ? 80 : 40, cam = null;
-    // the map's own padding (the chrome on top, the list peek below) is added to this by cameraForBounds
-    try { cam = map.cameraForBounds(b, { padding: { top: wide.matches ? 80 : 56, bottom: wide.matches ? 80 : 24, left: side, right: side } }); } catch (e) { cam = null; }
-    if (!cam || !cam.center || !isFinite(cam.zoom)) return null;
-    return { center: cam.center, zoom: Math.max(10, Math.min(13, cam.zoom)) };
+    var keep = keepNear(near), pts = keep.map(function (x) { return x.ll; });
+    if (keep.length < 3) pts.push(c);
+    try {
+      // the panel's box, not the map's: the opening scales the map to .96 while a ?q= link lands
+      var el = map.getContainer(), cr = (el.parentNode || el).getBoundingClientRect(), pad = map.getPadding() || {}, top = 0;
+      // the chrome over the map's top that the map's padding does not already hold (the header and the filters; on a phone the
+      // padding stops at the chips' row, a few px above the filters' bottom edge)
+      document.querySelectorAll(".bar, .filters").forEach(function (b) {
+        var r = b.getBoundingClientRect();
+        if (r.height && r.right > cr.left + 8 && r.left < cr.right && r.bottom < cr.top + cr.height / 2) top = Math.max(top, r.bottom - cr.top);
+      });
+      var pin = pinBox();
+      var cam = frameCam(pts, { w: el.clientWidth, h: el.clientHeight, pad: pad, top: Math.max(0, top - (pad.top || 0)) + 56 + pin.h, bottom: 24,
+        side: 24 + Math.ceil(pin.w / 2) + 8, minZ: 9, maxZ: 13 });
+      return cam ? { center: cam.center, zoom: cam.zoom } : { center: lngLat(keep[0].ll), zoom: 11 };
+    } catch (e) { return { center: lngLat(keep[0].ll), zoom: 11 }; }
   }
+  // The size of a pop-up pin standing above its point, from one on the map (bottom-anchored), else the 46 px ticket and its date pill.
+  function pinBox() {
+    var mk = document.querySelector(".mk.mk-ev.maplibregl-marker-anchor-bottom"), pn = mk && mk.querySelector(".pn");
+    if (pn) { var a = mk.getBoundingClientRect(), b = pn.getBoundingClientRect(); if (b.height > 20 && a.bottom - b.top < 120) return { w: b.width, h: Math.ceil(a.bottom - b.top) }; }
+    return { w: 46, h: 60 };
+  }
+  // ---------- landing frame (pure; test/land-frame.test.js runs this block) ----------
+  // near: [{ ll, d }] sorted by distance. Outliers go: kept are those within max(3 mi, 2 x the median distance). Never empty:
+  // the nearest always passes (its distance is at most the median).
+  function keepNear(near) {
+    var med = near[Math.floor((near.length - 1) / 2)].d, lim = Math.max(3, 2 * med);
+    var keep = near.filter(function (x) { return x.d <= lim; });
+    return keep.length ? keep : near.slice(0, 1);
+  }
+  // pts: [[lat, lng]] pin points. v: { w, h, pad: the map's own padding, top, bottom, side: room each point needs inside the
+  // padded map, minZ, maxZ }. The zoom that fits the points in the room, then the centre that puts the points' middle in the
+  // middle of the room (the map centres its centre in the padded part, so the room's offset from that is moved out). A zoom
+  // clamped up to minZ cannot fit: it steps out by 0.3 until every point is in its room, three steps at most.
+  function frameCam(pts, v) {
+    if (!pts.length || !(v.w > 1) || !(v.h > 1)) return null;
+    var X = function (lng) { return (lng + 180) / 360; };
+    var Y = function (lat) { var s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+    var p = v.pad || {}, pl = p.left || 0, pr = p.right || 0, pt = p.top || 0, pb = p.bottom || 0;
+    var L = pl + v.side, R = v.w - pr - v.side, T = pt + v.top, B = v.h - pb - v.bottom;
+    if (R - L < 40 || B - T < 40) return null;
+    var xs = pts.map(function (q) { return X(q[1]); }), ys = pts.map(function (q) { return Y(q[0]); });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var z = Math.log2(Math.min((R - L) / Math.max(1e-12, (x1 - x0) * 512), (B - T) / Math.max(1e-12, (y1 - y0) * 512)));
+    z = Math.max(v.minZ, Math.min(v.maxZ, z));
+    var mx = (pl + v.w - pr) / 2, my = (pt + v.h - pb) / 2, cam = null;
+    for (var i = 0; i < 4; i++) {
+      var ws = 512 * Math.pow(2, z), cx = (x0 + x1) / 2 - ((L + R) / 2 - mx) / ws, cy = (y0 + y1) / 2 - ((T + B) / 2 - my) / ws;
+      cam = { center: [cx * 360 - 180, 360 / Math.PI * Math.atan(Math.exp((1 - 2 * cy) * Math.PI)) - 90], zoom: z };
+      var ok = xs.every(function (x, k) { var sx = (x - cx) * ws + mx, sy = (ys[k] - cy) * ws + my; return sx >= L - 0.5 && sx <= R + 0.5 && sy >= T - 0.5 && sy <= B + 0.5; });
+      if (ok) break;
+      z -= 0.3;
+    }
+    return cam;
+  }
+  // ---------- end of the landing frame ----------
   // A landed city's calendar feed (/feeds/<city>-<st>.ics, written by npm run feeds), when there is one (N7).
   var feedsP = null, feedLabel = "";
   function cityFeed(label) {
@@ -3105,7 +3252,7 @@
     var box = slot.querySelector(".srch"), near = $("near");
     if (box && near) slot.insertBefore(box, near);
     var inp = slot.querySelector(".srch-in");
-    if (inp) inp.placeholder = wide.matches ? "Search brands, drinks, cities or a zip" : "Brand, drink, city";
+    if (inp) inp.placeholder = wide.matches ? "Search brands, drinks, cities or a zip" : "Brand or city";
     // a zip's Enter is the search box's own "Go to <zip>" row (search.js); this catches a box that never rendered it
     if (inp) inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && !ev.defaultPrevented && /^\d{5}$/.test(inp.value.trim())) { ev.preventDefault(); goZip(inp.value.trim(), false); } });
     var drink = params.get("drink");
@@ -3172,9 +3319,14 @@
     setupWhole();
     // a breath between reading the data and building the list keeps each under a long task on a phone (N7c)
     return new Promise(function (ok) { setTimeout(ok, 0); }).then(function () { firstList(res); });
-  }).catch(function (DBGERR) { window.__dbg = String(DBGERR && DBGERR.stack);
+  }).catch(function () {
+    $("loading").hidden = true;
     oops(navigator.onLine === false ? "You are offline and nothing was saved yet." : "Could not load pop-ups.", ["Try again", function () { location.reload(); }], navigator.onLine === false ? "m-sleepy" : "");
-  }).then(function () { $("loading").hidden = true; });
+  }).then(function () {
+    // "Brewing…" stays until the map has painted too (design wave 3, finding 2): it hid with the data, and a slow map left a
+    // blank cream panel for up to 1.7 s. A map that never loads (a style that fails) lets it go at 10 s.
+    Promise.race([mapReady, new Promise(function (ok) { setTimeout(ok, 10000); })]).then(function () { $("loading").hidden = true; });
+  });
   // Swap each slim record for its full one, in place by id: same item object, same key, same pin and row.
   function landFull(full) {
     var byId = {};
@@ -3717,7 +3869,7 @@
       if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
       var dlg = document.querySelector("dialog[open]"); // the first-visit picker or About: the row waits under no dialog
       // any open card, at any width: on a 1024 screen the nudge sat on the card foot (card gate, 2026-12-12)
-      if (document.body.classList.contains("card-open") || document.querySelector(".card-open, #sheet:not([hidden])") || nudgeBusy() || dlg || state.view === "list") { setTimeout(wait, 800); return; }
+      if (document.body.classList.contains("card-open") || document.querySelector(".card-open, #sheet:not([hidden])") || nudgeBusy() || dlg || state.view === "list" || document.documentElement.classList.contains("mm-dragging")) { setTimeout(wait, 800); return; }
       showAlerts(town);
     })();
   }
@@ -3739,6 +3891,7 @@
   function hideAlerts(again) {
     var el = alertsUp; if (!el) return;
     clearInterval(el._t); alertsUp = null; alertsDone = true;
+    if (el._mo) el._mo.disconnect();
     if (again === true) { try { localStorage.removeItem(ALERTS_KEY); } catch (e) { /* ignore */ } }
     el.classList.add("out");
     setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
@@ -3753,9 +3906,18 @@
       "<a class=\"an-go\" href=\"" + esc(href) + "\">Get a ping when a new pop-up lands near you</a>" +
       "<button type=\"button\" class=\"an-x\" aria-label=\"Not now\">&times;</button>";
     fillChars(el);
-    document.body.appendChild(el);
-    placeFollow(el);
+    // At 900 px and up it docks at the foot of the list column (design wave 3, finding 16): over the map's corner it covered
+    // the last list row. It is the column's last child, which shell.css makes sticky (#list-panel > .mm-alnudge.an-dock).
+    var lp = wide.matches ? $("list-panel") : null;
+    if (lp) { el.classList.add("an-dock"); lp.appendChild(el); }
+    else { document.body.appendChild(el); placeFollow(el); }
     alertsUp = el;
+    // A drag on the list or card sheet (motion.js sets html.mm-dragging) takes it away for this visit, offered again next
+    // visit, as opening the list does (finding 16: it sat opaque over a half-open list).
+    if (window.MutationObserver) {
+      el._mo = new MutationObserver(function () { if (document.documentElement.classList.contains("mm-dragging")) hideAlerts(true); });
+      el._mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
     el.querySelector(".an-go").addEventListener("click", function () { metric("alerts_nudge_tap"); });
     el.querySelector(".an-go").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } });
     el.querySelector(".an-x").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } hideAlerts(); });
@@ -3772,7 +3934,7 @@
       var pe = popup.getElement();
       if (!pe || !pe.isConnected) return null;
       var r = pe.getBoundingClientRect();
-      return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height };
+      return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height, pinH: popPinH };
     }
     var sh = $("sheet");
     if (!sh || sh.hidden || !sh.parentNode) return null;
@@ -3780,5 +3942,5 @@
     return { top: top, right: sr.right, bottom: pr.bottom, left: sr.left, width: sr.width, height: Math.max(0, pr.bottom - top) };
   }
   // Exposed for tests, and popRect for pins.js.
-  window.__matcha = { popRect: popRect, v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
+  window.__matcha = { popRect: popRect, mapReady: mapReady, v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
 })();
