@@ -1,0 +1,108 @@
+/* Pins and map, design update of 2026-12-13 (audit-design lane E, findings E1 to E7).
+   Loads after shell.css (index.html, data-mm-late, swapped in by theme.js), so a rule here with the same specificity as the
+   2026-11-23 pin look in style.css wins. The markup is site/pins.js; the zoom class "mm-bead" (below zoom 13) is kept on
+   the map container by MatchaPins.attach. Motion: html.rm (style.css .rm *) switches every animation and transition here off;
+   nothing here moves under it, the halos and beads just show. */
+
+/* ---------- E1, E7: shops step back below zoom 13 ----------
+   A shop, a brand and a stack of shops only draw as small beads at metro zoom, so the pop-ups (which never bead) are the
+   biggest, warmest things on the map. Hover, keyboard focus, selection and the list's link (.hl) bring the full pin back.
+   Sizes: a matcha shop 12 px, a café that serves matcha 8 px, a brand 10 px, a stack of shops two 10 px beads (the audit's 14 px
+   left pop-ups at 39% of the marker pixels on Manhattan at z11; these reach the 50% target). Every bead's button keeps a
+   44 px tap target (::before). Names wait for zoom 13 too. */
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) { width: 12px; height: 12px; }
+.mm-bead .mk-br:not(:hover):not(:focus-visible):not(.sel):not(.hl) { width: 10px; height: 10px; }
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl)::before { content: ""; position: absolute; inset: -16px; }
+.mm-bead .mk-br:not(:hover):not(:focus-visible):not(.sel):not(.hl)::before { content: ""; position: absolute; inset: -17px; }
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-sh {
+  width: 12px; height: 12px; border: 2px solid color-mix(in srgb, var(--edge) 80%, transparent); background: var(--foam); box-shadow: 0 0 0 1px var(--panel), 0 1px 2px rgba(62,107,51,.25); }
+/* matcha on the menu (a café that serves it) is the quieter bead: smaller, mint ring */
+.mm-bead .mk-sh.mk-sv:not(:hover):not(:focus-visible):not(.sel):not(.hl) { width: 8px; height: 8px; }
+.mm-bead .mk-sh.mk-sv:not(:hover):not(:focus-visible):not(.sel):not(.hl)::before { content: ""; position: absolute; inset: -18px; }
+.mm-bead .mk-sh.mk-sv:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-sh { width: 8px; height: 8px; border-width: 1.5px; border-color: color-mix(in srgb, var(--shmint-edge, var(--edge)) 80%, transparent); }
+.mm-bead .mk-br:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-br { width: 10px; height: 10px; border-radius: 50%; border-width: 2px; box-shadow: 0 0 0 1px var(--panel); }
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-ph,
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-cup,
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-ground,
+.mm-bead .mk-br:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-ph,
+.mm-bead .mk-br:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-ground { display: none; }
+.mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-open { width: 6px; height: 6px; right: -2px; top: -2px; border-width: 1px; }
+/* a stack of shops only: two beads on a skewer, the dango, no count until zoom 13 (a stack with a pop-up in it stays full) */
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) { width: 17px; height: 10px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl)::before { content: ""; position: absolute; inset: -17px -14px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-stack { width: 17px; height: 10px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st {
+  width: 10px; height: 10px; border-width: 2px; border-color: color-mix(in srgb, var(--edge) 80%, transparent); background: var(--foam); box-shadow: 0 0 0 1px var(--panel); transform: none; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st2 { left: 7px; }
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st .pn-ph,
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-fan,
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-cup,
+.mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-ground { display: none; }
+.mm-bead .mk-sh .mk-lbl, .mm-bead .mk-br .mk-lbl, .mm-bead .mk-cl.cl-shops .mk-lbl { display: none; }
+/* the bead grows back smoothly on hover and focus (no transition under html.rm) */
+.mk-sh .pn-sh, .mk-br .pn-br, .cl-shops .pn-st { transition: width .16s var(--out, ease), height .16s var(--out, ease), border-width .16s ease; }
+
+/* E7, dark: the shop ring steps back to the edge colour at 70%, the bead is foam with an edge ring; pop-ups keep full peach
+   and pink and their evening glow (motion.css) */
+:root[data-theme="dark"] .pn-sh, :root[data-theme="dark"] .pn-sh.sv, :root[data-theme="dark"] .pn-stack .pn-st:not(.k-e):not(.k-b) { border-color: color-mix(in srgb, var(--edge) 70%, transparent); }
+:root[data-theme="dark"] .mm-bead .mk-sh:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-sh,
+:root[data-theme="dark"] .mm-bead .mk-cl.cl-stack.cl-shops:not(:hover):not(:focus-visible):not(.fan-open):not(.hl) .pn-st { background: #2B3D2F; border-color: #86B077; box-shadow: 0 0 0 1px var(--panel); }
+:root[data-theme="dark"] .mm-bead .mk-sh.mk-sv:not(:hover):not(:focus-visible):not(.sel):not(.hl) .pn-sh { border-color: color-mix(in srgb, #86B077 75%, transparent); }
+
+/* ---------- E6: the idle bob only on today's pop-ups ----------
+   Shops, brands and stacks stand still (the old bob on every pin stopped all at once past 40 pins in view, mid-pan). A pop-up
+   on today keeps a slow 2 px bob, busy view or not. The hop on hover, focus and tap stays. */
+.pn-bob, .pn-busy .pn-bob { animation: none; }
+.mk-ev.today:not(.past) .pn-bob, .pn-busy .mk-ev.today:not(.past) .pn-bob { animation: pn-bob-today 4.8s ease-in-out infinite alternate; animation-delay: var(--ph, 0s); }
+@keyframes pn-bob-today { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+.mk:hover .pn-bob, .mk:focus-visible .pn-bob, .mk:active .pn-bob,
+.pn-busy .mk:hover .pn-bob, .pn-busy .mk:active .pn-bob,
+.mk-ev.today:not(.past):hover .pn-bob, .mk-ev.today:not(.past):focus-visible .pn-bob, .mk-ev.today:not(.past):active .pn-bob { animation: pn-hop .45s var(--spring); }
+@media (prefers-reduced-motion: reduce) { .pn-bob { animation: none !important; } }
+
+/* ---------- E4: the selected pin ----------
+   A touch bigger (1.2, was 1.32), a smaller, softer halo so the street names around it still read, and a cream outline
+   that separates it from its neighbours. The lift itself stays in motion.css. */
+.mk.sel .pn { transform: scale(1.2); outline: 2px solid var(--panel); outline-offset: 0; }
+.mk.sel .pn-sh { outline: 0; } /* the shop already wears a cream ring (box-shadow) */
+.mk.sel .pn-pu.tk { outline: 0; filter: drop-shadow(0 0 1px var(--panel)) drop-shadow(0 0 1px var(--panel)) drop-shadow(0 3px 4px rgba(201,138,94,.4)); }
+.mk.sel .pn-ground { width: 76px; height: 76px; margin: -32px 0 0 -38px; background: radial-gradient(closest-side, rgba(255,253,247,.85) 55%, rgba(246,183,199,.5) 75%, rgba(246,183,199,0)); }
+.mk.sel.mk-ev .pn-ground { margin-top: -58px; }
+:root[data-theme="dark"] .mk.sel .pn-ground { background: radial-gradient(closest-side, rgba(31,43,34,.85) 55%, rgba(241,198,210,.4) 75%, rgba(241,198,210,0)); opacity: 1; }
+/* the day pill: a little more room and a soft shadow, so "Today" reads at a glance */
+.pn-pill { top: -17px; padding: 2px 9px; box-shadow: var(--e1, 0 1px 3px rgba(75,52,38,.22)); }
+
+/* ---------- E5: the list's link to a pin ----------
+   The list (lane A) finds a pin with .mk:has(.pn[data-id="<id>"]) and puts .hl on the .mk while its row is hovered or
+   focused: the pin lifts, comes to the front and wears the selected halo at 70%. Under html.rm only the halo shows. */
+.mk.hl { z-index: 25 !important; }
+.mk .pn { transition: transform .2s var(--out, ease); }
+.mk.hl:not(.sel) .pn { transform: translateY(-6px) scale(1.12); }
+.mk.hl:not(.sel) .pn-ground { width: 76px; height: 76px; margin: -32px 0 0 -38px; opacity: .7; background: radial-gradient(closest-side, rgba(255,253,247,.85) 55%, rgba(246,183,199,.5) 75%, rgba(246,183,199,0)); }
+.mk.hl.mk-ev:not(.sel) .pn-ground { margin-top: -58px; }
+:root[data-theme="dark"] .mk.hl:not(.sel) .pn-ground { background: radial-gradient(closest-side, rgba(31,43,34,.85) 55%, rgba(241,198,210,.4) 75%, rgba(241,198,210,0)); }
+html.rm .mk.hl:not(.sel) .pn { transform: none; }
+
+/* ---------- E3: count badges ----------
+   A city pin's count and a stack's count: 18 px tall, a 12 px tabular figure in the deep green on cream with a cream outer ring,
+   on the top-right corner so the city name under the pin stays readable. */
+.pn-cn, .pn-fan { top: -6px; right: -6px; bottom: auto; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px;
+  font-size: 12px; font-weight: 800; line-height: 15px; font-variant-numeric: tabular-nums; text-align: center; color: var(--deep); background: var(--panel);
+  border: 1.5px solid var(--edge); box-shadow: 0 0 0 1.5px var(--panel); }
+.pn-cn { right: -8px; top: -7px; }
+
+/* ---------- E2: the whole country on a phone ----------
+   Below zoom 5 on a phone, places closer than 36 px fold into one disc (citypins.js, density.js); a disc with more than one
+   place is a cream count disc with the kind's ring, the count in the middle. The pink dot (pn-td, a pop-up on today) sits on
+   its rim, on any city pin. */
+.pn-td { position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #D9667F; border: 2px solid var(--panel); box-sizing: border-box; pointer-events: none; }
+@media (max-width: 640px) {
+  .nz0 .mk-cl.cl-nt:has(.pn-many) { width: 28px; height: 28px; }
+  .nz0 .pn-city.pn-many { background: var(--panel); border: 2px solid var(--accent); box-shadow: 0 1px 3px rgba(62,107,51,.25); }
+  .nz0 .pn-city.pn-many.k-e { border-color: var(--peach-edge); }
+  .nz0 .pn-city.pn-many.k-b { border-color: var(--sage-edge); }
+  .nz0 .pn-city.pn-many .pn-ph { display: none; }
+  .nz0 .pn-many + .pn-cn[hidden] { display: grid; }
+  .nz0 .pn-many + .pn-cn { inset: 0; width: auto; height: auto; min-width: 0; padding: 0; display: grid; place-items: center; border: 0; box-shadow: none; background: none; font-size: 13px; font-weight: 800; color: var(--deep); }
+  .nz0 .pn-city.pn-many.k-e + .pn-cn { color: var(--pu-ink, #9A4B33); }
+}

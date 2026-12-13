@@ -101,3 +101,47 @@ test("class pin (kind class, on its day): the pop-up card as a ticket, same box,
   const line = /<p class="sp-tk">.*?<\/svg>([^<]*)<\/p>/.exec(html2);
   assert.ok(line && line[1].trim().split(/\s+/).length < 12, "the Show menu's one plain line, under 12 words");
 });
+
+test("design update 2026-12-13 (E5): every single pin's .pn root carries data-id after its class; groups and city pins carry none", () => {
+  assert.match(P.shopPin({ id: "s1", photo: "" }), /<span class="pn pn-sh" data-id="s1">/);
+  assert.match(P.popPin({ id: "024c573af8e1", pill: "Sat" }), /<span class="pn pn-pu" data-id="024c573af8e1">/);
+  assert.match(P.popPin({ id: "e9", today: true, ticket: true }), /<span class="pn pn-pu tk today" data-id="e9">/);
+  assert.match(P.brandPin({ id: "leaf" }), /<span class="pn pn-br" data-id="leaf">/);
+  assert.doesNotMatch(P.shopPin({}), /data-id/, "no id, no attribute");
+  assert.match(P.popPin({ id: `"><img src=x>` }), /data-id="&quot;&gt;&lt;img src=x&gt;"/, "escaped");
+  assert.doesNotMatch(P.stackPin([{ kind: "s" }, { kind: "s" }], 2) + P.cityPin({ kind: "e", n: 4 }), /data-id/);
+  assert.equal(typeof P.attach, "function"); assert.equal(P.BEAD_Z, 13);
+  assert.equal(P.attach(null), false);
+});
+
+test("design update 2026-12-13 (E2): a city pin carries today's pink dot only when told, and a many-place pin is marked for the disc", () => {
+  assert.match(P.cityPin({ kind: "e", n: 3, today: true }), /<span class="pn-td" aria-hidden="true"><\/span>/);
+  assert.doesNotMatch(P.cityPin({ kind: "e", n: 3 }), /pn-td/);
+  assert.match(P.cityPin({ kind: "s", n: 2 }), /class="pn pn-city k-s pn-many"/);
+  assert.match(P.cityPin({ kind: "s", n: 1 }), /class="pn pn-city k-s"/);
+  assert.match(P.cityPin({ kind: "s", n: 2 }), /<span class="pn-cn" hidden>2<\/span>/, "under the badge threshold the count waits for the disc");
+  assert.match(P.cityPin({ kind: "s", n: 5 }), /<span class="pn-cn">5<\/span>/);
+  assert.doesNotMatch(P.cityPin({ kind: "s", n: 1 }), /pn-cn/);
+});
+
+test("design update 2026-12-13: pins.css loads after shell.css, beads keep a 44 px tap target, only today's pop-ups bob, html.rm stills the link", () => {
+  const html = fs.readFileSync(path.join(SITE, "index.html"), "utf8");
+  const shell = html.indexOf('href="shell.css'), pins = html.indexOf('<link rel="stylesheet" href="pins.css?v=');
+  assert.ok(shell > 0 && pins > shell, "pins.css after shell.css");
+  assert.match(html, /<link rel="stylesheet" href="pins\.css\?v=[^"]+" media="print" data-mm-late>/);
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8").replace(/\r\n/g, "\n");
+  // every bead: its size plus twice its ::before inset is at least 44 px
+  const size = (sel) => { const m = new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\{ width: (\\d+)px; height: (\\d+)px; \\}").exec(css); return m && [+m[1], +m[2]]; };
+  const inset = (sel) => { const m = new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "::before \\{[^}]*inset: (-?\\d+)px(?: (-?\\d+)px)?;").exec(css); return m && [-m[1], -(m[2] || m[1])]; };
+  const N = ":not(:hover):not(:focus-visible):not(.sel):not(.hl)", NS = ":not(:hover):not(:focus-visible):not(.fan-open):not(.hl)";
+  for (const sel of [".mm-bead .mk-sh" + N, ".mm-bead .mk-sh.mk-sv" + N, ".mm-bead .mk-br" + N, ".mm-bead .mk-cl.cl-stack.cl-shops" + NS]) {
+    const s = size(sel), i = inset(sel);
+    assert.ok(s && i, "size and hit area for " + sel);
+    assert.ok(s[1] + 2 * i[0] >= 44 && s[0] + 2 * i[1] >= 44, sel + " tap target " + (s[0] + 2 * i[1]) + "x" + (s[1] + 2 * i[0]));
+  }
+  assert.match(css, /\.pn-bob, \.pn-busy \.pn-bob \{ animation: none; \}/, "no idle bob on shops and brands");
+  assert.match(css, /\.mk-ev\.today:not\(\.past\) \.pn-bob[^{]*\{ animation: pn-bob-today 4\.8s/);
+  assert.match(css, /html\.rm \.mk\.hl:not\(\.sel\) \.pn \{ transform: none; \}/);
+  assert.match(css, /\.mk\.hl \{ z-index: 25 !important; \}/);
+  assert.doesNotMatch(css, /url\(|@import|@font-face/, "no outside file");
+});
