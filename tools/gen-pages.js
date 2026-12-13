@@ -818,6 +818,30 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   return { html, legacy, lastDay: newestDay([...ups, ...nearby.map((n) => n.it)].map((it) => it.e), x.cap), secs: Object.values(secs).slice(0, 6), win: windowText(win.keys), own };
 }
 
+// Design wave 3 (2026-12-13, finding 8): a weekly series is one item, not ten identical cards. The same venue, weekday and hours,
+// 7 or 14 days apart, three or more times: one group in date order. items: [{ e }] sorted by start; tzOf(e) gives the zone. Returns
+// [{ list: [x] }] in the order of each group's first date; a group of one is an ordinary pop-up.
+export function seriesGroups(items, tzOf) {
+  const hm = (ms, tz) => new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23", weekday: "short" }).format(ms);
+  const keyOf = (x) => {
+    const e = x.e, tz = tzOf(e), a = Date.parse(e.start), b = Date.parse(e.end);
+    if (isNaN(a) || isApprox(e) || !e.venue) return "";
+    return [norm(e.venue), hm(a, tz), isNaN(b) ? "" : hm(b, tz)].join("|");
+  };
+  const buckets = new Map(), out = [];
+  for (const x of items) {
+    const k = keyOf(x), dk = dayKey(Date.parse(x.e.start), tzOf(x.e));
+    const g = k && buckets.get(k), last = g && g.list[g.list.length - 1];
+    const gap = last ? Math.round((keyDate(dk) - keyDate(last.dk)) / 864e5) : 0;
+    if (g && (gap === 7 || gap === 14)) { g.list.push({ x, dk }); continue; }
+    const ng = { list: [{ x, dk }] };
+    if (k) buckets.set(k, ng);
+    out.push(ng);
+  }
+  return out.flatMap((g) => (g.list.length >= 3 ? [{ list: g.list.map((y) => y.x) }] : g.list.map((y) => ({ list: [y.x] }))))
+    .sort((p, q) => Date.parse(p.list[0].e.start) - Date.parse(q.list[0].e.start));
+}
+
 // ---- brand pages: what we hold about a brand with a pop-up on file ----
 // From brands.json (its Instagram bio, its home city) and its own events (every one kept on file, past and upcoming): how many and
 // over which dates, the cities, the venues it returns to, and the drinks its posts name. Nothing that is not in the data.
@@ -1181,15 +1205,36 @@ export function buildSite(d) {
       const c = locate(x.e);
       return eventCard(x.e, { tz: (c && c.tz) || x.e.tz, heading: x.e.title || x.brand, brand: x.brand, day: dayLabel(dayKey(Date.parse(x.e.start), x.e.tz || (c && c.tz))), brandHandle: "", nowMs, pageOnly: true, row: !!row, thumb: row === true ? rowThumb : null });
     }).join("\n");
+    // wave 3 (finding 8): a weekly series as one row: the weekday and hours, the place, the next six dates as pills (each its event
+    // page, or the map), the rest folded behind "+N" (still links, so no event page loses its link), "not confirmed" said once
+    const tzE = (e) => ((locate(e) || {}).tz) || e.tz || "America/New_York";
+    const seriesCard = (list) => {
+      const e = list[0].e, tz = tzE(e), wd = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long" }).format(Date.parse(e.start));
+      const pill = (x) => { const t = tzE(x.e), lab = shortDayOf(x.e, t).replace(/^\S+ /, ""); return `<li><a href="${keepsEventPage(x.e, nowMs) ? `/e/${esc(x.e.id)}/` : `/?event=${encodeURIComponent(x.e.id)}`}" aria-label="${esc(`${x.brand}, ${shortDayOf(x.e, t)}`)}">${esc(lab)}</a></li>`; };
+      const n = list.filter((x) => x.e.confidence === "unsure").length;
+      const note = n ? `<p class="pg-note">${n === list.length ? "Dates not confirmed" : "Some dates not confirmed"}</p>` : "";
+      const link = eventLink(e), menu = Array.isArray(e.menu) && e.menu.length ? `<p class="pg-menu">Menu: ${esc(e.menu.slice(0, 8).join(", "))}</p>` : "";
+      const more = list.length > 6 ? `<li><details class="pg-smore"><summary>+${list.length - 6}</summary><ul class="pg-sdates">${list.slice(6).map(pill).join("")}</ul></details></li>` : "";
+      return `<li class="pg-ev pg-row pg-series">${rowThumb(e)}
+<h3>${esc(e.title || list[0].brand)}</h3>
+<p class="pg-when">${esc(`${wd}s \u00b7 ${timeText(e, tz)}`)}</p>
+<p class="pg-where">${esc(e.venue + (e.address ? ` \u00b7 ${e.address}` : ""))}</p>
+<ul class="pg-sdates">${list.slice(0, 6).map(pill).join("")}${more}</ul>
+${menu}${note}${link ? `<p class="pg-links"><a href="${esc(link)}" rel="noopener">See the post</a></p>` : ""}
+</li>`;
+    };
     // D2: the hero card (the app's brand card: a tinted band, the brand's own logo or its initial, the name centred), the links as
     // pills, one green button; with nothing upcoming, sleepy Mattie and the way to follow the brand
     const own0 = d.images === false ? null : imageRefs().brands.get(b.slug);
-    const logo = own0 && own0.logo ? `/img/shops/${own0.logo}` : "";
-    const initial = (String(dn).match(/[A-Za-z0-9]/) || ["M"])[0].toUpperCase();
+    const logo = own0 && (own0.logo || own0.photo) ? `/img/shops/${own0.logo || own0.photo}` : "";
+    // wave 3 (finding 10): never a letter. The brand's own picture, else the drawn scene of its next (else newest) pop-up cropped to
+    // Mattie and the cup, else Mattie herself
+    const artEv = !logo && d.eventArt ? [...ups, ...past].find((x) => d.eventArt.has(x.e.id)) : null;
+    const disc = logo ? `<img src="${esc(logo)}" alt="" width="92" height="92" decoding="async">` : artEv ? `<img class="pg-bart" src="/art/events/${esc(artEv.e.id)}.svg" alt="" width="92" height="92" decoding="async">` : `<svg viewBox="0 0 64 64"><use href="/characters.svg#m-base"/></svg>`;
     const igLink = b.instagram && !ups.length ? `<a class="pg-btn pri" href="https://www.instagram.com/${esc(b.instagram)}/" rel="noopener">Follow @${esc(b.instagram)}</a>` : "";
     const pills = ups.length ? links : links.slice(b.instagram ? 1 : 0);
     let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(dn)}</span></nav>
-<div class="pg-bh"><div class="pg-bband ${["pg-bt0", "pg-bt1", "pg-bt2"][tintOf(b.slug)]}"><span class="pg-bav" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" width="92" height="92" decoding="async">` : esc(initial)}</span></div>
+<div class="pg-bh"><div class="pg-bband ${["pg-bt0", "pg-bt1", "pg-bt2"][tintOf(b.slug)]}"><span class="pg-bav" aria-hidden="true">${disc}</span></div>
 <h1>${esc(dn)}</h1>
 <p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : pastF && pastF.last ? esc(`No upcoming pop-up is posted right now; the last was on ${pastF.last}.${b.instagram ? " Follow on Instagram for the next date." : ""}`) : "No upcoming pop-ups are posted right now."}</p>
 ${pills.length ? `<p class="pg-sub pg-blinks">${pills.join("")}</p>\n` : ""}<p class="pg-bgo">${mapLink("brand=" + encodeURIComponent(b.slug), "See " + dn + " on the map").replace('class="pg-btn"', `class="pg-btn${ups.length ? " pri" : ""}"`)}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
@@ -1199,10 +1244,13 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
     // noindex brand page stays as it was (docs/SEO-2026-12.md)
     // UX audit 2026-12-10, item 10: the dates first, right under the header (a visitor from a brand link wants "when and where next");
     // the paragraphs about the brand follow, unchanged
-    if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${cards(ups, true)}\n</ul></section>\n`;
+    if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${seriesGroups(ups, tzE).map((g) => (g.list.length > 1 ? seriesCard(g.list) : cards(g.list, true))).join("\n")}\n</ul></section>\n`;
     if (indexable) body += brandAbout({ ...b, name: dn }, { ups, facts: d.brandFacts && d.brandFacts.get(b.slug), locate });
     // N8: next dates, drinks with art and the story, from extra.json when `npm run brand-extras` wrote one
-    body += `<div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
+    // wave 3 (finding 22): the extras block repeats the Instagram bio as its story; where the about section already quotes it, the
+    // class lets pages.css keep it to once
+    const bioQuoted = indexable && String(((d.brandFacts && d.brandFacts.get(b.slug)) || {}).bio || "").trim();
+    body += `<div id="brand-extras"${bioQuoted ? ' class="bx-bio"' : ""} data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
 `;
     // design wave 2 (2026-12-13, finding 32): past pop-ups as one-line date rows, not a stack of identical cards. What every row
     // shares ("Place not posted yet", "Date not confirmed") is said once above the list; a row keeps only what is its own.
