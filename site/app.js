@@ -1991,7 +1991,10 @@
     var unplacedN = up.length - placed.length;
     // One line, count first like the shops heading ("254 pop-ups · 344 dates"); the ones without a place on a quiet second
     // line of their own, so the heading never wraps in a narrow pane (the 800 px fixture in tools/map-gate.js).
-    if (up.length) html += "<li class=\"head pophead\"><span class=\"hd1\">" + up.length + " pop-up" + (up.length === 1 ? "" : "s") + (datesNote ? "<span class=\"n-q\"> · " + dates + " dates</span>" : "") + "</span></li>" + (unplacedN ? "<li class=\"headsub\">" + unplacedN + " without a place yet</li>" : "") + rowsHTML(placed);
+    // On a phone the grip says both (design wave 2, finding 7: the count once before row 1), so the heading is desktop only.
+    listUnplaced = unplacedN;
+    if (up.length && !wide.matches) html += rowsHTML(placed);
+    else if (up.length) html += "<li class=\"head pophead\"><span class=\"hd1\">" + up.length + " pop-up" + (up.length === 1 ? "" : "s") + (datesNote ? "<span class=\"n-q\"> · " + dates + " dates</span>" : "") + "</span></li>" + (unplacedN ? "<li class=\"headsub\">" + unplacedN + " without a place yet</li>" : "") + rowsHTML(placed);
     order.forEach(function (k) {
       var g = groups[k], open = !!apOpen[k], city = g[0].data.city || "this city";
       html += "<li class=\"apgroup\"><button type=\"button\" class=\"aprow\" data-ap-open=\"" + esc(k) + "\" aria-expanded=\"" + open + "\"><span class=\"apl\">" + (placed.length ? g.length + " more" : g.length + " pop-up" + (g.length === 1 ? "" : "s")) + " in " + esc(city) + "</span><span class=\"apq\">place not posted yet</span></button></li>" + (open ? rowsHTML(g, true) : "");
@@ -2078,7 +2081,18 @@
   }
   var NEXT_RANGE = { today: ["weekend", "See this weekend"], tomorrow: ["weekend", "See this weekend"], sat: ["weekend", "See this weekend"], sun: ["week", "See next 7 days"], weekend: ["week", "See next 7 days"], week: ["any", "See any date"] };
   var RANGE_WORDS = { today: "today", tomorrow: "tomorrow", sat: "on Saturday", sun: "on Sunday", weekend: "this weekend", week: "in the next 7 days" };
-  // The count on the phone list's grip: verdict first, a few words.
+  // The count on the phone list's grip: verdict first, a few words. Its second line (#list-sub) says how many have no place
+  // yet, or, with none, that shops are faded on a date; both go in the grip's name, since the phone list has no heading.
+  var listUnplaced = 0;
+  function syncListSub() {
+    var sub = $("list-sub"), g = $("list-grip"), c = $("list-count");
+    if (!sub || !g || !c) return;
+    var dt = !!state.day || state.chip !== "any";
+    var txt = listUnplaced && !document.body.classList.contains("list-none") ? listUnplaced + " without a place yet" : dt && typeof shopsOn !== "undefined" && shopsOn ? "Shops are faded while a date is on" : "";
+    if (sub.textContent !== txt) sub.textContent = txt;
+    sub.hidden = !txt;
+    g.setAttribute("aria-label", c.textContent + (txt ? ". " + txt : ""));
+  }
   function listCount(n, past, others, note) {
     var words = state.day ? "on this day" : RANGE_WORDS[state.chip] || "in view", el = $("list-count");
     el.textContent = n ? n + " pop-up" + (n === 1 ? "" : "s") + " " + words + (note || "") : past ? "Recent pop-ups here" : others ? "Brands and shops here" : "Nothing here yet";
@@ -2086,6 +2100,8 @@
     if (n && lastListN && Math.abs(n - lastListN) > 2 && !calm()) el.innerHTML = "<span class=\"lc-n\" data-old=\"" + (+lastListN) + "\">" + (+n) + "</span>" + esc(el.textContent.slice(String(n).length));
     lastListN = n;
     document.body.classList.toggle("list-none", !n && !past && !others);
+    if (!n) listUnplaced = 0;
+    syncListSub();
   }
   var nearestKey = "", lastListN = 0;
   function rangeWords() { return !dated() ? "" : state.day ? " on this day" : " " + (RANGE_WORDS[state.chip] || "on these dates"); }
@@ -2177,7 +2193,7 @@
     // a date chip on: shops (no dates) fade so the dated pop-ups read first, and the peek says so (UX audit 2026-12-10, item 2)
     var dt = !!state.day || state.chip !== "any";
     document.documentElement.classList.toggle("mm-dated", dt);
-    var sub = $("list-sub"); if (sub) sub.hidden = !(dt && typeof shopsOn !== "undefined" && shopsOn);
+    syncListSub();
     // a chosen date in view: the row scrolls sideways on a phone (not for Any date, the default, so Today and Weekend stay in sight)
     var on = !dt ? null : state.day ? $("day").parentNode : document.querySelector("[data-chip][aria-pressed=\"true\"]");
     if (moreBtn) {
@@ -2360,7 +2376,7 @@
   }
   $("view-toggle").addEventListener("click", function () { setView(state.view === "list" ? "map" : "list", "user"); });
   $("list-grip").addEventListener("click", function () { if (!wide.matches) setView(state.view === "list" ? "map" : "list", "user"); });
-  wide.addEventListener("change", function () { closeCard(true); setView("map"); });
+  wide.addEventListener("change", function () { closeCard(true); setView("map"); renderList(false); }); // the list heading is desktop only
 
   // Status line with Mattie looking surprised (sweat drop), for errors and denied location.
   // N7: one clear next action on each note (act = [label, fn]), and a close button.
