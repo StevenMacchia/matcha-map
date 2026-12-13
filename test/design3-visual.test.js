@@ -37,3 +37,8 @@ test("wave 3 #16: at 900 and up the nudge docks in the list column's foot, never
   assert.match(m[2], /bottom: 12px !important/, "beats placeFollow's inline phone bottom");
   assert.ok(+m[1] >= 64, "the band fits the 52 px nudge with 12 px around it");
 });
+
+test("wave 3 #21: at 900 and up any toast hides the tour pill at once (no ghost under it)", () => {
+  assert.match(SHELL, /body:has\(\.mm-nearstrip, \.toasts > :not\(\[hidden\]\)\) \.tour-btn \{ opacity: 0; visibility: hidden; pointer-events: none; transition: none; \}/);
+  assert.match(SHELL, /\.tour-btn \{ transition: opacity \.2s ease \.24s, visibility 0s \.24s; \}/, "and it comes back with the 240 ms fade");
+});
