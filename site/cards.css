@@ -340,6 +340,8 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 .mm-strip .mm-hero-img { object-fit: cover; }
 .mm-strip .mm-hero-blur { display: none; transform: none; } /* unscaled: the strip's box is the edge (the card gate holds absolute boxes to the viewport) */
 .mm-strip.mm-tall .mm-hero-blur { display: block; }
+/* the drawing under a tall photo would ghost through the blur edges: hidden while the photo stands (the error handler drops .mm-tall) */
+.mm-strip.mm-tall > .mm-hero-art, .mm-strip.mm-tall > .mm-hero-drawn, .mm-strip.mm-tall > .mm-hero-collage { visibility: hidden; }
 .mm-strip.mm-tall .mm-hero-img { object-fit: contain; }
 .mm-strip .mm-hero-art { object-position: 50% 40%; }
 .mm-strip .mm-hero-collage { flex-direction: row; }
