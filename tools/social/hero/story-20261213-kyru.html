@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- s06 clock: the time is the page, two lines of Matcha numerals on Cream, everything else small underneath with a square map window on the right; no drawing, Mattie excited in the signature for an evening start.
+     Pop-up tonight: KYRU x Arc'teryx VIP Shop Night at Arc'teryx Tysons Corner, 1961 Chain Bridge Rd, Tysons VA, Sunday 13 December 2026, 7pm-9:30pm (data/events.json 53396cfe1c84,
+     kind popup, confirmed, validated; source ma.to/event/kyru-x-arcteryx-vip-shop-night-13-dec-2026: "food and drinks from the team"; handle kyrumatcha from the row).
+     The row names no drinks, so no drinks block and no drawing. The brand's link is a Linktree, not its own site, so the name in type.
+     Map: a real crop of matchamap.app at 38.917983,-77.221375 z15.2 taken today (assets/map-tysons-arcteryx.png), the pin at the centre of the window.
+     Canvas 1080x1920, type between 258 and 1580. Headline words: 9 (Pop-up tonight, VIP shop night, Sunday 13 December, Check @kyrumatcha first). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 258px; color: var(--ink); }
+  .time { left: 40px; top: 360px; font-size: 360px; line-height: 0.85; font-weight: 600; color: var(--matcha); letter-spacing: -0.05em; white-space: nowrap;
+          font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; }
+  .day { left: 68px; top: 1100px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .rule { left: 72px; top: 1196px; width: 936px; color: var(--ink); }
+  .name { left: 66px; top: 1214px; font-size: 96px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 1320px; color: var(--matcha); white-space: nowrap; }
+  .venue { left: 70px; top: 1378px; font-size: 48px; line-height: 1.05; white-space: nowrap; }
+  .addr { left: 72px; top: 1440px; font-size: 40px; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+  .map { left: 668px; top: 1216px; width: 340px; height: 200px; overflow: hidden; }
+  .map img { position: absolute; left: -370px; top: -860px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1532px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up tonight</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp time" data-blk>7pm<br>–9:30</p>
+  <p class="disp it day" data-blk>Sunday 13 December</p>
+  <div class="rule"></div>
+  <p class="disp it name" data-blk>Kyru</p>
+  <p class="label sub" data-blk>VIP shop night</p>
+  <p class="disp it venue" data-blk>Arc’teryx Tysons Corner</p>
+  <p class="body addr" data-blk>1961 Chain Bridge Rd, Tysons VA</p>
+  <div class="map"><img src="assets/map-tysons-arcteryx.png" alt=""></div>
+  <p class="label check" data-blk>Check @kyrumatcha first</p>
+</div></body></html>

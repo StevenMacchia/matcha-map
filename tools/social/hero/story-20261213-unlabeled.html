@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- s15 check first: "Check @unlabeled.coffee first" is the hero, three lines of Matcha italic across the top of a Cream page; the brand, day, time, venue and street under a rule; a full-bleed map strip with the pin at its centre; Mattie waving in the signature.
+     Pop-up today: UNLABELED Coffee and Matcha at Kuns Park, 1600 Bonita Ave, La Verne CA 91750, Sunday 13 December 2026, 8am-2pm (data/events.json b85e3b3a3438, kind popup,
+     confirmed, validated; source ma.to/event/unlabeled-coffee-at-kuns-park-13-dec-2026; handle unlabeled.coffee from the row). The brand link in site/data/brands.json is a Google
+     form, not a website, so no logo or photo: the name in type as they write it. The row names no drinks, so no drinks block and no drawing.
+     Map: a real crop of matchamap.app at 34.103786,-117.778782 z15.2 taken today (assets/map-laverne-kuns-1213.png), the pin at the centre of the strip.
+     Canvas 1080x1920, type between 270 and 1580. Headline words: 9 (Pop-up today, Sunday 13 December, Check @unlabeled.coffee first, Coffee and matcha counted with the name). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--hojicha); white-space: nowrap; }
+  .sig { right: 72px; top: 258px; color: var(--ink); }
+  .check { left: 60px; top: 350px; font-size: 112px; line-height: 1.02; color: var(--matcha); white-space: nowrap; letter-spacing: -0.025em; }
+  .rule { left: 72px; top: 750px; width: 936px; color: var(--ink); }
+  .name { left: 64px; top: 790px; font-size: 120px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 928px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 1030px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .time { left: 62px; top: 1110px; font-size: 120px; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+  .venue { left: 70px; top: 1250px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1326px; font-size: 40px; color: var(--matcha); white-space: nowrap; }
+  .map { left: 0px; top: 1400px; width: 1080px; height: 520px; overflow: hidden; }
+  .map img { position: absolute; left: 0px; top: -700px; width: 1080px; height: 1920px; display: block; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-wave" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it check" data-blk>Check<br>@unlabeled.coffee<br>first</p>
+  <div class="rule"></div>
+  <p class="disp it name" data-blk>UNLABELED</p>
+  <p class="label sub" data-blk>Coffee and matcha</p>
+  <p class="disp it day" data-blk>Sunday 13 December</p>
+  <p class="disp time" data-blk>8am–2pm</p>
+  <p class="disp it venue" data-blk>Kuns Park</p>
+  <p class="body addr" data-blk>1600 Bonita Ave, La Verne CA</p>
+  <div class="map"><img src="assets/map-laverne-kuns-1213.png" alt=""></div>
+</div></body></html>

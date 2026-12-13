@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- p11 Ink line: an Ink page, the city in Cream at 220 px on two lines, the real map crop small as a hard-edged window top right at its own scale (not resized), the count as an Usucha label; Mattie peeking in the signature.
+     City feature: Las Vegas. Map: a real crop of matchamap.app at 36.126,-115.2 z11.2 taken today (assets/map-lasvegas.png, 39 pins in view), app chrome hidden, nothing redrawn;
+     the window shows the crop's centre. Count from data/shops.json today: 33 places in Las Vegas NV (3 matcha shops, 30 that serve it). The three places in the caption are the three
+     tier-shop rows in the same file, with their streets. Words on the image: 4 (Las Vegas, 33 places). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--ink); color: var(--cream); }
+  .map { left: 468px; top: 72px; width: 540px; height: 640px; overflow: hidden; }
+  .map img { position: absolute; left: -270px; top: -355px; width: 1080px; height: 1350px; display: block; }
+  .city { left: 56px; top: 700px; font-size: 220px; line-height: 0.92; white-space: nowrap; }
+  .count { left: 72px; top: 1150px; color: var(--usucha); white-space: nowrap; }
+  .sig { right: 72px; top: 1240px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <div class="map"><img src="assets/map-lasvegas.png" alt=""></div>
+  <p class="disp it city" data-blk>Las<br>Vegas</p>
+  <p class="label count" data-blk>33 places</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-peek" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- s07 map: the real crop full bleed with the pin at the centre of the page, a Cream wash fading in from the top for the name and from the bottom for the day, time, venue, street and check line; no drawing, Mattie pointing in the signature.
+     Pop-up today: Himori Cafe x Snack Bar Pop-Up at NoriNori, 9938 Bellaire Blvd Ste G, Houston TX 77036, Sunday 13 December 2026, 12pm-4pm (data/events.json a5d6feabb647,
+     kind popup, confirmed, validated; source ma.to/event/himori-cafe-x-snackbar-pop-up-13-dec-2026; "With Snack Bar" from the row's title; handle himoricafe.htx from the row).
+     The row's menu is mochi and cheesecake and the description names no drink, so no drinks block and no drawing. The brand's link is a beacons.ai page, not its own site, so the name in type.
+     Map: a real crop of matchamap.app at 29.705207,-95.555793 z15.2 taken today (assets/map-houston-norinori.png), full bleed, the pin at the page centre.
+     Canvas 1080x1920, type between 262 and 1580. Headline words: 7 (Pop-up today, Sunday 13 December, Check @himoricafe.htx first); name, time, venue and street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .mapfull { left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+  .washT { left: 0; top: 0; width: 1080px; height: 760px; background: linear-gradient(rgba(251,245,233,.92) 0%, rgba(251,245,233,.92) 70%, rgba(251,245,233,0) 100%); }
+  .washB { left: 0; top: 1060px; width: 1080px; height: 860px; background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.92) 22%, rgba(251,245,233,.92) 100%); }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 262px; color: var(--ink); }
+  .kicker { right: 72px; top: 270px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .name { left: 60px; top: 350px; font-size: 150px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 520px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 1170px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1240px; font-size: 150px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .venue { left: 70px; top: 1400px; font-size: 56px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1466px; font-size: 40px; color: var(--matcha); white-space: nowrap; }
+  .check { left: 72px; top: 1530px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="mapfull" src="assets/map-houston-norinori.png" alt="">
+  <div class="washT"></div>
+  <div class="washB"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Himori Cafe</p>
+  <p class="label sub" data-blk>With Snack Bar</p>
+  <p class="disp it day" data-blk>Sunday 13 December</p>
+  <p class="disp time" data-blk>12–4pm</p>
+  <p class="disp it venue" data-blk>NoriNori</p>
+  <p class="body addr" data-blk>9938 Bellaire Blvd Ste G, Houston TX</p>
+  <p class="label check" data-blk>Check @himoricafe.htx first</p>
+</div></body></html>

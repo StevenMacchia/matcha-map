@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- p04 drink: on a Usucha page the drink engine's Lavender Matcha (a name on their own menu) drawn as the hero, running off the right and bottom edges; the city label, name, street, hours in the left column; Mattie whisking in the signature.
+     Jin Jin Matcha, 1019 Pacific Ave, Tacoma WA 98402 (data/shops.json, tier shop, instagram jinjinmatcha, hours Mo-Su 09:00-16:00).
+     Confirmed on jinjinmatcha.com today (2026-12-13): address "1019 Pacific Avenue, Tacoma, WA, 98402" and the site's own bar "CAFE HOURS: MON - SUN 9 AM - 4 PM"
+     (the Squarespace business-hours block lists other hours; the visible bar agrees with data/shops.json, so it is used). Instagram link on the site: instagram.com/jinjinmatcha.
+     Drinks from their own menu (data/menus.json jinjinmatcha.com, read from the menu picture at jinjinmatcha.com/menu): Lavender Matcha, Rose Matcha, Black Sesame Matcha.
+     The site has no logo file (text header), so the name in type; no photo is used. Words on the image: 9 (Tacoma, Jin Jin Matcha, 1019 Pacific Ave, Every day, 9am–4pm, Lavender matcha as listing). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .drink { left: 440px; top: 230px; width: 860px; height: 1180px; }
+  .kicker { left: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .name { left: 60px; top: 136px; font-size: 170px; line-height: 0.92; white-space: nowrap; }
+  .street { left: 68px; top: 500px; font-size: 64px; line-height: 1.08; white-space: nowrap; }
+  .every { left: 72px; top: 690px; white-space: nowrap; }
+  .time { left: 62px; top: 750px; font-size: 120px; line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; color: var(--matcha); }
+  .pour { left: 72px; top: 1010px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .sig { left: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <div class="drink"><!--drink:Lavender Matcha--></div>
+  <p class="label kicker" data-blk>Tacoma</p>
+  <p class="disp it name" data-blk>Jin Jin<br>Matcha</p>
+  <p class="disp it street" data-blk>1019<br>Pacific Ave</p>
+  <p class="label every" data-blk>Every day</p>
+  <p class="disp time" data-blk>9am–<br>4pm</p>
+  <p class="pour" data-blk>Lavender matcha<br>Rose matcha</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

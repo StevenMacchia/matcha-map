@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- d10 Ink field: featured shop with the street number as the huge Usucha numeral (d10's numeral slot, here the address rather than a pin count), the name in Cream type top left, the city word beside it, the street and hours under the numeral, the drink engine's matcha latte bottom right, signature top right in Cream.
+     Matcha House, 203 E 10th St, New York NY 10003 (data/shops.json brand:web-matcha-house-ny-new-york-203-east-10th-street-1f82de, tier shop, instagram matchahouse.nyc).
+     Address and hours confirmed on matchahousenyc.com today (2026-12-13): "203 E 10th St. New York, NY 10003"; monday 9am-6pm, tuesday to friday 8am-6pm, saturday 9am-6pm, sunday closed.
+     Drinks from their own menu (data/menus.json matchahousenyc.com, read from matchahousenyc.com/menu-page): Matcha Latte, Matcha Cortado, Matchadamia Latte.
+     Their logo file is the words MATCHA HOUSE on a solid green rectangle (no clean mark), so the name is set in type; their homepage photo shows a customer's face, so it is not used here.
+     One drawing: the drink engine's Matcha Latte, a name on their menu. Words on the image: 9 (Matcha House, New York, 203, East 10th St, the hours line counted as listing). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--ink); color: var(--cream); }
+  .sig { right: 72px; top: 60px; color: var(--cream); }
+  .name { left: 66px; top: 200px; font-size: 150px; line-height: 0.95; white-space: nowrap; }
+  .city { left: 72px; top: 520px; color: var(--usucha); white-space: nowrap; }
+  .num { left: 44px; top: 610px; font-size: 440px; line-height: 0.8; color: var(--usucha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.04em; white-space: nowrap; }
+  .street { left: 72px; top: 990px; font-size: 80px; line-height: 1; white-space: nowrap; }
+  .hours { left: 72px; top: 1110px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; color: var(--cream); }
+  .drink { left: 760px; top: 960px; width: 270px; height: 300px; }
+</style></head>
+<body><div class="canvas">
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it name" data-blk>Matcha<br>House</p>
+  <p class="label city" data-blk>New York</p>
+  <p class="disp num" data-blk>203</p>
+  <p class="disp it street" data-blk>East 10th St</p>
+  <p class="hours" data-blk>Tue–Fri 8–6<br>Mon and Sat 9–6</p>
+  <div class="drink"><!--drink:Matcha Latte--></div>
+</div></body></html>
