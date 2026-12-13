@@ -600,11 +600,15 @@ export function cardHtml(e, ctx = {}) {
   const open = `<article class="mm-card${ctx.page ? " mm-page" : compact ? " mm-compact" : " mm-sheet"} mm-v-${v.kind}"${id ? ` data-id="${id}"` : ""}>`;
   if (ctx.page) {
     const desc = plain ? `<p class="mm-desc">${esc(cut(plain, 200))}</p>` : "";
+    // 13 (design audit 3): what follows the card is two groups, .mm-e-side ("Where we saw it", About) and .mm-e-rest (Also nearby,
+    // the foot). From 1100 px cards.css puts the first under the picture and the second under the main column; narrower, the
+    // page reads top to bottom as before. The outer containers (.mm-top, .mm-media, .mm-main, .mm-more) stay as they were.
+    const side = postsHtml(e, ctx, b) + storyHtml(e, ctx, name, b), rest = nearbyHtml(e, ctx) + footHtml(e, ctx, id, live);
     return open +
       `<header class="mm-top"><p class="mm-verdict"><span class="mm-vday">${esc(v.day)}</span>${v.time ? ` <span class="mm-vtime">${esc(v.time)}</span>` : ""}${v.where ? `<span class="mm-vwhere">${esc(v.where)}</span>` : ""}</p><p class="mm-vconf">${confBadge(e.confidence)}</p></header>` +
       `<div class="mm-media">${heroHtml(e, ctx, v, name)}</div>` +
       `<div class="mm-main">${brandRow(e, ctx, name, b)}${ticketHtml(e)}${goHtml(e, ctx, v, name, live)}${desc}${chipsHtml(e, ctx)}${factsHtml(e)}${placeHtml(e, ctx, name)}</div>` +
-      `<div class="mm-more">${postsHtml(e, ctx, b)}${storyHtml(e, ctx, name, b)}${nearbyHtml(e, ctx)}${footHtml(e, ctx, id, live)}</div>` +
+      `<div class="mm-more">${side ? `<div class="mm-e-side">${side}</div>` : ""}${rest ? `<div class="mm-e-rest">${rest}</div>` : ""}</div>` +
       `</article>`;
   }
   const go = goHtml(e, ctx, v, name, live), acts = actsHtml(e, ctx, name, live);

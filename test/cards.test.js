@@ -406,3 +406,17 @@ test("the event page's identity row: the name alone beside the cup, the confiden
   assert.match(html, /<p class="mm-bmeta"><a [^>]*>@moonbee\.matcha<\/a><span class="mm-kind">Pop-up<\/span><\/p>/, "two items, no literal separator");
   assert.equal((html.match(/class="mm-conf /g) || []).length, 1, "said once");
 });
+
+test("the event page keeps its outer containers; what follows is two groups, side and rest (design audit 3, 13)", async () => {
+  const html = cardHtml(ev({ posts: { instagram: "https://www.instagram.com/p/XYZ/" } }), { now: NOW, page: true, base: "/", events: [] });
+  const outer = [...html.matchAll(/<(header|div) class="(mm-top|mm-media|mm-main|mm-more)"/g)].map((m) => m[2]);
+  assert.deepEqual(outer, ["mm-top", "mm-media", "mm-main", "mm-more"]);
+  assert.match(html, /<div class="mm-more"><div class="mm-e-side"><section class="mm-sec mm-posts">[^]*<\/section><\/div><div class="mm-e-rest"><p class="mm-foot">/);
+  assert.doesNotMatch(cardHtml(ev({ handle: null }), { now: NOW, page: true, base: "/", events: [] }), /mm-e-side/, "no empty side group");
+  const fs = await import("node:fs");
+  const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
+  const wide = css.slice(css.indexOf("@media (min-width: 1100px)"));
+  assert.match(wide, /grid-template-areas: "top top" "media main" "side main" "side rest"/);
+  assert.match(wide, /\.mm-page > \.mm-more \{ display: contents; \}/);
+  assert.doesNotMatch(css.slice(0, css.indexOf("@media (min-width: 1100px)")), /\.mm-page > \.mm-more \{ display: contents/, "narrower pages read top to bottom");
+});

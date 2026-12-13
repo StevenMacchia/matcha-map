@@ -512,3 +512,17 @@ html.rm .mm-dock .mm-act:active { transform: none; }
 .mm-vconf .mm-conf { align-self: flex-start; font-size: var(--t1, .8125rem); }
 .mm-vconf .mm-conf-unsure { font-weight: 600; }
 .mm-page .mm-bmeta { gap: 2px 10px; }
+
+/* 13 (design audit 3): the wide page fills the panel under the picture. From 1100 px the day line heads both columns, "Where we saw
+   it" and About (.mm-e-side) sit under the picture, and Also nearby with the foot (.mm-e-rest) under the main column; .mm-more steps
+   aside (display: contents) so its two groups are grid items. Rows auto, auto, 1fr, auto: the picture fills the second row, so the
+   side starts right under it and the main column's extra height goes to the 1fr row, never a gap. The picture is not sticky here
+   (text runs under it); between 900 and 1099 px the page keeps pages.css's sticky picture with everything else on the right. */
+.mm-e-side, .mm-e-rest { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (min-width: 1100px) {
+  .mm-card.mm-page, .pg-card > .mm-card.mm-page { grid-template-areas: "top top" "media main" "side main" "side rest"; grid-template-rows: auto auto 1fr auto; align-items: start; }
+  .mm-page > .mm-more { display: contents; }
+  .mm-page > .mm-more > .mm-e-side { grid-area: side; }
+  .mm-page > .mm-more > .mm-e-rest { grid-area: rest; }
+  .pg-card > .mm-page > .mm-media { position: static; }
+}
