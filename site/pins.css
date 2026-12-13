@@ -150,6 +150,12 @@ html.rm .mk.mm-fan { transition: none; }
 .pn-pu.tk.tk-flat .pn-ph > img { display: none; }
 .pn-pu.tk .dc-thumb .dc-ink { display: none; } /* the drawn art on a ticket: Mattie and the cup, never a letter (C9) */
 
+/* ---------- Wave 2, finding 23: the list's lit pin wears a ring ----------
+   Over E5's lift and halo: a 3 px mint ring that follows the pin's shape, so the pin reads even beside a neighbour. */
+.mk.hl:not(.sel) .pn { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; transition: transform .2s var(--out, ease), outline-color .2s ease; }
+.mk.hl:not(.sel) .pn-pu.tk { outline: 0; filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent) 80%, transparent)) drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent) 80%, transparent)) drop-shadow(0 3px 4px rgba(201,138,94,.4)); }
+.mk.hl:not(.sel) .pn-sh { outline-offset: 2px; }
+
 /* ---------- Wave 2, finding 34: pins under the open card step back ----------
    A pop-up pin the open card covers (pins.js, from window.__matcha.popRect()) fades to 35% and lets taps through to the card. */
 .mk.under-card { opacity: .35; pointer-events: none; transition: opacity .18s ease; }

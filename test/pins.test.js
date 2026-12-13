@@ -203,3 +203,8 @@ test("wave 2 (12): the class ticket keeps its drawn art under a picture, fitted 
   assert.ok(P.flatShare(noisy) < 0.2, "a photo is not");
 });
 
+test("wave 2 (23): the lit pin wears a 3 px mint ring over its lift, a drop-shadow ring on the ticket", () => {
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.mk\.hl:not\(\.sel\) \.pn \{ outline: 3px solid color-mix\(in srgb, var\(--accent\) 55%, transparent\); outline-offset: 1px;/);
+  assert.match(css, /\.mk\.hl:not\(\.sel\) \.pn-pu\.tk \{ outline: 0; filter: drop-shadow/);
+});
