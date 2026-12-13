@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Narcoosseemarket pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:74e1d4727496@matchamap-cu7.pages.dev
+DTSTAMP:20261213T113903Z
+LAST-MODIFIED:20261213T094902Z
+DTSTART:20261213T160000Z
+DTEND:20261213T210000Z
+SUMMARY:Narcoosseemarket matcha pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:Come sip\, shop & get festive with us tomorrow at the Narcoosse
+ e Market from 11am–4pm. Can’t wait to see you there\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/74e1d4727496/
+URL:https://matchamap.app/e/74e1d4727496/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

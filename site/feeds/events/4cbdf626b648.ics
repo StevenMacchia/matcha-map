@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sabz Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4cbdf626b648@matchamap-cu7.pages.dev
+DTSTAMP:20261213T113903Z
+LAST-MODIFIED:20261213T024902Z
+DTSTART:20261213T190000Z
+DTEND:20261213T210000Z
+SUMMARY:Matcha & Pilates
+LOCATION:TruFusion Ballard\, Bellevue\, WA
+DESCRIPTION:Matcha & Pilates takes place at TruFusion Ballard on Sunday\, D
+ ecember 13th from 11 AM to 1 PM. Sabz Matcha serves matcha\, and Queen Ann
+ e Wellness & Social Club hosts pilates classes.\nLikely\, not fully confir
+ med.\nMore: https://matchamap.app/e/4cbdf626b648/
+URL:https://matchamap.app/e/4cbdf626b648/
+GEO:47.661972;-122.374608
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

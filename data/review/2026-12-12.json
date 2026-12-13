@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T18:00:03.378Z",
+  "generated": "2026-12-12T21:49:03.158Z",
   "items": [
     {
       "brand": "Studio Bubby",
@@ -525,38 +525,6 @@
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/one-bowl-three-hands-an-intimate-matcha-gathering-tickets-2005784915677",
       "notes": "found by eventbrite"
-    },
-    {
-      "brand": "Bella Cucina",
-      "title": "Muracha Matcha Pop-Up | Saturday, December 12th, 2026",
-      "start": "2026-12-12T00:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Bella Cucina",
-      "address": "288 Buckhead Avenue",
-      "city": "Atlanta",
-      "state": "GA",
-      "lat": 33.838296,
-      "lng": -84.37842,
-      "approx": false,
-      "source_id": "eventbrite:bella-cucina",
-      "kind": "popup",
-      "source_url": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493",
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493"
-      },
-      "description": "Take a break from holiday hustle with Muracha and Bella Cucina. Sip on matcha from the bar and shop Muracha products and tools.",
-      "confidence": "likely",
-      "extracted_by": "rule",
-      "via": "eventbrite",
-      "evidence": [
-        "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493"
-      ],
-      "validated_by": "finder",
-      "validated_from": "https://www.eventbrite.com/e/muracha-matcha-pop-up-saturday-december-12th-2026-tickets-2005395021493",
-      "notes": "found by eventbrite; dropped: better source has it"
     },
     {
       "brand": "Boxi Park",
@@ -1280,6 +1248,40 @@
       "notes": "found by mato"
     },
     {
+      "brand": "Bella Cucina",
+      "handle": "shopbellacucina",
+      "title": "Muracha Matcha Pop-Up",
+      "start": "2026-12-12T11:00:00-05:00",
+      "end": "2026-12-12T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Bella Cucina",
+      "address": "288 Buckhead Avenue",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.838296,
+      "lng": -84.37842,
+      "approx": false,
+      "source_id": "shopbellacucina",
+      "kind": "venue",
+      "source_url": "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026"
+      },
+      "description": "Muracha ( ) serves matcha during a pop-up at Bella Cucina's Store x Studio in Buckhead Village and presents its limited-edition Collector’s Set, created in collaboration with artist Kristen Giorgi.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026",
+      "notes": "found by mato"
+    },
+    {
       "brand": "amato",
       "handle": "amatosweetlover",
       "title": "amatō at Moore Square Winterfaire",
@@ -1315,40 +1317,6 @@
       ],
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/amato-at-moore-square-winterfaire-12-dec-2026",
-      "notes": "found by mato"
-    },
-    {
-      "brand": "Bella Cucina",
-      "handle": "shopbellacucina",
-      "title": "Muracha Matcha Pop-Up",
-      "start": "2026-12-12T11:00:00-05:00",
-      "end": "2026-12-12T14:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "Bella Cucina",
-      "address": "288 Buckhead Avenue",
-      "city": "Atlanta",
-      "state": "GA",
-      "lat": 33.838296,
-      "lng": -84.37842,
-      "approx": false,
-      "source_id": "shopbellacucina",
-      "kind": "venue",
-      "source_url": "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026",
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026"
-      },
-      "description": "Muracha ( ) serves matcha during a pop-up at Bella Cucina's Store x Studio in Buckhead Village and presents its limited-edition Collector’s Set, created in collaboration with artist Kristen Giorgi.",
-      "confidence": "confirmed",
-      "extracted_by": "rule",
-      "via": "mato",
-      "evidence": [
-        "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026"
-      ],
-      "validated_by": "finder",
-      "validated_from": "https://ma.to/event/muracha-matcha-pop-up-12-dec-2026",
       "notes": "found by mato"
     },
     {
@@ -3006,7 +2974,7 @@
       },
       "price": "$5",
       "description": "Last-minute shoppers, rejoice! For our final market of 2026, we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Oz2tWA41657jhak-sYFmcg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWk3oEsJDiQ98TcJG-KDApSlWqLHj6IajUC9b3PDXDpJA&oe=6B22E93F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=qBtQ2GFqf6F7qzfegeJqHw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX7Q6DDkF5Gy_UD8ng3iOEaI-26hf6vUPcxWgnRtEjAcw&oe=6B2391FF",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -3280,7 +3248,7 @@
       },
       "price": "$5",
       "description": "Last-minute shoppers, rejoice! For our final market of 2026, we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Oz2tWA41657jhak-sYFmcg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWk3oEsJDiQ98TcJG-KDApSlWqLHj6IajUC9b3PDXDpJA&oe=6B22E93F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=qBtQ2GFqf6F7qzfegeJqHw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX7Q6DDkF5Gy_UD8ng3iOEaI-26hf6vUPcxWgnRtEjAcw&oe=6B2391FF",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -3483,7 +3451,7 @@
       },
       "price": "$5",
       "description": "Last-minute shoppers, rejoice! For our final market of 2026, we proudly present a procrastinator’s paradise: our 1st 3-day Bazaar!!",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Oz2tWA41657jhak-sYFmcg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWk3oEsJDiQ98TcJG-KDApSlWqLHj6IajUC9b3PDXDpJA&oe=6B22E93F",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/944245827_18108420620644771_6706322283128716622_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=8SoxOvJS2YAQ7kNvwGRaiM2&_nc_oc=AdpVWVZTgX1NLN-x-Yp3HuZKDv6W2IGAnAzoaQg6FnmoCNITEJG0wKCaVmWbgXLF2v4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=qBtQ2GFqf6F7qzfegeJqHw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX7Q6DDkF5Gy_UD8ng3iOEaI-26hf6vUPcxWgnRtEjAcw&oe=6B2391FF",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -3518,7 +3486,7 @@
         "other": null
       },
       "description": "5 HOLIDAY POP-UPS YOU NEED TO VISIT IN DALLAS",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/937793591_1736081957867691_6164465726195720598_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ysrDrk_FlAgQ7kNvwEyRPRi&_nc_oc=AdrEVlxHF321KRn3FTBQSpiOTs5UPIZkzH4zIMz82775oFCaX-KmmyGn4ovay8x3Emw&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=0OaHYRm7GhkmWi0zVtuUIA&_nc_tpa=Q5bMBQLBSCSKBBlKSSmA4VLKXtEnbjoxEaG_YsSuixqBjyRGSdnkTJ-bBR09mgZ_4FhHkqDq66wgwQco6Q&_nc_ct=FQQ1Ciw8FQoVCgAAAA&oh=00_AQUYNLJUPK1WE-hQu9AOIIMP_c7_PTuPJgQWuD3Dl7ZHyg&oe=6B22D35A",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.71878-15/937793591_1736081957867691_6164465726195720598_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=ysrDrk_FlAgQ7kNvwEyRPRi&_nc_oc=AdrEVlxHF321KRn3FTBQSpiOTs5UPIZkzH4zIMz82775oFCaX-KmmyGn4ovay8x3Emw&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Cf05LA0Yp8LqxazExXCboQ&_nc_tpa=Q5bMBQJRohMg9hQnW9chFcah86eZVcpQQl5AYP-SDKsnfH6eyj_P8HFRANpZcq-7632nzbE668icHrH4ew&_nc_ct=FQQ1Ciw8FQoVCgAAAA&oh=00_AQW6FDW5lvzTjeJuZW2LbaxcMOAMrQ-UDJOJBKMdAhBsaA&oe=6B237C1A",
       "confidence": "confirmed",
       "extracted_by": "rule",
       "via": "graph",
@@ -3617,7 +3585,7 @@
         "other": null
       },
       "description": "5 HOLIDAY POP-UPS YOU NEED TO VISIT IN DALLAS",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/902825662_18113890859350387_1145031650740653074_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=A2NAULLXlIkQ7kNvwGdHd8z&_nc_oc=Ado0GqPMMHgRtSmYDca2d6DokmE-kaT0z56VptCsQLE31iVMfZcGlDj0Nf8_QJ1sDVU&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=0OaHYRm7GhkmWi0zVtuUIA&_nc_tpa=Q5bMBQIONpMsNL7zRP79MsUjZfsDutJKkF8XePQ2Mv-85NqLuioq6XJtQ4sZvGdYZpq8DM86JGocuqwr9Q&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQUJUraxx30X3Fc8kVopJBsCUkdcIvCEEh40Ku6PdujoUA&oe=6B230684",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/902825662_18113890859350387_1145031650740653074_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=A2NAULLXlIkQ7kNvwGdHd8z&_nc_oc=Ado0GqPMMHgRtSmYDca2d6DokmE-kaT0z56VptCsQLE31iVMfZcGlDj0Nf8_QJ1sDVU&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Cf05LA0Yp8LqxazExXCboQ&_nc_tpa=Q5bMBQLh7vhow5CVpo9hIre_1hEFqlw9jrsnTde5bmi9nzPOuASSGwVfwG4wEXw07BWWpXetRu7e4eP9qA&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQV_gZozlqPGHcWST3wbYrL4iH5xSBoBm8MllWeuoAdDIA&oe=6B23AF44",
       "confidence": "likely",
       "extracted_by": "rule",
       "via": "graph",
@@ -3908,7 +3876,7 @@
         "other": null
       },
       "description": "5 HOLIDAY POP-UPS YOU NEED TO VISIT IN DALLAS",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/930797792_18114284717350387_5056854244522586324_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fGRuXR0YwjMQ7kNvwHXKGsE&_nc_oc=AdqckiK2S-t206nzQaVvQPRqol8yh3rJXEcf6cx6cCgFU6I6vfnRAiyJVAOU3VZhnk0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=0OaHYRm7GhkmWi0zVtuUIA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX3V77PUJqMrQMO5Bcdlb4f6UD_Tx5HG4QmRoaFpnBivg&oe=6B22D041",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/930797792_18114284717350387_5056854244522586324_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fGRuXR0YwjMQ7kNvwHXKGsE&_nc_oc=AdqckiK2S-t206nzQaVvQPRqol8yh3rJXEcf6cx6cCgFU6I6vfnRAiyJVAOU3VZhnk0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=Cf05LA0Yp8LqxazExXCboQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQX1J1ixxKPRlWc6M18D4k2sOqVvi0xXeTBwQr1f26Bugg&oe=6B237901",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",

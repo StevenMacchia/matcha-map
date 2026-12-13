@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"miamirunclub","upcoming":[{"id":"eab542a9ed7d","day":"Sunday, Jan 31","time":"All day","place":"Miami, FL","url":"/e/eab542a9ed7d/","map":"/?event=eab542a9ed7d"}],"drinks":[],"price":null,"story":"• Where Strangers become Familia • Powered by @mannythephysio @305wellnessclub • In partnership with @gymshark @gymsharkliftingclub"});
+mmBrandExtra(null);
