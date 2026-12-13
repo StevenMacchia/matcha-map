@@ -393,7 +393,7 @@ test("a list row photo waits unseen over its drawing until it loads (design audi
   assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-th-img \{ opacity: 0;[^}]*color: transparent/);
   assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-th-img\.in \{ opacity: 1; \}/);
   const js = fs.readFileSync(new URL("../site/cards.js", import.meta.url), "utf8");
-  assert.match(js, /classList\.contains\("mm-th-img"\) && img\.naturalWidth > 0\) img\.classList\.add\("in"\)/);
+  assert.match(js, /classList\.contains\("mm-th-img"\) && img\.naturalWidth > 0\) \{[^}]*else img\.classList\.add\("in"\)/);
   assert.match(rowHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg" } }), { now: NOW }), /<img class="mm-th-img" src="img\/events\/pins\/aaaaaa000001\.webp" data-full="img\/events\/aaaaaa000001\.jpg" alt=""/);
 });
 
@@ -431,4 +431,31 @@ test("the event page keeps its outer containers; what follows is two groups, sid
   assert.match(wide, /grid-template-areas: "top top" "media main" "side main" "side rest"/);
   assert.match(wide, /\.mm-page > \.mm-more \{ display: contents; \}/);
   assert.doesNotMatch(css.slice(0, css.indexOf("@media (min-width: 1100px)")), /\.mm-page > \.mm-more \{ display: contents/, "narrower pages read top to bottom");
+});
+
+test("a class ticket's row picture: fitted whole on cream, a flat text card gives way to the drawing (design audit 3, 12)", async () => {
+  const cls = ev({ kind: "class", image: { local: "img/events/aaaaaa000001.jpg" } });
+  const h = rowHtml(cls, { now: NOW, art: ART });
+  assert.match(h, /<span class="mm-th mm-th-tk" aria-hidden="true"><img class="mm-th-art" src="art\/events\/aaaaaa000001\.svg"/, "the drawing sits under the picture");
+  assert.doesNotMatch(rowHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg" } }), { now: NOW }), /mm-th-tk/, "a pop-up keeps its cover crop");
+  assert.doesNotMatch(rowHtml(ev({ kind: "class" }), { now: NOW }), /mm-th-tk/, "no picture, nothing to fit");
+  const fs = await import("node:fs");
+  const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
+  assert.match(css, /\.mm-th-tk > \.mm-th-img \{ object-fit: contain; padding: 4px;/);
+  // the load handler: a flat card is removed (the drawing stays), anything else fades in
+  const { wire } = await import("../site/cards.js");
+  const make = (w, h, flat) => {
+    let removed = false, added = "";
+    const img = { tagName: "IMG", naturalWidth: w, naturalHeight: h, classList: { contains: (c) => c === "mm-th-img", add: (c) => { added = c; } }, closest: (s) => (s === ".mm-th-tk" ? {} : null), remove: () => { removed = true; },
+      ownerDocument: { createElement: () => ({ getContext: () => ({ drawImage() {}, getImageData: () => ({ data: new Uint8ClampedArray(16 * 16 * 4).fill(flat ? 200 : 0).map((v, i) => (flat || i % 4 === 3 ? (i % 4 === 3 ? 255 : v) : (i * 37) % 256)) }) }) }) } };
+    return { img, get removed() { return removed; }, get added() { return added; } };
+  };
+  const handlers = {}, root = { addEventListener: (t, f) => { (handlers[t] = handlers[t] || []).push(f); } };
+  wire(root);
+  globalThis.window = { MatchaPins: { flatShare: (d) => (d[0] === 200 ? 1 : 0), TK_FLAT: 0.72 } };
+  try {
+    const a = make(400, 400, true); handlers.load.forEach((f) => f({ target: a.img })); assert.equal(a.removed, true, "flat: removed");
+    const b = make(400, 400, false); handlers.load.forEach((f) => f({ target: b.img })); assert.equal(b.added, "in", "a real picture fades in");
+    const c = make(400, 1000, true); handlers.load.forEach((f) => f({ target: c.img })); assert.equal(c.added, "in", "a tall flyer is never a card");
+  } finally { delete globalThis.window; }
 });

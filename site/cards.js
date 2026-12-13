@@ -629,7 +629,20 @@ function thumbHtml(e, ctx, name) {
   const under = art ? `<img class="mm-th-art" src="${esc(art)}" alt="" width="68" height="68" loading="lazy" decoding="async">` : `<span class="mm-th-cup mm-t${hash(e.brand || e.id) % 3}">${drinkThumb((e.menu && e.menu[0]) || "matcha latte", 0, ctx, "mm-cup-art")}</span>`;
   const tb = photo ? thumbOf(photo.src) : "";
   const img = photo ? `<img class="mm-th-img" ${tb ? `src="${esc(tb)}" data-full="${esc(photo.src)}"` : picAttr(photo.src)} alt="" width="68" height="68" loading="lazy" decoding="async" referrerpolicy="no-referrer"${photo.remote ? ` data-remote="${esc(photo.remote)}"` : ""}>` : "";
-  return `<span class="mm-th" aria-hidden="true">${under}${img}</span>`;
+  // 12 (design audit 3): a class ticket's picture is fitted whole on cream (a logo is never cropped), and one that is a flat text
+  // card gives way to the drawing under it (wire() samples it on load, with pins.js's flatShare), never a letter
+  return `<span class="mm-th${photo && e.kind === "class" ? " mm-th-tk" : ""}" aria-hidden="true">${under}${img}</span>`;
+}
+// true when a loaded row thumb is a flat text card: about square, and most of a 16 x 16 sample one colour (pins.js's rule). A
+// picture from another site cannot be sampled (the canvas is tainted): it is kept.
+function flatCard(img) {
+  const P = typeof window !== "undefined" ? window.MatchaPins : null, w = img.naturalWidth, h = img.naturalHeight;
+  if (!P || typeof P.flatShare !== "function" || !w || !h || w / h < 0.6 || w / h > 1.6) return false;
+  try {
+    const c = img.ownerDocument.createElement("canvas"); c.width = c.height = 16;
+    const x = c.getContext("2d"); x.drawImage(img, 0, 0, 16, 16);
+    return P.flatShare(x.getImageData(0, 0, 16, 16).data) >= (P.TK_FLAT || 0.72);
+  } catch { return false; }
 }
 // 22 (design audit 2): the row's place line says nothing twice. "The Lobby Bar & Garden · The Lobby Bar & Garden" and
 // "New York · New York" lose the copy. Two strings are the same when they match with punctuation, spacing, accents and
@@ -856,7 +869,10 @@ export function wire(root, ctx = {}) {
     const img = ev.target;
     if (!img || img.tagName !== "IMG") return;
     if (img.classList.contains("mm-hero-img")) tallStrip(img);
-    else if (img.classList.contains("mm-th-img") && img.naturalWidth > 0) img.classList.add("in");
+    else if (img.classList.contains("mm-th-img") && img.naturalWidth > 0) {
+      if (img.closest(".mm-th-tk") && flatCard(img)) img.remove(); // 12: the drawing under it stays
+      else img.classList.add("in");
+    }
   }, true);
   root.addEventListener("error", (ev) => {
     const img = ev.target;

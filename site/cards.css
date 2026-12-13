@@ -531,3 +531,7 @@ html.rm .mm-dock .mm-act:active { transform: none; }
   .mm-page > .mm-more > .mm-e-rest { grid-area: rest; }
   .pg-card > .mm-page > .mm-media { position: static; }
 }
+
+/* 12 (design audit 3): a class ticket's row picture is fitted whole on cream with a 4 px inset, as on its pin (a logo is never
+   cropped); a flat text card is removed on load by cards.js, so the drawn cup under it shows */
+.mm-th-tk > .mm-th-img { object-fit: contain; padding: 4px; background: var(--mm-cream); }
