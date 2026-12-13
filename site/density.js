@@ -4,8 +4,16 @@
 // stack (the leader, by key) keeps its own spot, so any two markers left on the map stand at least MIN_PX apart. A stack
 // spreads on hover and on tap (fanOffsets). No neighbourhood grid, no radius clusters. spread() is the city split test the
 // app uses from zoom 6 to 9: how far apart a city's places sit on screen. Pure functions; test/density.test.js runs them in node.
+// The whole country on a phone (2026-12-13, audit-design E2): below NAT_Z on a narrow screen (640 px and under, or opts.narrow)
+// two places join when closer than NAT_PX (36 px), so the national view reads as a few count discs, not confetti over the labels.
 (function (root) {
-  var MIN_PX = 20, TUCK = 4;
+  var MIN_PX = 20, TUCK = 4, NAT_Z = 5, NAT_PX = 36;
+  function narrow(opts) {
+    if (opts && opts.narrow != null) return !!opts.narrow;
+    try { return !!(root.matchMedia && root.matchMedia("(max-width: 640px)").matches); } catch (e) { return false; }
+  }
+  // the merge floor at this zoom: opts.minPx (or MIN_PX), raised to NAT_PX on a phone below NAT_Z
+  function natPx(px, zoom, opts) { return zoom < NAT_Z && narrow(opts) ? Math.max(px, NAT_PX) : px; }
   function mx(lng) { return (lng + 180) / 360; }
   function my(lat) { var s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); }
   // World pixels at this zoom (MapLibre's 512 px tiles), plus the marker's own offset from its point (shift(p) -> [dx, dy]).
@@ -20,7 +28,7 @@
   // Returns [{ key, ll, keys, kind: "one" | "fan", kinds: { e: n, s: n, b: n } }], leaders first by key, deterministic.
   function group(points, zoom, opts) {
     opts = opts || {};
-    var minPx = opts.minPx || MIN_PX, rad = opts.radius, placed = [], buckets = {}, maxR = 0;
+    var minPx = natPx(opts.minPx || MIN_PX, zoom, opts), rad = opts.radius, placed = [], buckets = {}, maxR = 0;
     if (rad) points.forEach(function (p) { maxR = Math.max(maxR, rad(p, 1) || 0, rad(p, 2) || 0); });
     var B = Math.max(minPx, 2 * maxR - TUCK);
     var near = function (a, na, b, nb) { return rad ? Math.max(minPx, (rad(a, na) || 0) + (rad(b, nb) || 0) - TUCK) : minPx; };
@@ -88,5 +96,5 @@
     }
     return out;
   }
-  root.MatchaDensity = { group: group, spread: spread, fanOffsets: fanOffsets, px: px, MIN_PX: MIN_PX };
+  root.MatchaDensity = { group: group, spread: spread, fanOffsets: fanOffsets, px: px, natPx: natPx, narrow: narrow, MIN_PX: MIN_PX, NAT_Z: NAT_Z, NAT_PX: NAT_PX };
 })(typeof window !== "undefined" ? window : this);

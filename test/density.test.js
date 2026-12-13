@@ -111,3 +111,14 @@ test("the page loads density.js before app.js and the worker precaches it", () =
   assert.ok(a > 0 && b > a, "density.js before app.js");
   assert.match(fs.readFileSync(path.join(SITE, "sw.js"), "utf8"), /"\/density\.js"/);
 });
+
+test("the whole country on a phone (E2): below zoom 5 on a narrow screen places closer than 36 px join; never on a wide one or from zoom 5", () => {
+  // at zoom 3 one degree of longitude is 512 * 8 / 360 = 11.4 px, so 2.5 degrees is about 28 px
+  const pts = [pt("a", 40.7, -74.0, "e"), pt("b", 40.7, -71.5, "e")];
+  assert.ok(dist(pts[0], pts[1], 3) > 20 && dist(pts[0], pts[1], 3) < 36);
+  assert.equal(D.group(pts, 3, { minPx: 4, narrow: true }).length, 1, "one disc on a phone");
+  assert.equal(D.group(pts, 3, { minPx: 4, narrow: false }).length, 2, "two pins on a wide screen");
+  assert.equal(D.group(pts, 5, { minPx: 4, narrow: true }).length, 2, "from zoom 5 the old rule");
+  assert.equal(D.group(pts, 3, { minPx: 4 }).length, 2, "no window: not narrow");
+  assert.equal(D.natPx(12, 4.9, { narrow: true }), 36); assert.equal(D.natPx(12, 9, { narrow: true }), 12);
+});

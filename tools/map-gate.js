@@ -33,7 +33,7 @@ const FAIL_DIR = path.join(ROOT, "qa", "brands", "2026-11-23", "map-fail");
 export const FIXTURES = [["Manhattan", 40.745, -73.99], ["Triangle", 35.93, -78.80], ["LA", 34.05, -118.25], ["Seattle", 47.61, -122.33]];
 export const ZOOMS = [10, 11, 12, 13, 14, 16];
 export const SIZES = [[320, 568], [390, 844], [800, 900], [1024, 768], [1440, 900], [1920, 1080]]; // 800: the pane where the header wrapped
-export const NATIONAL = { fixture: ["USA", 38.5, -97], zooms: ["home", 4, 5, 7, 10], widths: [390, 1440] };
+export const NATIONAL = { fixture: ["USA", 38.5, -97], zooms: ["home", 3, 4, 5, 7, 10], widths: [390, 1440] }; // 3: the whole country on a phone, where places within 36 px fold into one disc (2026-12-13, E2)
 export const FOCUS = { cases: [["LA", 34.05, -118.25, 9], ["Houston", 29.76, -95.37, 9], ["Seattle", 47.61, -122.33, 10], ["Manhattan", 40.73, -73.99, 13], ["Triangle", 35.86, -78.72, 11], ["LA", 34.05, -118.25, 7], ["Houston", 29.76, -95.37, 8], ["Hennepin", 44.987698, -93.256485, 16], ["Rittenhouse", 39.95232, -75.174681, 16]], widths: [390, 1440] }; // the last two: a pop-up at a shop's address (rung 8)
 export const REDUCED = { zooms: [11, 13], sizes: [[390, 844], [800, 900], [1440, 900]], themes: ["light"], fixtures: ["Manhattan", "Triangle"], national: ["home", 5] }; // 800: the pane width where the list went empty
 const MIN_PX = 20, SPLIT_PX = 20;
