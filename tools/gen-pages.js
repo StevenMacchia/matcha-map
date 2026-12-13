@@ -288,7 +288,7 @@ export const ldScript = (obj) => `<script type="application/ld+json">${JSON.stri
 // The follow line under every page's footer: our own Instagram, a few words, a plain link (seo-lib hashes plain pages without it, so adding it moved no lastmod).
 export const FOLLOW_HTML = `<p class="pg-follow">Follow <a href="${INSTAGRAM_URL}" rel="noopener">@${INSTAGRAM_HANDLE}</a> on Instagram for <span>new pop-ups.</span></p>`;
 export const CITY_CSS_V = 4; // bump when site/city.css changes (the file is cached)
-export const EDITORIAL_V = 5; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
+export const EDITORIAL_V = 6; // bump when site/city-assets/editorial.css, motion.css or reveal.js change (cached a day, site/_headers)
 const CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; manifest-src 'self'; connect-src 'self' https://cloudflareinsights.com";
 
 // image: a page's own share card (a city card from `npm run weekend`); the site card otherwise.
@@ -364,7 +364,9 @@ function eventCard(e, ctx) {
   const note = e.confidence === "unsure" ? `<p class="pg-note">Date not confirmed</p>` : "";
   const head = ctx.brandHandle ? `<a href="/brand/${esc(ctx.brandHandle)}/">${esc(ctx.heading)}</a>` : esc(ctx.heading);
   const page = ctx.nowMs != null && keepsEventPage(e, ctx.nowMs) ? eventPageLink(e, ctx.brand || ctx.heading, ctx.tz) : "";
-  return `<li class="pg-ev">
+  // ctx.thumb(e) (brand pages, design round 2026-12-13, D2): the row's picture; the row then reads as the app's list row
+  const th = ctx.thumb ? ctx.thumb(e) : "";
+  return `<li class="pg-ev${ctx.row ? " pg-row" : ""}">${th}
 <h3>${head}</h3>
 <p class="pg-when">${ctx.day ? esc(ctx.day) + " \u00b7 " : ""}${esc(timeText(e, ctx.tz))}</p>
 <p class="pg-where">${esc(place)}</p>
@@ -1141,6 +1143,15 @@ export function buildSite(d) {
   for (const [h, svg] of drinks) files.set(`city-assets/drinks/${h}.svg`, svg + "\n");
 
   // brand pages
+  // a row's picture on a brand page (D2): the pop-up's own photo as its small pin copy, else its drawn scene, else Mattie
+  const root0 = d.root || ROOT;
+  const tintOf = (k) => { let h = 5381; for (const ch of String(k)) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h % 3; };
+  const rowThumb = (e) => {
+    const m = /^img\/events\/([^/]+)\.(?:jpe?g|png|webp)$/i.exec((e.image && e.image.local) || "");
+    const pin = m && d.images !== false && fs.existsSync(path.join(root0, "site", "img", "events", "pins", m[1] + ".webp")) ? `/img/events/pins/${m[1]}.webp` : "";
+    const src = pin || (d.eventArt && d.eventArt.has(e.id) ? `/art/events/${e.id}.svg` : "");
+    return `<span class="pg-th" aria-hidden="true">${src ? `<img src="${esc(src)}" alt="" width="68" height="68" loading="lazy" decoding="async">` : `<svg viewBox="0 0 64 64"><use href="/characters.svg#m-base"/></svg>`}</span>`;
+  };
   const KIND = { popup: "Matcha pop-up brand", cafe: "Cafe", venue: "Venue", organizer: "Event organizer", "tea-brand": "Tea brand", festival: "Festival" };
   const brandPages = [...brands.values()].sort((a, b) => a.slug.localeCompare(b.slug));
   // the name a brand page's head carries: an indexable page (a pop-up on file) uses the name before any "|" of an Instagram bio
@@ -1164,26 +1175,37 @@ export function buildSite(d) {
     const hc = cityByName.get(`${b.state}|${norm(b.city)}`);
     const tt = b.tiktok ? (safeUrl(b.tiktok) || "https://www.tiktok.com/@" + String(b.tiktok).replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "")) : "";
     const links = [b.instagram ? `<a href="https://www.instagram.com/${esc(b.instagram)}/" rel="noopener">Instagram @${esc(b.instagram)}</a>` : "", tt ? `<a href="${esc(tt)}" rel="noopener">TikTok</a>` : "", b.website ? `<a href="${esc(b.website)}" rel="noopener">Website</a>` : ""].filter(Boolean);
-    const cards = (list) => list.map((x) => {
+    // the name as the title writes it (design round 2026-12-13, D2): "12 Hrs Matcha Cafe" in the trail, the button and the text too
+    const dn = headName(b);
+    const cards = (list, row = false) => list.map((x) => { // row: true (with its picture) or "past" (a row without one)
       const c = locate(x.e);
-      return eventCard(x.e, { tz: (c && c.tz) || x.e.tz, heading: x.e.title || x.brand, brand: x.brand, day: dayLabel(dayKey(Date.parse(x.e.start), x.e.tz || (c && c.tz))), brandHandle: "", nowMs, pageOnly: true });
+      return eventCard(x.e, { tz: (c && c.tz) || x.e.tz, heading: x.e.title || x.brand, brand: x.brand, day: dayLabel(dayKey(Date.parse(x.e.start), x.e.tz || (c && c.tz))), brandHandle: "", nowMs, pageOnly: true, row: !!row, thumb: row === true ? rowThumb : null });
     }).join("\n");
-    let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(b.name)}</span></nav>
-<h1>${esc(headName(b))}</h1>
+    // D2: the hero card (the app's brand card: a tinted band, the brand's own logo or its initial, the name centred), the links as
+    // pills, one green button; with nothing upcoming, sleepy Mattie and the way to follow the brand
+    const own0 = d.images === false ? null : imageRefs().brands.get(b.slug);
+    const logo = own0 && own0.logo ? `/img/shops/${own0.logo}` : "";
+    const initial = (String(dn).match(/[A-Za-z0-9]/) || ["M"])[0].toUpperCase();
+    const igLink = b.instagram && !ups.length ? `<a class="pg-btn pri" href="https://www.instagram.com/${esc(b.instagram)}/" rel="noopener">Follow @${esc(b.instagram)}</a>` : "";
+    const pills = ups.length ? links : links.slice(b.instagram ? 1 : 0);
+    let body = `<nav class="pg-crumb" aria-label="Breadcrumb"><a href="/">Matcha Map</a> <span aria-hidden="true">\u203a</span> <span>${esc(dn)}</span></nav>
+<div class="pg-bh"><div class="pg-bband t${tintOf(b.slug)}"><span class="pg-bav" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" width="92" height="92" decoding="async">` : esc(initial)}</span></div>
+<h1>${esc(dn)}</h1>
 <p class="pg-lead">${esc(KIND[b.kind] || "Matcha brand")}${home ? ` based in ${esc(home)}` : ""}. ${ups.length ? plural(ups.length, "upcoming pop-up") + " on the map." : pastF && pastF.last ? esc(`No upcoming pop-up is posted right now; the last was on ${pastF.last}.${b.instagram ? " Follow on Instagram for the next date." : ""}`) : "No upcoming pop-ups are posted right now."}</p>
-<p class="pg-sub">${links.join(" \u00b7 ")}${links.length ? "<br>" : ""}${mapLink("brand=" + encodeURIComponent(b.slug), "See " + b.name + " on the map")}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
+${pills.length ? `<p class="pg-sub pg-blinks">${pills.join("")}</p>\n` : ""}<p class="pg-bgo">${mapLink("brand=" + encodeURIComponent(b.slug), "See " + dn + " on the map").replace('class="pg-btn"', `class="pg-btn${ups.length ? " pri" : ""}"`)}${hc ? ` <a href="/${cityPath(hc)}">More in ${esc(hc.name)}</a>` : ""}</p>
+${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-sleepy"/></svg>${igLink}</div>\n`}</div>
 `;
     // an indexable brand page (a pop-up on file) says what we hold about the brand in words a crawler reads without the script; a
     // noindex brand page stays as it was (docs/SEO-2026-12.md)
     // UX audit 2026-12-10, item 10: the dates first, right under the header (a visitor from a brand link wants "when and where next");
     // the paragraphs about the brand follow, unchanged
-    if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${cards(ups)}\n</ul></section>\n`;
-    if (indexable) body += brandAbout(b, { ups, facts: d.brandFacts && d.brandFacts.get(b.slug), locate });
+    if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${cards(ups, true)}\n</ul></section>\n`;
+    if (indexable) body += brandAbout({ ...b, name: dn }, { ups, facts: d.brandFacts && d.brandFacts.get(b.slug), locate });
     // N8: next dates, drinks with art and the story, from extra.json when `npm run brand-extras` wrote one
     body += `<div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
 `;
-    if (past.length) body += `<section><h2>Past pop-ups kept on file</h2>\n<ul class="pg-list">\n${cards(past)}\n</ul></section>\n`;
-    body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(b.name)} has posted publicly. Everything here belongs to ${esc(b.name)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
+    if (past.length) body += `<section><h2>Past pop-ups kept on file</h2>\n<ul class="pg-list">\n${cards(past, "past")}\n</ul></section>\n`;
+    body += `<section class="pg-how"><h2>About this page</h2><p>This page lists what ${esc(dn)} has posted publicly. Everything here belongs to ${esc(dn)}; follow the links above to see it from the source. Dates come from posts, so check the post before you go.</p></section>`;
     const hn = headName(b);
     const tag = brandNames.get(norm(hn)) > 1 ? ` (@${b.slug})` : ""; // two brands with one name: the handle keeps titles and descriptions apart
     const title = `${withMatcha(hn, "pop-ups")}${tag}: dates and places`; // the handle after the words, so "matcha" is never doubled around it
