@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kyru pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:63abce3af5fa@matchamap-cu7.pages.dev
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
+DTSTART:20261214T150000Z
+DTEND:20261214T200000Z
+SUMMARY:Little Saigon Social
+LOCATION:Washington\, DC
+DESCRIPTION:Little Saigon Social brings Vietnamese food\, drinks\, local ar
+ tists and small businesses together for a daytime community gathering.\nPr
+ ice: free\nDetails not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/63abce3af5fa/
+URL:https://matchamap.app/e/63abce3af5fa/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

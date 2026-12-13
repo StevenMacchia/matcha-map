@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Round Two Dallas pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e9f46238076c@matchamap-cu7.pages.dev
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
+DTSTART:20261219T020000Z
+DTEND:20261219T080000Z
+SUMMARY:Miku Market
+LOCATION:Round Two\, 821 W. Davis St\, Dallas\, TX
+DESCRIPTION:Miku Market is a kawaii art market at Round Two featuring cutes
+ y art\, fashion\, accessories\, nails\, matcha\, and more. The 21+ event r
+ uns December 18 from 8pm to 2am.\nPrice: $5\nMore: https://matchamap.app/e
+ /e9f46238076c/
+URL:https://matchamap.app/e/e9f46238076c/
+GEO:32.749703;-96.837134
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

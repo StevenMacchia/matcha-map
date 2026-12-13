@@ -1716,6 +1716,11 @@
     "lng": -73.957867,
     "source": "nominatim"
   },
+  "1512 8th ave nashville tn": {
+    "lat": 36.137855,
+    "lng": -86.778396,
+    "source": "nominatim"
+  },
   "1512 edison street dallas tx 75207": {
     "lat": 32.792977,
     "lng": -96.817925,
@@ -3662,6 +3667,11 @@
   "23227 mercantile pkwy katy tx 77449": {
     "miss": true,
     "at": 1795486251227
+  },
+  "2326 j street sacramento ca 95816": {
+    "lat": 38.575335,
+    "lng": -121.475271,
+    "source": "nominatim"
   },
   "2330 kalakaua ave honolulu hi 96815": {
     "lat": 21.278339,
@@ -6243,6 +6253,11 @@
     "lng": -80.079273,
     "source": "nominatim"
   },
+  "450 san antonio rd mountain view ca": {
+    "lat": 37.404357,
+    "lng": -122.112034,
+    "source": "nominatim"
+  },
   "450 w broad street falls church va 22046": {
     "lat": 38.886584,
     "lng": -77.17745,
@@ -7263,6 +7278,11 @@
     "lng": -122.261154,
     "source": "nominatim"
   },
+  "611 n 35th st seattle wa": {
+    "lat": 47.65046,
+    "lng": -122.350803,
+    "source": "nominatim"
+  },
   "612 broadway san francisco ca 94133": {
     "lat": 37.798021,
     "lng": -122.407355,
@@ -7420,6 +7440,10 @@
     "lat": 29.54695,
     "lng": -98.614864,
     "source": "nominatim"
+  },
+  "6430 farmington rd detroit mi 48322": {
+    "miss": true,
+    "at": 1797169085875
   },
   "6430 farmington rd west bloomfield township mi 48322": {
     "lat": 42.54384,
@@ -8396,6 +8420,11 @@
   "821 bass pro ln cary nc 27513": {
     "miss": true,
     "at": 1795486799106
+  },
+  "821 w davis st dallas tx 75208": {
+    "lat": 32.749703,
+    "lng": -96.837134,
+    "source": "nominatim"
   },
   "8219 sw 124th st miami fl": {
     "lat": 25.655482,
@@ -11969,7 +11998,7 @@
   },
   "venue: magnuson park hangar 30 seattle wa": {
     "miss": true,
-    "at": 1796506441643
+    "at": 1797169087850
   },
   "venue: magnuson park hangar seattle wa": {
     "miss": true,
@@ -12035,6 +12064,11 @@
   "venue: miami worldcenter miami fl": {
     "lat": 25.782878,
     "lng": -80.191873,
+    "source": "nominatim-venue"
+  },
+  "venue: midtown sacramento ca": {
+    "lat": 38.570508,
+    "lng": -121.478455,
     "source": "nominatim-venue"
   },
   "venue: mills park": {
@@ -12266,6 +12300,10 @@
   "venue: panya brooklyn new york ny": {
     "miss": true,
     "at": 1796586924856
+  },
+  "venue: papi's birria san diego ca": {
+    "miss": true,
+    "at": 1797168490600
   },
   "venue: park meadows mall denver co": {
     "lat": 39.559719,
@@ -12571,6 +12609,10 @@
     "lng": -112.070282,
     "source": "nominatim-venue"
   },
+  "venue: soul real market san diego ca": {
+    "miss": true,
+    "at": 1797168492856
+  },
   "venue: south block arlington va": {
     "lat": 38.885922,
     "lng": -77.161649,
@@ -12854,6 +12896,11 @@
     "lng": -96.800357,
     "source": "nominatim-venue"
   },
+  "venue: thrifty whiskers chicago il": {
+    "lat": 42.007764,
+    "lng": -87.666528,
+    "source": "nominatim-venue"
+  },
   "venue: timeout market brooklyn ny": {
     "miss": true,
     "at": 1796236840329
@@ -13012,6 +13059,10 @@
   "venue: whisk holder on the wheel chicago il": {
     "miss": true,
     "at": 1796990074326
+  },
+  "venue: whisk’d washington dc": {
+    "miss": true,
+    "at": 1797168496592
   },
   "venue: wild orchard new york ny": {
     "miss": true,

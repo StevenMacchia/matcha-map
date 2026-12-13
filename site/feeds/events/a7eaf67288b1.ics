@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:After School Coffee House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a7eaf67288b1@matchamap-cu7.pages.dev
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Whisk demo at Little Saigon Social
+LOCATION:Arlington\, VA
+DESCRIPTION:After School Coffee House\, a matcha and coffee bar pop-up serv
+ ing the DMV\, presents new metal whisks from Visitors can watch how the wh
+ isks are used in person at the Little Saigon Social gathering.\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/a7eaf67288b1/
+URL:https://matchamap.app/e/a7eaf67288b1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

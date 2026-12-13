@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Goodmeasurenp pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:42a8ab1e84cb@matchamap-cu7.pages.dev
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
+DTSTART:20261213T190000Z
+DTEND:20261213T210000Z
+SUMMARY:Thaiyo Cafe at Soul Real Market
+LOCATION:San Diego\, CA
+DESCRIPTION:Thaiyo Cafe serves matcha drinks at Soul Real Market in Mira Me
+ sa.\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/42a8ab1e84cb/
+URL:https://matchamap.app/e/42a8ab1e84cb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

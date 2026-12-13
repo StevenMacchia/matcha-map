@@ -7,9 +7,25 @@ X-WR-CALNAME:Matcha Map: San Diego\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:041d62d4b653@matchamap-cu7.pages.dev
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
+DTSTART:20261213T170000Z
+DTEND:20261214T020000Z
+SUMMARY:Dukes Matcha Pop-Up
+LOCATION:San Diego\, CA
+DESCRIPTION:Dukes Matcha serves matcha at Papi's Birria in National City as
+  part of a Friday–Sunday pop-up. The daily hours are 9am–6pm.\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/041d62d4b653/
+URL:https://matchamap.app/e/041d62d4b653/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:0bf2bdaafd9a@matchamap-cu7.pages.dev
-DTSTAMP:20261213T131327Z
-LAST-MODIFIED:20261213T014902Z
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
 DTSTART:20261213T170000Z
 DTEND:20261213T200000Z
 SUMMARY:Magnaye Courtyard Pop-Up
@@ -18,8 +34,8 @@ DESCRIPTION:Magnaye Coffee & Goods hosts a pop-up in the courtyard of its f
  uture shop at 4456 30th St\, featuring and Enjoy fresh coffee\, matcha\, s
  avory breakfast\, winter drink specials and the best banana bread…\nMenu
  : banana\, spiced butter latte\, guava cinnamon latte\, premium matcha\, v
- anilla honey\, arnibal cream top\nLikely\, not fully confirmed.\nMore: htt
- ps://matchamap.app/e/0bf2bdaafd9a/
+ anilla honey\, arnibal cream top\nMore: https://matchamap.app/e/0bf2bdaafd
+ 9a/
 URL:https://matchamap.app/e/0bf2bdaafd9a/
 GEO:32.758372;-117.130572
 STATUS:CONFIRMED
@@ -27,7 +43,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:26a81deb0e0b@matchamap-cu7.pages.dev
-DTSTAMP:20261213T131327Z
+DTSTAMP:20261213T133041Z
 LAST-MODIFIED:20261210T224902Z
 DTSTART:20261213T180000Z
 DTEND:20261213T220000Z
@@ -42,11 +58,26 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:42a8ab1e84cb@matchamap-cu7.pages.dev
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
+DTSTART:20261213T190000Z
+DTEND:20261213T210000Z
+SUMMARY:Thaiyo Cafe at Soul Real Market
+LOCATION:San Diego\, CA
+DESCRIPTION:Thaiyo Cafe serves matcha drinks at Soul Real Market in Mira Me
+ sa.\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/42a8ab1e84cb/
+URL:https://matchamap.app/e/42a8ab1e84cb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:5525cb64f874@matchamap-cu7.pages.dev
-DTSTAMP:20261213T131327Z
-LAST-MODIFIED:20261213T014902Z
+DTSTAMP:20261213T133041Z
+LAST-MODIFIED:20261213T133041Z
 DTSTART:20261213T223000Z
-DTEND:20261214T020000Z
+DTEND:20261214T003000Z
 SUMMARY:Prosperitea pop-up at Rally House
 LOCATION:San Diego\, CA
 DESCRIPTION:Any pickleball players and fans out there?\nDetails not confirm
@@ -58,7 +89,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e78725b21ed6@matchamap-cu7.pages.dev
-DTSTAMP:20261213T131327Z
+DTSTAMP:20261213T133041Z
 LAST-MODIFIED:20261213T014902Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220

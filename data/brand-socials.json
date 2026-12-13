@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-13T12:49:03.298Z",
+ "updated": "2026-12-13T13:29:40.257Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -3506,6 +3506,46 @@
    }
   },
   {
+   "id": "elsewhere-jst",
+   "brand": "Elsewhere Jst",
+   "source_id": "elsewhere-jst",
+   "city": "Sacramento",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "elsewhere.jst",
+     "from": "https://ma.to/venue/elsewhere.jst",
+     "checked": "2026-12-13"
+    },
+    "mato": {
+     "value": "elsewhere.jst",
+     "from": "https://ma.to/venue/elsewhere.jst",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/elsewhere.jst": {
+     "status": 200,
+     "checked": "2026-12-13"
+    }
+   }
+  },
+  {
    "id": "elvn-matcha",
    "brand": "Elvn Matcha",
    "source_id": "elvn-matcha",
@@ -4478,6 +4518,46 @@
     "http://goldenguide.org": {
      "status": 200,
      "checked": "2026-12-06"
+    }
+   }
+  },
+  {
+   "id": "goodmeasurenp",
+   "brand": "Goodmeasurenp",
+   "source_id": "goodmeasurenp",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "goodmeasurenp",
+     "from": "https://ma.to/venue/goodmeasurenp",
+     "checked": "2026-12-13"
+    },
+    "mato": {
+     "value": "goodmeasurenp",
+     "from": "https://ma.to/venue/goodmeasurenp",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/goodmeasurenp": {
+     "status": 200,
+     "checked": "2026-12-13"
     }
    }
   },
@@ -6843,6 +6923,47 @@
     "https://www.namimatcha.com": {
      "status": 200,
      "checked": "2026-12-11"
+    }
+   }
+  },
+  {
+   "id": "ig:junbimountainview",
+   "brand": "junbimountainview",
+   "source_id": null,
+   "city": "Mountain View",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "junbimountainview",
+     "from": "data/watchlist.json",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-13",
+     "where": [
+      "https://ma.to/venue/junbimountainview 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/junbimountainview": {
+     "status": 404,
+     "checked": "2026-12-13"
     }
    }
   },
@@ -9550,8 +9671,8 @@
    "id": "ig:thriftywhiskersvintage",
    "brand": "Thrifty Whiskers",
    "source_id": null,
-   "city": null,
-   "state": null,
+   "city": "Chicago",
+   "state": "IL",
    "status": "watching",
    "channels": {
     "instagram": {
@@ -15583,6 +15704,46 @@
    }
   },
   {
+   "id": "round-two-dallas",
+   "brand": "Round Two Dallas",
+   "source_id": "round-two-dallas",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "round.two.dallas",
+     "from": "https://ma.to/venue/round.two.dallas",
+     "checked": "2026-12-13"
+    },
+    "mato": {
+     "value": "round.two.dallas",
+     "from": "https://ma.to/venue/round.two.dallas",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/round.two.dallas": {
+     "status": 200,
+     "checked": "2026-12-13"
+    }
+   }
+  },
+  {
    "id": "ruma-latte",
    "brand": "Ruma Latte",
    "source_id": "ruma-latte",
@@ -18752,5 +18913,5 @@
    }
   }
  ],
- "read_at": "2026-12-13T06:49:02.123Z"
+ "read_at": "2026-12-13T13:29:40.257Z"
 }
