@@ -1554,8 +1554,9 @@
     var sv = 0;
     list.forEach(function (it) { if (it.serves) sv++; });
     var core = list.length - sv, out = [];
-    if (core) out.push(core + " matcha shop" + (core === 1 ? "" : "s"));
-    if (sv) out.push(sv + " with matcha on the menu");
+    // one line in the 380 px desktop column (design wave 2, finding 28: "… with matcha on the menu" left "menu" alone)
+    if (core) out.push(core + " shop" + (core === 1 ? "" : "s"));
+    if (sv) out.push(sv + " café" + (sv === 1 ? "" : "s") + " with matcha");
     return out.join(" · ");
   }
 
