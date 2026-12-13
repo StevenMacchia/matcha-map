@@ -175,3 +175,16 @@ test("wave 2 (3): mm-far on the map container below zoom 7, mm-bead below 13, an
   assert.match(css, /\.nz2 \.mk-cl\.cl-nt\.k-s:not\(:hover\):not\(:focus-visible\):not\(\.hl\)::before \{ content: ""; position: absolute; inset: -19px; \}/);
 });
 
+test("wave 2 (11, 34): joined pop-ups leave the layout, the stronger carries the count and today's dot, fans slide only with motion, the card fades what it covers", () => {
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8"), js = fs.readFileSync(path.join(SITE, "pins.js"), "utf8");
+  assert.match(css, /\.mk\.mm-tuck \{ display: none; \}/);
+  assert.match(css, /\.mm-jn \{[^}]*min-width: 18px; height: 18px;/);
+  assert.match(css, /\.mm-jtd \{[^}]*background: #D9667F;/, "the same pink as the city pin's today dot");
+  assert.match(css, /\.mk\.mm-fan \{ translate: var\(--mm-fx, 0\) var\(--mm-fy, 0\); transition: translate \.24s var\(--out, ease\); \}/);
+  assert.match(css, /html\.rm \.mk\.mm-fan \{ transition: none; \}/);
+  assert.match(css, /\.mk\.under-card \{ opacity: \.35; pointer-events: none; transition: opacity \.18s ease; \}/);
+  assert.equal(P.FAN_Z, 12);
+  assert.match(js, /typeof root\.__matcha\.popRect === "function"/, "no-op without lane F's popRect");
+  assert.doesNotMatch(js, /\son[a-z]+=/i, "no inline handler");
+});
+

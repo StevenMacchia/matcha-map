@@ -122,3 +122,44 @@ test("the whole country on a phone (E2): below zoom 5 on a narrow screen places 
   assert.equal(D.group(pts, 3, { minPx: 4 }).length, 2, "no window: not narrow");
   assert.equal(D.natPx(12, 4.9, { narrow: true }), 36); assert.equal(D.natPx(12, 9, { narrow: true }), 12);
 });
+
+// The collision pass (2026-12-13, audit-design-2 finding 11): pop-up markers that overlap by more than 30% of the smaller box
+// join the stronger one below zoom 12, or move 44 px out along a 60 degree arc from it, tap targets clear of each other.
+test("collide: an overlapping weaker box joins the stronger; a box clear of it stands", () => {
+  const out = D.collide([{ l: 0, t: 0, w: 46, h: 56, rank: 2 }, { l: 10, t: 5, w: 46, h: 56, rank: 1 }, { l: 200, t: 0, w: 46, h: 56, rank: 3 }]);
+  assert.deepEqual(Array.from(out, (o) => o.join), [1, -1, -1]);
+  // an edge tucked under a neighbour (under 30% of the smaller box) is not a collision
+  assert.deepEqual(Array.from(D.collide([{ l: 0, t: 0, w: 46, h: 56, rank: 1 }, { l: 34, t: 0, w: 46, h: 56, rank: 2 }]), (o) => o.join), [-1, -1]);
+  // the selected (fixed) box never joins away, even when weaker
+  assert.deepEqual(Array.from(D.collide([{ l: 0, t: 0, w: 46, h: 56, rank: 1 }, { l: 4, t: 4, w: 46, h: 56, rank: 9, fixed: true }]), (o) => o.join), [1, -1]);
+});
+
+test("collide with fan: the weaker box moves out until the centres stand 44 px apart, inside a 60 degree arc", () => {
+  const bx = [{ l: 100, t: 100, w: 46, h: 56, rank: 1 }, { l: 112, t: 96, w: 46, h: 56, rank: 2 }];
+  const out = D.collide(bx, { fan: true });
+  assert.equal(out[1].join, -1); assert.equal(out[0].dx, 0); assert.equal(out[0].dy, 0);
+  const c = (b, o) => [b.l + o.dx + b.w / 2, b.t + o.dy + b.h / 2], a = c(bx[0], out[0]), b = c(bx[1], out[1]);
+  assert.ok(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 43.4, "tap targets clear: " + Math.hypot(a[0] - b[0], a[1] - b[1]));
+  const was = Math.atan2(bx[1].t - bx[0].t, bx[1].l - bx[0].l), now = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  assert.ok(Math.abs(now - was) <= Math.PI / 6 + 1e-6, "inside the arc");
+  // a ring of boxes on one spot: every fanned box stands 44 px clear of every other, or joins
+  const ring = Array.from({ length: 7 }, (_, i) => ({ l: 200, t: 200, w: 46, h: 56, rank: i }));
+  const r = D.collide(ring, { fan: true }), kept = ring.map((q, i) => r[i].join < 0 ? [q.l + r[i].dx + 23, q.t + r[i].dy + 28] : null).filter(Boolean);
+  for (let i = 0; i < kept.length; i++) for (let j = i + 1; j < kept.length; j++) assert.ok(Math.hypot(kept[i][0] - kept[j][0], kept[i][1] - kept[j][1]) >= 43.4);
+  assert.ok(r.some((o) => o.join >= 0), "what cannot fan joins");
+});
+
+test("collide: deterministic and fast for 220 markers on a phone screen", () => {
+  let s = 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const bx = Array.from({ length: 220 }, (_, i) => ({ l: rnd() * 390, t: rnd() * 844, w: 46, h: 56, rank: i % 7 }));
+  assert.equal(JSON.stringify(D.collide(bx)), JSON.stringify(D.collide(bx)));
+  for (let i = 0; i < 10; i++) D.collide(bx, { fan: i % 2 === 1 }); // warm
+  const t0 = performance.now(); for (let i = 0; i < 20; i++) D.collide(bx, { fan: i % 2 === 1 }); const ms = (performance.now() - t0) / 20;
+  assert.ok(ms < 25, "a pass in node takes " + ms.toFixed(2) + " ms (a loose bound; the browser check is the 4 ms one)");
+  // no two boxes left standing overlap by more than 30% of the smaller
+  const out = D.collide(bx, { fan: true }), kept = bx.map((b, i) => out[i].join < 0 ? { l: b.l + out[i].dx, t: b.t + out[i].dy, w: b.w, h: b.h } : null).filter(Boolean);
+  for (let i = 0; i < kept.length; i++) for (let j = i + 1; j < kept.length; j++) {
+    const a = kept[i], b = kept[j], w = Math.min(a.l + a.w, b.l + b.w) - Math.max(a.l, b.l), h = Math.min(a.t + a.h, b.t + b.h) - Math.max(a.t, b.t);
+    assert.ok(!(w > 0 && h > 0 && w * h > 0.3 * a.w * a.h + 1e-6), "boxes " + i + " and " + j + " overlap");
+  }
+});
