@@ -1987,10 +1987,52 @@
   var apOpen = {}, brandsAll = false;
   // Series rows (site/series.js, design rung 5): with no date filter one row stands for a whole series, at its next date;
   // seriesN holds those rows' keys and how many dates each stands for. A date filter lists every date, as before.
-  var seriesN = {};
+  var seriesN = {}, seriesLed = [];
+  // ---------- weekly repeats (pure; test/repeat-groups.test.js runs this block) ----------
+  // Design wave 3, finding 7: a brand that posts the same weekly pop-up as separate dates (no series in the data) showed as
+  // 10 identical rows. Dates with the same handle, the same venue and the same start time, each 7 or 14 days after the one
+  // before, 3 or more in a run, become one row: the next date (or the open card's date) leads and carries
+  // it.series = { every: "Sun", step: 7, until: "2027-03-07", dates: ["2026-12-06", ...] } for cards.js's date line.
+  // Two different pop-ups at one venue never merge: the handle and the start time must both match. The map keeps every pin.
+  var WD3 = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function repeatKey(e) {
+    var h = String(e.handle || e.source_id || "").toLowerCase().trim(), v = String(e.venue || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    var t = /T(\d\d:\d\d)/.exec(String(e.start || ""));
+    return h && v && t ? h + "|" + v + "|" + t[1] : "";
+  }
+  function dayNum(s) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(String(s || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 : NaN; }
+  // list: event items in list order; lead: the key that should lead its run (the open card). Returns { list, n: { key: dates } }
+  // and sets .series on each run's leading item.
+  function repeatGroups(list, lead) {
+    var by = {}, drop = {}, n = {};
+    list.forEach(function (it) {
+      var k = it && it.data && !(it.data.series && it.data.series.id) ? repeatKey(it.data) : "";
+      if (k) (by[k] = by[k] || []).push(it);
+    });
+    var flush = function (run) {
+      if (run.length < 3) return;
+      var head = run[0], dates = run.map(function (r) { return String(r.data.start).slice(0, 10); }), step = 14;
+      run.forEach(function (r, i) { if (r.key === lead) head = r; if (i && dayNum(r.data.start) - dayNum(run[i - 1].data.start) === 7) step = 7; });
+      head.series = { every: WD3[new Date(dayNum(run[0].data.start) * 864e5).getUTCDay()], step: step, until: dates[dates.length - 1], dates: dates };
+      n[head.key] = run.length;
+      run.forEach(function (r) { if (r !== head) drop[r.key] = 1; });
+    };
+    Object.keys(by).forEach(function (k) {
+      var g = by[k].slice().sort(function (a, b) { return dayNum(a.data.start) - dayNum(b.data.start); }), run = [g[0]];
+      for (var i = 1; i < g.length; i++) {
+        var gap = dayNum(g[i].data.start) - dayNum(g[i - 1].data.start);
+        if (gap === 7 || gap === 14) run.push(g[i]); else { flush(run); run = [g[i]]; }
+      }
+      flush(run);
+    });
+    return { list: list.filter(function (it) { return !drop[it.key]; }), n: n };
+  }
+  // ---------- end of the weekly repeats ----------
   function renderList(stagger) {
     var vis = visibleEvents();
     seriesN = {};
+    seriesLed.forEach(function (it) { delete it.series; });
+    seriesLed = [];
     if (state.apCity) return renderApproxList(vis, stagger);
     // the open card's pop-up counts as in view: a tall card can push its own pin off the map (N7c)
     var evs = vis.filter(function (it) { return it.key === openKey || inView(it.ll); });
@@ -1998,6 +2040,11 @@
     var dates = up.length, MS = window.MatchaSeries;
     if (!dated() && MS) {
       up = MS.group(up).map(function (g) { if (g.series) seriesN[g.it.key] = g.n; return g.it; });
+    }
+    if (!dated()) {
+      var rg = repeatGroups(up, openKey);
+      up = rg.list;
+      Object.keys(rg.n).forEach(function (k) { seriesN[k] = rg.n[k]; seriesLed.push(items[k]); });
     }
     var datesNote = up.length < dates ? " (" + dates + " dates)" : "";
     var past = evs.filter(function (it) { return it.data.status === "past"; });
