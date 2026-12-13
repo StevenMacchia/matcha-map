@@ -260,6 +260,7 @@ const ICON = {
   eb: I('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5h7a3.5 3.5 0 1 0-1 2.6"/>'),
   link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'),
   web: I('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'),
+  dots: I('<circle cx="5.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor"/>'),
   heart: I('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>'),
 };
 // A small cup for menu items with no drawing yet.
@@ -555,6 +556,14 @@ function cityLinkHtml(e, ctx) {
 function footHtml(e, ctx, id, live, lead = "") {
   const promote = id && live ? `<a class="mm-report mm-promote" href="${esc(ctx.base || "")}promote/?event=${id}">${ICON.share}<span>Promote this pop-up</span></a>` : "";
   const cityLink = cityLinkHtml(e, ctx);
+  // the desktop pop-up (C5): one line, "Full details" on the left and a ⋯ menu on the right holding the rest (Promote, the
+  // story button app.js adds after Promote, More in <city>, Report a problem). A <details>, so it opens with no script;
+  // wire() closes it on an outside click or Escape. The phone sheet and the page keep the plain foot.
+  if (ctx.compact) {
+    const rest = promote + cityLink.replace("><span>More in ", `>${ICON.pin}<span>More in `) + (id ? `<a class="mm-report" href="${esc(ctx.base || "")}report/?event=${id}">${ICON.flag}<span>Report a problem</span></a>` : "");
+    if (!lead && !rest) return "";
+    return `<div class="mm-foot mm-foot-c">${lead}${rest ? `<details class="mm-fmenu"><summary class="mm-fmore" aria-label="More for this pop-up">${ICON.dots}</summary><div class="mm-fpop">${rest}</div></details>` : ""}</div>`;
+  }
   return id || cityLink ? `<p class="mm-foot">${lead}${promote}${cityLink}${id ? `<a class="mm-report" href="${esc(ctx.base || "")}report/?event=${id}">${ICON.flag}<span>Report a problem</span></a>` : ""}</p>` : "";
 }
 export function cardHtml(e, ctx = {}) {
@@ -576,7 +585,7 @@ export function cardHtml(e, ctx = {}) {
   }
   const go = goHtml(e, ctx, v, name, live), acts = actsHtml(e, ctx, name, live);
   if (compact) {
-    const full = id ? `<a class="mm-full" href="${esc(ctx.base || "")}e/${id}/">Full details and photo</a>` : "";
+    const full = id ? `<a class="mm-full" href="${esc(ctx.base || "")}e/${id}/">Full details<span aria-hidden="true"> →</span></a>` : "";
     return open + titleHtml(e, ctx, v, name) + boxesHtml(e, ctx, v) + quoteHtml(plain, ctx, id, 120) + chipsHtml(e, ctx) +
       `<div class="mm-dock">${acts}${go}</div>${footHtml(e, ctx, id, live, full)}</article>`;
   }
@@ -778,6 +787,16 @@ export function wire(root, ctx = {}) {
     else if (nav.clipboard && nav.clipboard.writeText) nav.clipboard.writeText(copy).then(() => done(text ? "Copied" : "Link copied"), () => legacyCopy(copy, a, done, loc));
     else if (legacyCopy(copy, a, done, null)) { /* copied */ }
     else if (loc) loc.href = url;
+  });
+  // the pop-up foot menu (C5): one open at a time, closed by a click outside it or Escape (focus goes back to its button)
+  root.addEventListener("click", (ev) => {
+    const keep = ev.target && ev.target.closest && ev.target.closest(".mm-fmenu");
+    root.querySelectorAll(".mm-fmenu[open]").forEach((d) => { if (d !== keep) d.open = false; });
+  });
+  root.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    const d = ev.target && ev.target.closest && ev.target.closest(".mm-fmenu[open]");
+    if (d) { d.open = false; const s = d.querySelector("summary"); if (s) s.focus(); ev.stopPropagation(); }
   });
   root.addEventListener("load", (ev) => { const img = ev.target; if (img && img.tagName === "IMG" && img.classList.contains("mm-hero-img")) tallStrip(img); }, true);
   root.addEventListener("error", (ev) => {

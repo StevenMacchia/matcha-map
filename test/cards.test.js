@@ -280,7 +280,7 @@ test("renderCard builds an element through the given document and wires it", () 
   const fake = { createElement: () => { const el = { set innerHTML(h) { this.html = h; }, get firstElementChild() { const c = { html: this.html, listeners: [], addEventListener(t) { this.listeners.push(t); } }; made.push(c); return c; } }; return el; } };
   const el = renderCard(ev(), { now: NOW, document: fake });
   assert.match(el.html, /^<article class="mm-card/);
-  assert.deepEqual(el.listeners.sort(), ["click", "error", "load"]);
+  assert.deepEqual(el.listeners.sort(), ["click", "click", "error", "keydown", "load"]);
   assert.throws(() => renderCard(ev(), { now: NOW }), /needs a document/);
 });
 
