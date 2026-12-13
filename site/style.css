@@ -18,7 +18,8 @@
   --pink: #F6B7C7; --pink-edge: #D98CA2; --peach: #F8D3B5; --peach-edge: #C98A5E; --btnfill: #FFFDF7;
   --brandpin: #B5D39F; --brandpin-edge: #5E8A4E; --focus: #D9667F;
   --mo: #4B3426; --mc: #FFFBF0; --mf: #DCEBC9; --ms: #A8C996; --mb: #F6B7C7;
-  --shadow: 0 1px 2px rgba(75,52,38,.12), 0 8px 24px rgba(75,52,38,.10);
+  /* two shadows: --e1 resting, --e2 floating; --shadow is the old name (B7) */
+  --e1: 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09); --e2: 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16); --shadow: var(--e2); --chipline: #E4DCCB;
   --wash: radial-gradient(120% 70% at 15% 0%, #EEF6E4 0, transparent 60%), radial-gradient(90% 60% at 100% 100%, #FBE7EC 0, transparent 60%);
   --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23F6A3B8' fill-opacity='.22'%3E%3Cellipse cx='12' cy='14' rx='4' ry='2.2' transform='rotate(-35 12 14)'/%3E%3Cellipse cx='58' cy='52' rx='4' ry='2.2' transform='rotate(40 58 52)'/%3E%3C/g%3E%3Cg fill='%238CBF7A' fill-opacity='.22'%3E%3Ccircle cx='46' cy='14' r='1.6'/%3E%3Ccircle cx='22' cy='58' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   --r: 20px; --pill: 999px; --spring: cubic-bezier(.34, 1.56, .64, 1); --soft: cubic-bezier(.34, 1.3, .64, 1);
@@ -31,7 +32,9 @@
     --pink: #F1C6D2; --pink-edge: #F1C6D2; --peach: #E9C09E; --peach-edge: #E9C09E; --btnfill: #223026;
     --brandpin: #8DB57E; --brandpin-edge: #DCEBC9; --focus: #F1A7BA;
     --mf: #CFE3BC;
-    --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    --e1: 0 1px 2px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.25); --chipline: #3A4E40;
+    /* floating surfaces lift off the night map with a faint top highlight (B10) */
+    --e2: inset 0 1px 0 rgba(255,248,234,.06), 0 2px 6px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.45);
     --wash: radial-gradient(120% 70% at 15% 0%, #223527 0, transparent 60%), radial-gradient(90% 60% at 100% 100%, #2E2328 0, transparent 60%);
     --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23F1C6D2' fill-opacity='.12'%3E%3Cellipse cx='12' cy='14' rx='4' ry='2.2' transform='rotate(-35 12 14)'/%3E%3Cellipse cx='58' cy='52' rx='4' ry='2.2' transform='rotate(40 58 52)'/%3E%3C/g%3E%3Cg fill='%23A9D59A' fill-opacity='.12'%3E%3Ccircle cx='46' cy='14' r='1.6'/%3E%3Ccircle cx='22' cy='58' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -167,7 +170,7 @@ button, input { font: inherit; color: inherit; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
 .zip-err { position: fixed; z-index: 900; margin: 0; padding: 6px 12px; border-radius: 12px; background: var(--panel); border: 1.5px solid var(--pink-edge); color: var(--ink); font-size: 15px; font-weight: 700; box-shadow: var(--shadow); }
 .nearrow { justify-content: flex-start; }
-.show-pop { position: fixed; z-index: 900; width: 260px; max-width: calc(100vw - 16px); padding: 8px; border-radius: var(--r); background: var(--panel); border: 1.5px solid var(--line); box-shadow: var(--shadow); }
+.show-pop { position: fixed; z-index: 900; width: 260px; max-width: calc(100vw - 16px); padding: 8px; border-radius: var(--r); background: var(--panel); border: 0; box-shadow: var(--e2); }
 .show-pop label { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
 .show-pop label:hover { background: var(--foam); }
 .show-pop input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--deep); }
@@ -234,7 +237,7 @@ body.show-list .list-panel { display: block; }
 .tag { display: inline-block; font-size: 13px; font-style: normal; color: var(--deep); background: var(--panel); border: 1.5px solid var(--edge); border-radius: var(--pill); padding: 0 8px; margin-left: 6px; font-weight: 700; vertical-align: 2px; line-height: 20px; }
 
 /* empty state: sleepy Mattie, yawning, with floating z */
-.empty { margin: 12px 12px 0; padding: 18px 16px 12px; border-radius: var(--r); background: var(--panel); border: 1.5px solid var(--line); text-align: center; box-shadow: var(--shadow); }
+.empty { margin: 12px 12px 0; padding: 18px 16px 12px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--chipline); text-align: center; box-shadow: var(--e1); }
 .sleepy-wrap { position: relative; width: 88px; height: 88px; margin: 0 auto 6px; }
 .sleepy { display: block; width: 88px; height: 88px; }
 .sleepy .ch { transform-origin: 50% 100%; animation: doze 3.2s ease-in-out infinite; }
@@ -249,7 +252,7 @@ body.show-list .list-panel { display: block; }
 
 /* loading: Mattie whisking */
 .loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 14px 24px 12px; border-radius: var(--r); background: var(--panel); border: 1.5px solid var(--line); box-shadow: var(--shadow); pointer-events: none; }
+  padding: 14px 24px 12px; border-radius: var(--r); background: var(--panel); border: 0; box-shadow: var(--e2); pointer-events: none; }
 .load-mattie { display: block; width: 64px; height: 64px; }
 .loading .m-whiskarm { animation: whisk .18s ease-in-out infinite alternate; }
 .loading .m-foamg { animation: ripple .36s ease-in-out infinite alternate; }
@@ -528,13 +531,13 @@ body.show-list .list-panel { display: block; }
 .maplibregl-ctrl-attrib { background: color-mix(in srgb, var(--panel) 88%, transparent) !important; color: var(--muted); font-size: 12px; }
 .maplibregl-ctrl-attrib a { color: var(--muted) !important; }
 .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 24px; }
-.maplibregl-ctrl-group { background: var(--panel); border-radius: 16px; border: 1.5px solid var(--edge); box-shadow: var(--shadow) !important; overflow: hidden; }
+.maplibregl-ctrl-group { background: var(--panel); border-radius: 16px; border: 0; box-shadow: var(--shadow) !important; overflow: hidden; }
 .maplibregl-ctrl-group button { width: 40px; height: 40px; }
 .maplibregl-ctrl-group button + button { border-top: 1.5px solid var(--line); }
 .maplibregl-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 
 /* ---------- About ---------- */
-dialog { max-width: 440px; width: calc(100% - 32px); max-height: calc(100% - 32px); border: 1.5px solid var(--line); border-radius: 28px; background: var(--pat), var(--wash), var(--panel); color: var(--ink); box-shadow: var(--shadow); padding: 20px 24px; }
+dialog { max-width: 440px; width: calc(100% - 32px); max-height: calc(100% - 32px); border: 0; border-radius: 28px; background: var(--pat), var(--wash), var(--panel); color: var(--ink); box-shadow: var(--shadow); padding: 20px 24px; }
 dialog[open] { animation: dlg-in .3s var(--soft); }
 @keyframes dlg-in { from { transform: translateY(16px) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
 dialog::backdrop { background: rgba(59,46,39,.42); }
@@ -844,7 +847,7 @@ dialog .credit { font-size: 14px; color: var(--muted); }
 
 /* the region line and the weekend tour, top centre of the map */
 .region-hint, .tour-bar { position: absolute; left: 50%; top: 12px; z-index: 520; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
-  max-width: calc(100% - 24px); border-radius: var(--pill); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  max-width: calc(100% - 24px); border-radius: var(--pill); background: var(--panel); border: 0; box-shadow: var(--e2); }
 .region-hint { padding: 6px 6px 6px 16px; font-size: 14px; font-weight: 700; color: var(--ink); width: max-content; }
 .region-hint span { min-width: 0; }
 .rh-x, .tour-bar button { flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--deep); font: inherit; font-size: 24px; line-height: 1; cursor: pointer; }
@@ -892,7 +895,7 @@ body.card-open .frow1 { visibility: hidden; }
    Transform and opacity only; html.rm (calm) already turns every animation and transition off. */
 .mm-follow { position: fixed; z-index: 720; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); box-sizing: border-box;
   display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 10px 12px 10px 8px;
-  border-radius: 18px; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); border: 1.5px solid var(--line);
+  border-radius: 18px; background: var(--panel); color: var(--ink); box-shadow: var(--e2); border: 0;
   transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
 .mm-follow.out { animation: mf-out .24s ease-in both; }
 @keyframes mf-in { from { transform: translate(-50%, 24px) scale(.96); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
@@ -945,7 +948,7 @@ body.card-open .frow1 { visibility: hidden; }
 
 /* the update pill: small and quiet under the search bar, never in the first 10 s, dismissable */
 .pwa-upd-wrap { position: fixed; z-index: 690; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center; gap: 2px;
-  padding: 0 2px 0 0; border-radius: var(--pill); background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); animation: fade .3s ease-out both; }
+  padding: 0 2px 0 0; border-radius: var(--pill); background: var(--panel); border: 0; box-shadow: var(--e2); animation: fade .3s ease-out both; }
 .pwa-upd-wrap .pwa-update { position: static !important; transform: none; bottom: auto !important; min-height: 36px; padding: 6px 12px; font-size: 13px; font-weight: 700;
   background: none; color: var(--deep); border: 0; box-shadow: none; max-width: none; }
 .pwa-update-x { width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; line-height: 1; cursor: pointer; }
@@ -953,7 +956,7 @@ html:not(.upd-ok) .pwa-update, html:not(.upd-ok) .pwa-upd-wrap { visibility: hid
 
 /* ---------- ux/1206 round 2: "N pop-ups today near you", one line under the day chips ---------- */
 .mm-nearstrip { position: fixed; z-index: 640; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center;
-  max-width: calc(100vw - 24px); box-sizing: border-box; border-radius: var(--pill); background: var(--panel); border: 1.5px solid var(--line); box-shadow: var(--shadow);
+  max-width: calc(100vw - 24px); box-sizing: border-box; border-radius: var(--pill); background: var(--panel); border: 0; box-shadow: var(--e2);
   touch-action: pan-y; animation: ns-in .38s var(--spring) both; }
 .mm-nearstrip.out { animation: ns-out .22s ease-in both; }
 @keyframes ns-in { from { transform: translate(-50%, -10px) scale(.94); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
@@ -970,7 +973,7 @@ body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); 
 /* ---------- ux/1206 round 2: the alerts nudge, a quiet row on top of the sheet with Mattie pointing ---------- */
 .mm-alnudge { position: fixed; z-index: 715; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); box-sizing: border-box;
   display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 6px; border-radius: 16px; background: var(--panel); color: var(--ink);
-  border: 1.5px solid var(--line); box-shadow: var(--shadow); transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
+  border: 0; box-shadow: var(--e2); transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
 .mm-alnudge.out { animation: mf-out .24s ease-in both; }
 /* The nudge sits at the bottom centre; an open card's foot is there too on a 1024 screen (card gate, 2026-12-12), so it waits until the card closes. */
 body.card-open .mm-alnudge { display: none; }
@@ -985,7 +988,7 @@ body.card-open .mm-alnudge { display: none; }
 
 /* ---------- ux/1206 round 2: the install bar, dressed like the follow toast with a happy Mattie (pwa.js keeps its rules) ---------- */
 .pwa-bar.pwa-nice { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
-  width: min(420px, calc(100vw - 24px)); padding: 10px 12px 10px 8px; border-radius: 18px; border: 1.5px solid var(--line); font-size: 15px; animation: mf-in .42s var(--spring) both; }
+  width: min(420px, calc(100vw - 24px)); padding: 10px 12px 10px 8px; border-radius: 18px; border: 0; font-size: 15px; animation: mf-in .42s var(--spring) both; }
 .pwa-nice .pwa-face { grid-row: 1 / 3; width: 52px; height: 52px; animation: pop .45s var(--spring) .25s both; }
 .pwa-nice .pwa-msg { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.3; }
 .pwa-nice .pwa-acts { display: flex; align-items: center; gap: 4px; margin-top: 4px; }

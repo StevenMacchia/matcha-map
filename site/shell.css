@@ -4,20 +4,15 @@
    Loads after style.css and motion.css and only overrides; remove it and the rung 32 layout comes back.
    Scale: type 13 / 15 / 17 / 21 / 26; radii 26 (sheets), 18 (cards, pictures), pill; two shadows (resting, floating). */
 :root {
-  --e1: 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09);
-  --e2: 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16);
   --r-sheet: 26px; --r-card: 18px;
   --peek: calc(68px + env(safe-area-inset-bottom));
-  --chipline: #E4DCCB;
   /* dates and numbers stay in the house font with even figures; the monospaced font of rung 32 never loaded */
   --mono: var(--font);
 }
-:root[data-theme="dark"] {
-  --e1: 0 1px 2px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.25);
-  /* floating surfaces lift off the night map with a faint top highlight (B10) */
-  --e2: inset 0 1px 0 rgba(255,248,234,.06), 0 2px 6px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.45);
-  --chipline: #3A4E40;
-}
+/* two shadows (B7): --e1 and --e2 live in style.css; motion.css's --shadow-soft is the resting one under another name */
+:root, :root[data-theme="dark"] { --shadow-soft: var(--e1); }
+/* border rule (B7): 1 px --chipline on resting surfaces, none on floating ones */
+.mapempty { border: 0; box-shadow: var(--e2); }
 body { background: var(--canvas); }
 .sr, .brand-words.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skiplink { position: absolute; left: 12px; top: -60px; z-index: 4000; padding: 10px 16px; border-radius: var(--pill); background: var(--panel); color: var(--deep); font-weight: 800; box-shadow: var(--e2); }
