@@ -505,3 +505,10 @@ html.rm .mm-dock .mm-act:active { transform: none; }
 .mm-rpv { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mm-runtil { flex: none; white-space: nowrap; }
 .mm-rpv:not(:empty) + .mm-runtil::before { content: "· "; }
+
+/* 14 (design audit 3): the page's confidence word is one quiet line under the date, not a pill beside the name */
+.mm-page > .mm-top { display: flex; flex-direction: column; gap: 4px; }
+.mm-vconf { display: flex; min-width: 0; }
+.mm-vconf .mm-conf { align-self: flex-start; font-size: var(--t1, .8125rem); }
+.mm-vconf .mm-conf-unsure { font-weight: 600; }
+.mm-page .mm-bmeta { gap: 2px 10px; }

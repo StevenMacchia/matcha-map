@@ -396,3 +396,13 @@ test("a list row photo waits unseen over its drawing until it loads (design audi
   assert.match(js, /classList\.contains\("mm-th-img"\) && img\.naturalWidth > 0\) img\.classList\.add\("in"\)/);
   assert.match(rowHtml(ev({ image: { local: "img/events/aaaaaa000001.jpg" } }), { now: NOW }), /<img class="mm-th-img" src="img\/events\/pins\/aaaaaa000001\.webp" data-full="img\/events\/aaaaaa000001\.jpg" alt=""/);
 });
+
+test("the event page's identity row: the name alone beside the cup, the confidence word under the date, no dangling dot (design audit 3, 14)", () => {
+  const html = cardHtml(ev({ confidence: "unsure" }), { now: NOW, page: true, base: "/" });
+  const top = html.slice(html.indexOf('<header class="mm-top">'), html.indexOf("</header>"));
+  assert.match(top, /<p class="mm-vconf"><span class="mm-conf mm-conf-unsure"[^>]*>Date not confirmed<\/span><\/p>/);
+  const row = html.slice(html.indexOf('<div class="mm-brandrow">'), html.indexOf('<div class="mm-brandrow">') + 2000);
+  assert.doesNotMatch(row.slice(0, row.indexOf("</h3>") + 200), /mm-conf/, "no badge beside the name");
+  assert.match(html, /<p class="mm-bmeta"><a [^>]*>@moonbee\.matcha<\/a><span class="mm-kind">Pop-up<\/span><\/p>/, "two items, no literal separator");
+  assert.equal((html.match(/class="mm-conf /g) || []).length, 1, "said once");
+});

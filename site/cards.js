@@ -347,9 +347,11 @@ function avatarHtml(name, pic, cls = "mm-avatar", under = "") {
 function brandRow(e, ctx, name, b) {
   const h = handleOf(e, ctx), kind = KIND[e.kind] || "";
   const brandTo = h && typeof ctx.brandHref === "function" ? ctx.brandHref(h) : "";
-  const meta = join([h ? `<a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>` : "", kind ? `<span class="mm-kind">${esc(kind)}</span>` : ""]);
+  // 14 (design audit 3): the handle and the kind are two items with a gap (no "·" left dangling when they wrap), and the
+  // confidence word sits under the date in the page's top, so the name has the row to itself ("Matcha Moo Tea" on one line)
+  const meta = join([h ? `<a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>` : "", kind ? `<span class="mm-kind">${esc(kind)}</span>` : ""], "");
   const cup = `<span class="mm-avcup">${drinkThumb((Array.isArray(e.menu) && e.menu.find((m) => typeof m === "string" && m.trim())) || "matcha latte", 0, ctx, "mm-cup-art")}</span>`;
-  return `<div class="mm-brandrow">${avatarHtml(name, b && safeUrl(b.picture), "mm-avatar", cup)}<div class="mm-btxt"><h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>${meta ? `<p class="mm-bmeta">${meta}</p>` : ""}</div>${confBadge(e.confidence)}</div>`;
+  return `<div class="mm-brandrow">${avatarHtml(name, b && safeUrl(b.picture), "mm-avatar", cup)}<div class="mm-btxt"><h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>${meta ? `<p class="mm-bmeta">${meta}</p>` : ""}</div></div>`;
 }
 function chipsHtml(e, ctx) {
   const menu = (Array.isArray(e.menu) ? e.menu : []).filter((m) => typeof m === "string" && m.trim()).slice(0, 8);
@@ -599,7 +601,7 @@ export function cardHtml(e, ctx = {}) {
   if (ctx.page) {
     const desc = plain ? `<p class="mm-desc">${esc(cut(plain, 200))}</p>` : "";
     return open +
-      `<header class="mm-top"><p class="mm-verdict"><span class="mm-vday">${esc(v.day)}</span>${v.time ? ` <span class="mm-vtime">${esc(v.time)}</span>` : ""}${v.where ? `<span class="mm-vwhere">${esc(v.where)}</span>` : ""}</p></header>` +
+      `<header class="mm-top"><p class="mm-verdict"><span class="mm-vday">${esc(v.day)}</span>${v.time ? ` <span class="mm-vtime">${esc(v.time)}</span>` : ""}${v.where ? `<span class="mm-vwhere">${esc(v.where)}</span>` : ""}</p><p class="mm-vconf">${confBadge(e.confidence)}</p></header>` +
       `<div class="mm-media">${heroHtml(e, ctx, v, name)}</div>` +
       `<div class="mm-main">${brandRow(e, ctx, name, b)}${ticketHtml(e)}${goHtml(e, ctx, v, name, live)}${desc}${chipsHtml(e, ctx)}${factsHtml(e)}${placeHtml(e, ctx, name)}</div>` +
       `<div class="mm-more">${postsHtml(e, ctx, b)}${storyHtml(e, ctx, name, b)}${nearbyHtml(e, ctx)}${footHtml(e, ctx, id, live)}</div>` +
