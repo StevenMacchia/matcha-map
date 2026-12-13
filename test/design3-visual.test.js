@@ -20,3 +20,12 @@ test("wave 3 #1: the drag hide uses filter and visibility, which the mf-in keyfr
     assert.doesNotMatch(k[1], /filter|visibility/, `${kf} must not animate filter or visibility`);
   }
 });
+
+test("wave 3 #4: a selected shop row has one edge, the left border in pink, and no inset edge", () => {
+  const sel = STYLE.split("\n").filter((l) => /\.row\.shoprow\.is-sel/.test(l) && /box-shadow/.test(l));
+  assert.ok(sel.length >= 2, "the selected shop row's shadows are in style.css");
+  for (const l of sel) assert.doesNotMatch(l, /inset/, l);
+  assert.match(SHELL, /\.row\.shoprow\.is-sel:not\(\.past\) \{ border-left-color: var\(--focus\); \}/);
+  assert.match(SHELL, /:root\[data-theme="dark"\] \.row\.shoprow\.is-sel:not\(\.past\) \{ border-left-color: var\(--pink\); \}/);
+  assert.ok(SHELL.indexOf(".row.shoprow.is-sel:not(.past)") > SHELL.indexOf(".row.shoprow.shoprow-sv:not(.past)"), "after the dashed edge, so it wins");
+});

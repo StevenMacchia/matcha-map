@@ -90,6 +90,9 @@ body { background: var(--canvas); }
    the distance pill top right, and the 3 px mint left edge the two rules above had taken off (:not(.past) matches their weight). */
 .row.shoprow:not(.past) { border-left: 3px solid var(--shmint-edge); min-height: 72px; padding: 8px 12px 8px 10px; gap: 10px; align-items: center; }
 .row.shoprow.shoprow-sv:not(.past) { border-left: 3px dashed var(--shmint-edge); }
+/* Wave 3 #4: selected, the mint edge yields to one pink edge, like a selected pop-up row (style.css drops its inset edge). */
+.row.shoprow.is-sel:not(.past) { border-left-color: var(--focus); }
+:root[data-theme="dark"] .row.shoprow.is-sel:not(.past) { border-left-color: var(--pink); }
 .row.shoprow:not(.past) .th { width: 40px; height: 40px; border-radius: 12px; box-shadow: none; }
 .row.shoprow .th-shop .ch { width: 34px; height: 34px; }
 .row.shoprow .rt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; align-items: center; }
