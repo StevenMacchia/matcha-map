@@ -15,6 +15,10 @@
   function api() { return window.__matcha || {}; }
   function chars() { return window.MatchaChars || null; }
   root.classList.add("mo");
+  // Seam (round 2, finding 6): html.mm-dragging while a list or card sheet drag is under the finger. Set once a drag passes
+  // its 6 px threshold (a tap never sets it), cleared on release, pointercancel, touchcancel and a lost capture. Lane B
+  // hides the toasts, the tour pill and the alerts nudge under it.
+  function dragging(on) { root.classList.toggle("mm-dragging", !!on); }
 
   // Images fade in once they have loaded (motion.css hides them until .ld, with a 1.6 s failsafe).
   document.addEventListener("load", function (ev) {
@@ -155,6 +159,7 @@
     if (!drag.on) {
       if (Math.abs(dy) < 6) return;
       drag.on = true;
+      dragging(true);
       sheet.classList.add("drag");
       try { sheet.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
     }
@@ -168,6 +173,7 @@
     if (!drag || ev.pointerId !== drag.id) return;
     var d = drag;
     drag = null;
+    dragging(false);
     if (!d.on) return;
     swallow = true;
     setTimeout(function () { swallow = false; }, 0);
@@ -198,7 +204,11 @@
     sheet.addEventListener("pointerdown", onDown);
     sheet.addEventListener("pointermove", onMove);
     sheet.addEventListener("pointerup", onUp);
-    sheet.addEventListener("pointercancel", function (ev) { if (drag && ev.pointerId === drag.id) { drag = null; sheet.classList.remove("drag"); setSnap(snap); } });
+    var sheetCancel = function (ev) { if (drag && ev.pointerId === drag.id) { drag = null; dragging(false); sheet.classList.remove("drag"); setSnap(snap); } };
+    sheet.addEventListener("pointercancel", sheetCancel);
+    // after pointerup drag is already null, so this is only a capture lost mid-drag. Only the sheet's own: the implicit
+    // touch capture a child gives up when the sheet takes it bubbles up here too, and must not end the drag it starts
+    sheet.addEventListener("lostpointercapture", function (ev) { if (ev.target === sheet) sheetCancel(ev); });
     sheet.addEventListener("click", function (ev) { if (swallow) { ev.preventDefault(); ev.stopPropagation(); } }, true);
     body.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", function () { if (!sheet.hidden && !wide.matches) { measure(); setSnap(snap); } });
@@ -456,6 +466,7 @@
     if (!ld.on) {
       if (Math.abs(dy) < 6) return false;
       ld.on = true;
+      dragging(true);
       lp.style.transition = "none";
     }
     var dt = Math.max(1, t - ld.t);
@@ -471,6 +482,7 @@
   function dEnd(cancel) {
     var d = ld;
     ld = null;
+    dragging(false);
     if (!d || !d.on) return;
     var e = d.e, frac = (d.cur - e.open) / Math.max(1, e.closed - e.open); // 0 open, 1 closed
     var open = cancel ? d.open : d.v < -0.5 ? true : d.v > 0.5 ? false : d.open ? frac < 0.4 : frac < 0.6;
@@ -499,6 +511,7 @@
     });
     lrow.addEventListener("pointerup", function (ev) { if (ev.pointerId === lpid) { lpid = null; dEnd(false); } });
     lrow.addEventListener("pointercancel", function (ev) { if (ev.pointerId === lpid) { lpid = null; dEnd(true); } });
+    lrow.addEventListener("lostpointercapture", function (ev) { if (ev.target === lrow && ev.pointerId === lpid) { lpid = null; dEnd(true); } });
     // a drag is not a tap: the click that follows it is dropped (the grip's own click is the keyboard and tap path)
     lp.addEventListener("click", function (ev) { if (lswallow && !lpass) { ev.preventDefault(); ev.stopPropagation(); } }, true);
     // the open list, scrolled to the top: a pull down moves the sheet instead of over-scrolling (touch only; a mouse has the wheel)
@@ -523,6 +536,9 @@
     lp.addEventListener("touchend", tEnd);
     lp.addEventListener("touchcancel", tEnd);
   }
+
+  // the drag flag never outlives a press: any release or cancel with no drag running clears it
+  ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, function () { if (!ld && !drag) dragging(false); }, true); });
 
   // A2: the list row and its pin find each other. Rows carry data-key="e:<id>" (and lane C's data-id); pins are the
   // markers with data-key (or lane E's .pn[data-id]). Hover or focus on one puts .hl on the other; a hovered pin scrolls
@@ -551,6 +567,15 @@
       (key.indexOf("e:") === 0 ? list.querySelector(".mm-row[data-id=\"" + cssq(key.slice(2)) + "\"]") : null);
   }
   var hlPin = null, hlRow = null, selKey = "", hlFromPin = "", scrollT = 0;
+  // round 2 (finding 23): a hovered pin never pulls the list away from someone scrolling it. A wheel, touch or key scroll
+  // in the list (or a scroll that is not ours) in the last 800 ms holds the scrollIntoView back.
+  var userScrollAt = -1e9, progUntil = 0;
+  function now() { return window.performance && performance.now ? performance.now() : Date.now(); }
+  if (lp) {
+    var markUser = function () { userScrollAt = now(); };
+    ["wheel", "touchmove", "keydown"].forEach(function (t) { lp.addEventListener(t, markUser, { passive: true }); });
+    lp.addEventListener("scroll", function () { if (now() > progUntil) markUser(); }, { passive: true, capture: true });
+  }
   function setHl(which, el) {
     var cur = which === "pin" ? hlPin : hlRow;
     if (cur === el) return;
@@ -581,7 +606,11 @@
     setHl("row", r);
     clearTimeout(scrollT);
     // a desktop only, and after a short rest, so sweeping the mouse across the map does not drag the list about
-    if (r && wide.matches) scrollT = setTimeout(function () { if (r.isConnected) r.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); }, 140);
+    if (r && wide.matches) scrollT = setTimeout(function () {
+      if (!r.isConnected || now() - userScrollAt < 800) return;
+      progUntil = now() + 900; // the smooth scroll's own scroll events are not the visitor's
+      r.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+    }, 140);
   }
   function syncSel() {
     var list = $("list");
@@ -627,11 +656,24 @@
     countN = numIn(countEl.textContent);
     new MutationObserver(function () { countN = numIn(countEl.textContent); }).observe(countEl, { childList: true, characterData: true, subtree: true });
   }
+  // round 2 (finding 30): the keys of the list as last rendered. app.js renders the filtered list inside the chip's click,
+  // before this observer's microtask runs, so at mm:filter listKeys still holds the list from before the filter.
+  var listEl = $("list"), listKeys = [];
+  function keysOf() {
+    var out = [], rows = listEl ? listEl.querySelectorAll("[data-key], .mm-row[data-id]") : [];
+    for (var i = 0; i < rows.length && out.length < 12; i++) out.push(rowKey(rows[i]));
+    return out;
+  }
+  if (listEl) { listKeys = keysOf(); new MutationObserver(function () { listKeys = keysOf(); }).observe(listEl, { childList: true }); }
   function onFilter() {
     var was = countN, now = countEl ? numIn(countEl.textContent) : 0;
     countN = now;
-    // app.js rolls jumps of more than two (.lc-n); a smaller change gets the same roll here
-    if (countEl && !calm() && now && was && now !== was && !countEl.querySelector(".lc-n")) {
+    // the same number with other pop-ups behind it still rolls once, so the change shows (compare the rendered prefix)
+    var cur = keysOf(), k = Math.min(cur.length, listKeys.length), moved = cur.length !== listKeys.length;
+    for (var i = 0; i < k && !moved; i++) moved = cur[i] !== listKeys[i];
+    listKeys = cur;
+    // app.js rolls jumps of more than two (.lc-n); a smaller change, or an equal count with new members, gets the same roll here
+    if (countEl && !calm() && now && was && (now !== was || moved) && !countEl.querySelector(".lc-n")) {
       var txt = countEl.textContent, n = String(now);
       if (txt.indexOf(n) === 0) {
         countEl.textContent = "";
@@ -670,6 +712,40 @@
     t.finished.then(done, done);
   }
   window.MatchaMotion = { theme: theme };
+
+  // Seam (round 2, finding 17): mm:intro-settled on document once the opening looks settled: every pin's drop has ended,
+  // or 1,100 ms after the opening starts (app.js adds open-go on the map's first frame), whichever comes first; with no pin
+  // in view, when the map's 450 ms fade is done. Sent once, only for a real opening; MatchaMotion.settled says it went, for a
+  // late listener. app.js ends the opening on it and keeps its 1,500 ms timer as the failsafe.
+  var settledSent = false, settleCap = 0;
+  function settled() {
+    if (settledSent) return;
+    settledSent = true;
+    clearTimeout(settleCap);
+    window.MatchaMotion.settled = true;
+    document.dispatchEvent(new Event("mm:intro-settled"));
+  }
+  function watchOpening() {
+    var t0 = now();
+    settleCap = setTimeout(settled, 1100);
+    if (!root.classList.contains("opening")) { settled(); return; } // skipped already
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (settledSent) return;
+      var m = api().map, box = m && m.getContainer && m.getContainer();
+      var pins = box ? box.querySelectorAll(".mk-in.drop-in") : [], fin = [];
+      for (var i = 0; i < pins.length; i++) if (pins[i].getAnimations) pins[i].getAnimations().forEach(function (a) { fin.push(a.finished); });
+      if (!fin.length) { setTimeout(settled, Math.max(0, 460 - (now() - t0))); return; }
+      Promise.all(fin).then(settled, settled); // a skip cancels the drops: settled at once
+    }); });
+  }
+  if (root.classList.contains("opening")) {
+    if (root.classList.contains("open-go")) watchOpening();
+    else new MutationObserver(function (m, obs) {
+      if (!root.classList.contains("open-go") && root.classList.contains("opening")) return;
+      obs.disconnect();
+      watchOpening();
+    }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
 
   // ---------- wiring ----------
   document.addEventListener("mm:card", function () {
