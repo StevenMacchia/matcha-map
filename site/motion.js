@@ -69,7 +69,7 @@
     if (!box) { box = document.createElement("div"); box.className = "drift"; box.setAttribute("aria-hidden", "true"); panel.appendChild(box); }
     box.innerHTML = "";
     var w = panel.clientWidth, h = panel.clientHeight;
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < 3; i++) { // three, and only when the count rises (A3): the list and the count are the answer
       var p = document.createElement("span");
       var x = Math.random() * w * 0.7, y = Math.random() * h * 0.5;
       p.style.left = x.toFixed(0) + "px";
@@ -300,8 +300,27 @@
       FX.trail(r.left + r.width / 2, r.top + r.height * 0.45);
     }, Math.round(d * 0.12 * i)));
   }
+  // A9: a landing marks the spot. app.js places the you-are-here marker before it flies, so a marker that is new since the
+  // last landing means this flight is a search (Chasen) or Near me (the dot). Chasen waits out the flight and drops in on
+  // arrival; Near me skips the petals, since the ring (app.js's ping, one calm ring in motion.css) is the answer.
+  var youSeen = null, youNew = null;
+  function youEl() { return document.querySelector(".maplibregl-marker.you, .you"); }
+  function flyMark() {
+    var y = youEl();
+    youNew = y && y !== youSeen ? y : null;
+    if (youNew && !calm() && youNew.querySelector(".you-chasen")) youNew.classList.add("wait");
+  }
   function arrive() {
-    var m = api().map, panel = $("map-panel");
+    var m = api().map, panel = $("map-panel"), y = youNew;
+    youNew = null;
+    if (y) {
+      youSeen = y;
+      y.classList.remove("wait");
+      if (y.querySelector(".you-chasen") && !calm()) {
+        y.classList.add("landed");
+        setTimeout(function () { y.classList.remove("landed"); }, 700);
+      } else return; // Near me: the ring, no puff
+    }
     if (calm() || !m || !panel) return;
     var r = panel.getBoundingClientRect(), p = m.project(m.getCenter());
     FX.burst(r.left + p.x, r.top + p.y - 6, { n: 7, spread: 0.8 });
@@ -393,6 +412,265 @@
     wide.addEventListener("change", syncMapEmpty);
   }
 
+  // ---------- design round 2026-12-13 (lane A): the motion between the big moments ----------
+  var vtList = null, vtTheme = null;
+  function canVT() { return typeof document.startViewTransition === "function" && !document.hidden; }
+  // a transition never holds input: any press skips the one running (the update has already happened or runs at once)
+  document.addEventListener("pointerdown", function () {
+    if (vtList) try { vtList.skipTransition(); } catch (e) { /* ignore */ }
+    if (vtTheme) try { vtTheme.skipTransition(); } catch (e) { /* ignore */ }
+  }, true);
+
+  // A4: if the opening never gets to open-go (a script error), the held UI shows after 2.6 s, like the map (shell.css)
+  if (root.classList.contains("opening")) setTimeout(function () { root.classList.add("mo-free"); }, 2600);
+
+  // A1: the phone list sheet drags like the card sheet. Pointer drag on the grip row (touch-action: none there), or a
+  // touch pull-down on the open list when it is scrolled to the top. It follows the finger with the transition off, at 1/3
+  // resistance past either end; on release a flick (0.5 px/ms) or the position (40% of the way) decides. A change of view
+  // is a click on the grip, so app.js stays the owner of the view, its history step and the list render.
+  var lp = $("list-panel"), lgrip = $("list-grip"), lrow = lgrip && lgrip.closest(".grip-row");
+  var ld = null, lpass = false, lswallow = false, probes = null;
+  function lpOpen() { return document.body.classList.contains("show-list"); }
+  function lpEnds() {
+    if (!probes) {
+      probes = ["var(--peek, 68px)", "calc(var(--chrome, 124px) + 4px)"].map(function (h) {
+        var d = document.createElement("div");
+        d.setAttribute("aria-hidden", "true");
+        var st = d.style; // CSSOM properties, never a style attribute (the policy allows no inline style)
+        st.position = "absolute"; st.left = "0"; st.top = "0"; st.width = "0"; st.visibility = "hidden"; st.pointerEvents = "none";
+        d.style.height = h;
+        lp.appendChild(d);
+        return d;
+      });
+    }
+    return { open: probes[1].offsetHeight, closed: lp.offsetHeight - probes[0].offsetHeight };
+  }
+  function lpCan() { return lp && lgrip && !wide.matches && !document.body.classList.contains("card-open"); }
+  function dStart(y, t) {
+    var e = lpEnds(), open = lpOpen();
+    ld = { y0: y, last: y, t: t, v: 0, on: false, open: open, e: e, s0: open ? e.open : e.closed, cur: 0 };
+  }
+  function dMove(y, t) {
+    if (!ld) return false;
+    var dy = y - ld.y0;
+    if (!ld.on) {
+      if (Math.abs(dy) < 6) return false;
+      ld.on = true;
+      lp.style.transition = "none";
+    }
+    var dt = Math.max(1, t - ld.t);
+    ld.v = 0.7 * ((y - ld.last) / dt) + 0.3 * ld.v;
+    ld.last = y; ld.t = t;
+    var p = ld.s0 + dy, e = ld.e;
+    if (p < e.open) p = e.open - (e.open - p) / 3;
+    if (p > e.closed) p = e.closed + (p - e.closed) / 3;
+    ld.cur = p;
+    lp.style.transform = "translateY(" + Math.round(p) + "px)";
+    return true;
+  }
+  function dEnd(cancel) {
+    var d = ld;
+    ld = null;
+    if (!d || !d.on) return;
+    var e = d.e, frac = (d.cur - e.open) / Math.max(1, e.closed - e.open); // 0 open, 1 closed
+    var open = cancel ? d.open : d.v < -0.5 ? true : d.v > 0.5 ? false : d.open ? frac < 0.4 : frac < 0.6;
+    // settle from where the finger left it; calm mode snaps (and the rows fade in: motion.css A5)
+    lp.style.transition = calm() ? "none" : "transform .42s cubic-bezier(.2,.9,.25,1), box-shadow .3s ease";
+    if (open !== d.open) { lpass = true; try { lgrip.click(); } finally { lpass = false; } }
+    lp.style.transform = "";
+    // the tap that a touch drag can still produce arrives a task or two later: drop clicks for a moment, not just this task
+    lswallow = true;
+    clearTimeout(dEnd.s);
+    dEnd.s = setTimeout(function () { lswallow = false; }, 350);
+    clearTimeout(dEnd.t);
+    dEnd.t = setTimeout(function () { if (!ld) lp.style.transition = ""; }, 460);
+  }
+  if (lp && lgrip && lrow) {
+    var lpid = null;
+    lrow.addEventListener("pointerdown", function (ev) {
+      if (!lpCan() || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+      lpid = ev.pointerId;
+      dStart(ev.clientY, ev.timeStamp);
+    });
+    lrow.addEventListener("pointermove", function (ev) {
+      if (ev.pointerId !== lpid || !ld) return;
+      var was = ld.on;
+      if (dMove(ev.clientY, ev.timeStamp) && !was) { try { lrow.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } }
+    });
+    lrow.addEventListener("pointerup", function (ev) { if (ev.pointerId === lpid) { lpid = null; dEnd(false); } });
+    lrow.addEventListener("pointercancel", function (ev) { if (ev.pointerId === lpid) { lpid = null; dEnd(true); } });
+    // a drag is not a tap: the click that follows it is dropped (the grip's own click is the keyboard and tap path)
+    lp.addEventListener("click", function (ev) { if (lswallow && !lpass) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+    // the open list, scrolled to the top: a pull down moves the sheet instead of over-scrolling (touch only; a mouse has the wheel)
+    var tid = null;
+    lp.addEventListener("touchstart", function (ev) {
+      if (ev.touches.length !== 1 || !lpCan() || !lpOpen() || lp.scrollTop > 0 || lrow.contains(ev.target)) { tid = null; return; }
+      tid = ev.touches[0].identifier;
+      dStart(ev.touches[0].clientY, ev.timeStamp);
+    }, { passive: true });
+    lp.addEventListener("touchmove", function (ev) {
+      if (tid === null || !ld) return;
+      var t = null;
+      for (var i = 0; i < ev.changedTouches.length; i++) if (ev.changedTouches[i].identifier === tid) t = ev.changedTouches[i];
+      if (!t) return;
+      if (!ld.on && (t.clientY < ld.y0 || lp.scrollTop > 0)) { if (t.clientY < ld.y0 - 6 || lp.scrollTop > 0) { tid = null; ld = null; } return; } // scrolling the list
+      if (dMove(t.clientY, ev.timeStamp) && ev.cancelable) ev.preventDefault();
+    }, { passive: false });
+    var tEnd = function (ev) {
+      if (tid === null) return;
+      for (var i = 0; i < ev.changedTouches.length; i++) if (ev.changedTouches[i].identifier === tid) { tid = null; dEnd(ev.type === "touchcancel"); return; }
+    };
+    lp.addEventListener("touchend", tEnd);
+    lp.addEventListener("touchcancel", tEnd);
+  }
+
+  // A2: the list row and its pin find each other. Rows carry data-key="e:<id>" (and lane C's data-id); pins are the
+  // markers with data-key (or lane E's .pn[data-id]). Hover or focus on one puts .hl on the other; a hovered pin scrolls
+  // its row into view on a desktop; the open card's row is .is-sel. Clusters hide their pins, so those rows have no partner.
+  function cssq(s) { return String(s).replace(/["\\]/g, "\\$&"); }
+  function rowKey(r) { return r.getAttribute("data-key") || (r.getAttribute("data-id") ? "e:" + r.getAttribute("data-id") : ""); }
+  function pinKey(mk) {
+    var k = mk.getAttribute("data-key");
+    if (k) return k;
+    var pn = mk.querySelector(".pn[data-id]");
+    return pn ? "e:" + pn.getAttribute("data-id") : "";
+  }
+  function pinFor(key) {
+    if (!key) return null;
+    var live = api().live, r = live && live[key];
+    if (r && r.el && r.el.isConnected) return r.el;
+    var mk = document.querySelector(".mk[data-key=\"" + cssq(key) + "\"]");
+    if (mk) return mk;
+    var pn = key.indexOf("e:") === 0 && document.querySelector(".mk .pn[data-id=\"" + cssq(key.slice(2)) + "\"]");
+    return pn ? pn.closest(".mk") : null;
+  }
+  function rowFor(key) {
+    var list = $("list");
+    if (!key || !list) return null;
+    return list.querySelector("[data-key=\"" + cssq(key) + "\"]") ||
+      (key.indexOf("e:") === 0 ? list.querySelector(".mm-row[data-id=\"" + cssq(key.slice(2)) + "\"]") : null);
+  }
+  var hlPin = null, hlRow = null, selKey = "", hlFromPin = "", scrollT = 0;
+  function setHl(which, el) {
+    var cur = which === "pin" ? hlPin : hlRow;
+    if (cur === el) return;
+    if (cur) cur.classList.remove("hl");
+    if (el) el.classList.add("hl");
+    if (which === "pin") hlPin = el; else hlRow = el;
+  }
+  function rowOver(ev) {
+    var r = ev.target.closest && ev.target.closest("#list [data-key], #list .mm-row[data-id]");
+    if (ev.type === "pointerout" || ev.type === "focusout") {
+      var to = ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest("#list [data-key], #list .mm-row[data-id]");
+      if (r && to !== r) setHl("pin", null);
+      return;
+    }
+    setHl("pin", r ? pinFor(rowKey(r)) : null);
+  }
+  function pinOver(ev) {
+    var mk = ev.target.closest && ev.target.closest(".mk");
+    if (ev.type === "pointerout" || ev.type === "focusout") {
+      var to = ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".mk");
+      if (mk && to !== mk) { setHl("row", null); hlFromPin = ""; clearTimeout(scrollT); }
+      return;
+    }
+    var key = mk ? pinKey(mk) : "";
+    if (!key || key === hlFromPin) return;
+    hlFromPin = key;
+    var r = rowFor(key);
+    setHl("row", r);
+    clearTimeout(scrollT);
+    // a desktop only, and after a short rest, so sweeping the mouse across the map does not drag the list about
+    if (r && wide.matches) scrollT = setTimeout(function () { if (r.isConnected) r.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" }); }, 140);
+  }
+  function syncSel() {
+    var list = $("list");
+    if (!list) return;
+    var old = list.querySelectorAll(".is-sel");
+    for (var i = 0; i < old.length; i++) old[i].classList.remove("is-sel");
+    var r = selKey && rowFor(selKey);
+    if (r) r.classList.add("is-sel");
+    if (hlFromPin) { var h = rowFor(hlFromPin); if (h !== hlRow) setHl("row", h); }
+  }
+  (function () {
+    var list = $("list");
+    if (!list) return;
+    ["pointerover", "pointerout", "focusin", "focusout"].forEach(function (t) { list.addEventListener(t, rowOver); });
+    // the list is rebuilt on every pan and filter: the selected row keeps its mark
+    new MutationObserver(function () { if (selKey || hlFromPin) syncSel(); }).observe(list, { childList: true });
+  })();
+  document.addEventListener("mm:card", function (ev) { selKey = (ev.detail && ev.detail.key) || ""; syncSel(); });
+  document.addEventListener("mm:cardclose", function () { selKey = ""; syncSel(); });
+
+  // A3: a filter change cross-fades the list. The chip's click is held for one frame so the browser can take the old
+  // list, then given back to app.js inside startViewTransition; only #list is captured (motion.css), so the map and the
+  // chrome never freeze. No API, calm mode, or the list out of sight (the phone sheet down): app.js's row stagger, as before.
+  function listShown() { return wide.matches || lpOpen(); }
+  var chipPass = false;
+  document.addEventListener("click", function (ev) {
+    if (chipPass) return;
+    var b = ev.target && ev.target.closest && ev.target.closest("[data-chip]");
+    if (!b || vtList || vtTheme || calm() || !canVT() || !listShown()) return;
+    ev.stopImmediatePropagation();
+    var give = function () { chipPass = true; try { b.click(); } finally { chipPass = false; } };
+    root.classList.add("vt-list");
+    try { vtList = document.startViewTransition(give); }
+    catch (e) { root.classList.remove("vt-list"); vtList = null; give(); return; }
+    var t = vtList;
+    var done = function () { if (vtList === t) { vtList = null; root.classList.remove("vt-list"); } };
+    t.finished.then(done, done);
+  }, true);
+  // the count: keep the last number seen, so a filter can tell a rise (petals) and roll a small change too
+  var countEl = $("list-count"), countN = 0;
+  function numIn(s) { var m = /^(\d+)/.exec(String(s || "").trim()); return m ? +m[1] : 0; }
+  if (countEl) {
+    countN = numIn(countEl.textContent);
+    new MutationObserver(function () { countN = numIn(countEl.textContent); }).observe(countEl, { childList: true, characterData: true, subtree: true });
+  }
+  function onFilter() {
+    var was = countN, now = countEl ? numIn(countEl.textContent) : 0;
+    countN = now;
+    // app.js rolls jumps of more than two (.lc-n); a smaller change gets the same roll here
+    if (countEl && !calm() && now && was && now !== was && !countEl.querySelector(".lc-n")) {
+      var txt = countEl.textContent, n = String(now);
+      if (txt.indexOf(n) === 0) {
+        countEl.textContent = "";
+        var s = document.createElement("span");
+        s.className = "lc-n";
+        s.setAttribute("data-old", String(was));
+        s.textContent = n;
+        countEl.appendChild(s);
+        countEl.appendChild(document.createTextNode(txt.slice(n.length)));
+      }
+    }
+    if (now > was) drift();
+    // A11, calm mode: the ink has jumped to the new chip; it fades in over 120 ms
+    var ink = document.querySelector(".chip-ink");
+    if (calm() && ink && typeof ink.animate === "function") ink.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease" });
+  }
+
+  // A6: the theme switch as a View Transition: the new theme opens in a circle from the theme disc, 420 ms; calm mode gets
+  // a 200 ms cross-fade. app.js hands its switch over (MatchaMotion.theme); with no API it simply runs, as before.
+  function theme(fn) {
+    if (!canVT()) { fn(); return; }
+    if (vtList) { try { vtList.skipTransition(); } catch (e) { /* ignore */ } vtList = null; root.classList.remove("vt-list"); }
+    var c = calm(), btn = $("theme-btn"), r = btn && btn.getBoundingClientRect();
+    var x = r && r.width ? r.left + r.width / 2 : innerWidth - 32, y = r && r.width ? r.top + r.height / 2 : 32;
+    var rad = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    var cls = c ? "vt-fade" : "vt-theme", t;
+    root.classList.add(cls);
+    try { t = document.startViewTransition(fn); }
+    catch (e) { root.classList.remove(cls); fn(); return; }
+    vtTheme = t;
+    if (!c) t.ready.then(function () {
+      root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + rad + "px at " + x + "px " + y + "px)"] },
+        { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" });
+    }, function () { /* skipped */ });
+    var done = function () { if (vtTheme === t) vtTheme = null; root.classList.remove(cls); };
+    t.finished.then(done, done);
+  }
+  window.MatchaMotion = { theme: theme };
+
   // ---------- wiring ----------
   document.addEventListener("mm:card", function () {
     cardUp = true; FX.stop();
@@ -400,8 +678,9 @@
   });
   document.addEventListener("mm:cardclose", function () { cardUp = false; });
   document.addEventListener("mm:card", cardIn);
-  document.addEventListener("mm:filter", drift);
+  document.addEventListener("mm:filter", onFilter);
   document.addEventListener("mm:land", land);
+  document.addEventListener("mm:fly", flyMark);
   document.addEventListener("mm:fly", fly);
   document.addEventListener("mm:arrive", arrive);
   var map = api().map;
@@ -409,6 +688,7 @@
     var box = map.getContainer();
     box.addEventListener("pointerover", glance);
     box.addEventListener("focusin", glance);
+    ["pointerover", "pointerout", "focusin", "focusout"].forEach(function (t) { box.addEventListener(t, pinOver); }); // A2
     var ready = function () {
       addVeil(api().map); // the real map: app.js starts on a stand-in camera (N7c)
     };
