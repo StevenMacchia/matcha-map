@@ -425,3 +425,13 @@ body:has(.mapempty) .list-sub { display: none; }
   .map-panel:has(#hawaii:not([hidden])) #world.geo-world:not([hidden]) { top: auto; bottom: calc(var(--peek) + 66px); }
   .map-panel:has(#hawaii:not([hidden])):has(#world:not([hidden])) .tour-btn { bottom: calc(var(--peek) + 120px); } /* a 390 row has no room for both */
 }
+
+/* Wave 2 #6: while the list or card sheet is being dragged (motion.js sets html.mm-dragging), the floating pills step out of the way. */
+html.mm-dragging :is(.mm-alnudge, .toasts, .tour-btn) { opacity: 0; transition: opacity .12s ease; pointer-events: none; }
+
+/* Wave 2 #25: one pill at a time on wide screens too. While the near toast is up the tour pill waits, and it comes back 240 ms after
+   the toast leaves (the phone rule above also waits for the alerts nudge; on a wide screen the nudge sits over the list instead). */
+@media (min-width: 900px) {
+  .tour-btn { transition: opacity .2s ease .24s, visibility 0s .24s; }
+  body:has(.mm-nearstrip) .tour-btn { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s ease, visibility 0s .12s; }
+}
