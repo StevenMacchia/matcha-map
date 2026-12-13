@@ -144,6 +144,9 @@
 .mm-rt{display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1;}
 .mm-rv{display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; font-size: var(--t1, .8125rem); font-weight: 800; line-height: 1.3; color: var(--deep, #3E6B33);}
 .mm-rvt{min-width: 0; overflow-wrap: anywhere;}
+.mm-row:not(.mm-mini) .mm-rv{flex-wrap: nowrap;}
+.mm-row:not(.mm-mini) .mm-rvt{flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mm-sr{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; margin: -1px; padding: 0; border: 0;}
 .mm-rv > .mm-rser{flex: none; margin: 0; font-style: normal;}
 .mm-rp > .mm-kind{margin-right: 6px; vertical-align: 1px; font-style: normal;}
 .mm-row.mm-v-now .mm-rv{color: var(--focus, #D9667F);}
@@ -376,3 +379,22 @@
 .pg-evmore h2{font-size: 20px; margin: 24px 0 8px;}
 .pg-evmore p{line-height: 1.55; margin: 0 0 8px; max-width: 66ch;}
 .pg-evmore .pg-list li{margin: 0 0 6px;}
+.mm-grp .mm-rp{display: flex; align-items: baseline; gap: 0 6px; min-width: 0;}
+.mm-grp .mm-rp > .mm-kind{flex: none; margin-right: 0;}
+.mm-rpv{min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mm-runtil{flex: none; white-space: nowrap;}
+.mm-rpv:not(:empty) + .mm-runtil::before{content: "· ";}
+.mm-page > .mm-top{display: flex; flex-direction: column; gap: 4px;}
+.mm-vconf{display: flex; min-width: 0;}
+.mm-vconf .mm-conf{align-self: flex-start; font-size: var(--t1, .8125rem);}
+.mm-vconf .mm-conf-unsure{font-weight: 600;}
+.mm-page .mm-bmeta{gap: 2px 10px;}
+.mm-e-side, .mm-e-rest{display: flex; flex-direction: column; gap: 14px; min-width: 0;}
+@media (min-width: 1100px){
+.mm-card.mm-page, .pg-card > .mm-card.mm-page{grid-template-areas: "top top" "media main" "side main" "side rest"; grid-template-rows: auto auto 1fr auto; align-items: start;}
+.mm-page > .mm-more{display: contents;}
+.mm-page > .mm-more > .mm-e-side{grid-area: side;}
+.mm-page > .mm-more > .mm-e-rest{grid-area: rest;}
+.pg-card > .mm-page > .mm-media{position: static;}
+}
+.mm-th-tk > .mm-th-img{object-fit: contain; padding: 4px; background: var(--mm-cream);}
