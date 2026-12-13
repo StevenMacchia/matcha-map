@@ -2489,7 +2489,7 @@
     navigator.geolocation.getCurrentPosition(function (pos) {
       note.hidden = true;
       clearYou();
-      $("zip").value = "";
+      $("zip").value = ""; $("zip").removeAttribute("title");
       var el = placeYou([pos.coords.latitude, pos.coords.longitude], false);
       $("near").setAttribute("aria-pressed", "true");
       if (state.view === "list") setView("map");
@@ -2527,7 +2527,8 @@
     closeCard(true);
     clearYou();
     state.zip = zip;
-    $("zip").value = label;
+    $("zip").value = fieldWord(label);
+    $("zip").title = label;
     var el = placeYou([c[0], c[1]], true);
     cityFeed(label);
     if (zip) { try { localStorage.setItem(ZIP_KEY, zip); } catch (e) { /* ignore */ } }
@@ -2560,7 +2561,7 @@
         if (!quiet) zipError("Hmm, that zip is shy"); else { try { localStorage.removeItem(ZIP_KEY); } catch (e) { /* ignore */ } }
         return;
       }
-      var town = cityNear(c);
+      var town = cityNear(c, zip);
       landAt(c, (town ? town[0] + ", " + town[1] + " " : "") + zip, zip, quiet, "zip", zoom);
     }).catch(function () { if (!quiet) zipError("Zip list did not load"); });
   }
@@ -2638,13 +2639,39 @@
     $("zip-clear").hidden = !state.userLoc;
     if (!state.userLoc) $("near").setAttribute("aria-pressed", "false");
   }
-  $("zip-clear").addEventListener("click", function () { clearYou(); $("zip").value = ""; renderList(true); $("zip").focus(); });
-  // The listed city nearest a point, within 30 miles (CITY_LIST is biggest first, so a near tie goes to the bigger city).
-  function cityNear(ll) {
-    var list = window.CITY_LIST || [], best = null, bd = 30;
-    for (var i = 0; i < list.length; i++) { var d = miles(ll, [list[i][2], list[i][3]]); if (d < bd - 2) { bd = d; best = list[i]; } }
-    return best;
+  $("zip-clear").addEventListener("click", function () { clearYou(); $("zip").value = ""; $("zip").removeAttribute("title"); renderList(true); $("zip").focus(); });
+  // The listed city a point belongs to, within 30 miles (design wave 2, finding 9). Nearest centre alone named 10001 (a
+  // centroid rounded into the Hudson) "Union City, NJ": a zip keeps to its own state (the first three digits, USPS ranges),
+  // and distance is weighed by size, dist / (1 + log10(pop)), so a big city's edge beats a small town's middle.
+  var ZIP3 = [[5, "NY"], [6, ""], [10, "MA"], [28, "RI"], [30, "NH"], [39, "ME"], [50, "VT"], [55, "MA"], [56, "VT"], [60, "CT"], [70, "NJ"], [90, ""],
+    [100, "NY"], [150, "PA"], [197, "DE"], [200, "DC"], [201, "VA"], [202, "DC"], [206, "MD"], [220, "VA"], [247, "WV"], [270, "NC"], [290, "SC"],
+    [300, "GA"], [320, "FL"], [340, ""], [342, "FL"], [350, "AL"], [370, "TN"], [386, "MS"], [398, "GA"], [400, "KY"], [430, "OH"], [460, "IN"], [480, "MI"],
+    [500, "IA"], [530, "WI"], [550, "MN"], [569, "DC"], [570, "SD"], [580, "ND"], [590, "MT"], [600, "IL"], [630, "MO"], [660, "KS"], [680, "NE"],
+    [700, "LA"], [716, "AR"], [730, "OK"], [733, "TX"], [734, "OK"], [750, "TX"], [800, "CO"], [820, "WY"], [832, "ID"], [840, "UT"], [850, "AZ"],
+    [870, "NM"], [885, "TX"], [889, "NV"], [900, "CA"], [962, ""], [967, "HI"], [969, ""], [970, "OR"], [980, "WA"], [995, "AK"]];
+  function zipState(zip) {
+    var p = /^\d{5}$/.test(zip || "") ? +zip.slice(0, 3) : -1, st = "";
+    for (var i = 0; i < ZIP3.length && ZIP3[i][0] <= p; i++) st = ZIP3[i][1];
+    return st;
   }
+  function cityNear(ll, zip) {
+    var list = window.CITY_LIST || [], st = zipState(zip);
+    var pick = function (only) {
+      var best = null, bs = Infinity;
+      for (var i = 0; i < list.length; i++) {
+        if (only && list[i][1] !== only) continue;
+        var d = miles(ll, [list[i][2], list[i][3]]);
+        if (d >= 30) continue;
+        var s = d / (1 + Math.log10(Math.max(1, +list[i][4] || 1)));
+        if (s < bs) { bs = s; best = list[i]; }
+      }
+      return best;
+    };
+    return (st && pick(st)) || pick("");
+  }
+  // The search field shows the town alone ("New York"): at 390 px the field has room for about nine letters beside its
+  // buttons. The whole label ("New York, NY 10001") is its title and the Show menu's "Next visit" line.
+  function fieldWord(label) { return String(label || "").replace(/\s+\d{5}$/, "").replace(/,\s*[A-Z]{2}$/, "") || String(label || ""); }
 
   // ---------- show: which kinds and categories ----------
   var showBtn = $("show-btn"), showPop = $("show-pop");
