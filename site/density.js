@@ -96,5 +96,63 @@
     }
     return out;
   }
-  root.MatchaDensity = { group: group, spread: spread, fanOffsets: fanOffsets, px: px, natPx: natPx, narrow: narrow, MIN_PX: MIN_PX, NAT_Z: NAT_Z, NAT_PX: NAT_PX };
+  // The collision pass (2026-12-13, audit-design-2 finding 11): what the pop-up markers on screen look like after the tiers are
+  // drawn. Pins are grouped at the tier zoom from points; their drawn boxes (a 46 px card with a pill, a 46 px ring) can still
+  // overlap. boxes: [{ l, t, w, h, rank, fixed }] in screen px, rank lower = stronger, fixed = selected or lit (never moves,
+  // never joins away). Strongest first, a box that overlaps a kept one by more than FRAC (30%) of the smaller box either joins
+  // it (join: the kept box's index) or, with opts.fan, moves to GAP px (44, a tap target) from the kept box's centre, along the
+  // line between the two centres or 30 degrees to either side of it (a 60 degree arc; straight up and right when they share a
+  // centre), at the first spot whose centre is GAP px clear of every kept box; when none is clear it joins. Kept boxes sit in a
+  // hash of CELL px buckets, so a pass is a sort plus near-constant work per box: O(n log n).
+  // Returns [{ join: -1 | index, dx, dy }] in the input's order.
+  var FRAC = 0.3, GAP = 44, CELL = 64;
+  function collide(boxes, opts) {
+    opts = opts || {};
+    var frac = opts.frac || FRAC, gap = opts.gap || GAP, out = [], order = [], grid = {}, i;
+    for (i = 0; i < boxes.length; i++) { out.push({ join: -1, dx: 0, dy: 0 }); order.push(i); }
+    order.sort(function (a, b) { return (boxes[b].fixed ? 1 : 0) - (boxes[a].fixed ? 1 : 0) || boxes[a].rank - boxes[b].rank || a - b; });
+    var stamp = 0, key = function (x, y) { return (x + 4096) * 8192 + (y + 4096); };
+    function each(r, pad, fn) {
+      var x0 = Math.floor((r.l - pad) / CELL), x1 = Math.floor((r.l + r.w + pad) / CELL), y0 = Math.floor((r.t - pad) / CELL), y1 = Math.floor((r.t + r.h + pad) / CELL);
+      stamp++;
+      for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) {
+        var c = grid[key(x, y)];
+        if (c) for (var k = 0; k < c.length; k++) if (c[k].s !== stamp) { c[k].s = stamp; if (fn(c[k]) === false) return; }
+      }
+    }
+    function put(r) { var x0 = Math.floor(r.l / CELL), x1 = Math.floor((r.l + r.w) / CELL), y0 = Math.floor(r.t / CELL), y1 = Math.floor((r.t + r.h) / CELL); for (var x = x0; x <= x1; x++) for (var y = y0; y <= y1; y++) (grid[key(x, y)] = grid[key(x, y)] || []).push(r); }
+    // the kept box this one overlaps most, past frac of the smaller of the two
+    function hit(r) {
+      var best = null, bv = frac;
+      each(r, 0, function (k) {
+        var w = Math.min(r.l + r.w, k.l + k.w) - Math.max(r.l, k.l), h = Math.min(r.t + r.h, k.t + k.h) - Math.max(r.t, k.t);
+        if (w <= 0 || h <= 0) return;
+        var v = w * h / Math.min(r.w * r.h, k.w * k.h);
+        if (v > bv) { bv = v; best = k; }
+      });
+      return best;
+    }
+    function clear(r) {
+      var cx = r.l + r.w / 2, cy = r.t + r.h / 2, ok = true, g2 = (gap - 0.5) * (gap - 0.5);
+      each(r, gap, function (k) { var ex = k.l + k.w / 2 - cx, ey = k.t + k.h / 2 - cy; if (ex * ex + ey * ey < g2) { ok = false; return false; } });
+      return ok && !hit(r);
+    }
+    order.forEach(function (i) {
+      var b = boxes[i], r = { l: b.l, t: b.t, w: b.w, h: b.h, i: i }, k = b.fixed ? null : hit(r);
+      if (!k) { put(r); return; }
+      if (opts.fan) {
+        var kx = k.l + k.w / 2, ky = k.t + k.h / 2, dx = b.l + b.w / 2 - kx, dy = b.t + b.h / 2 - ky;
+        var a0 = dx || dy ? Math.atan2(dy, dx) : -Math.PI / 3, tries = [a0, a0 - Math.PI / 6, a0 + Math.PI / 6];
+        for (var t = 0; t < tries.length; t++) {
+          var nx = kx + gap * Math.cos(tries[t]) - b.w / 2, ny = ky + gap * Math.sin(tries[t]) - b.h / 2, q = { l: nx, t: ny, w: b.w, h: b.h, i: i };
+          if (clear(q)) { out[i].dx = Math.round(nx - b.l); out[i].dy = Math.round(ny - b.t); put(q); return; }
+        }
+      }
+      out[i].join = k.i;
+    });
+    // a join into a box that itself joined: point at the box that stayed (cannot happen with strongest first; kept for safety)
+    out.forEach(function (o) { var n = 0; while (o.join >= 0 && out[o.join].join >= 0 && n++ < 8) o.join = out[o.join].join; });
+    return out;
+  }
+  root.MatchaDensity = { collide: collide, FRAC: FRAC, GAP: GAP, group: group, spread: spread, fanOffsets: fanOffsets, px: px, natPx: natPx, narrow: narrow, MIN_PX: MIN_PX, NAT_Z: NAT_Z, NAT_PX: NAT_PX };
 })(typeof window !== "undefined" ? window : this);

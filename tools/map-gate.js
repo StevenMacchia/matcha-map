@@ -11,6 +11,8 @@
 //   - from zoom 6, a city pin is still shown while its places stand more than 20 px apart on screen (it must have opened);
 //   - two markers' boxes overlap by more than 12 px both ways (an edge, a cup mark or a badge may tuck under a neighbour) (the "place not posted" rings are left out: they sit on a
 //     city's centre by design).
+// Below zoom 7 (2026-12-13, audit-design-2 finding 3) no shop or café draws: no shop marker, mm-far on the map container, no
+// soft dot; the national cases at "home", 3, 4 and 5 (390 and 1440) check it.
 // The national tier (2026-11-23, "a usa map of matcha"): the opening view (the contiguous states fitted, as the page opens)
 // and zooms 4, 5, 7 and 10 over the middle of the country, at 390 and 1440, light and dark: no two city pins overlap (their
 // circles, the 20 px rule at these zooms), and at the opening view the city pins cover every city that has anything (the
@@ -103,8 +105,17 @@ const CHECK = `(() => {
     const layers = ["label_city", "label_city_capital", "label_town", "label_other"].filter((id) => map.getLayer(id));
     if (pinNames.length && layers.length) for (const f of map.queryRenderedFeatures({ layers })) { const n = (f.properties || {}).name_en || (f.properties || {}).name; if (pinNames.includes(n)) out.push("basemap label doubles the city pin: " + n); }
   }
+  // below zoom 7 no shop or café draws (2026-12-13, audit-design-2 finding 3): no shop marker shown, the map container carries
+  // mm-far, and the soft dots layer renders nothing
+  const far = !!map && map.getZoom() < 7;
+  if (far) {
+    for (const m of marks) if (m.el.matches(".mk-sh, .mk-cl.cl-nt.k-s, .mk-cl.cl-shops, .mk-cl.cl-sh") && !m.el.matches(".sel, .hl")) out.push("a shop draws below zoom 7: " + name(m.el));
+    if (!document.getElementById("map").classList.contains("mm-far")) out.push("the map container lacks mm-far below zoom 7");
+    if (map.getLayer && map.getLayer("svd-dots") && map.queryRenderedFeatures({ layers: ["svd-dots"] }).length) out.push("the soft dots draw below zoom 7");
+  }
+  const pops = marks.filter((m) => m.el.matches(".mk-ev, .mk-cl.cl-ev, .mk-cl.cl-ap, .mk-cl.cl-nt.k-e, .mk-cl.cl-stack:not(.cl-shops)")).length;
   const nt = window.__matcha.ntStats ? window.__matcha.ntStats() : null;
-  return { nt, cityPins: nat.length, pins: marks.length, singles: singles.length, groups: marks.filter((m) => m.group).length, labels: labels.length, fails: [...new Set(out)] };
+  return { nt, far, pops, cityPins: nat.length, pins: marks.length, singles: singles.length, groups: marks.filter((m) => m.group).length, labels: labels.length, fails: [...new Set(out)] };
 })()`;
 // the map settled: no move, the sources loaded, then two frames and the label pass's frame
 const SETTLE = `new Promise((res) => { const m = window.__matcha && window.__matcha.map; if (!m) return res(false);
@@ -156,9 +167,12 @@ export async function runMapGate(cdp, base, opts = {}) {
             if (t.v2) {
               row.note = `opening view (v2): ${r.pins} markers on screen, ${t.pins} pins in all holding ${t.covered} of ${t.places} places, ${t.dots} soft dots`;
               if (!(t.places > 0) || t.covered < t.places) row.fails.push("a place is left out of the pins: " + row.note);
-              // floor moved for the owner's default of 2026-12-01 (pop-ups and dedicated matcha places only, brand ring pins off) and again after chain cafés and the audit drops left 93 wide: 60 at phone width, 80 at 800 and wide
-              const floor = W < 500 ? 60 : 80;
-              if (r.pins < floor) row.fails.push("the opening view draws only " + r.pins + " markers (v2 expects at least " + floor + "): " + row.note);
+              // floor moved for the owner's default of 2026-12-01 (pop-ups and dedicated matcha places only, brand ring pins off) and again after chain cafés and the audit drops left 93 wide: 60 at phone width, 80 at 800 and wide.
+              // 2026-12-13 (audit-design-2 finding 3): below zoom 7 shops and cafés do not draw, so the opening view (zoom 2 to 3.6)
+              // shows the pop-ups only; the floor counts pop-up markers (14 at phone width, 37 wide on 2026-12-13), and the line
+              // above still holds every place (shops included) in a pin
+              const floor = r.far ? (W < 500 ? 10 : 20) : W < 500 ? 60 : 80, drawn = r.far ? r.pops : r.pins;
+              if (drawn < floor) row.fails.push("the opening view draws only " + drawn + (r.far ? " pop-up" : "") + " markers (v2 expects at least " + floor + "): " + row.note);
             } else if (!(t.covered >= t.cities) || !(t.cities > 0)) row.fails.push("the city pins leave out a city: " + row.note);
           }
         }

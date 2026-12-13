@@ -145,3 +145,66 @@ test("design update 2026-12-13: pins.css loads after shell.css, beads keep a 44 
   assert.match(css, /\.mk\.hl \{ z-index: 25 !important; \}/);
   assert.doesNotMatch(css, /url\(|@import|@font-face/, "no outside file");
 });
+
+// Wave 2 (audit-design-2, 2026-12-13): findings 3, 11, 12, 23 and 34.
+const fakeMap = (z, layer) => {
+  const cls = new Set(), on = {};
+  const box = { classList: { toggle: (c, v) => (v ? cls.add(c) : cls.delete(c)), contains: (c) => cls.has(c) }, addEventListener() {}, getBoundingClientRect: () => ({ left: 0, top: 0, right: 390, bottom: 844 }) };
+  const m = { z, layer, set: [], getContainer: () => box, getCanvasContainer: () => ({ querySelectorAll: () => [] }), getZoom: () => m.z, on: (e, f) => ((on[e] = on[e] || []).push(f)),
+    fire: (e) => (on[e] || []).forEach((f) => f()), getLayer: (id) => (id === "svd-dots" ? m.layer : undefined),
+    setLayerZoomRange: (id, a, b) => { m.layer.minzoom = a; m.layer.maxzoom = b; m.set.push("range"); }, setPaintProperty: (id, k) => m.set.push(k) };
+  return { m, cls };
+};
+
+test("wave 2 (3): mm-far on the map container below zoom 7, mm-bead below 13, and the soft dots start at zoom 7", () => {
+  const { m, cls } = fakeMap(3.2, { minzoom: 0, maxzoom: 9.6 });
+  assert.equal(P.FAR_Z, 7);
+  assert.equal(P.attach(m), true);
+  assert.ok(cls.has("mm-far") && cls.has("mm-bead"));
+  assert.equal(m.layer.minzoom, 7); assert.equal(m.layer.maxzoom, 9.6);
+  assert.deepEqual(m.set.slice(), ["range", "circle-radius", "circle-opacity"]);
+  m.z = 8; m.fire("zoom"); assert.ok(!cls.has("mm-far") && cls.has("mm-bead"));
+  m.z = 14; m.fire("zoomend"); assert.ok(!cls.has("mm-far") && !cls.has("mm-bead"));
+  assert.equal(P.farDots(m), false, "applied once; a style reload brings the layer back at its old range and it is applied again");
+  m.layer = { minzoom: 0, maxzoom: 9.6 }; m.fire("styledata"); assert.equal(m.layer.minzoom, 7);
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.mm-far \.mk-sh:not\(\.sel\):not\(\.hl\), \.mm-far \.mk-br:not\(\.sel\):not\(\.hl\)[^{]*\.mm-far \.mk-cl\.cl-nt\.k-s:not\(\.hl\)[^{]*\{ display: none; \}/);
+  assert.doesNotMatch(css, /\.mm-far[^{]*(\.mk-ev|\.k-e|\.cl-ev)[^{]*\{ display: none/, "a pop-up always draws");
+  // the zoom 7 to 9 shop bead: 6 px with a 19 px hit area each side, 44 px
+  assert.match(css, /\.nz2 \.mk-cl\.cl-nt\.k-s:not\(:hover\):not\(:focus-visible\):not\(\.hl\) \{ width: 6px; height: 6px; opacity: \.6; \}/);
+  assert.match(css, /\.nz2 \.mk-cl\.cl-nt\.k-s:not\(:hover\):not\(:focus-visible\):not\(\.hl\)::before \{ content: ""; position: absolute; inset: -19px; \}/);
+});
+
+test("wave 2 (11, 34): joined pop-ups leave the layout, the stronger carries the count and today's dot, fans slide only with motion, the card fades what it covers", () => {
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8"), js = fs.readFileSync(path.join(SITE, "pins.js"), "utf8");
+  assert.match(css, /\.mk\.mm-tuck \{ display: none; \}/);
+  assert.match(css, /\.mm-jn \{[^}]*min-width: 18px; height: 18px;/);
+  assert.match(css, /\.mm-jtd \{[^}]*background: #D9667F;/, "the same pink as the city pin's today dot");
+  assert.match(css, /\.mk\.mm-fan \{ translate: var\(--mm-fx, 0\) var\(--mm-fy, 0\); transition: translate \.24s var\(--out, ease\); \}/);
+  assert.match(css, /html\.rm \.mk\.mm-fan \{ transition: none; \}/);
+  assert.match(css, /\.mk\.under-card \{ opacity: \.35; pointer-events: none; transition: opacity \.18s ease; \}/);
+  assert.equal(P.FAN_Z, 12);
+  assert.match(js, /typeof root\.__matcha\.popRect === "function"/, "no-op without lane F's popRect");
+  assert.doesNotMatch(js, /\son[a-z]+=/i, "no inline handler");
+});
+
+test("wave 2 (12): the class ticket keeps its drawn art under a picture, fitted whole on cream; a flat text card shows the art", () => {
+  const html = P.popPin({ photo: "img/events/a.jpg", drawn: "<svg class=\"dc\"></svg>", ticket: true, pill: "Today" });
+  assert.match(html, /<span class="pn-ph"><svg class="dc"><\/svg><img src="img\/events\/pins\/a\.webp"/);
+  assert.doesNotMatch(P.popPin({ photo: "img/events/a.jpg", drawn: "<svg class=\"dc\"></svg>" }), /class="dc"/, "a plain pop-up keeps only its picture");
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.pn-pu\.tk \.pn-ph > img \{[^}]*object-fit: contain; \}/);
+  assert.match(css, /\.pn-pu\.tk \.pn-ph > img\.ld, \.pn-pu\.tk \.pn-ph > img:not\(\[data-pic\]\) \{ padding: 4px; background: var\(--panel\); \}/);
+  assert.match(css, /\.pn-pu\.tk\.tk-flat \.pn-ph > img \{ display: none; \}/);
+  assert.match(css, /\.pn-pu\.tk \.dc-thumb \.dc-ink \{ display: none; \}/, "never a letter on the ticket");
+  const flat = new Uint8ClampedArray(16 * 16 * 4).map((_, i) => (i % 4 === 3 ? 255 : 236 + (i % 7)));
+  assert.ok(P.flatShare(flat) >= P.TK_FLAT, "paper with grain is flat");
+  let s = 3; const noisy = new Uint8ClampedArray(16 * 16 * 4).map((_, i) => (i % 4 === 3 ? 255 : (s = (s * 16807) % 2147483647) % 256));
+  assert.ok(P.flatShare(noisy) < 0.2, "a photo is not");
+});
+
+test("wave 2 (23): the lit pin wears a 3 px mint ring over its lift, a drop-shadow ring on the ticket", () => {
+  const css = fs.readFileSync(path.join(SITE, "pins.css"), "utf8");
+  assert.match(css, /\.mk\.hl:not\(\.sel\) \.pn \{ outline: 3px solid color-mix\(in srgb, var\(--accent\) 55%, transparent\); outline-offset: 1px;/);
+  assert.match(css, /\.mk\.hl:not\(\.sel\) \.pn-pu\.tk \{ outline: 0; filter: drop-shadow/);
+});
