@@ -17,3 +17,15 @@ test("the popup offset comes from the selected pin's measured height, the old co
 test("popRect() carries pinH on the desktop", () => {
   assert.match(APP, /height: r\.height, pinH: popPinH \};/);
 });
+
+// Finding 15: a card on a pin near the map's edge eases the map so the pin sits at 45% across and the whole card shows.
+test("a card on an edge pin moves the map: pin past 70% or card within 16 px of an edge, to 45% across, a jump under calm", () => {
+  const f = APP.slice(APP.indexOf("function cardInView(it)"), APP.indexOf("// The phone sheet's resting top on screen"));
+  assert.ok(f.length > 200, "cardInView is where the test expects it");
+  assert.match(f, /p\.x > 0\.7 \* W \|\| near/);
+  assert.match(f, /var M = 16/);
+  assert.match(f, /var tx = 0\.45 \* W, ty = Math\.min\(H - 24, Math\.max\(0\.62 \* H,/);
+  assert.match(f, /duration: calm\(\) \? 0 : 360/);
+  assert.match(f, /\.mm-nearstrip, \.mm-nearstrip > \*, \.toasts \.toast, \.tour-btn/, "the top margin clears what floats over the map");
+  assert.match(APP, /\.addTo\(map\);\n\s+cardInView\(it\);/);
+});

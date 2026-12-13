@@ -1362,10 +1362,7 @@
       popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: "26rem", focusAfterOpen: false, className: "mm-pop",
         anchor: "bottom", offset: popPinH ? [it.kind === "b" ? NUDGE : 0, -(popPinH + 8)] : off0 })
         .setLngLat(lngLat(it.ll)).setDOMContent(box).addTo(map);
-      // Keep the whole card on screen: nudge the map down when the card would run off the top.
-      var pr = popup.getElement().getBoundingClientRect(), mr = map.getContainer().getBoundingClientRect();
-      var over = mr.top + 12 - pr.top;
-      if (over > 0) map.panBy([0, -over], { duration: calm() ? 0 : 300 });
+      cardInView(it);
       // a short window scrolls the card inside its box: the fade classes say there is more above or below (cards.css)
       var fade = function () { box.classList.toggle("mm-fade-b", box.scrollHeight - box.clientHeight - box.scrollTop > 2); box.classList.toggle("mm-fade-t", box.scrollTop > 2); };
       box.addEventListener("scroll", fade, { passive: true });
@@ -1409,6 +1406,28 @@
       if (!isFinite(h) || h < 6 || h > 140) return 0;
       return Math.round(own ? h + 0.2 * Math.min(h, b.height) : h);
     } catch (e) { return 0; }
+  }
+  // Desktop (design wave 3, finding 15): a card on a pin near the map's edge was pressed to that edge and covered the city
+  // beside it. When the pin is more than 70% across, or the card is within 16 px of any edge of the map, the map eases so the
+  // pin sits at 45% across and low enough (62% down, more for a tall card) that the whole card shows. A jump under calm().
+  function cardInView(it) {
+    if (!popup || !wide.matches) return;
+    var pe = popup.getElement(), el = map.getContainer();
+    if (!pe) return;
+    var pr = pe.getBoundingClientRect(), mr = el.getBoundingClientRect(), W = el.clientWidth, H = el.clientHeight, p = map.project(lngLat(it.ll));
+    // the top margin clears what floats over the map's top (the near strip, a toast, the tour pill) where it overlaps the
+    // card, where it is now or where the move puts it
+    var M = 16, mt = M, sx = p.x - 0.45 * W;
+    document.querySelectorAll(".mm-nearstrip, .mm-nearstrip > *, .toasts .toast, .tour-btn").forEach(function (f) {
+      var r = f.getBoundingClientRect();
+      if (r.height && r.bottom < mr.top + H / 3 && r.right > Math.min(pr.left, pr.left - sx) && r.left < Math.max(pr.right, pr.right - sx)) mt = Math.max(mt, r.bottom - mr.top + 8);
+    });
+    var near = pr.left < mr.left + M || pr.right > mr.right - M || pr.top < mr.top + mt || pr.bottom > mr.bottom - M;
+    if (!(p.x > 0.7 * W || near) || !isFinite(p.x) || !isFinite(p.y)) return;
+    var tx = 0.45 * W, ty = Math.min(H - 24, Math.max(0.62 * H, (p.y - (pr.top - mr.top)) + mt + 8));
+    var dx = Math.round(p.x - tx), dy = Math.round(p.y - ty);
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+    map.panBy([dx, dy], { duration: calm() ? 0 : 360 });
   }
   // The phone sheet's resting top on screen: motion.js sets its peek (--sy) as the card opens, before the slide ends.
   function sheetRestTop(sh) {
