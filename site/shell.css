@@ -480,6 +480,9 @@ body:has(#empty:not([hidden])) .home-index li:nth-child(n+13) { display: none; }
 .home-index:has(.hix-more)::before { content: none; } /* the summary names the section; style.css's caption would say it twice */
 .hix-more .hix-sum { font-size: var(--t2); text-decoration: none; }
 .hix-more .hix-sum:hover, .hix-more .hix-sum:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* wave 3 #20: display:flex took the disclosure triangle away; a small chevron says open or closed (html.rm stills the turn) */
+.hix-more .hix-sum::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 0 0 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .18s var(--out); }
+.hix-more[open] .hix-sum::after { margin-top: 4px; transform: rotate(-135deg); }
 .hix-more[open] ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 4px; }
 
 /* Wave 3 #16 (CSS half): at 900 and up app.js mounts the alerts nudge inside #list-panel; it docks as the list column's foot.

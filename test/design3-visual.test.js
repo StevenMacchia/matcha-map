@@ -42,3 +42,8 @@ test("wave 3 #21: at 900 and up any toast hides the tour pill at once (no ghost 
   assert.match(SHELL, /body:has\(\.mm-nearstrip, \.toasts > :not\(\[hidden\]\)\) \.tour-btn \{ opacity: 0; visibility: hidden; pointer-events: none; transition: none; \}/);
   assert.match(SHELL, /\.tour-btn \{ transition: opacity \.2s ease \.24s, visibility 0s \.24s; \}/, "and it comes back with the 240 ms fade");
 });
+
+test("wave 3 #20: the Browse cities summary carries a chevron that turns when open", () => {
+  assert.match(SHELL, /\.hix-more \.hix-sum::after \{ content: ""; [^}]*border-width: 0 2px 2px 0; transform: rotate\(45deg\); transition: transform \.18s var\(--out\); \}/);
+  assert.match(SHELL, /\.hix-more\[open\] \.hix-sum::after \{[^}]*transform: rotate\(-135deg\); \}/);
+});
