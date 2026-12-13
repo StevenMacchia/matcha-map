@@ -3869,7 +3869,7 @@
       if (++tries > 40) return; // about half a minute of cards and toasts: try again on the next Near me
       var dlg = document.querySelector("dialog[open]"); // the first-visit picker or About: the row waits under no dialog
       // any open card, at any width: on a 1024 screen the nudge sat on the card foot (card gate, 2026-12-12)
-      if (document.body.classList.contains("card-open") || document.querySelector(".card-open, #sheet:not([hidden])") || nudgeBusy() || dlg || state.view === "list") { setTimeout(wait, 800); return; }
+      if (document.body.classList.contains("card-open") || document.querySelector(".card-open, #sheet:not([hidden])") || nudgeBusy() || dlg || state.view === "list" || document.documentElement.classList.contains("mm-dragging")) { setTimeout(wait, 800); return; }
       showAlerts(town);
     })();
   }
@@ -3891,6 +3891,7 @@
   function hideAlerts(again) {
     var el = alertsUp; if (!el) return;
     clearInterval(el._t); alertsUp = null; alertsDone = true;
+    if (el._mo) el._mo.disconnect();
     if (again === true) { try { localStorage.removeItem(ALERTS_KEY); } catch (e) { /* ignore */ } }
     el.classList.add("out");
     setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
@@ -3905,9 +3906,18 @@
       "<a class=\"an-go\" href=\"" + esc(href) + "\">Get a ping when a new pop-up lands near you</a>" +
       "<button type=\"button\" class=\"an-x\" aria-label=\"Not now\">&times;</button>";
     fillChars(el);
-    document.body.appendChild(el);
-    placeFollow(el);
+    // At 900 px and up it docks at the foot of the list column (design wave 3, finding 16): over the map's corner it covered
+    // the last list row. It is the column's last child, which shell.css makes sticky (#list-panel > .mm-alnudge.an-dock).
+    var lp = wide.matches ? $("list-panel") : null;
+    if (lp) { el.classList.add("an-dock"); lp.appendChild(el); }
+    else { document.body.appendChild(el); placeFollow(el); }
     alertsUp = el;
+    // A drag on the list or card sheet (motion.js sets html.mm-dragging) takes it away for this visit, offered again next
+    // visit, as opening the list does (finding 16: it sat opaque over a half-open list).
+    if (window.MutationObserver) {
+      el._mo = new MutationObserver(function () { if (document.documentElement.classList.contains("mm-dragging")) hideAlerts(true); });
+      el._mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    }
     el.querySelector(".an-go").addEventListener("click", function () { metric("alerts_nudge_tap"); });
     el.querySelector(".an-go").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } });
     el.querySelector(".an-x").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } hideAlerts(); });
