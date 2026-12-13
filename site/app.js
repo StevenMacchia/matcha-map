@@ -3185,14 +3185,24 @@
   // ---------- weekend tour (rung 35) ----------
   // This weekend's placed pop-ups near you (within 60 miles of your place, else in view), one at a time, in time order,
   // with Back and Next. Each step is the usual glide and card; calm mode jumps.
-  var tour = null, tourBtn = null, tourBar = null;
-  function tourList() {
+  // A tour is a city's weekend (design wave 2, finding 15): offered from zoom 9 (a continent-wide "Weekend tour 72" was
+  // offered at zoom 2), and at most TOUR_MAX stops, the nearest ones, still in time order. tourAll() is the whole count.
+  var tour = null, tourBtn = null, tourBar = null, TOUR_Z = 9, TOUR_MAX = 12;
+  function tourAll() {
     var b = map.getBounds();
     return state.events.filter(function (it) {
       var e = it.data;
       if (it.past || it.approx || e.status === "cancelled" || !passesShow(e) || !(matchesChip(e, "weekend") || matchesChip(e, "sat") || matchesChip(e, "sun"))) return false;
       return state.userLoc ? miles(state.userLoc, it.ll) < 60 : b.contains(lngLat(it.ll));
-    }).sort(function (a, c) { return a.data.start < c.data.start ? -1 : 1; }).map(function (it) { return it.key; });
+    });
+  }
+  function tourList(all) {
+    all = all || tourAll();
+    if (all.length > TOUR_MAX) {
+      var ref = refPoint();
+      all = all.map(function (it) { return { it: it, d: miles(ref, it.ll) }; }).sort(function (a, c) { return a.d - c.d; }).slice(0, TOUR_MAX).map(function (x) { return x.it; });
+    }
+    return all.sort(function (a, c) { return a.data.start < c.data.start ? -1 : 1; }).map(function (it) { return it.key; });
   }
   function syncTour() {
     if (!tourBtn) {
@@ -3204,10 +3214,10 @@
       $("map-panel").appendChild(tourBtn);
     }
     if (tour) { tourBtn.hidden = true; return; }
-    var n = map.getZoom() >= LOW_Z ? tourList().length : 0;
+    var n = map.getZoom() >= Math.max(LOW_Z, TOUR_Z) ? tourAll().length : 0, stops = Math.min(n, TOUR_MAX);
     tourBtn.hidden = n < 2;
-    tourBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.5v13l10-6.5z\"/></svg>Weekend tour <span class=\"tn\">" + n + "</span>";
-    tourBtn.setAttribute("aria-label", "Weekend tour, " + n + " pop-ups this weekend");
+    tourBtn.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 5.5v13l10-6.5z\"/></svg>Weekend tour" + (n > TOUR_MAX ? "" : " <span class=\"tn\">" + (+n) + "</span>");
+    tourBtn.setAttribute("aria-label", n > TOUR_MAX ? "Weekend tour, the " + stops + " nearest pop-ups this weekend" : "Weekend tour, " + n + " pop-ups this weekend");
   }
   map.on("moveend", function () { if (!tour) syncTour(); });
   function startTour() { startTourWith(tourList(), false); }
