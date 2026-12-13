@@ -26,7 +26,7 @@
 
 import { menuSectionHtml, menuForBrand, ownerMenuFor } from "./shopcard.js"; // the brand card's Menu section, the same as the shop card's; owner menus by handle
 
-const KIND = { popup: "pop-up", cafe: "cafe", organizer: "class", festival: "festival", venue: "host", "tea-brand": "tea brand", class: "class" };
+const KIND = { popup: "Pop-up", cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand", class: "Class" }; // sentence case beside "Likely" (C3, design review #21)
 // A class (kind "class", data/KINDS.md: shown on its day only, a ticket on the map): the finder page that sells its seats is its
 // "Tickets" line. Only a ticketing or booking host counts; anything else stays under "Where we saw it".
 const TICKET_HOST = /(^|\.)(eventbrite\.[a-z.]+|lu\.ma|luma\.com|ma\.to|ticketmaster\.com|tixr\.com|dice\.fm|posh\.vip|partiful\.com|allevents\.in|meetup\.com)$/i;
@@ -599,7 +599,7 @@ export function rowHtml(e, ctx = {}) {
   const conf = e.confidence === "confirmed" ? `<span class="mm-dot mm-conf-confirmed" title="${esc(CONFIDENCE.confirmed[1])}"></span>` : e.confidence === "unsure" ? `<span class="mm-dot mm-conf-unsure" title="${esc(CONFIDENCE.unsure[1])}"></span>` :
     projected ? `<span class="mm-dot mm-conf-likely" title="${esc(CONFIDENCE.likely[1])}"></span>` : "";
   const inner = thumbHtml(e, ctx, name) +
-    `<span class="mm-rt"><span class="mm-rv">${esc(join([v.day, v.time], " "))}${rule ? ` <span class="mm-rser">series</span>` : ""}</span><span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}${kind}</span>` +
+    `<span class="mm-rt"><span class="mm-rv">${esc(join([v.day, v.time], " "))}${rule ? ` <span class="mm-rser">Series</span>` : ""}</span><span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}${kind}</span>` +
     (place ? `<span class="mm-rp">${esc(place)}</span>` : "") +
     (menu.length && !ctx.mini ? `<span class="mm-rm">${menu.map((m) => `<span>${esc(titleCase(cut(m, 24)))}</span>`).join("")}</span>` : "") + `</span>` +
     (dist ? `<span class="mm-rd">${esc(dist)}</span>` : "");

@@ -200,7 +200,7 @@ test("brand card with everything: picture, one bio line, kind, @handle, website 
   assert.match(html, /<img data-pic="https:\/\/cdn\.example\/leaf\.jpg" fetchpriority="low" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">/);
   assert.match(t, /Leaf &amp; Whisk/);
   assert.match(html, /<p class="mm-bio mm-bio1">Ceremonial matcha pop-ups across the Triangle\.<\/p>/, "the first sentence only");
-  assert.match(html, /<span class="mm-kind">pop-up<\/span>/);
+  assert.match(html, /<span class="mm-kind">Pop-up<\/span>/);
   assert.match(html, /href="https:\/\/www\.instagram\.com\/leafandwhisk\/"[^>]*>@leafandwhisk</);
   assert.match(html, /class="mm-webpill" href="https:\/\/leafandwhisk\.example\/shop"[^>]*>.*leafandwhisk\.example</);
   assert.match(t, /12\.3k followers/);
@@ -213,7 +213,7 @@ test("brand card with everything: picture, one bio line, kind, @handle, website 
   assert.ok(html.indexOf("mm-recent") < html.indexOf("No upcoming dates posted"), "the no-dates line sits under the posts");
   assert.doesNotMatch(t, /No dates posted here yet/);
   const row = rowText(brandRowHtml(SRC_B, ctxB(FULL_B)));
-  assert.equal(row, "Leaf &amp; Whisk pop-up 12.3k followers");
+  assert.equal(row, "Leaf &amp; Whisk Pop-up 12.3k followers");
 });
 
 test("brand with no picture: the initial, no image, no placeholder text", () => {
@@ -224,12 +224,12 @@ test("brand with no picture: the initial, no image, no placeholder text", () => 
   assert.doesNotMatch(text(html), /followers|undefined|null/, "120 followers is under the 500 floor");
   const row = brandRowHtml(SRC_B, ctxB(rec));
   assert.match(row, /mm-initial">L</); assert.doesNotMatch(row, /<img/);
-  assert.equal(rowText(row), "Leaf &amp; Whisk pop-up Ceremonial matcha pop-ups across the Triangle.", "the bio line when the followers word is empty");
+  assert.equal(rowText(row), "Leaf &amp; Whisk Pop-up Ceremonial matcha pop-ups across the Triangle.", "the bio line when the followers word is empty");
   // a sources.json record with no brands.json match at all
   const bare = brandCardHtml({ id: "habibtea-raleigh", brand: "HabibTea", kind: "tea-brand", home_city: "Raleigh", home_state: "NC", instagram: null }, [], { now: NOW, brands: { brands: [] } });
   assert.doesNotMatch(bare, /instagram\.com|<img|@/);
   assert.match(bare, /href="\/claim\/\?brand=HabibTea"/);
-  assert.equal(rowText(brandRowHtml({ id: "habibtea-raleigh", brand: "HabibTea", kind: "tea-brand" }, {})), "HabibTea tea brand");
+  assert.equal(rowText(brandRowHtml({ id: "habibtea-raleigh", brand: "HabibTea", kind: "tea-brand" }, {})), "HabibTea Tea brand");
 });
 
 test("brand with no recent posts: no Latest posts section, the no-dates line once", () => {
@@ -343,7 +343,7 @@ test("the app's list puts brands after the pop-ups and the shops", async () => {
 test("a class card says class and gives its ticket page; a pop-up never gets a Tickets line", () => {
   const cls = { id: "cccccc000001", kind: "class", brand: "Whisk Co", start: "2026-12-12T10:00:00-05:00", end: "2026-12-12T12:00:00-05:00", tz: "America/New_York", venue: "Studio", city: "Raleigh", state: "NC", lat: 35.78, lng: -78.64, confidence: "likely", status: "upcoming", source_url: "https://www.eventbrite.com/e/matcha-class-123" };
   const html = cardHtml(cls, { now: new Date("2026-12-12T15:00:00Z"), phone: true });
-  assert.match(html, /<span class="mm-kind">class<\/span>/);
+  assert.match(html, /<span class="mm-kind">Class<\/span>/);
   assert.match(html, /<p class="mm-tix"><a href="https:\/\/www\.eventbrite\.com\/e\/matcha-class-123" target="_blank" rel="noopener">Tickets<\/a> <span class="mm-tix-on">on eventbrite\.com<\/span><\/p>/);
   assert.match(cardHtml(cls, { now: new Date("2026-12-12T15:00:00Z"), page: true }), /mm-tix/, "the event page too");
   assert.equal(ticketUrl({ ...cls, source_url: "https://www.instagram.com/p/x/" }), "", "a post is not a ticket page");
