@@ -24,7 +24,7 @@
   --pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23F6A3B8' fill-opacity='.22'%3E%3Cellipse cx='12' cy='14' rx='4' ry='2.2' transform='rotate(-35 12 14)'/%3E%3Cellipse cx='58' cy='52' rx='4' ry='2.2' transform='rotate(40 58 52)'/%3E%3C/g%3E%3Cg fill='%238CBF7A' fill-opacity='.22'%3E%3Ccircle cx='46' cy='14' r='1.6'/%3E%3Ccircle cx='22' cy='58' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   /* type scale (B6): chrome sizes use these five; 16 px stays only on text fields (no zoom on iOS focus) and the body */
   --t1: 13px; --t2: 15px; --t3: 17px; --t4: 21px; --t5: 26px; --lh-tight: 1.2; --lh: 1.45;
-  --r: 20px; --pill: 999px; --spring: cubic-bezier(.34, 1.56, .64, 1); --soft: cubic-bezier(.34, 1.3, .64, 1);
+  --r: 20px; --pill: 999px; --spring: cubic-bezier(.34, 1.56, .64, 1); --out: cubic-bezier(.2, .8, .2, 1); --soft: cubic-bezier(.34, 1.3, .64, 1);
   --font: "M PLUS Rounded 1c", ui-rounded, "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", sans-serif;
 }
 :root[data-theme="dark"] {
@@ -108,7 +108,7 @@ button, input { font: inherit; color: inherit; }
 .intro-title { margin: 0; font-size: 34px; font-weight: 800; color: var(--deep); letter-spacing: .01em; white-space: nowrap; }
 .intro-title span { display: inline-block; }
 .intro-title .sp { width: .3em; }
-.play .intro-title span { animation: letter .44s var(--spring) both; }
+.play .intro-title span { animation: letter .44s var(--out) both; }
 .play .intro-title span:nth-child(1) { animation-delay: .34s; } .play .intro-title span:nth-child(2) { animation-delay: .38s; }
 .play .intro-title span:nth-child(3) { animation-delay: .42s; } .play .intro-title span:nth-child(4) { animation-delay: .46s; }
 .play .intro-title span:nth-child(5) { animation-delay: .50s; } .play .intro-title span:nth-child(6) { animation-delay: .54s; }
@@ -271,7 +271,7 @@ body.show-list .list-panel { display: block; }
 .mk-ev.sel { z-index: 5 !important; }
 .mk-ev.past .mk-in { opacity: .55; filter: grayscale(.45); }
 .mk-new { position: absolute; top: 1px; right: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); border: 2px solid var(--mc); box-shadow: 0 0 0 1px var(--mo); }
-.mk:active .mk-in { animation: press .32s var(--spring); }
+.mk:active .mk-in { animation: press .32s var(--out); }
 @keyframes press { 0% { transform: scale(1); } 35% { transform: scale(1.12, .86); } 70% { transform: scale(.95, 1.06); } 100% { transform: none; } }
 .mk-in.drop { animation: drop .64s cubic-bezier(.3, 0, .4, 1) both; }
 @keyframes drop {
@@ -282,7 +282,7 @@ body.show-list .list-panel { display: block; }
   88% { transform: translateY(0) scale(1.04, .97); }
   100% { transform: none; opacity: 1; }
 }
-.mk-in.pop { animation: pop .4s var(--spring) both; }
+.mk-in.pop { animation: pop .4s var(--out) both; }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 .mk-in.jiggle { animation: jiggle .44s ease-out both; }
 @keyframes jiggle { 0% { transform: scale(.5); opacity: 0; } 40% { transform: scale(1.18, .84); opacity: 1; } 70% { transform: scale(.92, 1.08); } 100% { transform: none; } }
@@ -379,14 +379,15 @@ body.show-list .list-panel { display: block; }
 /* frame time (tools/frame-time.js, 2026-11-23): the idle bob on every pin cost most of the frame once a view held a few dozen;
    past PN_BUSY pins in view (app.js) the map rests still and only today's pulse and the hop on a touched pin move */
 .pn-busy .pn-bob { animation: none; }
-.pn-busy .mk:hover .pn-bob, .pn-busy .mk:active .pn-bob { animation: pn-hop .45s var(--spring); }
-.mk:hover .pn-bob, .mk:focus-visible .pn-bob, .mk:active .pn-bob { animation: pn-hop .45s var(--spring); }
-@keyframes pn-hop { 40% { transform: translateY(-8px) scale(1.08); } }
+.pn-busy .mk:hover .pn-bob, .pn-busy .mk:active .pn-bob { animation: pn-hop .45s var(--out); }
+/* wave 3 #17: only Mattie bounces; a touched pin lifts 4 px and settles, no scale, no overshoot */
+.mk:hover .pn-bob, .mk:focus-visible .pn-bob, .mk:active .pn-bob { animation: pn-hop .45s var(--out); }
+@keyframes pn-hop { 45% { transform: translateY(-4px); } }
 .pn-pulse { animation: pn-pulse 2.2s ease-out infinite; }
 .pn-pulse.b { animation-delay: 1.1s; }
 @keyframes pn-pulse { from { transform: scale(1); opacity: .75; } to { transform: scale(1.7); opacity: 0; } }
 .mk.sel { z-index: 30 !important; }
-.mk.sel .pn { transform: scale(1.32); transition: transform .3s var(--spring); }
+.mk.sel .pn { transform: scale(1.32); transition: transform .3s var(--out); }
 .mk.sel .pn-ground { width: 92px; height: 92px; margin: -40px 0 0 -46px; background: radial-gradient(closest-side, rgba(255,253,247,.95) 55%, rgba(246,183,199,.55) 75%, rgba(246,183,199,0)); }
 .mk.sel.mk-ev .pn-ground { margin-top: -66px; }
 .pop-mattie { position: absolute; left: -46px; bottom: -14px; width: 46px; height: 46px; pointer-events: none; transform: scaleX(-1) rotate(-8deg); transform-origin: 50% 90%; animation: mattie-turn .5s var(--spring) .1s both; }
@@ -431,7 +432,7 @@ body.show-list .list-panel { display: block; }
 .mk-cl .ch { transform: rotate(16deg); filter: drop-shadow(0 3px 3px rgba(75,52,38,.22)); }
 .cl-n { position: absolute; left: auto; right: -12px; top: auto; bottom: -5px; transform: none; box-sizing: border-box; min-width: 21px; padding: 2px 5px; border-radius: 999px; text-align: center; font-size: 13px; font-weight: 800; line-height: 1; color: var(--ink, #3B2E27); background: var(--panel, #FFFDF7); border: 2px solid var(--edge, #3B2E27); box-shadow: 0 1px 3px rgba(75,52,38,.25); pointer-events: none; z-index: 2; }
 .cl-m .cl-n, .cl-l .cl-n { font-size: 14px; }
-.cl-n.morph { animation: morph .32s var(--spring); }
+.cl-n.morph { animation: morph .32s var(--out); }
 @keyframes morph { from { transform: scale(.4); opacity: .2; } to { transform: none; opacity: 1; } }
 .mk-cl.cl-br { width: 22px; height: 42px; }
 .mk-cl.cl-br.cl-m { width: 25px; height: 48px; }
@@ -492,13 +493,13 @@ body.show-list .list-panel { display: block; }
 .card .price { margin-left: auto; font-size: var(--t2); font-weight: 800; color: var(--deep); }
 .card .desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 8px; font-size: var(--t2); }
 
-/* phone sheet: springs up, Mattie peeks over the edge */
+/* phone sheet: slides up on the house ease (only Mattie springs), Mattie peeks over the edge */
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1000; display: flex; flex-direction: column; max-height: 74%;
   background: var(--pat), var(--panel); border-radius: 28px 28px 0 0; border: 1.5px solid var(--line); border-bottom: 0; box-shadow: 0 -6px 28px rgba(75,52,38,.16); }
 .sheet::before { content: ""; position: absolute; top: 8px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: var(--pill); background: color-mix(in srgb, var(--muted) 40%, transparent); }
 #sheet-body { overflow-y: auto; overflow-x: hidden; padding: 24px 18px calc(14px + env(safe-area-inset-bottom)); overscroll-behavior: contain; }
 .sheet-peek { position: absolute; top: -31px; left: 26px; width: 54px; height: 32px; pointer-events: none; }
-.sheet.in { animation: sheet-in .32s var(--spring) both; }
+.sheet.in { animation: sheet-in .32s var(--out) both; }
 .sheet.in .ph img { animation: ph-in .32s ease-out both; }
 .sheet.in .sheet-peek { animation: peek-in .5s var(--spring) .12s both; }
 .sheet.out { animation: sheet-out .2s ease-in forwards; }
@@ -640,7 +641,7 @@ dialog .credit { font-size: var(--t1); color: var(--muted); }
 .cl-sh .m-f, .cl-sh .sh-s2, .cl-sh .sh-door { fill: var(--shmint); }
 .cl-sh .cl-n { top: auto; bottom: -3px; transform: none; left: 50%; right: auto; min-width: 22px; padding: 0 6px; margin-left: -11px; width: auto; box-sizing: border-box;
   font-size: 13px; line-height: 20px; border-radius: var(--pill); background: var(--shmint); border: 1.5px solid var(--mo); color: #3B2E27; text-shadow: none; }
-.cl-sh .cl-n.morph { animation: morph-sh .32s var(--spring); }
+.cl-sh .cl-n.morph { animation: morph-sh .32s var(--out); }
 @keyframes morph-sh { from { transform: scale(.4); opacity: .2; } to { transform: none; opacity: 1; } }
 .row.shoprow { border-left: 4px solid var(--shmint); min-height: 72px; }
 /* the list row and its pin find each other (motion.js, lane A2): .hl while the pin is hovered or focused, .is-sel on the open
@@ -908,7 +909,7 @@ body.card-open .frow1 { visibility: hidden; }
 .mm-follow { position: fixed; z-index: 720; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); box-sizing: border-box;
   display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 10px 12px 10px 8px;
   border-radius: 18px; background: var(--panel); color: var(--ink); box-shadow: var(--e2); border: 0;
-  transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
+  transform: translateX(-50%); animation: mf-in .42s var(--out) both; }
 .mm-follow.out { animation: mf-out .24s ease-in both; }
 @keyframes mf-in { from { transform: translate(-50%, 24px) scale(.96); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 @keyframes mf-out { to { transform: translate(-50%, 16px); opacity: 0; } }
@@ -969,7 +970,7 @@ html:not(.upd-ok) .pwa-update, html:not(.upd-ok) .pwa-upd-wrap { visibility: hid
 /* ---------- ux/1206 round 2: "N pop-ups today near you", one line under the day chips ---------- */
 .mm-nearstrip { position: fixed; z-index: 640; left: 50%; top: calc(var(--chrome, 120px) + 6px); transform: translateX(-50%); display: flex; align-items: center;
   max-width: calc(100vw - 24px); box-sizing: border-box; border-radius: var(--pill); background: var(--panel); border: 0; box-shadow: var(--e2);
-  touch-action: pan-y; animation: ns-in .38s var(--spring) both; }
+  touch-action: pan-y; animation: ns-in .38s var(--out) both; }
 .mm-nearstrip.out { animation: ns-out .22s ease-in both; }
 @keyframes ns-in { from { transform: translate(-50%, -10px) scale(.94); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 @keyframes ns-out { to { transform: translate(-50%, -8px); opacity: 0; } }
@@ -985,7 +986,7 @@ body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 52px); 
 /* ---------- ux/1206 round 2: the alerts nudge, a quiet row on top of the sheet with Mattie pointing ---------- */
 .mm-alnudge { position: fixed; z-index: 715; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); width: min(420px, calc(100vw - 24px)); box-sizing: border-box;
   display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 6px; border-radius: 16px; background: var(--panel); color: var(--ink);
-  border: 0; box-shadow: var(--e2); transform: translateX(-50%); animation: mf-in .42s var(--spring) both; }
+  border: 0; box-shadow: var(--e2); transform: translateX(-50%); animation: mf-in .42s var(--out) both; }
 .mm-alnudge.out { animation: mf-out .24s ease-in both; }
 /* The nudge sits at the bottom centre; an open card's foot is there too on a 1024 screen (card gate, 2026-12-12), so it waits until the card closes. */
 body.card-open .mm-alnudge { display: none; }
@@ -1003,7 +1004,7 @@ body.card-open .mm-alnudge { display: none; }
 
 /* ---------- ux/1206 round 2: the install bar, dressed like the follow toast with a happy Mattie (pwa.js keeps its rules) ---------- */
 .pwa-bar.pwa-nice { display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
-  width: min(420px, calc(100vw - 24px)); padding: 10px 12px 10px 8px; border-radius: 18px; border: 0; font-size: var(--t2); animation: mf-in .42s var(--spring) both; }
+  width: min(420px, calc(100vw - 24px)); padding: 10px 12px 10px 8px; border-radius: 18px; border: 0; font-size: var(--t2); animation: mf-in .42s var(--out) both; }
 .pwa-nice .pwa-face { grid-row: 1 / 3; width: 52px; height: 52px; animation: pop .45s var(--spring) .25s both; }
 .pwa-nice .pwa-msg { margin: 0; font-size: var(--t2); font-weight: 700; line-height: 1.3; }
 .pwa-nice .pwa-acts { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
@@ -1017,7 +1018,7 @@ body.card-open .mm-alnudge { display: none; }
 .hop.walk.off .hop-y { animation: walk-off .6s var(--spring) forwards; }
 @keyframes walk-off { 0% { transform: none; opacity: 1; } 40% { transform: translateY(-26px) rotate(-10deg); opacity: 1; } 100% { transform: translate(16px, -6px) scale(.6); opacity: 0; } }
 /* the sheet handle's count rolls when it jumps by more than 2: the old number slides up and out, the new one rises in */
-.lc-n { position: relative; display: inline-block; animation: lc-in .42s var(--spring) both; }
+.lc-n { position: relative; display: inline-block; animation: lc-in .42s var(--out) both; }
 .lc-n::before { content: attr(data-old); position: absolute; left: 0; top: 0; animation: lc-out .42s ease-in both; pointer-events: none; }
 @keyframes lc-in { from { transform: translateY(.7em); } to { transform: none; } }
 @keyframes lc-out { from { transform: translateY(-.7em); opacity: 1; } to { transform: translateY(-1.6em); opacity: 0; } }
