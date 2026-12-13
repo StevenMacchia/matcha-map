@@ -200,7 +200,9 @@ body { background: var(--canvas); }
   .list-count { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line in the 68 px peek; a long "(14 dates)" tail trims */
   .list-sub { max-width: 100%; margin-top: -5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--t1); font-weight: 700; line-height: 1.2; color: var(--muted); }
   .list-sub[hidden] { display: none; }
-  body.show-list .list-sub { display: none; }
+  /* with the list open the grip is a fixed 60 px, which squeezed the second line into the count; it grows to fit both */
+  .list-count, .list-sub { flex-shrink: 0; }
+  body.show-list .list-grip:has(.list-sub:not([hidden])) { height: auto; padding-bottom: 9px; }
   #ig-sheet { position: absolute; z-index: 4; top: 11px; right: 12px; width: 44px; height: 44px; box-shadow: none; border: 1px solid var(--chipline); }
 }
 @media (min-width: 900px) { #ig-sheet { display: none; } }
@@ -387,12 +389,6 @@ html .filters .more-btn.set, .filters .chip.day.set, .date-more .chip[data-chip]
   body:has(.mapempty) .mm-nearstrip { display: none; }
 }
 
-/* B4: with the list up on a phone, the grip already says the count, so the list's own count heading goes; the quiet
-   "N without a place yet" line stays as the first line under the grip. The desktop column keeps the heading. */
-@media (max-width: 899px) {
-  body.show-list .list > li.pophead:first-child { display: none; }
-  body.show-list .list > li.pophead:first-child + li.headsub { margin: 10px 2px 8px 16px; }
-}
 
 /* B5: the map's empty card: Mattie beside a balanced line, then both actions in one even row; the peek's sub line steps
    back while it shows (the card says it already). */
@@ -475,3 +471,7 @@ html.mm-dragging :is(.mm-alnudge, .toasts, .tour-btn) { opacity: 0; transition: 
 .home-index a:hover, .home-index a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 body:has(#empty:not([hidden])) .home-index li:nth-child(n+13) { display: none; }
 .home-index summary { min-height: 44px; display: flex; align-items: center; font-size: var(--t2); font-weight: 800; color: var(--deep); cursor: pointer; }
+.home-index:has(.hix-more)::before { content: none; } /* the summary names the section; style.css's caption would say it twice */
+.hix-more .hix-sum { font-size: var(--t2); text-decoration: none; }
+.hix-more .hix-sum:hover, .hix-more .hix-sum:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.hix-more[open] ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; margin-top: 4px; }

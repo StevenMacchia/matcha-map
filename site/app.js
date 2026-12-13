@@ -1230,6 +1230,12 @@
     var text = read || (s.length > 64 ? s.slice(0, 63).replace(/[\s;,]+$/, "") + "…" : s);
     return "<p class=\"hours\" title=\"" + esc(s) + "\">" + esc(text) + "</p>";
   }
+  // A shop row's one muted line after "Shop ·": street and city when they fit at 390 px (about 30 characters beside "Shop", 18 beside "Matcha on the menu"), else the city
+  // alone; the card has the full address (design wave 2, finding 13). The row stays one line either way.
+  function shopLine(s, max) {
+    var full = [s.address, s.city].filter(Boolean).join(", ");
+    return full.length <= (max || 30) ? full || shopAddress(s) : s.city || full;
+  }
   function shopAddress(s) {
     var tail = [s.city, [s.state, s.zip].filter(Boolean).join(" ")].filter(Boolean).join(", ");
     return [s.address, tail].filter(Boolean).join(", ");
@@ -1961,7 +1967,7 @@
     if (it.kind === "s") {
       var s = it.data;
       return "<button type=\"button\" class=\"row shoprow" + (it.serves ? " shoprow-sv" : "") + "\" data-key=\"" + esc(it.key) + "\" data-id=\"" + esc(s.id) + "\"><span class=\"th th-shop\" aria-hidden=\"true\" data-char=\"s-shop\"></span><span class=\"rt\"><strong>" + esc(s.name) + "</strong><span class=\"kindword\">" + (it.serves ? "Matcha on the menu" : "Shop") + "</span><span>" +
-        esc([s.address, s.city].filter(Boolean).join(", ") || shopAddress(s)) + "</span>" + (typeof s.note === "string" && /\S/.test(s.note) ? "<span class=\"rownote\">" + esc(s.note.trim().slice(0, 60)) + "</span>" : "") + dist + "</span></button>";
+        esc(shopLine(s, it.serves ? 18 : 30)) + "</span>" + (typeof s.note === "string" && /\S/.test(s.note) ? "<span class=\"rownote\">" + esc(s.note.trim().slice(0, 60)) + "</span>" : "") + dist + "</span></button>";
     }
     var br = window.MatchaCards && window.MatchaCards.row && window.MatchaCards.row(it, { distText: d != null ? distStr(d) : "" });
     if (br) return br;

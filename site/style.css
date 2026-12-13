@@ -647,7 +647,9 @@ dialog .credit { font-size: var(--t1); color: var(--muted); }
    card's row; the same looks as cards.css gives .mm-row, with the mint left edge kept. Reduced motion: no lift, no tween. */
 .row.shoprow { transition: transform .18s var(--out, cubic-bezier(.2, .8, .2, 1)), box-shadow .18s ease, border-color .15s ease, background-color .15s ease; }
 .row.shoprow.hl { transform: translateY(-2px); box-shadow: var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); border-top-color: var(--accent, #8CBF7A); border-right-color: var(--accent, #8CBF7A); border-bottom-color: var(--accent, #8CBF7A); }
-.row.shoprow.is-sel { border-top-color: var(--accent, #8CBF7A); border-right-color: var(--accent, #8CBF7A); border-bottom-color: var(--accent, #8CBF7A); background: color-mix(in srgb, var(--foam, #E6F2DC) 40%, var(--panel, #FFFDF7)); box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
+/* selected: the look of cards.css's .mm-row.is-sel (one pink tint, one pink inset edge, no accent border); the mint left edge stays */
+.row.shoprow.is-sel, .row.shoprow.is-sel.hl { background: color-mix(in srgb, var(--pink, #F6B7C7) 16%, var(--panel, #FFFDF7)); box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e1, 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09)); }
+:root[data-theme="dark"] .row.shoprow.is-sel, :root[data-theme="dark"] .row.shoprow.is-sel.hl { background: color-mix(in srgb, var(--mm-t1, #3A2A31) 80%, var(--panel, #223026)); }
 .row.shoprow.is-sel.hl { box-shadow: inset 3px 0 0 var(--focus, #D9667F), var(--e2, 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16)); }
 html.rm .row.shoprow { transition: none; }
 html.rm .row.shoprow.hl { transform: none; }
