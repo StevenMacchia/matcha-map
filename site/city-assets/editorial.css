@@ -4,10 +4,15 @@
 @font-face { font-family: "Fraunces"; src: url(/city-assets/fonts/fraunces.woff2) format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Fraunces"; src: url(/city-assets/fonts/fraunces-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Instrument Sans"; src: url(/city-assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* the map's own face, for the shared chrome only (top bar, buttons, the map bar; design round 2026-12-13, D3): the same file the map
+   loads, so no new font; the editorial body keeps Fraunces and Instrument Sans */
+@font-face { font-family: "MM Rounded"; src: url(/fonts/mplus-rounded-1c-latin-800.woff2) format("woff2"); font-weight: 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2190-2193; }
 /* unicode-range: each font names exactly the characters it carries (Latin), so a letter it lacks, such as the o with a macron in
    "Saikō", comes whole from the next font rather than built from a combining mark the font cannot place */
 
 :root { --matcha: #3E6B35; --cream: #FBF5E9; --ink: #2A1D16; --usucha: #DCE8C6; --hojicha: #B4622D;
+  --accent: #8CBF7A; --accent-ink: #1F2E1B; --deep: #3E6B33; --panel: #FFFDF7; --pill: 999px; --round: "MM Rounded", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --e1: 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09); --e2: 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16);
   --soft: rgba(42, 29, 22, .68); --rule: rgba(42, 29, 22, .18); --col: 1104px; --pad: 18px; color-scheme: light; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -23,10 +28,11 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 
 .ed .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
 .ed .sig { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.ed .sig svg { width: 38px; height: 38px; }
-.ed .sig span { font: 500 21px/1 "Fraunces", Georgia, serif; letter-spacing: -.01em; }
-.ed .topmap { font-weight: 600; font-size: 15px; color: var(--matcha); text-decoration: none; }
-.ed .topmap::after { content: " \2192"; }
+/* the house top bar (D3): Mattie in his disc, the rounded wordmark in deep green, the map's green pill */
+.ed .sig svg { width: 44px; height: 44px; padding: 4px; border-radius: 50%; background: var(--panel); box-shadow: var(--e1); }
+.ed .sig span { font: 800 20px/1 var(--round); letter-spacing: -.01em; color: var(--deep); }
+.ed .topmap { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--deep); font: 800 15px/1 var(--round); text-decoration: none; white-space: nowrap; transition: box-shadow .2s ease; }
+.ed .topmap:hover { color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--deep), 0 0 0 3px rgba(140, 191, 122, .45); }
 
 /* the lede: the live map of the city, then the city's name set large on a Cream wash at its foot */
 .ed .lede { position: relative; }
@@ -50,13 +56,14 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 .ed .pg-intro { margin-top: 8px; color: var(--soft); max-width: 40em; }
 .ed .door { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .ed .door .upd { color: var(--soft); font-size: 15px; }
-.ed .door .pg-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; letter-spacing: .01em; }
-.ed .door .pg-btn:hover { background: var(--ink); color: var(--cream); }
-.ed .door .pg-btn::after { content: "\2192"; display: inline-block; margin-left: .55em; transition: transform .3s var(--ease-out, ease); }
-.ed .door .pg-btn:hover::after, .ed .door .pg-btn:focus-visible::after { transform: translateX(5px); }
+/* the doors are the map's pills (D3): the map one green with a deep ring, the alerts one outlined */
+.ed .door .pg-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--deep); font: 800 16px/1.2 var(--round); text-decoration: none; transition: box-shadow .2s ease, background-color .2s ease; }
+.ed .door .pg-btn:hover { color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--deep), 0 0 0 3px rgba(140, 191, 122, .45); }
+.ed .door .pg-btn::after { content: "\2192"; display: inline-block; margin-left: .5em; transition: transform .24s var(--ease-out, ease); }
+.ed .door .pg-btn:hover::after, .ed .door .pg-btn:focus-visible::after { transform: translateX(4px); }
 /* the alerts link beside the map link (UX audit 2026-12-10, item 8): the same shape, outlined, so the map stays the first door */
-.ed .door .door-alerts { background: transparent; color: var(--matcha); box-shadow: inset 0 0 0 1.5px var(--matcha); }
-.ed .door .door-alerts:hover { background: var(--matcha); color: var(--cream); }
+.ed .door .door-alerts { background: var(--panel); color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--deep); }
+.ed .door .door-alerts:hover { background: var(--panel); color: var(--deep); }
 .ed .door .door-alerts::after { content: none; }
 .ed .lede .dim { margin-top: 12px; }
 
@@ -90,7 +97,7 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 .ed .go { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: 15px; font-weight: 500; }
 .ed .go a { color: var(--matcha); text-decoration-color: rgba(62, 107, 53, .4); padding: 4px 0; }
 .ed .pic { margin-top: 12px; overflow: hidden; }
-.ed .pic img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 40%; transition: transform 1.2s var(--ease-out, ease); }
+.ed .pic img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 40%; transition: transform .5s var(--ease-out, ease); }
 .ed .pic:hover img { transform: scale(1.035); }
 .ed figcaption { font-size: 12px; line-height: 1.4; color: var(--soft); margin-top: 6px; letter-spacing: .02em; }
 
@@ -105,7 +112,7 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
 .ed .feature { display: grid; gap: 16px; padding-bottom: 22px; }
 .ed .feature + .feature { padding-top: 22px; border-top: 1px solid var(--rule); }
 .ed .feature figure { overflow: hidden; }
-.ed .feature figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 1.2s var(--ease-out, ease); }
+.ed .feature figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .5s var(--ease-out, ease); }
 .ed .feature figure:hover img { transform: scale(1.035); }
 .ed .feature .logo { display: block; width: auto; max-width: 132px; height: auto; max-height: 64px; margin-bottom: 14px; object-fit: contain; object-position: left center; }
 .ed .feature h4 { font-weight: 500; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; }
@@ -166,11 +173,12 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
    header link and the lede's button are the way to the map. Away, it is hidden from the keyboard and screen readers too. */
 .ed .cv-sticky { display: none; }
 @media (max-width: 720px) {
-  body.ed { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
-  .ed .cv-sticky { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: center; gap: .5em; min-height: 56px; padding: 0 20px env(safe-area-inset-bottom, 0px); background: var(--matcha); color: var(--cream); font-weight: 600; font-size: 16px; text-decoration: none; border-top: 1px solid rgba(251, 245, 233, .25); transform: translateY(110%); visibility: hidden; transition: transform .3s var(--ease-out, ease), visibility 0s .3s; }
+  /* D3: a floating pill 12 px in from the edges (the map's floating shadow), not a full-width slab */
+  body.ed { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .ed .cv-sticky { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 20; align-items: center; justify-content: center; gap: .5em; min-height: 52px; padding: 0 20px; border-radius: var(--pill); background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 0 0 1.5px var(--deep), var(--e2); font: 800 16px/1.2 var(--round); text-decoration: none; transform: translateY(calc(100% + 24px)); visibility: hidden; transition: transform .32s var(--ease-out, ease), visibility 0s .32s; }
   .ed .cv-sticky::after { content: "\2192"; }
-  .ed .cv-sticky.on { transform: none; visibility: visible; transition: transform .3s var(--ease-out, ease); }
-  .ed .cv-sticky:hover, .ed .cv-sticky:focus-visible { background: var(--ink); color: var(--cream); }
+  .ed .cv-sticky.on { transform: none; visibility: visible; transition: transform .32s var(--ease-out, ease); }
+  .ed .cv-sticky:hover, .ed .cv-sticky:focus-visible { color: var(--accent-ink); }
 }
 
 @media (min-width: 760px) {
@@ -228,13 +236,14 @@ body.ed { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px
   .ed .hero-map img { animation: ed-drift 34s ease-in-out infinite alternate; }
   @keyframes ed-drift { from { transform: scale(1.08) translate(1.2%, .8%); } to { transform: scale(1.01) translate(-.6%, -.4%); } }
   /* the type rises into place line by line */
-  .ed .intro .pg-crumb, .ed h1 .k, .ed h1 .city, .ed .intro .pg-lead, .ed .intro .pg-intro, .ed .door, .ed .lede .dim { animation: ed-rise .9s var(--ease-out) both; }
-  .ed .intro .pg-crumb { animation-delay: .05s; } .ed h1 .k { animation-delay: .12s; } .ed h1 .city { animation-delay: .2s; animation-duration: 1.1s; }
-  .ed .intro .pg-lead { animation-delay: .38s; } .ed .intro .pg-intro { animation-delay: .46s; } .ed .door { animation-delay: .54s; } .ed .lede .dim { animation-delay: .6s; }
-  @keyframes ed-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+  .ed .intro .pg-crumb, .ed h1 .k, .ed h1 .city, .ed .intro .pg-lead, .ed .intro .pg-intro, .ed .door, .ed .lede .dim { animation: ed-rise .5s var(--ease-out) both; }
+  /* D5: a 40 ms ripple, six steps, .5 s each (was .9 to 1.1 s with delays to .6 s) */
+  .ed .intro .pg-crumb { animation-delay: 0s; } .ed h1 .k { animation-delay: .04s; } .ed h1 .city { animation-delay: .08s; }
+  .ed .intro .pg-lead { animation-delay: .12s; } .ed .intro .pg-intro { animation-delay: .16s; } .ed .door { animation-delay: .2s; } .ed .lede .dim { animation-delay: .24s; }
+  @keyframes ed-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   /* Mattie pops up at the map's edge and waves */
-  .ed .hero-mattie { animation: ed-pop .8s .75s var(--ease-spring) both; }
-  .ed .hero-mattie .m-arm-r { animation: ed-wave .42s 1.55s ease-in-out 6 alternate both; }
+  .ed .hero-mattie { animation: ed-pop .42s .32s var(--ease-spring) both; }
+  .ed .hero-mattie .m-arm-r { animation: ed-wave .42s .8s ease-in-out 6 alternate both; }
   @keyframes ed-pop { from { opacity: 0; transform: translateY(34px) scale(.6); } to { opacity: 1; transform: none; } }
   @keyframes ed-wave { from { transform: rotate(0deg); } to { transform: rotate(-24deg); } }
   /* and waves again when the map is hovered */

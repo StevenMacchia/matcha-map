@@ -29,10 +29,20 @@ body{font-family:"M PLUS Rounded 1c",ui-rounded,Arial,sans-serif;color:#4B3426;f
 .dots{position:absolute;inset:18px;border:4px dotted rgba(75,52,38,.3);border-radius:36px}`;
 const WAVE = `<svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0 0H1200V12Q1170 36 1140 12T1080 12T1020 12T960 12T900 12T840 12T780 12T720 12T660 12T600 12T540 12T480 12T420 12T360 12T300 12T240 12T180 12T120 12T60 12T0 12Z" fill="#DDEDCB"/></svg>`;
 
+// The strip under the line (design round 2026-12-13, D6): a corner of the map in the cream band, faint roads with five drawn pins on
+// them, as the map draws them: today's pop-up as a pink ticket, two peach pop-up cards with their day, two shops as small beads.
+const pinCard = (x, y, edge, tag, tagFill, tagInk) => `<g transform="translate(${x} ${y})"><rect x="-34" y="-34" width="68" height="68" rx="20" fill="#FFFDF7" stroke="${edge}" stroke-width="5"/>` +
+  `<svg x="-26" y="-26" width="52" height="52" viewBox="0 0 64 64"><use href="#m-base"/></svg><path d="M-9 34 0 46 9 34" fill="#FFFDF7" stroke="${edge}" stroke-width="5" stroke-linejoin="round"/>` +
+  `<rect x="-38" y="-58" width="76" height="30" rx="15" fill="${tagFill}" stroke="${edge}" stroke-width="3"/><text x="0" y="-36.5" text-anchor="middle" font-size="19" font-weight="800" fill="${tagInk}">${tag}</text></g>`;
+const bead = (x, y) => `<g transform="translate(${x} ${y})"><circle r="11" fill="#E6F2DC" stroke="#6E9A5E" stroke-width="3.5"/><circle cx="7" cy="-7" r="3.5" fill="#6E9A5E"/></g>`;
+export const PIN_STRIP = `<svg class="strip roads" viewBox="0 0 600 190" aria-hidden="true">` +
+  `<g fill="none" stroke="#EFE4CC" stroke-linecap="round"><path d="M30 152C140 124 230 166 340 130S500 78 580 96" stroke-width="18"/><path d="M100 6C124 60 158 112 150 182" stroke-width="12"/><path d="M432 8C424 70 466 124 500 182" stroke-width="12"/><path d="M40 58C180 68 300 42 572 36" stroke-width="8" stroke="#F3EBD8"/></g></svg><svg class="strip" viewBox="0 0 600 190" aria-hidden="true">` +
+  bead(232, 152) + bead(388, 112) + pinCard(108, 108, "#C98A5E", "Sat", "#FFFDF7", "#4B3426") + pinCard(498, 112, "#C98A5E", "Sun", "#FFFDF7", "#4B3426") + pinCard(312, 82, "#D98CA2", "Today", "#F6B7C7", "#4B3426") + `</svg>`;
 export function baseHtml(root = ROOT) {
-  return `${HEAD}<style>${BASE_CSS}</style></head><body>${defsOf(root)}<div class="band"></div>${WAVE}
+  return `${HEAD}<style>${BASE_CSS}
+.strip{position:absolute;left:560px;top:418px;width:600px;height:190px}</style></head><body>${defsOf(root)}<div class="band"></div>${WAVE}
 <svg class="m" viewBox="0 0 64 64"><use href="#m-whisk"/></svg>
-<div class="t"><h1>Matcha Map</h1><p>Every matcha pop-up, one map</p></div><div class="dots"></div></body></html>`;
+<div class="t"><h1>Matcha Map</h1><p>Every matcha pop-up, one map</p></div>${PIN_STRIP}<div class="dots"></div></body></html>`;
 }
 
 // A city card: a small tag ("This weekend"), the city, one line. Long city names shrink to fit.

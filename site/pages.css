@@ -53,3 +53,68 @@ html.pg, html.pg body.pg { height: auto; min-height: 100%; overflow: visible; di
 .pg-faq p { margin: 8px 0 0; line-height: 1.5; }
 .pg-report { margin-top: 18px; padding: 14px 16px; border: 2px dashed var(--line); border-radius: var(--r); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 @media (max-width: 640px) { .pg-cards { grid-template-columns: 1fr; } }
+/* ---- One product (design round 2026-12-13, D1 to D4): the map's own chrome on every static page. The two shadows are the shell's
+   --e1 (resting) and --e2 (floating); shell.css is not loaded here, so the same values sit in --pg-e1 / --pg-e2 as fallbacks. ---- */
+:root { --pg-e1: 0 1px 2px rgba(59,46,39,.08), 0 3px 10px rgba(59,46,39,.09); --pg-e2: 0 2px 6px rgba(59,46,39,.08), 0 12px 32px rgba(59,46,39,.16); }
+:root[data-theme="dark"] { --pg-e1: 0 1px 2px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.25); --pg-e2: 0 2px 6px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.45); }
+/* the top bar: Mattie in his disc, the rounded wordmark in deep green, one green pill (as the map's header) */
+.pg-home { gap: 10px; font-size: var(--t4, 20px); color: var(--deep); letter-spacing: -.01em; }
+.pg-mark { width: 44px; height: 44px; padding: 4px; box-sizing: border-box; border-radius: 50%; background: var(--panel); box-shadow: var(--e1, var(--pg-e1)); }
+.pg-map { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1.5px solid var(--deep); background: var(--accent); color: var(--accent-ink); font-weight: 800; white-space: nowrap; }
+.pg-map:hover { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+/* buttons are pills: quiet ones outlined, the primary one green with a deep ring */
+.pg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-width: 1.5px; }
+.pg-btn.pri { border-color: var(--deep); }
+.pg-btn.pri:hover { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+@media (max-width: 420px) { .pg-top { padding: 12px 14px; } .pg-home { font-size: 18px; gap: 8px; } .pg-map { padding: 0 14px; font-size: 14px; } }
+
+/* D1, the pop-up page (/e/<id>/): the bar, the trail and what follows the card share the card's 1100 px frame. Only the page's own
+   containers and the card's outer grid are named here (.pg-card, .mm-page and its grid areas from cards.css), so the card's inner
+   markup can change under it. */
+body:has(> .pg-card) > .pg-top { max-width: 1100px; }
+.pg-card > .mm-card { border-radius: 26px; border-width: 1px; box-shadow: var(--e1, var(--pg-e1)); }
+@media (min-width: 900px) {
+  /* the picture stays in view while the right column runs on: verdict and actions, then what follows (Where we saw it, About) */
+  .pg-card > .mm-card.mm-page { grid-template-areas: "media top" "media main" "media more"; grid-template-rows: auto auto 1fr; align-items: start; }
+  .pg-card > .mm-page > .mm-media { position: sticky; top: 16px; align-self: start; }
+  .pg-card > .pg-evmore { max-width: none; margin: 12px 0 0; padding: 0 24px; }
+  .pg-card > .pg-evmore > * { max-width: 66ch; }
+}
+
+/* D2, the brand page (/brand/<handle>/): a hero card like the brand card in the app (a tinted band with the picture or the initial,
+   the name centred), then the dates as rows, the whole row the link. */
+.pg-bh { background: var(--panel); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--e1, var(--pg-e1)); padding: 0 16px 18px; margin: 4px 0 8px; text-align: center; overflow: hidden; }
+.pg-bband { display: grid; place-items: center; height: 104px; margin: 0 -16px 0; background-color: var(--foam); background-image: var(--pat); }
+.pg-bband.pg-bt1 { background-color: #FCE8EE; } .pg-bband.pg-bt2 { background-color: #FBEBDD; }
+:root[data-theme="dark"] .pg-bband.pg-bt1 { background-color: #33282C; } :root[data-theme="dark"] .pg-bband.pg-bt2 { background-color: #352D24; }
+.pg-bav { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-top: 52px; border-radius: 50%; overflow: hidden; background: var(--panel); border: 3px solid var(--mo, #4B3426); box-shadow: 0 4px 0 var(--mo, #4B3426); font-size: 40px; font-weight: 800; color: var(--deep); }
+:root[data-theme="dark"] .pg-bav { border-color: #DCEBC9; box-shadow: 0 4px 0 #0E150F; }
+.pg-bav img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #fff; }
+.pg-bh h1 { margin: 58px 0 6px; overflow-wrap: anywhere; }
+.pg-bh .pg-lead { font-size: var(--t2, 15px); font-weight: 700; color: var(--muted); max-width: 34em; margin: 0 auto 12px; line-height: 1.45; }
+.pg-blinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.pg-blinks a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--pill); border: 1px solid var(--line); background: var(--canvas); color: var(--ink); font-weight: 700; font-size: var(--t1, 13px); text-decoration: none; overflow-wrap: anywhere; }
+.pg-blinks a:hover { border-color: var(--edge); }
+.pg-bgo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 16px; margin: 0; }
+.pg-bgo a:not(.pg-btn) { font-weight: 700; color: var(--deep); padding: 10px 2px; }
+.pg-bempty { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 18px 0 4px; text-align: center; }
+.pg-bempty svg { width: 64px; height: 64px; }
+/* the dates as rows (the app's list row: picture, day line, name, place); the page link covers the row, the post link sits above it */
+.pg-row { position: relative; display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--e1, var(--pg-e1)); transition: border-color .15s ease; }
+.pg-row:hover { border-color: var(--accent); }
+.pg-row > :not(.pg-th) { grid-column: -2 / -1; }
+.pg-row:not(:has(> .pg-th)) { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
+.pg-row > .pg-th { grid-column: 1; grid-row: 1 / span 6; }
+.pg-th { position: relative; width: 68px; height: 68px; border-radius: 16px; overflow: hidden; background: var(--foam); }
+.pg-th img, .pg-th svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pg-th svg { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+.pg-row h3 { font-size: var(--t3, 17px); line-height: 1.25; margin: 0 0 2px; overflow-wrap: anywhere; }
+.pg-row .pg-when { order: -1; font-size: var(--t1, 13px); color: var(--deep); }
+.pg-row .pg-where, .pg-row .pg-menu { font-size: var(--t1, 13px); color: var(--muted); }
+.pg-row .pg-links { margin-top: 4px !important; font-size: var(--t1, 13px); gap: 4px 12px; }
+.pg-row .pg-links a:first-child { color: var(--muted); text-decoration: none; font-weight: 700; }
+.pg-row .pg-links a:first-child::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.pg-row .pg-links a:not(:first-child), .pg-row h3 a { position: relative; z-index: 1; font-weight: 700; }
+.pg-row:has(.pg-links a:first-child:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.pg-row .pg-links a:first-child:focus-visible { outline: none; }
+@media (min-width: 640px) { .pg-bh { padding: 0 28px 24px; } .pg-bband { margin: 0 -28px; height: 120px; } .pg-bav { margin-top: 68px; } }
