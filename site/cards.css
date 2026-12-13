@@ -246,8 +246,9 @@ html.rm .mm-row:is(button, a):hover, html.rm .mm-row:is(button, a).hl, html.rm .
 .mm-avatar-row .mm-initial { font-size: 22px; }
 
 /* ---- dark: stickers keep their cream faces ---- */
-:root[data-theme="dark"] .mm-chip { --mm-cs: #86B077; border-color: var(--mm-cs); box-shadow: 0 2px 0 var(--mm-cs); }
-:root[data-theme="dark"] .mm-chip.mm-t1 { --mm-cs: #D79BAE; } :root[data-theme="dark"] .mm-chip.mm-t2 { --mm-cs: #D4A07A; }
+/* the stickers are one system in both themes: a pastel face, one ink line and the same ink's hard drop. In dark the ink is the
+   night ink (--mm-stk) instead of a tone-coloured edge per chip, which read as three glowing pills rather than stickers. */
+:root[data-theme="dark"] .mm-chip, :root[data-theme="dark"] .mm-sheet .mm-chip, :root[data-theme="dark"] .mm-compact .mm-chip { border-color: var(--mm-stk); box-shadow: 0 2px 0 var(--mm-stk); }
 :root[data-theme="dark"] .mm-chip.mm-t0 { background: #DCEBC9; } :root[data-theme="dark"] .mm-chip.mm-t1 { background: #F6CFDA; } :root[data-theme="dark"] .mm-chip.mm-t2 { background: #F4D6BC; }
 :root[data-theme="dark"] .mm-hero-photo { border-color: #2B3D2F; }
 
