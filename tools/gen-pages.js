@@ -1212,10 +1212,10 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
       const shared = [allNoPlace ? "Place not posted yet" : "", allUnsure ? "Date not confirmed" : ""].filter(Boolean).join(" \u00b7 ");
       const generic = (t, br) => { const n = norm(t || ""); return !n || n === norm(br) || n === norm(`${br} pop-up`) || n === norm(`${br} pop up`); };
       const rows = pr.map(({ x, tz, noPlace, unsure }) => {
-        const e = x.e, time = ` \u00b7 ${timeText(e, tz)}`; // the day keeps the brand beside it (the anchor text event pages are linked by); past 120 days it opens the map instead
+        const e = x.e, time = timeText(e, tz); // the day keeps the brand beside it (the anchor text event pages are linked by); past 120 days it opens the map instead
         const kept = keepsEventPage(e, nowMs), link = eventLink(e);
         const sub = [generic(e.title, x.brand) ? "" : e.title, noPlace ? (allNoPlace ? "" : "Place not posted yet") : e.venue, unsure && !allUnsure ? "Date not confirmed" : ""].filter(Boolean).join(" \u00b7 ");
-        return `<li class="pg-prow"><div class="pg-pm"><p class="pg-pd">${kept ? eventPageLink(e, x.brand, tz) : `<a href="/?event=${encodeURIComponent(e.id)}">${esc(`${x.brand}, ${shortDayOf(e, tz)}`)}</a>`}${esc(time)}</p>${sub ? `<p class="pg-psub">${esc(sub)}</p>` : ""}</div>${link ? `<a class="pg-ppost" href="${esc(link)}" rel="noopener">See the post</a>` : ""}</li>`;
+        return `<li class="pg-prow"><div class="pg-pm"><p class="pg-pd">${kept ? eventPageLink(e, x.brand, tz) : `<a href="/?event=${encodeURIComponent(e.id)}">${esc(`${x.brand}, ${shortDayOf(e, tz)}`)}</a>`} <span class="pg-pt">${esc(time)}</span></p>${sub ? `<p class="pg-psub">${esc(sub)}</p>` : ""}</div>${link ? `<a class="pg-ppost" href="${esc(link)}" rel="noopener">See the post</a>` : ""}</li>`;
       }).join("\n");
       body += `<section><h2>Past pop-ups kept on file</h2>\n${shared ? `<p class="pg-pnote">${esc(shared)}</p>\n` : ""}<ul class="pg-list pg-plist">\n${rows}\n</ul></section>\n`;
     }

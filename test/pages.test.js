@@ -301,7 +301,7 @@ test("brand pages: sources and named watch-list accounts, past events kept, no h
   assert.match(b, /Past pop-ups kept on file/);
   assert.match(b, /Old one/);
   // design wave 2, finding 32: a past pop-up is one date row (day and time, its own title, the post), not a card
-  assert.match(b, /<li class="pg-prow"><div class="pg-pm"><p class="pg-pd">(<a href="\/e\/[^"]+\/">)?Moonbee, Thu Oct 1(<\/a>)? · [^<]+<\/p><p class="pg-psub">Old one/);
+  assert.match(b, /<li class="pg-prow"><div class="pg-pm"><p class="pg-pd">(<a href="\/e\/[^"]+\/">)?Moonbee, Thu Oct 1(<\/a>)? <span class="pg-pt">[^<]+<\/span><\/p><p class="pg-psub">Old one/);
   assert.doesNotMatch(b.slice(b.indexOf("Past pop-ups kept on file")), /class="pg-ev/);
   assert.match(b, /href="\/\?brand=moonbeematcha"/);
   assert.ok(page(out, "brand/namedacct/index.html"));
