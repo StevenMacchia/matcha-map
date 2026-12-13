@@ -3758,6 +3758,21 @@
     alertsTick();
   }
 
-  // Exposed for tests only.
-  window.__matcha = { v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
+  // The open card's box in viewport px, or null with no card open (design wave 2, finding 34; pins.js fades the pop-up pins
+  // under it). Desktop: the MapLibre popup's rect. Phone: the sheet at its resting snap (peek or full), not mid-slide.
+  function popRect() {
+    if (!openKey) return null;
+    if (popup) {
+      var pe = popup.getElement();
+      if (!pe || !pe.isConnected) return null;
+      var r = pe.getBoundingClientRect();
+      return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height };
+    }
+    var sh = $("sheet");
+    if (!sh || sh.hidden || !sh.parentNode) return null;
+    var pr = sh.parentNode.getBoundingClientRect(), top = sheetRestTop(sh), sr = sh.getBoundingClientRect();
+    return { top: top, right: sr.right, bottom: pr.bottom, left: sr.left, width: sr.width, height: Math.max(0, pr.bottom - top) };
+  }
+  // Exposed for tests, and popRect for pins.js.
+  window.__matcha = { popRect: popRect, v2: V2, cityLabelNames: cityLabelNames, ntStats: function () { return ntStats; }, ntPlaces: function () { return Object.keys(live).filter(function (k) { return live[k].nt && ntG[k]; }).map(function (k) { return { key: k, lls: ntG[k].keys.map(function (q) { return items[q] ? lngLat(items[q].ll) : null; }).filter(Boolean) }; }); }, tierZoom: function () { return tierCache ? tierCache.z : null; }, state: state, shopsOn: function () { return shopsOn; }, servesOn: function () { return servesOn; }, shopsWords: shopsWords, matchesChip: matchesChip, whenText: whenText, get map() { return map; }, live: live };
 })();
