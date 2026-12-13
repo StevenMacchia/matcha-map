@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Notcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0436dea63c40@matchamap-cu7.pages.dev
+DTSTAMP:20261213T184408Z
+LAST-MODIFIED:20261213T184408Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Notcha Matcha pop-up
+LOCATION:Atlanta\, GA
+DESCRIPTION:Happy Sunday! All love and onward.\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/0436d
+ ea63c40/
+URL:https://matchamap.app/e/0436dea63c40/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

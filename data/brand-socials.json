@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-13T13:29:40.257Z",
+ "updated": "2026-12-13T17:49:02.790Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -1893,12 +1893,12 @@
     "instagram": {
      "value": "centralmatcha",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     },
     "website": {
      "value": "http://centralmatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -3522,25 +3522,34 @@
      "value": "elsewhere.jst",
      "from": "https://ma.to/venue/elsewhere.jst",
      "checked": "2026-12-13"
+    },
+    "website": {
+     "value": "http://elsewherejst.com",
+     "from": "graph:website",
+     "checked": "2026-12-13"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-13",
      "where": [
-      "no page to read"
+      "http://elsewherejst.com 403"
      ]
     },
     "luma": {
      "checked": "2026-12-13",
      "where": [
-      "no page to read"
+      "http://elsewherejst.com 403"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/elsewhere.jst": {
      "status": 200,
+     "checked": "2026-12-13"
+    },
+    "http://elsewherejst.com": {
+     "status": 403,
      "checked": "2026-12-13"
     }
    }
@@ -4538,24 +4547,38 @@
      "value": "goodmeasurenp",
      "from": "https://ma.to/venue/goodmeasurenp",
      "checked": "2026-12-13"
+    },
+    "website": {
+     "value": "https://www.goodmeasurenp.com",
+     "from": "graph:website",
+     "checked": "2026-12-13"
+    },
+    "tiktok": {
+     "value": "goodmeasurenp",
+     "from": "https://www.goodmeasurenp.com",
+     "checked": "2026-12-13"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2026-12-13",
      "where": [
-      "no page to read"
+      "https://www.goodmeasurenp.com 200"
      ]
     },
     "luma": {
      "checked": "2026-12-13",
      "where": [
-      "no page to read"
+      "https://www.goodmeasurenp.com 200"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/goodmeasurenp": {
+     "status": 200,
+     "checked": "2026-12-13"
+    },
+    "https://www.goodmeasurenp.com": {
      "status": 200,
      "checked": "2026-12-13"
     }
@@ -5571,12 +5594,12 @@
     "instagram": {
      "value": "adagioteas",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     },
     "website": {
      "value": "http://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -6681,6 +6704,56 @@
    }
   },
   {
+   "id": "ig:heysismatcha",
+   "brand": "Hey Sis Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "heysismatcha",
+     "from": "graph:username",
+     "checked": "2026-12-13"
+    },
+    "website": {
+     "value": "https://heysismatcha.vercel.app",
+     "from": "graph:website",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "https://heysismatcha.vercel.app 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "https://heysismatcha.vercel.app 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-13",
+     "where": [
+      "https://ma.to/venue/heysismatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/heysismatcha": {
+     "status": 404,
+     "checked": "2026-12-13"
+    },
+    "https://heysismatcha.vercel.app": {
+     "status": 200,
+     "checked": "2026-12-13"
+    }
+   }
+  },
+  {
    "id": "ig:hokoristl",
    "brand": "Hokori Bakery",
    "source_id": null,
@@ -6928,7 +7001,7 @@
   },
   {
    "id": "ig:junbimountainview",
-   "brand": "junbimountainview",
+   "brand": "junbi - mountain view",
    "source_id": null,
    "city": "Mountain View",
    "state": "CA",
@@ -6936,21 +7009,40 @@
    "channels": {
     "instagram": {
      "value": "junbimountainview",
-     "from": "data/watchlist.json",
+     "from": "https://junbimtv.carrd.co",
+     "checked": "2026-12-13"
+    },
+    "link_in_bio": {
+     "value": "https://junbimtv.carrd.co",
+     "from": "https://junbimtv.carrd.co",
+     "checked": "2026-12-13"
+    },
+    "luma": {
+     "value": "https://luma.com/junbi-mtv",
+     "from": "https://luma.com/junbi-mtv",
+     "checked": "2026-12-13",
+     "ics": "https://api.lu.ma/ics/get?entity=calendar&id=cal-qqO4nnDpYKE2en6"
+    },
+    "tiktok": {
+     "value": "junbimountainview",
+     "from": "https://luma.com/junbi-mtv",
      "checked": "2026-12-13"
     }
    },
+   "also": [
+    {
+     "channel": "link_in_bio",
+     "value": "https://linktr.ee/junbimtv",
+     "from": "https://junbimtv.carrd.co",
+     "checked": "2026-12-13"
+    }
+   ],
    "misses": {
     "eventbrite": {
      "checked": "2026-12-13",
      "where": [
-      "no page to read"
-     ]
-    },
-    "luma": {
-     "checked": "2026-12-13",
-     "where": [
-      "no page to read"
+      "https://junbimtv.carrd.co 200",
+      "https://luma.com/junbi-mtv 200"
      ]
     },
     "mato": {
@@ -6960,9 +7052,26 @@
      ]
     }
    },
+   "leads": [
+    {
+     "kind": "luma_page",
+     "url": "https://luma.com/junbi-mtv",
+     "from": "https://junbimtv.carrd.co",
+     "checked": "2026-12-13",
+     "result": "calendar https://luma.com/junbi-mtv"
+    }
+   ],
    "read": {
     "https://ma.to/venue/junbimountainview": {
      "status": 404,
+     "checked": "2026-12-13"
+    },
+    "https://junbimtv.carrd.co": {
+     "status": 200,
+     "checked": "2026-12-13"
+    },
+    "https://luma.com/junbi-mtv": {
+     "status": 200,
      "checked": "2026-12-13"
     }
    }
@@ -7459,6 +7568,55 @@
     "https://ma.to/venue/littlehauscafe": {
      "status": 404,
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:loboscoffeeroasters",
+   "brand": "Lobos Coffee Roasters",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "loboscoffeeroasters",
+     "from": "https://ma.to/venue/loboscoffeeroasters",
+     "checked": "2026-12-13"
+    },
+    "website": {
+     "value": "http://www.loboscoffeeroasters.com",
+     "from": "graph:website",
+     "checked": "2026-12-13"
+    },
+    "mato": {
+     "value": "loboscoffeeroasters",
+     "from": "https://ma.to/venue/loboscoffeeroasters",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "http://www.loboscoffeeroasters.com 0"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "http://www.loboscoffeeroasters.com 0"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/loboscoffeeroasters": {
+     "status": 200,
+     "checked": "2026-12-13"
+    },
+    "http://www.loboscoffeeroasters.com": {
+     "status": 0,
+     "checked": "2026-12-13"
     }
    }
   },
@@ -8110,7 +8268,7 @@
     "website": {
      "value": "https://www.mitchiematcha.com",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     },
     "mato": {
      "value": "mitchie_matcha",
@@ -8825,7 +8983,7 @@
     "instagram": {
      "value": "resident.cha",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -8866,12 +9024,12 @@
     "instagram": {
      "value": "rootedmatchava",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/rootedmatchava",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -8971,7 +9129,7 @@
     "website": {
      "value": "http://www.saintmatchacafe.com",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -9111,7 +9269,7 @@
     "website": {
      "value": "http://salusalo.webflow.io",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -9496,7 +9654,7 @@
     "instagram": {
      "value": "swirlymatcha",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -9587,7 +9745,7 @@
     "instagram": {
      "value": "thematchamode",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -11909,22 +12067,34 @@
      "checked": "2026-12-12"
     },
     "website": {
-     "value": "https://app.cowlendar.com",
+     "value": "https://llsc.club",
      "from": "graph:website",
+     "checked": "2026-12-13"
+    },
+    "tiktok": {
+     "value": "littlelions_socialclub",
+     "from": "https://llsc.club",
+     "checked": "2026-12-13"
+    },
+    "newsletter": {
+     "value": "https://camberplaces.substack.com",
+     "from": "https://llsc.club",
      "checked": "2026-12-13"
     }
    },
    "misses": {
     "eventbrite": {
-     "checked": "2026-12-12",
+     "checked": "2026-12-13",
      "where": [
-      "https://app.cowlendar.com 404"
+      "https://app.cowlendar.com 404",
+      "https://llsc.club 200"
      ]
     },
     "luma": {
-     "checked": "2026-12-12",
+     "checked": "2026-12-13",
      "where": [
-      "https://app.cowlendar.com 404"
+      "https://app.cowlendar.com 404",
+      "https://llsc.club 200"
      ]
     }
    },
@@ -11936,6 +12106,10 @@
     "https://app.cowlendar.com": {
      "status": 404,
      "checked": "2026-12-12"
+    },
+    "https://llsc.club": {
+     "status": 200,
+     "checked": "2026-12-13"
     }
    }
   },
@@ -14009,7 +14183,7 @@
     "website": {
      "value": "https://www.jiarencafe.com",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     },
     "mato": {
      "value": "moodymatcharitual",
@@ -14859,6 +15033,55 @@
    }
   },
   {
+   "id": "odo-nyc",
+   "brand": "Odo",
+   "source_id": "odo-nyc",
+   "city": "New York",
+   "state": "NY",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "odo.nyc",
+     "from": "https://ma.to/venue/odo.nyc",
+     "checked": "2026-12-13"
+    },
+    "website": {
+     "value": "https://www.odo.nyc",
+     "from": "graph:website",
+     "checked": "2026-12-13"
+    },
+    "mato": {
+     "value": "odo.nyc",
+     "from": "https://ma.to/venue/odo.nyc",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "https://www.odo.nyc 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "https://www.odo.nyc 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/odo.nyc": {
+     "status": 200,
+     "checked": "2026-12-13"
+    },
+    "https://www.odo.nyc": {
+     "status": 200,
+     "checked": "2026-12-13"
+    }
+   }
+  },
+  {
    "id": "ondo-matcha",
    "brand": "ONDO Matcha",
    "source_id": "ondo-matcha",
@@ -15372,6 +15595,55 @@
    }
   },
   {
+   "id": "potteryforthepeopleoc",
+   "brand": "Pottery for the People",
+   "source_id": "potteryforthepeopleoc",
+   "city": "Dallas",
+   "state": "TX",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "potteryforthepeopleoc",
+     "from": "https://ma.to/venue/potteryforthepeopleoc",
+     "checked": "2026-12-13"
+    },
+    "website": {
+     "value": "http://www.potteryforthepeopleoc.com",
+     "from": "graph:website",
+     "checked": "2026-12-13"
+    },
+    "mato": {
+     "value": "potteryforthepeopleoc",
+     "from": "https://ma.to/venue/potteryforthepeopleoc",
+     "checked": "2026-12-13"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-13",
+     "where": [
+      "http://www.potteryforthepeopleoc.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-13",
+     "where": [
+      "http://www.potteryforthepeopleoc.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/potteryforthepeopleoc": {
+     "status": 200,
+     "checked": "2026-12-13"
+    },
+    "http://www.potteryforthepeopleoc.com": {
+     "status": 200,
+     "checked": "2026-12-13"
+    }
+   }
+  },
+  {
    "id": "project-latte",
    "brand": "Project Latte",
    "source_id": "project-latte",
@@ -15545,7 +15817,7 @@
     "instagram": {
      "value": "readtalltales",
      "from": "graph:username",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     },
     "mato": {
      "value": "readtalltales",
@@ -15555,7 +15827,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/readtalltales",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -16146,7 +16418,7 @@
     "website": {
      "value": "http://seasonscoffeeroasters.com",
      "from": "graph:website",
-     "checked": "2026-12-12"
+     "checked": "2026-12-13"
     }
    },
    "misses": {
@@ -18913,5 +19185,5 @@
    }
   }
  ],
- "read_at": "2026-12-13T13:29:40.257Z"
+ "read_at": "2026-12-13T17:49:02.790Z"
 }
