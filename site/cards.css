@@ -498,3 +498,10 @@ html.rm .mm-dock .mm-act:active { transform: none; }
 .pg-evmore h2 { font-size: 20px; margin: 24px 0 8px; }
 .pg-evmore p { line-height: 1.55; margin: 0 0 8px; max-width: 66ch; }
 .pg-evmore .pg-list li { margin: 0 0 6px; }
+
+/* 7 (design audit 3): a folded weekly repeat (.mm-grp): "Sundays · next Dec 13" in the day line, the place cut before "until Mar 7" */
+.mm-grp .mm-rp { display: flex; align-items: baseline; gap: 0 6px; min-width: 0; }
+.mm-grp .mm-rp > .mm-kind { flex: none; margin-right: 0; }
+.mm-rpv { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mm-runtil { flex: none; white-space: nowrap; }
+.mm-rpv:not(:empty) + .mm-runtil::before { content: "· "; }

@@ -133,10 +133,32 @@ export function seriesWords(series) {
   if (starts.length === 1) return DAYS[starts[0]] + " to " + DAYS[(starts[0] + days.length - 1) % 7];
   return days.map((d) => DAYS[d]).join(", ");
 }
-// "until Jan 4" from series.until, or "".
+// "until Jan 4" from series.until ("YYYY-MM-DD", or a full ISO time whose date part is read as written), or "".
 export function seriesUntil(series) {
-  const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(String((series && series.until) || ""));
+  const m = /^(\d{4})-(\d\d)-(\d\d)(?:$|T)/.exec(String((series && series.until) || ""));
   return m && +m[2] >= 1 && +m[2] <= 12 ? `until ${MONTHS[+m[2] - 1]} ${+m[3]}` : "";
+}
+// 7 (design audit 3): a weekly repeat the list folds into one item (app.js, lane F: it.series = { every: "Sun", step: 7,
+// until: ISO, dates: [ISO...] }, for dates with no series id of their own). The row's day line says the rhythm and the next
+// date ("Sundays · next Dec 13"); the place line ends with "until Mar 7". Anything malformed is no group: a plain row.
+const DAY_IX = (w) => { const k = String(w == null ? "" : w).trim().slice(0, 3).toLowerCase(); const i = DAYS.findIndex((d) => d.toLowerCase() === k); return i >= 0 ? i : Number.isInteger(w) && w >= 0 && w <= 6 ? w : -1; };
+export function seriesGroup(g, e) {
+  if (!g || typeof g !== "object" || Array.isArray(g)) return null;
+  const step = Number.isInteger(g.step) && g.step > 0 ? g.step : 7;
+  const dates = Array.isArray(g.dates) ? g.dates.filter((d) => typeof d === "string" && parts(d)) : [];
+  if (dates.length < 2 && !seriesUntil(g)) return null;
+  let wd = DAY_IX(g.every);
+  if (wd < 0) { const s = parts(e && e.start); if (s) wd = new Date(Date.UTC(s.y, s.mo - 1, s.d)).getUTCDay(); }
+  const rule = wd < 0 ? (step === 7 ? "Weekly" : step === 14 ? "Every two weeks" : "") : step === 7 ? DAYS_LONG[wd] + "s" : step === 14 ? "Every other " + DAYS[wd] : "";
+  if (!rule) return null;
+  return { rule, until: seriesUntil(g), n: dates.length };
+}
+// "next Dec 13" for the group's leading date, or the near words (today, tomorrow, open now) when they are shorter.
+function groupNext(v, e) {
+  if (v.kind === "now") return "open now";
+  if (v.kind === "today" || v.kind === "tomorrow") return v.kind;
+  const s = parts(e.start);
+  return s ? "next " + MONTHS[s.mo - 1] + " " + s.d : v.day;
 }
 
 // ---- place and distance --------------------------------------------------------------------------------------
@@ -615,14 +637,20 @@ function rowVenue(e, ctx, name) {
 }
 // ctx.series (a number, the dates it stands for): the row stands for the event's whole series (the list with no date
 // filter): "<rule> at <venue> · until <Mon D>" under the name and a "series" word in the day line; it opens this date.
+// ctx.group (or an object in ctx.series): a folded weekly repeat, { every, step, until, dates } (seriesGroup above): the day
+// line reads "Sundays · next Dec 13" and the place line ends "until Mar 7"; it opens this date. Absent or malformed: a plain row.
 export function rowHtml(e, ctx = {}) {
   e = e || {};
   const id = safeId(e.id), b = brandOf(e, ctx), name = nameOf(e, b), v = verdict(e, { ...ctx, here: null });
   const dist = distanceText(e, ctx), approx = isApprox(e);
-  const rule = ctx.series ? seriesWords(e.series) : "";
+  // a folded weekly repeat (7, design audit 3) first; then a series by id (ctx.series, a count); else one date
+  const grp = !ctx.mini ? seriesGroup(ctx.group || (ctx.series && typeof ctx.series === "object" ? ctx.series : null), e) : null;
+  const rule = !grp && typeof ctx.series === "number" && ctx.series > 0 ? seriesWords(e.series) : "";
   const venue = rowVenue(e, ctx, name), city = cityOf(e, ctx);
   const at = approx ? "Near " + (city || "town") : venue || city;
-  const place = rule ? join([rule + (at ? (approx ? ", " + at.toLowerCase() : " at " + at) : ""), seriesUntil(e.series)]) : approx ? "Near " + (city || "town") : join([venue, sameWords(venue, city, true) ? "" : city]);
+  const here = approx ? "Near " + (city || "town") : join([venue, sameWords(venue, city, true) ? "" : city]);
+  const place = rule ? join([rule + (at ? (approx ? ", " + at.toLowerCase() : " at " + at) : ""), seriesUntil(e.series)]) : here;
+  const dayText = grp ? join([grp.rule, groupNext(v, e)]) : join([v.day, v.time], " ");
   const menu = (Array.isArray(e.menu) ? e.menu : []).slice(0, 3);
   const kind = KIND[e.kind] && e.kind !== "popup" ? `<span class="mm-kind">${esc(KIND[e.kind])}</span>` : "";
   // a projected series date (read from the rule, not posted on its own) keeps its "likely" dot on the expanded rows
@@ -631,11 +659,13 @@ export function rowHtml(e, ctx = {}) {
     projected ? `<span class="mm-dot mm-conf-likely" title="${esc(CONFIDENCE.likely[1])}"></span>` : "";
   // three lines (C8): the day with the distance at its end, the name, then the kind word and the place on one cut line
   const inner = thumbHtml(e, ctx, name) +
-    `<span class="mm-rt"><span class="mm-rv"><span class="mm-rvt">${esc(join([v.day, v.time], " "))}</span>${rule ? `<span class="mm-rser">Series</span>` : ""}${dist ? `<span class="mm-rd">${esc(dist)}</span>` : ""}</span>` +
+    `<span class="mm-rt"><span class="mm-rv"><span class="mm-rvt">${esc(dayText)}</span>${rule ? `<span class="mm-rser">Series</span>` : ""}${dist ? `<span class="mm-rd">${esc(dist)}</span>` : ""}</span>` +
     `<span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}</span>` +
-    (place || kind ? `<span class="mm-rp">${kind}${esc(place)}</span>` : "") +
+    // a folded repeat: the place may be cut, "until Mar 7" never is
+    (grp && grp.until ? `<span class="mm-rp">${kind}<span class="mm-rpv">${esc(place)}</span><span class="mm-runtil">${esc(grp.until)}</span></span>` :
+      place || kind ? `<span class="mm-rp">${kind}${esc(place)}</span>` : "") +
     (menu.length && !ctx.mini ? `<span class="mm-rm">${menu.map((m) => `<span>${esc(titleCase(cut(m, 24)))}</span>`).join("")}</span>` : "") + `</span>`;
-  const cls = `mm-row${ctx.mini ? " mm-mini" : ""}${rule ? " mm-series" : ""} mm-v-${v.kind}`;
+  const cls = `mm-row${ctx.mini ? " mm-mini" : ""}${rule ? " mm-series" : ""}${grp ? " mm-grp" : ""} mm-v-${v.kind}`;
   if (ctx.rowTag === "a") {
     const href = id ? (typeof ctx.eventHref === "function" ? ctx.eventHref(id) : "?event=" + id) : "#";
     return `<a class="${cls}" href="${esc(href)}"${id ? ` data-event="${id}" data-id="${id}"` : ""}>${inner}</a>`;

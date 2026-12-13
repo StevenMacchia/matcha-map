@@ -72,6 +72,15 @@
   const main = document.getElementById("demo");
   const sec = (title, cls) => { const s = document.createElement("section"); s.className = "demo-sec"; s.innerHTML = `<h2>${title}</h2>`; const box = document.createElement("div"); box.className = cls; s.appendChild(box); main.appendChild(s); return box; };
   if (!only || only === "rows") { const box = sec("List rows", "demo-rows"); list.forEach((e) => box.appendChild(renderRow(e, ctx))); }
+  // 7 (design audit 3): a weekly repeat folded into one row. A fixture until app.js (lane F) sets it.series = { every, step, until, dates }.
+  if (!only || only === "rows" || only === "series") {
+    const box = sec("Folded weekly repeat (fixture)", "demo-rows");
+    const plus = (iso, days) => { const m = /^(\d{4})-(\d\d)-(\d\d)(.*)$/.exec(iso); const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + days)); return d.toISOString().slice(0, 10) + m[4]; };
+    events.filter((e) => e.start && e.status !== "past").slice(0, 2).forEach((e) => {
+      const dates = Array.from({ length: 10 }, (_, i) => plus(e.start, i * 7));
+      box.appendChild(renderRow(e, { ...ctx, group: { every: "", step: 7, until: dates[9], dates } }));
+    });
+  }
   if (!only || only === "cards") { const box = sec("Cards (sheet and popup)", "demo-cards"); list.forEach((e) => box.appendChild(renderCard(e, ctx))); }
   if (!only || only === "page") {
     const box = sec("Page view (/e/&lt;id&gt;/) and brand card", "demo-pair");

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { seriesWords, seriesUntil, rowHtml, cardHtml } from "../site/cards.js";
+import { seriesWords, seriesUntil, seriesGroup, rowHtml, cardHtml } from "../site/cards.js";
 
 const SITE = path.resolve("site");
 const w = {};
@@ -34,6 +34,7 @@ test("seriesUntil: Mon D, nothing without a date", () => {
   assert.equal(seriesUntil(S([2], "2026-12-26")), "until Dec 26");
   assert.equal(seriesUntil(S([2], null)), "");
   assert.equal(seriesUntil(S([2], "soon")), "");
+  assert.equal(seriesUntil({ until: "2027-03-07T10:00:00-06:00" }), "until Mar 7", "a full ISO time reads its date part");
 });
 
 test("group: one entry per series at its first date's place, the next date leads, one-offs stay", () => {
@@ -93,4 +94,31 @@ test("the page loads series.js before app.js and the worker precaches it", () =>
 test("today's data: every series reads in plain words", () => {
   const evs = JSON.parse(fs.readFileSync(path.join(SITE, "data", "events.json"), "utf8")).events;
   for (const e of evs) if (e.series && e.status === "upcoming") assert.ok(seriesWords(e.series), "no words for " + e.series.id);
+});
+
+// 7 (design audit 3): a weekly repeat with no series id, folded by app.js (lane F) into one item with
+// it.series = { every, step, until, dates }; the row draws "Sundays · next Dec 13" and "until Mar 7".
+const G = { every: "Sun", step: 7, until: "2027-03-07T10:00:00-06:00", dates: ["2026-11-29T10:00:00-08:00", "2026-12-06T10:00:00-08:00", "2026-12-13T10:00:00-08:00"] };
+const sun = (o = {}) => ev({ start: "2026-11-29T10:00:00-08:00", end: "2026-11-29T18:00:00-08:00", series: null, ...o });
+test("a folded repeat: the rhythm and the next date in the day line, until at the end of the place line, never cut", () => {
+  const h = rowHtml(sun(), { now: NOW, group: G });
+  assert.match(h, /class="mm-row mm-grp /);
+  assert.match(h, /<span class="mm-rvt">Sundays · next Nov 29<\/span>/);
+  assert.match(h, /<span class="mm-rpv">Central Library · Seattle<\/span><span class="mm-runtil">until Mar 7<\/span>/);
+  assert.match(h, /data-event="aaaaaa000009"/, "it opens the date it leads with");
+  assert.match(rowHtml(sun(), { now: NOW, series: G }), /Sundays · next Nov 29/, "an object in ctx.series counts too");
+  assert.match(rowHtml(ev({ series: null }), { now: NOW, group: G }), /Sundays · today/, "near words when shorter");
+  assert.match(rowHtml(sun(), { now: NOW, group: { ...G, step: 14 } }), /Every other Sun · next Nov 29/);
+  assert.match(rowHtml(sun(), { now: NOW, group: { ...G, every: undefined } }), /Sundays/, "the weekday from the date when every is missing");
+});
+test("a folded repeat: absent, malformed or hostile is a plain row, and nothing reaches the markup unescaped", () => {
+  const plain = rowHtml(sun(), { now: NOW });
+  assert.equal(rowHtml(sun(), { now: NOW, group: null }), plain);
+  assert.equal(rowHtml(sun(), { now: NOW, group: { every: "Sun", dates: ["x"] } }), plain, "one date and no until is no group");
+  assert.equal(rowHtml(sun(), { now: NOW, group: [] }), plain);
+  assert.equal(rowHtml(sun(), { now: NOW, group: { ...G, step: 3 } }), plain, "only weekly or fortnightly words");
+  assert.equal(seriesGroup({ every: "<b>", step: 7, until: "<i>", dates: G.dates }, sun()).rule, "Sundays");
+  const bad = rowHtml(sun({ venue: "<b>x</b>" }), { now: NOW, group: { every: "<img>", until: "\"><i>", dates: G.dates } });
+  assert.doesNotMatch(bad, /<b>|<i>|<img>/);
+  assert.doesNotMatch(rowHtml(sun(), { now: NOW, group: G, mini: true }), /mm-grp/, "mini rows (the page) are dates");
 });
