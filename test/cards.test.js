@@ -407,6 +407,18 @@ test("the event page's identity row: the name alone beside the cup, the confiden
   assert.equal((html.match(/class="mm-conf /g) || []).length, 1, "said once");
 });
 
+test("the list row's distance pill: ~ for an approximate place, about for a screen reader, the day line kept to one line (design audit 3, 19)", async () => {
+  const here = [29.75, -95.36];
+  const h = rowHtml(ev({ approx: true }), { now: NOW, here });
+  assert.match(h, /<span class="mm-rd"><span aria-hidden="true">~[\d.]+ mi<\/span><span class="mm-sr">about [\d.]+ mi<\/span><\/span>/);
+  assert.match(rowHtml(ev(), { now: NOW, here }), /class="mm-rd">0\.9 mi</, "an exact place has no ~");
+  assert.match(cardHtml(ev({ approx: true }), { now: NOW, here, phone: true }), /mm-dist">about /, "the card keeps the word");
+  const fs = await import("node:fs");
+  const css = fs.readFileSync(new URL("../site/cards.css", import.meta.url), "utf8");
+  assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-rv \{ flex-wrap: nowrap; \}/);
+  assert.match(css, /\.mm-row:not\(\.mm-mini\) \.mm-rvt \{[^}]*text-overflow: ellipsis/);
+});
+
 test("the event page keeps its outer containers; what follows is two groups, side and rest (design audit 3, 13)", async () => {
   const html = cardHtml(ev({ posts: { instagram: "https://www.instagram.com/p/XYZ/" } }), { now: NOW, page: true, base: "/", events: [] });
   const outer = [...html.matchAll(/<(header|div) class="(mm-top|mm-media|mm-main|mm-more)"/g)].map((m) => m[2]);

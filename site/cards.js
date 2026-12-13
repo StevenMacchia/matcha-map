@@ -641,6 +641,11 @@ function rowVenue(e, ctx, name) {
   const v = e.venue && !/^(tbd|tba)$/i.test(String(e.venue).trim()) ? String(e.venue) : "";
   return v && !sameWords(v, name) ? v : "";
 }
+// 19 (design audit 3): the row's distance pill says "~8.2 mi" (short enough to stay on the day line); a screen reader hears "about".
+function distPill(d) {
+  const m = /^about (.+)$/.exec(d);
+  return m ? `<span class="mm-rd"><span aria-hidden="true">~${esc(m[1])}</span><span class="mm-sr">${esc(d)}</span></span>` : `<span class="mm-rd">${esc(d)}</span>`;
+}
 // ctx.series (a number, the dates it stands for): the row stands for the event's whole series (the list with no date
 // filter): "<rule> at <venue> · until <Mon D>" under the name and a "series" word in the day line; it opens this date.
 // ctx.group (or an object in ctx.series): a folded weekly repeat, { every, step, until, dates } (seriesGroup above): the day
@@ -665,7 +670,7 @@ export function rowHtml(e, ctx = {}) {
     projected ? `<span class="mm-dot mm-conf-likely" title="${esc(CONFIDENCE.likely[1])}"></span>` : "";
   // three lines (C8): the day with the distance at its end, the name, then the kind word and the place on one cut line
   const inner = thumbHtml(e, ctx, name) +
-    `<span class="mm-rt"><span class="mm-rv"><span class="mm-rvt">${esc(dayText)}</span>${rule ? `<span class="mm-rser">Series</span>` : ""}${dist ? `<span class="mm-rd">${esc(dist)}</span>` : ""}</span>` +
+    `<span class="mm-rt"><span class="mm-rv"><span class="mm-rvt">${esc(dayText)}</span>${rule ? `<span class="mm-rser">Series</span>` : ""}${dist ? distPill(dist) : ""}</span>` +
     `<span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}</span>` +
     // a folded repeat: the place may be cut, "until Mar 7" never is
     (grp && grp.until ? `<span class="mm-rp">${kind}<span class="mm-rpv">${esc(place)}</span><span class="mm-runtil">${esc(grp.until)}</span></span>` :
