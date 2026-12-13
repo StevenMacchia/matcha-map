@@ -26,7 +26,7 @@
 
 import { menuSectionHtml, menuForBrand, ownerMenuFor } from "./shopcard.js"; // the brand card's Menu section, the same as the shop card's; owner menus by handle
 
-const KIND = { popup: "pop-up", cafe: "cafe", organizer: "class", festival: "festival", venue: "host", "tea-brand": "tea brand", class: "class" };
+const KIND = { popup: "Pop-up", cafe: "Cafe", organizer: "Class", festival: "Festival", venue: "Host", "tea-brand": "Tea brand", class: "Class" }; // sentence case beside "Likely" (C3, design review #21)
 // A class (kind "class", data/KINDS.md: shown on its day only, a ticket on the map): the finder page that sells its seats is its
 // "Tickets" line. Only a ticketing or booking host counts; anything else stays under "Where we saw it".
 const TICKET_HOST = /(^|\.)(eventbrite\.[a-z.]+|lu\.ma|luma\.com|ma\.to|ticketmaster\.com|tixr\.com|dice\.fm|posh\.vip|partiful\.com|allevents\.in|meetup\.com)$/i;
@@ -260,6 +260,7 @@ const ICON = {
   eb: I('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5h7a3.5 3.5 0 1 0-1 2.6"/>'),
   link: I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'),
   web: I('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>'),
+  dots: I('<circle cx="5.5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor"/>'),
   heart: I('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>'),
 };
 // A small cup for menu items with no drawing yet.
@@ -316,15 +317,17 @@ function heroHtml(e, ctx, v, name) {
 const thumbOf = (u) => { const m = /^(.*\/img\/events\/|img\/events\/)([^/]+\.(?:jpe?g|png|webp))$/i.exec(u); return m ? `${m[1]}pins/${m[2].replace(/\.[^.]+$/, "")}.webp` : ""; };
 const isRemote = (u) => /^https:\/\//i.test(u);
 const picAttr = (u) => (isRemote(u) ? `data-pic="${esc(u)}" fetchpriority="low"` : `src="${esc(u)}"`);
-function avatarHtml(name, pic, cls = "mm-avatar") {
+// under: what shows with no picture (or when it fails). The event card passes its drawn cup (C9: never a letter there).
+function avatarHtml(name, pic, cls = "mm-avatar", under = "") {
   const ch = (String(name || "M").match(/[A-Za-z0-9]/) || ["M"])[0].toUpperCase();
-  return `<span class="${cls} mm-t${hash(name) % 3}" aria-hidden="true"><span class="mm-initial">${esc(ch)}</span>${pic ? `<img ${picAttr(pic)} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span>`;
+  return `<span class="${cls} mm-t${hash(name) % 3}" aria-hidden="true">${under || `<span class="mm-initial">${esc(ch)}</span>`}${pic ? `<img ${picAttr(pic)} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ""}</span>`;
 }
 function brandRow(e, ctx, name, b) {
   const h = handleOf(e, ctx), kind = KIND[e.kind] || "";
   const brandTo = h && typeof ctx.brandHref === "function" ? ctx.brandHref(h) : "";
   const meta = join([h ? `<a href="https://www.instagram.com/${encodeURIComponent(h)}/" target="_blank" rel="noopener">@${esc(h)}</a>` : "", kind ? `<span class="mm-kind">${esc(kind)}</span>` : ""]);
-  return `<div class="mm-brandrow">${avatarHtml(name, b && safeUrl(b.picture))}<div class="mm-btxt"><h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>${meta ? `<p class="mm-bmeta">${meta}</p>` : ""}</div>${confBadge(e.confidence)}</div>`;
+  const cup = `<span class="mm-avcup">${drinkThumb((Array.isArray(e.menu) && e.menu.find((m) => typeof m === "string" && m.trim())) || "matcha latte", 0, ctx, "mm-cup-art")}</span>`;
+  return `<div class="mm-brandrow">${avatarHtml(name, b && safeUrl(b.picture), "mm-avatar", cup)}<div class="mm-btxt"><h3 class="mm-bname">${brandTo ? `<a class="mm-bname-link" href="${esc(brandTo)}">${esc(name)}</a>` : esc(name)}</h3>${meta ? `<p class="mm-bmeta">${meta}</p>` : ""}</div>${confBadge(e.confidence)}</div>`;
 }
 function chipsHtml(e, ctx) {
   const menu = (Array.isArray(e.menu) ? e.menu : []).filter((m) => typeof m === "string" && m.trim()).slice(0, 8);
@@ -355,21 +358,17 @@ function cityMapAct(e, ctx) {
   return `<a class="mm-act mm-act-city" href="${esc(to)}"${id ? ` data-mm-city="${id}"` : ""}>${ICON.map}<span>Open the city map</span></a>`;
 }
 function placeHtml(e, ctx, name) {
-  const approx = isApprox(e), city = cityState(e), base = ctx.base || "", id = safeId(e.id);
+  const approx = isApprox(e), city = cityState(e);
   let lines;
   if (noPlace(e)) lines = `<p class="mm-pname">Place not posted yet</p>${city ? `<p class="mm-paddr">${esc(city)}</p>` : ""}`;
   else if (approx) lines = `<p class="mm-pname">${esc(e.venue && !/^(tbd|tba)$/i.test(e.venue) ? e.venue : "Near " + (cityOf(e, ctx) || "town"))}</p><p class="mm-paddr">${esc(city)}</p><p class="mm-approx">Exact spot not posted yet. The pin sits near the middle of ${esc(cityOf(e, ctx) || "town")}.</p>`;
   else lines = `<p class="mm-pname">${esc(e.venue || e.address || city || "Place to come")}</p>${e.venue && e.address ? `<p class="mm-paddr">${esc(e.address)}</p>` : ""}${city && (e.venue || e.address) ? `<p class="mm-paddr">${esc(join([e.city, join([e.state, e.zip], " ")], ", "))}</p>` : ""}`;
   // at a shop's address (app.js pairs them): the shop, a tap away
   if (ctx.shopAt && ctx.shopAt.name) lines += `<p class="mm-atshop">Inside <a href="?shop=${encodeURIComponent(String(ctx.shopAt.id || ""))}" data-shop="${esc(String(ctx.shopAt.id || ""))}">${esc(cut(String(ctx.shopAt.name), 60))}</a>, ${ctx.shopAt.tier === "serves" ? "matcha on the menu" : "matcha shop"}</p>`;
-  const acts = [];
-  if (noPlace(e)) acts.push(cityMapAct(e, ctx));
-  else if (!approx && hasLL(e)) acts.push(`<a class="mm-act mm-act-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=${e.lat},${e.lng}" target="_blank" rel="noopener">${ICON.go}<span>Directions</span></a>`);
-  if (!noPlace(e) && (e.venue || e.address || e.city)) acts.push(`<a class="mm-act" href="${esc(mapsSearch(e))}" target="_blank" rel="noopener">${ICON.map}<span>Map</span></a>`);
-  const live = !/^(past|cancelled)$/.test(dayWord(e, ctx.now || new Date()).kind);
-  if (id && live) acts.push(`<a class="mm-act" href="${esc(base)}feeds/events/${id}.ics">${ICON.cal}<span>Calendar</span></a>`);
-  if (id) acts.push(`<a class="mm-act" href="${esc(base)}e/${id}/" data-mm-share data-title="${esc(name + (e.kind === "class" ? " matcha class" : " matcha pop-up"))}">${ICON.share}<span>Share</span></a>`);
-  return `<section class="mm-sec mm-place"><div class="mm-pwrap">${ICON.pin}<div>${lines}</div></div>${acts.length ? `<div class="mm-acts">${acts.join("")}</div>` : ""}</section>`;
+  // C10: the page uses the sheet's pinned-row buttons (one green Directions, then Calendar and Share as outline pills),
+  // so the card speaks one button language everywhere; on a wide page the row sits under Where in the right column
+  const live = !/^(past|cancelled)$/.test(dayWord(e, ctx.now || new Date()).kind), acts = actsHtml(e, ctx, name, live);
+  return `<section class="mm-sec mm-place"><div class="mm-pwrap">${ICON.pin}<div>${lines}</div></div>${acts ? `<div class="mm-dock mm-dock-page">${acts}</div>` : ""}</section>`;
 }
 function postsHtml(e, ctx, b) {
   const P = e.posts || {}, seen = new Set(), list = [];
@@ -499,6 +498,7 @@ function quoteHtml(plain, ctx, id, max) {
 // Shows a quote's "more" link only when the clamp hid part of the text (or cut() already did). Call after the card is in the DOM.
 export function fitQuotes(root) {
   if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll(".mm-strip .mm-hero-img").forEach((img) => { if (img.complete) tallStrip(img); });
   root.querySelectorAll(".mm-q").forEach((q) => {
     const t = q.querySelector(".mm-q-text"), a = q.querySelector(".mm-q-more");
     if (!t || !a) return;
@@ -516,6 +516,12 @@ function actsHtml(e, ctx, name, live) {
   return a.length ? `<div class="mm-acts">${a.join("")}</div>` : "";
 }
 // The photo as a strip: the photo over the event art or the drawn card, or the art alone.
+const TALL = 0.9;
+// Marks a strip .mm-tall once its photo is known to be portrait-ish (height over 0.9 of the width).
+function tallStrip(img) {
+  const s = img && img.closest && img.closest(".mm-strip");
+  if (s && img.naturalWidth > 0 && img.naturalHeight > img.naturalWidth * TALL) s.classList.add("mm-tall");
+}
 function stripHtml(e, ctx, v, name) {
   const art = eventArt(e, ctx), photo = photoOf(e, ctx);
   let under = art ? `<img class="mm-hero-art" src="${esc(art)}" alt="" loading="lazy" decoding="async">` : "";
@@ -531,7 +537,11 @@ function stripHtml(e, ctx, v, name) {
   if (!photo) return `<div class="mm-strip mm-hero mm-hero-${art ? "art" : "drawn"}" role="img" aria-label="${esc("Drawing for " + name)}">${under}</div>`;
   const remote = photo.remote ? ` data-remote="${esc(photo.remote)}"` : "";
   const credit = e.image && e.image.credit ? `<span class="mm-credit">${esc(cut(e.image.credit, 32))}</span>` : "";
-  return `<div class="mm-strip mm-hero mm-hero-photo" role="img" aria-label="${esc("Photo from " + name + "'s post")}">${under}` +
+  // C2: a portrait photo (most posts are 4:5 flyers) is shown whole on its own blurred copy instead of a cut middle band.
+  // Known sizes decide here; otherwise tallStrip() decides when the photo loads. The box is 16:9 either way, so no jump.
+  const W = +(e.image || {}).width, H = +(e.image || {}).height, tall = W > 0 && H > W * TALL;
+  return `<div class="mm-strip mm-hero mm-hero-photo${tall ? " mm-tall" : ""}" role="img" aria-label="${esc("Photo from " + name + "'s post")}">${under}` +
+    `<img class="mm-hero-blur" src="${esc(photo.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${remote}>` +
     `<img class="mm-hero-img" src="${esc(photo.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${remote}>${credit}</div>`;
 }
 // The foot: the host kit for an upcoming pop-up, "More in <city>" when that page exists, and Report a problem.
@@ -544,6 +554,14 @@ function cityLinkHtml(e, ctx) {
 function footHtml(e, ctx, id, live, lead = "") {
   const promote = id && live ? `<a class="mm-report mm-promote" href="${esc(ctx.base || "")}promote/?event=${id}">${ICON.share}<span>Promote this pop-up</span></a>` : "";
   const cityLink = cityLinkHtml(e, ctx);
+  // the desktop pop-up (C5): one line, "Full details" on the left and a ⋯ menu on the right holding the rest (Promote, the
+  // story button app.js adds after Promote, More in <city>, Report a problem). A <details>, so it opens with no script;
+  // wire() closes it on an outside click or Escape. The phone sheet and the page keep the plain foot.
+  if (ctx.compact) {
+    const rest = promote + cityLink.replace("><span>More in ", `>${ICON.pin}<span>More in `) + (id ? `<a class="mm-report" href="${esc(ctx.base || "")}report/?event=${id}">${ICON.flag}<span>Report a problem</span></a>` : "");
+    if (!lead && !rest) return "";
+    return `<div class="mm-foot mm-foot-c">${lead}${rest ? `<details class="mm-fmenu"><summary class="mm-fmore" aria-label="More for this pop-up">${ICON.dots}</summary><div class="mm-fpop">${rest}</div></details>` : ""}</div>`;
+  }
   return id || cityLink ? `<p class="mm-foot">${lead}${promote}${cityLink}${id ? `<a class="mm-report" href="${esc(ctx.base || "")}report/?event=${id}">${ICON.flag}<span>Report a problem</span></a>` : ""}</p>` : "";
 }
 export function cardHtml(e, ctx = {}) {
@@ -565,7 +583,7 @@ export function cardHtml(e, ctx = {}) {
   }
   const go = goHtml(e, ctx, v, name, live), acts = actsHtml(e, ctx, name, live);
   if (compact) {
-    const full = id ? `<a class="mm-full" href="${esc(ctx.base || "")}e/${id}/">Full details and photo</a>` : "";
+    const full = id ? `<a class="mm-full" href="${esc(ctx.base || "")}e/${id}/">Full details<span aria-hidden="true"> →</span></a>` : "";
     return open + titleHtml(e, ctx, v, name) + boxesHtml(e, ctx, v) + quoteHtml(plain, ctx, id, 120) + chipsHtml(e, ctx) +
       `<div class="mm-dock">${acts}${go}</div>${footHtml(e, ctx, id, live, full)}</article>`;
   }
@@ -598,17 +616,18 @@ export function rowHtml(e, ctx = {}) {
   const projected = !rule && e.confidence === "likely" && e.series && e.series.projected === true;
   const conf = e.confidence === "confirmed" ? `<span class="mm-dot mm-conf-confirmed" title="${esc(CONFIDENCE.confirmed[1])}"></span>` : e.confidence === "unsure" ? `<span class="mm-dot mm-conf-unsure" title="${esc(CONFIDENCE.unsure[1])}"></span>` :
     projected ? `<span class="mm-dot mm-conf-likely" title="${esc(CONFIDENCE.likely[1])}"></span>` : "";
+  // three lines (C8): the day with the distance at its end, the name, then the kind word and the place on one cut line
   const inner = thumbHtml(e, ctx, name) +
-    `<span class="mm-rt"><span class="mm-rv">${esc(join([v.day, v.time], " "))}${rule ? ` <span class="mm-rser">series</span>` : ""}</span><span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}${kind}</span>` +
-    (place ? `<span class="mm-rp">${esc(place)}</span>` : "") +
-    (menu.length && !ctx.mini ? `<span class="mm-rm">${menu.map((m) => `<span>${esc(titleCase(cut(m, 24)))}</span>`).join("")}</span>` : "") + `</span>` +
-    (dist ? `<span class="mm-rd">${esc(dist)}</span>` : "");
+    `<span class="mm-rt"><span class="mm-rv"><span class="mm-rvt">${esc(join([v.day, v.time], " "))}</span>${rule ? `<span class="mm-rser">Series</span>` : ""}${dist ? `<span class="mm-rd">${esc(dist)}</span>` : ""}</span>` +
+    `<span class="mm-rn"><span class="mm-rname">${esc(name)}</span>${conf}</span>` +
+    (place || kind ? `<span class="mm-rp">${kind}${esc(place)}</span>` : "") +
+    (menu.length && !ctx.mini ? `<span class="mm-rm">${menu.map((m) => `<span>${esc(titleCase(cut(m, 24)))}</span>`).join("")}</span>` : "") + `</span>`;
   const cls = `mm-row${ctx.mini ? " mm-mini" : ""}${rule ? " mm-series" : ""} mm-v-${v.kind}`;
   if (ctx.rowTag === "a") {
     const href = id ? (typeof ctx.eventHref === "function" ? ctx.eventHref(id) : "?event=" + id) : "#";
-    return `<a class="${cls}" href="${esc(href)}"${id ? ` data-event="${id}"` : ""}>${inner}</a>`;
+    return `<a class="${cls}" href="${esc(href)}"${id ? ` data-event="${id}" data-id="${id}"` : ""}>${inner}</a>`;
   }
-  return `<button type="button" class="${cls}"${id ? ` data-key="e:${id}" data-event="${id}"` : ""}>${inner}</button>`;
+  return `<button type="button" class="${cls}"${id ? ` data-key="e:${id}" data-event="${id}" data-id="${id}"` : ""}>${inner}</button>`;
 }
 
 // ---- the brand card ------------------------------------------------------------------------------------------
@@ -702,7 +721,7 @@ export function brandRowHtml(brand, ctx = {}) {
   const inner = `<span class="mm-th mm-th-b" aria-hidden="true">${avatarHtml(F.name, F.pic, "mm-avatar mm-avatar-row")}</span>` +
     `<span class="mm-rt"><span class="mm-rn"><span class="mm-rname">${esc(F.name)}</span>${F.kind ? `<span class="mm-kind">${esc(F.kind)}</span>` : ""}</span>` +
     (line ? `<span class="mm-rp">${esc(line)}</span>` : "") + `</span>` + (ctx.dist ? `<span class="mm-rd">${esc(ctx.dist)}</span>` : "");
-  return `<button type="button" class="mm-row mm-brow"${id ? ` data-key="b:${esc(id)}"` : ""}>${inner}</button>`;
+  return `<button type="button" class="mm-row mm-brow"${id ? ` data-key="b:${esc(id)}" data-id="${esc(id)}"` : ""}>${inner}</button>`;
 }
 
 // The list's brand section (2026-11-23): "Brands near here" with the count, after the pop-ups and the shops, most
@@ -767,6 +786,17 @@ export function wire(root, ctx = {}) {
     else if (legacyCopy(copy, a, done, null)) { /* copied */ }
     else if (loc) loc.href = url;
   });
+  // the pop-up foot menu (C5): one open at a time, closed by a click outside it or Escape (focus goes back to its button)
+  root.addEventListener("click", (ev) => {
+    const keep = ev.target && ev.target.closest && ev.target.closest(".mm-fmenu");
+    root.querySelectorAll(".mm-fmenu[open]").forEach((d) => { if (d !== keep) d.open = false; });
+  });
+  root.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    const d = ev.target && ev.target.closest && ev.target.closest(".mm-fmenu[open]");
+    if (d) { d.open = false; const s = d.querySelector("summary"); if (s) s.focus(); ev.stopPropagation(); }
+  });
+  root.addEventListener("load", (ev) => { const img = ev.target; if (img && img.tagName === "IMG" && img.classList.contains("mm-hero-img")) tallStrip(img); }, true);
   root.addEventListener("error", (ev) => {
     const img = ev.target;
     if (!img || img.tagName !== "IMG" || !img.closest(".mm-card, .mm-row, .mm-brand")) return;
@@ -775,7 +805,7 @@ export function wire(root, ctx = {}) {
     const remote = img.getAttribute("data-remote");
     if (remote) { img.removeAttribute("data-remote"); img.src = remote; return; }
     const hero = img.closest(".mm-hero-photo");
-    if (hero) { hero.querySelectorAll(".mm-hero-img, .mm-hero-blur, .mm-credit").forEach((x) => x.remove()); hero.classList.remove("mm-hero-photo"); hero.classList.add("mm-hero-art"); return; }
+    if (hero) { hero.querySelectorAll(".mm-hero-img, .mm-hero-blur, .mm-credit").forEach((x) => x.remove()); hero.classList.remove("mm-hero-photo", "mm-tall"); hero.classList.add("mm-hero-art"); return; }
     if (img.matches(".mm-chip-art, .mm-cup-art")) { const s = img.ownerDocument.createElement("span"); s.innerHTML = CUP(TINTS[1]); img.replaceWith(s.firstChild); return; }
     const fig = img.closest(".mm-shop-fig"); // a shop photo that will not load takes its caption with it
     if (fig) { fig.remove(); return; }
