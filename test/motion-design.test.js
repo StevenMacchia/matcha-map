@@ -41,3 +41,47 @@ test("motion.js writes no style attribute (the policy allows none) and keeps --s
   assert.doesNotMatch(JS, /cssText|setAttribute\("style"/);
   assert.match(JS, /setProperty\("--sy"/);
 });
+
+// Design round 2 (2026-12-13), lane A: findings 1, 4, 6, 17, 23, 30.
+test("round 2, finding 1: the segment, the tour pill and the peek ask wait for the map with the rest", () => {
+  const hold = /html\.opening:not\(\.open-go\):not\(\.mo-free\) :is\(([^)]*)\) \{ filter: opacity\(0\)/.exec(block);
+  const rel = /html\.opening\.open-go :is\(([^)]*)\) \{ transition: filter/.exec(block);
+  assert.ok(hold && rel);
+  for (const sel of [".geo", "#peek-ask", ".toasts", ".mm-alnudge", ".mapempty"]) {
+    assert.ok(hold[1].split(/,\s*/).includes(sel), sel + " is held");
+    assert.ok(rel[1].split(/,\s*/).includes(sel), sel + " is released");
+  }
+});
+
+test("round 2, finding 4: the chasen drops plainly; only Mattie bounces", () => {
+  const kf = /@keyframes mm-you-drop \{([^\n]*)\}\n/.exec(block);
+  assert.ok(kf, "the landing drop is there");
+  assert.doesNotMatch(kf[1], /scale/);
+  assert.match(block, /\.you\.landed \.you-chasen \{ animation: mm-you-drop \.32s var\(--out\) both; \}/);
+});
+
+test("round 2, finding 6: html.mm-dragging is set on a real drag and cleared on release, cancel and lost capture", () => {
+  assert.match(JS, /function dragging\(on\) \{ root\.classList\.toggle\("mm-dragging", !!on\); \}/);
+  assert.equal((JS.match(/\.on = true;\n\s+dragging\(true\);/g) || []).length, 2, "both sheets set it once past the threshold");
+  assert.match(JS, /sheet\.addEventListener\("lostpointercapture", function \(ev\) \{ if \(ev\.target === sheet\) sheetCancel\(ev\); \}\);/);
+  assert.match(JS, /sheet\.addEventListener\("pointercancel", sheetCancel\)/);
+  assert.match(JS, /var sheetCancel = function \(ev\) \{[^\n]*dragging\(false\)/);
+  assert.match(JS, /lrow\.addEventListener\("lostpointercapture", function \(ev\) \{ if \(ev\.target === lrow && ev\.pointerId === lpid\) \{ lpid = null; dEnd\(true\); \} \}\);/);
+  assert.match(JS, /function dEnd\(cancel\) \{\n\s+var d = ld;\n\s+ld = null;\n\s+dragging\(false\);/);
+  assert.match(JS, /\["pointerup", "pointercancel"\]\.forEach[^\n]*if \(!ld && !drag\) dragging\(false\)/);
+});
+
+test("round 2, finding 17: mm:intro-settled goes once, at the last drop or 1,100 ms", () => {
+  assert.match(JS, /document\.dispatchEvent\(new Event\("mm:intro-settled"\)\)/);
+  assert.match(JS, /settleCap = setTimeout\(settled, 1100\)/);
+  assert.match(JS, /if \(settledSent\) return;\n\s+settledSent = true;/);
+});
+
+test("round 2, finding 23: a hovered pin does not scroll a list the visitor scrolled in the last 800 ms", () => {
+  assert.match(JS, /now\(\) - userScrollAt < 800\) return;/);
+  assert.match(JS, /progUntil = now\(\) \+ 900;/);
+});
+
+test("round 2, finding 30: an equal count with new members still rolls", () => {
+  assert.match(JS, /\(now !== was \|\| moved\)/);
+});

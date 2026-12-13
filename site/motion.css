@@ -258,8 +258,10 @@ html.vt-list .list .row-in { animation: none; } /* the cross-fade is the entranc
    if the opening never starts (mo-free), the same failsafe the map has. */
 :root.opening:not(.open-go) #map { transform: scale(.96); }
 :root.open-go #map { transition: opacity .45s ease, transform .7s var(--out); }
-html.opening:not(.open-go):not(.mo-free) :is(.mapempty, .toasts, .tour-btn, .mm-alnudge) { filter: opacity(0); translate: 0 8px; }
-html.opening.open-go :is(.mapempty, .toasts, .tour-btn, .mm-alnudge) { transition: filter .24s var(--out) .45s, translate .24s var(--out) .45s; }
+/* Round 2 (finding 1): the World / Hawaii / Whole map segment (.geo, which also covers the tour pill) and the phone's peek
+   ask wait too, so nothing floats over the blank cream map before it paints. */
+html.opening:not(.open-go):not(.mo-free) :is(.mapempty, .toasts, .geo, #peek-ask, .mm-alnudge) { filter: opacity(0); translate: 0 8px; }
+html.opening.open-go :is(.mapempty, .toasts, .geo, #peek-ask, .mm-alnudge) { transition: filter .24s var(--out) .45s, translate .24s var(--out) .45s; }
 
 /* A8: a pin answers the finger at once (the face squeezes in 80 ms), then lets go into its resting or selected scale */
 .mk .pn { transition: transform .3s var(--soft); }
@@ -279,14 +281,9 @@ html.opening.open-go :is(.mapempty, .toasts, .tour-btn, .mm-alnudge) { transitio
 .you.ping .ring.r2 { animation: none; }
 @keyframes mm-you-ring { from { transform: scale(.3); opacity: .6; } to { transform: scale(2.2); opacity: 0; } }
 .you.wait .you-chasen { opacity: 0; }
-.you.landed .you-chasen { transform-origin: 50% 100%; animation: mm-you-drop .62s cubic-bezier(.3, .7, .4, 1) both; }
-@keyframes mm-you-drop {
-  0% { transform: translateX(-50%) translateY(-44px) scale(.86); opacity: 0; }
-  42% { transform: translateX(-50%) scale(1.14, .84); opacity: 1; }
-  64% { transform: translateX(-50%) translateY(-7px) scale(.95, 1.06); }
-  84% { transform: translateX(-50%) scale(1.03, .97); }
-  100% { transform: translateX(-50%); opacity: 1; }
-}
+/* round 2 (finding 4): a plain drop, no squash and stretch; only Mattie bounces */
+.you.landed .you-chasen { animation: mm-you-drop .32s var(--out) both; }
+@keyframes mm-you-drop { from { transform: translateX(-50%) translateY(-24px); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
 
 /* A6: the theme switch is a View Transition, the new theme revealed in a circle from the theme disc (motion.js animates
    the clip); in calm mode a 200 ms cross-fade. Without the API the switch is as before (#mapfade covers the map reload). */
