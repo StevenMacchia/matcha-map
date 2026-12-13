@@ -331,3 +331,48 @@ html.mm-dated .mk-br:hover > .mk-in, html.mm-dated .mk-br:focus-visible > .mk-in
   .pa-zip[aria-invalid="true"] { border-color: var(--focus, #D9667F); }
 }
 @media (min-width: 900px) { .peek-ask { display: none !important; } }
+
+/* ---------- design round 2026-12-13, lane B (scratchpad audit-design.md) ---------- */
+/* B8: chips are 40 px faces with 44 px of tap; the on chip is a foam sticker with a matcha ring (Today stays pink); solid green is
+   kept for primary buttons. The row's fade widens so a cut chip reads as "more". */
+.filters .chip { min-height: 40px; height: 40px; }
+.filters .chip::before { content: ""; position: absolute; inset: -2px 0; }
+@media (min-width: 641px) { .filters .chip { padding: 0 15px; } }
+.chip-ink { background: var(--foam); box-shadow: inset 0 0 0 1.5px var(--accent), var(--e1); }
+.chip-ink.pink { background: var(--pink); box-shadow: inset 0 0 0 1.5px var(--pink-edge), var(--e1); }
+.chip[data-chip][aria-pressed="true"] { color: var(--deep); }
+.chip[data-chip="today"][aria-pressed="true"] { color: #3B2E27; }
+html .filters .more-btn.set, .filters .chip.day.set, .date-more .chip[data-chip][aria-pressed="true"], .filters #recent[aria-pressed="true"] {
+  background: var(--foam); border-color: transparent; color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--accent), var(--e1); }
+@media (max-width: 899px) {
+  .filters { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+}
+
+/* B2: one floating thing at a time on a phone. The top of the map keeps search and chips; the near strip sits on the peek's
+   top edge in the house toast shape, the alerts nudge waits behind it, and the tour pill steps aside while either is up. */
+.mm-nearstrip { width: max-content; border-radius: var(--r-card); } /* one line where it fits: left 50% had capped it at half the screen */
+@media (max-width: 899px) {
+  .mm-nearstrip { top: auto; bottom: calc(var(--peek) + 8px); }
+  body:has(.mm-nearstrip) .pwa-upd-wrap { top: calc(var(--chrome, 120px) + 6px); }
+  .mm-nearstrip ~ .mm-alnudge { visibility: hidden; }
+  body:has(.mm-alnudge, .mm-nearstrip) .tour-btn { opacity: 0; visibility: hidden; pointer-events: none; }
+  body:has(.mapempty) .mm-nearstrip { display: none; }
+}
+
+/* B4: with the list up on a phone, the grip already says the count, so the list's own count heading goes; the quiet
+   "N without a place yet" line stays as the first line under the grip. The desktop column keeps the heading. */
+@media (max-width: 899px) {
+  body.show-list .list > li.pophead:first-child { display: none; }
+  body.show-list .list > li.pophead:first-child + li.headsub { margin: 10px 2px 8px 16px; }
+}
+
+/* B5: the map's empty card: Mattie beside a balanced line, then both actions in one even row; the peek's sub line steps
+   back while it shows (the card says it already). */
+.mapempty { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; column-gap: 10px; row-gap: 8px;
+  width: min(360px, calc(100% - 32px)); padding: 10px 12px 12px 8px; border-radius: var(--r-card); }
+.mapempty .me-txt { display: contents; }
+.mapempty p { max-width: 18em; text-wrap: balance; font-size: var(--t2); line-height: 1.3; }
+.mapempty .me-acts { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; gap: 8px; }
+.mapempty .me-acts .linkbtn { flex: 1 1 0; min-width: 0; min-height: 44px; justify-content: center; text-align: center; }
+body:has(.mapempty) .list-sub { display: none; }
+@media (max-width: 899px) { .mapempty { bottom: calc(var(--peek) + 58px) !important; } } /* clear of the map's attribution disc */
