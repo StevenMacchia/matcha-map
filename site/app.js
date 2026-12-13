@@ -3640,7 +3640,7 @@
   function alertsSeen() { try { return !!localStorage.getItem(ALERTS_KEY); } catch (e) { return true; } }
   function citySlug(c) { return c[1] === "DC" ? "washington-dc" : String(c[0]).toLowerCase().replace(/\./g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + String(c[1]).toLowerCase(); }
   function alertsSoon(town) {
-    if (alertsUp || alertsSeen() || !lastListN) return;
+    if (alertsUp || alertsDone || alertsSeen() || !lastListN) return;
     var tries = 0;
     (function wait() {
       if (alertsUp || alertsSeen()) return;
@@ -3651,14 +3651,30 @@
       showAlerts(town);
     })();
   }
-  function hideAlerts() {
+  // The 12 s count runs only while the row can be seen (design wave 2, finding 16): the near strip hides it on a phone,
+  // and a card, the list or another nudge covers it. The device is marked on its first visible frame, not when it is made.
+  var ALERTS_LIFE = 12000, ALERTS_TICK = 250, alertsDone = false;
+  function alertsVisible() {
+    return !document.hidden && state.view !== "list" && !document.body.classList.contains("card-open") &&
+      !(!wide.matches && document.querySelector(".mm-nearstrip")) && !document.querySelector(".mm-follow, .pwa-bar, #sheet:not([hidden]), dialog[open]");
+  }
+  function alertsTick() {
     var el = alertsUp; if (!el) return;
-    clearTimeout(el._t); alertsUp = null;
+    if (!alertsVisible()) return;
+    if (!el._seen) { el._seen = true; try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } }
+    el._left -= ALERTS_TICK;
+    if (el._left <= 0) hideAlerts();
+  }
+  // again: the list opened over it (finding 6), so it goes for this visit and the device is offered it next visit
+  function hideAlerts(again) {
+    var el = alertsUp; if (!el) return;
+    clearInterval(el._t); alertsUp = null; alertsDone = true;
+    if (again === true) { try { localStorage.removeItem(ALERTS_KEY); } catch (e) { /* ignore */ } }
     el.classList.add("out");
     setTimeout(function () { el.remove(); }, calm() ? 0 : 260);
   }
   function showAlerts(town) {
-    try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { return; }
+    try { localStorage.getItem(ALERTS_KEY); } catch (e) { return; } // no storage: never shown, as before
     var href = "/alerts/" + (town ? "?city=" + encodeURIComponent(citySlug(town)) : "");
     var el = document.createElement("div");
     el.className = "mm-alnudge";
@@ -3671,8 +3687,11 @@
     placeFollow(el);
     alertsUp = el;
     el.querySelector(".an-go").addEventListener("click", function () { metric("alerts_nudge_tap"); });
-    el.querySelector(".an-x").addEventListener("click", hideAlerts);
-    el._t = setTimeout(hideAlerts, 12000);
+    el.querySelector(".an-go").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } });
+    el.querySelector(".an-x").addEventListener("click", function () { try { localStorage.setItem(ALERTS_KEY, "seen"); } catch (e) { /* ignore */ } hideAlerts(); });
+    el._left = ALERTS_LIFE; el._seen = false;
+    el._t = setInterval(alertsTick, ALERTS_TICK);
+    alertsTick();
   }
 
   // Exposed for tests only.
