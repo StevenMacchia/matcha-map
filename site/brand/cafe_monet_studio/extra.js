@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"cafe_monet_studio","upcoming":[{"id":"260ac664ac4e","day":"Sunday, Dec 13","time":"All day","place":"Austin, TX","url":"/e/260ac664ac4e/","map":"/?event=260ac664ac4e"}],"drinks":[{"slug":"matcha-bowl","name":"Matcha Bowl","art":"/art/drinks/matcha-bowl.svg"}],"price":{"min":85,"max":85,"text":"$85"},"story":"🎨paint your own pottery // clay studio 📍austin, tx • 26 years of creating 🩵walk-ins • events • classes • parties ✨sculpt with us @austinclaystudio"});
+mmBrandExtra(null);

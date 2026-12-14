@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Market Studios pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:418f5f5064d7@matchamap-cu7.pages.dev
+DTSTAMP:20261214T113947Z
+LAST-MODIFIED:20261214T094902Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Market Studios matcha pop-up at Northlake Farmers Market
+LOCATION:Northlake Farmers Market\, 9055 Northlake Pkwy\, Orlando\, FL
+DESCRIPTION:we’re kicking off Monday with BOGO 50% off all our coffees\, 
+ taking online pickup orders throughout the week\, and wrapping up with two
+  of our favorite market days this weekend\nDetails not confirmed yet. Chec
+ k the brand's post before you go.\nMore: https://matchamap.app/e/418f5f506
+ 4d7/
+URL:https://matchamap.app/e/418f5f5064d7/
+GEO:28.422166;-81.260345
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

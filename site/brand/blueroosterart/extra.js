@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"blueroosterart","upcoming":[{"id":"8bc171f526f8","day":"Sunday, Dec 13","time":"All day","place":"Los Angeles, CA","url":"/e/8bc171f526f8/","map":"/?event=8bc171f526f8"}],"drinks":[],"price":null,"story":"TWO LOCATIONS OPEN 10-6PM DAILY 🌈✨ 1254 E Colorado Blvd"});
+mmBrandExtra({"v":1,"brand":"blueroosterart","upcoming":[],"drinks":[],"price":null,"story":"TWO LOCATIONS OPEN 10-6PM DAILY 🌈✨ 1254 E Colorado Blvd"});

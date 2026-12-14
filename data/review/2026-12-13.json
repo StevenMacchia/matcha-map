@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T18:44:08.942Z",
+  "generated": "2026-12-13T23:49:02.301Z",
   "items": [
     {
       "brand": "Saint Spicer",
@@ -3047,6 +3047,36 @@
       "notes": "pin at the city centre; held: a stored post whose kept text prints no date for this day (a fresh read of the post checks it again) (id 83ed467cd0f4)"
     },
     {
+      "brand": "Almostheaven",
+      "title": "Almostheaven matcha pop-up",
+      "start": "2026-12-26T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "city": "Huntington",
+      "state": "WV",
+      "lat": 38.4107,
+      "lng": -82.4347,
+      "approx": true,
+      "source_id": "hashtag:almostheaven",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/Dg5qlTDSp23/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dg5qlTDSp23/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "matchas while christmas shopping? see you next Saturday at truesoulboutiquewv!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/reel/Dg5qlTDSp23/"
+      ],
+      "source_text": "matchas while christmas shopping? 🎁🍵✨ see you next Saturday at truesoulboutiquewv! • • • • • #matcha #huntingtonwv #matchalatte #matchapopup #almostheaven",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 89faf9e14462)"
+    },
+    {
       "brand": "KinKa",
       "handle": "kinka_nyc",
       "title": "Matcha 101 Workshop",
@@ -3154,6 +3184,43 @@
       "source_text": "and whisk holder on the wheel, handbuild a sip mug, then glaze the whole set to match whatever vibe you’re looking for. December: Sundays, Dec 6 to 27, 11 AM to 1 PM January: Mondays, Jan 4 to 25, 6:30 to 8:30 PM $150 for all 4 weeks. Clay, glazes and firing included, no experience needed.",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id c7474786238d)"
+    },
+    {
+      "brand": "MATCHA HOUSE",
+      "handle": "matchahouse.nyc",
+      "title": "MATCHA HOUSE pop-up",
+      "start": "2026-12-31T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "city": "New Orleans",
+      "state": "LA",
+      "lat": 30.0534,
+      "lng": -89.9345,
+      "approx": true,
+      "source_id": "hashtag:matchahouse-nyc",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DfN1mk_GDQm/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DfN1mk_GDQm/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "cookie",
+        "chocolate matcha",
+        "pumpkin matcha"
+      ],
+      "description": "Mint Chip Matcha",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/883300375_17918881842463745_4895747214003257818_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fJ-c050FXPcQ7kNvwE55UWr&_nc_oc=AdqzkExtJhtVF2I9Tn5dg12-zuI241WCFj0dbmKA7RIicuBxuk1uJsNz7qVNyNjnJBQ&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=NJHVgqwAHzq6rvqSVRsFoQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUjAINX88oZBP0GHRVJm05QmuA6uXRUmrmQTyLEg61kLw&oe=6B24F7D2",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/DfN1mk_GDQm/"
+      ],
+      "source_text": "girl scout cookies or andes chocolate nostalgia matcha + house-made cookies & cream milk (oat) + sweet mint + cookie crumbles available through 12/31! . . . #neworleansmatcha #matchamagicnola #tistheseason #matcha #specialtymatcha tis the season, a variety for all ✨ mint lovers, chocolate lovers,",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id f6df837895b1)"
     },
     {
       "brand": "Jiaren Cafe: Coffee, Boba & Events",

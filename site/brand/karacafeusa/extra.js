@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"karacafeusa","upcoming":[],"drinks":[],"price":null,"story":"UPCOMING POPUP THIS SUNDAY 12/6 ✦ based in Sacramento, CA ✦ KARA means \"friend\" ✦ DM for collabs | catering | events￼ ✦"});
+mmBrandExtra({"v":1,"brand":"karacafeusa","upcoming":[],"drinks":[],"price":null,"story":"UPCOMING POPUP 12/19 ✦ based in Sacramento, CA ✦ KARA means \"friend\" ✦ DM for collabs | catering | events￼ ✦"});

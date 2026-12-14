@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saintcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a65a75af7d51@matchamap-cu7.pages.dev
+DTSTAMP:20261214T113947Z
+LAST-MODIFIED:20261214T034902Z
+DTSTART:20261215T160000Z
+DTEND:20261215T203000Z
+SUMMARY:Saintcha Matcha pop-up
+LOCATION:3134 Elliott Ave Suite 220\, Seattle\, WA
+DESCRIPTION:We’re bringing a little matcha magic to MOOV Seattle this Tue
+ sday. Whether you’re coming in for a workout or just craving your favori
+ te matcha\, we’ve got you covered.\nLikely\, not fully confirmed.\nMore:
+  https://matchamap.app/e/a65a75af7d51/
+URL:https://matchamap.app/e/a65a75af7d51/
+GEO:47.618305;-122.357806
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

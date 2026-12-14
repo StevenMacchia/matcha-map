@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Minimo Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a63927f6d4a7@matchamap-cu7.pages.dev
+DTSTAMP:20261214T113947Z
+LAST-MODIFIED:20261214T064902Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Minimo Matcha pop-up
+LOCATION:508 West Ave\, Austin\, TX
+DESCRIPTION:9 days of deals. Consider it our little Christmas gift to you. 
+ (must mention deals)\nPrice: from $6\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/a63927f6d4a7/
+URL:https://matchamap.app/e/a63927f6d4a7/
+GEO:30.270096;-97.751134
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

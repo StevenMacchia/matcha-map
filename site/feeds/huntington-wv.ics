@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Huntington\, WV
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:89faf9e14462@matchamap-cu7.pages.dev
+DTSTAMP:20261214T113947Z
+LAST-MODIFIED:20261214T094902Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Almostheaven matcha pop-up
+LOCATION:Huntington\, WV
+DESCRIPTION:matchas while christmas shopping? see you next Saturday at true
+ soulboutiquewv!\nDetails not confirmed yet. Check the brand's post before 
+ you go.\nMore: https://matchamap.app/e/89faf9e14462/
+URL:https://matchamap.app/e/89faf9e14462/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

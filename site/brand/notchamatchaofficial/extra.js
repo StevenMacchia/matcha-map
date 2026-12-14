@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"notchamatchaofficial","upcoming":[{"id":"0436dea63c40","day":"Sunday, Dec 13","time":"All day","place":"Atlanta, GA","url":"/e/0436dea63c40/","map":"/?event=0436dea63c40"}],"drinks":[],"price":null,"story":"Whisked with soul 🩷 🍑 GA based | 🍵 Pop-ups & sips 🌱Plant-based friendly & clean ingredients By: @queenvrly"});
+mmBrandExtra({"v":1,"brand":"notchamatchaofficial","upcoming":[],"drinks":[],"price":null,"story":"Whisked with soul 🩷 🍑 GA based | 🍵 Pop-ups & sips 🌱Plant-based friendly & clean ingredients By: @queenvrly"});

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Prosperitea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c0d09ad1e9a1@matchamap-cu7.pages.dev
+DTSTAMP:20261214T113947Z
+LAST-MODIFIED:20261214T024902Z
+DTSTART:20261220T180000Z
+DTEND:20261220T220000Z
+SUMMARY:Prosperitea pop-up at Pho Gago
+LOCATION:San Diego\, CA
+DESCRIPTION:Where you can find us this week\, with an additional popup on F
+ riday at Pho Gago!\nDetails not confirmed yet. Check the brand's post befo
+ re you go.\nMore: https://matchamap.app/e/c0d09ad1e9a1/
+URL:https://matchamap.app/e/c0d09ad1e9a1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Madison\, WI
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9faeab9bb266@matchamap-cu7.pages.dev
+DTSTAMP:20261214T113947Z
+LAST-MODIFIED:20261214T094902Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Event matcha pop-up at Garver Feed Mill
+LOCATION:Garver Feed Mill\, Madison\, WI
+DESCRIPTION:What a fun time at garverfeedmill yesterday for the Holiday Mar
+ ket!\nMenu: wild blueberry cream\, persimmon honey jasmine\, marshmallow c
+ ookie butter\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e
+ /9faeab9bb266/
+URL:https://matchamap.app/e/9faeab9bb266/
+GEO:43.094727;-89.334831
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

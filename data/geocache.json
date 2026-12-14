@@ -2532,7 +2532,7 @@
   },
   "1913 mlk ave washington dc": {
     "miss": true,
-    "at": 1796568836348
+    "at": 1797198632161
   },
   "1913 mlk jr ave washington dc": {
     "miss": true,
@@ -2681,6 +2681,11 @@
   "2 salmon brook st granby ct": {
     "lat": 41.918355,
     "lng": -72.79033,
+    "source": "nominatim"
+  },
+  "2 w roy st seattle wa": {
+    "lat": 47.625816,
+    "lng": -122.357027,
     "source": "nominatim"
   },
   "20 e colorado blvd 103 pasadena ca": {
@@ -3015,7 +3020,7 @@
   },
   "20481 sw baseline rd portland or": {
     "miss": true,
-    "at": 1796626601521
+    "at": 1797241846758
   },
   "206 main st gloucester ma 01930": {
     "lat": 42.613367,
@@ -4848,6 +4853,15 @@
     "lng": -117.126669,
     "source": "nominatim"
   },
+  "3134 elliott ave seattle wa": {
+    "lat": 47.618305,
+    "lng": -122.357806,
+    "source": "nominatim"
+  },
+  "3134 elliott ave suite 220 seattle wa": {
+    "miss": true,
+    "at": 1797220696340
+  },
   "314 6th ave s seattle wa 98104 seattle wa": {
     "lat": 47.599507,
     "lng": -122.326189,
@@ -6054,6 +6068,15 @@
     "lng": -73.723157,
     "source": "nominatim"
   },
+  "430 collective way": {
+    "lat": 32.893776,
+    "lng": -117.165239,
+    "source": "nominatim"
+  },
+  "430 collective way wendell nc 27545": {
+    "miss": true,
+    "at": 1797191478198
+  },
   "4301 mcpherson rd laredo tx 78041": {
     "lat": 27.5734,
     "lng": -99.47287,
@@ -6149,7 +6172,7 @@
   },
   "4361 nw 39th ave suite a coconut creek fl 33073": {
     "miss": true,
-    "at": 1796594191437
+    "at": 1797231317452
   },
   "43743 boscell rd fremont ca 94538": {
     "lat": 37.501144,
@@ -7081,6 +7104,11 @@
   "550 harrison ave boston ma boston ma": {
     "lat": 42.341119,
     "lng": -71.066017,
+    "source": "nominatim"
+  },
+  "5509 detroit ave cleveland oh 44102": {
+    "lat": 41.485357,
+    "lng": -81.724995,
     "source": "nominatim"
   },
   "551 n palora ave yuba city ca 95991": {
@@ -8379,7 +8407,7 @@
   },
   "81 9800 dillard rd sacramento ca": {
     "miss": true,
-    "at": 1796594190749
+    "at": 1797231316267
   },
   "81 chrystie street new york ny 10002": {
     "lat": 40.717365,
@@ -8587,6 +8615,15 @@
     "lat": 45.519141,
     "lng": -122.681275,
     "source": "nominatim"
+  },
+  "860 n california ave chicago il": {
+    "lat": 41.897438,
+    "lng": -87.697126,
+    "source": "nominatim"
+  },
+  "860 n california ave unit 1n chicago il": {
+    "miss": true,
+    "at": 1797231312316
   },
   "8602 baymeadows rd jacksonville fl 32256": {
     "lat": 30.219915,
@@ -11209,7 +11246,7 @@
   },
   "venue: bond st los angeles ca": {
     "miss": true,
-    "at": 1796586914806
+    "at": 1797216847957
   },
   "venue: boo song road cambridge ma": {
     "miss": true,
@@ -11274,7 +11311,7 @@
   },
   "venue: caf austin tx": {
     "miss": true,
-    "at": 1796586922829
+    "at": 1797220691951
   },
   "venue: caf dallas tx": {
     "miss": true,
@@ -11282,7 +11319,7 @@
   },
   "venue: cafe herrera dallas tx": {
     "miss": true,
-    "at": 1796586931240
+    "at": 1797231311255
   },
   "venue: cafe monet art & clay studio austin tx": {
     "miss": true,
@@ -11435,7 +11472,7 @@
   },
   "venue: culturemap city rink dallas tx": {
     "miss": true,
-    "at": 1796586929108
+    "at": 1797231309141
   },
   "venue: culturemap city rink presented dallas tx": {
     "miss": true,
@@ -11592,7 +11629,7 @@
   },
   "venue: field florals richmond va": {
     "miss": true,
-    "at": 1796601403863
+    "at": 1797216856745
   },
   "venue: fifth third bank": {
     "lat": 40.136289,
@@ -11644,6 +11681,11 @@
   "venue: gardens studio orlando fl": {
     "miss": true,
     "at": 1796063016972
+  },
+  "venue: garver feed mill madison wi": {
+    "lat": 43.094727,
+    "lng": -89.334831,
+    "source": "nominatim-venue"
   },
   "venue: geek'd orlando fl": {
     "lat": 28.554945,
@@ -11764,7 +11806,7 @@
   },
   "venue: honour coffee once minneapolis mn": {
     "miss": true,
-    "at": 1796594189444
+    "at": 1797231315186
   },
   "venue: honour minneapolis mn": {
     "lat": 44.99474,
@@ -12193,7 +12235,7 @@
   },
   "venue: momoko mart atlanta ga": {
     "miss": true,
-    "at": 1796601398055
+    "at": 1797216852930
   },
   "venue: momoko mart chamblee ga": {
     "miss": true,
@@ -12365,7 +12407,7 @@
   },
   "venue: panya brooklyn new york ny": {
     "miss": true,
-    "at": 1796586924856
+    "at": 1797220694197
   },
   "venue: papi's birria san diego ca": {
     "miss": true,
@@ -12401,7 +12443,7 @@
   },
   "venue: pho gago san diego ca": {
     "miss": true,
-    "at": 1795400430375
+    "at": 1797216849908
   },
   "venue: photo booth - all day orlando fl": {
     "miss": true,
@@ -12526,7 +12568,7 @@
   },
   "venue: rogers park & swap chicago il": {
     "miss": true,
-    "at": 1796601410064
+    "at": 1797231305104
   },
   "venue: roots all miami fl": {
     "miss": true,
@@ -12663,9 +12705,18 @@
     "lng": -80.18874,
     "source": "nominatim-venue"
   },
+  "venue: smdc air mall see": {
+    "miss": true,
+    "at": 1797234562623
+  },
   "venue: smooth legs cafe new york ny": {
     "miss": true,
     "at": 1796900206017
+  },
+  "venue: solara": {
+    "lat": 47.721974,
+    "lng": -122.292884,
+    "source": "nominatim-venue"
   },
   "venue: solidcore the woodlands the woodlands tx": {
     "miss": true,
@@ -12787,7 +12838,7 @@
   },
   "venue: thanksgiving honolulu hi": {
     "miss": true,
-    "at": 1796601407944
+    "at": 1797220699190
   },
   "venue: the acre tampa fl": {
     "miss": true,
@@ -12955,7 +13006,7 @@
   },
   "venue: the westin manila matcha": {
     "miss": true,
-    "at": 1796601413046
+    "at": 1797231318028
   },
   "venue: the wharf washington dc": {
     "lat": 38.878688,
@@ -13003,7 +13054,7 @@
   },
   "venue: trolley car sweets richmond va": {
     "miss": true,
-    "at": 1796601401980
+    "at": 1797216854858
   },
   "venue: trufusion ballard bellevue wa": {
     "lat": 47.661972,
@@ -13033,7 +13084,7 @@
   },
   "venue: union market tiny basket washington dc": {
     "miss": true,
-    "at": 1796586920875
+    "at": 1797231307030
   },
   "venue: union market washington dc": {
     "lat": 38.90861,
@@ -13066,6 +13117,10 @@
   "venue: ver studio washington dc": {
     "miss": true,
     "at": 1795958403735
+  },
+  "venue: viet nam corner": {
+    "miss": true,
+    "at": 1797241847801
   },
   "venue: viethamese coffee sacramento ca": {
     "miss": true,
@@ -13225,6 +13280,11 @@
   "wearealchemycollective pop-up northern virginia va": {
     "miss": true,
     "at": 1795351943177
+  },
+  "wendell nc": {
+    "lat": 35.780987,
+    "lng": -78.369721,
+    "source": "nominatim"
   },
   "west des moines ia": {
     "lat": 41.564448,
