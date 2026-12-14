@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- d07: city feature as a list: the live map crop sits at 16% opacity on Cream as texture behind the city word and eight rows of places that pour matcha,
+     name left, street right, a rule over each row; signature top right. Pick: d07 was the only city composition not used in the last fifteen posts.
+     City: Miami (not featured in the last 30 days). Map: assets/map-miami.png (matchamap.app at 25.795,-80.195 z13.2 taken 2026-12-14, 31 pins in view, app chrome hidden with MAP_ONLY),
+     not redrawn, only faded as the design doc allows for texture. The rows are data/shops.json, city Miami FL, one row per brand, the three tier-shop places first, then five that serve it:
+     Yōko Matcha 2211 NW 2nd Ave (shop); Dreamer Miami 480 NE 31st St (shop, "Dreamer Miami Açai Juice Matcha Paraiso"); HEAL Cafe 3252 NE 1st Ave (shop);
+     Daboba 275 NE 18th St; Banana Daddy 3415 NE 1st Ave; Baker And Barista 4582 NE 2nd Ave; Raccoon Coffee 609 Brickell Ave ("Raccoon Coffee & Kitchen"); Crema Gourmet 249 E Flagler St (one of seven Crema locations).
+     Counts on the day: 26 places in Miami in shops.json, 3 tier shop. Words on the image: 5 (Matcha on the map, Miami); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; opacity: .16; }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .city { left: 60px; top: 130px; font-size: 200px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 400px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 16px 0 18px; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-miami.png" alt="">
+  <p class="label kicker" data-blk>Matcha on the map</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-surprised" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Miami</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Yōko Matcha</span><span class="v">2211 NW 2nd Ave</span></div>
+    <div class="row"><span class="b">Dreamer Miami</span><span class="v">480 NE 31st St</span></div>
+    <div class="row"><span class="b">HEAL Cafe</span><span class="v">3252 NE 1st Ave</span></div>
+    <div class="row"><span class="b">Daboba</span><span class="v">275 NE 18th St</span></div>
+    <div class="row"><span class="b">Banana Daddy</span><span class="v">3415 NE 1st Ave</span></div>
+    <div class="row"><span class="b">Baker And Barista</span><span class="v">4582 NE 2nd Ave</span></div>
+    <div class="row"><span class="b">Raccoon Coffee</span><span class="v">609 Brickell Ave</span></div>
+    <div class="row"><span class="b">Crema Gourmet</span><span class="v">249 E Flagler St</span></div>
+  </div>
+</div></body></html>

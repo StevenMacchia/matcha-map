@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- p09 split: two vertical fields at an off-centre line, Usucha on the left with the name in two big lines, the venue and street; Matcha on the right with the month and the three dates
+     as Usucha numerals, each with its weekday and time in Cream. Mattie walks along the foot of the left field (he is the drawing, so the signature is the name alone).
+     Pick: the popup compositions not used in the last fifteen posts were p05 and p09; the shuffle dealt p09. p02 (the calendar) was used on 2026-12-12, so the three dates sit in p09's date field.
+     Pop-up dates: Caribe & Co. pop-up cafe at SoWa Christmas Market, 550 Harrison Ave, Boston MA, December 2026 (data/events.json, kind cafe, titled "Caribe & Co. pop-up cafe at SoWa Christmas Market",
+     confidence likely, not flagged unvalidated, handle caribeandco): 47d6336baa0c Sat 19 10am-10pm; d09f2b6b2181 Thu 24 10am-4pm; 551fdb4d6c75 Sat 26 10am-10pm.
+     Rows marked unsure (14, 19 in Brooklyn, 27) are left out. Drinks in the caption from the rows' menus. Website caribeandco.com (from site/data/brands.json) links instagram.com/caribeandco.
+     Words on the image: 6 (Pop-up dates, December, Sat, Thu, Sat); the name, venue, street, dates and times are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .fl { left: 0; top: 0; width: 640px; height: 1350px; background: var(--usucha); }
+  .fr { left: 640px; top: 0; width: 440px; height: 1350px; background: var(--matcha); }
+  .kicker { left: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .name { left: 62px; top: 140px; font-size: 168px; line-height: 0.92; white-space: nowrap; }
+  .venue { left: 70px; top: 560px; font-size: 76px; line-height: 1; }
+  .place { left: 72px; top: 830px; color: var(--ink); line-height: 1.3; }
+  .mattie { left: 380px; top: 1000px; width: 200px; height: 200px; }
+  .sig { left: 72px; top: 1240px; color: var(--ink); }
+  .mon { left: 688px; top: 80px; font-size: 76px; line-height: 1; color: var(--cream); white-space: nowrap; }
+  .d { left: 688px; width: 330px; }
+  .d .n { display: block; font-family: "Fraunces", serif; font-size: 230px; line-height: 0.8; color: var(--usucha); font-weight: 700;
+          font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.05em; }
+  .d .t { display: block; margin-top: 14px; font: 600 40px/1.2 "Instrument Sans", sans-serif; color: var(--cream); white-space: nowrap; }
+  .d1 { top: 200px; } .d2 { top: 560px; } .d3 { top: 920px; }
+</style></head>
+<body><div class="canvas">
+  <div class="fl"></div>
+  <div class="fr"></div>
+  <p class="label kicker" data-blk>Pop-up dates</p>
+  <p class="disp it name" data-blk>Caribe<br>&amp; Co.</p>
+  <p class="disp it venue" data-blk>SoWa<br>Christmas<br>Market</p>
+  <p class="label place" data-blk>550 Harrison Ave,<br>Boston MA</p>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk1" width="64" height="64"/></svg>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="disp it mon" data-blk>December</p>
+  <p class="d d1" data-blk><span class="n">19</span><span class="t">Sat 10am–10pm</span></p>
+  <p class="d d2" data-blk><span class="n">24</span><span class="t">Thu 10am–4pm</span></p>
+  <p class="d d3" data-blk><span class="n">26</span><span class="t">Sat 10am–10pm</span></p>
+</div></body></html>

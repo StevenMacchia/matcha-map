@@ -3,6 +3,51 @@
   "rule": "Brand logos and photos only from the brand's own website, source URL recorded and credited in the caption; never Instagram-hosted images. See docs/SOCIAL-DESIGN.md, Assets.",
   "assets": [
     {
+      "file": "assets/map-seattle-pipeandrow-1214.png",
+      "post": "story-20261214-thecorner",
+      "what": "Real crop of matchamap.app at 47.65046,-122.350803,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 3 pins; the Pipe & Row pin at 611 N 35th St at the centre",
+      "source": "https://matchamap.app/?at=47.65046,-122.350803,15.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-14",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/map-brooklyn-empirestores-1214.png",
+      "post": "story-20261214-dreamtea",
+      "what": "Real crop of matchamap.app at 40.70331,-73.990971,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 42 pins; the Dream Tea NYC pin at Empire Stores at the centre",
+      "source": "https://matchamap.app/?at=40.70331,-73.990971,15.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-14",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/map-miami.png",
+      "post": "post-20261214-miami",
+      "what": "Real crop of matchamap.app at 25.795,-80.195,13.2, 1080x1350, app chrome hidden with build.mjs MAP_ONLY, 31 pins in view over Miami",
+      "source": "https://matchamap.app/?at=25.795,-80.195,13.2",
+      "page": "https://matchamap.app/",
+      "fetched": "2026-12-14",
+      "licence": "Screenshot of our own site, matchamap.app; map data © OpenStreetMap contributors, tiles by OpenFreeMap (credited in the caption)."
+    },
+    {
+      "file": "assets/magickmatcha-photo.jpg",
+      "post": "post-20261214-magickmatcha",
+      "what": "Magick Matcha's own homepage photo: the hand-painted wordmark and flower on the shop wall over a shelf of fairy-garden figures (served as WebP from Squarespace's CDN, saved as JPEG, not cropped or recoloured)",
+      "source": "https://images.squarespace-cdn.com/content/v1/60c4cbeca0b6a72781ca7c9d/dca3b0d8-c3d4-4860-b9a8-469766c94330/7DA0F5BE-1E5C-4C9A-B126-0E64916609A1.jpeg?format=1500w",
+      "page": "https://magickmatcha.com/",
+      "fetched": "2026-12-14",
+      "licence": "Brand's own photo from its site, used to feature the shop; credit 'Photo and logo: @magickmatcha (magickmatcha.com)'. Not a licence grant: remove on request."
+    },
+    {
+      "file": "assets/magickmatcha-logo.png",
+      "post": "post-20261214-magickmatcha",
+      "what": "The Magick Matcha green wordmark with a flower at each end, 1500x184 on transparent (the site's og:image, served as WebP, saved as PNG), colours unaltered",
+      "source": "http://static1.squarespace.com/static/60c4cbeca0b6a72781ca7c9d/t/69bb232db5a3356aef47bd91/1773871917131/6A036B64-AF08-4470-9D0F-8A7E235640BC.png?format=1500w",
+      "page": "https://magickmatcha.com/",
+      "fetched": "2026-12-14",
+      "licence": "Brand's own logo from its site (nominative use), colours unaltered; credit 'Photo and logo: @magickmatcha (magickmatcha.com)'."
+    },
+    {
       "file": "assets/map-laverne-kuns-1213.png",
       "post": "story-20261213-unlabeled",
       "what": "Real crop of matchamap.app at 34.103786,-117.778782,15.2, 1080x1920, app chrome hidden with build.mjs MAP_ONLY, 2 pins; the UNLABELED pin at Kuns Park at the centre",

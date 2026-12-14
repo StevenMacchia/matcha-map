@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- s11 calendar on a Matcha field: the date as one huge Usucha numeral with the weekday, month and time beside it; Cream type, a full-bleed map strip under it, Mattie pointing from the strip's top edge (he is the drawing, so the signature is the name alone). Pick dealt 2026-12-14 from s09, s10, s11.
+     Pop-up today: Dream Tea NYC at Empire Stores (Time Out Market, Dumbo), 83 Water Street, Brooklyn NY 11201, Monday 14 December 2026, 11am-6pm
+     (data/events.json 00eb146ceeae, kind tea-brand, confirmed; the row runs 14 to 20 December, so the day's hours were read on its source page,
+     eventbrite.com/e/dream-tea-nyc-at-timeout-market-dumbo-tickets-2004635514788, 2026-12-14: "Monday, December 14-Sunday, December 20 • 11 AM-6 PM", "Empire Stores in Timeout Market in Dumbo").
+     Handle: the row has none; data/brands-extra.json says dream_tea_nyc, but the brand's own site (dreamteanyc.com) links instagram.com/dreamteanyc and the Eventbrite FAQ says "@dreamteanyc", so @dreamteanyc.
+     No named drinks (the row's menu is "matcha", "tea blends"), so no drinks block. The site's logo is a 192 px favicon, too small: the name in type.
+     Map: a real crop of matchamap.app at 40.70331,-73.990971 z15.2 taken today (assets/map-brooklyn-empirestores-1214.png), the pin at the centre of a wide strip, nothing redrawn.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 7 (Pop-up today, Monday, December, Check @dreamteanyc first); name, date, time, venue and street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .canvas { background: var(--matcha); color: var(--cream); }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 262px; color: var(--cream); }
+  .kicker { right: 72px; top: 266px; color: var(--usucha); text-align: right; white-space: nowrap; }
+  .name { left: 62px; top: 330px; font-size: 150px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 500px; color: var(--usucha); white-space: nowrap; }
+  .num { left: 30px; top: 580px; font-size: 500px; line-height: 0.8; font-weight: 700; color: var(--usucha);
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.06em; }
+  .day { left: 610px; top: 600px; font-size: 84px; line-height: 1; white-space: nowrap; }
+  .mon { left: 610px; top: 700px; font-size: 84px; line-height: 1; white-space: nowrap; }
+  .time { left: 606px; top: 830px; font-size: 84px; line-height: 1; white-space: nowrap; letter-spacing: -0.03em; }
+  .map { left: 0px; top: 1040px; width: 1080px; height: 230px; overflow: hidden; }
+  .map img { position: absolute; left: 0px; top: -845px; width: 1080px; height: 1920px; display: block; }
+  .mattie { left: 840px; top: 940px; width: 180px; height: 180px; }
+  .venue { left: 68px; top: 1300px; font-size: 80px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1392px; font-size: 44px; color: var(--usucha); white-space: nowrap; }
+  .check { left: 72px; top: 1484px; color: var(--cream); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Dream Tea</p>
+  <p class="label sub" data-blk>Time Out Market, Dumbo</p>
+  <p class="disp num" data-blk>14</p>
+  <p class="disp it day" data-blk>Monday</p>
+  <p class="disp it mon" data-blk>December</p>
+  <p class="disp time" data-blk>11am–6pm</p>
+  <div class="map"><img src="assets/map-brooklyn-empirestores-1214.png" alt=""></div>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-point" width="64" height="64"/></svg>
+  <p class="disp it venue" data-blk>Empire Stores</p>
+  <p class="body addr" data-blk>83 Water Street, Brooklyn NY</p>
+  <p class="label check" data-blk>Check @dreamteanyc first</p>
+</div></body></html>
