@@ -758,5 +758,39 @@
         "garden"
       ]
     }
+  },
+  "2026-12-15": {
+    "brands": [
+      "caffeine.depot",
+      "chazuiteatower",
+      "harumatcha.nc",
+      "market",
+      "matto",
+      "saintcha.co"
+    ],
+    "shops": [
+      "brand:web-chazui-tea-tower-il-chicago-3349-n-clark-st-c331f1",
+      "brand:web-matto-espresso-ny-new-york-1105-2nd-ave-541ab1"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-matto-espresso-ny-new-york-1105-2nd-ave-541ab1",
+      "metro": "NY/new-york",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "comic"
+      ],
+      "story": [
+        "editorial",
+        "diner"
+      ]
+    }
   }
 }

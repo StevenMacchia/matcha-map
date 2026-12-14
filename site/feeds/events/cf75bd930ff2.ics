@@ -3,23 +3,20 @@ VERSION:2.0
 PRODID:-//Matcha Map//Pop-ups//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Baked on 8th pop-up
+X-WR-CALNAME:bakedon8th pop-up
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:cf75bd930ff2@matchamap-cu7.pages.dev
-DTSTAMP:20261214T113947Z
-LAST-MODIFIED:20261214T084902Z
+DTSTAMP:20261214T184229Z
+LAST-MODIFIED:20261214T184229Z
 DTSTART:20261216T140000Z
 DTEND:20261216T210000Z
-SUMMARY:Baked on 8th pop-up at Callate Coffee
-LOCATION:Callate Coffee\, 1512 8th Ave\, Nashville\, TN
-DESCRIPTION:SURPRISE!! Mark your calendars because sipcallate is coming BAC
- K on Dec. 16th from 8am-3pm! You won’t believe how insanely good their c
- offee is! Here’s a lil rundown of their seasonal menu\nMenu: latte\, coc
- onut\, cold foam\, chocolate\, coquito latte: creamy coconut\, under sweet
-  cold foam\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/c
- f75bd930ff2/
+SUMMARY:Callaté Coffee + Tea Pop-Up
+LOCATION:Baked on 8th\, 1512 8th Ave\, Nashville\, TN
+DESCRIPTION:Callaté Coffee + Tea returns to Baked on 8th for a one-day pop
+ -up from 8am to 3pm.\nMenu: latte\, coconut\, cold foam\, chocolate\nLikel
+ y\, not fully confirmed.\nMore: https://matchamap.app/e/cf75bd930ff2/
 URL:https://matchamap.app/e/cf75bd930ff2/
 GEO:36.137855;-86.778396
 STATUS:CONFIRMED

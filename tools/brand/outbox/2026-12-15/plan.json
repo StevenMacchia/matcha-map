@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-15",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Arizona",
+      "tag": "Today",
+      "date": "2026-12-15",
+      "city": "Phoenix",
+      "state": "AZ",
+      "region": null,
+      "link": "https://matchamap.app/city/az/phoenix/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaphoenix",
+        "#phoenixfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Today in Arizona: Market Studios.\n\nMore matcha in Arizona: https://matchamap.app/city/az/phoenix/\n\n#matcha #matchapopup #matchamap #matchaphoenix #phoenixfood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:AZ",
+        "rows": [
+          {
+            "id": "737927f5d5ed",
+            "brand": "Market Studios",
+            "kind": "popup",
+            "sub": "10 am to 2 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Arizona",
+        "title": "Today in Arizona",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Market Studios"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-arizona",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-15/01-story-location-arizona.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Phoenix",
+      "tag": "Today",
+      "date": "2026-12-15",
+      "city": "Phoenix",
+      "state": "AZ",
+      "region": null,
+      "link": "https://matchamap.app/city/az/phoenix/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaphoenix",
+        "#phoenixfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "Today in Phoenix. Market Studios (@market) is popping up at The Indigenous in Phoenix, AZ, today, Tuesday, December 15, 10 am to 2 pm.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Phoenix on the map: https://matchamap.app/city/az/phoenix/\n\n#matcha #matchapopup #matchamap #matchaphoenix #phoenixfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [
+        "market"
+      ],
+      "brands": [
+        "market"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:AZ",
+        "rows": [
+          {
+            "id": "737927f5d5ed",
+            "brand": "Market Studios",
+            "kind": "popup",
+            "sub": "10 am to 2 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Arizona",
+        "title": "Today in Arizona",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Market Studios"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "737927f5d5ed",
+          "brand": "Market Studios",
+          "handle": "market",
+          "venue": "The Indigenous",
+          "venueHandle": null,
+          "address": "3738 N16 Street",
+          "city": "Phoenix",
+          "state": "AZ",
+          "day": "2026-12-15",
+          "time": "10 am to 2 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-phoenix",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-15/02-story-today-phoenix.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Matto Espresso",
+      "tag": "Featured shop",
+      "date": "2026-12-15",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Featured: Matto Espresso (@matto) in New York, NY. 1105 2nd Ave.\n\nWhat they pour: Matcha, Iced Matcha Latte, Iced Strawberry Matcha Latte, Iced Mango Matcha Latte, Coconut Cream Matcha, and 6 more.\n\nFind it and more matcha spots in New York: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #icedmatcha #matchatime\n",
+      "user_tags": [
+        {
+          "username": "matto",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "matto"
+      ],
+      "brands": [
+        "matto"
+      ],
+      "shopId": "brand:web-matto-espresso-ny-new-york-1105-2nd-ave-541ab1",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "NY/new-york",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-matto-espresso-ny-new-york-1105-2nd-ave-541ab1",
+        "name": "Matto Espresso",
+        "handle": "matto",
+        "city": "New York",
+        "state": "NY",
+        "address": "1105 2nd Ave",
+        "drinks": [
+          "Matcha",
+          "Iced Matcha Latte",
+          "Matcha Latte",
+          "Iced Strawberry Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Iced Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Iced Strawberry Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Iced Mango Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Coconut Cream Matcha",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-matto-espresso",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-15/03-feed-featured-shop-matto-espresso.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in Illinois",
+      "tag": "New on the map",
+      "date": "2026-12-15",
+      "city": "Chicago",
+      "state": "IL",
+      "region": null,
+      "link": "https://matchamap.app/city/il/chicago/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchachicago",
+        "#chicagofood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "New in Illinois: Chazui Tea Tower.\n\nMore matcha in Illinois: https://matchamap.app/city/il/chicago/\n\n#matcha #matchapopup #matchamap #matchachicago #chicagofood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:IL",
+        "rows": [
+          {
+            "id": "brand:web-chazui-tea-tower-il-chicago-3349-n-clark-st-c331f1",
+            "brand": "Chazui Tea Tower",
+            "kind": "cafe",
+            "sub": "Chicago, IL",
+            "drinks": [
+              "Chapter IV Matcha",
+              "Mango Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Illinois",
+        "title": "New in Illinois",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Chazui Tea Tower"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-illinois",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-15/04-story-location-illinois.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Chazui Tea Tower",
+      "tag": "New on the map",
+      "date": "2026-12-15",
+      "city": "Chicago",
+      "state": "IL",
+      "region": null,
+      "link": "https://matchamap.app/city/il/chicago/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchachicago",
+        "#chicagofood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "New on the map: Chazui Tea Tower in Chicago, IL. 3349 N Clark St.\n\nMatcha on the menu: Chapter IV Matcha, Mango Matcha Latte, Matcha Latte, Strawberry Matcha Latte.\n\nFind it and more matcha spots in Chicago: https://matchamap.app/city/il/chicago/\n\n#matcha #matchapopup #matchamap #matchachicago #chicagofood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [
+        "chazuiteatower"
+      ],
+      "shopId": "brand:web-chazui-tea-tower-il-chicago-3349-n-clark-st-c331f1",
+      "group": {
+        "key": "s:IL",
+        "rows": [
+          {
+            "id": "brand:web-chazui-tea-tower-il-chicago-3349-n-clark-st-c331f1",
+            "brand": "Chazui Tea Tower",
+            "kind": "cafe",
+            "sub": "Chicago, IL",
+            "drinks": [
+              "Chapter IV Matcha",
+              "Mango Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Illinois",
+        "title": "New in Illinois",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Chazui Tea Tower"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-chazui-tea-tower-il-chicago-3349-n-clark-st-c331f1",
+        "name": "Chazui Tea Tower",
+        "handle": null,
+        "city": "Chicago",
+        "state": "IL",
+        "address": "3349 N Clark St",
+        "drinks": [
+          "Chapter IV Matcha",
+          "Mango Matcha Latte",
+          "Matcha Latte",
+          "Strawberry Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Chapter IV Matcha",
+              "plain": false
+            },
+            {
+              "name": "Mango Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Strawberry Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Coconut Cream Matcha",
+              "plain": false
+            }
+          ],
+          "more": 6
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "05",
+      "name": "05-story-shop-chazui-tea-tower",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-15/05-story-shop-chazui-tea-tower.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "caffeine.depot",
+      "chazuiteatower",
+      "harumatcha.nc",
+      "market",
+      "matto",
+      "saintcha.co"
+    ],
+    "shops": [
+      "brand:web-chazui-tea-tower-il-chicago-3349-n-clark-st-c331f1",
+      "brand:web-matto-espresso-ny-new-york-1105-2nd-ave-541ab1"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "comic"
+      ],
+      "story": [
+        "editorial",
+        "diner"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-matto-espresso-ny-new-york-1105-2nd-ave-541ab1",
+      "metro": "NY/new-york",
+      "city": null
+    }
+  }
+}

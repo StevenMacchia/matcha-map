@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Norfolk\, VA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bae6fe8165ac@matchamap-cu7.pages.dev
+DTSTAMP:20261214T184229Z
+LAST-MODIFIED:20261214T174903Z
+DTSTART:20261217T220000Z
+DTEND:20261218T030000Z
+SUMMARY:Rooted Matcha pop-up
+LOCATION:Norfolk\, VA
+DESCRIPTION:Our first-ever vintage market with honeyymoonvtg and we’re su
+ per excited for this one!\nMenu: cookie\, strawberry matcha\nDetails not c
+ onfirmed yet. Check the brand's post before you go.\nMore: https://matcham
+ ap.app/e/bae6fe8165ac/
+URL:https://matchamap.app/e/bae6fe8165ac/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

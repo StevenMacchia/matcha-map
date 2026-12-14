@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Third Day Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:badf994e7a95@matchamap-cu7.pages.dev
+DTSTAMP:20261214T184229Z
+LAST-MODIFIED:20261214T183336Z
+DTSTART:20270410T140000Z
+DTEND:20270410T180000Z
+SUMMARY:Third Day Matcha at Falls Park Farmers Market
+LOCATION:Sioux Falls\, SD
+DESCRIPTION:Listed on the Falls Park Farmers Market vendor page.\nDetails n
+ ot confirmed yet. Check the brand's post before you go.\nMore: https://mat
+ chamap.app/e/badf994e7a95/
+URL:https://matchamap.app/e/badf994e7a95/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

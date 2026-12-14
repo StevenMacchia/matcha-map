@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-14T11:39:47.393Z",
+ "updated": "2026-12-14T18:33:36.568Z",
  "accounts": [
   {
    "handle": "_b",
@@ -808,7 +808,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -1927,7 +1927,7 @@
    "found_from": "http://www.adagio.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T17:49:02.790Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -2375,7 +2375,7 @@
    "found_from": "https://www.instagram.com/reel/DgEI_vpCzFm/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -3793,7 +3793,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -3801,8 +3801,8 @@
      "url": "https://ma.to/venue/amatosweetlover",
      "slug": "amatosweetlover",
      "from": "data/sources.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
-     "last_status": "ok, 2 dated items"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -4971,7 +4971,7 @@
     "market_page": {
      "url": "https://apexfarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -6110,7 +6110,7 @@
     "ownsite": {
      "url": "https://www.asalidessertscafe.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
@@ -6485,6 +6485,35 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "atalyart.nc",
+   "name": "atalyart.nc",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://ma.to/event/holiday-makers-market-14-dec-2026",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "atarashimatcha",
    "name": "atarashimatcha",
    "kind": "brand",
@@ -6594,6 +6623,36 @@
    "lng": -84.4227
   },
   {
+   "handle": "atlespressobar",
+   "name": "atlespressobar",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/C4GLXb7OR4K/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "atourfriends",
    "name": "At Our Friend’s",
    "kind": "brand",
@@ -6606,7 +6665,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -8319,6 +8378,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "bamreuatl",
+   "name": "BamreuATL",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://chefsmarketatl.com/vendors",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "bandra",
@@ -10324,7 +10412,8 @@
     "ownsite": {
      "url": "https://likeshop.me/beis",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -10651,6 +10740,43 @@
    "watch_status": "watching",
    "lat": 48.7534,
    "lng": -122.4702
+  },
+  {
+   "handle": "bellwoodcoffee",
+   "name": "Bellwood Coffee",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "atlanta",
+   "city": "Atlanta",
+   "state": "GA",
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DRxEaKYjha-/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "http://linktr.ee/bellwoodcoffee",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate",
+   "lat": 33.7629,
+   "lng": -84.4227
   },
   {
    "handle": "bellymayme",
@@ -13603,7 +13729,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -14284,7 +14410,7 @@
     "ownsite": {
      "url": "https://bonjourbanhmi-tea.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -14827,7 +14953,7 @@
     "ownsite": {
      "url": "http://bowlbacafe.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -14950,7 +15076,7 @@
     "venue_page": {
      "url": "https://boxyard.rtp.org/calendar/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 0 dated items"
     }
    },
@@ -15262,7 +15388,7 @@
     "ownsite": {
      "url": "http://www.brewcoffeebar.co/",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "brewcoffeebar.co: robots.txt unreachable (fetch failed)"
     }
    },
@@ -15299,7 +15425,7 @@
    "found_from": "https://www.instagram.com/p/DgrqmqSERCI/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T14:49:02.876Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -17483,7 +17609,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -17753,7 +17879,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -17982,6 +18108,36 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 25 posts"
+  },
+  {
+   "handle": "cafebora",
+   "name": "Cafe Bora",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/CNs2Tm3npfC/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "cafebranding",
@@ -19291,7 +19447,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20048,7 +20204,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20712,7 +20868,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20757,7 +20913,7 @@
    "found_from": "https://ma.to/venue/creamedtx",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -20917,7 +21073,7 @@
     "market_page": {
      "url": "https://carrborofarmersmarket.com/upcoming-events",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 6 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -21026,7 +21182,7 @@
     "market_page": {
      "url": "https://www.caryfarmersmarket.com/cdfm-events/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -21059,7 +21215,7 @@
    "found_from": "https://www.instagram.com/p/DgzywLPk4S-/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T15:49:02.875Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -21504,7 +21660,7 @@
    "found_from": "https://centralmatcha.com/pages/find-us",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -21770,7 +21926,7 @@
    "found_from": "https://www.instagram.com/p/DePewW-Ptgz/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T17:49:03.033Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -22053,7 +22209,7 @@
     "ownsite": {
      "url": "https://chahouseusa.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
@@ -25096,7 +25252,7 @@
    "found_from": "https://ma.to/event/cookie-swap-12-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T14:49:02.876Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -25849,7 +26005,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -27428,7 +27584,7 @@
    "found_from": "ma.to/san-antonio",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -27823,6 +27979,35 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
+   "handle": "container",
+   "name": "container",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.clevelandbazaar.org/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "containerpark",
@@ -30747,7 +30932,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -31162,7 +31347,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -32008,7 +32193,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -33228,7 +33413,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T12:49:03.298Z",
+     "last_checked": "2026-12-14T13:49:03.043Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -33539,7 +33724,7 @@
     "ownsite": {
      "url": "https://www.dilworthcoffee.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
@@ -33692,6 +33877,35 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "diningwithcourt",
+   "name": "diningwithcourt",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.goodmeasurenp.com/pop-ups",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "dirteamatcha",
    "name": "Dirtea Matcha",
    "kind": "brand",
@@ -33704,7 +33918,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -34676,7 +34890,8 @@
     "ownsite": {
      "url": "http://www.dosecafe.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "dosecafe.com: robots.txt unreachable (fetch failed)"
     }
    },
    "graph_readable": true,
@@ -35450,8 +35665,8 @@
     "ics": {
      "url": "https://downtowncarync.org/?post_type=tribe_events&ical=1&eventDisplay=list",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
-     "last_status": "ok, 7 dated items"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 6 dated items"
     }
    },
    "graph_readable": true,
@@ -37060,7 +37275,8 @@
     "venue_page": {
      "url": "https://downtownpittsburgh.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 40 dated items"
     }
    },
    "graph_readable": true,
@@ -37098,7 +37314,7 @@
     "ownsite": {
      "url": "https://downtownraleigh.org",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
@@ -37137,7 +37353,8 @@
     "venue_page": {
      "url": "https://www.downtownrochestermn.com/what-to-do/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -37174,7 +37391,8 @@
     "market_page": {
      "url": "https://www.downtownrogersfarmersmarket.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -37211,7 +37429,8 @@
     "venue_page": {
      "url": "https://www.downtownrs.com/main-street-market/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -37248,7 +37467,8 @@
     "venue_page": {
      "url": "https://www.downtownsac.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 10 dated items"
     }
    },
    "graph_readable": true,
@@ -37285,7 +37505,8 @@
     "venue_page": {
      "url": "https://www.downtownsby.com/events/downtown-live",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -37322,7 +37543,8 @@
     "venue_page": {
      "url": "https://www.itsalldowntown.com/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 12 dated items"
     }
    },
    "graph_readable": true,
@@ -37359,7 +37581,8 @@
     "venue_page": {
      "url": "https://downtownsheridan.org/events/third-thursday-street-festival/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 dated items"
     }
    },
    "graph_readable": true,
@@ -37396,7 +37619,8 @@
     "venue_page": {
      "url": "https://www.downtownslc.org/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -37433,7 +37657,8 @@
     "ownsite": {
      "url": "https://www.downtownspringfield.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -37470,7 +37695,8 @@
     "venue_page": {
      "url": "https://downtownstatecollege.com/all-events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 22 dated items"
     }
    },
    "graph_readable": true,
@@ -37507,7 +37733,8 @@
     "venue_page": {
      "url": "https://www.downtownstockton.org/explore/play/events-calendar/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 8 dated items"
     }
    },
    "graph_readable": true,
@@ -37545,7 +37772,8 @@
     "venue_page": {
      "url": "https://downtownsyracuse.com/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 40 dated items"
     }
    },
    "graph_readable": true,
@@ -37582,7 +37810,8 @@
     "venue_page": {
      "url": "https://www.downtowntempe.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 25 dated items"
     }
    },
    "graph_readable": true,
@@ -37619,7 +37848,8 @@
     "ownsite": {
      "url": "https://www.trenton-downtown.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -37657,7 +37887,8 @@
     "venue_page": {
      "url": "https://downtowntulsa.com/market",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 11 dated items"
     }
    },
    "graph_readable": true,
@@ -37695,7 +37926,8 @@
     "venue_page": {
      "url": "https://www.tupelomainstreet.com/farmers-market",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -37732,7 +37964,8 @@
     "venue_page": {
      "url": "https://www.downtownwestbrook.com/westbrook-common",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -37808,7 +38041,8 @@
     "venue_page": {
      "url": "https://downtownwilmingtonde.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -37846,7 +38080,8 @@
     "ownsite": {
      "url": "https://www.downtownws.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -37883,7 +38118,8 @@
     "market_page": {
      "url": "https://downtownyakimafarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -37921,7 +38157,8 @@
     "venue_page": {
      "url": "https://downtownyorkpa.com/downtown-calendar/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -38067,7 +38304,8 @@
      "url": "https://ma.to/venue/drink.phe",
      "slug": "drink.phe",
      "from": "data/brand-socials.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -38127,20 +38365,22 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "ownsite": {
      "url": "http://drinkgishiki.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 5 pages, 0 dated lines"
     },
     "luma": {
      "url": "https://luma.com/gishikicalendar",
      "from": "data/sources.json",
-     "last_checked": null,
-     "ics": "https://api.lu.ma/ics/get?entity=calendar&id=cal-xxER0HUGAkg7cFR"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "ics": "https://api.lu.ma/ics/get?entity=calendar&id=cal-xxER0HUGAkg7cFR",
+     "last_status": "ok, 0 dated items"
     },
     "tiktok": {
      "handle": "drinkgishiki",
@@ -38152,7 +38392,8 @@
      "url": "https://ma.to/venue/drinkgishiki",
      "slug": "drinkgishiki",
      "from": "data/brand-socials.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -38190,13 +38431,15 @@
     "ownsite": {
      "url": "http://drinkgrean.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     },
     "mato": {
      "url": "https://ma.to/venue/drinkgrean",
      "slug": "drinkgrean",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     },
     "tiktok": {
      "handle": "drinkgrean",
@@ -38278,7 +38521,7 @@
    },
    "graph_readable": true,
    "last_event_found": "2026-12-27",
-   "events_found": 7,
+   "events_found": 8,
    "status": "active",
    "source_id": "matcha-pop-hawaii",
    "from": [
@@ -38350,7 +38593,7 @@
      "last_status": "ok, 4 pages, 10 dated lines"
     },
     "graph": {
-     "last_checked": "2026-12-11T16:49:02.760Z",
+     "last_checked": "2026-12-14T16:49:02.912Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -38519,7 +38762,8 @@
     "ownsite": {
      "url": "http://drinkwakari.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -38801,7 +39045,8 @@
     "venue_page": {
      "url": "https://downtownarlington.org/events/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -38838,7 +39083,8 @@
     "market_page": {
      "url": "https://www.dsmpartnership.com/desmoinesfarmersmarket",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -38875,7 +39121,8 @@
     "venue_page": {
      "url": "https://dtjax.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 9 dated items"
     }
    },
    "graph_readable": true,
@@ -38912,7 +39159,8 @@
     "venue_page": {
      "url": "https://downtownlongbeach.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -38950,7 +39198,8 @@
     "market_page": {
      "url": "https://downtownmarketgr.com/public-events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -38988,7 +39237,8 @@
     "venue_page": {
      "url": "https://www.downtownloveland.org/nightonthetown",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -39025,7 +39275,8 @@
     "market_page": {
      "url": "https://downtownphoenixfarmersmarket.org/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -39063,7 +39314,8 @@
     "ownsite": {
      "url": "https://dtsaartwalk.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -39100,7 +39352,8 @@
     "ics": {
      "url": "https://dtsf.com/?post_type=tribe_events&ical=1&eventDisplay=list",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 30 dated items"
     }
    },
    "graph_readable": true,
@@ -39137,7 +39390,8 @@
     "ownsite": {
      "url": "https://www.downtownsouthbend.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -39235,7 +39489,8 @@
     "market_page": {
      "url": "https://dubuquefarmersmarket.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -39442,8 +39697,8 @@
     "ics": {
      "url": "https://durhamcentralpark.org/?post_type=tribe_events&ical=1&eventDisplay=list",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
-     "last_status": "ok, 16 dated items"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 15 dated items"
     }
    },
    "graph_readable": true,
@@ -39482,7 +39737,7 @@
     "market_page": {
      "url": "https://durhamfarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 5 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -39552,7 +39807,7 @@
     "venue_page": {
      "url": "https://durhamfoodhall.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 dated items"
     }
    },
@@ -39592,7 +39847,8 @@
     "ownsite": {
      "url": "https://www.downtowneugene.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -39629,7 +39885,8 @@
     "venue_page": {
      "url": "https://downtownfrederick.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 40 dated items"
     }
    },
    "graph_readable": true,
@@ -39666,7 +39923,8 @@
     "ownsite": {
      "url": "https://downtownmuncie.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -39923,7 +40181,8 @@
     "market_page": {
      "url": "https://eastendmkt.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 5 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -39961,7 +40220,8 @@
     "market_page": {
      "url": "https://easternmarket.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -39999,7 +40259,8 @@
     "market_page": {
      "url": "https://easternmarket-dc.org/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 6 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -40098,20 +40359,22 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "ownsite": {
      "url": "https://vote.nashvillescene.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     },
     "mato": {
      "url": "https://ma.to/venue/eatbubbles.co",
      "slug": "eatbubbles.co",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     },
     "tiktok": {
      "handle": "eatbubbles.co",
@@ -40287,7 +40550,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -40537,7 +40800,8 @@
     "market_page": {
      "url": "https://www.edmondok.gov/365/farmers-market",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -40636,7 +40900,8 @@
     "ownsite": {
      "url": "https://www.ekibenbaltimore.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -40652,6 +40917,36 @@
    "watch_status": "watching",
    "lat": 39.3,
    "lng": -76.6105
+  },
+  {
+   "handle": "elcafebylaabuela",
+   "name": "elcafebylaabuela",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/Dcb3_dXBjvk/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
   },
   {
    "handle": "electric_mixer",
@@ -40863,7 +41158,8 @@
     "venue_page": {
      "url": "https://ellbeesgeneralstore.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -41021,25 +41317,27 @@
    "found_from": "ma.to/sacramento",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "ownsite": {
      "url": "http://elsewherejst.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "elsewherejst.com: robots.txt answered HTTP 403"
     },
     "mato": {
      "url": "https://ma.to/venue/elsewhere.jst",
      "slug": "elsewhere.jst",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
    "last_event_found": "2026-12-19",
-   "events_found": 1,
+   "events_found": 2,
    "status": "active",
    "source_id": "elsewhere-jst",
    "from": [
@@ -41129,7 +41427,8 @@
     "venue_page": {
      "url": "https://elyriatogether.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 6 dated items"
     }
    },
    "graph_readable": true,
@@ -41810,14 +42109,15 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "ownsite": {
      "url": "http://ensohtx.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 41 dated lines"
     }
    },
    "graph_readable": true,
@@ -42013,7 +42313,8 @@
     "ownsite": {
      "url": "https://www.eriedowntown.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -42435,7 +42736,8 @@
     "venue_page": {
      "url": "https://www.essexartcenter.org/lawrenceartsandculturecalendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -42473,7 +42775,7 @@
     "ownsite": {
      "url": "http://www.esteamedcoffee.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
@@ -42584,7 +42886,8 @@
     "venue_page": {
      "url": "https://www.eudorabrewing.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 40 dated items"
     }
    },
    "graph_readable": true,
@@ -42652,7 +42955,8 @@
     "venue_page": {
      "url": "https://evanstonmade.org/upcoming-evanston-made-events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "failed: HTTP 403"
     }
    },
    "graph_readable": true,
@@ -43003,7 +43307,8 @@
     "ownsite": {
      "url": "https://likeshop.me/everlane",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -43130,7 +43435,8 @@
     "venue_page": {
      "url": "https://exploremidtown.org/event-calendar/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 40 dated items"
     }
    },
    "graph_readable": true,
@@ -43485,12 +43791,13 @@
     "market_page": {
      "url": "https://www.fallsparkfarmersmarket.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 8 matcha items, 2 vendors named"
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2027-04-10",
+   "events_found": 8,
    "status": "active",
    "source_id": null,
    "from": [
@@ -43522,7 +43829,8 @@
     "ownsite": {
      "url": "http://famileeday.com/faq",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "famileeday.com: robots.txt unreachable (fetch failed)"
     }
    },
    "graph_readable": true,
@@ -43656,7 +43964,8 @@
     "venue_page": {
      "url": "https://www.fargoparks.com/broadway-square/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -43732,7 +44041,8 @@
     "market_page": {
      "url": "https://farmersmarketinstitute.org/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -43809,7 +44119,8 @@
     "market_page": {
      "url": "https://sapphire-cobalt-3btr.squarespace.com/markets",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -43847,7 +44158,8 @@
     "market_page": {
      "url": "https://farmersmarketogden.com/vendors/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -43884,7 +44196,8 @@
     "ownsite": {
      "url": "https://www.farmfreshri.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -44075,7 +44388,8 @@
     "market_page": {
      "url": "https://www.fayettevillefarmersmarket.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -44240,7 +44554,7 @@
     "ownsite": {
      "url": "https://www.fentonnc.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "fentonnc.com: robots.txt answered HTTP 403"
     }
    },
@@ -44280,7 +44594,8 @@
     "venue_page": {
      "url": "https://www.ferrybuildingmarketplace.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 dated items"
     }
    },
    "graph_readable": true,
@@ -44491,18 +44806,20 @@
     "linktree": {
      "url": "http://linktr.ee/filocafe",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
     },
     "mato": {
      "url": "https://ma.to/venue/filocaferockville",
      "slug": "filocaferockville",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
    "last_event_found": "2026-12-31",
-   "events_found": 8,
+   "events_found": 11,
    "status": "active",
    "source_id": "filo-cafe",
    "from": [
@@ -44595,7 +44912,8 @@
     "market_page": {
      "url": "https://findlaymarket.org/marketevents",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -44633,7 +44951,8 @@
     "ownsite": {
      "url": "http://findyourexitplan.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     },
     "tiktok": {
      "handle": "findyourexitplan",
@@ -44751,7 +45070,8 @@
     "venue_page": {
      "url": "https://www.firetrucker.com/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 dated items"
     }
    },
    "graph_readable": true,
@@ -44821,7 +45141,8 @@
     "venue_page": {
      "url": "https://downtownflorencealliance.com/firstfridays",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 dated items"
     }
    },
    "graph_readable": true,
@@ -44918,7 +45239,8 @@
     "venue_page": {
      "url": "https://www.fishersartscouncil.org/upcoming-events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -45129,7 +45451,8 @@
     "market_page": {
      "url": "https://www.flintfarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -45448,7 +45771,8 @@
     "venue_page": {
      "url": "https://www.fmbrewing.com/brewery-events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 40 dated items"
     }
    },
    "graph_readable": true,
@@ -45486,7 +45810,8 @@
     "market_page": {
      "url": "https://loveyourfarmer.com/fmo-calendar.html",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -45590,7 +45915,8 @@
      "url": "https://ma.to/venue/folake.co",
      "slug": "folake.co",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -45875,7 +46201,8 @@
     "venue_page": {
      "url": "https://foodwise.org/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 12 dated items"
     }
    },
    "graph_readable": true,
@@ -45959,7 +46286,8 @@
      "url": "https://ma.to/venue/foragercrafts",
      "slug": "foragercrafts",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -46099,12 +46427,14 @@
     "ownsite": {
      "url": "https://www.forgottenstarbrewing.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     },
     "venue_page": {
      "url": "http://forgottenstarbrewing.com/linkpage",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -46179,7 +46509,8 @@
     "market_page": {
      "url": "https://forsythfarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -46216,7 +46547,8 @@
     "ownsite": {
      "url": "https://4theloveofmatcha.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "4theloveofmatcha.com: robots.txt disallows /"
     },
     "tiktok": {
      "handle": "fortheloveofmatchacafe",
@@ -46326,7 +46658,8 @@
     "venue_page": {
      "url": "https://www.fortworthstockyards.org/events/stockyards-night-market",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -46497,7 +46830,7 @@
     "ownsite": {
      "url": "http://www.framematcha.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
@@ -46567,7 +46900,8 @@
     "market_page": {
      "url": "https://www.franklincountyfarmersmarket.org/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -46605,7 +46939,8 @@
     "market_page": {
      "url": "https://www.615festivals.com/franklinmakersmarket",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -46702,13 +47037,15 @@
     "linktree": {
      "url": "https://linktr.ee/freedomapothecary.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
     },
     "mato": {
      "url": "https://ma.to/venue/freedom.apothecary",
      "slug": "freedom.apothecary",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -46776,7 +47113,8 @@
     "market_page": {
      "url": "https://www.freighthousefarmersmarket.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -46814,7 +47152,8 @@
     "market_page": {
      "url": "https://www.fremontmarket.com/upcoming-events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 5 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -46852,7 +47191,8 @@
     "ownsite": {
      "url": "https://frescacafe.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "frescacafe.com: robots.txt unreachable (fetch failed)"
     }
    },
    "graph_readable": true,
@@ -47440,13 +47780,15 @@
     "ownsite": {
      "url": "https://www.fujiyahawaii.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     },
     "mato": {
      "url": "https://ma.to/venue/fujiyahawaii",
      "slug": "fujiyahawaii",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -47477,7 +47819,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -47545,7 +47887,8 @@
     "market_page": {
      "url": "https://www.fultonstreetmarket.org/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -47811,7 +48154,8 @@
     "ownsite": {
      "url": "https://www.austinasianchamber.org/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -48029,7 +48373,8 @@
     "market_page": {
      "url": "https://gardenattheflea.com/events-calendar/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 5 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -48067,7 +48412,8 @@
     "venue_page": {
      "url": "https://garverfeedmill.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 dated items"
     }
    },
    "graph_readable": true,
@@ -48226,7 +48572,8 @@
     "venue_page": {
      "url": "https://www.gcdowntown.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 5 dated items"
     }
    },
    "graph_readable": true,
@@ -48299,7 +48646,8 @@
     "ownsite": {
      "url": "https://marketspread.com/vendor/276455/gemora-matcha/",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     },
     "tiktok": {
      "handle": "gemora.matcha",
@@ -48334,6 +48682,36 @@
    "how_found": "hashtag",
    "found_on": "2026-12-06",
    "found_from": "https://www.instagram.com/p/DgmZvN6Eok4/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
+   "handle": "gensanmatchafest",
+   "name": "gensanmatchafest",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/reel/Dg7tHguSjuq/",
    "channels": {
     "graph": {
      "last_checked": null,
@@ -48504,12 +48882,14 @@
      "url": "https://ma.to/venue/geummy",
      "slug": "geummy",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     },
     "ownsite": {
      "url": "https://ondomatcha.com",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -48547,7 +48927,8 @@
     "market_page": {
      "url": "https://farmersmarketgf.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -48675,7 +49056,8 @@
     "ownsite": {
      "url": "https://www.gibsonmill.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -48772,7 +49154,8 @@
     "ownsite": {
      "url": "https://gingerandbaker.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -48910,18 +49293,20 @@
      "url": "https://ma.to/venue/girlnextdoorflea",
      "slug": "girlnextdoorflea",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-10T18:36:02.863Z",
-     "last_status": "ok, 2 dated items"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     },
     "linktree": {
      "url": "https://linktr.ee/girlnextdoorflea",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
     },
     "ownsite": {
      "url": "https://girlnextdoorflea.com",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -48938,6 +49323,46 @@
    "watch_status": "watching",
    "lat": 39.9743,
    "lng": -83.0104
+  },
+  {
+   "handle": "girlswalk.miami",
+   "name": "girlswalk.miami",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "miami",
+   "city": "Miami",
+   "state": "FL",
+   "how_found": "finder",
+   "found_on": "2026-12-14",
+   "found_from": "ma.to/miami",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    },
+    "mato": {
+     "url": "https://ma.to/venue/girlswalk.miami",
+     "slug": "girlswalk.miami",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2026-12-19",
+   "events_found": 2,
+   "status": "active",
+   "source_id": "girlswalk-miami",
+   "from": [
+    "watchlist",
+    "sources",
+    "brand-socials"
+   ],
+   "notes": "",
+   "watch_status": "watching",
+   "lat": 25.8009,
+   "lng": -80.2015
   },
   {
    "handle": "giveandtakecoffeeandtea",
@@ -49020,7 +49445,7 @@
    "found_from": "https://www.instagram.com/p/DeK3dYwGue9/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T17:49:03.033Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -49058,13 +49483,15 @@
     "ownsite": {
      "url": "http://glasswingshop.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     },
     "mato": {
      "url": "https://ma.to/venue/glasswingshop",
      "slug": "glasswingshop",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -49080,6 +49507,42 @@
    "watch_status": "watching",
    "lat": 47.6193,
    "lng": -122.3515
+  },
+  {
+   "handle": "glazetea",
+   "name": "Glaze Tea 琉璃",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DccCwJGRG1U/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://glazetea.com",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "glendora",
@@ -49136,7 +49599,8 @@
     "linktree": {
      "url": "https://linktr.ee/glimpsematchapopup",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
    "graph_readable": true,
@@ -49403,7 +49867,8 @@
     "ownsite": {
      "url": "https://www.gnarwareworkshop.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -49512,7 +49977,8 @@
     "ics": {
      "url": "https://godwinmercado.com/events/?ical=1",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 11 dated items"
     }
    },
    "graph_readable": true,
@@ -49550,7 +50016,8 @@
     "ownsite": {
      "url": "https://goggleworks.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -49671,25 +50138,28 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T01:49:02.346Z",
+     "last_checked": "2026-12-14T13:49:03.043Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "venue_page": {
      "url": "http://goldenguide.org/links",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     },
     "mato": {
      "url": "https://ma.to/venue/goldenguideorg",
      "slug": "goldenguideorg",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     },
     "ownsite": {
      "url": "http://goldenguide.org",
      "from": "data/sources.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -50031,20 +50501,22 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "ownsite": {
      "url": "https://www.goodmeasurenp.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     },
     "mato": {
      "url": "https://ma.to/venue/goodmeasurenp",
      "slug": "goodmeasurenp",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     },
     "tiktok": {
      "handle": "goodmeasurenp",
@@ -50088,7 +50560,8 @@
     "venue_page": {
      "url": "https://www.goodyearbp.com/Ballpark/Events-Calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -50181,6 +50654,41 @@
    "quiet_since": "2026-11-29",
    "lat": 35.2266,
    "lng": -80.8448
+  },
+  {
+   "handle": "gotmatcha",
+   "name": "Got Matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DcRKQAIlQU8/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/gotmatcha",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "govote",
@@ -50472,7 +50980,8 @@
     "market_page": {
      "url": "https://grandcentralmarket.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -50558,7 +51067,8 @@
     "venue_page": {
      "url": "https://grandviewhop.com/vendors",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -50595,7 +51105,8 @@
     "market_page": {
      "url": "https://growersmarket.org/vendor-map--calendar.html",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -50662,7 +51173,8 @@
     "venue_page": {
      "url": "https://www.gravelandgrind.com/gravel-and-grind-events-2",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 36 dated items"
     }
    },
    "graph_readable": true,
@@ -50827,7 +51339,8 @@
     "market_page": {
      "url": "https://greeleyco.gov/events/farmers-market",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -50904,7 +51417,8 @@
     "market_page": {
      "url": "https://greenbeltfarmersmarket.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -51293,7 +51807,8 @@
     "market_page": {
      "url": "https://greerfarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -51361,7 +51876,8 @@
     "market_page": {
      "url": "https://www.greshamfarmersmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -51398,7 +51914,8 @@
     "venue_page": {
      "url": "https://www.greylinestation.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 dated items"
     }
    },
    "graph_readable": true,
@@ -51526,7 +52043,8 @@
     "venue_page": {
      "url": "https://www.gritcollab.com/event-list",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -51632,13 +52150,15 @@
     "linktree": {
      "url": "https://linktr.ee/groundedplants",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
     },
     "mato": {
      "url": "https://ma.to/venue/groun.ded",
      "slug": "groun.ded",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 dated items"
     }
    },
    "graph_readable": true,
@@ -51780,7 +52300,8 @@
     "ownsite": {
      "url": "https://groundworklawrence.org",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -51817,7 +52338,8 @@
     "ownsite": {
      "url": "https://www.grovearcade.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -51848,7 +52370,7 @@
    "found_from": "https://ma.to/event/pilates-rituals-x-sarah-leyva-22-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -51884,7 +52406,8 @@
     "market_page": {
      "url": "https://www.growlocalsouthtexas.org/winter-markets-2026",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 1 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -52109,6 +52632,42 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "gwinnetteats",
+   "name": "Gwinnett Eats",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/Db3tt_Xj9ih/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://northgwinnettcoop.org/",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "northgwinnettcoop.org: robots.txt disallows /"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
    "handle": "h.o.m.e.t.e.a.m",
    "name": "The Hometeam",
    "kind": "venue",
@@ -52128,13 +52687,15 @@
     "ownsite": {
      "url": "http://hometeamsea.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
     },
     "mato": {
      "url": "https://ma.to/venue/h.o.m.e.t.e.a.m",
      "slug": "h.o.m.e.t.e.a.m",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
     }
    },
    "graph_readable": true,
@@ -52226,7 +52787,7 @@
     "ownsite": {
      "url": "https://habibtea.online/",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -52268,7 +52829,7 @@
     "ownsite": {
      "url": "http://habibtea.online",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 0 pages, 0 dated lines"
     }
    },
@@ -52539,7 +53100,8 @@
     "venue_page": {
      "url": "https://hamburgpavilion.com/events",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 dated items"
     }
    },
    "graph_readable": true,
@@ -53018,7 +53580,8 @@
     "market_page": {
      "url": "https://hardincountyfarmersmarket.com/calendar",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
    "graph_readable": true,
@@ -53271,7 +53834,7 @@
     "ownsite": {
      "url": "https://canva.link/eventinformation",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "canva.link: robots.txt answered HTTP 403"
     }
    },
@@ -53311,7 +53874,7 @@
     "ownsite": {
      "url": "https://theharvys.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
@@ -53350,7 +53913,7 @@
     "ownsite": {
      "url": "https://theharvys.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 0 pages, 0 dated lines"
     }
    },
@@ -54226,7 +54789,7 @@
     "ownsite": {
      "url": "https://heirloom-raleigh.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -54680,7 +55243,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -54894,7 +55457,7 @@
    "found_from": "https://www.instagram.com/p/DczAu7XpLEp/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -55263,7 +55826,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -56248,6 +56811,36 @@
    "lng": -93.2923
   },
   {
+   "handle": "honeycoffeeandmatcha",
+   "name": "honeycoffeeandmatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DeaPbi6pjN4/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "honeycombmatcha",
    "name": "honeycombmatcha",
    "kind": "brand",
@@ -56760,7 +57353,7 @@
    "found_from": "https://ma.to/event/matcha-pop-up-at-gerrys-grill-22-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -57380,7 +57973,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -58832,7 +59425,8 @@
     "ownsite": {
      "url": "http://ilovematchafest.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -59138,7 +59732,7 @@
    "found_from": "https://ma.to/event/common-hours-cafe-pop-up-day-1-2026-11-12",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -59560,6 +60154,36 @@
    "watch_status": "watching"
   },
   {
+   "handle": "ippodomatcha",
+   "name": "ippodomatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/C_jIYKTyNoq/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "ippodoteausa",
    "name": "Ippodo Tea USA",
    "kind": "venue",
@@ -59683,13 +60307,13 @@
     "ownsite": {
      "url": "https://www.iriscoffeelab.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     },
     "venue_page": {
      "url": "https://www.iriscoffeelab.com/events",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 40 dated items"
     }
    },
@@ -59848,7 +60472,7 @@
    "found_from": "https://ma.to/event/guava-loaf-at-isamatchaco-14-feb-2027",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60014,7 +60638,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60710,7 +61334,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -61048,7 +61672,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -61536,7 +62160,7 @@
    "found_from": "https://ma.to/event/nyc-leather-workshop-22-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -62216,7 +62840,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -62314,6 +62938,42 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "jrs_arrangements",
+   "name": "Junior’s Arrangements🌼 ▏ Atlanta Florist  ▏ Decorator",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DUEWNOSEfx1/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/juniorsarrangements?utm_source=linktree_profile_share&ltsid=b71b5c93-079e-44c7-9c40-e2276cf39191",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "jshadley27",
@@ -62616,7 +63276,7 @@
    "found_from": "luma",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -63246,6 +63906,36 @@
    "lng": -88.1462
   },
   {
+   "handle": "kafeiin",
+   "name": "kafeiin",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/reel/Dg5eaJEoLzc/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "kafetiza",
    "name": "kafetiza",
    "kind": "brand",
@@ -63615,7 +64305,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -64172,6 +64862,42 @@
    ],
    "notes": "",
    "watch_status": "watching"
+  },
+  {
+   "handle": "kawa",
+   "name": "Kawa Club",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/reel/Dg7UBExojT5/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T15:49:02.975Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://kawa.club",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 pages, 0 dated lines"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
   },
   {
    "handle": "kayablack_01",
@@ -66284,7 +67010,8 @@
     "ownsite": {
      "url": "http://krownbakeryandeatery.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -66805,7 +67532,8 @@
     "ownsite": {
      "url": "https://wusora.com/j/mvU8A7Q",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -66902,7 +67630,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66955,7 +67683,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -67020,7 +67748,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -67608,8 +68336,8 @@
     "venue_page": {
      "url": "https://lafayettevillageraleigh.com/calendar/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
-     "last_status": "ok, 2 dated items"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "failed: The operation was aborted due to timeout"
     }
    },
    "graph_readable": true,
@@ -68182,7 +68910,7 @@
     "ownsite": {
      "url": "http://www.lanzascafe.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
@@ -68529,7 +69257,7 @@
    "found_from": "https://www.instagram.com/lattelab.official,",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T01:49:02.346Z",
+     "last_checked": "2026-12-14T13:49:03.043Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -70112,7 +70840,7 @@
     "venue_page": {
      "url": "http://www.littlebluebakehouse.com/catering",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 0 dated items"
     }
    },
@@ -70269,14 +70997,14 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T15:49:02.226Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "ownsite": {
      "url": "http://littlefootmatcha.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 2 dated lines"
     },
     "tiktok": {
@@ -70771,7 +71499,7 @@
    "found_from": "ma.to/orlando",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -71907,6 +72635,36 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "loveyoumatcha",
+   "name": "loveyoumatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/CNTAXARDPrh/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "lowellfarmersmarketcti",
    "name": "Lowell Farmers Market",
    "kind": "market",
@@ -71964,7 +72722,8 @@
     "ownsite": {
      "url": "http://tabletappk.com/lowlow",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -72605,7 +73364,7 @@
    "found_from": "https://www.instagram.com/reel/DgkEP4YtpNP/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T12:49:02.790Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -73067,7 +73826,8 @@
     "linktree": {
      "url": "https://linktr.ee/macadons",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
    "graph_readable": true,
@@ -73658,7 +74418,8 @@
     "ownsite": {
      "url": "http://maegae.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -73886,7 +74647,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -74800,13 +75561,13 @@
     "market_page": {
      "url": "https://makrs.com/events",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     },
     "market_page#2": {
      "url": "https://www.makrs.com/moore-square-winterfaire",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 6 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -75919,6 +76680,36 @@
    "dropped_reason": "no matcha in last 25 posts"
   },
   {
+   "handle": "marshmallowmatcha",
+   "name": "marshmallowmatcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/Dg7qbcmpZRV/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "maru-matcha",
    "name": "MARU",
    "kind": "brand",
@@ -76125,7 +76916,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -76832,7 +77623,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -77409,7 +78200,8 @@
     "ownsite": {
      "url": "https://matchalabymbm.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -77702,7 +78494,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -78104,7 +78896,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T12:49:02.790Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -78429,7 +79221,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -79745,7 +80537,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -80940,7 +81732,7 @@
     "ownsite": {
      "url": "https://mazaykamatcha.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     },
     "graph": {
@@ -81219,7 +82011,7 @@
    "found_from": "https://www.instagram.com/p/DBYxmUzvO9M/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T17:49:03.033Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -81257,7 +82049,7 @@
     "ownsite": {
      "url": "https://meeples-brew.square.site/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -82036,7 +82828,7 @@
    "found_from": "ma.to/washington",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -82102,6 +82894,42 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "merrypindc",
+   "name": "merrypindc",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2026-12-14",
+   "found_from": "ma.to/herndon",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    },
+    "mato": {
+     "url": "https://ma.to/venue/merrypindc",
+     "slug": "merrypindc",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 3 dated items"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "metanoia_toolbox_sacred_wellness_space",
@@ -82176,7 +83004,7 @@
    "found_from": "http://hometeamsea.com/products.json?limit=250",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T12:49:03.298Z",
+     "last_checked": "2026-12-14T13:49:03.043Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -83014,7 +83842,7 @@
     "market_page": {
      "url": "https://midtownfarmers.com/category/events/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 6 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -83304,6 +84132,36 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
+   "handle": "mildo.matcha",
+   "name": "mildo.matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DcIjCn7o_Sq/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
   },
   {
    "handle": "milesquarecafe",
@@ -84408,7 +85266,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20pop%20up&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -84696,7 +85554,8 @@
     "ownsite": {
      "url": "http://www.mizumatcha.com",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -85432,7 +86291,7 @@
     "ownsite": {
      "url": "https://www.mogeteechapelhill.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -85840,7 +86699,7 @@
     "ownsite": {
      "url": "https://momohouseusa.com/",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -86186,7 +87045,7 @@
    "found_from": "ma.to/san-francisco",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -86406,7 +87265,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -86487,7 +87346,7 @@
     "ownsite": {
      "url": "https://www.morganfoodhall.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -86983,6 +87842,36 @@
    ],
    "notes": "",
    "watch_status": "candidate"
+  },
+  {
+   "handle": "moyomatchabar",
+   "name": "moyomatchabar",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DdUY56iop0B/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
   },
   {
    "handle": "mplscraftmkt",
@@ -87607,7 +88496,7 @@
    "found_from": "https://www.instagram.com/p/DS55nrBDv0z/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T17:49:03.033Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -88900,7 +89789,7 @@
     "ownsite": {
      "url": "https://nauticalbowls.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -89152,6 +90041,35 @@
    "quiet_since": "2026-11-29",
    "lat": 41.9283,
    "lng": -87.7182
+  },
+  {
+   "handle": "needmoreacresfarm",
+   "name": "needmoreacresfarm",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "http://www.communityfarmersmarketbg.com/vendors.html",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "needrefills",
@@ -89583,7 +90501,7 @@
    "found_from": "ma.to/boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T01:49:02.346Z",
+     "last_checked": "2026-12-14T13:49:03.043Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -91050,7 +91968,8 @@
     "ownsite": {
      "url": "https://norinori.boston",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -91469,7 +92388,7 @@
     "ownsite": {
      "url": "https://notescoffeehouse.com/",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -93200,7 +94119,8 @@
     "ownsite": {
      "url": "https://www.oc-ogawa.co.jp/coffee-no-hiroba/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -93325,7 +94245,7 @@
    "found_from": "https://ma.to/event/mochi-matcha-fest-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -93997,7 +94917,7 @@
    "found_from": "https://www.instagram.com/p/DgzdtMKnBOf/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T15:49:02.875Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -94009,6 +94929,35 @@
     }
    },
    "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
+   "handle": "omigaitsbamreu",
+   "name": "OmigaitsBamreu",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://chefsmarketatl.com/vendors",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
@@ -94139,7 +95088,7 @@
     "linktree": {
      "url": "https://linktr.ee/omteanc?subscribe",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
@@ -96984,7 +97933,7 @@
     "linktree": {
      "url": "https://linktr.ee/pnj_bakery",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
@@ -97021,7 +97970,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -98209,7 +99158,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -98569,7 +99518,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -98715,7 +99664,7 @@
     "ownsite": {
      "url": "https://www.pineapplesol.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
@@ -99011,7 +99960,7 @@
    "found_from": "ma.to/phoenix",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -99183,6 +100132,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "plantedthemarketfarm",
+   "name": "plantedthemarketfarm",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "http://www.communityfarmersmarketbg.com/vendors.html",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "plantriversidedistrict",
@@ -99976,18 +100954,18 @@
     "venue_page": {
      "url": "https://popupraleigh.com/holiday-pop-up-market/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 1 dated items"
     },
     "graph": {
-     "last_checked": "2026-12-13T17:49:02.790Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "linktree": {
      "url": "https://linktr.ee/Popupraleigh",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
@@ -100132,7 +101110,7 @@
     "ownsite": {
      "url": "https://www.portcityjava.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -100703,7 +101681,7 @@
    "found_from": "ma.to/chicago",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -101758,7 +102736,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -102327,7 +103305,7 @@
     "ownsite": {
      "url": "http://purplespoonacai.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
@@ -103214,24 +104192,24 @@
     "venue_page": {
      "url": "https://raleighironworks.com/events/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 20 dated items"
     },
     "ics": {
      "url": "https://raleighironworks.com/events/?ical=1",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 30 dated items"
     },
     "graph": {
-     "last_checked": "2026-12-13T17:49:02.790Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "linktree": {
      "url": "https://linktr.ee/raleighironworks",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
@@ -103716,7 +104694,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -104386,6 +105364,46 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "relume_co",
+   "name": "relume_co",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "washington",
+   "city": "Herndon",
+   "state": "VA",
+   "how_found": "finder",
+   "found_on": "2026-12-14",
+   "found_from": "ma.to/herndon",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    },
+    "mato": {
+     "url": "https://ma.to/venue/relume_co",
+     "slug": "relume_co",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 0 dated items"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2027-01-09",
+   "events_found": 1,
+   "status": "active",
+   "source_id": "relume-co",
+   "from": [
+    "watchlist",
+    "sources",
+    "brand-socials"
+   ],
+   "notes": "",
+   "watch_status": "watching",
+   "lat": 38.9704,
+   "lng": -77.3871
+  },
+  {
    "handle": "ren_brooklyn",
    "name": "ren 稔",
    "kind": "brand",
@@ -104608,7 +105626,7 @@
    "found_from": "https://www.instagram.com/p/Dgc7VtfSLPl/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -105556,7 +106574,7 @@
    "found_from": "https://www.instagram.com/p/Dc7fKcKjif-/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T17:49:03.033Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -106091,7 +107109,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -106450,15 +107468,15 @@
    "name": "Rooted Matcha",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "other",
+   "city": "Norfolk",
+   "state": "VA",
    "how_found": "hashtag",
    "found_on": "2026-12-09",
    "found_from": "https://www.instagram.com/reel/Dgu7WZINEEz/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -106469,8 +107487,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-02",
-   "events_found": 0,
+   "last_event_found": "2026-12-17",
+   "events_found": 1,
    "status": "active",
    "source_id": null,
    "from": [
@@ -106478,7 +107496,9 @@
     "brand-socials"
    ],
    "notes": "",
-   "watch_status": "watching"
+   "watch_status": "watching",
+   "lat": 36.923,
+   "lng": -76.2446
   },
   {
    "handle": "roots_kava_bar",
@@ -106757,7 +107777,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -106984,7 +108004,8 @@
     "ownsite": {
      "url": "https://rsvpeventspace.com/",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -107416,7 +108437,8 @@
     "ownsite": {
      "url": "https://note.com/yukka_takasugi",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -108118,7 +109140,7 @@
     "ownsite": {
      "url": "https://www.saikomatchahouse.com/",
      "from": "data/sources.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 2 dated lines"
     },
     "tiktok": {
@@ -108218,7 +109240,7 @@
    "found_from": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-november-0ce",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -108236,7 +109258,7 @@
    },
    "graph_readable": true,
    "last_event_found": "2026-12-15",
-   "events_found": 12,
+   "events_found": 13,
    "status": "active",
    "source_id": "saintcha-matcha",
    "from": [
@@ -108262,7 +109284,7 @@
    "found_from": "https://www.tiktok.com/@saintcloudmatcha/video/7708554261285686541",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -108300,7 +109322,7 @@
      "last_checked": null
     },
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -108580,7 +109602,7 @@
     "ownsite": {
      "url": "https://www.saladelia.com/",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 dated lines"
     }
    },
@@ -108823,7 +109845,7 @@
    "found_from": "https://www.instagram.com/reel/DgxR41hMbJK/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -110665,7 +111687,7 @@
    "found_from": "ma.to/houston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -110740,7 +111762,7 @@
    "found_from": "ma.to/sacramento",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -110784,7 +111806,7 @@
    "found_from": "https://luma.com/tm45uatr",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -112357,7 +113379,7 @@
    "found_from": "https://ma.to/event/hiraya-studio-holiday-menu-drop-11-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T14:49:02.876Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -112655,7 +113677,7 @@
     "venue_page": {
      "url": "https://shoplocalraleigh.org/jolly-raleigh-holiday-market-2",
      "from": "sweep",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 7 dated items"
     },
     "graph": {
@@ -112666,7 +113688,7 @@
     "linktree": {
      "url": "https://linktr.ee/shoplocalraleigh",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
@@ -112806,14 +113828,14 @@
    "found_from": "overture-triangle:The Village District",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
     "venue_page": {
      "url": "https://www.shopvillagedistrict.com/events/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 40 dated items"
     }
    },
@@ -112988,7 +114010,8 @@
     "ownsite": {
      "url": "https://signaturelookstudio.glossgenius.com/services",
      "from": "data/watchlist.json",
-     "last_checked": null
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
    "graph_readable": true,
@@ -113418,7 +114441,7 @@
    "found_from": "https://ma.to/event/mochi-matcha-fest-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -113454,7 +114477,7 @@
     "ownsite": {
      "url": "http://www.sipchaboba.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 dated lines"
     }
    },
@@ -113486,7 +114509,7 @@
    "found_from": "https://ma.to/event/moonchildland-local-love-05-dec-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -114690,7 +115713,7 @@
    "found_from": "https://ma.to/events/houston/anytime/food-and-drinks",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -117152,7 +118175,7 @@
    "found_from": "https://www.discoverslu.com/events/standard-matcha/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -117748,7 +118771,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -118700,7 +119723,7 @@
     "ownsite": {
      "url": "http://www.sugarkoi.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -119325,7 +120348,7 @@
     "ownsite": {
      "url": "http://sunrisesuperfoodcafe.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -120133,7 +121156,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -120209,7 +121232,7 @@
     "ownsite": {
      "url": "http://sweettalkcafenc.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -120248,7 +121271,7 @@
     "market_page": {
      "url": "https://sweetwatertowncenter.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -120317,7 +121340,7 @@
    "found_from": "https://www.instagram.com/p/DgrzqKZvwwu/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -122745,7 +123768,7 @@
    "found_from": "https://ma.to/event/matcha-101-watercolour-workshop-2026-11-22",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -123674,6 +124697,35 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "thatsgoodchocolate",
+   "name": "ThatsGoodChocolate",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://ma.to/event/holiday-makers-market-14-dec-2026",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "thatvegansocial",
    "name": "Vegan Social™",
    "kind": "brand",
@@ -123793,7 +124845,7 @@
    "found_from": "https://www.instagram.com/reel/Dg0Cgd7xn2a/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T15:49:02.875Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -124447,6 +125499,35 @@
    "address": "4422 E 8th Ave, Spokane Valley, WA 99212"
   },
   {
+   "handle": "the_scented_bar",
+   "name": "the_scented_bar",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://ma.to/event/holiday-makers-market-14-dec-2026",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "the_shank_shoppe",
    "name": "The Shank Shoppe, LLC",
    "kind": "brand",
@@ -124931,6 +126012,42 @@
    "lng": -72.5584
   },
   {
+   "handle": "the.life.of.laura",
+   "name": "Laura",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/reel/Dg7Ko8zuNiH/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T15:49:02.975Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/the.life.of.laura",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "linktr.ee: robots.txt disallows /"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "dropped",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "dropped",
+   "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
    "handle": "the.localloop",
    "name": "The Local Loop",
    "kind": "brand",
@@ -124943,7 +126060,7 @@
    "found_from": "https://www.instagram.com/reel/DgjxN_hBL1s/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T12:49:02.790Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -125398,7 +126515,7 @@
     "linktree": {
      "url": "https://linktr.ee/thebeanflower",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "linktr.ee: robots.txt disallows /"
     }
    },
@@ -125541,7 +126658,7 @@
     "market_page": {
      "url": "https://blackfarmersmkt.org",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -127241,7 +128358,7 @@
    "found_from": "tavily",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-11T14:49:02.876Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -127427,7 +128544,7 @@
    "found_from": "https://www.instagram.com/p/DgcG3zsm-F4/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T16:49:04.595Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -127520,7 +128637,7 @@
    "found_from": "https://ma.to/event/camair-popup-at-viviette-vintage-22-nov-2026",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -128119,7 +129236,7 @@
     "market_page": {
      "url": "https://www.raleighnightmarket.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 3 pages, 0 matcha items, 0 vendors named"
     }
    },
@@ -128329,7 +129446,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -130140,7 +131257,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T03:49:02.407Z",
+     "last_checked": "2026-12-14T15:49:02.975Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -131136,8 +132253,8 @@
     "venue_page": {
      "url": "https://transfercofoodhall.com/upcoming-events",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
-     "last_status": "ok, 35 dated items"
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "ok, 34 dated items"
     }
    },
    "graph_readable": true,
@@ -131415,7 +132532,7 @@
    "found_from": "https://www.instagram.com/p/C6fPtcbryjk/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-13T17:49:02.790Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -131428,13 +132545,13 @@
     "venue_page": {
      "url": "https://www.trianglepopup.com/events",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 35 dated items"
     },
     "mato": {
      "url": "https://ma.to/venue/trianglepopup",
      "from": "hand 2026-12-05",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 0 dated items"
     }
    },
@@ -133123,7 +134240,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -133250,7 +134367,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T05:49:02.205Z",
+     "last_checked": "2026-12-14T17:49:03.177Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -133498,7 +134615,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134142,7 +135259,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -135741,7 +136858,7 @@
     "venue_page": {
      "url": "https://www.visitnorthhills.com/events",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 40 dated items"
     }
    },
@@ -136232,7 +137349,7 @@
     "ownsite": {
      "url": "http://www.wadabobatea.com",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 2 pages, 0 dated lines"
     }
    },
@@ -136450,6 +137567,35 @@
    ],
    "notes": "",
    "watch_status": "watching"
+  },
+  {
+   "handle": "wanderlust_design_collective",
+   "name": "wanderlust_design_collective",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://ma.to/event/holiday-makers-market-14-dec-2026",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "wanyen.slc",
@@ -137204,6 +138350,36 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "wellnessbar",
+   "name": "wellnessbar",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DNgJYxqM1mJ/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "wellnest_social_wellness_club_in_newport_beach",
    "name": "wellnest_social_wellness_club_in_newport_beach",
    "kind": "brand",
@@ -137704,6 +138880,35 @@
    "lng": -90.2129
   },
   {
+   "handle": "whatsupcupcakecrafts",
+   "name": "whatsupcupcakecrafts",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2026-12-14",
+   "found_from": "https://ma.to/event/holiday-makers-market-14-dec-2026",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "whereshewore",
    "name": "Hannah Swenson",
    "kind": "brand",
@@ -137807,7 +139012,7 @@
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-07T12:49:01.921Z",
+     "last_checked": "2026-12-14T12:49:02.874Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -137838,7 +139043,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-14T02:49:02.433Z",
+     "last_checked": "2026-12-14T14:49:02.883Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -138026,7 +139231,7 @@
     "ownsite": {
      "url": "http://whiteoakcoffee.com/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "whiteoakcoffee.com: robots.txt unreachable (fetch failed)"
     }
    },
@@ -138088,6 +139293,41 @@
    "watch_status": "unreadable",
    "lat": 41.0238,
    "lng": -73.751
+  },
+  {
+   "handle": "whitewindmill",
+   "name": "White Windmill Bakery & Cafe",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DbtsfCQESaE/",
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-14T12:49:02.874Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://www.whitewbakerycafe.com/popmenu-order",
+     "from": "data/watchlist.json",
+     "last_checked": "2026-12-14T18:33:36.568Z",
+     "last_status": "whitewbakerycafe.com: robots.txt answered HTTP 403"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "whoismeag",
@@ -139732,7 +140972,7 @@
     "venue_page": {
      "url": "https://yayatea.com/catering/",
      "from": "data/watchlist.json",
-     "last_checked": "2026-12-13T18:35:31.023Z",
+     "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 0 dated items"
     }
    },
@@ -140488,6 +141728,36 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "yujatea",
+   "name": "yujatea",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "hashtag",
+   "found_on": "2026-12-14",
+   "found_from": "https://www.instagram.com/p/DgvDNwppZo6/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "yujomatcha",
    "name": "yujomatcha",
    "kind": "brand",
@@ -141092,10 +142362,10 @@
  ],
  "counts": {
   "unknown": {
-   "unreadable": 1063,
-   "dropped": 700,
-   "candidate": 393,
-   "active": 57
+   "unreadable": 1075,
+   "dropped": 706,
+   "candidate": 407,
+   "active": 56
   },
   "philadelphia": {
    "active": 12,
@@ -141105,7 +142375,7 @@
   },
   "other": {
    "quiet": 185,
-   "active": 537,
+   "active": 538,
    "unreadable": 40,
    "dropped": 15,
    "candidate": 20
@@ -141165,11 +142435,11 @@
    "dropped": 4
   },
   "washington": {
-   "active": 27,
+   "active": 28,
    "quiet": 11
   },
   "miami": {
-   "active": 20,
+   "active": 21,
    "unreadable": 4,
    "quiet": 21,
    "dropped": 3,
@@ -141217,10 +142487,10 @@
   },
   "atlanta": {
    "active": 25,
+   "candidate": 3,
    "unreadable": 3,
    "quiet": 8,
-   "dropped": 1,
-   "candidate": 2
+   "dropped": 1
   },
   "riverside": {
    "unreadable": 2,
