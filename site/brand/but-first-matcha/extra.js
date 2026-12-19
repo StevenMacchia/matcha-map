@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"but-first-matcha","upcoming":[{"id":"bcccfd54d3e7","day":"Saturday, Dec 19","time":"10 AM–12 PM","place":"Chicago, IL","url":"/e/bcccfd54d3e7/","map":"/?event=bcccfd54d3e7"}],"drinks":[],"price":null,"story":""});
+mmBrandExtra(null);

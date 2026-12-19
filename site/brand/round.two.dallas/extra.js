@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"round.two.dallas","upcoming":[{"id":"e9f46238076c","day":"Friday, Dec 18","time":"8 PM–2 AM","place":"Round Two, Dallas","url":"/e/e9f46238076c/","map":"/?event=e9f46238076c"}],"drinks":[],"price":{"min":5,"max":5,"text":"$5"},"story":"Your Dallas hub for games, drinks, watch parties & events 🎮 🍻 📍 821 W. Davis St. 🍸21+ nights"});
+mmBrandExtra({"v":1,"brand":"round.two.dallas","upcoming":[],"drinks":[],"price":{"min":5,"max":5,"text":"$5"},"story":"Your Dallas hub for games, drinks, watch parties & events 🎮 🍻 📍 821 W. Davis St. 🍸21+ nights"});

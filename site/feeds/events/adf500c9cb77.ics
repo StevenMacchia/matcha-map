@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Songbird Coffee  & Tea House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:adf500c9cb77@matchamap-cu7.pages.dev
+DTSTAMP:20261219T211513Z
+LAST-MODIFIED:20261214T194902Z
+DTSTART:20261220T150000Z
+DTEND:20261220T200000Z
+SUMMARY:Songbird Coffee  & Tea House pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:This Sunday\, December 20th\, from 8 AM- 1 PM\, we're hosting o
+ ur Winter Wonderland Market on our patio!!\nDetails not confirmed yet. Che
+ ck the brand's post before you go.\nMore: https://matchamap.app/e/adf500c9
+ cb77/
+URL:https://matchamap.app/e/adf500c9cb77/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jane's Matcha (Jersey City) pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7ef7d2f8547e@matchamap-cu7.pages.dev
+DTSTAMP:20261219T211513Z
+LAST-MODIFIED:20261215T014903Z
+DTSTART:20261223T130000Z
+DTEND:20261223T200000Z
+SUMMARY:Jane's Matcha (Jersey City) pop-up
+LOCATION:Jersey City\, NJ
+DESCRIPTION:our holiday treat boxes are available again this year!\nMenu: c
+ ookie\, raspberry\, vanilla\, cake\nDetails not confirmed yet. Check the b
+ rand's post before you go.\nMore: https://matchamap.app/e/7ef7d2f8547e/
+URL:https://matchamap.app/e/7ef7d2f8547e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

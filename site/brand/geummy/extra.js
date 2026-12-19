@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"geummy","upcoming":[],"drinks":[],"price":{"min":4,"max":4,"text":"$4"},"story":"Exploring Korean ways of caring Wellness creator + founder life @ondo.matcha 🍵 @weoshclub🌸 @theoasis.la 🏝️"});
+mmBrandExtra(null);

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"courtneysbakehouse","upcoming":[{"id":"1ec50eb55a1c","day":"Monday, Dec 14","time":"10 AM–2 PM","place":"2027 E Sheridan St, Phoenix","url":"/e/1ec50eb55a1c/","map":"/?event=1ec50eb55a1c"}],"drinks":[],"price":null,"story":"Your local Sourdough dealer 📍 Pop-up Bakery in Phoenix, AZ 2026 Artisan Microbakery of the Year click here👇"});
+mmBrandExtra({"v":1,"brand":"courtneysbakehouse","upcoming":[],"drinks":[],"price":null,"story":"Your local Sourdough dealer 📍 Pop-up Bakery in Phoenix, AZ 2026 Artisan Microbakery of the Year click here👇"});

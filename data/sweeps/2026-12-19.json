@@ -1,0 +1,137 @@
+{
+ "date": "2026-12-19",
+ "runs": [
+  {
+   "at": "2026-12-19 16:15 ET",
+   "file": "2026-12-19-weekend-apply.json",
+   "metros": [
+    "triangle",
+    "atlanta",
+    "washington",
+    "philadelphia",
+    "miami",
+    "phoenix"
+   ],
+   "checked": 36,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 2,
+   "merged": 1,
+   "reproved": 1,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "rockysmatcha"
+    ],
+    "checked": [
+     "rockysmatcha"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "amatō",
+     "handle": "amatosweetlover",
+     "title": "amatō Final Pop-Up Weekend",
+     "start": "2026-12-19T10:30:00-05:00",
+     "end": "2026-12-19T16:00:00-05:00",
+     "venue": "Maynard Crossing",
+     "address": "1283 NW Maynard Rd, Cary, NC 27513",
+     "city": "Cary",
+     "state": "NC",
+     "source_url": "https://ma.to/event/amato-final-pop-up-weekend-19-dec-2026",
+     "quote": "The Saturday session runs 10:30 AM – 4 PM at Maynard Crossing. | 1283 NW Maynard Rd, Cary, NC 27513 | Saturday, 19 December 10:30–16:00",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/amato-final-pop-up-weekend-19-dec-2026",
+     "id": "373c934a53e8",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "amatō",
+     "handle": "amatosweetlover",
+     "title": "amatō Final Pop-Up Weekend",
+     "start": "2026-12-20T10:30:00-05:00",
+     "end": "2026-12-20T16:00:00-05:00",
+     "venue": "Maynard Crossing",
+     "address": "1283 NW Maynard Rd, Cary, NC 27513",
+     "city": "Cary",
+     "state": "NC",
+     "source_url": "https://ma.to/event/amato-final-pop-up-weekend-20-dec-2026",
+     "quote": "The Sunday session runs 10:30 AM–4 PM at Maynard Crossing. | 1283 NW Maynard Rd, Cary, NC 27513 | Sunday, 20 December 10:30–16:00",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/amato-final-pop-up-weekend-20-dec-2026",
+     "id": "bb48ea290214",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Shogun Matcha",
+     "title": "Chinatown Holiday Market (Shogun Matcha season-finale pop-up)",
+     "start": "2026-12-19T11:00:00-05:00",
+     "end": "2026-12-19T16:00:00-05:00",
+     "venue": "Atlanta Chinatown",
+     "address": "5383 New Peachtree Rd. Chamblee, GA",
+     "city": "Atlanta",
+     "state": "GA",
+     "source_url": "https://ma.to/event/atl-chinatown-holiday-market-19-dec-2026-1",
+     "quote": "Kin Coffee Co. and Shogun Matcha provide specialty drinks, including the Shogun Matcha season-finale pop-up with Ube & Matcha cookies by Orin Pattissserie.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/atl-chinatown-holiday-market-19-dec-2026-1",
+     "id": "849ff7a7054b",
+     "into": "9003889a03d0",
+     "result": "merged",
+     "why": "kept as it is on file; this quote does not prove it: the quoted line does not print 2026-12-19",
+     "changed": false
+    },
+    {
+     "brand": "Postern Coffee",
+     "handle": "posterncoffee",
+     "title": "Tea and Matcha Workshop (class)",
+     "start": "2026-12-19T10:00:00-05:00",
+     "end": "2026-12-19T12:00:00-05:00",
+     "venue": "Postern Coffee",
+     "address": "",
+     "city": "Atlanta",
+     "state": "GA",
+     "source_url": "https://ma.to/event/tea-and-matcha-workshop-19-dec-2026",
+     "quote": "Tea and Matcha is a two-hour workshop at Postern Coffee on December 19, 2026, from 10:00 to 12:00.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/tea-and-matcha-workshop-19-dec-2026",
+     "id": "fc9c585a7360",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/tea-and-matcha-workshop-19-dec-2026; filled handle",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: No matcha pop-up found for Dec 19-27 for Saiko, Littlefoot, Frame, Haru, Mazayka (no pages print dates); Littlefoot is moving to 228 Fayetteville St, target ~Dec 29 per whatnow.com (not a pop-up event)",
+    "triangle: Handcrafted Holiday Market vendor list not found; Raleigh Iron Works ICS has no matcha items Dec 19-27; popupraleigh page lists only Dec 6; Durham Food Hall, Boxyard, Makrs, iriscoffeelab events not read in depth (Iris page returned empty)",
+    "triangle: ma.to venue pages checked only for amatosweetlover; ma.to city pages show only first page of events, Durham/Chapel Hill/Cary lists have no matcha items",
+    "triangle: Other: Durham and Chapel Hill matcha searches return nothing current; amatō opens permanent doors after this weekend (page: 'before amatō officially opens its doors')",
+    "atlanta: Both found events are Sat Dec 19 and already over (Chinatown ended 16:00, workshop 12:00); nothing found for Sun Dec 20 or Dec 21-27",
+    "atlanta: Notcha, Oohmami, Shogun weekly market slots only in April press, no December dates on any non-Meta page",
+    "atlanta: No new non-Meta channels found for the no-channel accounts (bearlyawake, enid, love-matcha, muracha, thematchamrkt)",
+    "washington: No dated Dec 19-27 matcha pop-up found on non-Meta pages for DC metro",
+    "washington: buji-matcha, le-matcha, monday-is-fineday: no non-Meta channel found (BUJI only seen as vendor at past Matcha World DC, May 16 2026)",
+    "washington: ma.to city page URLs tried (events/washington-dc, events/dc) returned 404",
+    "philadelphia: no non-Meta source for Philly matcha pop-ups this weekend",
+    "philadelphia: ma.to Philadelphia page lists no matcha events",
+    "philadelphia: Eventbrite not crawled; roster accounts with no channel (kyn_concept, cafe_lift_haddonfield, mediabeancafe) still unreadable",
+    "miami: ma.to/events/miami lists only Dec 19 events, none matcha",
+    "miami: matchafest.com is a 2026 recap, 2027 dates not out",
+    "miami: no Dec 19-27 matcha event printed on any non-Meta page found",
+    "miami: Luma Alma Matcha page 404; joon.miami, numumatcha, matcha-maven still have no non-Meta channel",
+    "phoenix: No matcha pop-up found for Phoenix 12/19-12/27 on ma.to Phoenix (18 events, 6 market-type pages checked, no 'matcha')",
+    "phoenix: Phoestivus (Arizona Center) and Phoenix Desert Holiday Market (Dec 18-20, 552 N 40th St) vendor lists not published; unchecked",
+    "phoenix: MatchaFest Phx was 2026-10-17 (ended); middle-child-matcha, sip.of.matchaa, cafemollie, matchadarlin_az, gozenkamicha_phoenix: no non-Meta channel found"
+   ]
+  }
+ ]
+}

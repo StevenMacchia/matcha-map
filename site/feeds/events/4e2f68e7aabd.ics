@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Crème Coffee & Social pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4e2f68e7aabd@matchamap-cu7.pages.dev
+DTSTAMP:20261219T211513Z
+LAST-MODIFIED:20261214T224903Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Mats & Matcha
+LOCATION:The Creamery District\, 875 E Ashby Pl\, San Antonio\, TX
+DESCRIPTION:Mats & Matcha is a pilates class hosted by Pilates Platinum at 
+ The Creamery District. The class is $15\, and the ticket includes matcha. 
+ It takes place every third Saturday.\nPrice: $15\nMore: https://matchamap.
+ app/e/4e2f68e7aabd/
+URL:https://matchamap.app/e/4e2f68e7aabd/
+GEO:29.446940;-98.482284
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
