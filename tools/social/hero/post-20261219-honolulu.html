@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- ref-city, city feature. Honolulu.
+     Facts: data/shops.json on 2026-12-19 (data generated 2026-12-14): 21 places in Honolulu HI, 10 of them tier shop (matcha shops).
+     Image: the real map crop assets/map-honolulu.png (matchamap.app at 21.288,-157.83 z13.2, 1080x1350, 27 pins in view, from Kaka'ako to Waikiki),
+     full bleed, not recoloured; a Cream wash at the bottom edge for the city word and the counts line. Mattie pointing in the signature.
+     Words: 8 (Honolulu, 21 places, 10 matcha shops, Matcha Map; the counts are data). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 820px; width: 1080px; height: 530px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.86) 40%, rgba(251,245,233,.96) 100%); }
+  .city { left: 60px; top: 990px; font-size: 200px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .count { left: 72px; top: 1196px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-honolulu.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>Honolulu</p>
+  <p class="label count" data-blk>21 places · 10 matcha shops</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

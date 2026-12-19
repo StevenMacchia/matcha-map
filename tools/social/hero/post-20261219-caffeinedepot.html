@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- p05 clock, pop-up. Caffeine Depot's drink pop-up at the Maum Holiday Market, Ferry Building, San Francisco, Sunday 20 December 2026, 11am-4pm.
+     Facts: data/events.json fb89096a0bde (popup, likely, validated; handle caffeine.depot; source ma.to/event/maum-holiday-market-20-dec-2026, whose
+     description reads "Maum Holiday Market takes place at 1 Ferry Building in San Francisco. Caffeine Depot hosts a drink pop-up during the 11AM-4PM market.
+     Caffeine Depot's new winter drinks are available at the pop-up"). The drinks are not named, so none on the image. The brand's site
+     (caffeine-depot.square.site) renders its images by script, so no logo or photo: the name in type.
+     Image: the time in two lines of Matcha numerals across the top of Cream; under a rule the name, label, day, venue and town. Mattie walking in the signature.
+     Words: 9 (Caffeine Depot, Pop-up Sunday, Sunday 20 Dec, Ferry Building, San Francisco CA, Matcha Map; the time is data). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .time { left: 36px; top: 60px; font-size: 380px; line-height: 0.8; font-weight: 600; color: var(--matcha); letter-spacing: -0.05em; white-space: nowrap;
+          font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; }
+  .rule { left: 72px; top: 800px; width: 936px; color: var(--ink); }
+  .name { left: 66px; top: 830px; font-size: 110px; line-height: 1; white-space: nowrap; }
+  .kicker { left: 72px; top: 970px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 1030px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .venue { right: 72px; top: 1030px; font-size: 64px; line-height: 1; white-space: nowrap; text-align: right; }
+  .place { right: 72px; top: 1110px; white-space: nowrap; text-align: right; }
+  .sig { left: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="disp time" data-blk>11am<br>–4pm</p>
+  <div class="rule"></div>
+  <p class="disp it name" data-blk>Caffeine Depot</p>
+  <p class="label kicker" data-blk>Pop-up Sunday</p>
+  <p class="disp it day" data-blk>Sunday 20 Dec</p>
+  <p class="disp it venue" data-blk>Ferry Building</p>
+  <p class="label place" data-blk>San Francisco CA</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-walk1" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

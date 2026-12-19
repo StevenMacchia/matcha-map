@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- s13 photo strip, pop-up today. Smooth Legs Cafe, a one-day Flamingo and Isshiki Matcha pop-up at Isshiki Matcha, 183 Grand Street, New York NY 10013,
+     Saturday 19 December 2026, 10am-6pm. Facts: data/events.json 88bfac7b096f (popup, confirmed, validated; source ma.to/event/smooth-legs-cafe-pop-up-19-dec-2026,
+     whose page reads "Smooth Legs Cafe is a one-day Flamingo and Isshiki Matcha pop-up"). Handle isshikimatcha from site/data/brands.json (website isshikimatcha.com).
+     The row names no drinks, so none on the image. Images: the brand's own logo (assets/isshiki-logo.png, their cream brush wordmark, 598x207) and their own
+     photo of a café interior with moss walls and arched mirrors (assets/isshiki-nolita.jpg), both from isshikimatcha.com; a square window of the real map crop
+     assets/map-nyc-grand-1219.png (matchamap.app at 40.719273,-73.997693 z15.2) with the pin at its centre. Mattie pouring in the signature.
+     Headline words: 7 (Pop-up today, Smooth Legs Cafe, Matcha Map); day, time, venue, street and check line are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .canvas { background: var(--ink); color: var(--cream); }
+  .photo { left: 640px; top: 0; width: 440px; height: 1920px; object-fit: cover; object-position: 30% 50%; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--usucha); white-space: nowrap; }
+  .logo { left: 72px; top: 340px; width: 300px; height: auto; display: block; }
+  .sub { left: 70px; top: 470px; font-size: 64px; line-height: 1.05; white-space: nowrap; }
+  .day { left: 72px; top: 630px; font: 500 44px/1.2 "Instrument Sans", sans-serif; color: var(--usucha); white-space: nowrap; }
+  .time { left: 58px; top: 690px; font-size: 150px; line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; }
+  .venue { left: 70px; top: 995px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1068px; font: 600 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .map { left: 72px; top: 1150px; width: 520px; height: 200px; overflow: hidden; }
+  .map img { position: absolute; left: -280px; top: -860px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1378px; color: var(--usucha); white-space: nowrap; font-stretch: 85%; }
+  .sig { left: 72px; top: 1500px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/isshiki-nolita.jpg" alt="">
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <img class="logo" src="assets/isshiki-logo.png" alt="" data-blk>
+  <p class="disp it sub" data-blk>Smooth Legs<br>Cafe</p>
+  <p class="day" data-blk>Saturday 19 December</p>
+  <p class="disp time" data-blk>10am<br>–6pm</p>
+  <p class="disp it venue" data-blk>Isshiki Matcha</p>
+  <p class="addr" data-blk>183 Grand St, New York NY</p>
+  <div class="map"><img src="assets/map-nyc-grand-1219.png" alt=""></div>
+  <p class="label check" data-blk>Check @isshikimatcha<br>first</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-pour" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

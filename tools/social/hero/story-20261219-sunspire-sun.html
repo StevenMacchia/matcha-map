@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- s14 receipt, pop-up tomorrow. Sunspire Cafe at 120 Lefante Way, Bayonne NJ 07002, Sunday 20 December 2026, 9am-2pm.
+     Facts: data/events.json 0bca25fd50fa (popup, confirmed, validated; handle sunspirecafe; menu "hojicha"; the row names no venue, so the street is the place).
+     The brand link on file is a linktr.ee page, not its own site, so no logo or photo: the name in type. One drink named in the row: hojicha.
+     Image: a Usucha page read like a ticket stub, rows with a Matcha label left and the value right, hairline rules; a wide window of the real map crop
+     assets/map-bayonne-lefante.png (matchamap.app at 40.668832,-74.107666 z15.2) with the Sunspire Cafe pin at its centre. Mattie surprised in the signature.
+     Headline words: 6 (Pop-up tomorrow, Sunspire Cafe, Matcha Map); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .canvas { background: var(--usucha); }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 258px; color: var(--ink); }
+  .kicker { right: 72px; top: 270px; color: var(--hojicha); white-space: nowrap; text-align: right; }
+  .name { left: 62px; top: 350px; font-size: 150px; line-height: 1; white-space: nowrap; }
+  .r { left: 72px; width: 936px; border-top: 2px solid var(--ink); }
+  .k { left: 72px; color: var(--matcha); font: 600 40px/1.2 "Instrument Sans", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-stretch: 85%; }
+  .v { left: 330px; width: 678px; font: 500 44px/1.2 "Instrument Sans", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  .v.t { font: 600 64px/1 "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 60; letter-spacing: -0.02em; }
+  .map { left: 72px; top: 1220px; width: 936px; height: 340px; overflow: hidden; }
+  .map img { position: absolute; left: -72px; top: -790px; width: 1080px; height: 1920px; display: block; }
+</style></head>
+<body><div class="canvas">
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-surprised" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up tomorrow</p>
+  <p class="disp it name" data-blk>Sunspire Cafe</p>
+  <div class="r" style="top:560px"></div><p class="k" style="top:582px" data-blk>Day</p><p class="v" style="top:578px" data-blk>Sunday 20 December</p>
+  <div class="r" style="top:654px"></div><p class="k" style="top:680px" data-blk>Time</p><p class="v t" style="top:672px" data-blk>9am–2pm</p>
+  <div class="r" style="top:768px"></div><p class="k" style="top:790px" data-blk>Street</p><p class="v" style="top:786px" data-blk>120 Lefante Way<br>Bayonne NJ</p>
+  <div class="r" style="top:914px"></div><p class="k" style="top:936px" data-blk>Pours</p><p class="v" style="top:932px" data-blk>Hojicha</p>
+  <div class="r" style="top:1008px"></div><p class="k" style="top:1030px" data-blk>Check</p><p class="v" style="top:1026px" data-blk>@sunspirecafe first</p>
+  <div class="r" style="top:1102px"></div>
+  <div class="map"><img src="assets/map-bayonne-lefante.png" alt=""></div>
+</div></body></html>
