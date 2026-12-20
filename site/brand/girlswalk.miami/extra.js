@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"girlswalk.miami","upcoming":[],"drinks":[],"price":null,"story":"🤍Walk🤍Connect🤍Grow🤍 ✨ Miami’s social-walking club for women ✨ 🛍️Next Event: December 19th🛍️ By: @analesserr"});
+mmBrandExtra(null);

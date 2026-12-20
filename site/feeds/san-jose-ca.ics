@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: San Jose\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c3db4f33f38c@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T114902Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:The Orange Tabby pop-up
+LOCATION:San Jose\, CA
+DESCRIPTION:Wishing you all a Merry Christmas!\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/c3db4
+ f33f38c/
+URL:https://matchamap.app/e/c3db4f33f38c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:332ee53a96cb@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T114902Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:The Orange Tabby pop-up
+LOCATION:San Jose\, CA
+DESCRIPTION:Wishing you all a Merry Christmas!\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/332ee
+ 53a96cb/
+URL:https://matchamap.app/e/332ee53a96cb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

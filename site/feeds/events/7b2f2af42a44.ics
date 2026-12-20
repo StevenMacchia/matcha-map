@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Journeytothedumpling pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7b2f2af42a44@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261224T170000Z
+DTEND:20261224T210000Z
+SUMMARY:Motiv Christmas Eve Pop-Up
+LOCATION:Journey to the Dumpling\, 7419 Laguna Blvd Suite 180\, Elk Grove\,
+  CA
+DESCRIPTION:Motiv's final pop-up of 2026 takes place on Christmas Eve at Jo
+ urney to the Dumpling in Elk Grove.\nMenu: dumpling\, cookie\, einspanner\
+ , complimentary hojicha latte\nPrice: from $8\nMore: https://matchamap.app
+ /e/7b2f2af42a44/
+URL:https://matchamap.app/e/7b2f2af42a44/
+GEO:38.423515;-121.414508
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

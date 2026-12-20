@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brooklyn Art Haus pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0053a81f77d6@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261225T213000Z
+DTEND:20261225T221500Z
+SUMMARY:Japanese Matcha Meditation
+LOCATION:Manhattan\, New York\, NY
+DESCRIPTION:A 45-minute guided matcha meditation in a traditional Japanese 
+ tatami tea room in Manhattan.\nPrice: $40\nLikely\, not fully confirmed.\n
+ More: https://matchamap.app/e/0053a81f77d6/
+URL:https://matchamap.app/e/0053a81f77d6/
+GEO:40.757955;-73.985532
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

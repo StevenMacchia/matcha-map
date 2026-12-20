@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cafe Revy pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b654f9c3b5d9@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261229T020000Z
+DTEND:20261229T040000Z
+SUMMARY:Cafe Revy pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:LATTE ART THROWDOWN AT CAFE REVY — you’re not going to want
+  to miss this one!!!\nMenu: latte\nPrice: $10–500\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /b654f9c3b5d9/
+URL:https://matchamap.app/e/b654f9c3b5d9/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

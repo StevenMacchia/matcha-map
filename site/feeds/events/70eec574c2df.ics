@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Sen Tea and Coffee House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:70eec574c2df@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T124902Z
+DTSTART:20261225T160000Z
+DTEND:20261225T230000Z
+SUMMARY:The Sen Tea and Coffee House pop-up at Christmas Day
+LOCATION:Denver\, CO
+DESCRIPTION:WE’RE OPEN FOR THE HOLIDAYS!\nMenu: strawberry matcha\, choco
+ late matcha\, banana cinnamon matcha\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/70eec574c2df/
+URL:https://matchamap.app/e/70eec574c2df/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kaphé Muna pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a523f9d9d77b@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T154903Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Kaphé Muna pop-up
+LOCATION:241 Third Ave\, San Diego\, CA
+DESCRIPTION:Tomorrow is our last pop-up of the year come hang with us at th
+ e lab imstill.developing\nLikely\, not fully confirmed.\nMore: https://mat
+ chamap.app/e/a523f9d9d77b/
+URL:https://matchamap.app/e/a523f9d9d77b/
+GEO:32.643395;-117.080539
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

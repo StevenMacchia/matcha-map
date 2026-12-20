@@ -7,26 +7,41 @@ X-WR-CALNAME:Matcha Map: Miami\, FL
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:4ff384a38b3b@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T184229Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
-SUMMARY:Matcha Fest pop-up
+UID:32996b4d42d1@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261220T140000Z
+DTEND:20261220T200000Z
+SUMMARY:Joon (Persian matcha and coffee) pop-up
 LOCATION:Miami\, FL
-DESCRIPTION:Did we have fun\, Miami\, or what?!\nDetails not confirmed yet.
-  Check the brand's post before you go.\nMore: https://matchamap.app/e/4ff3
- 84a38b3b/
-URL:https://matchamap.app/e/4ff384a38b3b/
+DESCRIPTION:Last two chances to get your joon fix before we see you next ye
+ ar\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/32996b4d42d1/
+URL:https://matchamap.app/e/32996b4d42d1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:e35a56a3488b@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T154903Z
+DTSTART:20261220T210000Z
+DTEND:20261220T230000Z
+SUMMARY:MatchaFest matcha pop-up at Stonegate Greenfields
+LOCATION:Miami\, FL
+DESCRIPTION:Matcha Fest Day 2 — overflowing with love and support!\nDetai
+ ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
+ /matchamap.app/e/e35a56a3488b/
+URL:https://matchamap.app/e/e35a56a3488b/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2c40822a64c3@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T184229Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261222T133000Z
+DTEND:20261222T200000Z
 SUMMARY:Joon (Persian matcha and coffee) pop-up at MatchaFest
 LOCATION:Miami\, FL
 DESCRIPTION:a gingerbread moka for me and a Persian sugar cookie matcha for
@@ -38,7 +53,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:804d33fa3e85@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
+DTSTAMP:20261220T184153Z
 LAST-MODIFIED:20261214T064902Z
 DTSTART:20261223T010000Z
 DTEND:20261223T030000Z
@@ -53,7 +68,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f412b6ebff2f@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
+DTSTAMP:20261220T184153Z
 LAST-MODIFIED:20261214T064902Z
 DTSTART:20261224T010000Z
 DTEND:20261224T030000Z
@@ -68,7 +83,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:83ed467cd0f4@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
+DTSTAMP:20261220T184153Z
 LAST-MODIFIED:20261214T064902Z
 DTSTART:20261225T010000Z
 DTEND:20261225T030000Z
@@ -78,6 +93,21 @@ DESCRIPTION:A generous harvest and an open road.\nDetails not confirmed yet
  . Check the brand's post before you go.\nMore: https://matchamap.app/e/83e
  d467cd0f4/
 URL:https://matchamap.app/e/83ed467cd0f4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:4db31024f075@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Joon (Persian matcha and coffee) pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:One more week of holiday sips before we say see you next year\n
+ Menu: cookie\nDetails not confirmed yet. Check the brand's post before you
+  go.\nMore: https://matchamap.app/e/4db31024f075/
+URL:https://matchamap.app/e/4db31024f075/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

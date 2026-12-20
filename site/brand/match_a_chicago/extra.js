@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"match_a_chicago","upcoming":[],"drinks":[],"price":{"min":38,"max":58,"text":"$38 to $58"},"story":"\"Every Shade Finds Its Match\" • Lincoln Ave coming soon • 1857 W Chicago Ave (West town) • 73 E Jackson Blvd. (The Loop) • 3715 N Halsted (Boystown)"});
+mmBrandExtra({"v":1,"brand":"match_a_chicago","upcoming":[],"drinks":[],"price":{"min":38,"max":98,"text":"$38 to $98"},"story":"\"Every Shade Finds Its Match\" • Lincoln Ave coming soon • 1857 W Chicago Ave (West town) • 73 E Jackson Blvd. (The Loop) • 3715 N Halsted (Boystown)"});

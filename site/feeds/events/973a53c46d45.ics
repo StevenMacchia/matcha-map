@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Love’s Club pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:973a53c46d45@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261226T160000Z
+DTEND:20261226T164500Z
+SUMMARY:Japanese Matcha Meditation
+LOCATION:Manhattan\, New York\, NY
+DESCRIPTION:A 45-minute guided matcha meditation in a traditional Japanese 
+ tatami tea room in Manhattan.\nPrice: $40\nLikely\, not fully confirmed.\n
+ More: https://matchamap.app/e/973a53c46d45/
+URL:https://matchamap.app/e/973a53c46d45/
+GEO:40.757955;-73.985532
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

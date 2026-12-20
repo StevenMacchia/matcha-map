@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-20",
+ "runs": [
+  {
+   "at": "2026-12-20 06:38 ET",
+   "file": "2026-12-20-apply.json",
+   "metros": [
+    "triangle",
+    "boston",
+    "riverside",
+    "bay-area",
+    "detroit",
+    "seattle"
+   ],
+   "checked": 18,
+   "newAccounts": 2,
+   "candidates": 4,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "balancedafbyizzy",
+     "gekko.matcha"
+    ],
+    "updated": [
+     "little-house-lattes",
+     "matcha-matchi"
+    ],
+    "checked": [
+     "balancedafbyizzy",
+     "gekko.matcha"
+    ],
+    "placeholders": [
+     {
+      "from": "balancedaf-wellness",
+      "into": "balancedafbyizzy",
+      "by": "name"
+     }
+    ]
+   },
+   "watchlist_candidates": [
+    "balancedafbyizzy",
+    "gekko.matcha",
+    "matchamatcha.sj",
+    "mamimatchasf"
+   ],
+   "events": [],
+   "holes": [
+    "Seattle: the Let It Simmer pop-up newsletter (Substack) lists this week's matcha pop-ups (Nicho's Tuesday residency at Nakagawa in Bothell, Palette On Bakehouse at Cafe Aloe, Standard Matcha at Orange Goose), but Substack's robots.txt disallows ClaudeBot, so nothing from it was read or written.",
+    "Riverside: Gekko Matcha is at the Mission Inn Festival of Lights 'from December 9' but no page prints the nights; only Instagram has them.",
+    "Triangle: Littlefoot Matcha's move into The Newsagent's (228 Fayetteville St) is tentatively Dec 29; no host page prints a confirmed date. Its current Monday/Tuesday pop-up venue was named only in a roundup snippet.",
+    "Triangle: Little House Lattes and Matcha Matchi publish schedules on StreetFoodFinder, but the schedule tab is drawn by script, so the venue_page reader will likely see no dates; their Instagram handles are still unproved.",
+    "Bay Area: For the Love of Matcha's weekly Grand Lake and Temescal farmers-market stands and Matcha Matcha's Casa Carmela weekends are known only from aggregator listings (chasingmatcha.com disallows ClaudeBot); the markets' own vendor pages were not found."
+   ]
+  },
+  {
+   "at": "2026-12-20 08:12 ET",
+   "file": "2026-12-20-weekend-apply.json",
+   "metros": [
+    "triangle",
+    "boston",
+    "riverside",
+    "bay-area",
+    "detroit",
+    "seattle"
+   ],
+   "checked": 8,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 0,
+   "reproved": 1,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "amatō",
+     "handle": "amatosweetlover",
+     "start": "2026-12-20T10:30:00-05:00",
+     "end": "2026-12-20T16:00:00-05:00",
+     "venue": "Maynard Crossing",
+     "address": "1283 NW Maynard Rd, Cary, NC 27513",
+     "city": "Cary",
+     "state": "NC",
+     "source_url": "https://ma.to/event/amato-final-pop-up-weekend-20-dec-2026",
+     "quote": "Sunday, 20 December ... The Sunday session runs 10:30 AM–4 PM at Maynard Crossing. ... 1283 NW Maynard Rd, Cary, NC 27513",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/amato-final-pop-up-weekend-20-dec-2026",
+     "id": "bb48ea290214",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/amato-final-pop-up-weekend-20-dec-2026",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "Bay Area: the Grand Lake (Sat) and Temescal (Sun) farmers markets publish no vendor list on any page found, so the weekly matcha stand there is known only from a KQED guide and aggregators.",
+    "Riverside: Gekko Matcha's Mission Inn Festival of Lights nights are printed nowhere but Instagram; the festival runs nightly into early January.",
+    "Triangle: Littlefoot Matcha's move to 228 Fayetteville St is still 'tentatively December 29' (WhatNow); no host page prints a confirmed opening.",
+    "Boston: no matcha vendor in today's Boston Public Market holiday lineup (ma.to); Nomu's only listed run (Urban Park, 90 Broadway) ended in the fall, and Boston has no dated matcha pop-up from a non-Meta page for the rest of the window.",
+    "Seattle and Detroit: ma.to food-and-drink listings through Jan 3 show no matcha pop-ups; Seattle's weekly roundup is on Substack (robots disallows), so Nicho's, Tata and Moonbee have no readable channel."
+   ]
+  }
+ ]
+}

@@ -792,5 +792,76 @@
         "diner"
       ]
     }
+  },
+  "2026-12-20": {
+    "brands": [
+      "almamatcha",
+      "amatosweetlover",
+      "barleytime",
+      "bobababacafe",
+      "event",
+      "himoricafe.htx",
+      "isamatcha.co",
+      "matchafrequencyatl",
+      "shogunmatcha"
+    ],
+    "shops": [
+      "brand:web-barley-time-ny-brooklyn-5821-7th-ave-e27c71",
+      "brand:web-boba-baba-nc-cary-12102-bradford-green-square-7a3d78"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 1,
+        "story": 1
+      }
+    },
+    "feat": {
+      "shop": "brand:web-boba-baba-nc-cary-12102-bradford-green-square-7a3d78",
+      "metro": "NC/cary",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "diner"
+      ],
+      "story": [
+        "confetti",
+        "washi"
+      ]
+    }
+  },
+  "2026-12-21": {
+    "brands": [
+      "blankstreet",
+      "davelle.nyc",
+      "drinkmatchapop",
+      "manteca",
+      "purefyx"
+    ],
+    "shops": [
+      "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+      "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+      "brand:web-purefyx-health-bar-coffee-shop-juicery-oh-clev-caa350"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-purefyx-health-bar-coffee-shop-juicery-oh-clev-caa350",
+      "metro": "OH/cleveland",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "confetti"
+      ],
+      "story": [
+        "editorial",
+        "diner"
+      ]
+    }
   }
 }

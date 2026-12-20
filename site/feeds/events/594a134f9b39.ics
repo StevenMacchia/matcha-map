@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Himori Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:594a134f9b39@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261220T180000Z
+DTEND:20261220T220000Z
+SUMMARY:Hīmori Cafe Pop-Up at Gerry’s Grill
+LOCATION:Gerry’s Grill\, 6833 W Sam Houston Pkwy\, Houston\, TX
+DESCRIPTION:Hīmori Cafe hosts one of its last two December pop-ups at Gerr
+ y’s Grill. The pop-up serves holiday flavors alongside matcha and Vietna
+ mese coffee from 12 to 4 PM.\nMore: https://matchamap.app/e/594a134f9b39/
+URL:https://matchamap.app/e/594a134f9b39/
+GEO:29.703218;-95.557857
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

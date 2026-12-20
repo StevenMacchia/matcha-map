@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caribe & Co. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f70a91012c7d@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261220T180000Z
+DTEND:20261220T230000Z
+SUMMARY:Caribe & Co. pop-up
+LOCATION:550 Harrison Ave\, Boston\, MA
+DESCRIPTION:BOSTON & BROOKLYN - Come out this weekend for some Caribbean ho
+ liday sips\nMenu: carrot punch cold brew or matcha\, kremas matcha or cold
+  brew\, jamaican christmas cake cold brew\nLikely\, not fully confirmed.\n
+ More: https://matchamap.app/e/f70a91012c7d/
+URL:https://matchamap.app/e/f70a91012c7d/
+GEO:42.341119;-71.066017
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

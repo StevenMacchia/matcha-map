@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"newberyst","upcoming":[],"drinks":[],"price":null,"story":"☕️ Thai Specialty Coffee Roasters 🥐 pour-over coffee, matcha & salt bread mon-fri | 7am-2:30pm sat-sun | 8am-3:30pm retail / wholesale / workshop"});
+mmBrandExtra({"v":1,"brand":"newberyst","upcoming":[],"drinks":[],"price":null,"story":"☕️ Thai Specialty Coffee Roasters 🥐 pour-over coffee, matcha & salt bread mon-fri | 7-2:30pm / sat-sun | 8-3:30pm retail / wholesale / workshop"});

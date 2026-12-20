@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Event pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7a05a9b41320@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261219T215423Z
+DTSTART:20270116T193000Z
+DTEND:20270116T213000Z
+SUMMARY:The Last Place in Ooo
+LOCATION:Chicago\, IL
+DESCRIPTION:The Last Place in Ooo is an Adventure Time-themed pop-up at Las
+ t Place on Earth. Little Matcha Club serves Adventure Time-inspired drinks
+ \, and Kinsco provides themed baked goods.\nDetails not confirmed yet. Che
+ ck the brand's post before you go.\nMore: https://matchamap.app/e/7a05a9b4
+ 1320/
+URL:https://matchamap.app/e/7a05a9b41320/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -7,18 +7,53 @@ X-WR-CALNAME:Matcha Map: Elk Grove\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:54c49033f637@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261220T170000Z
+DTEND:20261220T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:Sacramento pastry lovers! Your weekend treats are waiting…\nM
+ enu: pastry\, strawberry\nMore: https://matchamap.app/e/54c49033f637/
+URL:https://matchamap.app/e/54c49033f637/
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:197abc51841c@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T184229Z
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
 DTSTART:20261223T170000Z
 DTEND:20261223T210000Z
-SUMMARY:Mellobun Holiday Pop-Up
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
 LOCATION:Ever After Wine\, 9639 E Stockton Blvd\, Elk Grove\, CA
-DESCRIPTION:A holiday pop-up at Ever After Wine in Elk Grove combining holi
- day pre-order pickups with walk-up service.\nMenu: cookie\, hojicha\nMore:
-  https://matchamap.app/e/197abc51841c/
+DESCRIPTION:Mellobun Cafe's holiday pop-up at Ever After Wine features sour
+ dough pastries and matcha. The menu includes earl grey salt breads\, coffe
+ e biscoff cinnamon rolls\, and cookies.\nMenu: pastry\, cookie\, matte mat
+ cha bar's organic matcha\, hojicha\, vietnamese coffee\nMore: https://matc
+ hamap.app/e/197abc51841c/
 URL:https://matchamap.app/e/197abc51841c/
 GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:7b2f2af42a44@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261224T170000Z
+DTEND:20261224T210000Z
+SUMMARY:Motiv Christmas Eve Pop-Up
+LOCATION:Journey to the Dumpling\, 7419 Laguna Blvd Suite 180\, Elk Grove\,
+  CA
+DESCRIPTION:Motiv's final pop-up of 2026 takes place on Christmas Eve at Jo
+ urney to the Dumpling in Elk Grove.\nMenu: dumpling\, cookie\, einspanner\
+ , complimentary hojicha latte\nPrice: from $8\nMore: https://matchamap.app
+ /e/7b2f2af42a44/
+URL:https://matchamap.app/e/7b2f2af42a44/
+GEO:38.423515;-121.414508
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

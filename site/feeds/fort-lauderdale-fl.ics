@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Fort Lauderdale\, FL
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:554d3ace49aa@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Alma Matcha pop-up
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:Alma Matcha Motor Garage was a success thank you to everyone wh
+ o came out Sunday morning. What a way to wrap up 12 Days of Alma Matcha th
+ is holiday season. See you soon\nDetails not confirmed yet. Check the bran
+ d's post before you go.\nMore: https://matchamap.app/e/554d3ace49aa/
+URL:https://matchamap.app/e/554d3ace49aa/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

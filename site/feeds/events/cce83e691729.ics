@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tenzo Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cce83e691729@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261220T180000Z
+DTEND:20261221T000000Z
+SUMMARY:Mary Mad Fad Vintage Pop-Up
+LOCATION:GATHER LES\, 54 Orchard Street\, New York\, NY
+DESCRIPTION:Mary Mad Fad hosts a weekend vintage pop-up at GATHER LES on th
+ e Lower East Side\, featuring vintage clothing\, designer pieces\, accesso
+ ries\, and holiday gifts.\nMore: https://matchamap.app/e/cce83e691729/
+URL:https://matchamap.app/e/cce83e691729/
+GEO:40.716597;-73.990766
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

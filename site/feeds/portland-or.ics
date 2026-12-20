@@ -7,25 +7,8 @@ X-WR-CALNAME:Matcha Map: Portland\, OR
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:a971c78d4bc7@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T184229Z
-DTSTART:20261219T203000Z
-DTEND:20261219T223000Z
-SUMMARY:Japanese Matcha Workshop: Learn to Enjoy Tea in Everyday Life
-LOCATION:KEC Education Group America Campus\, 1548 NE 15th Ave\, Portland\,
-  OR
-DESCRIPTION:**Learn how to make matcha part of your everyday life **\nMenu:
-  how to enjoy matcha\, matcha lovers\nPrice: $20\nMore: https://matchamap.
- app/e/a971c78d4bc7/
-URL:https://matchamap.app/e/a971c78d4bc7/
-GEO:45.534080;-122.650233
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:bd9b5a78da25@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
+DTSTAMP:20261220T184153Z
 LAST-MODIFIED:20261214T064902Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
@@ -40,9 +23,25 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:a2371bfb846a@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
+DTSTART:20261227T180000Z
+DTEND:20261228T020000Z
+SUMMARY:Glimpse Matcha pop-up
+LOCATION:433 NW 10th Ave\, Portland\, OR
+DESCRIPTION:Matcha Maxxing 2.0 aka Glimpse’s farewell is happening SO SOO
+ N!!\nMenu: iced only\, milk option: oat or whole\nMore: https://matchamap.
+ app/e/a2371bfb846a/
+URL:https://matchamap.app/e/a2371bfb846a/
+GEO:45.526323;-122.681431
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:8596036981a8@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T184229Z
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T184153Z
 DTSTART:20261231T180000Z
 DTEND:20270101T020000Z
 SUMMARY:Glimpse Matcha pop-up
@@ -55,8 +54,38 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:c273131c4bd8@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T054902Z
+DTSTART:20270104T075900Z
+DTEND:20270104T095900Z
+SUMMARY:Barkandbrew Matcha pop-up
+LOCATION:Portland\, OR
+DESCRIPTION:can't believe we're turning one one whole year of serving you!!
+ \nMenu: ceremonial\nPrice: free\nDetails not confirmed yet. Check the bran
+ d's post before you go.\nMore: https://matchamap.app/e/c273131c4bd8/
+URL:https://matchamap.app/e/c273131c4bd8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:ff3b72eccfe1@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T054902Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Barkandbrew Matcha pop-up
+LOCATION:Portland\, OR
+DESCRIPTION:can't believe we're turning one one whole year of serving you!!
+ \nMenu: ceremonial\nPrice: free\nDetails not confirmed yet. Check the bran
+ d's post before you go.\nMore: https://matchamap.app/e/ff3b72eccfe1/
+URL:https://matchamap.app/e/ff3b72eccfe1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:3dd6471069cd@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
+DTSTAMP:20261220T184153Z
 LAST-MODIFIED:20261214T094902Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115

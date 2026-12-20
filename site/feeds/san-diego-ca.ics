@@ -7,40 +7,25 @@ X-WR-CALNAME:Matcha Map: San Diego\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:e78725b21ed6@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T154902Z
-DTSTART;VALUE=DATE:20261219
-DTEND;VALUE=DATE:20261220
-SUMMARY:Kaphé Muna pop-up at ISD
-LOCATION:San Diego\, CA
-DESCRIPTION:The rush was rushing but it’s always a good time here at our 
- residency imstill.developing (we love it here\, can you tell?)\nDetails no
- t confirmed yet. Check the brand's post before you go.\nMore: https://matc
- hamap.app/e/e78725b21ed6/
-URL:https://matchamap.app/e/e78725b21ed6/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:36b0febe47ed@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T144902Z
-DTSTART:20261219T160000Z
-DTEND:20261219T220000Z
-SUMMARY:Prosperitea pop-up at Pho Gago
-LOCATION:San Diego\, CA
-DESCRIPTION:Where you can find us this week\, with an additional popup on F
- riday at Pho Gago!\nDetails not confirmed yet. Check the brand's post befo
- re you go.\nMore: https://matchamap.app/e/36b0febe47ed/
-URL:https://matchamap.app/e/36b0febe47ed/
-STATUS:TENTATIVE
+UID:1b7f6e3b8121@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T154903Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Kaphé Muna pop-up
+LOCATION:241 Third Ave\, San Diego\, CA
+DESCRIPTION:Tomorrow is our last pop-up of the year come hang with us at th
+ e lab imstill.developing\nLikely\, not fully confirmed.\nMore: https://mat
+ chamap.app/e/1b7f6e3b8121/
+URL:https://matchamap.app/e/1b7f6e3b8121/
+GEO:32.643395;-117.080539
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c0d09ad1e9a1@matchamap-cu7.pages.dev
-DTSTAMP:20261219T211513Z
-LAST-MODIFIED:20261214T144902Z
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T124902Z
 DTSTART:20261220T160000Z
 DTEND:20261220T220000Z
 SUMMARY:Prosperitea pop-up at Pho Gago
@@ -50,6 +35,22 @@ DESCRIPTION:Where you can find us this week\, with an additional popup on F
  re you go.\nMore: https://matchamap.app/e/c0d09ad1e9a1/
 URL:https://matchamap.app/e/c0d09ad1e9a1/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:a523f9d9d77b@matchamap-cu7.pages.dev
+DTSTAMP:20261220T184153Z
+LAST-MODIFIED:20261220T154903Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Kaphé Muna pop-up
+LOCATION:241 Third Ave\, San Diego\, CA
+DESCRIPTION:Tomorrow is our last pop-up of the year come hang with us at th
+ e lab imstill.developing\nLikely\, not fully confirmed.\nMore: https://mat
+ chamap.app/e/a523f9d9d77b/
+URL:https://matchamap.app/e/a523f9d9d77b/
+GEO:32.643395;-117.080539
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

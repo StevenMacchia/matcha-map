@@ -1,0 +1,552 @@
+{
+  "date": "2026-12-21",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "New in New York",
+      "tag": "New on the map",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New in New York: Blank Street Coffee; Davelle.\n\nMore matcha in New York: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "c:NY/newyork",
+        "rows": [
+          {
+            "id": "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+            "brand": "Blank Street Coffee",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Toasted s’mores matcha",
+              "Salted fig matcha"
+            ]
+          },
+          {
+            "id": "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+            "brand": "Davelle",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Matcha",
+              "Thick-Cut MAKE Matcha French Toast"
+            ]
+          }
+        ],
+        "place": "New York",
+        "title": "New in New York",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Blank Street Coffee",
+          "Davelle"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-new-york",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-21/01-story-location-new-york.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "08:30",
+      "title": "Blank Street Coffee",
+      "tag": "New on the map",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New on the map: Blank Street Coffee (@blankstreet) in New York, NY. 276 7th Avenue.\n\nMatcha on the menu: Toasted s’mores matcha, Salted fig matcha, Cinnamon bun matcha, Shaken vanilla bean matcha.\n\nFind it and more matcha spots in New York: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [
+        "blankstreet"
+      ],
+      "brands": [
+        "blankstreet"
+      ],
+      "shopId": "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+      "group": {
+        "key": "c:NY/newyork",
+        "rows": [
+          {
+            "id": "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+            "brand": "Blank Street Coffee",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Toasted s’mores matcha",
+              "Salted fig matcha"
+            ]
+          },
+          {
+            "id": "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+            "brand": "Davelle",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Matcha",
+              "Thick-Cut MAKE Matcha French Toast"
+            ]
+          }
+        ],
+        "place": "New York",
+        "title": "New in New York",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Blank Street Coffee",
+          "Davelle"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+        "name": "Blank Street Coffee",
+        "handle": "blankstreet",
+        "city": "New York",
+        "state": "NY",
+        "address": "276 7th Avenue",
+        "drinks": [
+          "Toasted s’mores matcha",
+          "Salted fig matcha",
+          "Cinnamon bun matcha",
+          "Shaken vanilla bean matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Toasted s’mores matcha",
+              "plain": false
+            },
+            {
+              "name": "Salted fig matcha",
+              "plain": false
+            },
+            {
+              "name": "Cinnamon bun matcha",
+              "plain": false
+            },
+            {
+              "name": "Shaken vanilla bean matcha",
+              "plain": false
+            },
+            {
+              "name": "Blondie matcha",
+              "plain": false
+            }
+          ],
+          "more": 5
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "02",
+      "name": "02-story-shop-blank-street-coffee",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-21/02-story-shop-blank-street-coffee.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "09:00",
+      "title": "Davelle",
+      "tag": "New on the map",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "New on the map: Davelle (@davelle.nyc) in New York, NY. 102 Suffolk Street.\n\nMatcha on the menu: Matcha, Imperial Matcha Pudding 7, Matcha by MAKE, Imperial Matcha 10.\n\nFind it and more matcha spots in New York: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [
+        "davelle.nyc"
+      ],
+      "brands": [
+        "davelle.nyc"
+      ],
+      "shopId": "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+      "group": {
+        "key": "c:NY/newyork",
+        "rows": [
+          {
+            "id": "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+            "brand": "Blank Street Coffee",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Toasted s’mores matcha",
+              "Salted fig matcha"
+            ]
+          },
+          {
+            "id": "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+            "brand": "Davelle",
+            "kind": "cafe",
+            "sub": "New York, NY",
+            "drinks": [
+              "Matcha",
+              "Thick-Cut MAKE Matcha French Toast"
+            ]
+          }
+        ],
+        "place": "New York",
+        "title": "New in New York",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Blank Street Coffee",
+          "Davelle"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+        "name": "Davelle",
+        "handle": "davelle.nyc",
+        "city": "New York",
+        "state": "NY",
+        "address": "102 Suffolk Street",
+        "drinks": [
+          "Matcha",
+          "Imperial Matcha Pudding 7",
+          "Matcha by MAKE",
+          "Imperial Matcha 10"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Thick-Cut MAKE Matcha French Toast",
+              "plain": false
+            },
+            {
+              "name": "Imperial Matcha Pudding",
+              "plain": false
+            },
+            {
+              "name": "Matcha by MAKE",
+              "plain": false
+            },
+            {
+              "name": "Imperial Matcha",
+              "plain": false
+            }
+          ],
+          "more": 3
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-story-shop-davelle",
+      "style": "editorial",
+      "image_url": "https://matchamap.app/social/2026-12-21/03-story-shop-davelle.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "PureFyx Health Bar, Coffee Shop & Juicery",
+      "tag": "Featured shop",
+      "date": "2026-12-21",
+      "city": "Cleveland",
+      "state": "OH",
+      "region": null,
+      "link": "https://matchamap.app/city/oh/cleveland/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchacleveland",
+        "#clevelandfood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Featured: PureFyx Health Bar, Coffee Shop & Juicery (@purefyx) in Cleveland, OH. 5452 Detroit Ave.\n\nWhat they pour: Matcha, Ceremonial Matcha from Uji, Japan, Matcha Latte, Sea Salt Vanilla Matcha, Banana Bread Matcha, and 5 more.\n\nFind it and more matcha spots in Cleveland: https://matchamap.app/city/oh/cleveland/\n\n#matcha #matchapopup #matchamap #matchacleveland #clevelandfood #icedmatcha #matchatime\n",
+      "user_tags": [
+        {
+          "username": "purefyx",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "purefyx"
+      ],
+      "brands": [
+        "purefyx"
+      ],
+      "shopId": "brand:web-purefyx-health-bar-coffee-shop-juicery-oh-clev-caa350",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "OH/cleveland",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-purefyx-health-bar-coffee-shop-juicery-oh-clev-caa350",
+        "name": "PureFyx Health Bar, Coffee Shop & Juicery",
+        "handle": "purefyx",
+        "city": "Cleveland",
+        "state": "OH",
+        "address": "5452 Detroit Ave",
+        "drinks": [
+          "Matcha",
+          "Matcha Latte",
+          "Sea Salt Vanilla Matcha",
+          "Strawberry Honey Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Ceremonial Matcha from Uji, Japan",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Sea Salt Vanilla Matcha",
+              "plain": false
+            },
+            {
+              "name": "Banana Bread Matcha",
+              "plain": false
+            }
+          ],
+          "more": 5
+        },
+        "tier": "serves",
+        "seen": "2026-11-25"
+      },
+      "n": "04",
+      "name": "04-feed-featured-shop-purefyx-health-bar-coffee-shop-juicery",
+      "style": "confetti",
+      "image_url": "https://matchamap.app/social/2026-12-21/04-feed-featured-shop-purefyx-health-bar-coffee-shop-juicery.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "Today in Texas",
+      "tag": "Today",
+      "date": "2026-12-21",
+      "city": "El Paso",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/el-paso/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaelpaso",
+        "#elpasofood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Today in Texas: Hawaii’s First Luxury Mobile Matcha Bar.\n\nMore matcha in Texas: https://matchamap.app/city/tx/el-paso/\n\n#matcha #matchapopup #matchamap #matchaelpaso #elpasofood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "2c260d1331f3",
+            "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
+            "kind": "popup",
+            "sub": "3:30 pm to 7:30 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Hawaii’s First Luxury Mobile Matcha Bar"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "05",
+      "name": "05-story-location-texas",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-21/05-story-location-texas.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "12:00",
+      "title": "Today in El Paso",
+      "tag": "Today",
+      "date": "2026-12-21",
+      "city": "El Paso",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/el-paso/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaelpaso",
+        "#elpasofood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in El Paso. Hawaii’s First Luxury Mobile Matcha Bar (@drinkmatchapop) is popping up at HOTWORX Pershing in El Paso, TX, today, Monday, December 21, 3:30 pm to 7:30 pm.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in El Paso on the map: https://matchamap.app/city/tx/el-paso/\n\n#matcha #matchapopup #matchamap #matchaelpaso #elpasofood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [
+        "drinkmatchapop"
+      ],
+      "brands": [
+        "drinkmatchapop"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "2c260d1331f3",
+            "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
+            "kind": "popup",
+            "sub": "3:30 pm to 7:30 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Hawaii’s First Luxury Mobile Matcha Bar"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "2c260d1331f3",
+          "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
+          "handle": "drinkmatchapop",
+          "venue": "HOTWORX Pershing",
+          "venueHandle": null,
+          "address": "",
+          "city": "El Paso",
+          "state": "TX",
+          "day": "2026-12-21",
+          "time": "3:30 pm to 7:30 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "06",
+      "name": "06-story-today-el-paso",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-21/06-story-today-el-paso.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "blankstreet",
+      "davelle.nyc",
+      "drinkmatchapop",
+      "manteca",
+      "purefyx"
+    ],
+    "shops": [
+      "brand:web-blank-street-coffee-ny-new-york-276-7th-avenue-2b1b57",
+      "brand:web-davelle-ny-new-york-102-suffolk-street-f40d11",
+      "brand:web-purefyx-health-bar-coffee-shop-juicery-oh-clev-caa350"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "confetti"
+      ],
+      "story": [
+        "editorial",
+        "diner"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-purefyx-health-bar-coffee-shop-juicery-oh-clev-caa350",
+      "metro": "OH/cleveland",
+      "city": null
+    }
+  }
+}

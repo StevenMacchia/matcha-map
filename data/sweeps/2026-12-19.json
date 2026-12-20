@@ -132,6 +132,63 @@
     "phoenix: Phoestivus (Arizona Center) and Phoenix Desert Holiday Market (Dec 18-20, 552 N 40th St) vendor lists not published; unchecked",
     "phoenix: MatchaFest Phx was 2026-10-17 (ended); middle-child-matcha, sip.of.matchaa, cafemollie, matchadarlin_az, gozenkamicha_phoenix: no non-Meta channel found"
    ]
+  },
+  {
+   "at": "2026-12-19 16:28 ET",
+   "file": "2026-12-19-apply.json",
+   "metros": [
+    "triangle",
+    "atlanta",
+    "washington",
+    "philadelphia",
+    "miami",
+    "phoenix"
+   ],
+   "checked": 8,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 0,
+   "reproved": 1,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "harumatcha.nc"
+    ],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "Shogun Matcha",
+     "title": "Shōgun Matcha Pop-Up at Nobu Hotel Atlanta",
+     "start": "2026-12-20T11:00:00-05:00",
+     "end": "2026-12-20T14:00:00-05:00",
+     "venue": "Nobu Hotel Atlanta",
+     "address": "",
+     "city": "Atlanta",
+     "state": "GA",
+     "source_url": "https://ma.to/event/shogun-matcha-at-nobu-hotel-atlanta-20-dec-2026",
+     "quote": "Shōgun Matcha closes its 2026 pop-up season at Nobu Hotel Atlanta on Sunday, December 20, from 11 AM to 2 PM.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/shogun-matcha-at-nobu-hotel-atlanta-20-dec-2026",
+     "id": "d26ffe3e6493",
+     "result": "reproved",
+     "why": "note from https://ma.to/event/shogun-matcha-at-nobu-hotel-atlanta-20-dec-2026",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "This is a gap-fill pass: a full sweep of the same six metros ran at 16:15 ET (2026-12-19-weekend-apply.json) and published; its holes still stand.",
+    "triangle: harumatcha.nc's own site is client-rendered with no dated events; its pop-up dates are still only on Instagram",
+    "triangle: Handcrafted Holiday Market (Triangle Pop-Up, NC State Fairgrounds, Dec 19-20) has no published vendor list",
+    "atlanta: shogun_matcha / shogunmatcha have no ma.to venue page (both 404) though ma.to lists their events; no non-Meta channel for the handle",
+    "washington, philadelphia, miami, phoenix: no dated matcha pop-up Dec 19-27 on any non-Meta page; the Eventbrite 'Matcha + Meetup' Philadelphia and Miami listings (Dec 26) show a 2025 date in the header and are left to the API finder"
+   ]
   }
  ]
 }
