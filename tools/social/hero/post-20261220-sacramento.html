@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- d08, city feature: Sacramento. The live map full bleed with a Cream wash down the left edge, the city word set vertically in it, label above, signature bottom left.
+     Map: assets/map-sacramento.png (matchamap.app at 38.575,-121.475 z11.8, taken today, 48 pins in view, app chrome hidden with build.mjs MAP_ONLY), nothing redrawn
+     or recoloured; the wash is Cream, 96% at the edge fading to 0 by 560 px. Counts for the caption from data/shops.json today: 33 places in Sacramento CA, 2 of them
+     matcha shops (tier shop). Three to start (caption): Matcha Cafe Maiko, 6905 Stockton Blvd; Camp Cove, 1401 O Street; Meow Me Cafe, 1714½ 14th St (all data/shops.json).
+     Picked from the city compositions left after the last fifteen posts (ref-city, d07, p03 and p11 used): d08. Sacramento: no city feature in the last 30 days.
+     Words on the image: 3 (City feature, Sacramento). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 0; width: 560px; height: 1350px;
+          background: linear-gradient(to right, rgba(251,245,233,.96) 0%, rgba(251,245,233,.88) 40%, rgba(251,245,233,0) 100%); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .city { left: 60px; top: 150px; font-size: 200px; line-height: 1; color: var(--ink); writing-mode: vertical-rl; white-space: nowrap; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-sacramento.png" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>City feature</p>
+  <p class="disp it city" data-blk>Sacramento</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

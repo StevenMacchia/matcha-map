@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- d02, featured shop. The Matcha Bar (inside Dear Society), 114 Southwest Blvd, Kansas City MO 64108, Wed–Sun 10am–4pm.
+     Facts: data/shops.json (The Matcha Bar, 114 Southwest Boulevard, Kansas City 64108, We-Su 10:00-16:00, website thematchabarx.com, instagram thematchabarx);
+     address and hours confirmed on their own homepage today ("(inside Dear Society) 114 Southwest Blvd. Kansas City, MO", "Hours Wed–Sun 10am–4pm"; footer
+     "114 Southwest Blvd, Kansas City, MO 64108"), which also links instagram.com/thematchabarx. Drinks from their own menu page today (thematchabarx.com/menu, also
+     data/menus.json): Honey Cardamom Matcha Latte, Sparkling Apple Cider Matcha, Matcha Americano. Picked from the shop compositions left after the last fifteen posts
+     (deal p07, d03, p01, p10, p06, d02): the photo ones need a photo of theirs, and d03 would have put two Cream pages side by side, so d02.
+     Logo: their own white wordmark (assets/matchabarx-logo.webp, from thematchabarx.com, 1099x464, a single-colour logo) set in Ink through a mask so it shows on Usucha;
+     its shape is unchanged. Drawing: the drink engine's Honey Cardamom Matcha Latte, crossing the rule. Mattie excited in the signature.
+     Words on the image: 7 (Featured shop, Kansas City, Hours, Address); the hours and the address are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .logo { left: 72px; top: 270px; width: 520px; height: 220px; background: var(--ink);
+          -webkit-mask: url(assets/matchabarx-logo.webp) no-repeat left center / contain; mask: url(assets/matchabarx-logo.webp) no-repeat left center / contain; }
+  .city { left: 66px; top: 620px; font-size: 132px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .rule { left: 72px; top: 900px; width: 936px; color: var(--ink); }
+  .drink { left: 730px; top: 610px; width: 280px; height: 286px; }
+  .h { top: 944px; color: var(--matcha); }
+  .h1 { left: 72px; } .h2 { left: 552px; }
+  .col { top: 1004px; width: 456px; }
+  .c1 { left: 72px; } .c2 { left: 552px; }
+  .col p { margin: 0; font: 500 40px/1.25 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="logo" role="img" aria-label="The Matcha Bar" data-blk></div>
+  <p class="disp it city" data-blk>Kansas City</p>
+  <div class="rule"></div>
+  <div class="drink"><!--drink:Honey Cardamom Matcha Latte--></div>
+  <p class="label h h1" data-blk>Hours</p>
+  <p class="label h h2" data-blk>Address</p>
+  <div class="col c1" data-blk><p>Wed–Sun</p><p>10am–4pm</p></div>
+  <div class="col c2" data-blk><p>114 Southwest Blvd</p><p>Kansas City, MO 64108</p></div>
+</div></body></html>
