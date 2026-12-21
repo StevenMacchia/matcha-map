@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- d06: pop-up poster in type only on a Matcha field: the brand name in Cream italic top left (no logo of its own on any site it runs), the date
+     numeral huge in Usucha at the top right, day and month stacked under it, a rule, time, venue, city; signature bottom right in Cream (Mattie excited).
+     Pop-up: Haru Matcha at Nora Apartments, 6301 Lakecrest Dr, Raleigh NC, Tuesday 22 December 2026, 12pm-3pm (data/events.json fd9dcf79b82b,
+     confidence confirmed, validated by the brand's caption; venue and North Hills from the row's source_text, the brand's own post). No photo, no
+     drawing besides the signature, no drinks named in the data. Words on the image: 9 (Haru Matcha, Pop-up, Tuesday, 22, December, 12–3pm,
+     Nora Apartments, Raleigh, NC). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--matcha); color: var(--cream); }
+  .name { left: 68px; top: 76px; font-size: 88px; line-height: 1; white-space: nowrap; color: var(--cream); }
+  .kicker { right: 72px; top: 104px; color: var(--usucha); }
+  .num { right: 56px; top: 200px; font-size: 560px; line-height: 0.8; color: var(--usucha); font-weight: 700;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.05em; white-space: nowrap; }
+  .day { left: 66px; top: 690px; font-size: 132px; line-height: 1; white-space: nowrap; }
+  .mon { left: 72px; top: 836px; font-size: 96px; line-height: 1; color: var(--usucha); white-space: nowrap; }
+  .rule { left: 72px; top: 968px; width: 936px; color: var(--cream); opacity: .6; }
+  .time { left: 66px; top: 996px; font-size: 132px; line-height: 1; white-space: nowrap; letter-spacing: -0.035em; }
+  .venue { left: 72px; top: 1146px; font-size: 72px; line-height: 1.05; white-space: nowrap; }
+  .city { left: 72px; top: 1240px; color: var(--usucha); white-space: nowrap; }
+  .sig { right: 72px; top: 1262px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <p class="disp it name" data-blk>Haru Matcha</p>
+  <p class="label kicker" data-blk>Pop-up</p>
+  <p class="disp num" data-blk>22</p>
+  <p class="disp it day" data-blk>Tuesday</p>
+  <p class="disp it mon" data-blk>December</p>
+  <div class="rule"></div>
+  <p class="disp time" data-blk>12–3pm</p>
+  <p class="disp it venue" data-blk>Nora Apartments</p>
+  <p class="label city" data-blk>Raleigh, NC</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

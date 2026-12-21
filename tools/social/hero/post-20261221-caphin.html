@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- p01, featured shop with its own photo and logo, hours, street and three named matcha drinks set as a menu board.
+     Càphin Minneapolis, 4503 France Ave S, Minneapolis MN 55410 (data/shops.json brand:web-caphin-mn-minneapolis-4503-france-ave-s-f98bf5, tier shop,
+     instagram caphinmpls, also linked from the site). Address and hours confirmed on caphinmpls.com on 2026-12-21: Sunday 8am-4pm, Monday closed,
+     Tuesday to Friday 7am-3pm, Saturday 8am-4pm. Drinks from the Matcha section of their own home page (caphinmpls.com, 2026-12-21): Strawberry
+     Matcha Latte, Mango Matcha Latte, Ube Matcha Latte. Photo: their own (assets/caphin-photo.jpg, caphinmpls.com: an ube matcha latte and a
+     strawberry matcha latte on a white table), top band, Ink wash at the top edge for the label. Logo: their own black "càphin mpls" wordmark
+     (assets/caphin-logo.png), set in Ink through a mask, shape unchanged. One drawing: the drink engine's strawberry matcha latte crossing the
+     photo seam. Signature once, Cream, top right (Mattie pour). Words on the image: 9 (Featured shop, Minneapolis, Tue–Fri 7–3, Sat–Sun 8–4);
+     the three drink rows and the street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 0; top: 0; width: 1080px; height: 600px; object-fit: cover; object-position: 50% 56%; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 280px; background: linear-gradient(rgba(42,29,22,.5), rgba(42,29,22,0)); }
+  .kicker { left: 72px; top: 64px; color: var(--cream); }
+  .sig { right: 72px; top: 48px; color: var(--cream); }
+  .logo { left: 72px; top: 650px; width: 380px; height: 173px; background: var(--ink);
+          -webkit-mask: url(assets/caphin-logo.png) no-repeat left center / contain; mask: url(assets/caphin-logo.png) no-repeat left center / contain; }
+  .drink { left: 748px; top: 470px; width: 260px; height: 266px; }
+  .city { left: 64px; top: 846px; font-size: 104px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .addr { right: 72px; top: 886px; color: var(--matcha); white-space: nowrap; }
+  .list { left: 72px; top: 976px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { border-top: 2px solid var(--ink); padding: 12px 0 14px; font-family: "Fraunces", serif; font-style: italic; font-weight: 400;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-size: 56px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .hours { left: 72px; top: 1258px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/caphin-photo.jpg" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-pour" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="logo" role="img" aria-label="càphin mpls" data-blk></div>
+  <div class="drink"><!--drink:Strawberry Matcha Latte--></div>
+  <p class="disp it city" data-blk>Minneapolis</p>
+  <p class="label addr" data-blk>4503 France Ave S</p>
+  <div class="list" data-blk>
+    <div class="row">Strawberry matcha latte</div>
+    <div class="row">Mango matcha latte</div>
+    <div class="row">Ube matcha latte</div>
+  </div>
+  <p class="label hours" data-blk>Tue–Fri 7–3 · Sat–Sun 8–4</p>
+</div></body></html>

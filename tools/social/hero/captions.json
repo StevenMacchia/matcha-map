@@ -2,6 +2,70 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261221-haru",
+      "format": "story",
+      "design": "s04",
+      "kind": "tomorrow",
+      "date": "2026-12-21",
+      "title": "Story: pop-up tomorrow, Haru Matcha at Nora Apartments, Raleigh",
+      "collab": [
+        "harumatcha.nc"
+      ],
+      "tag": [
+        "harumatcha.nc"
+      ],
+      "location": "Nora Apartments, 6301 Lakecrest Dr, Raleigh",
+      "alt": "Story with a pale green band at the top: Matcha Map in small type, Haru Matcha in large dark italic, Canned matcha too in green capitals, and the cup mascot waving across the edge of the band. Below on cream: Pop-up tomorrow in green capitals, Tuesday 22 December in italic, 12 to 3pm very large, a thin rule, Nora Apartments in italic, 6301 Lakecrest Dr, Raleigh NC in green, a wide window of the live map with the Haru Matcha pin and its Tue tag at the centre, and Check @harumatcha.nc first in green capitals.",
+      "caption": "Tomorrow, Tuesday 22 December, 12pm–3pm: Haru Matcha pops up at Nora Apartments, 6301 Lakecrest Dr, Raleigh NC, in North Hills. They're bringing canned matchas for the holidays too.\n\nTimes can change, so check @harumatcha.nc before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #greentea #shopsmall"
+    },
+    {
+      "id": "post-20261221-haru",
+      "format": "post",
+      "design": "d06",
+      "kind": "popup",
+      "date": "2026-12-21",
+      "title": "Pop-up Tuesday: Haru Matcha at Nora Apartments, Raleigh",
+      "collab": [
+        "harumatcha.nc"
+      ],
+      "tag": [
+        "harumatcha.nc"
+      ],
+      "location": "Nora Apartments, 6301 Lakecrest Dr, Raleigh",
+      "alt": "A deep green post. Haru Matcha in cream italic at the top left and Pop-up in pale green capitals at the top right. A huge pale green 22 fills the upper right. Below it Tuesday in large cream italic and December in pale green italic, a thin rule, 12 to 3pm large, Nora Apartments in italic and Raleigh, NC in pale green capitals. Matcha Map with the excited cup mascot at the bottom right.",
+      "caption": "Haru Matcha, the matcha pop-up from Raleigh and Durham, is in North Hills this Tuesday, 22 December, 12pm–3pm, at Nora Apartments, 6301 Lakecrest Dr, Raleigh NC. A matcha before Christmas, and canned matchas to stock up on. The cans can also be pre-ordered at harumatcha.square.site.\n\nTimes can change, so check @harumatcha.nc before you go. matchamap.app\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #popupshop #supportsmallbusiness"
+    },
+    {
+      "id": "post-20261221-caphin",
+      "format": "post",
+      "design": "p01",
+      "kind": "shop",
+      "date": "2026-12-21",
+      "title": "Featured shop: Càphin, Minneapolis",
+      "collab": [
+        "caphinmpls"
+      ],
+      "tag": [
+        "caphinmpls"
+      ],
+      "location": "Càphin, 4503 France Ave S, Minneapolis",
+      "alt": "The top of the post is a photo of two layered drinks on a white table: a purple ube latte with green matcha foam and a red strawberry base under green matcha, with a gold straw and a strawberry. Featured shop in cream capitals at the top left and Matcha Map with the pouring cup mascot at the top right. A drawing of a strawberry matcha latte crosses the photo edge on the right. Below on cream: the càphin mpls wordmark in dark brown, Minneapolis in large italic with 4503 France Ave S in green capitals beside it, then three rows between rules in italic: Strawberry matcha latte, Mango matcha latte, Ube matcha latte. Tue to Fri 7 to 3, Sat to Sun 8 to 4 in green capitals at the foot.",
+      "caption": "Càphin is a Vietnamese coffee shop at 4503 France Ave S, Minneapolis MN 55410, and it has a matcha menu of its own, made with sweetened or unsweetened matcha: a strawberry matcha latte, a mango matcha latte, and an ube matcha latte with ube's creamy, nutty flavour.\n\nOpen Tuesday to Friday 7am–3pm, Saturday and Sunday 8am–4pm, closed Monday.\n\nPhoto and logo: @caphinmpls (caphinmpls.com). Drink drawing ours.\n\nmatchamap.app\n\n#matcha #matchapopup #matchamap #matchaminneapolis #minneapolisfood #matchalatte #cafehopping"
+    },
+    {
+      "id": "post-20261221-boston",
+      "format": "post",
+      "design": "p03",
+      "kind": "city",
+      "date": "2026-12-21",
+      "title": "City feature: Boston",
+      "collab": [],
+      "tag": [],
+      "location": "Boston, Massachusetts",
+      "alt": "The live Matcha Map of Boston and Cambridge fills the post, with the Charles River across the middle and pins gathered in Back Bay, downtown and Cambridge. Matcha Map with the pointing cup mascot at the top left. A cream wash at the bottom holds Boston in large dark italic, 4 matcha shops, 18 cafés that pour it in green, Start on Newbury St in capitals, and three rows between rules: Mizu Matcha, 217 Newbury St; nana's green tea, 175 Newbury St; byChae, 222 Newbury St.",
+      "caption": "Boston has 22 places on the map that pour matcha, 4 of them matcha shops. Three of those sit within a block of each other on Newbury Street:\n\nMizu Matcha, 217 Newbury St\nnana's green tea, 175 Newbury St\nbyChae, 222 Newbury St\n\nThe fourth is Matcha Cafe Maiko at 115 Jersey St by Fenway. Tap any pin on matchamap.app to see the place.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaboston #bostonfood #localeats #matchalover"
+    },
+    {
       "id": "story-20261220-amato",
       "format": "story",
       "design": "s08",
