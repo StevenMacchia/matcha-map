@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"littlesweethi","upcoming":[],"drinks":[{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"},{"slug":"chai","name":"Chai","art":"/art/drinks/chai.svg"}],"price":null,"story":"⏰:Open Daily 11:00 am -10:00 pm, EVEN HOLIDAYS 🅿️:Available in front of 2941 WINAM AVE or BY alley/dumpster side 🏠: 756 Palani Ave ☎: ("});

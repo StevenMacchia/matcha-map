@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Plantd Space pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:eba9b7a8b9dc@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T064903Z
+DTSTART:20270109T180000Z
+DTEND:20270109T200000Z
+SUMMARY:Plantd Space pop-up at Four Embarcadero Center
+LOCATION:San Francisco\, CA
+DESCRIPTION:Plant'd in 2027...\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/eba9b7a8b9dc/
+URL:https://matchamap.app/e/eba9b7a8b9dc/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

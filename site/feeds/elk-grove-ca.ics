@@ -7,24 +7,9 @@ X-WR-CALNAME:Matcha Map: Elk Grove\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:54c49033f637@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
-LAST-MODIFIED:20261220T184153Z
-DTSTART:20261220T170000Z
-DTEND:20261220T210000Z
-SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
-LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
-DESCRIPTION:Sacramento pastry lovers! Your weekend treats are waiting…\nM
- enu: pastry\, strawberry\nMore: https://matchamap.app/e/54c49033f637/
-URL:https://matchamap.app/e/54c49033f637/
-GEO:38.407831;-121.384719
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:197abc51841c@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
-LAST-MODIFIED:20261220T184153Z
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T074904Z
 DTSTART:20261223T170000Z
 DTEND:20261223T210000Z
 SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
@@ -32,8 +17,9 @@ LOCATION:Ever After Wine\, 9639 E Stockton Blvd\, Elk Grove\, CA
 DESCRIPTION:Mellobun Cafe's holiday pop-up at Ever After Wine features sour
  dough pastries and matcha. The menu includes earl grey salt breads\, coffe
  e biscoff cinnamon rolls\, and cookies.\nMenu: pastry\, cookie\, matte mat
- cha bar's organic matcha\, hojicha\, vietnamese coffee\nMore: https://matc
- hamap.app/e/197abc51841c/
+ cha bar's organic matcha\, hojicha\, vietnamese coffee\, cinnamon roll mat
+ cha\, banana bread hojicha\, salted honey vietnamese coffee\nMore: https:/
+ /matchamap.app/e/197abc51841c/
 URL:https://matchamap.app/e/197abc51841c/
 GEO:38.407831;-121.384719
 STATUS:CONFIRMED
@@ -41,8 +27,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7b2f2af42a44@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
-LAST-MODIFIED:20261220T184153Z
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261221T184518Z
 DTSTART:20261224T170000Z
 DTEND:20261224T210000Z
 SUMMARY:Motiv Christmas Eve Pop-Up
@@ -54,6 +40,21 @@ DESCRIPTION:Motiv's final pop-up of 2026 takes place on Christmas Eve at Jo
  /e/7b2f2af42a44/
 URL:https://matchamap.app/e/7b2f2af42a44/
 GEO:38.423515;-121.414508
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:14d31a65edbc@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T074904Z
+DTSTART:20261227T170000Z
+DTEND:20261227T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:Pandan cream salt bread is back\nMenu: honey matcha\, banana\, 
+ hojicha\, cookie\nMore: https://matchamap.app/e/14d31a65edbc/
+URL:https://matchamap.app/e/14d31a65edbc/
+GEO:38.407831;-121.384719
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"nomu.bos","upcoming":[],"drinks":[],"price":null,"story":"📍sat. 12/19 @harvardcoop 12-3pm 📍boston popup 🍵nomu; drink (飲む) ☕️specialty matcha & coffee 💌 dm for collabs or catering"});
+mmBrandExtra({"v":1,"brand":"nomu.bos","upcoming":[],"drinks":[],"price":null,"story":"📍boston popup 🍵nomu; drink (飲む) ☕️specialty matcha & coffee 💌 dm for collabs or catering"});

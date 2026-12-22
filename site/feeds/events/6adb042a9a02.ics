@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Prosperitea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6adb042a9a02@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T014903Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Prosperitea pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Merry Christmas & Happy Holidays!!\nDetails not confirmed yet. 
+ Check the brand's post before you go.\nMore: https://matchamap.app/e/6adb0
+ 42a9a02/
+URL:https://matchamap.app/e/6adb042a9a02/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

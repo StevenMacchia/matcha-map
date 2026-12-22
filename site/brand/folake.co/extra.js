@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"folake.co","upcoming":[],"drinks":[],"price":null,"story":"your next favorite sip. matcha, coffee + good things. coming to downtown fredericksburg, va. private events + experiences ↓"});
+mmBrandExtra({"v":1,"brand":"folake.co","upcoming":[],"drinks":[],"price":null,"story":"not your average beverage house. matcha, culture & good things. 📍 downtown fredericksburg, va — coming soon experiences + more ↓"});

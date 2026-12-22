@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Milwaukee\, WI
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:00608c781bcf@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T094903Z
+DTSTART:20261226T160000Z
+DTEND:20261226T200000Z
+SUMMARY:Health matcha pop-up at Viet Hoa Supermarket
+LOCATION:Viet Hoa Supermarket\, 4900 W North Ave\, Milwaukee\, WI
+DESCRIPTION:Join us for a special Matcha Pop-Up for Charity at Viet Hoa Sup
+ ermarket! Enjoy premium matcha sourced from Uji\, Japan\, paired with our 
+ housemade syrups and crafted with love.\nLikely\, not fully confirmed.\nMo
+ re: https://matchamap.app/e/00608c781bcf/
+URL:https://matchamap.app/e/00608c781bcf/
+GEO:43.060780;-87.974946
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

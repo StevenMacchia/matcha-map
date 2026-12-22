@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"cafe86_wa","upcoming":[],"drinks":[{"slug":"matcha-latte-hot","name":"hot matcha","art":null}],"price":{"min":0,"max":0,"text":"Free"},"story":"Popup/wholesale/catering Every Saturday Nov-Dec @edmondsholidaymarket"});
+mmBrandExtra({"v":1,"brand":"cafe86_wa","upcoming":[],"drinks":[{"slug":"matcha-latte-hot","name":"hot matcha","art":null}],"price":{"min":0,"max":0,"text":"Free"},"story":"Popup/wholesale/catering"});

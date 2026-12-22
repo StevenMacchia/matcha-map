@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Newbery Street Coffee Roasters pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:eaf52deed6f2@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T014903Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Newbery Street Coffee Roasters pop-up
+LOCATION:Boston\, MA
+DESCRIPTION:Holiday Hours Notice\nDetails not confirmed yet. Check the bran
+ d's post before you go.\nMore: https://matchamap.app/e/eaf52deed6f2/
+URL:https://matchamap.app/e/eaf52deed6f2/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

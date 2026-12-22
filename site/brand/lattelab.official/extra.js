@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"lattelab.official","upcoming":[],"drinks":[{"slug":"latte","name":"Latte","art":"/art/drinks/latte.svg"}],"price":null,"story":"luxury mobile espresso & matcha cart weddings • corporate • private events next pop-up: 12/20 Bodybar Pilates 💫 Inquire Below ⬇️"});
+mmBrandExtra({"v":1,"brand":"lattelab.official","upcoming":[],"drinks":[{"slug":"latte","name":"Latte","art":"/art/drinks/latte.svg"}],"price":null,"story":"luxury mobile espresso & matcha cart weddings • corporate • private events next pop-up: coming soon 💌 Inquire Below ⬇️"});

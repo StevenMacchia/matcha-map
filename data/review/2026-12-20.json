@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T18:00:04.498Z",
+  "generated": "2026-12-20T21:49:01.978Z",
   "items": [
     {
       "brand": "Admari | Modern Tea Merchants",
@@ -591,6 +591,48 @@
       "notes": "pin at the city centre; held: hashtag post with no printed place (id 98a5ad3333e8)"
     },
     {
+      "brand": "Greenique",
+      "title": "Greenique matcha pop-up at Chateau Elan",
+      "start": "2026-12-20T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Chateau Elan",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.7629,
+      "lng": -84.4227,
+      "approx": true,
+      "source_id": "hashtag:greenique",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DhLueApmFjy/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhLueApmFjy/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "oat milk",
+        "matcha latte",
+        "strawberry matcha",
+        "vanilla cream top",
+        "cold foam",
+        "coconut matcha cloud",
+        "banana bread matcha latte",
+        "hot chocolate"
+      ],
+      "description": "Our Menu for today. Come see us at Chateau Elan",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958153596_17975573970077180_1009192790096793969_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=LIwfxLF9fkgQ7kNvwEMHVhJ&_nc_oc=AdqZ-iQo_OajLSA-05OBv3e7dN5WJjVE7GOB4WxZ1IdWLhhOyQoo0CQP70iWgU-PC3I&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=mQiIYsCha0J2xRWQi7HkwQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXWrhIpmsK_UFTQQb9roGbySedfeSvSTP2DH55We1deWA&oe=6B2E1C42",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/DhLueApmFjy/"
+      ],
+      "source_text": "Our Menu for today. Come see us at Chateau Elan #greenique #matchalovers #atl #christmasmarket #matchapopup",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id c6d7881bfa00)"
+    },
+    {
       "brand": "Massage",
       "title": "Massage matcha pop-up",
       "start": "2026-12-20T00:00:00-05:00",
@@ -611,7 +653,7 @@
       },
       "price": "$99",
       "description": "Chesapeake, we are coming.",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958216629_18220261873362217_8527510974914914966_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=0HODPqqUfGwQ7kNvwGpAO6Q&_nc_oc=AdpK3cABQuOCBMB2nPVt7CoE2eM9ROO0GJ4l2RI2qFgSkscMfoJ592MeePFr4RjvJis&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=zInhyX_bxVJb8JYJTSiNrg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUvvBGc79-VLIjG6vXnDNNaKLHC2MqEY82-5_w6Bwtf0w&oe=6B2DD47A",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958216629_18220261873362217_8527510974914914966_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=OyFKKyAN3oUQ7kNvwHoIHth&_nc_oc=AdqkPIHKvqAN2vccOaYBd_uAVjbuA4dRONzy3NnNOIJTqNVoZZO0xOK5vE_uM7RLm6M&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=DtIJHvcDuMcMZ3PTh-tu_A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWwNhzBel3TvAG9qhnNItBeQnFMSFvPPBij7dm8NEuGKA&oe=6B2E0CBA",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "graph",

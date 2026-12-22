@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"foodwithnicole","upcoming":[{"id":"744faa8d8589","day":"Monday, Dec 21","time":"All day","place":"Boston, MA","url":"/e/744faa8d8589/","map":"/?event=744faa8d8589"}],"drinks":[],"price":null,"story":"21 living life through good eats 📍 nyc/boston ❤️ @ynicolelee"});
+mmBrandExtra({"v":1,"brand":"foodwithnicole","upcoming":[],"drinks":[],"price":null,"story":"21 living life through good eats 📍 nyc/boston ❤️ @ynicolelee"});

@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-21",
+ "runs": [
+  {
+   "at": "2026-12-21 06:38 ET",
+   "file": "2026-12-21-apply.json",
+   "metros": [
+    "triangle",
+    "minneapolis",
+    "tampa",
+    "san-diego",
+    "denver",
+    "orlando"
+   ],
+   "checked": 6,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "vividmindscafe"
+    ],
+    "checked": [
+     "vividmindscafe"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [],
+   "holes": [
+    "Minneapolis: Honey Hour, a matcha-led cafe that ran two months of weekend pop-ups before opening downtown (Axios Twin Cities roundup, 2026-12-09); no Instagram handle printed on any page found, so not added",
+    "Triangle: downtownraleigh.org event pages (Frame x Iris matcha pop-up, Moore Square Winterfaire) answer 403 even for robots.txt; the code cannot read Downtown Raleigh Alliance listings",
+    "Orlando: earth-grounds (matcha cart inside Spiral Circle Bookstore) still has no channel; spiralcircle.com does not mention it",
+    "San Diego: 15 accounts with no channel the code can read; avo-and-ocha and matchame are not found under those names on the open web",
+    "Tampa and Denver: holiday market vendor lists (Cherry Creek Holiday Market /vendors 404, Denverite blocks readers) give no matcha vendor names for the next two weeks"
+   ]
+  }
+ ]
+}

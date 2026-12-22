@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Matcha Edit pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:50fbe06b1989@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T074904Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:The Matcha Edit pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:Not your typical Sunday plans. An intimate afternoon dedicated 
+ to the art of horsemanship\, meaningful connections and the beauty of tryi
+ ng something new. No prior riding experience necessary.\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/50fbe06b1989/
+URL:https://matchamap.app/e/50fbe06b1989/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

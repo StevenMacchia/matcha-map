@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"dallasmatcha","upcoming":[{"id":"0af5150cfdfc","day":"Sunday, Dec 20","time":"All day","place":"Dallas, TX","url":"/e/0af5150cfdfc/","map":"/?event=0af5150cfdfc"}],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"🩵✨🍵☁️🌵 a matcha social club based in dtx become a member ↓"});
+mmBrandExtra({"v":1,"brand":"dallasmatcha","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"🩵✨🍵☁️🌵 a matcha social club based in dtx become a member ↓"});

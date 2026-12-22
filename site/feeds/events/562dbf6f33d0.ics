@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Pop pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:562dbf6f33d0@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T094903Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Hawaii’s First Luxury Mobile Matcha Bar pop-up
+LOCATION:Honolulu\, HI
+DESCRIPTION:This weekend we did a thing and had a matcha pop up for clients
+  at 303luxelofts . We're nothing without our clients and we appreciate all
+  of you. Be on the lookout for more pop up events...\nDetails not confirme
+ d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
+ e/562dbf6f33d0/
+URL:https://matchamap.app/e/562dbf6f33d0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

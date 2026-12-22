@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-22",
+ "runs": [
+  {
+   "at": "2026-12-22 06:41 ET",
+   "file": "2026-12-22-apply.json",
+   "metros": [
+    "triangle",
+    "charlotte",
+    "baltimore",
+    "st-louis",
+    "san-antonio",
+    "austin"
+   ],
+   "checked": 39,
+   "newAccounts": 2,
+   "candidates": 3,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "campnorthend",
+     "twosipssatx"
+    ],
+    "updated": [],
+    "checked": [
+     "campnorthend",
+     "twosipssatx"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "campnorthend",
+    "twosipssatx",
+    "honeycoffeestl"
+   ],
+   "events": [],
+   "holes": [
+    "All six metros: no matcha pop-up dated Dec 22 to Jan 3 on any non-Meta page read; the dated ones on file for these days (Haru Matcha Dec 22, Minimo Matcha, Littlefoot Greensboro) come from the watch",
+    "St. Louis: Found Coffee (Angela James, Vietnamese coffee and matcha pop-up), Vasl Coffee and Nari are named by St. Louis Public Radio (2026-11-09), and Freebird Coffee (Ballwin, serves matcha) is on marketspread; no page read prints a handle for any of them, so none was added",
+    "Austin: Mori Matcha, Chai & Cha and Horai & Co still have no proved handle or readable page; Mori's two likely domains could not be read under the robots rule and the Austin Chronicle answers 403",
+    "Charlotte: Brue runs a weekly Sunday pop-up per a June 2026 Axios story (seen in search only, Axios answers 403); no handle proved. Jyuuni Matcha's only page is its ended August listing",
+    "Baltimore: Aura & Lattes posts its schedule only on Instagram and no page read prints its handle; the farmers market and Lexington Market pages name no matcha vendor",
+    "Triangle: Littlefoot's move to 228 Fayetteville St is still a tentative Dec 29 target (WhatNow, 2026-12-03), not a dated event; Mazay ka Matcha pops up two to three times a week (INDY Week) but no readable page lists the dates"
+   ]
+  }
+ ]
+}

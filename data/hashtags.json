@@ -71,39 +71,48 @@
     "portlandmatcha": "17866412794119956",
     "stpaulmatcha": "18591206029033343",
     "utahmatcha": "17916631825192022",
-    "baltimorematcha": "18124802143064274"
+    "baltimorematcha": "18124802143064274",
+    "southcarolinamatcha": "18049487551241168",
+    "dmvmatcha": "18011358511002740",
+    "honolulumatcha": "17909392820522320",
+    "fresnomatcha": "17998423861409204",
+    "tucsonmatcha": "18131140663033744",
+    "pittsburghmatcha": "17869526248098045",
+    "milwaukeematcha": "18188547694243183",
+    "omahamatcha": "18054434839706384"
   },
   "stats": {
     "matchapopup": {
-      "runs": 68,
-      "posts": 3942,
-      "kept": 551,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
-      "accounts": 312,
+      "runs": 75,
+      "posts": 4193,
+      "kept": 581,
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
+      "accounts": 319,
       "funnel": {
-        "read": 2424,
-        "validated": 69,
-        "no brand": 67,
-        "no place": 338,
-        "ocr read": 268,
-        "ocr text": 247,
-        "unconfirmed": 51,
-        "ocr date": 87,
-        "ocr time": 84,
-        "ocr place": 65,
-        "no date": 86,
-        "ocr menu": 42,
+        "read": 2675,
+        "validated": 75,
+        "no brand": 73,
+        "no place": 357,
+        "ocr read": 284,
+        "ocr text": 262,
+        "unconfirmed": 54,
+        "ocr date": 93,
+        "ocr time": 92,
+        "ocr place": 72,
+        "no date": 96,
+        "ocr menu": 45,
         "ocr placed or credited the post": 11,
-        "ocr brand": 31,
-        "state only": 5,
+        "ocr brand": 32,
+        "state only": 6,
         "on a brand-read event": 2,
         "ocr validated": 8,
-        "seen in an earlier read": 1741,
-        "same post on another tag or edge this run": 23,
+        "seen in an earlier read": 1939,
+        "same post on another tag or edge this run": 24,
         "date passed": 27,
-        "past note": 15,
-        "ocr: brand only on the flyer, not a known account": 2
+        "past note": 21,
+        "ocr: brand only on the flyer, not a known account": 2,
+        "no matcha": 1
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
@@ -138,20 +147,20 @@
       "accounts": 49
     },
     "matchaevent": {
-      "runs": 68,
-      "posts": 968,
+      "runs": 75,
+      "posts": 1035,
       "kept": 10,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
-      "accounts": 44,
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
+      "accounts": 46,
       "funnel": {
-        "read": 574,
+        "read": 641,
         "ocr read": 7,
         "ocr text": 7,
-        "no place": 97,
-        "seen in an earlier read": 435,
+        "no place": 102,
+        "seen in an earlier read": 496,
         "same post on another tag or edge this run": 19,
-        "no date": 9,
+        "no date": 10,
         "state only": 2,
         "date passed": 7,
         "no matcha": 4,
@@ -161,29 +170,29 @@
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "matchabar": {
-      "runs": 68,
-      "posts": 3799,
-      "kept": 68,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
-      "accounts": 374,
+      "runs": 75,
+      "posts": 4187,
+      "kept": 77,
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
+      "accounts": 401,
       "funnel": {
-        "read": 2325,
-        "ocr read": 182,
-        "ocr text": 140,
-        "no place": 484,
-        "ocr place": 9,
-        "ocr menu": 23,
-        "no date": 57,
-        "unconfirmed": 7,
-        "no brand": 42,
-        "seen in an earlier read": 1673,
+        "read": 2713,
+        "ocr read": 218,
+        "ocr text": 170,
+        "no place": 550,
+        "ocr place": 13,
+        "ocr menu": 28,
+        "no date": 71,
+        "unconfirmed": 8,
+        "no brand": 46,
+        "seen in an earlier read": 1970,
         "no matcha": 22,
-        "past note": 8,
-        "same post on another tag or edge this run": 23,
-        "validated": 7,
-        "ocr date": 6,
-        "ocr time": 8,
+        "past note": 10,
+        "same post on another tag or edge this run": 26,
+        "validated": 8,
+        "ocr date": 7,
+        "ocr time": 9,
         "ocr brand": 8,
         "state only": 2,
         "ocr validated": 1
@@ -199,48 +208,48 @@
       "accounts": 41
     },
     "matchafest": {
-      "runs": 68,
-      "posts": 1278,
+      "runs": 75,
+      "posts": 1370,
       "kept": 79,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
-      "accounts": 69,
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
+      "accounts": 70,
       "funnel": {
-        "read": 785,
-        "no date": 30,
-        "no place": 103,
-        "no brand": 18,
-        "same post on another tag or edge this run": 43,
+        "read": 877,
+        "no date": 33,
+        "no place": 107,
+        "no brand": 19,
+        "same post on another tag or edge this run": 50,
         "date passed": 7,
         "unconfirmed": 4,
-        "ocr read": 23,
-        "ocr text": 21,
-        "seen in an earlier read": 566,
-        "ocr date": 6,
+        "ocr read": 25,
+        "ocr text": 23,
+        "seen in an earlier read": 642,
+        "ocr date": 7,
         "ocr time": 5,
         "ocr brand": 2,
         "validated": 11,
         "ocr menu": 2,
         "ocr place": 4,
-        "past note": 3
+        "past note": 4
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "matchamarket": {
-      "runs": 68,
-      "posts": 932,
+      "runs": 75,
+      "posts": 982,
       "kept": 23,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "accounts": 43,
       "funnel": {
-        "read": 555,
+        "read": 605,
         "no brand": 13,
-        "seen in an earlier read": 426,
+        "seen in an earlier read": 475,
         "no place": 63,
         "same post on another tag or edge this run": 14,
         "no date": 17,
-        "date passed": 16,
+        "date passed": 17,
         "no matcha": 2,
         "unconfirmed": 1,
         "past note": 2,
@@ -407,14 +416,24 @@
       "parked": 1
     },
     "newyorkmatcha": {
-      "runs": 7,
-      "posts": 155,
+      "runs": 8,
+      "posts": 205,
       "kept": 0,
-      "accounts": 22,
-      "last_run": "2026-11-29T22:25:02.240Z",
-      "last_top": "2026-11-29T15:25:02.381Z",
-      "zero": 1,
-      "parked": 2
+      "accounts": 25,
+      "last_run": "2026-12-21T13:49:02.218Z",
+      "last_top": "2026-12-21T13:49:02.218Z",
+      "zero": 0,
+      "parked": 3,
+      "funnel": {
+        "read": 50,
+        "no brand": 7,
+        "no date": 35,
+        "no matcha": 2,
+        "past note": 4,
+        "date passed": 2
+      },
+      "funnel_since": "2026-12-21T13:49:02.218Z",
+      "parked_until": 13
     },
     "lamatcha": {
       "runs": 7,
@@ -436,14 +455,20 @@
       "parked": 1
     },
     "chimatcha": {
-      "runs": 7,
-      "posts": 42,
+      "runs": 8,
+      "posts": 56,
       "kept": 0,
       "accounts": 8,
-      "last_run": "2026-11-29T22:25:02.240Z",
-      "last_top": "2026-11-29T15:25:02.381Z",
-      "zero": 0,
-      "parked": 3
+      "last_run": "2026-12-21T13:49:02.218Z",
+      "last_top": "2026-12-21T13:49:02.218Z",
+      "zero": 1,
+      "parked": 3,
+      "funnel": {
+        "read": 14,
+        "no date": 12,
+        "no brand": 2
+      },
+      "funnel_since": "2026-12-21T13:49:02.218Z"
     },
     "chicagomatcha": {
       "runs": 10,
@@ -519,14 +544,14 @@
       "parked": 1
     },
     "raleighmatcha": {
-      "runs": 62,
-      "posts": 555,
+      "runs": 69,
+      "posts": 592,
       "kept": 0,
       "accounts": 7,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 375,
+        "read": 412,
         "no date": 42,
         "ocr read": 9,
         "ocr text": 9,
@@ -537,20 +562,20 @@
         "ocr time": 4,
         "no brand": 17,
         "ocr date": 2,
-        "seen in an earlier read": 295,
+        "seen in an earlier read": 332,
         "same post on another tag or edge this run": 5
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "matcharaleigh": {
-      "runs": 62,
-      "posts": 48,
+      "runs": 69,
+      "posts": 51,
       "kept": 1,
       "accounts": 0,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 30,
+        "read": 33,
         "no date": 2,
         "ocr read": 4,
         "ocr text": 4,
@@ -558,97 +583,98 @@
         "ocr time": 2,
         "ocr place": 2,
         "ocr brand": 2,
-        "seen in an earlier read": 24
+        "seen in an earlier read": 27
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "durhammatcha": {
-      "runs": 62,
-      "posts": 15,
+      "runs": 69,
+      "posts": 16,
       "kept": 0,
       "accounts": 1,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 10,
+        "read": 11,
         "no date": 2,
-        "seen in an earlier read": 8
+        "seen in an earlier read": 9
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "matchadurham": {
-      "runs": 62,
-      "posts": 45,
+      "runs": 69,
+      "posts": 48,
       "kept": 0,
       "accounts": 0,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 30,
+        "read": 33,
         "no date": 6,
-        "seen in an earlier read": 24
+        "seen in an earlier read": 27
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "raleighpopup": {
-      "runs": 62,
-      "posts": 771,
+      "runs": 69,
+      "posts": 821,
       "kept": 0,
       "accounts": 18,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 506,
+        "read": 556,
         "no matcha": 102,
-        "seen in an earlier read": 404
+        "seen in an earlier read": 454
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "durhampopup": {
-      "runs": 61,
-      "posts": 759,
+      "runs": 68,
+      "posts": 808,
       "kept": 0,
       "accounts": 20,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 505,
-        "no matcha": 99,
-        "seen in an earlier read": 390,
-        "same post on another tag or edge this run": 16
+        "read": 554,
+        "no matcha": 100,
+        "seen in an earlier read": 436,
+        "same post on another tag or edge this run": 18
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "trianglematcha": {
-      "runs": 61,
-      "posts": 15,
+      "runs": 68,
+      "posts": 16,
       "kept": 0,
       "accounts": 0,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 10,
+        "read": 11,
         "no place": 2,
-        "seen in an earlier read": 8
+        "seen in an earlier read": 9
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
     "ncmatcha": {
-      "runs": 61,
-      "posts": 446,
+      "runs": 68,
+      "posts": 472,
       "kept": 0,
       "accounts": 5,
-      "last_run": "2026-12-20T15:49:03.321Z",
-      "last_top": "2026-12-20T09:49:02.750Z",
+      "last_run": "2026-12-22T09:49:03.441Z",
+      "last_top": "2026-12-21T15:49:02.048Z",
       "funnel": {
-        "read": 296,
-        "no brand": 12,
+        "read": 322,
+        "no brand": 13,
         "no place": 10,
         "no date": 35,
         "date passed": 2,
-        "seen in an earlier read": 220,
-        "same post on another tag or edge this run": 17,
-        "ocr read": 2
+        "seen in an earlier read": 243,
+        "same post on another tag or edge this run": 19,
+        "ocr read": 3,
+        "ocr text": 1
       },
       "funnel_since": "2026-12-05T00:25:02.770Z"
     },
@@ -678,13 +704,20 @@
       "zero": 1
     },
     "alabamamatcha": {
-      "runs": 1,
-      "posts": 1,
+      "runs": 2,
+      "posts": 2,
       "kept": 0,
       "accounts": 0,
-      "last_run": "2026-11-30T02:25:02.081Z",
-      "last_top": "2026-11-30T02:25:02.081Z",
-      "zero": 1
+      "last_run": "2026-12-21T04:49:02.305Z",
+      "last_top": "2026-12-21T04:49:02.305Z",
+      "zero": 0,
+      "funnel": {
+        "read": 1,
+        "no date": 1
+      },
+      "funnel_since": "2026-12-21T04:49:02.305Z",
+      "parked_until": 13,
+      "parked": 1
     },
     "nebraskamatcha": {
       "runs": 0,
@@ -695,12 +728,19 @@
       "last_top": null
     },
     "omahamatcha": {
-      "runs": 0,
-      "posts": 0,
+      "runs": 1,
+      "posts": 8,
       "kept": 0,
-      "accounts": 0,
-      "last_run": "2026-12-01T23:25:02.363Z",
-      "last_top": null
+      "accounts": 3,
+      "last_run": "2026-12-21T20:49:03.109Z",
+      "last_top": "2026-12-21T20:49:03.109Z",
+      "funnel": {
+        "read": 8,
+        "no date": 8,
+        "ocr read": 1
+      },
+      "funnel_since": "2026-12-21T20:49:03.109Z",
+      "zero": 1
     },
     "arkansasmatcha": {
       "runs": 0,
@@ -1274,6 +1314,139 @@
         "ocr place": 1
       },
       "funnel_since": "2026-12-20T17:49:02.092Z",
+      "zero": 1
+    },
+    "southcarolinamatcha": {
+      "runs": 1,
+      "posts": 1,
+      "kept": 0,
+      "accounts": 1,
+      "last_run": "2026-12-21T01:49:02.075Z",
+      "last_top": "2026-12-21T01:49:02.075Z",
+      "funnel": {
+        "read": 1,
+        "state only": 1
+      },
+      "funnel_since": "2026-12-21T01:49:02.075Z",
+      "zero": 1
+    },
+    "dmvmatcha": {
+      "runs": 1,
+      "posts": 52,
+      "kept": 1,
+      "accounts": 13,
+      "last_run": "2026-12-21T02:49:01.967Z",
+      "last_top": "2026-12-21T02:49:01.967Z",
+      "funnel": {
+        "read": 52,
+        "unconfirmed": 1,
+        "no date": 37,
+        "ocr read": 6,
+        "no brand": 6,
+        "date passed": 7,
+        "past note": 1,
+        "ocr text": 4,
+        "ocr time": 1,
+        "ocr place": 1
+      },
+      "funnel_since": "2026-12-21T02:49:01.967Z",
+      "zero": 0
+    },
+    "honolulumatcha": {
+      "runs": 1,
+      "posts": 48,
+      "kept": 0,
+      "accounts": 17,
+      "last_run": "2026-12-21T02:49:01.967Z",
+      "last_top": "2026-12-21T02:49:01.967Z",
+      "funnel": {
+        "read": 48,
+        "date passed": 9,
+        "no date": 35,
+        "ocr read": 3,
+        "ocr text": 3,
+        "no brand": 1,
+        "ocr date": 1,
+        "ocr time": 1,
+        "no matcha": 3
+      },
+      "funnel_since": "2026-12-21T02:49:01.967Z",
+      "zero": 1
+    },
+    "fresnomatcha": {
+      "runs": 1,
+      "posts": 50,
+      "kept": 0,
+      "accounts": 9,
+      "last_run": "2026-12-21T02:49:01.967Z",
+      "last_top": "2026-12-21T02:49:01.967Z",
+      "funnel": {
+        "read": 50,
+        "no date": 26,
+        "past note": 4,
+        "no brand": 15,
+        "ocr read": 5,
+        "ocr text": 4,
+        "ocr menu": 2,
+        "ocr placed or credited the post": 1,
+        "date passed": 5,
+        "ocr date": 1,
+        "ocr time": 1
+      },
+      "funnel_since": "2026-12-21T02:49:01.967Z",
+      "zero": 1
+    },
+    "tucsonmatcha": {
+      "runs": 1,
+      "posts": 32,
+      "kept": 0,
+      "accounts": 5,
+      "last_run": "2026-12-21T02:49:01.967Z",
+      "last_top": "2026-12-21T02:49:01.967Z",
+      "funnel": {
+        "read": 32,
+        "no brand": 7,
+        "date passed": 1,
+        "no date": 21,
+        "no matcha": 1,
+        "ocr read": 1,
+        "ocr text": 1,
+        "past note": 2
+      },
+      "funnel_since": "2026-12-21T02:49:01.967Z",
+      "zero": 1
+    },
+    "pittsburghmatcha": {
+      "runs": 1,
+      "posts": 50,
+      "kept": 0,
+      "accounts": 21,
+      "last_run": "2026-12-21T02:49:01.967Z",
+      "last_top": "2026-12-21T02:49:01.967Z",
+      "funnel": {
+        "read": 50,
+        "past note": 2,
+        "no brand": 2,
+        "no date": 44,
+        "date passed": 1,
+        "no matcha": 1
+      },
+      "funnel_since": "2026-12-21T02:49:01.967Z",
+      "zero": 1
+    },
+    "milwaukeematcha": {
+      "runs": 1,
+      "posts": 13,
+      "kept": 0,
+      "accounts": 4,
+      "last_run": "2026-12-21T04:49:02.305Z",
+      "last_top": "2026-12-21T04:49:02.305Z",
+      "funnel": {
+        "read": 13,
+        "no date": 11,
+        "date passed": 2
+      },
+      "funnel_since": "2026-12-21T04:49:02.305Z",
       "zero": 1
     }
   },

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Matcha Market (The Artchive) pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fab8a4ec068f@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T074904Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:The Matcha Market (The Artchive) pop-up
+LOCATION:Atlanta\, GA
+DESCRIPTION:Atlantas matcha playground doesn’t stop at just drinks\, we
+ ’re whisking together a new way to experience matcha through our multi c
+ ourse\, matcha focused omakase experience!\nMenu: matcha in unique\, unexp
+ ected ways\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/fab8a4ec068f/
+URL:https://matchamap.app/e/fab8a4ec068f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

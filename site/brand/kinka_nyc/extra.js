@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"kinka_nyc","upcoming":[{"id":"71093b087a47","day":"Sunday, Dec 20","time":"All day","place":"New York, New York","url":"/e/71093b087a47/","map":"/?event=71093b087a47"}],"drinks":[],"price":null,"story":"No Plants No life 🌿 Partners @1hotels @one_rxr Upcoming events 👇"});
+mmBrandExtra(null);

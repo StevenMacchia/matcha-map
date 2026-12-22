@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"honourcoffeempls","upcoming":[],"drinks":[],"price":null,"story":"🤎 locally-led experiences + coffee, acai, raw juice 🪩 home of @locallovemarkets 📍 minneapolis, mn"});
+mmBrandExtra({"v":1,"brand":"honourcoffeempls","upcoming":[],"drinks":[],"price":{"min":3,"max":3,"text":"$3"},"story":"🤎 locally-led experiences + coffee, acai, raw juice 🪩 home of @locallovemarkets 📍 minneapolis, mn"});

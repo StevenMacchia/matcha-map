@@ -7,25 +7,54 @@ X-WR-CALNAME:Matcha Map: Seattle\, WA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:c65f52f58a28@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
-LAST-MODIFIED:20261220T154903Z
-DTSTART:20261220T170000Z
-DTEND:20261220T200000Z
+UID:a110771eb8cd@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T044903Z
+DTSTART:20261225T200000Z
+DTEND:20261226T000000Z
 SUMMARY:Saintcha Matcha pop-up
-LOCATION:120 Roy St\, Seattle\, WA
-DESCRIPTION:Find us at BODYROK this weekend\, whisking up your favorite mat
- cha and hojicha. Whether you’re coming for a class or just stopping by f
- or a little matcha moment\, we’d love to see you!\nMenu: hojicha\nLikely
- \, not fully confirmed.\nMore: https://matchamap.app/e/c65f52f58a28/
-URL:https://matchamap.app/e/c65f52f58a28/
-GEO:47.625531;-122.354824
+LOCATION:1010 NE 66th St\, Seattle\, WA
+DESCRIPTION:Spend Christmas Day with saintcha.co × sweeteefied at papa.kit
+ chensea\nMenu: cake\nPrice: $17.49\nLikely\, not fully confirmed.\nMore: h
+ ttps://matchamap.app/e/a110771eb8cd/
+URL:https://matchamap.app/e/a110771eb8cd/
+GEO:47.676698;-122.316763
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:611e4d529d6f@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T044903Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Saintcha Matcha pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Our last two pop-ups of 2026\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/611e4d529d6
+ f/
+URL:https://matchamap.app/e/611e4d529d6f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:6b6a2f716423@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T014903Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Cafe Revy pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:holiday hours at cafe revy\nMenu: pastry\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /6b6a2f716423/
+URL:https://matchamap.app/e/6b6a2f716423/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:8a54f362e01f@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
+DTSTAMP:20261222T104902Z
 LAST-MODIFIED:20261210T174914Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
@@ -39,9 +68,24 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:a6d207cd58df@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T044903Z
+DTSTART:20261227T190000Z
+DTEND:20261227T230000Z
+SUMMARY:Saintcha Matcha pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:Our last two pop-ups of 2026\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/a6d207cd58d
+ f/
+URL:https://matchamap.app/e/a6d207cd58df/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:b654f9c3b5d9@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
-LAST-MODIFIED:20261220T184153Z
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T014903Z
 DTSTART:20261229T020000Z
 DTEND:20261229T040000Z
 SUMMARY:Cafe Revy pop-up
@@ -55,9 +99,24 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:574d2fdbb33a@matchamap-cu7.pages.dev
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T014903Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Cafe Revy pop-up
+LOCATION:Seattle\, WA
+DESCRIPTION:holiday hours at cafe revy\nMenu: pastry\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /574d2fdbb33a/
+URL:https://matchamap.app/e/574d2fdbb33a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:9bc287b0766d@matchamap-cu7.pages.dev
-DTSTAMP:20261220T184153Z
-LAST-MODIFIED:20261220T184153Z
+DTSTAMP:20261222T104902Z
+LAST-MODIFIED:20261222T014903Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Bakez & Cakez Pop-Up
