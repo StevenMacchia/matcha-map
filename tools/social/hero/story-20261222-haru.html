@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- s06 clock: the time is the page, two lines of Matcha numerals on Cream, everything else small underneath with a map window on the right; no drawing, Mattie whisking in the signature.
+     Pop-up today: Haru Matcha at Nora Apartments, 6301 Lakecrest Dr, Raleigh NC, Tuesday 22 December 2026, 12pm-3pm (data/events.json fd9dcf79b82b, kind popup, confirmed, validated;
+     handle harumatcha.nc from the row). The venue name, "North Hills" (caption) and the canned matchas come from the row's source_text, the brand's own post. The row names no drinks, so no
+     drinks block and no drawing. No website of its own with a photo or logo, so the name in type. Yesterday's story (s04) announced the same date as tomorrow; this is the day-of story.
+     Map: a real crop of the matchamap.app app at 35.866199,-78.628855 z15.2 taken today (assets/map-raleigh-lakecrest-1222.png) from the main checkout's site/ build served locally,
+     because the live site did not show this pin yet; the pin at the centre of the window.
+     Canvas 1080x1920, type between 258 and 1580. Headline words: 9 (Pop-up today, Canned matcha too, Tuesday 22 December); name, time, venue, street and handle are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 258px; color: var(--ink); }
+  .time { left: 44px; top: 350px; font-size: 376px; line-height: 0.82; font-weight: 600; color: var(--matcha); letter-spacing: -0.05em; white-space: nowrap;
+          font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; }
+  .day { left: 68px; top: 1084px; font-size: 72px; line-height: 1; white-space: nowrap; }
+  .rule { left: 72px; top: 1186px; width: 936px; color: var(--ink); }
+  .name { left: 66px; top: 1206px; font-size: 92px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 1312px; color: var(--matcha); white-space: nowrap; font-stretch: 90%; letter-spacing: .05em; }
+  .venue { left: 70px; top: 1378px; font-size: 56px; line-height: 1.05; white-space: nowrap; }
+  .addr { left: 72px; top: 1450px; font-size: 40px; line-height: 1.2; white-space: nowrap; }
+  .map { left: 668px; top: 1216px; width: 340px; height: 220px; overflow: hidden; }
+  .map img { position: absolute; left: -370px; top: -834px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1530px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp time" data-blk>12<br>–3pm</p>
+  <p class="disp it day" data-blk>Tuesday 22 December</p>
+  <div class="rule"></div>
+  <p class="disp it name" data-blk>Haru Matcha</p>
+  <p class="label sub" data-blk>Canned matcha too</p>
+  <p class="disp it venue" data-blk>Nora Apartments</p>
+  <p class="body addr" data-blk>6301 Lakecrest Dr, Raleigh NC</p>
+  <div class="map"><img src="assets/map-raleigh-lakecrest-1222.png" alt=""></div>
+  <p class="label check" data-blk>Check @harumatcha.nc first</p>
+</div></body></html>

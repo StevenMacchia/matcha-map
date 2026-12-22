@@ -2,6 +2,88 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261222-haru",
+      "format": "story",
+      "design": "s06",
+      "kind": "popup",
+      "date": "2026-12-22",
+      "title": "Story: pop-up today, Haru Matcha at Nora Apartments, Raleigh",
+      "collab": [
+        "harumatcha.nc"
+      ],
+      "tag": [
+        "harumatcha.nc"
+      ],
+      "location": "Nora Apartments, 6301 Lakecrest Dr, Raleigh",
+      "alt": "Story on a cream page. Pop-up today in green capitals at the top left and Matcha Map with the cup mascot holding a whisk at the top right. 12 to 3pm fills the upper half in huge green numerals on two lines. Below: Tuesday 22 December in dark italic, a thin rule, Haru Matcha in large italic, Canned matcha too in green capitals, Nora Apartments, 6301 Lakecrest Dr, Raleigh NC, and a small window of the live map with the Haru Matcha pin and its Today tag. Check @harumatcha.nc first in green capitals at the foot.",
+      "caption": "Today, Tuesday 22 December, 12pm–3pm: Haru Matcha is at Nora Apartments, 6301 Lakecrest Dr, Raleigh NC, in North Hills. Canned matchas too, if you want some for the holidays.\n\nTimes can change, so check @harumatcha.nc before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matcharaleigh #raleighfood #matchatime #supportsmallbusiness"
+    },
+    {
+      "id": "story-20261222-mellobun-wed",
+      "format": "story",
+      "design": "s01",
+      "kind": "tomorrow",
+      "date": "2026-12-22",
+      "title": "Story: pop-up tomorrow, Mellobun with Matte Matcha Bar at Ever After Wine, Elk Grove",
+      "collab": [
+        "mellobunbakery"
+      ],
+      "tag": [
+        "mellobunbakery",
+        "mattematchabar"
+      ],
+      "location": "Ever After Wine, 9639 E Stockton Blvd, Elk Grove",
+      "alt": "Story with a pale green field at the top: Matcha Map with the walking cup mascot, Mellobun in very large dark italic, and × Matte Matcha Bar in green capitals. A drawing of an iced cinnamon roll matcha with a cinnamon stick crosses the edge of the field on the right. Below on cream: Pop-up tomorrow, Wednesday 23 December, 9am to 1pm very large, a thin rule, Ever After Wine, 9639 E Stockton Blvd, Elk Grove CA, then Cinnamon roll matcha and Banana bread hojicha beside a window of the live map with the pin and its Wed tag. Check @mellobunbakery first in green capitals.",
+      "caption": "Tomorrow, Wednesday 23 December, 9am–1pm: Mellobun and @mattematchabar pop up at Ever After Wine, 9639 E Stockton Blvd, Elk Grove CA. Cinnamon roll matcha and banana bread hojicha on the menu, with sourdough pastries from Mellobun.\n\nTimes can change, so check @mellobunbakery before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaelkgrove #elkgrovefood #icedmatcha #localeats"
+    },
+    {
+      "id": "post-20261222-minimo",
+      "format": "post",
+      "design": "p02",
+      "kind": "popup",
+      "date": "2026-12-22",
+      "title": "Holiday hours: Minimo Matcha, Austin, December",
+      "collab": [
+        "minimomatcha"
+      ],
+      "tag": [
+        "minimomatcha"
+      ],
+      "location": "508 West Ave, Austin",
+      "alt": "A cream post set in type. Holiday hours in green capitals at the top left, Matcha Map with the walking cup mascot at the top right, and Minimo Matcha in large dark italic with December under it. Three rows between thin rules, each with a large green date: 24, Thursday, 9am to 2pm; 26, Saturday, 10am to 4pm; 31, Thursday, 9am to 3pm. 508 West Ave, Austin in italic at the foot.",
+      "caption": "Minimo Matcha has posted its holiday hours at 508 West Ave, Austin TX:\n\nThursday 24 December, 9am–2pm\nSaturday 26 December, 10am–4pm\nThursday 31 December, 9am–3pm\n\nTimes can change, so check @minimomatcha before you go. matchamap.app\n\n#matcha #matchapopup #matchamap #matchaaustin #austinfood #shopsmall #matchalover"
+    },
+    {
+      "id": "post-20261222-mira",
+      "format": "post",
+      "design": "d01",
+      "kind": "shop",
+      "date": "2026-12-22",
+      "title": "Featured shop: Míra Matcha, San Antonio",
+      "collab": [
+        "sipmiramatcha"
+      ],
+      "tag": [
+        "sipmiramatcha"
+      ],
+      "location": "Míra Matcha, 1931 N New Braunfels Ave, San Antonio",
+      "alt": "A full-page photo of an iced strawberry matcha in a clear cup on a wooden table, green matcha over milk over red strawberry, in front of a dark brick wall. The cup carries the Míra Matcha label with a drawing of a woman whisking matcha. Featured shop in cream capitals at the top left. At the bottom, Míra Matcha in large cream italic, San Antonio in capitals, and Matcha Map with the happy cup mascot.",
+      "caption": "Míra Matcha started as a small pop-up in 2023 and now has its own café at 1931 N New Braunfels Ave, San Antonio TX 78208, in Government Hill. It's Latina and veteran owned, and the matcha comes from family farms in Yame, Fukuoka.\n\nThe one in the photo is the Fresa, with house strawberry puree. There's also the Matchata, matcha over house coconut horchata, and a Mango Matcha.\n\nOpen Wednesday to Friday 8am–3pm, Saturday and Sunday 9am–4pm. Holiday hours may differ, so check @sipmiramatcha this week.\n\nPhoto: @sipmiramatcha (miramatcha.com)\n\nmatchamap.app\n\n#matcha #matchapopup #matchamap #matchasanantonio #sanantoniofood #icedmatcha #cafehopping"
+    },
+    {
+      "id": "post-20261222-denver",
+      "format": "post",
+      "design": "p11",
+      "kind": "city",
+      "date": "2026-12-22",
+      "title": "City feature: Denver",
+      "collab": [],
+      "tag": [],
+      "location": "Denver, Colorado",
+      "alt": "A dark brown post with a tall window of the live Matcha Map at the top right, showing Denver from Highland and downtown to Ruby Hill and Platt Park with small green pins. Denver in very large cream italic below it, 19 places in pale green capitals at the bottom left, and Matcha Map with the pointing cup mascot at the bottom right.",
+      "caption": "Denver has 19 places on the map that pour matcha, 3 of them matcha shops:\n\nThe Sen Tea and Coffee House, 2990 N Speer Blvd\nTeahee, 333 S Federal Blvd\nVivid Minds Cafe, 1545 S Broadway\n\nThe other 16 are cafés that serve it, a good few of them around downtown. Tap any pin on matchamap.app to see the place.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchadenver #denverfood #localeats #greentea"
+    },
+    {
       "id": "story-20261221-haru",
       "format": "story",
       "design": "s04",

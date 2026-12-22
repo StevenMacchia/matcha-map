@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- p11 Ink line: an Ink page, the city in Cream on one line, the real map crop as a hard-edged window top right at its own scale (not resized), the count as an Usucha label; Mattie pointing in the
+     signature. Every city composition was used in the last fifteen posts, so this is the one used longest ago (13 December), with a taller window and a one-line city.
+     City feature: Denver. Map: a real crop of matchamap.app at 39.735,-104.975 z12.2 taken today (assets/map-denver.png), app chrome hidden, nothing redrawn; the window holds the three
+     matcha shops (Speer Blvd, Federal Blvd, South Broadway) and downtown. Count from data/shops.json today: 19 places in Denver CO (3 matcha shops, 16 that serve it).
+     The three places in the caption are the three tier-shop rows. Words on the image: 3 (Denver, 19 places). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--ink); color: var(--cream); }
+  .map { left: 368px; top: 72px; width: 640px; height: 820px; overflow: hidden; }
+  .map img { position: absolute; left: -150px; top: -330px; width: 1080px; height: 1350px; display: block; }
+  .city { left: 54px; top: 910px; font-size: 270px; line-height: 1; white-space: nowrap; }
+  .count { left: 72px; top: 1250px; color: var(--usucha); white-space: nowrap; }
+  .sig { right: 72px; top: 1236px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <div class="map"><img src="assets/map-denver.png" alt=""></div>
+  <p class="disp it city" data-blk>Denver</p>
+  <p class="label count" data-blk>19 places</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

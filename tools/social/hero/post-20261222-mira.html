@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- d01 full-bleed photo, type in an Ink wash at the bottom edge, signature bottom right.
+     Featured shop: Míra Matcha, 1931 N New Braunfels Ave, San Antonio TX 78208 (data/shops.json brand:web-mira-matcha-tx-san-antonio-1931-north-new-brau-147356, tier shop, instagram
+     sipmiramatcha, also linked from the site). Address and hours read today on their own pages (miramatcha.com/visit-us and /matcha-menu: Monday and Tuesday closed, Wed-Fri 8am-3pm,
+     Sat-Sun 9am-4pm; an FAQ line on /visit-us says Monday is open, against both hours tables, so the tables are used). Drinks from their own menu page (Fresa, Matchata, Mango Matcha), caption only.
+     Photo: their own photo of the Fresa from the menu page (assets/mira-fresa.jpg), full bleed, natural colour. The header logo file is only 309 px wide, too small for the large lockup,
+     so the name is in type; the cup carries their mark. The washes are Ink at the top and bottom edges, 55% fading to 0 inside 300 px, under the type.
+     Mattie (m-happy) is the signature. Words on the image: 6 (Featured shop, Míra Matcha, San Antonio). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: -480px; top: -190px; width: 2310px; height: 1540px; display: block; }
+  .wash { left: 0; top: 1050px; width: 1080px; height: 300px; background: linear-gradient(rgba(42,29,22,0), rgba(42,29,22,.55)); }
+  .washT { left: 0; top: 0; width: 1080px; height: 300px; background: linear-gradient(rgba(42,29,22,.55), rgba(42,29,22,0)); }
+  .kicker { left: 72px; top: 72px; color: var(--cream); white-space: nowrap; }
+  .name { left: 64px; top: 1144px; font-size: 120px; line-height: 1; color: var(--cream); white-space: nowrap; }
+  .city { left: 72px; top: 1272px; color: var(--cream); white-space: nowrap; }
+  .sig { right: 72px; top: 1258px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/mira-fresa.jpg" alt="">
+  <div class="wash"></div>
+  <div class="washT"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <p class="disp it name" data-blk>Míra Matcha</p>
+  <p class="label city" data-blk>San Antonio</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
