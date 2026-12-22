@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Amor pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:35065cf6724d@matchamap-cu7.pages.dev
+DTSTAMP:20261222T183803Z
+LAST-MODIFIED:20261222T183803Z
+DTSTART:20261222T163000Z
+DTEND:20261222T183000Z
+SUMMARY:Matcha Amor pop-up
+LOCATION:Fairfield\, CT
+DESCRIPTION:A little behind the scenes from yesterday’s hojicha segment o
+ n nbcctlive\nMenu: hojicha\nDetails not confirmed yet. Check the brand's p
+ ost before you go.\nMore: https://matchamap.app/e/35065cf6724d/
+URL:https://matchamap.app/e/35065cf6724d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

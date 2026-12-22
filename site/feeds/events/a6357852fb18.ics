@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saintcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a6357852fb18@matchamap-cu7.pages.dev
+DTSTAMP:20261222T183803Z
+LAST-MODIFIED:20261222T183803Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Saintcha Matcha pop-up at A New Recipe 'aste It
+LOCATION:Seattle\, WA
+DESCRIPTION:Our last two pop-ups of 2026\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/a6357852fb1
+ 8/
+URL:https://matchamap.app/e/a6357852fb18/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

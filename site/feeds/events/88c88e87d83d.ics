@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Theblendcafela pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:88c88e87d83d@matchamap-cu7.pages.dev
+DTSTAMP:20261222T183803Z
+LAST-MODIFIED:20261222T154902Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Theblendcafela matcha pop-up
+LOCATION:Los Angeles\, CA
+DESCRIPTION:THE BLEND CAFÉ LA is open for collaborations\, pop-ups\, priva
+ te events\, brand activations\, markets\, and intimate tasting experiences
+ .\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
+  https://matchamap.app/e/88c88e87d83d/
+URL:https://matchamap.app/e/88c88e87d83d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

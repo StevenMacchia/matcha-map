@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Partea NYC pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3840da0e7379@matchamap-cu7.pages.dev
+DTSTAMP:20261222T183803Z
+LAST-MODIFIED:20261222T183803Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Partea NYC pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Catch your next Pokémon ETB\, mystery pack or graded slab from
+  our claw machines\, or skip the claw and purchase one straight away!\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/3840da0e7379/
+URL:https://matchamap.app/e/3840da0e7379/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
