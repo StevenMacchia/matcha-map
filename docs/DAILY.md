@@ -1,6 +1,6 @@
-Daily run 2026-12-22: ok, 38 new events
+Daily run 2026-12-22: FAILED live-smoke
 
-Run: 2026-12-22 14:09 ET / 2026-12-22 19:09 UTC. Total 1h 09m.
+Run: 2026-12-22 14:16 ET / 2026-12-22 19:16 UTC. Total 1h 16m.
 
 - Events: 1204 total, 173 upcoming
 - Shops shown: 750
@@ -13,7 +13,7 @@ Run: 2026-12-22 14:09 ET / 2026-12-22 19:09 UTC. Total 1h 09m.
 - New today (38) by source: newberyst 6, the-matcha-edit 3, allevents:event 2, cafe-revy 2, caffeine-depot 2, match-a-chicago 2, minimomatcha 2, saintcha-matcha 2, allevents:amazing-strays-rescue 1, allevents:anaqua-garden-bar 1, allevents:mat-moov 1, allevents:say-yes-social-club 1, allevents:yu-yubu 1, allevents:zelia-label 1, dream-tea-nyc 1, hashtag:health 1, hashtag:theblendcafela 1, kyrumatcha 1, magnaye-sd 1, matcha-amor-ct 1, mellobun-matte-matcha 1, partea-nyc 1, peko-peko 1, plantdsf 1, saint-cloud-matcha 1
 - Keyed calls today: yelp 250
 - Social outbox: tools/brand/outbox/2026-12-22 (2 items)
-- Failures: none
+- Failures: live-smoke (exit 1: map gate (reduced): 22 of 22 cases passed)
 
 Steps:
 - pull: ok 1s
@@ -33,3 +33,10 @@ Steps:
 - smoke: ok 337s
 - perf-gate: ok 66s (perf gate: 4 pages within budget)
 - coverage: ok 0s (- Coverage: 101 of 737 target cities have an upcoming pop-up (237 have any, 229 one in the last 30 days; 38 of 51 states covered, none in AK AL AR DE ID ME MS MT ND NE NH RI VT))
+- report: ok (docs/DAILY.md)
+- daily-status: ok 0s
+- commit: ok 11s
+- push: ok 10s
+- deploy: ok 38s
+- live-smoke: FAILED 368s (exit 1: map gate (reduced): 22 of 22 cases passed)
+- indexnow: ok 2s (indexnow: 1924 pages in the sitemap may be sent; 531 new or with a moved lastmod against .cache/indexnow-state.json; 1 call; indexnow: POST https://api.indexnow.org/indexnow with 531 URLs -> 200)

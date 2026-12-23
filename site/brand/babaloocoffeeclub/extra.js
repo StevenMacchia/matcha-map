@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"babaloocoffeeclub","upcoming":[],"drinks":[],"price":{"min":200,"max":200,"text":"$200"},"story":"Global soul, neighborhood heart. First Harvest Matcha, Coffee & Layered Creations. M-F | 7a-6p 🕰️ S-S | 8a-6p"});
+mmBrandExtra(null);

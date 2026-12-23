@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:books ✷ gifts ✷ gatherings pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b5990be01a97@matchamap-cu7.pages.dev
+DTSTAMP:20261223T113956Z
+LAST-MODIFIED:20261223T054903Z
+DTSTART:20261226T180000Z
+DTEND:20261227T030000Z
+SUMMARY:books ✷ gifts ✷ gatherings pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Here are our store hours for the rest of the year! We’ll be o
+ pen tomorrow for anyone who needs an extra day to squeeze in some last-min
+ ute holiday shopping.\nDetails not confirmed yet. Check the brand's post b
+ efore you go.\nMore: https://matchamap.app/e/b5990be01a97/
+URL:https://matchamap.app/e/b5990be01a97/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

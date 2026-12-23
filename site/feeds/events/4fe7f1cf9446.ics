@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Minimo Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4fe7f1cf9446@matchamap-cu7.pages.dev
+DTSTAMP:20261223T113956Z
+LAST-MODIFIED:20261223T074903Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Minimo Matcha pop-up
+LOCATION:Austin\, TX
+DESCRIPTION:The perfect gift for a matcha slut.\nPrice: $38\nDetails not co
+ nfirmed yet. Check the brand's post before you go.\nMore: https://matchama
+ p.app/e/4fe7f1cf9446/
+URL:https://matchamap.app/e/4fe7f1cf9446/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

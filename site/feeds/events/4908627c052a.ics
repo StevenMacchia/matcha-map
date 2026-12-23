@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shōgun Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4908627c052a@matchamap-cu7.pages.dev
+DTSTAMP:20261223T113956Z
+LAST-MODIFIED:20261223T094903Z
+DTSTART:20261227T160000Z
+DTEND:20261227T190000Z
+SUMMARY:Shōgun Matcha pop-up at Atlanta Chinatown Tag
+LOCATION:Chamblee\, GA
+DESCRIPTION:Shogun Matcha x Momoko Mart\nMenu: black sesame\, ube\nPrice: f
+ ree\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/4908627c052a/
+URL:https://matchamap.app/e/4908627c052a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

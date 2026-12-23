@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Adam James pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:df9962cb9636@matchamap-cu7.pages.dev
+DTSTAMP:20261223T113956Z
+LAST-MODIFIED:20261223T094903Z
+DTSTART:20261223T180000Z
+DTEND:20261223T220000Z
+SUMMARY:Adam James matcha pop-up
+LOCATION:Carlsbad\, NM
+DESCRIPTION:My fave thing about Mochi’s is that we focus on the matcha in
+  all of our drinks - the syrups are great but sometimes you just need a st
+ rong\, classic\, simple matcha open today 10-2pm + tomorrow…\nMenu: moch
+ i\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
+  https://matchamap.app/e/df9962cb9636/
+URL:https://matchamap.app/e/df9962cb9636/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-23",
+ "runs": [
+  {
+   "at": "2026-12-23 06:39 ET",
+   "file": "2026-12-23-apply.json",
+   "metros": [
+    "triangle",
+    "new-york",
+    "los-angeles",
+    "chicago",
+    "dallas",
+    "houston"
+   ],
+   "checked": 19,
+   "newAccounts": 3,
+   "candidates": 8,
+   "written": 2,
+   "merged": 2,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "autrypark",
+     "lilacteahouse",
+     "homecomingmatcha"
+    ],
+    "updated": [],
+    "checked": [
+     "autrypark",
+     "lilacteahouse",
+     "homecomingmatcha"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "autrypark",
+    "lilacteahouse",
+    "homecomingmatcha",
+    "kem_nyc",
+    "matcheebar",
+    "matcha.syndrome",
+    "maruwuseichausa",
+    "hyphenspace.co"
+   ],
+   "events": [
+    {
+     "brand": "Sugar Bubs",
+     "title": "Sugar Bubs Matcha Pop-Up",
+     "start": "2026-12-26T11:00:00-06:00",
+     "end": "2026-12-26T14:00:00-06:00",
+     "venue": "Doko",
+     "address": "3737 Cogdell St",
+     "city": "Houston",
+     "state": "TX",
+     "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2026-12-26/",
+     "quote": "Date: December 26 Time: 11:00 am - 2:00 pm Series: Sugar Bubs Matcha Pop-Up Venue Doko 3737 Cogdell St Houston , TX 77019",
+     "validated_by": "sweep",
+     "validated_from": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2026-12-26/",
+     "id": "0ace85236480",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Sugar Bubs",
+     "title": "Sugar Bubs Matcha Pop-Up",
+     "start": "2027-01-02T11:00:00-06:00",
+     "end": "2027-01-02T14:00:00-06:00",
+     "venue": "Doko",
+     "address": "3737 Cogdell St",
+     "city": "Houston",
+     "state": "TX",
+     "source_url": "https://autrypark.com/events/",
+     "quote": "January 2, 2027 @ 11:00 am - 2:00 pm Sugar Bubs at winDoko Make your Saturdays a little sweeter at Autry Park. Sugar Bubs is taking over winDoko every Saturday, serving up its signature matcha just outside Doko.",
+     "validated_by": "sweep",
+     "validated_from": "https://autrypark.com/events/",
+     "id": "4675d35e8011",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "start": "2026-12-26T11:00:00-05:00",
+     "end": "2026-12-26T14:00:00-05:00",
+     "venue": "West of May",
+     "address": "1033 Burke St",
+     "city": "Winston-Salem",
+     "state": "NC",
+     "source_url": "https://www.littlefootmatcha.com/pages/find-us",
+     "quote": "12/26 winston salem, nc pop up @ west of may saturday, december 26th 11-2pm west of may 1033 burke st, winston salem",
+     "validated_by": "sweep",
+     "validated_from": "https://www.littlefootmatcha.com/pages/find-us",
+     "id": "9519d17735e1",
+     "into": "db6525b42266",
+     "result": "merged",
+     "why": "note from https://www.littlefootmatcha.com/pages/find-us; filled handle",
+     "changed": true
+    },
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "title": "$5 matcha lattes & yard sale",
+     "start": "2026-12-26T10:00:00-05:00",
+     "end": "2026-12-26T14:00:00-05:00",
+     "venue": "Cafe @ Late Checkout",
+     "address": "1101 W Gate City Blvd",
+     "city": "Greensboro",
+     "state": "NC",
+     "source_url": "https://www.littlefootmatcha.com/pages/find-us",
+     "quote": "12/26 greensboro, nc $5 matcha lattes & yard sale saturday, december 26th 10-2pm cafe @ late checkout 1101 w gate city blvd, greensboro",
+     "validated_by": "sweep",
+     "validated_from": "https://www.littlefootmatcha.com/pages/find-us",
+     "id": "64e257774837",
+     "into": "db6525b42266",
+     "result": "merged",
+     "why": "note from https://www.littlefootmatcha.com/pages/find-us; filled price, menu",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "Los Angeles: 626 Matcha Run Club closes 2026 with a matcha pop-up on Dec 26, 9am, 800 S Almansor St, Alhambra. Only a third-party newsletter (Go Girls LA) prints it on a page we may read; the host's Partiful page disallows Claude in robots.txt, so it was not written as an event. Neither the club's nor Jii Cafe's handle is proved",
+    "Houston: Sugar Bubs and Matcha Mother (Doko, Dec 20) have no proved handle; Houston Matcha Market (Houston Amigas Market x Mgsmarkets) has run themed editions in 2026 with no organizer handle or next date found",
+    "Chicago: Little Matcha Club has a Jan 16 pop-up per a Partiful search snippet, with no proved handle and no readable page; Chicago Matcha Club's crowdwork page answers a bot check",
+    "Dallas: getmatchadrop.com lists Capricorn Cafe at Crunch Fitness East Plano (Dec 29) and Cha Club at Roost Cafe, Fairview (to Dec 23), with no source link, address or handle; AsaCha, ASAP Matcha and Buri Matcha appear only in search snippets",
+    "New York and Triangle: no new matcha pop-up dated Dec 23 to Jan 3 on any non-Meta page read; Mu Bean (Chelsea pop-up, Dec 27) still has no proved handle, and Saiko's, Frame's and Haru's own sites print no upcoming date",
+    "Littlefoot Matcha: the record db6525b42266 has the Winston-Salem hours and text under Greensboro; the own-site reader took the wrong city for a two-stop day"
+   ]
+  }
+ ]
+}
