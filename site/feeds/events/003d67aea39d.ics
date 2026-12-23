@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fuel Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:003d67aea39d@matchamap-cu7.pages.dev
+DTSTAMP:20261223T184022Z
+LAST-MODIFIED:20261223T183234Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Fuel Matcha at White Lotus Market
+LOCATION:Portland\, OR
+DESCRIPTION:Listed on the White Lotus Market vendor page.\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/003d67aea39d/
+URL:https://matchamap.app/e/003d67aea39d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

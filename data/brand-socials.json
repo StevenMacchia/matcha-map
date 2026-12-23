@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-23T10:49:03.361Z",
+ "updated": "2026-12-23T18:31:41.442Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -1172,7 +1172,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/Boxiparklakenona",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -2364,7 +2364,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/TheClothingWarehouse",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -2812,7 +2812,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/CultureWaveCollective",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -6059,6 +6059,46 @@
    }
   },
   {
+   "id": "ig:bobablissofficial",
+   "brand": "bobablissofficial",
+   "source_id": null,
+   "city": "Castro Valley",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "bobablissofficial",
+     "from": "https://ma.to/venue/bobablissofficial",
+     "checked": "2026-12-23"
+    },
+    "mato": {
+     "value": "bobablissofficial",
+     "from": "https://ma.to/venue/bobablissofficial",
+     "checked": "2026-12-23"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/bobablissofficial": {
+     "status": 200,
+     "checked": "2026-12-23"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-23",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-23",
+     "where": [
+      "no page to read"
+     ]
+    }
+   }
+  },
+  {
    "id": "ig:bonsai.dtx",
    "brand": "bonsai matcha",
    "source_id": null,
@@ -6423,7 +6463,7 @@
     "instagram": {
      "value": "crafty_lab_ph",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -6589,7 +6629,7 @@
     "website": {
      "value": "http://drinkmuracha.com",
      "from": "graph:website",
-     "checked": "2026-12-20"
+     "checked": "2026-12-23"
     },
     "tiktok": {
      "value": "drinkmuracha",
@@ -6887,12 +6927,12 @@
     "instagram": {
      "value": "hausukimatcha",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "tiktok": {
      "value": "hausukimatcha",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -7074,12 +7114,12 @@
     "instagram": {
      "value": "hokoristl",
      "from": "graph:username",
-     "checked": "2026-12-20"
+     "checked": "2026-12-23"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/hokoristl",
      "from": "graph:website",
-     "checked": "2026-12-20"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -7110,6 +7150,56 @@
     "https://ma.to/venue/hokoristl": {
      "status": 404,
      "checked": "2026-12-03"
+    }
+   }
+  },
+  {
+   "id": "ig:homecomingmatcha",
+   "brand": "Homecoming Matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "homecomingmatcha",
+     "from": "https://www.homecomingmatcha.com",
+     "checked": "2026-12-23"
+    },
+    "website": {
+     "value": "https://www.homecomingmatcha.com",
+     "from": "graph:website",
+     "checked": "2026-12-23"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-23",
+     "where": [
+      "https://www.homecomingmatcha.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-23",
+     "where": [
+      "https://www.homecomingmatcha.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-23",
+     "where": [
+      "https://ma.to/venue/homecomingmatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/homecomingmatcha": {
+     "status": 404,
+     "checked": "2026-12-23"
+    },
+    "https://www.homecomingmatcha.com": {
+     "status": 200,
+     "checked": "2026-12-23"
     }
    }
   },
@@ -7611,7 +7701,7 @@
     "instagram": {
      "value": "kookiekocafebakery",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -7652,12 +7742,12 @@
     "instagram": {
      "value": "koyamatchahouse",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/koyamatchahouse",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -8333,7 +8423,7 @@
     "website": {
      "value": "https://matchaagusto.com",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -8510,6 +8600,56 @@
     "http://matchasnobs.com": {
      "status": 200,
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:matcheebar",
+   "brand": "MATCHEE",
+   "source_id": null,
+   "city": "Houston",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "matcheebar",
+     "from": "graph:username",
+     "checked": "2026-12-23"
+    },
+    "website": {
+     "value": "http://matcheebar.com",
+     "from": "graph:website",
+     "checked": "2026-12-23"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-23",
+     "where": [
+      "http://matcheebar.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-23",
+     "where": [
+      "http://matcheebar.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-23",
+     "where": [
+      "https://ma.to/venue/matcheebar 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/matcheebar": {
+     "status": 404,
+     "checked": "2026-12-23"
+    },
+    "http://matcheebar.com": {
+     "status": 200,
+     "checked": "2026-12-23"
     }
    }
   },
@@ -9070,12 +9210,12 @@
     "instagram": {
      "value": "ohchamatcha.kl",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "website": {
      "value": "https://ohchamatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -9408,7 +9548,7 @@
     "instagram": {
      "value": "ram_vietnamese_cafe",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -9454,7 +9594,7 @@
     "website": {
      "value": "https://www.therandomtearoom.com",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "mato": {
      "value": "randomteaphilly",
@@ -9503,7 +9643,7 @@
     "instagram": {
      "value": "ratio.matcha.mpls",
      "from": "graph:username",
-     "checked": "2026-12-20"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -9825,7 +9965,7 @@
     "instagram": {
      "value": "sala.dvo",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -9916,12 +10056,12 @@
     "instagram": {
      "value": "seathai_nyc",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "website": {
      "value": "https://seausathai.com",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -11036,12 +11176,12 @@
     "instagram": {
      "value": "yelpbayarea",
      "from": "graph:username",
-     "checked": "2026-12-20"
+     "checked": "2026-12-23"
     },
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-20"
+     "checked": "2026-12-23"
     }
    },
    "misses": {
@@ -19152,12 +19292,12 @@
     "instagram": {
      "value": "therootsbooksandmarket",
      "from": "graph:username",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "website": {
      "value": "https://bookshop.org",
      "from": "graph:website",
-     "checked": "2026-12-22"
+     "checked": "2026-12-23"
     },
     "mato": {
      "value": "therootsbooksandmarket",
@@ -20383,5 +20523,5 @@
    }
   }
  ],
- "read_at": "2026-12-22T16:49:03.440Z"
+ "read_at": "2026-12-23T18:31:41.442Z"
 }

@@ -931,5 +931,42 @@
         "neon"
       ]
     }
+  },
+  "2026-12-24": {
+    "brands": [
+      "3leaftea",
+      "greentimes.matcha",
+      "handmade",
+      "matchahouse.nyc",
+      "miacanedmv",
+      "minimomatcha",
+      "nyceastwestelitemeetup",
+      "thelobbybargarden"
+    ],
+    "shops": [
+      "brand:web-miacane-vietnamese-coffee-juicery-and-acai-md-495567",
+      "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818",
+      "metro": "NY/auburn",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "comic",
+        "frost"
+      ],
+      "story": [
+        "diner",
+        "pastel"
+      ]
+    }
   }
 }

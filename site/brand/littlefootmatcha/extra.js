@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"littlefootmatcha","upcoming":[{"id":"db6525b42266","day":"Saturday, Dec 26","time":"11 AM–2 PM","place":"Greensboro, NC","url":"/e/db6525b42266/","map":"/?event=db6525b42266"}],"drinks":[{"slug":"latte","name":"Latte","art":"/art/drinks/latte.svg"}],"price":{"min":5,"max":5,"text":"$5"},"story":"tiny name 🦕 mighty matcha 🍵 ceremonial grade matcha find us >> @littlefootlocal"});
+mmBrandExtra(null);

@@ -1,0 +1,529 @@
+{
+  "date": "2026-12-24",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Texas",
+      "tag": "Today",
+      "date": "2026-12-24",
+      "city": "Austin",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/austin/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaaustin",
+        "#austinfood",
+        "#icedmatcha",
+        "#matchatime"
+      ],
+      "caption": "Today in Texas: Minimo Matcha.\n\nMore matcha in Texas: https://matchamap.app/city/tx/austin/\n\n#matcha #matchapopup #matchamap #matchaaustin #austinfood #icedmatcha #matchatime\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "26b4ffde9440",
+            "brand": "Minimo Matcha",
+            "kind": "popup",
+            "sub": "9 am to 2 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Minimo Matcha"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-texas",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-24/01-story-location-texas.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Austin",
+      "tag": "Today",
+      "date": "2026-12-24",
+      "city": "Austin",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/austin/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaaustin",
+        "#austinfood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in Austin. Minimo Matcha (@minimomatcha) is popping up at 508 West Ave, Austin, TX, today, Thursday, December 24, 9 am to 2 pm.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Austin on the map: https://matchamap.app/city/tx/austin/\n\n#matcha #matchapopup #matchamap #matchaaustin #austinfood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [
+        "minimomatcha"
+      ],
+      "brands": [
+        "minimomatcha"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:TX",
+        "rows": [
+          {
+            "id": "26b4ffde9440",
+            "brand": "Minimo Matcha",
+            "kind": "popup",
+            "sub": "9 am to 2 pm",
+            "drinks": []
+          }
+        ],
+        "place": "Texas",
+        "title": "Today in Texas",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Minimo Matcha"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "26b4ffde9440",
+          "brand": "Minimo Matcha",
+          "handle": "minimomatcha",
+          "venue": "",
+          "venueHandle": null,
+          "address": "508 West Ave",
+          "city": "Austin",
+          "state": "TX",
+          "day": "2026-12-24",
+          "time": "9 am to 2 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-austin",
+      "style": "diner",
+      "image_url": "https://matchamap.app/social/2026-12-24/02-story-today-austin.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "3 Leaf Tea",
+      "tag": "Featured shop",
+      "date": "2026-12-24",
+      "city": "Auburn",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/auburn/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaauburn",
+        "#auburnfood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Featured: 3 Leaf Tea (@3leaftea) in Auburn, NY. 25 Seminary Street, Suite 1F.\n\nWhat they pour: Matcha, Banana Matcha, Birthday Cake Matcha, Blueberry Matcha, Cardamom Matcha, and 3 more.\n\nFind it and more matcha spots in Auburn: https://matchamap.app/city/ny/auburn/\n\n#matcha #matchapopup #matchamap #matchaauburn #auburnfood #cafehopping #localeats\n",
+      "user_tags": [
+        {
+          "username": "3leaftea",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "3leaftea"
+      ],
+      "brands": [
+        "3leaftea"
+      ],
+      "shopId": "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "NY/auburn",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818",
+        "name": "3 Leaf Tea",
+        "handle": "3leaftea",
+        "city": "Auburn",
+        "state": "NY",
+        "address": "25 Seminary Street, Suite 1F",
+        "drinks": [
+          "Matcha",
+          "Banana Matcha",
+          "Birthday Cake Matcha",
+          "Blueberry Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Banana Matcha",
+              "plain": false
+            },
+            {
+              "name": "Birthday Cake Matcha",
+              "plain": false
+            },
+            {
+              "name": "Blueberry Matcha",
+              "plain": false
+            },
+            {
+              "name": "Cardamom Matcha",
+              "plain": false
+            }
+          ],
+          "more": 3
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-3-leaf-tea",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-24/03-feed-featured-shop-3-leaf-tea.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in Maryland",
+      "tag": "New on the map",
+      "date": "2026-12-24",
+      "city": "Rockville",
+      "state": "MD",
+      "region": null,
+      "link": "https://matchamap.app/city/md/rockville/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matcharockville",
+        "#rockvillefood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "New in Maryland: MiaCane Vietnamese Coffee, Juicery , and Acai.\n\nMore matcha in Maryland: https://matchamap.app/city/md/rockville/\n\n#matcha #matchapopup #matchamap #matcharockville #rockvillefood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:MD",
+        "rows": [
+          {
+            "id": "brand:web-miacane-vietnamese-coffee-juicery-and-acai-md-495567",
+            "brand": "MiaCane Vietnamese Coffee, Juicery , and Acai",
+            "kind": "cafe",
+            "sub": "Rockville, MD",
+            "drinks": [
+              "Matcha",
+              "Dear Matcha — Hand Whisked"
+            ]
+          }
+        ],
+        "place": "Maryland",
+        "title": "New in Maryland",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "MiaCane Vietnamese Coffee, Juicery , and Acai"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-maryland",
+      "style": "pastel",
+      "image_url": "https://matchamap.app/social/2026-12-24/04-story-location-maryland.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "MiaCane Vietnamese Coffee, Juicery , and Acai",
+      "tag": "New on the map",
+      "date": "2026-12-24",
+      "city": "Rockville",
+      "state": "MD",
+      "region": null,
+      "link": "https://matchamap.app/city/md/rockville/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matcharockville",
+        "#rockvillefood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New on the map: MiaCane Vietnamese Coffee, Juicery , and Acai (@miacanedmv) in Rockville, MD. 785 Rockville Pike Unit I.\n\nMatcha on the menu: Matcha, Dear Matcha — Hand Whisked, Mia Matcha, Vanilla Bean Matcha.\n\nFind it and more matcha spots in Rockville: https://matchamap.app/city/md/rockville/\n\n#matcha #matchapopup #matchamap #matcharockville #rockvillefood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "miacanedmv"
+      ],
+      "brands": [
+        "miacanedmv"
+      ],
+      "shopId": "brand:web-miacane-vietnamese-coffee-juicery-and-acai-md-495567",
+      "group": {
+        "key": "s:MD",
+        "rows": [
+          {
+            "id": "brand:web-miacane-vietnamese-coffee-juicery-and-acai-md-495567",
+            "brand": "MiaCane Vietnamese Coffee, Juicery , and Acai",
+            "kind": "cafe",
+            "sub": "Rockville, MD",
+            "drinks": [
+              "Matcha",
+              "Dear Matcha — Hand Whisked"
+            ]
+          }
+        ],
+        "place": "Maryland",
+        "title": "New in Maryland",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "MiaCane Vietnamese Coffee, Juicery , and Acai"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-miacane-vietnamese-coffee-juicery-and-acai-md-495567",
+        "name": "MiaCane Vietnamese Coffee, Juicery , and Acai",
+        "handle": "miacanedmv",
+        "city": "Rockville",
+        "state": "MD",
+        "address": "785 Rockville Pike Unit I",
+        "drinks": [
+          "Matcha",
+          "Dear Matcha — Hand Whisked",
+          "Mia Matcha",
+          "Vanilla Bean Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Dear Matcha — Hand Whisked",
+              "plain": false
+            },
+            {
+              "name": "Mia Matcha",
+              "plain": false
+            },
+            {
+              "name": "Vanilla Bean Matcha",
+              "plain": false
+            },
+            {
+              "name": "Strawberry Matcha",
+              "plain": false
+            }
+          ],
+          "more": 4
+        },
+        "tier": "serves",
+        "seen": "2026-11-25"
+      },
+      "n": "05",
+      "name": "05-story-shop-miacane-vietnamese-coffee-juicery-and-ac",
+      "style": "pastel",
+      "image_url": "https://matchamap.app/social/2026-12-24/05-story-shop-miacane-vietnamese-coffee-juicery-and-ac.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "weekend",
+      "time": "13:00",
+      "title": "This weekend in New York",
+      "tag": "This weekend",
+      "date": "2026-12-24",
+      "city": "New York",
+      "state": "NY",
+      "region": null,
+      "link": "https://matchamap.app/city/ny/new-york/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchanewyork",
+        "#newyorkfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "This weekend in New York: 3 matcha pop-ups.\n\nMatcha House (@matchahouse.nyc), Friday all day\nNYC EastWest Elite MeetUp, Sunday from 1 pm, The Lobby Bar & Garden\nThe Lobby Bar & Garden, Sunday 1 pm to 7 pm\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in New York on the map: https://matchamap.app/city/ny/new-york/\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #weekendplans #matchadrinks\n",
+      "user_tags": [
+        {
+          "username": "matchahouse.nyc",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "matchahouse.nyc"
+      ],
+      "brands": [
+        "matchahouse.nyc",
+        "nyceastwestelitemeetup",
+        "thelobbybargarden"
+      ],
+      "shopId": null,
+      "group": null,
+      "role": null,
+      "why": "weekend roundup",
+      "metro": null,
+      "events": [
+        {
+          "id": "e9f28849e5aa",
+          "brand": "Matcha House",
+          "handle": "matchahouse.nyc",
+          "venue": "",
+          "venueHandle": null,
+          "address": "",
+          "city": "New York",
+          "state": "NY",
+          "day": "2026-12-25",
+          "time": "All day",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "cafe"
+        },
+        {
+          "id": "e476ca2ce963",
+          "brand": "NYC EastWest Elite MeetUp",
+          "handle": null,
+          "venue": "The Lobby Bar & Garden",
+          "venueHandle": null,
+          "address": "518 W 27th St",
+          "city": "New York",
+          "state": "NY",
+          "day": "2026-12-27",
+          "time": "From 1 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "cookie",
+                "plain": false
+              }
+            ],
+            "more": 1
+          },
+          "menu": [
+            "cookie",
+            "macaron"
+          ],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "1a0db8889222",
+          "brand": "The Lobby Bar & Garden",
+          "handle": null,
+          "venue": "",
+          "venueHandle": null,
+          "address": "518 West 27th Street",
+          "city": "New York",
+          "state": "NY",
+          "day": "2026-12-27",
+          "time": "1 pm to 7 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "06",
+      "name": "06-feed-weekend-new-york",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-24/06-feed-weekend-new-york.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "3leaftea",
+      "greentimes.matcha",
+      "handmade",
+      "matchahouse.nyc",
+      "miacanedmv",
+      "minimomatcha",
+      "nyceastwestelitemeetup",
+      "thelobbybargarden"
+    ],
+    "shops": [
+      "brand:web-miacane-vietnamese-coffee-juicery-and-acai-md-495567",
+      "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "comic",
+        "frost"
+      ],
+      "story": [
+        "diner",
+        "pastel"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-3-leaf-tea-ny-auburn-25-seminary-street-suite-5fb818",
+      "metro": "NY/auburn",
+      "city": null
+    }
+  }
+}

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Prosperitea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ec4911738203@matchamap-cu7.pages.dev
+DTSTAMP:20261223T184022Z
+LAST-MODIFIED:20261223T144903Z
+DTSTART:20261227T180000Z
+DTEND:20261227T220000Z
+SUMMARY:Prosperitea pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Merry Christmas & Happy Holidays!!\nMenu: all drinks served ice
+ d\, hojicha\, latte\, banana\, milk tea\, strawberry\nDetails not confirme
+ d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
+ e/ec4911738203/
+URL:https://matchamap.app/e/ec4911738203/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

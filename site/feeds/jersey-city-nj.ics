@@ -8,17 +8,32 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:7ef7d2f8547e@matchamap-cu7.pages.dev
-DTSTAMP:20261223T113956Z
-LAST-MODIFIED:20261223T104903Z
+DTSTAMP:20261223T184022Z
+LAST-MODIFIED:20261223T184022Z
 DTSTART:20261223T130000Z
 DTEND:20261223T200000Z
 SUMMARY:Jane's Matcha (Jersey City) pop-up
 LOCATION:Jersey City\, NJ
-DESCRIPTION:our holiday treat boxes are available again this year!\nMenu: c
- ookie\, raspberry\, vanilla\, cake\nDetails not confirmed yet. Check the b
- rand's post before you go.\nMore: https://matchamap.app/e/7ef7d2f8547e/
+DESCRIPTION:our holiday treat boxes are available again this year!\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/7ef7d2f8547e/
 URL:https://matchamap.app/e/7ef7d2f8547e/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:8169c90f9788@matchamap-cu7.pages.dev
+DTSTAMP:20261223T184022Z
+LAST-MODIFIED:20261223T184022Z
+DTSTART:20261227T163000Z
+DTEND:20261227T183000Z
+SUMMARY:Matcha\, Dumplings & Jingle Bells.
+LOCATION:The Collective Brew\, 198 Van Vorst Street\, Jersey City\, NJ
+DESCRIPTION:Menu: dumpling\nLikely\, not fully confirmed.\nMore: https://ma
+ tchamap.app/e/8169c90f9788/
+URL:https://matchamap.app/e/8169c90f9788/
+GEO:40.714078;-74.041226
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

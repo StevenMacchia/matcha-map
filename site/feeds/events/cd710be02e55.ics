@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bobablissofficial pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cd710be02e55@matchamap-cu7.pages.dev
+DTSTAMP:20261223T184022Z
+LAST-MODIFIED:20261223T184022Z
+DTSTART:20261226T170000Z
+DTEND:20261226T190000Z
+SUMMARY:Holiday Weekend Pop-Up
+LOCATION:20580 Redwood Rd\, 20580 Redwood Rd\, Castro Valley\, CA
+DESCRIPTION:A holiday weekend pop-up from Boba Bliss and Oven Note Bakehous
+ e serving fresh bread and coffee\, including Hojicha shio pan.\nMenu: boba
+ \, hojicha\, chocolate\, pistachio\nPrice: $6–7\nMore: https://matchamap
+ .app/e/cd710be02e55/
+URL:https://matchamap.app/e/cd710be02e55/
+GEO:37.696678;-122.073866
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
