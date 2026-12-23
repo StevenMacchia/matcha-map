@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- s05, pop-up today: the brand's own photo full bleed to 880, an Ink wash only at the top edge for the signature; name in type, day, time, a map window at the right of them, venue, street, drinks and check line under a rule.
+     Mellobun Cafe x Matte Matcha Bar at Ever After Wine, 9639 E Stockton Blvd, Elk Grove CA, Wednesday 23 December 2026, 9am-1pm (data/events.json 197abc51841c, kind popup, confirmed, validated;
+     handle mellobunbakery from the row). Time, venue and drinks read again today on the row's source page, ma.to/event/mellobun-holiday-pop-up-23-dec-2026-1: "Matte Matcha Bar's jasmine honey matcha,
+     cinnamon roll matcha, banana bread hojicha". Photo: their own, an iced matcha beside a salt bread (assets/mellobun-matcha.jpg, mellobunbakery.com homepage), natural colour. The site's only logo file is a
+     label image, so the name in type. s05 is the one photo composition not used in the last fifteen stories.
+     Map: a real crop of matchamap.app at 38.407831,-121.384719 z15.2 taken today (assets/map-elkgrove-stockton-1223.png), the pin at the centre of the window, nothing redrawn.
+     Canvas 1080x1920, type between 290 and 1580. Headline words: 7 (Pop-up today, Wednesday 23 December, Check @mellobunbakery first); names, time, venue, street and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .photo { left: 0; top: 0; width: 1080px; height: 880px; object-fit: cover; object-position: 50% 56%; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 420px; background: linear-gradient(rgba(42,29,22,.55), rgba(42,29,22,0)); }
+  .sig { left: 72px; top: 290px; color: var(--cream); }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 908px; color: var(--matcha); white-space: nowrap; }
+  .name { left: 66px; top: 964px; font-size: 124px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 1088px; white-space: nowrap; font-stretch: 90%; }
+  .day { left: 70px; top: 1148px; font-size: 56px; line-height: 1; white-space: nowrap; }
+  .time { left: 62px; top: 1212px; font-size: 116px; line-height: 0.92; letter-spacing: -0.035em; white-space: nowrap; }
+  .map { left: 608px; top: 924px; width: 400px; height: 396px; overflow: hidden; }
+  .map img { position: absolute; left: -340px; top: -762px; width: 1080px; height: 1920px; display: block; }
+  .rule { left: 72px; top: 1352px; width: 936px; }
+  .venue { left: 70px; top: 1368px; font-size: 56px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1434px; font-size: 40px; line-height: 1.2; color: var(--matcha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1482px; font-size: 40px; line-height: 1.2; font-stretch: 85%; white-space: nowrap; }
+  .check { left: 72px; top: 1531px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/mellobun-matcha.jpg" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Mellobun</p>
+  <p class="label sub" data-blk>× Matte Matcha Bar</p>
+  <p class="disp it day" data-blk>Wednesday 23 December</p>
+  <p class="disp time" data-blk>9am–1pm</p>
+  <div class="map"><img src="assets/map-elkgrove-stockton-1223.png" alt=""></div>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Ever After Wine</p>
+  <p class="body addr" data-blk>9639 E Stockton Blvd, Elk Grove CA</p>
+  <p class="body drinks" data-blk>Jasmine honey matcha, cinnamon roll matcha</p>
+  <p class="label check" data-blk>Check @mellobunbakery first</p>
+</div></body></html>

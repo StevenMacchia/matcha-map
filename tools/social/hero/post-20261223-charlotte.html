@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- d07: city feature as a list: the live map crop at 16% opacity on Cream as texture behind the city word and eight rows of places that pour matcha, name left, street right, a rule over each row; signature top right.
+     All five city compositions were used in the last fifteen posts, so the one used longest ago (d07, 14 December).
+     City: Charlotte (not featured before). Map: assets/map-charlotte.png (matchamap.app at 35.2205,-80.843 z13.2 taken 2026-12-23, 15 pins in view, app chrome hidden with MAP_ONLY), not redrawn, only faded.
+     The rows are data/shops.json, city Charlotte NC, one per brand, three tier-shop places first: Gotcha Matcha & Espresso 200 S Tryon St; Babaloo Coffee Club 1425 Winnifred St, Suite 117; Matcha Cafe Maiko
+     8128 Providence Rd, Suite 900; then five that serve it: Amelie's 2424 N Davidson St; Backyard Brew 1218 East Blvd; Ocha Time 2001 Commonwealth Ave ("Ocha Time Tea & Creamery"); Milk Cha-Cha 4620 Piedmont Row Dr;
+     Your Mom's Donuts 4205 Park Rd. Words on the image: 5 (Matcha on the map, Charlotte); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; opacity: .16; }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .city { left: 60px; top: 136px; font-size: 200px; line-height: 1; white-space: nowrap; }
+  .list { left: 72px; top: 400px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 16px 0 18px; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; font-stretch: 92%; white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-charlotte.png" alt="">
+  <p class="label kicker" data-blk>Matcha on the map</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Charlotte</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Gotcha Matcha &amp; Espresso</span><span class="v">200 S Tryon St</span></div>
+    <div class="row"><span class="b">Babaloo Coffee Club</span><span class="v">1425 Winnifred St</span></div>
+    <div class="row"><span class="b">Matcha Cafe Maiko</span><span class="v">8128 Providence Rd</span></div>
+    <div class="row"><span class="b">Amelie’s</span><span class="v">2424 N Davidson St</span></div>
+    <div class="row"><span class="b">Backyard Brew</span><span class="v">1218 East Blvd</span></div>
+    <div class="row"><span class="b">Ocha Time</span><span class="v">2001 Commonwealth Ave</span></div>
+    <div class="row"><span class="b">Milk Cha-Cha</span><span class="v">4620 Piedmont Row Dr</span></div>
+    <div class="row"><span class="b">Your Mom’s Donuts</span><span class="v">4205 Park Rd</span></div>
+  </div>
+</div></body></html>
