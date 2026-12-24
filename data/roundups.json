@@ -1,5 +1,5 @@
 {
-  "note": "Roundup and newsletter sources read by ingest/lib/sites/roundups.js (npm run discover -- --only roundups). Each: name, url (RSS or Atom feed; Substack feeds carry the full issue), city, state, optional archive (Substack /archive page: older issues the feed no longer carries) and back (how many older issues, default 8). Checked 2026-11-23: every feed answers 200 or a redirect to a feed; robots.txt is read for every host. Add a source by adding a row.",
+  "note": "Roundup, newsletter and listing sources read by ingest/lib/sites/roundups.js (npm run discover -- --only roundups). Each: name, city, state and one or more ways in: url (RSS or Atom feed), search (the outlet's own WordPress search feed for matcha, only where its robots.txt allows it: that is the back-issue read for outlets), archive (a Substack archive page), paged (true: the feed's ?paged=2.. pages) with back (how many older issues, default 8), index (listing pages whose same-host links matching `match`, default matcha|hojicha, are read as event pages, or as articles when column is true), follow (hosts whose linked event page gives an entry its street address), read (how many full articles a run may open when the feed is an excerpt, default 4). The first 14 were checked 2026-11-23; every other row was fetched 2026-12-24 with the project fetcher: HTTP 200, robots.txt read and allowing, and dated pop-up or market lines (or matcha stories from its search feed) in the last 120 days. Sources checked and left out: docs/DISCOVERY-YIELD.md. Add a source by adding a row.",
   "sources": [
     {
       "name": "Let It Simmer (Seattle pop-up roundup)",
@@ -13,25 +13,30 @@
       "name": "Indy Week",
       "url": "https://indyweek.com/feed/",
       "city": "Raleigh",
-      "state": "NC"
+      "state": "NC",
+      "search": "https://indyweek.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Raleigh Magazine",
       "url": "https://raleighmag.com/feed/",
       "city": "Raleigh",
-      "state": "NC"
+      "state": "NC",
+      "search": "https://raleighmag.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Triangle on the Cheap",
       "url": "https://triangleonthecheap.com/feed/",
       "city": "Raleigh",
-      "state": "NC"
+      "state": "NC",
+      "paged": true,
+      "back": 100
     },
     {
       "name": "This Is Raleigh",
       "url": "https://thisisraleigh.com/feed/",
       "city": "Raleigh",
-      "state": "NC"
+      "state": "NC",
+      "search": "https://thisisraleigh.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Rough Draft Atlanta",
@@ -49,13 +54,15 @@
       "name": "Westword",
       "url": "https://www.westword.com/feed",
       "city": "Denver",
-      "state": "CO"
+      "state": "CO",
+      "search": "https://www.westword.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Seattle Met",
       "url": "https://www.seattlemet.com/feed",
       "city": "Seattle",
-      "state": "WA"
+      "state": "WA",
+      "search": "https://www.seattlemet.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Eater Seattle",
@@ -67,13 +74,15 @@
       "name": "Phoenix Magazine",
       "url": "https://www.phoenixmag.com/feed/",
       "city": "Phoenix",
-      "state": "AZ"
+      "state": "AZ",
+      "search": "https://www.phoenixmag.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Dallas Observer",
       "url": "https://www.dallasobserver.com/rss",
       "city": "Dallas",
-      "state": "TX"
+      "state": "TX",
+      "search": "https://www.dallasobserver.com/?s=matcha&feed=rss2"
     },
     {
       "name": "Nashville Scene",
@@ -85,7 +94,954 @@
       "name": "Boston Magazine",
       "url": "https://www.bostonmagazine.com/feed/",
       "city": "Boston",
+      "state": "MA",
+      "search": "https://www.bostonmagazine.com/?s=matcha&feed=rss2"
+    },
+    {
+      "name": "Edible Alaska",
+      "url": "https://edibleak.com/feed",
+      "search": "https://edibleak.com/?s=matcha&feed=rss2",
+      "city": "Anchorage",
+      "state": "AK"
+    },
+    {
+      "name": "Hville Blast Eats",
+      "url": "https://hvilleblast.com/category/food/feed",
+      "search": "https://hvilleblast.com/?s=matcha&feed=rss2",
+      "city": "Huntsville",
+      "state": "AL"
+    },
+    {
+      "name": "AY Magazine",
+      "url": "https://aymag.com/feed/",
+      "search": "https://aymag.com/?s=matcha&feed=rss2",
+      "city": "Little Rock",
+      "state": "AR"
+    },
+    {
+      "name": "Santa Monica Mirror",
+      "url": "https://smmirror.com/feed/",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "LAmag",
+      "url": "https://lamag.com/feed/",
+      "search": "https://lamag.com/?s=matcha&feed=rss2",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "tablehopper",
+      "url": "https://tablehopper.com/feed/",
+      "city": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "name": "There San Diego",
+      "url": "https://theresandiego.com/feed/",
+      "search": "https://theresandiego.com/?s=matcha&feed=rss2",
+      "city": "San Diego",
+      "state": "CA"
+    },
+    {
+      "name": "WE LIKE L.A.",
+      "url": "https://welikela.com/feed/",
+      "search": "https://welikela.com/?s=matcha&feed=rss2",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "Locale Magazine",
+      "url": "https://localemagazine.com/feed/",
+      "search": "https://localemagazine.com/?s=matcha&feed=rss2",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "Sacramento365",
+      "url": "https://sacramento365.com/feed/",
+      "search": "https://sacramento365.com/?s=matcha&feed=rss2",
+      "city": "Sacramento",
+      "state": "CA"
+    },
+    {
+      "name": "Abridged by PBS KVIE",
+      "url": "https://abridged.org/feed/",
+      "search": "https://abridged.org/?s=matcha&feed=rss2",
+      "city": "Sacramento",
+      "state": "CA"
+    },
+    {
+      "name": "Secret San Francisco",
+      "url": "https://secretsanfrancisco.com/feed/",
+      "search": "https://secretsanfrancisco.com/?s=matcha&feed=rss2",
+      "city": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "name": "Secret Los Angeles",
+      "url": "https://secretlosangeles.com/feed/",
+      "search": "https://secretlosangeles.com/?s=matcha&feed=rss2",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "The San Jose Blog",
+      "url": "https://www.thesanjoseblog.com/feeds/posts/default",
+      "city": "San Jose",
+      "state": "CA"
+    },
+    {
+      "name": "LAist Food",
+      "url": "https://laist.com/food.rss",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "SanDiegoVille",
+      "url": "https://www.sandiegoville.com/feeds/posts/default",
+      "city": "San Diego",
+      "state": "CA"
+    },
+    {
+      "name": "7x7 Bay Area",
+      "url": "https://www.7x7.com/feeds/feed.rss",
+      "city": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "name": "Camber",
+      "url": "https://camberplaces.substack.com/feed",
+      "archive": "https://camberplaces.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "LA unfolded",
+      "url": "https://launfolded.substack.com/feed",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "verci los angeles",
+      "url": "https://vercilosangeles.substack.com/feed",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "Like A Friend Said (LA)",
+      "url": "https://likeafriendsaid.substack.com/feed",
+      "city": "Los Angeles",
+      "state": "CA"
+    },
+    {
+      "name": "SF by Robin",
+      "url": "https://sfrobin.substack.com/feed",
+      "archive": "https://sfrobin.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "name": "Dhillon",
+      "url": "https://dhillondiary.substack.com/feed",
+      "archive": "https://dhillondiary.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "name": "SF Girl Chronicle",
+      "url": "https://sfgirlchronicle.substack.com/feed",
+      "archive": "https://sfgirlchronicle.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "San Francisco",
+      "state": "CA"
+    },
+    {
+      "name": "DiningOut",
+      "url": "https://diningout.com/feed/",
+      "search": "https://diningout.com/?s=matcha&feed=rss2",
+      "city": "Denver",
+      "state": "CO"
+    },
+    {
+      "name": "Mile High on the Cheap",
+      "url": "https://milehighonthecheap.com/feed/",
+      "city": "Denver",
+      "state": "CO"
+    },
+    {
+      "name": "The Gazette",
+      "url": "https://gazette.com/feed/",
+      "search": "https://gazette.com/?s=matcha&feed=rss2",
+      "city": "Colorado Springs",
+      "state": "CO"
+    },
+    {
+      "name": "NOCOStyle.com",
+      "url": "https://nocostyle.com/feed/",
+      "search": "https://nocostyle.com/?s=matcha&feed=rss2",
+      "city": "Loveland",
+      "state": "CO"
+    },
+    {
+      "name": "zingmagazine",
+      "url": "https://zingmagazine.substack.com/feed",
+      "archive": "https://zingmagazine.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Denver",
+      "state": "CO"
+    },
+    {
+      "name": "CTbites",
+      "url": "https://www.ctbites.com/blog?format=rss",
+      "city": "Hartford",
+      "state": "CT"
+    },
+    {
+      "name": "Washingtonian",
+      "url": "https://washingtonian.com/feed/",
+      "search": "https://washingtonian.com/?s=matcha&feed=rss2",
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "name": "Washington City Paper",
+      "url": "https://www.washingtoncitypaper.com/feed/",
+      "search": "https://www.washingtoncitypaper.com/?s=matcha&feed=rss2",
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "name": "Cookbook Courtyard",
+      "url": "https://cookbookcourtyard.substack.com/feed",
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "name": "DMV 30+ Events Newsletter",
+      "url": "https://dmv30plusevents.substack.com/feed",
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "name": "DMV Side Quests",
+      "url": "https://dmvsidequests.substack.com/feed",
+      "archive": "https://dmvsidequests.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "name": "High Vibe by Onose",
+      "url": "https://highvibedc.substack.com/feed",
+      "city": "Washington",
+      "state": "DC"
+    },
+    {
+      "name": "Meanwhile, Outside",
+      "url": "https://emmzie4.substack.com/feed",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "The Common",
+      "url": "https://thecommonva.substack.com/feed",
+      "city": "Arlington",
+      "state": "VA"
+    },
+    {
+      "name": "Tampa Bay Date Night Guide",
+      "url": "https://tampabaydatenightguide.com/feed/",
+      "search": "https://tampabaydatenightguide.com/?s=matcha&feed=rss2",
+      "city": "Tampa",
+      "state": "FL"
+    },
+    {
+      "name": "I Love the Burg",
+      "url": "https://ilovetheburg.com/feed/",
+      "search": "https://ilovetheburg.com/?s=matcha&feed=rss2",
+      "city": "St. Petersburg",
+      "state": "FL"
+    },
+    {
+      "name": "Orlando Date Night Guide",
+      "url": "https://orlandodatenightguide.com/feed/",
+      "search": "https://orlandodatenightguide.com/?s=matcha&feed=rss2",
+      "city": "Orlando",
+      "state": "FL"
+    },
+    {
+      "name": "The Soul Of Miami",
+      "url": "https://soulofmiami.org/feed/",
+      "search": "https://soulofmiami.org/?s=matcha&feed=rss2",
+      "city": "Miami",
+      "state": "FL"
+    },
+    {
+      "name": "Tasty Chomps",
+      "url": "https://tastychomps.com/feed/",
+      "search": "https://tastychomps.com/?s=matcha&feed=rss2",
+      "city": "Orlando",
+      "state": "FL"
+    },
+    {
+      "name": "Secret Miami",
+      "url": "https://secretmiami.com/feed/",
+      "search": "https://secretmiami.com/?s=matcha&feed=rss2",
+      "city": "Miami",
+      "state": "FL"
+    },
+    {
+      "name": "Miami New Times",
+      "url": "https://www.miaminewtimes.com/rss",
+      "search": "https://www.miaminewtimes.com/?s=matcha&feed=rss2",
+      "city": "Miami",
+      "state": "FL"
+    },
+    {
+      "name": "Fort Lauderdale Magazine",
+      "url": "https://www.fortlauderdalemagazine.com/feed",
+      "search": "https://www.fortlauderdalemagazine.com/?s=matcha&feed=rss2",
+      "city": "Fort Lauderdale",
+      "state": "FL"
+    },
+    {
+      "name": "Tampa Bay Times",
+      "url": "https://www.tampabay.com/arc/outboundfeeds/rss/category/food/?outputType=xml",
+      "city": "Tampa",
+      "state": "FL"
+    },
+    {
+      "name": "Atlanta on the Cheap",
+      "url": "https://atlantaonthecheap.com/feed/",
+      "search": "https://atlantaonthecheap.com/?s=matcha&feed=rss2",
+      "city": "Atlanta",
+      "state": "GA"
+    },
+    {
+      "name": "Atlanta Magazine",
+      "url": "https://www.atlantamagazine.com/feed/",
+      "search": "https://www.atlantamagazine.com/?s=matcha&feed=rss2",
+      "city": "Atlanta",
+      "state": "GA"
+    },
+    {
+      "name": "State of the Plate: ATL",
+      "url": "https://stateoftheplateatl.substack.com/feed",
+      "city": "Atlanta",
+      "state": "GA"
+    },
+    {
+      "name": "City on Purpose Newsletter",
+      "url": "https://cityonpurpose.substack.com/feed",
+      "archive": "https://cityonpurpose.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Atlanta",
+      "state": "GA"
+    },
+    {
+      "name": "Family Friendly Atlanta",
+      "url": "https://famfriendlyatl.substack.com/feed",
+      "city": "Atlanta",
+      "state": "GA"
+    },
+    {
+      "name": "dsm magazine",
+      "url": "https://dsmmagazine.com/feed/",
+      "search": "https://dsmmagazine.com/?s=matcha&feed=rss2",
+      "city": "Des Moines",
+      "state": "IA"
+    },
+    {
+      "name": "Rooted in Boise",
+      "url": "https://rootedinboise.substack.com/feed",
+      "archive": "https://rootedinboise.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Boise",
+      "state": "ID"
+    },
+    {
+      "name": "Block Club Chicago",
+      "url": "https://blockclubchicago.org/feed/",
+      "search": "https://blockclubchicago.org/?s=matcha&feed=rss2",
+      "city": "Chicago",
+      "state": "IL"
+    },
+    {
+      "name": "Secret Chicago",
+      "url": "https://secretchicago.com/feed/",
+      "search": "https://secretchicago.com/?s=matcha&feed=rss2",
+      "city": "Chicago",
+      "state": "IL"
+    },
+    {
+      "name": "Chicago Food Magazine",
+      "url": "https://chicagofoodmagazine.com/feed/",
+      "city": "Chicago",
+      "state": "IL"
+    },
+    {
+      "name": "a periodic table (St. Louis)",
+      "url": "https://aperiodictable.substack.com/feed",
+      "city": "St. Louis",
+      "state": "MO"
+    },
+    {
+      "name": "le gist",
+      "url": "https://legist.substack.com/feed",
+      "archive": "https://legist.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Indianapolis Monthly",
+      "url": "https://indianapolismonthly.com/feed/",
+      "search": "https://indianapolismonthly.com/?s=matcha&feed=rss2",
+      "city": "Indianapolis",
+      "state": "IN"
+    },
+    {
+      "name": "Indy with Kids",
+      "url": "https://indywithkids.com/feed/",
+      "search": "https://indywithkids.com/?s=matcha&feed=rss2",
+      "city": "Indianapolis",
+      "state": "IN"
+    },
+    {
+      "name": "Johnson County Post",
+      "url": "https://www.johnsoncountypost.com/feed",
+      "search": "https://www.johnsoncountypost.com/?s=matcha&feed=rss2",
+      "city": "Overland Park",
+      "state": "KS"
+    },
+    {
+      "name": "225 Baton Rouge",
+      "url": "https://www.225batonrouge.com/feed",
+      "search": "https://www.225batonrouge.com/?s=matcha&feed=rss2",
+      "city": "Baton Rouge",
+      "state": "LA"
+    },
+    {
+      "name": "Caught In Southie",
+      "url": "https://caughtinsouthie.com/feed/",
+      "search": "https://caughtinsouthie.com/?s=matcha&feed=rss2",
+      "city": "Boston",
       "state": "MA"
+    },
+    {
+      "name": "Boston Uncovered",
+      "url": "https://bostonuncovered.com/feed/",
+      "search": "https://bostonuncovered.com/?s=matcha&feed=rss2",
+      "city": "Boston",
+      "state": "MA"
+    },
+    {
+      "name": "The Marsh & Tide",
+      "url": "https://themarshandtide.substack.com/feed",
+      "city": "Boston",
+      "state": "MA"
+    },
+    {
+      "name": "Baltimore Fishbowl",
+      "url": "https://baltimorefishbowl.com/feed/",
+      "search": "https://baltimorefishbowl.com/?s=matcha&feed=rss2",
+      "city": "Baltimore",
+      "state": "MD"
+    },
+    {
+      "name": "Baltimore Magazine",
+      "url": "https://www.baltimoremagazine.com/feed/",
+      "search": "https://www.baltimoremagazine.com/?s=matcha&feed=rss2",
+      "city": "Baltimore",
+      "state": "MD"
+    },
+    {
+      "name": "Portland Food Map",
+      "url": "https://portlandfoodmap.com/feed/",
+      "search": "https://portlandfoodmap.com/?s=matcha&feed=rss2",
+      "city": "Portland",
+      "state": "ME"
+    },
+    {
+      "name": "The Maine Deck",
+      "url": "https://mainedeck.substack.com/feed",
+      "archive": "https://mainedeck.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Portland",
+      "state": "ME"
+    },
+    {
+      "name": "Hour Detroit Magazine",
+      "url": "https://hourdetroit.com/feed/",
+      "search": "https://hourdetroit.com/?s=matcha&feed=rss2",
+      "city": "Detroit",
+      "state": "MI"
+    },
+    {
+      "name": "Alida Wellness",
+      "url": "https://alidawellness.substack.com/feed",
+      "city": "Detroit",
+      "state": "MI"
+    },
+    {
+      "name": "The Heavy Table",
+      "url": "https://heavytable.substack.com/feed",
+      "archive": "https://heavytable.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Minneapolis",
+      "state": "MN"
+    },
+    {
+      "name": "Twin Cities Style & Shopping",
+      "url": "https://jahnapeloquin.substack.com/feed",
+      "city": "Minneapolis",
+      "state": "MN"
+    },
+    {
+      "name": "Kansas City Magazine",
+      "url": "https://kansascitymag.com/feed/",
+      "search": "https://kansascitymag.com/?s=matcha&feed=rss2",
+      "city": "Kansas City",
+      "state": "MO"
+    },
+    {
+      "name": "IN Kansas City Magazine",
+      "url": "https://inkansascity.com/feed/",
+      "search": "https://inkansascity.com/?s=matcha&feed=rss2",
+      "city": "Kansas City",
+      "state": "MO"
+    },
+    {
+      "name": "Visit Springfield, MO",
+      "url": "https://www.springfieldmo.org/blog/rss",
+      "city": "Springfield",
+      "state": "MO"
+    },
+    {
+      "name": "loKCal",
+      "url": "https://lokcal.substack.com/feed",
+      "city": "Kansas City",
+      "state": "MO"
+    },
+    {
+      "name": "YOU SHOULD KNOW KC",
+      "url": "https://youshouldknowkc.substack.com/feed",
+      "city": "Kansas City",
+      "state": "MO"
+    },
+    {
+      "name": "Unpretentious Palate",
+      "url": "https://unpretentiouspalate.com/feed/",
+      "search": "https://unpretentiouspalate.com/?s=matcha&feed=rss2",
+      "city": "Charlotte",
+      "state": "NC"
+    },
+    {
+      "name": "Charlotte On The Cheap",
+      "url": "https://charlotteonthecheap.com/feed/",
+      "search": "https://charlotteonthecheap.com/?s=matcha&feed=rss2",
+      "city": "Charlotte",
+      "state": "NC"
+    },
+    {
+      "name": "Montclair Girl",
+      "url": "https://montclairgirl.com/feed/",
+      "search": "https://montclairgirl.com/?s=matcha&feed=rss2",
+      "city": "Jersey City",
+      "state": "NJ"
+    },
+    {
+      "name": "Hoboken Girl",
+      "url": "https://hobokengirl.com/feed/",
+      "search": "https://hobokengirl.com/?s=matcha&feed=rss2",
+      "city": "Jersey City",
+      "state": "NJ"
+    },
+    {
+      "name": "Albuquerque.com",
+      "url": "https://albuquerque.com/feed/",
+      "search": "https://albuquerque.com/?s=matcha&feed=rss2",
+      "city": "Albuquerque",
+      "state": "NM"
+    },
+    {
+      "name": "Eater Vegas",
+      "url": "https://vegas.eater.com/rss/index.xml",
+      "city": "Las Vegas",
+      "state": "NV"
+    },
+    {
+      "name": "the skint",
+      "url": "https://theskint.com/feed/",
+      "search": "https://theskint.com/?s=matcha&feed=rss2",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Brooklyn Paper",
+      "url": "https://brooklynpaper.com/feed/",
+      "search": "https://brooklynpaper.com/?s=matcha&feed=rss2",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Eater NY",
+      "url": "https://ny.eater.com/rss/index.xml",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Greenpointers",
+      "url": "https://greenpointers.com/feed",
+      "search": "https://greenpointers.com/?s=matcha&feed=rss2",
+      "city": "Brooklyn",
+      "state": "NY"
+    },
+    {
+      "name": "Secret NYC",
+      "url": "https://secretnyc.co/feed/",
+      "search": "https://secretnyc.co/?s=matcha&feed=rss2",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Buffalo Rising",
+      "url": "https://www.buffalorising.com/feed/",
+      "search": "https://www.buffalorising.com/?s=matcha&feed=rss2",
+      "city": "Buffalo",
+      "state": "NY"
+    },
+    {
+      "name": "NYC for FREE",
+      "url": "https://nycforfree.substack.com/feed",
+      "follow": [
+        "nycforfree.co"
+      ],
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Marked (NYC)",
+      "url": "https://markedbymorgan.substack.com/feed",
+      "archive": "https://markedbymorgan.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "City Happenings",
+      "url": "https://cityhappenings.substack.com/feed",
+      "archive": "https://cityhappenings.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "MILF + Coffee",
+      "url": "https://milfandcoffee.substack.com/feed",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Like A Friend Said New York",
+      "url": "https://likeafriendsaidnyc.substack.com/feed",
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "coolstuff.nyc",
+      "url": "https://coolstuffnyc.substack.com/feed",
+      "archive": "https://coolstuffnyc.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "Columbus on the Cheap",
+      "url": "https://columbusonthecheap.com/feed/",
+      "city": "Columbus",
+      "state": "OH"
+    },
+    {
+      "name": "365 CINCINNATI",
+      "url": "https://365cincinnati.com/feed/",
+      "search": "https://365cincinnati.com/?s=matcha&feed=rss2",
+      "city": "Cincinnati",
+      "state": "OH"
+    },
+    {
+      "name": "Cincinnati Magazine",
+      "url": "https://cincinnatimagazine.com/feed/",
+      "search": "https://cincinnatimagazine.com/?s=matcha&feed=rss2",
+      "city": "Cincinnati",
+      "state": "OH"
+    },
+    {
+      "name": "614NOW",
+      "url": "https://614now.com/feed/",
+      "search": "https://614now.com/?s=matcha&feed=rss2",
+      "city": "Columbus",
+      "state": "OH"
+    },
+    {
+      "name": "Breakfast With Nick",
+      "url": "https://breakfastwithnick.com/feed/",
+      "search": "https://breakfastwithnick.com/?s=matcha&feed=rss2",
+      "city": "Columbus",
+      "state": "OH"
+    },
+    {
+      "name": "Lily's Columbus Guide",
+      "url": "https://lilyscolumbusguide.substack.com/feed",
+      "city": "Columbus",
+      "state": "OH"
+    },
+    {
+      "name": "Moms of Northeast Ohio",
+      "url": "https://momsofnortheastohio.substack.com/feed",
+      "city": "Cleveland",
+      "state": "OH"
+    },
+    {
+      "name": "South Philly Review",
+      "url": "https://southphillyreview.com/feed/",
+      "city": "Philadelphia",
+      "state": "PA"
+    },
+    {
+      "name": "Billy Penn at WHYY",
+      "url": "https://billypenn.com/feed/",
+      "search": "https://billypenn.com/?s=matcha&feed=rss2",
+      "city": "Philadelphia",
+      "state": "PA"
+    },
+    {
+      "name": "Pittsburgh City Paper",
+      "url": "https://www.pghcitypaper.com/feed",
+      "city": "Pittsburgh",
+      "state": "PA"
+    },
+    {
+      "name": "DiscoverNEPA",
+      "url": "https://discovernepa.com/feed/",
+      "search": "https://discovernepa.com/?s=matcha&feed=rss2",
+      "city": "Scranton",
+      "state": "PA"
+    },
+    {
+      "name": "Kid Friendly Philly",
+      "url": "https://kidfriendlyphilly.substack.com/feed",
+      "archive": "https://kidfriendlyphilly.substack.com/archive?sort=new",
+      "back": 4,
+      "city": "Philadelphia",
+      "state": "PA"
+    },
+    {
+      "name": "Rhode Island Monthly",
+      "url": "https://rimonthly.com/feed/",
+      "city": "Providence",
+      "state": "RI"
+    },
+    {
+      "name": "Motif",
+      "url": "https://motifri.com/feed/",
+      "search": "https://motifri.com/?s=matcha&feed=rss2",
+      "city": "Providence",
+      "state": "RI"
+    },
+    {
+      "name": "GREENVILLE JOURNAL",
+      "url": "https://greenvillejournal.com/feed/",
+      "search": "https://greenvillejournal.com/?s=matcha&feed=rss2",
+      "city": "Greenville",
+      "state": "SC"
+    },
+    {
+      "name": "Weekly Specials CHS",
+      "url": "https://weeklyspecialschs.substack.com/feed",
+      "city": "Charleston",
+      "state": "SC"
+    },
+    {
+      "name": "Sioux Falls Simplified",
+      "url": "https://sfsimplified.com/feed",
+      "city": "Sioux Falls",
+      "state": "SD"
+    },
+    {
+      "name": "Choose901",
+      "url": "https://choose901.com/feed/",
+      "search": "https://choose901.com/?s=matcha&feed=rss2",
+      "city": "Memphis",
+      "state": "TN"
+    },
+    {
+      "name": "Edible Memphis",
+      "url": "https://www.ediblememphis.com/feed",
+      "search": "https://www.ediblememphis.com/?s=matcha&feed=rss2",
+      "city": "Memphis",
+      "state": "TN"
+    },
+    {
+      "name": "CraveDFW",
+      "url": "https://cravedfw.com/feed/",
+      "search": "https://cravedfw.com/?s=matcha&feed=rss2",
+      "city": "Dallas",
+      "state": "TX"
+    },
+    {
+      "name": "Houstonia Magazine",
+      "url": "https://houstoniamag.com/feed/",
+      "search": "https://houstoniamag.com/?s=matcha&feed=rss2",
+      "city": "Houston",
+      "state": "TX"
+    },
+    {
+      "name": "Austin Monthly Magazine",
+      "url": "https://austinmonthly.com/feed/",
+      "search": "https://austinmonthly.com/?s=matcha&feed=rss2",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "name": "Secret Houston",
+      "url": "https://secrethouston.com/feed/",
+      "search": "https://secrethouston.com/?s=matcha&feed=rss2",
+      "city": "Houston",
+      "state": "TX"
+    },
+    {
+      "name": "The Bend Magazine",
+      "url": "https://www.thebendmag.com/feed/",
+      "search": "https://www.thebendmag.com/?s=matcha&feed=rss2",
+      "city": "Corpus Christi",
+      "state": "TX"
+    },
+    {
+      "name": "San Antonio Magazine",
+      "url": "https://www.sanantoniomag.com/feed/",
+      "search": "https://www.sanantoniomag.com/?s=matcha&feed=rss2",
+      "city": "San Antonio",
+      "state": "TX"
+    },
+    {
+      "name": "Fort Worth Weekly",
+      "url": "https://www.fwweekly.com/feed/",
+      "search": "https://www.fwweekly.com/?s=matcha&feed=rss2",
+      "city": "Fort Worth",
+      "state": "TX"
+    },
+    {
+      "name": "CultureMap Houston",
+      "url": "https://houston.culturemap.com/feeds/feed.rss",
+      "city": "Houston",
+      "state": "TX"
+    },
+    {
+      "name": "CultureMap Austin",
+      "url": "https://austin.culturemap.com/feeds/feed.rss",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "name": "Weekend Forever",
+      "url": "https://weekendforever.substack.com/feed",
+      "city": "Dallas",
+      "state": "TX"
+    },
+    {
+      "name": "The FREE Bee",
+      "url": "https://freeinaustin.substack.com/feed",
+      "city": "Austin",
+      "state": "TX"
+    },
+    {
+      "name": "RVA Mag",
+      "url": "https://rvamag.com/feed",
+      "search": "https://rvamag.com/?s=matcha&feed=rss2",
+      "city": "Richmond",
+      "state": "VA"
+    },
+    {
+      "name": "Seven Days Food + Drink",
+      "url": "https://www.sevendaysvt.com/category/food-drink/feed/",
+      "search": "https://www.sevendaysvt.com/?s=matcha&feed=rss2",
+      "city": "Burlington",
+      "state": "VT"
+    },
+    {
+      "name": "My Ballard",
+      "url": "https://myballard.com/feed/",
+      "search": "https://myballard.com/?s=matcha&feed=rss2",
+      "city": "Seattle",
+      "state": "WA"
+    },
+    {
+      "name": "NYC for FREE events",
+      "index": [
+        "https://www.nycforfree.co/events"
+      ],
+      "back": 20,
+      "city": "New York",
+      "state": "NY"
+    },
+    {
+      "name": "RiNo Art District events",
+      "index": [
+        "https://rinoartdistrict.org/do"
+      ],
+      "back": 10,
+      "city": "Denver",
+      "state": "CO"
+    },
+    {
+      "name": "The Boston Calendar",
+      "index": [
+        "https://www.thebostoncalendar.com/"
+      ],
+      "back": 10,
+      "city": "Boston",
+      "state": "MA"
+    },
+    {
+      "name": "AJC Food and Dining (pop-up and coffee columns)",
+      "index": [
+        "https://www.ajc.com/food-and-dining/"
+      ],
+      "match": "pop-?ups?|coffee-scene|matcha",
+      "column": true,
+      "back": 8,
+      "city": "Atlanta",
+      "state": "GA"
+    },
+    {
+      "name": "Columbus Foodletter",
+      "url": "https://columbusfoodletter.substack.com/feed",
+      "city": "Columbus",
+      "state": "OH"
+    },
+    {
+      "name": "Spotlight Delaware",
+      "url": "https://spotlightdelaware.org/feed/",
+      "city": "Wilmington",
+      "state": "DE"
+    },
+    {
+      "name": "Fargo Underground",
+      "url": "https://fargounderground.com/feed/",
+      "city": "Fargo",
+      "state": "ND"
+    },
+    {
+      "name": "New Hampshire Magazine Food and Drink",
+      "url": "https://www.nhmagazine.com/feed/",
+      "city": "Manchester",
+      "state": "NH"
     }
   ]
 }

@@ -1836,8 +1836,8 @@
       "state": "CA",
       "address": "3425 Mission Inn Ave., Riverside, CA 92501",
       "website": "https://riversideartmuseum.org/",
-      "schedule_kind": null,
-      "schedule_url": null,
+      "schedule_kind": "ics",
+      "schedule_url": "https://riversideartmuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
       "source_url": "https://riversideartmuseum.org/event/riverside-art-market-2026/",
       "checked": "2026-11-29",
       "aliases": [
@@ -12373,6 +12373,630 @@
       "notes": "Re-admitted 2026-12-12 (Triangle fix 3): runs the Jolly Raleigh Holiday Market and Holidays at the Hollow, each printing a dated vendor list (Saiko Matcha House among the December vendors); dropped by the watch for no matcha in its last 12 posts. Handle from instagram.com/shoplocalraleigh in its own pages' HTML.",
       "aliases": [
         "Shop Local Raleigh"
+      ]
+    },
+    {
+      "name": "North Union Farmers Market",
+      "handle": "northunionfarmersmarket",
+      "city": "Cleveland",
+      "state": "OH",
+      "address": null,
+      "website": "https://www.northunionfarmersmarket.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.northunionfarmersmarket.org/events-2-1",
+      "source_url": "https://www.northunionfarmersmarket.org",
+      "checked": "2026-12-24",
+      "notes": "The market's own event list. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 56 dated lines, 10 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "North Union Farmers Market"
+      ]
+    },
+    {
+      "name": "Van Aken District",
+      "handle": "thevanakendistrict",
+      "city": "Cleveland",
+      "state": "OH",
+      "address": "20021 Walker Rd, Shaker Heights, OH",
+      "website": "https://www.thevanakendistrict.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.thevanakendistrict.com/events-at-the-district",
+      "source_url": "https://www.thevanakendistrict.com",
+      "checked": "2026-12-24",
+      "notes": "A food hall district; events page prints each day. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 17 dated lines, 13 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Van Aken District"
+      ]
+    },
+    {
+      "name": "Bakersfield Museum of Art",
+      "handle": "thebmoa",
+      "city": "Bakersfield",
+      "state": "CA",
+      "address": "1930 R St, Bakersfield, CA 93301",
+      "website": "https://www.bmoa.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.bmoa.org/events",
+      "source_url": "https://www.bmoa.org",
+      "checked": "2026-12-24",
+      "notes": "Museum with markets and community days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 28 dated lines, 3 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Bakersfield Museum of Art"
+      ]
+    },
+    {
+      "name": "Sundance Square",
+      "handle": "sundancesquare",
+      "city": "Fort Worth",
+      "state": "TX",
+      "address": null,
+      "website": "https://sundancesquare.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://sundancesquare.com/events/",
+      "source_url": "https://sundancesquare.com",
+      "checked": "2026-12-24",
+      "notes": "Downtown plaza calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 38 dated lines, 8 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Sundance Square"
+      ]
+    },
+    {
+      "name": "Downtown Greensboro",
+      "handle": "downtowngso",
+      "city": "Greensboro",
+      "state": "NC",
+      "address": null,
+      "website": "https://downtowngreensboro.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://downtowngreensboro.org/events",
+      "source_url": "https://downtowngreensboro.org",
+      "checked": "2026-12-24",
+      "notes": "Downtown calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 43 dated lines, 21 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Downtown Greensboro"
+      ]
+    },
+    {
+      "name": "Japanese Cultural Center of Hawaii",
+      "handle": "jcchawaii",
+      "city": "Honolulu",
+      "state": "HI",
+      "address": null,
+      "website": "https://www.jcch.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.jcch.com/events?q=&category=&dateFilter=currentEvents&startDate=&endDate=today",
+      "source_url": "https://www.jcch.com",
+      "checked": "2026-12-24",
+      "notes": "Cultural center; tea and craft events. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 5 dated lines, 3 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Japanese Cultural Center of Hawaii"
+      ]
+    },
+    {
+      "name": "Cummer Museum",
+      "handle": "cummermuseum",
+      "city": "Jacksonville",
+      "state": "FL",
+      "address": null,
+      "website": "https://www.cummermuseum.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.cummermuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://www.cummermuseum.org",
+      "checked": "2026-12-24",
+      "notes": "Museum and gardens calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Cummer Museum"
+      ]
+    },
+    {
+      "name": "Fergusons Downtown",
+      "handle": "fergusonsdowntown",
+      "city": "Las Vegas",
+      "state": "NV",
+      "address": "1028 Fremont St, Las Vegas, NV 89101",
+      "website": "https://www.fergusonsdowntown.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.fergusonsdowntown.com/events",
+      "source_url": "https://www.fergusonsdowntown.com",
+      "checked": "2026-12-24",
+      "notes": "Courtyard with the Market in the Alley maker market. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 66 dated lines, 17 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Fergusons Downtown"
+      ]
+    },
+    {
+      "name": "Downtown Summerlin",
+      "handle": "summerlin",
+      "city": "Las Vegas",
+      "state": "NV",
+      "address": null,
+      "website": "https://summerlin.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://summerlin.com/experience/events/",
+      "source_url": "https://summerlin.com",
+      "checked": "2026-12-24",
+      "notes": "Shopping district with a farmers market. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 5 dated lines, 3 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Downtown Summerlin"
+      ]
+    },
+    {
+      "name": "Museum of Latin American Art",
+      "handle": "molaa.art",
+      "city": "Long Beach",
+      "state": "CA",
+      "address": "628 Alamitos Avenue, Long Beach, CA 90802",
+      "website": "https://molaa.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://molaa.org/events",
+      "source_url": "https://molaa.org",
+      "checked": "2026-12-24",
+      "notes": "Museum with festival and market days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 45 dated lines, 2 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Museum of Latin American Art"
+      ]
+    },
+    {
+      "name": "Japanese American National Museum",
+      "handle": "jamuseum",
+      "city": "Los Angeles",
+      "state": "CA",
+      "address": null,
+      "website": "https://www.janm.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.janm.org/events",
+      "source_url": "https://www.janm.org",
+      "checked": "2026-12-24",
+      "notes": "Museum; food and craft events in Little Tokyo. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 17 dated lines, 9 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Japanese American National Museum"
+      ]
+    },
+    {
+      "name": "Mesa Arts Center",
+      "handle": "mesaartscenter",
+      "city": "Mesa",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.mesaartscenter.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.mesaartscenter.com/calendar",
+      "source_url": "https://www.mesaartscenter.com",
+      "checked": "2026-12-24",
+      "notes": "Arts campus with festival and market days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 12 dated lines, 3 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Mesa Arts Center"
+      ]
+    },
+    {
+      "name": "Cheekwood",
+      "handle": "cheekwood",
+      "city": "Nashville",
+      "state": "TN",
+      "address": "1200 Forrest Park Drive, Nashville, TN 37205",
+      "website": "https://cheekwood.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://cheekwood.org/events/",
+      "source_url": "https://cheekwood.org",
+      "checked": "2026-12-24",
+      "notes": "Garden with seasonal markets and food vendors. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 12 dated lines, 4 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Cheekwood"
+      ]
+    },
+    {
+      "name": "Parlor OKC",
+      "handle": "parlorokc",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "address": null,
+      "website": "https://parlorokc.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://parlorokc.com/events",
+      "source_url": "https://parlorokc.com",
+      "checked": "2026-12-24",
+      "notes": "Food hall. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 155 dated lines, 11 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Parlor OKC"
+      ]
+    },
+    {
+      "name": "Hot Shops Art Center",
+      "handle": "hotshopsartcenter",
+      "city": "Omaha",
+      "state": "NE",
+      "address": null,
+      "website": "https://hotshopsartcenter.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://hotshopsartcenter.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://hotshopsartcenter.org",
+      "checked": "2026-12-24",
+      "notes": "Studio building with open houses and vendor days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Hot Shops Art Center"
+      ]
+    },
+    {
+      "name": "Philadelphia Flea Markets",
+      "handle": "philafleamarkets",
+      "city": "Philadelphia",
+      "state": "PA",
+      "address": null,
+      "website": "https://philafleamarkets.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://philafleamarkets.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://philafleamarkets.org",
+      "checked": "2026-12-24",
+      "notes": "Outdoor flea and craft markets. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 3 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Philadelphia Flea Markets"
+      ]
+    },
+    {
+      "name": "Cherry Street Pier",
+      "handle": "cherrystreetpier",
+      "city": "Philadelphia",
+      "state": "PA",
+      "address": "121 N. Columbus Boulevard, Philadelphia, PA 19106",
+      "website": "https://www.cherrystreetpier.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.cherrystreetpier.com/events/",
+      "source_url": "https://www.cherrystreetpier.com",
+      "checked": "2026-12-24",
+      "notes": "Pier with maker markets. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 5 dated lines, 4 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Cherry Street Pier"
+      ]
+    },
+    {
+      "name": "The McKinley Club",
+      "handle": "themckinleyclub",
+      "city": "Phoenix",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.themckinleyclub.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.themckinleyclub.com/events",
+      "source_url": "https://www.themckinleyclub.com",
+      "checked": "2026-12-24",
+      "notes": "Named by the west sweep of 2026-12-24; social club with pop-ups; the page printed no day after 2026-12-24 when read. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 dated lines, 0 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "The McKinley Club"
+      ]
+    },
+    {
+      "name": "Contemporary Craft",
+      "handle": "sccpgh",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "address": null,
+      "website": "https://contemporarycraft.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://contemporarycraft.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://contemporarycraft.org",
+      "checked": "2026-12-24",
+      "notes": "Craft center calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Contemporary Craft"
+      ]
+    },
+    {
+      "name": "Loki Coffee",
+      "handle": "lokicoffeeco",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "address": null,
+      "website": "https://www.lokicoffeeco.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.lokicoffeeco.com/events",
+      "source_url": "https://www.lokicoffeeco.com",
+      "checked": "2026-12-24",
+      "notes": "Named by the west sweep of 2026-12-24; coffee shop with pop-up nights. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 34 dated lines, 2 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Loki Coffee"
+      ]
+    },
+    {
+      "name": "Japanese American Museum of San Jose",
+      "handle": "jamsjofficial",
+      "city": "San Jose",
+      "state": "CA",
+      "address": "535 North 5th Street, San Jose, CA",
+      "website": "https://jamsj.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://jamsj.org/upcoming-events",
+      "source_url": "https://jamsj.org",
+      "checked": "2026-12-24",
+      "notes": "Named by the west sweep of 2026-12-24; Japantown museum events. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 67 dated lines, 9 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Japanese American Museum of San Jose"
+      ]
+    },
+    {
+      "name": "Landmark Center",
+      "handle": "landmarkcenter",
+      "city": "St. Paul",
+      "state": "MN",
+      "address": null,
+      "website": "https://www.landmarkcenter.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.landmarkcenter.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://www.landmarkcenter.org",
+      "checked": "2026-12-24",
+      "notes": "Public hall in downtown St. Paul with markets and festivals. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Landmark Center"
+      ]
+    },
+    {
+      "name": "Midtown Tampa",
+      "handle": "midtowntampa",
+      "city": "Tampa",
+      "state": "FL",
+      "address": "3659 Midtown Drive, Tampa, FL 33607",
+      "website": "https://midtowntampa.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://midtowntampa.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://midtowntampa.com",
+      "checked": "2026-12-24",
+      "notes": "Hosts the Sunshine Market and A Merry Midtown Market, where Uma Matcha sells. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Midtown Tampa"
+      ]
+    },
+    {
+      "name": "ViBe Creative District",
+      "handle": "thevibecreativedistrict",
+      "city": "Virginia Beach",
+      "state": "VA",
+      "address": null,
+      "website": "https://vibecreativedistrict.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://vibecreativedistrict.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://vibecreativedistrict.org",
+      "checked": "2026-12-24",
+      "notes": "Arts district with the Old Beach market days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "ViBe Creative District"
+      ]
+    },
+    {
+      "name": "NoDa Brewing",
+      "handle": "nodabrewing",
+      "city": "Charlotte",
+      "state": "NC",
+      "address": "150 W 32nd St, Charlotte, NC 28206",
+      "website": "https://nodabrewing.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.nodabrewing.com/all-events",
+      "source_url": "https://nodabrewing.com",
+      "checked": "2026-12-24",
+      "notes": "Brewery with vendor markets. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 18 dated lines, 10 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "NoDa Brewing"
+      ]
+    },
+    {
+      "name": "Rhinegeist",
+      "handle": "rhinegeist",
+      "city": "Cincinnati",
+      "state": "OH",
+      "address": "1910 Elm Street, Cincinnati, OH 45202",
+      "website": "https://rhinegeist.com",
+      "schedule_kind": "ics",
+      "schedule_url": "https://rhinegeist.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://rhinegeist.com",
+      "checked": "2026-12-24",
+      "notes": "Brewery with maker markets. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Rhinegeist"
+      ]
+    },
+    {
+      "name": "University City District",
+      "handle": "universitycity",
+      "city": "Philadelphia",
+      "state": "PA",
+      "address": null,
+      "website": "https://www.universitycity.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.universitycity.org/calendar/",
+      "source_url": "https://www.universitycity.org",
+      "checked": "2026-12-24",
+      "notes": "District calendar; markets and craft fairs in Clark Park. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 53 dated lines, 12 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "University City District"
+      ]
+    },
+    {
+      "name": "Bakery Square",
+      "handle": "bakerysquarepgh",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "address": "6425 Penn Ave, Pittsburgh, PA 15206",
+      "website": "https://bakery-square.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://bakery-square.com/events",
+      "source_url": "https://bakery-square.com",
+      "checked": "2026-12-24",
+      "notes": "Shopping district events. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 10 dated lines, 7 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Bakery Square"
+      ]
+    },
+    {
+      "name": "Creative Alliance",
+      "handle": "creativealliancebaltimore",
+      "city": "Baltimore",
+      "state": "MD",
+      "address": "3134 Eastern Ave, Baltimore, MD",
+      "website": "https://creativealliance.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://creativealliance.org/events/",
+      "source_url": "https://creativealliance.org",
+      "checked": "2026-12-24",
+      "notes": "Arts center with maker markets. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 25 dated lines, 16 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Creative Alliance"
+      ]
+    },
+    {
+      "name": "Tampa Bay Markets",
+      "handle": "tampabaymarket",
+      "city": "Tampa",
+      "state": "FL",
+      "address": null,
+      "website": "https://www.tampabaymarkets.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.tampabaymarkets.com/market-and-events",
+      "source_url": "https://www.tampabaymarkets.com",
+      "checked": "2026-12-24",
+      "notes": "Runs several weekend markets in Tampa Bay. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 2 dated lines, 2 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Tampa Bay Markets"
+      ]
+    },
+    {
+      "name": "Indy Reads",
+      "handle": "indyreadsorg",
+      "city": "Indianapolis",
+      "state": "IN",
+      "address": "1066 Virginia Ave, Indianapolis, IN 46203",
+      "website": "https://www.indyreads.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://indyreads.org/events/",
+      "source_url": "https://www.indyreads.org",
+      "checked": "2026-12-24",
+      "notes": "Bookstore with cafe pop-ups and community days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 486 dated lines, 30 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Indy Reads"
+      ]
+    },
+    {
+      "name": "Speed Art Museum",
+      "handle": "speedartmuseum",
+      "city": "Louisville",
+      "state": "KY",
+      "address": null,
+      "website": "https://www.speedmuseum.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://www.speedmuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://www.speedmuseum.org",
+      "checked": "2026-12-24",
+      "notes": "Museum calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Speed Art Museum"
+      ]
+    },
+    {
+      "name": "Franklin Park Conservatory",
+      "handle": "fpconservatory",
+      "city": "Columbus",
+      "state": "OH",
+      "address": "1777 E. Broad Street, Columbus, OH 43203",
+      "website": "https://www.fpconservatory.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.fpconservatory.org/calendar/",
+      "source_url": "https://www.fpconservatory.org",
+      "checked": "2026-12-24",
+      "notes": "Garden with a farmers market and evening events. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 79 dated lines, 44 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Franklin Park Conservatory"
+      ]
+    },
+    {
+      "name": "Fort Worth Botanic Garden",
+      "handle": "fortworthbotanicgarden",
+      "city": "Fort Worth",
+      "state": "TX",
+      "address": "3220 Botanic Garden Blvd, Fort Worth, TX 76107",
+      "website": "https://fwbg.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://fwbg.org/events/",
+      "source_url": "https://fwbg.org",
+      "checked": "2026-12-24",
+      "notes": "Garden with festivals and vendor days. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 142 dated lines, 25 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Fort Worth Botanic Garden"
+      ]
+    },
+    {
+      "name": "Mark Arts",
+      "handle": "markartsks",
+      "city": "Wichita",
+      "state": "KS",
+      "address": null,
+      "website": "https://markartsks.com",
+      "schedule_kind": "website",
+      "schedule_url": "https://markartsks.com/events/",
+      "source_url": "https://markartsks.com",
+      "checked": "2026-12-24",
+      "notes": "Arts center calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 14 dated lines, 10 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Mark Arts"
+      ]
+    },
+    {
+      "name": "El Paso Museum of Art",
+      "handle": "elpasomuseumofart",
+      "city": "El Paso",
+      "state": "TX",
+      "address": null,
+      "website": "https://epma.art",
+      "schedule_kind": "website",
+      "schedule_url": "https://epma.art/calendar",
+      "source_url": "https://epma.art",
+      "checked": "2026-12-24",
+      "notes": "Museum on the downtown Art and Farmers Market plaza. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 95 dated lines, 7 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "El Paso Museum of Art"
+      ]
+    },
+    {
+      "name": "Milwaukee Art Museum",
+      "handle": "milwaukeeart",
+      "city": "Milwaukee",
+      "state": "WI",
+      "address": "700 N. Art Museum Dr, Milwaukee, WI 53202",
+      "website": "https://mam.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://mam.org/events",
+      "source_url": "https://mam.org",
+      "checked": "2026-12-24",
+      "notes": "Museum calendar. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 12 dated lines, 4 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Milwaukee Art Museum"
+      ]
+    },
+    {
+      "name": "Heirloom Farmers Markets",
+      "handle": "heirloomfm",
+      "city": "Tucson",
+      "state": "AZ",
+      "address": null,
+      "website": "https://www.heirloomfm.org",
+      "schedule_kind": "website",
+      "schedule_url": "https://www.heirloomfm.org/events/",
+      "source_url": "https://www.heirloomfm.org",
+      "checked": "2026-12-24",
+      "notes": "Runs the Rillito Park and other markets. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 3 dated lines, 1 days ahead. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Heirloom Farmers Markets"
+      ]
+    },
+    {
+      "name": "Ogden Museum",
+      "handle": "ogdenmuseum",
+      "city": "New Orleans",
+      "state": "LA",
+      "address": "925 Camp St, New Orleans, LA 70130",
+      "website": "https://ogdenmuseum.org",
+      "schedule_kind": "ics",
+      "schedule_url": "https://ogdenmuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+      "source_url": "https://ogdenmuseum.org",
+      "checked": "2026-12-24",
+      "notes": "Museum calendar, with Ogden After Hours vendors. Fetched 2026-12-24 (HTTP 200, robots.txt allows): 30 calendar entries. Handle from the Instagram link on its own site.",
+      "aliases": [
+        "Ogden Museum"
       ]
     }
   ],
