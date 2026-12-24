@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T12:57:31.179Z",
+  "generated": "2026-12-24T13:11:27.034Z",
   "events": [
     {
       "id": "98c690d47b86",
@@ -68698,6 +68698,13 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/p/DhURHRnHdek/",
       "validated_quote": "12/26",
+      "reproved": [
+        {
+          "on": "2026-12-24",
+          "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+          "quote": "\"summary\":\"Midnight Lady x Hami\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2026-12-26T08:00:00-06:00\""
+        }
+      ],
       "validated": true
     },
     {
@@ -72130,9 +72137,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2026-12-28T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2026-12-28",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"",
+      "validated": true
     },
     {
       "id": "ccf93020672b",
@@ -72400,9 +72409,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2026-12-29T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2026-12-29",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"sta",
+      "validated": true
     },
     {
       "id": "2938329830ee",
@@ -73455,9 +73466,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-01T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-01",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, ",
+      "validated": true
     },
     {
       "id": "5a71b54916b5",
@@ -74170,7 +74183,7 @@
       "id": "2f580907f24d",
       "brand": "Kettl",
       "source_id": "kettltea",
-      "kind": "popup",
+      "kind": "class",
       "category": "matcha",
       "handle": "kettltea",
       "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
@@ -74217,9 +74230,11 @@
       ],
       "series": null,
       "source_text": "01/02 Sat 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
-      "hold": "the quoted line does not print 2027-01-02",
       "signal": "text",
-      "validated": false
+      "validated_by": "manual",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "validated_quote": "01/02 Sat 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood B",
+      "validated": true
     },
     {
       "id": "3840da0e7379",
@@ -74596,9 +74611,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-04T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-04",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"",
+      "validated": true
     },
     {
       "id": "aba35f34b492",
@@ -74652,9 +74669,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-05T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-05",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"sta",
+      "validated": true
     },
     {
       "id": "401c979ff02e",
@@ -74770,15 +74789,17 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-08T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-08",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, ",
+      "validated": true
     },
     {
       "id": "6a99b33e5e28",
       "brand": "Kettl",
       "source_id": "kettltea",
-      "kind": "popup",
+      "kind": "class",
       "category": "matcha",
       "handle": "kettltea",
       "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
@@ -74825,9 +74846,11 @@
       ],
       "series": null,
       "source_text": "01/08 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
-      "hold": "the quoted line does not print 2027-01-08",
       "signal": "text",
-      "validated": false
+      "validated_by": "manual",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "validated_quote": "01/08 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood B",
+      "validated": true
     },
     {
       "id": "593ecb5ee4d9",
@@ -76236,9 +76259,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-11T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-11",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"",
+      "validated": true
     },
     {
       "id": "74090e6691f2",
@@ -76292,9 +76317,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-12T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-12",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"sta",
+      "validated": true
     },
     {
       "id": "bc377f32b096",
@@ -76487,9 +76514,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-15T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-15",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, ",
+      "validated": true
     },
     {
       "id": "3814a3e69c9c",
@@ -77772,9 +77801,11 @@
       ],
       "series": null,
       "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-18T07:00:00-06:00\"",
-      "hold": "the quoted line does not print 2027-01-18",
       "signal": "text",
-      "validated": false
+      "validated_by": "finder",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "validated_quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"",
+      "validated": true
     },
     {
       "id": "38cf916ac8d1",
