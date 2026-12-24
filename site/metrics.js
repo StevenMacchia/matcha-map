@@ -21,13 +21,13 @@
 
   // a real person: the first touch, mouse, wheel or key event the browser itself vouches for, once per page load. Automated browsers are left out.
   var ACTS = ["pointerdown", "pointermove", "touchstart", "wheel", "keydown"], here = false;
-  function act(e) {
+  function realInput(e) {
     if (here || !e.isTrusted || nav.webdriver) return;
-    here = true; ACTS.forEach(function (n) { window.removeEventListener(n, act, true); });
+    here = true; ACTS.forEach(function (n) { window.removeEventListener(n, realInput, true); });
     var ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (x) { /* no referrer */ }
     try { nav.sendBeacon("/api/ev", new Blob([JSON.stringify({ k: "visit", v: ref, p: location.pathname })], { type: "application/json" })); } catch (x) { /* counting never breaks a page */ }
   }
-  ACTS.forEach(function (n) { window.addEventListener(n, act, { capture: true, passive: true }); });
+  ACTS.forEach(function (n) { window.addEventListener(n, realInput, { capture: true, passive: true }); });
 
   // buttons and links, one delegated listener
   document.addEventListener("click", function (ev) {
