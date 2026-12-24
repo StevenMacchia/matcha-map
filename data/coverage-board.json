@@ -1,17 +1,17 @@
 {
- "generated": "2026-12-24T13:57:03.859Z",
+ "generated": "2026-12-24T16:31:06.360Z",
  "radius_km": 20,
  "target_rank": 15,
  "summary": {
   "target": 737,
-  "any_event": 254,
-  "upcoming": 123,
+  "any_event": 259,
+  "upcoming": 132,
   "last30": 233,
   "with_shops": 521,
   "with_watched": 462,
   "states": 51,
-  "states_any": 40,
-  "states_upcoming": 30,
+  "states_any": 41,
+  "states_upcoming": 31,
   "states_none": [
    "AK",
    "AL",
@@ -21,7 +21,6 @@
    "ME",
    "MT",
    "NE",
-   "NH",
    "RI",
    "VT"
   ],
@@ -40,7 +39,6 @@
    "MT",
    "ND",
    "NE",
-   "NH",
    "NM",
    "OH",
    "RI",
@@ -81,8 +79,8 @@
    "name": "San Jose",
    "state": "CA",
    "rank_us": 12,
-   "upcoming": 0,
-   "all": 4,
+   "upcoming": 1,
+   "all": 5,
    "shops_with_handle": 71,
    "watched": 16
   },
@@ -243,8 +241,8 @@
    "name": "Raleigh",
    "state": "NC",
    "rank_us": 39,
-   "upcoming": 0,
-   "all": 25,
+   "upcoming": 1,
+   "all": 26,
    "shops_with_handle": 33,
    "watched": 27
   },
@@ -307,7 +305,7 @@
    "state": "OK",
    "rank_us": 48,
    "upcoming": 1,
-   "all": 3,
+   "all": 2,
    "shops_with_handle": 3,
    "watched": 4
   },
@@ -388,7 +386,7 @@
    "state": "FL",
    "rank_us": 58,
    "upcoming": 1,
-   "all": 27,
+   "all": 26,
    "shops_with_handle": 8,
    "watched": 15
   },
@@ -512,8 +510,8 @@
    "lat": 40.6627,
    "lng": -73.9387,
    "events": {
-    "all": 101,
-    "upcoming": 36,
+    "all": 100,
+    "upcoming": 35,
     "last30": 66
    },
    "brands": 29,
@@ -575,11 +573,11 @@
    "lat": 29.7857,
    "lng": -95.3888,
    "events": {
-    "all": 89,
-    "upcoming": 37,
+    "all": 87,
+    "upcoming": 35,
     "last30": 52
    },
-   "brands": 33,
+   "brands": 32,
    "shops": {
     "total": 33,
     "with_handle": 22
@@ -743,8 +741,8 @@
    "lat": 37.296,
    "lng": -121.8146,
    "events": {
-    "all": 4,
-    "upcoming": 0,
+    "all": 5,
+    "upcoming": 1,
     "last30": 4
    },
    "brands": 4,
@@ -1247,11 +1245,11 @@
    "lat": 33.7629,
    "lng": -84.4227,
    "events": {
-    "all": 42,
-    "upcoming": 8,
+    "all": 44,
+    "upcoming": 10,
     "last30": 34
    },
-   "brands": 25,
+   "brands": 26,
    "shops": {
     "total": 32,
     "with_handle": 25
@@ -1310,11 +1308,11 @@
    "lat": 35.8319,
    "lng": -78.641,
    "events": {
-    "all": 25,
-    "upcoming": 0,
+    "all": 26,
+    "upcoming": 1,
     "last30": 25
    },
-   "brands": 7,
+   "brands": 8,
    "shops": {
     "total": 38,
     "with_handle": 33
@@ -1499,11 +1497,11 @@
    "lat": 36.1279,
    "lng": -95.9023,
    "events": {
-    "all": 3,
+    "all": 2,
     "upcoming": 1,
-    "last30": 2
+    "last30": 1
    },
-   "brands": 3,
+   "brands": 2,
    "shops": {
     "total": 4,
     "with_handle": 3
@@ -1709,11 +1707,11 @@
    "lat": 28.4087,
    "lng": -81.2548,
    "events": {
-    "all": 27,
+    "all": 26,
     "upcoming": 1,
-    "last30": 26
+    "last30": 25
    },
-   "brands": 11,
+   "brands": 10,
    "shops": {
     "total": 15,
     "with_handle": 8
@@ -1835,8 +1833,8 @@
    "lat": 40.7242,
    "lng": -74.1726,
    "events": {
-    "all": 84,
-    "upcoming": 33,
+    "all": 83,
+    "upcoming": 32,
     "last30": 51
    },
    "brands": 23,
@@ -1961,8 +1959,8 @@
    "lat": 40.7114,
    "lng": -74.0648,
    "events": {
-    "all": 102,
-    "upcoming": 36,
+    "all": 101,
+    "upcoming": 35,
     "last30": 67
    },
    "brands": 30,
@@ -3263,11 +3261,11 @@
    "lat": 35.7813,
    "lng": -78.8234,
    "events": {
-    "all": 23,
-    "upcoming": 0,
+    "all": 24,
+    "upcoming": 1,
     "last30": 23
    },
-   "brands": 7,
+   "brands": 8,
    "shops": {
     "total": 39,
     "with_handle": 33
@@ -3935,8 +3933,8 @@
    "lat": 40.6664,
    "lng": -74.1935,
    "events": {
-    "all": 38,
-    "upcoming": 7,
+    "all": 37,
+    "upcoming": 6,
     "last30": 31
    },
    "brands": 15,
@@ -4649,11 +4647,11 @@
    "lat": 42.9849,
    "lng": -71.4441,
    "events": {
-    "all": 0,
-    "upcoming": 0,
+    "all": 1,
+    "upcoming": 1,
     "last30": 0
    },
-   "brands": 0,
+   "brands": 1,
    "shops": {
     "total": 5,
     "with_handle": 1
@@ -5279,11 +5277,11 @@
    "lat": 33.9315,
    "lng": -84.3689,
    "events": {
-    "all": 40,
-    "upcoming": 7,
+    "all": 42,
+    "upcoming": 9,
     "last30": 33
    },
-   "brands": 22,
+   "brands": 23,
    "shops": {
     "total": 49,
     "with_handle": 37
@@ -6056,11 +6054,11 @@
    "lat": 34.0395,
    "lng": -84.3509,
    "events": {
-    "all": 12,
-    "upcoming": 4,
+    "all": 14,
+    "upcoming": 6,
     "last30": 8
    },
-   "brands": 7,
+   "brands": 8,
    "shops": {
     "total": 29,
     "with_handle": 20
@@ -6203,8 +6201,8 @@
    "lat": 40.8621,
    "lng": -74.1604,
    "events": {
-    "all": 17,
-    "upcoming": 5,
+    "all": 16,
+    "upcoming": 4,
     "last30": 12
    },
    "brands": 12,
@@ -6875,11 +6873,11 @@
    "lat": 34.0327,
    "lng": -84.2038,
    "events": {
-    "all": 12,
-    "upcoming": 4,
+    "all": 14,
+    "upcoming": 6,
     "last30": 8
    },
-   "brands": 7,
+   "brands": 8,
    "shops": {
     "total": 33,
     "with_handle": 23
@@ -7442,11 +7440,11 @@
    "lat": 35.7256,
    "lng": -78.8799,
    "events": {
-    "all": 13,
-    "upcoming": 0,
+    "all": 14,
+    "upcoming": 1,
     "last30": 13
    },
-   "brands": 3,
+   "brands": 4,
    "shops": {
     "total": 25,
     "with_handle": 23
@@ -7652,8 +7650,8 @@
    "lat": 40.6625,
    "lng": -74.1102,
    "events": {
-    "all": 101,
-    "upcoming": 36,
+    "all": 100,
+    "upcoming": 35,
     "last30": 66
    },
    "brands": 29,
@@ -7904,8 +7902,8 @@
    "lat": 40.7651,
    "lng": -74.2117,
    "events": {
-    "all": 41,
-    "upcoming": 9,
+    "all": 40,
+    "upcoming": 8,
     "last30": 32
    },
    "brands": 16,
@@ -8051,8 +8049,8 @@
    "lat": 40.8576,
    "lng": -74.1291,
    "events": {
-    "all": 35,
-    "upcoming": 8,
+    "all": 34,
+    "upcoming": 7,
     "last30": 27
    },
    "brands": 16,
@@ -8429,8 +8427,8 @@
    "lat": 40.7674,
    "lng": -74.0323,
    "events": {
-    "all": 101,
-    "upcoming": 36,
+    "all": 100,
+    "upcoming": 35,
     "last30": 66
    },
    "brands": 30,
@@ -9395,8 +9393,8 @@
    "lat": 40.7453,
    "lng": -74.0279,
    "events": {
-    "all": 102,
-    "upcoming": 36,
+    "all": 101,
+    "upcoming": 35,
     "last30": 67
    },
    "brands": 30,
@@ -10865,11 +10863,11 @@
    "lat": 36.2872,
    "lng": -95.8354,
    "events": {
-    "all": 3,
+    "all": 2,
     "upcoming": 1,
-    "last30": 2
+    "last30": 1
    },
-   "brands": 3,
+   "brands": 2,
    "shops": {
     "total": 2,
     "with_handle": 2
@@ -12587,11 +12585,11 @@
    "lat": 42.852,
    "lng": -71.5199,
    "events": {
-    "all": 0,
-    "upcoming": 0,
+    "all": 1,
+    "upcoming": 1,
     "last30": 0
    },
-   "brands": 0,
+   "brands": 1,
    "shops": {
     "total": 4,
     "with_handle": 0
@@ -12881,11 +12879,11 @@
    "lat": 42.8798,
    "lng": -71.3923,
    "events": {
-    "all": 0,
-    "upcoming": 0,
+    "all": 1,
+    "upcoming": 1,
     "last30": 0
    },
-   "brands": 0,
+   "brands": 1,
    "shops": {
     "total": 4,
     "with_handle": 0
@@ -13385,11 +13383,11 @@
    "lat": 42.9356,
    "lng": -71.5369,
    "events": {
-    "all": 0,
-    "upcoming": 0,
+    "all": 1,
+    "upcoming": 1,
     "last30": 0
    },
-   "brands": 0,
+   "brands": 1,
    "shops": {
     "total": 4,
     "with_handle": 0
@@ -13973,11 +13971,11 @@
    "lat": 43.0192,
    "lng": -71.5554,
    "events": {
-    "all": 0,
-    "upcoming": 0,
+    "all": 1,
+    "upcoming": 1,
     "last30": 0
    },
-   "brands": 0,
+   "brands": 1,
    "shops": {
     "total": 3,
     "with_handle": 1

@@ -28,6 +28,15 @@ test("fix 2: the brand index holds the matcha brands, never hosts, venues or sho
   assert.deepEqual(wl.brandsNamed("amatosweetlovers club", BRANDS), []); // a whole token only
 });
 
+test("a brand named Matcha Pop is not named by the words \"Matcha Pop-Up\" (Autry Park's Sugar Bubs dates, 2026-12-24)", () => {
+  const brands = wl.matchaBrandIndex({ sources: [{ id: "matcha-pop-hawaii", brand: "Matcha Pop", instagram: "drinkmatchapop", kind: "popup" }] });
+  for (const t of ["Sugar Bubs Matcha Pop-Up", "Sugar Bubs Matcha Pop Up at Doko", "matcha pop-ups this month"]) assert.deepEqual(wl.brandsNamed(t, brands), [], t);
+  for (const t of ["Matcha Pop at Fighting Eel Manoa", "Matcha Pop pop-up at AMiDi", "matcha pop-up by Matcha Pop"]) assert.deepEqual(wl.brandsNamed(t, brands).map((b) => b.handle), ["drinkmatchapop"], t);
+  const host = { handle: "autrypark", name: "Autry Park", city: "Houston", state: "TX", address: "3737 Cogdell St", role: "host" };
+  const hi = hostItems(host, [{ source_url: "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-09/", text: "Sugar Bubs Matcha Pop-Up" }], { brands });
+  assert.deepEqual(hi.items.map((i) => i.who.brand), ["Sugar Bubs"]);
+});
+
 test("fix 2: Triangle and priority hosts get the full read; quiet shop candidates read every two weeks to pay for it", () => {
   const h = (o) => ({ handle: "h", role: "host", status: "watching", ...o });
   assert.equal(wl.graphHeavy(h({ priority: "triangle" }), NOW, "triangle"), true);

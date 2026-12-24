@@ -705,6 +705,7 @@ export function matchaBrandIndex({ accounts = [], sources = [], roster = [] } = 
   return [...by.values()].map((b) => ({ ...b, keys: [...b.keys] }));
 }
 // The known brands a text names: a handle as a whole token (with or without "@"), or a brand name as whole words. -> [{handle, name, how}].
+// A name that ends in "pop" is not named by the words "pop-up": "Sugar Bubs Matcha Pop-Up" is Sugar Bubs, not the Honolulu brand Matcha Pop.
 export function brandsNamed(text, brands = []) {
   const t = String(text || "").toLowerCase(), words = ` ${nameKeyOf(text)} `;
   const out = [];
@@ -712,7 +713,7 @@ export function brandsNamed(text, brands = []) {
     let how = null;
     for (const k of b.keys) {
       if (k === b.handle) { const re = new RegExp(`(?<![\\w.])@?${k.replace(/[.]/g, "\\.")}(?![\\w])`); if (re.test(t)) { how = "handle"; break; } }
-      else if (words.includes(` ${k} `)) { how = "name"; break; }
+      else if (words.includes(` ${k} `) && !(/\bpop$/.test(k) && !words.replace(new RegExp(` ${k} ups?(?= )`, "g"), " ").includes(` ${k} `))) { how = "name"; break; }
     }
     if (how) out.push({ handle: b.handle, name: b.name, how });
   }

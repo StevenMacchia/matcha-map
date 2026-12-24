@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-24T13:11:27.034Z",
+ "updated": "2026-12-24T16:30:15.841Z",
  "accounts": [
   {
    "handle": "_b",
@@ -9009,6 +9009,37 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "bakerysquarepgh",
+   "name": "Bakery Square",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://bakery-square.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://bakery-square.com/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "6425 Penn Ave, Pittsburgh, PA 15206",
+   "lat": 40.4399,
+   "lng": -79.9757
   },
   {
    "handle": "bakewithcha",
@@ -25044,6 +25075,37 @@
    "lng": -93.2777
   },
   {
+   "handle": "cheekwood",
+   "name": "Cheekwood",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Nashville",
+   "state": "TN",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://cheekwood.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://cheekwood.org/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "1200 Forrest Park Drive, Nashville, TN 37205",
+   "lat": 36.1718,
+   "lng": -86.785
+  },
+  {
    "handle": "chefdaniel.le",
    "name": "Daniel Le",
    "kind": "brand",
@@ -25322,6 +25384,37 @@
    "watch_status": "watching",
    "lat": 39.7619,
    "lng": -104.8811
+  },
+  {
+   "handle": "cherrystreetpier",
+   "name": "Cherry Street Pier",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "philadelphia",
+   "city": "Philadelphia",
+   "state": "PA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.cherrystreetpier.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.cherrystreetpier.com/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "121 N. Columbus Boulevard, Philadelphia, PA 19106",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "chesco",
@@ -32023,6 +32116,37 @@
    "lng": -95.3888
   },
   {
+   "handle": "creativealliancebaltimore",
+   "name": "Creative Alliance",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "baltimore",
+   "city": "Baltimore",
+   "state": "MD",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://creativealliance.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://creativealliance.org/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "3134 Eastern Ave, Baltimore, MD",
+   "lat": 39.3,
+   "lng": -76.6105
+  },
+  {
    "handle": "creativelylancaster",
    "name": "Creatively Lancaster",
    "kind": "host",
@@ -33052,6 +33176,36 @@
    "watch_status": "watching",
    "lat": 42.5441,
    "lng": -83.3822
+  },
+  {
+   "handle": "cummermuseum",
+   "name": "Cummer Museum",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Jacksonville",
+   "state": "FL",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.cummermuseum.org",
+   "channels": {
+    "ics": {
+     "url": "https://www.cummermuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 30.3369,
+   "lng": -81.6616
   },
   {
    "handle": "cupforcause",
@@ -39178,6 +39332,36 @@
    "address": "Robinson Park, 8th St and Central Ave, Albuquerque, NM"
   },
   {
+   "handle": "downtowngso",
+   "name": "Downtown Greensboro",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Greensboro",
+   "state": "NC",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://downtowngreensboro.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://downtowngreensboro.org/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 36.0949,
+   "lng": -79.8236
+  },
+  {
    "handle": "downtowngville",
    "name": "Downtown Greenville Partnership",
    "kind": "host",
@@ -44450,6 +44634,36 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "elpasomuseumofart",
+   "name": "El Paso Museum of Art",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "El Paso",
+   "state": "TX",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://epma.art",
+   "channels": {
+    "venue_page": {
+     "url": "https://epma.art/calendar",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 31.8478,
+   "lng": -106.4311
+  },
+  {
    "handle": "elsewhere.jst",
    "name": "ELSEWHERE",
    "kind": "venue",
@@ -47855,6 +48069,37 @@
    "checked_by_hand": "2026-12-05"
   },
   {
+   "handle": "fergusonsdowntown",
+   "name": "Fergusons Downtown",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Las Vegas",
+   "state": "NV",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.fergusonsdowntown.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.fergusonsdowntown.com/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "1028 Fremont St, Las Vegas, NV 89101",
+   "lat": 36.2335,
+   "lng": -115.264
+  },
+  {
    "handle": "ferrybuilding",
    "name": "Ferry Building Marketplace",
    "kind": "host",
@@ -50091,6 +50336,37 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "fortworthbotanicgarden",
+   "name": "Fort Worth Botanic Garden",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "dallas",
+   "city": "Fort Worth",
+   "state": "TX",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://fwbg.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://fwbg.org/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "3220 Botanic Garden Blvd, Fort Worth, TX 76107",
+   "lat": 32.782,
+   "lng": -97.3486
+  },
+  {
    "handle": "fortworthhasgoodmatcha",
    "name": "fortworthhasgoodmatcha",
    "kind": "brand",
@@ -50255,6 +50531,37 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "fpconservatory",
+   "name": "Franklin Park Conservatory",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Columbus",
+   "state": "OH",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.fpconservatory.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.fpconservatory.org/calendar/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "1777 E. Broad Street, Columbus, OH 43203",
+   "lat": 39.9839,
+   "lng": -82.9849
   },
   {
    "handle": "fralingerbakingcompany",
@@ -58812,6 +59119,36 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "heirloomfm",
+   "name": "Heirloom Farmers Markets",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Tucson",
+   "state": "AZ",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.heirloomfm.org",
+   "channels": {
+    "market_page": {
+     "url": "https://www.heirloomfm.org/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 32.153,
+   "lng": -110.8708
+  },
+  {
    "handle": "heirloomraleigh",
    "name": "Heirloom",
    "kind": "venue",
@@ -61806,6 +62143,36 @@
    "dropped_reason": "no matcha in last 25 posts"
   },
   {
+   "handle": "hotshopsartcenter",
+   "name": "Hot Shops Art Center",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Omaha",
+   "state": "NE",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://hotshopsartcenter.org",
+   "channels": {
+    "ics": {
+     "url": "https://hotshopsartcenter.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 41.2627,
+   "lng": -96.0535
+  },
+  {
    "handle": "hotspringsfarmersmarket",
    "name": "Hot Springs Farmers Market",
    "kind": "market",
@@ -64241,6 +64608,37 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "indyreadsorg",
+   "name": "Indy Reads",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Indianapolis",
+   "state": "IN",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.indyreads.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://indyreads.org/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "1066 Virginia Ave, Indianapolis, IN 46203",
+   "lat": 39.7767,
+   "lng": -86.1459
+  },
+  {
    "handle": "ines.nyc",
    "name": "Inès 🍷☕️",
    "kind": "venue",
@@ -65979,14 +66377,46 @@
    "source_id": null,
    "from": [
     "sweep",
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "Museum events page with dates, places and ICS; hosted a matcha pop-up on 2026-12-05.",
    "lat": 37.296,
    "lng": -121.8146,
    "checked_by_hand": "2026-12-24",
    "checked_note": "sweep --apply: quoted proof on https://jamsj.org/upcoming-events: \"Artist Meet & Greet w/ Judi Oyama, ft. matcha pop-up w/ chacha maimai\"",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "address": "535 North 5th Street, San Jose, CA"
+  },
+  {
+   "handle": "jamuseum",
+   "name": "Japanese American National Museum",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "los-angeles",
+   "city": "Los Angeles",
+   "state": "CA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.janm.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.janm.org/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 34.0194,
+   "lng": -118.4108
   },
   {
    "handle": "jandymay",
@@ -66628,6 +67058,36 @@
    ],
    "notes": "",
    "watch_status": "candidate"
+  },
+  {
+   "handle": "jcchawaii",
+   "name": "Japanese Cultural Center of Hawaii",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Honolulu",
+   "state": "HI",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.jcch.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.jcch.com/events?q=&category=&dateFilter=currentEvents&startDate=&endDate=today",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 21.3243,
+   "lng": -157.8476
   },
   {
    "handle": "jeddahstea",
@@ -70406,16 +70866,22 @@
      "url": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
      "from": "sweep",
      "last_checked": null
+    },
+    "ownsite": {
+     "url": "https://kettl.co/products.json?limit=250",
+     "from": "data/sources.json",
+     "last_checked": null
     }
    },
    "graph_readable": true,
-   "last_event_found": "2027-01-17",
-   "events_found": 6,
+   "last_event_found": "2027-01-22",
+   "events_found": 36,
    "status": "candidate",
-   "source_id": null,
+   "source_id": "kettl",
    "from": [
     "watchlist",
-    "sweep"
+    "sweep",
+    "sources"
    ],
    "notes": "sweep 2026-12-24: Two ticketed Los Feliz matcha classes; each product page lists its dates as variants.",
    "watch_status": "candidate",
@@ -74327,6 +74793,36 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "landmarkcenter",
+   "name": "Landmark Center",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "minneapolis",
+   "city": "St. Paul",
+   "state": "MN",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.landmarkcenter.org",
+   "channels": {
+    "ics": {
+     "url": "https://www.landmarkcenter.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 44.9489,
+   "lng": -93.1041
+  },
+  {
    "handle": "lanecountyfarmersmarket",
    "name": "Lane County Farmers Market",
    "kind": "market",
@@ -77662,7 +78158,8 @@
    "source_id": null,
    "from": [
     "sweep",
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "Shop with a dated pop-up calendar and ICS links; hosted a matcha takeover in October 2026.",
    "lat": 40.7769,
@@ -82794,6 +83291,36 @@
    "quiet_since": "2026-11-29",
    "lat": 40.8852,
    "lng": -74.0429
+  },
+  {
+   "handle": "markartsks",
+   "name": "Mark Arts",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Wichita",
+   "state": "KS",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://markartsks.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://markartsks.com/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 37.6906,
+   "lng": -97.3458
   },
   {
    "handle": "market",
@@ -90159,6 +90686,36 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "mesaartscenter",
+   "name": "Mesa Arts Center",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "phoenix",
+   "city": "Mesa",
+   "state": "AZ",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.mesaartscenter.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.mesaartscenter.com/calendar",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 33.4006,
+   "lng": -111.7165
+  },
+  {
    "handle": "metanoia_toolbox_sacred_wellness_space",
    "name": "metanoia_toolbox_sacred_wellness_space",
    "kind": "brand",
@@ -91292,6 +91849,37 @@
    "address": "211 N. Robinson Ave., Oklahoma City, OK 73102"
   },
   {
+   "handle": "midtowntampa",
+   "name": "Midtown Tampa",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "tampa",
+   "city": "Tampa",
+   "state": "FL",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://midtowntampa.com",
+   "channels": {
+    "ics": {
+     "url": "https://midtowntampa.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "3659 Midtown Drive, Tampa, FL 33607",
+   "lat": 27.9701,
+   "lng": -82.4797
+  },
+  {
    "handle": "mightybreadco",
    "name": "Mighty Bread Company",
    "kind": "venue",
@@ -91913,6 +92501,37 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "milwaukeeart",
+   "name": "Milwaukee Art Museum",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Milwaukee",
+   "state": "WI",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://mam.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://mam.org/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "700 N. Art Museum Dr, Milwaukee, WI 53202",
+   "lat": 43.0633,
+   "lng": -87.9667
   },
   {
    "handle": "milwaukeemakersmarket",
@@ -94020,6 +94639,37 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "molaa.art",
+   "name": "Museum of Latin American Art",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "los-angeles",
+   "city": "Long Beach",
+   "state": "CA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://molaa.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://molaa.org/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "628 Alamitos Avenue, Long Beach, CA 90802",
+   "lat": 33.7808,
+   "lng": -118.1682
   },
   {
    "handle": "molly_garcia",
@@ -99593,6 +100243,37 @@
    "dropped_reason": "no matcha in last 25 posts"
   },
   {
+   "handle": "nodabrewing",
+   "name": "NoDa Brewing",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "charlotte",
+   "city": "Charlotte",
+   "state": "NC",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://nodabrewing.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.nodabrewing.com/all-events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "150 W 32nd St, Charlotte, NC 28206",
+   "lat": 35.209,
+   "lng": -80.831
+  },
+  {
    "handle": "noga",
    "name": "noga",
    "kind": "brand",
@@ -100358,6 +101039,36 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 25 posts"
+  },
+  {
+   "handle": "northunionfarmersmarket",
+   "name": "North Union Farmers Market",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Cleveland",
+   "state": "OH",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.northunionfarmersmarket.org",
+   "channels": {
+    "market_page": {
+     "url": "https://www.northunionfarmersmarket.org/events-2-1",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 41.4785,
+   "lng": -81.6794
   },
   {
    "handle": "northvillageartsdistrictcomo",
@@ -102567,6 +103278,37 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "ogdenmuseum",
+   "name": "Ogden Museum",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "New Orleans",
+   "state": "LA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://ogdenmuseum.org",
+   "channels": {
+    "ics": {
+     "url": "https://ogdenmuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "925 Camp St, New Orleans, LA 70130",
+   "lat": 30.0534,
+   "lng": -89.9345
   },
   {
    "handle": "ogfarmersmarket06870",
@@ -106667,6 +107409,36 @@
    "address": "1400 Park St, Hartford, CT 06106"
   },
   {
+   "handle": "parlorokc",
+   "name": "Parlor OKC",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Oklahoma City",
+   "state": "OK",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://parlorokc.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://parlorokc.com/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 35.4671,
+   "lng": -97.5137
+  },
+  {
    "handle": "partea.nyc",
    "name": "PARTEA NYC - CLAWCADE, GACHAPON, TCG, SNACKS & BOBA 🕹️🧋",
    "kind": "brand",
@@ -107891,6 +108663,36 @@
    "lat": 41.9675,
    "lng": -71.4206,
    "address": "2920 Diamond Hill Road, Cumberland, RI 02864"
+  },
+  {
+   "handle": "philafleamarkets",
+   "name": "Philadelphia Flea Markets",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "philadelphia",
+   "city": "Philadelphia",
+   "state": "PA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://philafleamarkets.org",
+   "channels": {
+    "ics": {
+     "url": "https://philafleamarkets.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "philaholidays",
@@ -116039,6 +116841,37 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "rhinegeist",
+   "name": "Rhinegeist",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Cincinnati",
+   "state": "OH",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://rhinegeist.com",
+   "channels": {
+    "ics": {
+     "url": "https://rhinegeist.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "1910 Elm Street, Cincinnati, OH 45202",
+   "lat": 39.1402,
+   "lng": -84.5058
+  },
+  {
    "handle": "rhythmn_motion",
    "name": "RHYTHM IN-MOTION",
    "kind": "brand",
@@ -116855,6 +117688,11 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-21T18:36:06.617Z",
      "last_status": "ok, 4 pages, 0 dated lines"
+    },
+    "ics": {
+     "url": "https://riversideartmuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -121543,6 +122381,36 @@
    ],
    "notes": "",
    "watch_status": "candidate"
+  },
+  {
+   "handle": "sccpgh",
+   "name": "Contemporary Craft",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Pittsburgh",
+   "state": "PA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://contemporarycraft.org",
+   "channels": {
+    "ics": {
+     "url": "https://contemporarycraft.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 40.4399,
+   "lng": -79.9757
   },
   {
    "handle": "schackartcenter",
@@ -128277,6 +129145,36 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "speedartmuseum",
+   "name": "Speed Art Museum",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Louisville",
+   "state": "KY",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.speedmuseum.org",
+   "channels": {
+    "ics": {
+     "url": "https://www.speedmuseum.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 38.1654,
+   "lng": -85.6474
+  },
+  {
    "handle": "spenardfarmersmarket",
    "name": "Spenard Farmers’ Market",
    "kind": "market",
@@ -131020,6 +131918,36 @@
    "lng": -117.9297
   },
   {
+   "handle": "summerlin",
+   "name": "Downtown Summerlin",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Las Vegas",
+   "state": "NV",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://summerlin.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://summerlin.com/experience/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 36.2335,
+   "lng": -115.264
+  },
+  {
    "handle": "summervilledream",
    "name": "Summerville Dream",
    "kind": "host",
@@ -131165,6 +132093,36 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "sundancesquare",
+   "name": "Sundance Square",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "dallas",
+   "city": "Fort Worth",
+   "state": "TX",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://sundancesquare.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://sundancesquare.com/events/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 32.782,
+   "lng": -97.3486
   },
   {
    "handle": "sundaybrunchfarmersmarket",
@@ -133288,6 +134246,36 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "tampabaymarket",
+   "name": "Tampa Bay Markets",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "tampa",
+   "city": "Tampa",
+   "state": "FL",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.tampabaymarkets.com",
+   "channels": {
+    "market_page": {
+     "url": "https://www.tampabaymarkets.com/market-and-events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 27.9701,
+   "lng": -82.4797
   },
   {
    "handle": "tampaiman",
@@ -138220,6 +139208,37 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "thebmoa",
+   "name": "Bakersfield Museum of Art",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Bakersfield",
+   "state": "CA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.bmoa.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.bmoa.org/events",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "1930 R St, Bakersfield, CA 93301",
+   "lat": 35.3532,
+   "lng": -119.0379
+  },
+  {
    "handle": "thebodycureco",
    "name": "Plant Based Body Care For Your Unique Skin  🌱",
    "kind": "brand",
@@ -139346,8 +140365,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2027-01-18",
-   "events_found": 11,
+   "last_event_found": "2027-02-05",
+   "events_found": 20,
    "status": "active",
    "source_id": "hami-cafe",
    "from": [
@@ -140419,7 +141438,8 @@
    "source_id": null,
    "from": [
     "sweep",
-    "watchlist"
+    "watchlist",
+    "hosts"
    ],
    "notes": "Hosted Studio 8 Matcha and Middle Child Matcha in 2026; dated events page with ICS links.",
    "lat": 33.5722,
@@ -141691,6 +142711,67 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "thevanakendistrict",
+   "name": "Van Aken District",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Cleveland",
+   "state": "OH",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.thevanakendistrict.com",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.thevanakendistrict.com/events-at-the-district",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "address": "20021 Walker Rd, Shaker Heights, OH",
+   "lat": 41.4785,
+   "lng": -81.6794
+  },
+  {
+   "handle": "thevibecreativedistrict",
+   "name": "ViBe Creative District",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Virginia Beach",
+   "state": "VA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://vibecreativedistrict.org",
+   "channels": {
+    "ics": {
+     "url": "https://vibecreativedistrict.org/?post_type=tribe_events&ical=1&eventDisplay=list",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 36.7795,
+   "lng": -76.0291
   },
   {
    "handle": "thevisbar",
@@ -146059,7 +147140,7 @@
     }
    },
    "graph_readable": false,
-   "last_event_found": "2026-12-19",
+   "last_event_found": "2026-12-26",
    "events_found": 5,
    "status": "active",
    "source_id": "uma-matcha-fl",
@@ -146799,6 +147880,36 @@
    ],
    "notes": "",
    "watch_status": "candidate"
+  },
+  {
+   "handle": "universitycity",
+   "name": "University City District",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "philadelphia",
+   "city": "Philadelphia",
+   "state": "PA",
+   "how_found": "hand",
+   "found_on": "2026-12-24",
+   "found_from": "https://www.universitycity.org",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.universitycity.org/calendar/",
+     "from": "data/hosts.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "hosts"
+   ],
+   "notes": "",
+   "lat": 40.0094,
+   "lng": -75.1333
   },
   {
    "handle": "unlabeled.coffee",
@@ -155391,13 +156502,13 @@
   "philadelphia": {
    "active": 14,
    "quiet": 11,
-   "candidate": 6,
+   "candidate": 9,
    "unreadable": 2
   },
   "other": {
    "quiet": 185,
    "active": 538,
-   "candidate": 46,
+   "candidate": 69,
    "unreadable": 41,
    "dropped": 17
   },
@@ -155417,6 +156528,7 @@
   "baltimore": {
    "unreadable": 1,
    "active": 7,
+   "candidate": 1,
    "quiet": 2
   },
   "dallas": {
@@ -155424,7 +156536,7 @@
    "dropped": 3,
    "quiet": 17,
    "unreadable": 7,
-   "candidate": 5
+   "candidate": 7
   },
   "denver": {
    "active": 20,
@@ -155445,7 +156557,7 @@
    "active": 23,
    "quiet": 65,
    "dropped": 2,
-   "candidate": 10,
+   "candidate": 12,
    "unreadable": 10
   },
   "houston": {
@@ -155469,14 +156581,14 @@
   },
   "phoenix": {
    "quiet": 13,
-   "candidate": 5,
+   "candidate": 6,
    "active": 19,
    "unreadable": 2
   },
   "tampa": {
    "active": 13,
    "dropped": 3,
-   "candidate": 1,
+   "candidate": 3,
    "quiet": 6,
    "unreadable": 1
   },
@@ -155491,7 +156603,7 @@
    "quiet": 5,
    "active": 15,
    "unreadable": 2,
-   "candidate": 3,
+   "candidate": 4,
    "dropped": 1
   },
   "minneapolis": {
@@ -155499,7 +156611,7 @@
    "dropped": 1,
    "unreadable": 3,
    "quiet": 8,
-   "candidate": 1
+   "candidate": 2
   },
   "seattle": {
    "quiet": 20,
