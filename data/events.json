@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T12:23:31.624Z",
+  "generated": "2026-12-24T12:53:35.455Z",
   "events": [
     {
       "id": "98c690d47b86",
@@ -66351,7 +66351,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "past",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-03T18:38:17.256Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -67650,88 +67650,6 @@
       "validated": true
     },
     {
-      "id": "bd9b5a78da25",
-      "brand": "Tea Loft",
-      "source_id": "tea-loft",
-      "kind": "cafe",
-      "category": "matcha",
-      "handle": "tealoftshop",
-      "source_url": "https://www.instagram.com/p/Dg5hU97zSdH/",
-      "title": "Tea Loft pop-up at Tea Loft",
-      "start": "2026-12-24T03:00:00-08:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "Tea Loft",
-      "address": "4214 N Mississippi Ave",
-      "city": "Portland",
-      "state": "OR",
-      "country": "US",
-      "zip": null,
-      "lat": 45.55415,
-      "lng": -122.675364,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "likely",
-      "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
-      "first_seen": "2026-12-13T18:44:08.942Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958126586_17954705295355385_8075982996723805073_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fc2AFy1NA1QQ7kNvwGmpu4X&_nc_oc=Ado8ZN6cE-xP1c6SJs3hIDdOiDOkNqJBzdZ1Ne8juJAibHO9zb1NzTHMt9UcApw4VA4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=kdhwiVqoVMf8_mfpMb5Wig&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUy9cCZQpu4W7db5tp6H8k4wM0DpAm7oAGKd8mLRG_hmQ&oe=6B316875",
-        "local": null,
-        "credit": "@tealoftshop",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958126586_17954705295355385_8075982996723805073_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fc2AFy1NA1QQ7kNvwGmpu4X&_nc_oc=Ado8ZN6cE-xP1c6SJs3hIDdOiDOkNqJBzdZ1Ne8juJAibHO9zb1NzTHMt9UcApw4VA4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=kdhwiVqoVMf8_mfpMb5Wig&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUy9cCZQpu4W7db5tp6H8k4wM0DpAm7oAGKd8mLRG_hmQ&oe=6B316875",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/Dg5hU97zSdH/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "tea loft",
-        "shop local sip slow matcha",
-        "vanilla cloud",
-        "earl grey matcha",
-        "black sesame cloud matcha",
-        "brown sugar boba brulee",
-        "the gift of tea loft"
-      ],
-      "price": null,
-      "description": "12 Days of Christmas at Tea Loft",
-      "links": {
-        "website": "https://tealoftshop.com",
-        "instagram": "https://www.instagram.com/tealoftshop/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/Dg5hU97zSdH/"
-      ],
-      "series": null,
-      "source_text": "Christmas at Tea Loft 🎄✨ Celebrate the holidays with 12 days of exclusive offers, matcha favorites, and cozy seasonal sips. Save this post, bring a friend & share a little holiday joy. 🗓️ December 13–24 📍 4214 N Mississippi Ave, Portland #TeaLoft #SipSlow #PortlandMatcha #PDXEats #shoplocalpdx",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "flyer",
-        "place": "address",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "DEC 18 - FRI 5 DEC 24 - THU",
-          "DEC 15 TUE 3A R DEC 21 - MON"
-        ]
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
       "id": "26b4ffde9440",
       "brand": "Minimo Matcha",
       "source_id": "minimomatcha",
@@ -67756,7 +67674,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T19:49:03.453Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-14T06:49:02.218Z",
       "extracted_by": "rule",
       "via": "graph",
@@ -67774,8 +67692,8 @@
         "other": null
       },
       "menu": [],
-      "price": null,
-      "description": "Holiday hours, same matcha obsession.",
+      "price": "from $6",
+      "description": "9 days of deals. Consider it our little Christmas gift to you. (must mention deals)",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/minimomatcha/",
@@ -67784,7 +67702,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/DhPRNtZR5wj/"
+        "https://www.instagram.com/p/DhPRNtZR5wj/",
+        "https://www.instagram.com/p/Dg50qyiSJQg/"
       ],
       "series": null,
       "source_text": "🎀🍵 Ending the year caffeinated & entering 2027 in our matcha era. Save our holiday hours and plan your mínimo fix accordingly! 📍 508 West Ave, Austin, TX #MinimoMatcha #HolidayHours #AustinMatcha #AustinCoffee #MatchaLovers dec 24 9AM - 2PM dec 26 10 AM - 4 PM dec 31 9 AM - 3PM 10 AM -3 PM",
@@ -67908,7 +67827,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T06:49:03.688Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-11-23T06:33:16.113Z",
       "extracted_by": "manual",
       "via": "manual",
@@ -68259,7 +68178,7 @@
       "source_id": "journeytothedumpling",
       "kind": "venue",
       "category": "matcha",
-      "handle": null,
+      "handle": "journeytothedumpling",
       "source_url": "https://ma.to/event/motiv-christmas-eve-pop-up-24-dec-2026-1",
       "title": "Motiv Christmas Eve Pop-Up",
       "start": "2026-12-24T09:00:00-08:00",
@@ -68278,7 +68197,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-19T21:54:23.918Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -68302,7 +68221,7 @@
         "complimentary hojicha latte"
       ],
       "price": "from $8",
-      "description": "Motiv's final pop-up of 2026 takes place on Christmas Eve at Journey to the Dumpling in Elk Grove.",
+      "description": "Motiv's final pop-up of 2026 takes place on Christmas Eve at Journey to the Dumpling in Elk Grove, from 9 AM to 1 PM. Buying any three matcha drinks includes a complimentary hojicha latte.",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/journeytothedumpling/",
@@ -68311,7 +68230,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/motiv-christmas-eve-pop-up-24-dec-2026-1"
+        "https://ma.to/event/motiv-christmas-eve-pop-up-24-dec-2026-1",
+        "https://ma.to/event/motiv-christmas-eve-pop-up-24-dec-2026"
       ],
       "series": null,
       "source_text": null,
@@ -68319,86 +68239,6 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/motiv-christmas-eve-pop-up-24-dec-2026-1",
       "validated": true
-    },
-    {
-      "id": "5caa07ad2c0d",
-      "brand": "Prosperitea",
-      "source_id": "prosperitea-sd",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "prosperitea.sd",
-      "source_url": "https://www.instagram.com/p/DhMDz13GPd-/",
-      "title": "Prosperitea pop-up",
-      "start": "2026-12-24T10:00:00-08:00",
-      "end": "2026-12-24T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "San Diego",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 32.815,
-      "lng": -117.1356,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T14:49:03.390Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-        "local": null,
-        "credit": "@prosperitea.sd",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhMDz13GPd-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "all drinks served iced",
-        "hojicha",
-        "latte",
-        "banana",
-        "milk tea",
-        "strawberry"
-      ],
-      "price": null,
-      "description": "Merry Christmas & Happy Holidays!!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/prosperitea.sd/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhMDz13GPd-/"
-      ],
-      "series": null,
-      "source_text": "Merry Christmas & Happy Holidays!! 🎄❄️ We will only be open Monday and Wednesday this week, so be sure to swing by to try the first drop of our new Tangerine Creamsicle flavor!! 🍊🍦 10am-2pm 8am-2pm 12/21-27",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "flyer",
-        "time": "flyer",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "12/21-27"
-        ]
-      },
-      "signal": null,
-      "validated": false
     },
     {
       "id": "8419db56ee36",
@@ -69105,86 +68945,6 @@
       "validated": true
     },
     {
-      "id": "b1cd56e05e69",
-      "brand": "Prosperitea",
-      "source_id": "prosperitea-sd",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "prosperitea.sd",
-      "source_url": "https://www.instagram.com/p/DhMDz13GPd-/",
-      "title": "Prosperitea pop-up",
-      "start": "2026-12-25T10:00:00-08:00",
-      "end": "2026-12-25T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "San Diego",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 32.815,
-      "lng": -117.1356,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T14:49:03.390Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-        "local": null,
-        "credit": "@prosperitea.sd",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhMDz13GPd-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "all drinks served iced",
-        "hojicha",
-        "latte",
-        "banana",
-        "milk tea",
-        "strawberry"
-      ],
-      "price": null,
-      "description": "Merry Christmas & Happy Holidays!!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/prosperitea.sd/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhMDz13GPd-/"
-      ],
-      "series": null,
-      "source_text": "Merry Christmas & Happy Holidays!! 🎄❄️ We will only be open Monday and Wednesday this week, so be sure to swing by to try the first drop of our new Tangerine Creamsicle flavor!! 🍊🍦 10am-2pm 8am-2pm 12/21-27",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "flyer",
-        "time": "flyer",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "12/21-27"
-        ]
-      },
-      "signal": null,
-      "validated": false
-    },
-    {
       "id": "a110771eb8cd",
       "brand": "Saintcha Matcha",
       "source_id": "saintcha-matcha",
@@ -69287,7 +69047,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-20T18:00:04.498Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -69736,7 +69496,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "eventbrite",
@@ -69837,81 +69597,6 @@
       "validated": true
     },
     {
-      "id": "6b6a2f716423",
-      "brand": "Cafe Revy",
-      "source_id": "cafe-revy",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "caferevy",
-      "source_url": "https://www.instagram.com/p/DhORKbUScrL/",
-      "title": "Cafe Revy pop-up",
-      "start": "2026-12-26T02:00:00-08:00",
-      "end": "2026-12-26T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Seattle",
-      "state": "WA",
-      "country": "US",
-      "zip": null,
-      "lat": 47.6193,
-      "lng": -122.3515,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-22T01:49:03.555Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/960661619_17958930747324134_9026123111793572560_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Hy1KGfoUTRIQ7kNvwHqUGD_&_nc_oc=AdqMgAv5RtaSu-cb4mWYB4m4aiXNFwaYIVScP5aT5Z-zteRAo3lgOJix7MTPvgDZyq8&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=frTvAWVl73lPGGUNST2-CQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUWXrN4w5r8XYd0iPMqkoZFdbkgIW5G9br4wv8JbwB7JA&oe=6B3259A3",
-        "local": null,
-        "credit": "@caferevy",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/960661619_17958930747324134_9026123111793572560_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Hy1KGfoUTRIQ7kNvwHqUGD_&_nc_oc=AdqMgAv5RtaSu-cb4mWYB4m4aiXNFwaYIVScP5aT5Z-zteRAo3lgOJix7MTPvgDZyq8&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=frTvAWVl73lPGGUNST2-CQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUWXrN4w5r8XYd0iPMqkoZFdbkgIW5G9br4wv8JbwB7JA&oe=6B3259A3",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhORKbUScrL/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "pastry"
-      ],
-      "price": null,
-      "description": "holiday hours at cafe revy",
-      "links": {
-        "website": "https://caferevy.com",
-        "instagram": "https://www.instagram.com/caferevy/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhORKbUScrL/"
-      ],
-      "series": null,
-      "source_text": "holiday hours at cafe revy a little holiday psa: from december 26th through january 4th, we will not have pastries available (unless we find a solution) as the bakery we partner with will be taking a well-deserved holiday break. thank you for understanding & happy holidays!",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "flyer",
-        "place": "home",
-        "brand": "posting account"
-      },
-      "flyer": {
-        "rows": [
-          "oA january 1: 2am -2pm"
-        ]
-      },
-      "signal": null,
-      "validated": false
-    },
-    {
       "id": "0619b8057989",
       "brand": "Pgcounty",
       "source_id": "hashtag:pgcounty",
@@ -69980,7 +69665,7 @@
       "category": "coffee",
       "handle": "caribeandco",
       "source_url": "https://www.instagram.com/p/DhTOTIVxzN2/",
-      "title": "Caribe & Co. pop-up at SoWa Christmas Market",
+      "title": "Caribe & Co. pop-up cafe at SoWa Christmas Market",
       "start": "2026-12-26T10:00:00-05:00",
       "end": "2026-12-26T16:00:00-05:00",
       "tz": "America/New_York",
@@ -69995,9 +69680,9 @@
       "lng": -71.066017,
       "geocode_source": "nominatim",
       "approx": false,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T06:49:03.688Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "rule",
       "via": "graph",
@@ -70017,19 +69702,24 @@
       "menu": [
         "kremas matcha",
         "chocolate rum cream",
-        "cold brew"
+        "cold brew",
+        "cornmeal porridge matcha latte",
+        "carrot punch matcha (cold brew or matcha"
       ],
       "price": null,
-      "description": "This is our LAST WEEKEND at the sowaboston Christmas market!",
+      "description": "A Caribbean-inspired pop-up cafe inside the SoWa Christmas Market, serving cornmeal porridge matcha lattes and a carrot punch that can be made with matcha all holiday season.",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/caribeandco/",
         "tiktok": "https://www.tiktok.com/@caribeandco"
       },
-      "hours": null,
+      "hours": "Sat 10am-10pm",
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/DhTOTIVxzN2/"
+        "https://www.instagram.com/p/DhTOTIVxzN2/",
+        "https://www.instagram.com/p/Df7bmg1IZ3O",
+        "https://www.instagram.com/reel/DfXsGL-C_vU",
+        "https://www.sowaboston.com/sowa-christmas-market/"
       ],
       "series": null,
       "source_text": "This is our LAST WEEKEND at the sowaboston Christmas market! Stop by the booth Christmas Eve from 10 AM to 4 PM and normal hours on Saturday and Sunday for your last-minute holiday shopping & of course a specialty drink 🛍️ #cafe #coffee #coffeesyrup #christmasmarket #christmas",
@@ -70190,76 +69880,6 @@
       "validated": true
     },
     {
-      "id": "0408669e1175",
-      "brand": "Shōgun Matcha",
-      "source_id": "hashtag:sh-gun-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": null,
-      "source_url": "https://www.instagram.com/p/DhS79DtnQpG/",
-      "title": "Shōgun Matcha pop-up",
-      "start": "2026-12-26T11:00:00-05:00",
-      "end": "2026-12-26T14:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Chamblee",
-      "state": "GA",
-      "country": "US",
-      "zip": null,
-      "lat": 33.8811,
-      "lng": -84.3017,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T15:49:03.186Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958295437_17948720403390798_2386790076910640848_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=q4j69vCGXA8Q7kNvwEIEqpO&_nc_oc=AdotLQ_DY402WL2mELmJc4jDP46UcPftIOOzyTet5pGbyGaFUet6L7RCmCQzu34-8X4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=_VJqx6D87qaEGbdpNN295g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWSc07vbJzPNKC2WhPXO4s_scNI8CWmKkUmC9NeHSsLZQ&oe=6B3252DB",
-        "local": null,
-        "credit": "instagram.com",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958295437_17948720403390798_2386790076910640848_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=q4j69vCGXA8Q7kNvwEIEqpO&_nc_oc=AdotLQ_DY402WL2mELmJc4jDP46UcPftIOOzyTet5pGbyGaFUet6L7RCmCQzu34-8X4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=_VJqx6D87qaEGbdpNN295g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWSc07vbJzPNKC2WhPXO4s_scNI8CWmKkUmC9NeHSsLZQ&oe=6B3252DB",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhS79DtnQpG/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "black sesame"
-      ],
-      "price": null,
-      "description": "ONE LAST WHISK BEFORE WE CALL IT A YEAR!",
-      "links": {
-        "website": null,
-        "instagram": null,
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhS79DtnQpG/"
-      ],
-      "series": null,
-      "source_text": "figure it out. Limited quantities. This weekend only. All Matcha tins are on sale throughout our shops! THE FINAL WEEKEND OF 2026 📍 Saturday, December 26 Poke House, Buckhead | 11 AM – 2 PM Free Validated Parking At Terminus 100 Garage 📍 Sunday, December 27 Momoko Mart | 11 AM – 2 PM 5389G New",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "city-state",
-        "owner": "hashtag sighting"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
       "id": "4a6f359f9b8a",
       "brand": "Minimo Matcha",
       "source_id": "minimomatcha",
@@ -70399,79 +70019,6 @@
       "validated": true
     },
     {
-      "id": "62758ff02009",
-      "brand": "Indyclover Plano",
-      "source_id": "hashtag:indyclover-plano",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "indyclover_plano",
-      "source_url": "https://www.instagram.com/p/DhNv6yCOV9H/",
-      "title": "Indyclover Plano matcha pop-up",
-      "start": "2026-12-26T10:00:00-06:00",
-      "end": "2026-12-26T14:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Dallas",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 32.7933,
-      "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-22T09:49:03.441Z",
-      "first_seen": "2026-12-21T15:49:02.048Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958525782_17921450451506977_7828541892470726234_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tPTWGmuZFi4Q7kNvwHYz-Cb&_nc_oc=AdrXIs1q-n6pueczby7y_3mZdd3i41ALO5pQRZiKS5BrQdcoBptMrV6jM9cjS30YnKw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=6347bWoKJcYHQOeD0nOx2A&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWrYFYmooXjLmRlXkdTcfgKF2sM8EpE4Z7HbLdHQrHDDg&oe=6B300014",
-        "local": null,
-        "credit": "@indyclover_plano",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958525782_17921450451506977_7828541892470726234_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tPTWGmuZFi4Q7kNvwHYz-Cb&_nc_oc=AdrXIs1q-n6pueczby7y_3mZdd3i41ALO5pQRZiKS5BrQdcoBptMrV6jM9cjS30YnKw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=6347bWoKJcYHQOeD0nOx2A&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWrYFYmooXjLmRlXkdTcfgKF2sM8EpE4Z7HbLdHQrHDDg&oe=6B300014",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhNv6yCOV9H/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "classic matcha latte",
-        "earl grey matcha",
-        "birthday cake matcha",
-        "horchata matcha"
-      ],
-      "price": null,
-      "description": "Pop-up Menu for this Saturday 12/26",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/indyclover_plano/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhNv6yCOV9H/"
-      ],
-      "series": null,
-      "source_text": "Pop-up Menu for this Saturday 12/26 💙 Come Spend your Christmas Money!!! 🛍️indyclover_plano ☆Capricorn Cafe Pop-Up ☆Where: indyclover_plano ☆When: Sat 12/26 from 10am-2pm #matchapopup #dfwmatcha #planotx #dfwevents",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "tag",
-        "owner": "hashtag sighting"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
       "id": "973a53c46d45",
       "brand": "Love’s Club",
       "source_id": "lovesclubnyc",
@@ -70496,7 +70043,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-20T18:00:04.498Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -70531,6 +70078,135 @@
       "signal": "text",
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/japanese-matcha-meditation-26-dec-2026",
+      "validated": true
+    },
+    {
+      "id": "a175f760b4a1",
+      "brand": "Shōgun Matcha",
+      "source_id": "hashtag:sh-gun-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.instagram.com/p/DhS79DtnQpG/",
+      "title": "Shōgun Matcha pop-up at Poke House, Buckhead",
+      "start": "2026-12-26T11:00:00-05:00",
+      "end": "2026-12-26T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Poke House",
+      "address": "3280 Peachtree Rd NE",
+      "city": "Atlanta",
+      "state": "GA",
+      "country": "US",
+      "zip": "30305",
+      "lat": 33.842633,
+      "lng": -84.372833,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T12:53:35.455Z",
+      "first_seen": "2026-12-23T15:49:03.186Z",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "image": {
+        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958295437_17948720403390798_2386790076910640848_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=q4j69vCGXA8Q7kNvwEIEqpO&_nc_oc=AdotLQ_DY402WL2mELmJc4jDP46UcPftIOOzyTet5pGbyGaFUet6L7RCmCQzu34-8X4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=_VJqx6D87qaEGbdpNN295g&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWSc07vbJzPNKC2WhPXO4s_scNI8CWmKkUmC9NeHSsLZQ&oe=6B3252DB",
+        "local": null,
+        "credit": "instagram.com",
+        "width": null,
+        "height": null
+      },
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958295437_17948720403390798_2386790076910640848_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=q4j69vCGXA8Q7kNvwEIEqpO&_nc_oc=AdotLQ_DY402WL2mELmJc4jDP46UcPftIOOzyTet5pGbyGaFUet6L7RCmCQzu34-8X4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=VsV8bfWbtkZ0Tp91yn1HWA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUXjRphTgP0JDum-Sel-jNaZ-xgemkJhxykx2P2-d6GyQ&oe=6B321A9B",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhS79DtnQpG/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "black sesame"
+      ],
+      "price": null,
+      "description": "ONE LAST WHISK BEFORE WE CALL IT A YEAR!",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.instagram.com/p/DhS79DtnQpG/",
+        "https://whatnow.com/?p=265751"
+      ],
+      "series": null,
+      "source_text": "figure it out. Limited quantities. This weekend only. All Matcha tins are on sale throughout our shops! THE FINAL WEEKEND OF 2026 📍 Saturday, December 26 Poke House, Buckhead | 11 AM – 2 PM Free Validated Parking At Terminus 100 Garage 📍 Sunday, December 27 Momoko Mart | 11 AM – 2 PM 5389G New",
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhS79DtnQpG/",
+      "validated_quote": "Saturday, December 26 Poke House, Buckhead | 11 AM – 2 PM",
+      "validated": true
+    },
+    {
+      "id": "bb2951d3db7d",
+      "brand": "Capricorn Cafe",
+      "source_id": "review:capricorn-cafe",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.instagram.com/p/DhNv6yCOV9H/",
+      "title": "Capricorn Cafe pop-up at Indy Clover",
+      "start": "2026-12-26T10:00:00-06:00",
+      "end": "2026-12-26T14:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Indy Clover",
+      "address": "1941 Preston Rd Ste 1008",
+      "city": "Plano",
+      "state": "TX",
+      "country": "US",
+      "zip": "75093",
+      "lat": 33.025073,
+      "lng": -96.797465,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T12:53:35.455Z",
+      "first_seen": "2026-12-24T12:53:35.455Z",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "image": null,
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958525782_17921450451506977_7828541892470726234_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tPTWGmuZFi4Q7kNvwHYz-Cb&_nc_oc=AdrXIs1q-n6pueczby7y_3mZdd3i41ALO5pQRZiKS5BrQdcoBptMrV6jM9cjS30YnKw&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=iLIIE2MaV9q252dtzQh38w&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWJgRLieAwRG-WX57P1l17v9ZtZjDNyf6wK4QAIJS1bdQ&oe=6B2F5754",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhNv6yCOV9H/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "classic matcha latte",
+        "earl grey matcha",
+        "birthday cake matcha",
+        "horchata matcha"
+      ],
+      "price": null,
+      "description": "Pop-up Menu for this Saturday 12/26",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.instagram.com/p/DhNv6yCOV9H/",
+        "https://indyclover.com/"
+      ],
+      "series": null,
+      "source_text": "Pop-up Menu for this Saturday 12/26 💙 Come Spend your Christmas Money!!! 🛍️indyclover_plano ☆Capricorn Cafe Pop-Up ☆Where: indyclover_plano ☆When: Sat 12/26 from 10am-2pm #matchapopup #dfwmatcha #planotx #dfwevents",
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhNv6yCOV9H/",
+      "validated_quote": "Where: indyclover_plano When: Sat 12/26 from 10am-2pm",
       "validated": true
     },
     {
@@ -71007,7 +70683,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T19:49:03.453Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:32:34.565Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -71048,86 +70724,6 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/holiday-weekend-pop-up-26-dec-2026",
       "validated": true
-    },
-    {
-      "id": "7d0b271d0d74",
-      "brand": "Prosperitea",
-      "source_id": "prosperitea-sd",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "prosperitea.sd",
-      "source_url": "https://www.instagram.com/p/DhMDz13GPd-/",
-      "title": "Prosperitea pop-up",
-      "start": "2026-12-26T10:00:00-08:00",
-      "end": "2026-12-26T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "San Diego",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 32.815,
-      "lng": -117.1356,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T14:49:03.390Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-        "local": null,
-        "credit": "@prosperitea.sd",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhMDz13GPd-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "all drinks served iced",
-        "hojicha",
-        "latte",
-        "banana",
-        "milk tea",
-        "strawberry"
-      ],
-      "price": null,
-      "description": "Merry Christmas & Happy Holidays!!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/prosperitea.sd/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhMDz13GPd-/"
-      ],
-      "series": null,
-      "source_text": "Merry Christmas & Happy Holidays!! 🎄❄️ We will only be open Monday and Wednesday this week, so be sure to swing by to try the first drop of our new Tangerine Creamsicle flavor!! 🍊🍦 10am-2pm 8am-2pm 12/21-27",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "flyer",
-        "time": "flyer",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "12/21-27"
-        ]
-      },
-      "signal": null,
-      "validated": false
     },
     {
       "id": "b5990be01a97",
@@ -71229,7 +70825,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-02T18:31:48.220Z",
       "extracted_by": "sweep",
       "via": "sweep",
@@ -71572,7 +71168,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T19:49:03.453Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-03T18:00:04.530Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -72172,7 +71768,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -72304,7 +71900,7 @@
       "source_id": "mellobun-matte-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
+      "handle": "mellobunbakery",
       "source_url": "https://ma.to/event/mellobun-cafe-pop-up-at-binchoyaki-27-dec-2026",
       "title": "Mellobun Pop-Up at Binchoyaki",
       "start": "2026-12-27T09:00:00-08:00",
@@ -72323,7 +71919,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-07T18:00:03.213Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -72341,7 +71937,9 @@
         "other": "https://ma.to/event/mellobun-cafe-pop-up-at-binchoyaki-27-dec-2026"
       },
       "menu": [
-        "cookie"
+        "cookie",
+        "hojicha",
+        "pastry"
       ],
       "price": null,
       "description": "Mellobun Cafe returns to Binchoyaki for an indoor pop-up serving sourdough salt breads, cinnamon rolls, cookies, and Matte Matcha Bar drinks.",
@@ -72353,7 +71951,8 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://ma.to/event/mellobun-cafe-pop-up-at-binchoyaki-27-dec-2026"
+        "https://ma.to/event/mellobun-cafe-pop-up-at-binchoyaki-27-dec-2026",
+        "https://ma.to/event/mellobun-pop-up-at-binchoyaki-27-dec-2026"
       ],
       "series": null,
       "source_text": null,
@@ -72361,81 +71960,6 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/mellobun-cafe-pop-up-at-binchoyaki-27-dec-2026",
       "validated": true
-    },
-    {
-      "id": "c7474786238d",
-      "brand": "PotteryChicago",
-      "source_id": "potterychicago",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "potterychicago",
-      "source_url": "https://www.instagram.com/p/DgDOkBdmxfs/",
-      "title": "PotteryChicago pop-up at Glaze The Whole Set",
-      "start": "2026-12-27T11:00:00-06:00",
-      "end": "2026-12-27T13:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "Glaze The Whole Set",
-      "address": "",
-      "city": "Chicago",
-      "state": "IL",
-      "country": "US",
-      "zip": null,
-      "lat": 41.837,
-      "lng": -87.6849,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-22T14:49:02.361Z",
-      "first_seen": "2026-12-11T11:49:02.798Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BwiIlProK1UQ7kNvwHb0S0Z&_nc_oc=Adqvufs5N_DpHLaYYvnhG5DJAcUnvacNVTr1UQdssRYR5v1Ucfq-GKwwkvYHqlFZ5lY&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=updG2BdHbKH8LIdviASc2A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWug7lRX71YOxJP8Mnb8VfKUsg1Ahsk41xAVb_FNFR0tw&oe=6B3067D7",
-        "local": null,
-        "credit": "@potterychicago",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BwiIlProK1UQ7kNvwHb0S0Z&_nc_oc=Adqvufs5N_DpHLaYYvnhG5DJAcUnvacNVTr1UQdssRYR5v1Ucfq-GKwwkvYHqlFZ5lY&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=updG2BdHbKH8LIdviASc2A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWug7lRX71YOxJP8Mnb8VfKUsg1Ahsk41xAVb_FNFR0tw&oe=6B3067D7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgDOkBdmxfs/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "matcha bowl"
-      ],
-      "price": "$150",
-      "description": "Good morning! It’s Sunday morning, which means we’re 2 weeks away from the start of our December Matcha Lovers Pottery Course",
-      "links": {
-        "website": "https://www.thepotteryloop.com",
-        "instagram": "https://www.instagram.com/potterychicago/",
-        "tiktok": "https://www.tiktok.com/@potterychicago"
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgDOkBdmxfs/"
-      ],
-      "series": null,
-      "source_text": "and whisk holder on the wheel, handbuild a sip mug, then glaze the whole set to match whatever vibe you’re looking for. December: Sundays, Dec 6 to 27, 11 AM to 1 PM January: Mondays, Jan 4 to 25, 6:30 to 8:30 PM $150 for all 4 weeks. Clay, glazes and firing included, no experience needed.",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "flyer venue",
-        "brand": "posting account"
-      },
-      "flyer": {
-        "rows": [
-          "DEC 27 GLAZE THE WHOLE SET"
-        ]
-      },
-      "signal": null,
-      "validated": false
     },
     {
       "id": "d6945e18c3fb",
@@ -72462,7 +71986,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -72529,7 +72053,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -72591,7 +72115,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-01T18:00:04.240Z",
       "extracted_by": "rule",
       "via": "eventbrite",
@@ -72801,7 +72325,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-19T21:10:34.472Z",
       "extracted_by": "rule",
       "via": "meetup",
@@ -72842,86 +72366,6 @@
       "validated": true
     },
     {
-      "id": "ec4911738203",
-      "brand": "Prosperitea",
-      "source_id": "prosperitea-sd",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "prosperitea.sd",
-      "source_url": "https://www.instagram.com/p/DhMDz13GPd-/",
-      "title": "Prosperitea pop-up",
-      "start": "2026-12-27T10:00:00-08:00",
-      "end": "2026-12-27T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "San Diego",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 32.815,
-      "lng": -117.1356,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T14:49:03.390Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-        "local": null,
-        "credit": "@prosperitea.sd",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958216762_17918390841487447_4002641000856356537_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KJ9PXRTi-_wQ7kNvwHrK-yu&_nc_oc=AdpiyAXp0U9YL-bjO6uBjEAHjcUSVNGbniG7S8cgpUFcuk_nYtVnrjaygiVGCuvoNBk&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=2PPTIgE0SAmWZ205ZOjWyg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUtN5nRSeIdxxz9K31rheXPRa9IJu8lH0N_4CbEjvE2dQ&oe=6B3277C7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhMDz13GPd-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "all drinks served iced",
-        "hojicha",
-        "latte",
-        "banana",
-        "milk tea",
-        "strawberry"
-      ],
-      "price": null,
-      "description": "Merry Christmas & Happy Holidays!!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/prosperitea.sd/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhMDz13GPd-/"
-      ],
-      "series": null,
-      "source_text": "Merry Christmas & Happy Holidays!! 🎄❄️ We will only be open Monday and Wednesday this week, so be sure to swing by to try the first drop of our new Tangerine Creamsicle flavor!! 🍊🍦 10am-2pm 8am-2pm 12/21-27",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "flyer",
-        "time": "flyer",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "12/21-27"
-        ]
-      },
-      "signal": null,
-      "validated": false
-    },
-    {
       "id": "0d4f9752d35d",
       "brand": "GATO DATES x More Than Matcha",
       "source_id": "more-than-matcha",
@@ -72946,7 +72390,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "via": "sweep",
@@ -73219,7 +72663,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -73255,69 +72699,6 @@
       "validated_by": "finder",
       "validated_from": "https://allevents.in/modesto/mat-and-matcha/100002007689510371",
       "validated": true
-    },
-    {
-      "id": "b4c45fe57681",
-      "brand": "Sipfinity",
-      "source_id": "hashtag:sipfinity",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": null,
-      "source_url": "https://www.instagram.com/reel/DhMS1nZx-8C/",
-      "title": "Sipfinity matcha pop-up",
-      "start": "2026-12-28T00:00:00-05:00",
-      "end": null,
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "",
-      "address": "",
-      "city": "Washington DC",
-      "state": "DC",
-      "country": "US",
-      "zip": null,
-      "lat": 38.9042,
-      "lng": -77.0165,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-21T02:49:01.967Z",
-      "first_seen": "2026-12-21T02:49:01.967Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": null,
-      "image_url": null,
-      "posts": {
-        "instagram": "https://www.instagram.com/reel/DhMS1nZx-8C/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cloud vanilla matcha",
-        "cold foam"
-      ],
-      "price": null,
-      "description": "All I want for Christmas is… matcha!",
-      "links": {
-        "website": null,
-        "instagram": null,
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/reel/DhMS1nZx-8C/"
-      ],
-      "series": null,
-      "source_text": "a little fancy, and everything nice. ❤️ Consider this an early Christmas treat from Sipfinity before our official countdown begins on December 28th. Would you give this holiday sip a try? 👀 Save this recipe for your next cozy matcha moment! #Sipfinity #ChristmasMatcha #MatchaRecipes",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "owner": "hashtag sighting",
-        "date": "explicit",
-        "place": "tag"
-      },
-      "signal": "text",
-      "validated": false
     },
     {
       "id": "ccf93020672b",
@@ -73477,19 +72858,19 @@
       "validated": true
     },
     {
-      "id": "a11b84d56aab",
+      "id": "2938329830ee",
       "brand": "333Matcha",
       "source_id": "333-matcha",
       "kind": "popup",
       "category": "matcha",
       "handle": "333.matcha",
       "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
-      "title": "333Matcha pop-up",
+      "title": "333Matcha end of year pop-up at commonragshouse",
       "start": "2026-12-29T11:00:00-06:00",
       "end": "2026-12-29T17:00:00-06:00",
       "tz": "America/Chicago",
       "all_day": false,
-      "venue": "",
+      "venue": "@commonragshouse",
       "address": "",
       "city": "Dallas",
       "state": "TX",
@@ -73497,11 +72878,11 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
+      "geocode_source": "manual",
       "approx": true,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T02:49:03.207Z",
       "extracted_by": "rule",
       "via": "graph",
@@ -73512,7 +72893,7 @@
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4r6Jqje8_Wa_a5O2SVBRkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWgput903zByEsfRjo-tUIbD67bH02NuNYMS3_lZHVx2w&oe=6B31F8E7",
       "posts": {
         "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
         "tiktok": null,
@@ -73533,16 +72914,11 @@
       ],
       "series": null,
       "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "signal": "text",
-      "validated": false
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "validated_quote": "dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse",
+      "validated": true
     },
     {
       "id": "1d3905412901",
@@ -73569,7 +72945,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -73672,19 +73048,19 @@
       "validated": true
     },
     {
-      "id": "10cf134e5dc6",
+      "id": "d2111260aa6a",
       "brand": "333Matcha",
       "source_id": "333-matcha",
       "kind": "popup",
       "category": "matcha",
       "handle": "333.matcha",
       "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
-      "title": "333Matcha pop-up",
+      "title": "333Matcha end of year pop-up at commonragshouse",
       "start": "2026-12-30T11:00:00-06:00",
       "end": "2026-12-30T17:00:00-06:00",
       "tz": "America/Chicago",
       "all_day": false,
-      "venue": "",
+      "venue": "@commonragshouse",
       "address": "",
       "city": "Dallas",
       "state": "TX",
@@ -73692,11 +73068,11 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
+      "geocode_source": "manual",
       "approx": true,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T02:49:03.207Z",
       "extracted_by": "rule",
       "via": "graph",
@@ -73707,7 +73083,7 @@
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4r6Jqje8_Wa_a5O2SVBRkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWgput903zByEsfRjo-tUIbD67bH02NuNYMS3_lZHVx2w&oe=6B31F8E7",
       "posts": {
         "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
         "tiktok": null,
@@ -73728,16 +73104,11 @@
       ],
       "series": null,
       "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "signal": "text",
-      "validated": false
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "validated_quote": "dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse",
+      "validated": true
     },
     {
       "id": "e61f5d1de86d",
@@ -73801,76 +73172,6 @@
       "validated_from": "https://www.instagram.com/p/DhNX3bduMAd/",
       "validated_quote": "Dec 31",
       "validated": true
-    },
-    {
-      "id": "f6df837895b1",
-      "brand": "MATCHA HOUSE",
-      "source_id": "hashtag:matchahouse-nyc",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "matchahouse.nyc",
-      "source_url": "https://www.instagram.com/p/DfN1mk_GDQm/",
-      "title": "MATCHA HOUSE pop-up",
-      "start": "2026-12-31T00:00:00-06:00",
-      "end": null,
-      "tz": "America/Chicago",
-      "all_day": true,
-      "venue": "",
-      "address": "",
-      "city": "New Orleans",
-      "state": "LA",
-      "country": "US",
-      "zip": null,
-      "lat": 30.0534,
-      "lng": -89.9345,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-13T23:49:02.301Z",
-      "first_seen": "2026-12-13T23:49:02.301Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/883300375_17918881842463745_4895747214003257818_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fJ-c050FXPcQ7kNvwE55UWr&_nc_oc=AdqzkExtJhtVF2I9Tn5dg12-zuI241WCFj0dbmKA7RIicuBxuk1uJsNz7qVNyNjnJBQ&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=NJHVgqwAHzq6rvqSVRsFoQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUjAINX88oZBP0GHRVJm05QmuA6uXRUmrmQTyLEg61kLw&oe=6B24F7D2",
-        "local": null,
-        "credit": "@matchahouse.nyc",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/883300375_17918881842463745_4895747214003257818_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fJ-c050FXPcQ7kNvwE55UWr&_nc_oc=AdqzkExtJhtVF2I9Tn5dg12-zuI241WCFj0dbmKA7RIicuBxuk1uJsNz7qVNyNjnJBQ&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=NJHVgqwAHzq6rvqSVRsFoQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUjAINX88oZBP0GHRVJm05QmuA6uXRUmrmQTyLEg61kLw&oe=6B24F7D2",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DfN1mk_GDQm/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cookie",
-        "chocolate matcha",
-        "pumpkin matcha"
-      ],
-      "price": null,
-      "description": "Mint Chip Matcha",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/matchahouse.nyc/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DfN1mk_GDQm/"
-      ],
-      "series": null,
-      "source_text": "girl scout cookies or andes chocolate nostalgia matcha + house-made cookies & cream milk (oat) + sweet mint + cookie crumbles available through 12/31! . . . #neworleansmatcha #matchamagicnola #tistheseason #matcha #specialtymatcha tis the season, a variety for all ✨ mint lovers, chocolate lovers,",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "owner": "hashtag sighting",
-        "date": "explicit",
-        "place": "tag"
-      },
-      "signal": "text",
-      "validated": false
     },
     {
       "id": "320da103b40a",
@@ -74129,7 +73430,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -74167,19 +73468,19 @@
       "validated": true
     },
     {
-      "id": "8bf3f3e2aa50",
+      "id": "b6c9eab0eec9",
       "brand": "333Matcha",
       "source_id": "333-matcha",
       "kind": "popup",
       "category": "matcha",
       "handle": "333.matcha",
       "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
-      "title": "333Matcha pop-up",
+      "title": "333Matcha end of year pop-up at commonragshouse",
       "start": "2026-12-31T11:00:00-06:00",
       "end": "2026-12-31T17:00:00-06:00",
       "tz": "America/Chicago",
       "all_day": false,
-      "venue": "",
+      "venue": "@commonragshouse",
       "address": "",
       "city": "Dallas",
       "state": "TX",
@@ -74187,11 +73488,11 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
+      "geocode_source": "manual",
       "approx": true,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T02:49:03.207Z",
       "extracted_by": "rule",
       "via": "graph",
@@ -74202,7 +73503,7 @@
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4r6Jqje8_Wa_a5O2SVBRkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWgput903zByEsfRjo-tUIbD67bH02NuNYMS3_lZHVx2w&oe=6B31F8E7",
       "posts": {
         "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
         "tiktok": null,
@@ -74223,90 +73524,11 @@
       ],
       "series": null,
       "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
-      "id": "e9e32b57d8ee",
-      "brand": "Jiaren Cafe: Coffee, Boba & Events",
-      "source_id": "jiarencafe",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "jiarencafe",
-      "source_url": "https://www.instagram.com/p/Dgp_sZrmPEo/",
-      "title": "Jiaren Cafe: Coffee, Boba & Events pop-up",
-      "start": "2026-12-31T09:00:00-08:00",
-      "end": "2026-12-31T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "San Francisco",
-      "state": "CA",
-      "country": "US",
-      "zip": null,
-      "lat": 37.7793,
-      "lng": -122.4193,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T06:49:03.688Z",
-      "first_seen": "2026-12-07T21:49:02.692Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/946702326_18382912972300973_7976940681184075456_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=iOpBxc0q6iIQ7kNvwE8NCuR&_nc_oc=Adp3Ml5F-0MI6RXkPXKEiifCaUBHV4E4KiOwzAiD7HbZhhDZ7GP9E4t3W0cuTQVjRJA&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=uZg7ihsTwtkQHatLaS1wcA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXSKfp7SRsylKRTw4j6iYwCa9GqQJQ372Fc-21Yy69TPw&oe=6B328661",
-        "local": null,
-        "credit": "@jiarencafe",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/946702326_18382912972300973_7976940681184075456_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=iOpBxc0q6iIQ7kNvwE8NCuR&_nc_oc=Adp3Ml5F-0MI6RXkPXKEiifCaUBHV4E4KiOwzAiD7HbZhhDZ7GP9E4t3W0cuTQVjRJA&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=uZg7ihsTwtkQHatLaS1wcA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQXSKfp7SRsylKRTw4j6iYwCa9GqQJQ372Fc-21Yy69TPw&oe=6B328661",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/Dgp_sZrmPEo/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "A little change to our holiday hours!",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/jiarencafe/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/Dgp_sZrmPEo/"
-      ],
-      "series": null,
-      "source_text": "busy working on some exciting creative projects this December, so Jiaren Cafe will be closing a little earlier for the rest of the year! ☕ December 7–31 | Open daily 9 AM–2 PM All scheduled workshops and private events will continue as planned. Come enjoy your favorite coffee or matcha, explore",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "flyer": {
-        "rows": [
-          "December 7-31",
-          "9AM-2PM"
-        ]
-      },
-      "signal": "text",
-      "validated": false
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "validated_quote": "dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse",
+      "validated": true
     },
     {
       "id": "8596036981a8",
@@ -74726,7 +73948,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-04T13:00:02.561Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -74844,19 +74066,19 @@
       "validated": true
     },
     {
-      "id": "5f1cf247812f",
+      "id": "1b32d43a8bec",
       "brand": "333Matcha",
       "source_id": "333-matcha",
       "kind": "popup",
       "category": "matcha",
       "handle": "333.matcha",
       "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
-      "title": "333Matcha pop-up",
+      "title": "333Matcha end of year pop-up at commonragshouse",
       "start": "2027-01-01T11:00:00-06:00",
       "end": "2027-01-01T17:00:00-06:00",
       "tz": "America/Chicago",
       "all_day": false,
-      "venue": "",
+      "venue": "@commonragshouse",
       "address": "",
       "city": "Dallas",
       "state": "TX",
@@ -74864,11 +74086,11 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
+      "geocode_source": "manual",
       "approx": true,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T02:49:03.207Z",
       "extracted_by": "rule",
       "via": "graph",
@@ -74879,7 +74101,7 @@
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4r6Jqje8_Wa_a5O2SVBRkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWgput903zByEsfRjo-tUIbD67bH02NuNYMS3_lZHVx2w&oe=6B31F8E7",
       "posts": {
         "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
         "tiktok": null,
@@ -74900,16 +74122,11 @@
       ],
       "series": null,
       "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "signal": "text",
-      "validated": false
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "validated_quote": "dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse",
+      "validated": true
     },
     {
       "id": "4a5c658e3668",
@@ -74998,7 +74215,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-24T06:49:03.688Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-19T21:54:23.918Z",
       "extracted_by": "rule",
       "via": "luma",
@@ -75061,7 +74278,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-11-23T13:36:48.106Z",
       "extracted_by": "sweep",
       "via": "sweep",
@@ -75104,13 +74321,13 @@
       "validated": true
     },
     {
-      "id": "7de6c2d33221",
-      "brand": "Personal",
-      "source_id": "luma:personal",
+      "id": "581001de349c",
+      "brand": "Yu-Yubu",
+      "source_id": "allevents:yu-yubu",
       "kind": "class",
       "category": "matcha",
       "handle": null,
-      "source_url": "https://luma.com/rfap2tkw",
+      "source_url": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
       "title": "Matcha Tasting with Chef KYu — One Matcha, Three Temperatures",
       "start": "2027-01-02T10:00:00-06:00",
       "end": "2027-01-02T11:00:00-06:00",
@@ -75121,17 +74338,17 @@
       "city": "Chicago",
       "state": "IL",
       "country": "US",
-      "zip": null,
+      "zip": "60611",
       "lat": 41.891402,
       "lng": -87.625522,
       "geocode_source": "nominatim",
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
-      "via": "luma",
+      "via": "allevents",
       "image": {
         "url": "https://images.lumacdn.com/uploads/5h/2c83988d-ce36-4614-9e53-26941a8c7ef1.jpg",
         "local": "img/events/7de6c2d33221.jpg",
@@ -75143,11 +74360,11 @@
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://luma.com/rfap2tkw"
+        "other": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
       },
       "menu": [],
-      "price": null,
-      "description": null,
+      "price": "$55",
+      "description": "Ticketed matcha tasting: one matcha at three temperatures, plus roasted hojicha.",
       "links": {
         "website": null,
         "instagram": null,
@@ -75156,13 +74373,79 @@
       "hours": null,
       "pay": null,
       "evidence": [
+        "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+        "https://www.theinfatuation.com/chicago/reviews/yu-yubu",
         "https://luma.com/rfap2tkw"
       ],
       "series": null,
       "source_text": null,
-      "signal": "text",
+      "signal": null,
       "validated_by": "finder",
-      "validated_from": "https://luma.com/rfap2tkw",
+      "validated_from": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "validated_quote": "Saturday 02 Jan 10:00 AM",
+      "validated": true
+    },
+    {
+      "id": "0d7c6b0755d4",
+      "brand": "333Matcha",
+      "source_id": "333-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "333.matcha",
+      "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "title": "333Matcha end of year pop-up at commonragshouse",
+      "start": "2027-01-02T11:00:00-06:00",
+      "end": "2027-01-02T17:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "@commonragshouse",
+      "address": "",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "US",
+      "zip": null,
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "geocode_source": "manual",
+      "approx": true,
+      "confidence": "likely",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T12:53:35.455Z",
+      "first_seen": "2026-12-23T02:49:03.207Z",
+      "extracted_by": "rule",
+      "via": "graph",
+      "image": {
+        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
+        "local": null,
+        "credit": "@333.matcha",
+        "width": null,
+        "height": null
+      },
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4r6Jqje8_Wa_a5O2SVBRkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWgput903zByEsfRjo-tUIbD67bH02NuNYMS3_lZHVx2w&oe=6B31F8E7",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [],
+      "price": null,
+      "description": "wonderful things loading….",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/333.matcha/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.instagram.com/p/DhRX8JbNH1-/"
+      ],
+      "series": null,
+      "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
+      "signal": null,
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "validated_quote": "dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse",
       "validated": true
     },
     {
@@ -75286,74 +74569,6 @@
       "validated": true
     },
     {
-      "id": "c3cc79fc64b2",
-      "brand": "333Matcha",
-      "source_id": "333-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "333.matcha",
-      "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
-      "title": "333Matcha pop-up",
-      "start": "2027-01-02T11:00:00-06:00",
-      "end": "2027-01-02T17:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Dallas",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 32.7933,
-      "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T02:49:03.207Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
-        "local": null,
-        "credit": "@333.matcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "wonderful things loading….",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/333.matcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhRX8JbNH1-/"
-      ],
-      "series": null,
-      "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
       "id": "d752a0520c3f",
       "brand": "Huntington Beach City and Matcha Nagomi LLC",
       "source_id": "allevents:huntington-beach-city-and-matcha-nagomi-llc",
@@ -75378,7 +74593,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-04T18:00:05.147Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -75536,74 +74751,6 @@
       "validated": true
     },
     {
-      "id": "87217823fec0",
-      "brand": "333Matcha",
-      "source_id": "333-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "333.matcha",
-      "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
-      "title": "333Matcha pop-up",
-      "start": "2027-01-03T11:00:00-06:00",
-      "end": "2027-01-03T17:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Dallas",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 32.7933,
-      "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-23T02:49:03.207Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
-        "local": null,
-        "credit": "@333.matcha",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [],
-      "price": null,
-      "description": "wonderful things loading….",
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/333.matcha/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhRX8JbNH1-/"
-      ],
-      "series": null,
-      "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "home",
-        "brand": "posting account, printed on the flyer"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
       "id": "c6fc35503a7f",
       "brand": "MATCHA HOUSE",
       "source_id": "hashtag:matchahouse-nyc",
@@ -75687,294 +74834,67 @@
       "validated": true
     },
     {
-      "id": "c273131c4bd8",
-      "brand": "Barkandbrew Matcha",
-      "source_id": "hashtag:barkandbrew-matcha",
+      "id": "e07c904c3141",
+      "brand": "333Matcha",
+      "source_id": "333-matcha",
       "kind": "popup",
       "category": "matcha",
-      "handle": null,
-      "source_url": "https://www.instagram.com/p/DhDnGh1iQpW/",
-      "title": "Barkandbrew Matcha pop-up",
-      "start": "2027-01-03T23:59:00-08:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Portland",
-      "state": "OR",
-      "country": "US",
-      "zip": null,
-      "lat": 45.537,
-      "lng": -122.65,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-20T05:49:02.577Z",
-      "first_seen": "2026-12-20T05:49:02.577Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/947260050_122165311821127752_2807393562589080918_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=VUPhe-Z_kxIQ7kNvwFxsaEv&_nc_oc=AdqT6w6t6Hr8gqzi2aSDmnrCktM_Ixnc_6sEdapUV2183av_1gyIp3TJQr6msYAUkYA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=cz-Qtx4sERS7jAmnXdPolQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQU9NX-WgH4Xr22gJNVv76eGaMUVJlAH-X5sZu10qLRoSw&oe=6B2D4B7C",
-        "local": null,
-        "credit": "instagram.com",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/947260050_122165311821127752_2807393562589080918_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=VUPhe-Z_kxIQ7kNvwFxsaEv&_nc_oc=AdqT6w6t6Hr8gqzi2aSDmnrCktM_Ixnc_6sEdapUV2183av_1gyIp3TJQr6msYAUkYA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=cz-Qtx4sERS7jAmnXdPolQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQU9NX-WgH4Xr22gJNVv76eGaMUVJlAH-X5sZu10qLRoSw&oe=6B2D4B7C",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhDnGh1iQpW/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "ceremonial"
-      ],
-      "price": "free",
-      "description": "can't believe we're turning one one whole year of serving you!!",
-      "links": {
-        "website": null,
-        "instagram": null,
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhDnGh1iQpW/"
-      ],
-      "series": null,
-      "source_text": "your account has to be public and in the US, and you have to be 18+. tagged friends need to be real people, not brand or fake accounts. ends sat jan 3 at 11:59pm PT. we pick 1 winner at random and announce them sun jan 4 💚 #matchagiveaway #portlandmatcha #barkandbrewmatcha #matchalover",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "tag",
-        "owner": "hashtag sighting"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
-      "id": "ff3b72eccfe1",
-      "brand": "Barkandbrew Matcha",
-      "source_id": "hashtag:barkandbrew-matcha",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": null,
-      "source_url": "https://www.instagram.com/p/DhDnGh1iQpW/",
-      "title": "Barkandbrew Matcha pop-up",
-      "start": "2027-01-04T00:00:00-08:00",
-      "end": null,
-      "tz": "America/Los_Angeles",
-      "all_day": true,
-      "venue": "",
-      "address": "",
-      "city": "Portland",
-      "state": "OR",
-      "country": "US",
-      "zip": null,
-      "lat": 45.537,
-      "lng": -122.65,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-20T05:49:02.577Z",
-      "first_seen": "2026-12-20T05:49:02.577Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/947260050_122165311821127752_2807393562589080918_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=VUPhe-Z_kxIQ7kNvwFxsaEv&_nc_oc=AdqT6w6t6Hr8gqzi2aSDmnrCktM_Ixnc_6sEdapUV2183av_1gyIp3TJQr6msYAUkYA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=cz-Qtx4sERS7jAmnXdPolQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQU9NX-WgH4Xr22gJNVv76eGaMUVJlAH-X5sZu10qLRoSw&oe=6B2D4B7C",
-        "local": null,
-        "credit": "instagram.com",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t39.30808-6/947260050_122165311821127752_2807393562589080918_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=VUPhe-Z_kxIQ7kNvwFxsaEv&_nc_oc=AdqT6w6t6Hr8gqzi2aSDmnrCktM_Ixnc_6sEdapUV2183av_1gyIp3TJQr6msYAUkYA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=cz-Qtx4sERS7jAmnXdPolQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQU9NX-WgH4Xr22gJNVv76eGaMUVJlAH-X5sZu10qLRoSw&oe=6B2D4B7C",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhDnGh1iQpW/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "ceremonial"
-      ],
-      "price": "free",
-      "description": "can't believe we're turning one one whole year of serving you!!",
-      "links": {
-        "website": null,
-        "instagram": null,
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhDnGh1iQpW/"
-      ],
-      "series": null,
-      "source_text": "tagged friends need to be real people, not brand or fake accounts. ends sat jan 3 at 11:59pm PT. we pick 1 winner at random and announce them sun jan 4 💚 #matchagiveaway #portlandmatcha #barkandbrewmatcha #matchalover #smallbusinessanniversary . . . . . matcha giveaway, free matcha, matcha starter",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "tag",
-        "owner": "hashtag sighting"
-      },
-      "signal": "text",
-      "validated": false
-    },
-    {
-      "id": "574d2fdbb33a",
-      "brand": "Cafe Revy",
-      "source_id": "cafe-revy",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "caferevy",
-      "source_url": "https://www.instagram.com/p/DhORKbUScrL/",
-      "title": "Cafe Revy pop-up",
-      "start": "2027-01-04T02:00:00-08:00",
-      "end": "2027-01-04T14:00:00-08:00",
-      "tz": "America/Los_Angeles",
-      "all_day": false,
-      "venue": "",
-      "address": "",
-      "city": "Seattle",
-      "state": "WA",
-      "country": "US",
-      "zip": null,
-      "lat": 47.6193,
-      "lng": -122.3515,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-24T03:49:02.635Z",
-      "first_seen": "2026-12-22T01:49:03.555Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/960661619_17958930747324134_9026123111793572560_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Hy1KGfoUTRIQ7kNvwHqUGD_&_nc_oc=AdqMgAv5RtaSu-cb4mWYB4m4aiXNFwaYIVScP5aT5Z-zteRAo3lgOJix7MTPvgDZyq8&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=frTvAWVl73lPGGUNST2-CQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUWXrN4w5r8XYd0iPMqkoZFdbkgIW5G9br4wv8JbwB7JA&oe=6B3259A3",
-        "local": null,
-        "credit": "@caferevy",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/960661619_17958930747324134_9026123111793572560_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Hy1KGfoUTRIQ7kNvwHqUGD_&_nc_oc=AdqMgAv5RtaSu-cb4mWYB4m4aiXNFwaYIVScP5aT5Z-zteRAo3lgOJix7MTPvgDZyq8&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=frTvAWVl73lPGGUNST2-CQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUWXrN4w5r8XYd0iPMqkoZFdbkgIW5G9br4wv8JbwB7JA&oe=6B3259A3",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhORKbUScrL/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "pastry"
-      ],
-      "price": null,
-      "description": "holiday hours at cafe revy",
-      "links": {
-        "website": "https://caferevy.com",
-        "instagram": "https://www.instagram.com/caferevy/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhORKbUScrL/"
-      ],
-      "series": null,
-      "source_text": "holiday hours at cafe revy a little holiday psa: from december 26th through january 4th, we will not have pastries available (unless we find a solution) as the bakery we partner with will be taking a well-deserved holiday break. thank you for understanding & happy holidays!",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "flyer",
-        "place": "home",
-        "brand": "posting account"
-      },
-      "flyer": {
-        "rows": [
-          "oA january 1: 2am -2pm"
-        ]
-      },
-      "signal": null,
-      "validated": false
-    },
-    {
-      "id": "c0d5509d847f",
-      "brand": "PotteryChicago",
-      "source_id": "potterychicago",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "potterychicago",
-      "source_url": "https://www.instagram.com/p/DgDOkBdmxfs/",
-      "title": "PotteryChicago pop-up at Wh Sk Holder On The Wheel",
-      "start": "2027-01-04T18:30:00-06:00",
-      "end": "2027-01-04T20:30:00-06:00",
+      "handle": "333.matcha",
+      "source_url": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "title": "333Matcha end of year pop-up at commonragshouse",
+      "start": "2027-01-03T11:00:00-06:00",
+      "end": "2027-01-03T17:00:00-06:00",
       "tz": "America/Chicago",
       "all_day": false,
-      "venue": "Wh Sk Holder On The Wheel",
+      "venue": "@commonragshouse",
       "address": "",
-      "city": "Chicago",
-      "state": "IL",
+      "city": "Dallas",
+      "state": "TX",
       "country": "US",
       "zip": null,
-      "lat": 41.837,
-      "lng": -87.6849,
-      "geocode_source": "none",
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "geocode_source": "manual",
       "approx": true,
-      "confidence": "unsure",
+      "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-22T14:49:02.361Z",
-      "first_seen": "2026-12-11T11:49:02.798Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
+      "first_seen": "2026-12-23T02:49:03.207Z",
       "extracted_by": "rule",
       "via": "graph",
       "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BwiIlProK1UQ7kNvwHb0S0Z&_nc_oc=Adqvufs5N_DpHLaYYvnhG5DJAcUnvacNVTr1UQdssRYR5v1Ucfq-GKwwkvYHqlFZ5lY&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=updG2BdHbKH8LIdviASc2A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWug7lRX71YOxJP8Mnb8VfKUsg1Ahsk41xAVb_FNFR0tw&oe=6B3067D7",
+        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=9Vv69S5DzDw0lfXinWlGZA&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQUfEp9DH1CLytI9YKX8-PYT36NI7wdBnvQChVcqmwPrFQ&oe=6B326967",
         "local": null,
-        "credit": "@potterychicago",
+        "credit": "@333.matcha",
         "width": null,
         "height": null
       },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BwiIlProK1UQ7kNvwHb0S0Z&_nc_oc=Adqvufs5N_DpHLaYYvnhG5DJAcUnvacNVTr1UQdssRYR5v1Ucfq-GKwwkvYHqlFZ5lY&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=updG2BdHbKH8LIdviASc2A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWug7lRX71YOxJP8Mnb8VfKUsg1Ahsk41xAVb_FNFR0tw&oe=6B3067D7",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958906803_18213293650372422_2994092834206542642_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ec9wc3yDZxkQ7kNvwFKthjr&_nc_oc=AdqfVmGkNKeo-giuXENKB4fsl7rIbg3s2w_WQg380iSCu-P3bUb4AbPgbt6vJGqqw-c&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=4r6Jqje8_Wa_a5O2SVBRkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQWgput903zByEsfRjo-tUIbD67bH02NuNYMS3_lZHVx2w&oe=6B31F8E7",
       "posts": {
-        "instagram": "https://www.instagram.com/p/DgDOkBdmxfs/",
+        "instagram": "https://www.instagram.com/p/DhRX8JbNH1-/",
         "tiktok": null,
         "other": null
       },
-      "menu": [
-        "matcha bowl"
-      ],
-      "price": "$150",
-      "description": "Good morning! It’s Sunday morning, which means we’re 2 weeks away from the start of our December Matcha Lovers Pottery Course",
+      "menu": [],
+      "price": null,
+      "description": "wonderful things loading….",
       "links": {
-        "website": "https://www.thepotteryloop.com",
-        "instagram": "https://www.instagram.com/potterychicago/",
-        "tiktok": "https://www.tiktok.com/@potterychicago"
+        "website": null,
+        "instagram": "https://www.instagram.com/333.matcha/",
+        "tiktok": null
       },
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.instagram.com/p/DgDOkBdmxfs/"
+        "https://www.instagram.com/p/DhRX8JbNH1-/"
       ],
       "series": null,
-      "source_text": "a sip mug, then glaze the whole set to match whatever vibe you’re looking for. December: Sundays, Dec 6 to 27, 11 AM to 1 PM January: Mondays, Jan 4 to 25, 6:30 to 8:30 PM $150 for all 4 weeks. Clay, glazes and firing included, no experience needed. Traveling over the holidays? Both courses are",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "flyer venue",
-        "brand": "posting account"
-      },
-      "flyer": {
-        "rows": [
-          "JAN 4 WH SK HOLDER ON THE WHEEL"
-        ]
-      },
+      "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
       "signal": null,
-      "validated": false
+      "validated_by": "caption",
+      "validated_from": "https://www.instagram.com/p/DhRX8JbNH1-/",
+      "validated_quote": "dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse",
+      "validated": true
     },
     {
       "id": "401c979ff02e",
@@ -76320,7 +75240,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -76355,6 +75275,64 @@
       "signal": "text",
       "validated_by": "finder",
       "validated_from": "https://allevents.in/dallas/zelia-flow-pilates-and-matcha/100002006465635729",
+      "validated": true
+    },
+    {
+      "id": "bb20e7356eaa",
+      "brand": "Yu-Yubu",
+      "source_id": "allevents:yu-yubu",
+      "kind": "class",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "title": "Matcha Tasting with Chef KYu — One Matcha, Three Temperatures",
+      "start": "2027-01-09T10:00:00-06:00",
+      "end": null,
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Yu-Yubu",
+      "address": "520 N Michigan Ave Suite 426",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "US",
+      "zip": "60611",
+      "lat": 41.891402,
+      "lng": -87.625522,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T12:53:35.455Z",
+      "first_seen": "2026-12-24T12:53:35.455Z",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      },
+      "menu": [],
+      "price": "$55",
+      "description": "Ticketed matcha tasting: one matcha at three temperatures, plus roasted hojicha.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+        "https://www.theinfatuation.com/chicago/reviews/yu-yubu"
+      ],
+      "series": null,
+      "source_text": null,
+      "signal": null,
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "validated_quote": "Saturday 09 Jan 10:00 AM",
       "validated": true
     },
     {
@@ -76460,7 +75438,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -76788,7 +75766,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-20T18:00:04.498Z",
       "extracted_by": "rule",
       "via": "luma",
@@ -77003,7 +75981,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -77391,7 +76369,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T19:49:03.453Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-02T18:00:02.971Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -77504,6 +76482,64 @@
       "validated_by": "caption",
       "validated_from": "https://www.instagram.com/p/DgAeDw9FqiA/",
       "validated_quote": "January 16",
+      "validated": true
+    },
+    {
+      "id": "c77a3183a9ee",
+      "brand": "Yu-Yubu",
+      "source_id": "allevents:yu-yubu",
+      "kind": "class",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "title": "Matcha Tasting with Chef KYu — One Matcha, Three Temperatures",
+      "start": "2027-01-16T10:00:00-06:00",
+      "end": null,
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Yu-Yubu",
+      "address": "520 N Michigan Ave Suite 426",
+      "city": "Chicago",
+      "state": "IL",
+      "country": "US",
+      "zip": "60611",
+      "lat": 41.891402,
+      "lng": -87.625522,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T12:53:35.455Z",
+      "first_seen": "2026-12-24T12:53:35.455Z",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      },
+      "menu": [],
+      "price": "$55",
+      "description": "Ticketed matcha tasting: one matcha at three temperatures, plus roasted hojicha.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+        "https://www.theinfatuation.com/chicago/reviews/yu-yubu"
+      ],
+      "series": null,
+      "source_text": null,
+      "signal": null,
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "validated_quote": "Saturday 16 Jan 10:00 AM",
       "validated": true
     },
     {
@@ -77656,7 +76692,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -77842,7 +76878,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-04T13:00:02.561Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -78026,7 +77062,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-08T18:00:02.998Z",
       "extracted_by": "rule",
       "via": "luma",
@@ -78088,7 +77124,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -78186,76 +77222,6 @@
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/the-art-of-matcha-i-a-founder-led-tasting-at-leev-tickets-2006340064141",
       "validated": true
-    },
-    {
-      "id": "e1d1193df75f",
-      "brand": "Capricornszn",
-      "source_id": "hashtag:capricornszn",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": null,
-      "source_url": "https://www.instagram.com/p/DhQ-cr2u5b0/",
-      "title": "Capricornszn matcha pop-up",
-      "start": "2027-01-19T00:00:00-06:00",
-      "end": null,
-      "tz": "America/Chicago",
-      "all_day": true,
-      "venue": "",
-      "address": "",
-      "city": "Dallas",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 32.7933,
-      "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-23T15:49:03.186Z",
-      "first_seen": "2026-12-22T21:49:04.382Z",
-      "extracted_by": "rule",
-      "via": "hashtag",
-      "image": {
-        "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958781342_17921609892506977_6624140424489749791_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=klb5HUDNzEMQ7kNvwFs_Iwu&_nc_oc=AdqY0LhYUfU5NzGPPsq5IRfT52lZimGJoZ_DPjeBtCVNIhVVFRpuTvp6hIzr0C5n3qA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=5c8pDE5yQYkKMvb4PR0fiQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQVCsIRh9pJmomn3RYaz_LbB_bSrUSeOU1wMiOGgfed9Zw&oe=6B31A6BA",
-        "local": null,
-        "credit": "instagram.com",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958781342_17921609892506977_6624140424489749791_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=klb5HUDNzEMQ7kNvwFs_Iwu&_nc_oc=AdqY0LhYUfU5NzGPPsq5IRfT52lZimGJoZ_DPjeBtCVNIhVVFRpuTvp6hIzr0C5n3qA&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=5c8pDE5yQYkKMvb4PR0fiQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQVCsIRh9pJmomn3RYaz_LbB_bSrUSeOU1wMiOGgfed9Zw&oe=6B31A6BA",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DhQ-cr2u5b0/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "cake"
-      ],
-      "price": null,
-      "description": "HAPPY CAPRICORN SEASON!!!!",
-      "links": {
-        "website": null,
-        "instagram": null,
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DhQ-cr2u5b0/"
-      ],
-      "series": null,
-      "source_text": "HAPPY CAPRICORN SEASON!!!! 💙 Birthday cake matcha will be available at all pop-ups during Capricorn season. Capricorns get 15% off your purchase from 12/22-01/19 (any drink) COMMENT IF UR A CAPRICORN #capricornszn♑️ #dfwmatcha #matchapopup #birthdaycakematcha",
-      "hold": "hashtag post with no printed place",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": null,
-        "place": "tag",
-        "owner": "hashtag sighting"
-      },
-      "signal": "text",
-      "validated": false
     },
     {
       "id": "38cf916ac8d1",
@@ -78423,7 +77389,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -78485,7 +77451,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-11-22T18:58:18.157Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -78642,81 +77608,6 @@
       "validated_by": "finder",
       "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-24/",
       "validated": true
-    },
-    {
-      "id": "56fc0b577371",
-      "brand": "PotteryChicago",
-      "source_id": "potterychicago",
-      "kind": "venue",
-      "category": "matcha",
-      "handle": "potterychicago",
-      "source_url": "https://www.instagram.com/p/DgDOkBdmxfs/",
-      "title": "PotteryChicago pop-up at Glaze The Whole Set",
-      "start": "2027-01-25T18:30:00-06:00",
-      "end": "2027-01-25T20:30:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "Glaze The Whole Set",
-      "address": "",
-      "city": "Chicago",
-      "state": "IL",
-      "country": "US",
-      "zip": null,
-      "lat": 41.837,
-      "lng": -87.6849,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
-      "status": "upcoming",
-      "last_seen": "2026-12-22T14:49:02.361Z",
-      "first_seen": "2026-12-11T11:49:02.798Z",
-      "extracted_by": "rule",
-      "via": "graph",
-      "image": {
-        "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BwiIlProK1UQ7kNvwHb0S0Z&_nc_oc=Adqvufs5N_DpHLaYYvnhG5DJAcUnvacNVTr1UQdssRYR5v1Ucfq-GKwwkvYHqlFZ5lY&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=updG2BdHbKH8LIdviASc2A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWug7lRX71YOxJP8Mnb8VfKUsg1Ahsk41xAVb_FNFR0tw&oe=6B3067D7",
-        "local": null,
-        "credit": "@potterychicago",
-        "width": null,
-        "height": null
-      },
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/920856236_17974129068194161_3316366043970836159_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=BwiIlProK1UQ7kNvwHb0S0Z&_nc_oc=Adqvufs5N_DpHLaYYvnhG5DJAcUnvacNVTr1UQdssRYR5v1Ucfq-GKwwkvYHqlFZ5lY&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=updG2BdHbKH8LIdviASc2A&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQWug7lRX71YOxJP8Mnb8VfKUsg1Ahsk41xAVb_FNFR0tw&oe=6B3067D7",
-      "posts": {
-        "instagram": "https://www.instagram.com/p/DgDOkBdmxfs/",
-        "tiktok": null,
-        "other": null
-      },
-      "menu": [
-        "matcha bowl"
-      ],
-      "price": "$150",
-      "description": "Good morning! It’s Sunday morning, which means we’re 2 weeks away from the start of our December Matcha Lovers Pottery Course",
-      "links": {
-        "website": "https://www.thepotteryloop.com",
-        "instagram": "https://www.instagram.com/potterychicago/",
-        "tiktok": "https://www.tiktok.com/@potterychicago"
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://www.instagram.com/p/DgDOkBdmxfs/"
-      ],
-      "series": null,
-      "source_text": "a sip mug, then glaze the whole set to match whatever vibe you’re looking for. December: Sundays, Dec 6 to 27, 11 AM to 1 PM January: Mondays, Jan 4 to 25, 6:30 to 8:30 PM $150 for all 4 weeks. Clay, glazes and firing included, no experience needed. Traveling over the holidays? Both courses are",
-      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
-      "read_from": {
-        "date": "explicit",
-        "date_on": "caption",
-        "time": "caption",
-        "place": "flyer venue",
-        "brand": "posting account"
-      },
-      "flyer": {
-        "rows": [
-          "JAN 25 GLAZE THE WHOLE SET"
-        ]
-      },
-      "signal": null,
-      "validated": false
     },
     {
       "id": "3429a18879f5",
@@ -78877,7 +77768,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -79002,7 +77893,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -79064,7 +77955,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-22T18:00:04.264Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -79309,7 +78200,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -79739,7 +78630,7 @@
       "approx": false,
       "confidence": "likely",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "allevents",
@@ -79877,7 +78768,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-02T18:00:02.971Z",
       "extracted_by": "rule",
       "via": "mato",
@@ -81561,7 +80452,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",
@@ -81617,7 +80508,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",
@@ -81729,7 +80620,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",
@@ -81785,7 +80676,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",
@@ -82455,7 +81346,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",
@@ -82511,7 +81402,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",
@@ -82567,7 +81458,7 @@
       "approx": false,
       "confidence": "confirmed",
       "status": "upcoming",
-      "last_seen": "2026-12-23T18:40:22.854Z",
+      "last_seen": "2026-12-24T12:53:35.455Z",
       "first_seen": "2026-12-23T18:00:04.805Z",
       "extracted_by": "rule",
       "via": "markets",

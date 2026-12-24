@@ -2670,6 +2670,15 @@
     "lng": -81.375842,
     "source": "nominatim"
   },
+  "1941 preston rd plano tx 75093": {
+    "lat": 33.025073,
+    "lng": -96.797465,
+    "source": "nominatim"
+  },
+  "1941 preston rd ste 1008 plano tx 75093": {
+    "miss": true,
+    "at": 1798116815834
+  },
   "1944 s 1100 e salt lake city ut 84106": {
     "lat": 40.727952,
     "lng": -111.859977,
@@ -5270,6 +5279,11 @@
     "lng": -122.681434,
     "source": "nominatim"
   },
+  "3280 peachtree rd ne atlanta ga 30305": {
+    "lat": 33.842633,
+    "lng": -84.372833,
+    "source": "nominatim"
+  },
   "33 maryland ave rockville md 20850": {
     "lat": 39.085825,
     "lng": -77.15124,
@@ -7180,9 +7194,18 @@
     "lng": -87.625522,
     "source": "nominatim"
   },
+  "520 n michigan ave chicago il 60611": {
+    "lat": 41.891402,
+    "lng": -87.625522,
+    "source": "nominatim"
+  },
   "520 n michigan ave suite 426 chicago il": {
     "miss": true,
     "at": 1798050628657
+  },
+  "520 n michigan ave suite 426 chicago il 60611": {
+    "miss": true,
+    "at": 1798116817760
   },
   "520 w state st dallas tx": {
     "lat": 32.913264,
