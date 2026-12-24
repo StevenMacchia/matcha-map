@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extract, parseAddress, findTime, splitPlace } from "../ingest/lib/extract.js";
+import { extract, parseAddress, findTime, splitPlace, findDates } from "../ingest/lib/extract.js";
 import { tzFor, zonedIso, isoLocal } from "../ingest/lib/tz.js";
 
 const source = { brand: "X Matcha", home_city: "Los Angeles", home_state: "CA", instagram: "xmatcha", tiktok: null };
@@ -352,4 +352,17 @@ test("an end at or before the start ('4PM-12AM') is on the next day", () => {
   const [e] = ex("Late night matcha Thu Dec 31, 4PM-12AM at Boba Hall");
   assert.match(e.start, /^2026-12-31T16:00/);
   assert.match(e.end, /^2027-01-01T00:00/);
+});
+
+test("a zero-padded numeric date is a date, and so is one with a weekday or a time after it; fractions stay out (Kettl's class page, 2026-12-24)", () => {
+  const ref = { y: 2026, mo: 12, d: 24 };
+  const days = (t) => findDates(t, ref).filter((g) => g.kind === "num").flatMap((g) => g.dates.map((d) => `${d.y}-${d.mo}-${d.d}`));
+  const place = " ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027";
+  assert.deepEqual(days("01/02 Sat 10:00am" + place), ["2027-1-2"]);
+  assert.deepEqual(days("01/08 Fri 10:00am" + place), ["2027-1-8"]);
+  assert.deepEqual(days("01/08"), ["2027-1-8"]);
+  assert.deepEqual(days("1/2 Sat 10:00am"), ["2027-1-2"]);
+  assert.deepEqual(days("1/8 (Fri)"), ["2027-1-8"]);
+  assert.deepEqual(days("1/2 11:30"), ["2027-1-2"]);
+  for (const t of ["1/2 cup oat milk", "01/02 cup oat milk", "add 1/4 tsp matcha", "3/4 full", "1/2 sun-dried tomato", "1/2 and 1/2", "perfect matcha 4/5"]) assert.deepEqual(days(t), [], t);
 });

@@ -36,13 +36,17 @@ const FRACTIONS = new Set(["1/2", "1/3", "2/3", "1/4", "3/4", "1/8", "3/8", "5/8
 const UNIT_AFTER = /^\s*(?:cups?|c\.?(?![a-z])|tsp|tbsp|teaspoons?|tablespoons?|oz|ounces?|fl\.?\s*oz|ml|l(?![a-z])|liters?|shots?|scoops?|pumps?|lbs?|pounds?|g(?![a-z])|grams?|kg|inch(?:es)?|in\.(?![a-z])|stars?|out of|rating|⭐|★)/i;
 const RATING_BEFORE = /\b(?:rate[sd]?|rating|ratings|score[sd]?|scored|perfect|overall|verdict|review|taste|tastes|flavou?r|sweetness|texture|honestly|solid|easily|would give|i give|gave it)\b[^.!?\n\d]{0,24}$/i;
 const DATE_CONTEXT_BEFORE = new RegExp(`(?:\\b${WD_NAME}|\\bon|\\bdate|\\bdates|\\bthrough|\\buntil|\\bthru|\\bfrom|\\bopen)[\\s,:]*$`, "i");
+// What a date is followed by and a fraction is not: a weekday ("01/02 Sat 10:00am"), a time, "@" or "at".
+const DATE_CONTEXT_AFTER = new RegExp(`^\\s*(?:@|at\\s|[,(|]?\\s*${WD_NAME}(?![a-z-])|[,|]?\\s*\\d{1,2}(?::\\d\\d|\\s*(?:am|pm)))`, "i");
 export function notNumericDate(text, m) {
   const md = `${+m[1]}/${+m[2]}`;
   const after = text.slice(m.index + m[0].length, m.index + m[0].length + 14);
   const before = text.slice(Math.max(0, m.index - 40), m.index);
   if (UNIT_AFTER.test(after)) return true;
+  // A zero-padded month or day ("01/02", "1/08") is a calendar's: nobody pads a fraction or a rating (Kettl's class page, 2026-12-24).
+  if (/^0?\d{1,2}\/0\d|^0\d\//.test(m[0])) return false;
   if (!m[3] && (+m[2] === 5 || +m[2] === 10) && +m[1] <= +m[2] && (RATING_BEFORE.test(before) || /^\s*(?:\/|stars?|⭐|★)/.test(after))) return true;
-  if (!m[3] && !m[4] && FRACTIONS.has(md) && !DATE_CONTEXT_BEFORE.test(before) && !/^\s*(?:@|at\s|\d{1,2}(?::\d\d)?\s*(?:am|pm))/i.test(after)) return true;
+  if (!m[3] && !m[4] && FRACTIONS.has(md) && !DATE_CONTEXT_BEFORE.test(before) && !DATE_CONTEXT_AFTER.test(after)) return true;
   return false;
 }
 // A date with no year that lands more than this many days ahead of the post is last season's (a July date read in November rolled to next July).
