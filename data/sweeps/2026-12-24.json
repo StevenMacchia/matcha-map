@@ -134,6 +134,178 @@
     "atlanta: The Matcha Market at The Artchive (Dec 26) has no non-Meta page and no vendor list; Daisie's Duluth pop-up has no page found; atlantacoffeeshops.com and matchaledger.com are closed to us by robots.txt",
     "triangle: Littlefoot's Trade Street Market slot in Winston-Salem is printed only as 'first sunday of every month', so no Jan 3 event was filed"
    ]
+  },
+  {
+   "at": "2026-12-24 07:55 ET",
+   "file": "2026-12-24-east-apply.json",
+   "metros": [
+    "triangle",
+    "philadelphia",
+    "charlotte",
+    "baltimore",
+    "orlando",
+    "tampa"
+   ],
+   "checked": 185,
+   "newAccounts": 7,
+   "candidates": 7,
+   "written": 6,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "chachi_matcha",
+     "matchacartdmv",
+     "drinktomomatcha",
+     "kori_matchaa",
+     "couturecartcollective",
+     "16.92__",
+     "shibam.philly"
+    ],
+    "updated": [
+     "matchagardencart",
+     "minsmatcha",
+     "dimatchai",
+     "uma-matcha-fl"
+    ],
+    "checked": [
+     "chachi_matcha",
+     "matchacartdmv",
+     "drinktomomatcha",
+     "kori_matchaa",
+     "couturecartcollective",
+     "16.92__",
+     "matchagardencart",
+     "minsmatcha",
+     "shibam.philly"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "chachi_matcha",
+    "matchacartdmv",
+    "drinktomomatcha",
+    "kori_matchaa",
+    "couturecartcollective",
+    "16.92__",
+    "shibam.philly"
+   ],
+   "events": [
+    {
+     "brand": "Uma Matcha",
+     "start": "2026-12-26T10:00:00-05:00",
+     "end": "2026-12-26T15:00:00-05:00",
+     "venue": "Sunshine Market at Midtown Tampa",
+     "address": "3650 Midtown Dr",
+     "city": "Tampa",
+     "state": "FL",
+     "source_url": "https://marketspread.com/vendor/202500/uma-matcha/",
+     "quote": "Sunshine Market at Midtown Tampa Saturday, Dec 26 · 10 a.m. – 3 p.m.",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/vendor/202500/uma-matcha/",
+     "id": "83f667d982fe",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kita Matcha",
+     "start": "2026-12-27T10:00:00-05:00",
+     "end": "2026-12-27T14:00:00-05:00",
+     "venue": "The Farmers' Market at Lakewood Ranch",
+     "address": "1560 Lakefront Dr",
+     "city": "Sarasota",
+     "state": "FL",
+     "source_url": "https://marketspread.com/vendor/229354/kita-matcha/",
+     "quote": "The Farmers' Market at Lakewood Ranch Sunday, Dec 27 · 10 a.m. – 2 p.m.",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/vendor/229354/kita-matcha/",
+     "id": "449ffa82a836",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kita Matcha",
+     "start": "2027-01-03T10:00:00-05:00",
+     "end": "2027-01-03T14:00:00-05:00",
+     "venue": "The Farmers' Market at Lakewood Ranch",
+     "address": "1560 Lakefront Dr",
+     "city": "Sarasota",
+     "state": "FL",
+     "source_url": "https://marketspread.com/vendor/229354/kita-matcha/",
+     "quote": "The Farmers' Market at Lakewood Ranch Jan 3 · 10 a.m.",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/vendor/229354/kita-matcha/",
+     "id": "288f37205d4c",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kita Matcha",
+     "start": "2027-01-10T10:00:00-05:00",
+     "end": "2027-01-10T14:00:00-05:00",
+     "venue": "The Farmers' Market at Lakewood Ranch",
+     "address": "1560 Lakefront Dr",
+     "city": "Sarasota",
+     "state": "FL",
+     "source_url": "https://marketspread.com/vendor/229354/kita-matcha/",
+     "quote": "The Farmers' Market at Lakewood Ranch Jan 10 · 10 a.m.",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/vendor/229354/kita-matcha/",
+     "id": "2c994f1b450e",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kita Matcha",
+     "start": "2027-01-17T10:00:00-05:00",
+     "end": "2027-01-17T14:00:00-05:00",
+     "venue": "The Farmers' Market at Lakewood Ranch",
+     "address": "1560 Lakefront Dr",
+     "city": "Sarasota",
+     "state": "FL",
+     "source_url": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103197/",
+     "quote": "The Farmers' Market at Lakewood Ranch Sunday, January 17 · 10 a.m. – 2 p.m. Kita Matcha",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103197/",
+     "id": "e0b3ce08ff96",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Shibam Coffee Philadelphia",
+     "handle": "shibam.philly",
+     "title": "Shibam's Women's Self Care Day ft. The Pink Gym",
+     "start": "2026-12-28T18:00:00-05:00",
+     "end": "2026-12-28T22:00:00-05:00",
+     "venue": "Shibam Coffee Philadelphia",
+     "address": "3748 Lancaster Avenue",
+     "city": "Philadelphia",
+     "state": "PA",
+     "source_url": "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154",
+     "quote": "Shibam's Women's Self Care Day ft. The Pink Gym takes place on Mon, 28 Dec, 2026 at 06:00 pm to Mon, 28 Dec, 2026 at 10:00 pm at Shibam Coffee Philadelphia, 3748 Lancaster Avenue, Philadelphia, United States",
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154",
+     "id": "8e232c343bbc",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "Triangle: no non-Meta page prints a matcha date from Dec 27 to Jan 18; Saiko's own page says TBD, Habibtea posts dates on Instagram only. First Sunday Trade Street Market (Winston-Salem, Littlefoot) is a recurring line with no printed date.",
+    "Jacksonville: no matcha pop-up with a readable page; Cafecito Jax and the Norikase tickets page (403) are the only leads.",
+    "Charlotte: Brue Coffee, Homies and the other no-channel accounts publish on Instagram only.",
+    "Small cities with nothing in any finder: Little Rock, Wilmington DE, Portland ME, Manchester NH, Providence, Burlington VT, Birmingham, Huntsville.",
+    "MarketSpread vendors with no Instagram link, so no roster key: Kita Matcha (229354, Sarasota FL), Matcha Me Time (239584, Lexington NC), Make Me A Matcha (223790, Portsmouth VA), Halo Matcha (213277, Bella Vista AR), Cataleya Casa del Matcha (217460, Allentown PA)."
+   ]
   }
  ]
 }
