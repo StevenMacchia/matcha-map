@@ -1,0 +1,43 @@
+/* /stats/ (tools/gen-stats.js). Tokens and page chrome come from static.css. The page's own file, so a change here never moves the stylesheet hash
+   every other static page links. sv-* fills the sources, sl-* the lines. */
+:root { --s-graph: #8E3B52; --s-hashtag: #D98CA2; --s-mato: #3E6B33; --s-eventbrite: #7FA85F; --s-allevents: #1F7A78; --s-luma: #6FB3AC; --s-markets: #A8622B; --s-ics: #D9A23C; --s-ownsites: #7A5638; --s-sweep: #5566A8; --s-roundups: #93A0D8; --s-other: #7F746B; }
+:root[data-theme="dark"] { --s-graph: #D9718F; --s-hashtag: #F3C3D0; --s-mato: #5F9A4F; --s-eventbrite: #A9D59A; --s-allevents: #2F9A94; --s-luma: #8FD6CE; --s-markets: #C98A5E; --s-ics: #EBC163; --s-ownsites: #A5764E; --s-sweep: #7587D0; --s-roundups: #B4BFF0; --s-other: #9C9284; }
+.st .pg-top, .st .pg-main, .st .pg-foot { max-width: 1100px; }
+.st .pg-lead { max-width: 34em; line-height: 1.4; }
+.st-grid2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 18px 0 14px; align-items: start; }
+@media (min-width: 860px) { .st-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } }
+.st-card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--pg-e1); padding: 16px 12px 14px; min-width: 0; }
+.st-card h2 { font-size: 18px; margin: 0 4px 2px; }
+.st-line1 { margin: 0 4px 10px; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.st-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.st-svg text { font: 500 12.5px var(--font); fill: var(--muted); }
+@media (min-width: 1100px) { .st-svg text { font-size: 9.5px; } } /* the charts are drawn 1.5 times larger there */
+.st-svg text.st-val { font-weight: 700; fill: var(--ink); }
+.st-svg .st-grid { stroke: var(--line); stroke-width: 1; }
+.st-svg .st-base { stroke: var(--muted); stroke-opacity: .55; stroke-width: 1; }
+.st-svg .st-cut { stroke: var(--panel); stroke-width: 3; fill: none; }
+.sv-graph { fill: var(--s-graph); } .sv-hashtag { fill: var(--s-hashtag); } .sv-mato { fill: var(--s-mato); } .sv-eventbrite { fill: var(--s-eventbrite); }
+.sv-allevents { fill: var(--s-allevents); } .sv-luma { fill: var(--s-luma); } .sv-markets { fill: var(--s-markets); } .sv-ics { fill: var(--s-ics); }
+.sv-ownsites { fill: var(--s-ownsites); } .sv-sweep { fill: var(--s-sweep); } .sv-roundups { fill: var(--s-roundups); } .sv-other { fill: var(--s-other); }
+.sv-hole { fill: var(--s-graph); }
+.sl-up { fill: var(--s-mato); stroke: var(--s-mato); } .sl-any { fill: var(--s-ics); stroke: var(--s-ics); } .sl-states { fill: var(--s-sweep); stroke: var(--s-sweep); }
+.st-svg circle { stroke: none; }
+.st-svg .st-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.st-svg .st-end { stroke: var(--panel); stroke-width: 2; }
+/* hover (or a tap): the day's guide line and its words above the plot */
+.st-hit rect { fill: transparent; }
+.st-hit line { stroke: var(--ink); stroke-width: 1; }
+.st-svg .st-hit text { font-weight: 700; fill: var(--ink); }
+.st-hit line, .st-hit text { opacity: 0; pointer-events: none; }
+.st-hit:hover line { opacity: .45; } .st-hit:hover text { opacity: 1; }
+.st-key { list-style: none; margin: 10px 4px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 5px 12px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.st-key li { display: flex; align-items: baseline; gap: 6px; }
+.st-key svg { width: 10px; height: 10px; flex: none; }
+.st-key rect { stroke: none; }
+.st-key b { margin-left: auto; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-note { margin: 10px 4px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.st-table table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.st-table th, .st-table td { padding: 8px 4px; text-align: right; border-bottom: 1px solid var(--line); }
+.st-table th:first-child { text-align: left; white-space: nowrap; }
+.st-table thead th { font-size: 13px; color: var(--muted); font-weight: 700; vertical-align: bottom; }
+.st-table tbody th { font-weight: 700; }

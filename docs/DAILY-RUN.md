@@ -62,6 +62,7 @@ Dead paths for publishing (they still run and fill `data/events.json` and the re
 ## Where to look
 
 - Report: `docs/DAILY.md` (first line is the headline: `Daily run <date>: ok, N new events`, `... zero new events` or `... FAILED <steps>`). It is committed with the run, so the previous days are in git history. One line per run is also appended to `LADDER.md`.
+- Graphs: https://matchamap.app/stats/ (`tools/gen-stats.js`, noindex), drawn from `data/stats-history.json`, one row a day that the coverage step adds (`tools/stats-history.js`). Past rows are never rewritten.
 - Log: `.cache\daily.log` (the task appends stdout and stderr of `npm run daily`; the hourly watch writes `.cache\watch.log`).
 - Numbers come from the data files: events and upcoming from `data/events.json`, shops shown (verified rows) from `site/data/shops.json`, new today by source from each event's `first_seen` and `source_id`, keyed calls from `.cache/keyed-places.json` (`days[<date>][provider]`), pages by counting `index.html` files under `site/city`, `site/brand`, `site/e` and `site/weekend`. "Today" is the UTC date.
 
