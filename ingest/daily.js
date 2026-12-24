@@ -4,7 +4,7 @@
 //   mentions (ingest/mentions.js: the Instagram mentions of @matcha.map.app the webhook stored, docs/STORY-MENTIONS.md; soft),
 //   roster-check (ingest/roster.js --check all: the pop-up roster's non-Graph channels, docs/ROSTER.md; soft), ingest, yelp-leads (once a UTC day), overture (if the adapter exists), deepen (new shops only),
 //   pages (only when yelp-leads, overture or deepen changed the data), seo-gate (the nine SEO rules, tools/seo-gate.js), smoke,
-//   coverage (tools/coverage-board.js: pop-up coverage of the 737 target cities, soft), report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
+//   coverage (tools/coverage-board.js: pop-up coverage of the 737 target cities, then the day's row of data/stats-history.json and the page /stats/, soft), report (docs/DAILY.md + one LADDER.md line), commit (after a resync when origin/main moved during the run: pages, gate, smoke and report again),
 //   push, deploy (live smoke after it), indexnow (tools/indexnow.js: the sitemap pages that are new or whose lastmod moved, to IndexNow; soft, only after a deploy), notify (a GitHub issue when something failed or nothing new arrived; gh's own login, else the token git holds).
 // Commit, push and deploy need the smoke and the SEO gate to have passed. No step may call a model: every child gets MATCHA_NO_MODEL=1 and no
 // CLAUDE_API_KEY or ANTHROPIC_API_KEY (childEnv below; ingest/lib/env.js and ingest/lib/llm.js honour the flag even with a .env file).
@@ -51,17 +51,20 @@ const SCRIPTS = {
   "seo-gate": ["tools/seo-gate.js"],
   indexnow: ["tools/indexnow.js"], // after a deploy: the sitemap pages that are new or whose lastmod moved, to IndexNow (Bing and the others); soft
   coverage: ["tools/coverage-board.js"], // pop-up coverage against the 737 target cities -> data/coverage-board.json, read by the report; soft, no model, no network
+  "stats-history": ["tools/stats-history.js"], // the day's row of data/stats-history.json, part of the coverage step
+  "stats-page": ["tools/gen-stats.js"], // site/stats/index.html again, with that row
   "daily-status": ["tools/daily-status.js"], // docs/DAILY.md -> site/data/daily-status.json for the Run health tile on /m/; soft
   social: ["tools/social/outbox.js"], // npm run social; writes tools/brand/outbox/<date>/ and site/social/<date>/
 };
+export const STATS_URL = "https://matchamap.app/stats/"; // "What the map finds", tools/gen-stats.js
 // Explicit paths only, each only if it exists. Never `git add -A`.
-export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json"];
+export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json", "data/stats-history.json", "site/stats"];
 // site/sitemap-1.xml, sitemap-2.xml... exist only once the sitemap passes 45,000 URLs; they are staged by name when present.
 export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "site")) ? fs.readdirSync(path.join(root, "site")).filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => `site/${n}`) : []);
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
 const PAGES_SCRIPT = `
 const u = (p) => import(${JSON.stringify(pathToFileURL(ROOT + path.sep).href)} + p);
-for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/slim-brands.js", "writeSlimBrands"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"]]) {
+for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/slim-brands.js", "writeSlimBrands"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"], ["tools/gen-stats.js", "run"]]) {
   const m = await u(f); await m[fn](); console.log("ok " + f);
 }`;
 
@@ -116,7 +119,7 @@ export function renderReport(d) {
   const fails = d.steps.filter((s) => s.status === "FAILED");
   const lines = [
     headline(d), "",
-    `Run: ${d.etLabel} / ${d.utcLabel}. Total ${fmtDur(d.totalSecs)}.`, "",
+    `Run: ${d.etLabel} / ${d.utcLabel}. Total ${fmtDur(d.totalSecs)}. Graphs: ${STATS_URL}`, "",
     `- Events: ${d.events.total} total, ${d.events.upcoming} upcoming`,
     `- Shops shown: ${d.shopsShown}`,
     `- Cities with an upcoming pop-up: ${d.citiesUpcoming}`,
@@ -296,6 +299,13 @@ async function main() {
     rec("seo-gate", r.ok ? "ok" : "FAILED", r.secs, r.ok ? lines.find((l) => l.startsWith("seo gate:")) || "" : fail.join("; ") || r.note);
   };
   const smokeStep = async () => { const r = await node(SCRIPTS.smoke); state.smokeOk = r.ok; fromRun("smoke", r); };
+  // The board, then the day's history row from it, then the page that draws both. The first one that fails ends the step, softly.
+  const coverageStep = async () => {
+    const r = await node(SCRIPTS.coverage);
+    let bad = r.ok ? null : r, secs = r.secs;
+    for (const s of ["stats-history", "stats-page"]) if (!bad) { const x = await node(SCRIPTS[s]); secs += x.secs; if (!x.ok) bad = x; }
+    rec("coverage", bad ? "FAILED (soft)" : "ok", secs, bad ? `coverage FAILED (soft): ${bad.note}` : firstLines(r.out.split(/\r?\n/).filter((l) => /^- Coverage:/.test(l)).join(" "), 1));
+  };
   const reportStep = () => {
     const d = build();
     writeDaily(d);
@@ -370,8 +380,7 @@ async function main() {
       case "coverage": {
         // soft like social: tools/coverage-board.js writes data/coverage-board.json for the report's "Coverage:" line; a failure is recorded as
         // "coverage FAILED (soft)" and never stops the run, the commit, the push or the deploy
-        const r = await node(SCRIPTS.coverage);
-        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? firstLines(r.out.split(/\r?\n/).filter((l) => /^- Coverage:/.test(l)).join(" "), 1) : `coverage FAILED (soft): ${r.note}`);
+        await coverageStep();
         break;
       }
       case "report": reportStep(); break;
@@ -399,6 +408,7 @@ async function main() {
           await pagesStep(true);
           await gateStep();
           if (state.gateOk) await smokeStep();
+          if (want("coverage")) await coverageStep(); // the union changed the events and the resync discarded the stats page
           reportStep();
           if (!state.smokeOk || !state.gateOk) { rec(name, "skipped", null, !state.gateOk ? "seo gate did not pass after the resync" : "smoke did not pass after the resync"); break; }
         }

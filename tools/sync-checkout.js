@@ -16,14 +16,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { serialize } from "./stats-history.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const MERGE_STATE = path.join(HERE, "merge-state.cjs");
 
-const GENERATED = /^(site\/(city|state|brand|e|weekend|feeds|og|art|img|data|social|world)\/|site\/(sitemap\.xml|sitemap-\d+\.xml|robots\.txt|index\.html|_redirects|sw.js)$|docs\/DAILY\.md$|LADDER\.md$|data\/(seo-state|pages-lastmod)\.json$|tools\/brand\/outbox\/\d{4}-\d{2}-\d{2}\/)/;
+const GENERATED = /^(site\/(city|state|brand|e|weekend|feeds|og|art|img|data|social|world|stats)\/|site\/(sitemap\.xml|sitemap-\d+\.xml|robots\.txt|index\.html|_redirects|sw.js)$|docs\/DAILY\.md$|LADDER\.md$|data\/(seo-state|pages-lastmod)\.json$|tools\/brand\/outbox\/\d{4}-\d{2}-\d{2}\/)/;
 // Which merge-state.cjs kind a state file takes, or "plain" for any other data/*.json, or null when it is not a state file.
 export function stateKind(f) {
-  const fixed = { "data/events.json": "events", "data/watchlist.json": "watchlist", "data/geocache.json": "geocache", "data/tavily-budget.json": "budget", "data/shops.json": "shops", "data/sources.json": "sources", "tools/brand/outbox/history.json": "plain" };
+  const fixed = { "data/events.json": "events", "data/watchlist.json": "watchlist", "data/geocache.json": "geocache", "data/tavily-budget.json": "budget", "data/shops.json": "shops", "data/sources.json": "sources", "data/stats-history.json": "rows", "tools/brand/outbox/history.json": "plain" };
   if (fixed[f]) return fixed[f];
   if (/^data\/review\/[^/]+\.json$/.test(f)) return "review";
   // The roster sweep's files (ingest/roster.js --apply, docs/ROSTER.md): a day's apply record is a plain union; the log is a line union.
@@ -38,6 +39,13 @@ export function linesUnion(ours, theirs) {
   const have = new Set(t.split("\n"));
   const extra = String(ours).replace(/\r\n/g, "\n").split("\n").filter((l) => l && !have.has(l));
   return t + (extra.length ? extra.join("\n") + "\n" : "");
+}
+// data/stats-history.json: one row a day, by date. A row origin/main has stays as it is (past rows are never rewritten); ours adds the days it lacks,
+// and replaces its newest row when ours is the same day (a later run of that day).
+export function rowsUnion(ours, theirs) {
+  const o = JSON.parse(ours).rows || [], t = JSON.parse(theirs).rows || [], by = new Map(t.map((r) => [r.date, r])), newest = t.length ? t[t.length - 1].date : "";
+  for (const r of o) if (!by.has(r.date) || (r.date === newest && String(r.seen_to || "") > String(by.get(r.date).seen_to || ""))) by.set(r.date, r);
+  return serialize([...by.values()].sort((a, b) => (a.date < b.date ? -1 : 1)));
 }
 export const classify = (f) => (GENERATED.test(f) ? "generated" : stateKind(f) ? "state" : "blocked");
 
@@ -115,6 +123,8 @@ export function sync({ cwd = process.cwd(), dry = false, log = console.log } = {
       fs.writeFileSync(theirsFile, theirsText);
       if (k === "lines") {
         fs.writeFileSync(outFile, linesUnion(fs.readFileSync(oursFile, "utf8"), theirsText));
+      } else if (k === "rows") {
+        fs.writeFileSync(outFile, rowsUnion(fs.readFileSync(oursFile, "utf8"), theirsText));
       } else if (k === "plain") {
         fs.writeFileSync(outFile, JSON.stringify(plainUnion(JSON.parse(fs.readFileSync(oursFile, "utf8")), JSON.parse(theirsText)), null, 1) + "\n");
       } else {
