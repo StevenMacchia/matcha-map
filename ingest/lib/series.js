@@ -6,6 +6,7 @@ import { promote, normStart } from "./review.js";
 import { eventId } from "./write.js";
 import { brunchy, PSEUDO_ID } from "./quality.js";
 import { HOLD, isValidated } from "./validate.js";
+import { STATES } from "./tz.js";
 
 export const SERIES_PATH = "data/series.json";
 export const HORIZON_DAYS = 42;      // six weeks ahead by default
@@ -175,6 +176,18 @@ export async function recheckSeries(list, fetcher, now = new Date()) {
 
 export function writeSeries(list, path = SERIES_PATH) {
   fs.writeFileSync(path, JSON.stringify({ about: "Recurring pop-ups. Rules in docs/SERIES.md; ingest expands them into dated events flagged with `series`.", series: list }, null, 2) + "\n");
+}
+
+// ---- places printed on a page ---------------------------------------------------------------------------------------------------------
+// "Modera Germantown, 1420 Adams St, Nashville, TN 37208" -> {venue, address, city, state, zip}, or null when the text prints no street
+// with its city and state. The street needs no suffix here ("245 El Camino Real, Tustin, CA 92780"): the city and state prove it.
+const FULL_ADDR = /(?<![\d:.$])(\d{1,5}\s+(?!(?:am|pm|a\.m|p\.m|to|at|and|oz|\d+)\b)[A-Za-z0-9][^,|;•]{2,60}?),\s*(?:((?:Suite|Ste|Unit|Bldg|Floor|#)[^,]{1,14}),\s*)?([A-Z][A-Za-z.' -]{2,30}),\s*([A-Z]{2})\b(?:\s+(\d{5}))?/;
+export function placeLine(text) {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  const m = FULL_ADDR.exec(t);
+  if (!m || !STATES.includes(m[4])) return null;
+  const venue = t.slice(0, m.index).replace(/^\s*(?:location|address|where|place|venue)\s*:?\s*/i, "").replace(/[\s,:@|–—-]+$/, "").trim();
+  return { venue: venue || null, address: [m[1], m[2]].filter(Boolean).join(" "), city: m[3].trim(), state: m[4], zip: m[5] || null };
 }
 
 export { normStart, eventId };

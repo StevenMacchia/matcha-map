@@ -20,9 +20,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { findDates, refDate } from "../extract.js";
-import { tzFor } from "../tz.js";
+import { tzFor, parts, zonedIso } from "../tz.js";
+import { placeLine } from "../series.js";
 import { normCountry, sourceTz } from "../country.js";
 import { htmlToLines, decode } from "../html.js";
+import { robotsAllows } from "../fetch.js";
 import { needsMatchaFilter } from "../../adapters/mato.js";
 import { siteBudget, gate, skipped, hasMatcha, slugify } from "./common.js";
 import { platform, productsUrl, shopifyItems, readEventsPage, isEventsPath, explicitDates } from "./shop-events.js";
@@ -268,6 +270,52 @@ export function readOwnPage(html, source, pageUrl, now = new Date(), opts = {}) 
   return items;
 }
 
+// A brand site that draws its schedule from its own public JSON (Hami Cafe, 2026-12-24): `calendar_url` on its data/sources.json record.
+// Only an address on the brand's own host is read, and only when that host's robots.txt allows the path (discover asks first).
+export function calendarUrl(source, siteHost) {
+  const u = source?.calendar_url, h = hostOf(u);
+  return h && h === String(siteHost || hostOf(source.website) || "").replace(/^www\./, "").toLowerCase() && !SKIP_HOST.test(h) ? u : null;
+}
+const NOT_A_STOP = /\b(?:private|closed|no service|day off|staff|cancel+ed|tentative|hold|tbd|tba)\b/i;
+const CAL_AHEAD_DAYS = 60; // the same reach as a page's dated lines (maxAheadDays)
+// Calendar JSON (the Google Calendar shape: {events|items: [{summary, location, start: {dateTime|date, timeZone}, end}]}, or the bare list)
+// -> RawItems. An entry needs a printed start and a street or a named place; cancelled, private and closed entries are left out. Every
+// field is the entry's own; the text keeps its words, so the publish gate and a reader can check it.
+export function readCalendarJson(json, source, pageUrl, now = new Date()) {
+  let j; try { j = typeof json === "string" ? JSON.parse(json) : json; } catch { return []; }
+  const list = Array.isArray(j) ? j : j?.events || j?.items;
+  if (!Array.isArray(list)) return [];
+  const t0 = new Date(now).getTime(), out = [], seen = new Set();
+  for (const e of list.slice(0, 500)) {
+    const start = e?.start?.dateTime || e?.start?.date || (typeof e?.start === "string" ? e.start : null);
+    const end = e?.end?.dateTime || (typeof e?.end === "string" ? e.end : null);
+    const summary = String(e?.summary || e?.title || "").replace(/\s+/g, " ").trim(), location = String((typeof e?.location === "string" && e.location) || "").replace(/\s+/g, " ").trim();
+    if (!/^20\d\d-\d\d-\d\d(?:$|T\d\d:\d\d)/.test(start || "") || Number.isNaN(Date.parse(start)) || !summary || !location) continue;
+    if (e.status === "cancelled" || e.visibility === "private" || NOT_A_STOP.test(summary)) continue;
+    const ms = Date.parse(start), day = !/T/.test(start);
+    if (ms < t0 - 86400000 || ms > t0 + CAL_AHEAD_DAYS * 86400000) continue;
+    const at = placeLine(location);
+    const tz = e.start?.timeZone || tzFor({ city: at?.city || source.home_city, state: at?.state || source.home_state }) || "America/New_York";
+    // The writer keeps local time with its offset: a UTC stamp is turned into the entry's own zone.
+    const local = (v) => { const p = parts(tz, Date.parse(v)); return zonedIso(tz, p.y, p.mo, p.d, p.h, p.mi); };
+    const [y, mo, d] = start.slice(0, 10).split("-").map(Number);
+    const iso = day ? zonedIso(tz, y, mo, d, 0, 0) : local(start);
+    const brand = String(source.brand || "").split(/\s+/)[0].toLowerCase();
+    // The location's own name for the place ("Modera Germantown, 1420 Adams St, ..."), else the entry's name when it is not the event's title.
+    const venue = at ? at.venue || (/\sx\s|&/i.test(summary) ? at.address : summary) : location.split(",")[0];
+    const title = brand && summary.toLowerCase().includes(brand) ? summary : `${source.brand} at ${summary}`;
+    const key = `${iso}|${location}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({
+      source_url: pageUrl, text: `${summary}, ${location}, ${start}${end ? ` to ${end}` : ""}`, noRelative: true, handle: source.instagram || null, source_hint: source,
+      evidence: [new URL("/", pageUrl).href],
+      hints: { start: iso, end: !day && end && Date.parse(end) > ms ? local(end) : null, all_day: day, title, venue, address: at?.address || null, city: at?.city || null, state: at?.state || null, tz },
+    });
+  }
+  return out;
+}
+
 export async function discover(ctx) {
   const { fetcher, now = new Date(), cap = CAP } = ctx;
   const p = plan(ctx);
@@ -311,6 +359,16 @@ export async function discover(ctx) {
       if (!r.ok) continue;
       stats.pages++; rec.pages++;
       found = found.concat(readOwnPage(r.text, c.source, link, now, { leads, series }));
+    }
+    const cal = calendarUrl(c.source, c.host);
+    if (cal && !b.st.stopped && b.left() > 0) {
+      const at = new URL(cal), ok = robotsAllows(g.rules || [], at.pathname + at.search); // the host's robots.txt, read above
+      const r = ok ? await b.get(cal) : { ok: false };
+      if (r.ok) {
+        const ci = readCalendarJson(r.text, c.source, cal, now);
+        stats.pages++; rec.pages++; rec.calendar = ci.length;
+        found = found.concat(ci);
+      } else rec.calendar = ok ? `HTTP ${r.status || r.error || "no answer"}` : "robots.txt";
     }
     rec.items = found.length;
     if (found.length) stats.withBlock++;
