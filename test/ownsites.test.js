@@ -164,3 +164,22 @@ test("a brand site's own calendar JSON: each stop with its printed start, end an
   assert.deepEqual(await run("User-agent: *\nAllow: /\n"), { n: 3, asked: true });
   assert.deepEqual(await run("User-agent: *\nDisallow: /.netlify/\n"), { n: 0, asked: false });
 });
+
+test("discover writes a weekly stand on the brand's own page to the series file, once, and never on a dry run", async () => {
+  const ruma = { id: "ruma-latte", brand: "Ruma Latte", kind: "popup", home_city: "Tustin", home_state: "CA", website: "https://rumalatte.com/", instagram: "rumalatte", active: true };
+  const html = "<h1>Premium Matcha</h1><h2>Upcoming Events</h2><p>OLD TOWN TUSTIN FARMERS MARKET</p><p>SATURDAYS 9AM - 1PM</p><p>245 El Camino Real, Tustin, CA 92780</p>";
+  const fetcher = { get: async (u) => (/robots/.test(u) ? { ok: true, status: 200, text: "User-agent: *\nAllow: /\n" } : { ok: true, status: 200, text: html }) };
+  const stateFile = tmpState(), seriesFile = path.join(path.dirname(stateFile), "series.json");
+  fs.writeFileSync(seriesFile, JSON.stringify({ series: [] }));
+  const run = (o) => own.discover({ fetcher, sources: [ruma], watchlist: [], now: new Date("2026-12-24T15:00:00Z"), stateFile, seriesFile, minAgeHours: 0, ...o });
+  const dry = await run({ persist: false });
+  assert.equal(dry.weekly.length, 1);
+  assert.equal(dry.items.length, 0, "no date is printed, so no event");
+  assert.equal(own.readSeries(seriesFile).length, 0);
+  await run();
+  const [row] = own.readSeries(seriesFile);
+  assert.deepEqual([row.id, row.weekdays, row.start_time, row.venue, row.address, row.city], ["ruma-latte-old-town-tustin-farmers-market-sat", [6], "09:00", "Old Town Tustin Farmers Market", "245 El Camino Real", "Tustin"]);
+  assert.deepEqual(row.menu, ["matcha"], "the page says matcha, the brand does not");
+  assert.equal((await run()).weekly.length, 0);
+  assert.equal(own.readSeries(seriesFile).length, 1);
+});

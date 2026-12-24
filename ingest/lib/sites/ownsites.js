@@ -21,7 +21,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { findDates, refDate } from "../extract.js";
 import { tzFor, parts, zonedIso } from "../tz.js";
-import { placeLine } from "../series.js";
+import { placeLine, standsOnPage, seriesRow, mergeStands, writeSeries } from "../series.js";
 import { normCountry, sourceTz } from "../country.js";
 import { htmlToLines, decode } from "../html.js";
 import { robotsAllows } from "../fetch.js";
@@ -316,12 +316,30 @@ export function readCalendarJson(json, source, pageUrl, now = new Date()) {
   return out;
 }
 
+// The weekly stands a brand's own page prints ("OLD TOWN TUSTIN FARMERS MARKET / SATURDAYS 9AM - 1PM / 245 El Camino Real, Tustin, CA") ->
+// rows for data/series.json. An events page or an events-type block may leave the city to the brand's record; the rest of a page may not.
+export function weeklyRows(html, source, pageUrl, now = new Date()) {
+  if ((normCountry(source.home_country) || "US") !== "US") return [];
+  if (needsMatchaFilter(source) || source.kind === "festival") return []; // a host's or an organizer's week is not a matcha stand
+  // The writer keeps matcha rows only: the page (its title and description too) or the brand must say matcha, and a brand whose name does
+  // not carries the word as its menu, as its page does.
+  const named = hasMatcha(source.brand);
+  if (!named && !hasMatcha(html)) return [];
+  const lines = htmlToLines(html);
+  const found = [...(isEventsPath(pageUrl) || /\/(?:find|location|visit|where)[^/]*\/?$/i.test(pageUrl) ? standsOnPage(lines, source, { inBlock: true }) : []), ...eventBlocks(lines).flatMap((b) => standsOnPage(b, source, { inBlock: true })), ...standsOnPage(lines, source)];
+  const rows = [], list = [];
+  for (const s of found) { const r = seriesRow({ ...s, menu: named ? [] : ["matcha"] }, source, pageUrl, now); if (mergeStands(list, [r], {}).added.length) rows.push(r); }
+  return rows;
+}
+
 export async function discover(ctx) {
   const { fetcher, now = new Date(), cap = CAP } = ctx;
   const p = plan(ctx);
   if (!p.qualify) return skipped("no source or watch-list account has a website of its own that is not already read");
   const b = siteBudget(fetcher, name, cap);
-  const items = [], leads = [];
+  const items = [], leads = [], weekly = [];
+  // Weekly rows go to data/series.json on a real run only (a dry run, a test's own state file and --no-fetch write nothing).
+  const seriesFile = ctx.seriesFile || ((ctx.stateFile || STATE_FILE) === STATE_FILE ? SERIES_FILE : null);
   const series = ctx.series || readSeries();
   const stats = { qualify: p.qualify, hosts: 0, pages: 0, withBlock: 0, shopify: 0, square: 0, products: 0, skipped: [] };
   const stamp = new Date(now).toISOString();
@@ -342,6 +360,7 @@ export async function discover(ctx) {
     if (!home.ok) { rec.status = home.status || home.error || "no answer"; continue; }
     stats.pages++; rec.pages++;
     let found = readOwnPage(home.text, c.source, c.url, now, { leads, series });
+    weekly.push(...weeklyRows(home.text, c.source, c.url, now));
     const shop = platform(home.text, c.url);
     if (shop) { rec.platform = shop; stats[shop]++; }
     if (shop === "shopify" && !b.st.stopped && b.left() > 0) {
@@ -359,6 +378,7 @@ export async function discover(ctx) {
       if (!r.ok) continue;
       stats.pages++; rec.pages++;
       found = found.concat(readOwnPage(r.text, c.source, link, now, { leads, series }));
+      weekly.push(...weeklyRows(r.text, c.source, link, now));
     }
     const cal = calendarUrl(c.source, c.host);
     if (cal && !b.st.stopped && b.left() > 0) {
@@ -376,7 +396,10 @@ export async function discover(ctx) {
   }
   unblock();
   if (!fetcher?.noFetch && ctx.persist !== false) saveState(p.state, ctx.stateFile || STATE_FILE);
-  return { items, candidates: [], leads, stats: { ...stats, series: leads.length, skipped: undefined, skippedHosts: stats.skipped, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
+  const onFile = seriesFile ? readSeries(seriesFile) : [...series];
+  const w = mergeStands(onFile, weekly);
+  if (seriesFile && (w.added.length || w.confirmed.length) && !fetcher?.noFetch && ctx.persist !== false) writeSeries(onFile, seriesFile);
+  return { items, candidates: [], leads, weekly: w.added, stats: { ...stats, series: leads.length, weeklyAdded: w.added.length, weeklyConfirmed: w.confirmed.length, skipped: undefined, skippedHosts: stats.skipped, fetches: b.st.used, pages: b.st.pages, hitCap: b.st.hitCap, stopped: b.st.stopped } };
 }
 
 export default { name, host, discover, plan };

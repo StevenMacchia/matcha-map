@@ -22,3 +22,4 @@ A weekly market stall, an "every Saturday" stand or a standing residency is one 
 - Classes, workshops and networking meetups that repeat are not pop-ups and are not series.
 - Irregular market days (SoWa, Westfield holiday markets) are not weekday rules: they stay as the dated events a source listed.
 - Detection (`--detect`) proposes; a person reads the source before adding a record.
+- A row with `auto: true` was written by the page reader from a brand's own page (docs/LANES.md E1 bridge); `recheck: {url, weekly: true}` reads the page again for the same day and place. It skips Dec 25 and Jan 1. Set `active: false` to end one: the reader does not bring it back.

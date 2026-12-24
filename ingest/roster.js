@@ -40,6 +40,7 @@ import icsAdapter from "./adapters/ics.js";
 import matoAdapter from "./adapters/mato.js";
 import websiteAdapter from "./adapters/website.js";
 import * as R from "./lib/roster.js";
+import { readSeries, writeSeries, weeklyRule, seriesRow, mergeStands, seriesBlocked, SERIES_PATH } from "./lib/series.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MODEL_KEYS = ["CLAUDE_API_KEY", "ANTHROPIC_API_KEY"];
@@ -255,6 +256,36 @@ export async function eventCandidate(ev, { sources = [], roster = null, now = ne
   return { candidate: c };
 }
 
+// A proposed event with a weekly rule instead of a date ({weekly: {weekdays, hours}}, no start) -> {row}, a row of data/series.json, or
+// {why}. The rule, the hours and the place are read from the quoted line, never from the file's own fields: the line must print the
+// weekdays the file names and the place, and the page must be the brand's own (its website or its own-site channel), since a guide or a
+// post that says "Mondays at X" is not the brand's schedule. No event is made here; the dates come from the series expansion.
+const WEEK = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+export function weeklySeries(ev, { sources = [], roster = null, now = new Date() } = {}) {
+  if (!ev.state || !ev.city) return { why: "no city or state" };
+  const url = String(ev.validated_from || ev.source_url || "");
+  const host = R.hostOf(url);
+  if (!host || R.forbidden(url)) return { why: "no page of the brand's own is cited" };
+  const handle = R.keyOf(ev.handle);
+  const real = sources.find((s) => handle && String(s.instagram || "").toLowerCase() === handle) || null;
+  const row = roster && handle ? roster.accounts.find((r) => r.handle === handle) : null;
+  const filed = !real && row?.source_id ? sources.find((s) => s.id === row.source_id) : null;
+  const src = real || filed;
+  const own = new Set([src?.website, ...Object.entries(row?.channels || {}).filter(([k]) => R.channelType(k) === "ownsite").map(([, c]) => c?.url)].filter(Boolean).map((u) => R.hostOf(u)));
+  if (!own.has(host)) return { why: `a weekly rule counts only from the brand's own page; ${host} is not on file as its site` };
+  const quote = String(ev.quote || "").replace(/\s+/g, " ").trim();
+  const rule = weeklyRule(quote, { listed: true });
+  if (!rule) return { why: "the quoted line does not print one every-week rule" };
+  const asked = (ev.weekly.weekdays || []).map((d) => (typeof d === "number" ? d : WEEK.indexOf(String(d).slice(0, 3).toLowerCase()))).sort((a, b) => a - b);
+  if (asked.length && asked.join() !== rule.weekdays.join()) return { why: "the quoted line prints other weekdays than the file names" };
+  // The place test is quoteProof's; it also asks for the day, so it is given one, and only the place is left to fail.
+  const place = R.quoteProof({ ...ev, start: "2027-01-06", quote: `${quote} 2027-01-06` });
+  if (place) return { why: place };
+  const venue = ev.venue && ev.venue !== ev.address ? ev.venue : "";
+  const source = { ...(src || {}), id: src?.id || R.sourceIdFor(handle || null, ev.brand), brand: ev.brand || src?.brand || row?.name || handle, instagram: src?.instagram || (row?.platform === "instagram" ? handle : null), home_city: ev.city, home_state: ev.state };
+  return { row: seriesRow({ weekdays: rule.weekdays, start_time: rule.start_time, end_time: rule.end_time, venue, address: ev.address || "", city: ev.city, state: ev.state, zip: ev.zip || null, quote, menu: Array.isArray(ev.menu) ? ev.menu : [] }, source, url, now) };
+}
+
 // An event already on file that a proposed event is: the same id, the same source and day and place, or the same brand, start day and
 // venue (or street address). -> the event on file, or null.
 const normWords = (s) => String(s || "").toLowerCase().replace(/&amp;/g, "&").replace(/[^a-z0-9]+/g, " ").trim();
@@ -318,7 +349,7 @@ function mergedInto(c, events, nowIso) {
     || null;
 }
 
-export async function runApply(file, { now = new Date(), dry = false, geocoder = null, log = say, lockRoot = ROOT, wait = {} } = {}) {
+export async function runApply(file, { now = new Date(), dry = false, geocoder = null, log = say, lockRoot = ROOT, wait = {}, seriesFile = SERIES_PATH } = {}) {
   const input = rd(file, null);
   if (!input || typeof input !== "object") throw new Error(`${file}: not a JSON object`);
   let release = () => {};
@@ -351,6 +382,8 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
     // finds nothing new. Every other one goes through the writer.
     const geo = geocoder || createGeocoder({});
     const results = [], cands = [], patches = new Map();
+    const seriesList = readSeries(seriesFile);
+    let seriesTouched = false;
     const addNote = (e, c, ev) => {
       if (c.hold) return { changed: false, what: "" };
       const p = reproof({ ...e, ...(patches.get(e.id) || {}) }, c, ev, { day: t.day });
@@ -359,6 +392,16 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
       return { changed, what: [p.note ? `note from ${p.note.source_url}` : null, p.filled.length ? `filled ${p.filled.join(", ")}` : null].filter(Boolean).join("; ") };
     };
     for (const ev of input.events || []) {
+      if (ev.weekly && !ev.start) {
+        const w = weeklySeries(ev, { sources: inp.sources, roster, now });
+        if (!w.row) { results.push({ ...ev, result: "rejected", why: w.why, changed: false }); continue; }
+        const m = mergeStands(seriesList, [w.row]);
+        const changed = m.added.length + m.confirmed.length > 0;
+        seriesTouched = seriesTouched || changed;
+        const why = m.added.length ? "a new weekly row; its dates are held until a source prints them" : m.confirmed.length ? "on file, confirmed again today" : seriesBlocked(w.row) ? "dropped by hand in data/overrides.json" : "already on file, nothing new";
+        results.push({ ...ev, series_id: m.added[0]?.id || m.confirmed[0] || w.row.id, result: "series", why, changed });
+        continue;
+      }
       const r = await eventCandidate(ev, { sources: inp.sources, roster, now });
       if (r.rejected) { results.push({ ...ev, result: "rejected", why: r.rejected, changed: false }); continue; }
       const c = r.candidate;
@@ -416,10 +459,11 @@ export async function runApply(file, { now = new Date(), dry = false, geocoder =
       }
       if (!dry && n) writeEvents(evs, { now });
     }
+    if (seriesTouched && !dry) writeSeries(seriesList, seriesFile);
     const n = (k) => results.filter((r) => r.result === k).length;
     for (const m of rows.placeholders || []) log(`placeholder ${m.from} merged into ${m.into} (matched by ${m.by})`);
     const changed = rows.added.length + rows.updated.length + rows.checked.length + (rows.placeholders || []).length + addedCands.length + results.filter((r) => r.changed).length > 0;
-    const summary = { at: t.at, metros: input.metros || [], checked: (input.checked || []).length, newAccounts: rows.added.length, candidates: addedCands.length, written: n("written"), merged: n("merged"), reproved: n("reproved"), unconfirmed: n("unconfirmed"), rejected: n("rejected"), unchanged: !changed };
+    const summary = { at: t.at, metros: input.metros || [], checked: (input.checked || []).length, newAccounts: rows.added.length, candidates: addedCands.length, written: n("written"), merged: n("merged"), reproved: n("reproved"), unconfirmed: n("unconfirmed"), rejected: n("rejected"), series: n("series"), unchanged: !changed };
     const run = { at: nowIso, file: path.basename(file), ...summary, roster: rows, watchlist_candidates: addedCands, events: results, holes: input.holes || [] };
     // A file applied before changes nothing: nothing is written, not even the sweep log.
     if (!dry && changed) {
@@ -448,7 +492,8 @@ export function runMergePlaceholders({ now = new Date(), dry = false, file = R.F
 
 // One printed line per event of an apply (the outcomes: written, merged into <id>, reproved, unconfirmed (why), rejected (why)).
 export function applyLine(e) {
-  const what = `${e.start || "?"} ${e.brand || "?"} @ ${e.venue || e.city || "?"}`;
+  if (e.result === "series") return `  series      ${weeklyRule(e.quote, { listed: true })?.weekdays.map((d) => WEEK[d]).join(", ") || "weekly"} ${e.brand || "?"} @ ${e.venue || e.address || e.city} -> ${e.series_id} (${e.why})`;
+  const what = `${e.start || (e.weekly ? "weekly" : "?")} ${e.brand || "?"} @ ${e.venue || e.city || "?"}`;
   if (e.result === "written") return `  written     ${what} -> ${e.id}`;
   if (e.result === "merged") return `  merged      ${what} into ${e.into} (${e.why})`;
   if (e.result === "reproved") return `  reproved    ${what} = ${e.id} (${e.why})`;

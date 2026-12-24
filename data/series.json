@@ -19,7 +19,7 @@
    "skip": [],
    "extend": true,
    "horizon_days": 42,
-   "confirmed": "2026-11-24",
+   "confirmed": "2026-12-24",
    "confidence": "likely",
    "venue": "Texas Farmers' Market at Mueller",
    "address": "2006 Philomena St, Austin, TX 78723",
@@ -501,6 +501,212 @@
    ],
    "price": null,
    "hours": "Westfield Century City mall hours"
+  },
+  {
+   "id": "clovercoffeeca-tyler-galleria-farmers-market-sun",
+   "brand": "Clover Coffee Club",
+   "source_id": "clovercoffeeca",
+   "handle": "clovercoffeeca",
+   "title": "Clover Coffee Club at Tyler Galleria Farmer’s Market",
+   "active": true,
+   "auto": true,
+   "weekdays": [
+    0
+   ],
+   "start_time": "08:30",
+   "end_time": "13:00",
+   "tz": "America/Los_Angeles",
+   "from": null,
+   "until": null,
+   "skip": [],
+   "extend": true,
+   "horizon_days": 42,
+   "confirmed": "2026-12-24",
+   "confidence": "likely",
+   "venue": "Tyler Galleria Farmer’s Market",
+   "address": "3485 Tyler St",
+   "city": "Riverside",
+   "state": "CA",
+   "zip": "92503",
+   "lat": null,
+   "lng": null,
+   "source_url": "https://www.clovercoffeeclub.com/",
+   "validated_from": "https://www.clovercoffeeclub.com/",
+   "evidence": [
+    "https://www.clovercoffeeclub.com/"
+   ],
+   "menu": [
+    "matcha"
+   ],
+   "rule_source": "the brand's own page prints \"Tyler Galleria Farmer’s Market When: every Sunday at 8:30 am - 1 pm Location : Galleria at Tyler, 3485 Tyler St, Riverside, CA 92503\" (read 2026-12-24)",
+   "recheck": {
+    "url": "https://www.clovercoffeeclub.com/",
+    "weekly": true
+   }
+  },
+  {
+   "id": "drinkmasmatcha-yorba-linda-farmers-market-sat",
+   "brand": "Drink Mas Matcha",
+   "source_id": "drinkmasmatcha",
+   "handle": "drinkmasmatcha",
+   "title": "Drink Mas Matcha at Yorba Linda Farmers Market",
+   "active": true,
+   "auto": true,
+   "weekdays": [
+    6
+   ],
+   "start_time": "09:00",
+   "end_time": "13:00",
+   "tz": "America/Los_Angeles",
+   "from": null,
+   "until": null,
+   "skip": [],
+   "extend": true,
+   "horizon_days": 42,
+   "confirmed": "2026-12-24",
+   "confidence": "likely",
+   "venue": "Yorba Linda Farmers Market",
+   "address": "5091 Mountain View Ave",
+   "city": "Yorba Linda",
+   "state": "CA",
+   "zip": "92886",
+   "lat": null,
+   "lng": null,
+   "source_url": "https://drinkmasmatcha.com/location",
+   "validated_from": "https://drinkmasmatcha.com/location",
+   "evidence": [
+    "https://drinkmasmatcha.com/location"
+   ],
+   "menu": [],
+   "rule_source": "the brand's own page prints \"Yorba Linda Farmers Market Hours: Every Saturday 9am-1pm Address: 5091 Mountain View Ave, Yorba Linda, CA 92886\" (read 2026-12-24)",
+   "recheck": {
+    "url": "https://drinkmasmatcha.com/location",
+    "weekly": true
+   }
+  },
+  {
+   "id": "ownsites-sipmiramatcha-pearl-farmers-market-sat",
+   "brand": "Míra Matcha",
+   "source_id": "ownsites:sipmiramatcha",
+   "handle": "sipmiramatcha",
+   "title": "Míra Matcha at Pearl Farmers Market",
+   "active": true,
+   "auto": true,
+   "weekdays": [
+    6
+   ],
+   "start_time": "09:00",
+   "end_time": "13:00",
+   "tz": "America/Chicago",
+   "from": null,
+   "until": null,
+   "skip": [],
+   "extend": true,
+   "horizon_days": 42,
+   "confirmed": "2026-12-24",
+   "confidence": "likely",
+   "venue": "Pearl Farmers Market",
+   "address": "",
+   "city": "San Antonio",
+   "state": "TX",
+   "zip": null,
+   "lat": null,
+   "lng": null,
+   "source_url": "https://www.miramatcha.com/visit-us",
+   "validated_from": "https://www.miramatcha.com/visit-us",
+   "evidence": [
+    "https://www.miramatcha.com/visit-us"
+   ],
+   "menu": [],
+   "rule_source": "the brand's own page prints \"Pearl Farmers Market Pop-up: Every Saturdays, 9am – 1pm.\" (read 2026-12-24)",
+   "recheck": {
+    "url": "https://www.miramatcha.com/visit-us",
+    "weekly": true
+   }
+  },
+  {
+   "id": "ruma-latte-old-town-tustin-farmers-market-sat",
+   "brand": "Ruma Latte",
+   "source_id": "ruma-latte",
+   "handle": "rumalatte",
+   "title": "Ruma Latte at Old Town Tustin Farmers Market",
+   "active": true,
+   "auto": true,
+   "weekdays": [
+    6
+   ],
+   "start_time": "09:00",
+   "end_time": "13:00",
+   "tz": "America/Los_Angeles",
+   "from": null,
+   "until": null,
+   "skip": [],
+   "extend": true,
+   "horizon_days": 42,
+   "confirmed": "2026-12-24",
+   "confidence": "likely",
+   "venue": "Old Town Tustin Farmers Market",
+   "address": "245 El Camino Real",
+   "city": "Tustin",
+   "state": "CA",
+   "zip": "92780",
+   "lat": null,
+   "lng": null,
+   "source_url": "https://rumalatte.com/",
+   "validated_from": "https://rumalatte.com/",
+   "evidence": [
+    "https://rumalatte.com/"
+   ],
+   "menu": [
+    "matcha"
+   ],
+   "rule_source": "the brand's own page prints \"OLD TOWN TUSTIN FARMERS MARKET SATURDAYS 9AM - 1PM 245 El Camino Real, Tustin, CA 92780\" (read 2026-12-24)",
+   "recheck": {
+    "url": "https://rumalatte.com/",
+    "weekly": true
+   }
+  },
+  {
+   "id": "ruma-latte-friday-night-munchies-fri",
+   "brand": "Ruma Latte",
+   "source_id": "ruma-latte",
+   "handle": "rumalatte",
+   "title": "Ruma Latte at Friday Night Munchies",
+   "active": true,
+   "auto": true,
+   "weekdays": [
+    5
+   ],
+   "start_time": "18:00",
+   "end_time": "22:00",
+   "tz": "America/Los_Angeles",
+   "from": null,
+   "until": null,
+   "skip": [],
+   "extend": true,
+   "horizon_days": 42,
+   "confirmed": "2026-12-24",
+   "confidence": "likely",
+   "venue": "Friday Night Munchies",
+   "address": "1301 S Bristol St",
+   "city": "Santa Ana",
+   "state": "CA",
+   "zip": "92704",
+   "lat": null,
+   "lng": null,
+   "source_url": "https://rumalatte.com/",
+   "validated_from": "https://rumalatte.com/",
+   "evidence": [
+    "https://rumalatte.com/"
+   ],
+   "menu": [
+    "matcha"
+   ],
+   "rule_source": "the brand's own page prints \"FRIDAY NIGHT MUNCHIES FRIDAYS 6PM TO 10PM 1301 S Bristol St, Santa Ana, CA 92704\" (read 2026-12-24)",
+   "recheck": {
+    "url": "https://rumalatte.com/",
+    "weekly": true
+   }
   }
  ]
 }
