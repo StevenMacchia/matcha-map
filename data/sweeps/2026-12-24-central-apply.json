@@ -1,0 +1,399 @@
+{
+  "date": "2026-12-24",
+  "metros": [
+    "dallas",
+    "detroit",
+    "minneapolis",
+    "st-louis"
+  ],
+  "checked": [
+    "thehamicafe",
+    "ourimatcha",
+    "thematchabarx",
+    "hercafekc",
+    "cozypls",
+    "matchaluv.dsm",
+    "whatatastematcha",
+    "moahmatcha",
+    "ilovematchafest",
+    "caphinmpls",
+    "honourcoffeempls",
+    "monarcathriftclub",
+    "saturdaydumplingco",
+    "shesinvited",
+    "chroma_matcha",
+    "girlnextdoorflea",
+    "bakedon8th",
+    "eatbubbles.co",
+    "culturewavecollective",
+    "necessitymatcha",
+    "joodlesmatcha",
+    "mixmixcafe_502",
+    "matchamecafe",
+    "zenkotea",
+    "mottchanashville",
+    "benchpressed",
+    "lucky-maeves-matcha"
+  ],
+  "roster": [
+    {
+      "handle": "talamatcha",
+      "name": "Tala Matcha",
+      "kind": "brand",
+      "city": "Tulsa",
+      "state": "OK",
+      "how_found": "sweep",
+      "found_from": "https://tulsaflyer.org/2026/08/14/culture/food/post/tala-matcha-puts-filipino-flavors-front-center/",
+      "quote": "A post shared by TALA MATCHA (@talamatcha)",
+      "channels": {},
+      "notes": "Matcha bar inside Offline Tulsa Collective, 1321 E. 6th St. The Aug 14 article gave Saturdays 10 to 4 as a plan, hours subject to change; no dated page, so no event."
+    },
+    {
+      "handle": "offlinetulsacollective",
+      "name": "Offline Tulsa Collective",
+      "kind": "host",
+      "city": "Tulsa",
+      "state": "OK",
+      "how_found": "sweep",
+      "found_from": "https://tulsaflyer.org/2026/07/23/culture/post/offline-tulsa-collective-opening-permament-space/",
+      "quote": "Now they’re opening a new vintage store featuring a matcha bar in the Pearl District.",
+      "channels": {},
+      "notes": "Vintage store with the Tala Matcha bar, 1321 E. 6th St; ran the Offline Tulsa Night Market at WOMPA. Handle from the article's link."
+    },
+    {
+      "handle": "necessitymatcha",
+      "name": "Necessity Matcha",
+      "kind": "brand",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "how_found": "own site",
+      "found_from": "https://necessitymatcha.com/pages/find-us",
+      "quote": "pop-up inquires: @necessitymatcha",
+      "channels": {
+        "ownsite": "https://necessitymatcha.com/",
+        "venue_page": "https://necessitymatcha.com/pages/find-us"
+      },
+      "notes": "Upcoming pop-ups table (Date, Event, Time, Location) on the own site, empty on 2026-12-24. MarketSpread vendor 142492 (based in Mustang, OK) at Wheeler District Farmers Market and Wheeler Wonderland."
+    },
+    {
+      "handle": "joodlesmatcha",
+      "name": "Joodles Matcha",
+      "kind": "brand",
+      "city": "Indianapolis",
+      "state": "IN",
+      "how_found": "own site",
+      "found_from": "https://marketspread.com/vendor/261800/joodles-matcha/",
+      "quote": "Joodles Matcha is the first matcha cart in Indy that serves ceremonial grade matcha with house-made syrups.",
+      "channels": {
+        "ownsite": "https://www.joodlesmatcha.com/"
+      },
+      "notes": "Graph cannot read it. Its site shows upcoming pop-ups only in an embedded Google Calendar, and calendar.google.com robots.txt disallows automated reads, so the dates need a person. Based in Brownsburg."
+    },
+    {
+      "handle": "mixmixcafe_502",
+      "name": "Mixmix Cafe",
+      "kind": "venue",
+      "city": "Louisville",
+      "state": "KY",
+      "how_found": "own site",
+      "found_from": "https://mixmixcafe.com/events",
+      "quote": "@mixmixcafe_502 2240 Taylorsville Rd, Suite 102 — Louisville, KY 40205",
+      "channels": {
+        "ownsite": "https://mixmixcafe.com/",
+        "venue_page": "https://mixmixcafe.com/events"
+      },
+      "notes": "Dated events page; ran Merry and Matcha on Dec 6, nothing upcoming on 2026-12-24."
+    },
+    {
+      "handle": "matchamecafe",
+      "name": "Matcha Me",
+      "kind": "venue",
+      "city": "Columbus",
+      "state": "OH",
+      "how_found": "own site",
+      "found_from": "https://www.matchamecafe.com/",
+      "channels": {
+        "ownsite": "https://www.matchamecafe.com/"
+      },
+      "notes": "Cafe at 2348 N High St; the site links the handle and lists no events."
+    },
+    {
+      "handle": "zenkotea",
+      "name": "Zenko Tea",
+      "kind": "venue",
+      "city": "West Des Moines",
+      "state": "IA",
+      "how_found": "own site",
+      "found_from": "https://zenkotea.com/events",
+      "channels": {
+        "ownsite": "https://zenkotea.com/",
+        "venue_page": "https://zenkotea.com/events"
+      },
+      "notes": "Calendar page exists, no upcoming dates on 2026-12-24."
+    },
+    {
+      "handle": "mottchanashville",
+      "name": "Mott Cha",
+      "kind": "venue",
+      "city": "Nashville",
+      "state": "TN",
+      "how_found": "finder",
+      "found_from": "https://ma.to/venue/mottchanashville",
+      "quote": "Nashville boba shop and host of the Mott Cha Market.",
+      "channels": {
+        "mato": "https://ma.to/venue/mottchanashville"
+      },
+      "notes": "Runs the Mott Cha Market (last listed Nov 14)."
+    },
+    {
+      "handle": "benchpressed",
+      "name": "Bench Pressed",
+      "kind": "host",
+      "city": "Minneapolis",
+      "state": "MN",
+      "how_found": "finder",
+      "found_from": "https://ma.to/event/ratio-matcha-noko-scone-pop-up-25-july-2026",
+      "quote": "Ratio Matcha x Noko Scone Pop-Up in Minneapolis",
+      "channels": {
+        "mato": "https://ma.to/venue/benchpressed"
+      },
+      "notes": "Letterpress shop that hosted Ratio Matcha pop-ups on May 30 and July 25, 2026."
+    },
+    {
+      "handle": "lucky-maeves-matcha",
+      "name": "Lucky Maeve's Matcha",
+      "kind": "brand",
+      "city": "Noblesville",
+      "state": "IN",
+      "how_found": "market page",
+      "found_from": "https://westfieldin.gov/CivicAlerts.aspx?AID=163",
+      "channels": {
+        "market_page": "https://www.westfieldin.gov/431/Westfield-Winter-Market"
+      },
+      "notes": "Vendor at the 2026 Westfield Winter Market. The 2027 market runs Saturdays Jan 16 to Mar 27, 9 to noon, Stick and Hack Westfield; the 2027 vendor lineup is not posted yet (updated on Fridays)."
+    }
+  ],
+  "candidates": [
+    {
+      "handle": "comeback.coffee",
+      "found_from": "https://choose901.com/matcha-in-memphis/",
+      "notes": "Comeback Coffee (Pop-Up), Memphis: \"Catch them Saturdays at the Cooper-Young Farmers Market. Their matcha is worth hunting down.\" Handle from the article's link."
+    }
+  ],
+  "events": [
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "Midnight Lady x Hami",
+      "start": "2026-12-26T08:00:00-06:00",
+      "end": "2026-12-26T16:00:00-06:00",
+      "venue": "1205 Linden Ave",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"Midnight Lady x Hami\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2026-12-26T08:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2026-12-28T07:00:00-06:00",
+      "end": "2026-12-28T16:00:00-06:00",
+      "venue": "The Gulch",
+      "address": "601 9th Ave S",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2026-12-28T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: 12 south",
+      "start": "2026-12-29T07:00:00-06:00",
+      "end": "2026-12-29T16:00:00-06:00",
+      "venue": "12 South",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2026-12-29T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: Germantown",
+      "start": "2027-01-01T07:00:00-06:00",
+      "end": "2027-01-01T16:00:00-06:00",
+      "venue": "Modera Germantown",
+      "address": "1420 Adams St",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-01T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2027-01-04T07:00:00-06:00",
+      "end": "2027-01-04T16:00:00-06:00",
+      "venue": "The Gulch",
+      "address": "601 9th Ave S",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-04T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: 12 south",
+      "start": "2027-01-05T07:00:00-06:00",
+      "end": "2027-01-05T16:00:00-06:00",
+      "venue": "12 South",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-05T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: Germantown",
+      "start": "2027-01-08T07:00:00-06:00",
+      "end": "2027-01-08T16:00:00-06:00",
+      "venue": "Modera Germantown",
+      "address": "1420 Adams St",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-08T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2027-01-11T07:00:00-06:00",
+      "end": "2027-01-11T16:00:00-06:00",
+      "venue": "The Gulch",
+      "address": "601 9th Ave S",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-11T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: 12 south",
+      "start": "2027-01-12T07:00:00-06:00",
+      "end": "2027-01-12T16:00:00-06:00",
+      "venue": "12 South",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-12T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: Germantown",
+      "start": "2027-01-15T07:00:00-06:00",
+      "end": "2027-01-15T16:00:00-06:00",
+      "venue": "Modera Germantown",
+      "address": "1420 Adams St",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-15T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2027-01-18T07:00:00-06:00",
+      "end": "2027-01-18T16:00:00-06:00",
+      "venue": "The Gulch",
+      "address": "601 9th Ave S",
+      "city": "Nashville",
+      "state": "TN",
+      "source_url": "https://thehamicafe.com/",
+      "quote": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-18T07:00:00-06:00\"",
+      "validated_by": "sweep",
+      "validated_from": "https://thehamicafe.com/.netlify/functions/calendar-events"
+    },
+    {
+      "brand": "The Day Shift OKC",
+      "title": "The Day Shift OKC market with a coffee and matcha station",
+      "start": "2027-01-16T11:00:00-06:00",
+      "end": "2027-01-16T15:00:00-06:00",
+      "venue": "Credit Union House of Oklahoma",
+      "address": "631 East Hill Street",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "source_url": "https://allevents.in/oklahoma-city/the-day-shift-okc/100002005786252676",
+      "quote": "Sat, 16 Jan 2027 • 11:00 AM to 3:00 PM (GMT-06:00) Credit Union House of Oklahoma 631 East Hill Street, Oklahoma City, United States ... We will also have a coffee and matcha station!",
+      "validated_by": "sweep",
+      "validated_from": "https://allevents.in/oklahoma-city/the-day-shift-okc/100002005786252676"
+    },
+    {
+      "brand": "Bottled Truth",
+      "title": "Bottled Truth: Piece by Piece, matcha flight and DJ",
+      "start": "2026-12-30T18:30:00-06:00",
+      "end": "2026-12-30T20:30:00-06:00",
+      "venue": "Jones Co. Coffee",
+      "address": "2446 East 11th Street",
+      "city": "Tulsa",
+      "state": "OK",
+      "source_url": "https://allevents.in/tulsa/bottled-truth-piece-by-piece/100002006439121424",
+      "quote": "Wed, 30 Dec 2026 • 6:30 PM to 8:30 PM (GMT-06:00) Jones Co. Coffee 2446 East 11th Street, Tulsa, United States ... Enjoy a 3-round matcha flight & live DJ.",
+      "validated_by": "sweep",
+      "validated_from": "https://allevents.in/tulsa/bottled-truth-piece-by-piece/100002006439121424"
+    },
+    {
+      "brand": "Botanical Euphoria",
+      "title": "Botanical Euphoria Cafe grand opening",
+      "start": "2027-01-09T17:00:00-05:00",
+      "end": "2027-01-09T20:00:00-05:00",
+      "venue": "119 Garfield St",
+      "address": "119 Garfield Street",
+      "city": "Detroit",
+      "state": "MI",
+      "source_url": "https://allevents.in/detroit/botanical-euphoria-cafe/100002006655633016",
+      "quote": "Sat, 9 Jan 2027 • 5:00 PM to 8:00 PM (GMT-05:00) 119 Garfield St 119 Garfield Street, Detroit, United States ... A celebration of wellness, matcha",
+      "validated_by": "sweep",
+      "validated_from": "https://allevents.in/detroit/botanical-euphoria-cafe/100002006655633016"
+    }
+  ],
+  "holes": [
+    "Joodles Matcha (Indianapolis): dates sit in a Google Calendar embedded on joodlesmatcha.com that robots.txt keeps us out of; Graph cannot read the account either.",
+    "Fort Worth and Arlington: Pink Matcha Bar, Funky Town Matcha, brew.and.bloom and Koicha have no page of their own; only Instagram carries their dates.",
+    "Columbus: Daily Dosa, Chroma and Teddy Matcha post dates on Instagram only; no market in the city prints a matcha vendor.",
+    "Omaha, Lincoln, Wichita, Fargo, Lexington: no matcha pop-up brand found on any readable page.",
+    "St. Louis: Junbi St. Louis, Hokori and Aira Matcha Studio have no dated page; Hokori's is a Linktree we may not read."
+  ]
+}
