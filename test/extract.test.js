@@ -353,3 +353,25 @@ test("an end at or before the start ('4PM-12AM') is on the next day", () => {
   assert.match(e.start, /^2026-12-31T16:00/);
   assert.match(e.end, /^2027-01-01T00:00/);
 });
+
+// Review triage, 2026-12-24: Meta strips the "@" from captions, so the venue handle stands bare after "at".
+test("a bare handle after 'at' is the venue; a common word, a web address, a time or the account itself is not", () => {
+  const v = (t) => ex(t)[0]?.venue;
+  assert.equal(v("our end of year pop-up, dec 29th, 11am - 5pm at commonragshouse. let's go"), "@commonragshouse");
+  assert.equal(v("see you 12/13 at shopkeiko_ 10-2pm"), "@shopkeiko_");
+  assert.equal(v("Dec 19 we'll see you at 817vintagehype !!"), "@817vintagehype");
+  assert.equal(v("find us Dec 26 at truesoulboutiquewv!"), "@truesoulboutiquewv");
+  assert.equal(v("Dec 19 pop-up at vintagevintagevintage.dc"), "@vintagevintagevintage.dc");
+  for (const t of ["Dec 19 pop-up, order at ensohtx.com", "Dec 19 pop-up at farmersmarket", "Dec 19 pop-up at coffeehouse", "Dec 19 pop-up at 10am", "Dec 19 pop-up at participating locations"]) {
+    assert.ok(!ex(t, {}).some((e) => e.venue.startsWith("@")), t);
+  }
+  const own = extract({ source_url: "https://e.com/p", text: "Dec 19 matcha pop-up at shop_x" }, { source: { ...source, instagram: "shop_x" }, now });
+  assert.equal(own[0].venue, "");
+  assert.equal(v("Dec 19 pop-up at Jade Room with shop_x"), "Jade Room", "a written name wins");
+});
+test("a range with 'everyday' after its hours names each day; 'everyday' as an adjective does not", () => {
+  const r = ex("our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse.");
+  assert.deepEqual(days(r), ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]);
+  assert.ok(r.every((x) => x.range === false && x.venue === "@commonragshouse"));
+  assert.ok(ex("Dec 19-21 pop-up, your everyday matcha favorites, at @sunnybooks").every((x) => x.range === true));
+});

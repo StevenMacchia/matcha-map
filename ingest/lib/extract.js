@@ -29,7 +29,7 @@ const OPEN_HOURS = new RegExp(`\\bhours?\\s*[:\\-]?\\s*${WD_NAME}(?![a-z])`, "gi
 const RANGE_SEP = "(-|\\u2013|\\u2014|to|through|thru|until|till)";
 const RE_MDMD = new RegExp(`\\b${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME}(?:,?\\s*(20\\d\\d)\\b)?\\s*${RANGE_SEP}\\s*(?:${WD_NAME},?\\s*)?${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME}(?:,?\\s*(20\\d\\d)\\b)?`, "gi");
 // Words that say a range's hours hold on each of its days ("Dec 19-21, 10am-4pm daily"): its days are each a pop-up day, not a held span.
-const DAILY = /\b(?:daily|each day|every day|both days|all (?:two|three|four|five|six|seven|[2-7]) days)\b/i;
+const DAILY = /\b(?:daily|each day|every day|both days|all (?:two|three|four|five|six|seven|[2-7]) days|everyday(?=\s*(?:$|[^\sa-z]|(?:at|from|in|until|till|through|thru|this)\b)))(?![a-z])/i;
 // A numeric "m/d" that is a recipe measure or a rating, not a date (accuracy-audit, 2026-12-01: Caribe & Co's and More Than Matcha's
 // recipe reels became Jan 2, Jan 4, Jan 8 and Mar 4 from 1/2, 1/4, 1/8 and 3/4; "nexo cafe perfect matcha 4/5" became April 5).
 const FRACTIONS = new Set(["1/2", "1/3", "2/3", "1/4", "3/4", "1/8", "3/8", "5/8", "7/8"]);
@@ -253,8 +253,19 @@ export function splitPlace(s) {
   return { venue: parts_[0] || null, city: null, state: null };
 }
 
+// A bare handle in a venue slot: Meta strips the "@" from the captions it returns, so "at @commonragshouse" is stored "at commonragshouse"
+// and named no place (review triage, 2026-12-24: posts held as "no printed place" that print one). Read only right after "at", in lower
+// case, and only with a handle's shape: a dot, an underscore or a leading number inside it ("shopkeiko_", "817vintagehype"), or a long
+// word ending in a place word, with a two-letter state or city code allowed after it ("relicbakery", "truesoulboutiquewv"). An ordinary
+// word ("the coffeehouse", "at farmersmarket") and a web address ("ensohtx.com") are not one.
+const PLACE_END = "(?:house|market|shop|store|studios?|cafe|coffee|bakery|boutique|grocery|brewery|brewing|gallery|vintage|books|gardens?|kitchen|collective|mercantile|goods)";
+const RE_BARE = new RegExp(`\\bat\\s+((?=[a-z0-9._]*[a-z]{3})(?:[a-z0-9]+(?:[._]+[a-z0-9]+)+_?|[a-z0-9]{3,}_|\\d{2,4}[a-z]{6,}|[a-z]{5,}${PLACE_END}(?:[a-z]{2})?))(?![\\w@/])`, "g");
+const NOT_BARE_VENUE = /\.(?:com|net|org|us|io|edu|co|shop|store|site|app|me|info|biz|ly)$|^\d+(?:am|pm)|^(?:coffee|green|power|ware|farm|ranch|steak|court|field|green|store|play|club)house$|^(?:farmers?|super|hyper|street|night|holiday|christmas|winter|summer|spring|makers|craft|flea|vintage)market$|^(?:coffee|barber|flower|dessert|matcha|bubble)shop$|^(?:grocery|clothing|flagship|general|department|convenience)store$/;
+function bareVenues(text, ownSet) {
+  return [...text.matchAll(RE_BARE)].filter((m) => !NOT_BARE_VENUE.test(m[1]) && !ownSet.has(m[1])).map((m) => ({ venue: "@" + m[1], index: m.index, end: m.index + m[0].length, key: m[1] }));
+}
 const NOT_VENUE = new RegExp(`^(?:${MON}|Mon|Tue|Wed|Thu|Fri|Sat|Sun|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|The Matcha|Matcha)\\b`);
-// Venue: the first "@mention" that is not the source's own handle, else "at Capitalized Words".
+// Venue: the first "@mention" that is not the source's own handle, else "at Capitalized Words", else a bare handle after "at".
 function findVenue(text, own) {
   const ownSet = new Set((own || []).filter(Boolean).map((h) => h.toLowerCase()));
   for (const m of text.matchAll(/(?<![\w.])@([A-Za-z0-9._]{2,30})/g)) {
@@ -263,7 +274,8 @@ function findVenue(text, own) {
   }
   const at = new RegExp(RE_AT.source).exec(text);
   if (at && !NOT_VENUE.test(at[1]) && !/^\d/.test(at[1])) return { venue: at[1].replace(/[.,]$/, ""), kind: "at" };
-  return null;
+  const [bare] = bareVenues(text, ownSet);
+  return bare ? { venue: bare.venue, kind: "mention" } : null;
 }
 
 // Every place a text names, with its position: @mentions that are not the source's own, "at Capitalized Words", street addresses.
@@ -297,6 +309,7 @@ function placesIn(text, own) {
     const v = m[1].replace(/[.,]$/, "");
     out.push({ venue: v, index: m.index, end: m.index + m[0].length, key: v.toLowerCase().replace(/[^a-z0-9]+/g, "") });
   }
+  if (!out.length) out.push(...bareVenues(text, ownSet)); // a written name or an @mention wins over a bare handle
   for (const m of text.matchAll(new RegExp(RE_ADDR.source, "g"))) out.push({ addr: parseAddress(text.slice(m.index)), index: m.index, end: m.index + m[0].length, key: m[0].toLowerCase().replace(/[^a-z0-9]+/g, "") });
   return out;
 }
