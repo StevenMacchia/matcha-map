@@ -19,12 +19,12 @@ import { notPopup, PRIVATE, CLASS_KIND } from "./quality.js";
 export const KINDS = ["caption", "ocr", "finder", "manual"];
 export const VFIELDS = ["validated_by", "validated_from", "validated_quote"];
 // Event sites and calendars (pseudo-source prefixes, ingest/lib/sites): their listing prints the date.
-export const FINDER_SITES = new Set(["mato", "luma", "eventbrite", "ticketmaster", "dostuff", "meetup", "allevents", "markets", "feeds", "linktree", "ownsites", "beacons", "permits", "roundups"]);
+export const FINDER_SITES = new Set(["mato", "luma", "eventbrite", "ticketmaster", "dostuff", "meetup", "allevents", "marketspread", "markets", "feeds", "linktree", "ownsites", "beacons", "permits", "roundups"]);
 // Posts found by a web search (instagram:<handle>, tiktok:<handle>): the snippet is the caption, but the post date is a search
 // engine's, so only an explicit date counts.
 export const POST_SITES = new Set(["instagram", "tiktok"]);
 // Adapters that read a finder or a calendar for a source in data/sources.json.
-const FINDER_ADAPTERS = new Set(["mato", "luma", "eventbrite", "ics", "website", "marketspread"]);
+const FINDER_ADAPTERS = new Set(["mato", "luma", "eventbrite", "ics", "website", "marketspread", "gcaljson", "shopify"]);
 // Brand and host page readers that read page text (no structured date, no post date). A date from them is a finder's only when the
 // line printed it; a stored event they made before 2026-12-01 may be a relative day read against the run day.
 export const PAGE_SITES = new Set(["ownsites", "linktree", "beacons"]);

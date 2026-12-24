@@ -326,7 +326,9 @@ export function findTime(raw) {
 }
 
 const SUFFIX = "(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Way|Pkwy|Parkway|Hwy|Highway|Ct|Court|Pl|Place|Sq|Square|Ter|Terrace|Expy|Expressway|Cir|Circle|Trl|Trail)";
-const RE_ADDR = new RegExp(`\\b(\\d{1,5})\\s+((?:[NSEW]\\.?\\s+)?(?:[A-Z0-9][A-Za-z0-9.'-]*\\s+){0,3}?${SUFFIX}\\b\\.?)(?:,?\\s*((?:Suite|Ste|Unit|Apt|Bldg|Building|Floor|Fl)\\.?\\s*#?\\s*[A-Za-z0-9-]+|#\\s*[A-Za-z0-9-]+))?`);
+// "25 4th St NE" (Minneapolis, Washington, Atlanta), "601 9th Ave S," (Nashville): the quadrant is part of the address; without it the geocoder picks another street.
+const QUADRANT = "(?:\\s+(?:NE|NW|SE|SW|N\\.E\\.|N\\.W\\.|S\\.E\\.|S\\.W\\.)(?![A-Za-z])|\\s+[NSEW](?=\\s*(?:,|$)))?";
+const RE_ADDR = new RegExp(`\\b(\\d{1,5})\\s+((?:[NSEW]\\.?\\s+)?(?:[A-Z0-9][A-Za-z0-9.'-]*\\s+){0,3}?${SUFFIX}\\b\\.?${QUADRANT})(?:,?\\s*((?:Suite|Ste|Unit|Apt|Bldg|Building|Floor|Fl)\\.?\\s*#?\\s*[A-Za-z0-9-]+|#\\s*[A-Za-z0-9-]+))?`);
 const RE_TAIL = /^\s*,?\s*([A-Z][A-Za-z.'-]*(?:\s[A-Z][A-Za-z.'-]*){0,3}),?\s+([A-Z]{2})\b(?:\s+(\d{5}(?:-\d{4})?))?/;
 
 // Parse a street address plus optional city, state, zip out of free text.
