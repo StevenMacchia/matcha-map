@@ -147,3 +147,14 @@ test("a brand with a number touching the word is matcha: 333Matcha (its items we
   assert.equal(judge({ title: "333Matcha pop-up at commonragshouse", brand: "333Matcha", venue: "@commonragshouse" }).keep, true);
   assert.equal(judge({ title: "Automatcha launch", brand: "Automatcha" }).keep, false);
 });
+
+test("a sweep row stays when the watch run passes its source ids; the same words from a caption do not", () => {
+  const ids = new Set(["sunny"]);
+  const row = ev({ id: "s", brand: "Littlefoot Matcha", source_id: "littlefootmatcha", title: "Littlefoot Matcha: $5 matcha lattes & yard sale at Late Checkout", description: "", venue: "Late Checkout", city: "Greensboro", state: "NC" });
+  assert.equal(keepEvent({ ...row, extracted_by: "rule" }, { sourceIds: ids }), false, "a caption still needs pop-up words");
+  const sweep = { ...row, extracted_by: "sweep", via: "sweep" };
+  assert.equal(keepEvent(sweep, { sourceIds: ids }), true);
+  const r = mergeEvents([sweep], [], { now, sourceIds: ids });
+  assert.deepEqual([r.events.map((e) => e.id), r.stats.cleaned], [["s"], 0]);
+  assert.equal(keepEvent({ ...sweep, title: "Matcha + Meetup: Greensboro" }, { sourceIds: ids }), false, "the other noise rules still apply");
+});
