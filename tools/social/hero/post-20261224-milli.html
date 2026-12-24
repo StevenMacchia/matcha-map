@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- ref-shop: Featured shop: Milli Matcha, 20 Union Street, Suite G170, Pasadena CA 91103 (data/shops.json brand:web-milli-matcha-ca-pasadena-20-union-street-suite-0affb3, tier shop, website millimatcha.com,
+     instagram millimatcha, also linked from the site). Address and hours read today on millimatcha.com/location ("Monday-Thursday: 8 AM-4 PM, Friday-Sunday: 8 AM-6 PM") and holiday hours on millimatcha.com/events
+     (Dec 24 8-4, Dec 25 8-2, Dec 31 8-4, Jan 1 8-4; caption). Drinks from millimatcha.com/menu: The MILLI, Hibiscus Coconut Cloud, Strawberry Matcha Latte. No US shop in the data was read in the last seven days.
+     Pick: shuffled from the shop compositions unused in the last fifteen posts (ref-shop, d03, d10, p04, p06, p07) with the neighbour rule; ref-shop came up.
+     Photo: their own, the Pasadena shop full of people under the MILLI sign (assets/milli-interior.webp, millimatcha.com/location), natural colour, cropped by the window at its own scale. The menu page's drink
+     pictures look like studio renders, so they are not used. Logo: their own black wordmark (assets/milli-logo.png), unaltered. The engine's strawberry matcha crosses the seam.
+     Words on the image: 5 with the logo; drinks, street and hours are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 0; top: 0; width: 1080px; height: 760px; overflow: hidden; }
+  .photo img { position: absolute; left: -620px; top: -392px; width: 2048px; height: 1365px; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 300px; background: linear-gradient(rgba(42,29,22,.55), rgba(42,29,22,0)); }
+  .kicker { left: 72px; top: 64px; color: var(--cream); }
+  .sig { right: 72px; top: 48px; color: var(--cream); }
+  .logo { left: 72px; top: 820px; width: 480px; height: 100px; display: block; }
+  .city { left: 62px; top: 940px; font-size: 150px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .drink { left: 716px; top: 630px; width: 320px; height: 326px; }
+  .drinks { left: 72px; top: 1112px; font: 500 38px/1.25 "Instrument Sans", sans-serif; font-stretch: 85%; white-space: nowrap; }
+  .addr { left: 72px; top: 1180px; font: 600 38px/1.3 "Instrument Sans", sans-serif; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <div class="photo"><img src="assets/milli-interior.webp" alt=""></div>
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/milli-logo.png" alt="Milli" data-blk>
+  <p class="disp it city" data-blk>Pasadena</p>
+  <p class="drinks" data-blk>The Milli, hibiscus coconut cloud, strawberry matcha latte</p>
+  <p class="addr" data-blk>20 Union Street, Suite G170<br>Mon–Thu 8am–4pm, Fri–Sun 8am–6pm</p>
+  <div class="drink"><!--drink:Strawberry Matcha Latte--></div>
+</div></body></html>

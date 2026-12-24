@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- ref-city, city feature: Berkeley. Facts: data/shops.json on 2026-12-24: 19 rows for Berkeley CA, 18 places once Eight Grams Matcha (in twice, same address) is counted once; 4 of them matcha shops
+     (De Matcha, Eight Grams Matcha, Forest Tea Bar, Yume Mori Matcha). Not featured before.
+     Pick: every city composition was used in the last fifteen posts, so the one used longest ago (ref-city, 2026-12-19). A weekend roundup was the other choice, but its usable rows were brands already posted this month.
+     Image: a real crop of matchamap.app at 37.868,-122.268 z14 taken today (assets/map-berkeley.png, 1080x1350), full bleed, pins not recoloured; a Cream wash at the bottom edge. Mattie whisks in the signature.
+     Words: 3 (Berkeley, Matcha Map); the counts are data. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 900px; width: 1080px; height: 450px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.9) 32%, rgba(251,245,233,.97) 100%); }
+  .city { left: 58px; top: 1010px; font-size: 220px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .count { left: 72px; top: 1246px; color: var(--matcha); white-space: nowrap; font-stretch: 88%; }
+  .sig { right: 72px; top: 1230px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-berkeley.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>Berkeley</p>
+  <p class="label count" data-blk>18 places · 4 matcha shops</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

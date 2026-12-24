@@ -2,6 +2,122 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261224-caribeandco",
+      "format": "story",
+      "design": "s09",
+      "kind": "popup",
+      "date": "2026-12-24",
+      "title": "Story: pop-up today, Caribe & Co. at SoWa Christmas Market, Boston",
+      "collab": [
+        "caribeandco"
+      ],
+      "tag": [
+        "caribeandco",
+        "sowaboston"
+      ],
+      "location": "SoWa Christmas Market, 550 Harrison Ave, Boston",
+      "alt": "Cream story with a large drawing of an iced matcha latte, green over cream with a striped straw, running off the right side. On the left: Matcha Map with the pouring cup mascot, Caribe & Co. in large dark italic, Pop-up today, Thursday 24 December, and 10am to 4pm in big green numerals. Under a thin rule: SoWa Christmas Market, 550 Harrison Ave, Boston MA, Carrot punch matcha, Flan matcha, Cornmeal porridge matcha latte, a window of the live map with the Caribe & Co. pin, and Check @caribeandco first.",
+      "caption": "Today, Christmas Eve, 10am–4pm: Caribe & Co. is at the SoWa Christmas Market, 550 Harrison Ave, Boston MA 02118. Carrot punch matcha, flan matcha and a cornmeal porridge matcha latte. Market admission is $10, free for kids 12 and under.\n\nTimes can change, so check @caribeandco before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaboston #bostonfood #popupshop #matchalatte"
+    },
+    {
+      "id": "story-20261224-minimo",
+      "format": "story",
+      "design": "s11",
+      "kind": "popup",
+      "date": "2026-12-24",
+      "title": "Story: open today, Minimo Matcha holiday hours, Austin",
+      "collab": [
+        "minimomatcha"
+      ],
+      "tag": [
+        "minimomatcha"
+      ],
+      "location": "508 West Ave, Austin",
+      "alt": "Deep green story in cream type: Matcha Map and Open today at the top, Minimo Matcha in large italic, Holiday hours, then a huge pale green 24 with Thursday, December and 9am to 2pm beside it. A strip of the live map crosses the page with the Minimo Matcha pin near Shoal Creek and the waving cup mascot on its edge. Below: 508 West Ave, Austin TX, and Check @minimomatcha first.",
+      "caption": "Open today, Christmas Eve, 9am–2pm: Minimo Matcha, 508 West Ave, Austin TX. After that they're back Saturday 26 December, 10am–4pm.\n\nTimes can change, so check @minimomatcha before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaaustin #austinfood #localeats #matchatime"
+    },
+    {
+      "id": "story-20261224-motiv",
+      "format": "story",
+      "design": "s14",
+      "kind": "popup",
+      "date": "2026-12-24",
+      "title": "Story: pop-up today, Motiv at Journey to the Dumpling, Elk Grove",
+      "collab": [
+        "journeytothedumpling"
+      ],
+      "tag": [
+        "journeytothedumpling"
+      ],
+      "location": "Journey to the Dumpling, 7419 Laguna Blvd, Elk Grove",
+      "alt": "Pale green story set out like a receipt. Matcha Map with the happy cup mascot, Pop-up today, and Motiv in very large dark italic. Rows between thin rules: Day, Thursday 24 December; Time, 9am to 1pm; Where, Journey to the Dumpling; Street, 7419 Laguna Blvd Ste 180, Elk Grove CA; Pours, cinnamon roll matcha, choco mallow matcha, fig einspanner; Check, @journeytothedumpling first. A window of the live map at the foot shows the pin with a Today tag.",
+      "caption": "Today, Christmas Eve, 9am–1pm: Motiv's last pop-up of 2026, at Journey to the Dumpling, 7419 Laguna Blvd Suite 180, Elk Grove CA. Cinnamon roll matcha, choco mallow matcha and a fig einspanner, and salt bread while it lasts. Buy any three matcha drinks and there's a hojicha latte on the house.\n\nTimes can change, so check @journeytothedumpling before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaelkgrove #elkgrovefood #matchadrinks #supportsmallbusiness"
+    },
+    {
+      "id": "story-20261224-saintcha-fri",
+      "format": "story",
+      "design": "s15",
+      "kind": "tomorrow",
+      "date": "2026-12-24",
+      "title": "Story: pop-up tomorrow, Saintcha at Papa Kitchen, Seattle",
+      "collab": [
+        "saintcha.co"
+      ],
+      "tag": [
+        "saintcha.co"
+      ],
+      "location": "Papa Kitchen, 1010 NE 66th St, Seattle",
+      "alt": "Cream story. Pop-up tomorrow, Christmas Day in small orange capitals, then Check @saintcha.co first in three lines of very large green italic. Under a thin rule: the Saintcha wordmark in dark brown, With Sweeteefied, Matcha Map with the surprised cup mascot, Friday 25 December, 12 to 4pm, Papa Kitchen, 1010 NE 66th St, Seattle WA. A strip of the live map at the foot shows the Saintcha pin with a Fri tag.",
+      "caption": "Tomorrow, Christmas Day, 12–4pm: Saintcha with Sweeteefied at Papa Kitchen, 1010 NE 66th St, Seattle WA. The first 20 guests get a Saintcha keychain.\n\nTimes can change, so check @saintcha.co before you go. matchamap.app\n\nLogo: @saintcha.co (saintcha.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #matchalover #weekendplans"
+    },
+    {
+      "id": "post-20261224-sugarbubs",
+      "format": "post",
+      "design": "p09",
+      "kind": "popup",
+      "date": "2026-12-24",
+      "title": "Pop-up Saturday: Sugar Bubs at Autry Park, Houston",
+      "collab": [],
+      "tag": [
+        "autrypark"
+      ],
+      "location": "Autry Park, 3737 Cogdell St, Houston",
+      "alt": "A page split in two. On the pale green left: Pop-up in green capitals, Sugar Bubs in very large dark italic on two lines, Autry Park, Outside Doko, 3737 Cogdell St, Houston TX, the walking cup mascot and Matcha Map at the foot. On the deep green right: Saturday, a big pale green 26, December, and under a thin rule 11am to 2pm.",
+      "caption": "Sugar Bubs is pouring matcha at Autry Park in Houston this Saturday, 26 December, 11am–2pm. Look for them just outside Doko, 3737 Cogdell St, Houston TX 77019. Autry Park says they're there every Saturday, so if you're away this week there's another one on 2 January.\n\nTimes can change, so check @autrypark before you go. matchamap.app\n\n#matcha #matchapopup #matchamap #matchahouston #houstonfood #popupshop #weekendplans"
+    },
+    {
+      "id": "post-20261224-milli",
+      "format": "post",
+      "design": "ref-shop",
+      "kind": "shop",
+      "date": "2026-12-24",
+      "title": "Featured shop: Milli Matcha, Pasadena",
+      "collab": [
+        "millimatcha"
+      ],
+      "tag": [
+        "millimatcha"
+      ],
+      "location": "Milli Matcha, 20 Union Street, Pasadena",
+      "alt": "The top of the post is a photo from Milli's site: the Pasadena shop full of people waiting on a terrazzo bench and at the counter, tall wood-framed windows on the left and a backlit MILLI sign on the wall. Featured shop and Matcha Map with the excited cup mascot sit in cream at the top. Below on cream: the black block-letter MILLI wordmark, Pasadena in large dark italic, The Milli, hibiscus coconut cloud, strawberry matcha latte, then 20 Union Street, Suite G170 and Monday to Thursday 8am to 4pm, Friday to Sunday 8am to 6pm in green. A drawing of an iced strawberry matcha crosses the edge of the photo on the right.",
+      "caption": "Milli Matcha, 20 Union Street, Suite G170, Pasadena CA 91103. The one to try is the Milli: charcoal jasmine oat milk under a Saemidori matcha cream top. There's also a hibiscus coconut cloud with coconut water, and a strawberry matcha latte with their own strawberry purée. You can pick which matcha they whisk.\n\nMonday to Thursday 8am–4pm, Friday to Sunday 8am–6pm. Holiday hours on their site: 24 December 8am–4pm, 25 December 8am–2pm, 31 December and 1 January 8am–4pm.\n\nSay hi to @millimatcha. matchamap.app\n\nPhoto and logo: @millimatcha (millimatcha.com)\n\n#matcha #matchapopup #matchamap #matchapasadena #pasadenafood #matchalatte #cafehopping"
+    },
+    {
+      "id": "post-20261224-berkeley",
+      "format": "post",
+      "design": "ref-city",
+      "kind": "city",
+      "date": "2026-12-24",
+      "title": "City feature: Berkeley",
+      "collab": [],
+      "tag": [
+        "foresteabar"
+      ],
+      "location": "Berkeley, California",
+      "alt": "The live Matcha Map of Berkeley fills the post, from the hills down past the university, with green pins along Shattuck Avenue and a cluster by Bancroft Way and Telegraph Avenue. Yume Mori Matcha, De Matcha and Forest Tea Bar are named on the map. A cream wash rises from the bottom, where Berkeley sits in very large dark italic with 18 places, 4 matcha shops in green capitals under it and Matcha Map with the whisking cup mascot at the bottom right.",
+      "caption": "Berkeley has 18 places on the map that pour matcha, and 4 of them are matcha shops, all close to campus:\n\nForest Tea Bar, 2628 Shattuck Ave (@foresteabar)\nYume Mori Matcha, 2319 Shattuck Ave\nDe Matcha, 2315 Telegraph Ave\nEight Grams Matcha, 2440 Bancroft Way #101\n\nTap any pin on matchamap.app to see the place.\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaberkeley #berkeleyfood #greentea #shopsmall"
+    },
+    {
       "id": "story-20261223-mellobun",
       "format": "story",
       "design": "s05",
