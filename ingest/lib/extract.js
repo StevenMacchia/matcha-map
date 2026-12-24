@@ -42,6 +42,8 @@ export function notNumericDate(text, m) {
   const before = text.slice(Math.max(0, m.index - 40), m.index);
   if (UNIT_AFTER.test(after)) return true;
   if (!m[3] && (+m[2] === 5 || +m[2] === 10) && +m[1] <= +m[2] && (RATING_BEFORE.test(before) || /^\s*(?:\/|stars?|⭐|★)/.test(after))) return true;
+  // "01/02 Sat 10:00am" (Kettl's class page, 2026-12-24): nobody writes a half as 01/02, and a weekday after the number says it is a day.
+  if (/^0\d\//.test(m[0].trim()) || new RegExp(`^\\s*[,(]?\\s*${WD_NAME}\\b`, "i").test(after)) return false;
   if (!m[3] && !m[4] && FRACTIONS.has(md) && !DATE_CONTEXT_BEFORE.test(before) && !/^\s*(?:@|at\s|\d{1,2}(?::\d\d)?\s*(?:am|pm))/i.test(after)) return true;
   return false;
 }
@@ -230,7 +232,9 @@ export function findTime(raw) {
 }
 
 const SUFFIX = "(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Way|Pkwy|Parkway|Hwy|Highway|Ct|Court|Pl|Place|Sq|Square|Ter|Terrace|Expy|Expressway|Cir|Circle|Trl|Trail)";
-const RE_ADDR = new RegExp(`\\b(\\d{1,5})\\s+((?:[NSEW]\\.?\\s+)?(?:[A-Z0-9][A-Za-z0-9.'-]*\\s+){0,3}?${SUFFIX}\\b\\.?)(?:,?\\s*((?:Suite|Ste|Unit|Apt|Bldg|Building|Floor|Fl)\\.?\\s*#?\\s*[A-Za-z0-9-]+|#\\s*[A-Za-z0-9-]+))?`);
+// "25 4th St NE" (Minneapolis, Washington, Atlanta), "601 9th Ave S," (Nashville): the quadrant is part of the address; without it the geocoder picks another street.
+const QUADRANT = "(?:\\s+(?:NE|NW|SE|SW|N\\.E\\.|N\\.W\\.|S\\.E\\.|S\\.W\\.)(?![A-Za-z])|\\s+[NSEW](?=\\s*(?:,|$)))?";
+const RE_ADDR = new RegExp(`\\b(\\d{1,5})\\s+((?:[NSEW]\\.?\\s+)?(?:[A-Z0-9][A-Za-z0-9.'-]*\\s+){0,3}?${SUFFIX}\\b\\.?${QUADRANT})(?:,?\\s*((?:Suite|Ste|Unit|Apt|Bldg|Building|Floor|Fl)\\.?\\s*#?\\s*[A-Za-z0-9-]+|#\\s*[A-Za-z0-9-]+))?`);
 const RE_TAIL = /^\s*,?\s*([A-Z][A-Za-z.'-]*(?:\s[A-Z][A-Za-z.'-]*){0,3}),?\s+([A-Z]{2})\b(?:\s+(\d{5}(?:-\d{4})?))?/;
 
 // Parse a street address plus optional city, state, zip out of free text.

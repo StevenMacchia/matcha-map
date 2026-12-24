@@ -34,7 +34,7 @@
 
 export const CAPTION = new Set(["graph"]);
 export const IMAGE = new Set(["graph-ocr"]);
-export const FINDER = new Set(["mato", "luma", "eventbrite", "eventbrite-api", "allevents", "meetup", "dostuff", "ticketmaster", "ics", "website", "marketspread", "markets", "feeds", "ownsites", "beacons", "linktree"]);
+export const FINDER = new Set(["mato", "luma", "eventbrite", "eventbrite-api", "allevents", "meetup", "dostuff", "ticketmaster", "ics", "website", "marketspread", "gcaljson", "shopify", "markets", "feeds", "ownsites", "beacons", "linktree"]);
 export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);
 export const HASHTAG = new Set(["hashtag"]);

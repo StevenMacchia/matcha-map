@@ -43,14 +43,16 @@ export function siteSignal(html, status, finalUrl = "") {
 }
 export const bioSignal = (bio) => (bio && BIO_CLOSED.test(String(bio)) ? { kind: "instagram", why: `Instagram bio says closed: "${String(bio).replace(/\s+/g, " ").slice(0, 90)}"` } : null);
 
-// A closure line that names the shop (its full name, or its name without a trailing "Cafe"/"Coffee"), optionally with its city.
+// A closure line that names the shop (its full name, or its name without a trailing "Cafe"/"Coffee"), as whole words. A line that carries its outlet's state speaks only of shops in that state:
+// on 2026-12-24, with outlets from the whole country, "Inès" in New York matched "answering machine" in Atlanta and "The Cafe" in Naples a cafe in Baltimore.
 export function roundupSignal(shop, closures) {
   const full = nameKey(shop.name);
   if (full.split(" ").length < 2 && full.length < 8) return null;
   const short = full.replace(/ (cafe|coffee|tea|matcha|house|bar)$/, "");
   for (const c of closures) {
-    const line = nameKey(c.line);
-    if (line.includes(full) || (short.length >= 8 && line.includes(short))) return { kind: "roundup", why: `${c.source || "a roundup"} reported it closed: "${c.line.slice(0, 90)}"`, url: c.source_url || null };
+    if (c.state && shop.state && c.state !== shop.state) continue;
+    const line = ` ${nameKey(c.line)} `;
+    if (line.includes(` ${full} `) || (short.length >= 8 && line.includes(` ${short} `))) return { kind: "roundup", why: `${c.source || "a roundup"} reported it closed: "${c.line.slice(0, 90)}"`, url: c.source_url || null };
   }
   return null;
 }

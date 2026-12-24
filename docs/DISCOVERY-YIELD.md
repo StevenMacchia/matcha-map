@@ -182,3 +182,109 @@ Saikō Matcha House showed upcoming pop-ups at the Village District on Dec 5 and
 Now a page line is read only when it carries an explicit date (a month and day, or a numeric date), and every item from a page carries `noRelative`, so the extractor places no relative day from it. The seven rows (the six above and Saiko's Nov 29) are dropped in `data/overrides.json` with the reason. Test: `test/website-relative.test.js` (the real lines). What stays: Saiko Matcha House at Holidays at the Hollow, Dec 4, 5:00 to 8:30 pm (Shop Local Raleigh's 2026 vendor list, step 3).
 
 Saikō's menu: its site publishes the menu only as a poster image (saikomatchahouse.com/menu). It was read by eye on 2026-12-01 into `data/menus-images.json` (the hand-read store `npm run menus` never overwrites) and merged into `data/menus.json` and `site/data/menus.json`, so its brand card shows the Menu section: five iced matcha lattes ($8.00 to $9.50), two hot ($8.00), a Vietnamese iced coffee and three add-ons, each as printed. The limited-time Franken-Saikō is left out as a Halloween special.
+
+## Press lane (2026-12-24): newsletters, outlets, MarketSpread, brand calendars, hosts
+
+Branch `find/press`. Every page was read with the project fetcher (robots.txt first, one request a second a host); no Meta page, no model, no Graph call. One side effect: the shared writer that `discover` ends with asked cdninstagram.com for robots.txt twice, for pictures of events already on file; no picture was fetched there. Run on Christmas Eve, so few newsletters print a day after today; the replay column shows what the same reader gives in an ordinary week.
+
+### What was wrong
+
+1. **The roundup reader could read one newsletter.** `feed-xml.js` flattened each issue to one line and lines over 600 characters were dropped, so only Let It Simmer's `CATEGORY | PLACE` format ever matched. Items now carry their markup, and `roundups.js` reads lines, day headings, bold titles and meta lines.
+2. **Every MarketSpread source read as empty.** The site's markup changed; the adapter matched nothing and reported no error. It now reads the booked days a vendor page prints.
+3. **AllEvents kept one date of a listing that prints several.**
+
+### Yield, measured 2026-12-24 (`npm run discover -- --only <site>`)
+
+| source group | fetched | candidates | dated ahead | promoted-eligible (confirmed or likely) | dropped |
+|---|---|---|---|---|---|
+| The 14 roundups on file before | 379 issues, 13 of 14 feeds (Nashville Scene answers 429) | 48 entries | 0 | 0 | 48 past |
+| 40 new newsletters (Substack) | 617 issues | 40 entries | 2 | 1 (Waku Waku Tea Bar, Minneapolis, Dec 26) | 38 past, 1 the same event as the row below |
+| 94 new outlets (feed, plus the outlet's own matcha search feed where allowed) | 2,107 stories, 42 opened in full | 22 entries | 0 | 0 | 22 past |
+| 4 listing pages | 1 event page or column that names matcha | 1 | 1 | 1 (Mu Bean, New York, Dec 27) | 0 |
+| MarketSpread, whole country (new site `marketspread`) | 23 vendor sitemaps (112,307 vendors), 78 matcha vendors, 74 read here | 1 vendor with booked days | 3 | 3 (Kita Matcha, Sarasota, Dec 27, Jan 3, Jan 10) | 73 vendors print no day; 4 have their own source row |
+| Uma Matcha, own row, repaired adapter | 1 vendor page | 1 | 1 | 1 (Tampa, Dec 26) | 0 |
+| Hami Cafe, Nashville (new adapter `gcaljson`) | 1 calendar JSON | 20 | 19 | 19 | 1 past (Dec 23) |
+| Kettl classes, New York and Los Angeles (new adapter `shopify`) | 1 products JSON | 43 open class dates in 30 days | 35 (one a room a day) | 35, kind class | 8 second classes in a room on a day |
+| AllEvents, 146 city pages | 150 fetches | 33 | 31 | 26 | 2 by the quality rules; 5 unsure |
+| 39 new hosts and 1 repaired | 40 event pages or calendars | 1,010 entries | 0 with matcha ahead | 0 | 5 past matcha pop-ups on three of them (Loki Coffee, The McKinley Club, JAMsj) |
+
+The markets reader (`--only markets`) was started too and stopped by a 580-second limit before it printed a result, so it has no row here.
+
+Replay: every issue of the last 120 days read as of its own publication day gives 109 entries from 151 sources, 88 of them dated ahead on the day the letter went out (48 from Let It Simmer, 40 from the others, 19 letters in all). Of the 88, 3 are confirmed, 9 likely and 76 unsure: most letters print a venue name with no street address, and the extractor calls that unsure, so they stop in `data/review/`. **That is the ceiling of this channel: about 10 new entries a month beyond Seattle, few of them promoted without a venue lookup.**
+
+4. **Closure lines, found while measuring.** The roundup reader also saves lines that report a place closing, for the weekly `shops:liveness` step. With outlets from the whole country it saved 106, and 7 shops in `data/shops.json` matched one, all 7 wrongly ("Inès" in New York inside "answering machine" in Atlanta). A line now carries its outlet's state and counts only for shops in that state, by whole words.
+
+### Sources added (138)
+
+AK Anchorage; AL Huntsville; AR Little Rock; CA Los Angeles 10, San Francisco 6, San Diego 2, Sacramento 2, San Jose; CO Denver 4, Colorado Springs, Loveland; CT Hartford; DC Washington 6; DE Wilmington; FL Miami 3, Tampa 2, Orlando 2, St. Petersburg, Fort Lauderdale; GA Atlanta 6; IA Des Moines; ID Boise; IL Chicago 3; IN Indianapolis 2; KS Overland Park; LA Baton Rouge; MA Boston 4; MD Baltimore 2; ME Portland 2; MI Detroit 2; MN Minneapolis 2; MO Kansas City 4, St. Louis, Springfield; NC Charlotte 2; ND Fargo; NH Manchester; NJ Jersey City 2; NM Albuquerque; NV Las Vegas; NY New York 13, Brooklyn, Buffalo; OH Columbus 5, Cincinnati 2, Cleveland; PA Philadelphia 3, Pittsburgh, Scranton; RI Providence 2; SC Greenville, Charleston; SD Sioux Falls; TN Memphis 2; TX Houston 3, Austin 3, Dallas 2, Corpus Christi, San Antonio, Fort Worth; VA Arlington, Richmond; VT Burlington; WA Seattle.
+
+Each printed dated pop-up or market lines, or had at least two matcha stories in its own search feed, in the last 120 days. No source that does was found for Montana or Nebraska. Delaware, North Dakota and New Hampshire have one each, which prints dated markets and community days but has not named matcha.
+
+### Hosts added
+
+39 rows in `data/hosts.json`, each with a readable events page or ICS and a handle read from the link on its own site: Cleveland 2, Las Vegas 2, Fort Worth 2, Philadelphia 3, Pittsburgh 2, Tampa 2, and one each in Bakersfield, Greensboro, Honolulu, Jacksonville, Long Beach, Los Angeles, Mesa, Nashville, Oklahoma City, Omaha, Phoenix, Salt Lake City, San Jose, St. Paul, Virginia Beach, Charlotte, Cincinnati, Baltimore, Indianapolis, Louisville, Columbus, Wichita, El Paso, Milwaukee, Tucson and New Orleans. Riverside Art Museum gained its ICS.
+
+Named by the sweeps and not added: Jones Co. Coffee, The Day Shift, Lakeside Farmers Market (the addresses tried did not resolve or failed TLS); Mott Cha Market, Wheeler District, Cooper-Young Farmers Market, Bench Pressed, Spiral Circle (no dated events page in the HTML); Shibam Philadelphia, Offline Tulsa Collective, Westfield Winter Market (not looked up).
+
+### Checked and left out
+
+- Kettl's class pages were rate-limited one by one; the store's `/products.json` gives them all in one request.
+- popuptopopup.com: robots.txt allows it, 7 matcha pages in the sitemap, all past, and none linked from its calendar. eventlist.la: `/matcha` answered 404.
+- Substack's publication search answered 429 and was not retried. Its robots.txt shuts out AI crawlers by name (ClaudeBot, anthropic-ai); the project's own agent falls under `*`, which allows `/feed` and `/archive`.
+- robots.txt refuses: abqjournal.com, atlantaeats.com, columbustelegram.com, downtownbillings.com, familyfuntwincities.com, foodgps.com, miamifoodporn.com, nonpareilonline.com, omaha.com, postandcourier.com, riverfronttimes.com, starherald.com, stepoutbuffalo.com, thenewtropic.com, thisistucson.com, westsiderag.com.
+- HTTP 403: abq.news, aceweekly.com, baltimoresun.com, boisedev.com, chicagoparent.com, chicagotribune.com, citydesk.org, cityweekly.net, dailyherald.com, denverpost.com, downeast.com, everout.com, foreverbrooklyn.com, frolichawaii.com, fwtx.com, golocalprov.com, honolulumagazine.com, hoodline.com, ilovememphisblog.com, insideofknoxville.com, lehighvalleystyle.com, lincolnkids.com, littlerocksoiree.com, louisville.com, mercurynews.com, metrotimes.com, mobilebaymag.com, newsreview.com, northernvirginiamag.com, ocregister.com, okctalk.com, orlandosentinel.com, pilotonline.com, portlandoldport.com, reviewjournal.com, rockrivercurrent.com, sandiegouniontribune.com, soulgrown.com, sun-sentinel.com, thisweekinworcester.com, travelportland.com, universalhub.com.
+- HTTP 429: bakersfield.com, bhpioneer.com, boiseweekly.com, bozemandailychronicle.com, buffalospree.com, coladaily.com, dailynebraskan.com, decaturdaily.com, elpasoinc.com, feastmagazine.com, inlander.com, journal-news.com, kcrw.com, missoulian.com, montanakaimin.com, norfolkdailynews.com, springfieldnewssun.com, telegraphherald.com, theeastsiderla.com, thisistucson.com, tulsakids.com, tulsapeople.com, tulsaworld.com, wboc.com, wktv.com, yesweekly.com.
+
+Feeds that answered but printed no dated pop-up line and fewer than two matcha stories in 120 days (505):
+
+- AK: adn.com, alaskabeacon.com, anchoragepress.com, juneauempire.com, ktoo.org, webcenterfairbanks.com
+- AL: bhamnow.com, huntsvillebusinessjournal.com, nowdecatur.com, thebamabuzz.com, themadisonrecord.com, tuscaloosathread.com, wdhn.com, wearehuntsville.com
+- AR: arkansasadvocate.com, arktimes.com, deltaplexnews.com, fayettevilleflyer.com, kait8.com, mysaline.com, onlyinark.com, talkbusiness.net
+- AZ: azluminaria.org, fabulousarizona.com, kyma.com, mouthbysouthwest.com, phoenixnewtimes.com, raisingarizonakids.com, tucsonfoodie.com, tucsonweekly.com
+- CA: berkeleyside.org, consumingla.com, dailynews.com, eastbayexpress.com, eddies-list.com, fresnoland.org, goldenguide.substack.com, heysocal.com, la.eater.com, larchmontbuzz.com, lataco.com, latimes.com, lbpost.com, longbeachize.com, melissaluvisi.substack.com, mercurynews.com, metrosiliconvalley.com, missionlocal.org, newsantaana.com, oaklandside.org, oakparkneighbor.substack.com, ocweekly.com, pasadenanow.com, raincrossgazette.com, sactownmag.com, sandiegomagazine.com, sanjosespotlight.com, secretsandiego.com, sf.eater.com, sf.funcheap.com, sfchronicle.com, sfist.com, sfstandard.com, stocktonia.org, timesofsandiego.com, turnto23.com, voiceofoc.org
+- CO: 303magazine.com, 5280.com, boulderweekly.com, jencat6310.substack.com, northfortynews.com, pikespeakbulletin.org, secretdenver.com, springsmag.com, thedenverear.com
+- CT: bristoledition.org, dailyvoice.com, greenwichfreepress.com, newhavenindependent.org, we-ha.com
+- DC: 51st.news, barredindc.com, dc.eater.com, districtfray.com, popville.com
+- DE: delawarebusinesstimes.com, delawarelive.com, delawaretoday.com, milfordlive.com, outandaboutnow.com
+- FL: bungalower.com, burgerbeast.com, capecoralbreeze.com, cltampa.com, folioweekly.com, jacksonvillemag.com, miami.eater.com, miamionthecheap.com, orlandoonthecheap.com, orlandoweekly.com, spacecoastdaily.com, spacecoastliving.com, stpetecatalyst.com, tallahasseemagazine.com, tallahasseereports.com, tampamagazines.com, thatssotampa.com, thewesleychapelloop.substack.com
+- GA: 365atlantatraveler.com, albanyherald.com, atlanta.eater.com, augustamagazine.com, columbusandthevalley.com, connectsavannah.com, mdjonline.com, secretatlanta.co, walb.com, wmaz.com
+- HI: staradvertiser.com
+- IA: dailyiowan.com, dmcityview.com, iowastatedaily.com, kcau9.com, littlevillagemag.com, rcreader.com
+- ID: fromboise.com, idahocapitalsun.com, kivitv.com, localnews8.com
+- IL: chambanamoms.com, chicago.eater.com, chicagoonthecheap.com, chicagoreader.com, evanstonnow.com, evanstonroundtable.com, illinoistimes.com, positivelynaperville.com, smilepolitely.com, urbanmatter.com, wglt.org
+- IN: dailyjournal.net, edibleindy.com, fortwayne.com, homeofpurdue.com, kokomolantern.substack.com, limestonepost.org, mirrorindy.org, munciejournal.com, readthereporter.com, youarecurrent.com
+- KS: kmuw.org, ksal.com, lawrencekstimes.com, themercury.com, westernkansasnews.com, wichitabyeb.com
+- KY: foodanddine.com, hoptownchronicle.org, jessaminejournal.com, leoweekly.com, linknky.com, louisvillefamilyfun.net, owensborotimes.com, sokyhappenings.com, state-journal.com, the-hendersonian.com, wnky.com
+- LA: americanpress.com, bossierpress.com, houmatimes.com, inregister.com, kalb.com, knoe.com, lincolnparishjournal.com, lionsroarnews.com, myneworleans.com, nola.eater.com, offbeat.com, thecurrentla.com, thedailyiberian.com
+- MA: bostonrestaurants.blogspot.com, cambridgeday.com, fallriverreporter.com, itemlive.com, masslive.com, newbedfordguide.com, theroundupbos.substack.com, universalhub.com, whav.net
+- MD: collegeparkhere.com, downtownfrederick.org, eyeonannapolis.net, hyattsvillewire.com, laurelindependent.com, localnews1.org, mocoshow.com, southbmore.com, thebaltimorebanner.com
+- ME: bangordailynews.com, centralmaine.com, gorhamtimes.com, mainebiz.biz, pressherald.com, sanfordspringvalenews.com, sunjournal.com, thebollard.com, timesrecord.com, wmtw.com
+- MI: annarborobserver.com, annarborwithkids.com, candgnews.com, eastvillagemagazine.org, flintside.com, grkids.com, lansingcitypulse.com, metrotimes.com, outliermedia.org, rapidgrowthmedia.com, rochestermedia.com
+- MN: bringmethenews.com, heavytable.com, kttc.com, maplegrovemag.com, minnpost.com, mspmag.com, perfectduluthday.com, plymouthmag.com, racketmn.com, thriftyminnesota.com, wjon.com, woodburymag.com
+- MO: discoverstcharles.com, kansascityonthecheap.com, kcur.org, saucemagazine.com, startlandnews.com, stlmag.com, thepitchkc.com
+- MS: desotocountynews.com, hottytoddy.com, meridianstar.com, mississippifreepress.org, oxfordeagle.com, theclintoncourier.net, wdam.com, wlox.com, wtok.com, wtva.com
+- MT: billingsmix.com, distinctlymontana.com, explorebigsky.com, flatheadbeacon.com, krtv.com, ktvh.com, kxlf.com, missoulacurrent.com, montanafreepress.org, theelectricgf.com
+- NC: chapelboro.com, cityviewnc.com, mountainx.com, portcitydaily.com, triad-city-beat.com, visitjacksonvillenc.com, waltermagazine.com
+- ND: dakotastudent.com, fargomonthly.com, hpr1.com, inforum.com, jamestownsun.com, keyzradio.com, kfyrtv.com, minotdailynews.com
+- NE: familyfuninomaha.com, flatwaterfreepress.org, nebraskaexaminer.com, northplattebulletin.com, ohmyomaha.com, omahamagazine.com, thereader.com
+- NH: concordmonitor.com, hippopress.com, indepthnh.org, keenesentinel.com, manchesterinklink.com, mykeenenow.com, nhpr.org
+- NJ: communitynews.org, hudsonreporter.com, jerseybites.com, jerseydigs.com, newbrunswicktoday.com, patersontimes.com
+- NM: currentargus.com, easternnewmexiconews.com, ediblenm.com, hobbsnews.com, tricityrecordnm.com
+- NV: bouldercityreview.com, carsonnow.org, lasvegasweekly.com, mesquitelocalnews.com, nlvnews.com, thisisreno.com
+- NY: astoriapost.com, centralcurrent.org, dailyvoice.com, emberbyemily.substack.com, evgrieve.com, flushingpost.com, gothamist.com, licpost.com, news10.com, nycvirtualbff.substack.com, qns.com, roccitynews.com, sunnysidepost.com, talkofthesound.com, theexaminernews.com, uticaphoenix.net, w42st.com, wbng.com, wnbf.com
+- OH: businessjournaldaily.com, citybeat.com, clevescene.com, columbusnavigator.com, columbusunderground.com, deadsoulsofcolumbus.substack.com, girlsnthecity.substack.com, matternews.org, parmaobserver.com, signalakron.org, toledocitypaper.com, wkbn.com
+- OK: 405magazine.com, edmondoutlook.com, enidbuzz.com, freepressokc.com, metrofamilymagazine.com, mooremonthly.com, nondoc.com, okgazette.com, tulsapeople.com
+- OR: beavertonvalleytimes.com, bendsource.com, bridgetownbites.com, corvallisadvocate.com, eugeneweekly.com, grantspasstribune.com, lakeoswegoreview.com, lookouteugene-springfield.com, pdxmonthly.com, pdxpipeline.com, portlandmercury.com, rv-times.com, salemreporter.com, wweek.com
+- PA: altoonamirror.com, berksweekly.com, discovertheburgh.com, fox43.com, inquirer.com, nepascene.com, nextpittsburgh.com, onwardstate.com, philly.eater.com, phillymag.com, pittsburghmagazine.com, therandomtearoom.substack.com, timesleader.com, wgal.com, wtaj.com
+- RI: whatsupnewp.com
+- SC: charlestoncitypaper.com, locallifesc.com, mountpleasantmagazine.com, scdailygazette.com, wbtw.com, wfxb.com, wmbfnews.com, wspa.com
+- SD: aberdeeninsider.com, brookingsregister.com, mitchellrepublic.com, pigeon605.com, plainsman.com, volanteonline.com, wnax.com
+- TN: artbeatnashville.substack.com, boropulse.com, clarksvilleonline.com, eastnashvilledays.substack.com, franklinis.com, mainstreetmediatn.com, memphisflyer.com, memphismagazine.com, nashvillebanner.com, nashvilleguru.com, nashvillelifestyles.com, timesfreepress.com, wjhl.com
+- TX: 365thingsaustin.com, 365thingsinhouston.com, austin.eater.com, austinchronicle.com, austinot.com, dallas.culturemap.com, dallas.eater.com, dallasites101.com, dmagazine.com, elpasomatters.org, everythinglubbock.com, fortworth.culturemap.com, fortworthreport.org, fromthirdwardwithlove.substack.com, houston.eater.com, houstononthecheap.com, houstonpress.com, itsdeeware.substack.com, klaq.com, papercitymag.com, planomagazine.com, sacurrent.com, sanantonio.culturemap.com, sanantonioreport.org, secretsanantonio.com, tonislocaledit.substack.com
+- UT: buildingsaltlake.com, gastronomicslc.com, lehifreepress.com, saltlakemagazine.com, slugmag.com, smalllakepod.substack.com
+- VA: alextimes.com, alxnow.com, arlnow.com, cvilletomorrow.org, ffxnow.com, lynchburgliving.com, nrvnews.com, richmondmagazine.com, rvahub.com, styleweekly.com, theroanoker.com, veermag.com, wavy.com, whro.org, whsv.com
+- VT: benningtonbanner.com, reformer.com, rutlandherald.com, vtdigger.org, wcax.com
+- WA: auburn-reporter.com, bellevuereporter.com, capitolhillseattle.com, cascadiadaily.com, columbian.com, federalwaymirror.com, greaterseattleonthecheap.com, gritcitymag.com, heraldnet.com, iexaminer.org, kentreporter.com, kirklandreporter.com, nwasianweekly.com, rentonreporter.com, seattletimes.com, spokesman.com, thestranger.com, westseattleblog.com
+- WI: isthmus.com, kenosha.com, kfiz.com, madison365.com, milwaukeemag.com, milwaukeerecord.com, mkewithkids.com, onmilwaukee.com, oshkoshherald.com, racinecountyeye.com, seehafernews.com, shepherdexpress.com, urbanmilwaukee.com, visiteauclaire.com, weau.com, wizmnews.com
+- WV: dominionpost.com, newsandsentinel.com, theintelligencer.net, wboy.com, weelunk.com, weirtondailytimes.com, wowktv.com, wsaz.com, wtap.com, wvgazettemail.com, wvliving.com
+- WY: capcity.news, county17.com, oilcity.news, sweetwaternow.com, thesheridanpress.com, wyomingnews.com

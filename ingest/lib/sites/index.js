@@ -21,12 +21,13 @@ import * as dostuff from "./dostuff.js";
 import * as meetup from "./meetup.js";
 import * as linktree from "./linktree.js";
 import * as allevents from "./allevents.js";
+import * as marketspread from "./marketspread.js";
 import * as socialSearch from "./social-search.js";
 import * as roundups from "./roundups.js";
 import { SITE_ORDER, dupKey, titleKey } from "./common.js";
 import { info, warn } from "../log.js";
 
-export const SITES = [luma, eventbrite, dostuff, meetup, linktree, allevents, roundups, socialSearch];
+export const SITES = [luma, eventbrite, dostuff, meetup, linktree, allevents, marketspread, roundups, socialSearch];
 export const NAMES = ["mato", ...SITES.map((s) => s.name)];
 
 // argv -> {only, off:Set}. Unknown --only names are reported by the caller.

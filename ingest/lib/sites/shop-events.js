@@ -11,11 +11,14 @@
 // /pages/events and /pages/pop-ups answered 404 on the four stores tried, so no URL is guessed: the events pages a store links from its
 // home page are read by ownsites' eventLinks, and on a store's dedicated events page (path says events, pop-ups, schedule or calendar)
 // readEventsPage keeps every dated, timed line, not only those under a heading (a Shopify page body has no heading of its own).
+// Tickets sold as variants ("01/02 Sat 10:00am" under one class; Kettl, 2026-12-24): variantItems below, one item per variant still for
+// sale, only when the product names matcha and its body prints a street address (Kettl sells classes in two cities from one store).
 // Square Online (host *.square.site, or editmysite.com assets with square.online): the HTML is an empty shell, the page text and the
 // "Events" route's content load through the site's CMS API in the browser; /s/appointments answered 404. Nothing readable without a
 // browser, so a Square store is counted (stats.square) and left alone.
-import { findDates, refDate } from "../extract.js";
-import { tzFor } from "../tz.js";
+import { findDates, findTime, parseAddress, refDate } from "../extract.js";
+import { hasMatcha } from "../../adapters/mato.js";
+import { tzFor, zonedIso } from "../tz.js";
 import { htmlToLines, decode } from "../html.js";
 
 export const UPDATED_DAYS = 120;
@@ -41,6 +44,29 @@ const refFor = (source, now) => refDate(now, tzFor({ city: source.home_city, sta
 // day, not one event, so the own-site readers take explicit dates only.
 export const explicitDates = (text, ref) => findDates(text, ref).filter((d) => ["md", "dm", "num"].includes(d.kind));
 
+export const VARIANT_DAYS = 30;
+// One product whose variants are dated tickets -> RawItems with the day, the time and the address set.
+export function variantItems(p, source, pageUrl, now = new Date()) {
+  const dated = (p.variants || []).filter((v) => v.available && findTime(v.title || "") && /^\s*(?:[A-Za-z]{3,9}\.?,?\s+)?\d{1,2}\/\d{1,2}\b|^\s*[A-Za-z]{3,9}\.?,?\s+(?:[A-Za-z]{3,9}\.?\s+)?\d{1,2}\b/.test(v.title));
+  if (!dated.length || !hasMatcha(p.title)) return [];
+  const body = htmlToLines(String(p.body_html || "")).join(" ").replace(/\s+/g, " ").replace(/\bGreenpoint,? NY\b/, "Brooklyn, NY").replace(/\bLA,? CA\b/, "Los Angeles, CA");
+  const a = parseAddress(body);
+  if (!a?.address) return [];
+  const state = a.state || source.home_state, city = a.city || source.home_city, tz = tzFor({ city, state }) || "America/New_York", ref = refDate(now, tz);
+  const title = decode(String(p.title)).replace(/^\s*class\s*\|\s*/i, "").replace(/\s+/g, " ").trim(), out = [], limit = now.getTime() + VARIANT_DAYS * 86400000;
+  for (const v of dated) {
+    const d = explicitDates(v.title, ref)[0]?.dates[0], t = findTime(v.title);
+    if (!d) continue;
+    const start = zonedIso(tz, d.y, d.mo, d.d, t.start.h, t.start.mi);
+    if (Date.parse(start) < now.getTime() || Date.parse(start) > limit) continue;
+    out.push({
+      source_url: `${new URL(`/products/${p.handle}`, pageUrl).href}?variant=${v.id}`, text: `${title} class, ${v.title}, ${a.address}`, handle: source.instagram || null, source_hint: source, published_at: p.published_at || null,
+      hints: { start, end: t.end ? zonedIso(tz, d.y, d.mo, d.d, t.end.h, t.end.mi) : null, all_day: false, tz, venue: `${source.brand} ${a.address.replace(/^\d+\s+/, "").replace(/\s+(?:unit|suite|ste|#).*$/i, "")}`, address: a.address, city, state, title: `${title} (class)`, ticket_url: new URL(`/products/${p.handle}`, pageUrl).href },
+    });
+  }
+  return out;
+}
+
 // products.json text -> RawItems for the store's events. now: the reference day.
 export function shopifyItems(json, source, pageUrl, now = new Date()) {
   let products; try { products = JSON.parse(json)?.products; } catch { return []; }
@@ -52,6 +78,7 @@ export function shopifyItems(json, source, pageUrl, now = new Date()) {
     const title = decode(String(p.title || "")).replace(/\s+/g, " ").trim();
     if (!title || !p.handle) continue;
     const words = [title, p.product_type, ...[].concat(p.tags || [])].filter(Boolean).join(" | ");
+    if (!explicitDates(title, ref).length && EVENT_WORD.test(words)) { items.push(...variantItems(p, source, pageUrl, new Date(now))); continue; }
     if (!explicitDates(title, ref).length || !EVENT_WORD.test(words)) continue;
     const touched = Date.parse(p.updated_at || p.published_at || p.created_at || "");
     if (touched && touched < since) continue;

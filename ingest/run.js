@@ -13,6 +13,8 @@ import eventbrite from "./adapters/eventbrite.js";
 import ics from "./adapters/ics.js";
 import website from "./adapters/website.js";
 import marketspread from "./adapters/marketspread.js";
+import gcaljson from "./adapters/gcaljson.js";
+import shopify from "./adapters/shopify.js";
 import manual, { parsePaste, readInbox, matchSource } from "./adapters/manual.js";
 import instagram from "./adapters/instagram-graph.js";
 import tiktok from "./adapters/tiktok.js";
@@ -27,7 +29,7 @@ if (process.argv.slice(2).some((x) => x === "--help" || x === "-h")) {
   process.exit(0);
 }
 
-const ADAPTERS = [mato, luma, eventbrite, marketspread, ics, website, manual]; // first match reads a source
+const ADAPTERS = [mato, luma, eventbrite, marketspread, gcaljson, shopify, ics, website, manual]; // first match reads a source
 const EXTRA = [instagram, tiktok];                    // wired, off without keys
 
 function args(argv) {
