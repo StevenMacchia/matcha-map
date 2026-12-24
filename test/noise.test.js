@@ -142,3 +142,8 @@ test("times: a bare date is all-day at local midnight, an end before the start m
   assert.deepEqual([season.start, season.end, season.confidence], ["2026-12-06T10:00:00-06:00", "2027-03-21T18:00:00-05:00", "unsure"]);
   assert.equal(t({ start: "2026-12-06T10:00:00-06:00", end: "2026-12-07T18:00:00-06:00" }).confidence, "confirmed", "a two-day row stays");
 });
+
+test("a brand with a number touching the word is matcha: 333Matcha (its items were dropped as no-matcha)", () => {
+  assert.equal(judge({ title: "333Matcha pop-up at commonragshouse", brand: "333Matcha", venue: "@commonragshouse" }).keep, true);
+  assert.equal(judge({ title: "Automatcha launch", brand: "Automatcha" }).keep, false);
+});

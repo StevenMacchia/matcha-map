@@ -36,8 +36,8 @@ export function offerPrice(offers) {
   return lo === hi ? `$${lo}` : `$${lo}-${hi}`;
 }
 
-// What counts as matcha (shared with the city crawler, the filter below and the writer cleanup).
-const MATCHA_WORDS = /\b(matcha|hojicha|genmaicha|usucha|koicha)\b|ceremonial[\s-]grade|ceremonial matcha/i;
+// What counts as matcha (shared with the city crawler, the filter below and the writer cleanup). A number may touch the word: "333Matcha".
+const MATCHA_WORDS = /(?<![a-z_])(matcha|hojicha|genmaicha|usucha|koicha)\b|ceremonial[\s-]grade|ceremonial matcha/i;
 export function hasMatcha(...parts) { return MATCHA_WORDS.test(parts.filter(Boolean).join(" | ")); }
 export const slugHasMatcha = (s) => /matcha|hojicha|genmaicha|usucha|koicha/i.test(s);
 
