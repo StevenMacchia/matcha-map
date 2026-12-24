@@ -132,7 +132,6 @@
       tile("Real people", pend || !w.real ? "—" : fmt(w.real.people), sub, pend ? "pend" : ""),
       tile("Unconfirmed browsers", pend ? "—" : fmt(w.visitors.human), "mostly crawlers", pend ? "pend" : ""),
       tile("Bots (visitors)", pend ? "—" : fmt(w.visitors.bot), pend ? sub : "kept out of the rest", pend ? "pend" : ""),
-      tile("Page views", pend ? "—" : fmt(w.views.human), pend ? sub : "unconfirmed browsers", pend ? "pend" : ""),
       tile("RSVPs (I'm going)", fmt(w.rsvp.total), fmt(d.rsvp.allTime) + " all time on " + fmt(d.rsvp.events) + " pop-ups"),
       tile("Cards opened", pend ? "—" : fmt(count(/^card_open$/)), sub, pend ? "pend" : ""),
       tile("Map moves, zooms, pin taps", pend ? "—" : fmt(count(/map_move|zoom|pin_tap/)), sub, pend ? "pend" : "")
