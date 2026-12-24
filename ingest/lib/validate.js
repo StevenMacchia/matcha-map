@@ -189,6 +189,7 @@ export function spreadPosts(events) {
   return out;
 }
 
+export const QUOTE_HOLD = /^(?:the quoted line does not|no quoted line)/;
 // One stored event -> validation fields, or {hold}. source: its data/sources.json row; spread: spreadPosts(all events).
 export function legacyValidation(e, { source = null, spread = new Set() } = {}) {
   const no = (why) => ({ hold: why });
@@ -196,6 +197,9 @@ export function legacyValidation(e, { source = null, spread = new Set() } = {}) 
   // date "listed" once it had been written (it was then held), and sweep files listed dates worked out from weekly schedules
   // (accuracy-audit, 2026-12-01: 96 such rows, none printed by its source). A hand check releases one (data/overrides.json).
   if (e.series && (e.series.projected || !["rule", "llm"].includes(e.extracted_by))) return no(HOLD.series);
+  // A sweep row its own quoted line did not prove (roster.js quoteProof) stays held: citing a page is not enough to release it on the next
+  // read (2026-12-24: Kettl Jan 2 and 8, ten Hami Cafe stops). A fresh --apply that proves it does, or a hand check.
+  if (QUOTE_HOLD.test(String(e.hold || ""))) return no(e.hold);
   const prefix = prefixOf(e.source_id);
   const post = postUrl(e);
   const url = post || (isUrl(e.source_url) ? e.source_url : (e.evidence || []).find(isUrl));

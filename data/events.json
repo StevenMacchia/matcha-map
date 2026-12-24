@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T12:55:44.279Z",
+  "generated": "2026-12-24T12:56:52.656Z",
   "events": [
     {
       "id": "98c690d47b86",
@@ -75032,7 +75032,7 @@
       "id": "2f580907f24d",
       "brand": "Kettl",
       "source_id": "kettltea",
-      "kind": "class",
+      "kind": "popup",
       "category": "matcha",
       "handle": "kettltea",
       "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
@@ -75079,10 +75079,9 @@
       ],
       "series": null,
       "source_text": "01/02 Sat 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "hold": "the quoted line does not print 2027-01-02",
       "signal": "text",
-      "validated_by": "manual",
-      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
-      "validated": true
+      "validated": false
     },
     {
       "id": "3840da0e7379",
@@ -75641,7 +75640,7 @@
       "id": "6a99b33e5e28",
       "brand": "Kettl",
       "source_id": "kettltea",
-      "kind": "class",
+      "kind": "popup",
       "category": "matcha",
       "handle": "kettltea",
       "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
@@ -75688,10 +75687,9 @@
       ],
       "series": null,
       "source_text": "01/08 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "hold": "the quoted line does not print 2027-01-08",
       "signal": "text",
-      "validated_by": "manual",
-      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
-      "validated": true
+      "validated": false
     },
     {
       "id": "593ecb5ee4d9",

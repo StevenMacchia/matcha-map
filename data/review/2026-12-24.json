@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T06:49:03.688Z",
+  "generated": "2026-12-24T12:55:44.279Z",
   "items": [
     {
       "brand": "books ✷ gifts ✷ gatherings",
@@ -464,6 +464,76 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id ec4911738203)"
     },
     {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2026-12-28T07:00:00-06:00",
+      "end": "2026-12-28T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "The Gulch",
+      "address": "601 9th Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.151816,
+      "lng": -86.780513,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: The Gulch. \"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2026-12-28T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2026-12-28T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2026-12-28",
+      "notes": "held: the quoted line does not print 2026-12-28 (id 1e9017b2eaf9)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: 12 south",
+      "start": "2026-12-29T07:00:00-06:00",
+      "end": "2026-12-29T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "12 South",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.127583,
+      "lng": -86.789634,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: 12 south. \"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2026-12-29T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2026-12-29T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2026-12-29",
+      "notes": "held: the quoted line does not print 2026-12-29 (id d76b1091215e)"
+    },
+    {
       "brand": "333Matcha",
       "handle": "333.matcha",
       "title": "333Matcha pop-up",
@@ -596,6 +666,41 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 8bf3f3e2aa50)"
     },
     {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: Germantown",
+      "start": "2027-01-01T07:00:00-06:00",
+      "end": "2027-01-01T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Modera Germantown",
+      "address": "1420 Adams St",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.183503,
+      "lng": -86.784473,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: Germantown. \"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-01T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-01T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-01",
+      "notes": "held: the quoted line does not print 2027-01-01 (id f06f1af48ff4)"
+    },
+    {
       "brand": "333Matcha",
       "handle": "333.matcha",
       "title": "333Matcha pop-up",
@@ -627,6 +732,40 @@
       "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 5f1cf247812f)"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-02T10:00:00-08:00",
+      "end": "2027-01-02T11:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "lat": 34.100927,
+      "lng": -118.291149,
+      "approx": false,
+      "source_id": "kettltea",
+      "kind": "popup",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+      },
+      "description": "Class: An Introduction to Matcha. 01/02 Sat 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+      ],
+      "source_text": "01/02 Sat 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "hold": "the quoted line does not print 2027-01-02",
+      "notes": "held: the quoted line does not print 2027-01-02 (id 2f580907f24d)"
     },
     {
       "brand": "333Matcha",
@@ -731,6 +870,145 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 574d2fdbb33a)"
     },
     {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2027-01-04T07:00:00-06:00",
+      "end": "2027-01-04T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "The Gulch",
+      "address": "601 9th Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.151816,
+      "lng": -86.780513,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: The Gulch. \"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-04T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-04T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-04",
+      "notes": "held: the quoted line does not print 2027-01-04 (id 70bdcc453394)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: 12 south",
+      "start": "2027-01-05T07:00:00-06:00",
+      "end": "2027-01-05T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "12 South",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.127583,
+      "lng": -86.789634,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: 12 south. \"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-05T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-05T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-05",
+      "notes": "held: the quoted line does not print 2027-01-05 (id aba35f34b492)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: Germantown",
+      "start": "2027-01-08T07:00:00-06:00",
+      "end": "2027-01-08T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Modera Germantown",
+      "address": "1420 Adams St",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.183503,
+      "lng": -86.784473,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: Germantown. \"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-08T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-08T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-08",
+      "notes": "held: the quoted line does not print 2027-01-08 (id befa2ddc3e5e)"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-08T10:00:00-08:00",
+      "end": "2027-01-08T11:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "lat": 34.100927,
+      "lng": -118.291149,
+      "approx": false,
+      "source_id": "kettltea",
+      "kind": "popup",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+      },
+      "description": "Class: An Introduction to Matcha. 01/08 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+      ],
+      "source_text": "01/08 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "hold": "the quoted line does not print 2027-01-08",
+      "notes": "held: the quoted line does not print 2027-01-08 (id 6a99b33e5e28)"
+    },
+    {
       "brand": "isa matcha",
       "handle": "isamatcha.co",
       "title": "isa matcha pop-up",
@@ -793,6 +1071,146 @@
       "source_text": "SAT DEC 12 — love oli bakery pop up SAT DEC 19 dore cheesecakes pop up SUN DEC 13 love oli bakery pop up DEC 20 digi cam pop up 11 AM - 4 PM THURS DEC 17 — spoiled vintage market SAT JAN 9 staar bakery pop up SUN JAN 10 staar bakery pop up SUN DEC 13 ove oli bakery pop up 1AM - 4 PM",
       "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
       "notes": "pin at the city centre; held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id 99dc5babd40b)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2027-01-11T07:00:00-06:00",
+      "end": "2027-01-11T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "The Gulch",
+      "address": "601 9th Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.151816,
+      "lng": -86.780513,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: The Gulch. \"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-11T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-11T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-11",
+      "notes": "held: the quoted line does not print 2027-01-11 (id 1e3bda7ef4ca)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: 12 south",
+      "start": "2027-01-12T07:00:00-06:00",
+      "end": "2027-01-12T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "12 South",
+      "address": "1205 Linden Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.127583,
+      "lng": -86.789634,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: 12 south. \"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-12T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"12 south\",\"location\":\"1205 Linden Ave, Nashville, TN 37212, USA\",\"start\":{\"dateTime\":\"2027-01-12T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-12",
+      "notes": "held: the quoted line does not print 2027-01-12 (id 74090e6691f2)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: Germantown",
+      "start": "2027-01-15T07:00:00-06:00",
+      "end": "2027-01-15T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Modera Germantown",
+      "address": "1420 Adams St",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.183503,
+      "lng": -86.784473,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: Germantown. \"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-15T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"Germantown\",\"location\":\"Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA\",\"start\":{\"dateTime\":\"2027-01-15T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-15",
+      "notes": "held: the quoted line does not print 2027-01-15 (id 642bddbc854e)"
+    },
+    {
+      "brand": "Hami Cafe",
+      "handle": "thehamicafe",
+      "title": "hami matcha truck: The Gulch",
+      "start": "2027-01-18T07:00:00-06:00",
+      "end": "2027-01-18T16:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "The Gulch",
+      "address": "601 9th Ave",
+      "city": "Nashville",
+      "state": "TN",
+      "lat": 36.151816,
+      "lng": -86.780513,
+      "approx": false,
+      "source_id": "hami-cafe",
+      "kind": "popup",
+      "source_url": "https://thehamicafe.com/.netlify/functions/calendar-events",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://thehamicafe.com/.netlify/functions/calendar-events"
+      },
+      "description": "hami matcha truck: The Gulch. \"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-18T07:00:00-06:00\"",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://thehamicafe.com/.netlify/functions/calendar-events",
+        "https://thehamicafe.com/"
+      ],
+      "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-18T07:00:00-06:00\"",
+      "hold": "the quoted line does not print 2027-01-18",
+      "notes": "held: the quoted line does not print 2027-01-18 (id 64c5a14b3dfe)"
     }
   ]
 }
