@@ -75,8 +75,16 @@ function inferYear(m, d, ref) {
   return y;
 }
 
-// Find every date mention. Returns [{start,end,dates:[{y,mo,d}],kind}] in text order.
-export function findDates(text, ref) {
+// An ISO date or timestamp: "2026-12-28", "2026-12-28T07:00:00-06:00" (a brand site's calendar JSON). The day and the time are read as
+// printed: a local time carries its own offset. A UTC stamp ("...Z", "+00:00") prints another zone's day, so it is read only when the
+// caller names the zone (opts.tz). Never part of a longer word, a path or a file name, and never a page's own publish or update stamp.
+const RE_ISO = /(?<![\w/.-])(20\d\d)-(\d\d)-(\d\d)(?:[T ](\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?(?:\s?(Z|[+-]\d\d:?\d\d)(?!\d))?)?(?![\w/-]|\.\w)/g;
+const STAMP_BEFORE = /\b(?:published|updated|posted|created|modified|generated|uploaded)(?:[\s_-]?(?:at|on|time|date))?["'\s:]*$/i;
+// Between a start stamp and its end stamp: "-", "to", or the calendar's own "end" key.
+const ISO_END = /^\s*(?:-|\u2013|\u2014|\/|to|until)\s*$|\bend(?:s|Date|_date|_time|Time)?\b/i;
+
+// Find every date mention. Returns [{start,end,dates:[{y,mo,d}],kind}] in text order. An ISO timestamp also carries time: {start, end}.
+export function findDates(text, ref, opts = {}) {
   const found = [];
   const taken = [];
   const free = (s, e) => !taken.some(([a, b]) => s < b && e > a);
@@ -121,6 +129,25 @@ export function findDates(text, ref) {
     return { dates: days.map((x) => ({ ...x, inferred: !yr, ...(n >= 2 ? { range: true } : {}) })) };
   };
 
+  for (const m of text.matchAll(RE_ISO)) {
+    let at = { y: +m[1], mo: +m[2], d: +m[3] }, t = m[4] ? { h: +m[4], mi: +m[5] } : null;
+    if (!validMD(at.mo, at.d) || at.d > daysIn(at.y, at.mo) || (t && (t.h > 23 || t.mi > 59))) continue;
+    if (STAMP_BEFORE.test(text.slice(Math.max(0, m.index - 24), m.index))) continue;
+    if (t && /^(?:Z|[+-]00:?00)$/.test(m[6] || "")) {
+      if (!opts.tz) { taken.push([m.index, m.index + m[0].length]); continue; }
+      const p = parts(opts.tz, Date.UTC(at.y, at.mo - 1, at.d, t.h, t.mi));
+      at = { y: p.y, mo: p.mo, d: p.d }; t = { h: p.h, mi: p.mi };
+    }
+    const prev = found[found.length - 1];
+    const gap = prev?.time ? text.slice(prev.end, m.index) : "";
+    // The end stamp of the same event, on its day or past midnight: the first one's end, not a second event.
+    if (t && prev?.time && !prev.time.end && gap.length <= 80 && ISO_END.test(gap) && [0, 1].includes(cmpDays(at, prev.dates[0]))) {
+      prev.time.end = t; prev.end = m.index + m[0].length; taken.push([m.index, prev.end]);
+      continue;
+    }
+    push(m, [{ ...at, inferred: false }], "num");
+    if (t) found[found.length - 1].time = { start: t, end: null };
+  }
   for (const m of text.matchAll(RE_MDMD)) {
     const r = span(monthNum(m[1]), +m[2], m[3], monthNum(m[5]), +m[6], m[7]);
     if (r && free(m.index, m.index + m[0].length)) push(m, r.dates, "md");
@@ -400,7 +427,7 @@ export function extract(raw, ctx = {}) {
   if (hints.start) {
     slots.push({ start: hints.start, end: hints.end || null, all_day: !!hints.all_day, explicit: true, timed: !hints.all_day, rel: false, from: "hint", quote: null, range: false });
   } else {
-    const dates = findDates(text, ref);
+    const dates = findDates(text, ref, { tz });
     const globalTime = dates.length === 1 ? findTime(text) : null;
     // Several dates and more than one place in the text (no place hint): each date reads its own place (placeNear).
     const places = !hints.venue && !hints.address && dates.length > 1 ? placesIn(text, own) : [];
@@ -409,7 +436,7 @@ export function extract(raw, ctx = {}) {
     dates.forEach((g, i) => {
       const after = text.slice(g.end, dates[i + 1] ? dates[i + 1].start : g.end + 140);
       const before = text.slice(Math.max(i ? dates[i - 1].end : 0, g.start - 50), g.start);
-      let t0 = findTime(after) || findTime(before) || globalTime;
+      let t0 = g.time || findTime(after) || findTime(before) || globalTime;
       // "Saturday, December 12 & Sunday, December 13 ⏰ 12–4 PM": a date joined to the next by "&", "and" or a comma shares the time
       // printed after the last of them (quality audit, 2026-12-10: the first day was stored all day).
       for (let j = i; !t0 && dates[j + 1] && DATE_JOINER.test(text.slice(dates[j].end, dates[j + 1].start)); j++) {

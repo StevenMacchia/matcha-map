@@ -366,3 +366,24 @@ test("a zero-padded numeric date is a date, and so is one with a weekday or a ti
   assert.deepEqual(days("1/2 11:30"), ["2027-1-2"]);
   for (const t of ["1/2 cup oat milk", "01/02 cup oat milk", "add 1/4 tsp matcha", "3/4 full", "1/2 sun-dried tomato", "1/2 and 1/2", "perfect matcha 4/5"]) assert.deepEqual(days(t), [], t);
 });
+
+test("ISO dates and timestamps are read as printed (Hami Cafe's calendar JSON, 2026-12-24)", () => {
+  const ref = { y: 2026, mo: 12, d: 24 };
+  const days = (t, o) => findDates(t, ref, o).flatMap((g) => g.dates.map((d) => `${d.y}-${d.mo}-${d.d}`));
+  const gulch = '"summary":"The Gulch","location":"601 9th Ave S, Nashville, TN 37203","start":{"dateTime":"2026-12-28T07:00:00-06:00"';
+  assert.deepEqual(days(gulch), ["2026-12-28"]);
+  assert.deepEqual(days("2027-01-16"), ["2027-1-16"]);
+  assert.deepEqual(days("2027-01-16 10:00"), ["2027-1-16"]);
+  // start and end of one entry are one event with both times, on the page's own clock
+  const s = { brand: "Hami Cafe", home_city: "Nashville", home_state: "TN" };
+  const evs = extract({ source_url: "https://thehamicafe.com/.netlify/functions/calendar-events", text: gulch + ',"timeZone":"America/Chicago"},"end":{"dateTime":"2026-12-28T16:00:00-06:00","timeZone":"America/Chicago"}}' }, { source: s, now: "2026-12-24T12:00:00Z" });
+  assert.equal(evs.length, 1);
+  assert.equal(evs[0].start, "2026-12-28T07:00:00-06:00");
+  assert.equal(evs[0].end, "2026-12-28T16:00:00-06:00");
+  assert.match(evs[0].address, /^601 9th Ave/);
+  assert.equal(evs[0].date_quote.slice(0, 25), "2026-12-28T07:00:00-06:00");
+  // a UTC stamp prints another zone's day: read only against a named zone
+  assert.deepEqual(days("2026-12-27T02:00:00Z"), []);
+  assert.deepEqual(days("2026-12-27T02:00:00Z", { tz: "America/Chicago" }), ["2026-12-26"]);
+  for (const t of ["2026-13-40", "2026-02-30", "https://x.com/2026-12-28/a", "IMG-2026-12-28.jpg", "2026-12-28.jpg", "Published 2026-12-28", '"updated_at":"2026-12-28T07:00:00-06:00"', "SKU 12026-12-281"]) assert.deepEqual(days(t), [], t);
+});
