@@ -10,11 +10,16 @@
   // The window: a class is shown from local midnight this many days before its own day (0: its own day only).
   var OPENS_DAYS_BEFORE = 0;
 
+  // One formatter per zone, kept: making one takes milliseconds on a phone.
+  var FMT = Object.create(null);
+  function fmtOf(tz) {
+    return FMT[tz] || (FMT[tz] = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }));
+  }
   // "YYYY-MM-DD" of instant t in zone tz, or null when the zone is unknown to this runtime.
   function localDay(t, tz) {
     try {
       var o = {};
-      new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(t)).forEach(function (p) { o[p.type] = p.value; });
+      fmtOf(tz).formatToParts(new Date(t)).forEach(function (p) { o[p.type] = p.value; });
       return o.year && o.month && o.day ? o.year + "-" + o.month + "-" + o.day : null;
     } catch (e) { return null; }
   }
@@ -34,11 +39,15 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
     var t = now == null ? Date.now() : +new Date(now);
     if (!isFinite(t)) return false;
-    var today = localDay(t, e.tz || "America/New_York") || new Date(t + offsetMs(start)).toISOString().slice(0, 10);
-    if (today < addDays(day, -OPENS_DAYS_BEFORE)) return false;
+    // Zones run from UTC-12 to UTC+14, so a class days away is settled without asking its zone (the map loads hundreds of them).
+    var day0 = Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)), H = 36e5;
+    if (t + 14 * H < day0 - OPENS_DAYS_BEFORE * 24 * H) return false;
+    var over = t - 12 * H >= day0 + 24 * H; // its day is over in every zone
+    var today = over ? "" : localDay(t, e.tz || "America/New_York") || new Date(t + offsetMs(start)).toISOString().slice(0, 10);
+    if (!over && today < addDays(day, -OPENS_DAYS_BEFORE)) return false;
     var end = e.end ? Date.parse(e.end) : NaN, from = Date.parse(start);
     if (isFinite(end) && !(isFinite(from) && end <= from)) return t < end; // an end at or before the start says nothing
-    return today <= day;
+    return !over && today <= day;
   }
   // Everything but a class not on its day.
   function shown(e, now) { return !isClass(e) || visible(e, now); }

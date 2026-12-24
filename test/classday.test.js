@@ -96,3 +96,9 @@ test("a generator run with a class before, on and after its day lists it only on
   assert.equal(n("2026-12-11T15:00:00Z"), 0, "the day before");
   assert.equal(n("2026-12-12T15:00:00Z"), 1, "its day");
 });
+
+test("asking again about the same zone gives each instant its own day (formatters are kept, answers are not)", () => {
+  const e = cls({ end: null });
+  for (const [t, want] of [["2026-12-12T04:59:59.999Z", false], ["2026-12-12T05:00:00Z", true], ["2026-12-12T05:00:30Z", true], ["2026-12-12T04:59:00Z", false], ["2026-12-13T05:00:00Z", false], ["2026-12-13T04:59:59Z", true]]) assert.equal(classVisible(e, t), want, t);
+  assert.equal(classVisible({ ...e, tz: "Not/AZone" }, "2026-12-12T05:00:00Z"), true, "an unknown zone still falls back to the written offset");
+});

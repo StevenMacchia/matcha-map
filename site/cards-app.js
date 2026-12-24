@@ -40,6 +40,17 @@ export function brandHref(h) {
 }
 
 function hook() { return window.__matcha && window.__matcha.state ? window.__matcha.state : null; }
+// The event records behind the items. The list draws every row in one go, and each row asks: the array is built once per task
+// (rows times events otherwise) and dropped right after, since app.js swaps the records in place when the full data lands.
+let evFrom = null, evList = null;
+function eventsOf(items) {
+  if (evFrom !== items) {
+    if (!evFrom) queueMicrotask(() => { evFrom = evList = null; });
+    evFrom = items;
+    evList = items.map((it) => (it && it.data ? it.data : it)).filter(Boolean);
+  }
+  return evList;
+}
 function context(ctx) {
   const st = hook();
   const items = (ctx && ctx.events) || (st && st.events) || [];
@@ -50,7 +61,7 @@ function context(ctx) {
     here: (st && st.userLoc) || null,
     shopAt: (ctx && ctx.shopAt) || null, // the shop at this pop-up's address (app.js)
     popsHere: Array.isArray(ctx && ctx.popsHere) ? ctx.popsHere : [], // the pop-ups at this shop's address
-    events: items.map((it) => (it && it.data ? it.data : it)).filter(Boolean),
+    events: eventsOf(items),
     drawn: window.Drawn || null,
     eventHref: (id) => "?event=" + id,
     cityHref,
