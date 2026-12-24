@@ -120,6 +120,8 @@ function fold(a, b) {
   // The kept row's venue is only its brand's name ("Alma Matcha" on its own listing) and the other names the place: take the place.
   if (brandVenue(a) && venueOf(b)) o.venue = b.venue;
   if (!placed(a) && placed(b)) Object.assign(o, { lat: b.lat, lng: b.lng, approx: false, geocode_source: b.geocode_source, venue: a.venue || b.venue, address: a.address || b.address, zip: a.zip || b.zip });
+  // The kept row names no place and the other, in the same city, does (a caption read again once its venue handle was recognised): take the place.
+  if (!String(a.venue || a.address || "").trim() && String(b.venue || b.address || "").trim() && norm(a.city) === norm(b.city) && a.state === b.state) Object.assign(o, { venue: b.venue || "", address: b.address || "" });
   if (!a.series && b.series) o.series = b.series;
   // the same pop-up, same day and place: b's page prints the date (ingest/lib/validate.js)
   if (!isValidated(a) && isValidated(b)) for (const k of VFIELDS) if (b[k] != null) o[k] = b[k];

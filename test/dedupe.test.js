@@ -127,3 +127,11 @@ test("a bare date start is untimed: it folds into the timed row of that day and 
   assert.equal(events.length, 1);
   assert.equal(events[0].start, "2027-01-02T11:00:00-05:00");
 });
+
+test("a stored row with no place takes the venue handle a later read of the same post finds", () => {
+  const a = cityOnly({ id: "a", start: "2026-12-29T11:00:00-06:00", all_day: false, image: "a.jpg", price: "$7", description: "end of year pop-up", hours: "11-5" });
+  const b = cityOnly({ id: "b", start: "2026-12-29T11:00:00-06:00", all_day: false, venue: "@commonragshouse", title: "" });
+  const { events } = mergeDuplicateEvents([a, b]);
+  assert.equal(events.length, 1);
+  assert.equal(events[0].venue, "@commonragshouse");
+});
