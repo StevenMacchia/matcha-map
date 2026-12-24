@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T12:55:44.279Z",
+  "generated": "2026-12-24T13:54:40.705Z",
   "items": [
     {
       "brand": "books ✷ gifts ✷ gatherings",
@@ -139,6 +139,36 @@
       "source_text": "Merry Christmas & Happy Holidays!! 🎄❄️ We will only be open Monday and Wednesday this week, so be sure to swing by to try the first drop of our new Tangerine Creamsicle flavor!! 🍊🍦 10am-2pm 8am-2pm 12/21-27",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 5caa07ad2c0d)"
+    },
+    {
+      "brand": "Anhs Bread Therapy",
+      "title": "Matcha workshop",
+      "start": "2026-12-24T12:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Czech Village",
+      "city": "Cedar Rapids",
+      "state": "IA",
+      "lat": 41.946051,
+      "lng": -91.656029,
+      "approx": false,
+      "source_id": "allevents:anhs-bread-therapy",
+      "kind": "class",
+      "source_url": "https://allevents.in/cedar-rapids/matcha-workshop/200031345182516",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/cedar-rapids/matcha-workshop/200031345182516"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/cedar-rapids/matcha-workshop/200031345182516"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/cedar-rapids/matcha-workshop/200031345182516",
+      "notes": "found by allevents"
     },
     {
       "brand": "books ✷ gifts ✷ gatherings",
@@ -281,6 +311,36 @@
       "notes": "pin at the city centre; held: hashtag post with no printed date (id 0619b8057989)"
     },
     {
+      "brand": "Karma Studios Chandler",
+      "title": "Matcha House",
+      "start": "2026-12-26T08:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": false,
+      "venue": "Karma Studios Chandler",
+      "city": "Chandler",
+      "state": "AZ",
+      "lat": 33.2828,
+      "lng": -111.8518,
+      "approx": true,
+      "source_id": "allevents:karma-studios-chandler",
+      "kind": "popup",
+      "source_url": "https://allevents.in/chandler/matcha-house/4700031317608757",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/chandler/matcha-house/4700031317608757"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/chandler/matcha-house/4700031317608757"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/chandler/matcha-house/4700031317608757",
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
       "brand": "books ✷ gifts ✷ gatherings",
       "handle": "readtalltales",
       "title": "books ✷ gifts ✷ gatherings pop-up",
@@ -390,6 +450,104 @@
       "notes": "pin at the city centre; held: hashtag post with no printed place (id 0408669e1175)"
     },
     {
+      "brand": "Waku Waku Tea Bar",
+      "title": "Waku Waku Tea Bar pop-up at Olio Vintage",
+      "start": "2026-12-26T11:00:00-06:00",
+      "end": "2026-12-26T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Olio Vintage",
+      "address": "25 4th St NE",
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 44.988828,
+      "lng": -93.255028,
+      "approx": false,
+      "source_id": "roundups:waku-waku-tea-bar",
+      "kind": "popup",
+      "source_url": "https://jahnapeloquin.substack.com/p/twin-cities-style-and-shopping-122226122826",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://jahnapeloquin.substack.com/p/twin-cities-style-and-shopping-122226122826"
+      },
+      "description": "Matcha Saturday at Olio Vintage: Your plans for the day after Christmas: matcha, baked treats and a little vintage shopping, courtesy of Olio Vintage.",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "roundups",
+      "evidence": [
+        "https://jahnapeloquin.substack.com/p/twin-cities-style-and-shopping-122226122826"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://jahnapeloquin.substack.com/p/twin-cities-style-and-shopping-122226122826",
+      "validated_quote": "12/26",
+      "source_text": "SATURDAY, 12/26. Matcha Saturday at Olio Vintage: Your plans for the day after Christmas: matcha, baked treats and a little vintage shopping, courtesy of Olio Vintage. The shop hosts a pop-up from Waku Waku Tea Bar and The Butter Oven, offering handcrafted, seasonal matcha creations and",
+      "notes": "found by roundups; city inferred from the source"
+    },
+    {
+      "brand": "Amazing Strays Rescue",
+      "title": "Mutts & Matcha Adoption Event",
+      "start": "2026-12-27T09:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "SparkCycle (San Diego)",
+      "address": "2835 Perry Road",
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.740839,
+      "lng": -117.210656,
+      "approx": false,
+      "source_id": "allevents:amazing-strays-rescue",
+      "kind": "popup",
+      "source_url": "https://allevents.in/san-diego/mutts-and-matcha-adoption-event/200031352541536",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/san-diego/mutts-and-matcha-adoption-event/200031352541536"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/san-diego/mutts-and-matcha-adoption-event/200031352541536"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/san-diego/mutts-and-matcha-adoption-event/200031352541536",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Kita Matcha",
+      "title": "Kita Matcha at The Farmers' Market at Lakewood Ranch",
+      "start": "2026-12-27T10:00:00-05:00",
+      "end": "2026-12-27T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "The Farmers' Market at Lakewood Ranch",
+      "address": "1560 Lakefront Drive",
+      "city": "Sarasota",
+      "state": "FL",
+      "lat": 27.363118,
+      "lng": -82.417145,
+      "approx": false,
+      "source_id": "marketspread:kita-matcha",
+      "kind": "popup",
+      "source_url": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/76236/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/76236/"
+      },
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "marketspread",
+      "evidence": [
+        "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/76236/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/76236/",
+      "notes": "found by marketspread; dropped: better source has it"
+    },
+    {
       "brand": "books ✷ gifts ✷ gatherings",
       "handle": "readtalltales",
       "title": "books ✷ gifts ✷ gatherings pop-up",
@@ -462,6 +620,139 @@
       "source_text": "Merry Christmas & Happy Holidays!! 🎄❄️ We will only be open Monday and Wednesday this week, so be sure to swing by to try the first drop of our new Tangerine Creamsicle flavor!! 🍊🍦 10am-2pm 8am-2pm 12/21-27",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id ec4911738203)"
+    },
+    {
+      "brand": "The Collective Brew JC",
+      "title": "Matcha, Dumplings & Jingle Bells.",
+      "start": "2026-12-27T11:30:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "The Collective Brew",
+      "address": "198 Van Vorst Street",
+      "city": "Jersey City",
+      "state": "NJ",
+      "lat": 40.714078,
+      "lng": -74.041226,
+      "approx": false,
+      "source_id": "allevents:the-collective-brew-jc",
+      "kind": "popup",
+      "source_url": "https://allevents.in/jersey-city/matcha-dumplings-and-jingle-bells/100002006622646352",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/jersey-city/matcha-dumplings-and-jingle-bells/100002006622646352"
+      },
+      "menu": [
+        "dumpling"
+      ],
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/jersey-city/matcha-dumplings-and-jingle-bells/100002006622646352"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/jersey-city/matcha-dumplings-and-jingle-bells/100002006622646352",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Lena Wu",
+      "title": "Chelsea New Year Pop-Up Shop | Free Matcha Drinks, Treats & Local Makers",
+      "start": "2026-12-27T13:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "The Lobby Bar & Garden",
+      "address": "518 West 27th Street",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.750452,
+      "lng": -74.003391,
+      "approx": false,
+      "source_id": "allevents:lena-wu",
+      "kind": "popup",
+      "source_url": "https://allevents.in/new-york/chelsea-new-year-pop-up-shop-free-matcha-drinks-treats-and-local-makers/100002004774934797",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/new-york/chelsea-new-year-pop-up-shop-free-matcha-drinks-treats-and-local-makers/100002004774934797"
+      },
+      "price": "free",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/new-york/chelsea-new-year-pop-up-shop-free-matcha-drinks-treats-and-local-makers/100002004774934797"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/new-york/chelsea-new-year-pop-up-shop-free-matcha-drinks-treats-and-local-makers/100002004774934797",
+      "notes": "found by allevents; dropped: better source has it"
+    },
+    {
+      "brand": "Mu Bean",
+      "title": "Mu Bean pop-up",
+      "start": "2026-12-27T13:00:00-05:00",
+      "end": "2026-12-27T19:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "address": "518 West 27th Street",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.750452,
+      "lng": -74.003391,
+      "approx": false,
+      "source_id": "roundups:mu-bean",
+      "kind": "popup",
+      "source_url": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha"
+      },
+      "price": "free",
+      "description": "Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "roundups",
+      "evidence": [
+        "https://www.nycforfree.co/events/eastwest-artistry-free-matcha"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+      "validated_quote": "December 27",
+      "source_text": "Eastwest Artistry Free Matcha. Sunday, December 27 · 1–7 PM. Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop!",
+      "notes": "found by roundups"
+    },
+    {
+      "brand": "flora cafe",
+      "title": "Mat & Matcha",
+      "start": "2026-12-27T14:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Flora Cafè",
+      "address": "1101 J Street",
+      "city": "Modesto",
+      "state": "CA",
+      "lat": 37.64138,
+      "lng": -120.999325,
+      "approx": false,
+      "source_id": "allevents:flora-cafe",
+      "kind": "popup",
+      "source_url": "https://allevents.in/modesto/mat-and-matcha/100002007689510371",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/modesto/mat-and-matcha/100002007689510371"
+      },
+      "price": "$33.85",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/modesto/mat-and-matcha/100002007689510371"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/modesto/mat-and-matcha/100002007689510371",
+      "notes": "found by allevents"
     },
     {
       "brand": "Hami Cafe",
@@ -567,6 +858,38 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id a11b84d56aab)"
     },
     {
+      "brand": "Vale Matcha & Coffee",
+      "title": "Matcha & Mingle: A Picture-Perfect Crafting Event",
+      "start": "2026-12-29T18:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Vale Matcha & Coffee",
+      "address": "2000 Terry Avenue",
+      "city": "Seattle",
+      "state": "WA",
+      "lat": 47.617271,
+      "lng": -122.334857,
+      "approx": false,
+      "source_id": "allevents:vale-matcha-coffee",
+      "kind": "popup",
+      "source_url": "https://allevents.in/seattle/matcha-and-mingle-a-picture-perfect-crafting-event/100002006888438343",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/seattle/matcha-and-mingle-a-picture-perfect-crafting-event/100002006888438343"
+      },
+      "price": "$14.64",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/seattle/matcha-and-mingle-a-picture-perfect-crafting-event/100002006888438343"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/seattle/matcha-and-mingle-a-picture-perfect-crafting-event/100002006888438343",
+      "notes": "found by allevents"
+    },
+    {
       "brand": "333Matcha",
       "handle": "333.matcha",
       "title": "333Matcha pop-up",
@@ -631,6 +954,38 @@
       "source_text": "busy working on some exciting creative projects this December, so Jiaren Cafe will be closing a little earlier for the rest of the year! ☕ December 7–31 | Open daily 9 AM–2 PM All scheduled workshops and private events will continue as planned. Come enjoy your favorite coffee or matcha, explore",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id e9e32b57d8ee)"
+    },
+    {
+      "brand": "Anaqua Garden Bar",
+      "title": "A New Leaf | New Year's Eve Pilates & Matcha Garden Social",
+      "start": "2026-12-31T10:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Plaza San Antonio Hotel & Spa",
+      "address": "555 South Alamo Street",
+      "city": "San Antonio",
+      "state": "TX",
+      "lat": 29.419013,
+      "lng": -98.488765,
+      "approx": false,
+      "source_id": "allevents:anaqua-garden-bar",
+      "kind": "popup",
+      "source_url": "https://allevents.in/san-antonio/a-new-leaf-new-years-eve-pilates-and-matcha-garden-social/100002006677847460",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/san-antonio/a-new-leaf-new-years-eve-pilates-and-matcha-garden-social/100002006677847460"
+      },
+      "price": "$42.42–88.64",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/san-antonio/a-new-leaf-new-years-eve-pilates-and-matcha-garden-social/100002006677847460"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/san-antonio/a-new-leaf-new-years-eve-pilates-and-matcha-garden-social/100002006677847460",
+      "notes": "found by allevents"
     },
     {
       "brand": "333Matcha",
@@ -734,6 +1089,67 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 5f1cf247812f)"
     },
     {
+      "brand": "Huntington Beach City and Matcha Nagomi LLC",
+      "title": "Huntington Beach Matcha Jogathon",
+      "start": "2027-01-02T09:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "address": "7111 Talbert Avenue",
+      "city": "Huntington Beach",
+      "state": "CA",
+      "lat": 33.702113,
+      "lng": -118.004521,
+      "approx": false,
+      "source_id": "allevents:huntington-beach-city-and-matcha-nagomi-llc",
+      "kind": "popup",
+      "source_url": "https://allevents.in/huntington-beach/huntington-beach-matcha-jogathon/100002005222469385",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/huntington-beach/huntington-beach-matcha-jogathon/100002005222469385"
+      },
+      "price": "$7.18–17.85",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/huntington-beach/huntington-beach-matcha-jogathon/100002005222469385"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/huntington-beach/huntington-beach-matcha-jogathon/100002005222469385",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Yu-Yubu",
+      "title": "Matcha Tasting with Chef KYu — One Matcha, Three Temperatures",
+      "start": "2027-01-02T10:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Yu-Yubu",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.837,
+      "lng": -87.6849,
+      "approx": true,
+      "source_id": "allevents:yu-yubu",
+      "kind": "class",
+      "source_url": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
       "brand": "Kettl",
       "handle": "kettltea",
       "title": "Class: An Introduction to Matcha",
@@ -799,6 +1215,38 @@
       "source_text": "wonderful things loading…. join us at our end of year pop-up, dec 29th - jan 3rd, 11am - 5pm everyday at commonragshouse. let’s welcome the new year with joy and good vibes. 🪽🪽🪽",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id c3cc79fc64b2)"
+    },
+    {
+      "brand": "Kita Matcha",
+      "title": "Kita Matcha at The Farmers' Market at Lakewood Ranch",
+      "start": "2027-01-03T10:00:00-05:00",
+      "end": "2027-01-03T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "The Farmers' Market at Lakewood Ranch",
+      "address": "1560 Lakefront Drive",
+      "city": "Sarasota",
+      "state": "FL",
+      "lat": 27.363118,
+      "lng": -82.417145,
+      "approx": false,
+      "source_id": "marketspread:kita-matcha",
+      "kind": "popup",
+      "source_url": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103195/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103195/"
+      },
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "marketspread",
+      "evidence": [
+        "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103195/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103195/",
+      "notes": "found by marketspread; dropped: better source has it"
     },
     {
       "brand": "333Matcha",
@@ -940,6 +1388,38 @@
       "notes": "held: the quoted line does not print 2027-01-05 (id aba35f34b492)"
     },
     {
+      "brand": "Haraz Coffee House Fishtown",
+      "title": "Matcha & Mahjong",
+      "start": "2027-01-05T19:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Haraz Coffee House Fishtown",
+      "address": "23 West Girard Avenue",
+      "city": "Philadelphia",
+      "state": "PA",
+      "lat": 39.968829,
+      "lng": -75.135458,
+      "approx": false,
+      "source_id": "allevents:haraz-coffee-house-fishtown",
+      "kind": "popup",
+      "source_url": "https://allevents.in/philadelphia/matcha-and-mahjong/100002005599179134",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/philadelphia/matcha-and-mahjong/100002005599179134"
+      },
+      "price": "$23.18",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/philadelphia/matcha-and-mahjong/100002005599179134"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/philadelphia/matcha-and-mahjong/100002005599179134",
+      "notes": "found by allevents; dropped: better source has it"
+    },
+    {
       "brand": "Hami Cafe",
       "handle": "thehamicafe",
       "title": "hami matcha truck: Germantown",
@@ -1041,6 +1521,99 @@
       "notes": "pin at the city centre; held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id 593ecb5ee4d9)"
     },
     {
+      "brand": "Yu-Yubu",
+      "title": "Matcha Tasting with Chef KYu — One Matcha, Three Temperatures",
+      "start": "2027-01-09T10:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Yu-Yubu",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.837,
+      "lng": -87.6849,
+      "approx": true,
+      "source_id": "allevents:yu-yubu",
+      "kind": "class",
+      "source_url": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
+      "brand": "ZELIA LABEL",
+      "title": "ZELIA FLOW: Pilates & Matcha",
+      "start": "2027-01-09T10:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "address": "1707 South Ervay Street",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.770609,
+      "lng": -96.788231,
+      "approx": false,
+      "source_id": "allevents:zelia-label",
+      "kind": "popup",
+      "source_url": "https://allevents.in/dallas/zelia-flow-pilates-and-matcha/100002006465635729",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/dallas/zelia-flow-pilates-and-matcha/100002006465635729"
+      },
+      "price": "$87.21",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/dallas/zelia-flow-pilates-and-matcha/100002006465635729"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/dallas/zelia-flow-pilates-and-matcha/100002006465635729",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Kaphiy coffee roasters",
+      "title": "Matcha Workshop",
+      "start": "2027-01-09T12:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Giftsie",
+      "address": "50 Massachusetts Avenue",
+      "city": "Washington",
+      "state": "DC",
+      "lat": 38.897816,
+      "lng": -77.005042,
+      "approx": false,
+      "source_id": "allevents:kaphiy-coffee-roasters",
+      "kind": "class",
+      "source_url": "https://allevents.in/washington/matcha-workshop/100002007023315765",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/washington/matcha-workshop/100002007023315765"
+      },
+      "price": "$28.52",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/washington/matcha-workshop/100002007023315765"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/washington/matcha-workshop/100002007023315765",
+      "notes": "found by allevents"
+    },
+    {
       "brand": "isa matcha",
       "handle": "isamatcha.co",
       "title": "isa matcha pop-up",
@@ -1071,6 +1644,102 @@
       "source_text": "SAT DEC 12 — love oli bakery pop up SAT DEC 19 dore cheesecakes pop up SUN DEC 13 love oli bakery pop up DEC 20 digi cam pop up 11 AM - 4 PM THURS DEC 17 — spoiled vintage market SAT JAN 9 staar bakery pop up SUN JAN 10 staar bakery pop up SUN DEC 13 ove oli bakery pop up 1AM - 4 PM",
       "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
       "notes": "pin at the city centre; held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id 99dc5babd40b)"
+    },
+    {
+      "brand": "Kita Matcha",
+      "title": "Kita Matcha at The Farmers' Market at Lakewood Ranch",
+      "start": "2027-01-10T10:00:00-05:00",
+      "end": "2027-01-10T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "The Farmers' Market at Lakewood Ranch",
+      "address": "1560 Lakefront Drive",
+      "city": "Sarasota",
+      "state": "FL",
+      "lat": 27.363118,
+      "lng": -82.417145,
+      "approx": false,
+      "source_id": "marketspread:kita-matcha",
+      "kind": "popup",
+      "source_url": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103196/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103196/"
+      },
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "marketspread",
+      "evidence": [
+        "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103196/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://marketspread.com/market/34419/the-farmers-market-at-lakewood-ranch/events/103196/",
+      "notes": "found by marketspread; dropped: better source has it"
+    },
+    {
+      "brand": "The Grand Rapids Yoga Company",
+      "title": "Matcha & Meditation (+ Sound Bath)",
+      "start": "2027-01-10T10:00:00-05:00",
+      "tz": "America/Detroit",
+      "all_day": false,
+      "venue": "The Grand Rapids Yoga Company",
+      "address": "1119 Burton St SE",
+      "city": "Grand Rapids",
+      "state": "MI",
+      "zip": "49507",
+      "lat": 42.927313,
+      "lng": -85.64059,
+      "approx": false,
+      "source_id": "allevents:the-grand-rapids-yoga-company",
+      "kind": "popup",
+      "source_url": "https://allevents.in/grand-rapids/matcha-and-meditation-sound-bath/200031343201250",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/grand-rapids/matcha-and-meditation-sound-bath/200031343201250"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/grand-rapids/matcha-and-meditation-sound-bath/200031343201250"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/grand-rapids/matcha-and-meditation-sound-bath/200031343201250",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Leev Matcha Atelier",
+      "title": "The Art of Matcha I  A Founder- Led Tasting at LEEV",
+      "start": "2027-01-10T14:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Leev Matcha Atelier",
+      "address": "7565 Norman Rockwell Lane",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.298678,
+      "lng": -115.280223,
+      "approx": false,
+      "source_id": "allevents:leev-matcha-atelier",
+      "kind": "class",
+      "source_url": "https://allevents.in/las-vegas/the-art-of-matcha-i-a-founder-led-tasting-at-leev/100002005714095853",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/las-vegas/the-art-of-matcha-i-a-founder-led-tasting-at-leev/100002005714095853"
+      },
+      "price": "$44.52",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/las-vegas/the-art-of-matcha-i-a-founder-led-tasting-at-leev/100002005714095853"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/las-vegas/the-art-of-matcha-i-a-founder-led-tasting-at-leev/100002005714095853",
+      "notes": "found by allevents; dropped: better source has it"
     },
     {
       "brand": "Hami Cafe",
@@ -1143,6 +1812,37 @@
       "notes": "held: the quoted line does not print 2027-01-12 (id 74090e6691f2)"
     },
     {
+      "brand": "Aveda Bellevue",
+      "title": "Holiday Styling and Care with AVEDA featuring Sabz Matcha",
+      "start": "2027-01-12T11:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Aveda Store",
+      "address": "243 Bellevue Square",
+      "city": "Bellevue",
+      "state": "WA",
+      "lat": 47.5978,
+      "lng": -122.1565,
+      "approx": true,
+      "source_id": "allevents:aveda-bellevue",
+      "kind": "popup",
+      "source_url": "https://allevents.in/bellevue/holiday-styling-and-care-with-aveda-featuring-sabz-matcha/100002005934919342",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/bellevue/holiday-styling-and-care-with-aveda-featuring-sabz-matcha/100002005934919342"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/bellevue/holiday-styling-and-care-with-aveda-featuring-sabz-matcha/100002005934919342"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/bellevue/holiday-styling-and-care-with-aveda-featuring-sabz-matcha/100002005934919342",
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
       "brand": "Hami Cafe",
       "handle": "thehamicafe",
       "title": "hami matcha truck: Germantown",
@@ -1178,6 +1878,161 @@
       "notes": "held: the quoted line does not print 2027-01-15 (id 642bddbc854e)"
     },
     {
+      "brand": "Empress Matcha",
+      "title": "Matcha and Manifest 2027 - A Vision Board & Matcha Social",
+      "start": "2027-01-15T18:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Escape 360 Cafe Carrollton TX",
+      "address": "2235 Old Denton Road",
+      "city": "Carrollton",
+      "state": "TX",
+      "lat": 32.976549,
+      "lng": -96.909766,
+      "approx": false,
+      "source_id": "allevents:empress-matcha",
+      "kind": "popup",
+      "source_url": "https://allevents.in/carrollton/matcha-and-manifest-2027-a-vision-board-and-matcha-social/100002007323377257",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/carrollton/matcha-and-manifest-2027-a-vision-board-and-matcha-social/100002007323377257"
+      },
+      "price": "$48.71–59.54",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/carrollton/matcha-and-manifest-2027-a-vision-board-and-matcha-social/100002007323377257"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/carrollton/matcha-and-manifest-2027-a-vision-board-and-matcha-social/100002007323377257",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Yu-Yubu",
+      "title": "Matcha Tasting with Chef KYu — One Matcha, Three Temperatures",
+      "start": "2027-01-16T10:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Yu-Yubu",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.837,
+      "lng": -87.6849,
+      "approx": true,
+      "source_id": "allevents:yu-yubu",
+      "kind": "class",
+      "source_url": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/chicago/matcha-tasting-with-chef-kyu-one-matcha-three-temperatures/4700031302485805",
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
+      "brand": "Matcha event",
+      "title": "fckurpov matcha pop-up",
+      "start": "2027-01-16T12:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "address": "815 St",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.781743,
+      "lng": -95.361763,
+      "approx": false,
+      "source_id": "allevents:event",
+      "kind": "popup",
+      "source_url": "https://allevents.in/houston/fckurpov-matcha-pop-up/4600031353711555",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/houston/fckurpov-matcha-pop-up/4600031353711555"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/houston/fckurpov-matcha-pop-up/4600031353711555"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/houston/fckurpov-matcha-pop-up/4600031353711555",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Laidrey Coffee Roasters",
+      "title": "LAIDREY & standstill | TEA, MATCHA & INTENTION",
+      "start": "2027-01-16T18:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Laidrey Coffee Roasters",
+      "address": "18600 Ventura Boulevard",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip": "18600",
+      "lat": 34.169794,
+      "lng": -118.538766,
+      "approx": false,
+      "source_id": "allevents:laidrey-coffee-roasters",
+      "kind": "popup",
+      "source_url": "https://allevents.in/los-angeles/laidrey-and-standstill-tea-matcha-and-intention/100002005738808770",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/los-angeles/laidrey-and-standstill-tea-matcha-and-intention/100002005738808770"
+      },
+      "price": "$33.85–44.52",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/los-angeles/laidrey-and-standstill-tea-matcha-and-intention/100002005738808770"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/los-angeles/laidrey-and-standstill-tea-matcha-and-intention/100002005738808770",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Matcha event",
+      "title": "open studio: coffee & matcha pop-up + Polaroid tin frames",
+      "start": "2027-01-17T12:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "address": "710 13th St",
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.712967,
+      "lng": -117.153098,
+      "approx": false,
+      "source_id": "allevents:event",
+      "kind": "popup",
+      "source_url": "https://allevents.in/san-diego/open-studio-coffee-and-matcha-pop-up-polaroid-tin-frames/4700031350045021",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/san-diego/open-studio-coffee-and-matcha-pop-up-polaroid-tin-frames/4700031350045021"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/san-diego/open-studio-coffee-and-matcha-pop-up-polaroid-tin-frames/4700031350045021"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/san-diego/open-studio-coffee-and-matcha-pop-up-polaroid-tin-frames/4700031350045021",
+      "notes": "found by allevents"
+    },
+    {
       "brand": "Hami Cafe",
       "handle": "thehamicafe",
       "title": "hami matcha truck: The Gulch",
@@ -1211,6 +2066,319 @@
       "source_text": "\"summary\":\"The Gulch\",\"location\":\"601 9th Ave S, Nashville, TN 37203\",\"start\":{\"dateTime\":\"2027-01-18T07:00:00-06:00\"",
       "hold": "the quoted line does not print 2027-01-18",
       "notes": "held: the quoted line does not print 2027-01-18 (id 64c5a14b3dfe)"
+    },
+    {
+      "brand": "143fashionco",
+      "title": "Y2K Matcha Social",
+      "start": "2027-01-23T10:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "address": "2737 Pacific Avenue",
+      "city": "Stockton",
+      "state": "CA",
+      "lat": 37.97512,
+      "lng": -121.303538,
+      "approx": false,
+      "source_id": "allevents:143fashionco",
+      "kind": "popup",
+      "source_url": "https://allevents.in/stockton/y2k-matcha-social/100002007699381897",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/stockton/y2k-matcha-social/100002007699381897"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/stockton/y2k-matcha-social/100002007699381897"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/stockton/y2k-matcha-social/100002007699381897",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Creator’s Kitchen",
+      "title": "Matcha Making Workshop. 🍵🎀",
+      "start": "2027-01-23T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Creator’s Kitchen",
+      "address": "1331 Metropolitan Pkwy SW",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.718507,
+      "lng": -84.408352,
+      "approx": false,
+      "source_id": "allevents:creator-s-kitchen",
+      "kind": "class",
+      "source_url": "https://allevents.in/atlanta/matcha-making-workshop/4600031236353628",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/atlanta/matcha-making-workshop/4600031236353628"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/atlanta/matcha-making-workshop/4600031236353628"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/atlanta/matcha-making-workshop/4600031236353628",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Say Yes Social Club",
+      "title": "Pilates & Matcha Social",
+      "start": "2027-01-30T10:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Inspired Studios",
+      "address": "710 13th Street",
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.712967,
+      "lng": -117.153098,
+      "approx": false,
+      "source_id": "allevents:say-yes-social-club",
+      "kind": "popup",
+      "source_url": "https://allevents.in/san-diego/pilates-and-matcha-social/100002007163810990",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/san-diego/pilates-and-matcha-social/100002007163810990"
+      },
+      "price": "$28.52",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/san-diego/pilates-and-matcha-social/100002007163810990"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/san-diego/pilates-and-matcha-social/100002007163810990",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "NextUP 313",
+      "title": "Music and Matcha - Hastings Market",
+      "start": "2027-01-30T11:00:00-05:00",
+      "tz": "America/Detroit",
+      "all_day": false,
+      "venue": "Hastings Market @ Vanguard",
+      "address": "2795 East Grand Boulevard",
+      "city": "Detroit",
+      "state": "MI",
+      "lat": 42.374578,
+      "lng": -83.062032,
+      "approx": false,
+      "source_id": "allevents:nextup-313",
+      "kind": "popup",
+      "source_url": "https://allevents.in/detroit/music-and-matcha-hastings-market/100002006472983707",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/detroit/music-and-matcha-hastings-market/100002006472983707"
+      },
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/detroit/music-and-matcha-hastings-market/100002006472983707"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/detroit/music-and-matcha-hastings-market/100002006472983707",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Mat & Moov",
+      "title": "Mat, Moov & Matcha",
+      "start": "2027-01-30T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Sculpt'd Philly",
+      "address": "950 N 2nd St",
+      "city": "philadelphia",
+      "state": "PA",
+      "lat": 39.965414,
+      "lng": -75.140539,
+      "approx": false,
+      "source_id": "allevents:mat-moov",
+      "kind": "popup",
+      "source_url": "https://allevents.in/philadelphia/mat-moov-and-matcha/100002004888657946",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/philadelphia/mat-moov-and-matcha/100002004888657946"
+      },
+      "price": "$44.52–129.89",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/philadelphia/mat-moov-and-matcha/100002004888657946"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/philadelphia/mat-moov-and-matcha/100002004888657946",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Tricky Royalty LLC",
+      "title": "Mediation & Matcha",
+      "start": "2027-01-31T13:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": false,
+      "venue": "Sozo Healing House",
+      "address": "51 West Elliot Road",
+      "city": "Tempe",
+      "state": "AZ",
+      "lat": 33.349121,
+      "lng": -111.939726,
+      "approx": false,
+      "source_id": "allevents:tricky-royalty-llc",
+      "kind": "popup",
+      "source_url": "https://allevents.in/tempe/mediation-and-matcha/100002006609523100",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/tempe/mediation-and-matcha/100002006609523100"
+      },
+      "price": "$23.18",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/tempe/mediation-and-matcha/100002006609523100"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/tempe/mediation-and-matcha/100002006609523100",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Queen City Collective Coffee",
+      "title": "Japanese Teas 101 : Matcha and more",
+      "start": "2027-02-13T10:00:00-07:00",
+      "tz": "America/Denver",
+      "all_day": false,
+      "venue": "Queen City Collective Coffee",
+      "address": "525 Santa Fe Drive",
+      "city": "Denver",
+      "state": "CO",
+      "lat": 32.962443,
+      "lng": -102.822999,
+      "approx": false,
+      "source_id": "allevents:queen-city-collective-coffee",
+      "kind": "class",
+      "source_url": "https://allevents.in/denver/japanese-teas-101-matcha-and-more/100002005973068447",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/denver/japanese-teas-101-matcha-and-more/100002005973068447"
+      },
+      "price": "$49.87",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/denver/japanese-teas-101-matcha-and-more/100002005973068447"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/denver/japanese-teas-101-matcha-and-more/100002005973068447",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "Matcha mrkt",
+      "title": "Matcha Crawl",
+      "start": "2027-03-03T11:30:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Matcha mrkt",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.7629,
+      "lng": -84.4227,
+      "approx": true,
+      "source_id": "allevents:matcha-mrkt",
+      "kind": "popup",
+      "source_url": "https://allevents.in/atlanta/matcha-crawl/4600030716361338",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/atlanta/matcha-crawl/4600030716361338"
+      },
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/atlanta/matcha-crawl/4600030716361338"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/atlanta/matcha-crawl/4600030716361338",
+      "notes": "found by allevents; pin at the city centre"
+    },
+    {
+      "brand": "The Philly Coffee Tour",
+      "title": "The Philly Coffee Tour - MATCHA MARCH EDITION",
+      "start": "2027-03-13T10:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Palmer Park",
+      "city": "Philadelphia",
+      "state": "PA",
+      "lat": 39.974863,
+      "lng": -75.132533,
+      "approx": false,
+      "source_id": "allevents:the-philly-coffee-tour",
+      "kind": "popup",
+      "source_url": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march-edition/100002007775192649",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march-edition/100002007775192649"
+      },
+      "price": "$40–85",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march-edition/100002007775192649"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march-edition/100002007775192649",
+      "notes": "found by allevents"
+    },
+    {
+      "brand": "The Philly Coffee Tour",
+      "title": "The Philly Coffee Tour - MATCHA MARCH",
+      "start": "2027-03-14T11:00:00-04:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "North 24th Street & Green Street",
+      "address": "2319 Green St",
+      "city": "Philadelphia",
+      "state": "PA",
+      "lat": 39.966124,
+      "lng": -75.176861,
+      "approx": false,
+      "source_id": "allevents:the-philly-coffee-tour",
+      "kind": "popup",
+      "source_url": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march/100002007776092340",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march/100002007776092340"
+      },
+      "price": "$40–85",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "allevents",
+      "evidence": [
+        "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march/100002007776092340"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march/100002007776092340",
+      "notes": "found by allevents"
     }
   ]
 }
