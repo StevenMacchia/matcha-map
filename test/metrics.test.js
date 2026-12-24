@@ -21,6 +21,20 @@ function fakeKV() {
 const UA = { phone: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148", desk: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0 Safari/537.36" };
 const req = (url, ua = UA.desk, cf = { country: "US", regionCode: "NC" }, extra = {}) => { const r = new Request(url, { headers: { "user-agent": ua, "cf-connecting-ip": "203.0.113.9", ...extra } }); Object.defineProperty(r, "cf", { value: cf }); return r; };
 
+test("real people: one visit row per page load, one person per day, kept out of the feature counts", async () => {
+  const kv = fakeKV(), env = { INTAKE: kv }, post = (body, ua, extra) => ev({ request: Object.defineProperty(new Request("https://matchamap.app/api/ev", { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json", "user-agent": ua || UA.phone, "cf-connecting-ip": "203.0.113.9", ...extra } }), "cf", { value: { country: "US", regionCode: "NC" } }), env });
+  await post({ k: "visit", v: "www.google.com", p: "/city/nc/raleigh/" }); await post({ k: "visit", v: "matchamap.app", p: "/" });
+  await post({ k: "visit", v: "<script>", p: "/" }, UA.desk); await post({ k: "visit", v: "" }, "Googlebot/2.1"); await post({ k: "pin_tap", v: "" });
+  const rows = (await kv.list({ prefix: "mf:" })).keys, d = rollup([], rows);
+  assert.equal(d.real.visits, 3); assert.equal(d.real.people, 2); // the phone counts once, the desktop once, the bot never
+  assert.deepEqual(d.real.ref, { "google.com": 1, direct: 1 }); assert.deepEqual(d.real.state, { NC: 2 });
+  assert.deepEqual(d.feature, { pin_tap: 1 });
+  const day = lastDays(1)[0], old = rollup([], []); delete old.real;
+  const s = summarize([{ day: "2026-12-01", counts: old }, { day, counts: d }]);
+  assert.deepEqual(s.series.map((x) => x.people), [null, 2]); assert.equal(s.windows[7].real.people, 2); assert.equal(s.windows[7].real.referrers[0].count, 1);
+  assert.ok(![...kv.m.values()].some((r) => JSON.stringify(r).includes("203.0.113")), "no address stored");
+});
+
 test("classifier: crawlers, verified bots and empty user agents are bots; browsers are human", () => {
   for (const ua of ["Googlebot/2.1", "facebookexternalhit/1.1", "python-requests/2.31", "curl/8.4", "Mozilla/5.0 HeadlessChrome/120", "Chrome-Lighthouse", "Slackbot-LinkExpanding", "Mozilla/5.0 (compatible; bingbot/2.0)", "WhatsApp link preview", ""]) assert.equal(visitorClass(req("https://matchamap.app/", ua)), "bot", ua);
   for (const ua of Object.values(UA)) assert.equal(visitorClass(req("https://matchamap.app/", ua)), "human");

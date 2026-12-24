@@ -40,17 +40,15 @@
     return ol;
   }
   // people vs bots, visitors per day: two lines drawn here
-  function line(series) {
+  function line(series) { // real people only: crawlers that pass as browsers would flatten the line to nothing
     var w = chartW(), h = 220, p = { l: 34, r: 8, t: 10, b: 24 };
-    var max = Math.max(4, Math.max.apply(null, series.map(function (d) { return Math.max(d.humanVisitors, d.botVisitors); }))); max = Math.ceil(max / 4) * 4;
-    var s = sv("svg", { "class": "chart", viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": "Visitors per day, people and bots" });
+    var max = Math.max(4, Math.max.apply(null, series.map(function (d) { return d.people || 0; }))); max = Math.ceil(max / 4) * 4;
+    var s = sv("svg", { "class": "chart", viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": "Real people per day" });
     var x = function (i) { return p.l + (series.length < 2 ? 0 : i * (w - p.l - p.r) / (series.length - 1)); }, y = function (v) { return h - p.b - v * (h - p.t - p.b) / max; };
     for (var g = 0; g <= 4; g++) { var gy = y(max * g / 4); s.appendChild(sv("line", { x1: p.l, x2: w - p.r, y1: gy, y2: gy, stroke: "var(--line)", "stroke-width": 1 })); var t = sv("text", { x: p.l - 6, y: gy + 4, "text-anchor": "end" }); t.textContent = Math.round(max * g / 4); s.appendChild(t); }
-    [["humanVisitors", "var(--deep)"], ["botVisitors", "var(--pink-edge)"]].forEach(function (k) {
-      var pts = series.map(function (d, i) { return x(i).toFixed(1) + "," + y(d[k[0]]).toFixed(1); }).join(" ");
-      if (k[0] === "humanVisitors") s.appendChild(sv("polygon", { points: x(0) + "," + y(0) + " " + pts + " " + x(series.length - 1) + "," + y(0), fill: "var(--accent)", opacity: ".25" }));
-      s.appendChild(sv("polyline", { points: pts, fill: "none", stroke: k[1], "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    });
+    var known = series.map(function (d, i) { return d.people == null ? null : [x(i), y(d.people)]; }).filter(Boolean);
+    if (known.length > 1) s.appendChild(sv("polyline", { points: known.map(function (q) { return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" "), fill: "none", stroke: "var(--deep)", "stroke-width": 3, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    known.forEach(function (q) { s.appendChild(sv("circle", { cx: q[0], cy: q[1], r: 3.5, fill: "var(--deep)" })); });
     [0, Math.floor((series.length - 1) / 2), series.length - 1].forEach(function (i) { if (!series[i]) return; var t = sv("text", { x: x(i), y: h - 6, "text-anchor": i === 0 ? "start" : i === series.length - 1 ? "end" : "middle" }); t.textContent = series[i].day.slice(5); s.appendChild(t); });
     return s;
   }
@@ -91,7 +89,7 @@
     });
     hrs.forEach(function (d, i) {
       var r = sv("rect", { x: x(i) - cw / 2, y: p.t, width: cw, height: h - p.t - p.b, fill: "transparent" }), tl = sv("title");
-      tl.textContent = new Date(d.t).toLocaleString("en-US", { weekday: "short", hour: "numeric" }) + ": " + (d.none ? "no data" : d.humanVisitors + " people, " + d.botVisitors + " bots, " + d.human + " page views");
+      tl.textContent = new Date(d.t).toLocaleString("en-US", { weekday: "short", hour: "numeric" }) + ": " + (d.none ? "no data" : (d.people || 0) + " real people, " + d.humanVisitors + " unconfirmed, " + d.botVisitors + " bots, " + d.human + " page views");
       r.appendChild(tl); s.appendChild(r);
     });
     return s;
@@ -105,7 +103,7 @@
   }
   // The chart card follows the window at the top: per hour (local time) for 24 hours, per day for 7 and 30.
   function chartCard(d, win, series, pend, sm) {
-    if (win !== 24) return card("Visitors per day", [pend ? el("p", { cls: "empty", text: "Counting from launch." }) : line(series), pend ? none() : legend()], "wide", sm);
+    if (win !== 24) return card("Real people per day", [pend ? el("p", { cls: "empty", text: "Counting from launch." }) : line(series), el("p", { cls: "note", text: "Someone who touched, scrolled, clicked or typed. Counted from December 24, 2026; days before that are blank." })], "wide", sm);
     var hrs = d.hourly;
     if (!hrs || !hrs.some(function (x) { return !x.none; })) return card("Visitors per hour", [el("p", { cls: "empty", text: !hrs ? "Hourly numbers are not available." : "No data yet. Hourly counting starts with the first page view after this update." })], "wide", sm);
     return card("Visitors per hour", [hourLine(hrs), legend(), el("p", { cls: "note", text: busiest(hrs) + (hrs.some(function (x) { return x.none; }) ? " Shaded hours have no data: they are from before hourly counting began." : "") })], "wide", sm);
@@ -121,7 +119,7 @@
       rank(f.pages.map(function (x) { return { name: x.name.replace(/^city:/, ""), count: x.count }; }))
     ], "wide", sm);
   }
-  function legend() { return el("div", { cls: "legend" }, [el("span", {}, [el("i"), document.createTextNode("People")]), el("span", {}, [el("i", { cls: "b" }), document.createTextNode("Bots")])]); }
+  function legend() { return el("div", { cls: "legend" }, [el("span", {}, [el("i"), document.createTextNode("Unconfirmed")]), el("span", {}, [el("i", { cls: "b" }), document.createTextNode("Bots")])]); }
 
   function render(d, win) {
     var w = d.windows[win] || d.windows[30], series = d.series.slice(-Math.min(win, 30)), board = $("board");
@@ -131,9 +129,10 @@
     var since = d.since ? new Date(d.since).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : null;
     var stamp = el("p", { cls: "since" }, [el("b", { text: d.sample ? "Sample numbers. " : since ? "Counting since " + since + ". " : "Not counting yet. " }), document.createTextNode(d.sample ? "Real counting starts at launch. " : win === 24 && d.hourly && d.hourly.some(function (x) { return x.none; }) ? "The 24 hours view counts only from the moment hourly counting began. " : "Visits before that were not counted. Google Search Console counts Google searches and clicks, not visits to the site, so the two will not match. "), el("span", { id: "upd", text: d.generatedAt && !d.sample ? "Updated " + new Date(d.generatedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) + ", refreshes every 5 minutes. " : "" }), d.sample ? none() : el("button", { type: "button", id: "refresh", text: "Refresh now" })]);
     var tiles = el("div", { cls: "tiles" }, [
-      tile("People (visitors)", pend ? "—" : fmt(w.visitors.human), sub, pend ? "pend" : ""),
+      tile("Real people", pend || !w.real ? "—" : fmt(w.real.people), sub, pend ? "pend" : ""),
+      tile("Unconfirmed browsers", pend ? "—" : fmt(w.visitors.human), "mostly crawlers", pend ? "pend" : ""),
       tile("Bots (visitors)", pend ? "—" : fmt(w.visitors.bot), pend ? sub : "kept out of the rest", pend ? "pend" : ""),
-      tile("Page views", pend ? "—" : fmt(w.views.human), pend ? sub : "people only", pend ? "pend" : ""),
+      tile("Page views", pend ? "—" : fmt(w.views.human), pend ? sub : "unconfirmed browsers", pend ? "pend" : ""),
       tile("RSVPs (I'm going)", fmt(w.rsvp.total), fmt(d.rsvp.allTime) + " all time on " + fmt(d.rsvp.events) + " pop-ups"),
       tile("Cards opened", pend ? "—" : fmt(count(/^card_open$/)), sub, pend ? "pend" : ""),
       tile("Map moves, zooms, pin taps", pend ? "—" : fmt(count(/map_move|zoom|pin_tap/)), sub, pend ? "pend" : "")
@@ -153,6 +152,8 @@
       card("Visitors by US state", [bars(w.states.slice(0, 15).map(function (x) { return { label: x.name, count: x.count }; }))], "", sm),
       card("Visitors by country", [bars((w.countries || []).slice(0, 12).map(function (x) { return { label: countryName(x.name), count: x.count }; }))], "", sm),
       card("How people use the site", [bars(feats)], "wide", sm),
+      card("Real people come from", [rank(w.real ? w.real.referrers : [])], "", sm),
+      card("Real people by US state", [bars(w.real ? w.real.states.slice(0, 15).map(function (x) { return { label: x.name, count: x.count }; }) : [])], "", sm),
       fromCityCard(w, sm),
       card("Top clicked cards", [rank(w.clicked)], "", sm),
       card("RSVPs, top pop-ups", [rank(w.rsvp.top)], "", d.sampleRsvp ? { t: "sample", s: 1 } : null),
