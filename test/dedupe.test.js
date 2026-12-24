@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isDuplicate, mergeDuplicateEvents, meters } from "../ingest/lib/dedupe.js";
+import { isDuplicate, mergeDuplicateEvents, meters, streetKey } from "../ingest/lib/dedupe.js";
 import { mergeEvents } from "../ingest/lib/write.js";
 
 const ev = (o) => ({
@@ -146,4 +146,20 @@ test("a thinner re-read keeps the street, pin, end and price a fuller reading ga
   const moved = mergeEvents([full], [{ ...thin, venue: "Another Room" }], { now }).events[0];
   assert.equal(moved.lat, 41.837);
   assert.ok(!moved.address);
+});
+
+test("a numbered street matches short or spelled out: two organizers' listings of one Chelsea pop-up fold (2026-12-24)", () => {
+  const at = { venue: "The Lobby Bar & Garden", city: "New York", state: "NY", tz: "America/New_York", lat: 40.750452, lng: -74.003391, start: "2026-12-27T13:00:00-05:00", validated_by: "finder" };
+  const a = ev({ ...at, id: "a", brand: "The Lobby Bar & Garden", source_id: "eventbrite:the-lobby-bar-garden", address: "518 West 27th Street", end: "2026-12-27T19:00:00-05:00" });
+  const b = ev({ ...at, id: "b", brand: "NYC EastWest Elite MeetUp", source_id: "meetup:nyc-eastwest-elite-meetup", address: "518 W 27th St" });
+  assert.ok(isDuplicate(a, b));
+  assert.equal(mergeDuplicateEvents([a, b]).events.length, 1);
+  assert.ok(!isDuplicate(a, { ...b, address: "518 W 28th St" }), "the next street over");
+  assert.ok(!isDuplicate(a, { ...b, address: "518 E 27th St" }), "the other side of town");
+  assert.ok(!isDuplicate(a, { ...b, start: "2026-12-27T19:00:00-05:00" }), "a later session");
+  const key = (address) => streetKey({ address });
+  assert.equal(key("100 North Main St"), key("100 N. Main"));
+  assert.equal(key("190 Court St"), "190court");
+  assert.equal(key("80 West St"), "80west");
+  assert.notEqual(key("12 E St NW"), key("12 F St NW"));
 });

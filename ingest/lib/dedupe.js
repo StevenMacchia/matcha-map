@@ -58,8 +58,15 @@ function sameNamedPlace(a, b) {
 // A bare date ("2027-01-02", stored by a finder with no time) is untimed too (quality audit, 2026-12-10: Kyru's ma.to row).
 const untimed = (e) => e.all_day || /T00:00(:00)?([+-]|Z)/.test(String(e.start)) || /^\d{4}-\d\d-\d\d$/.test(String(e.start));
 
-// The street of a row, number and first name word ("190 Court St" and "190 Court" are "190court"); "" when it prints none.
-export const streetKey = (e) => { const m = /\b(\d{1,5})\s+(?:[NSEW]\.?\s+)?([A-Za-z]+)/.exec(String(e.address || "") || String(e.venue || "")); return m ? `${m[1]}${m[2].toLowerCase()}` : ""; };
+// The street of a row, number and first name word ("190 Court St" and "190 Court" are "190court"); "" when it prints none. A direction
+// is skipped, short or spelled out, unless it is the name itself ("12 E St", "80 West St"). A numbered street keeps it, as one letter:
+// "518 West 27th Street" and "518 W 27th St" are "518 w27th", and 518 E 27th is another building (Chelsea pop-up, 2026-12-24).
+const STREET = /\b(\d{1,5})\s+(?:(N|S|E|W|North|South|East|West)\.?\s+(?!(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Pl|Place|Way|Ct|Court|Pkwy|Hwy)\b))?(\d{1,3}(?:st|nd|rd|th)\b|[A-Za-z]+)/i;
+export const streetKey = (e) => {
+  const m = STREET.exec(String(e.address || "") || String(e.venue || ""));
+  if (!m) return "";
+  return (/^\d/.test(m[3]) ? `${m[1]} ${(m[2] || "").slice(0, 1)}${m[3]}` : `${m[1]}${m[3]}`).toLowerCase();
+};
 const sameStreet = (a, b) => !!streetKey(a) && streetKey(a) === streetKey(b);
 const placeless = (e) => !hasPlaceText(e);
 const sameMinute = (a, b) => !untimed(a) && !untimed(b) && Date.parse(a.start) === Date.parse(b.start);
