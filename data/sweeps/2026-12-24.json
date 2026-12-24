@@ -880,6 +880,73 @@
     "Omaha, Lincoln, Wichita, Fargo, Lexington: no matcha pop-up brand found on any readable page.",
     "St. Louis: Junbi St. Louis, Hokori and Aira Matcha Studio have no dated page; Hokori's is a Linktree we may not read."
    ]
+  },
+  {
+   "at": "2026-12-24 07:57 ET",
+   "file": "2026-12-24-littlefoot-apply.json",
+   "metros": [
+    "triangle"
+   ],
+   "checked": 1,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 2,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "tz": "America/New_York",
+     "state": "NC",
+     "source_url": "https://www.littlefootmatcha.com/pages/find-us",
+     "validated_by": "sweep",
+     "validated_from": "https://www.littlefootmatcha.com/pages/find-us",
+     "title": "Littlefoot Matcha pop-up at West of May",
+     "start": "2026-12-26T11:00:00-05:00",
+     "end": "2026-12-26T14:00:00-05:00",
+     "venue": "West of May",
+     "address": "1033 Burke St",
+     "city": "Winston-Salem",
+     "quote": "12/26 winston salem, nc pop up @ west of may saturday, december 26th 11-2pm west of may 1033 burke st, winston salem",
+     "id": "9519d17735e1",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "tz": "America/New_York",
+     "state": "NC",
+     "source_url": "https://www.littlefootmatcha.com/pages/find-us",
+     "validated_by": "sweep",
+     "validated_from": "https://www.littlefootmatcha.com/pages/find-us",
+     "title": "Littlefoot Matcha: $5 matcha lattes & yard sale at Late Checkout",
+     "start": "2026-12-26T10:00:00-05:00",
+     "end": "2026-12-26T14:00:00-05:00",
+     "venue": "Late Checkout",
+     "address": "1101 W Gate City Blvd",
+     "city": "Greensboro",
+     "price": "$5",
+     "quote": "12/26 greensboro, nc $5 matcha lattes & yard sale saturday, december 26th 10-2pm cafe @ late checkout 1101 w gate city blvd, greensboro",
+     "id": "444a702eb552",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": []
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-24T12:55:44.279Z",
+ "updated": "2026-12-24T12:57:31.179Z",
  "accounts": [
   {
    "handle": "_b",
@@ -11807,7 +11807,7 @@
    "name": "Bench Pressed",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "minneapolis",
    "city": "Minneapolis",
    "state": "MN",
    "how_found": "sweep",
@@ -11845,7 +11845,9 @@
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 12 posts",
    "checked_by_hand": "2026-12-24",
-   "checked_note": "sweep --apply: quoted proof on https://ma.to/event/ratio-matcha-noko-scone-pop-up-25-july-2026: \"Ratio Matcha x Noko Scone Pop-Up in Minneapolis\""
+   "checked_note": "sweep --apply: quoted proof on https://ma.to/event/ratio-matcha-noko-scone-pop-up-25-july-2026: \"Ratio Matcha x Noko Scone Pop-Up in Minneapolis\"",
+   "lat": 44.9633,
+   "lng": -93.2683
   },
   {
    "handle": "bendfarmersmarket",
@@ -29801,6 +29803,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "comeback.coffee",
+   "name": "comeback.coffee",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-24",
+   "found_from": "https://choose901.com/matcha-in-memphis/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "cometacoffee",
@@ -67479,7 +67510,7 @@
    "name": "joodlesmatcha",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "other",
    "city": "Indianapolis",
    "state": "IN",
    "how_found": "finder",
@@ -67510,7 +67541,9 @@
    "notes": "sweep 2026-12-24: Graph cannot read it. Its site shows upcoming pop-ups only in an embedded Google Calendar, and calendar.google.com robots.txt disallows automated reads, so the dates need a person. Based in Brownsburg.",
    "watch_status": "unreadable",
    "checked_by_hand": "2026-12-24",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/261800/joodles-matcha/: \"Joodles Matcha is the first matcha cart in Indy that serves ceremonial grade matcha with house-made syrups.\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/261800/joodles-matcha/: \"Joodles Matcha is the first matcha cart in Indy that serves ceremonial grade matcha with house-made syrups.\"",
+   "lat": 39.7767,
+   "lng": -86.1459
   },
   {
    "handle": "joon.miami",
@@ -75700,16 +75733,23 @@
    "graph_readable": true,
    "last_event_found": "2026-11-22",
    "events_found": 1,
-   "status": "active",
+   "status": "dropped",
    "source_id": null,
    "from": [
     "watchlist",
     "brand-socials"
    ],
    "notes": "",
-   "watch_status": "watching",
+   "watch_status": "dropped",
    "lat": 41.4785,
-   "lng": -81.6794
+   "lng": -81.6794,
+   "dropped_reason": "Australian brand: letsgograbmatcha.com prices in AUD and its store country is AU (read 2026-12-24); Cleveland came from a search query",
+   "hand": {
+    "date": "2026-12-24",
+    "status": "dropped",
+    "why": "Australian brand: letsgograbmatcha.com prices in AUD and its store country is AU (read 2026-12-24); Cleveland came from a search query"
+   },
+   "checked_by_hand": "2026-12-24"
   },
   {
    "handle": "levantecoffeeshop",
@@ -76761,7 +76801,7 @@
    },
    "graph_readable": true,
    "last_event_found": "2026-12-26",
-   "events_found": 5,
+   "events_found": 7,
    "status": "active",
    "source_id": "littlefoot-matcha",
    "from": [
@@ -97899,6 +97939,11 @@
      "url": "https://necessitymatcha.com/pages/find-us",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -97907,13 +97952,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Upcoming pop-ups table (Date, Event, Time, Location) on the own site, empty on 2026-12-24. MarketSpread vendor 142492 (based in Mustang, OK) at Wheeler District Farmers Market and Wheeler Wonderland.",
    "lat": 35.4671,
    "lng": -97.5137,
    "checked_by_hand": "2026-12-24",
-   "checked_note": "sweep --apply: quoted proof on https://necessitymatcha.com/pages/find-us: \"pop-up inquires: @necessitymatcha\""
+   "checked_note": "sweep --apply: quoted proof on https://necessitymatcha.com/pages/find-us: \"pop-up inquires: @necessitymatcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "needmoreacresfarm",
@@ -102276,20 +102323,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-24",
    "found_from": "https://tulsaflyer.org/2026/07/23/culture/post/offline-tulsa-collective-opening-permament-space/",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Vintage store with the Tala Matcha bar, 1321 E. 6th St; ran the Offline Tulsa Night Market at WOMPA. Handle from the article's link.",
    "lat": 36.1279,
    "lng": -95.9023,
    "checked_by_hand": "2026-12-24",
-   "checked_note": "sweep --apply: quoted proof on https://tulsaflyer.org/2026/07/23/culture/post/offline-tulsa-collective-opening-permament-space/: \"Now they’re opening a new vintage store featuring a matcha bar in the Pearl District.\""
+   "checked_note": "sweep --apply: quoted proof on https://tulsaflyer.org/2026/07/23/culture/post/offline-tulsa-collective-opening-permament-space/: \"Now they’re opening a new vintage store featuring a matcha bar in the Pearl District.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "offlinezlin",
@@ -133005,7 +133060,13 @@
    "how_found": "hand",
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
@@ -133014,7 +133075,8 @@
    "from": [
     "sweep",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "watchlist"
    ],
    "notes": "Matcha bar inside Offline Tulsa Collective, 1321 E. 6th St. The Aug 14 article gave Saturdays 10 to 4 as a plan, hours subject to change; no dated page, so no event. | no handle proved; key is a placeholder | also found by: sweep | placeholder row tala-matcha merged in 2026-12-24",
    "lat": 36.1279,
@@ -133023,7 +133085,8 @@
    "checked_note": "sweep --apply: quoted proof on https://tulsaflyer.org/2026/08/14/culture/food/post/tala-matcha-puts-filipino-flavors-front-center/: \"A post shared by TALA MATCHA (@talamatcha)\"",
    "merged_keys": [
     "tala-matcha"
-   ]
+   ],
+   "watch_status": "candidate"
   },
   {
    "handle": "talkedaboutsomeadultstuff",
@@ -155320,9 +155383,9 @@
  ],
  "counts": {
   "unknown": {
-   "unreadable": 1249,
-   "dropped": 802,
-   "candidate": 428,
+   "unreadable": 1248,
+   "dropped": 801,
+   "candidate": 429,
    "active": 63
   },
   "philadelphia": {
@@ -155333,10 +155396,10 @@
   },
   "other": {
    "quiet": 185,
-   "active": 539,
+   "active": 538,
    "candidate": 46,
-   "unreadable": 40,
-   "dropped": 16
+   "unreadable": 41,
+   "dropped": 17
   },
   "new-york": {
    "quiet": 84,
@@ -155433,6 +155496,7 @@
   },
   "minneapolis": {
    "active": 15,
+   "dropped": 1,
    "unreadable": 3,
    "quiet": 8,
    "candidate": 1
