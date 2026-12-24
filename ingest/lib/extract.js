@@ -83,8 +83,73 @@ const STAMP_BEFORE = /\b(?:published|updated|posted|created|modified|generated|u
 // Between a start stamp and its end stamp: "-", "to", or the calendar's own "end" key.
 const ISO_END = /^\s*(?:-|\u2013|\u2014|\/|to|until)\s*$|\bend(?:s|Date|_date|_time|Time)?\b/i;
 
+// ---- closed days ---------------------------------------------------------------------------------------------------------------------
+// A date a text prints as closed or excepted is not a pop-up day (2026-12-24): "open every day until December 27th (except for 12/25)",
+// "Dec 25 | CLOSED", "we will be closed on Christmas Eve & Christmas Day (Dec 24-25th)", "close the cafe, starting december 25th",
+// "closing for good on Jan 5". markClosed sets closed: true on those mentions. "Closing at 3pm" and "closes early" are short hours, not a
+// closed day; "closing party" and "close to" are not closures.
+const CLOSE_WORD = "clos(?:ed|ing|es?|ure)(?!\\s+(?:to\\b|by\\b|out\\b|party|night|celebration|ceremony|reception|event|weekend|market|pop|early|at\\s+\\d|at\\s+noon|@))";
+const EXCEPT_WORD = "(?:except(?:ing|ion)?|excluding|other than|not open|won['\\u2019]?t be open|will not be open|no pop[\\s-]?up|no market)";
+const CLOSED_BEFORE = new RegExp(`(?:\\b(?:${CLOSE_WORD})|\\b${EXCEPT_WORD})\\b([^.!?;|\\n]{0,60})$`, "i");
+// Words between the closing word and the date that say the date is something else: a reopening, a pop-up, a time, a standing weekday.
+const CLOSED_BREAK = /\b(?:open(?:ing|s)?|re-?open\w*|back|return\w*|but|then|pop[\s-]?ups?|market|catch|find|see|join|come|visit|serving|last day|instead|(?:sun|mon|tues|wednes|thurs|fri|satur)days)\b|\d\s*(?:am|pm)\b|\d:\d\d|@/i;
+const HOLIDAY = "(?:christmas|xmas|x-mas|new year['\\u2019]?s?|thanksgiving|boxing)(?:\\s+(?:day|eve))?";
+const DAY_WORD = `(?:${WD_NAME}|${HOLIDAY}|on|for|the)`;
+// After a comma only what leads to this same date may stand: "starting", "from", a weekday or holiday ("closed Friday, Dec 25").
+const COMMA_OK = new RegExp(`^\\s*(?:(?:and|&|starting|beginning|effective|from|on|including|as of|${DAY_WORD})[\\s,(]*)*$`, "i");
+const PLAIN_DAY_BEFORE_COMMA = new RegExp(`(?:${WD_NAME}|${HOLIDAY})\\s*$`, "i");
+const LIST_SEP = "[|:()\\u00b7\\u2022\\u2013\\u2014-]";
+const CLOSED_AFTER = new RegExp(`^(?:\\s*${LIST_SEP}?\\s*(?:${WD_NAME}(?![a-z])|${HOLIDAY})?\\s*${LIST_SEP}*\\s*(?:(?:we(?:['\\u2019]re| are| will be|['\\u2019]ll be)|is|are|will be)\\s+)?)(${CLOSE_WORD})\\b(?!\\s+(?:on\\s+)?(?:${HOLIDAY}|${WD_NAME}(?![a-z]))(?!,?\\s*(?:\\d|${MON})))`, "i");
+const OPEN_BEFORE = /\b(?:open|closed)\s*:?\s*$/i;
+const DAY_STATUS = new RegExp(`^\\s*${LIST_SEP}*\\s*(?:(?:${WD_NAME}|${HOLIDAY})\\s*${LIST_SEP}*\\s*)?(?:open|clos|\\d{1,2}(?::\\d\\d)?\\s*(?:am|pm|-|\\u2013))`, "i");
+const CLOSED_JOIN = new RegExp(`^[\\s)]*(?:-|\\u2013|\\u2014|to\\b|through\\b|thru\\b|,|&|\\+|and\\b|or\\b|,\\s*and\\b)\\s*(?:${DAY_WORD}[\\s,(]*)*$`, "i");
+function markClosed(text, found) {
+  const spent = new Set(); // the closing words a date before them owns ("Dec 25 | CLOSED Dec 26 | OPEN": 26 is open)
+  const wordAt = (m) => m.index + m[0].search(/clos|except|exclud|other than|not |won|no /i);
+  found.forEach((g, i) => {
+    const next = found[i + 1], hi = next ? next.start : text.length;
+    const a = CLOSED_AFTER.exec(text.slice(g.end, hi + 24)); // past the next date, so a weekday before it is seen as its own
+    if (!a || g.end + a[0].length > hi) return;
+    const word = g.end + a.index + a[0].length - a[1].length;
+    // "Pop-up Dec 24 Closed Dec 25": with nothing but a space before it, and only a space between it and the next date, the word is the
+    // next date's, unless that date has a status of its own (a list of days, each with its state).
+    const bare = !/[|:()\u00b7\u2022\u2013\u2014-]|\b(?:is|are|be|re)\b/i.test(a[0].slice(0, a[0].length - a[1].length));
+    // "Open 12/17 - 12/24 Closed 12/25 Open 12/26": here each state stands before its days.
+    let k = i;
+    while (k > 0 && CLOSED_JOIN.test(text.slice(found[k - 1].end, found[k].start))) k--;
+    const lead = text.slice(k ? found[k - 1].end : Math.max(0, found[k].start - 12), found[k].start), lw = OPEN_BEFORE.exec(lead);
+    const leads = !!lw && !spent.has(found[k].start - lead.length + lw.index);
+    if (bare && next && /^\s*(?:on\s+)?$/i.test(text.slice(word + a[1].length, next.start)) && (leads || !DAY_STATUS.test(text.slice(next.end, next.end + 24)))) return;
+    g.closed = true;
+    spent.add(word);
+  });
+  found.forEach((g, i) => {
+    if (g.closed) return;
+    const lo = i ? found[i - 1].end : 0;
+    const seg = text.slice(Math.max(lo, g.start - 90), g.start), off = g.start - seg.length;
+    const m = CLOSED_BEFORE.exec(seg);
+    if (m && !spent.has(off + wordAt(m))) {
+      const gap = m[1], c = gap.lastIndexOf(",");
+      const commaOk = c < 0 || (COMMA_OK.test(gap.slice(c + 1)) && (/\S/.test(gap.slice(c + 1).replace(/\(/g, "")) || PLAIN_DAY_BEFORE_COMMA.test(gap.slice(0, c))));
+      if (commaOk && !CLOSED_BREAK.test(gap)) { g.closed = true; return; }
+    }
+    // "closed Dec 25 & Jan 1": a date joined to a closed one, with no state or hours of its own.
+    if (i && found[i - 1].closed && CLOSED_JOIN.test(text.slice(found[i - 1].end, g.start)) && !DAY_STATUS.test(text.slice(g.end, g.end + 24))) g.closed = true;
+  });
+  // "Dec 25 & Jan 1: closed": the date before, joined to one whose state follows it.
+  for (let i = found.length - 2; i >= 0; i--) if (!found[i].closed && found[i + 1].closed && CLOSED_JOIN.test(text.slice(found[i].end, found[i + 1].start)) && CLOSED_AFTER.test(text.slice(found[i + 1].end))) found[i].closed = true;
+  // A span that covers a closed day ("Dec 22-27, closed Dec 25") loses that day; a day named on its own elsewhere keeps its own state.
+  const shut = new Set(found.filter((g) => g.closed).flatMap((g) => g.dates.map((d) => `${d.y}-${d.mo}-${d.d}`)));
+  if (shut.size) for (const g of found) if (!g.closed && g.dates.length > 2) g.dates = g.dates.filter((d) => !shut.has(`${d.y}-${d.mo}-${d.d}`));
+  return found;
+}
+
+// Find every date mention a pop-up could be on: closed and excepted days are left out (readDates keeps them, marked closed). Returns
+// [{start,end,dates:[{y,mo,d}],kind}] in text order. An ISO timestamp also carries time: {start, end}.
+export const findDates = (text, ref, opts = {}) => readDates(text, ref, opts).filter((g) => !g.closed && g.dates.length);
+
 // Find every date mention. Returns [{start,end,dates:[{y,mo,d}],kind}] in text order. An ISO timestamp also carries time: {start, end}.
-export function findDates(text, ref, opts = {}) {
+export function readDates(text, ref, opts = {}) {
   const found = [];
   const taken = [];
   const free = (s, e) => !taken.some(([a, b]) => s < b && e > a);
@@ -216,7 +281,7 @@ export function findDates(text, ref, opts = {}) {
     if (g.dates.length - 1 !== cmpDays(g.dates[g.dates.length - 1], g.dates[0])) continue;
     if (DAILY.test(text.slice(Math.max(0, g.start - 30), g.end + 80))) for (const d of g.dates) delete d.range;
   }
-  return found.sort((a, b) => a.start - b.start);
+  return markClosed(text, found.sort((a, b) => a.start - b.start));
 }
 
 // Hour/minute -> 24h with a meridiem ("am"/"pm"/null).
@@ -427,13 +492,14 @@ export function extract(raw, ctx = {}) {
   if (hints.start) {
     slots.push({ start: hints.start, end: hints.end || null, all_day: !!hints.all_day, explicit: true, timed: !hints.all_day, rel: false, from: "hint", quote: null, range: false });
   } else {
-    const dates = findDates(text, ref, { tz });
+    const dates = readDates(text, ref, { tz }); // closed days stay in the list as borders (their hours and place are no other day's)
     const globalTime = dates.length === 1 ? findTime(text) : null;
     // Several dates and more than one place in the text (no place hint): each date reads its own place (placeNear).
     const places = !hints.venue && !hints.address && dates.length > 1 ? placesIn(text, own) : [];
     const multi = new Set(places.map((p) => p.key)).size > 1;
     let carry = null;
     dates.forEach((g, i) => {
+      if (g.closed) return;
       const after = text.slice(g.end, dates[i + 1] ? dates[i + 1].start : g.end + 140);
       const before = text.slice(Math.max(i ? dates[i - 1].end : 0, g.start - 50), g.start);
       let t0 = g.time || findTime(after) || findTime(before) || globalTime;

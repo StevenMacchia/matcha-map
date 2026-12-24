@@ -388,6 +388,36 @@ test("ISO dates and timestamps are read as printed (Hami Cafe's calendar JSON, 2
   for (const t of ["2026-13-40", "2026-02-30", "https://x.com/2026-12-28/a", "IMG-2026-12-28.jpg", "2026-12-28.jpg", "Published 2026-12-28", '"updated_at":"2026-12-28T07:00:00-06:00"', "SKU 12026-12-281"]) assert.deepEqual(days(t), [], t);
 });
 
+test("a day the text prints as closed or excepted is never a pop-up day (review queue, 2026-12-24)", () => {
+  const ref = { y: 2026, mo: 12, d: 9 };
+  const days = (t) => [...new Set(findDates(t, ref).flatMap((g) => g.dates.map((d) => `${d.mo}/${d.d}`)))].join(" ");
+  // Newbery Street Coffee Roasters
+  assert.equal(days("Holiday Hours Notice 🎄 Dec 24 | OPEN *no salt bread Dec 25 | CLOSED Dec 26 | OPEN *no salt bread Dec 27 | OPEN *no salt bread Dec 31 | CLOSED Jan 1 | CLOSED ☕️ A little holiday note: On December 24, 26 & 27, we’ll be open for drinks only."), "12/24 12/26 12/27");
+  // The Orange Tabby
+  assert.equal(days("Wishing you all a Merry Christmas!🎄🎁 We will be closed on Christmas Eve & Christmas Day (Dec 24-25th)."), "");
+  // books, gifts, gatherings (picture text)
+  assert.equal(days("12/21 CLOSED EXTRA DAY TO Zi TUESDAY 12/22 SHOP BEFORE XMAS! WEDNESDAY 12/23 NAM-7PM THE MATCHA 73 THURSDAY 12/24 10AM-2PM METHOD POP UP! FRIDAY 12/25 CLOSED 74 SATURDAY 12/26 10AM-7PM KNEE BAR COFFEE POP UP!"), "12/22 12/23 12/24 12/26");
+  // More Than Matcha
+  assert.equal(days("We’ll be open all day, every day until December 27th (except for 12/25). Located at the Westfield Century City Mall’s holiday market"), "12/27");
+  // Matcha House
+  assert.equal(days("to make the incredibly difficult decision to close the cafe, starting december 25th, on christmas day."), "");
+  for (const [t, want] of [
+    ["open every day 10 to 6 except 12/25", ""], ["we are closing for good on Jan 5", ""], ["closed Christmas Day, open again after", ""],
+    ["Closed Dec 25 & Jan 1", ""], ["Dec 25 & Jan 1: closed", ""], ["we'll be closed Christmas Eve (12/24) and Christmas Day (12/25)", ""],
+    ["our pop-up location will be closed this weekend (12/11–12/13)", ""], ["No market on Saturday, December 26th!", ""],
+    ["Open 12/17 - 12/24 Closed 12/25 Open 12/26 - 12/29 Closed 12/31 - 1/1", "12/17 12/24 12/26 12/29"],
+    ["Dec. 25 · Christmas Day · Closed Dec. 31 · New Year’s Eve · 10 AM–5 PM", "12/31"],
+    ["Pop-up Dec 24 Closed Dec 25", "12/24"], ["Pop-up Dec 21-26, closed Dec 25", "12/21 12/22 12/23 12/24 12/26"],
+    // not a closed day
+    ["Runs until January 10 (closed Christmas Day)", "1/10"], ["Closing party Dec 20, 6pm at Hall", "12/20"], ["Dec 24 closing at 3pm", "12/24"],
+    ["We are closed Mondays. Pop-up Dec 20, 10am", "12/20"], ["The cafe is closed but catch us at the market Dec 20", "12/20"], ["Close to the park, Dec 20 11am-2pm", "12/20"],
+    ["Closed for the holidays, back Jan 5", "1/5"], ["Sat Dec 19, 11am-3pm at Maeve", "12/19"],
+  ]) assert.equal(days(t), want, t);
+  // through the extractor: the closed day is no event, its neighbours keep their own hours
+  const evs = ex("THURSDAY 12/24 10AM-2PM METHOD POP UP! FRIDAY 12/25 CLOSED SATURDAY 12/26 10AM-7PM KNEE BAR COFFEE POP UP!", { published_at: "2026-12-20T12:00:00Z" });
+  assert.deepEqual(evs.map((e) => [e.start.slice(5, 16), e.end.slice(5, 16)]), [["12-24T10:00", "12-24T14:00"], ["12-26T10:00", "12-26T19:00"]]);
+});
+
 test("a colon after the day is not a clock time: \"DECEMBER 19: 10AM-5PM\" is a date (captions on file, 2026-12-24)", () => {
   const evs = ex("📍 WHERE: NC State Fairgrounds 📅 SATURDAY, DECEMBER 19: 10AM-5PM 📅 SUNDAY, DECEMBER 20: 10AM-3PM", { published_at: "2026-12-10T12:00:00Z" });
   assert.deepEqual(evs.map((e) => [e.start.slice(5, 16), e.end.slice(5, 16)]), [["12-19T10:00", "12-19T17:00"], ["12-20T10:00", "12-20T15:00"]]);
