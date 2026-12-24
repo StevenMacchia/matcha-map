@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Day Shift OKC pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:99cea773a0bd@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T125544Z
+DTSTART:20270116T170000Z
+DTEND:20270116T210000Z
+SUMMARY:The Day Shift OKC market with a coffee and matcha station
+LOCATION:Credit Union House of Oklahoma\, 631 East Hill Street\, Oklahoma C
+ ity\, OK
+DESCRIPTION:The Day Shift OKC market with a coffee and matcha station. Sat\
+ , 16 Jan 2027 • 11:00 AM to 3:00 PM (GMT-06:00) Credit Union House of Ok
+ lahoma 631 East Hill Street\, Oklahoma City\, United States ...\nMore: htt
+ ps://matchamap.app/e/99cea773a0bd/
+URL:https://matchamap.app/e/99cea773a0bd/
+GEO:35.503270;-97.498379
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

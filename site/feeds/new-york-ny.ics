@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:05ffb7348c69@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T174902Z
 DTSTART:20261224T170000Z
 DTEND:20261224T210000Z
 SUMMARY:Partea NYC pop-up
@@ -22,39 +22,23 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:e9f28849e5aa@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T014902Z
-DTSTART:20261225T150000Z
-DTEND:20261225T170000Z
-SUMMARY:Matcha House pop-up
+UID:49e54ef7b24f@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20261224T190000Z
+DTEND:20261224T210000Z
+SUMMARY:Dream Tea NYC in Columbus Circle Holiday Market
 LOCATION:New York\, NY
-DESCRIPTION:dear matcha house community\nMenu: salted caramel oat matcha\, 
- latte\, cookie\nDetails not confirmed yet. Check the brand's post before y
- ou go.\nMore: https://matchamap.app/e/e9f28849e5aa/
-URL:https://matchamap.app/e/e9f28849e5aa/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:3600d2a5f779@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
-DTSTART:20261225T170000Z
-DTEND:20261225T210000Z
-SUMMARY:Partea NYC pop-up
-LOCATION:New York\, NY
-DESCRIPTION:Please take note of our adjusted holiday hours for our NYC loca
- tion\nMenu: boba\nDetails not confirmed yet. Check the brand's post before
-  you go.\nMore: https://matchamap.app/e/3600d2a5f779/
-URL:https://matchamap.app/e/3600d2a5f779/
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/49e54ef7b24f/
+URL:https://matchamap.app/e/49e54ef7b24f/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0053a81f77d6@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261225T213000Z
 DTEND:20261225T221500Z
 SUMMARY:Japanese Matcha Meditation
@@ -69,8 +53,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:973a53c46d45@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261226T160000Z
 DTEND:20261226T164500Z
 SUMMARY:Japanese Matcha Meditation
@@ -84,9 +68,26 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:3e0c6c9ac846@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20261226T161500Z
+DTEND:20261226T183000Z
+SUMMARY:Shut Up & Write!
+LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
+DESCRIPTION:Shut Up & Write! meets at Brooklyn Art Haus for brief introduct
+ ions\, an hour of quiet writing and time to chat afterward. Bring your own
+  writing tools. Writers of all experience levels are welcome.\nPrice: free
+ \nMore: https://matchamap.app/e/3e0c6c9ac846/
+URL:https://matchamap.app/e/3e0c6c9ac846/
+GEO:40.713391;-73.954964
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:6825d9caf5b0@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261226T161500Z
 DTEND:20261226T183000Z
 SUMMARY:Shut Up & Write!
@@ -102,8 +103,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:896972aca2a3@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T014902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261226T161500Z
 DTEND:20261226T183000Z
 SUMMARY:Shut Up & Write!
@@ -119,8 +120,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:939a50dfeef5@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261226T161500Z
 DTEND:20261226T183000Z
 SUMMARY:Shut Up & Write!
@@ -135,9 +136,26 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:b1d072dfa4e5@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20261226T161500Z
+DTEND:20261226T183000Z
+SUMMARY:Shut Up & Write!
+LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
+DESCRIPTION:Shut Up & Write! meets at Brooklyn Art Haus for brief introduct
+ ions\, an hour of quiet writing and time to chat afterward. Bring your own
+  writing tools. Writers of all experience levels are welcome.\nPrice: free
+ \nMore: https://matchamap.app/e/b1d072dfa4e5/
+URL:https://matchamap.app/e/b1d072dfa4e5/
+GEO:40.713391;-73.954964
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:bea8a0ed3941@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T014902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261226T161500Z
 DTEND:20261226T183000Z
 SUMMARY:Shut Up & Write!
@@ -152,43 +170,72 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:1a0db8889222@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
+UID:e476ca2ce963@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261227T180000Z
 DTEND:20261228T000000Z
-SUMMARY:Chelsea New Year Pop-Up Shop | Free Matcha Drinks\, Treats & Local 
- Makers
-LOCATION:The Lobby Bar & Garden\, 518 West 27th Street\, New York\, NY
-DESCRIPTION:Shop fashion\, handmade jewelry\, flowers\, and art from local 
- makers at our last Chelsea pop-up of 2026.\nPrice: free\nLikely\, not full
- y confirmed.\nMore: https://matchamap.app/e/1a0db8889222/
-URL:https://matchamap.app/e/1a0db8889222/
-GEO:40.750452;-74.003391
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:e476ca2ce963@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
-DTSTART:20261227T180000Z
-DTEND:20261227T200000Z
 SUMMARY:Chelsea Christmas Pop-Up Market | free matcha drink\, Gifts & local
   makers
 LOCATION:The Lobby Bar & Garden\, 518 W 27th St\, New York\, NY
-DESCRIPTION:Discover your next favorite outfit\, gift\, and local brand at 
- our festive after-Christmas pop-up market!\nMenu: cookie\, macaron\nPrice:
-  free\nMore: https://matchamap.app/e/e476ca2ce963/
+DESCRIPTION:Eastwest Artistry Free Matcha (December 27): Complimentary matc
+ ha by Mu Bean at the Chelsea New Year Pop-Up Shop!\nMenu: cookie\, macaron
+ \nPrice: free\nMore: https://matchamap.app/e/e476ca2ce963/
 URL:https://matchamap.app/e/e476ca2ce963/
 GEO:40.750452;-74.003391
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:b4569e03cab6@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20270101T020000Z
+DTEND:20270101T060000Z
+SUMMARY:Let’s Gather & Play — NYE Edition
+LOCATION:Gather LES\, 54 Orchard Street\, New York\, NY
+DESCRIPTION:The New Year’s Eve edition of Let’s Gather & Play rings in 
+ 2027 at Gather with an evening of food\, wine and celebration. The celebra
+ tion runs from 9 PM on December 31 to 1 AM on January 1.\nPrice: $70\nLike
+ ly\, not fully confirmed.\nMore: https://matchamap.app/e/b4569e03cab6/
+URL:https://matchamap.app/e/b4569e03cab6/
+GEO:40.716597;-73.990766
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:08562dc64139@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T144902Z
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:Matcha House pop-up
+LOCATION:New York\, NY
+DESCRIPTION:dear matcha house community\nMenu: salted caramel oat matcha\, 
+ latte\, cookie\nDetails not confirmed yet. Check the brand's post before y
+ ou go.\nMore: https://matchamap.app/e/08562dc64139/
+URL:https://matchamap.app/e/08562dc64139/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:2966dc7a0644@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270102T150000Z
+DTEND:20270102T170000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/2966dc7a0644/
+URL:https://matchamap.app/e/2966dc7a0644/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:3840da0e7379@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T174902Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Partea NYC pop-up
@@ -202,8 +249,162 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:a229997981b8@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270110T150000Z
+DTEND:20270110T170000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/a229997981b8/
+URL:https://matchamap.app/e/a229997981b8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:a350eaa2cf0d@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270117T183000Z
+DTEND:20270117T203000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Menu: latte\nDetails not confirmed yet. Check the brand's post 
+ before you go.\nMore: https://matchamap.app/e/a350eaa2cf0d/
+URL:https://matchamap.app/e/a350eaa2cf0d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:de78b3f6ac30@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270123T183000Z
+DTEND:20270123T203000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/de78b3f6ac30/
+URL:https://matchamap.app/e/de78b3f6ac30/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:879d27aff47c@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270124T150000Z
+DTEND:20270124T170000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/879d27aff47c/
+URL:https://matchamap.app/e/879d27aff47c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:15a1b98ad6ce@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270129T183000Z
+DTEND:20270129T203000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/15a1b98ad6ce/
+URL:https://matchamap.app/e/15a1b98ad6ce/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:834ba654793f@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270131T183000Z
+DTEND:20270131T203000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/834ba654793f/
+URL:https://matchamap.app/e/834ba654793f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:0ff4c42a4973@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270205T150000Z
+DTEND:20270205T170000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/0ff4c42a4973/
+URL:https://matchamap.app/e/0ff4c42a4973/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:84db0bfd70ee@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270206T150000Z
+DTEND:20270206T170000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/84db0bfd70ee/
+URL:https://matchamap.app/e/84db0bfd70ee/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:c1002c02cdc1@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270211T150000Z
+DTEND:20270211T170000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/c1002c02cdc1/
+URL:https://matchamap.app/e/c1002c02cdc1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:5630c33b8fe5@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270213T183000Z
+DTEND:20270213T203000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/5630c33b8fe5/
+URL:https://matchamap.app/e/5630c33b8fe5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:757b6a9fc691@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183153Z
+DTSTART:20270214T183000Z
+DTEND:20270214T203000Z
+SUMMARY:Kettl pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/757b6a9fc691/
+URL:https://matchamap.app/e/757b6a9fc691/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:f26b2e17bd56@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
+DTSTAMP:20261224T183850Z
 LAST-MODIFIED:20261211T181249Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524

@@ -968,5 +968,42 @@
         "pastel"
       ]
     }
+  },
+  "2026-12-25": {
+    "brands": [
+      "butfirstmatcha",
+      "funkytownmatcha",
+      "gotchafusion",
+      "matchamootea",
+      "mirotea",
+      "saintcha.co",
+      "thealleycedarpark"
+    ],
+    "shops": [
+      "brand:web-gotcha-fusion-ma-randolph-324-north-main-stree-c0cec8",
+      "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+      "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce",
+      "metro": "TX/leander",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "garden",
+        "sticker"
+      ],
+      "story": [
+        "frost",
+        "comic"
+      ]
+    }
   }
 }

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kita Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e0b3ce08ff96@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T125536Z
+DTSTART:20270117T150000Z
+DTEND:20270117T190000Z
+SUMMARY:Kita Matcha at The Farmers' Market at Lakewood Ranch
+LOCATION:The Farmers' Market at Lakewood Ranch\, 1560 Lakefront Dr\, Saraso
+ ta\, FL
+DESCRIPTION:Kita Matcha at The Farmers' Market at Lakewood Ranch. The Farme
+ rs' Market at Lakewood Ranch Sunday\, January 17 · 10 a.m. – 2 p.m. Kit
+ a Matcha\nMore: https://matchamap.app/e/e0b3ce08ff96/
+URL:https://matchamap.app/e/e0b3ce08ff96/
+GEO:27.363118;-82.417145
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:0619b8057989@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T124902Z
 DTSTART:20261226T130000Z
 DTEND:20261226T150000Z
 SUMMARY:Pgcounty matcha pop-up
@@ -22,27 +22,28 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:b4c45fe57681@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261221T024901Z
-DTSTART;VALUE=DATE:20261228
-DTEND;VALUE=DATE:20261229
-SUMMARY:Sipfinity matcha pop-up
-LOCATION:Washington DC\, DC
-DESCRIPTION:All I want for Christmas is… matcha!\nMenu: cloud vanilla mat
- cha\, cold foam\nDetails not confirmed yet. Check the brand's post before 
- you go.\nMore: https://matchamap.app/e/b4c45fe57681/
-URL:https://matchamap.app/e/b4c45fe57681/
+UID:684313822e3c@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Kyru at Vintage Vintage Vintage
+LOCATION:Washington\, DC
+DESCRIPTION:Kyru\, a Virginia-based specialty café concept\, hosts a pop-u
+ p at Vintage Vintage Vintage DC on January 2. Café drinks are served duri
+ ng the visit.\nDetails not confirmed yet. Check the brand's post before yo
+ u go.\nMore: https://matchamap.app/e/684313822e3c/
+URL:https://matchamap.app/e/684313822e3c/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:37508a683bf8@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20270102T160000Z
 DTEND:20270102T180000Z
-SUMMARY:Kyru at Vintage Vintage Vintage DC
+SUMMARY:Kyru pop-up at vintagevintagevintage.dc
 LOCATION:Vintage Vintage Vintage DC\, 1348 4th St NE\, Washington\, DC 2000
  2\, Washington\, DC
 DESCRIPTION:Kyru\, a Virginia-based specialty cafe pop-up\, serves matcha a
@@ -56,17 +57,33 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:938334ec1b23@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T034902Z
+UID:5a78a543fae0@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20270117T150000Z
+DTEND:20270117T170000Z
+SUMMARY:The January Reset
+LOCATION:Autoshop at Union Market\, 416 Morse St NE\, Washington\, DC
+DESCRIPTION:The January Reset is a morning wellness gathering at Autoshop a
+ t Union Market.\nMenu: ceremonial\nPrice: $35–40\nMore: https://matchama
+ p.app/e/5a78a543fae0/
+URL:https://matchamap.app/e/5a78a543fae0/
+GEO:38.907830;-76.999197
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:24f2db950e67@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T174902Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
-SUMMARY:Kyru pop-up
+SUMMARY:Kyru pop-up at vintagevintagevintage.dc
 LOCATION:Washington\, DC
 DESCRIPTION:final shots from an amazing event\, thank you to everyone who c
  ame through\nDetails not confirmed yet. Check the brand's post before you 
- go.\nMore: https://matchamap.app/e/938334ec1b23/
-URL:https://matchamap.app/e/938334ec1b23/
+ go.\nMore: https://matchamap.app/e/24f2db950e67/
+URL:https://matchamap.app/e/24f2db950e67/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT

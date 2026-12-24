@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Jane Coffee and Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5a78a543fae0@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20270117T150000Z
+DTEND:20270117T170000Z
+SUMMARY:The January Reset
+LOCATION:Autoshop at Union Market\, 416 Morse St NE\, Washington\, DC
+DESCRIPTION:The January Reset is a morning wellness gathering at Autoshop a
+ t Union Market.\nMenu: ceremonial\nPrice: $35–40\nMore: https://matchama
+ p.app/e/5a78a543fae0/
+URL:https://matchamap.app/e/5a78a543fae0/
+GEO:38.907830;-76.999197
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

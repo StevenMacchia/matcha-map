@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"uma-matcha-fl","upcoming":[{"id":"bad7adee8d22","day":"Saturday, Dec 26","time":"10 AM–3 PM","place":"Sunshine Market at Midtown Tampa, Tampa","url":"/e/bad7adee8d22/","map":"/?event=bad7adee8d22"}],"drinks":[],"price":null,"story":""});

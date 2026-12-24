@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tenzo Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b4569e03cab6@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20270101T020000Z
+DTEND:20270101T060000Z
+SUMMARY:Let’s Gather & Play — NYE Edition
+LOCATION:Gather LES\, 54 Orchard Street\, New York\, NY
+DESCRIPTION:The New Year’s Eve edition of Let’s Gather & Play rings in 
+ 2027 at Gather with an evening of food\, wine and celebration. The celebra
+ tion runs from 9 PM on December 31 to 1 AM on January 1.\nPrice: $70\nLike
+ ly\, not fully confirmed.\nMore: https://matchamap.app/e/b4569e03cab6/
+URL:https://matchamap.app/e/b4569e03cab6/
+GEO:40.716597;-73.990766
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

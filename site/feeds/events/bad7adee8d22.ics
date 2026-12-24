@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Uma Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bad7adee8d22@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20261226T150000Z
+DTEND:20261226T200000Z
+SUMMARY:Uma Matcha at Sunshine Market at Midtown Tampa
+LOCATION:Sunshine Market at Midtown Tampa\, 3650 Midtown Drive\, Tampa\, FL
+DESCRIPTION:Uma Matcha at Sunshine Market at Midtown Tampa. Sunshine Market
+  at Midtown Tampa Saturday\, Dec 26 · 10 a.m. – 3 p.m.\nMore: https://m
+ atchamap.app/e/bad7adee8d22/
+URL:https://matchamap.app/e/bad7adee8d22/
+GEO:27.952925;-82.502916
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

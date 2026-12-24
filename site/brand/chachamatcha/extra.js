@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"chachamatcha","upcoming":[{"id":"b1d072dfa4e5","day":"Saturday, Dec 26","time":"11:15 AM–1:30 PM","place":"Brooklyn Art Haus, Brooklyn","url":"/e/b1d072dfa4e5/","map":"/?event=b1d072dfa4e5"}],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"NY + LA Save Our Planet 🌎 No Single-Use Plastic ♻️"});

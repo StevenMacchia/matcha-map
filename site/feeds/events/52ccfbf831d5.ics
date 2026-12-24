@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hami Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:52ccfbf831d5@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20261226T140000Z
+DTEND:20261226T220000Z
+SUMMARY:Hami Cafe at Midnight Lady
+LOCATION:Midnight Lady\, 1205 Linden Ave\, Nashville\, TN
+DESCRIPTION:12/26 - Pepermint hot cocoa with a peppermint bark tiramisu. Mi
+ ke recommends adding espresso to your cocoa to balance out the sweetness. 
+ tiramisu will be arriving at 10am and leaving once sold out.\nMenu: tirami
+ su\nMore: https://matchamap.app/e/52ccfbf831d5/
+URL:https://matchamap.app/e/52ccfbf831d5/
+GEO:36.127583;-86.789634
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
