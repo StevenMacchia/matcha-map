@@ -258,7 +258,8 @@
     pre.ls.forEach(function (l) { if (l.once) real.once(l.t, l.f); else real.on(l.t, l.f); });
     map = real;
     // the pin looks (site/pins.js): bead size below BEAD_Z and data-id on pins; attach is idempotent
-    if (window.MatchaPins && window.MatchaPins.attach) window.MatchaPins.attach(real);
+    // its collision pass changes pin boxes (a joined count, a pin moved aside) after the name labels are placed: place them again
+    if (window.MatchaPins && window.MatchaPins.attach) { window.MatchaPins.onChange = labelSoon; window.MatchaPins.attach(real); }
     // The opening starts on the map's first full frame, or 1.2 s after the map is made whatever happens.
     setTimeout(playIntro, 1200);
   }
@@ -916,7 +917,7 @@
     if (!first && rec.snap) rec.snap();
     rec.num.textContent = n;
     var ap = rec.el.classList.contains("cl-ap"), ct = rec.el.classList.contains("cl-ct"), bc = rec.el.classList.contains("cl-bc"), fn = rec.el.classList.contains("cl-fan"), nt = rec.nt;
-    rec.label = nt ? n + (n === 1 ? " place in " : " places in ") + rec.city + (rec.cities > 1 ? " and " + (rec.cities - 1) + (rec.cities === 2 ? " more city" : " more cities") : "") + ", zoom in"
+    rec.label = nt ? window.MatchaCityPins.placesLabel(n, rec.city, rec.cities)
       : bc ? n + (n === 1 ? " brand in " : " brands in ") + rec.city + (rec.cities > 1 ? " and " + (rec.cities - 1) + (rec.cities === 2 ? " more place" : " more places") : "") + ", zoom in"
       : fn ? n + " places on one spot, tap to spread them"
       : rec.dg ? n + " places here, zoom in"

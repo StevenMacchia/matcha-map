@@ -56,5 +56,10 @@
     return pins;
   }
 
-  root.MatchaCityPins = { cityPins: cityPins, miles: miles, milesPerPx: milesPerPx, mergeMiles: mergeMiles, MERGE_PX: MERGE_PX, CAP_MI: CAP_MI, NAT_Z: NAT_Z, NAT_PX: NAT_PX };
+  // What a screen reader hears on a merged pin: the city, or "here" when the pin has none (a zoomed-out stack of single places).
+  function placesLabel(n, city, cities) {
+    return n + (n === 1 ? " place " : " places ") + (city ? "in " + city + (cities > 1 ? " and " + (cities - 1) + (cities === 2 ? " more city" : " more cities") : "") : "here") + ", zoom in";
+  }
+
+  root.MatchaCityPins = { placesLabel: placesLabel, cityPins: cityPins, miles: miles, milesPerPx: milesPerPx, mergeMiles: mergeMiles, MERGE_PX: MERGE_PX, CAP_MI: CAP_MI, NAT_Z: NAT_Z, NAT_PX: NAT_PX };
 })(typeof window !== "undefined" ? window : this);

@@ -175,14 +175,15 @@
     return mk.__mmTv;
   }
   function rectOf(p) { return p && { l: p.l != null ? p.l : p.left, t: p.t != null ? p.t : p.top, r: p.r != null ? p.r : p.right, b: p.b != null ? p.b : p.bottom }; }
+  // setJoin and setFan return true when they changed the pin's box
   function setJoin(mk, n, td) {
-    if ((mk.__mmN || 0) === n && !!mk.__mmTd === !!td && (!n || (mk.__mmJn && mk.__mmJn.parentNode === mk))) return;
+    if ((mk.__mmN || 0) === n && !!mk.__mmTd === !!td && (!n || (mk.__mmJn && mk.__mmJn.parentNode === mk))) return false;
     mk.__mmN = n; mk.__mmTd = !!td;
     var jn = mk.__mmJn && mk.__mmJn.parentNode === mk ? mk.__mmJn : null, dot = mk.__mmDot && mk.__mmDot.parentNode === mk ? mk.__mmDot : null;
     if (!n) {
       if (jn) jn.remove(); if (dot) dot.remove();
       if (mk.hasAttribute("data-mm-al")) { mk.setAttribute("aria-label", mk.getAttribute("data-mm-al")); mk.removeAttribute("data-mm-al"); }
-      mk.classList.remove("mm-jw"); return;
+      mk.classList.remove("mm-jw"); return true;
     }
     mk.classList.add("mm-jw");
     if (!jn) { jn = mk.__mmJn = document.createElement("span"); jn.className = "mm-jn bx"; jn.setAttribute("aria-hidden", "true"); mk.appendChild(jn); }
@@ -192,13 +193,15 @@
     if (!mk.hasAttribute("data-mm-al")) mk.setAttribute("data-mm-al", mk.getAttribute("aria-label") || mk.title || "");
     var al = mk.getAttribute("data-mm-al") + (mk.getAttribute("data-mm-al") ? ", " : "") + n + " pop-ups here, zoom in";
     if (mk.getAttribute("aria-label") !== al) mk.setAttribute("aria-label", al);
+    return true;
   }
   function setFan(mk, dx, dy) {
     var on = !!(dx || dy);
-    if ((mk.__mmFx || 0) === dx && (mk.__mmFy || 0) === dy) return;
+    if ((mk.__mmFx || 0) === dx && (mk.__mmFy || 0) === dy) return false;
     mk.__mmFx = dx; mk.__mmFy = dy;
     mk.classList.toggle("mm-fan", on);
     if (on) { mk.style.setProperty("--mm-fx", dx + "px"); mk.style.setProperty("--mm-fy", dy + "px"); } else { mk.style.removeProperty("--mm-fx"); mk.style.removeProperty("--mm-fy"); }
+    return true;
   }
   function pass(map) {
     var D = root.MatchaDensity;
@@ -253,11 +256,12 @@
     // the open card: pop-up pins it covers fade (finding 34)
     var pr = null;
     try { pr = root.__matcha && typeof root.__matcha.popRect === "function" ? rectOf(root.__matcha.popRect()) : null; } catch (e) { pr = null; }
-    var joins = 0, fans = 0;
+    var joins = 0, fans = 0, changed = false, moved = false;
     mks.forEach(function (mk, k) {
       var p = plan[k], b = boxes[k];
-      if (mk.classList.contains("mm-tuck") !== p.tuck) mk.classList.toggle("mm-tuck", p.tuck);
-      setJoin(mk, p.n, p.td); setFan(mk, p.dx, p.dy);
+      if (mk.classList.contains("mm-tuck") !== p.tuck) { mk.classList.toggle("mm-tuck", p.tuck); changed = true; }
+      if (setJoin(mk, p.n, p.td)) changed = true;
+      if (setFan(mk, p.dx, p.dy)) moved = true;
       if (p.n) joins++; if (p.dx || p.dy) fans++;
       var under = false;
       if (pr && b && !mk.classList.contains("sel") && !p.tuck) {
@@ -267,6 +271,9 @@
       if (mk.classList.contains("under-card") !== under) mk.classList.toggle("under-card", under);
     });
     stat.joins = joins; stat.fans = fans;
+    // app.js places the name labels again round the new boxes; a moved pin slides for 240 ms (pins.css .mm-fan), so once more after it
+    var tell = root.MatchaPins && root.MatchaPins.onChange;
+    if (tell && (changed || moved)) { tell(); if (moved) root.setTimeout(tell, 280); }
     var t5 = now(), r2 = function (x) { return Math.round(x * 100) / 100; };
     stat.lastPass = r2(t5 - t0); stat.parts = { find: r2(t1 - t0), measure: r2(t2 - t1), boxes: r2(t3 - t2), collide: r2(t4 - t3), apply: r2(t5 - t4), measured: need.length, pins: cand.length };
   }

@@ -138,3 +138,11 @@ test("the whole country on a phone (E2): the national merge is 36 px below zoom 
   assert.equal(CP.cityPins(two, 5, null, { mergePx: 24, capMi: Infinity, narrow: true }).length, 2, "from zoom 5 the old rule");
   assert.equal(CP.cityPins(two, 3, null, { narrow: true }).length, CP.cityPins(two, 3, null).length, "the state and region band (no mergePx) is unchanged");
 });
+
+test("a merged pin's label names its city, or says here when it has none", () => {
+  assert.equal(CP.placesLabel(6, "", 1), "6 places here, zoom in");
+  assert.equal(CP.placesLabel(1, "", 0), "1 place here, zoom in");
+  assert.equal(CP.placesLabel(4, "Dallas", 1), "4 places in Dallas, zoom in");
+  assert.equal(CP.placesLabel(4, "Dallas", 2), "4 places in Dallas and 1 more city, zoom in");
+  assert.equal(CP.placesLabel(9, "Dallas", 3), "9 places in Dallas and 2 more cities, zoom in");
+});

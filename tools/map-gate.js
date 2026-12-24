@@ -137,7 +137,7 @@ export async function runMapGate(cdp, base, opts = {}) {
       await s("Page.enable"); await s("Runtime.enable");
       await s("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: W < 500 });
       await s("Page.addScriptToEvaluateOnNewDocument", { source: `try{localStorage.setItem("matchamap.theme","${theme}");localStorage.setItem("mm.seen","1")}catch(e){}` });
-      const f0 = fixtures[0];
+      const f0 = fixtures[0] || FIXTURES[0]; // --only USA names no city fixture: open on the first, the cases move the map
       await s("Page.navigate", { url: `${base}/?at=${f0[1]},${f0[2]},${zooms[0]}&motion=reduce` });
       let ok = false;
       for (const end = Date.now() + 30000; Date.now() < end && !ok;) { await sleep(300); try { ok = await ev(READY); } catch { /* navigating */ } }
