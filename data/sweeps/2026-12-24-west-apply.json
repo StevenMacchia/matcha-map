@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-24",
+  "metros": [
+    "los-angeles",
+    "riverside",
+    "bay-area",
+    "phoenix",
+    "other"
+  ],
+  "checked": [
+    "kettltea",
+    "drinkmasmatcha",
+    "rumalatte",
+    "moochaamatcha",
+    "totonoeru_cha",
+    "yamari.matcha",
+    "ilymatchacart",
+    "ovvi_cafe",
+    "graciematcha",
+    "unlabeled.coffee",
+    "clovercoffeeca",
+    "chacha.maimai",
+    "jamsjofficial",
+    "themckinleyclub",
+    "maymaysmatcha_",
+    "era.matcha_",
+    "yummytummyslc",
+    "lokicoffeeco",
+    "newheartcoffee",
+    "bozemanmatcha",
+    "studio8matcha",
+    "matchahouseaz",
+    "yumis.coffee",
+    "offshore.tea",
+    "yallaamatcha",
+    "sundaysocial.matcha",
+    "benefitbrewcoffee",
+    "matchabyabdi",
+    "valecoffeecart",
+    "promises_coffee_cart"
+  ],
+  "roster": [
+    {
+      "handle": "kettltea",
+      "name": "Kettl",
+      "kind": "brand",
+      "city": "Los Angeles",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "quote": "The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "channels": {
+        "venue_page": [
+          "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+          "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles"
+        ]
+      },
+      "notes": "Two ticketed Los Feliz matcha classes; each product page lists its dates as variants."
+    },
+    {
+      "handle": "drinkmasmatcha",
+      "name": "Drink Mas Matcha",
+      "kind": "brand",
+      "city": "Yorba Linda",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://drinkmasmatcha.com/location",
+      "quote": "Yorba Linda Farmers Market Hours: Every Saturday 9am-1pm Address: 5091 Mountain View Ave, Yorba Linda, CA 92886",
+      "channels": {
+        "ownsite": "https://drinkmasmatcha.com",
+        "venue_page": "https://drinkmasmatcha.com/location"
+      },
+      "notes": "Weekly market stand; the page prints a standing schedule, no dates."
+    },
+    {
+      "handle": "rumalatte",
+      "name": "Ruma Latte",
+      "kind": "brand",
+      "city": "Tustin",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://rumalatte.com",
+      "quote": "OLD TOWN TUSTIN FARMERS MARKET SATURDAYS 9AM - 1PM 245 El Camino Real, Tustin, CA 92780",
+      "channels": {
+        "ownsite": "https://rumalatte.com"
+      },
+      "notes": "The site links this Instagram account (its TikTok is ruma.latte). Weekly stands in Tustin and Santa Ana. Same brand as the placeholder ruma-latte."
+    },
+    {
+      "handle": "moochaamatcha",
+      "name": "Moocha Matcha",
+      "kind": "brand",
+      "city": "Los Angeles",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://moochamatcha.com",
+      "channels": {
+        "ownsite": "https://moochamatcha.com"
+      },
+      "notes": "The site links this Instagram account; Westwood pop-ups were reported by the Daily Bruin."
+    },
+    {
+      "handle": "totonoeru_cha",
+      "name": "Totonoeru-cha",
+      "kind": "brand",
+      "city": "Los Angeles",
+      "state": "CA",
+      "how_found": "hand",
+      "found_from": "https://laist.com/news/food/is-hojicha-the-next-matcha-los-angeles",
+      "channels": {},
+      "notes": "Linked in the LAist article: Little Tokyo Farmers Market every other week, pop-ups announced on Instagram."
+    },
+    {
+      "handle": "yamari.matcha",
+      "name": "Yamari Matcha",
+      "kind": "brand",
+      "city": "Los Angeles",
+      "state": "CA",
+      "how_found": "hand",
+      "found_from": "https://laist.com/news/food/is-hojicha-the-next-matcha-los-angeles",
+      "channels": {},
+      "notes": "Linked in the same LAist article (hojicha soft serve)."
+    },
+    {
+      "handle": "ilymatchacart",
+      "name": "ILY Matcha",
+      "kind": "brand",
+      "city": "Orange County",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://ilymatcha.com",
+      "channels": {
+        "ownsite": "https://ilymatcha.com"
+      },
+      "notes": "Matcha cart, Orange County and Inland Empire; catering, no public dates."
+    },
+    {
+      "handle": "ovvi_cafe",
+      "name": "OVVI",
+      "kind": "brand",
+      "city": "Orange County",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://www.ovviverse.com/events",
+      "quote": "Check @ovvi_cafe for our next stop.",
+      "channels": {
+        "ownsite": "https://www.ovviverse.com",
+        "venue_page": "https://www.ovviverse.com/events"
+      },
+      "notes": "Pop-up coffee and matcha bar, Orange County and Los Angeles; the page lists dated stops with addresses (only past ones on 2026-12-24)."
+    },
+    {
+      "handle": "graciematcha",
+      "name": "Gracie Matcha",
+      "kind": "brand",
+      "city": "Los Angeles",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://graciematcha.com",
+      "quote": "A mobile matcha pop-up meets a high-fidelity",
+      "channels": {
+        "ownsite": "https://graciematcha.com"
+      },
+      "notes": "Pop-up; the site shows no dates."
+    },
+    {
+      "handle": "unlabeled.coffee",
+      "name": "Unlabeled Coffee and Matcha",
+      "kind": "brand",
+      "city": "Riverside",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://rough-ideas.com/",
+      "channels": {
+        "ownsite": "https://rough-ideas.com/"
+      },
+      "notes": "Riverside pop-up and catering cart; the site gives no dates."
+    },
+    {
+      "handle": "clovercoffeeca",
+      "name": "Clover Coffee Club",
+      "kind": "brand",
+      "city": "Corona",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://www.clovercoffeeclub.com/",
+      "quote": "bringing specialty coffee and matcha to pop-ups, markets, and events across the heart of the inland empire",
+      "channels": {
+        "ownsite": "https://www.clovercoffeeclub.com/"
+      },
+      "notes": "Every Sunday at the Tyler Galleria Farmer's Market, Riverside; other stops on Instagram."
+    },
+    {
+      "handle": "chacha.maimai",
+      "name": "cafe chacha maimai (WADO Lab)",
+      "kind": "brand",
+      "city": "Santa Clara",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://wadolab.com/pages/inquiries",
+      "quote": "From private tea tastings to pop-up matcha cafes, we design a unique Japanese experience tailored to your needs.",
+      "channels": {
+        "ownsite": "https://wadolab.com",
+        "venue_page": "https://wadolab.com/pages/inquiries"
+      },
+      "notes": "Pop-up matcha cafe at Santa Clara Farmers' Market (weekly) and South Bay events; the page lists dated events."
+    },
+    {
+      "handle": "jamsjofficial",
+      "name": "Japanese American Museum of San Jose",
+      "kind": "host",
+      "city": "San Jose",
+      "state": "CA",
+      "how_found": "own site",
+      "found_from": "https://jamsj.org/upcoming-events",
+      "quote": "Artist Meet & Greet w/ Judi Oyama, ft. matcha pop-up w/ chacha maimai",
+      "channels": {
+        "venue_page": "https://jamsj.org/upcoming-events"
+      },
+      "notes": "Museum events page with dates, places and ICS; hosted a matcha pop-up on 2026-12-05."
+    },
+    {
+      "handle": "themckinleyclub",
+      "name": "The McKinley Club",
+      "kind": "host",
+      "city": "Phoenix",
+      "state": "AZ",
+      "how_found": "own site",
+      "found_from": "https://www.themckinleyclub.com/events/matcha-pop-up",
+      "quote": "Matcha Pop-Up Monday, September 14, 2026 10:00 AM 12:00 PM The McKinley Club 734 West Polk Street Phoenix, AZ, 85007",
+      "channels": {
+        "venue_page": "https://www.themckinleyclub.com/events"
+      },
+      "notes": "Hosted Studio 8 Matcha and Middle Child Matcha in 2026; dated events page with ICS links."
+    },
+    {
+      "handle": "maymaysmatcha_",
+      "name": "May May's Matcha",
+      "kind": "brand",
+      "city": "Las Vegas",
+      "state": "NV",
+      "how_found": "own site",
+      "found_from": "https://www.maymaysmatcha.com/",
+      "quote": "Instagram @maymaysmatcha_ to place your order and arrange payment.",
+      "channels": {
+        "ownsite": "https://www.maymaysmatcha.com/"
+      },
+      "notes": "Las Vegas mobile matcha bar for events and pop-ups; no public dates on the site."
+    },
+    {
+      "handle": "era.matcha_",
+      "name": "Era Matcha",
+      "kind": "brand",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "how_found": "hand",
+      "found_from": "https://www.sltrib.com/news/2026/12/23/salt-lake-city-matcha-pop-ups-like/",
+      "quote": "People walk past the tent for Era Matcha during the Provo Christmas Market and Tree Lighting Ceremony in Provo on Saturday, Dec. 5, 2026.",
+      "channels": {},
+      "notes": "Linked in the Salt Lake Tribune article. Same brand as the placeholder era-matcha."
+    },
+    {
+      "handle": "yummytummyslc",
+      "name": "Yummy Tummy",
+      "kind": "brand",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "how_found": "hand",
+      "found_from": "https://www.sltrib.com/news/2026/12/23/salt-lake-city-matcha-pop-ups-like/",
+      "quote": "Wrisky Fryer, the owner of Yummy Tummy, makes matcha at a pop-up event in West Valley City, on Thursday, Dec. 3, 2026.",
+      "channels": {},
+      "notes": "Linked in the Salt Lake Tribune article; co-hosted the Midvale matcha festival."
+    },
+    {
+      "handle": "lokicoffeeco",
+      "name": "Loki Coffee",
+      "kind": "host",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "how_found": "own site",
+      "found_from": "https://www.lokicoffeeco.com/events",
+      "channels": {
+        "venue_page": "https://www.lokicoffeeco.com/events"
+      },
+      "notes": "Shop with a dated pop-up calendar and ICS links; hosted a matcha takeover in October 2026."
+    },
+    {
+      "handle": "newheartcoffee",
+      "name": "New Heart Coffee",
+      "kind": "brand",
+      "city": "Boise",
+      "state": "ID",
+      "how_found": "own site",
+      "found_from": "https://www.newheartcoffee.com/matchabarcatering",
+      "quote": "Boise & Treasure Valley Mobile Matcha Bar",
+      "channels": {
+        "ownsite": "https://www.newheartcoffee.com"
+      },
+      "notes": "Mobile matcha bar, catering; no public dates."
+    },
+    {
+      "handle": "bozemanmatcha",
+      "name": "Bozeman Matcha",
+      "kind": "brand",
+      "city": "Bozeman",
+      "state": "MT",
+      "how_found": "own site",
+      "found_from": "https://www.bozemanmatcha.com/event-details/matcha-and-flower-essence",
+      "quote": "matcha and flower essence Sun, Nov 08 | Light House matcha and flower essence workshop",
+      "channels": {
+        "ownsite": "https://www.bozemanmatcha.com"
+      },
+      "notes": "Montana's first matcha pop-up on the roster; the home page lists its events with a page each. First event 2026-11-08, none upcoming on 2026-12-24."
+    }
+  ],
+  "candidates": [
+    {
+      "handle": "studio8matcha",
+      "found_from": "web search, 2026-12-24",
+      "notes": "Studio 8 Matcha, Phoenix; the host page names the brand, the handle came from a search result and is not proved by a page"
+    },
+    {
+      "handle": "matchahouseaz",
+      "found_from": "https://whatnow.com/phoenix/restaurants/matcha-house-to-open-in-downtown-phoenix-this-summer/",
+      "notes": "Matcha House, Phoenix; linked in the WhatNow article"
+    },
+    {
+      "handle": "yumis.coffee",
+      "found_from": "https://www.phoenixnewtimes.com/food-drink/japanese-coffee-shop-yumis-coffee-opens-in-phoenix-40609009/",
+      "notes": "Yumi's Coffee, Phoenix; named in a Phoenix New Times article"
+    },
+    {
+      "handle": "offshore.tea",
+      "found_from": "web search, 2026-12-24",
+      "notes": "Offshore Tea, Long Beach, Smorgasburg LA; handle from a search result only"
+    },
+    {
+      "handle": "yallaamatcha",
+      "found_from": "web search, 2026-12-24",
+      "notes": "Yalla Matcha, Folsom CA; MarketSpread vendor 280214, handle from a search result only"
+    },
+    {
+      "handle": "sundaysocial.matcha",
+      "found_from": "https://luma.com/m0mbowtv",
+      "notes": "Sunday Social, Garden Grove CA; named on a 2025 Luma event"
+    },
+    {
+      "handle": "benefitbrewcoffee",
+      "found_from": "https://benefitbrewcoffee.com/",
+      "notes": "Bozeman MT coffee cart; the home page does not print matcha"
+    },
+    {
+      "handle": "matchabyabdi",
+      "found_from": "https://popuptopopup.com/popupla/events/2445/matcha-by-abdi-pop-up/",
+      "notes": "Matcha by Abdi, Berkeley CA; launched 2026-12-04, handle printed on the page"
+    },
+    {
+      "handle": "valecoffeecart",
+      "found_from": "https://www.valecoffeecart.com/",
+      "notes": "Boise ID coffee cart, catering"
+    },
+    {
+      "handle": "promises_coffee_cart",
+      "found_from": "https://promisescoffee.com/",
+      "notes": "Boise ID coffee cart, catering"
+    }
+  ],
+  "events": [
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-02T10:00:00-08:00",
+      "end": "2027-01-02T11:30:00-08:00",
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "quote": "01/02 Sat 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "validated_by": "sweep",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-08T10:00:00-08:00",
+      "end": "2027-01-08T11:30:00-08:00",
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "quote": "01/08 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "validated_by": "sweep",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-10T10:00:00-08:00",
+      "end": "2027-01-10T11:30:00-08:00",
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "quote": "01/10 Sun 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "validated_by": "sweep",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-15T10:00:00-08:00",
+      "end": "2027-01-15T11:30:00-08:00",
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "quote": "01/15 Fri 10:00am ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "validated_by": "sweep",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: An Introduction to Matcha",
+      "start": "2027-01-16T13:30:00-08:00",
+      "end": "2027-01-16T15:00:00-08:00",
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+      "quote": "01/16 Sat 1:30pm ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "validated_by": "sweep",
+      "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha"
+    },
+    {
+      "brand": "Kettl",
+      "handle": "kettltea",
+      "title": "Class: Deconstructing the Matcha Latte",
+      "start": "2027-01-17T13:30:00-08:00",
+      "end": "2027-01-17T15:00:00-08:00",
+      "venue": "Kettl Los Feliz",
+      "address": "4677 Hollywood Blvd",
+      "city": "Los Angeles",
+      "state": "CA",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
+      "quote": "01/17 Sun 1:30pm ... The class will be held at 4677 Hollywood Blvd, Los Angeles, CA 90027",
+      "validated_by": "sweep",
+      "validated_from": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles"
+    }
+  ],
+  "holes": [
+    "Phoenix, Mesa, Scottsdale, Tempe: brands (Studio 8 Matcha, Middle Child Matcha, Matcha House) print dates only on Instagram; no readable page has an upcoming date.",
+    "Las Vegas: May May's Matcha and the other mobile bars print no public dates; only the Leev classes are on file.",
+    "Salt Lake City: Era Matcha and Yummy Tummy move between markets with no site; vendor lists for January markets were not found.",
+    "Idaho and Montana: Bozeman Matcha's own site is the only page that lists dated events, none upcoming; Boise carts are catering only; Missoula and Billings have no working pop-up brand (Sip 555 closed its downtown stand in September).",
+    "Los Angeles, Orange County and the Inland Empire: weekly stands (Drink Mas Matcha, Ruma Latte, Clover Coffee Club, Totonoeru-cha) print weekdays, not dates, so they cannot be published as events."
+  ]
+}
