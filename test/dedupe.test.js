@@ -135,3 +135,15 @@ test("a stored row with no place takes the venue handle a later read of the same
   assert.equal(events.length, 1);
   assert.equal(events[0].venue, "@commonragshouse");
 });
+
+test("a thinner re-read keeps the street, pin, end and price a fuller reading gave; a moved venue does not (Yu-Yubu, 2026-12-24)", () => {
+  const now = new Date("2026-12-24T12:00:00Z");
+  const full = { id: "581001de349c", brand: "Yu-Yubu", source_id: "allevents:yu-yubu", kind: "class", category: "matcha", source_url: "https://allevents.in/chicago/x/1", title: "Matcha Tasting with Chef KYu", start: "2027-01-02T10:00:00-06:00", end: "2027-01-02T11:00:00-06:00", tz: "America/Chicago", all_day: false, venue: "Yu-Yubu", address: "520 N Michigan Ave Suite 426", city: "Chicago", state: "IL", zip: "60611", lat: 41.891402, lng: -87.625522, geocode_source: "nominatim", approx: false, confidence: "confirmed", status: "upcoming", price: "$55", evidence: ["https://luma.com/rfap2tkw"], first_seen: now.toISOString(), last_seen: now.toISOString() };
+  const thin = { ...full, end: null, address: "", zip: null, lat: 41.837, lng: -87.6849, geocode_source: "none", approx: true, confidence: "unsure", price: null, evidence: ["https://allevents.in/chicago/x/1"] };
+  const kept = mergeEvents([full], [thin], { now }).events[0];
+  assert.deepEqual([kept.address, kept.lat, kept.approx, kept.confidence, kept.end, kept.price], [full.address, full.lat, false, "confirmed", full.end, "$55"]);
+  assert.deepEqual(kept.evidence, ["https://allevents.in/chicago/x/1", "https://luma.com/rfap2tkw"]);
+  const moved = mergeEvents([full], [{ ...thin, venue: "Another Room" }], { now }).events[0];
+  assert.equal(moved.lat, 41.837);
+  assert.ok(!moved.address);
+});

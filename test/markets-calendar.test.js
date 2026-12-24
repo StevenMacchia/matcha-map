@@ -40,3 +40,14 @@ test("a vendor roster paired with the page dates is not marked as finder-validat
   const r = vendorEvents(["Alma Matcha Bar"], [{ y: 2026, mo: 11, d: 28, time: null }], { name: "M", city: "Austin", state: "TX" }, "https://m.example/vendors");
   assert.equal(r[0].validation, undefined);
 });
+
+test("marketspread: a vendor is a linked profile, never a product tile (Uma Matcha at A Merry Midtown Market, read 2026-12-24)", () => {
+  const tile = (id, slug, name) => `<div class="me-prod__cell"><a class="card card-link" href="/vendor/202500/uma-matcha/products/${id}/${slug}/"><div class="card-body"><h3 class="h6 card-title text-truncate">${name}</h3><p class="h6 card-subtitle"><span class="d-block">Uma Matcha</span></p><p>No price</p></div></a></div>`;
+  const html = `<html><body><h1>A Merry Midtown Market</h1><p>Market open Sat, Dec 19, 2026 11am-4pm</p><ul>
+    <li><a class="me-vrow" href="/vendor/202500/uma-matcha/"><img alt=""><span class="me-vrow__text"><strong>Uma Matcha</strong><span>Beverages</span></span></a></li>
+    <li><a class="me-vrow" href="/vendor/119491/355-coffee/"><span class="me-vrow__text"><strong>+355 Coffee</strong><span>Beverages</span></span></a></li></ul>
+    <a class="mp-vendor" href="/vendor/202500/uma-matcha/"><span class="mp-vendor__body"><span class="mp-vendor__name">Uma Matcha</span><span class="mp-vendor__meta">Beverages</span></span></a>
+    ${tile(267099, "og-classic-matcha-latte", "OG Matcha Latte")}${tile(267103, "ube-cream-cap-matcha", "Ube Cloud Matcha")}${tile(266040, "strawberry-cap-matcha", "Strawberry Cloud Matcha")}</body></html>`;
+  const p = readMarketPage(html, "https://marketspread.com/market/24615/a-merry-midtown-market/events/93503/", { city: "Tampa", state: "FL" }, new Date("2026-12-11T12:00:00Z"));
+  assert.deepEqual(p.vendors, ["Uma Matcha"]);
+});

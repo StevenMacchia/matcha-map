@@ -303,13 +303,27 @@ export function marketDates(lines, now = new Date()) {
 
 const brandDay = (brand, day) => `${String(brand).toLowerCase().replace(/[^a-z0-9]+/g, "")}|${day}`;
 
+// MarketSpread (2026-12-24): a market day lists its vendors as links to their profiles (/vendor/<id>/<slug>/) and, further down, product tiles
+// (/vendor/<id>/<slug>/products/<id>/...). Read as lines, five tiles of Uma Matcha ("Ube Cloud Matcha") became five vendors. A vendor there
+// is a linked profile, never a product card. -> the matcha-named profiles, one name per vendor id.
+export function marketspreadVendors(html) {
+  const out = new Map();
+  for (const m of String(html).matchAll(/<a\b[^>]*href="(?:https:\/\/marketspread\.com)?\/vendor\/(\d+)\/[^"\/]*\/?"[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const n = /<strong[^>]*>([\s\S]*?)<\/strong>|class="mp-vendor__name"[^>]*>([\s\S]*?)<\/span>/i.exec(m[2]);
+    const name = n && decode(String(n[1] || n[2]).replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+    if (name && hasMatcha(name) && !out.has(m[1])) out.set(m[1], name);
+  }
+  return [...out.values()];
+}
+const isMarketspread = (url) => /^https:\/\/(?:www\.)?marketspread\.com\//i.test(String(url));
+
 // One market page -> {vendors, dates, lds}. Pure.
 export function readMarketPage(html, url, market, now = new Date()) {
   const lines = htmlToLines(html);
   const cal = calendarCards(lines, now);
   // A calendar page (a list of event cards) pairs a matcha title only with the dates inside its own card: its roster and page-wide dates are not
   // used (every other event's date on the page would otherwise be given to the matcha vendor).
-  return { vendors: cal.isCalendar ? [] : rosterVendors(lines), dates: cal.isCalendar ? [] : marketDates(lines, now), cards: cal.cards, events: ldEvents(html).map((ld) => ldToRaw(ld, url, { cityHint: { city: market.city, state: market.state } })).filter(Boolean) };
+  return { vendors: isMarketspread(url) ? marketspreadVendors(html) : cal.isCalendar ? [] : rosterVendors(lines), dates: cal.isCalendar ? [] : marketDates(lines, now), cards: cal.cards, events: ldEvents(html).map((ld) => ldToRaw(ld, url, { cityHint: { city: market.city, state: market.state } })).filter(Boolean) };
 }
 
 // ---- host-venue calendars: a district, landlord or market page that lists event cards ("EVENT / title / blurb / Friday, November 27th / Learn More") -----

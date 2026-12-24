@@ -130,6 +130,16 @@ function carryRich(merged, prev, c) {
   merged.source_text = c.source_text || prev.source_text || null; // the words of the reading that printed the date, kept when a re-read has none
   merged.posts = Object.fromEntries(["instagram", "tiktok", "other"].map((k) => [k, c.posts?.[k] || prev.posts?.[k] || null]));
   merged.links = Object.fromEntries(["website", "instagram", "tiktok"].map((k) => [k, c.links?.[k] || prev.links?.[k] || null]));
+  // A thinner re-read (an AllEvents city page names the room and no street) never blanks the street, the pin, the end or the price a fuller
+  // reading gave the same event (Yu-Yubu, 2026-12-24: its pin went to the middle of Chicago).
+  const same = (k) => String(c[k] || "").toLowerCase().trim() === String(prev[k] || "").toLowerCase().trim();
+  if (!c.address && prev.address && prev.approx === false && same("venue") && same("city") && same("state")) {
+    for (const k of ["address", "zip", "lat", "lng", "geocode_source", "approx"]) merged[k] = prev[k];
+    if (CONF.indexOf(prev.confidence) > CONF.indexOf(c.confidence)) merged.confidence = prev.confidence;
+    merged.evidence = [...new Set([...(c.evidence || []), ...(prev.evidence || [])])];
+  }
+  if (!c.end && prev.end && !c.all_day && c.start === prev.start) merged.end = prev.end;
+  for (const k of ["price", "description"]) merged[k] = c[k] || prev[k] || null;
 }
 
 // Events found through MATO or another event site (source_id mato:<slug>, luma:<slug> ...) stay only while their title, description, venue or brand has a matcha word.
