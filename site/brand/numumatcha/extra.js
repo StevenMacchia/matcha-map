@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"numumatcha","upcoming":[],"drinks":[{"slug":"onigiri","name":"onigiri","art":null}],"price":{"min":18,"max":18,"text":"$18"},"story":"Matcha Pop-Up NEW TRAILER HOURS COMING SOON! @boca.farmers.market Sundays 9am-1pm 3701 FAU Boulevard, Boca Raton, FL"});
+mmBrandExtra({"v":1,"brand":"numumatcha","upcoming":[],"drinks":[{"slug":"onigiri","name":"onigiri","art":null}],"price":{"min":18,"max":18,"text":"$18"},"story":"Mobile Matcha Café 📍 Trailer: 22313 Boca Rio Rd, Boca Raton 📍 Sunday Pop-Up: @boca.farmers.market 9am–1pm"});

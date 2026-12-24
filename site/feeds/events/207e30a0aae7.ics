@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kyoto Coast Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:207e30a0aae7@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20270116T173000Z
+DTEND:20270116T193000Z
+SUMMARY:Shore & Sage Wellness Market
+LOCATION:Kyoto Coast Matcha\, 2360 India St\, San Diego\, CA
+DESCRIPTION:Shore & Sage Wellness Market at Kyoto Coast Matcha in San Diego
+ \, Sat Jan 16. Free — set times\, lineup and venue info on DoSD.\nMore: 
+ https://matchamap.app/e/207e30a0aae7/
+URL:https://matchamap.app/e/207e30a0aae7/
+GEO:32.729086;-117.170919
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

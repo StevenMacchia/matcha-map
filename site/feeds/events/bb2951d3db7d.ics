@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Capricorn Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bb2951d3db7d@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20261226T160000Z
+DTEND:20261226T200000Z
+SUMMARY:Capricorn Cafe pop-up at Indy Clover
+LOCATION:Indy Clover\, 1941 Preston Rd Ste 1008\, Plano\, TX
+DESCRIPTION:Pop-up Menu for this Saturday 12/26\nMenu: classic matcha latte
+ \, earl grey matcha\, birthday cake matcha\, horchata matcha\nMore: https:
+ //matchamap.app/e/bb2951d3db7d/
+URL:https://matchamap.app/e/bb2951d3db7d/
+GEO:33.025073;-96.797465
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

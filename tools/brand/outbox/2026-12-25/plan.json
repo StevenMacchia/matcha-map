@@ -1,0 +1,652 @@
+{
+  "date": "2026-12-25",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in Seattle",
+      "tag": "Today",
+      "date": "2026-12-25",
+      "city": "Seattle",
+      "state": "WA",
+      "region": null,
+      "link": "https://matchamap.app/city/wa/seattle/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaseattle",
+        "#seattlefood",
+        "#greentea",
+        "#popupshop"
+      ],
+      "caption": "Today in Seattle: Saintcha Matcha; Miro Tea.\n\nMore matcha in Seattle: https://matchamap.app/city/wa/seattle/\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #greentea #popupshop\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "c:WA/seattle",
+        "rows": [
+          {
+            "id": "a110771eb8cd",
+            "brand": "Saintcha Matcha",
+            "kind": "popup",
+            "sub": "12 pm to 4 pm",
+            "drinks": [
+              "cake"
+            ]
+          },
+          {
+            "id": "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+            "brand": "Miro Tea",
+            "kind": "cafe",
+            "sub": "Seattle, WA",
+            "drinks": [
+              "Matcha Soda",
+              "Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Seattle",
+        "title": "Today in Seattle",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Saintcha Matcha",
+          "Miro Tea"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-seattle",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-25/01-story-location-seattle.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Seattle",
+      "tag": "Today",
+      "date": "2026-12-25",
+      "city": "Seattle",
+      "state": "WA",
+      "region": null,
+      "link": "https://matchamap.app/city/wa/seattle/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaseattle",
+        "#seattlefood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Today in Seattle. Saintcha Matcha (@saintcha.co) is popping up at 1010 NE 66th St, Seattle, WA, today, Friday, December 25, 12 pm to 4 pm.\n\nOn the menu: cake.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Seattle on the map: https://matchamap.app/city/wa/seattle/\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [
+        "saintcha.co"
+      ],
+      "brands": [
+        "saintcha.co"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "c:WA/seattle",
+        "rows": [
+          {
+            "id": "a110771eb8cd",
+            "brand": "Saintcha Matcha",
+            "kind": "popup",
+            "sub": "12 pm to 4 pm",
+            "drinks": [
+              "cake"
+            ]
+          },
+          {
+            "id": "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+            "brand": "Miro Tea",
+            "kind": "cafe",
+            "sub": "Seattle, WA",
+            "drinks": [
+              "Matcha Soda",
+              "Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Seattle",
+        "title": "Today in Seattle",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Saintcha Matcha",
+          "Miro Tea"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "a110771eb8cd",
+          "brand": "Saintcha Matcha",
+          "handle": "saintcha.co",
+          "venue": "",
+          "venueHandle": null,
+          "address": "1010 NE 66th St",
+          "city": "Seattle",
+          "state": "WA",
+          "day": "2026-12-25",
+          "time": "12 pm to 4 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "cake",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "cake"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-seattle",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-25/02-story-today-seattle.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "09:00",
+      "title": "Miro Tea",
+      "tag": "New on the map",
+      "date": "2026-12-25",
+      "city": "Seattle",
+      "state": "WA",
+      "region": null,
+      "link": "https://matchamap.app/city/wa/seattle/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaseattle",
+        "#seattlefood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "New on the map: Miro Tea (@mirotea) in Seattle, WA. 5405 Ballard Ave NW.\n\nMatcha on the menu: Matcha Soda, Matcha Latte, Ginger Matcha, Organic Matcha.\n\nFind it and more matcha spots in Seattle: https://matchamap.app/city/wa/seattle/\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "mirotea"
+      ],
+      "brands": [
+        "mirotea"
+      ],
+      "shopId": "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+      "group": {
+        "key": "c:WA/seattle",
+        "rows": [
+          {
+            "id": "a110771eb8cd",
+            "brand": "Saintcha Matcha",
+            "kind": "popup",
+            "sub": "12 pm to 4 pm",
+            "drinks": [
+              "cake"
+            ]
+          },
+          {
+            "id": "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+            "brand": "Miro Tea",
+            "kind": "cafe",
+            "sub": "Seattle, WA",
+            "drinks": [
+              "Matcha Soda",
+              "Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Seattle",
+        "title": "Today in Seattle",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Saintcha Matcha",
+          "Miro Tea"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+        "name": "Miro Tea",
+        "handle": "mirotea",
+        "city": "Seattle",
+        "state": "WA",
+        "address": "5405 Ballard Ave NW",
+        "drinks": [
+          "Matcha Soda",
+          "Matcha Latte",
+          "Ginger Matcha",
+          "Organic Matcha"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha Soda",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Ginger Matcha",
+              "plain": false
+            },
+            {
+              "name": "Organic Matcha",
+              "plain": false
+            },
+            {
+              "name": "Ceremonial Homare",
+              "plain": false
+            }
+          ],
+          "more": 1
+        },
+        "tier": "serves",
+        "seen": "2026-11-23"
+      },
+      "n": "03",
+      "name": "03-story-shop-miro-tea",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-25/03-story-shop-miro-tea.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "The Alley Cedar Park",
+      "tag": "Featured shop",
+      "date": "2026-12-25",
+      "city": "Leander",
+      "state": "TX",
+      "region": null,
+      "link": "https://matchamap.app/city/tx/leander/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchaleander",
+        "#leanderfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "Featured: The Alley Cedar Park (@thealleycedarpark) in Leander, TX. 1468 E Whitestone Blvd #400.\n\nWhat they pour: Matcha Brown Sugar Boba Milk, Matcha Creme Brûlée Croffle, Matcha Mochi Milk, Duo Matcha Latte, Mango Matcha Latte, and 4 more.\n\nFind it and more matcha spots in Leander: https://matchamap.app/city/tx/leander/\n\n#matcha #matchapopup #matchamap #matchaleander #leanderfood #weekendplans #matchadrinks\n",
+      "user_tags": [
+        {
+          "username": "thealleycedarpark",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "thealleycedarpark"
+      ],
+      "brands": [
+        "thealleycedarpark"
+      ],
+      "shopId": "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "TX/leander",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce",
+        "name": "The Alley Cedar Park",
+        "handle": "thealleycedarpark",
+        "city": "Leander",
+        "state": "TX",
+        "address": "1468 E Whitestone Blvd #400",
+        "drinks": [
+          "Matcha Brown Sugar Boba Milk",
+          "Matcha Creme Brûlée Croffle",
+          "Matcha Mochi Milk",
+          "Duo Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha Brown Sugar Boba Milk",
+              "plain": false
+            },
+            {
+              "name": "Matcha Creme Brûlée Croffle",
+              "plain": false
+            },
+            {
+              "name": "Matcha Mochi Milk",
+              "plain": false
+            },
+            {
+              "name": "Duo Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Mango Matcha Latte",
+              "plain": false
+            }
+          ],
+          "more": 4
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "04",
+      "name": "04-feed-featured-shop-the-alley-cedar-park",
+      "style": "garden",
+      "image_url": "https://matchamap.app/social/2026-12-25/04-feed-featured-shop-the-alley-cedar-park.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in Massachusetts",
+      "tag": "New on the map",
+      "date": "2026-12-25",
+      "city": "Randolph Town",
+      "state": "MA",
+      "region": null,
+      "link": "https://matchamap.app/city/ma/randolph-town/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matcharandolphtown",
+        "#randolphtownfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New in Massachusetts: Gotcha Fusion.\n\nMore matcha in Massachusetts: https://matchamap.app/city/ma/randolph-town/\n\n#matcha #matchapopup #matchamap #matcharandolphtown #randolphtownfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:MA",
+        "rows": [
+          {
+            "id": "brand:web-gotcha-fusion-ma-randolph-324-north-main-stree-c0cec8",
+            "brand": "Gotcha Fusion",
+            "kind": "cafe",
+            "sub": "Randolph Town, MA",
+            "drinks": [
+              "Matcha Latte",
+              "Strawberry Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Massachusetts",
+        "title": "New in Massachusetts",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Gotcha Fusion"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "05",
+      "name": "05-story-location-massachusetts",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-25/05-story-location-massachusetts.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Gotcha Fusion",
+      "tag": "New on the map",
+      "date": "2026-12-25",
+      "city": "Randolph Town",
+      "state": "MA",
+      "region": null,
+      "link": "https://matchamap.app/city/ma/randolph-town/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matcharandolphtown",
+        "#randolphtownfood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "New on the map: Gotcha Fusion (@gotchafusion) in Randolph Town, MA. 324 North Main Street.\n\nMatcha on the menu: Matcha Latte, Strawberry Matcha Latte, Matcha Latte with Ice Cream, Brown Sugar Matcha Latte.\n\nFind it and more matcha spots in Randolph Town: https://matchamap.app/city/ma/randolph-town/\n\n#matcha #matchapopup #matchamap #matcharandolphtown #randolphtownfood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [
+        "gotchafusion"
+      ],
+      "brands": [
+        "gotchafusion"
+      ],
+      "shopId": "brand:web-gotcha-fusion-ma-randolph-324-north-main-stree-c0cec8",
+      "group": {
+        "key": "s:MA",
+        "rows": [
+          {
+            "id": "brand:web-gotcha-fusion-ma-randolph-324-north-main-stree-c0cec8",
+            "brand": "Gotcha Fusion",
+            "kind": "cafe",
+            "sub": "Randolph Town, MA",
+            "drinks": [
+              "Matcha Latte",
+              "Strawberry Matcha Latte"
+            ]
+          }
+        ],
+        "place": "Massachusetts",
+        "title": "New in Massachusetts",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Gotcha Fusion"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-gotcha-fusion-ma-randolph-324-north-main-stree-c0cec8",
+        "name": "Gotcha Fusion",
+        "handle": "gotchafusion",
+        "city": "Randolph Town",
+        "state": "MA",
+        "address": "324 North Main Street",
+        "drinks": [
+          "Matcha Latte",
+          "Strawberry Matcha Latte",
+          "Matcha Latte with Ice Cream",
+          "Brown Sugar Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Strawberry Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte with Ice Cream",
+              "plain": false
+            },
+            {
+              "name": "Brown Sugar Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Matcha Milk Slush",
+              "plain": false
+            }
+          ],
+          "more": 4
+        },
+        "tier": "serves",
+        "seen": "2026-11-25"
+      },
+      "n": "06",
+      "name": "06-story-shop-gotcha-fusion",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-25/06-story-shop-gotcha-fusion.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "weekend",
+      "time": "13:00",
+      "title": "This weekend in Chicago",
+      "tag": "This weekend",
+      "date": "2026-12-25",
+      "city": "Chicago",
+      "state": "IL",
+      "region": null,
+      "link": "https://matchamap.app/city/il/chicago/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchachicago",
+        "#chicagofood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "This weekend in Chicago: 2 matcha pop-ups.\n\nMatcha Moo Tea (@matchamootea), Sunday 10 am to 6 pm, Royal Palms Shuffleboard Club\nBut First, Matcha, Saturday 10 am to 12 pm, Drip and Culture\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Chicago on the map: https://matchamap.app/city/il/chicago/\n\n#matcha #matchapopup #matchamap #matchachicago #chicagofood #matchalatte #matchalover\n",
+      "user_tags": [
+        {
+          "username": "matchamootea",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "matchamootea"
+      ],
+      "brands": [
+        "matchamootea",
+        "butfirstmatcha"
+      ],
+      "shopId": null,
+      "group": null,
+      "role": null,
+      "why": "weekend roundup",
+      "metro": null,
+      "events": [
+        {
+          "id": "e01d27321b8f",
+          "brand": "Matcha Moo Tea",
+          "handle": "matchamootea",
+          "venue": "Royal Palms Shuffleboard Club",
+          "venueHandle": null,
+          "address": "1750 N. Milwaukee Ave",
+          "city": "Chicago",
+          "state": "IL",
+          "day": "2026-12-06",
+          "time": "10 am to 6 pm",
+          "pour": null,
+          "menu": [
+            "kombucha",
+            "lemon"
+          ],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "4c04237bd40b",
+          "brand": "But First, Matcha",
+          "handle": null,
+          "venue": "Drip and Culture",
+          "venueHandle": null,
+          "address": "",
+          "city": "Chicago",
+          "state": "IL",
+          "day": "2026-12-26",
+          "time": "10 am to 12 pm",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "07",
+      "name": "07-feed-weekend-chicago",
+      "style": "sticker",
+      "image_url": "https://matchamap.app/social/2026-12-25/07-feed-weekend-chicago.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "butfirstmatcha",
+      "funkytownmatcha",
+      "gotchafusion",
+      "matchamootea",
+      "mirotea",
+      "saintcha.co",
+      "thealleycedarpark"
+    ],
+    "shops": [
+      "brand:web-gotcha-fusion-ma-randolph-324-north-main-stree-c0cec8",
+      "brand:web-miro-tea-wa-seattle-5405-ballard-ave-nw-fe8e92",
+      "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "garden",
+        "sticker"
+      ],
+      "story": [
+        "frost",
+        "comic"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-the-alley-cedar-park-tx-cedar-park-1468-e-whit-87a2ce",
+      "metro": "TX/leander",
+      "city": null
+    }
+  }
+}

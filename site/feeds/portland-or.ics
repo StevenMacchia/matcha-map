@@ -7,33 +7,15 @@ X-WR-CALNAME:Matcha Map: Portland\, OR
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:bd9b5a78da25@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
-DTSTART:20261224T110000Z
-DTEND:20261224T130000Z
-SUMMARY:Tea Loft pop-up at Tea Loft
-LOCATION:Tea Loft\, 4214 N Mississippi Ave\, Portland\, OR
-DESCRIPTION:12 Days of Christmas at Tea Loft\nMenu: tea loft\, shop local s
- ip slow matcha\, vanilla cloud\, earl grey matcha\, black sesame cloud mat
- cha\, brown sugar boba brulee\, the gift of tea loft\nDetails not confirme
- d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
- e/bd9b5a78da25/
-URL:https://matchamap.app/e/bd9b5a78da25/
-GEO:45.554150;-122.675364
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:a2371bfb846a@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261227T180000Z
 DTEND:20261228T020000Z
 SUMMARY:Glimpse Matcha pop-up
 LOCATION:433 NW 10th Ave\, Portland\, OR
 DESCRIPTION:Matcha Maxxing 2.0 is happening this Sunday\nMenu: matcha fligh
- t\nMore: https://matchamap.app/e/a2371bfb846a/
+ t\nPrice: $24\nMore: https://matchamap.app/e/a2371bfb846a/
 URL:https://matchamap.app/e/a2371bfb846a/
 GEO:45.526323;-122.681431
 STATUS:CONFIRMED
@@ -41,8 +23,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8596036981a8@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261223T184022Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261231T180000Z
 DTEND:20270101T020000Z
 SUMMARY:Glimpse Matcha pop-up
@@ -55,38 +37,8 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:c273131c4bd8@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261220T054902Z
-DTSTART:20270104T075900Z
-DTEND:20270104T095900Z
-SUMMARY:Barkandbrew Matcha pop-up
-LOCATION:Portland\, OR
-DESCRIPTION:can't believe we're turning one one whole year of serving you!!
- \nMenu: ceremonial\nPrice: free\nDetails not confirmed yet. Check the bran
- d's post before you go.\nMore: https://matchamap.app/e/c273131c4bd8/
-URL:https://matchamap.app/e/c273131c4bd8/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:ff3b72eccfe1@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261220T054902Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
-SUMMARY:Barkandbrew Matcha pop-up
-LOCATION:Portland\, OR
-DESCRIPTION:can't believe we're turning one one whole year of serving you!!
- \nMenu: ceremonial\nPrice: free\nDetails not confirmed yet. Check the bran
- d's post before you go.\nMore: https://matchamap.app/e/ff3b72eccfe1/
-URL:https://matchamap.app/e/ff3b72eccfe1/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:3dd6471069cd@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
+DTSTAMP:20261224T183850Z
 LAST-MODIFIED:20261214T094902Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
@@ -103,7 +55,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:003d67aea39d@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
+DTSTAMP:20261224T183850Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531

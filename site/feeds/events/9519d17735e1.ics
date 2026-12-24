@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Littlefoot Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9519d17735e1@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T125731Z
+DTSTART:20261226T160000Z
+DTEND:20261226T190000Z
+SUMMARY:Littlefoot Matcha pop-up at West of May
+LOCATION:West of May\, 1033 Burke St\, Winston-Salem\, NC
+DESCRIPTION:Littlefoot Matcha pop-up at West of May. 12/26 winston salem\, 
+ nc pop up @ west of may saturday\, december 26th 11-2pm west of may 1033 b
+ urke st\, winston salem\nMore: https://matchamap.app/e/9519d17735e1/
+URL:https://matchamap.app/e/9519d17735e1/
+GEO:36.094893;-80.257683
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

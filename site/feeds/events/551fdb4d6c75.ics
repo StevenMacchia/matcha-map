@@ -8,19 +8,21 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:551fdb4d6c75@matchamap-cu7.pages.dev
-DTSTAMP:20261224T122331Z
-LAST-MODIFIED:20261224T064903Z
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
 DTSTART:20261226T150000Z
 DTEND:20261226T210000Z
-SUMMARY:Caribe & Co. pop-up at SoWa Christmas Market
+SUMMARY:Caribe & Co. pop-up cafe at SoWa Christmas Market
 LOCATION:SoWa Christmas Market\, 550 Harrison Ave\, Boston\, MA
-DESCRIPTION:This is our LAST WEEKEND at the sowaboston Christmas market!\nM
- enu: kremas matcha\, chocolate rum cream\, cold brew\nDetails not confirme
- d yet. Check the brand's post before you go.\nMore: https://matchamap.app/
- e/551fdb4d6c75/
+DESCRIPTION:A Caribbean-inspired pop-up cafe inside the SoWa Christmas Mark
+ et\, serving cornmeal porridge matcha lattes and a carrot punch that can b
+ e made with matcha all holiday season.\nMenu: kremas matcha\, chocolate ru
+ m cream\, cold brew\, cornmeal porridge matcha latte\, carrot punch matcha
+  (cold brew or matcha\nLikely\, not fully confirmed.\nMore: https://matcha
+ map.app/e/551fdb4d6c75/
 URL:https://matchamap.app/e/551fdb4d6c75/
 GEO:42.341119;-71.066017
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

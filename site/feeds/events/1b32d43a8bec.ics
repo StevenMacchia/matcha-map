@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:333Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1b32d43a8bec@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T183850Z
+DTSTART:20270101T170000Z
+DTEND:20270101T230000Z
+SUMMARY:333Matcha end of year pop-up at commonragshouse
+LOCATION:Dallas\, TX
+DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/1b32d43a8be
+ c/
+URL:https://matchamap.app/e/1b32d43a8bec/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

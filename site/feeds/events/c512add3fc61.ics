@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hawaii’s First Luxury Mobile Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c512add3fc61@matchamap-cu7.pages.dev
+DTSTAMP:20261224T183850Z
+LAST-MODIFIED:20261224T124902Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Hawaii’s First Luxury Mobile Matcha Bar pop-up at KAEN.KET
+LOCATION:Honolulu\, HI
+DESCRIPTION:somehow\, we’re still here.\nDetails not confirmed yet. Check
+  the brand's post before you go.\nMore: https://matchamap.app/e/c512add3fc
+ 61/
+URL:https://matchamap.app/e/c512add3fc61/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
