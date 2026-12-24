@@ -132,3 +132,54 @@ test("discover reads the home page and the events page it links, honours robots.
   assert.ok(none.stats.skipped);
   assert.ok(NAMES.includes("ownsites") && SITES.find((s) => s.name === "ownsites").plan, "registered, with a plan for --plan");
 });
+
+test("a brand site's own calendar JSON: each stop with its printed start, end and place; cancelled, private, placeless and far entries left out (Hami Cafe, 2026-12-24)", async () => {
+  const hami = { id: "hami-cafe", brand: "Hami Cafe", kind: "popup", home_city: "Nashville", home_state: "TN", website: "https://thehamicafe.com", instagram: "thehamicafe", active: true, calendar_url: "https://thehamicafe.com/.netlify/functions/calendar-events" };
+  const at = (d, h) => ({ dateTime: `${d}T${h}:00:00-06:00`, timeZone: "America/Chicago" });
+  const json = JSON.stringify({ events: [
+    { id: "a", summary: "Midnight Lady x Hami", location: "1205 Linden Ave, Nashville, TN 37212, USA", start: at("2026-12-26", "08"), end: at("2026-12-26", "16") },
+    { id: "b", summary: "The Gulch", location: "601 9th Ave S, Nashville, TN 37203", start: at("2026-12-28", "07"), end: at("2026-12-28", "16") },
+    { id: "c", summary: "Germantown", location: "Modera Germantown, 1420 Adams St, Nashville, TN 37208, USA", start: { dateTime: "2027-01-01T13:00:00Z" }, end: { dateTime: "2027-01-01T22:00:00Z" } },
+    { id: "d", summary: "Private event", location: "1 Main St, Nashville, TN 37203", start: at("2026-12-29", "07") },
+    { id: "e", summary: "The Gulch", location: "601 9th Ave S, Nashville, TN 37203", start: at("2027-03-22", "07") },
+    { id: "f", summary: "Somewhere", start: at("2026-12-30", "07") },
+    { id: "g", summary: "The Gulch", status: "cancelled", location: "601 9th Ave S, Nashville, TN 37203", start: at("2026-12-31", "07") },
+  ] });
+  const now = new Date("2026-12-24T12:00:00Z");
+  const items = own.readCalendarJson(json, hami, hami.calendar_url, now);
+  assert.deepEqual(items.map((i) => [i.hints.title, i.hints.venue, i.hints.address, i.hints.start, i.hints.end]), [
+    ["Midnight Lady x Hami", "1205 Linden Ave", "1205 Linden Ave", "2026-12-26T08:00:00-06:00", "2026-12-26T16:00:00-06:00"],
+    ["Hami Cafe at The Gulch", "The Gulch", "601 9th Ave S", "2026-12-28T07:00:00-06:00", "2026-12-28T16:00:00-06:00"],
+    ["Hami Cafe at Germantown", "Modera Germantown", "1420 Adams St", "2027-01-01T07:00:00-06:00", "2027-01-01T16:00:00-06:00"],
+  ]);
+  assert.deepEqual(own.readCalendarJson("<html>", hami, hami.calendar_url, now), []);
+  // only an address on the brand's own host, and only when robots.txt allows the path
+  assert.equal(own.calendarUrl({ ...hami, calendar_url: "https://calendar.google.com/x.json" }, "thehamicafe.com"), null);
+  const run = async (robots) => {
+    const asked = [];
+    const fetcher = { get: async (u) => { asked.push(u); return /robots/.test(u) ? { ok: true, status: 200, text: robots } : u === hami.calendar_url ? { ok: true, status: 200, text: json } : { ok: true, status: 200, text: "<p>hami</p>" }; } };
+    const out = await own.discover({ fetcher, sources: [hami], watchlist: [], now, stateFile: tmpState() });
+    return { n: out.items.length, asked: asked.includes(hami.calendar_url) };
+  };
+  assert.deepEqual(await run("User-agent: *\nAllow: /\n"), { n: 3, asked: true });
+  assert.deepEqual(await run("User-agent: *\nDisallow: /.netlify/\n"), { n: 0, asked: false });
+});
+
+test("discover writes a weekly stand on the brand's own page to the series file, once, and never on a dry run", async () => {
+  const ruma = { id: "ruma-latte", brand: "Ruma Latte", kind: "popup", home_city: "Tustin", home_state: "CA", website: "https://rumalatte.com/", instagram: "rumalatte", active: true };
+  const html = "<h1>Premium Matcha</h1><h2>Upcoming Events</h2><p>OLD TOWN TUSTIN FARMERS MARKET</p><p>SATURDAYS 9AM - 1PM</p><p>245 El Camino Real, Tustin, CA 92780</p>";
+  const fetcher = { get: async (u) => (/robots/.test(u) ? { ok: true, status: 200, text: "User-agent: *\nAllow: /\n" } : { ok: true, status: 200, text: html }) };
+  const stateFile = tmpState(), seriesFile = path.join(path.dirname(stateFile), "series.json");
+  fs.writeFileSync(seriesFile, JSON.stringify({ series: [] }));
+  const run = (o) => own.discover({ fetcher, sources: [ruma], watchlist: [], now: new Date("2026-12-24T15:00:00Z"), stateFile, seriesFile, minAgeHours: 0, ...o });
+  const dry = await run({ persist: false });
+  assert.equal(dry.weekly.length, 1);
+  assert.equal(dry.items.length, 0, "no date is printed, so no event");
+  assert.equal(own.readSeries(seriesFile).length, 0);
+  await run();
+  const [row] = own.readSeries(seriesFile);
+  assert.deepEqual([row.id, row.weekdays, row.start_time, row.venue, row.address, row.city], ["ruma-latte-old-town-tustin-farmers-market-sat", [6], "09:00", "Old Town Tustin Farmers Market", "245 El Camino Real", "Tustin"]);
+  assert.deepEqual(row.menu, ["matcha"], "the page says matcha, the brand does not");
+  assert.equal((await run()).weekly.length, 0);
+  assert.equal(own.readSeries(seriesFile).length, 1);
+});

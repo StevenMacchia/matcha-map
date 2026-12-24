@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as R from "../ingest/lib/roster.js";
-import { runCheck, runApply, applyLine, guardFetcher, saveRoster } from "../ingest/roster.js";
+import { runCheck, runApply, applyLine, guardFetcher, saveRoster, weeklySeries } from "../ingest/roster.js";
 import { STEP_NAMES, COMMIT_PATHS, childEnv } from "../ingest/daily.js";
 import { classify, stateKind, linesUnion } from "../tools/sync-checkout.js";
 
@@ -454,4 +454,18 @@ test("placeholders, --apply: a proved row merges its placeholder; a proposal key
     assert.equal(again.summary.unchanged, true);
     assert.ok(!JSON.parse(fs.readFileSync("data/roster.json", "utf8")).accounts.some((r) => r.handle === "mazay-ka-matcha"));
   } finally { sb.done(); }
+});
+
+test("weeklySeries: an apply event with a weekly rule and no date is a series row, read from the quote, on the brand's own page only", () => {
+  const roster = { accounts: [{ handle: "drinkmasmatcha", platform: "instagram", name: "Drink Mas Matcha", channels: { ownsite: { type: "ownsite", url: "https://drinkmasmatcha.com" } } }] };
+  const ev = { brand: "Drink Mas Matcha", handle: "drinkmasmatcha", weekly: { weekdays: ["sat"], hours: "9am-1pm" }, venue: "Yorba Linda Farmers Market", address: "5091 Mountain View Ave", city: "Yorba Linda", state: "CA", source_url: "https://drinkmasmatcha.com/location", quote: "Yorba Linda Farmers Market Hours: Every Saturday 9am-1pm Address: 5091 Mountain View Ave, Yorba Linda, CA 92886" };
+  const of = (o) => weeklySeries({ ...ev, ...o }, { roster, now: NOW });
+  const { row } = of({});
+  assert.deepEqual([row.id, row.weekdays, row.start_time, row.end_time, row.confirmed, row.validated_from], ["drinkmasmatcha-yorba-linda-farmers-market-sat", [6], "09:00", "13:00", "2026-12-05", "https://drinkmasmatcha.com/location"]);
+  assert.match(of({ weekly: { weekdays: ["sun"] } }).why, /other weekdays/);
+  assert.match(of({ quote: "Every Saturday 9am-1pm" }).why, /does not name the place/);
+  assert.match(of({ quote: "Yorba Linda Farmers Market" }).why, /every-week rule/);
+  // Mō Matcha and Mori: a round-up or a creator's post says the weekday, not the brand's page
+  assert.match(of({ source_url: "https://dfw-roundup.test/matcha" }).why, /brand's own page/);
+  assert.match(of({ source_url: "https://www.tiktok.com/@x/video/1" }).why, /brand's own/);
 });

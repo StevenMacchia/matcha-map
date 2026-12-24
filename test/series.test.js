@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { occurrences, limitOf, ruleText, seriesCandidates, seriesItemsOf, endedOccurrences, detectSeries } from "../ingest/lib/series.js";
+import { occurrences, limitOf, ruleText, seriesCandidates, seriesItemsOf, endedOccurrences, detectSeries, weeklyRule, standsOnPage, seriesRow, mergeStands, recheckSeries } from "../ingest/lib/series.js";
 import { toCandidate } from "../ingest/lib/review.js";
 import { clean } from "../ingest/lib/write.js";
 
@@ -104,4 +104,80 @@ test("the Matcha + Meetup networking series is never kept", () => {
   const e = { id: "m1", brand: "Cafe of the Day", source_id: "eventbrite:x", title: "Matcha + Meetup: Boise (Giving Back Edition)", state: "ID", description: "networking", venue: "", menu: [] };
   assert.equal(keepEvent(e), false);
   assert.equal(keepEvent({ ...e, id: "m2", title: "Whisk Co matcha pop-up", brand: "Whisk Co", source_id: "whisk" }), true);
+});
+
+// ---- weekly stands printed on a brand's own page (the bridge, 2026-12-24) ---------------------------------------------------------------
+const drink = { id: "drinkmasmatcha", brand: "Drink Mas Matcha", kind: "popup", home_city: "Yorba Linda", home_state: "CA" };
+const pick = (x) => [x.weekdays.join(","), x.start_time, x.end_time, x.venue, x.address, x.city, x.state];
+
+test("weeklyRule: a rule that holds every week, with its hours; the nth of a month, every other, seasons, runs of days and closures are not one", () => {
+  const r = (t, o) => { const x = weeklyRule(t, o); return x && [x.weekdays.join(","), x.start_time, x.end_time]; };
+  assert.deepEqual(r("Hours: Every Saturday 9am-1pm"), ["6", "09:00", "13:00"]);
+  assert.deepEqual(r("When: every Sunday at 8:30 am - 1 pm"), ["0", "08:30", "13:00"]);
+  assert.deepEqual(r("FRIDAYS 6PM TO 10PM"), ["5", "18:00", "22:00"]);
+  assert.deepEqual(r("Saturdays 9am to 1pm at Mar Vista Farmers Market"), ["6", "09:00", "13:00"]);
+  assert.deepEqual(r("Thursdays 4 to 7pm, 540 St Albans Dr"), ["4", "16:00", "19:00"]);
+  assert.deepEqual(r("Every Sunday, Smorgasburg"), ["0", null, null]);
+  assert.deepEqual(r("Saturdays & Sundays 10am-2pm"), ["0,6", "10:00", "14:00"]);
+  assert.equal(r("Sunday - Texas Farmers' Market at Mueller 2006 Philomena St, Austin, TX 78723"), null);
+  assert.deepEqual(r("Sunday - Texas Farmers' Market at Mueller 2006 Philomena St, Austin, TX 78723", { listed: true }), ["0", null, null]);
+  for (const t of ["3RD THURSDAYS 5PM TO 8:30PM MAY-SEPT", "Every other Saturday 9am-1pm", "First Sunday of the month", "Monday - Friday 10am - 4pm", "Mondays to Fridays 8am-3pm", "Closed Mondays", "Saturdays 9am-1pm May - September",
+    "Saturdays - Bell/Barton Creek Farmers Markets | Sundays - Mueller Farmers Market", "Pick them up at our booth on Saturday.", "Sat Dec 19, 9am-1pm",
+    // Mori Matcha, a creator's post: the schedule changes
+    "You can find Mori at the new 1 Hotel on Rainey on Mondays, but make sure to check their IG for their pop-up schedule."]) assert.equal(weeklyRule(t, { listed: true }), null, t);
+});
+
+test("standsOnPage: the rule with its own venue and street (Drink Mas, Ruma Latte, Clover Coffee, Central Matcha)", () => {
+  assert.deepEqual(standsOnPage(["Find Us", "Yorba Linda Farmers Market", "Hours: Every Saturday 9am-1pm", "Address: 5091 Mountain View Ave, Yorba Linda, CA 92886", "Pre-Order & Pick Up"], drink).map(pick),
+    [["6", "09:00", "13:00", "Yorba Linda Farmers Market", "5091 Mountain View Ave", "Yorba Linda", "CA"]]);
+  const ruma = ["OLD TOWN TUSTIN FARMERS MARKET", "SATURDAYS 9AM - 1PM", "245 El Camino Real, Tustin, CA 92780", "FRIDAY NIGHT MUNCHIES", "FRIDAYS 6PM TO 10PM", "1301 S Bristol St, Santa Ana, CA 92704", "TUSTIN SUNSET MARKET", "3RD THURSDAYS 5PM TO 8:30PM MAY-SEPT", "245 El Camino Real, Tustin, CA 92780"];
+  assert.deepEqual(standsOnPage(ruma, { id: "ruma-latte", brand: "Ruma Latte" }, { inBlock: true }).map(pick), [
+    ["6", "09:00", "13:00", "Old Town Tustin Farmers Market", "245 El Camino Real", "Tustin", "CA"],
+    ["5", "18:00", "22:00", "Friday Night Munchies", "1301 S Bristol St", "Santa Ana", "CA"]]);
+  assert.deepEqual(standsOnPage(["Come say hi and grab a cup!", "Tyler Galleria Farmer’s Market", "When: every Sunday at 8:30 am - 1 pm", "Where: Galleria at Tyler (Tyler Mall) parking lot located next to Barnes & Noble", "Location : Galleria at Tyler, 3485 Tyler St, Riverside, CA 92503"], { id: "clover", brand: "Clover Coffee Club" }).map(pick),
+    [["0", "08:30", "13:00", "Tyler Galleria Farmer’s Market", "3485 Tyler St", "Riverside", "CA"]]);
+  // Central Matcha: Sundays are one place; Saturdays name two with no hours (they alternate), so neither is written.
+  assert.deepEqual(standsOnPage(["Saturday - Barton Creek Farmers Market 2901 S Capital of Texas Hwy, Austin, TX 78746", "Saturday - Texas Farmers' Market at Bell 200 S Bell Blvd, Cedar Park, TX 78613", "Sunday - Texas Farmers' Market at Mueller 2006 Philomena St, Austin, TX 78723"], { id: "central-matcha", brand: "Central Matcha", home_city: "Austin", home_state: "TX" }, { inBlock: true }).map(pick),
+    [["0", null, null, "Texas Farmers' Market at Mueller", "2006 Philomena St", "Austin", "TX"]]);
+  const la = { id: "x", brand: "X", home_city: "Los Angeles", home_state: "CA" };
+  assert.deepEqual(standsOnPage(["Saturdays 9am to 1pm at Mar Vista Farmers Market"], la, { inBlock: true }).map(pick), [["6", "09:00", "13:00", "Mar Vista Farmers Market", "", "Los Angeles", "CA"]]);
+  assert.deepEqual(standsOnPage(["Every Sunday, Smorgasburg"], la, { inBlock: true }).map(pick), [["0", null, null, "Smorgasburg", "", "Los Angeles", "CA"]]);
+  assert.deepEqual(standsOnPage(["Thursdays 4 to 7pm, 540 St Albans Dr"], { id: "l", brand: "Littlefoot", home_city: "Raleigh", home_state: "NC" }, { inBlock: true }).map(pick), [["4", "16:00", "19:00", "", "540 St Albans Dr", "Raleigh", "NC"]]);
+});
+
+test("standsOnPage: a shop's own hours, a rule with no place, and a class are not stands", () => {
+  const shop = { id: "s", brand: "Shop", kind: "cafe", home_city: "Raleigh", home_state: "NC" };
+  assert.deepEqual(standsOnPage(["Visit", "Saturdays 9am-5pm", "234 Fayetteville St, Raleigh, NC 27601"], shop), []);
+  assert.deepEqual(standsOnPage(["Saturdays 9am-5pm", "234 Fayetteville St, Raleigh, NC 27601"], drink), [], "outside an events block the venue must name a kind of place");
+  assert.deepEqual(standsOnPage(["Every Saturday 9am-1pm", "Order online"], drink, { inBlock: true }), []);
+  assert.deepEqual(standsOnPage(["Matcha Making Class", "Every Saturday 9am-1pm", "1 Main St, Austin, TX 78701"], drink, { inBlock: true }), []);
+  // Oohmami: the market's page prints its Sundays but does not name the brand; the row needs the brand's own page (roster.js weeklySeries).
+});
+
+test("a stand becomes a series row that expands to held dates, is confirmed again while the page prints it, and stops when it does not", async () => {
+  const now = new Date("2026-12-24T18:00:00Z");
+  const LINES = ["Yorba Linda Farmers Market", "Hours: Every Saturday 9am-1pm", "Address: 5091 Mountain View Ave, Yorba Linda, CA 92886"];
+  const [stand] = standsOnPage(LINES, drink);
+  const row = seriesRow(stand, drink, "https://drinkmasmatcha.com/location#top", now);
+  assert.equal(row.id, "drinkmasmatcha-yorba-linda-farmers-market-sat");
+  assert.deepEqual([row.confidence, row.confirmed, row.validated_from, row.tz, row.extend], ["likely", "2026-12-24", "https://drinkmasmatcha.com/location", "America/Los_Angeles", true]);
+  assert.deepEqual(occurrences(row, "2026-12-24"), ["2026-12-26", "2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30"]);
+  assert.deepEqual(occurrences({ ...row, weekdays: [5] }, "2026-12-24"), ["2027-01-08", "2027-01-15", "2027-01-22", "2027-01-29"], "never Christmas or New Year's Day");
+  // The publish gate is unchanged: a projected date is held.
+  assert.ok(seriesItemsOf(row, now, {}).every((i) => i.hold && i.start.endsWith("T09:00") && i.end.endsWith("T13:00")));
+  const list = [];
+  assert.equal(mergeStands(list, [row], {}).added.length, 1);
+  assert.deepEqual(mergeStands(list, [{ ...row }], {}), { added: [], confirmed: [] }, "the same day again changes nothing");
+  const later = seriesRow(stand, drink, "https://drinkmasmatcha.com/location", new Date("2027-01-03T18:00:00Z"));
+  assert.deepEqual(mergeStands(list, [later], {}).confirmed, [row.id]);
+  assert.equal(list.length, 1);
+  assert.deepEqual(mergeStands([{ ...row, active: false }], [later], {}), { added: [], confirmed: [] }, "a row a person ended stays ended");
+  assert.deepEqual(mergeStands([], [row], { "brand:Drink Mas Matcha": { drop: true } }).added, []);
+  // recheck
+  const page = (lines) => ({ get: async () => ({ ok: true, text: lines.map((l) => `<p>${l}</p>`).join("") }) });
+  await recheckSeries(list, page(LINES), new Date("2027-01-10T18:00:00Z"));
+  assert.equal(list[0].confirmed, "2027-01-10");
+  await recheckSeries(list, page(["Hours: Every Sunday 9am-1pm", LINES[2]]), new Date("2027-01-20T18:00:00Z"));
+  assert.equal(list[0].confirmed, "2027-01-10", "the line is gone: not confirmed");
+  assert.equal(limitOf(list[0], "2027-02-08"), null, "and 28 days later it makes no dates");
 });

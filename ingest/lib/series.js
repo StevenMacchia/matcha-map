@@ -6,6 +6,10 @@ import { promote, normStart } from "./review.js";
 import { eventId } from "./write.js";
 import { brunchy, PSEUDO_ID } from "./quality.js";
 import { HOLD, isValidated } from "./validate.js";
+import { STATES, tzFor } from "./tz.js";
+import { findTime } from "./extract.js";
+import { htmlToLines } from "./html.js";
+import { notPopup } from "./quality.js";
 
 export const SERIES_PATH = "data/series.json";
 export const HORIZON_DAYS = 42;      // six weeks ahead by default
@@ -58,6 +62,8 @@ export function occurrences(s, today) {
   if (!limit) return [];
   const out = [];
   for (let d = s.from && s.from > today ? s.from : today; d <= limit; d = addDays(d, 1)) {
+    // A row the page reader wrote (auto) says nothing about holidays: no date is made for Christmas or New Year's Day.
+    if (s.auto && /-(?:12-25|01-01)$/.test(d)) continue;
     if (s.weekdays.includes(weekdayOf(d)) && !(s.skip || []).includes(d)) out.push(d);
   }
   return out;
@@ -166,7 +172,9 @@ export async function recheckSeries(list, fetcher, now = new Date()) {
     if (!s.recheck || s.active === false) continue;
     try {
       const r = await fetcher.get(s.recheck.url);
-      if (r.ok && new RegExp(s.recheck.pattern, "i").test(r.text)) { s.confirmed = localToday(now, s.tz); log.push(`${s.id}: confirmed`); }
+      // An auto row is read again the way it was found: the same weekday at the same place, not a pattern in the markup.
+      const shows = () => (s.recheck.weekly ? standsOnPage(htmlToLines(r.text), { id: s.source_id, brand: s.brand, home_city: s.city, home_state: s.state }).some((x) => sameStand(s, x)) : new RegExp(s.recheck.pattern, "i").test(r.text));
+      if (r.ok && shows()) { s.confirmed = localToday(now, s.tz); log.push(`${s.id}: confirmed`); }
       else log.push(`${s.id}: page ${r.ok ? "no longer shows the rule" : "not readable"} (confirmed ${s.confirmed})`);
     } catch (e) { log.push(`${s.id}: ${e.message}`); }
   }
@@ -174,7 +182,149 @@ export async function recheckSeries(list, fetcher, now = new Date()) {
 }
 
 export function writeSeries(list, path = SERIES_PATH) {
-  fs.writeFileSync(path, JSON.stringify({ about: "Recurring pop-ups. Rules in docs/SERIES.md; ingest expands them into dated events flagged with `series`.", series: list }, null, 2) + "\n");
+  fs.writeFileSync(path, JSON.stringify({ about: "Recurring pop-ups. Rules in docs/SERIES.md; ingest expands them into dated events flagged with `series`.", series: list }, null, 1) + "\n");
+}
+
+// ---- places printed on a page ---------------------------------------------------------------------------------------------------------
+// "Modera Germantown, 1420 Adams St, Nashville, TN 37208" -> {venue, address, city, state, zip}, or null when the text prints no street
+// with its city and state. The street needs no suffix here ("245 El Camino Real, Tustin, CA 92780"): the city and state prove it.
+const FULL_ADDR = /(?<![\d:.$])(\d{1,5}\s+(?!(?:am|pm|a\.m|p\.m|to|at|and|oz|\d+)\b)[A-Za-z0-9][^,|;•]{2,60}?),\s*(?:((?:Suite|Ste|Unit|Bldg|Floor|#)[^,]{1,14}),\s*)?([A-Z][A-Za-z.' -]{2,30}),\s*([A-Z]{2})\b(?:\s+(\d{5}))?/;
+export function placeLine(text) {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  const m = FULL_ADDR.exec(t);
+  if (!m || !STATES.includes(m[4])) return null;
+  const venue = t.slice(0, m.index).replace(/^\s*(?:location|address|where|place|venue)\s*:?\s*/i, "").replace(/[\s,:@|–—-]+$/, "").trim();
+  return { venue: venue || null, address: [m[1], m[2]].filter(Boolean).join(" "), city: m[3].trim(), state: m[4], zip: m[5] || null };
+}
+
+// ---- weekly stands printed on a brand's own page (docs/LANES.md E1) --------------------------------------------------------------------
+// "Hours: Every Saturday 9am-1pm" under "Yorba Linda Farmers Market" with its street is a series, not an event: no date is printed. The
+// bridge writes a row of data/series.json (auto: true); nothing here makes an event. Its dates go through the same expansion and the same
+// publish gate as a hand row: a projected date is held (HOLD.series) until a source prints that day.
+const WD_SHORT = "(?:sun|mon|tue(?:s)?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?)";
+const WD_PLURAL = "(?:sun|mon|tues|wednes|thurs|fri|satur)days";
+const WD_ANY = `${WD_SHORT}(?:days?)?\\b\\.?`;
+const WEEKLY = new RegExp(`(?:\\b(?:every|each)\\s+(?:single\\s+)?${WD_ANY}|\\bweekly\\s+(?:on\\s+)?${WD_ANY}|\\b${WD_PLURAL}\\b)(?:\\s*(?:,|&|\\+|and)\\s*(?:every\\s+)?${WD_ANY})*`, "gi");
+const LISTED = new RegExp(`^\\s*(${WD_SHORT}days?)\\s*[-\u2013\u2014:|]\\s*(?=[A-Z])`, "i"); // "Sunday - Texas Farmers' Market at Mueller 2006 Philomena St, ..."
+const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+// Not every week: the nth of a month, every other, a season, some of them, off for now; and store hours over a run of days.
+const NOT_WEEKLY = new RegExp(`\\b(?:1st|2nd|3rd|4th|5th|first|second|third|fourth|fifth|last)\\b[^.]{0,24}\\b${WD_ANY}|\\b(?:every other|alternat\\w+|bi-?weekly|biweekly|monthly|of (?:the|each|every) month|select|some|most|seasonal\\w*|winter|summer|spring|autumn|closed|paused|cancel+ed|ended|except|no longer|check (?:our|their|the|instagram|ig)\\b|used to)\\b|\\b${MONTH}\\b\\.?(?:\\s*\\d|\\s*(?:-|\u2013|\u2014|to|through)\\s*${MONTH}|\\s*$)|\\b${WD_SHORT}(?:day)?s?\\.?\\s*(?:-|\u2013|\u2014|to|through|thru)\\s*${WD_SHORT}(?:day)?s?\\b`, "i");
+const CLOCK = /\b\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.?|p\.m\.?)|\bnoon\b/i;
+const PLACE_WORD = /\b(?:markets?|marketplace|market hall|food hall|mall|galleria|plaza|park|square|garden|gardens|brewery|brewing|bakery|roasters|bookstore|books|studio|gallery|museum|library|hotel|church|swap meet|flea|night market|smorgasburg)\b/i;
+const HEADING_LINE = /^(?:find us|where to find us|locations?|visit(?: us)?|markets?|(?:upcoming |weekly )?(?:events?|pop[\s-]?ups?|schedule|markets?)|come (?:say hi|see us|find us)\b.*|catch us|hours|address|when|where|menu|home|about(?: us)?|contact(?: us)?|shop)\s*[:!]?$/i;
+const pad2 = (n) => String(n).padStart(2, "0");
+
+// weeklyRule("SATURDAYS 9AM - 1PM") -> {weekdays: [6], start_time: "09:00", end_time: "13:00", rest}, or null when the text prints no
+// every-week rule. rest is the text without the rule and the clock. Two rules in one line are one too many to pair with a place.
+// listed: also "Sunday - <place>" (a line of a markets list).
+export function weeklyRule(text, { listed = false } = {}) {
+  const t = String(text || "").replace(/\s+/g, " ").trim();
+  if (!t || t.length > 300 || NOT_WEEKLY.test(t)) return null;
+  let hits = [...t.matchAll(WEEKLY)].map((m) => m[0]);
+  if (!hits.length && listed) { const m = LISTED.exec(t); if (m) hits = [m[0]]; }
+  if (hits.length !== 1) return null;
+  const weekdays = [...new Set([...hits[0].matchAll(new RegExp(`\\b(${WD_SHORT})(?:days?)?\\b`, "gi"))].map((m) => WD3.indexOf(m[1].slice(0, 3).toLowerCase())))].filter((n) => n >= 0).sort((a, b) => a - b);
+  if (!weekdays.length || weekdays.length > 3) return null; // four days a week or more is a shop's hours
+  const outside = t.replace(hits[0], " ");
+  const clock = CLOCK.test(outside) ? findTime(outside) : null;
+  const hm = (x) => (x ? `${pad2(x.h)}:${pad2(x.mi)}` : null);
+  const rest = outside.replace(/\b(?:from\s+|at\s+)?\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.?|p\.m\.?)?\s*(?:-|\u2013|\u2014|to|until|till)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.?|p\.m\.?)/gi, " ").replace(/\b(?:from\s+|at\s+)?\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.?|p\.m\.?)/gi, " ")
+    .replace(/^\s*(?:hours|when|time|schedule)\s*:?/i, " ").replace(/\s+/g, " ").replace(/^[\s,:;|.@\u2013\u2014-]+|[\s,:;|\u2013\u2014-]+$/g, "").trim();
+  return { weekdays, start_time: clock ? hm(clock.start) : null, end_time: clock ? hm(clock.end) : null, rest };
+}
+
+// A street alone on a line ("540 St Albans Dr"), without a city.
+const STREET = /(?<![\d:.$])(\d{1,5}\s+(?:[NSEW]\.?\s+)?[A-Z][\w.' -]{1,40}\b(?:St|Street|Ave|Avenue|Blvd|Boulevard|Rd|Road|Dr|Drive|Ln|Lane|Way|Pkwy|Parkway|Hwy|Highway|Ct|Court|Pl|Place|Sq|Square))\b\.?(?=\s*(?:[,|)(]|$))/;
+const place1 = (l) => { const p = placeLine(l); if (p) return p; const m = STREET.exec(String(l || "")); return m ? { venue: String(l).slice(0, m.index).replace(/^\s*(?:location|address|where)\s*:?\s*/i, "").replace(/[\s,:@|-]+$/, "").trim() || null, address: m[1], city: null, state: null, zip: null } : null; };
+// "OLD TOWN TUSTIN FARMERS MARKET" -> "Old Town Tustin Farmers Market"; a name in mixed case is kept as printed.
+const venueName = (v) => { const s = String(v || "").replace(/^(?:at|@|the site of)\s+/i, "").replace(/\s+/g, " ").replace(/[\s,:|.\u2013\u2014-]+$/, "").trim(); return s === s.toUpperCase() && /\s/.test(s) ? s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : s; };
+const isName = (v) => !!v && v.length >= 3 && v.length <= 80 && /^[A-Z0-9@]/.test(v) && !HEADING_LINE.test(v) && !/[?!]$|https?:|\$\d/.test(v) && v.split(/\s+/).length <= 12;
+
+// The weekly stands a page prints: [{weekdays, start_time, end_time, venue, address, city, state, zip, quote}]. A stand needs its rule and
+// its place side by side on the page: on one line, or the venue on the line before and the street within three lines after (never past
+// another rule). inBlock: the lines stand under an events heading or on a find-us page; elsewhere the street with its city and a venue
+// that names a kind of place are both asked for, so a shop's own opening hours are not a stand.
+export function standsOnPage(lines, source = {}, { inBlock = false } = {}) {
+  const L = lines.map((l) => String(l).replace(/\s+/g, " ").trim());
+  const ruleAt = L.map((l) => weeklyRule(l, { listed: inBlock || !!placeLine(l) }));
+  // Another day's line: a rule, or a weekday with a clock or in the plural ("3RD THURSDAYS 5PM"). A name may hold a weekday ("FRIDAY NIGHT MUNCHIES").
+  const daysAt = (j) => !!ruleAt[j] || new RegExp(`\\b${WD_PLURAL}\\b`, "i").test(L[j] || "") || (CLOCK.test(L[j] || "") && new RegExp(`\\b${WD_ANY}`, "i").test(L[j]));
+  const out = [];
+  ruleAt.forEach((r, i) => {
+    if (!r) return;
+    let at = place1(r.rest), used = at ? L[i] : null, venue = at ? at.venue : isName(r.rest) && (/^(?:at|@)\s/i.test(r.rest) || PLACE_WORD.test(r.rest)) ? r.rest : null;
+    if (!venue && !at && /^(?:at|@)\s+[A-Z]/.test(r.rest) && isName(r.rest.replace(/^(?:at|@)\s+/, ""))) venue = r.rest;
+    const before = i > 0 && !daysAt(i - 1) ? L[i - 1] : "";
+    let nameLine = before;
+    if (!at && before && place1(before)) { // venue, street, rule
+      if (i + 1 < L.length && place1(L[i + 1]) && !daysAt(i + 1)) return; // a street on each side: which one is it?
+      at = place1(before); used = before; nameLine = i > 1 && !daysAt(i - 2) ? L[i - 2] : "";
+    }
+    for (let j = i + 1; !at && j <= i + 3 && j < L.length && !daysAt(j); j++) { at = place1(L[j]); if (at) used = L[j]; }
+    if (!venue && isName(nameLine) && !place1(nameLine)) venue = nameLine;
+    if (!venue && at?.venue) venue = at.venue;
+    venue = venueName(venue);
+    if (!isName(venue)) venue = "";
+    const city = at?.city || source.home_city || null, state = at?.state || source.home_state || null;
+    if (!city || !state) return;
+    if (inBlock ? !(at || PLACE_WORD.test(venue)) : !(at?.city && PLACE_WORD.test(venue))) return;
+    if (source.kind === "cafe" && !PLACE_WORD.test(venue)) return;
+    const quote = [...new Set([venue && nameLine && venueName(nameLine) === venue ? nameLine : "", L[i], used || ""])].filter(Boolean).join(" ");
+    if (notPopup({ title: `${venue} ${L[i]}`, description: "" })) return;
+    out.push({ weekdays: r.weekdays, start_time: r.start_time, end_time: r.end_time, venue, address: at?.address || "", city, state, zip: at?.zip || null, quote });
+  });
+  const uniq = out.filter((x, i) => out.findIndex((y) => standKey(y) === standKey(x)) === i);
+  // One day, two places and no hours to tell them apart ("Saturday - Barton Creek ...", "Saturday - ... at Bell": they alternate): neither.
+  const clash = (x) => uniq.some((y) => y !== x && y.weekdays.some((d) => x.weekdays.includes(d)) && (!x.start_time || !y.start_time));
+  // One street with four days or more is a shop.
+  const days = (a) => new Set(uniq.filter((x) => x.address === a).flatMap((x) => x.weekdays)).size;
+  return uniq.filter((x) => !clash(x) && !(x.address && days(x.address) >= 4));
+}
+
+const words = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'\u2019]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const dash = (s) => words(s).replace(/ /g, "-");
+const standKey = (x) => `${x.weekdays.join("")}|${words(x.address) || words(x.venue)}`;
+// Is this stand the series row? A shared weekday at the same street or venue.
+export function sameStand(row, stand) {
+  if (!stand.weekdays.some((d) => (row.weekdays || []).includes(d))) return false;
+  const a = words(row.address).split(" ").slice(0, 3).join(" "), b = words(stand.address).split(" ").slice(0, 3).join(" ");
+  const v = words(row.venue), w = words(stand.venue);
+  return (!!a && a === b) || (!!v && !!w && (v === w || v.includes(w) || w.includes(v)));
+}
+
+// One stand -> a row of data/series.json. pageUrl is the page that prints it.
+export function seriesRow(stand, source, pageUrl, now = new Date()) {
+  const tz = tzFor({ city: stand.city, state: stand.state }) || tzFor({ city: source.home_city, state: source.home_state }) || "America/New_York";
+  const today = localToday(now, tz), url = String(pageUrl).split("#")[0];
+  return {
+    id: `${dash(source.id).slice(0, 40)}-${dash(stand.venue || stand.address).slice(0, 40)}-${stand.weekdays.map((d) => WD3[d]).join("-")}`.replace(/-+/g, "-"),
+    brand: source.brand, source_id: source.id, handle: source.instagram || null,
+    title: `${source.brand} at ${stand.venue || stand.address}`, active: true, auto: true,
+    weekdays: stand.weekdays, start_time: stand.start_time, end_time: stand.end_time, tz,
+    from: null, until: null, skip: [], extend: true, horizon_days: HORIZON_DAYS, confirmed: today, confidence: "likely",
+    venue: stand.venue, address: stand.address, city: stand.city, state: stand.state, zip: stand.zip, lat: null, lng: null,
+    source_url: url, validated_from: url, evidence: [url],
+    menu: stand.menu || [],
+    rule_source: `the brand's own page prints "${stand.quote.slice(0, 200)}" (read ${today})`,
+    recheck: { url, weekly: true },
+  };
+}
+
+// Rows found today into the list (changed in place): a stand on file is confirmed again, a new one is added. A row a person ended
+// (active: false, ended) stays ended, and a row whose brand or id is dropped by hand is not added. -> {added: [row], confirmed: [id]}.
+export function mergeStands(list, rows, overrides = readOverrides()) {
+  const added = [], confirmed = [];
+  for (const r of rows) {
+    const hit = list.find((s) => s.id === r.id || ((s.source_id === r.source_id || slug(s.brand) === slug(r.brand)) && sameStand(s, r)));
+    if (hit) {
+      if (hit.active === false || hit.ended) continue;
+      if (!hit.confirmed || r.confirmed > hit.confirmed) { hit.confirmed = r.confirmed; confirmed.push(hit.id); }
+      continue;
+    }
+    if (seriesBlocked(r, overrides)) continue;
+    list.push(r); added.push(r);
+  }
+  return { added, confirmed };
 }
 
 export { normStart, eventId };

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { extract, parseAddress, findTime, splitPlace } from "../ingest/lib/extract.js";
+import { extract, parseAddress, findTime, splitPlace, findDates } from "../ingest/lib/extract.js";
 import { tzFor, zonedIso, isoLocal } from "../ingest/lib/tz.js";
 
 const source = { brand: "X Matcha", home_city: "Los Angeles", home_state: "CA", instagram: "xmatcha", tiktok: null };
@@ -374,4 +374,74 @@ test("a range with 'everyday' after its hours names each day; 'everyday' as an a
   assert.deepEqual(days(r), ["2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"]);
   assert.ok(r.every((x) => x.range === false && x.venue === "@commonragshouse"));
   assert.ok(ex("Dec 19-21 pop-up, your everyday matcha favorites, at @sunnybooks").every((x) => x.range === true));
+});
+
+test("a zero-padded numeric date is a date, and so is one with a weekday or a time after it; fractions stay out (Kettl's class page, 2026-12-24)", () => {
+  const ref = { y: 2026, mo: 12, d: 24 };
+  const days = (t) => findDates(t, ref).filter((g) => g.kind === "num").flatMap((g) => g.dates.map((d) => `${d.y}-${d.mo}-${d.d}`));
+  const place = " ... The class will be held at Kettl Los Feliz 4677 Hollywood Blvd, Los Angeles, CA 90027";
+  assert.deepEqual(days("01/02 Sat 10:00am" + place), ["2027-1-2"]);
+  assert.deepEqual(days("01/08 Fri 10:00am" + place), ["2027-1-8"]);
+  assert.deepEqual(days("01/08"), ["2027-1-8"]);
+  assert.deepEqual(days("1/2 Sat 10:00am"), ["2027-1-2"]);
+  assert.deepEqual(days("1/8 (Fri)"), ["2027-1-8"]);
+  assert.deepEqual(days("1/2 11:30"), ["2027-1-2"]);
+  for (const t of ["1/2 cup oat milk", "01/02 cup oat milk", "add 1/4 tsp matcha", "3/4 full", "1/2 sun-dried tomato", "1/2 and 1/2", "perfect matcha 4/5"]) assert.deepEqual(days(t), [], t);
+});
+
+test("ISO dates and timestamps are read as printed (Hami Cafe's calendar JSON, 2026-12-24)", () => {
+  const ref = { y: 2026, mo: 12, d: 24 };
+  const days = (t, o) => findDates(t, ref, o).flatMap((g) => g.dates.map((d) => `${d.y}-${d.mo}-${d.d}`));
+  const gulch = '"summary":"The Gulch","location":"601 9th Ave S, Nashville, TN 37203","start":{"dateTime":"2026-12-28T07:00:00-06:00"';
+  assert.deepEqual(days(gulch), ["2026-12-28"]);
+  assert.deepEqual(days("2027-01-16"), ["2027-1-16"]);
+  assert.deepEqual(days("2027-01-16 10:00"), ["2027-1-16"]);
+  // start and end of one entry are one event with both times, on the page's own clock
+  const s = { brand: "Hami Cafe", home_city: "Nashville", home_state: "TN" };
+  const evs = extract({ source_url: "https://thehamicafe.com/.netlify/functions/calendar-events", text: gulch + ',"timeZone":"America/Chicago"},"end":{"dateTime":"2026-12-28T16:00:00-06:00","timeZone":"America/Chicago"}}' }, { source: s, now: "2026-12-24T12:00:00Z" });
+  assert.equal(evs.length, 1);
+  assert.equal(evs[0].start, "2026-12-28T07:00:00-06:00");
+  assert.equal(evs[0].end, "2026-12-28T16:00:00-06:00");
+  assert.match(evs[0].address, /^601 9th Ave/);
+  assert.equal(evs[0].date_quote.slice(0, 25), "2026-12-28T07:00:00-06:00");
+  // a UTC stamp prints another zone's day: read only against a named zone
+  assert.deepEqual(days("2026-12-27T02:00:00Z"), []);
+  assert.deepEqual(days("2026-12-27T02:00:00Z", { tz: "America/Chicago" }), ["2026-12-26"]);
+  for (const t of ["2026-13-40", "2026-02-30", "https://x.com/2026-12-28/a", "IMG-2026-12-28.jpg", "2026-12-28.jpg", "Published 2026-12-28", '"updated_at":"2026-12-28T07:00:00-06:00"', "SKU 12026-12-281"]) assert.deepEqual(days(t), [], t);
+});
+
+test("a day the text prints as closed or excepted is never a pop-up day (review queue, 2026-12-24)", () => {
+  const ref = { y: 2026, mo: 12, d: 9 };
+  const days = (t) => [...new Set(findDates(t, ref).flatMap((g) => g.dates.map((d) => `${d.mo}/${d.d}`)))].join(" ");
+  // Newbery Street Coffee Roasters
+  assert.equal(days("Holiday Hours Notice 🎄 Dec 24 | OPEN *no salt bread Dec 25 | CLOSED Dec 26 | OPEN *no salt bread Dec 27 | OPEN *no salt bread Dec 31 | CLOSED Jan 1 | CLOSED ☕️ A little holiday note: On December 24, 26 & 27, we’ll be open for drinks only."), "12/24 12/26 12/27");
+  // The Orange Tabby
+  assert.equal(days("Wishing you all a Merry Christmas!🎄🎁 We will be closed on Christmas Eve & Christmas Day (Dec 24-25th)."), "");
+  // books, gifts, gatherings (picture text)
+  assert.equal(days("12/21 CLOSED EXTRA DAY TO Zi TUESDAY 12/22 SHOP BEFORE XMAS! WEDNESDAY 12/23 NAM-7PM THE MATCHA 73 THURSDAY 12/24 10AM-2PM METHOD POP UP! FRIDAY 12/25 CLOSED 74 SATURDAY 12/26 10AM-7PM KNEE BAR COFFEE POP UP!"), "12/22 12/23 12/24 12/26");
+  // More Than Matcha
+  assert.equal(days("We’ll be open all day, every day until December 27th (except for 12/25). Located at the Westfield Century City Mall’s holiday market"), "12/27");
+  // Matcha House
+  assert.equal(days("to make the incredibly difficult decision to close the cafe, starting december 25th, on christmas day."), "");
+  for (const [t, want] of [
+    ["open every day 10 to 6 except 12/25", ""], ["we are closing for good on Jan 5", ""], ["closed Christmas Day, open again after", ""],
+    ["Closed Dec 25 & Jan 1", ""], ["Dec 25 & Jan 1: closed", ""], ["we'll be closed Christmas Eve (12/24) and Christmas Day (12/25)", ""],
+    ["our pop-up location will be closed this weekend (12/11–12/13)", ""], ["No market on Saturday, December 26th!", ""],
+    ["Open 12/17 - 12/24 Closed 12/25 Open 12/26 - 12/29 Closed 12/31 - 1/1", "12/17 12/24 12/26 12/29"],
+    ["Dec. 25 · Christmas Day · Closed Dec. 31 · New Year’s Eve · 10 AM–5 PM", "12/31"],
+    ["Pop-up Dec 24 Closed Dec 25", "12/24"], ["Pop-up Dec 21-26, closed Dec 25", "12/21 12/22 12/23 12/24 12/26"],
+    // not a closed day
+    ["Runs until January 10 (closed Christmas Day)", "1/10"], ["Closing party Dec 20, 6pm at Hall", "12/20"], ["Dec 24 closing at 3pm", "12/24"],
+    ["We are closed Mondays. Pop-up Dec 20, 10am", "12/20"], ["The cafe is closed but catch us at the market Dec 20", "12/20"], ["Close to the park, Dec 20 11am-2pm", "12/20"],
+    ["Closed for the holidays, back Jan 5", "1/5"], ["Sat Dec 19, 11am-3pm at Maeve", "12/19"],
+  ]) assert.equal(days(t), want, t);
+  // through the extractor: the closed day is no event, its neighbours keep their own hours
+  const evs = ex("THURSDAY 12/24 10AM-2PM METHOD POP UP! FRIDAY 12/25 CLOSED SATURDAY 12/26 10AM-7PM KNEE BAR COFFEE POP UP!", { published_at: "2026-12-20T12:00:00Z" });
+  assert.deepEqual(evs.map((e) => [e.start.slice(5, 16), e.end.slice(5, 16)]), [["12-24T10:00", "12-24T14:00"], ["12-26T10:00", "12-26T19:00"]]);
+});
+
+test("a colon after the day is not a clock time: \"DECEMBER 19: 10AM-5PM\" is a date (captions on file, 2026-12-24)", () => {
+  const evs = ex("📍 WHERE: NC State Fairgrounds 📅 SATURDAY, DECEMBER 19: 10AM-5PM 📅 SUNDAY, DECEMBER 20: 10AM-3PM", { published_at: "2026-12-10T12:00:00Z" });
+  assert.deepEqual(evs.map((e) => [e.start.slice(5, 16), e.end.slice(5, 16)]), [["12-19T10:00", "12-19T17:00"], ["12-20T10:00", "12-20T15:00"]]);
+  assert.equal(findDates("we open in Dec 10:30am sharp", { y: 2026, mo: 12, d: 9 }).length, 0);
 });
