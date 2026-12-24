@@ -6,7 +6,7 @@ const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8,
 const MON = "(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const monthNum = (s) => MONTHS[s.slice(0, 4).toLowerCase() === "sept" ? "sept" : s.slice(0, 3).toLowerCase()];
-const NOT_TIME = "(?!\\s*(?::|am\\b|pm\\b|a\\.m|p\\.m))";
+const NOT_TIME = "(?!\\s*(?::\\d|am\\b|pm\\b|a\\.m|p\\.m))";
 const SEP = "(-|\\u2013|\\u2014|to|through|thru|&|and|\\+)";
 
 const RE_MD = new RegExp(`\\b${MON}\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME}(?:\\s*${SEP}\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b${NOT_TIME})?(?:,?\\s*(20\\d\\d)\\b)?`, "gi");

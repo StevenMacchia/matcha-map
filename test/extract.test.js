@@ -387,3 +387,9 @@ test("ISO dates and timestamps are read as printed (Hami Cafe's calendar JSON, 2
   assert.deepEqual(days("2026-12-27T02:00:00Z", { tz: "America/Chicago" }), ["2026-12-26"]);
   for (const t of ["2026-13-40", "2026-02-30", "https://x.com/2026-12-28/a", "IMG-2026-12-28.jpg", "2026-12-28.jpg", "Published 2026-12-28", '"updated_at":"2026-12-28T07:00:00-06:00"', "SKU 12026-12-281"]) assert.deepEqual(days(t), [], t);
 });
+
+test("a colon after the day is not a clock time: \"DECEMBER 19: 10AM-5PM\" is a date (captions on file, 2026-12-24)", () => {
+  const evs = ex("📍 WHERE: NC State Fairgrounds 📅 SATURDAY, DECEMBER 19: 10AM-5PM 📅 SUNDAY, DECEMBER 20: 10AM-3PM", { published_at: "2026-12-10T12:00:00Z" });
+  assert.deepEqual(evs.map((e) => [e.start.slice(5, 16), e.end.slice(5, 16)]), [["12-19T10:00", "12-19T17:00"], ["12-20T10:00", "12-20T15:00"]]);
+  assert.equal(findDates("we open in Dec 10:30am sharp", { y: 2026, mo: 12, d: 9 }).length, 0);
+});
