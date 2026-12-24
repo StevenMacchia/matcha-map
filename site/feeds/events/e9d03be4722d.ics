@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shōgun Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e9d03be4722d@matchamap-cu7.pages.dev
+DTSTAMP:20261224T122331Z
+LAST-MODIFIED:20261224T122331Z
+DTSTART:20261227T160000Z
+DTEND:20261227T190000Z
+SUMMARY:Shogun Matcha Pop-Up at Momoko Mart
+LOCATION:Chamblee\, GA
+DESCRIPTION:Shogun Matcha Pop-Up at Momoko Mart. The Shogun Matcha pop-up t
+ akes place at Momoko Mart on Sunday\, December 27\, from 11 AM to 2 PM.\nD
+ etails not confirmed yet. Check the brand's post before you go.\nMore: htt
+ ps://matchamap.app/e/e9d03be4722d/
+URL:https://matchamap.app/e/e9d03be4722d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

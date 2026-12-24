@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bea8a0ed3941@matchamap-cu7.pages.dev
+DTSTAMP:20261224T122331Z
+LAST-MODIFIED:20261224T014902Z
+DTSTART:20261226T161500Z
+DTEND:20261226T183000Z
+SUMMARY:Shut Up & Write!
+LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
+DESCRIPTION:Shut Up & Write! meets at Brooklyn Art Haus for brief introduct
+ ions\, an hour of quiet writing and time to chat afterward. Bring your own
+  writing tools. Writers of all experience levels are welcome.\nPrice: free
+ \nMore: https://matchamap.app/e/bea8a0ed3941/
+URL:https://matchamap.app/e/bea8a0ed3941/
+GEO:40.713391;-73.954964
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

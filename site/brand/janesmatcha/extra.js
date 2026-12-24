@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"janesmatcha","upcoming":[{"id":"7ef7d2f8547e","day":"Wednesday, Dec 23","time":"8 AM–3 PM","place":"Jersey City, NJ","url":"/e/7ef7d2f8547e/","map":"/?event=7ef7d2f8547e"}],"drinks":[],"price":null,"story":"🍵 tearoom + ceramics shop 📍 93 franklin street, jersey city ✨ tues - fri 7am-4pm 🍯 sat-sun 9am-5pm CLOSED MONDAYS"});
+mmBrandExtra({"v":1,"brand":"janesmatcha","upcoming":[],"drinks":[],"price":null,"story":"🍵 tearoom + ceramics shop 📍 93 franklin street, jersey city ✨ tues - fri 7am-4pm 🍯 sat-sun 9am-5pm CLOSED MONDAYS"});

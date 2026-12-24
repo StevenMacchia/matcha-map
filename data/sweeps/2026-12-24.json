@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-24",
+ "runs": [
+  {
+   "at": "2026-12-24 07:23 ET",
+   "file": "2026-12-24-apply.json",
+   "metros": [
+    "triangle",
+    "atlanta",
+    "washington",
+    "philadelphia",
+    "miami",
+    "phoenix"
+   ],
+   "checked": 17,
+   "newAccounts": 3,
+   "candidates": 5,
+   "written": 2,
+   "merged": 2,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "vibra.miami",
+     "matchaclub.az",
+     "flaskandflute"
+    ],
+    "updated": [
+     "azure.matcha",
+     "desertwestmarket"
+    ],
+    "checked": [
+     "vibra.miami",
+     "azure.matcha",
+     "desertwestmarket"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "vibra.miami",
+    "matchaclub.az",
+    "flaskandflute",
+    "matchamadness101",
+    "az_zentea"
+   ],
+   "events": [
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "title": "Littlefoot Matcha pop-up at West of May",
+     "start": "2026-12-26T11:00:00-05:00",
+     "end": "2026-12-26T14:00:00-05:00",
+     "venue": "West of May",
+     "address": "1033 Burke St",
+     "city": "Winston-Salem",
+     "state": "NC",
+     "source_url": "http://littlefootmatcha.com/pages/find-us",
+     "quote": "pop up @ west of may | saturday, december 26th 11-2pm | west of may | 1033 burke st, winston salem",
+     "validated_by": "sweep",
+     "validated_from": "http://littlefootmatcha.com/pages/find-us",
+     "id": "9519d17735e1",
+     "into": "db6525b42266",
+     "result": "merged",
+     "why": "note from http://littlefootmatcha.com/pages/find-us; filled handle",
+     "changed": true
+    },
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "title": "$5 matcha lattes & yard sale",
+     "start": "2026-12-26T10:00:00-05:00",
+     "end": "2026-12-26T14:00:00-05:00",
+     "venue": "Late Checkout Thrift",
+     "address": "1101 W Gate City Blvd",
+     "city": "Greensboro",
+     "state": "NC",
+     "source_url": "http://littlefootmatcha.com/pages/find-us",
+     "quote": "$5 matcha lattes & yard sale | saturday, december 26th 10-2pm | cafe @ late checkout | 1101 w gate city blvd, greensboro",
+     "validated_by": "sweep",
+     "validated_from": "http://littlefootmatcha.com/pages/find-us",
+     "id": "05a6494ce85a",
+     "into": "db6525b42266",
+     "result": "merged",
+     "why": "note from http://littlefootmatcha.com/pages/find-us; filled price, menu",
+     "changed": true
+    },
+    {
+     "brand": "Shōgun Matcha",
+     "handle": "shogunmatcha",
+     "title": "Shogun Matcha Pop-Up at Momoko Mart",
+     "start": "2026-12-27T11:00:00-05:00",
+     "end": "2026-12-27T14:00:00-05:00",
+     "venue": "Momoko Mart",
+     "address": "5389G New Peachtree Rd",
+     "city": "Chamblee",
+     "state": "GA",
+     "source_url": "https://ma.to/event/shogun-matcha-pop-up-27-dec-2026",
+     "quote": "The Shogun Matcha pop-up takes place at Momoko Mart on Sunday, December 27, from 11 AM to 2 PM.",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/shogun-matcha-pop-up-27-dec-2026",
+     "id": "e9d03be4722d",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Bearly Awake",
+     "handle": "bearlyawake_coffee",
+     "title": "Momoko Mart Pop-Up with Bearly Awake",
+     "start": "2027-01-03T11:00:00-05:00",
+     "end": "2027-01-03T15:30:00-05:00",
+     "venue": "ATL Chinatown Chamblee",
+     "address": "",
+     "city": "Chamblee",
+     "state": "GA",
+     "source_url": "https://ma.to/event/momoko-mart-pop-up-03-jan-2027",
+     "quote": "Sunday, 3 January 2027 11:00–15:30 | Momoko Mart is a pop-up at ATL Chinatown Chamblee. Bearly awake serves the Guguma Matcha special drop",
+     "validated_by": "sweep",
+     "validated_from": "https://ma.to/event/momoko-mart-pop-up-03-jan-2027",
+     "id": "fea737fb63be",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "philadelphia: no dated matcha pop-up Dec 24-Jan 3 on any non-Meta page; phillymatchacart, talkmatchatome, cadamananacafe, jap_matcha_panda, rsrc.php have no non-Meta channel; the Eventbrite Matcha + Meetup (Dec 26) is left to the API finder",
+    "phoenix: Flask & Flute (Saturdays at Desert West Market per a search snippet) and Matcha Club AZ print no dates on their own pages; Middle Child Matcha's handle is still unproved; Studio 8 Matcha (popped up at The McKinley Club Sep 14) has no page or handle found",
+    "miami: joon.miami, numumatcha, yoko-matcha, matcha-maven, matcha-boy have no non-Meta channel; theinfatuation.com's The Matcha Edit page is closed to us by robots.txt",
+    "washington: buji-matcha, le-matcha, monday-is-fineday, infinerymatcha, drinkmikamatcha have no dated non-Meta page; Kyru Jan 2 at Vintage Vintage Vintage prints no hours",
+    "triangle: nothing dated inside the Triangle Dec 24-Jan 3; amato's pop-up run ended Dec 20; Littlefoot's move to 228 Fayetteville St is only tentatively Dec 29 (whatnow.com); harumatcha.nc, framematcha, habibtea.xo, mazaykamatcha print no dates off Instagram",
+    "atlanta: The Matcha Market at The Artchive (Dec 26) has no non-Meta page and no vendor list; Daisie's Duluth pop-up has no page found; atlantacoffeeshops.com and matchaledger.com are closed to us by robots.txt",
+    "triangle: Littlefoot's Trade Street Market slot in Winston-Salem is printed only as 'first sunday of every month', so no Jan 3 event was filed"
+   ]
+  }
+ ]
+}

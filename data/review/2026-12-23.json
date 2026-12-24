@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T18:40:22.854Z",
+  "generated": "2026-12-23T21:49:04.083Z",
   "items": [
     {
       "brand": "Jane Coffee and Matcha",
@@ -1382,6 +1382,36 @@
       "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 6b6a2f716423)"
     },
     {
+      "brand": "Pgcounty",
+      "title": "Pgcounty matcha pop-up",
+      "start": "2026-12-26T08:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Washington DC",
+      "state": "DC",
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "approx": true,
+      "source_id": "hashtag:pgcounty",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/DhTIfywhj1f/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/DhTIfywhj1f/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "orders are open, we’ll see you this Saturday at 8",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/reel/DhTIfywhj1f/"
+      ],
+      "source_text": "orders are open, we’ll see you this Saturday at 8🤩 #washingtondc #matchapopup #matcha #howardcounty #pgcounty",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 0619b8057989)"
+    },
+    {
       "brand": "Karma Studios Chandler",
       "title": "Matcha House",
       "start": "2026-12-26T08:00:00-07:00",
@@ -1585,7 +1615,7 @@
         "black sesame"
       ],
       "description": "ONE LAST WHISK BEFORE WE CALL IT A YEAR!",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958295437_17948720403390798_2386790076910640848_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=q4j69vCGXA8Q7kNvwEIEqpO&_nc_oc=AdotLQ_DY402WL2mELmJc4jDP46UcPftIOOzyTet5pGbyGaFUet6L7RCmCQzu34-8X4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=5c8pDE5yQYkKMvb4PR0fiQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUFOY1-tjQAGg8mTPIfvDlLkvXfEd7bRG-WfmQ7tuxHkw&oe=6B31AA1B",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958295437_17948720403390798_2386790076910640848_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=q4j69vCGXA8Q7kNvwEIEqpO&_nc_oc=AdotLQ_DY402WL2mELmJc4jDP46UcPftIOOzyTet5pGbyGaFUet6L7RCmCQzu34-8X4&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=VsV8bfWbtkZ0Tp91yn1HWA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQUXjRphTgP0JDum-Sel-jNaZ-xgemkJhxykx2P2-d6GyQ&oe=6B321A9B",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",

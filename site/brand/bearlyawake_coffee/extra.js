@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"bearlyawake_coffee","upcoming":[{"id":"fea737fb63be","day":"Sunday, Jan 3","time":"11 AM–3:30 PM","place":"Chamblee, GA","url":"/e/fea737fb63be/","map":"/?event=fea737fb63be"}],"drinks":[],"price":null,"story":"🇲🇽🇱🇦 est. 05/31/25 Events, Caterings, Weddings, etc. 👇 BEYOND BERRY WED-SAT 11-4PM OUR STORE IS NOT OPENED YET"});

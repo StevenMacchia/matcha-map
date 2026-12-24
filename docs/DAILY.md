@@ -1,6 +1,6 @@
-Daily run 2026-12-23: ok, 85 new events
+Daily run 2026-12-23: FAILED live-smoke
 
-Run: 2026-12-23 14:14 ET / 2026-12-23 19:14 UTC. Total 1h 14m.
+Run: 2026-12-23 14:22 ET / 2026-12-23 19:22 UTC. Total 1h 22m.
 
 - Events: 1228 total, 244 upcoming
 - Shops shown: 750
@@ -13,7 +13,7 @@ Run: 2026-12-23 14:14 ET / 2026-12-23 19:14 UTC. Total 1h 14m.
 - New today (85) by source: instagram:drinkmatchapop 30, readtalltales 7, 333-matcha 6, prosperitea-sd 5, markets:moonbee-matcha 3, markets:cupid-s-matcha 2, markets:vale-matcha-and-coffee 2, matcheebar 2, seoul-bowl 2, sweep:sugar-bubs 2, allevents:143fashionco 1, allevents:flora-cafe 1, allevents:kaphiy-coffee-roasters 1, allevents:karma-studios-chandler 1, allevents:nextup-313 1, allevents:queen-city-collective-coffee 1, allevents:the-collective-brew-jc 1, allevents:the-grand-rapids-yoga-company 1, allevents:tricky-royalty-llc 1, allevents:vale-matcha-coffee 1, bobablissofficial 1, dream-tea-nyc 1, eventbrite:bangers-pickleball 1, hami-cafe 1, hashtag:handmade 1, hashtag:sh-gun-matcha 1, instagram:matchakari 1, kyrumatcha 1, luma:personal 1, markets:fuel-matcha 1, match-a-chicago 1, matcha-fest 1, mato:bobablissofficial 1, minimomatcha 1
 - Keyed calls today: yelp 250
 - Social outbox: tools/brand/outbox/2026-12-23 (2 items)
-- Failures: none
+- Failures: live-smoke (exit 1: map gate (reduced): 22 of 22 cases passed)
 
 Steps:
 - pull: ok 1s
@@ -33,3 +33,10 @@ Steps:
 - smoke: ok 343s
 - perf-gate: ok 88s (perf gate: 4 pages within budget)
 - coverage: ok 0s (- Coverage: 117 of 737 target cities have an upcoming pop-up (246 have any, 228 one in the last 30 days; 39 of 51 states covered, none in AK AL AR DE ID ME MT ND NE NH RI VT))
+- report: ok (docs/DAILY.md)
+- daily-status: ok 0s
+- commit: ok 13s
+- push: ok 10s
+- deploy: ok 38s
+- live-smoke: FAILED 379s (exit 1: map gate (reduced): 22 of 22 cases passed)
+- indexnow: ok 2s (indexnow: 1955 pages in the sitemap may be sent; 361 new or with a moved lastmod against .cache/indexnow-state.json; 1 call; indexnow: POST https://api.indexnow.org/indexnow with 361 URLs -> 200)

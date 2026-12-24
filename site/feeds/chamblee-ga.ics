@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:0408669e1175@matchamap-cu7.pages.dev
-DTSTAMP:20261223T184022Z
-LAST-MODIFIED:20261223T154903Z
+DTSTAMP:20261224T122331Z
+LAST-MODIFIED:20261224T034902Z
 DTSTART:20261226T160000Z
 DTEND:20261226T190000Z
 SUMMARY:Shōgun Matcha pop-up
@@ -23,8 +23,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4908627c052a@matchamap-cu7.pages.dev
-DTSTAMP:20261223T184022Z
-LAST-MODIFIED:20261223T154903Z
+DTSTAMP:20261224T122331Z
+LAST-MODIFIED:20261224T034902Z
 DTSTART:20261227T160000Z
 DTEND:20261227T190000Z
 SUMMARY:Shōgun Matcha pop-up at Atlanta Chinatown Tag
@@ -33,6 +33,39 @@ DESCRIPTION:ONE LAST WHISK BEFORE WE CALL IT A YEAR!\nMenu: black sesame\,
  ube\nPrice: free\nDetails not confirmed yet. Check the brand's post before
   you go.\nMore: https://matchamap.app/e/4908627c052a/
 URL:https://matchamap.app/e/4908627c052a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:e9d03be4722d@matchamap-cu7.pages.dev
+DTSTAMP:20261224T122331Z
+LAST-MODIFIED:20261224T122331Z
+DTSTART:20261227T160000Z
+DTEND:20261227T190000Z
+SUMMARY:Shogun Matcha Pop-Up at Momoko Mart
+LOCATION:Chamblee\, GA
+DESCRIPTION:Shogun Matcha Pop-Up at Momoko Mart. The Shogun Matcha pop-up t
+ akes place at Momoko Mart on Sunday\, December 27\, from 11 AM to 2 PM.\nD
+ etails not confirmed yet. Check the brand's post before you go.\nMore: htt
+ ps://matchamap.app/e/e9d03be4722d/
+URL:https://matchamap.app/e/e9d03be4722d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:fea737fb63be@matchamap-cu7.pages.dev
+DTSTAMP:20261224T122331Z
+LAST-MODIFIED:20261224T122331Z
+DTSTART:20270103T160000Z
+DTEND:20270103T203000Z
+SUMMARY:Momoko Mart Pop-Up with Bearly Awake
+LOCATION:Chamblee\, GA
+DESCRIPTION:Momoko Mart Pop-Up with Bearly Awake. Sunday\, 3 January 2027 1
+ 1:00–15:30 | Momoko Mart is a pop-up at ATL Chinatown Chamblee. Bearly a
+ wake serves the Guguma Matcha special drop\nDetails not confirmed yet. Che
+ ck the brand's post before you go.\nMore: https://matchamap.app/e/fea737fb
+ 63be/
+URL:https://matchamap.app/e/fea737fb63be/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
