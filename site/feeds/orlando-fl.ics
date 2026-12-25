@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:d4698ea2265c@matchamap-cu7.pages.dev
-DTSTAMP:20261225T133129Z
-LAST-MODIFIED:20261225T133129Z
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181840Z
 DTSTART:20270130T220000Z
 DTEND:20270131T020000Z
 SUMMARY:Marilyn’s Vintage Bash
@@ -21,6 +21,111 @@ DESCRIPTION:Marilyn’s Vintage Bash is an Old Hollywood-themed night marke
 URL:https://matchamap.app/e/d4698ea2265c/
 GEO:28.561680;-81.373307
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:2a86d6abc1c9@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Ceremonial matcha at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nMenu: ceremonial\nDetails 
+ not confirmed yet. Check the brand's post before you go.\nMore: https://ma
+ tchamap.app/e/2a86d6abc1c9/
+URL:https://matchamap.app/e/2a86d6abc1c9/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:31af64535ba4@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:About MeESO Matcha at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/31af
+ 64535ba4/
+URL:https://matchamap.app/e/31af64535ba4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:31c20f03d0c1@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:MeESO Matcha Drinks at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/31c2
+ 0f03d0c1/
+URL:https://matchamap.app/e/31c20f03d0c1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:60caeb2aaff3@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Matcha drinks at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/60ca
+ eb2aaff3/
+URL:https://matchamap.app/e/60caeb2aaff3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:6ebad5f56dfb@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:MeESO Matcha at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/6eba
+ d5f56dfb/
+URL:https://matchamap.app/e/6ebad5f56dfb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:aeac7fe932d7@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Find MeESO Matcha at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/aeac
+ 7fe932d7/
+URL:https://matchamap.app/e/aeac7fe932d7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:e2aecc0fa107@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Ceremonial Matcha Pop-Up at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nMenu: ceremonial\nDetails 
+ not confirmed yet. Check the brand's post before you go.\nMore: https://ma
+ tchamap.app/e/e2aecc0fa107/
+URL:https://matchamap.app/e/e2aecc0fa107/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

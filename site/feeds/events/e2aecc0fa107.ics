@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ceremonial Matcha Pop-Up pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e2aecc0fa107@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:Ceremonial Matcha Pop-Up at Noma Cha
+LOCATION:Orlando\, FL
+DESCRIPTION:Listed on the Noma Cha vendor page.\nMenu: ceremonial\nDetails 
+ not confirmed yet. Check the brand's post before you go.\nMore: https://ma
+ tchamap.app/e/e2aecc0fa107/
+URL:https://matchamap.app/e/e2aecc0fa107/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
