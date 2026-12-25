@@ -198,7 +198,10 @@ export function keepEvent(e, { sourceIds = null } = {}) {
   // A picture sent to the map on purpose (ingest/mentions.js: a mention of @matcha.map.app, a direct message, the site's flyer form, a tray
   // screenshot of a roster account's story): the sending is the signal; a story flyer often prints no matcha word, and without this the
   // next watch run would clean the event silently.
-  const tagged = MENTION.has(e.via);
+  // A sweep row (ingest/roster.js --apply) was read by hand with the line that proves it, and is written without sourceIds. The watch run
+  // passes them, so it judged the row again by the caption rules and removed it (2026-12-24: four events their pages still listed, among
+  // them "$5 matcha lattes & yard sale at Late Checkout", which prints no pop-up word). Taking one off is a drop in data/overrides.json.
+  const tagged = MENTION.has(e.via) || e.extracted_by === "sweep";
   if (sourceIds && !tagged && !isPseudoId(e.source_id) && !sourceIds.has(e.source_id) && !hasSignal(e.brand, e.title, e.description, e.venue, (e.menu || []).join(" "))) return false;
   if (!e.state && countryOf(e) === "US") return false; // no state, no place on the map (the schema needs one); outside the US a country and a city are enough
   // A US row's state must be a US state (or DC): "London, England" filed as US (a US organizer's calendar abroad, 2026-12-05) is a place

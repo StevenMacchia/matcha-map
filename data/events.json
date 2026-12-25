@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T18:18:40.791Z",
+  "generated": "2026-12-25T18:42:06.815Z",
   "events": [
     {
       "id": "5aa2b39fc083",
@@ -9681,7 +9681,7 @@
       ],
       "series": null,
       "source_text": "creations Bring the little ones, invite your friends, and make some sweet Christmas memories with us! 📍 Boxi Park | Lake Nona, Orlando 🗓️ November 27–29 • Friday: 5 PM – 11 PM • Saturday: Noon – 11pm • Sunday: Noon – 9pm Come for the Christmas magic, stay for the delicious sips! ❤️ Save this",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "signal": "text",
       "validated": false
     },
@@ -58547,10 +58547,10 @@
       "state": "MI",
       "country": "US",
       "zip": null,
-      "lat": 42.383,
-      "lng": -83.1022,
-      "geocode_source": "none",
-      "approx": true,
+      "lat": 42.342341,
+      "lng": -83.007316,
+      "geocode_source": "nominatim",
+      "approx": false,
       "confidence": "unsure",
       "status": "past",
       "last_seen": "2026-12-19T21:44:43.588Z",
@@ -70496,69 +70496,6 @@
       "validated": true
     },
     {
-      "id": "52637cbdd4f9",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "drinkmatchapop",
-      "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2026-12-26/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
-      "start": "2026-12-26T11:00:00-06:00",
-      "end": "2026-12-26T14:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "Autry Park",
-      "address": "3737 Cogdell St",
-      "city": "Houston",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 29.758368,
-      "lng": -95.405969,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-12-23T18:32:34.565Z",
-      "first_seen": "2026-12-23T18:32:34.565Z",
-      "extracted_by": "rule",
-      "via": "ics",
-      "image": {
-        "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
-        "local": "img/events/52637cbdd4f9.jpg",
-        "credit": "@drinkmatchapop",
-        "width": 1200,
-        "height": 675
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2026-12-26/"
-      },
-      "menu": [],
-      "price": null,
-      "description": null,
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2026-12-26/",
-        "https://autrypark.com/events/"
-      ],
-      "series": null,
-      "source_text": null,
-      "signal": "text",
-      "validated_by": "finder",
-      "validated_from": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2026-12-26/",
-      "validated": true
-    },
-    {
       "id": "6ce0db608f8a",
       "brand": "Kyoto Coast Matcha",
       "source_id": "kyotocoastmatcha",
@@ -73550,8 +73487,8 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
+      "geocode_source": "manual",
+      "approx": false,
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-25T18:18:40.791Z",
@@ -73747,8 +73684,8 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
+      "geocode_source": "manual",
+      "approx": false,
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-25T18:18:40.791Z",
@@ -74186,8 +74123,8 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
+      "geocode_source": "manual",
+      "approx": false,
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-25T18:18:40.791Z",
@@ -74961,8 +74898,8 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
+      "geocode_source": "manual",
+      "approx": false,
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-25T18:18:40.791Z",
@@ -75608,8 +75545,8 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
+      "geocode_source": "manual",
+      "approx": false,
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-25T18:18:40.791Z",
@@ -75712,69 +75649,6 @@
       "validated_by": "manual",
       "validated_from": "https://autrypark.com/events/",
       "validated_quote": "January 2, 2027 @ 11:00 am - 2:00 pm Sugar Bubs at winDoko Make your Saturdays a",
-      "validated": true
-    },
-    {
-      "id": "69a6d3332aa5",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
-      "kind": "popup",
-      "category": "matcha",
-      "handle": "drinkmatchapop",
-      "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-02/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
-      "start": "2027-01-02T11:00:00-06:00",
-      "end": "2027-01-02T14:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": false,
-      "venue": "Autry Park",
-      "address": "3737 Cogdell St",
-      "city": "Houston",
-      "state": "TX",
-      "country": "US",
-      "zip": null,
-      "lat": 29.758368,
-      "lng": -95.405969,
-      "geocode_source": "nominatim",
-      "approx": false,
-      "confidence": "confirmed",
-      "status": "upcoming",
-      "last_seen": "2026-12-23T18:32:34.565Z",
-      "first_seen": "2026-12-23T18:32:34.565Z",
-      "extracted_by": "rule",
-      "via": "ics",
-      "image": {
-        "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
-        "local": "img/events/69a6d3332aa5.jpg",
-        "credit": "@drinkmatchapop",
-        "width": 1200,
-        "height": 675
-      },
-      "image_url": null,
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-02/"
-      },
-      "menu": [],
-      "price": null,
-      "description": null,
-      "links": {
-        "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
-        "tiktok": null
-      },
-      "hours": null,
-      "pay": null,
-      "evidence": [
-        "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-02/",
-        "https://autrypark.com/events/"
-      ],
-      "series": null,
-      "source_text": null,
-      "signal": "text",
-      "validated_by": "finder",
-      "validated_from": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-02/",
       "validated": true
     },
     {
@@ -76379,8 +76253,8 @@
       "zip": null,
       "lat": 32.7933,
       "lng": -96.7665,
-      "geocode_source": "none",
-      "approx": true,
+      "geocode_source": "manual",
+      "approx": false,
       "confidence": "unsure",
       "status": "upcoming",
       "last_seen": "2026-12-25T18:18:40.791Z",
@@ -77143,23 +77017,23 @@
       "kind": "class",
       "category": "matcha",
       "handle": "603perfectblend",
-      "source_url": "https://www.sapphiresocialnh.com/",
+      "source_url": "https://www.eventbrite.com/e/matcha-mat-pilates-class-tickets-2007191578042",
       "title": "Matcha & Mat Pilates",
       "start": "2027-01-09T10:00:00-05:00",
       "end": "2027-01-09T11:00:00-05:00",
       "tz": "America/New_York",
       "all_day": false,
       "venue": "Sapphire Social Studio",
-      "address": "",
+      "address": "80 Palomino Lane",
       "city": "Bedford",
       "state": "NH",
       "country": "US",
       "zip": null,
-      "lat": 42.9356,
-      "lng": -71.5369,
-      "geocode_source": "none",
-      "approx": true,
-      "confidence": "unsure",
+      "lat": 42.961539,
+      "lng": -71.488877,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
       "status": "upcoming",
       "last_seen": "2026-12-25T11:41:50.213Z",
       "first_seen": "2026-12-25T11:41:50.213Z",
@@ -77170,11 +77044,11 @@
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://www.sapphiresocialnh.com/"
+        "other": "https://www.eventbrite.com/e/matcha-mat-pilates-class-tickets-2007191578042"
       },
       "menu": [],
       "price": null,
-      "description": "Matcha & Mat Pilates. January 9, 2027 | 10:00 AM - 11:00 AM | Sapphire Social Studio - Bedford, NH | Matcha & Mat Pilates | followed by a refreshing matcha from 603 Perfect Blend",
+      "description": "Matcha & Mat Pilates Class. Matcha & Mat Pilates Class, Saturday, January 9, 2027, 10 AM to 11 AM, Sapphire Social Studio, 80 Palomino Lane, 204, Bedford, NH 03110",
       "links": {
         "website": null,
         "instagram": "https://www.instagram.com/603perfectblend/",
@@ -77183,14 +77057,14 @@
       "hours": null,
       "pay": null,
       "evidence": [
-        "https://www.sapphiresocialnh.com/"
+        "https://www.eventbrite.com/e/matcha-mat-pilates-class-tickets-2007191578042"
       ],
       "series": null,
-      "source_text": "January 9, 2027 | 10:00 AM - 11:00 AM | Sapphire Social Studio - Bedford, NH | Matcha & Mat Pilates | followed by a refreshing matcha from 603 Perfect Blend",
+      "source_text": "Matcha & Mat Pilates Class, Saturday, January 9, 2027, 10 AM to 11 AM, Sapphire Social Studio, 80 Palomino Lane, #suite 204, Bedford, NH 03110",
       "signal": "text",
       "validated_by": "manual",
-      "validated_from": "https://www.sapphiresocialnh.com/",
-      "validated_quote": "January 9, 2027 | 10:00 AM - 11:00 AM | Sapphire Social Studio - Bedford, NH | M",
+      "validated_from": "https://www.eventbrite.com/e/matcha-mat-pilates-class-tickets-2007191578042",
+      "validated_quote": "Matcha & Mat Pilates Class, Saturday, January 9, 2027, 10 AM to 11 AM, Sapphire ",
       "validated": true
     },
     {
@@ -77641,14 +77515,14 @@
       "validated": true
     },
     {
-      "id": "e488d815a5a7",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "fef249e65a30",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-09/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-01-09T11:00:00-06:00",
       "end": "2027-01-09T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -77672,7 +77546,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/e488d815a5a7.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -77687,7 +77561,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -79130,7 +79004,7 @@
       ],
       "series": null,
       "source_text": "for the extension. thank you downtown_cleansafe downtownpdx for giving us this opportunity. huge shoutout to prosperportland for sponsoring this program. last but not least, thank you all for all the love 🥰💖💖 Glimpse Matcha 📍433 NW 10th Ave Portland OR 🗓️ Jan 14 to Feb 28 ⏰ 10 am to 6 pm",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "signal": "text",
       "validated": false
     },
@@ -79939,14 +79813,14 @@
       "validated": true
     },
     {
-      "id": "68b9ed5a0c6a",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "3a30d7b6c12f",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-16/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-01-16T11:00:00-06:00",
       "end": "2027-01-16T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -79970,7 +79844,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/68b9ed5a0c6a.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -79985,7 +79859,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -81978,14 +81852,14 @@
       "validated": true
     },
     {
-      "id": "77d5020f4b4c",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "02a7ddab8ce1",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-23/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-01-23T11:00:00-06:00",
       "end": "2027-01-23T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -82009,7 +81883,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/77d5020f4b4c.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -82024,7 +81898,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -83117,14 +82991,14 @@
       "validated": true
     },
     {
-      "id": "aac880bee3dd",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "6a0ebc314dae",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-01-30/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-01-30T11:00:00-06:00",
       "end": "2027-01-30T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -83148,7 +83022,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/aac880bee3dd.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -83163,7 +83037,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -84008,14 +83882,14 @@
       "validated": true
     },
     {
-      "id": "f990aab5f50f",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "7218527cc377",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-02-06/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-02-06T11:00:00-06:00",
       "end": "2027-02-06T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -84039,7 +83913,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/f990aab5f50f.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -84054,7 +83928,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -84299,14 +84173,14 @@
       "validated": true
     },
     {
-      "id": "91b157d161ff",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "f79b3aa65558",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-02-13/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-02-13T11:00:00-06:00",
       "end": "2027-02-13T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -84330,7 +84204,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/91b157d161ff.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -84345,7 +84219,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -84676,14 +84550,14 @@
       "validated": true
     },
     {
-      "id": "e2c54bf68dc6",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "b3a6ec6d3618",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-02-20/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-02-20T11:00:00-06:00",
       "end": "2027-02-20T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -84707,7 +84581,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/e2c54bf68dc6.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -84722,7 +84596,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -85387,14 +85261,14 @@
       "validated": true
     },
     {
-      "id": "45459590dbb8",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "eefd8d9828a1",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-02-27/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-02-27T11:00:00-06:00",
       "end": "2027-02-27T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -85418,7 +85292,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/45459590dbb8.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -85433,7 +85307,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -85506,7 +85380,7 @@
       ],
       "series": null,
       "source_text": "for the extension. thank you downtown_cleansafe downtownpdx for giving us this opportunity. huge shoutout to prosperportland for sponsoring this program. last but not least, thank you all for all the love 🥰💖💖 Glimpse Matcha 📍433 NW 10th Ave Portland OR 🗓️ Jan 14 to Feb 28 ⏰ 10 am to 6 pm",
-      "hold": "one post spread over days it does not name (a date range)",
+      "hold": "a stored post whose kept text prints no date for this day (a fresh read of the post checks it again)",
       "signal": "text",
       "validated": false
     },
@@ -85629,14 +85503,14 @@
       "validated": true
     },
     {
-      "id": "6da82c060e09",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "260333626dd9",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-03-06/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-03-06T11:00:00-06:00",
       "end": "2027-03-06T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -85660,7 +85534,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/6da82c060e09.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -85675,7 +85549,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -85813,14 +85687,14 @@
       "validated": true
     },
     {
-      "id": "00d18a62be31",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "7fe76e051fa4",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-03-13/",
-      "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up",
+      "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-03-13T11:00:00-06:00",
       "end": "2027-03-13T14:00:00-06:00",
       "tz": "America/Chicago",
@@ -85844,7 +85718,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/00d18a62be31.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -85859,7 +85733,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -85994,12 +85868,12 @@
       "validated": true
     },
     {
-      "id": "3f7c4170bc3d",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "3444ad596707",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-03-20/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-03-20T11:00:00-05:00",
@@ -86025,7 +85899,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/3f7c4170bc3d.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86040,7 +85914,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86056,12 +85930,12 @@
       "validated": true
     },
     {
-      "id": "a36182bc4a12",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "9c9b0ff98217",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-03-27/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-03-27T11:00:00-05:00",
@@ -86087,7 +85961,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/a36182bc4a12.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86102,7 +85976,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86188,12 +86062,12 @@
       "validated": true
     },
     {
-      "id": "ae995f0b7c83",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "1eddc3c2b1b1",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-04-03/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-04-03T11:00:00-05:00",
@@ -86219,7 +86093,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/ae995f0b7c83.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86234,7 +86108,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86306,12 +86180,12 @@
       "validated": true
     },
     {
-      "id": "e4552508f194",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "58c59ca80f3c",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-04-10/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-04-10T11:00:00-05:00",
@@ -86337,7 +86211,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/e4552508f194.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86352,7 +86226,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86368,12 +86242,12 @@
       "validated": true
     },
     {
-      "id": "22ccfaa29208",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "14b1ecb8ad91",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-04-17/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-04-17T11:00:00-05:00",
@@ -86399,7 +86273,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/22ccfaa29208.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86414,7 +86288,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86430,12 +86304,12 @@
       "validated": true
     },
     {
-      "id": "ea94fa3cb852",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "7ba324db3e2b",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-04-24/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-04-24T11:00:00-05:00",
@@ -86461,7 +86335,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/ea94fa3cb852.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86476,7 +86350,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86569,12 +86443,12 @@
       "validated": true
     },
     {
-      "id": "d6f7da470076",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "76d1963ec1d7",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-05-01/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-05-01T11:00:00-05:00",
@@ -86600,7 +86474,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/d6f7da470076.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86615,7 +86489,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86631,12 +86505,12 @@
       "validated": true
     },
     {
-      "id": "d8b6f8a6e1b7",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "fc8e13d27e6f",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-05-08/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-05-08T11:00:00-05:00",
@@ -86662,7 +86536,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/d8b6f8a6e1b7.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86677,7 +86551,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86755,12 +86629,12 @@
       "validated": true
     },
     {
-      "id": "5b604f9a5a9f",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "cbeb9a88e50b",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-05-15/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-05-15T11:00:00-05:00",
@@ -86786,7 +86660,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/5b604f9a5a9f.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86801,7 +86675,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -86817,12 +86691,12 @@
       "validated": true
     },
     {
-      "id": "67ef3e70b796",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "76a4b77e0719",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-05-22/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-05-22T11:00:00-05:00",
@@ -86848,7 +86722,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/67ef3e70b796.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -86863,7 +86737,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87159,12 +87033,12 @@
       "validated": true
     },
     {
-      "id": "274d7dff402b",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "37459a680220",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-05-29/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-05-29T11:00:00-05:00",
@@ -87190,7 +87064,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/274d7dff402b.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87205,7 +87079,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87277,12 +87151,12 @@
       "validated": true
     },
     {
-      "id": "6da21e32ab7a",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "eda459c9c49c",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-06-05/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-06-05T11:00:00-05:00",
@@ -87308,7 +87182,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/6da21e32ab7a.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87323,7 +87197,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87339,12 +87213,12 @@
       "validated": true
     },
     {
-      "id": "ed9c56a446a2",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "bb3bb162e53d",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-06-12/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-06-12T11:00:00-05:00",
@@ -87370,7 +87244,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/ed9c56a446a2.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87385,7 +87259,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87401,12 +87275,12 @@
       "validated": true
     },
     {
-      "id": "6c93c383ca49",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "ac7aac47dd1a",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-06-19/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-06-19T11:00:00-05:00",
@@ -87432,7 +87306,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/6c93c383ca49.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87447,7 +87321,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87463,12 +87337,12 @@
       "validated": true
     },
     {
-      "id": "a145b288df89",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "fff932c8dbd0",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-06-26/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-06-26T11:00:00-05:00",
@@ -87494,7 +87368,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/a145b288df89.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87509,7 +87383,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87525,12 +87399,12 @@
       "validated": true
     },
     {
-      "id": "5b2e2a8cea87",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "a454e99df906",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-07-03/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-07-03T11:00:00-05:00",
@@ -87556,7 +87430,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/5b2e2a8cea87.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87571,7 +87445,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87587,12 +87461,12 @@
       "validated": true
     },
     {
-      "id": "94a6a1de195f",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "4c525ad5683d",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-07-10/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-07-10T11:00:00-05:00",
@@ -87618,7 +87492,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/94a6a1de195f.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87633,7 +87507,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87649,12 +87523,12 @@
       "validated": true
     },
     {
-      "id": "506dd406eb9a",
-      "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
-      "source_id": "instagram:drinkmatchapop",
+      "id": "d5693ac263c1",
+      "brand": "Sugar Bubs",
+      "source_id": "instagram:sugar-bubs",
       "kind": "popup",
       "category": "matcha",
-      "handle": "drinkmatchapop",
+      "handle": null,
       "source_url": "https://autrypark.com/events/sugar-bubs-matcha-pop-up-13/2027-07-17/",
       "title": "Sugar Bubs Matcha Pop-Up",
       "start": "2027-07-17T11:00:00-05:00",
@@ -87680,7 +87554,7 @@
       "image": {
         "url": "https://autrypark.com/wp-content/uploads/2026/03/SugarBubs-Residency-2-scaled-e1772559848316.jpg",
         "local": "img/events/506dd406eb9a.jpg",
-        "credit": "@drinkmatchapop",
+        "credit": "Autry Park",
         "width": 1200,
         "height": 675
       },
@@ -87695,7 +87569,7 @@
       "description": null,
       "links": {
         "website": null,
-        "instagram": "https://www.instagram.com/drinkmatchapop/",
+        "instagram": null,
         "tiktok": null
       },
       "hours": null,
@@ -87938,6 +87812,694 @@
       "signal": "text",
       "validated_by": "finder",
       "validated_from": "https://www.renegadecraft.com/event/seattle-winter/",
+      "validated": true
+    },
+    {
+      "id": "444a702eb552",
+      "brand": "Littlefoot Matcha",
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "littlefootmatcha",
+      "source_url": "https://www.littlefootmatcha.com/pages/find-us",
+      "title": "Littlefoot Matcha: $5 matcha lattes & yard sale at Late Checkout",
+      "start": "2026-12-26T10:00:00-05:00",
+      "end": "2026-12-26T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Late Checkout",
+      "address": "1101 W Gate City Blvd",
+      "city": "Greensboro",
+      "state": "NC",
+      "country": "US",
+      "zip": null,
+      "lat": 36.06284,
+      "lng": -79.809769,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-25T13:15:59.059Z",
+      "first_seen": "2026-12-25T13:15:59.059Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.littlefootmatcha.com/pages/find-us"
+      },
+      "menu": [
+        "latte"
+      ],
+      "price": "$5",
+      "description": "Littlefoot Matcha: $5 matcha lattes & yard sale at Late Checkout.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/littlefootmatcha/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.littlefootmatcha.com/pages/find-us"
+      ],
+      "series": null,
+      "source_text": "12/26 greensboro, nc $5 matcha lattes & yard sale saturday, december 26th 10-2pm cafe @ late checkout 1101 w gate city blvd, greensboro",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.littlefootmatcha.com/pages/find-us",
+      "validated_quote": "12/26 greensboro, nc $5 matcha lattes & yard sale saturday, december 26th 10-2pm",
+      "validated": true
+    },
+    {
+      "id": "622b0c8a4896",
+      "brand": "Sen Kava",
+      "source_id": "senkava-detroit",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "senkava.detroit",
+      "source_url": "https://allevents.in/detroit/taste-of-the-mountain-x-sen-kava-sunday-pop-up/200031370132726",
+      "title": "Taste of the Mountain x Sen Kava Sunday Pop-Up",
+      "start": "2026-12-27T11:00:00-05:00",
+      "end": "2026-12-27T19:00:00-05:00",
+      "tz": "America/Detroit",
+      "all_day": false,
+      "venue": "Sen Kava",
+      "address": "8016 Kercheval St",
+      "city": "Detroit",
+      "state": "MI",
+      "country": "US",
+      "zip": null,
+      "lat": 42.378813,
+      "lng": -82.947676,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-25T13:15:59.059Z",
+      "first_seen": "2026-12-25T13:15:59.059Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/detroit/taste-of-the-mountain-x-sen-kava-sunday-pop-up/200031370132726"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Taste of the Mountain x Sen Kava Sunday Pop-Up.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/senkava.detroit/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://allevents.in/detroit/taste-of-the-mountain-x-sen-kava-sunday-pop-up/200031370132726"
+      ],
+      "series": null,
+      "source_text": "Taste of the Mountain x Sen Kava Sunday Pop-Up takes place on Sun, 27 Dec, 2026 at 11:00 am to Sun, 27 Dec, 2026 at 07:00 pm at Sen Kava, 8016 Kercheval St, Detroit | Sen Kava pours Vietnamese phin coffee, matcha, cacao, kava, and premium teas.",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://allevents.in/detroit/taste-of-the-mountain-x-sen-kava-sunday-pop-up/200031370132726",
+      "validated_quote": "Taste of the Mountain x Sen Kava Sunday Pop-Up takes place on Sun, 27 Dec, 2026 ",
+      "validated": true
+    },
+    {
+      "id": "8e232c343bbc",
+      "brand": "Shibam Coffee Philadelphia",
+      "source_id": "shibam-philly",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": "shibam.philly",
+      "source_url": "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154",
+      "title": "Shibam's Women's Self Care Day ft. The Pink Gym",
+      "start": "2026-12-28T18:00:00-05:00",
+      "end": "2026-12-28T22:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Shibam Coffee Philadelphia",
+      "address": "3748 Lancaster Avenue",
+      "city": "Philadelphia",
+      "state": "PA",
+      "country": "US",
+      "zip": null,
+      "lat": 39.959879,
+      "lng": -75.196651,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-25T13:17:56.933Z",
+      "first_seen": "2026-12-25T13:17:56.933Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Shibam's Women's Self Care Day ft. The Pink Gym. Shibam's Women's Self Care Day ft.",
+      "links": {
+        "website": null,
+        "instagram": "https://www.instagram.com/shibam.philly/",
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154"
+      ],
+      "series": null,
+      "source_text": "Shibam's Women's Self Care Day ft. The Pink Gym takes place on Mon, 28 Dec, 2026 at 06:00 pm to Mon, 28 Dec, 2026 at 10:00 pm at Shibam Coffee Philadelphia, 3748 Lancaster Avenue, Philadelphia, United States",
+      "signal": null,
+      "validated_by": "manual",
+      "validated_from": "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154",
+      "validated_quote": "Shibam's Women's Self Care Day ft. The Pink Gym takes place on Mon, 28 Dec, 2026",
+      "validated": true
+    },
+    {
+      "id": "d989824dc3c7",
+      "brand": "Bottled Truth",
+      "source_id": "sweep:bottled-truth",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://allevents.in/tulsa/bottled-truth-piece-by-piece/100002006439121424",
+      "title": "Bottled Truth: Piece by Piece, matcha flight and DJ",
+      "start": "2026-12-30T18:30:00-06:00",
+      "end": "2026-12-30T20:30:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Jones Co. Coffee",
+      "address": "2446 East 11th Street",
+      "city": "Tulsa",
+      "state": "OK",
+      "country": "US",
+      "zip": null,
+      "lat": 36.147603,
+      "lng": -95.956226,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-25T13:17:56.933Z",
+      "first_seen": "2026-12-25T13:17:56.933Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/tulsa/bottled-truth-piece-by-piece/100002006439121424"
+      },
+      "menu": [
+        "matcha flight"
+      ],
+      "price": null,
+      "description": "Bottled Truth: Piece by Piece, matcha flight and DJ. Wed, 30 Dec 2026 • 6:30 PM to 8:30 PM (GMT-06:00) Jones Co. Coffee 2446 East 11th Street, Tulsa, United States ...",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://allevents.in/tulsa/bottled-truth-piece-by-piece/100002006439121424"
+      ],
+      "series": null,
+      "source_text": "Wed, 30 Dec 2026 • 6:30 PM to 8:30 PM (GMT-06:00) Jones Co. Coffee 2446 East 11th Street, Tulsa, United States ... Enjoy a 3-round matcha flight & live DJ.",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://allevents.in/tulsa/bottled-truth-piece-by-piece/100002006439121424",
+      "validated_quote": "Wed, 30 Dec 2026 • 6:30 PM to 8:30 PM (GMT-06:00) Jones Co. Coffee 2446 East 11t",
+      "validated": true
+    },
+    {
+      "id": "6ddeab71ce5f",
+      "brand": "Botanical Euphoria",
+      "source_id": "sweep:botanical-euphoria",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://allevents.in/detroit/botanical-euphoria-cafe/100002006655633016",
+      "title": "Botanical Euphoria Cafe grand opening",
+      "start": "2027-01-09T17:00:00-05:00",
+      "end": "2027-01-09T20:00:00-05:00",
+      "tz": "America/Detroit",
+      "all_day": false,
+      "venue": "119 Garfield St",
+      "address": "119 Garfield Street",
+      "city": "Detroit",
+      "state": "MI",
+      "country": "US",
+      "zip": null,
+      "lat": 42.354782,
+      "lng": -83.060432,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-25T13:17:56.933Z",
+      "first_seen": "2026-12-25T13:17:56.933Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://allevents.in/detroit/botanical-euphoria-cafe/100002006655633016"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Botanical Euphoria Cafe grand opening. Sat, 9 Jan 2027 • 5:00 PM to 8:00 PM (GMT-05:00) 119 Garfield St 119 Garfield Street, Detroit, United States ... A celebration of wellness, matcha",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://allevents.in/detroit/botanical-euphoria-cafe/100002006655633016"
+      ],
+      "series": null,
+      "source_text": "Sat, 9 Jan 2027 • 5:00 PM to 8:00 PM (GMT-05:00) 119 Garfield St 119 Garfield Street, Detroit, United States ... A celebration of wellness, matcha",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://allevents.in/detroit/botanical-euphoria-cafe/100002006655633016",
+      "validated_quote": "Sat, 9 Jan 2027 • 5:00 PM to 8:00 PM (GMT-05:00) 119 Garfield St 119 Garfield St",
+      "validated": true
+    },
+    {
+      "id": "a84a0a17242a",
+      "brand": "The Studio Los Gatos",
+      "source_id": "sweep:the-studio-los-gatos",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/e/the-studio-pop-up-tickets-2005669954826",
+      "title": "THE STUDIO POP-UP",
+      "start": "2026-12-27T10:00:00-08:00",
+      "end": "2026-12-27T14:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "The Studio Los Gatos",
+      "address": "130 W Main St",
+      "city": "Los Gatos",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 37.222296,
+      "lng": -121.983011,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/the-studio-pop-up-tickets-2005669954826"
+      },
+      "menu": [],
+      "price": null,
+      "description": "THE STUDIO POP-UP. THE STUDIO POP-UP, Sunday, December 27, 2026, 10 AM to 2 PM, The Studio Los Gatos, 130 W Main St, Los Gatos, CA. Bring a friend, grab a matcha and come spend the morning with us.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/e/the-studio-pop-up-tickets-2005669954826"
+      ],
+      "series": null,
+      "source_text": "THE STUDIO POP-UP, Sunday, December 27, 2026, 10 AM to 2 PM, The Studio Los Gatos, 130 W Main St, Los Gatos, CA. Bring a friend, grab a matcha and come spend the morning with us.",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.eventbrite.com/e/the-studio-pop-up-tickets-2005669954826",
+      "validated_quote": "THE STUDIO POP-UP, Sunday, December 27, 2026, 10 AM to 2 PM, The Studio Los Gato",
+      "validated": true
+    },
+    {
+      "id": "e90daa619a39",
+      "brand": "San by Kin",
+      "source_id": "sweep:san-by-kin",
+      "kind": "class",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/e/matcha-class-san-tickets-2007793609735",
+      "title": "Matcha Class @ SAN",
+      "start": "2027-01-09T09:00:00-05:00",
+      "end": null,
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "San by Kin",
+      "address": "4966 Buford Hwy",
+      "city": "Chamblee",
+      "state": "GA",
+      "country": "US",
+      "zip": null,
+      "lat": 33.887363,
+      "lng": -84.28741,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-class-san-tickets-2007793609735"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Matcha Class @ SAN. Matcha Class @ SAN, Saturday, January 9, 2027, 9:00 AM, San by Kin, 4966 Buford Hwy, Chamblee, GA 30341",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-class-san-tickets-2007793609735"
+      ],
+      "series": null,
+      "source_text": "Matcha Class @ SAN, Saturday, January 9, 2027, 9:00 AM, San by Kin, 4966 Buford Hwy, Chamblee, GA 30341",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.eventbrite.com/e/matcha-class-san-tickets-2007793609735",
+      "validated_quote": "Matcha Class @ SAN, Saturday, January 9, 2027, 9:00 AM, San by Kin, 4966 Buford ",
+      "validated": true
+    },
+    {
+      "id": "e838d1e21d32",
+      "brand": "Jiaren Cafe",
+      "source_id": "sweep:jiaren-cafe",
+      "kind": "class",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/d/ca--santa-clara/matcha/",
+      "title": "Matcha Magic Workshop: A Whiskful Journey",
+      "start": "2027-01-09T16:00:00-08:00",
+      "end": null,
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Jiaren Cafe",
+      "address": "1171 Homestead Road",
+      "city": "Santa Clara",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 37.348282,
+      "lng": -121.946375,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/d/ca--santa-clara/matcha/"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Matcha Magic Workshop: A Whiskful Journey. Matcha Magic Workshop: A Whiskful Journey, Sat, Jan 9, 4:00 PM + 3 more, Jiaren Cafe, Santa Clara",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/d/ca--santa-clara/matcha/"
+      ],
+      "series": null,
+      "source_text": "Matcha Magic Workshop: A Whiskful Journey, Sat, Jan 9, 4:00 PM + 3 more, Jiaren Cafe, Santa Clara",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.eventbrite.com/d/ca--santa-clara/matcha/",
+      "validated_quote": "Matcha Magic Workshop: A Whiskful Journey, Sat, Jan 9, 4:00 PM + 3 more, Jiaren ",
+      "validated": true
+    },
+    {
+      "id": "fb509a5afabb",
+      "brand": "San by Kin",
+      "source_id": "sweep:san-by-kin",
+      "kind": "class",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/e/matcha-tasting-san-tickets-2007793309838",
+      "title": "Matcha Tasting @ SAN",
+      "start": "2027-01-16T09:00:00-05:00",
+      "end": null,
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "San by Kin",
+      "address": "4966 Buford Hwy",
+      "city": "Chamblee",
+      "state": "GA",
+      "country": "US",
+      "zip": null,
+      "lat": 33.887363,
+      "lng": -84.28741,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-tasting-san-tickets-2007793309838"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Matcha Tasting @ SAN. Matcha Tasting @ SAN, January 16, 2027, 9:00 AM, San by Kin, 4966 Buford Hwy, Chamblee, GA 30341",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-tasting-san-tickets-2007793309838"
+      ],
+      "series": null,
+      "source_text": "Matcha Tasting @ SAN, January 16, 2027, 9:00 AM, San by Kin, 4966 Buford Hwy, Chamblee, GA 30341",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.eventbrite.com/e/matcha-tasting-san-tickets-2007793309838",
+      "validated_quote": "Matcha Tasting @ SAN, January 16, 2027, 9:00 AM, San by Kin, 4966 Buford Hwy, Ch",
+      "validated": true
+    },
+    {
+      "id": "151d61bba26e",
+      "brand": "Hiraya Haus SD",
+      "source_id": "sweep:hiraya-haus-sd",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/e/matcha-manifest-2027-vision-board-social-tickets-2005210415331",
+      "title": "Matcha & Manifest: 2027 Vision Board Social",
+      "start": "2027-01-17T12:00:00-08:00",
+      "end": "2027-01-17T14:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "The Plant Corner by Jasmine",
+      "address": "172 E Main St",
+      "city": "El Cajon",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 32.795212,
+      "lng": -116.960749,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-manifest-2027-vision-board-social-tickets-2005210415331"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Matcha & Manifest: 2027 Vision Board Social. Matcha & Manifest: 2027 Vision Board Social, Sunday, January 17, 2027, 12 PM to 2 PM, The Plant Corner by Jasmine, 172 E Main St., El Cajon, CA 92020",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-manifest-2027-vision-board-social-tickets-2005210415331"
+      ],
+      "series": null,
+      "source_text": "Matcha & Manifest: 2027 Vision Board Social, Sunday, January 17, 2027, 12 PM to 2 PM, The Plant Corner by Jasmine, 172 E Main St., El Cajon, CA 92020",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.eventbrite.com/e/matcha-manifest-2027-vision-board-social-tickets-2005210415331",
+      "validated_quote": "Matcha & Manifest: 2027 Vision Board Social, Sunday, January 17, 2027, 12 PM to ",
+      "validated": true
+    },
+    {
+      "id": "af2994f472dd",
+      "brand": "Pull-Up Coffee",
+      "source_id": "sweep:pull-up-coffee",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://events.humanitix.com/mingei-matcha",
+      "title": "Mingei + Matcha",
+      "start": "2027-01-23T12:00:00-08:00",
+      "end": "2027-01-23T13:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "American Museum of Ceramic Art",
+      "address": "399 N Garey Ave",
+      "city": "Pomona",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 34.061141,
+      "lng": -117.750719,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://events.humanitix.com/mingei-matcha"
+      },
+      "menu": [],
+      "price": null,
+      "description": "Mingei + Matcha. Mingei + Matcha, American Museum of Ceramic Art, 399 N Garey Ave, Pomona, CA 91767. Saturday, January 23, 2027 • 12:00–1:30 PM.",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://events.humanitix.com/mingei-matcha"
+      ],
+      "series": null,
+      "source_text": "Mingei + Matcha, American Museum of Ceramic Art, 399 N Garey Ave, Pomona, CA 91767. Saturday, January 23, 2027 • 12:00–1:30 PM. made-to-order matcha from Pull-Up's pop-up will be available for purchase",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://events.humanitix.com/mingei-matcha",
+      "validated_quote": "Mingei + Matcha, American Museum of Ceramic Art, 399 N Garey Ave, Pomona, CA 917",
+      "validated": true
+    },
+    {
+      "id": "64e86f1a8beb",
+      "brand": "Aya's Matcha",
+      "source_id": "sweep:aya-s-matcha",
+      "kind": "popup",
+      "category": "matcha",
+      "handle": null,
+      "source_url": "https://www.eventbrite.com/e/for-the-love-of-matcha-tickets-2005588000699",
+      "title": "For The Love Of Matcha",
+      "start": "2027-02-27T10:00:00-08:00",
+      "end": "2027-02-27T17:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Studio Luz",
+      "address": "541 Georgia Street",
+      "city": "Vallejo",
+      "state": "CA",
+      "country": "US",
+      "zip": null,
+      "lat": 38.101002,
+      "lng": -122.254241,
+      "geocode_source": "nominatim",
+      "approx": false,
+      "confidence": "confirmed",
+      "status": "upcoming",
+      "last_seen": "2026-12-24T19:03:29.661Z",
+      "first_seen": "2026-12-24T19:03:29.661Z",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "image": null,
+      "image_url": null,
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/for-the-love-of-matcha-tickets-2005588000699"
+      },
+      "menu": [],
+      "price": null,
+      "description": "For The Love Of Matcha. For The Love Of Matcha, Saturday, February 27, 2027, 10 AM - 5 PM, Studio Luz, 541 Georgia Street, Vallejo, CA 94590",
+      "links": {
+        "website": null,
+        "instagram": null,
+        "tiktok": null
+      },
+      "hours": null,
+      "pay": null,
+      "evidence": [
+        "https://www.eventbrite.com/e/for-the-love-of-matcha-tickets-2005588000699"
+      ],
+      "series": null,
+      "source_text": "For The Love Of Matcha, Saturday, February 27, 2027, 10 AM - 5 PM, Studio Luz, 541 Georgia Street, Vallejo, CA 94590",
+      "signal": "text",
+      "validated_by": "manual",
+      "validated_from": "https://www.eventbrite.com/e/for-the-love-of-matcha-tickets-2005588000699",
+      "validated_quote": "For The Love Of Matcha, Saturday, February 27, 2027, 10 AM - 5 PM, Studio Luz, 5",
       "validated": true
     }
   ]
