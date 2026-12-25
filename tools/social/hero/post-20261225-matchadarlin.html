@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- p07 photo band: their own photo cut to a full-width band across the middle of a Cream page (natural colour, no wash, no type on it); their logo large above it, the street as a
+     Fraunces line, hours and three drinks below; Mattie whisking in the signature.
+     Featured shop: Matcha Darlin' Cafe, 43 E Broadway Rd, Tempe AZ (data/shops.json, tier shop, website matchadarlin.com, instagram matchadarlin_az, linked from the site's footer).
+     Address and hours read today on matchadarlin.com/location (the hours picture): "Tempe Cafe, 43 E Broadway Rd Tempe, Tuesday - Thursday 8 am - 3 pm, Friday - Saturday 8 am - 4 pm,
+     Sundays 8 am - 3 pm, closed Mondays". Drinks from the menu pictures on matchadarlin.com/menu: Banana Bread Matcha Latte, Strawberry Matcha Dream, Mango Sunset Matcha Latte.
+     Images from their own site: the table photo (assets/matchadarlin-table.jpg) and the logo (assets/matchadarlin-logo.png, transparent margin trimmed, art unaltered).
+     Words on the image: 6 (Featured shop, Matcha Darlin, Tempe, AZ); street, hours and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .city { right: 72px; top: 80px; color: var(--matcha); white-space: nowrap; text-align: right; }
+  .logo { left: 72px; top: 156px; width: 560px; height: auto; display: block; }
+  .photo { left: 0; top: 452px; width: 1080px; height: 440px; object-fit: cover; object-position: 50% 16%; display: block; }
+  .street { left: 66px; top: 926px; font-size: 104px; line-height: 1; white-space: nowrap; }
+  .hours { left: 72px; top: 1058px; font: 600 40px/1.3 "Instrument Sans", sans-serif; color: var(--matcha); white-space: nowrap; }
+  .pour { left: 72px; top: 1140px; font: 500 40px/1.3 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .sig { right: 72px; top: 1230px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <p class="label city" data-blk>Tempe, AZ</p>
+  <img class="logo" src="assets/matchadarlin-logo.png" alt="Matcha Darlin’" data-blk>
+  <img class="photo" src="assets/matchadarlin-table.jpg" alt="">
+  <p class="disp street" data-blk>43 E Broadway Rd</p>
+  <p class="hours" data-blk>Tue–Thu 8–3, Fri–Sat 8–4, Sun 8–3</p>
+  <p class="pour" data-blk>Banana Bread Matcha Latte<br>Strawberry Matcha Dream<br>Mango Sunset Matcha Latte</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

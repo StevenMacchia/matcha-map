@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- s13 photo strip, pop-up tomorrow. Littlefoot Matcha at West of May, 1033 Burke St, Winston-Salem NC, Saturday 26 December 2026, 11am-2pm.
+     Facts: data/events.json 9519d17735e1 (popup, confirmed, validated; handle littlefootmatcha), read again today on littlefootmatcha.com/pages/find-us:
+     "12/26 winston salem, nc pop up @ west of may saturday, december 26th 11-2pm west of may 1033 burke st, winston salem". The page names no drinks for this date, so none on the image.
+     Images: their own photo of an iced matcha held up in front of their sign (assets/littlefoot-cup.jpg, littlefootmatcha.com, resized, uncropped file) as a full-height strip, natural colour;
+     their own wordmark (assets/littlefoot-logo.svg) set in Cream through a mask, shape unchanged; a window of the real map crop
+     assets/map-winstonsalem-burke-1226.png (matchamap.app at 36.094893,-80.257683 z15.2, taken 2026-12-25) with the pin at its centre. Mattie excited in the signature.
+     Headline words: 7 (Pop-up tomorrow, Check @littlefootmatcha first, Matcha Map); name, day, time, venue and street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; background: var(--ink); color: var(--cream); }
+  .photo { left: 640px; top: 0; width: 440px; height: 1920px; object-fit: cover; object-position: 50.5% 50%; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--usucha); white-space: nowrap; }
+  .logo { left: 72px; top: 352px; width: 500px; height: 141px; background: var(--cream); -webkit-mask: url(assets/littlefoot-logo.svg) 0 0 / 100% 100% no-repeat; mask: url(assets/littlefoot-logo.svg) 0 0 / 100% 100% no-repeat; }
+  .day { left: 70px; top: 532px; font-size: 57px; line-height: 1; white-space: nowrap; }
+  .time { left: 58px; top: 618px; font-size: 170px; line-height: 0.9; letter-spacing: -0.035em; white-space: nowrap; color: var(--usucha); }
+  .venue { left: 70px; top: 966px; font-size: 72px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1050px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .map { left: 72px; top: 1172px; width: 520px; height: 200px; overflow: hidden; }
+  .map img { position: absolute; left: -280px; top: -845px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1394px; color: var(--usucha); white-space: nowrap; font-stretch: 80%; line-height: 1.1; }
+  .sig { left: 72px; top: 1510px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/littlefoot-cup.jpg" alt="">
+  <p class="label kicker" data-blk>Pop-up tomorrow</p>
+  <div class="logo" role="img" aria-label="Littlefoot Matcha"></div>
+  <p class="disp it day" data-blk>Saturday 26 December</p>
+  <p class="disp time" data-blk>11am<br>–2pm</p>
+  <p class="disp it venue" data-blk>West of May</p>
+  <p class="addr" data-blk>1033 Burke St,<br>Winston-Salem NC</p>
+  <div class="map"><img src="assets/map-winstonsalem-burke-1226.png" alt=""></div>
+  <p class="label check" data-blk>Check<br>@littlefootmatcha first</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

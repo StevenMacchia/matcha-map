@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- d09 weekend roundup: rows of city, brand and venue, day and time, rules between; Mattie walks along the first rule beside the month (m-walk1), so the signature is the name alone.
+     Weekend of Saturday 26 and Sunday 27 December 2026. Brands with no entry in captions.json; rows confirmed, validated, both times clock times:
+       Plano TX, Capricorn Cafe at Indy Clover, 1941 Preston Rd Ste 1008, Sat 10am-2pm (data/events.json bb2951d3db7d, the event's caption; menu: classic matcha latte, earl grey matcha,
+         birthday cake matcha, horchata matcha)
+       Tampa FL, Uma Matcha at the Sunshine Market at Midtown Tampa, 3650 Midtown Dr, Sat 10am-3pm (bad7adee8d22; read again today on marketspread.com, Uma Matcha on the vendor list)
+       Sarasota FL, Kita Matcha at The Farmers' Market at Lakewood Ranch, 1560 Lakefront Dr, Sun 10am-2pm (449ffa82a836; read again today on Kita Matcha's marketspread.com page)
+     Left off: rows of brands featured in the last 60 days, today's other pieces (Hami, Littlefoot), classes, meetups where matcha is not the draw, rows without an end time.
+     Words on the image: 4 (This weekend, 26-27 December); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .head { left: 62px; top: 124px; font-size: 190px; line-height: 0.92; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 540px; width: 936px; }
+  .row { display: grid; grid-template-columns: 290px 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 20px 0 26px; }
+  .row:last-child { border-bottom: 2px solid var(--ink); }
+  .c { font: italic 400 72px/1.05 "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; color: var(--ink); }
+  .v { font: 500 36px/1.25 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--ink); }
+  .t { font: 600 40px/1.2 "Instrument Sans", sans-serif; color: var(--matcha); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+  .mattie { left: 796px; top: 312px; width: 212px; height: 212px; }
+  .sig { left: 72px; top: 1244px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>This weekend</p>
+  <p class="disp it head" data-blk>26–27<br>December</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="c">Plano</span><div><div class="b">Capricorn Cafe</div><div class="v">Indy Clover<br>1941 Preston Rd</div></div><span class="t">Sat 10–2</span></div>
+    <div class="row"><span class="c">Tampa</span><div><div class="b">Uma Matcha</div><div class="v">Sunshine Market<br>3650 Midtown Dr</div></div><span class="t">Sat 10–3</span></div>
+    <div class="row"><span class="c">Sarasota</span><div><div class="b">Kita Matcha</div><div class="v">Lakewood Ranch market<br>1560 Lakefront Dr</div></div><span class="t">Sun 10–2</span></div>
+  </div>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk1" width="64" height="64"/></svg>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+</div></body></html>

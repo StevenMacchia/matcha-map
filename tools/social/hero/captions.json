@@ -2,6 +2,90 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261225-saintcha",
+      "format": "story",
+      "design": "s08",
+      "kind": "popup",
+      "date": "2026-12-25",
+      "title": "Story: pop-up today, Saintcha at Papa Kitchen, Seattle",
+      "collab": [
+        "saintcha.co"
+      ],
+      "tag": [
+        "saintcha.co"
+      ],
+      "location": "Papa Kitchen, 1010 NE 66th St, Seattle",
+      "alt": "Pale green story with Papa Kitchen set vertically up the left edge in large green italic. Beside it: Matcha Map, the cup mascot peeking over an edge, the Saintcha wordmark in dark brown, With Sweeteefied, Pop-up today, Friday 25 December, 12 to 4pm very large, 1010 NE 66th St, Seattle WA, a window of the live map with the Saintcha pin and its Today tag, and Check @saintcha.co first.",
+      "caption": "Today, Christmas Day, 12–4pm: Saintcha with Sweeteefied at Papa Kitchen, 1010 NE 66th St, Seattle WA. The first 20 guests get a Saintcha keychain.\n\nTimes can change, so check @saintcha.co before you go. matchamap.app\n\nLogo: @saintcha.co (saintcha.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #icedmatcha #localeats"
+    },
+    {
+      "id": "story-20261225-littlefoot-sat",
+      "format": "story",
+      "design": "s13",
+      "kind": "tomorrow",
+      "date": "2026-12-25",
+      "title": "Story: pop-up tomorrow, Littlefoot Matcha at West of May, Winston-Salem",
+      "collab": [
+        "littlefootmatcha"
+      ],
+      "tag": [
+        "littlefootmatcha"
+      ],
+      "location": "West of May, 1033 Burke St, Winston-Salem",
+      "alt": "Dark brown story with a tall photo down the right side: a hand holding up an iced matcha in a Littlefoot Matcha cup in front of a white and red sign. On the left in cream and pale green: Pop-up tomorrow, the Littlefoot Matcha wordmark, Saturday 26 December, 11am to 2pm very large, West of May, 1033 Burke St, Winston-Salem NC, a window of the live map with the Littlefoot pin, Check @littlefootmatcha first, and Matcha Map with the starry-eyed cup mascot.",
+      "caption": "Tomorrow, Saturday 26 December, 11am–2pm: Littlefoot Matcha pops up at West of May, 1033 Burke St, Winston-Salem NC. They're in Greensboro tomorrow too, 10am–2pm at Cafe @ Late Checkout, 1101 W Gate City Blvd, with $5 matcha lattes and a yard sale.\n\nTimes can change, so check @littlefootmatcha before you go. matchamap.app\n\nPhoto and logo: @littlefootmatcha (littlefootmatcha.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchawinstonsalem #winstonsalemfood #popupshop #matchalover"
+    },
+    {
+      "id": "post-20261225-weekend",
+      "format": "post",
+      "design": "d09",
+      "kind": "weekend",
+      "date": "2026-12-25",
+      "title": "This weekend: matcha pop-ups in Plano, Tampa and Sarasota, 26–27 Dec",
+      "collab": [],
+      "tag": [
+        "indyclover_plano",
+        "midtowntampa"
+      ],
+      "location": "",
+      "alt": "Poster on cream: This weekend in small green capitals and 26 to 27 December in very large dark italic, with the walking cup mascot beside it. Three rows between thin rules: Plano, Capricorn Cafe, Indy Clover, 1941 Preston Rd, Saturday 10 to 2; Tampa, Uma Matcha, Sunshine Market, 3650 Midtown Dr, Saturday 10 to 3; Sarasota, Kita Matcha, Lakewood Ranch market, 1560 Lakefront Dr, Sunday 10 to 2. The name Matcha Map at the bottom left.",
+      "caption": "Three matcha pop-ups for the weekend after Christmas.\n\nSaturday December 26\n10am–2pm  Capricorn Cafe at Indy Clover, 1941 Preston Rd Ste 1008, Plano TX 75093. Earl grey matcha, birthday cake matcha, horchata matcha and a classic matcha latte\n10am–3pm  Uma Matcha at the Sunshine Market at Midtown Tampa, 3650 Midtown Dr, Tampa FL 33607\n\nSunday December 27\n10am–2pm  Kita Matcha at The Farmers' Market at Lakewood Ranch, 1560 Lakefront Dr, Sarasota FL\n\nTimes can change, so check @indyclover_plano for Plano and the market pages for Tampa and Sarasota before you go. More on matchamap.app\n\n#matcha #matchapopup #matchamap #matchatampa #tampafood #weekendplans #supportsmallbusiness"
+    },
+    {
+      "id": "post-20261225-hami",
+      "format": "post",
+      "design": "p04",
+      "kind": "popup",
+      "date": "2026-12-25",
+      "title": "Pop-up dates: Hami Cafe, Nashville, 26, 28 and 29 Dec",
+      "collab": [
+        "thehamicafe"
+      ],
+      "tag": [
+        "thehamicafe"
+      ],
+      "location": "Nashville, Tennessee",
+      "alt": "A pale green page with a large drawing of an iced raspberry matcha, pink foam over green, cream and raspberry layers with a striped straw, running off the right and bottom edges. Matcha truck and Nashville in green capitals at the top, Hami Cafe in very large dark italic, then three stops down the left: Saturday 26 December, Midnight Lady, 8 to 4, 1205 Linden Ave; Monday 28 December, The Gulch, 7 to 4, 601 9th Ave S; Tuesday 29 December, 12 South, 7 to 4, 1205 Linden Ave. Matcha Map with the smiling cup mascot at the foot.",
+      "caption": "Hami Cafe is a matcha truck in Nashville that moves almost every day. The last few days of December:\n\nSat 26  8am–4pm, Midnight Lady, 1205 Linden Ave, Nashville TN 37212\nMon 28  7am–4pm, The Gulch, 601 9th Ave S, Nashville TN 37203\nTue 29  7am–4pm, 12 South, 1205 Linden Ave, Nashville TN 37212\n\nOn the menu: raspberry matcha with fresh raspberry puree, an einspanner matcha with vanilla bean cheesecake cold foam, and a spiced apple matcha. They're closed Sundays.\n\nTimes can change, so check @thehamicafe before you go. matchamap.app\n\n#matcha #matchapopup #matchamap #matchanashville #nashvillefood #matchadrinks #shopsmall"
+    },
+    {
+      "id": "post-20261225-matchadarlin",
+      "format": "post",
+      "design": "p07",
+      "kind": "shop",
+      "date": "2026-12-25",
+      "title": "Featured shop: Matcha Darlin’, Tempe",
+      "collab": [
+        "matchadarlin_az"
+      ],
+      "tag": [
+        "matchadarlin_az"
+      ],
+      "location": "Matcha Darlin’, 43 E Broadway Rd, Tempe",
+      "alt": "A cream page with a wide photo across the middle: two iced matchas with pink foam, one topped with banana and one with red berry crumbs, on a white table with croffles in striped paper boxes against a pink brick wall. Above it: Featured shop, Tempe AZ, and the Matcha Darlin logo, pink letters with a cowboy hat, brown script and a cactus. Below: 43 E Broadway Rd, Tuesday to Thursday 8 to 3, Friday and Saturday 8 to 4, Sunday 8 to 3, then Banana Bread Matcha Latte, Strawberry Matcha Dream, Mango Sunset Matcha Latte, and Matcha Map with the whisking cup mascot.",
+      "caption": "Matcha Darlin’ is a pink matcha cafe at 43 E Broadway Rd, Tempe AZ. They whisk every cup by hand and finish it with cold foam. Try the Banana Bread Matcha Latte, the Strawberry Matcha Dream or the Mango Sunset Matcha Latte. December has a holiday menu too, with peppermint bark, sugar cookie, caramel brulee and gingerbread matchas.\n\nTue–Thu 8am–3pm\nFri–Sat 8am–4pm\nSun 8am–3pm\nClosed Mondays\n\nThose are their regular hours, so check @matchadarlin_az over the holidays. There's also a trailer at 20549 E Germann Rd, Queen Creek. matchamap.app\n\nPhoto and logo: @matchadarlin_az (matchadarlin.com)\n\n#matcha #matchapopup #matchamap #matchatempe #tempefood #matchalatte #cafehopping"
+    },
+    {
       "id": "story-20261224-caribeandco",
       "format": "story",
       "design": "s09",

@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- p04 drink: on a Usucha page the drink engine's raspberry matcha (a name on their menu) drawn as the hero, running off the right and bottom edges; name, city and three dated stops
+     in the left column; Mattie happy in the signature. Pop-up brand with three usable December dates: Hami Cafe, a matcha truck in Nashville TN (handle thehamicafe).
+     Facts: data/events.json 52ccfbf831d5, 1e9017b2eaf9, d76b1091215e (all confirmed, validated), read again today in the truck's own calendar on thehamicafe.com:
+       Sat 26 Dec 8am-4pm "Midnight Lady x Hami", 1205 Linden Ave, Nashville TN 37212
+       Mon 28 Dec 7am-4pm "The Gulch", 601 9th Ave S, Nashville TN 37203
+       Tue 29 Dec 7am-4pm "12 south", 1205 Linden Ave, Nashville TN 37212
+     The site says closed Sundays. Drinks from the menu on thehamicafe.com: raspberry matcha, einspanner matcha, spiced apple matcha.
+     No photo or logo: their site's picture is a rendering of the truck with the page's buttons in it, so the name is in type.
+     Words on the image: 7 (Matcha truck, Hami Cafe, Nashville, Matcha Map); the dated stops are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .drink { left: 470px; top: 330px; width: 860px; height: 1130px; }
+  .kicker { left: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .city { right: 72px; top: 80px; color: var(--matcha); white-space: nowrap; }
+  .name { left: 60px; top: 126px; font-size: 200px; line-height: 1; white-space: nowrap; }
+  .stop { left: 72px; }
+  .stop b { display: block; font: 500 76px/1 "Fraunces", serif; font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 0; letter-spacing: -0.02em; color: var(--matcha); white-space: nowrap; }
+  .stop span { display: block; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .stop span + span { font-size: 36px; }
+  .s1 { top: 420px; } .s2 { top: 680px; } .s3 { top: 940px; }
+  .sig { left: 72px; top: 1240px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <div class="drink"><!--drink:raspberry matcha--></div>
+  <p class="label kicker" data-blk>Matcha truck</p>
+  <p class="label city" data-blk>Nashville</p>
+  <p class="disp it name" data-blk>Hami Cafe</p>
+  <p class="stop s1" data-blk><b>Sat 26 Dec</b><span>Midnight Lady, 8–4</span><span>1205 Linden Ave</span></p>
+  <p class="stop s2" data-blk><b>Mon 28 Dec</b><span>The Gulch, 7–4</span><span>601 9th Ave S</span></p>
+  <p class="stop s3" data-blk><b>Tue 29 Dec</b><span>12 South, 7–4</span><span>1205 Linden Ave</span></p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
