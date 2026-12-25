@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Caffeine Depot pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1ea4f57c7728@matchamap-cu7.pages.dev
+DTSTAMP:20261225T131756Z
+LAST-MODIFIED:20261225T124902Z
+DTSTART:20270101T190000Z
+DTEND:20270101T220000Z
+SUMMARY:New Year’s Mini Food Fest
+LOCATION:San Francisco\, CA
+DESCRIPTION:New Year’s Mini Food Fest is presented by MO IKKAI and caffei
+ ne depot at Plant by Post. The lineup includes caffeine depot\, \, fan hou
+ se and Kushi & Coal.\nMenu: mochi\, yakitori\nDetails not confirmed yet. C
+ heck the brand's post before you go.\nMore: https://matchamap.app/e/1ea4f5
+ 7c7728/
+URL:https://matchamap.app/e/1ea4f57c7728/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
