@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hop Cafe Events pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4aaebe93995d@matchamap-cu7.pages.dev
+DTSTAMP:20261225T133129Z
+LAST-MODIFIED:20261225T133129Z
+DTSTART:20261227T010000Z
+DTEND:20261227T030000Z
+SUMMARY:Jazz Night
+LOCATION:Hop Cafe\, 168 Las Tunas Dr #103\, Arcadia\, CA
+DESCRIPTION:Come listen to a great jazz performance at our cafe and enjoy s
+ ome popcorn chicken\, matcha\, milk tea\, and coffee!\nMenu: milk tea\nMor
+ e: https://matchamap.app/e/4aaebe93995d/
+URL:https://matchamap.app/e/4aaebe93995d/
+GEO:34.107627;-118.037872
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
