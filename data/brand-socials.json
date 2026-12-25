@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-25T09:49:02.837Z",
+ "updated": "2026-12-25T12:49:02.885Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -5709,6 +5709,56 @@
    }
   },
   {
+   "id": "ig:603perfectblend",
+   "brand": "603 Perfect Blend",
+   "source_id": null,
+   "city": "Bedford",
+   "state": "NH",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "603perfectblend",
+     "from": "http://www.603perfectblend.com",
+     "checked": "2026-12-25"
+    },
+    "website": {
+     "value": "http://www.603perfectblend.com",
+     "from": "graph:website",
+     "checked": "2026-12-25"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/603perfectblend": {
+     "status": 404,
+     "checked": "2026-12-25"
+    },
+    "http://www.603perfectblend.com": {
+     "status": 200,
+     "checked": "2026-12-25"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-25",
+     "where": [
+      "http://www.603perfectblend.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-25",
+     "where": [
+      "http://www.603perfectblend.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-25",
+     "where": [
+      "https://ma.to/venue/603perfectblend 404"
+     ]
+    }
+   }
+  },
+  {
    "id": "ig:adagioteas",
    "brand": "Adagio Teas",
    "source_id": null,
@@ -5719,12 +5769,12 @@
     "instagram": {
      "value": "adagioteas",
      "from": "graph:username",
-     "checked": "2026-12-24"
+     "checked": "2026-12-25"
     },
     "website": {
      "value": "http://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-24"
+     "checked": "2026-12-25"
     }
    },
    "misses": {
@@ -8774,6 +8824,47 @@
    }
   },
   {
+   "id": "ig:matchawithsora",
+   "brand": "Sora Matcha",
+   "source_id": null,
+   "city": "Sheboygan",
+   "state": "WI",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "matchawithsora",
+     "from": "graph:username",
+     "checked": "2026-12-25"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/matchawithsora": {
+     "status": 404,
+     "checked": "2026-12-25"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-25",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-25",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-25",
+     "where": [
+      "https://ma.to/venue/matchawithsora 404"
+     ]
+    }
+   }
+  },
+  {
    "id": "ig:matcheebar",
    "brand": "MATCHEE",
    "source_id": null,
@@ -9709,12 +9800,12 @@
     "instagram": {
      "value": "pistachioscoffee",
      "from": "graph:username",
-     "checked": "2026-12-24"
+     "checked": "2026-12-25"
     },
     "website": {
      "value": "https://pistachioscoffee.com",
      "from": "graph:website",
-     "checked": "2026-12-24"
+     "checked": "2026-12-25"
     }
    },
    "misses": {
@@ -10308,6 +10399,47 @@
     "http://salusalo.webflow.io": {
      "status": 200,
      "checked": "2026-12-10"
+    }
+   }
+  },
+  {
+   "id": "ig:sapphiresocialnh",
+   "brand": "NH SOCIAL MEDIA AGENCY",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "sapphiresocialnh",
+     "from": "graph:username",
+     "checked": "2026-12-25"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/sapphiresocialnh": {
+     "status": 404,
+     "checked": "2026-12-25"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-25",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-25",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-25",
+     "where": [
+      "https://ma.to/venue/sapphiresocialnh 404"
+     ]
     }
    }
   },
@@ -20947,5 +21079,5 @@
    }
   }
  ],
- "read_at": "2026-12-25T04:49:02.829Z"
+ "read_at": "2026-12-25T12:49:02.885Z"
 }

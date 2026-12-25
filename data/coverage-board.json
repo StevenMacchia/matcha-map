@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:51:07.922Z",
+ "generated": "2026-12-25T13:26:14.658Z",
  "radius_km": 20,
  "target_rank": 15,
  "summary": {
@@ -8,7 +8,7 @@
   "upcoming": 132,
   "last30": 234,
   "with_shops": 521,
-  "with_watched": 463,
+  "with_watched": 464,
   "states": 51,
   "states_any": 41,
   "states_upcoming": 31,
@@ -112,15 +112,6 @@
    "watched": 5
   },
   {
-   "name": "San Francisco",
-   "state": "CA",
-   "rank_us": 17,
-   "upcoming": 2,
-   "all": 27,
-   "shops_with_handle": 100,
-   "watched": 25
-  },
-  {
    "name": "Denver",
    "state": "CO",
    "rank_us": 19,
@@ -155,15 +146,6 @@
    "all": 6,
    "shops_with_handle": 22,
    "watched": 18
-  },
-  {
-   "name": "Detroit",
-   "state": "MI",
-   "rank_us": 26,
-   "upcoming": 3,
-   "all": 16,
-   "shops_with_handle": 24,
-   "watched": 9
   },
   {
    "name": "Louisville",
@@ -497,6 +479,24 @@
    "all": 6,
    "shops_with_handle": 16,
    "watched": 13
+  },
+  {
+   "name": "Lincoln",
+   "state": "NE",
+   "rank_us": 72,
+   "upcoming": 0,
+   "all": 0,
+   "shops_with_handle": 2,
+   "watched": 4
+  },
+  {
+   "name": "North Las Vegas",
+   "state": "NV",
+   "rank_us": 73,
+   "upcoming": 2,
+   "all": 6,
+   "shops_with_handle": 3,
+   "watched": 0
   }
  ],
  "cities": [
@@ -846,11 +846,11 @@
    "lat": 37.7793,
    "lng": -122.4193,
    "events": {
-    "all": 27,
-    "upcoming": 2,
+    "all": 30,
+    "upcoming": 5,
     "last30": 25
    },
-   "brands": 10,
+   "brands": 11,
    "shops": {
     "total": 130,
     "with_handle": 100
@@ -1035,11 +1035,11 @@
    "lat": 42.383,
    "lng": -83.1022,
    "events": {
-    "all": 16,
-    "upcoming": 3,
+    "all": 17,
+    "upcoming": 4,
     "last30": 13
    },
-   "brands": 12,
+   "brands": 13,
    "shops": {
     "total": 25,
     "with_handle": 24
@@ -1434,11 +1434,11 @@
    "lat": 37.7698,
    "lng": -122.2257,
    "events": {
-    "all": 29,
-    "upcoming": 4,
+    "all": 32,
+    "upcoming": 7,
     "last30": 25
    },
-   "brands": 12,
+   "brands": 13,
    "shops": {
     "total": 112,
     "with_handle": 86
@@ -4038,11 +4038,11 @@
    "lat": 42.4929,
    "lng": -83.025,
    "events": {
-    "all": 11,
-    "upcoming": 3,
+    "all": 12,
+    "upcoming": 4,
     "last30": 8
    },
-   "brands": 8,
+   "brands": 9,
    "shops": {
     "total": 34,
     "with_handle": 28
@@ -10221,7 +10221,7 @@
     "total": 1,
     "with_handle": 1
    },
-   "watched": 1
+   "watched": 2
   },
   {
    "name": "Chesterfield",
@@ -13392,7 +13392,7 @@
     "total": 4,
     "with_handle": 0
    },
-   "watched": 0
+   "watched": 1
   },
   {
    "name": "Mesquite",

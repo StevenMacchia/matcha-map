@@ -1769,6 +1769,10 @@
   "lng": -87.663675,
   "source": "nominatim"
  },
+ "146 dillon ave san francisco ca": {
+  "miss": true,
+  "at": 1798203252265
+ },
  "14620 woodforest blvd houston tx 77015": {
   "lat": 29.792911,
   "lng": -95.190071,
@@ -2527,6 +2531,11 @@
  "1823 east 7th avenue tampa fl 33605 tampa fl": {
   "lat": 27.960164,
   "lng": -82.438447,
+  "source": "nominatim"
+ },
+ "1825 post st 250 san francisco ca": {
+  "lat": 37.785219,
+  "lng": -122.431912,
   "source": "nominatim"
  },
  "1827 houret court san francisco ca": {
@@ -8990,6 +8999,11 @@
   "lng": -121.486478,
   "source": "nominatim"
  },
+ "8016 kercheval st detroit mi": {
+  "lat": 42.378813,
+  "lng": -82.947676,
+  "source": "nominatim"
+ },
  "802 n grand ave waukesha wi 53186": {
   "lat": 43.010844,
   "lng": -88.231706,
@@ -13660,6 +13674,10 @@
  "venue: sandy springs farmers market atlanta ga": {
   "miss": true,
   "at": 1796070450476
+ },
+ "venue: sapphire social studio": {
+  "miss": true,
+  "at": 1798203253211
  },
  "venue: sapphire social studio bedford nh": {
   "miss": true,
