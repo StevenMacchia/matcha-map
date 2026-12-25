@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Magnifico Coffee Roasters & Coffee Shop pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:82f37f910911@matchamap-cu7.pages.dev
+DTSTAMP:20261225T133129Z
+LAST-MODIFIED:20261225T133129Z
+DTSTART:20261227T170000Z
+DTEND:20261227T190000Z
+SUMMARY:Tres Leches Pop-Up
+LOCATION:Magnifico Coffee Roasters & Coffee Shop\, 3063 N Milwaukee Ave\, C
+ hicago\, IL
+DESCRIPTION:Part of a monthly tres leches pop-up at Magnifico Coffee Roaste
+ rs & Coffee Shop\, appearing on the last Sunday of each month with new men
+ u offerings each time. The Dec.\nMenu: banana matcha\, cake\, vanilla\, st
+ rawberry\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/82f
+ 37f910911/
+URL:https://matchamap.app/e/82f37f910911/
+GEO:41.937100;-87.720283
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

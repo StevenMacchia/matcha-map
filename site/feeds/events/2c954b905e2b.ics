@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Almansor Park pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2c954b905e2b@matchamap-cu7.pages.dev
+DTSTAMP:20261225T133129Z
+LAST-MODIFIED:20261225T133129Z
+DTSTART:20261226T170000Z
+DTEND:20261226T190000Z
+SUMMARY:Matcha Run Pop Up
+LOCATION:Almansor Park\, 800 S Almansor St\, Alhambra\, CA
+DESCRIPTION:Matcha Run Pop Up takes place at Almansor Park and begins at 9 
+ AM. The event combines a run with a matcha pop-up.\nMore: https://matchama
+ p.app/e/2c954b905e2b/
+URL:https://matchamap.app/e/2c954b905e2b/
+GEO:34.087152;-118.116851
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
