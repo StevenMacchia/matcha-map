@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Skydeckdelmar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:df0da0c21f92@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Dining Experience
+LOCATION:San Diego\, CA
+DESCRIPTION:A six-course Christmas dining experience at Sky Deck at Del Mar
+  Highlands Town Center featuring an Italy-meets-Asia holiday menu.\nMenu: 
+ pistachio tiramisu\nPrice: $95\nDetails not confirmed yet. Check the brand
+ 's post before you go.\nMore: https://matchamap.app/e/df0da0c21f92/
+URL:https://matchamap.app/e/df0da0c21f92/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

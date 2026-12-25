@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-25T13:47:35.282Z",
+ "generated": "2026-12-25T18:42:07.291Z",
  "radius_km": 20,
  "target_rank": 15,
  "summary": {
   "target": 737,
   "any_event": 260,
-  "upcoming": 134,
+  "upcoming": 135,
   "last30": 232,
   "with_shops": 521,
   "with_watched": 465,
@@ -101,7 +101,7 @@
    "upcoming": 0,
    "all": 6,
    "shops_with_handle": 12,
-   "watched": 15
+   "watched": 16
   },
   {
    "name": "Indianapolis",
@@ -374,15 +374,6 @@
    "watched": 9
   },
   {
-   "name": "Orlando",
-   "state": "FL",
-   "rank_us": 58,
-   "upcoming": 1,
-   "all": 29,
-   "shops_with_handle": 8,
-   "watched": 15
-  },
-  {
    "name": "Lexington",
    "state": "KY",
    "rank_us": 59,
@@ -498,6 +489,15 @@
    "all": 6,
    "shops_with_handle": 3,
    "watched": 0
+  },
+  {
+   "name": "Plano",
+   "state": "TX",
+   "rank_us": 74,
+   "upcoming": 2,
+   "all": 12,
+   "shops_with_handle": 35,
+   "watched": 5
   }
  ],
  "cities": [
@@ -532,8 +532,8 @@
    "lat": 34.0194,
    "lng": -118.4108,
    "events": {
-    "all": 47,
-    "upcoming": 17,
+    "all": 48,
+    "upcoming": 18,
     "last30": 30
    },
    "brands": 18,
@@ -658,11 +658,11 @@
    "lat": 32.815,
    "lng": -117.1356,
    "events": {
-    "all": 58,
-    "upcoming": 8,
-    "last30": 50
+    "all": 61,
+    "upcoming": 10,
+    "last30": 52
    },
-   "brands": 20,
+   "brands": 21,
    "shops": {
     "total": 62,
     "with_handle": 53
@@ -814,7 +814,7 @@
     "total": 15,
     "with_handle": 12
    },
-   "watched": 15
+   "watched": 16
   },
   {
    "name": "Indianapolis",
@@ -868,11 +868,11 @@
    "lat": 47.6193,
    "lng": -122.3515,
    "events": {
-    "all": 54,
-    "upcoming": 16,
+    "all": 55,
+    "upcoming": 17,
     "last30": 39
    },
-   "brands": 25,
+   "brands": 26,
    "shops": {
     "total": 51,
     "with_handle": 39
@@ -952,11 +952,11 @@
    "lat": 38.9042,
    "lng": -77.0165,
    "events": {
-    "all": 64,
-    "upcoming": 6,
+    "all": 65,
+    "upcoming": 7,
     "last30": 58
    },
-   "brands": 31,
+   "brands": 32,
    "shops": {
     "total": 61,
     "with_handle": 56
@@ -1078,8 +1078,8 @@
    "lat": 45.537,
    "lng": -122.65,
    "events": {
-    "all": 28,
-    "upcoming": 6,
+    "all": 29,
+    "upcoming": 7,
     "last30": 22
    },
    "brands": 9,
@@ -1372,9 +1372,9 @@
    "lat": 25.7752,
    "lng": -80.2086,
    "events": {
-    "all": 50,
+    "all": 46,
     "upcoming": 4,
-    "last30": 46
+    "last30": 42
    },
    "brands": 18,
    "shops": {
@@ -1708,11 +1708,11 @@
    "lat": 28.4087,
    "lng": -81.2548,
    "events": {
-    "all": 29,
-    "upcoming": 1,
+    "all": 36,
+    "upcoming": 8,
     "last30": 28
    },
-   "brands": 11,
+   "brands": 18,
    "shops": {
     "total": 15,
     "with_handle": 8
@@ -2191,8 +2191,8 @@
    "lat": 32.6277,
    "lng": -117.0152,
    "events": {
-    "all": 25,
-    "upcoming": 5,
+    "all": 26,
+    "upcoming": 6,
     "last30": 20
    },
    "brands": 11,
@@ -2506,9 +2506,9 @@
    "lat": 25.8699,
    "lng": -80.3029,
    "events": {
-    "all": 49,
+    "all": 45,
     "upcoming": 4,
-    "last30": 45
+    "last30": 41
    },
    "brands": 17,
    "shops": {
@@ -2704,7 +2704,7 @@
     "total": 3,
     "with_handle": 1
    },
-   "watched": 2
+   "watched": 3
   },
   {
    "name": "Salt Lake City",
@@ -3031,8 +3031,8 @@
    "lat": 45.6372,
    "lng": -122.5966,
    "events": {
-    "all": 28,
-    "upcoming": 6,
+    "all": 29,
+    "upcoming": 7,
     "last30": 22
    },
    "brands": 9,
@@ -3157,8 +3157,8 @@
    "lat": 26.1412,
    "lng": -80.1467,
    "events": {
-    "all": 26,
-    "upcoming": 0,
+    "all": 27,
+    "upcoming": 1,
     "last30": 26
    },
    "brands": 5,
@@ -3493,11 +3493,11 @@
    "lat": 38.8193,
    "lng": -77.0837,
    "events": {
-    "all": 66,
-    "upcoming": 6,
+    "all": 67,
+    "upcoming": 7,
     "last30": 60
    },
-   "brands": 31,
+   "brands": 32,
    "shops": {
     "total": 66,
     "with_handle": 60
@@ -3514,8 +3514,8 @@
    "lat": 26.031,
    "lng": -80.1646,
    "events": {
-    "all": 26,
-    "upcoming": 1,
+    "all": 27,
+    "upcoming": 2,
     "last30": 25
    },
    "brands": 6,
@@ -3640,11 +3640,11 @@
    "lat": 47.5978,
    "lng": -122.1565,
    "events": {
-    "all": 55,
-    "upcoming": 16,
+    "all": 56,
+    "upcoming": 17,
     "last30": 40
    },
-   "brands": 26,
+   "brands": 27,
    "shops": {
     "total": 54,
     "with_handle": 39
@@ -5005,8 +5005,8 @@
    "lat": 45.5023,
    "lng": -122.4416,
    "events": {
-    "all": 27,
-    "upcoming": 6,
+    "all": 28,
+    "upcoming": 7,
     "last30": 21
    },
    "brands": 9,
@@ -5257,11 +5257,11 @@
    "lat": 47.4792,
    "lng": -122.1946,
    "events": {
-    "all": 36,
-    "upcoming": 7,
+    "all": 37,
+    "upcoming": 8,
     "last30": 29
    },
-   "brands": 17,
+   "brands": 18,
    "shops": {
     "total": 39,
     "with_handle": 28
@@ -5614,8 +5614,8 @@
    "lat": 45.478,
    "lng": -122.817,
    "events": {
-    "all": 26,
-    "upcoming": 6,
+    "all": 27,
+    "upcoming": 7,
     "last30": 20
    },
    "brands": 8,
@@ -5824,11 +5824,11 @@
    "lat": 47.6967,
    "lng": -122.2042,
    "events": {
-    "all": 55,
-    "upcoming": 16,
+    "all": 56,
+    "upcoming": 17,
     "last30": 40
    },
-   "brands": 25,
+   "brands": 26,
    "shops": {
     "total": 54,
     "with_handle": 40
@@ -9730,8 +9730,8 @@
    "lat": 45.4229,
    "lng": -122.7844,
    "events": {
-    "all": 26,
-    "upcoming": 6,
+    "all": 27,
+    "upcoming": 7,
     "last30": 20
    },
    "brands": 8,
@@ -11221,8 +11221,8 @@
    "lat": 45.4136,
    "lng": -122.7,
    "events": {
-    "all": 26,
-    "upcoming": 6,
+    "all": 27,
+    "upcoming": 7,
     "last30": 20
    },
    "brands": 8,
@@ -11809,11 +11809,11 @@
    "lat": 38.9963,
    "lng": -76.9356,
    "events": {
-    "all": 59,
-    "upcoming": 6,
+    "all": 60,
+    "upcoming": 7,
     "last30": 53
    },
-   "brands": 29,
+   "brands": 30,
    "shops": {
     "total": 47,
     "with_handle": 41
@@ -13279,11 +13279,11 @@
    "lat": 38.9947,
    "lng": -76.8854,
    "events": {
-    "all": 49,
-    "upcoming": 6,
+    "all": 50,
+    "upcoming": 7,
     "last30": 43
    },
-   "brands": 27,
+   "brands": 28,
    "shops": {
     "total": 40,
     "with_handle": 35
@@ -13720,11 +13720,11 @@
    "lat": 38.9612,
    "lng": -76.9549,
    "events": {
-    "all": 60,
-    "upcoming": 6,
+    "all": 61,
+    "upcoming": 7,
     "last30": 54
    },
-   "brands": 29,
+   "brands": 30,
    "shops": {
     "total": 49,
     "with_handle": 44

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sonder Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9207abc59320@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T164903Z
+DTSTART:20261227T180000Z
+DTEND:20261227T200000Z
+SUMMARY:Sonder Matcha pop-up
+LOCATION:Portland\, OR
+DESCRIPTION:So excited for this Sunday!! Come to glimpsematchapopup this Su
+ nday (12/27) from 10-6. We are doing another flight event! 0 with all new 
+ flavors!\nPrice: $24\nDetails not confirmed yet. Check the brand's post be
+ fore you go.\nMore: https://matchamap.app/e/9207abc59320/
+URL:https://matchamap.app/e/9207abc59320/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

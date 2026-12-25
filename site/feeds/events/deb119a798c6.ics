@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Muni Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:deb119a798c6@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T181103Z
+DTSTART:20261226T180000Z
+DTEND:20261227T010000Z
+SUMMARY:muni cafe Farewell Pop-Up
+LOCATION:Anh Ơi Bake Shop\, 314 6th Ave S\, Seattle\, WA
+DESCRIPTION:muni cafe's coffee and matcha cart marks its final weekend at A
+ nh Ơi Bake Shop before packing up.\nLikely\, not fully confirmed.\nMore: 
+ https://matchamap.app/e/deb119a798c6/
+URL:https://matchamap.app/e/deb119a798c6/
+GEO:47.599507;-122.326189
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

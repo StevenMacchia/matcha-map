@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-26",
+  "items": [
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "08:00",
+      "title": "Today in California",
+      "tag": "Today",
+      "date": "2026-12-26",
+      "city": "Pasadena",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/pasadena/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchapasadena",
+        "#pasadenafood",
+        "#supportsmallbusiness",
+        "#shopsmall"
+      ],
+      "caption": "Today in California: Almansor Park, Hop Cafe Events.\n\nMore matcha in California: https://matchamap.app/city/ca/pasadena/\n\n#matcha #matchapopup #matchamap #matchapasadena #pasadenafood #supportsmallbusiness #shopsmall\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "2c954b905e2b",
+            "brand": "Almansor Park",
+            "kind": "popup",
+            "sub": "From 9 am",
+            "drinks": []
+          },
+          {
+            "id": "4aaebe93995d",
+            "brand": "Hop Cafe Events",
+            "kind": "popup",
+            "sub": "From 5 pm",
+            "drinks": [
+              "milk tea"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "Today in California",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Almansor Park, Hop Cafe Events"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "01",
+      "name": "01-story-location-california",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-26/01-story-location-california.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "08:30",
+      "title": "Today in Pasadena",
+      "tag": "Today",
+      "date": "2026-12-26",
+      "city": "Pasadena",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/pasadena/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchapasadena",
+        "#pasadenafood",
+        "#cafehopping",
+        "#localeats"
+      ],
+      "caption": "Today in Pasadena: 2 matcha pop-ups.\n\nAlmansor Park (@frogtownjj), from 9 am\nHop Cafe Events, from 5 pm, Hop Cafe\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Pasadena on the map: https://matchamap.app/city/ca/pasadena/\n\n#matcha #matchapopup #matchamap #matchapasadena #pasadenafood #cafehopping #localeats\n",
+      "user_tags": [],
+      "mentions": [
+        "frogtownjj"
+      ],
+      "brands": [
+        "frogtownjj",
+        "hopcafeevents"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "2c954b905e2b",
+            "brand": "Almansor Park",
+            "kind": "popup",
+            "sub": "From 9 am",
+            "drinks": []
+          },
+          {
+            "id": "4aaebe93995d",
+            "brand": "Hop Cafe Events",
+            "kind": "popup",
+            "sub": "From 5 pm",
+            "drinks": [
+              "milk tea"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "Today in California",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Almansor Park, Hop Cafe Events"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "2c954b905e2b",
+          "brand": "Almansor Park",
+          "handle": "frogtownjj",
+          "venue": "",
+          "venueHandle": null,
+          "address": "800 S Almansor St",
+          "city": "Pasadena",
+          "state": "CA",
+          "day": "2026-12-26",
+          "time": "From 9 am",
+          "pour": null,
+          "menu": [],
+          "series": null,
+          "kind": "popup"
+        },
+        {
+          "id": "4aaebe93995d",
+          "brand": "Hop Cafe Events",
+          "handle": null,
+          "venue": "Hop Cafe",
+          "venueHandle": null,
+          "address": "168 Las Tunas Dr #103",
+          "city": "Pasadena",
+          "state": "CA",
+          "day": "2026-12-26",
+          "time": "From 5 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "milk tea",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "milk tea"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "02",
+      "name": "02-story-today-pasadena",
+      "style": "frost",
+      "image_url": "https://matchamap.app/social/2026-12-26/02-story-today-pasadena.png"
+    },
+    {
+      "slot": "feed",
+      "kind": "featured-shop",
+      "time": "10:00",
+      "title": "Little Sweet",
+      "tag": "Featured shop",
+      "date": "2026-12-26",
+      "city": "Honolulu",
+      "state": "HI",
+      "region": null,
+      "link": "https://matchamap.app/city/hi/honolulu/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchahonolulu",
+        "#honolulufood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "Featured: Little Sweet (@littlesweethi) in Honolulu, HI. 756 Palani Avenue.\n\nWhat they pour: Matcha Special, Matcha Milk, Matcha Milk Brulee, Matcha Milk Strawberry, Black Sesame Boba Matcha Latte, and 4 more.\n\nFind it and more matcha spots in Honolulu: https://matchamap.app/city/hi/honolulu/\n\n#matcha #matchapopup #matchamap #matchahonolulu #honolulufood #matchalatte #matchalover\n",
+      "user_tags": [
+        {
+          "username": "littlesweethi",
+          "x": 0.5,
+          "y": 0.5
+        }
+      ],
+      "mentions": [
+        "littlesweethi"
+      ],
+      "brands": [
+        "littlesweethi"
+      ],
+      "shopId": "brand:web-little-sweet-hi-honolulu-756-palani-avenue-6548c0",
+      "group": null,
+      "role": null,
+      "why": "featured shop",
+      "metro": "HI/honolulu",
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-little-sweet-hi-honolulu-756-palani-avenue-6548c0",
+        "name": "Little Sweet",
+        "handle": "littlesweethi",
+        "city": "Honolulu",
+        "state": "HI",
+        "address": "756 Palani Avenue",
+        "drinks": [
+          "Matcha Special",
+          "Matcha Milk",
+          "Matcha Milk Brulee",
+          "Matcha Milk Strawberry"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha Special",
+              "plain": false
+            },
+            {
+              "name": "Matcha Milk",
+              "plain": false
+            },
+            {
+              "name": "Matcha Milk Brulee",
+              "plain": false
+            },
+            {
+              "name": "Matcha Milk Strawberry",
+              "plain": false
+            },
+            {
+              "name": "Black Sesame Boba Matcha Latte",
+              "plain": false
+            }
+          ],
+          "more": 4
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "03",
+      "name": "03-feed-featured-shop-little-sweet",
+      "style": "comic",
+      "image_url": "https://matchamap.app/social/2026-12-26/03-feed-featured-shop-little-sweet.png"
+    },
+    {
+      "slot": "story",
+      "kind": "location",
+      "time": "11:30",
+      "title": "New in Oklahoma",
+      "tag": "New on the map",
+      "date": "2026-12-26",
+      "city": "Broken Arrow",
+      "state": "OK",
+      "region": null,
+      "link": "https://matchamap.app/city/ok/broken-arrow/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchabrokenarrow",
+        "#brokenarrowfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "New in Oklahoma: Phinesso Coffee House.\n\nMore matcha in Oklahoma: https://matchamap.app/city/ok/broken-arrow/\n\n#matcha #matchapopup #matchamap #matchabrokenarrow #brokenarrowfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [],
+      "brands": [],
+      "shopId": null,
+      "group": {
+        "key": "s:OK",
+        "rows": [
+          {
+            "id": "brand:web-phinesso-coffee-house-ok-broken-arrow-2000-w-h-1bb0d8",
+            "brand": "Phinesso Coffee House",
+            "kind": "cafe",
+            "sub": "Broken Arrow, OK",
+            "drinks": [
+              "Matcha",
+              "Jasmine Matcha"
+            ]
+          }
+        ],
+        "place": "Oklahoma",
+        "title": "New in Oklahoma",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Phinesso Coffee House"
+        ]
+      },
+      "role": "title",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": null,
+      "n": "04",
+      "name": "04-story-location-oklahoma",
+      "style": "neon",
+      "image_url": "https://matchamap.app/social/2026-12-26/04-story-location-oklahoma.png"
+    },
+    {
+      "slot": "story",
+      "kind": "shop",
+      "time": "12:00",
+      "title": "Phinesso Coffee House",
+      "tag": "New on the map",
+      "date": "2026-12-26",
+      "city": "Broken Arrow",
+      "state": "OK",
+      "region": null,
+      "link": "https://matchamap.app/city/ok/broken-arrow/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchabrokenarrow",
+        "#brokenarrowfood",
+        "#matchalatte",
+        "#matchalover"
+      ],
+      "caption": "New on the map: Phinesso Coffee House (@phinesso.coffee) in Broken Arrow, OK. 2000 W Houston St.\n\nMatcha on the menu: Matcha, Jasmine Matcha, Matcha Latte, Cold Whisk Matcha Latte.\n\nFind it and more matcha spots in Broken Arrow: https://matchamap.app/city/ok/broken-arrow/\n\n#matcha #matchapopup #matchamap #matchabrokenarrow #brokenarrowfood #matchalatte #matchalover\n",
+      "user_tags": [],
+      "mentions": [
+        "phinesso.coffee"
+      ],
+      "brands": [
+        "phinesso.coffee"
+      ],
+      "shopId": "brand:web-phinesso-coffee-house-ok-broken-arrow-2000-w-h-1bb0d8",
+      "group": {
+        "key": "s:OK",
+        "rows": [
+          {
+            "id": "brand:web-phinesso-coffee-house-ok-broken-arrow-2000-w-h-1bb0d8",
+            "brand": "Phinesso Coffee House",
+            "kind": "cafe",
+            "sub": "Broken Arrow, OK",
+            "drinks": [
+              "Matcha",
+              "Jasmine Matcha"
+            ]
+          }
+        ],
+        "place": "Oklahoma",
+        "title": "New in Oklahoma",
+        "n": 2,
+        "of": 2,
+        "names": [
+          "Phinesso Coffee House"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [],
+      "more": 0,
+      "shop": {
+        "id": "brand:web-phinesso-coffee-house-ok-broken-arrow-2000-w-h-1bb0d8",
+        "name": "Phinesso Coffee House",
+        "handle": "phinesso.coffee",
+        "city": "Broken Arrow",
+        "state": "OK",
+        "address": "2000 W Houston St",
+        "drinks": [
+          "Matcha",
+          "Jasmine Matcha",
+          "Matcha Latte",
+          "Cold Whisk Matcha Latte"
+        ],
+        "pour": {
+          "items": [
+            {
+              "name": "Matcha",
+              "plain": false
+            },
+            {
+              "name": "Jasmine Matcha",
+              "plain": false
+            },
+            {
+              "name": "Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Strawberry Matcha Latte",
+              "plain": false
+            },
+            {
+              "name": "Mango Matcha Latte",
+              "plain": false
+            }
+          ],
+          "more": 3
+        },
+        "tier": "serves",
+        "seen": "2026-11-24"
+      },
+      "n": "05",
+      "name": "05-story-shop-phinesso-coffee-house",
+      "style": "neon",
+      "image_url": "https://matchamap.app/social/2026-12-26/05-story-shop-phinesso-coffee-house.png"
+    }
+  ],
+  "featured": {
+    "brands": [
+      "frogtownjj",
+      "hopcafeevents",
+      "littlesweethi",
+      "partea.nyc",
+      "phinesso.coffee",
+      "thehamicafe",
+      "thematchamrkt"
+    ],
+    "shops": [
+      "brand:web-phinesso-coffee-house-ok-broken-arrow-2000-w-h-1bb0d8",
+      "brand:web-little-sweet-hi-honolulu-756-palani-avenue-6548c0"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "styles": {
+      "feed": [
+        "comic"
+      ],
+      "story": [
+        "frost",
+        "neon"
+      ]
+    },
+    "feat": {
+      "shop": "brand:web-little-sweet-hi-honolulu-756-palani-avenue-6548c0",
+      "metro": "HI/honolulu",
+      "city": null
+    }
+  }
+}

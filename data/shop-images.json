@@ -123881,6 +123881,1076 @@
      "reason": "too small"
     }
    ]
+  },
+  "http://bozemanmatcha.com/": {
+   "host": "bozemanmatcha.com",
+   "brand": "bozemanmatcha.com",
+   "fetched_at": "2026-12-25T18:29:59.995Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://static.parastorage.com/client/pfavico.ico",
+     "reason": "platform default"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/d647c5_47ef2aae0d1540efaf4bb1e8f20a0266~mv2.png",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://www.jessnajem.com/2026-holiday-sale?page=2": {
+   "host": "jessnajem.com",
+   "brand": "jessnajem.com",
+   "fetched_at": "2026-12-25T18:29:59.994Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/70bfe0_3780143fde25491d9d570e1cf2b30a7b%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/70bfe0_3780143fde25491d9d570e1cf2b30a7b%7Emv2.png",
+    "page_url": "https://www.jessnajem.com/2026-holiday-sale?page=2",
+    "fetched_at": "2026-12-25T18:30:03.959Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 934,
+    "sha": "7b31214590869e4cd2fdec41ab005f3c132261af53513b45ea6db42b7dfc7660",
+    "file": "7b3121459086.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://static.wixstatic.com/media/70bfe0_a36f5fa939544b3c968a19a01a5874c8~mv2.jpg/v1/fill/w_2500,h_3750,al_c/70bfe0_a36f5fa939544b3c968a19a01a5874c8~mv2.jpg",
+    "page_url": "https://www.jessnajem.com/2026-holiday-sale?page=2",
+    "fetched_at": "2026-12-25T18:30:07.745Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 840,
+    "src_width": 2500,
+    "src_height": 3750,
+    "bytes": 29844,
+    "sha": "681c85d5b0b6f6aa212a21fce28c8f715694dc69d7ec819db21897a7763cd201",
+    "file": "681c85d5b0b6.webp",
+    "thumb": "t/681c85d5b0b6.webp"
+   },
+   "rejected": []
+  },
+  "http://ilymatcha.com/": {
+   "host": "ilymatcha.com",
+   "brand": "ilymatcha.com",
+   "fetched_at": "2026-12-25T18:30:07.745Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://ilymatcha.com/cdn/shop/files/ILY_Matcha_Transparent.png?v=1746644453&width=500",
+    "page_url": "http://ilymatcha.com/",
+    "fetched_at": "2026-12-25T18:30:11.730Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 192,
+    "src_width": 500,
+    "src_height": 500,
+    "bytes": 5070,
+    "sha": "2f5c6743dfa60bceb38bd3b3a54f3c558dfbe0e74d72d06db23ac8f599ba86ad",
+    "file": "2f5c6743dfa6.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://ilymatcha.com/cdn/shop/files/IMG_0090_4c300001-a5b1-4ac4-b525-9edc4c14ca6a.jpg?v=1796104020",
+    "page_url": "http://ilymatcha.com/",
+    "fetched_at": "2026-12-25T18:30:16.386Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 747,
+    "src_width": 3024,
+    "src_height": 4032,
+    "bytes": 20114,
+    "sha": "d0ac13d782d5fb56d4df3a3cd67b8b1286acfd701ccbfea8114a8d742c3159a0",
+    "file": "d0ac13d782d5.webp",
+    "thumb": "t/d0ac13d782d5.webp"
+   },
+   "rejected": []
+  },
+  "http://azzentea.com/": {
+   "host": "azzentea.com",
+   "brand": "azzentea.com",
+   "fetched_at": "2026-12-25T18:29:59.995Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://azzentea.com/cdn/shop/files/AZZenTea_White_Transparent-01_391f313f-4106-42c3-bdbb-3d29f3537974.png?v=1714454752&width=500",
+    "page_url": "http://azzentea.com/",
+    "fetched_at": "2026-12-25T18:30:03.790Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 88,
+    "src_width": 500,
+    "src_height": 228,
+    "bytes": 9178,
+    "sha": "d909e725ac97cf7b8387de7b0c64887ff947016a27430690290a5d7a92fc2a15",
+    "file": "d909e725ac97.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://azzentea.com/cdn/shop/files/867E18A8-C7E6-4457-B743-6E1746918B50.heic?v=1701213189",
+    "page_url": "http://azzentea.com/",
+    "fetched_at": "2026-12-25T18:30:18.258Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 420,
+    "src_width": 4032,
+    "src_height": 3024,
+    "bytes": 41360,
+    "sha": "fd0059d772654a4e72a0fb418070a3fe9c72ac2f64dda4f65613674523591417",
+    "file": "fd0059d77265.webp",
+    "thumb": "t/fd0059d77265.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://azzentea.com/cdn/shop/files/Screen_Shot_2022-10-07_at_11.36.29_AM_91c84731-660a-48dc-a2d7-b01d1aa006b6.png?v=1714454713",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "http://azzentea.com/cdn/shop/files/Screen_Shot_2022-10-07_at_11.36.29_AM_91c84731-660a-48dc-a2d7-b01d1aa006b6.png?v=1714454713",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://hanamomatcha.com/": {
+   "host": "hanamomatcha.com",
+   "brand": "hanamomatcha.com",
+   "fetched_at": "2026-12-25T18:30:02.075Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://hanamomatcha.com/cdn/shop/files/89431BFE-DA43-4FAB-B7CE-54F9F9BD34FB.png?v=1787781154&width=500",
+    "page_url": "http://hanamomatcha.com/",
+    "fetched_at": "2026-12-25T18:30:05.941Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 192,
+    "src_width": 500,
+    "src_height": 500,
+    "bytes": 6606,
+    "sha": "11ead96bc498d36116e245c58e6a4e95e959f6b84432d35dea9046b054567870",
+    "file": "11ead96bc498.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://hanamomatcha.com/cdn/shop/files/89431BFE-DA43-4FAB-B7CE-54F9F9BD34FB_76fa9b9c-f4c4-4d5d-ae1d-cd2158b201e6.png?v=1787826148",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "http://hanamomatcha.com/cdn/shop/files/89431BFE-DA43-4FAB-B7CE-54F9F9BD34FB_76fa9b9c-f4c4-4d5d-ae1d-cd2158b201e6.png?v=1787826148",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://hanamomatcha.com/cdn/shop/files/IMG-6020.png?v=1787856258&width=3840",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://app.cowlendar.com/cal/69840b82be3b209efb545451/47624554873071": {
+   "host": "app.cowlendar.com",
+   "brand": "cowlendar.com",
+   "fetched_at": "2026-12-25T18:29:59.992Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://llsc.club/cdn/shop/files/llsc_white.png?v=1768453671&width=500",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://llsc.club/cdn/shop/files/llsc_white.png",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://llsc.club/cdn/shop/files/llsc_white.png?height=192&v=1768453671",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "photo",
+     "url": "https://llsc.club/cdn/shop/files/full-logo-drkgrn.png?v=1768344236",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "http://llsc.club/cdn/shop/files/full-logo-drkgrn.png?v=1768344236",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://llsc.club/cdn/shop/files/image.png?crop=region&crop_left=36&crop_top=316&crop_width=1008&crop_height=956&width=1200",
+     "reason": "same picture under different brands"
+    }
+   ]
+  },
+  "http://studio8matcha.com/": {
+   "host": "studio8matcha.com",
+   "brand": "studio8matcha.com",
+   "fetched_at": "2026-12-25T18:30:21.854Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/680eba7162893f26957debe6/56627473-3d12-43ea-b322-57b3559d5098/Studio88++-+First+Web+Shoot+-+Feb+2026+-3540.jpg?format=2500w",
+    "page_url": "http://studio8matcha.com/",
+    "fetched_at": "2026-12-25T18:30:22.890Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 420,
+    "src_width": 1257,
+    "src_height": 942,
+    "bytes": 15710,
+    "sha": "91262292fdbab60cc3ced7d8fc92f6a2a73cce867bf50aa4cb16b05403ed3f17",
+    "file": "91262292fdba.webp",
+    "thumb": "t/91262292fdba.webp"
+   },
+   "rejected": []
+  },
+  "http://shinenaturalmarket.com/": {
+   "host": "shinenaturalmarket.com",
+   "brand": "shinenaturalmarket.com",
+   "fetched_at": "2026-12-25T18:30:19.239Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://shinenaturalmarket.com/wp-content/uploads/2025/03/logo-dark.png",
+    "page_url": "http://shinenaturalmarket.com/",
+    "fetched_at": "2026-12-25T18:30:22.503Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 69,
+    "src_width": 450,
+    "src_height": 162,
+    "bytes": 5880,
+    "sha": "65198d8b07c3cab91156cf6f55b084abd7602050eda08db2d3b0c58853ce2696",
+    "file": "65198d8b07c3.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://shinenaturalmarket.com/shine.png",
+    "page_url": "http://shinenaturalmarket.com/",
+    "fetched_at": "2026-12-25T18:30:25.700Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1200,
+    "src_height": 675,
+    "bytes": 22440,
+    "sha": "2292923778ab7d3a748e6458a43d44522059f2e7b41434d068723602f5d95080",
+    "file": "2292923778ab.webp",
+    "thumb": "t/2292923778ab.webp"
+   },
+   "rejected": []
+  },
+  "http://moochamatcha.co/": {
+   "host": "moochamatcha.co",
+   "brand": "moochamatcha.co",
+   "fetched_at": "2026-12-25T18:30:16.386Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://moochamatcha.co/cdn/shop/files/moochamatcha_greentextlogo.png?v=1762409532&width=500",
+    "page_url": "http://moochamatcha.co/",
+    "fetched_at": "2026-12-25T18:30:20.049Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 75,
+    "src_width": 324,
+    "src_height": 126,
+    "bytes": 9060,
+    "sha": "f7cbc9ce47ebde64b13c23c198b7956271d153b2e858876eb2e9a9cdc76ad45f",
+    "file": "f7cbc9ce47eb.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://moochamatcha.co/cdn/shop/files/MoochaMatchaBanner.png?v=1762408693",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "http://moochamatcha.co/cdn/shop/files/MoochaMatchaBanner.png?v=1762408693",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://moochamatcha.co/cdn/shop/files/MoochaTeaBundle-1.jpg?v=1771142557",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://offshoretea.com/": {
+   "host": "offshoretea.com",
+   "brand": "offshoretea.com",
+   "fetched_at": "2026-12-25T18:30:18.259Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://offshoretea.com/cdn/shop/files/asdf_8b2f3ffd-4409-42f4-89ad-b0e04cc3cacc.png?v=1761148506&width=4082",
+    "page_url": "http://offshoretea.com/",
+    "fetched_at": "2026-12-25T18:30:22.223Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 35,
+    "src_width": 4082,
+    "src_height": 745,
+    "bytes": 4102,
+    "sha": "d7ad9b6c46709b96725ba01b4c2bc296fa6845c80755aac6cbeff58579b733db",
+    "file": "d7ad9b6c4670.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://offshoretea.com/cdn/shop/files/jarno-colijn-vuq62wa8CRY-unsplash.jpg?v=1756398620",
+    "page_url": "http://offshoretea.com/",
+    "fetched_at": "2026-12-25T18:30:39.535Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 6000,
+    "src_height": 4000,
+    "bytes": 58182,
+    "sha": "c31461395f72cc5daead1d4dc433fa47ccfeb65177338c96428c94a31c808d15",
+    "file": "c31461395f72.webp",
+    "thumb": "t/c31461395f72.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://offshoretea.com/cdn/shop/files/sadf.jpg?v=1753218607",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "http://offshoretea.com/cdn/shop/files/sadf.jpg?v=1753218607",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://valecoffeecart.com/": {
+   "host": "valecoffeecart.com",
+   "brand": "valecoffeecart.com",
+   "fetched_at": "2026-12-25T18:30:22.891Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/67cb69d6f9e172313fbc4508/279496d8-5fe7-45f6-9d4f-ca76d41237c7/LOGO+%231.png?format=1500w",
+    "page_url": "http://valecoffeecart.com/",
+    "fetched_at": "2026-12-25T18:30:26.115Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 58,
+    "src_width": 1338,
+    "src_height": 406,
+    "bytes": 4944,
+    "sha": "37df6723fc1947d2b177c4e358ec7902f690b49d72bdfa9871750bf1514936ab",
+    "file": "37df6723fc19.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/67cb69d6f9e172313fbc4508/745acfef-a579-4a6a-bf60-38492e96ff25/IMG_6936.JPG?format=2500w",
+    "page_url": "http://valecoffeecart.com/",
+    "fetched_at": "2026-12-25T18:30:42.359Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 840,
+    "src_width": 2500,
+    "src_height": 3750,
+    "bytes": 30782,
+    "sha": "d8cfe32b71fd1ea1ca7d4d6222912aa5e968c7ae948d9418faa15c1587ecdec6",
+    "file": "d8cfe32b71fd.webp",
+    "thumb": "t/d8cfe32b71fd.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/67cb69d6f9e172313fbc4508/t/699e804c0f6168167c81ca34/1771995212492/LOGO+%231.png?format=1500w",
+     "reason": "photo is the logo"
+    }
+   ]
+  },
+  "http://www.chachimatcha.com/": {
+   "host": "chachimatcha.com",
+   "brand": "chachimatcha.com",
+   "fetched_at": "2026-12-25T18:30:35.008Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/682d12c79d271555fa57be3e/t/6a395ec1e4c5ea6ab4463613/1782144705405/ChaChi+%2817%29.png?format=1500w",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/682d12c79d271555fa57be3e/017eff0a-4f2b-4ca1-8a4c-0b0421f0b6e6/2.jpg?format=2500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://www.603perfectblend.com/": {
+   "host": "603perfectblend.com",
+   "brand": "603perfectblend.com",
+   "fetched_at": "2026-12-25T18:30:25.700Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6445aa238c6eb961b9eef852/0a5f8fd9-b759-44b5-952c-aee17b12835a/03+Perfect+Blend+Logo.jpg?format=1500w",
+    "page_url": "http://www.603perfectblend.com/",
+    "fetched_at": "2026-12-25T18:30:29.538Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 1242,
+    "src_height": 1242,
+    "bytes": 5930,
+    "sha": "4cb495ddc14869490d70c96db7011548b54c272d2ae7be9279b6f95565c34465",
+    "file": "4cb495ddc148.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6445aa238c6eb961b9eef852/108db54d-058a-44da-a360-497bdb14f8e8/_ZMP1846.jpg?format=2500w",
+    "page_url": "http://www.603perfectblend.com/",
+    "fetched_at": "2026-12-25T18:31:02.438Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2500,
+    "src_height": 1667,
+    "bytes": 20994,
+    "sha": "578042d4e400b60c8a44bac0b78ad009b4a33fd54593458d52f88575cf571dae",
+    "file": "578042d4e400.webp",
+    "thumb": "t/578042d4e400.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/6445aa238c6eb961b9eef852/t/67eb4f252c17fc59f31051a6/1743474470063/603+perfect+blend+%288%29.png?format=1500w",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/6445aa238c6eb961b9eef852/t/67eb4f252c17fc59f31051a6/1797653090304/",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://www.vibra-miami.com/": {
+   "host": "vibra-miami.com",
+   "brand": "vibra-miami.com",
+   "fetched_at": "2026-12-25T18:31:02.438Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://framerusercontent.com/images/4SY2fItBvBKhDEcYh9iG2P2HpO8.png",
+    "page_url": "http://www.vibra-miami.com/",
+    "fetched_at": "2026-12-25T18:31:03.117Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 192,
+    "src_height": 192,
+    "bytes": 5010,
+    "sha": "6c11276dfa4352fc08045e7ca901af3f1fef602d3606eba77bbc46c1e6246c8b",
+    "file": "6c11276dfa43.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://framerusercontent.com/assets/1jiUSDiwrNfHxwQyDgPgzCF5NRg.png",
+    "page_url": "http://www.vibra-miami.com/",
+    "fetched_at": "2026-12-25T18:31:06.348Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1920,
+    "src_height": 1080,
+    "bytes": 2932,
+    "sha": "5556db8b1be0811b1152d56eecdfa8acecab652bed7e5b2ec38624b5c6297d62",
+    "file": "5556db8b1be0.webp",
+    "thumb": "t/5556db8b1be0.webp"
+   },
+   "rejected": []
+  },
+  "https://forms.gle/Axg4HJ11m6CofNsA7": {
+   "host": "forms.gle",
+   "brand": "forms.gle",
+   "fetched_at": "2026-12-25T18:31:06.349Z",
+   "status": "error: HTTP 401",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "http://www.thesheboygancollective.com/link": {
+   "host": "thesheboygancollective.com",
+   "brand": "thesheboygancollective.com",
+   "fetched_at": "2026-12-25T18:30:42.359Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/63767681a96b9630267d447b/0de3db41-424a-411a-be95-1acf4869183f/TSC+Logo+Rectangle.png?format=1500w",
+    "page_url": "http://www.thesheboygancollective.com/link",
+    "fetched_at": "2026-12-25T18:30:54.936Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 115,
+    "src_width": 1500,
+    "src_height": 900,
+    "bytes": 3848,
+    "sha": "37844b4f02405867a916718b40d06910b5892688f1d1e2003b0da669fc5a3d4c",
+    "file": "37844b4f0240.logo.webp"
+   },
+   "photo": {
+    "source_url": "http://static1.squarespace.com/static/63767681a96b9630267d447b/t/671a6c3f3e0ce210d61531e6/1729784895130/DSC00252.jpg?format=1500w",
+    "page_url": "http://www.thesheboygancollective.com/link",
+    "fetched_at": "2026-12-25T18:31:09.193Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1020,
+    "src_height": 680,
+    "bytes": 29210,
+    "sha": "858b0d1643407dfb471c8febd01ccf3279ea79e1c50adeac2fad3892245f132b",
+    "file": "858b0d164340.webp",
+    "thumb": "t/858b0d164340.webp"
+   },
+   "rejected": []
+  },
+  "http://www.tsujirihei.co.jp/en/": {
+   "host": "tsujirihei.co.jp",
+   "brand": "tsujirihei.co.jp",
+   "fetched_at": "2026-12-25T18:30:58.684Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "http://www.tsujirihei.co.jp/en/imgs/top/main_logo.svg",
+     "reason": "flat colour"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.tsujirihei.co.jp/en/imgs/common/header_logo.svg",
+     "reason": "too small"
+    },
+    {
+     "kind": "logo",
+     "url": "https://www.tsujirihei.co.jp/en/imgs/common/sp_header_logo.svg",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.tsujirihei.co.jp/en/imgs/common/sp_header_trigger.svg",
+     "reason": "svg"
+    },
+    {
+     "kind": "photo",
+     "url": "http://www.tsujirihei.co.jp/en/imgs/top/main/main01.svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "https://forms.gle/qYmSuoXwjdavGUrQ6": {
+   "host": "forms.gle",
+   "brand": "forms.gle",
+   "fetched_at": "2026-12-25T18:31:06.889Z",
+   "status": "social",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "http://www.clovercoffeeclub.com/": {
+   "host": "clovercoffeeclub.com",
+   "brand": "clovercoffeeclub.com",
+   "fetched_at": "2026-12-25T18:30:39.535Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/682e5e617f86d152c5f00a99/775b371a-d215-49a1-ab19-7b3ff680bd0a/unsplash-image-mAAcR1LR0mo.jpg?format=2500w",
+    "page_url": "http://www.clovercoffeeclub.com/",
+    "fetched_at": "2026-12-25T18:31:13.028Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 700,
+    "src_width": 1724,
+    "src_height": 2155,
+    "bytes": 12038,
+    "sha": "9be363fa3b6e6196cbe24d5337b462379c297ab18551322943d3a5d9737c165a",
+    "file": "9be363fa3b6e.webp",
+    "thumb": "t/9be363fa3b6e.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/682e5e617f86d152c5f00a99/t/687920fb7b92ae395d8a1556/1752768763326/CloverLogo_Tshirt.png?format=1500w",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/682e5e617f86d152c5f00a99/d213294d-d31e-4160-826c-13e80bf44d64/striped+green+lines.png?format=2500w",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://tally.so/r/BEEAMN": {
+   "host": "tally.so",
+   "brand": "tally.so",
+   "fetched_at": "2026-12-25T18:31:10.322Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://storage.tally.so/a9b9b336-8638-41ba-871b-6d37d4c0904b/Basic-DEA-Graphic-1-.png",
+    "page_url": "https://tally.so/r/BEEAMN",
+    "fetched_at": "2026-12-25T18:31:11.296Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 1080,
+    "src_height": 1080,
+    "bytes": 3832,
+    "sha": "972b920e2e988057ab9ba5009ed3867ba0ca5e5f697715b4bc7bfadff57ebbef",
+    "file": "972b920e2e98.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://storage.tally.so/cf67867a-22f5-4541-b45d-1ba78e0c3dea/dea-awards.JPG",
+    "page_url": "https://tally.so/r/BEEAMN",
+    "fetched_at": "2026-12-25T18:31:14.365Z",
+    "kind": "photo",
+    "via": "twitter:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1028,
+    "src_height": 685,
+    "bytes": 28128,
+    "sha": "0e6a89c174580d330722a646e8c8cbae3017c7632f3753a8d8a11a8cf7e07ff6",
+    "file": "0e6a89c17458.webp",
+    "thumb": "t/0e6a89c17458.webp"
+   },
+   "rejected": []
+  },
+  "https://lin.ee/ier3mAb": {
+   "host": "lin.ee",
+   "brand": "lin.ee",
+   "fetched_at": "2026-12-25T18:31:09.194Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://page-share.line.me/@mtn1460b/global/og_image.png?ts=1798223468084",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://qr-official.line.me/gs/M_mtn1460b_GW.png",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://promisescoffee.com/": {
+   "host": "promisescoffee.com",
+   "brand": "promisescoffee.com",
+   "fetched_at": "2026-12-25T18:31:09.695Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://promisescoffee.com/airo-assets/images/logo/horizontal",
+    "page_url": "https://promisescoffee.com/",
+    "fetched_at": "2026-12-25T18:31:13.611Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 67,
+    "src_width": 3840,
+    "src_height": 1333,
+    "bytes": 4586,
+    "sha": "046f1ce1dead668a1234065e2d44fb928c3fba4ed051180b5a7915c8749c5f58",
+    "file": "046f1ce1dead.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://promisescoffee.com/airo-assets/images/pages/home/hero",
+    "page_url": "https://promisescoffee.com/",
+    "fetched_at": "2026-12-25T18:31:16.705Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1920,
+    "src_height": 1080,
+    "bytes": 9984,
+    "sha": "fb51fa70b3f00a0493363769d33bd2fea342f34d2f799c01a4c658e9524fd949",
+    "file": "fb51fa70b3f0.webp",
+    "thumb": "t/fb51fa70b3f0.webp"
+   },
+   "rejected": []
+  },
+  "https://totonoeru.us/": {
+   "host": "totonoeru.us",
+   "brand": "totonoeru.us",
+   "fetched_at": "2026-12-25T18:31:13.028Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://totonoeru.us/cdn/shop/files/S__84328450__noname_25ef1618-df06-47ad-b9f7-8a0ba0e20f9e.png?v=1715726444&width=500",
+    "page_url": "https://totonoeru.us/",
+    "fetched_at": "2026-12-25T18:31:16.420Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 192,
+    "src_width": 320,
+    "src_height": 320,
+    "bytes": 9188,
+    "sha": "ad1143a83e6cb9da70b4bcc63b0d7e6c8525a707aacc77a5d56c9b7143a166fb",
+    "file": "ad1143a83e6c.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://totonoeru.us/cdn/shop/files/S__60948498.jpg?v=1715145166",
+    "page_url": "https://totonoeru.us/",
+    "fetched_at": "2026-12-25T18:31:19.911Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 747,
+    "src_width": 1109,
+    "src_height": 1479,
+    "bytes": 27494,
+    "sha": "e6571cb86293f21f0b98bbb794562177a434a52ea14babf72a72cf66e1ceebbd",
+    "file": "e6571cb86293.webp",
+    "thumb": "t/e6571cb86293.webp"
+   },
+   "rejected": []
+  },
+  "https://www.kerbeylanecafe.com/nye": {
+   "host": "kerbeylanecafe.com",
+   "brand": "kerbeylanecafe.com",
+   "fetched_at": "2026-12-25T18:31:16.705Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/69a1ae00963efe0b35aaae59/542a98ba-9a71-4c2c-9334-79204afdac1b/KerbeyLane_Logos_Digital_PrimaryVertical_Green_RGB.png?format=1500w",
+    "page_url": "https://www.kerbeylanecafe.com/nye",
+    "fetched_at": "2026-12-25T18:31:16.927Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 142,
+    "src_width": 1500,
+    "src_height": 1110,
+    "bytes": 12318,
+    "sha": "716933f4b6466d514024ec60bcbfbba1f68b3f28a115187d9c4a78609f27ba72",
+    "file": "716933f4b646.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/69a1ae00963efe0b35aaae59/cb7e7137-044e-4769-add3-90ece79d61a4/Kerbey+Since+1980+Horizontal.png?format=1500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://wadolab.com/blogs/the-matcha-thread/tea-gathering-experience": {
+   "host": "wadolab.com",
+   "brand": "wadolab.com",
+   "fetched_at": "2026-12-25T18:31:14.365Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://wadolab.com/cdn/shop/files/WADO_Lab.png?v=1742322065&width=500",
+    "page_url": "https://wadolab.com/blogs/the-matcha-thread/tea-gathering-experience",
+    "fetched_at": "2026-12-25T18:31:17.937Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 110,
+    "src_width": 500,
+    "src_height": 286,
+    "bytes": 6210,
+    "sha": "81c874e649bceec945aeb5ff10f259e3de47941b8fe00d2057133fa830cddcdb",
+    "file": "81c874e649bc.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://wadolab.com/cdn/shop/articles/koicha_tea_bowl_7236ea67-4730-42fe-b580-f3edfd154fb9.png?v=1788921931",
+    "page_url": "https://wadolab.com/blogs/the-matcha-thread/tea-gathering-experience",
+    "fetched_at": "2026-12-25T18:31:21.700Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 2048,
+    "src_height": 1365,
+    "bytes": 12646,
+    "sha": "381290f30da3f707cf4686a1db89327b36f85b2d7aff4d937cc6e80d53480ef1",
+    "file": "381290f30da3.webp",
+    "thumb": "t/381290f30da3.webp"
+   },
+   "rejected": []
+  },
+  "https://www.cafebaristafl.com/": {
+   "host": "cafebaristafl.com",
+   "brand": "cafebaristafl.com",
+   "fetched_at": "2026-12-25T18:31:15.529Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://www.cafebaristafl.com/assets/images/share.jpg?v=2d3d2a78",
+    "page_url": "https://www.cafebaristafl.com/",
+    "fetched_at": "2026-12-25T18:31:21.821Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 735,
+    "src_width": 914,
+    "src_height": 1200,
+    "bytes": 58000,
+    "sha": "dc09f16f3d58d4da713077e81f372be4badccf38d398a156bc676136fc6a0902",
+    "file": "dc09f16f3d58.webp",
+    "thumb": "t/dc09f16f3d58.webp"
+   },
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://www.cafebaristafl.com/assets/images/apple-touch-icon.png?v=2d3d2a78",
+     "reason": "HTTP 404"
+    }
+   ]
+  },
+  "https://www.rumalatte.com/catering": {
+   "host": "rumalatte.com",
+   "brand": "rumalatte.com",
+   "fetched_at": "2026-12-25T18:31:21.821Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/6a0cb0c9f8be5f5b8147d9be/48ca4c01-932b-46d4-b215-3b291bcbc93b/Untitled+%282+x+1+in%29+copy+3.png?format=1500w",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.matchaclubaz.com/calendar.html": {
+   "host": "matchaclubaz.com",
+   "brand": "matchaclubaz.com",
+   "fetched_at": "2026-12-25T18:31:20.073Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.matchaclubaz.com/logo.png",
+    "page_url": "https://www.matchaclubaz.com/calendar.html",
+    "fetched_at": "2026-12-25T18:31:23.349Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 500,
+    "src_height": 500,
+    "bytes": 4110,
+    "sha": "7626371ff4ad02441d3d7f2bd6175c075de7fb3d69441a5b8dfab14000cebc25",
+    "file": "7626371ff4ad.logo.webp"
+   },
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.kitamatcha.com/": {
+   "host": "kitamatcha.com",
+   "brand": "kitamatcha.com",
+   "fetched_at": "2026-12-25T18:31:19.911Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://www.kitamatcha.com/__l5e/og-image/xUxC5yfktphoDWMPZaMsITvs7xF3lwTmLRnG4t-9Op4/c627ce03-16ca-42b4-9a81-566d53926424/id-preview-b2ee295e--4c380a3e-a199-48af-b9b6-fb3c7ea28c4a.lovable.app-1785605356026.png",
+    "page_url": "https://www.kitamatcha.com/",
+    "fetched_at": "2026-12-25T18:31:23.635Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1920,
+    "src_height": 1080,
+    "bytes": 9948,
+    "sha": "95621bb1cf238f0024022ac668d6a427308c10dfa8c8964c1cfa118384a1a861",
+    "file": "95621bb1cf23.webp",
+    "thumb": "t/95621bb1cf23.webp"
+   },
+   "rejected": []
+  },
+  "https://www.sevenmatchabar.com/": {
+   "host": "sevenmatchabar.com",
+   "brand": "sevenmatchabar.com",
+   "fetched_at": "2026-12-25T18:31:23.313Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.sevenmatchabar.com/uploads/b/f867d350-d72f-11f1-93b7-ef5273563467/icon_180x180_ios_OTkyMD.png?width=180",
+    "page_url": "https://www.sevenmatchabar.com/",
+    "fetched_at": "2026-12-25T18:31:26.743Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 3718,
+    "sha": "5c5aa3b810603a9ab32fbe4585c2f599b4a4f29be89e6fb3e8aa05b4a86b5eac",
+    "file": "5c5aa3b81060.logo.webp"
+   },
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.tramcreamcoffee.com/gift-cards": {
+   "host": "tramcreamcoffee.com",
+   "brand": "tramcreamcoffee.com",
+   "fetched_at": "2026-12-25T18:31:23.635Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.tramcreamcoffee.com/_next/image?url=%2Ficons%2Flogo-blue-notext.png&w=3840&q=75",
+    "page_url": "https://www.tramcreamcoffee.com/gift-cards",
+    "fetched_at": "2026-12-25T18:31:26.894Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 87,
+    "src_width": 446,
+    "src_height": 203,
+    "bytes": 4680,
+    "sha": "62eaacbddb3904acc5833d2cfa09ac30cb9c7b945e64a50f4e4b34e1ea8291aa",
+    "file": "62eaacbddb39.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.tramcreamcoffee.com/images/gift-cards/og.jpg",
+    "page_url": "https://www.tramcreamcoffee.com/gift-cards",
+    "fetched_at": "2026-12-25T18:31:30.092Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 294,
+    "src_width": 1200,
+    "src_height": 630,
+    "bytes": 8934,
+    "sha": "4fc38166c839dd69a685b784f6a799ecaa8913c24e26707a190ce1b0e377a61a",
+    "file": "4fc38166c839.webp",
+    "thumb": "t/4fc38166c839.webp"
+   },
+   "rejected": []
+  },
+  "https://yallamatcha.github.io/Catering/": {
+   "host": "yallamatcha.github.io",
+   "brand": "github.io",
+   "fetched_at": "2026-12-25T18:31:26.743Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://yallamatcha.github.io/Catering/logo-banner.png",
+    "page_url": "https://yallamatcha.github.io/Catering/",
+    "fetched_at": "2026-12-25T18:31:29.924Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 48,
+    "src_width": 1077,
+    "src_height": 269,
+    "bytes": 1812,
+    "sha": "779b0727b220e4206d18ad8bbf22c2ba5861461c0b83580bcf580021110156fe",
+    "file": "779b0727b220.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://yallamatcha.github.io/Catering/drinks/$%7Bd[5]%7D",
+     "reason": "HTTP 404"
+    }
+   ]
+  },
+  "https://www.sightseeshop.com/collections/under-30": {
+   "host": "sightseeshop.com",
+   "brand": "sightseeshop.com",
+   "fetched_at": "2026-12-25T18:31:23.349Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.sightseeshop.com/cdn/shop/files/Sightsee-Logo-Stacked-2b6466.png?v=1665683325&width=500",
+    "page_url": "https://www.sightseeshop.com/collections/under-30",
+    "fetched_at": "2026-12-25T18:31:26.901Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 316,
+    "src_width": 500,
+    "src_height": 824,
+    "bytes": 12462,
+    "sha": "f3ec5b87335d3b42e5cc7bab0324dce3772297e0ed4d4a9ea621c86d9439afc3",
+    "file": "f3ec5b87335d.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.sightseeshop.com/cdn/shop/collections/IMG_0513.jpg?v=1797349505",
+    "page_url": "https://www.sightseeshop.com/collections/under-30",
+    "fetched_at": "2026-12-25T18:31:33.690Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 784,
+    "src_width": 4076,
+    "src_height": 5707,
+    "bytes": 54260,
+    "sha": "c69848a76e8aaec8d186e091c2588e76a81bfa01ed926758f3804f72a7613e58",
+    "file": "c69848a76e8a.webp",
+    "thumb": "t/c69848a76e8a.webp"
+   },
+   "rejected": []
+  },
+  "https://www.ovviverse.com/": {
+   "host": "ovviverse.com",
+   "brand": "ovviverse.com",
+   "fetched_at": "2026-12-25T18:31:21.700Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/68a90d10a773b24044aa2199/6a64d39f-22bd-4411-b303-4c31305fdc1e/O.vvi-logo-.png?format=1500w",
+    "page_url": "https://www.ovviverse.com/",
+    "fetched_at": "2026-12-25T18:31:27.005Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 58,
+    "src_width": 1500,
+    "src_height": 457,
+    "bytes": 5660,
+    "sha": "f2d000ffdb33a8ae905619b8ba903c2617720d2fb5f8b5b3104014cba1d68a03",
+    "file": "f2d000ffdb33.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/68a90d10a773b24044aa2199/t/68cbaa909ea93d08ad8dc584/1758177936484/O.vvi-ig+logo-3.jpg?format=1500w",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/68a90d10a773b24044aa2199/42549eb5-066e-4288-be49-3d4620dc2af2/O.vvi-1000x1000-s.png?format=2500w",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/68a90d10a773b24044aa2199/a11edb8e-9331-414e-98e7-6751a8784033/O.vvi-1000x1000-b.png?format=2500w",
+     "reason": "looks like a logo"
+    }
+   ]
   }
  },
  "shops": {
@@ -127664,7 +128734,7 @@
   "gramercyhouseslc": "https://www.gramercyhouseslc.com/",
   "atlchinatown": "https://www.eventeny.com/events/vendor/?id=48350",
   "creamedtx": "https://www.hotplate.com/creamedtx",
-  "jessnajem": "https://www.jessnajem.com/ready-to-ship",
+  "jessnajem": "https://www.jessnajem.com/2026-holiday-sale?page=2",
   "mitchie_matcha": "https://www.mitchiematcha.com/",
   "moodymatcharitual": "https://www.jiarencafe.com/eventcalendar",
   "preemosbakeshop": "https://www.preemosbakeshop.com/",
@@ -128613,7 +129683,7 @@
   "popupraleigh": "https://popupraleigh.com/",
   "raleighironworks": "https://raleighironworks.com/",
   "shoplocalraleigh": "https://shoplocalraleigh.org/",
-  "littlelions_socialclub": "https://llsc.club/pages/little-lions-links",
+  "littlelions_socialclub": "https://app.cowlendar.com/cal/69840b82be3b209efb545451/47624554873071",
   "grovearcade": "https://www.grovearcade.com/",
   "growlocalfarmersmarket": "https://www.growlocalsouthtexas.org/",
   "hbgflea": "https://www.hbgflea.com/",
@@ -128647,7 +129717,7 @@
   "kenoshaharbormarket": "https://www.kenoshaharbormarket.com/",
   "kevajuicenevada": "https://www.keva.com/",
   "kopateabar.official": "https://www.kopateabar.com/",
-  "kerbeylanecafe": "https://www.kerbeylanecafe.com/blog/kerbey-lanes-thanksgiving-plate-is-back-and-so-is-your-appetite",
+  "kerbeylanecafe": "https://www.kerbeylanecafe.com/nye",
   "labri_salons_wellness": "https://www.labrisuites.com/",
   "ladybakerusa": "https://www.ladybaker.us/",
   "matcha_mani": "https://www.lamiko-keramikwerkstatt.de/kurse",
@@ -128955,7 +130025,38 @@
   "tampabaymarket": "https://www.tampabaymarkets.com/",
   "thevanakendistrict": "https://www.thevanakendistrict.com/",
   "universitycity": "https://www.universitycity.org/",
-  "themckinleyclub": "https://www.themckinleyclub.com/"
+  "themckinleyclub": "https://www.themckinleyclub.com/",
+  "bozemanmatcha": "http://bozemanmatcha.com/",
+  "ilymatchacart": "http://ilymatcha.com/",
+  "az_zentea": "http://azzentea.com/",
+  "hanamohomecafe": "http://hanamomatcha.com/",
+  "studio8matcha": "http://studio8matcha.com/",
+  "shine__naturalmarket": "http://shinenaturalmarket.com/",
+  "moochaamatcha": "http://moochamatcha.co/",
+  "offshore.tea": "http://offshoretea.com/",
+  "valecoffeecart": "http://valecoffeecart.com/",
+  "chachi_matcha": "http://www.chachimatcha.com/",
+  "603perfectblend": "http://www.603perfectblend.com/",
+  "vibra.miami": "http://www.vibra-miami.com/",
+  "moricafela": "https://forms.gle/Axg4HJ11m6CofNsA7",
+  "thesheboygancollective": "http://www.thesheboygancollective.com/link",
+  "yamari.matcha": "http://www.tsujirihei.co.jp/en/",
+  "necessitymatcha": "https://forms.gle/qYmSuoXwjdavGUrQ6",
+  "clovercoffeeca": "http://www.clovercoffeeclub.com/",
+  "pinkiescoffeeandcocktails": "https://tally.so/r/BEEAMN",
+  "osloandsun": "https://lin.ee/ier3mAb",
+  "promises_coffee_cart": "https://promisescoffee.com/",
+  "totonoeru_cha": "https://totonoeru.us/",
+  "chacha.maimai": "https://wadolab.com/blogs/the-matcha-thread/tea-gathering-experience",
+  "cafebaristafl": "https://www.cafebaristafl.com/",
+  "rumalatte": "https://www.rumalatte.com/catering",
+  "matchaclub.az": "https://www.matchaclubaz.com/calendar.html",
+  "kita_matcha": "https://www.kitamatcha.com/",
+  "7matchabar": "https://www.sevenmatchabar.com/",
+  "tramcreamcoffee": "https://www.tramcreamcoffee.com/gift-cards",
+  "yallaamatcha": "https://yallamatcha.github.io/Catering/",
+  "sightseeshop": "https://www.sightseeshop.com/collections/under-30",
+  "ovvi_cafe": "https://www.ovviverse.com/"
  },
  "defaults": {
   "logo:c9f6881b2cbb0d5945e80f686aa5904d8f6249903818dc8a2828e1955598b367": [
@@ -129171,5 +130272,5 @@
    "tgtea.com"
   ]
  },
- "generated": "2026-12-24T18:53:08.029Z"
+ "generated": "2026-12-25T18:31:39.768Z"
 }

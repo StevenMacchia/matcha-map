@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kyoto Coast Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6ce0db608f8a@matchamap-cu7.pages.dev
+DTSTAMP:20261225T181840Z
+LAST-MODIFIED:20261225T174903Z
+DTSTART:20261226T170000Z
+DTEND:20261226T230000Z
+SUMMARY:Kyoto Coast Matcha pop-up
+LOCATION:2360 India St\, San Diego\, CA
+DESCRIPTION:Merry Christmas from the Kyoto Coast Matcha crew! May your holi
+ days be merry\, bright\, and filled with matcha. See you all Saturday Morn
+ ing!\nDetails not confirmed yet. Check the brand's post before you go.\nMo
+ re: https://matchamap.app/e/6ce0db608f8a/
+URL:https://matchamap.app/e/6ce0db608f8a/
+GEO:32.729086;-117.170919
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
