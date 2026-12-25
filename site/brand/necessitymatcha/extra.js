@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"necessitymatcha","upcoming":[{"id":"5ca6a619cc80","day":"Sunday, Jan 3","time":"All day","place":"Oklahoma City, OK","url":"/e/5ca6a619cc80/","map":"/?event=5ca6a619cc80"}],"drinks":[],"price":null,"story":"🍵 matcha pop-ups in oklahoma city ✉️ email/dm for pop-up inquiries 🪴 next pop up: see you next year!"});

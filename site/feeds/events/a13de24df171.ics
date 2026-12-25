@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Thematcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a13de24df171@matchamap-cu7.pages.dev
+DTSTAMP:20261225T114150Z
+LAST-MODIFIED:20261225T074903Z
+DTSTART:20261227T200000Z
+DTEND:20261228T000000Z
+SUMMARY:Thematcha Bar matcha pop-up
+LOCATION:Hou\, TX
+DESCRIPTION:I’m hosting a PopUp Shop at my venue 9sixteenvenue on Sunday\
+ , Dec 27th • 2-6pm\nDetails not confirmed yet. Check the brand's post be
+ fore you go.\nMore: https://matchamap.app/e/a13de24df171/
+URL:https://matchamap.app/e/a13de24df171/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

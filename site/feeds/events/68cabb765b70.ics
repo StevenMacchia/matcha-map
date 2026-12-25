@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Moment of Tea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:68cabb765b70@matchamap-cu7.pages.dev
+DTSTAMP:20261225T114150Z
+LAST-MODIFIED:20261225T074903Z
+DTSTART:20261231T180000Z
+DTEND:20270101T000000Z
+SUMMARY:Moment of Tea pop-up
+LOCATION:Austin\, TX
+DESCRIPTION:We wish you a Merry Christmas Eve from Moment of Tea.\nDetails 
+ not confirmed yet. Check the brand's post before you go.\nMore: https://ma
+ tchamap.app/e/68cabb765b70/
+URL:https://matchamap.app/e/68cabb765b70/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
