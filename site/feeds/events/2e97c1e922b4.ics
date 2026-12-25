@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Saintcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2e97c1e922b4@matchamap-cu7.pages.dev
+DTSTAMP:20261225T114150Z
+LAST-MODIFIED:20261225T074903Z
+DTSTART:20261225T200000Z
+DTEND:20261226T000000Z
+SUMMARY:Saintcha Matcha pop-up at papa.kitchensea
+LOCATION:@papa.kitchensea\, 1010 NE 66th St\, Seattle\, WA
+DESCRIPTION:Spend Christmas Day with saintcha.co × sweeteefied at papa.kit
+ chensea\nMenu: cake\nPrice: $17.49\nLikely\, not fully confirmed.\nMore: h
+ ttps://matchamap.app/e/2e97c1e922b4/
+URL:https://matchamap.app/e/2e97c1e922b4/
+GEO:47.676698;-122.316763
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

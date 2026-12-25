@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Songbird Coffee  & Tea House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c229f483f687@matchamap-cu7.pages.dev
+DTSTAMP:20261225T114150Z
+LAST-MODIFIED:20261225T074903Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Songbird Coffee  & Tea House pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:Inky Bob says Merry Christmas Eve he will be here ready for pet
+ s from 7am-12pm today and tomorrow ︎\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/c229f483f687
+ /
+URL:https://matchamap.app/e/c229f483f687/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,183 @@
+{
+ "date": "2026-12-25",
+ "runs": [
+  {
+   "at": "2026-12-25 06:41 ET",
+   "file": "2026-12-25-apply.json",
+   "metros": [
+    "triangle",
+    "sacramento",
+    "milwaukee",
+    "albuquerque",
+    "boston",
+    "riverside"
+   ],
+   "checked": 25,
+   "newAccounts": 7,
+   "candidates": 9,
+   "written": 5,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 1,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "matchawithsora",
+     "thesheboygancollective",
+     "cooperagemke",
+     "rosecombbeergarden",
+     "sapphiresocialnh",
+     "603perfectblend",
+     "homebodyabq"
+    ],
+    "updated": [],
+    "checked": [
+     "matchawithsora",
+     "thesheboygancollective",
+     "cooperagemke",
+     "rosecombbeergarden",
+     "sapphiresocialnh",
+     "603perfectblend"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "matchawithsora",
+    "thesheboygancollective",
+    "cooperagemke",
+    "rosecombbeergarden",
+    "sapphiresocialnh",
+    "603perfectblend",
+    "homebodyabq",
+    "pink.pourco",
+    "theartofmatcha"
+   ],
+   "events": [
+    {
+     "brand": "The Art of Matcha",
+     "title": "Sugar Free Sculpt with iced matcha from The Art of Matcha",
+     "start": "2026-12-27T10:00:00-08:00",
+     "venue": "Kreations Studio",
+     "address": "",
+     "city": "Sacramento",
+     "state": "CA",
+     "source_url": "https://allevents.in/sacramento/sugar-free-sculpt-t1d-sweat-club-x-kreations-studio/200031242923424",
+     "quote": "a sugar-free iced matcha from @theartofmatcha - included with every ticket! 📅 Sunday, Dec 27 ⏰ 10:00am 📍 Kreations Studio, Sacramento",
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/sacramento/sugar-free-sculpt-t1d-sweat-club-x-kreations-studio/200031242923424",
+     "id": "af65ed6ab5b8",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Pilates Hottie Club",
+     "title": "WAKE & DRAKE: Pilates, matcha & Sunday social",
+     "start": "2027-01-03T11:00:00-08:00",
+     "end": "2027-01-03T12:30:00-08:00",
+     "venue": "Sanctuary",
+     "address": "215 24th Street",
+     "city": "Sacramento",
+     "state": "CA",
+     "source_url": "https://allevents.in/sacramento/wake-and-drake-a-certified-sunday-social/100002007135536420",
+     "quote": "Join Pilates Hottie Club for our signature Drake-inspired Pilates experience, matcha & Sunday social. | Sun, 3 Jan 2027 • 11:00 AM to 12:30 PM | Sanctuary | 215 24th Street, Sacramento",
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/sacramento/wake-and-drake-a-certified-sunday-social/100002007135536420",
+     "id": "8e98b55e747a",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Littlefoot Matcha",
+     "handle": "littlefootmatcha",
+     "title": "Matcha Making Workshop",
+     "start": "2027-01-18T18:30:00-05:00",
+     "end": "2027-01-18T20:30:00-05:00",
+     "venue": "Rosecomb Beer Garden",
+     "address": "1143 Parkside Main St",
+     "city": "Cary",
+     "state": "NC",
+     "source_url": "https://www.skillpop.com/classes/23996",
+     "quote": "Matcha Making Workshop | Monday, January 18, 2027 | 6:30 pm - 8:30 pm ET | Rosecomb Beer Garden | 1143 Parkside Main St, Cary, NC 27519 | Join Littlefoot Matcha",
+     "validated_by": "sweep",
+     "validated_from": "https://www.skillpop.com/classes/23996",
+     "id": "af2c105eb5e8",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "603 Perfect Blend",
+     "handle": "603perfectblend",
+     "title": "Matcha & Mat Pilates",
+     "start": "2027-01-09T10:00:00-05:00",
+     "end": "2027-01-09T11:00:00-05:00",
+     "venue": "Sapphire Social Studio",
+     "address": "",
+     "city": "Bedford",
+     "state": "NH",
+     "source_url": "https://www.sapphiresocialnh.com/",
+     "quote": "January 9, 2027 | 10:00 AM - 11:00 AM | Sapphire Social Studio - Bedford, NH | Matcha & Mat Pilates | followed by a refreshing matcha from 603 Perfect Blend",
+     "validated_by": "sweep",
+     "validated_from": "https://www.sapphiresocialnh.com/",
+     "id": "0021decd0301",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Sora Matcha",
+     "handle": "matchawithsora",
+     "title": "Sora Matcha pop-up at December Social Saturday",
+     "start": "2026-12-19T10:00:00-06:00",
+     "end": "2026-12-19T13:00:00-06:00",
+     "venue": "The Sheboygan Collective",
+     "address": "921 N 8th Street",
+     "city": "Sheboygan",
+     "state": "WI",
+     "source_url": "https://www.thesheboygancollective.com/",
+     "quote": "December Social Saturday at TSC | Saturday, December 19 | 10 AM–1 PM | We’re so excited to welcome Sora back for their first TSC pop-up since last spring! | The Sheboygan Collective | 921 N 8th Street, Sheboygan",
+     "validated_by": "sweep",
+     "validated_from": "https://www.thesheboygancollective.com/",
+     "id": "0b1c5a14b1a3",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Clover Coffee Club",
+     "handle": "clovercoffeeca",
+     "weekly": {
+      "weekdays": [
+       "sun"
+      ],
+      "hours": "8:30 am - 1 pm"
+     },
+     "venue": "Tyler Galleria Farmer’s Market",
+     "address": "3485 Tyler St",
+     "city": "Riverside",
+     "state": "CA",
+     "source_url": "https://www.clovercoffeeclub.com/",
+     "quote": "Tyler Galleria Farmer’s Market When: every Sunday at 8:30 am - 1 pm Location : Galleria at Tyler, 3485 Tyler St, Riverside, CA 92503",
+     "validated_by": "sweep",
+     "validated_from": "https://www.clovercoffeeclub.com/",
+     "series_id": "clovercoffeeca-tyler-galleria-farmers-market-sun",
+     "result": "series",
+     "why": "on file, confirmed again today",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "riverside: Gekko Matcha's site says it is at the Mission Inn Festival of Lights 'from December 9' but prints no days, so no event was filed; its farmers market stops are on Instagram only",
+    "milwaukee: Rodeo Matcha posts its week on Instagram only, its own site has no schedule; Sora Matcha's site prints no dates; the N/A Day (Jan 3, The Cooperage) vendor list answers 403",
+    "albuquerque: no dated matcha pop-up on any readable page; Homebody Matcha is now a cafe and its site did not answer; Pink Pour Co. (Rio Rancho) posts its week on Instagram; no market page names a matcha vendor",
+    "sacramento: Rang Coffeehouse (inside Rose Tea Lounge), The Point, Sun House Cafe and yallaamatcha print no dates off Instagram; rangcoffee.com answers 403",
+    "boston: Nomu, byChae, Naru and Sweet Little Drinks print no upcoming date on a readable page; Newbery Street now has its own cafe at 240 Harvard St per a Globe search snippet; do617.com and bostonglobe.com are closed to us by robots.txt",
+    "triangle: nothing dated Dec 25 to Jan 3 inside the Triangle; Littlefoot's site now lists its counter inside The Newsagent's shop with no opening date; Daily coffee•matcha (Raleigh) and Mornin Nectar (Clayton) are mobile bars on raleighfoodtrucks.org with no proved handle, and streetfoodfinder.com answers 403"
+   ]
+  }
+ ]
+}

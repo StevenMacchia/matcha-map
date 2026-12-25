@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Moo Tea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:be5a1a76a37d@matchamap-cu7.pages.dev
+DTSTAMP:20261225T114150Z
+LAST-MODIFIED:20261225T054902Z
+DTSTART:20261231T150000Z
+DTEND:20261231T210000Z
+SUMMARY:Matcha Moo Tea pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:we’ll be open for your matcha and sourdough cravings on the h
+ olidays 9am-3pm\, pick-ups only in brighton park\, 60632!\nDetails not con
+ firmed yet. Check the brand's post before you go.\nMore: https://matchamap
+ .app/e/be5a1a76a37d/
+URL:https://matchamap.app/e/be5a1a76a37d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
