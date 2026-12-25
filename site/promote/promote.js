@@ -57,6 +57,12 @@
     if (past) return e.brand + " popped up in " + city + (when ? " on " + when : "") + " and it already happened. See what is next on the map: " + mapLink(e);
     return e.brand + " matcha pop-up in " + city + (when ? ", " + when : "") + (e.venue ? " at " + e.venue : "") + ". Map and details: " + mapLink(e);
   }
+  // The HTML a brand pastes on its own site: a plain link to its page here, or to the pop-up's page when it has none.
+  function siteLink(e, hasBrandPage) {
+    var slug = String(e.handle || "").replace(/^@/, "").toLowerCase();
+    var to = hasBrandPage && /^[a-z0-9._-]+$/.test(slug) ? SITE + "/brand/" + slug + "/" : eventLink(e);
+    return '<a href="' + esc(to) + '">' + esc(e.brand) + " on Matcha Map</a>";
+  }
   function captions(e, now) { return { instagram: instagram(e, now), tiktok: tiktok(e, now) }; }
 
   function wrap(s, n) {
@@ -86,7 +92,7 @@
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + (n + 2 * q) + " " + (n + 2 * q) + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges" role="img" aria-label="QR code for the map link"><rect width="100%" height="100%" fill="#FFFFFF"/><path d="' + d + '" fill="#1F2E1B"/></svg>';
   }
 
-  var api = { SITE: SITE, dayLine: dayLine, isPast: isPast, hashtags: hashtags, instagram: instagram, tiktok: tiktok, captions: captions, mapLink: mapLink, eventLink: eventLink, shareCardSVG: shareCardSVG, qrSVG: qrSVG };
+  var api = { SITE: SITE, dayLine: dayLine, isPast: isPast, hashtags: hashtags, instagram: instagram, tiktok: tiktok, captions: captions, siteLink: siteLink, mapLink: mapLink, eventLink: eventLink, shareCardSVG: shareCardSVG, qrSVG: qrSVG };
   if (typeof window !== "undefined") window.MatchaPromote = api;
   if (typeof document === "undefined" || !document.getElementById || !document.getElementById("pr-root")) return;
 
@@ -140,6 +146,15 @@
       var ta = h("textarea", "pr-ta"); ta.value = p[1]; ta.rows = p[0] === "Instagram" ? 8 : 4; ta.setAttribute("aria-label", p[0] + " caption");
       box.appendChild(ta); box.appendChild(copyButton(function () { return ta.value; })); c.appendChild(box);
     });
+
+    c = card("Link for your website", "Paste it on your site so people can find your next date.");
+    var lk = h("div", "pr-cap"), lt = h("textarea", "pr-ta"); lt.rows = 4; lt.readOnly = true; lt.setAttribute("aria-label", "Link for your website, as HTML");
+    lt.value = siteLink(e, false); lk.appendChild(lt); lk.appendChild(copyButton(function () { return lt.value; })); c.appendChild(lk);
+    // the brand's own page is the better link when it exists: it keeps its address after this pop-up is over
+    fetch("/data/pages.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+      var slug = String(e.handle || "").replace(/^@/, "").toLowerCase();
+      if (p && slug && (p.brands || []).indexOf(slug) >= 0) lt.value = siteLink(e, true);
+    }).catch(function () { /* the event link stands */ });
 
     c = card("Counter QR", "Print it for the counter. It opens the map.");
     c.id = "qr-card";

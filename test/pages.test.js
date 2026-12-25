@@ -349,7 +349,7 @@ test("size guard: thin brand pages go first near a limit, and an over-limit set 
 
 test("the home head: canonical, Open Graph, Twitter card, WebSite SearchAction with ?q=; patching is idempotent", () => {
   const head = homeHead();
-  assert.match(head, /<title>Matcha Map: matcha pop-ups across America, by day<\/title>/);
+  assert.match(head, /<title>Matcha Map: matcha pop-ups and shops near you, by day<\/title>/);
   const desc = /name="description" content="([^"]*)"/.exec(head)[1];
   assert.ok(desc.length < 155, `${desc.length}`);
   assert.ok(head.includes(`rel="canonical" href="${SITE_URL}/"`));

@@ -5,7 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { weekendWindow, inWindow, buildWeekend, windowText, indexPage, emptyCityPage } from "../tools/gen-weekend.js";
-import { mergeSitemap, parseSitemap, extraPaths } from "../tools/gen-sitemap-extras.js";
+import { mergeSitemap, parseSitemap, extraPaths, endedIds } from "../tools/gen-sitemap-extras.js";
 import { buildExtras, priceRange } from "../tools/gen-brand-extras.js";
 
 const TZ = "America/New_York";
@@ -108,18 +108,24 @@ test("sitemap extras: leaves noindex (empty weekend) pages out", () => {
 
 const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://x.test/</loc><lastmod>2026-11-23</lastmod></url>\n<url><loc>https://x.test/city/nc/raleigh/</loc><lastmod>2026-11-23</lastmod></url>\n<url><loc>https://x.test/e/stale/</loc><lastmod>2026-11-01</lastmod></url>\n</urlset>\n`;
 test("sitemap extras: appended, stale ones replaced, and a second run changes nothing", () => {
-  const paths = ["/weekend/", "/weekend/raleigh-nc/", "/e/abc123/", "/feeds/all.ics"];
+  const paths = ["/brand/", "/weekend/", "/weekend/raleigh-nc/", "/e/abc123/"];
   const once = mergeSitemap(SITEMAP, paths, "2026-11-23");
   const urls = parseSitemap(once).map((u) => new URL(u.loc).pathname);
   assert.deepEqual(urls, ["/", "/city/nc/raleigh/", ...paths]);
   assert.equal(mergeSitemap(once, paths, "2026-11-23"), once);
   assert.equal(mergeSitemap(once, [], "2026-11-23").includes("/weekend/"), false);
 });
-test("sitemap extras: reads the pages and feeds on disk", () => {
+test("sitemap extras: the pages on disk and the brand index; never a calendar feed, a brand page or an ended pop-up", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sm-"));
-  for (const p of ["weekend/index.html", "weekend/raleigh-nc/index.html", "e/abc123/index.html", "feeds/all.ics", "feeds/raleigh-nc.ics", "feeds/events/abc123.ics", "feeds/new.xml"]) { fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true }); fs.writeFileSync(path.join(dir, p), "x"); }
-  assert.deepEqual(extraPaths(dir), ["/e/abc123/", "/feeds/all.ics", "/feeds/raleigh-nc.ics", "/weekend/", "/weekend/raleigh-nc/"]);
+  for (const p of ["weekend/index.html", "weekend/raleigh-nc/index.html", "e/abc123/index.html", "e/old456/index.html", "brand/index.html", "brand/moonbee/index.html", "feeds/all.ics", "feeds/raleigh-nc.ics", "feeds/events/abc123.ics", "feeds/new.xml"]) { fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true }); fs.writeFileSync(path.join(dir, p), "x"); }
+  assert.deepEqual(extraPaths(dir, { ended: new Set(["old456"]) }), ["/brand/", "/e/abc123/", "/weekend/", "/weekend/raleigh-nc/"]);
+  assert.ok(extraPaths(dir).includes("/e/old456/"), "nothing known to be over: every page is kept");
   fs.rmSync(dir, { recursive: true, force: true });
+});
+test("sitemap extras: a pop-up counts as over once its end has passed, not on its start", () => {
+  const now = Date.parse("2026-11-28T18:00:00Z"), e = (id, start, end) => ({ id, start, end });
+  const got = endedIds([e("over", "2026-11-28T09:00:00-05:00", "2026-11-28T12:00:00-05:00"), e("on", "2026-11-28T11:00:00-05:00", "2026-11-28T15:00:00-05:00"), e("later", "2026-12-05T11:00:00-05:00", null)], now);
+  assert.deepEqual([...got], ["over"]);
 });
 
 test("brand extras: upcoming dates, distinct drinks with art, price range", () => {

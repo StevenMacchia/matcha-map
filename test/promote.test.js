@@ -29,6 +29,12 @@ test("captions name the brand, link the map with the id, mention the city, and u
   assert.doesNotMatch(c.tiktok, /already happened/);
 });
 
+test("the website link is one plain link: the brand's page when it has one, else the pop-up's page, with the name escaped", () => {
+  assert.equal(P.siteLink(E, true), '<a href="https://matchamap.app/brand/moonbeematcha/">Moonbee Matcha on Matcha Map</a>');
+  assert.equal(P.siteLink(E, false), '<a href="https://matchamap.app/e/abc123def456/">Moonbee Matcha on Matcha Map</a>');
+  assert.equal(P.siteLink({ ...E, handle: null, brand: 'A "<b>' }, true), '<a href="https://matchamap.app/e/abc123def456/">A &quot;&lt;b&gt; on Matcha Map</a>');
+});
+
 test("a past event says it already happened", () => {
   const c = P.captions(E, new Date("2026-12-10T00:00:00Z"));
   assert.match(c.instagram, /already happened/);
