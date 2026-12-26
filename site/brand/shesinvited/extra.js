@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"shesinvited","upcoming":[],"drinks":[],"price":null,"story":"Your community of MPLS-based girlies💁‍♀️ 💗Monthly events to find ur girls, have fun, & feel empowered RSVP December Events👇💌"});
+mmBrandExtra({"v":1,"brand":"shesinvited","upcoming":[],"drinks":[],"price":null,"story":"Your community of MPLS-based girlies💁‍♀️ 💗Monthly events to find ur girls, have fun, & feel empowered Come sled with us this Sunday❄️👇💌"});

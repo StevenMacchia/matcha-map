@@ -1040,5 +1040,42 @@
         "neon"
       ]
     }
+  },
+  "2026-12-27": {
+    "brands": [
+      "bowlbacafe",
+      "gatodates",
+      "glimpsematchapopup",
+      "littlefootmatcha",
+      "maisonsweet_usa",
+      "smlwrldcafe",
+      "sondermatchapdx",
+      "thebeanflower"
+    ],
+    "shops": [
+      "brand:web-maison-sweet-pa-philadelphia-2930-chestnut-st-1c080f",
+      "brand:web-the-bean-flower-nc-durham-4015-university-dr-s-0d9213",
+      "brand:web-bowlba-cafe-nc-raleigh-3607-falls-river-avenue-97ea99"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 1,
+        "story": 1
+      }
+    },
+    "feat": {
+      "shop": "brand:web-bowlba-cafe-nc-raleigh-3607-falls-river-avenue-97ea99",
+      "metro": "NC/raleigh",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "washi"
+      ],
+      "story": [
+        "sticker",
+        "editorial"
+      ]
+    }
   }
 }

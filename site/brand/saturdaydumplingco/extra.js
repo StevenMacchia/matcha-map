@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"saturdaydumplingco","upcoming":[],"drinks":[{"slug":"dumpling","name":"dumpling","art":null}],"price":null,"story":"Watch-list account whose finder lists every event it hosts; only its matcha events are kept."});
+mmBrandExtra(null);
