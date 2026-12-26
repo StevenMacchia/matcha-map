@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Firstharvestmatcha Co pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6cda987a7ef3@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T084902Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Firstharvestmatcha Co matcha pop-up at svgathletics
+LOCATION:South Hadley\, MA
+DESCRIPTION:Fuel your competition\, one matcha at a time!\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/6cda987a7ef3/
+URL:https://matchamap.app/e/6cda987a7ef3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mellobun Cafe x Matte Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:72bc6ccd5527@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T133134Z
+DTSTART:20261227T050000Z
+DTEND:20261227T070000Z
+SUMMARY:The Night After: A Holiday Party
+LOCATION:ELSEWHERE\, 2326 J Street\, Sacramento\, CA
+DESCRIPTION:&things\, VIZN and Urban Legendz present The Night After at Els
+ ewhere. Kiare\, Rob Tylor and friends provide the music\, with a special h
+ oliday drink menu from &things.\nMore: https://matchamap.app/e/72bc6ccd552
+ 7/
+URL:https://matchamap.app/e/72bc6ccd5527/
+GEO:38.575335;-121.475271
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
