@@ -121704,7 +121704,7 @@
   "https://forms.gle/DKRHfehy5j6DHQDD9": {
    "host": "forms.gle",
    "brand": "forms.gle",
-   "fetched_at": "2026-12-22T19:00:55.359Z",
+   "fetched_at": "2026-12-26T18:35:46.105Z",
    "status": "error: HTTP 401",
    "logo": null,
    "photo": null,
@@ -121991,7 +121991,7 @@
   "https://toast.app/r/lightsome-coffee-storefront-18372-college-rd/gift-cards?entry=restaurant_header_chip&deeplink=true": {
    "host": "toast.app",
    "brand": "toast.app",
-   "fetched_at": "2026-12-22T19:01:08.505Z",
+   "fetched_at": "2026-12-26T18:35:50.103Z",
    "status": "error: HTTP 403",
    "logo": null,
    "photo": null,
@@ -124949,6 +124949,838 @@
      "kind": "photo",
      "url": "https://images.squarespace-cdn.com/content/v1/68a90d10a773b24044aa2199/a11edb8e-9331-414e-98e7-6751a8784033/O.vvi-1000x1000-b.png?format=2500w",
      "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://noorhausofficial.com/": {
+   "host": "noorhausofficial.com",
+   "brand": "noorhausofficial.com",
+   "fetched_at": "2026-12-26T18:35:17.070Z",
+   "status": "error: fetch failed",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "http://downtownalbany.org/welcome": {
+   "host": "downtownalbany.org",
+   "brand": "downtownalbany.org",
+   "fetched_at": "2026-12-26T18:35:17.069Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownalbany.org/themes/upside/images/logo-2023.svg",
+    "page_url": "http://downtownalbany.org/welcome",
+    "fetched_at": "2026-12-26T18:35:20.619Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 83,
+    "src_width": 303,
+    "src_height": 130,
+    "bytes": 2800,
+    "sha": "aef931c80d6d8995706f1b8f089ef89147ce2e4f52531aedc8fb067fe71f3f11",
+    "file": "aef931c80d6d.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.downtownalbany.org/themes/upside/images/skyline-red.svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "http://brocktonfarmersmarket.com/": {
+   "host": "brocktonfarmersmarket.com",
+   "brand": "brocktonfarmersmarket.com",
+   "fetched_at": "2026-12-26T18:35:17.068Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.brocktonfarmersmarket.com/uploads/2/8/3/7/28373993/donatedec16_orig.jpg",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.brocktonfarmersmarket.com/uploads/2/8/3/7/28373993/1438621421.png",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://suffolkvafarmersmarket.com/": {
+   "host": "suffolkvafarmersmarket.com",
+   "brand": "suffolkvafarmersmarket.com",
+   "fetched_at": "2026-12-26T18:35:20.619Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.suffolkvafarmersmarket.com/uploads/5/3/0/3/53039447/published/sunflower-and-items.png?1779819734",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.suffolkvafarmersmarket.com/uploads/5/3/0/3/53039447/published/eggs-and-items.png?1779819737",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://www.carmelfarmersmarket.com/": {
+   "host": "carmelfarmersmarket.com",
+   "brand": "carmelfarmersmarket.com",
+   "fetched_at": "2026-12-26T18:35:24.276Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://cdn.prod.website-files.com/5c2d1c86d038d93f0fe4b144/5c2f96f4a2f12046ddd825c6_Web%20Clip.png",
+    "page_url": "http://www.carmelfarmersmarket.com/",
+    "fetched_at": "2026-12-26T18:35:24.572Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 256,
+    "src_height": 256,
+    "bytes": 8408,
+    "sha": "bb04caca43f95b998af78fd63cdafd60df0276c0acd13cfcf51b3bff82da8678",
+    "file": "bb04caca43f9.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://cdn.prod.website-files.com/5c2d1c86d038d93f0fe4b144/5c64e9d26c778d629df985b4_CFM%20Open%20Graph%20Image.jpg",
+    "page_url": "http://www.carmelfarmersmarket.com/",
+    "fetched_at": "2026-12-26T18:35:27.669Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 294,
+    "src_width": 1667,
+    "src_height": 875,
+    "bytes": 42086,
+    "sha": "2081ebe5c1cbd410a4a23cc952f527dde98276e3a385d34c2d24d45fa2da7b1a",
+    "file": "2081ebe5c1cb.webp",
+    "thumb": "t/2081ebe5c1cb.webp"
+   },
+   "rejected": []
+  },
+  "http://www.citysprings.com/farmersmarket": {
+   "host": "citysprings.com",
+   "brand": "citysprings.com",
+   "fetched_at": "2026-12-26T18:35:27.585Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://citysprings.com/static/4cfe8bae9205d52da5e04db23a6fe306/d9f28/produce-shot.jpg",
+    "page_url": "http://www.citysprings.com/farmersmarket",
+    "fetched_at": "2026-12-26T18:35:31.328Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 470,
+    "height": 330,
+    "src_width": 470,
+    "src_height": 330,
+    "bytes": 51596,
+    "sha": "c0927b87dc3e8e88146cf6b2af9d08769da9fdbf37ad6e76784a89bc3e0e44ec",
+    "file": "c0927b87dc3e.webp",
+    "thumb": "t/c0927b87dc3e.webp"
+   },
+   "rejected": []
+  },
+  "http://malamahawaiimarket.com/": {
+   "host": "malamahawaiimarket.com",
+   "brand": "malamahawaiimarket.com",
+   "fetched_at": "2026-12-26T18:35:17.069Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/5cc26ff63560c34d2d4edaa2/b45c7df7-ab9d-490d-8590-b990d337ad39/new.shirt.logo.png?format=2500w",
+    "page_url": "http://malamahawaiimarket.com/",
+    "fetched_at": "2026-12-26T18:35:22.153Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 192,
+    "src_width": 1313,
+    "src_height": 1313,
+    "bytes": 7374,
+    "sha": "6a1f9266e428f36f90050d176cce99aade5e80e398711691d0bd9f87c7de1ab0",
+    "file": "6a1f9266e428.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/5cc26ff63560c34d2d4edaa2/t/6ac544e9d471000068bc0a5e/1791313130000/since+2019.png?format=1500w",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://images.squarespace-cdn.com/content/v1/5cc26ff63560c34d2d4edaa2/999795c1-6e6f-403a-880d-3cb39fd3f5d2/since+2019+copy.png?format=2500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://www.downtowngreenbay.com/": {
+   "host": "downtowngreenbay.com",
+   "brand": "downtowngreenbay.com",
+   "fetched_at": "2026-12-26T18:35:31.328Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://downtowngreenbay.com/apple-touch-icon.png",
+    "page_url": "http://www.downtowngreenbay.com/",
+    "fetched_at": "2026-12-26T18:35:34.537Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2304,
+    "sha": "8ed17a7ad272a361748755c70306c0ec8b45077ff2950954bf5a06a5bc8034c1",
+    "file": "8ed17a7ad272.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://img.ctykit.com/cdn/wi-greenbay/images/geotag-logo.jpg",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://ctycms.com/wi-greenbay/header-script-explore.svg",
+     "reason": "svg"
+    },
+    {
+     "kind": "photo",
+     "url": "https://ctycms.com/wi-greenbay/header-script-dine.svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "http://schack.org/": {
+   "host": "schack.org",
+   "brand": "schack.org",
+   "fetched_at": "2026-12-26T18:35:17.186Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6202a7c6ca8a7a4c4e8c92c0/7e199126-0506-4d46-946f-4bd97c7af569/New+logo+horizontal-reverse+copy+Orange+and+White.png?format=1500w",
+    "page_url": "http://schack.org/",
+    "fetched_at": "2026-12-26T18:35:17.619Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 41,
+    "src_width": 525,
+    "src_height": 113,
+    "bytes": 4418,
+    "sha": "a890ac2ce99eb8d40e45de53c980225d81965a720b7df827461252bb9aa40527",
+    "file": "a890ac2ce99e.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6202a7c6ca8a7a4c4e8c92c0/32c90305-f370-4c06-ba79-de18c836a456/brushstroke-texture-modern-design+%281%29.jpg?format=2500w",
+    "page_url": "http://schack.org/",
+    "fetched_at": "2026-12-26T18:35:35.770Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 819,
+    "src_width": 2500,
+    "src_height": 3657,
+    "bytes": 47480,
+    "sha": "20dc8357073c6edf7b401fbc1f96059a9f34dcd1e1cd1977c0ba0633acbd14ba",
+    "file": "20dc8357073c.webp",
+    "thumb": "t/20dc8357073c.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/6202a7c6ca8a7a4c4e8c92c0/t/69c2dd61b4e4611ab6fb49b5/1774378337066/New+logo+horizontal-reverse+copy+Orange+and+White.png?format=1500w",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://static1.squarespace.com/static/6202a7c6ca8a7a4c4e8c92c0/t/69c2dd61b4e4611ab6fb49b5/1797902730808/",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://www.downtownlongmont.com/": {
+   "host": "downtownlongmont.com",
+   "brand": "downtownlongmont.com",
+   "fetched_at": "2026-12-26T18:35:32.757Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.downtownlongmont.com/apple-touch-icon.png?v=1",
+    "page_url": "http://www.downtownlongmont.com/",
+    "fetched_at": "2026-12-26T18:35:35.985Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 2060,
+    "sha": "5a3a56bdc1d79c75735317962700d629dca8dd2bea97958c80fb29399abef431",
+    "file": "5a3a56bdc1d7.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://ctycms.com/co-longmont/Welcome-text.svg",
+     "reason": "svg"
+    },
+    {
+     "kind": "photo",
+     "url": "https://ctycms.com/co-longmont/co_oedit_pr_cci_white.svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "http://www.edmondfarmersmarket.com/": {
+   "host": "edmondfarmersmarket.com",
+   "brand": "edmondfarmersmarket.com",
+   "fetched_at": "2026-12-26T18:35:34.803Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.edmondok.gov/ImageRepository/Document?documentID=8424",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.edmondok.gov/ImageRepository/Document?documentID=3892",
+     "reason": "too small"
+    }
+   ]
+  },
+  "http://www.discodeathrecords.com/": {
+   "host": "discodeathrecords.com",
+   "brand": "discodeathrecords.com",
+   "fetched_at": "2026-12-26T18:35:27.669Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://discodeathrecords.com/cdn/shop/files/logo_white_background_acd7fb3f-eff2-4506-96cf-24b5949e6f40_260x@2x.jpg?v=1614328489",
+    "page_url": "http://www.discodeathrecords.com/",
+    "fetched_at": "2026-12-26T18:35:31.146Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 42,
+    "src_width": 520,
+    "src_height": 115,
+    "bytes": 2122,
+    "sha": "ba7728d865b1fa98c087bf2a8507f00702480b6c12e84094d71526145251b3c1",
+    "file": "ba7728d865b1.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://discodeathrecords.com/cdn/shop/files/logo_white_background_acd7fb3f-eff2-4506-96cf-24b5949e6f40_1200x1200.jpg?v=1614328489",
+     "reason": "odd shape"
+    },
+    {
+     "kind": "photo",
+     "url": "http://discodeathrecords.com/cdn/shop/files/logo_white_background_acd7fb3f-eff2-4506-96cf-24b5949e6f40_1200x1200.jpg?v=1614328489",
+     "reason": "odd shape"
+    }
+   ]
+  },
+  "http://www.leapforlocalfood.org/find-food": {
+   "host": "leapforlocalfood.org",
+   "brand": "leapforlocalfood.org",
+   "fetched_at": "2026-12-26T18:35:39.559Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://cdn.prod.website-files.com/615c8cc673491c0dcd4252fe/6192cc7a67d353c589690747_webclip_1.png",
+    "page_url": "http://www.leapforlocalfood.org/find-food",
+    "fetched_at": "2026-12-26T18:35:39.843Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 256,
+    "src_height": 256,
+    "bytes": 6186,
+    "sha": "7d743b449276175e0ab431696a2ab802fbfc8d13d69c86a8d8fdde8547600ee7",
+    "file": "7d743b449276.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://cdn.prod.website-files.com/615c8cc673491c0dcd4252fe/616450f5ffe6684cf5ae26d6_1855443855C271F0%20(1).png",
+    "page_url": "http://www.leapforlocalfood.org/find-food",
+    "fetched_at": "2026-12-26T18:35:42.883Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 513,
+    "height": 513,
+    "src_width": 513,
+    "src_height": 513,
+    "bytes": 8772,
+    "sha": "236002aba6c77533574cc6b84d1c604e2a59a159adcd5f9548fa07c921eefddf",
+    "file": "236002aba6c7.webp",
+    "thumb": "t/236002aba6c7.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://cdn.prod.website-files.com/615c8cc673491c0dcd4252fe/6192cc7a67d353c589690747_webclip_1.png",
+     "reason": "photo is the logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://cdn.prod.website-files.com/615c8cc673491c0dcd4252fe/61644d429659e55a3da39382_facebook%20FULL%20COLOR%20(1).svg",
+     "reason": "svg"
+    }
+   ]
+  },
+  "https://92mossco.hbportal.co/public/6a8d0db9aefeaac4216d089b": {
+   "host": "92mossco.hbportal.co",
+   "brand": "hbportal.co",
+   "fetched_at": "2026-12-26T18:35:42.883Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "http://www.wibbybrewing.com/": {
+   "host": "wibbybrewing.com",
+   "brand": "wibbybrewing.com",
+   "fetched_at": "2026-12-26T18:35:40.272Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://static1.squarespace.com/static/55ff7254e4b0b10a56e379fb/t/666d253d2c48fc6ef8bbf67b/1796919620559/",
+    "page_url": "http://www.wibbybrewing.com/",
+    "fetched_at": "2026-12-26T18:35:43.730Z",
+    "kind": "photo",
+    "via": "json-ld image",
+    "width": 560,
+    "height": 560,
+    "src_width": 864,
+    "src_height": 864,
+    "bytes": 23888,
+    "sha": "94b468105d7e0495cbbf65d71f753595e196f3ecc89c423920d3ff913c57db33",
+    "file": "94b468105d7e.webp",
+    "thumb": "t/94b468105d7e.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "http://static1.squarespace.com/static/55ff7254e4b0b10a56e379fb/t/5b60de14f950b750bb3570ad/1533074976560/standard-web.png?format=1500w",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://www.kilroysquaremarkets.com/": {
+   "host": "kilroysquaremarkets.com",
+   "brand": "kilroysquaremarkets.com",
+   "fetched_at": "2026-12-26T18:35:35.985Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "logo",
+     "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_64,w_64,q_auto/2857320/272243_492863.png",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/2857320/871689_80358.jpeg",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_9000,w_1200,f_auto,q_auto/2857320/836201_165952.png",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_9000,w_1200,f_auto,q_auto/2857320/995575_357803.png",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "http://www.kenoshaharbormarket.com/": {
+   "host": "kenoshaharbormarket.com",
+   "brand": "kenoshaharbormarket.com",
+   "fetched_at": "2026-12-26T18:35:35.770Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.kenoshaharbormarket.com/uploads/1/3/2/6/132649461/khm-logo-with-r-1.png",
+    "page_url": "http://www.kenoshaharbormarket.com/",
+    "fetched_at": "2026-12-26T18:35:39.424Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 178,
+    "height": 100,
+    "src_width": 178,
+    "src_height": 100,
+    "bytes": 4068,
+    "sha": "8c322cb1c76d4dd803f1e714b98eca568252304cef81e8d88142c68d63ab4166",
+    "file": "8c322cb1c76d.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.kenoshaharbormarket.com/uploads/1/3/2/6/132649461/editor/khm-logo-with-r-1.png?1714937456",
+     "reason": "looks like a logo"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.kenoshaharbormarket.com/uploads/1/3/2/6/132649461/published/flowers.jpg?1651635752",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.kenoshaharbormarket.com/uploads/1/3/2/6/132649461/editor/new-vendor-map_1.png?1745763391",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://sprout.link/cufarmersmarkets": {
+   "host": "sprout.link",
+   "brand": "sprout.link",
+   "fetched_at": "2026-12-26T18:35:48.514Z",
+   "status": "no-assets",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://forms.gle/M8DEZUTFwCByy99AA": {
+   "host": "forms.gle",
+   "brand": "forms.gle",
+   "fetched_at": "2026-12-26T18:35:46.728Z",
+   "status": "social",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://ahanewbedford.org/next-aha/": {
+   "host": "ahanewbedford.org",
+   "brand": "ahanewbedford.org",
+   "fetched_at": "2026-12-26T18:35:43.079Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://ahanewbedford.org/wp-content/uploads/2021/12/AHA-LOGO.png",
+    "page_url": "https://ahanewbedford.org/next-aha/",
+    "fetched_at": "2026-12-26T18:35:48.843Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 192,
+    "src_width": 795,
+    "src_height": 794,
+    "bytes": 6878,
+    "sha": "b684c58bdbef1d2e62ae21fb2bf9189b6520f615dda1b8ea0e078ce88a77821f",
+    "file": "b684c58bdbef.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://ahanewbedford.org/wp-content/uploads/2026/11/November-Art-Landscape-1.png",
+    "page_url": "https://ahanewbedford.org/next-aha/",
+    "fetched_at": "2026-12-26T18:35:52.403Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 315,
+    "src_width": 1920,
+    "src_height": 1080,
+    "bytes": 31760,
+    "sha": "96ca4b8e05f00442355530b918756048226e4f4eb2eb1b17f732183934d31831",
+    "file": "96ca4b8e05f0.webp",
+    "thumb": "t/96ca4b8e05f0.webp"
+   },
+   "rejected": []
+  },
+  "https://dtsf.com/event/downtown-gives-2026/": {
+   "host": "dtsf.com",
+   "brand": "dtsf.com",
+   "fetched_at": "2026-12-26T18:35:43.730Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://dtsf.com/assets/images/favicons/apple-icon-180x180.png",
+    "page_url": "https://dtsf.com/event/downtown-gives-2026/",
+    "fetched_at": "2026-12-26T18:35:48.118Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 5806,
+    "sha": "c41f45646cda0c5532a1e7b5af1b345cde838f91a308a1fec7c9a4e2537cfbbd",
+    "file": "c41f45646cda.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://dtsf.com/wp-content/uploads/2026/10/Untitled-design-2-7-1024x1024.jpg",
+    "page_url": "https://dtsf.com/event/downtown-gives-2026/",
+    "fetched_at": "2026-12-26T18:35:54.335Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 560,
+    "src_width": 1024,
+    "src_height": 1024,
+    "bytes": 24594,
+    "sha": "b84a880a33c340557edd080ea0b3748873ee7c7c38418214c78df7cd9c18c546",
+    "file": "b84a880a33c3.webp",
+    "thumb": "t/b84a880a33c3.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://dtsf.com/wp-content/uploads/2026/05/Book-Mockup-Img-02-scaled.jpg",
+     "reason": "looks like a logo"
+    }
+   ]
+  },
+  "https://steepandbloomtea.com/": {
+   "host": "steepandbloomtea.com",
+   "brand": "steepandbloomtea.com",
+   "fetched_at": "2026-12-26T18:35:48.808Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://steepandbloomtea.com/cdn/shop/files/S_B_FullyHorizontal_Logo_blk.png?v=1780167481&width=500",
+    "page_url": "https://steepandbloomtea.com/",
+    "fetched_at": "2026-12-26T18:35:52.327Z",
+    "kind": "logo",
+    "via": "json-ld logo",
+    "width": 192,
+    "height": 42,
+    "src_width": 500,
+    "src_height": 110,
+    "bytes": 2966,
+    "sha": "0cc552d19ad7032d5324603011103823eb7386bb8f74e288b70c8a01b49016e8",
+    "file": "0cc552d19ad7.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://steepandbloomtea.com/cdn/shop/files/Featured_Image_for_sharing.png?v=1728578402",
+    "page_url": "https://steepandbloomtea.com/",
+    "fetched_at": "2026-12-26T18:35:55.307Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 280,
+    "src_width": 800,
+    "src_height": 400,
+    "bytes": 14652,
+    "sha": "d0612a198f221c09a91217a6b933abbb95578fecbdb80f0351a7ea61c953866a",
+    "file": "d0612a198f22.webp",
+    "thumb": "t/d0612a198f22.webp"
+   },
+   "rejected": []
+  },
+  "https://www.carmelchristkindlmarkt.com/links": {
+   "host": "carmelchristkindlmarkt.com",
+   "brand": "carmelchristkindlmarkt.com",
+   "fetched_at": "2026-12-26T18:35:52.403Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://cdn.prod.website-files.com/597a613c3ea4ef0001608568/5993afb00ffdc50001cbc2ea_Chriskindlmarkt%20-%20Webclip.png",
+    "page_url": "https://www.carmelchristkindlmarkt.com/links",
+    "fetched_at": "2026-12-26T18:35:52.615Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 192,
+    "height": 192,
+    "src_width": 256,
+    "src_height": 256,
+    "bytes": 10004,
+    "sha": "bfadc6ac20b9a0b981875391cb55ccfce54f93ef3b4803d97ee712b5e645b0fa",
+    "file": "bfadc6ac20b9.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://cdn.prod.website-files.com/65e7484c68e892e068242abb/66be63b261887bbfe60710a6_23TopOfPalladium-.webp",
+    "page_url": "https://www.carmelchristkindlmarkt.com/links",
+    "fetched_at": "2026-12-26T18:35:55.685Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 373,
+    "src_width": 1500,
+    "src_height": 1000,
+    "bytes": 62970,
+    "sha": "e9e64f12df2b8ef18f58740d0e8f18705300d08fe73306e4310ccb74058b6550",
+    "file": "e9e64f12df2b.webp",
+    "thumb": "t/e9e64f12df2b.webp"
+   },
+   "rejected": []
+  },
+  "https://www.freighthousefarmersmarket.com/sponsors-donations": {
+   "host": "freighthousefarmersmarket.com",
+   "brand": "freighthousefarmersmarket.com",
+   "fetched_at": "2026-12-26T18:35:54.335Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://static.wixstatic.com/media/ec6b41_5e61a7cb223d4d5baf5cf09c734c7d27%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/ec6b41_5e61a7cb223d4d5baf5cf09c734c7d27%7Emv2.png",
+    "page_url": "https://www.freighthousefarmersmarket.com/sponsors-donations",
+    "fetched_at": "2026-12-26T18:35:54.645Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 10932,
+    "sha": "18fbdd2ea380582a2f41be69bbf19e2c1b8135c38fb42301b2a97af5acbae46c",
+    "file": "18fbdd2ea380.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://static.wixstatic.com/media/ec6b41_14c172cffdc4400998052f60c6bf9c71%7Emv2.png/v1/fit/w_2500,h_1330,al_c/ec6b41_14c172cffdc4400998052f60c6bf9c71%7Emv2.png",
+     "reason": "too small"
+    },
+    {
+     "kind": "photo",
+     "url": "https://www.freighthousefarmersmarket.com/quality_auto/473592476_1008617647974357_6015543362514935179_n.jpg",
+     "reason": "HTTP 404"
+    }
+   ]
+  },
+  "https://www.zeffy.com/en-US/ticketing/pump-up-the-jam": {
+   "host": "zeffy.com",
+   "brand": "zeffy.com",
+   "fetched_at": "2026-12-26T18:35:57.895Z",
+   "status": "error: HTTP 403",
+   "logo": null,
+   "photo": null,
+   "rejected": []
+  },
+  "https://www.mother-plants.com/shop/p/z99hms7roaawxpjtok89i88c67pih9": {
+   "host": "mother-plants.com",
+   "brand": "mother-plants.com",
+   "fetched_at": "2026-12-26T18:35:55.308Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://images.squarespace-cdn.com/content/v1/6314de8f08fc44488d2d6ee5/3840b7bd-5c40-4228-8223-62dcbdea7b1b/Mother+Co.+Plants+Logo+2.png?format=1500w",
+    "page_url": "https://www.mother-plants.com/shop/p/z99hms7roaawxpjtok89i88c67pih9",
+    "fetched_at": "2026-12-26T18:35:55.589Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 94,
+    "src_width": 1264,
+    "src_height": 620,
+    "bytes": 10082,
+    "sha": "73c88789e995fe21f66516eec24157c7ae04fa70448bd829ad019dc78b6cb26a",
+    "file": "73c88789e995.logo.webp"
+   },
+   "photo": {
+    "source_url": "http://static1.squarespace.com/static/6314de8f08fc44488d2d6ee5/63166454f826c84ff29399a1/6b26f2a2b2dce440996d1d19/1798182792995/EEEDA1C7-7870-438A-BE81-5631663FBBFB.JPG?format=1500w",
+    "page_url": "https://www.mother-plants.com/shop/p/z99hms7roaawxpjtok89i88c67pih9",
+    "fetched_at": "2026-12-26T18:35:58.701Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 560,
+    "height": 839,
+    "src_width": 1365,
+    "src_height": 2045,
+    "bytes": 40914,
+    "sha": "1db820ab12d8630ce4889418eb4769c40d8191bcdf3044812c274cb6cb808f38",
+    "file": "1db820ab12d8.webp",
+    "thumb": "t/1db820ab12d8.webp"
+   },
+   "rejected": []
+  },
+  "https://getpie.at/I4NK5HzU": {
+   "host": "getpie.at",
+   "brand": "getpie.at",
+   "fetched_at": "2026-12-26T18:35:58.006Z",
+   "status": "ok",
+   "logo": null,
+   "photo": {
+    "source_url": "https://media.getpie.app/channels/planning-b9e1609b-4285-4aa7-baa4-7fc57373c86d/a74e9982e0512cb89c8a1d40869baec1.jpeg?optimize=low&width=400",
+    "page_url": "https://getpie.at/I4NK5HzU",
+    "fetched_at": "2026-12-26T18:35:58.740Z",
+    "kind": "photo",
+    "via": "og:image",
+    "width": 400,
+    "height": 603,
+    "src_width": 400,
+    "src_height": 603,
+    "bytes": 32240,
+    "sha": "dc21e484759c056862423acb63a1651727d2bb30af44fdcae60979c76c33fa3a",
+    "file": "dc21e484759c.webp",
+    "thumb": "t/dc21e484759c.webp"
+   },
+   "rejected": []
+  },
+  "https://www.bridgeportsuffolk.com/": {
+   "host": "bridgeportsuffolk.com",
+   "brand": "bridgeportsuffolk.com",
+   "fetched_at": "2026-12-26T18:35:50.217Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.bridgeportsuffolk.com/apple-touch-icon.png",
+    "page_url": "https://www.bridgeportsuffolk.com/",
+    "fetched_at": "2026-12-26T18:35:53.684Z",
+    "kind": "logo",
+    "via": "apple-touch-icon",
+    "width": 180,
+    "height": 180,
+    "src_width": 180,
+    "src_height": 180,
+    "bytes": 5860,
+    "sha": "18866a9c1ab99b23263c3f6057e1c347a01b6cef64dfc01ceb18960235f922b1",
+    "file": "18866a9c1ab9.logo.webp"
+   },
+   "photo": {
+    "source_url": "https://www.bridgeportsuffolk.com/assets/img/Bridgeport-Building4.jpg",
+    "page_url": "https://www.bridgeportsuffolk.com/",
+    "fetched_at": "2026-12-26T18:36:00.137Z",
+    "kind": "photo",
+    "via": "hero image",
+    "width": 560,
+    "height": 358,
+    "src_width": 2048,
+    "src_height": 1310,
+    "bytes": 28856,
+    "sha": "d7b21772d5b3635e6534ac634daff994ac052d2f2beaed50b6742cc3145f0521",
+    "file": "d7b21772d5b3.webp",
+    "thumb": "t/d7b21772d5b3.webp"
+   },
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.bridgeportsuffolk.com/perch/resources/bridgeportsilos-w1200.png",
+     "reason": "too small"
+    }
+   ]
+  },
+  "https://www.rentonfarmersmarket.com/": {
+   "host": "rentonfarmersmarket.com",
+   "brand": "rentonfarmersmarket.com",
+   "fetched_at": "2026-12-26T18:35:55.685Z",
+   "status": "ok",
+   "logo": {
+    "source_url": "https://www.rentonfarmersmarket.com/images/logo.png",
+    "page_url": "https://www.rentonfarmersmarket.com/",
+    "fetched_at": "2026-12-26T18:35:59.038Z",
+    "kind": "logo",
+    "via": "logo image",
+    "width": 192,
+    "height": 168,
+    "src_width": 256,
+    "src_height": 224,
+    "bytes": 11260,
+    "sha": "ba8cd92657f0dc9ba65c5e481f32d9e3d832e43107703f5f6154676c52395619",
+    "file": "ba8cd92657f0.logo.webp"
+   },
+   "photo": null,
+   "rejected": [
+    {
+     "kind": "photo",
+     "url": "https://www.rentonfarmersmarket.com/images/rope.png",
+     "reason": "too small"
     }
    ]
   }
@@ -128683,7 +129515,7 @@
   "rsvpeventspace": "https://rsvpeventspace.com/",
   "amanarihouse": "https://events.sweatpals.com/581dd276",
   "thaithanhyen_usa": "http://www.thaithanhyenusa.com/",
-  "shesinvited": "https://events.humanitix.com/all-girls-karaoke-night-9udmt5w2",
+  "shesinvited": "https://getpie.at/I4NK5HzU",
   "maro.matcha": "http://www.maromatcha.com/",
   "ivanhoe.farmers.market": "https://forms.gle/4ouFaHUv2puL6sNw7",
   "ouramatcha": "https://ctrk.klclick.com/l/01M3ATBY4SZ3XSR6DTK3FVD71Z_0",
@@ -129010,7 +129842,7 @@
   "matchacafekyoto": "https://app.bestofslc.com/vote/checkout",
   "alvariumbeer": "https://alvariumbeer.com/",
   "miasbakerybk": "https://app.miasbrooklyn.com/get-quote",
-  "ahanewbedford": "https://ahanewbedford.org/",
+  "ahanewbedford": "https://ahanewbedford.org/next-aha/",
   "appletondowntown": "https://appletondowntown.org/",
   "evolvecoffeenola": "https://apps.apple.com/us/app/evolve-coffee-matcha/id6733246974",
   "apex_farmers_market": "https://apexfarmersmarket.com/",
@@ -129052,10 +129884,10 @@
   "boulevarddrivein": "https://boulevarddrivein.com/",
   "bobanationgrand": "https://bobanationgrand.com/",
   "blacksburgfarmersmkt": "https://blacksburgfarmersmarket.com/",
-  "bridgeportsuffolk": "https://bridgeportsuffolk.com/farmersmarket",
+  "bridgeportsuffolk": "https://www.bridgeportsuffolk.com/",
   "bricesbakery": "https://bricescoffeeandbake.com/",
   "brewpointcoffee": "https://brewpointcoffee.com/collections/retail-coffee",
-  "brocktonfarmersmkt": "https://brocktonfarmersmarket.com/",
+  "brocktonfarmersmkt": "http://brocktonfarmersmarket.com/",
   "btvcityarts": "https://burlingtoncityarts.org/",
   "budddairyfoodhall": "https://budddairyfoodhall.com/",
   "themarketatbrocksgap": "https://brocksgapmarket.com/",
@@ -129085,7 +129917,7 @@
   "benningtonmarket": "https://benningtonmarket.com/",
   "capy_teahouse": "https://capyteahouse.com/",
   "dripstudiohnl": "https://cash.app/$drippproject",
-  "carmelchristkindlmarkt": "https://carmelchristkindlmarkt.com/",
+  "carmelchristkindlmarkt": "https://www.carmelchristkindlmarkt.com/links",
   "capitolmarketcwv": "https://capitolmarket.net/",
   "downtowncoeurdalene": "https://cdadowntown.com/",
   "centercitydistrict": "https://centercityphila.org/",
@@ -129121,12 +129953,12 @@
   "dingcafe": "https://ding.cafe/",
   "discoverftlbeach": "https://discoverftlbeach.com/",
   "detroit_shipping": "https://detroitshippingcompany.com/",
-  "downtownalbany": "https://downtownalbany.org/",
+  "downtownalbany": "http://downtownalbany.org/welcome",
   "dtarlington": "https://downtownarlington.org/",
   "derryhomegrown": "https://derryhomegrown.org/",
   "downtownbangor": "https://downtownbangor.com/",
   "downtownbentonville": "https://downtownbentonville.org/",
-  "beavertondowntownassociation": "https://downtownbeaverton.org/",
+  "beavertondowntownassociation": "https://www.zeffy.com/en-US/ticketing/pump-up-the-jam",
   "downtownbozeman": "https://downtownbozeman.org/",
   "downtownames": "https://downtownames.org/",
   "discoverchandler": "https://downtownchandler.org/",
@@ -129143,7 +129975,7 @@
   "downtownhamptonva": "https://downtownhampton.com/",
   "downtowngville": "https://downtowngreenville.com/",
   "downtownhsv": "https://downtownhuntsville.squarespace.com/",
-  "downtowngreenbay": "https://downtowngreenbay.com/do/saturday-farmers-market",
+  "downtowngreenbay": "http://www.downtowngreenbay.com/",
   "downtownindy": "https://downtownindy.org/",
   "hburgdowntown": "https://downtownhattiesburg.com/",
   "downtownjanesville": "https://downtownjanesville.com/",
@@ -129174,7 +130006,7 @@
   "downtownyakimafarmersmarket": "https://downtownyakimafarmersmarket.com/",
   "downtownyorkpa": "https://downtownyorkpa.com/",
   "dubuquefarmersmarket": "https://dubuquefarmersmarket.org/",
-  "dtsiouxfalls": "https://dtsf.com/",
+  "dtsiouxfalls": "https://dtsf.com/event/downtown-gives-2026/",
   "dtsantaana": "https://dtsaartwalk.org/",
   "eastendmkt": "https://eastendmkt.com/",
   "easternmarket_dc": "https://easternmarket-dc.org/",
@@ -129242,7 +130074,7 @@
   "jetsetpilates.rivermark": "https://jetsetpilates.com/ca/santa-clara-rivermark/pricing",
   "jolietccp": "https://jolietccp.com/",
   "joyuteacoffee": "https://joyuteacoffee.com/location",
-  "kilroysquaremarkets": "https://kilroysquaremarkets.com/",
+  "kilroysquaremarkets": "http://www.kilroysquaremarkets.com/",
   "kendall_yards_night_market": "https://kendallnightmarket.org/",
   "karakhousecoffee": "https://karakhousecoffee.com/",
   "kuduchs": "https://kuducoffeecharleston.com/",
@@ -129253,7 +130085,7 @@
   "laramiefarmersmarket": "https://laramiemainstreet.org/",
   "larkinsquare": "https://larkinsquare.com/",
   "laramielocalmarket": "https://laramielocalmarket.net/",
-  "leap4localfood": "https://leapforlocalfood.org/grandin-village-farmers-market/",
+  "leap4localfood": "http://www.leapforlocalfood.org/find-food",
   "laughingsunbrewing": "https://laughingsunbrewing.com/",
   "lvfarmersmarket": "https://leavenworthfarmersmarket.com/",
   "lawrencefarmersmarket": "https://lawrencefarmersmarket.org/",
@@ -129285,7 +130117,7 @@
   "mainframearts": "https://mainframestudios.org/",
   "matchacha.com.pl": "https://matcha-cha.com/",
   "matchaandco_fr": "https://matchaandco.fr/",
-  "malamahawaiimarket": "https://malamahawaiimarket.com/",
+  "malamahawaiimarket": "http://malamahawaiimarket.com/",
   "mcdfmarket": "https://mcdfmarket.com/",
   "matchamaikobos": "https://matchamaikobos.com/",
   "melrosetradingpost": "https://melrosetradingpost.org/",
@@ -129367,7 +130199,7 @@
   "queensnightmarket": "https://queensnightmarket.com/",
   "racinefarmersmarket": "https://racinefarmersmarket.com/",
   "rabbitholefwtx": "http://sprout.link/rabbitholefwtx/",
-  "rentonfarmersmarket": "https://rentonfarmersmarket.com/",
+  "rentonfarmersmarket": "https://www.rentonfarmersmarket.com/",
   "randolphmarket": "https://randolphstreetmarket.com/",
   "rexburgfarmersmarket": "https://rexburgfarmersmarket.org/",
   "rinoartdistrict": "https://rinoartdistrict.org/",
@@ -129423,7 +130255,7 @@
   "stempelup": "https://stempelup.de/",
   "stpaulfarmersmarket": "https://stpaulfarmersmarket.com/",
   "streetsofindianlake": "https://streetsofindianlake.com/",
-  "suffolkvafarmersmarket": "https://suffolkvafarmersmarket.com/",
+  "suffolkvafarmersmarket": "http://suffolkvafarmersmarket.com/",
   "strangewaysrva": "https://strangewaysbrewing.com/",
   "summervilledream": "https://summervilledream.org/",
   "sweetwaterapex": "https://sweetwatertowncenter.com/",
@@ -129552,7 +130384,7 @@
   "capitalcitypublicmarket": "https://www.capitalcitypublicmarket.com/",
   "carlsbadmainstreet": "https://www.carlsbadmainstreet.com/",
   "calapooiabrewing": "https://www.calapooiabrewing.com/",
-  "carmelfarmmrkt": "https://www.carmelfarmersmarket.com/",
+  "carmelfarmmrkt": "http://www.carmelfarmersmarket.com/",
   "bkflea": "https://www.brooklynflea.com/",
   "smyrnadepotfm": "https://www.carpeartista.com/",
   "crmeconomicalliance": "https://www.cedarrapids.org/farmersmarket",
@@ -129614,7 +130446,7 @@
   "downtownevansvilleindiana": "https://www.downtownevansville.com/",
   "joplinempiremarket": "https://www.downtownjoplin.com/",
   "downtownjacksontn": "https://www.downtownjacksontn.com/",
-  "owndowntownlongmont": "https://www.downtownlongmont.com/",
+  "owndowntownlongmont": "http://www.downtownlongmont.com/",
   "downtowngrowers": "https://www.downtowngrowers.org/",
   "downtownkirkwood": "https://www.downtownkirkwood.com/",
   "downtownknox": "https://www.downtownknoxville.org/",
@@ -129640,7 +130472,7 @@
   "dtfarmersmarket": "https://www.dsmpartnership.com/desmoinesfarmersmarket",
   "eastafricancoffeehouse": "https://www.eastafricancoffeehouse.com/location",
   "downtownwinstonsalem": "https://www.downtownws.com/",
-  "edmond_farmers_market": "https://www.edmondok.gov/365/farmers-market",
+  "edmond_farmers_market": "http://www.edmondfarmersmarket.com/",
   "eriedowntown": "https://www.eriedowntown.com/",
   "ekibenbaltimore": "https://www.ekibenbaltimore.com/",
   "eudorabrewingcompany": "https://www.eudorabrewing.com/",
@@ -129658,7 +130490,7 @@
   "fishersartscouncil": "https://www.fishersartscouncil.org/",
   "forgottenstarbrewing": "https://www.forgottenstarbrewing.com/",
   "fmbrewing": "https://www.fmbrewing.com/",
-  "freighthousefarmersmarket": "https://www.freighthousefarmersmarket.com/",
+  "freighthousefarmersmarket": "https://www.freighthousefarmersmarket.com/sponsors-donations",
   "fremontsundaymarket": "https://www.fremontmarket.com/",
   "gardenattheflea": "https://www.gardenattheflea.com/",
   "gcdowntown_vision": "https://www.gcdowntown.com/",
@@ -129714,7 +130546,7 @@
   "ixartpark": "https://www.ixartpark.org/",
   "japanteastudio108": "https://www.japanteastudio108.com/event-list",
   "kcwineco": "https://www.kcwineco.com/",
-  "kenoshaharbormarket": "https://www.kenoshaharbormarket.com/",
+  "kenoshaharbormarket": "http://www.kenoshaharbormarket.com/",
   "kevajuicenevada": "https://www.keva.com/",
   "kopateabar.official": "https://www.kopateabar.com/",
   "kerbeylanecafe": "https://www.kerbeylanecafe.com/nye",
@@ -129852,7 +130684,7 @@
   "rvgrowersmarket": "https://www.rvgrowersmarket.com/",
   "safadicoffee": "https://www.safadicoffee.com/",
   "salemcommunitymarkets": "https://www.salemcommunitymarkets.com/",
-  "sandy.springs.farmers.market": "https://www.sandyspringsga.gov/farmersmarket",
+  "sandy.springs.farmers.market": "http://www.citysprings.com/farmersmarket",
   "scissortailpark": "https://www.scissortailpark.org/",
   "sawmillmarketabq": "https://www.sawmillmarket.com/",
   "cidseattle": "https://www.seattlechinatownid.com/",
@@ -129860,7 +130692,7 @@
   "seldenmarket": "https://www.seldenmarket.com/",
   "sherman.phoenix.marketplace": "https://www.shermanphoenix.com/",
   "seattlefarmersmkts": "https://www.seattlefarmersmarkets.org/",
-  "schackartcenter": "https://www.schack.org/",
+  "schackartcenter": "http://schack.org/",
   "sdmademarkets": "https://www.sdmademarkets.com/",
   "sheywestnd": "https://www.sheywest.com/",
   "girlswalk.miami": "https://events.sweatpals.com/399787fc",
@@ -129897,7 +130729,7 @@
   "teance_fine_teas": "https://www.teance.com/events/",
   "themarketatweirs": "https://www.themarketatweirs.com/",
   "thekrogdistrict": "https://www.thekrogdistrict.com/",
-  "cufarmersmarkets": "https://www.thelandconnection.org/champaign-farmers-market",
+  "cufarmersmarkets": "https://sprout.link/cufarmersmarkets",
   "randomteaphilly": "https://www.therandomtearoom.com/",
   "seapinescenter": "https://www.theshopsatseapinescenter.com/",
   "thenashvilleblackmarket": "https://www.thenashvilleblackmarket.com/",
@@ -129930,7 +130762,7 @@
   "westcoastcraft": "https://www.westcoastcraft.com/",
   "westoaklandfarmersmarket": "https://www.westoaklandfarmersmarket.org/",
   "witchesbrew_coffee": "https://www.witchesbrew.co/pages/yule-gifts/",
-  "wibbybrewing": "https://www.wibbybrewing.com/",
+  "wibbybrewing": "http://www.wibbybrewing.com/",
   "whiteakercommunitymarket": "https://www.whiteakercommunitymarket.com/",
   "ylnifarmersmarket": "https://www.ylni.org/what-we-do/ylni-farmers-market",
   "ygfarmersmarket": "https://ygfarmersmarket.com/",
@@ -130056,7 +130888,13 @@
   "tramcreamcoffee": "https://www.tramcreamcoffee.com/gift-cards",
   "yallaamatcha": "https://yallamatcha.github.io/Catering/",
   "sightseeshop": "https://www.sightseeshop.com/collections/under-30",
-  "ovvi_cafe": "https://www.ovviverse.com/"
+  "ovvi_cafe": "https://www.ovviverse.com/",
+  "noorhausofficial": "http://noorhausofficial.com/",
+  "discodeathrecords": "http://www.discodeathrecords.com/",
+  "92mossco": "https://92mossco.hbportal.co/public/6a8d0db9aefeaac4216d089b",
+  "subtleteabar": "https://forms.gle/M8DEZUTFwCByy99AA",
+  "steepandbloomtea": "https://steepandbloomtea.com/",
+  "shopmother": "https://www.mother-plants.com/shop/p/z99hms7roaawxpjtok89i88c67pih9"
  },
  "defaults": {
   "logo:c9f6881b2cbb0d5945e80f686aa5904d8f6249903818dc8a2828e1955598b367": [
@@ -130272,5 +131110,5 @@
    "tgtea.com"
   ]
  },
- "generated": "2026-12-25T18:31:39.768Z"
+ "generated": "2026-12-26T18:36:02.883Z"
 }

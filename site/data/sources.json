@@ -6578,5 +6578,24 @@
     "added": "2026-12-24",
     "verified": "2026-12-24",
     "auto_name": "Kettl"
+  },
+  {
+    "id": "copperdoorcoffee",
+    "brand": "Copper Door Coffee Roasters",
+    "kind": "venue",
+    "category": "matcha",
+    "kind_note": "Watch-list account whose finder lists every event it hosts; only its matcha events are kept.",
+    "home_city": "Denver",
+    "home_state": "CO",
+    "website": null,
+    "instagram": "copperdoorcoffee",
+    "tiktok": null,
+    "schedule_url": "https://ma.to/venue/copperdoorcoffee",
+    "schedule_kind": "website",
+    "adapter": "mato",
+    "active": true,
+    "notes": "Watch-list brand with an event finder: mato https://ma.to/venue/copperdoorcoffee (proven on https://ma.to/venue/copperdoorcoffee); 0 upcoming dated events on 2026-12-26. City and state from its Graph profile place. Added by the brand-socials lane (data/brand-socials.json).",
+    "added": "2026-12-26",
+    "verified": "2026-12-26"
   }
 ]
