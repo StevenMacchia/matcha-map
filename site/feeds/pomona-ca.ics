@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:3814a3e69c9c@matchamap-cu7.pages.dev
-DTSTAMP:20261226T133134Z
+DTSTAMP:20261226T173148Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270115T160000Z
 DTEND:20270115T220000Z
@@ -20,6 +20,24 @@ DESCRIPTION:Rise and shine! We‘re starting our engines 30 minutes earlier
  c/
 URL:https://matchamap.app/e/3814a3e69c9c/
 GEO:34.103786;-117.778782
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:52e2169bd908@matchamap-cu7.pages.dev
+DTSTAMP:20261226T173148Z
+LAST-MODIFIED:20261226T173148Z
+DTSTART:20270123T200000Z
+DTEND:20270123T210000Z
+SUMMARY:Mingei and Matcha
+LOCATION:American Museum of Ceramic Art (AMOCA)\, 399 N Garey Ave\, Pomona\
+ , CA
+DESCRIPTION:Mingei and Matcha. Sat\, Jan 23 2027\, 12pm - 1pm PST American 
+ Museum of Ceramic Art (AMOCA) ... made-to-order matcha from Pull-Up's pop-
+ up will be available for purchase.\nMore: https://matchamap.app/e/52e2169b
+ d908/
+URL:https://matchamap.app/e/52e2169bd908/
+GEO:34.061141;-117.750719
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
