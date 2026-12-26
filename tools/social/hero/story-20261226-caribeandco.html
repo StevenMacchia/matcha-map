@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- s12 diagonal, pop-up today: Caribe &amp; Co. at the SoWa Christmas Market, 550 Harrison Ave, Boston MA 02118, Saturday 26 December 2026, 10am-10pm (data/events.json 551fdb4d6c75, likely, validated; kind cafe, allowed because
+     the title says pop-up). The row's end (4pm) is the Christmas Eve time; its own hours field says "Sat 10am-10pm", the brand's caption says "normal hours on Saturday and Sunday", and the market's page, sowaboston.com/sowa-christmas-market,
+     read today, says "Saturday, December 26: 10 AM - 10PM" and admission $10: so 10am-10pm. Drinks from the row's menu: carrot punch matcha, kremas matcha, cornmeal porridge matcha latte.
+     Image: the real map crop assets/map-boston-sowa-1226.png (matchamap.app at 42.341119,-71.066017 z15.2, taken today with the app's own coffee filter on) above a slanted seam, moved up 330 px; their own logo from
+     caribeandco.com, unaltered; Mattie peeks on the seam, so the signature is the name alone. Headline words: 7; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .mapd { left: 0; top: -330px; width: 1080px; height: 1920px; display: block; clip-path: polygon(0 0, 1080px 0, 1080px 1030px, 0 1330px); }
+  .label { font-size: 40px; }
+  .mattie { left: 90px; top: 800px; width: 150px; height: 150px; }
+  .venue { right: 72px; top: 876px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .addr { right: 72px; top: 954px; font-size: 40px; color: var(--matcha); white-space: nowrap; }
+  .kicker { left: 72px; top: 1040px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 1040px; color: var(--ink); }
+  .logo { left: 72px; top: 1116px; width: 230px; height: auto; display: block; }
+  .drinks { left: 400px; top: 1120px; width: 640px; font: 500 40px/1.25 "Instrument Sans", sans-serif; font-stretch: 90%; }
+  .drinks span { display: block; }
+  .day { left: 68px; top: 1300px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1370px; font-size: 130px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .check { left: 72px; top: 1524px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="mapd" src="assets/map-boston-sowa-1226.png" alt="">
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-peek" width="64" height="64"/></svg>
+  <p class="disp it venue" data-blk>SoWa Christmas Market</p>
+  <p class="body addr" data-blk>550 Harrison Ave, Boston MA</p>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <img class="logo" src="assets/caribe-logo.png" alt="Caribe &amp; Co." data-blk>
+  <p class="drinks" data-blk><span>Carrot punch matcha</span><span>Kremas matcha</span><span>Cornmeal porridge matcha latte</span></p>
+  <p class="disp it day" data-blk>Saturday 26 December</p>
+  <p class="disp time" data-blk>10am–10pm</p>
+  <p class="label check" data-blk>Check @caribeandco first</p>
+</div></body></html>

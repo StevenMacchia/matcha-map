@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- s01 photo band, pop-up today: muni cafe's farewell pop-up at Anh Oi Bake Shop, 314 6th Ave S, Seattle WA, Saturday 26 December 2026, 10am-5pm (data/events.json deb119a798c6, popup, likely, validated). Read again today on its source,
+     ma.to/event/muni-cafe-farewell-pop-up-26-dec-2026: "Saturday, 26 December 10:00-17:00", also Sunday, "final weekend at Anh Oi Bake Shop before packing up", free biko, first 25 drinks free both days (caption).
+     municafe.com/locations confirms the bakeshop and 10am-5pm. Handle drinkmuni from the link on municafe.com. Drinks from municafe.com/muni-cafe-public-menu: biko latte, ube latte (each with espresso or matcha), daydreamer (matcha only).
+     Image: their own photo of the owners holding an iced latte and an iced matcha (assets/muni-owners.webp) as a full-bleed band, their own logo (assets/muni-logo.png), both from municafe.com, unaltered; a window of the real map crop
+     assets/map-seattle-anhoi-1226.png (matchamap.app at 47.599507,-122.326189 z15.2, taken today). Mattie waves. Headline words: 7; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .photo { left: 0; top: 0; width: 1080px; height: 740px; object-fit: cover; object-position: 50% 33%; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 786px; color: var(--matcha); white-space: nowrap; }
+  .day { left: 68px; top: 846px; font-size: 68px; line-height: 1; white-space: nowrap; }
+  .logo { right: 72px; top: 770px; width: 200px; height: auto; display: block; }
+  .time { left: 60px; top: 946px; font-size: 180px; line-height: 0.92; letter-spacing: -0.035em; white-space: nowrap; }
+  .rule { left: 72px; top: 1140px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1158px; font-size: 72px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1244px; font-size: 40px; color: var(--matcha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1330px; font: 500 40px/1.35 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .map { left: 440px; top: 1322px; width: 568px; height: 180px; overflow: hidden; }
+  .map img { position: absolute; left: -256px; top: -846px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1530px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 1512px; color: var(--ink); }
+  .sig svg { width: 60px; height: 60px; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/muni-owners.webp" alt="">
+  <p class="label kicker" data-blk>Farewell pop-up today</p>
+  <img class="logo" src="assets/muni-logo.png" alt="muni cafe" data-blk>
+  <p class="disp it day" data-blk>Saturday 26 Dec</p>
+  <p class="disp time" data-blk>10am–5pm</p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Anh Ơi Bake Shop</p>
+  <p class="body addr" data-blk>314 6th Ave S, Seattle WA</p>
+  <p class="drinks" data-blk>Biko latte<br>Ube latte<br>Daydreamer</p>
+  <div class="map"><img src="assets/map-seattle-anhoi-1226.png" alt=""></div>
+  <p class="label check" data-blk>Check @drinkmuni first</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-wave" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>

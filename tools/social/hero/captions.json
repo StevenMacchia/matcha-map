@@ -2,6 +2,177 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261226-capricorn",
+      "format": "story",
+      "design": "s07",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Story: pop-up today, Capricorn Cafe at Indy Clover, Plano",
+      "collab": [
+        "indyclover_plano"
+      ],
+      "tag": [
+        "indyclover_plano"
+      ],
+      "location": "Indy Clover, 1941 Preston Rd, Plano",
+      "alt": "Story over a full map of Plano fading to cream at the top and bottom. At the top: Matcha Map with the smiling cup mascot, Pop-up today, Capricorn Cafe in large dark italic, then Earl grey matcha, Horchata matcha, Birthday cake matcha. The Capricorn Cafe pin with its Today tag sits in the middle of the map. Below: Saturday 26 December, 10am to 2pm very large, Indy Clover, 1941 Preston Rd Ste 1008, Plano TX, and Check @indyclover_plano first.",
+      "caption": "Today, Saturday 26 December, 10am–2pm: Capricorn Cafe pops up at Indy Clover, 1941 Preston Rd Ste 1008, Plano TX 75093. Earl grey matcha, horchata matcha, birthday cake matcha and a classic matcha latte.\n\nTimes can change, so check @indyclover_plano before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaplano #planofood #weekendplans #icedmatcha"
+    },
+    {
+      "id": "story-20261226-uma",
+      "format": "story",
+      "design": "s06",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Story: pop-up today, Uma Matcha at the Sunshine Market, Midtown Tampa",
+      "collab": [
+        "midtowntampa"
+      ],
+      "tag": [
+        "midtowntampa"
+      ],
+      "location": "Midtown Tampa, 3650 Midtown Dr, Tampa",
+      "alt": "Cream story with 10am to 3pm in enormous green numerals over two lines. Above: Pop-up today and Matcha Map with the starry-eyed cup mascot. Below: Saturday 26 December, a thin rule, Uma Matcha in dark italic, Sunshine Market, 3650 Midtown Dr, Tampa FL 33607, a window of the live map with the Uma Matcha pin and its Today tag, and Check @midtowntampa first.",
+      "caption": "Today, Saturday 26 December, 10am–3pm: Uma Matcha is at the Sunshine Market at Midtown Tampa, 3650 Midtown Dr, Tampa FL 33607.\n\nTimes can change, so check @midtowntampa before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchatampa #tampafood #localeats #supportsmallbusiness"
+    },
+    {
+      "id": "story-20261226-caribeandco",
+      "format": "story",
+      "design": "s12",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Story: pop-up today, Caribe & Co. at SoWa Christmas Market, Boston",
+      "collab": [
+        "caribeandco"
+      ],
+      "tag": [
+        "caribeandco",
+        "sowaboston"
+      ],
+      "location": "SoWa Christmas Market, 550 Harrison Ave, Boston",
+      "alt": "Story split by a slanted edge: the live map of Boston's South End on top with the Caribe & Co. pin and the cup mascot peeking over the seam, cream below. On the cream: SoWa Christmas Market, 550 Harrison Ave, Boston MA, Pop-up today, the dark blue Caribe & Co. logo, Carrot punch matcha, Kremas matcha, Cornmeal porridge matcha latte, Saturday 26 December, 10am to 10pm very large, and Check @caribeandco first.",
+      "caption": "Today, Saturday 26 December, 10am–10pm: Caribe & Co. is at the SoWa Christmas Market, 550 Harrison Ave, Boston MA 02118, for the market's last weekend. Carrot punch matcha, kremas matcha and a cornmeal porridge matcha latte. Market admission is $10, free for kids 12 and under.\n\nTimes can change, so check @caribeandco before you go. matchamap.app\n\nLogo: @caribeandco (caribeandco.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaboston #bostonfood #popupshop #matchalover"
+    },
+    {
+      "id": "story-20261226-hami",
+      "format": "story",
+      "design": "s10",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Story: pop-up today, Hami Cafe at Midnight Lady, Nashville",
+      "collab": [
+        "thehamicafe"
+      ],
+      "tag": [
+        "thehamicafe"
+      ],
+      "location": "Midnight Lady, 1205 Linden Ave, Nashville",
+      "alt": "Dark brown story in cream type: Pop-up today, Matcha Map with the whisking cup mascot, Hami Cafe in very large italic over two lines beside a square window of the live map with the Hami Cafe pin. Below: Saturday 26 December, 8am to 4pm in large pale green, a thin rule, Midnight Lady, 1205 Linden Ave, Nashville TN, Raspberry matcha, Einspanner matcha, Spiced apple matcha, and Check @thehamicafe first.",
+      "caption": "Today, Saturday 26 December, 8am–4pm: the Hami Cafe matcha truck is at Midnight Lady, 1205 Linden Ave, Nashville TN 37212. Raspberry matcha, einspanner matcha with vanilla bean cheesecake cold foam, and spiced apple matcha.\n\nTimes can change, so check @thehamicafe before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanashville #nashvillefood #shopsmall #matchadrinks"
+    },
+    {
+      "id": "story-20261226-minimo",
+      "format": "story",
+      "design": "s16",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Story: open today, Minimo Matcha holiday hours, Austin",
+      "collab": [
+        "minimomatcha"
+      ],
+      "tag": [
+        "minimomatcha"
+      ],
+      "location": "Minimo Matcha, 508 West Ave, Austin",
+      "alt": "Cream story: Matcha Map and Open today at the top, Minimo Matcha in large dark italic, Holiday hours, then the cup mascot drawn large and pointing at a window of the live map with the Minimo Matcha pin beside Shoal Creek. Below: Saturday 26 December, 10am to 4pm in large green, a thin rule, 508 West Ave, Austin TX, and Check @minimomatcha first.",
+      "caption": "Open today, Saturday 26 December, 10am–4pm: Minimo Matcha, 508 West Ave, Austin TX. Their next holiday hours are New Year's Eve, 9am–3pm.\n\nTimes can change, so check @minimomatcha before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaaustin #austinfood #cafehopping #matchatime"
+    },
+    {
+      "id": "story-20261226-muni",
+      "format": "story",
+      "design": "s01",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Story: farewell pop-up today, muni cafe at Anh Ơi Bake Shop, Seattle",
+      "collab": [
+        "drinkmuni"
+      ],
+      "tag": [
+        "drinkmuni"
+      ],
+      "location": "Anh Ơi Bake Shop, 314 6th Ave S, Seattle",
+      "alt": "Story with a wide photo across the top: two people smiling on a Seattle sidewalk, one holding an iced latte and the other an iced matcha, both cups with muni stickers. Below on cream: Farewell pop-up today, the blue muni cafe cloud logo, Saturday 26 Dec, 10am to 5pm very large, a thin rule, Anh Ơi Bake Shop, 314 6th Ave S, Seattle WA, Biko latte, Ube latte, Daydreamer, a window of the live map with the Muni Cafe pin and its Today tag, Check @drinkmuni first, and Matcha Map with the waving cup mascot.",
+      "caption": "Today, Saturday 26 December, 10am–5pm: it's muni cafe's last weekend at Anh Ơi Bake Shop, 314 6th Ave S, Seattle WA. The first 25 drinks are free today and tomorrow, and there's free biko, one slice per person. Get the biko latte or the ube latte with matcha, or the Daydreamer, matcha with earl grey and orange blossom.\n\nTimes can change, so check @drinkmuni before you go. matchamap.app\n\nPhoto and logo: @drinkmuni (municafe.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #supportsmallbusiness #matchalatte"
+    },
+    {
+      "id": "story-20261226-glimpse-sun",
+      "format": "story",
+      "design": "s04",
+      "kind": "tomorrow",
+      "date": "2026-12-26",
+      "title": "Story: pop-up tomorrow, Glimpse Matcha's Matcha Maxxing 2.0, Portland",
+      "collab": [
+        "glimpsematchapopup"
+      ],
+      "tag": [
+        "glimpsematchapopup"
+      ],
+      "location": "Glimpse Matcha, 433 NW 10th Ave, Portland",
+      "alt": "Pale green story: Pop-up tomorrow and Matcha Map at the top, Glimpse Matcha in very large dark italic over two lines, Matcha Maxxing 2.0, then a full-width strip of the live map with the Glimpse Matcha pin and the surprised cup mascot standing on its edge. Below: Sunday 27 December, 10am to 6pm, 433 NW 10th Ave, Portland OR, a thin rule, and Check @glimpsematchapopup first.",
+      "caption": "Tomorrow, Sunday 27 December, 10am–6pm: Glimpse Matcha runs Matcha Maxxing 2.0 at 433 NW 10th Ave, Portland OR. It's a tray of four 12 oz iced matcha drinks, with oat or whole milk.\n\nTimes can change, so check @glimpsematchapopup before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaportland #portlandfood #weekendplans #icedmatcha"
+    },
+    {
+      "id": "post-20261226-pineapplesol",
+      "format": "post",
+      "design": "d04",
+      "kind": "shop",
+      "date": "2026-12-26",
+      "title": "Featured shop: Pineapple Sol, Cary",
+      "collab": [
+        "pineapplesol"
+      ],
+      "tag": [
+        "pineapplesol"
+      ],
+      "location": "Pineapple Sol, 302 Colonades Way, Cary",
+      "alt": "A tall photo fills the right side: an iced smores matcha latte in a glass on a dark wood table, layers of green and cream with chocolate running down the inside and a toasted marshmallow on top. On a cream column at the left: Featured shop, Pineapple Sol set vertically in large dark italic, Cary in green beside it, 302 Colonades Way, Ste 109, and Matcha Map with the pouring cup mascot.",
+      "caption": "Pineapple Sol is an all-day cafe at Waverly Place in Cary, run by a family who took it over in 2024. The matcha list is long for a brunch place: this is the Smores Matcha Latte, and there's a Banana Bread Matcha Latte and an Ube Matcha Latte too. If you can't pick, the seasonal matcha flight is four mini lattes, cafe only.\n\n302 Colonades Way, Ste 109, Cary NC 27518\nMon–Fri 7am–4pm\nSat–Sun 7am–5pm\n\nThose are their regular hours, so check @pineapplesol over the holidays. matchamap.app\n\nPhoto: @pineapplesol (pineapplesol.com)\n\n#matcha #matchapopup #matchamap #matchacary #caryfood #matchalatte #localeats"
+    },
+    {
+      "id": "post-20261226-mubeans",
+      "format": "post",
+      "design": "d05",
+      "kind": "popup",
+      "date": "2026-12-26",
+      "title": "Pop-up Sunday: muBeans free matcha tasting in Chelsea, New York",
+      "collab": [
+        "mubeansofficial"
+      ],
+      "tag": [
+        "mubeansofficial",
+        "eastwestartistrynyc"
+      ],
+      "location": "The Lobby Bar & Garden, 518 W 27th St, New York",
+      "alt": "Cream page in type: Free matcha tasting in small green capitals, the black muBeans wordmark, Chelsea, New York, then between two thin rules Sunday 27 December and 1 to 7pm very large. Below: The Lobby Bar & Garden, 518 W 27th St, Lower Level, the cup mascot walking at the bottom right, and Matcha Map at the bottom left.",
+      "caption": "muBeans is pouring free matcha at the Chelsea New Year Pop-Up Shop this Sunday. The free drinks are for early arrivals while they last, and the market has clothes, jewelry, flowers and art from local makers.\n\nSunday December 27, 1–7pm\nThe Lobby Bar & Garden, 518 W 27th St, Lower Level, New York NY 10001\nFree entry, RSVP through the link in @eastwestartistrynyc's bio\n\nTimes can change, so check @mubeansofficial before you go. matchamap.app\n\nLogo: @mubeansofficial (mubeans.com)\n\n#matcha #matchapopup #matchamap #matchanewyork #newyorkfood #popupshop #weekendplans"
+    },
+    {
+      "id": "post-20261226-sanantonio",
+      "format": "post",
+      "design": "d08",
+      "kind": "city",
+      "date": "2026-12-26",
+      "title": "City feature: San Antonio",
+      "collab": [],
+      "tag": [
+        "lapanaderia",
+        "southwestelixirs"
+      ],
+      "location": "San Antonio, Texas",
+      "alt": "The live map of San Antonio fills the page, with shop pins around downtown and Broadway and a pop-up pin tagged Feb 13. A cream fade covers the left side with City feature in small green capitals, San Antonio set vertically in very large dark italic, and Matcha Map with the sleepy cup mascot at the bottom.",
+      "caption": "San Antonio has 16 places to get matcha on the map right now, three of them matcha shops. Three to start with:\n\nMatcha Cafe Maiko, 7115 Blanco Rd Ste 112\nLa Panadería, 301 E Houston St\nSouthwest Elixirs, 125 Lamar St\n\nSee the rest on matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchasanantonio #sanantoniofood #cafehopping #greentea"
+    },
+    {
       "id": "story-20261225-saintcha",
       "format": "story",
       "design": "s08",
