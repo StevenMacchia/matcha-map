@@ -291,6 +291,162 @@
     "minneapolis: Ratio Matcha and Yaya's Matcha have no readable page; Quadrant Cart's calendar JSON has nothing after September",
     "tampa: Ritual Grounds, Brewgirl and The Morning Sesh print no January dates; Perry's Porch 'Mahjong + Matcha' (Jan 7, 14, 21) is mahjong at a cafe, so it was left out"
    ]
+  },
+  {
+   "at": "2026-12-26 12:35 ET",
+   "file": "2026-12-26-weekend-apply.json",
+   "metros": [
+    "triangle",
+    "omaha",
+    "cincinnati",
+    "kansas city",
+    "san-diego",
+    "orlando"
+   ],
+   "checked": 38,
+   "newAccounts": 10,
+   "candidates": 13,
+   "written": 2,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "matchabyaydah",
+     "cafeunwnd",
+     "northsouthbaking",
+     "meesomatcha",
+     "matchadelcielo",
+     "saiko.orl",
+     "veledi_grounds",
+     "sipmatchacafe",
+     "_matchamamas",
+     "lumi.matcha.cafe"
+    ],
+    "updated": [
+     "matchame"
+    ],
+    "checked": [
+     "matchabyaydah",
+     "cafeunwnd",
+     "northsouthbaking",
+     "meesomatcha",
+     "matchadelcielo",
+     "saiko.orl",
+     "veledi_grounds",
+     "sipmatchacafe",
+     "_matchamamas",
+     "lumi.matcha.cafe"
+    ],
+    "placeholders": [
+     {
+      "from": "matcha-mamas-greensboro",
+      "into": "_matchamamas",
+      "by": "handle"
+     }
+    ]
+   },
+   "watchlist_candidates": [
+    "matchabyaydah",
+    "cafeunwnd",
+    "northsouthbaking",
+    "meesomatcha",
+    "matchadelcielo",
+    "saiko.orl",
+    "veledi_grounds",
+    "sipmatchacafe",
+    "_matchamamas",
+    "lumi.matcha.cafe",
+    "tenshinmatcha.us",
+    "matchamami.orl",
+    "notyet_mpls"
+   ],
+   "events": [
+    {
+     "brand": "The Cozy Cup",
+     "title": "Handcrafted coffee and matcha at New Year New You Pilates",
+     "start": "2027-01-30T10:00:00-05:00",
+     "end": "2027-01-30T12:00:00-05:00",
+     "venue": "The Learning Experience - O-Town West",
+     "address": "7530 Redmond Drive",
+     "city": "Orlando",
+     "state": "FL",
+     "source_url": "https://allevents.in/orlando/new-year-new-you-pilates-class-at-tle/100002006343422185",
+     "quote": "Sat, 30 Jan 2027 • 10:00 AM to 12:00 PM (GMT-05:00) | The Learning Experience - O-Town West | 7530 Redmond Drive, Orlando, United States | -The Cozy Cup - Handcrafted coffe & Matcha",
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/orlando/new-year-new-you-pilates-class-at-tle/100002006343422185",
+     "id": "55aa456167f1",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "MeESO Matcha",
+     "handle": "meesomatcha",
+     "title": "MeESO Matcha at Celebrate Lunar 2027",
+     "start": "2027-02-27T12:00:00-05:00",
+     "end": "2027-02-27T19:00:00-05:00",
+     "venue": "Luminary Green Park",
+     "address": "",
+     "city": "Orlando",
+     "state": "FL",
+     "source_url": "https://celebratelunar.com/vendor/meeso-matcha/",
+     "quote": "MeESO Matcha pours matcha drinks at Celebrate Lunar. 2027 | Celebrate Lunar 2027 | Sat, Feb 27, 2027 · Luminary Green Park, Orlando",
+     "validated_by": "sweep",
+     "validated_from": "https://celebratelunar.com/vendor/meeso-matcha/",
+     "id": "15262e287226",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: nothing dated inside the Triangle from Dec 26 to Jan 10. Saikō's site says TBD, amatō's last weekend was Dec 18 to 20, HabibTea posts dates on Instagram only, and Littlefoot's page has two Dec 26 stops, both in the Triad",
+    "omaha: Matcha by Aydah is the one pop-up cart found, and its dates sit in a Google calendar closed to readers",
+    "cincinnati: Café UNWND's Wed to Fri stand at Pippi's Salon is printed only by a September guide; Mila Matcha has no proved handle or page",
+    "kansas city: HerCafe's site lists Dec 5, 12 and 19 at Made in KC Plaza and nothing after; Xochi Matcha + Wellness and The Matcha Bar print no dates; Lumi Matcha's own page stops in April",
+    "san-diego: Matcha Me's calendar is empty, and Prosperitea, Avo and Ocha, and Emkari have no page; an unbranded pilates and matcha party on Jan 9 at a private home in La Jolla Shores was left out. Two real pop-ups at 710 13th St could not be filed cleanly: Perfect Pear Matcha (Jan 30, 12 to 3 PM) folds into Say Yes Social Club's 10:30 record 0a3ac25e8539, and Kaphé Muna (Jan 17) is on file with no brand as e5e6b4b4e76a",
+    "orlando: Matcha del Cielo and Saikō post dates on Instagram only; Celebrate Lunar's vendor pages made seven wrong Feb 27 events (headings read as brands, 'Noma Cha' as the venue), and Noma Cha is listed there for 2026, not 2027"
+   ]
+  },
+  {
+   "at": "2026-12-26 12:47 ET",
+   "file": "2026-12-26-apply-2.json",
+   "metros": [
+    "tampa",
+    "sarasota"
+   ],
+   "checked": 2,
+   "newAccounts": 2,
+   "candidates": 2,
+   "written": 0,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "matchagator",
+     "sarasota_sips"
+    ],
+    "updated": [],
+    "checked": [
+     "matchagator",
+     "sarasota_sips"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "matchagator",
+    "sarasota_sips"
+   ],
+   "events": [],
+   "holes": []
   }
  ]
 }
