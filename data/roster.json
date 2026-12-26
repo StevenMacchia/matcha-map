@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-26T17:31:48.343Z",
+ "updated": "2026-12-26T17:47:18.478Z",
  "accounts": [
   {
    "handle": "_b",
@@ -265,6 +265,51 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "_matchamamas",
+   "name": "Matcha Mamas",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Greensboro",
+   "state": "NC",
+   "how_found": "hand",
+   "found_on": "2026-11-22",
+   "found_from": "https://marketspread.com/vendor/166649/matcha-mamas/",
+   "channels": {
+    "ownsite": {
+     "url": "https://marketspread.com/vendor/166649/matcha-mamas/",
+     "from": "data/sources.json",
+     "last_checked": "2026-12-08T18:35:52.742Z",
+     "last_status": "ok, 4 pages, 0 dated lines"
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": "matcha-mamas-greensboro",
+   "from": [
+    "sweep",
+    "sources",
+    "brand-socials",
+    "watchlist"
+   ],
+   "notes": "Pops up in North Carolina and Ohio; same business as the MarketSpread vendor Matcha Mamas (Greensboro). | no handle proved; key is a placeholder | also found by: sweep | placeholder row matcha-mamas-greensboro merged in 2026-12-26",
+   "lat": 36.0949,
+   "lng": -79.8236,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://ncatregister.com/24481/theculture/inside-the-mobile-matcha-bar-bringing-organic-flavor-to-greensboro/: \"Matcha Mamas posts pop-up event dates and location announcements on their Instagram at _matchamamas.\"",
+   "merged_keys": [
+    "matcha-mamas-greensboro"
+   ],
+   "watch_status": "candidate"
   },
   {
    "handle": "_stellathestar",
@@ -1486,6 +1531,11 @@
      "url": "https://marketspread.com/vendor/177854/5-star-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -1494,13 +1544,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Also on the South Pearl Street Farmers Market 2026 vendor list (May to November). No Instagram link printed.",
    "lat": 39.7619,
    "lng": -104.8811,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/177854/5-star-matcha/: \"Matcha based beverages and Asian inspired pastries/treats!\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/177854/5-star-matcha/: \"Matcha based beverages and Asian inspired pastries/treats!\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "5thstreetpublicmarket",
@@ -4824,6 +4876,11 @@
      "url": "https://www.amoca.org/events/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -4832,13 +4889,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The site links this Instagram account.",
    "lat": 34.0585,
    "lng": -117.7611,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://www.amoca.org/events/: \"made-to-order matcha from Pull-Up Coffee's pop-up will be available for purchase.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.amoca.org/events/: \"made-to-order matcha from Pull-Up Coffee's pop-up will be available for purchase.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "amore_mio_florals",
@@ -15108,6 +15167,11 @@
      "url": "https://www.blue42market.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -15116,11 +15180,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Its own site links this Instagram account.",
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://www.edencowellness.com/event-details/move-matcha-2027-01-23-08-00: \"Join us for an early morning flow of yoga outside blue 42 followed by delicious lattes, Matcha, and pastries\""
+   "checked_note": "sweep --apply: quoted proof on https://www.edencowellness.com/event-details/move-matcha-2027-01-23-08-00: \"Join us for an early morning flow of yoga outside blue 42 followed by delicious lattes, Matcha, and pastries\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "blueback_farmersmarket",
@@ -17593,6 +17659,11 @@
      "url": "https://www.brewandbrowsemarket.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -17601,13 +17672,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Coffee-shop vendor market in Jacksonville and Columbus OH; prints dates and addresses, no 2027 dates yet.",
    "lat": 30.3369,
    "lng": -81.6616,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://www.brewandbrowsemarket.com/apply-fl: \"@brewandbrowsepopup\""
+   "checked_note": "sweep --apply: quoted proof on https://www.brewandbrowsemarket.com/apply-fl: \"@brewandbrowsepopup\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "brewcoffeebar_nc",
@@ -22661,6 +22734,40 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "cafeunwnd",
+   "name": "Café UNWND",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Cincinnati",
+   "state": "OH",
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "https://www.everythingcincy.com/local-guides/new-businesses/new-businesses-open-across-cincinnati-and-northern-kentucky-in-september",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "The guide links this Instagram account. The Wed to Fri stand is printed by a September local guide, not by the brand or the salon, so it was not filed as a series.",
+   "lat": 39.1402,
+   "lng": -84.5058,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://www.everythingcincy.com/local-guides/new-businesses/new-businesses-open-across-cincinnati-and-northern-kentucky-in-september: \"serving her specialty matcha drinks inside Pippi’s Salon every Wednesday through Friday from 11 AM to 3 PM\"",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "cafevent",
    "name": "cafevent",
    "kind": "brand",
@@ -25616,6 +25723,11 @@
      "url": "https://marketspread.com/vendor/213648/cha-kape/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -25624,11 +25736,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links this Instagram account; Lagoonside Market, no upcoming dates.",
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/213648/cha-kape/: \"Specialty coffee cart serving handcrafted espresso, chai, and matcha with Filipino and Indian-inspired flavors.\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/213648/cha-kape/: \"Specialty coffee cart serving handcrafted espresso, chai, and matcha with Filipino and Indian-inspired flavors.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "chalaitmatcha",
@@ -32364,6 +32478,11 @@
      "slug": "copperdoorcoffee",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -32372,13 +32491,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Runs a monthly Matcha Latte Basics class; the class calendar is the Humanitix collection.",
    "lat": 39.7619,
    "lng": -104.8811,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://ma.to/venue/copperdoorcoffee: \"Copper Door Coffee Roasters is a Denver coffee roaster with cafés, coffee classes and subscriptions.\""
+   "checked_note": "sweep --apply: quoted proof on https://ma.to/venue/copperdoorcoffee: \"Copper Door Coffee Roasters is a Denver coffee roaster with cafés, coffee classes and subscriptions.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "coquitomatcha",
@@ -35338,20 +35459,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-26",
    "found_from": "https://www.raleighfoodtrucks.org/members",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Schedule is on streetfoodfinder.com/daily.raleigh, which answers 403 to us.",
    "lat": 35.8319,
    "lng": -78.641,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://www.raleighfoodtrucks.org/members: \"Daily is a mobile coffee and matcha trailer serving handcrafted espresso drinks, specialty coffee, ceremonial-grade matcha, chai, and seasonal beverages.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.raleighfoodtrucks.org/members: \"Daily is a mobile coffee and matcha trailer serving handcrafted espresso drinks, specialty coffee, ceremonial-grade matcha, chai, and seasonal beverages.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "dailydosacafe",
@@ -55618,6 +55747,35 @@
    "lat": 35.3921,
    "lng": -80.6355,
    "address": "325 McGill Ave. NW, Concord, NC 28027"
+  },
+  {
+   "handle": "giddyupcoffeecart",
+   "name": "giddyupcoffeecart",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "https://giddy-up-coffee.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "gigi.bandz",
@@ -83890,6 +84048,45 @@
    "lng": -106.4311
   },
   {
+   "handle": "lumi.matcha.cafe",
+   "name": "Lumi Matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Kansas City",
+   "state": "MO",
+   "how_found": "own site",
+   "found_on": "2026-12-26",
+   "found_from": "https://lumimatchacafe.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://lumimatchacafe.com/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "Pop-up cart whose home page lists its upcoming events with dates and addresses; the last ones printed are April. Roaming Hunger's page for Lumi Matcha Cafe links this Instagram account.",
+   "lat": 39.1252,
+   "lng": -94.5503,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://lumimatchacafe.com/: \"Record Store Day: 4/18 7AM - 3PM/Sell out Join us at Mills Record Company\"",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "lumina.studiopilates",
    "name": "Lumina Pilates Studio | Tangier",
    "kind": "brand",
@@ -86138,6 +86335,11 @@
      "url": "https://marketspread.com/market/33384/makers-shakers-market-at-st-petersburg-distillery/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -86146,13 +86348,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Second Thursdays at St. Petersburg Distillery; each event page lists its confirmed vendors. Links this Instagram account.",
    "lat": 27.7627,
    "lng": -82.6441,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/market/33384/makers-shakers-market-at-st-petersburg-distillery/events/91271/: \"Makers + Shakers Market at St. Petersburg Distillery\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/market/33384/makers-shakers-market-at-st-petersburg-distillery/events/91271/: \"Makers + Shakers Market at St. Petersburg Distillery\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "makersmarketclt",
@@ -86208,6 +86412,11 @@
      "url": "https://www.makomatcha.co/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -86216,13 +86425,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Mobile matcha bar; Cherry Creek (Sat) and Highlands (Sun) markets May to October. The site links this Instagram account. No winter dates on 2026-12-26.",
    "lat": 39.7619,
    "lng": -104.8811,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://www.makomatcha.co/about: \"Mako Matcha, named after Qian’s cat Mako, began in 2024 as a passion project\""
+   "checked_note": "sweep --apply: quoted proof on https://www.makomatcha.co/about: \"Mako Matcha, named after Qian’s cat Mako, began in 2024 as a passion project\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "makomatchamill",
@@ -86925,6 +87136,11 @@
      "url": "https://marketspread.com/vendor/161310/mantis-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -86933,11 +87149,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Mills its own matcha. No Instagram link printed; no dates.",
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/161310/mantis-matcha/: \"Our matcha is sourced from the finest tencha leaves from top producers in Japan.\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/161310/mantis-matcha/: \"Our matcha is sourced from the finest tencha leaves from top producers in Japan.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "maomaocha.nj",
@@ -88467,38 +88685,6 @@
    "lng": -80.2086
   },
   {
-   "handle": "matcha-mamas-greensboro",
-   "name": "Matcha Mamas",
-   "kind": "brand",
-   "platform": "web",
-   "metro": "other",
-   "city": "Greensboro",
-   "state": "NC",
-   "how_found": "hand",
-   "found_on": "2026-11-22",
-   "found_from": "https://marketspread.com/vendor/166649/matcha-mamas/",
-   "channels": {
-    "ownsite": {
-     "url": "https://marketspread.com/vendor/166649/matcha-mamas/",
-     "from": "data/sources.json",
-     "last_checked": "2026-12-08T18:35:52.742Z",
-     "last_status": "ok, 4 pages, 0 dated lines"
-    }
-   },
-   "graph_readable": false,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "active",
-   "source_id": "matcha-mamas-greensboro",
-   "from": [
-    "sources",
-    "brand-socials"
-   ],
-   "notes": "no handle proved; key is a placeholder",
-   "lat": 36.0949,
-   "lng": -79.8236
-  },
-  {
    "handle": "matcha-mamiii",
    "name": "Matcha Mamiii",
    "kind": "brand",
@@ -89385,6 +89571,45 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "matchabyaydah",
+   "name": "Matcha by Aydah",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Omaha",
+   "state": "NE",
+   "how_found": "own site",
+   "found_on": "2026-12-26",
+   "found_from": "https://matchabyaydah.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://matchabyaydah.com/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "The site links this Instagram account. Its upcoming pop-ups are only in an embedded Google calendar, whose robots.txt disallows readers, so no dates could be read.",
+   "lat": 41.2627,
+   "lng": -96.0535,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://matchabyaydah.com/: \"Omaha's mobile matcha cart, whisked to order at bridal showers, weddings, grad parties, birthdays and everything in between.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "matchabybibi",
@@ -90277,6 +90502,40 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "matchadelcielo",
+   "name": "Matcha del Cielo",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "orlando",
+   "city": "Orlando",
+   "state": "FL",
+   "how_found": "host lineup",
+   "found_on": "2026-12-26",
+   "found_from": "https://celebratelunar.com/vendor/matcha-del-cielo/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "Handle from a web search result, not from the vendor page. The vendor page does not say it is in the 2027 lineup, so no event.",
+   "lat": 28.4087,
+   "lng": -81.2548,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://celebratelunar.com/vendor/matcha-del-cielo/: \"Matcha del Cielo is a matcha cart in Orlando.\"",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "matchadibogor",
    "name": "matchadibogor",
    "kind": "brand",
@@ -90790,6 +91049,38 @@
    "lng": -82.4797,
    "checked_by_hand": "2026-12-24",
    "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/247668/matcha-garden/: \"Mobile beverage cart that sells handcrafted iced matcha lattes with organic, housemade syrups.\""
+  },
+  {
+   "handle": "matchagator",
+   "name": "Matcha Gator",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "tampa",
+   "city": "Tampa",
+   "state": "FL",
+   "how_found": "own site",
+   "found_on": "2026-12-26",
+   "found_from": "https://www.malitampa.com/matcha-gator",
+   "channels": {
+    "ownsite": {
+     "url": "https://www.malitampa.com/matcha-gator",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Runs inside mali, 4034 W Kennedy Blvd. No Instagram link printed; no dates or hours printed.",
+   "lat": 27.9701,
+   "lng": -82.4797,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://www.malitampa.com/matcha-gator: \"A pop up matcha cafe on Kennedy Blvd located in Tampa, FL. Drinks are seasonal and limited.\""
   },
   {
    "handle": "matchagirlhtx",
@@ -91791,6 +92082,35 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "matchamami.orl",
+   "name": "matchamami.orl",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "web search result for Matcha del Cielo Orlando",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "matchamanila",
    "name": "matchamanila",
    "kind": "brand",
@@ -91961,7 +92281,13 @@
    "how_found": "hand",
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
-   "channels": {},
+   "channels": {
+    "ownsite": {
+     "url": "https://www.matchamesd.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
@@ -91969,9 +92295,10 @@
    "source_id": "matchame",
    "from": [
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2026-12-26: Its site has a pop-ups section; on 2026-12-26 it said 'No pop-ups on the calendar right now'. The site links no Instagram account.",
    "lat": 32.815,
    "lng": -117.1356
   },
@@ -94197,6 +94524,40 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "meesomatcha",
+   "name": "MeESO Matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "orlando",
+   "city": "Orlando",
+   "state": "FL",
+   "how_found": "host lineup",
+   "found_on": "2026-12-26",
+   "found_from": "https://celebratelunar.com/vendor/meeso-matcha/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2027-02-27",
+   "events_found": 1,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "The festival's vendor page links this Instagram account. The vendor page is not added as a channel because the markets reader turns its headings into vendors.",
+   "lat": 28.4087,
+   "lng": -81.2548,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://celebratelunar.com/vendor/meeso-matcha/: \"MeESO Matcha is a matcha drink stand serving from a tent at festivals and pop-ups.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "meetcutesnyc",
@@ -99007,6 +99368,11 @@
      "url": "https://marketspread.com/vendor/243978/mochis-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -99015,11 +99381,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "No Instagram link printed; no dates.",
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/243978/mochis-matcha/: \"Mochi's Matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/243978/mochis-matcha/: \"Mochi's Matcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "mocktailbar",
@@ -100892,20 +101260,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-26",
    "found_from": "https://www.raleighfoodtrucks.org/members",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "On the Raleigh-Durham food truck association's member list; no site or handle found.",
    "lat": 35.8319,
    "lng": -78.641,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://www.raleighfoodtrucks.org/members: \"Mornin Nectar LLC Selling coffee and matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://www.raleighfoodtrucks.org/members: \"Mornin Nectar LLC Selling coffee and matcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "mosatea_usa",
@@ -106278,6 +106654,45 @@
    "dropped_reason": "no matcha in last 25 posts"
   },
   {
+   "handle": "northsouthbaking",
+   "name": "North South Baking Co.",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Covington",
+   "state": "KY",
+   "how_found": "own site",
+   "found_on": "2026-12-26",
+   "found_from": "https://kate-standfest.squarespace.com/new-events-1",
+   "channels": {
+    "venue_page": {
+     "url": "https://kate-standfest.squarespace.com/new-events-1",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "Bakery at 39 West Pike Street that hosted Café UNWND; its events page prints dates. Nothing after November on 2026-12-26.",
+   "lat": 39.0351,
+   "lng": -84.5196,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://kate-standfest.squarespace.com/new-events-1: \"Cafe UNWND : Matcha Pop-up Saturday, September 19, 2026 7:00 AM 4:00 PM North South Baking Co.\"",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "northunionfarmersmarket",
    "name": "North Union Farmers Market",
    "kind": "market",
@@ -106538,6 +106953,35 @@
     "why": "830 Perry Rd, Apex; hosts workshops and pop-ups (allevents, Triangle Weekender listings)"
    },
    "checked_by_hand": "2026-12-05"
+  },
+  {
+   "handle": "notyet_mpls",
+   "name": "notyet_mpls",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "web search result for notyet_mpls",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "noun",
@@ -108191,6 +108635,35 @@
     }
    },
    "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
+   "handle": "official.krem",
+   "name": "official.krem",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "https://www.lemon8-app.com/@kaylasspace/7674476270024917535?region=us",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
@@ -119650,6 +120123,11 @@
      "url": "https://quadrantcart.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -119658,13 +120136,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Matcha and coffee cart. The site draws its calendar from https://quadrantcart.com/events.json (title, date, time, location, public); last entry is 2026-09-26. Worth a calendar_url.",
    "lat": 44.9633,
    "lng": -93.2683,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://quadrantcart.com/: \"Instagram @quadrant.cart\""
+   "checked_note": "sweep --apply: quoted proof on https://quadrantcart.com/: \"Instagram @quadrant.cart\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "queen_city_collective_coffee",
@@ -120395,6 +120875,11 @@
      "url": "https://www.raleighfoodtrucks.org/events",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -120403,11 +120888,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Its events calendar is readable; it names no matcha truck on 2026-12-26. Links this Instagram account.",
    "lat": 35.8319,
-   "lng": -78.641
+   "lng": -78.641,
+   "watch_status": "candidate"
   },
   {
    "handle": "raleighironworks",
@@ -126161,6 +126648,40 @@
    "lng": -95.3888
   },
   {
+   "handle": "saiko.orl",
+   "name": "Saikō",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "orlando",
+   "city": "Orlando",
+   "state": "FL",
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "https://www.orlandoweekly.com/food-drink/openings-closings-moves/new-winter-park-cafe-to-bring-matcha-and-mocktails-on-tap/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "The article links this Instagram account. A Winter Park shop at 1251 Miller Ave is planned for spring 2027. Not Raleigh's Saikō Matcha House.",
+   "lat": 28.4087,
+   "lng": -81.2548,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://www.orlandoweekly.com/food-drink/openings-closings-moves/new-winter-park-cafe-to-bring-matcha-and-mocktails-on-tap/: \"has been luring matcha, hōjicha and coffee connoisseurs to Orlando Racket Sports on South OBT\"",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "saikomatcha",
    "name": "saikomatcha",
    "kind": "brand",
@@ -127651,6 +128172,36 @@
    ],
    "notes": "",
    "watch_status": "candidate"
+  },
+  {
+   "handle": "sarasota_sips",
+   "name": "Sarasota Sips",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Sarasota",
+   "state": "FL",
+   "how_found": "own site",
+   "found_on": "2026-12-26",
+   "found_from": "https://www.sarasotasips.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://www.sarasotasips.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Mobile bar, mostly private events. The site links this Instagram account.",
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://www.sarasotasips.com/: \"Mobile Coffee, Matcha & Cocktail Bar in Sarasota\""
   },
   {
    "handle": "sarcelles",
@@ -132641,6 +133192,43 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "sipmatchacafe",
+   "name": "SIP Matcha Café",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Oldsmar",
+   "state": "FL",
+   "how_found": "own site",
+   "found_on": "2026-12-26",
+   "found_from": "https://sipmatchacafe.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://sipmatchacafe.com/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "A cafe that also books brand pop-ups.",
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://sipmatchacafe.com/: \"SIP Matcha Café ... 470 Douglas Rd E Oldsmar, FL 34677 Instagram @sipmatchacafe\"",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "sipmiramatcha",
    "name": "Míra Matcha",
    "kind": "brand",
@@ -137118,6 +137706,11 @@
      "url": "https://steepandbloomtea.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -137126,13 +137719,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The site links this Instagram account.",
    "lat": 38.9473,
    "lng": -92.3264,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://steepandbloomtea.com/pages/events-calendar: \"Whether it's an Afternoon Tea service, a matcha workshop, or a market in the community, there's always something fun going on with Steep & Bloom.\""
+   "checked_note": "sweep --apply: quoted proof on https://steepandbloomtea.com/pages/events-calendar: \"Whether it's an Afternoon Tea service, a matcha workshop, or a market in the community, there's always something fun going on with Steep & Bloom.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "stempelup",
@@ -143715,6 +144310,35 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "tenshinmatcha.us",
+   "name": "tenshinmatcha.us",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-26",
+   "found_from": "https://celebratelunar.com/vendor/tenshin-matcha/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "tenthousandcoffee_usa",
    "name": "Ten Thousand USA",
    "kind": "venue",
@@ -145744,20 +146368,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-26",
    "found_from": "https://995qyk.com/2026/10/30/the-morning-sesh-a-1965-camper-coffee-trailer-will-begin-pop-ups-in-st-petersburg-in-early-2027/",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Camper trailer starting pop-ups in early 2027. The article links this Instagram account.",
    "lat": 27.7627,
    "lng": -82.6441,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://995qyk.com/2026/10/30/the-morning-sesh-a-1965-camper-coffee-trailer-will-begin-pop-ups-in-st-petersburg-in-early-2027/: \"The 11-foot blue-and-white trailer will serve espresso drinks, matcha, chai, and dirty sodas at farmers markets, apartment complexes, and other events.\""
+   "checked_note": "sweep --apply: quoted proof on https://995qyk.com/2026/10/30/the-morning-sesh-a-1965-camper-coffee-trailer-will-begin-pop-ups-in-st-petersburg-in-early-2027/: \"The 11-foot blue-and-white trailer will serve espresso drinks, matcha, chai, and dirty sodas at farmers markets, apartment complexes, and other events.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "the.orange.tabby",
@@ -148705,6 +149337,11 @@
      "url": "https://marketspread.com/vendor/205829/the-matcha-station/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -148713,13 +149350,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Based in Yukon. No Instagram link printed; no dates.",
    "lat": 35.4671,
    "lng": -97.5137,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/205829/the-matcha-station/: \"We serve drinks matcha (iced & hot), vietnamese coffee (iced only), chai (iced & hot)\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/205829/the-matcha-station/: \"We serve drinks matcha (iced & hot), vietnamese coffee (iced only), chai (iced & hot)\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "thematchatastingroom",
@@ -151823,6 +152462,11 @@
      "url": "https://marketspread.com/vendor/163941/toast-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -151831,13 +152475,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "No Instagram link printed; no dates.",
    "lat": 39.7619,
    "lng": -104.8811,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/163941/toast-matcha/: \"Healthy specialty toasts made with organic local produce and fresh baked sourdough bread, specialty matcha drinks including lemonade\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/163941/toast-matcha/: \"Healthy specialty toasts made with organic local produce and fresh baked sourdough bread, specialty matcha drinks including lemonade\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "toastique",
@@ -157152,6 +157798,45 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "veledi_grounds",
+   "name": "Veledi Grounds",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Jacksonville",
+   "state": "FL",
+   "how_found": "market page",
+   "found_on": "2026-12-26",
+   "found_from": "https://marketspread.com/vendor/269442/veledi-grounds/",
+   "channels": {
+    "market_page": {
+     "url": "https://marketspread.com/vendor/269442/veledi-grounds/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep",
+    "watchlist"
+   ],
+   "notes": "The vendor page links this Instagram account. Member of Riverside Arts Market, no upcoming dates on 2026-12-26.",
+   "lat": 30.3369,
+   "lng": -81.6616,
+   "checked_by_hand": "2026-12-26",
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/269442/veledi-grounds/: \"a mobile specialty coffee, matcha, and refresher cart bringing premium, handcrafted drinks on wheels to Jacksonville, Florida\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "velourasmatcha",
@@ -164034,6 +164719,11 @@
      "url": "https://marketspread.com/vendor/200064/yumi-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -164042,13 +164732,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Handle from a web search result for the account (yūmi matcha, jax, fl). No dates on the vendor page.",
    "lat": 30.3369,
    "lng": -81.6616,
    "checked_by_hand": "2026-12-26",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/200064/yumi-matcha/: \"YUMI Matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/200064/yumi-matcha/: \"YUMI Matcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "yumis.coffee",
@@ -164668,7 +165360,7 @@
   "unknown": {
    "unreadable": 1312,
    "dropped": 899,
-   "candidate": 450,
+   "candidate": 455,
    "active": 60
   },
   "philadelphia": {
@@ -164679,10 +165371,10 @@
   },
   "other": {
    "quiet": 186,
-   "active": 567,
+   "candidate": 69,
+   "active": 566,
    "unreadable": 46,
-   "dropped": 19,
-   "candidate": 61
+   "dropped": 19
   },
   "new-york": {
    "quiet": 84,
@@ -164761,7 +165453,7 @@
   "tampa": {
    "active": 15,
    "dropped": 3,
-   "candidate": 3,
+   "candidate": 4,
    "quiet": 6,
    "unreadable": 1
   },
@@ -164815,7 +165507,7 @@
    "quiet": 5,
    "active": 11,
    "unreadable": 4,
-   "candidate": 2
+   "candidate": 5
   },
   "detroit": {
    "quiet": 9,
