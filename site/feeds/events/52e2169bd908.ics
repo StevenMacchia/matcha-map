@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pull-Up Coffee pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:52e2169bd908@matchamap-cu7.pages.dev
+DTSTAMP:20261226T173148Z
+LAST-MODIFIED:20261226T173148Z
+DTSTART:20270123T200000Z
+DTEND:20270123T210000Z
+SUMMARY:Mingei and Matcha
+LOCATION:American Museum of Ceramic Art (AMOCA)\, 399 N Garey Ave\, Pomona\
+ , CA
+DESCRIPTION:Mingei and Matcha. Sat\, Jan 23 2027\, 12pm - 1pm PST American 
+ Museum of Ceramic Art (AMOCA) ... made-to-order matcha from Pull-Up's pop-
+ up will be available for purchase.\nMore: https://matchamap.app/e/52e2169b
+ d908/
+URL:https://matchamap.app/e/52e2169bd908/
+GEO:34.061141;-117.750719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
