@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:9519d17735e1@matchamap-cu7.pages.dev
-DTSTAMP:20261225T181840Z
+DTSTAMP:20261226T133134Z
 LAST-MODIFIED:20261224T125731Z
 DTSTART:20261226T160000Z
 DTEND:20261226T190000Z
@@ -20,6 +20,51 @@ DESCRIPTION:Littlefoot Matcha pop-up at West of May. 12/26 winston salem\,
 URL:https://matchamap.app/e/9519d17735e1/
 GEO:36.094893;-80.257683
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:76392a6520de@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T094902Z
+DTSTART:20261226T200000Z
+DTEND:20261226T230000Z
+SUMMARY:Littlefoot Matcha pop-up
+LOCATION:Winston-Salem\, NC
+DESCRIPTION:Here’s to a packed Downtown Winston Weekend! Where will you b
+ e?\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/76392a6520de/
+URL:https://matchamap.app/e/76392a6520de/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:40dc6bf374a5@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T094902Z
+DTSTART:20261227T190000Z
+DTEND:20261227T220000Z
+SUMMARY:Hawaii’s First Luxury Mobile Matcha Bar pop-up
+LOCATION:Winston-Salem\, NC
+DESCRIPTION:Here’s to a packed Downtown Winston Weekend! Where will you b
+ e?\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/40dc6bf374a5/
+URL:https://matchamap.app/e/40dc6bf374a5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:b7b742105e1b@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T094902Z
+DTSTART:20261227T190000Z
+DTEND:20261227T220000Z
+SUMMARY:Littlefoot Matcha pop-up
+LOCATION:Winston-Salem\, NC
+DESCRIPTION:Here’s to a packed Downtown Winston Weekend! Where will you b
+ e?\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/b7b742105e1b/
+URL:https://matchamap.app/e/b7b742105e1b/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

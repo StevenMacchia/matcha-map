@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Littlefoot Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:76392a6520de@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T094902Z
+DTSTART:20261226T200000Z
+DTEND:20261226T230000Z
+SUMMARY:Littlefoot Matcha pop-up
+LOCATION:Winston-Salem\, NC
+DESCRIPTION:Here’s to a packed Downtown Winston Weekend! Where will you b
+ e?\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/76392a6520de/
+URL:https://matchamap.app/e/76392a6520de/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

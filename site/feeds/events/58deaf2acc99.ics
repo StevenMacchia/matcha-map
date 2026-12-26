@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Harmony pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:58deaf2acc99@matchamap-cu7.pages.dev
+DTSTAMP:20261226T133134Z
+LAST-MODIFIED:20261226T084902Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Harmony matcha pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:We hope you all had the sweetest Christmas We can’t wait to s
+ ee you this Sunday at our Harmony pop-up. Come sip some matcha\, shop loca
+ l & enjoy our holiday drinks one last time\nDetails not confirmed yet. Che
+ ck the brand's post before you go.\nMore: https://matchamap.app/e/58deaf2a
+ cc99/
+URL:https://matchamap.app/e/58deaf2acc99/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
