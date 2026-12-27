@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Fullerton\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6ade52b271b0@matchamap-cu7.pages.dev
+DTSTAMP:20261227T132328Z
+LAST-MODIFIED:20261227T132328Z
+DTSTART:20261227T160000Z
+DTEND:20261227T180000Z
+SUMMARY:StillRise at Honoring 2026 with Heart and Soul Yoga
+LOCATION:Whittier\, CA
+DESCRIPTION:StillRise at Honoring 2026 with Heart and Soul Yoga. Honoring 2
+ 026 with Heart and Soul Yoga SUNDAY\, DECEMBER 27\, 2026 Starts at 8 AM Pa
+ cific The Sanctuary\, Whittier College Hills Whittier\, CA ...\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/6ade52b271b0/
+URL:https://matchamap.app/e/6ade52b271b0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:6ba807f85937@matchamap-cu7.pages.dev
+DTSTAMP:20261227T132328Z
+LAST-MODIFIED:20261227T132328Z
+DTSTART:20270116T180000Z
+DTEND:20270116T230000Z
+SUMMARY:StillRise at the 100% Chiropractic blood drive
+LOCATION:100% Chiropractic\, 1921 West Imperial Highway Unit B\, La Habra\,
+  CA
+DESCRIPTION:StillRise at the 100% Chiropractic blood drive.\nMore: https://
+ matchamap.app/e/6ba807f85937/
+URL:https://matchamap.app/e/6ba807f85937/
+GEO:33.917614;-117.966883
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

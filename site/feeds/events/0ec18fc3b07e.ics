@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:meowcha matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0ec18fc3b07e@matchamap-cu7.pages.dev
+DTSTAMP:20261227T132328Z
+LAST-MODIFIED:20261227T132328Z
+DTSTART:20261227T180000Z
+DTEND:20261228T020000Z
+SUMMARY:meowcha matcha at the Montrose Market
+LOCATION:Montrose Market\, 1643 Westheimer Rd\, Houston\, TX
+DESCRIPTION:meowcha matcha at the Montrose Market. DEC 27 MONTROSE MARKET S
+ un\, Dec 27\, 2026\, 12:00 PM - 8:00 PM 1643 Westheimer Rd\, Houston\, TX 
+ 77006\, USA ... Booked by meowcha matcha\nMore: https://matchamap.app/e/0e
+ c18fc3b07e/
+URL:https://matchamap.app/e/0ec18fc3b07e/
+GEO:29.742460;-95.401249
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

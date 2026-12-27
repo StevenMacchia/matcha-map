@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-27T11:46:33.881Z",
+ "updated": "2026-12-27T13:23:28.408Z",
  "accounts": [
   {
    "handle": "_b",
@@ -4213,17 +4213,24 @@
      "url": "https://alohamatcha.my.canva.site",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": "2026-12-26",
    "events_found": 3,
-   "status": "candidate",
+   "status": "unreadable",
    "source_id": "aloha-matcha-hawaii",
    "from": [
     "sweep",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "watchlist"
    ],
    "notes": "The vendor page and the brand's own site link this Instagram account (the site also links @aloha.matcha). Sells at the Waikiki Makers Market. | no handle proved; key is a placeholder | also found by: market page | placeholder row aloha-matcha-hawaii merged in 2026-12-27",
    "lat": 21.3243,
@@ -4232,7 +4239,8 @@
    "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/186332/tower-avenue-hawaii-llc-dba-aloha-matcha-hawaii/: \"TOWER AVENUE HAWAII LLC (DBA: ALOHA MATCHA HAWAII)\"",
    "merged_keys": [
     "aloha-matcha-hawaii"
-   ]
+   ],
+   "watch_status": "unreadable"
   },
   {
    "handle": "alohamatchahawaii",
@@ -10914,21 +10922,33 @@
      "url": "https://marketspread.com/vendor/283650/barkbrew-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://barknbrewmatcha.com",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links this Instagram account. No upcoming market dates on 2026-12-27.",
    "lat": 45.537,
    "lng": -122.65,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/283650/barkbrew-matcha/: \"Bark & Brew Matcha is an AAPI women-owned matcha brand serving ceremonial grade matcha drinks in PDX.\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/283650/barkbrew-matcha/: \"Bark & Brew Matcha is an AAPI women-owned matcha brand serving ceremonial grade matcha drinks in PDX.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "barnoneaz",
@@ -13559,6 +13579,32 @@
    "watch_status": "watching",
    "lat": 40.6264,
    "lng": -75.3679
+  },
+  {
+   "handle": "bexarvintagemarket",
+   "name": "Bexar Vintage Market",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "san-antonio",
+   "city": "San Antonio",
+   "state": "TX",
+   "how_found": "market page",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/events/EOvB1Zf6A6hWSZCrJcT5",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The event page links this Instagram account. Runs Bexar market (Sundays) and Moon market at 1203 Camden Street. Its September Moon market had Jujus matcha; no matcha vendor had booked the January dates on 2026-12-27.",
+   "lat": 29.4628,
+   "lng": -98.5246,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/events/EOvB1Zf6A6hWSZCrJcT5: \"Moon market 09/25\""
   },
   {
    "handle": "beyondjuiceryeatery",
@@ -20559,6 +20605,32 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "cafe_rosita_",
+   "name": "Café Rosita",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "los-angeles",
+   "city": "Long Beach",
+   "state": "CA",
+   "how_found": "sweep",
+   "found_on": "2026-12-27",
+   "found_from": "https://lataco.com/cafe-rosita-thc-matcha-long-beach",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The article links this Instagram account. Its lattes are sold with THC. No page prints current days or dates, so no event was filed.",
+   "lat": 33.7808,
+   "lng": -118.1682,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://lataco.com/cafe-rosita-thc-matcha-long-beach: \"On the corner of Ocean Boulevard and Junipero Avenue, a Long Beach pop-up stand known for its THC-infused matcha lattes and Mexican hot chocolate\""
   },
   {
    "handle": "cafe.con.leche7",
@@ -32742,7 +32814,7 @@
      "last_status": "ok, 0 dated items"
     },
     "graph": {
-     "last_checked": "2026-12-26T18:10:29.161Z",
+     "last_checked": "2026-12-27T12:49:02.333Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -34156,6 +34228,38 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "creatorskitchenatl",
+   "name": "Creator's Kitchen",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "atlanta",
+   "city": "Atlanta",
+   "state": "GA",
+   "how_found": "own site",
+   "found_on": "2026-12-27",
+   "found_from": "https://www.creatorskitchenllc.com/events",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.creatorskitchenllc.com/events",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The site links this Instagram account. Hosts The Girl Downstairs' matcha workshop on January 23.",
+   "lat": 33.7629,
+   "lng": -84.4227,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://www.creatorskitchenllc.com/events: \"Matcha making workshop Saturday, January 23, 2027\""
   },
   {
    "handle": "creatures_by_lucy",
@@ -38477,18 +38581,26 @@
    "how_found": "sweep",
    "found_on": "2026-12-27",
    "found_from": "https://alohastatedaily.com/2025/07/31/devos-hawaii-is-a-new-ewa-based-matcha-pop-up",
-   "channels": {},
-   "graph_readable": null,
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Home matcha cafe; preorders by Instagram. The article links this account.",
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://alohastatedaily.com/2025/07/31/devos-hawaii-is-a-new-ewa-based-matcha-pop-up: \"This faith-based biz offers weekly matcha pop-ups.\""
+   "checked_note": "sweep --apply: quoted proof on https://alohastatedaily.com/2025/07/31/devos-hawaii-is-a-new-ewa-based-matcha-pop-up: \"This faith-based biz offers weekly matcha pop-ups.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "dew.caffeine.cart",
@@ -40522,7 +40634,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-26T22:49:03.176Z",
+     "last_checked": "2026-12-27T12:49:02.333Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43930,6 +44042,60 @@
    "lng": -122.3129
   },
   {
+   "handle": "drinkgreenritual",
+   "name": "Green Ritual Matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Liberty Hill",
+   "state": "TX",
+   "how_found": "own site",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/vendors/oUcsL37oRDToLUtUeq5cF2ifWWF2",
+   "channels": {
+    "ownsite": {
+     "url": "https://greenritualmatcha.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The vendor page and the brand's own site link this Instagram account. The Triangle vendor list seen on 2026-12-12 named a Green Ritual Matcha with no city; not proved to be the same one.",
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/oUcsL37oRDToLUtUeq5cF2ifWWF2: \"Mobile matcha bar cart that sells a variety of hand whisked matcha beverages.\""
+  },
+  {
+   "handle": "drinkity_dinkity",
+   "name": "Drinkity Dinkity",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Corinth",
+   "state": "TX",
+   "how_found": "market page",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/vendors/rHzuHfozfZgEdTSQ5Pgxo1cJFf23",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The CrowdFame vendor page links this Instagram account.",
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/rHzuHfozfZgEdTSQ5Pgxo1cJFf23: \"Matcha and small treats small business thanks\""
+  },
+  {
    "handle": "drinkluckys",
    "name": "Luckys espresso and matcha bar",
    "kind": "venue",
@@ -44107,19 +44273,31 @@
      "url": "https://marketspread.com/vendor/232133/momatcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://www.drinkmomatcha.com",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links this Instagram account. No upcoming market dates on 2026-12-27.",
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/232133/momatcha/: \"Momatcha is a specialty beverage concept focused on high-quality matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/232133/momatcha/: \"Momatcha is a specialty beverage concept focused on high-quality matcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "drinkmuni",
@@ -46801,19 +46979,31 @@
      "url": "https://marketspread.com/vendor/240503/element-matcha-coffee/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://my.favecard.co/element-matcha-coffee/ts8k8i",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links this Instagram account. No upcoming market dates on 2026-12-27.",
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/240503/element-matcha-coffee/: \"Matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/240503/element-matcha-coffee/: \"Matcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "elena.bgatov",
@@ -61738,20 +61928,33 @@
    "how_found": "sweep",
    "found_on": "2026-12-27",
    "found_from": "https://alohastatedaily.com/2025/06/24/spreading-aloha-one-matcha-at-a-time",
-   "channels": {},
-   "graph_readable": null,
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://gofund.me/28256853b",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Pops up at Paiko in Kakaako. The article links this account.",
    "lat": 21.3243,
    "lng": -157.8476,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://alohastatedaily.com/2025/06/24/spreading-aloha-one-matcha-at-a-time: \"New matcha pop-up Haus of Aloha offers drinks with local flavors and mindful nourishment in an aesthetically pleasing way.\""
+   "checked_note": "sweep --apply: quoted proof on https://alohastatedaily.com/2025/06/24/spreading-aloha-one-matcha-at-a-time: \"New matcha pop-up Haus of Aloha offers drinks with local flavors and mindful nourishment in an aesthetically pleasing way.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "hausofaloha",
@@ -69692,21 +69895,28 @@
      "url": "https://www.islandcraftfairs.org/events",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Runs Waikiki Makers Market (Mondays), The Night Market Collective (Thursdays) and Koolau Night Market. One page prints each date with its vendor list. The site links this Instagram account.",
    "lat": 21.3243,
    "lng": -157.8476,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://www.islandcraftfairs.org/events: \"Waikiki Makers Market\""
+   "checked_note": "sweep --apply: quoted proof on https://www.islandcraftfairs.org/events: \"Waikiki Makers Market\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "islatealounge",
@@ -69719,20 +69929,33 @@
    "how_found": "sweep",
    "found_on": "2026-12-27",
    "found_from": "https://www.visitfresnocounty.org/blog/post/where-to-find-the-best-matcha-in-fresno-clovis/",
-   "channels": {},
-   "graph_readable": null,
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://www.islatealounge.com",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "736 Fulton St. The Visit Fresno County guide links this account.",
    "lat": 36.7827,
    "lng": -119.7934,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://www.visitfresnocounty.org/blog/post/where-to-find-the-best-matcha-in-fresno-clovis/: \"One of the most talked-about spots among local matcha enthusiasts is Isla Tea Lounge.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.visitfresnocounty.org/blog/post/where-to-find-the-best-matcha-in-fresno-clovis/: \"One of the most talked-about spots among local matcha enthusiasts is Isla Tea Lounge.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "isoc",
@@ -73977,21 +74200,29 @@
      "url": "https://marketspread.com/vendor/178724/kape-and-cha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
     }
    },
-   "graph_readable": null,
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "unreadable",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links this Instagram account. No upcoming market dates on 2026-12-27.",
    "lat": 45.5023,
    "lng": -122.4416,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/178724/kape-and-cha/: \"We serve specialty matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/178724/kape-and-cha/: \"We serve specialty matcha\"",
+   "watch_status": "unreadable"
   },
   {
    "handle": "kaphemuna",
@@ -74476,20 +74707,29 @@
    "how_found": "sweep",
    "found_on": "2026-12-27",
    "found_from": "https://www.littlefootmatcha.com/pages/find-us",
-   "channels": {},
-   "graph_readable": null,
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
    "last_event_found": null,
    "events_found": 0,
-   "status": "candidate",
+   "status": "unreadable",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Partner in the counter inside The Newsagent's shop in Raleigh. Littlefoot's page links this account.",
    "lat": 35.8319,
    "lng": -78.641,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://www.littlefootmatcha.com/pages/find-us: \"a concept opened in collaboration with littlefoot matcha & kat pours\""
+   "checked_note": "sweep --apply: quoted proof on https://www.littlefootmatcha.com/pages/find-us: \"a concept opened in collaboration with littlefoot matcha & kat pours\"",
+   "watch_status": "unreadable"
   },
   {
    "handle": "katsubotea",
@@ -75615,21 +75855,28 @@
      "url": "https://www.kinfolkmatcha.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Its own dated pop-up calendar; the last stop printed on 2026-12-27 is October 24, 2026. The site links this Instagram account.",
    "lat": 33.7629,
    "lng": -84.4227,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://www.kinfolkmatcha.com/popups: \"Upcoming POP-UP Events — KINFOLK MATCHA POP-UP\""
+   "checked_note": "sweep --apply: quoted proof on https://www.kinfolkmatcha.com/popups: \"Upcoming POP-UP Events — KINFOLK MATCHA POP-UP\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "kingsportfarmersmarket",
@@ -77375,7 +77622,7 @@
    "found_from": "https://www.instagram.com/reel/DgTVJ8IOu1V/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-26T22:49:03.176Z",
+     "last_checked": "2026-12-27T12:49:02.333Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -89150,6 +89397,32 @@
    "lng": -83.0258
   },
   {
+   "handle": "matc.hamuse",
+   "name": "Matcha Muse & Coffee",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "san-antonio",
+   "city": "San Antonio",
+   "state": "TX",
+   "how_found": "sweep",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/vendors/JfuhAVU9enTmYb0FgLLzd90roDw1",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Handle from a web search result (Matcha Muse & Coffee LLC, San Antonio, Tx), not from the vendor page.",
+   "lat": 29.4628,
+   "lng": -98.5246,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/JfuhAVU9enTmYb0FgLLzd90roDw1: \"A matcha cart with ceremonial matcha lattes and seasonal sodas!\""
+  },
+  {
    "handle": "match_a_chicago",
    "name": "MATCH - A",
    "kind": "brand",
@@ -89901,8 +90174,8 @@
    "kind": "brand",
    "platform": "instagram",
    "metro": "unknown",
-   "city": null,
-   "state": null,
+   "city": "College Station",
+   "state": "TX",
    "how_found": "mention",
    "found_on": "2026-11-22",
    "found_from": "https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=matcha%20popup&limit=100&sort=latest",
@@ -89919,10 +90192,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
-   "notes": "",
-   "watch_status": "candidate"
+   "notes": "sweep 2026-12-27: The CrowdFame vendor page links this Instagram account.",
+   "watch_status": "candidate",
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/ZphbngPz5lOnHLNn926od0vwg5H2: \"Matcha business serving high quality matcha drinks with unique flavors and housemade syrups\""
   },
   {
    "handle": "matcha.ren",
@@ -93396,6 +93672,30 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "matchamommasa",
+   "name": "Matcha Momma",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Converse",
+   "state": "TX",
+   "how_found": "market page",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/vendors/hhf4WWGUXuWykDWcjABJYpJU5y33",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The CrowdFame vendor page links this Instagram account. Sold at CumbiaWeen, San Antonio, in November 2026.",
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/hhf4WWGUXuWykDWcjABJYpJU5y33: \"We sell Matcha and Hojicha Lattes\""
+  },
+  {
    "handle": "matchamon",
    "name": "matchamon",
    "kind": "brand",
@@ -93570,8 +93870,8 @@
    "kind": "brand",
    "platform": "instagram",
    "metro": "unknown",
-   "city": null,
-   "state": null,
+   "city": "Phoenix",
+   "state": "AZ",
    "how_found": "hashtag",
    "found_on": "2026-11-24",
    "found_from": "https://www.instagram.com/p/DUENdznEp0c/",
@@ -93588,10 +93888,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
-   "notes": "",
-   "watch_status": "candidate"
+   "notes": "sweep 2026-12-27: Ran Sunday Matcha Service at Arizona Center, June to August 2026. Nothing dated after August 30.",
+   "watch_status": "candidate",
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://dtphx.org/do/sunday-matcha-service: \"Introducing a new monthly INDOOR summer series from @matchamrkt x @thatvegansocial\""
   },
   {
    "handle": "matchamusemiami",
@@ -95035,6 +95338,32 @@
    "lng": -90.2446
   },
   {
+   "handle": "mazastl",
+   "name": "Maza Matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "st-louis",
+   "city": "St. Louis",
+   "state": "MO",
+   "how_found": "sweep",
+   "found_on": "2026-12-27",
+   "found_from": "https://www.rudysflowertruck.com/blog/youre-invited-to-our-summer-series-in-st-louis",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Handle from a web search result for the account (mobile matcha cart, Saint Louis), not from the quoted page. No page with dates found.",
+   "lat": 38.6357,
+   "lng": -90.2446,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://www.rudysflowertruck.com/blog/youre-invited-to-our-summer-series-in-st-louis: \"JULY 25 • Maza Matcha + Sunflower Social 10am-2pm\""
+  },
+  {
    "handle": "mazaykamatcha",
    "name": "Mazay Ka Matcha",
    "kind": "brand",
@@ -96079,6 +96408,32 @@
    "quiet_since": "2026-11-29",
    "lat": 37.7867,
    "lng": -122.4143
+  },
+  {
+   "handle": "meowcha.htx",
+   "name": "meowcha matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "houston",
+   "city": "Houston",
+   "state": "TX",
+   "how_found": "market page",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/vendors/iSPP3ZHuQFgwEJIbBW5hYMluywi2",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": "2026-12-27",
+   "events_found": 1,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The CrowdFame vendor page links this Instagram account. Booked at the Montrose Market on 2026-12-27.",
+   "lat": 29.7857,
+   "lng": -95.3888,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/iSPP3ZHuQFgwEJIbBW5hYMluywi2: \"matcha bar offering specialty drinks\""
   },
   {
    "handle": "meowcha.matcha",
@@ -98052,8 +98407,14 @@
    "how_found": "hand",
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": null,
+   "channels": {
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
@@ -98061,7 +98422,8 @@
    "from": [
     "sweep",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "watchlist"
    ],
    "notes": "The article links this account. | no handle proved; key is a placeholder | also found by: sweep | placeholder row milk-and-maple merged in 2026-12-27",
    "lat": 32.153,
@@ -98070,7 +98432,8 @@
    "checked_note": "sweep --apply: quoted proof on https://tucson.com/thisistucson/eat/article_d5982b99-5349-4680-a195-cb4d6b68c922.html: \"Kristen Aguilar is the owner of Milk and Maple, a pop-up matcha bar where she’ll drive to you and make a fresh, delicious matcha latte at your doorstep.\"",
    "merged_keys": [
     "milk-and-maple"
-   ]
+   ],
+   "watch_status": "candidate"
   },
   {
    "handle": "milk.cha.cha",
@@ -105242,29 +105605,41 @@
    "watch_status": "unreadable"
   },
   {
-   "handle": "neighbor-matcha",
+   "handle": "neighbor.phx",
    "name": "Neighbor Matcha",
-   "kind": "organizer",
-   "platform": "web",
+   "kind": "brand",
+   "platform": "instagram",
    "metro": "phoenix",
    "city": "Phoenix",
    "state": "AZ",
    "how_found": "hand",
    "found_on": "2026-11-22",
    "found_from": "data/sources.json",
-   "channels": {},
-   "graph_readable": false,
+   "channels": {
+    "ownsite": {
+     "url": "https://neighbormatcha.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
-   "status": "active",
+   "status": "candidate",
    "source_id": "neighbor-matcha",
    "from": [
+    "sweep",
     "sources",
     "brand-socials"
    ],
-   "notes": "no handle proved; key is a placeholder",
+   "notes": "The site links this Instagram account. It has an upcoming events button, but the calendar behind it is not a link in the page. Teaches the matcha half of PIP coffee + clay's matcha bowl workshop. | no handle proved; key is a placeholder | also found by: own site | placeholder row neighbor-matcha merged in 2026-12-27",
    "lat": 33.5722,
-   "lng": -112.0901
+   "lng": -112.0901,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://neighbormatcha.com/: \"now booking for pop ups, workshops, private, and corporate events.\"",
+   "merged_keys": [
+    "neighbor-matcha"
+   ]
   },
   {
    "handle": "neighborhood_cafe",
@@ -105393,6 +105768,38 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "neoma.tea",
+   "name": "Neoma",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "los-angeles",
+   "city": "Los Angeles",
+   "state": "CA",
+   "how_found": "own site",
+   "found_on": "2026-12-27",
+   "found_from": "https://neomatea.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://neomatea.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The site links this Instagram account and prints its upcoming pop-up. On 2026-12-27 it still showed UCI Vendor Fair, November 2 to 6.",
+   "lat": 34.0194,
+   "lng": -118.4108,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://neomatea.com/: \"Serving the Greater Los Angeles Area and Orange County.\""
   },
   {
    "handle": "neraw.gr",
@@ -111308,7 +111715,7 @@
    "name": "onasmatcha",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "other",
    "city": "Mililani",
    "state": "HI",
    "how_found": "hashtag",
@@ -122397,19 +122804,27 @@
      "url": "https://marketspread.com/vendor/277764/rang-caphe-matcha/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
-   "last_event_found": null,
-   "events_found": 0,
-   "status": "candidate",
+   "graph_readable": true,
+   "last_event_found": "2026-12-21",
+   "events_found": 1,
+   "status": "active",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist",
+    "brand-socials"
    ],
    "notes": "The vendor page links this Instagram account. No upcoming market dates on 2026-12-27.",
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/277764/rang-caphe-matcha/: \"Rang Càphê & Matcha is a San Antonio pop-up serving Vietnamese phin coffee, premium matcha, and homemade banana bread. Our menu f\""
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/277764/rang-caphe-matcha/: \"Rang Càphê & Matcha is a San Antonio pop-up serving Vietnamese phin coffee, premium matcha, and homemade banana bread. Our menu f\"",
+   "watch_status": "watching"
   },
   {
    "handle": "rangcoffeehouse",
@@ -122854,7 +123269,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-26T22:49:03.176Z",
+     "last_checked": "2026-12-27T12:49:02.333Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -126248,21 +126663,28 @@
      "url": "https://www.rosiesmobilecoffee.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Coffee cart that also serves matcha; mostly private events. The site links this Instagram account.",
    "lat": 39.3,
    "lng": -76.6105,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://www.rosiesmobilecoffee.com/: \"Handcrafted Espresso • Lattes • Cold Brew • Matcha • Custom Menus & Branding\""
+   "checked_note": "sweep --apply: quoted proof on https://www.rosiesmobilecoffee.com/: \"Handcrafted Espresso • Lattes • Cold Brew • Matcha • Custom Menus & Branding\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "roswellfarmersmarket",
@@ -132781,21 +133203,33 @@
      "url": "https://www.shinzenjapanesegarden.org/events/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2026-12-27T12:49:02.333Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://www.shinzenjapanesegarden.org/",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Hosted a matcha workshop on April 25, 2026; its calendar is empty on 2026-12-27. The site links this Instagram account.",
    "lat": 36.7827,
    "lng": -119.7934,
    "checked_by_hand": "2026-12-27",
-   "checked_note": "sweep --apply: quoted proof on https://www.shinzenjapanesegarden.org/event/the-way-of-matcha/: \"The Way of Matcha: The Art & Culture of Japanese Matcha\""
+   "checked_note": "sweep --apply: quoted proof on https://www.shinzenjapanesegarden.org/event/the-way-of-matcha/: \"The Way of Matcha: The Art & Culture of Japanese Matcha\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "shiro.ltd",
@@ -139141,6 +139575,41 @@
    "quiet_since": "2026-11-29",
    "lat": 33.9111,
    "lng": -117.8894
+  },
+  {
+   "handle": "stillrisematcha",
+   "name": "StillRise",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Whittier",
+   "state": "CA",
+   "how_found": "own site",
+   "found_on": "2026-12-27",
+   "found_from": "https://getstillrise.com/pages/find-us",
+   "channels": {
+    "ownsite": {
+     "url": "https://getstillrise.com/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "venue_page": {
+     "url": "https://getstillrise.com/pages/find-us",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2027-01-23",
+   "events_found": 4,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The site links this Instagram account. Its Find Us page prints dated pop-ups in Whittier, La Habra and Long Beach. The site names no home city; Whittier is where most of its dates are.",
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://getstillrise.com/pages/find-us: \"Meet StillRise in person. Find our next pop-up, share a cup, and get to know the matcha.\""
   },
   {
    "handle": "stillroom_presents",
@@ -146061,6 +146530,38 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "thatsmybu",
+   "name": "MYBU: Matcha & Mocktails",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "phoenix",
+   "city": "Phoenix",
+   "state": "AZ",
+   "how_found": "own site",
+   "found_on": "2026-12-27",
+   "found_from": "https://thatsmybu.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://thatsmybu.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The site links this Instagram account. Its calendar still showed April 2026 on 2026-12-27.",
+   "lat": 33.5722,
+   "lng": -112.0901,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://thatsmybu.com/: \"Whether it’s a pop-up/ trailer at your community event or an intimate private gathering, we bring the magic to you.\""
   },
   {
    "handle": "thatvegansocial",
@@ -157405,7 +157906,7 @@
    "found_from": "ma.to/san-diego",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-26T22:49:03.176Z",
+     "last_checked": "2026-12-27T12:49:02.333Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -162941,6 +163442,38 @@
    "lng": -77.0165
   },
   {
+   "handle": "whisked.away.cafe",
+   "name": "Whisked Away Cafe",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "washington",
+   "city": "Fairfax",
+   "state": "VA",
+   "how_found": "market page",
+   "found_on": "2026-12-27",
+   "found_from": "https://marketspread.com/vendor/229539/whisked-away-cafe/",
+   "channels": {
+    "market_page": {
+     "url": "https://marketspread.com/vendor/229539/whisked-away-cafe/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The vendor page links this Instagram account and lists matcha drinks first. Vienna Optimists Farmers Market; no upcoming dates on 2026-12-27.",
+   "lat": 38.8532,
+   "lng": -77.299,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/229539/whisked-away-cafe/: \"Whisked Away Cafe · Fairfax, VA\""
+  },
+  {
    "handle": "whiskedawaymanteca",
    "name": "Whisked Away",
    "kind": "brand",
@@ -165802,6 +166335,32 @@
    "checked_note": "sweep --apply: quoted proof on https://marketspread.com/vendor/251560/yonsei-matcha/: \"A sustainable tea pop-up featuring different types of matcha and hojicha lattes while supporting local businesses and mindful sourcing whenever possible.\""
   },
   {
+   "handle": "yooandyours",
+   "name": "Yoo & Yours",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "austin",
+   "city": "Austin",
+   "state": "TX",
+   "how_found": "market page",
+   "found_on": "2026-12-27",
+   "found_from": "https://app.crowdfame.com/vendors/KnUEk9jwPzel5ETOcClBqHtbnmZ2",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "The CrowdFame vendor page links this Instagram account.",
+   "lat": 30.2986,
+   "lng": -97.7541,
+   "checked_by_hand": "2026-12-27",
+   "checked_note": "sweep --apply: quoted proof on https://app.crowdfame.com/vendors/KnUEk9jwPzel5ETOcClBqHtbnmZ2: \"I sell matcha and coffee based beverages!\""
+  },
+  {
    "handle": "yoonique.phogrill",
    "name": "yoonique.phogrill",
    "kind": "brand",
@@ -166841,7 +167400,7 @@
  ],
  "counts": {
   "unknown": {
-   "unreadable": 1330,
+   "unreadable": 1329,
    "dropped": 908,
    "candidate": 449,
    "active": 61
@@ -166854,10 +167413,10 @@
   },
   "other": {
    "quiet": 186,
-   "active": 567,
-   "unreadable": 48,
+   "active": 568,
+   "unreadable": 51,
    "dropped": 19,
-   "candidate": 77
+   "candidate": 78
   },
   "new-york": {
    "quiet": 84,
@@ -166899,19 +167458,20 @@
   },
   "st-louis": {
    "active": 9,
-   "unreadable": 1
+   "unreadable": 1,
+   "candidate": 1
   },
   "los-angeles": {
    "active": 28,
    "quiet": 65,
+   "candidate": 10,
    "dropped": 2,
-   "candidate": 8,
    "unreadable": 10
   },
   "houston": {
    "quiet": 12,
    "active": 16,
-   "candidate": 7,
+   "candidate": 8,
    "unreadable": 9,
    "dropped": 4
   },
@@ -166919,7 +167479,7 @@
    "active": 29,
    "quiet": 11,
    "unreadable": 1,
-   "candidate": 2
+   "candidate": 3
   },
   "miami": {
    "active": 22,
@@ -166930,8 +167490,8 @@
   },
   "phoenix": {
    "quiet": 13,
-   "candidate": 6,
-   "active": 21,
+   "candidate": 8,
+   "active": 20,
    "unreadable": 2
   },
   "tampa": {
@@ -166944,8 +167504,8 @@
   "triangle": {
    "active": 34,
    "quiet": 23,
-   "unreadable": 8,
-   "candidate": 8,
+   "unreadable": 9,
+   "candidate": 7,
    "dropped": 1
   },
   "charlotte": {
@@ -166977,7 +167537,7 @@
   },
   "atlanta": {
    "active": 27,
-   "candidate": 4,
+   "candidate": 5,
    "unreadable": 3,
    "quiet": 8,
    "dropped": 1
@@ -166985,7 +167545,8 @@
   "austin": {
    "quiet": 8,
    "dropped": 1,
-   "active": 13
+   "active": 13,
+   "candidate": 1
   },
   "orlando": {
    "quiet": 5,
@@ -166997,6 +167558,13 @@
    "quiet": 9,
    "active": 7,
    "candidate": 2
+  },
+  "san-antonio": {
+   "candidate": 2,
+   "active": 6,
+   "unreadable": 2,
+   "quiet": 6,
+   "dropped": 1
   },
   "bay-area": {
    "quiet": 28,
@@ -167010,12 +167578,6 @@
    "active": 24,
    "unreadable": 3,
    "candidate": 5
-  },
-  "san-antonio": {
-   "active": 6,
-   "unreadable": 2,
-   "quiet": 6,
-   "dropped": 1
   }
  }
 }

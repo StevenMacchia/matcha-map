@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2026-12-27T09:49:02.225Z",
+ "updated": "2026-12-27T12:49:02.333Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -3444,7 +3444,7 @@
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-26"
+     "checked": "2026-12-27"
     },
     "mato": {
      "value": "downtown_dallas",
@@ -8080,12 +8080,12 @@
     "instagram": {
      "value": "koyamatchahouse",
      "from": "graph:username",
-     "checked": "2026-12-26"
+     "checked": "2026-12-27"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/koyamatchahouse",
      "from": "graph:website",
-     "checked": "2026-12-26"
+     "checked": "2026-12-27"
     }
    },
    "misses": {
@@ -10165,6 +10165,47 @@
     "https://www.therandomtearoom.com": {
      "status": 200,
      "checked": "2026-12-20"
+    }
+   }
+  },
+  {
+   "id": "ig:rang.caphe_matcha",
+   "brand": "Rang Càphê",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "rang.caphe_matcha",
+     "from": "graph:username",
+     "checked": "2026-12-27"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/rang.caphe_matcha": {
+     "status": 404,
+     "checked": "2026-12-27"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2026-12-27",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2026-12-27",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2026-12-27",
+     "where": [
+      "https://ma.to/venue/rang.caphe_matcha 404"
+     ]
     }
    }
   },
@@ -17941,7 +17982,7 @@
     "instagram": {
      "value": "readtalltales",
      "from": "graph:username",
-     "checked": "2026-12-26"
+     "checked": "2026-12-27"
     },
     "mato": {
      "value": "readtalltales",
@@ -17951,7 +17992,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/readtalltales",
      "from": "graph:website",
-     "checked": "2026-12-26"
+     "checked": "2026-12-27"
     }
    },
    "misses": {
@@ -20647,7 +20688,7 @@
     "website": {
      "value": "http://unigvintage.com",
      "from": "graph:website",
-     "checked": "2026-12-26"
+     "checked": "2026-12-27"
     }
    },
    "misses": {
@@ -21408,5 +21449,5 @@
    }
   }
  ],
- "read_at": "2026-12-27T03:49:02.935Z"
+ "read_at": "2026-12-27T12:49:02.333Z"
 }
