@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"cafecito","upcoming":[{"id":"8d4b057dcbcb","day":"Saturday, Dec 26","time":"All day","place":"Raleigh, NC","url":"/e/8d4b057dcbcb/","map":"/?event=8d4b057dcbcb"}],"drinks":[],"price":null,"story":""});
+mmBrandExtra(null);

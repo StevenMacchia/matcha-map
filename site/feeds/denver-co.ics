@@ -8,23 +8,23 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:22a7cf8edeaa@matchamap-cu7.pages.dev
-DTSTAMP:20261226T182411Z
-LAST-MODIFIED:20261226T133134Z
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261227T084902Z
 DTSTART:20261231T160000Z
 DTEND:20261231T230000Z
 SUMMARY:The Sen Tea and Coffee House pop-up
 LOCATION:Denver\, CO
-DESCRIPTION:WE’RE OPEN FOR THE HOLIDAYS!\nDetails not confirmed yet. Chec
- k the brand's post before you go.\nMore: https://matchamap.app/e/22a7cf8ed
- eaa/
+DESCRIPTION:WE’RE OPEN FOR THE HOLIDAYS!\nMenu: strawberry matcha\, choco
+ late matcha\, banana cinnamon matcha\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/22a7cf8edeaa/
 URL:https://matchamap.app/e/22a7cf8edeaa/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:16eb91e07c52@matchamap-cu7.pages.dev
-DTSTAMP:20261226T182411Z
-LAST-MODIFIED:20261226T133134Z
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261227T084902Z
 DTSTART:20270101T160000Z
 DTEND:20270101T230000Z
 SUMMARY:The Sen Tea and Coffee House pop-up at New Year’s Day
@@ -34,6 +34,54 @@ DESCRIPTION:WE’RE OPEN FOR THE HOLIDAYS!\nMenu: strawberry matcha\, choco
   brand's post before you go.\nMore: https://matchamap.app/e/16eb91e07c52/
 URL:https://matchamap.app/e/16eb91e07c52/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:0657169c8395@matchamap-cu7.pages.dev
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261226T173148Z
+DTSTART:20270116T170000Z
+DTEND:20270116T190000Z
+SUMMARY:Matcha Latte Basics
+LOCATION:Copper Door Coffee Roasters\, 2000 S Cherokee St\, Denver\, CO
+DESCRIPTION:Matcha Latte Basics. Sat\, Jan 16 2027\, 10am - 12pm MST ... 20
+ 00 S Cherokee St\, Denver\, CO 80223\, USA\nMenu: latte\nMore: https://mat
+ chamap.app/e/0657169c8395/
+URL:https://matchamap.app/e/0657169c8395/
+GEO:39.680050;-104.990786
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:a2b5d4af4cae@matchamap-cu7.pages.dev
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261226T173148Z
+DTSTART:20270206T170000Z
+DTEND:20270206T183000Z
+SUMMARY:Matcha Latte Basics
+LOCATION:Copper Door Coffee Roasters\, 2000 S Cherokee St\, Denver\, CO
+DESCRIPTION:Matcha Latte Basics. Sat\, Feb 6 2027\, 10am - 11:30am MST ... 
+ 2000 S Cherokee St\, Denver\, CO 80223\, USA\nMenu: latte\nMore: https://m
+ atchamap.app/e/a2b5d4af4cae/
+URL:https://matchamap.app/e/a2b5d4af4cae/
+GEO:39.680050;-104.990786
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:2f7a9d4e4e2c@matchamap-cu7.pages.dev
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261226T173148Z
+DTSTART:20270313T170000Z
+DTEND:20270313T183000Z
+SUMMARY:Matcha Latte Basics
+LOCATION:Copper Door Coffee Roasters\, 2000 S Cherokee St\, Denver\, CO
+DESCRIPTION:Matcha Latte Basics. Sat\, Mar 13 2027\, 10am - 11:30am MST ...
+  2000 S Cherokee St\, Denver\, CO 80223\, USA\nMenu: latte\nMore: https://
+ matchamap.app/e/2f7a9d4e4e2c/
+URL:https://matchamap.app/e/2f7a9d4e4e2c/
+GEO:39.680050;-104.990786
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

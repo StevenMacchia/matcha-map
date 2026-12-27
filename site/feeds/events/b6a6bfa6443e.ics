@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Catadoption pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b6a6bfa6443e@matchamap-cu7.pages.dev
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261227T084902Z
+DTSTART:20270102T180000Z
+DTEND:20270102T200000Z
+SUMMARY:Catadoption matcha pop-up
+LOCATION:915 W Parker Rd\, Plano\, TX
+DESCRIPTION:Up coming pop up kittycornerplano on January 2nd from 12 - 2 pm
+ !! Can’t wait to see you guys in the new year\nLikely\, not fully confir
+ med.\nMore: https://matchamap.app/e/b6a6bfa6443e/
+URL:https://matchamap.app/e/b6a6bfa6443e/
+GEO:33.042497;-96.714713
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

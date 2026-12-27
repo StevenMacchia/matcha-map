@@ -1,0 +1,188 @@
+{
+ "date": "2026-12-27",
+ "runs": [
+  {
+   "at": "2026-12-27 06:46 ET",
+   "file": "2026-12-27-apply.json",
+   "metros": [
+    "triangle",
+    "honolulu",
+    "louisville",
+    "fresno",
+    "charlotte",
+    "baltimore"
+   ],
+   "checked": 36,
+   "newAccounts": 15,
+   "candidates": 15,
+   "written": 4,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "aloha.matcha.hi",
+     "islandcraftfairs",
+     "devoshawaii",
+     "haus_of_aloha",
+     "shinzenjapanesegarden",
+     "islatealounge",
+     "rosiesmobilecoffee",
+     "katpours",
+     "kinfolkmatcha",
+     "milk_and_maple",
+     "barknbrewmatcha.cafe",
+     "drinkmomatcha",
+     "elementmatchacoffee",
+     "rang.caphe_matcha",
+     "kapeandcha"
+    ],
+    "updated": [
+     "onasmatcha",
+     "yamematchahouse",
+     "yonseimatcha",
+     "drinkmatchapop",
+     "matchafe"
+    ],
+    "checked": [
+     "aloha.matcha.hi",
+     "islandcraftfairs",
+     "onasmatcha",
+     "yamematchahouse",
+     "yonseimatcha",
+     "drinkmatchapop",
+     "devoshawaii",
+     "haus_of_aloha",
+     "shinzenjapanesegarden",
+     "islatealounge",
+     "rosiesmobilecoffee",
+     "katpours",
+     "kinfolkmatcha",
+     "milk_and_maple",
+     "barknbrewmatcha.cafe",
+     "drinkmomatcha",
+     "elementmatchacoffee",
+     "rang.caphe_matcha",
+     "kapeandcha",
+     "matchafe"
+    ],
+    "placeholders": [
+     {
+      "from": "aloha-matcha-hawaii",
+      "into": "aloha.matcha.hi",
+      "by": "name"
+     },
+     {
+      "from": "milk-and-maple",
+      "into": "milk_and_maple",
+      "by": "handle"
+     }
+    ]
+   },
+   "watchlist_candidates": [
+    "aloha.matcha.hi",
+    "islandcraftfairs",
+    "devoshawaii",
+    "haus_of_aloha",
+    "shinzenjapanesegarden",
+    "islatealounge",
+    "rosiesmobilecoffee",
+    "katpours",
+    "kinfolkmatcha",
+    "milk_and_maple",
+    "barknbrewmatcha.cafe",
+    "drinkmomatcha",
+    "elementmatchacoffee",
+    "rang.caphe_matcha",
+    "kapeandcha"
+   ],
+   "events": [
+    {
+     "brand": "Aloha Matcha Hawaii",
+     "handle": "aloha.matcha.hi",
+     "start": "2026-12-07T16:00:00-10:00",
+     "end": "2026-12-07T20:00:00-10:00",
+     "title": "Aloha Matcha Hawaii at Waikiki Makers Market",
+     "venue": "Waikiki Beach Walk",
+     "city": "Honolulu",
+     "state": "HI",
+     "source_url": "https://www.islandcraftfairs.org/events",
+     "quote": "Waikiki Makers Market Monday, December 7, 2026 4:00 PM 8:00 PM Waikiki Beach Walk ... ALOHA MATCHA HAWAII (TOWER AVENUE LLC)",
+     "validated_by": "sweep",
+     "validated_from": "https://www.islandcraftfairs.org/events",
+     "id": "0dd27e40f418",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Aloha Matcha Hawaii",
+     "handle": "aloha.matcha.hi",
+     "start": "2026-12-14T16:00:00-10:00",
+     "end": "2026-12-14T20:00:00-10:00",
+     "title": "Aloha Matcha Hawaii at Waikiki Makers Market",
+     "venue": "Waikiki Beach Walk",
+     "city": "Honolulu",
+     "state": "HI",
+     "source_url": "https://www.islandcraftfairs.org/events",
+     "quote": "Waikiki Makers Market Monday, December 14, 2026 4:00 PM 8:00 PM Waikiki Beach Walk ... ALOHA MATCHA HAWAII (TOWER AVENUE LLC)",
+     "validated_by": "sweep",
+     "validated_from": "https://www.islandcraftfairs.org/events",
+     "id": "c93fac30fb88",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Aloha Matcha Hawaii",
+     "handle": "aloha.matcha.hi",
+     "start": "2026-12-26T16:00:00-10:00",
+     "end": "2026-12-26T20:00:00-10:00",
+     "title": "Aloha Matcha Hawaii at Waikiki Makers Market",
+     "venue": "Waikiki Beach Walk",
+     "city": "Honolulu",
+     "state": "HI",
+     "source_url": "https://www.islandcraftfairs.org/events",
+     "quote": "Waikiki Makers Market Saturday, December 26, 2026 4:00 PM 8:00 PM Waikiki Beach Walk ... ALOHA MATCHA HAWAII (TOWER AVENUE LLC)",
+     "validated_by": "sweep",
+     "validated_from": "https://www.islandcraftfairs.org/events",
+     "id": "522c5fbe34cf",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Uma Matcha",
+     "handle": "uma-matcha-fl",
+     "start": "2027-01-23T10:00:00-05:00",
+     "end": "2027-01-23T15:00:00-05:00",
+     "venue": "Sunshine Market at Midtown Tampa",
+     "address": "3650 Midtown Dr",
+     "city": "Tampa",
+     "state": "FL",
+     "source_url": "https://marketspread.com/market/17158/sunshine-market-at-midtown-tampa/events/91259/",
+     "quote": "Sunshine Market at Midtown Tampa · Sat, Jan 23, 2027 · Tampa, FL ... 3650 Midtown Dr, Tampa, FL 33607, USA ... Uma Matcha",
+     "validated_by": "sweep",
+     "validated_from": "https://marketspread.com/market/17158/sunshine-market-at-midtown-tampa/events/91259/",
+     "id": "f80bfcdbc265",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: nothing dated inside the Triangle from Dec 27 to Jan 17; the next one on file is Littlefoot's Jan 18 workshop in Cary. Saiko's site says TBD, amato's last listing is Dec 20, and Littlefoot's page has nothing after Dec 26",
+    "honolulu: Green Times Matcha, Ooh You, Matcha Pop and Haus of Matcha print dates on Instagram only; JCCH's New Year's Ohana Festival (Jan 10) had not printed its vendors as text, and Taste of Aloha's Matcha Market (Feb 12, Waipahu) says its date and place are not confirmed",
+    "louisville: no matcha pop-up brand found on any readable page; Mooncrust Cafe left Logan Street Market for its own shop, per a search result (the article is closed to us)",
+    "fresno: Mi Matcha Bar pops up at Mujeres Market and in Clovis per search results, but no page we may read proves its handle or a date",
+    "charlotte: Brü, Jyuuni, Homies and to.me cafe have no readable schedule; no Charlotte market page read names a matcha vendor",
+    "baltimore: Aura and Lattes and Equitea print no January date; Rosie's Mobile Coffee serves inside two ticketed yoga retreats (Jan 10, Feb 14), left out as not a matcha pop-up",
+    "honolulu: Hana Kitchens' matcha class 'January 31' is a sold-out January 2026 class still on its page; aggregators date it 2027, so it was not filed",
+    "held back: 13 MarketSpread vendors with no Instagram link (Salt + Matcha, Haleiwa HI; House Of Matcha, Madera CA; Fuel Matcha, Portland OR; Halo Matcha, Bella Vista AR; Matcha Giiirl Co., San Antonio TX; Make Me a Matcha, Portsmouth VA; Matchacado, Clarksville TN; Matcha Muna, Lynnwood WA; Matcha Muse Studios, West Valley City UT; Matcha Orange, Manlius NY; Era Matcha, Salt Lake City UT; The Matcha Bar, Saratoga Springs UT; Cataleya Casa Del Matcha, Allentown PA). --apply drops platform web and would watch the made-up key as an Instagram handle"
+   ]
+  }
+ ]
+}

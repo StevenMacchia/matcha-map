@@ -7,25 +7,8 @@ X-WR-CALNAME:Matcha Map: Sacramento\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:72bc6ccd5527@matchamap-cu7.pages.dev
-DTSTAMP:20261226T182411Z
-LAST-MODIFIED:20261226T182411Z
-DTSTART:20261227T050000Z
-DTEND:20261227T070000Z
-SUMMARY:The Night After: A Holiday Party
-LOCATION:ELSEWHERE\, 2326 J Street\, Sacramento\, CA
-DESCRIPTION:&things\, VIZN and Urban Legendz present The Night After at Els
- ewhere. Kiare\, Rob Tylor and friends provide the music\, with a special h
- oliday drink menu from &things.\nMore: https://matchamap.app/e/72bc6ccd552
- 7/
-URL:https://matchamap.app/e/72bc6ccd5527/
-GEO:38.575335;-121.475271
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:535db5024ef8@matchamap-cu7.pages.dev
-DTSTAMP:20261226T182411Z
+DTSTAMP:20261227T114633Z
 LAST-MODIFIED:20261226T182411Z
 DTSTART:20261227T170000Z
 DTEND:20261227T210000Z
@@ -38,6 +21,23 @@ DESCRIPTION:Mellobun Cafe hosts an indoor pop-up at Binchoyaki. The pastry
 URL:https://matchamap.app/e/535db5024ef8/
 GEO:38.566437;-121.499585
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:af65ed6ab5b8@matchamap-cu7.pages.dev
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261225T114150Z
+DTSTART:20261227T180000Z
+DTEND:20261227T200000Z
+SUMMARY:Sugar Free Sculpt with iced matcha from The Art of Matcha
+LOCATION:Sacramento\, CA
+DESCRIPTION:Sugar Free Sculpt with iced matcha from The Art of Matcha. a su
+ gar-free iced matcha from - included with every ticket! Sunday\, Dec 27 10
+ :00am Kreations Studio\, Sacramento\nMenu: iced matcha\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/af65ed6ab5b8/
+URL:https://matchamap.app/e/af65ed6ab5b8/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

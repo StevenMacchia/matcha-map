@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Gallup\, NM
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:69d065e44111@matchamap-cu7.pages.dev
+DTSTAMP:20261227T114633Z
+LAST-MODIFIED:20261227T084902Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Shikisand Matcha pop-up
+LOCATION:Gallup\, NM
+DESCRIPTION:I know some of you guys missed us Christmas Eve\, we will be op
+ en tomorrow Sunday on the east side of Gallup. Last day for Holiday menu C
+ arrieliving\nDetails not confirmed yet. Check the brand's post before you 
+ go.\nMore: https://matchamap.app/e/69d065e44111/
+URL:https://matchamap.app/e/69d065e44111/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
