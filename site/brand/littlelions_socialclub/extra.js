@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"littlelions_socialclub","upcoming":[],"drinks":[{"slug":"red-bean","name":"Red Bean","art":"/art/drinks/red-bean.svg"},{"slug":"black-sesame","name":"Black Sesame","art":"/art/drinks/black-sesame.svg"}],"price":null,"story":"📍arts district LA cat lounge & event space ⋆˚꩜｡ ⇣ ⇣ ⇣book your visit ⇣ ⇣ ⇣"});
+mmBrandExtra(null);
