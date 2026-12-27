@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- p01, featured shop with its own photo and logo, hours, street and three named matcha drinks set as a menu board.
+     Buena Matcha, 73833 El Paseo Ste 101, Palm Desert CA 92260 (data/shops.json brand:web-buena-matcha-ca-palm-desert-73833-el-paseo-1f9e17, tier shop, instagram buenamatcha, also linked from the site). Address and hours confirmed on
+     buenamatcha.com and its menu page today: Monday to Sunday, 8am-5pm each day. Drinks from their own menu page (buenamatcha.com/menu, in-house organic syrups, for matcha or hojicha): Honey Lavender, Strawberry, Banana Cinnamon.
+     Photo: their own (assets/buenamatcha-strawberry.jpg, from that menu page: an iced matcha topped with strawberry slices on a marble counter), top band, Ink wash at the top edge. Logo: their own single-colour cream wordmark
+     (assets/buenamatcha-logo.png), set in Ink through a mask, shape unchanged. One drawing: the drink engine's honey lavender matcha crossing the photo seam. Signature once, Cream, top right (Mattie base).
+     Words on the image: 6 (Featured shop, Palm Desert, Open daily); the drinks, hours and street are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .photo { left: 0; top: 0; width: 1080px; height: 640px; object-fit: cover; object-position: 50% 50%; display: block; }
+  .wash { left: 0; top: 0; width: 1080px; height: 280px; background: linear-gradient(rgba(42,29,22,.5), rgba(42,29,22,0)); }
+  .kicker { left: 72px; top: 64px; color: var(--cream); }
+  .sig { right: 72px; top: 48px; color: var(--cream); }
+  .logo { left: 72px; top: 712px; width: 600px; height: 50px; background: var(--ink);
+          -webkit-mask: url(assets/buenamatcha-logo.png) no-repeat left center / contain; mask: url(assets/buenamatcha-logo.png) no-repeat left center / contain; }
+  .drink { left: 742px; top: 500px; width: 280px; height: 286px; }
+  .city { left: 64px; top: 806px; font-size: 128px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 970px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { border-top: 2px solid var(--ink); padding: 12px 0 14px; font-family: "Fraunces", serif; font-style: italic; font-weight: 400;
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-size: 56px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .hours { left: 72px; top: 1254px; color: var(--matcha); white-space: nowrap; }
+  .addr { right: 72px; top: 1254px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/buenamatcha-strawberry.jpg" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-base" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="logo" role="img" aria-label="Buena Matcha" data-blk></div>
+  <div class="drink"><!--drink:Honey lavender matcha--></div>
+  <p class="disp it city" data-blk>Palm Desert</p>
+  <div class="list" data-blk>
+    <div class="row">Honey lavender matcha</div>
+    <div class="row">Strawberry matcha</div>
+    <div class="row">Banana cinnamon matcha</div>
+  </div>
+  <p class="label hours" data-blk>Open daily 8–5</p>
+  <p class="label addr" data-blk>73833 El Paseo</p>
+</div></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- s11 calendar, pop-up today: Mellobun with Matte Matcha Bar at Binchoyaki, 2226 10th St, Sacramento CA, Sunday 27 December 2026, 9am-1pm (data/events.json 535db5024ef8, popup, confirmed, validated; read again today on
+     ma.to/event/mellobun-cafe-pop-up-at-binchoyaki-27-dec-2026, which names the matcha bar's drinks: cinnamon roll matcha, jasmine honey matcha, banana bread hojicha). A second row for the same morning, 14d31a65edbc, puts it at
+     9639 E Stockton Blvd, Elk Grove: that is a misread, its own source_text says 12/23 Elk Grove and "12/27 Sunday binchoyaki 2226 10th st Sacramento", so it is not used. Handle mellobunbakery from the brand's own site.
+     Image: Matcha page, Cream type, the date as one Usucha numeral, a full-bleed strip of the real map crop assets/map-sacramento-binchoyaki-1227.png (matchamap.app at 38.566437,-121.499585 z15.2, taken today) with the pin at its
+     centre. Mattie walks on its edge, so the signature is the name alone. Headline words: 7; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; background: var(--matcha); color: var(--cream); }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 262px; color: var(--cream); }
+  .kicker { right: 72px; top: 264px; color: var(--usucha); text-align: right; white-space: nowrap; }
+  .name { left: 62px; top: 326px; font-size: 170px; line-height: 1; white-space: nowrap; }
+  .sub { left: 72px; top: 508px; color: var(--usucha); white-space: nowrap; }
+  .num { left: 30px; top: 600px; font-size: 470px; line-height: 0.8; font-weight: 700; color: var(--usucha);
+         font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; letter-spacing: -0.06em; white-space: nowrap; }
+  .day { left: 620px; top: 604px; font-size: 84px; line-height: 1; white-space: nowrap; }
+  .mon { left: 620px; top: 696px; font-size: 84px; line-height: 1; white-space: nowrap; }
+  .time { left: 616px; top: 830px; font-size: 100px; line-height: 1; white-space: nowrap; letter-spacing: -0.035em; }
+  .map { left: 0; top: 1034px; width: 1080px; height: 230px; overflow: hidden; }
+  .map img { position: absolute; left: 0; top: -822px; width: 1080px; height: 1920px; display: block; }
+  .mattie { left: 850px; top: 942px; width: 170px; height: 170px; }
+  .venue { left: 68px; top: 1278px; font-size: 80px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1362px; font-size: 42px; color: var(--usucha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1416px; font-size: 40px; line-height: 1.2; white-space: nowrap; font-stretch: 90%; }
+  .check { left: 72px; top: 1530px; color: var(--usucha); white-space: nowrap; }
+  .drinks span { display: inline; }
+</style></head>
+<body><div class="canvas">
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <p class="disp it name" data-blk>Mellobun</p>
+  <p class="label sub" data-blk>With Matte Matcha Bar</p>
+  <p class="disp num" data-blk>27</p>
+  <p class="disp it day" data-blk>Sunday</p>
+  <p class="disp it mon" data-blk>December</p>
+  <p class="disp time" data-blk>9am–1pm</p>
+  <div class="map"><img src="assets/map-sacramento-binchoyaki-1227.png" alt=""></div>
+  <svg class="mattie" viewBox="0 0 64 64" data-blk><use href="#m-walk1" width="64" height="64"/></svg>
+  <p class="disp it venue" data-blk>Binchoyaki</p>
+  <p class="body addr" data-blk>2226 10th St, Sacramento CA</p>
+  <p class="body drinks" data-blk>Cinnamon roll matcha, jasmine honey matcha,<br>banana bread hojicha</p>
+  <p class="label check" data-blk>Check @mellobunbakery first</p>
+</div></body></html>
