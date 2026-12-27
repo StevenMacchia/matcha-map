@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"colbo.nyc","upcoming":[],"drinks":[{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"}],"price":null,"story":"store / space every day 11am to 7pm + @colbo.nextdoor + shop-in-shop @estnation_roppongihills + LA pop-up 771 virgil ave, thu–sun, 10am–5pm"});
+mmBrandExtra({"v":1,"brand":"colbo.nyc","upcoming":[],"drinks":[{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"}],"price":null,"story":"store / space every day 11am to 7pm + @colbo.nextdoor + shop-in-shop @estnation_roppongihills"});

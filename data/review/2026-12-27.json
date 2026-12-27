@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T13:31:18.127Z",
+  "generated": "2026-12-27T18:23:58.825Z",
   "items": [
     {
       "brand": "Jane Coffee and Matcha",
@@ -792,40 +792,6 @@
       "notes": "found by mato"
     },
     {
-      "brand": "Cafe of the Day",
-      "title": "Matcha + Meetup: Roanoke",
-      "start": "2026-12-27T00:00:00-05:00",
-      "tz": "America/New_York",
-      "all_day": true,
-      "venue": "Cafe of the Day",
-      "city": "Roanoke",
-      "state": "VA",
-      "lat": 37.2785,
-      "lng": -79.9582,
-      "approx": true,
-      "source_id": "eventbrite:cafe-of-the-day",
-      "kind": "organizer",
-      "source_url": "https://www.eventbrite.com/e/matcha-meetup-roanoke-tickets-1972849332461",
-      "posts": {
-        "instagram": null,
-        "tiktok": null,
-        "other": "https://www.eventbrite.com/e/matcha-meetup-roanoke-tickets-1972849332461"
-      },
-      "menu": [
-        "latte"
-      ],
-      "description": "Join us for coffee, latte, or matcha at different cafes each gathering. Build your community in your city with a fun day out!",
-      "confidence": "unsure",
-      "extracted_by": "rule",
-      "via": "eventbrite",
-      "evidence": [
-        "https://www.eventbrite.com/e/matcha-meetup-roanoke-tickets-1972849332461"
-      ],
-      "validated_by": "finder",
-      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-roanoke-tickets-1972849332461",
-      "notes": "found by eventbrite; pin at the city centre"
-    },
-    {
       "brand": "Findyourmob",
       "title": "Findyourmob matcha pop-up",
       "start": "2026-12-27T00:00:00-05:00",
@@ -845,7 +811,7 @@
         "other": null
       },
       "description": "Still on the couch? We get it. But if you’ve run out of leftovers and things to watch, here are some events happening tomorrow, Sunday 12/27, to get you out of the house.",
-      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/959016248_17957037573357066_7505782431651286415_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=i1jdvs4QB6kQ7kNvwFC_KH2&_nc_oc=AdrQOlBO-6cpl3ym7VWJ64n1PATh3JItGupxfe1v8P8WfkkaIy8KuDeT6D-VbfDZwXk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=0t2km6uWWCX9ugx7_gS9Qg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYTuNDEeV2L9BHC0LjkStSFUZ7VHTvCv2YMYbGEm3Vo-A&oe=6B36BED9",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/959016248_17957037573357066_7505782431651286415_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=i1jdvs4QB6kQ7kNvwFC_KH2&_nc_oc=AdrQOlBO-6cpl3ym7VWJ64n1PATh3JItGupxfe1v8P8WfkkaIy8KuDeT6D-VbfDZwXk&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=-GAgYncqPmyQR6ZTpdMvkw&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbtF1k31Ms6HzqA-gOd6TdyTrhGDaIDsLLvjWlfTjOskg&oe=6B36F719",
       "confidence": "unsure",
       "extracted_by": "rule",
       "via": "hashtag",
@@ -857,38 +823,69 @@
       "notes": "pin at the city centre; held: hashtag post with no printed place (id b5dd28525db2)"
     },
     {
-      "brand": "Mu Bean",
-      "title": "Mu Bean pop-up",
-      "start": "2026-12-27T00:00:00-05:00",
-      "tz": "America/New_York",
+      "brand": "Cafe of the Day",
+      "title": "Matcha + Meetup: Mesa (Giving Back Edition)",
+      "start": "2026-12-27T00:00:00-07:00",
+      "tz": "America/Phoenix",
       "all_day": true,
-      "address": "518 West 27th Street",
-      "city": "New York",
-      "state": "NY",
-      "lat": 40.750452,
-      "lng": -74.003391,
-      "approx": false,
-      "source_id": "roundups:mu-bean",
-      "kind": "popup",
-      "source_url": "https://nycforfree.substack.com/p/nyc-for-free-weekly-roundup-december-47f",
+      "venue": "Cafe of the Day",
+      "city": "Mesa",
+      "state": "AZ",
+      "lat": 33.4006,
+      "lng": -111.7165,
+      "approx": true,
+      "source_id": "eventbrite:cafe-of-the-day",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-mesa-giving-back-edition-tickets-1990214732841",
       "posts": {
         "instagram": null,
         "tiktok": null,
-        "other": "https://nycforfree.substack.com/p/nyc-for-free-weekly-roundup-december-47f"
+        "other": "https://www.eventbrite.com/e/matcha-meetup-mesa-giving-back-edition-tickets-1990214732841"
       },
-      "price": "free",
-      "description": "Eastwest Artistry Free Matcha (December 27): Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop!",
-      "confidence": "likely",
+      "description": "Join us for coffee at different cafe. Build your community while supporting local businesses, and giving back to people in need.",
+      "confidence": "unsure",
       "extracted_by": "rule",
-      "via": "roundups",
+      "via": "eventbrite",
       "evidence": [
-        "https://nycforfree.substack.com/p/nyc-for-free-weekly-roundup-december-47f"
+        "https://www.eventbrite.com/e/matcha-meetup-mesa-giving-back-edition-tickets-1990214732841"
       ],
       "validated_by": "finder",
-      "validated_from": "https://nycforfree.substack.com/p/nyc-for-free-weekly-roundup-december-47f",
-      "validated_quote": "December 27",
-      "source_text": "Eastwest Artistry Free Matcha (December 27): Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop! Bring a friend, sip some matcha, and shop jewelry, art, and handmade finds from local makers.",
-      "notes": "found by roundups"
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-mesa-giving-back-edition-tickets-1990214732841",
+      "notes": "found by eventbrite; pin at the city centre"
+    },
+    {
+      "brand": "Restaurant of the Week",
+      "title": "Matcha + Meetup: Tucson | Creatives Edition",
+      "start": "2026-12-27T00:00:00-07:00",
+      "tz": "America/Phoenix",
+      "all_day": true,
+      "venue": "Restaurant of the Week",
+      "city": "Tucson",
+      "state": "AZ",
+      "lat": 32.153,
+      "lng": -110.8708,
+      "approx": true,
+      "source_id": "eventbrite:restaurant-of-the-week",
+      "kind": "organizer",
+      "source_url": "https://www.eventbrite.com/e/matcha-meetup-tucson-creatives-edition-tickets-1986770853104",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-meetup-tucson-creatives-edition-tickets-1986770853104"
+      },
+      "menu": [
+        "latte"
+      ],
+      "description": "Join us for coffee, latte, or matcha at different cafes. Build your creative community in your city with a fun day out!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-meetup-tucson-creatives-edition-tickets-1986770853104"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/matcha-meetup-tucson-creatives-edition-tickets-1986770853104",
+      "notes": "found by eventbrite; pin at the city centre"
     },
     {
       "brand": "Shikisand Matcha",
@@ -1061,6 +1058,41 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/saintcha-x-seoul-bowl-redmond-27-dec-2026",
       "notes": "found by mato; pin at the city centre"
+    },
+    {
+      "brand": "Mu Bean",
+      "title": "Mu Bean pop-up",
+      "start": "2026-12-27T13:00:00-05:00",
+      "end": "2026-12-27T19:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "address": "518 West 27th Street",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.750452,
+      "lng": -74.003391,
+      "approx": false,
+      "source_id": "roundups:mu-bean",
+      "kind": "popup",
+      "source_url": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha"
+      },
+      "price": "free",
+      "description": "Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop!",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "roundups",
+      "evidence": [
+        "https://www.nycforfree.co/events/eastwest-artistry-free-matcha"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.nycforfree.co/events/eastwest-artistry-free-matcha",
+      "validated_quote": "December 27",
+      "source_text": "Eastwest Artistry Free Matcha. Sunday, December 27 · 1–7 PM. Complimentary matcha by Mu Bean at the Chelsea New Year Pop-Up Shop!",
+      "notes": "found by roundups"
     },
     {
       "brand": "Jones Co. Coffee",
@@ -1490,7 +1522,7 @@
         "other": null
       },
       "description": "when Santa send us a surprise gift",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/959002068_18127029500089414_7898557340511965147_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=gBeheFMLssIQ7kNvwHLG-IP&_nc_oc=AdpqZWnFYQfPNI-osTGmPM5o8p1O5ANt9dJ2EAKqpbi0s4bCTy-ugs6zYNNwY-KeY-U&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=h8sAoZ5gRcn10HMrWt4mOQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYBm6ooOpN_82IG2XQsep8aG6AQ1tUMU6QWi11MNCVMVw&oe=6B36DC72",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/959002068_18127029500089414_7898557340511965147_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=gBeheFMLssIQ7kNvwHLG-IP&_nc_oc=AdpqZWnFYQfPNI-osTGmPM5o8p1O5ANt9dJ2EAKqpbi0s4bCTy-ugs6zYNNwY-KeY-U&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=fjvp0EK_zEIgdax3bsDaGg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQZ5SMcl16Tbf0WhB02uUmsJehT_E_ZpL63UKgkCjA2LFg&oe=6B3714B2",
       "confidence": "confirmed",
       "extracted_by": "rule",
       "via": "graph",
@@ -1722,7 +1754,7 @@
         "other": null
       },
       "description": "when Santa send us a surprise gift",
-      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/959002068_18127029500089414_7898557340511965147_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=gBeheFMLssIQ7kNvwHLG-IP&_nc_oc=AdpqZWnFYQfPNI-osTGmPM5o8p1O5ANt9dJ2EAKqpbi0s4bCTy-ugs6zYNNwY-KeY-U&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=h8sAoZ5gRcn10HMrWt4mOQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYBm6ooOpN_82IG2XQsep8aG6AQ1tUMU6QWi11MNCVMVw&oe=6B36DC72",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/959002068_18127029500089414_7898557340511965147_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=gBeheFMLssIQ7kNvwHLG-IP&_nc_oc=AdpqZWnFYQfPNI-osTGmPM5o8p1O5ANt9dJ2EAKqpbi0s4bCTy-ugs6zYNNwY-KeY-U&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=fjvp0EK_zEIgdax3bsDaGg&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQZ5SMcl16Tbf0WhB02uUmsJehT_E_ZpL63UKgkCjA2LFg&oe=6B3714B2",
       "confidence": "confirmed",
       "extracted_by": "rule",
       "via": "graph",

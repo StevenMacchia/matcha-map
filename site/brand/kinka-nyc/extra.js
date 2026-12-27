@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"kinka-nyc","upcoming":[{"id":"05ca69021ff8","day":"Sunday, Dec 27","time":"11–11:45 AM","place":"KINKA, New York","url":"/e/05ca69021ff8/","map":"/?event=05ca69021ff8"}],"drinks":[],"price":null,"story":"Matcha 101 classes more than pop-ups."});
+mmBrandExtra(null);
