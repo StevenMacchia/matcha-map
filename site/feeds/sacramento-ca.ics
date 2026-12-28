@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Sacramento\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:e830fafb94da@matchamap-cu7.pages.dev
+DTSTAMP:20261228T184120Z
+LAST-MODIFIED:20261228T184120Z
+DTSTART:20270101T030000Z
+DTEND:20270101T070000Z
+SUMMARY:Date Night at Elsewhere
+LOCATION:Elsewhere\, 2326 J Street\, Midtown Sacramento\, CA
+DESCRIPTION:A live DJ plays a low-key set for Elsewhere’s Thursday Date N
+ ight. Dinner and cocktails are available separately. Admission is free and
+  walk-ins are welcome.\nPrice: free\nMore: https://matchamap.app/e/e830faf
+ b94da/
+URL:https://matchamap.app/e/e830fafb94da/
+GEO:38.577765;-121.483905
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

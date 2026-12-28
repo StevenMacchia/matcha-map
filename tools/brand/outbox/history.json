@@ -1111,5 +1111,38 @@
         "editorial"
       ]
     }
+  },
+  "2026-12-29": {
+    "brands": [
+      "333.matcha",
+      "bonappeteatx",
+      "pearls.tea",
+      "pinkiescoffeeandcocktails"
+    ],
+    "shops": [
+      "brand:web-pearl-s-tea-ga-flowery-branch-5900-spout-sprin-26f86f",
+      "brand:web-pinkies-coffee-cocktails-tx-dallas-3900-cedar-2495e5",
+      "brand:web-bonappetea-tx-college-station-112-nagle-st-9cfb32"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-bonappetea-tx-college-station-112-nagle-st-9cfb32",
+      "metro": "TX/college-station",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "sticker"
+      ],
+      "story": [
+        "comic",
+        "washi"
+      ]
+    }
   }
 }

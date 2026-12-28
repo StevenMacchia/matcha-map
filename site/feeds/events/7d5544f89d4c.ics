@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:numu matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7d5544f89d4c@matchamap-cu7.pages.dev
+DTSTAMP:20261228T184120Z
+LAST-MODIFIED:20261228T144901Z
+DTSTART:20261230T130000Z
+DTEND:20261230T200000Z
+SUMMARY:numu matcha pop-up
+LOCATION:Boca Raton\, FL
+DESCRIPTION:Join us for our grand opening on Wednesday 12/30/2026 8am-3pm\n
+ Details not confirmed yet. Check the brand's post before you go.\nMore: ht
+ tps://matchamap.app/e/7d5544f89d4c/
+URL:https://matchamap.app/e/7d5544f89d4c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

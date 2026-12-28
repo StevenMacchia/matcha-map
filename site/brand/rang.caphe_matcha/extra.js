@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"rang.caphe_matcha","upcoming":[],"drinks":[{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"}],"price":null,"story":"Pop-up•Markets•Events•Collab Keep Follow us for next location Vietnamese Coffee ☕ Matcha Lover🌿"});
+mmBrandExtra({"v":1,"brand":"rang.caphe_matcha","upcoming":[],"drinks":[{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"}],"price":null,"story":"Vietnamese coffee & matcha pop-ups, collabs, and events in San Antonio, TX ☕🍵 Phin coffee • seasonal drinks Follow for our next market + menu ↓"});
