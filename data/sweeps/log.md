@@ -58,3 +58,4 @@ One line per `node ingest/roster.js --apply` run (docs/ROSTER.md).
 - 2026-12-26 12:47 ET: tampa, sarasota; 2 accounts checked, 2 new accounts, 2 new watch-list candidates, events 0 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
 - 2026-12-27 06:46 ET: triangle, honolulu, louisville, fresno, charlotte, baltimore; 36 accounts checked, 15 new accounts, 15 new watch-list candidates, events 4 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
 - 2026-12-27 08:23 ET: triangle, santa ana, phoenix, long beach, st-louis, san-antonio; 45 accounts checked, 15 new accounts, 17 new watch-list candidates, events 5 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
+- 2026-12-28 06:45 ET: triangle, miami, fort worth, anaheim, new-york, los-angeles; 50 accounts checked, 9 new accounts, 13 new watch-list candidates, events 4 written, 0 merged, 0 reproved, 1 unconfirmed, 0 rejected

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Southflorida Coffee pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d5233cf8897e@matchamap-cu7.pages.dev
+DTSTAMP:20261228T114513Z
+LAST-MODIFIED:20261228T084901Z
+DTSTART:20261231T130000Z
+DTEND:20261231T163000Z
+SUMMARY:Southflorida Coffee matcha pop-up
+LOCATION:400 N Cypress Dr Ste 9\, Tequesta\, FL
+DESCRIPTION:this Thursday Dec 31st & Saturday January 2nd\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/d5233cf8897e/
+URL:https://matchamap.app/e/d5233cf8897e/
+GEO:26.957182;-80.089119
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

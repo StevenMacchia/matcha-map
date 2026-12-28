@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Coastal Grind Coffee Co. pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6051df48ea5c@matchamap-cu7.pages.dev
+DTSTAMP:20261228T114513Z
+LAST-MODIFIED:20261228T114513Z
+DTSTART:20270109T140000Z
+DTEND:20270109T163000Z
+SUMMARY:The Reset Club
+LOCATION:Miami\, FL
+DESCRIPTION:The Reset Club. The Reset Club by Coastal Grind Coffee Co. ... 
+ A Coastal Grind matcha experience ... Kendall\, South Florida ... Saturday
+ \, January 9\, 2027\nDetails not confirmed yet. Check the brand's post bef
+ ore you go.\nMore: https://matchamap.app/e/6051df48ea5c/
+URL:https://matchamap.app/e/6051df48ea5c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

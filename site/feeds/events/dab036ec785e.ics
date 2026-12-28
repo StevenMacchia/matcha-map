@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sourdough pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:dab036ec785e@matchamap-cu7.pages.dev
+DTSTAMP:20261228T114513Z
+LAST-MODIFIED:20261228T054902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Sourdough matcha pop-up at Loss
+LOCATION:Loss\, Tulsa\, OK
+DESCRIPTION:Besties\, we’ve adjusted our hours for the holidays!\nDetails
+  not confirmed yet. Check the brand's post before you go.\nMore: https://m
+ atchamap.app/e/dab036ec785e/
+URL:https://matchamap.app/e/dab036ec785e/
+GEO:36.057014;-95.797899
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

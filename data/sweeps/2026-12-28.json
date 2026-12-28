@@ -1,0 +1,170 @@
+{
+ "date": "2026-12-28",
+ "runs": [
+  {
+   "at": "2026-12-28 06:45 ET",
+   "file": "2026-12-28-apply.json",
+   "metros": [
+    "triangle",
+    "miami",
+    "fort worth",
+    "anaheim",
+    "new-york",
+    "los-angeles"
+   ],
+   "checked": 50,
+   "newAccounts": 9,
+   "candidates": 13,
+   "written": 4,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 1,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "coastalgrindfl",
+     "agapebrewinc",
+     "beanleafshop",
+     "thesoftspot.oc",
+     "sirena_coffeeco",
+     "novaecoffee.co",
+     "modomatcha",
+     "encountercoffeedfw",
+     "drinkcoffeebae"
+    ],
+    "updated": [
+     "harumatcha.nc",
+     "bonsai.dtx"
+    ],
+    "checked": [
+     "harumatcha.nc",
+     "coastalgrindfl",
+     "agapebrewinc",
+     "beanleafshop",
+     "thesoftspot.oc",
+     "sirena_coffeeco",
+     "novaecoffee.co",
+     "modomatcha",
+     "encountercoffeedfw",
+     "drinkcoffeebae"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "coastalgrindfl",
+    "agapebrewinc",
+    "beanleafshop",
+    "thesoftspot.oc",
+    "sirena_coffeeco",
+    "novaecoffee.co",
+    "modomatcha",
+    "encountercoffeedfw",
+    "drinkcoffeebae",
+    "la.vidacafe",
+    "snscoffeebar",
+    "noblcoffeecatering",
+    "sweetpourscoffee"
+   ],
+   "events": [
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/dallas/common-threads-massive-clothing-swap-and-electronics-recycling-event/100002007457113265",
+     "brand": "Oolawn",
+     "title": "Oolawn matcha pop-up at Common Threads clothing swap",
+     "start": "2027-01-17T11:00:00-06:00",
+     "end": "2027-01-17T14:00:00-06:00",
+     "venue": "19 Studios",
+     "address": "2227 Irving Boulevard",
+     "city": "Dallas",
+     "state": "TX",
+     "source_url": "https://allevents.in/dallas/common-threads-massive-clothing-swap-and-electronics-recycling-event/100002007457113265",
+     "quote": "Music by DJ Vinny, matcha pop up by Oolawn. ... takes place on Sun, 17 Jan, 2027 at 11:00 am to Sun, 17 Jan, 2027 at 02:00 pm at 19 Studios, 2227 Irving Boulevard, Dallas, United States",
+     "id": "3d558451db19",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/hoboken/the-new-year-reset-a-wellness-experience-by-ali-mathis/100002007044069841",
+     "brand": "The Mindful Mug",
+     "title": "Coffee and matcha at The New Year Reset",
+     "start": "2027-01-10T10:00:00-05:00",
+     "end": "2027-01-10T12:00:00-05:00",
+     "venue": "Antique Loft at Riverview",
+     "address": "33-41 Newark Street",
+     "city": "Hoboken",
+     "state": "NJ",
+     "source_url": "https://allevents.in/hoboken/the-new-year-reset-a-wellness-experience-by-ali-mathis/100002007044069841",
+     "quote": "Specialty coffee and matcha by The Mindful Mug ... takes place on Sun, 10 Jan, 2027 at 10:00 am to Sun, 10 Jan, 2027 at 12:00 pm at Antique Loft at Riverview, 33-41 Newark Street, Hoboken, United States",
+     "id": "e74a788c8da5",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/brooklyn/new-year-matcha-run-for-beginners/4700031390266826",
+     "brand": "The Moss & Green",
+     "title": "New Year Matcha Run for Beginners",
+     "start": "2027-01-03T10:00:00-05:00",
+     "end": "2027-01-03T11:00:00-05:00",
+     "venue": "The Moss & Green",
+     "city": "Brooklyn",
+     "state": "NY",
+     "source_url": "https://allevents.in/brooklyn/new-year-matcha-run-for-beginners/4700031390266826",
+     "quote": "New Year Matcha Run for Beginners 🍵 takes place on Sun, 03 Jan, 2027 at 10:00 am to Sun, 03 Jan, 2027 at 11:00 am at THE MOSS & GREEN, THE MOSS & GREEN, Brooklyn, United States",
+     "id": "4ab4da6f6b66",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://luma.com/r6g1tsb7",
+     "brand": "Coastal Grind Coffee Co.",
+     "handle": "coastalgrindfl",
+     "title": "The Reset Club",
+     "start": "2027-01-09T09:00:00-05:00",
+     "end": "2027-01-09T11:30:00-05:00",
+     "city": "Miami",
+     "state": "FL",
+     "source_url": "https://luma.com/r6g1tsb7",
+     "quote": "The Reset Club by Coastal Grind Coffee Co. ... A Coastal Grind matcha experience ... Kendall, South Florida ... Saturday, January 9, 2027",
+     "id": "6051df48ea5c",
+     "hold": "the quoted line does not name the place",
+     "result": "unconfirmed",
+     "why": "the quoted line does not name the place",
+     "changed": true
+    },
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://worldequestriancenter.com/events/ocala-fl/matcha-on-the-mat/",
+     "brand": "Emma's Patisserie",
+     "title": "Matcha on the Mat",
+     "start": "2027-01-09T10:00:00-05:00",
+     "end": "2027-01-09T11:00:00-05:00",
+     "venue": "Aston's Room, The Equestrian Manor",
+     "city": "Ocala",
+     "state": "FL",
+     "source_url": "https://worldequestriancenter.com/events/ocala-fl/matcha-on-the-mat/",
+     "quote": "Matcha on the Mat January 9 10:00 AM - 11:00 AM Aston's Room, The Equestrian Manor",
+     "id": "ea0949262c4f",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: nothing dated inside the Triangle from Dec 28 to Jan 17 on any readable page. Littlefoot's counter inside The Newsagent's shop is on its page with no opening date (press says tentatively Dec 29); Saiko says TBD; HARU has a site with no dates; Daily coffee•matcha, Mornin Nectar and Matcha Matchi keep schedules on streetfoodfinder.com, which has answered 403",
+    "miami: Honey Veil, Agape Brew, Vibra and Beanleaf print no dates; Mangrove Coffee & Matcha's Wednesday and Thursday cart at the Freehand is printed only by pages closed to us (axios 403, theinfatuation robots). Left out as wellness events with matcha on the side: Core Collective X Tonus (Jan 7), HER Lifestyle Collective (Jan 9), The Society Reset in Hollywood (Jan 2), Cupid on Call (Feb 13)",
+    "fort worth: Funky Town Matcha, Koicha, Pink Matcha Bar and Encounter Coffee have no readable schedule; getmatchadrop.com lists a January weekday pop-up on Settlement Rd with no brand or street number, so it was not filed",
+    "anaheim / orange county: Ruma Latte is still the only brand that prints its stands (already series); Sirena sends readers to Instagram. RAEZE After Dark (Costa Mesa, Jan 4, a pilates class with a matcha drink) was left out",
+    "new york: nycforfree.co and newyorkfamily.com are closed to us by robots.txt; Just a Sip, La Donna, Thelis and Sunday Morning Matcha print no January dates. SYRCLE's Pilates & Matcha Social (Jan 9) prints no address and was already settled in review",
+    "los angeles: Gracie Matcha, Modo Matcha and Unlabeled print no new January dates; lilac tea house (weekends, Echo Park) is only on corner.inc, closed by robots.txt"
+   ]
+  }
+ ]
+}

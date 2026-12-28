@@ -1,6 +1,6 @@
 Daily run 2026-12-27: ok, 27 new events
 
-Run: 2026-12-27 13:46 ET / 2026-12-27 18:46 UTC. Total 46m 44s. Graphs: https://matchamap.app/stats/
+Run: 2026-12-27 13:54 ET / 2026-12-27 18:54 UTC. Total 54m 03s. Graphs: https://matchamap.app/stats/
 
 - Events: 1337 total, 314 upcoming
 - Shops shown: 750
@@ -33,3 +33,10 @@ Steps:
 - smoke: ok 362s
 - perf-gate: ok 65s (perf gate: 4 pages within budget)
 - coverage: ok 0s (- Coverage: 121 of 737 target cities have an upcoming pop-up (260 have any, 241 one in the last 30 days; 40 of 51 states covered, none in AK AL AR DE ID ME MT ND NE RI VT))
+- report: ok (docs/DAILY.md)
+- daily-status: ok 0s
+- commit: ok 9s
+- push: ok 9s
+- deploy: ok 30s
+- live-smoke: ok 377s
+- indexnow: ok 4s (indexnow: 2038 pages in the sitemap may be sent; 373 new or with a moved lastmod against .cache/indexnow-state.json; 1 call; indexnow: POST https://api.indexnow.org/indexnow with 373 URLs -> 200)
