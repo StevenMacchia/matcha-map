@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- s04, pop-up tomorrow, no photo: Vale Matcha's "Sip, craft, mingle" evening at Vale SLU, 2000 Terry Ave, Seattle WA 98121, Tuesday 29 December 2026, 6:30-8:30pm (data/events.json 4ebdf8bea6b5, kind cafe but titled
+     "Vale Matcha pop-up at Vale SLU", likely, validated by the brand's own caption: "Sip, craft, mingle Tuesday 12/29, 6:30-8:30pm at Vale SLU. Link in bio for tickets!"). Address and zip confirmed today on valematcha.com/locations/south-lake-union,
+     which says the cafe "serves nitro matcha on tap". Handle valematcha from the row and the link on the site. The row's menu (cake) is a guess from the post, so it is not used.
+     Image: Usucha page; their own white wordmark (assets/vale-wordmark.png, valematcha.com) set in Ink through a mask, shape unchanged; the drink engine's Nitro matcha crosses the edge of a full-bleed strip of the real map crop
+     assets/map-seattle-terry-1229.png (matchamap.app at 47.617271,-122.334857 z15.2, taken today) with the Vale pin at its centre. Mattie whisks in the signature. Headline words: 9; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; background: var(--usucha); }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 258px; color: var(--ink); }
+  .logo { left: 72px; top: 372px; width: 560px; height: 140px; background: var(--ink);
+  -webkit-mask: url(assets/vale-wordmark.png) no-repeat left center / contain; mask: url(assets/vale-wordmark.png) no-repeat left center / contain; }
+  .sub { left: 64px; top: 566px; font-size: 136px; line-height: 0.95; color: var(--matcha); white-space: nowrap; }
+  .mapw { left: 0; top: 880px; width: 1080px; height: 220px; overflow: hidden; }
+  .mapw img { position: absolute; left: 0; top: -850px; width: 1080px; height: 1920px; display: block; }
+  .drink { left: 740px; top: 560px; width: 300px; height: 380px; }
+  .day { left: 68px; top: 1126px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .pours { right: 72px; top: 1134px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .time { left: 60px; top: 1194px; font-size: 160px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .rule { left: 72px; top: 1376px; width: 936px; color: var(--ink); }
+  .venue { left: 70px; top: 1394px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1464px; font-size: 40px; color: var(--matcha); white-space: nowrap; }
+  .check { left: 72px; top: 1530px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up tomorrow</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-whisk" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <div class="logo" role="img" aria-label="Vale" data-blk></div>
+  <p class="disp it sub" data-blk>Sip, craft,<br>mingle</p>
+  <div class="mapw"><img src="assets/map-seattle-terry-1229.png" alt=""></div>
+  <div class="drink"><!--drink:Nitro matcha--></div>
+  <p class="disp it day" data-blk>Tuesday 29 December</p>
+  <p class="pours" data-blk>Nitro matcha on tap</p>
+  <p class="disp time" data-blk>6:30–8:30pm</p>
+  <div class="rule"></div>
+  <p class="disp it venue" data-blk>Vale, South Lake Union</p>
+  <p class="body addr" data-blk>2000 Terry Ave, Seattle WA 98121</p>
+  <p class="label check" data-blk>Check @valematcha first</p>
+</div></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- s13 photo strip, pop-up tonight: Shibam's Women's Self Care Day with The Pink Gym at Shibam Coffee Philadelphia, 3748 Lancaster Ave, Philadelphia PA 19104, Monday 28 December 2026, 6-10pm
+     (data/events.json 8e232c343bbc, popup, confirmed, validated). Read again today on its source, allevents.in: "6:00 PM to 10:00 PM", women only, "Matcha, coffee & delicious treats", pilates 6:00-6:45 and 7:30-8:15,
+     "$30 per person, including a $15 Shibam food & drink voucher". Zip from shibamcoffee.com/locations. Handle shibam.philly from the row and site/data/brands.json. Matcha is on their own menu page as a green tea latte.
+     Images: their own photo of the Philadelphia cafe (assets/shibam-philadelphia.webp, shibamcoffee.com) as a full-height strip on Ink; its wall sign carries their mark, and their navy logo would not read on Ink, so the name in type;
+     a window of the real map crop assets/map-philadelphia-lancaster-1228.png (matchamap.app at 39.959879,-75.196651 z15.2, taken today) with the pin and its Today tag. Mattie happy in the signature.
+     Headline words: 9 (Pop-up tonight, Shibam Coffee, Women's self care day, Matcha Map); the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; background: var(--ink); color: var(--cream); }
+  .photo { left: 640px; top: 0; width: 440px; height: 1920px; object-fit: cover; object-position: 69% 50%; display: block; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--usucha); white-space: nowrap; }
+  .name { left: 64px; top: 330px; font-size: 156px; line-height: 0.92; white-space: nowrap; }
+  .sub { left: 70px; top: 644px; font-size: 60px; line-height: 1.05; white-space: nowrap; color: var(--usucha); }
+  .day { left: 72px; top: 800px; font: 500 44px/1.2 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .time { left: 62px; top: 856px; font-size: 156px; line-height: 0.95; letter-spacing: -0.035em; white-space: nowrap; }
+  .addr { left: 72px; top: 1030px; font: 600 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .map { left: 72px; top: 1156px; width: 520px; height: 220px; overflow: hidden; }
+  .map img { position: absolute; left: -400px; top: -840px; width: 1080px; height: 1920px; display: block; }
+  .pours { left: 72px; top: 1394px; font: 500 40px/1.25 "Instrument Sans", sans-serif; white-space: nowrap; }
+  .check { left: 72px; top: 1448px; color: var(--usucha); white-space: nowrap; font-stretch: 80%; letter-spacing: 0.04em; }
+  .sig { left: 72px; top: 1510px; color: var(--cream); }
+</style></head>
+<body><div class="canvas">
+  <img class="photo" src="assets/shibam-philadelphia.webp" alt="">
+  <p class="label kicker" data-blk>Pop-up tonight</p>
+  <p class="disp name" data-blk>Shibam<br>Coffee</p>
+  <p class="disp it sub" data-blk>Women’s self<br>care day</p>
+  <p class="day" data-blk>Monday 28 December</p>
+  <p class="disp time" data-blk>6–10pm</p>
+  <p class="addr" data-blk>3748 Lancaster Ave<br>Philadelphia PA 19104</p>
+  <div class="map"><img src="assets/map-philadelphia-lancaster-1228.png" alt=""></div>
+  <p class="pours" data-blk>Matcha, coffee and treats</p>
+  <p class="label check" data-blk>Check @shibam.philly first</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
