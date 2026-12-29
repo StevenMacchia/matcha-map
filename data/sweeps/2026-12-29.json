@@ -1,0 +1,143 @@
+{
+ "date": "2026-12-29",
+ "runs": [
+  {
+   "at": "2026-12-29 06:50 ET",
+   "file": "2026-12-29-apply.json",
+   "metros": [
+    "triangle",
+    "sacramento",
+    "las vegas",
+    "boston",
+    "atlanta",
+    "washington"
+   ],
+   "checked": 58,
+   "newAccounts": 10,
+   "candidates": 11,
+   "written": 3,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [
+     "haut.dmv",
+     "zanatea.us",
+     "cafesorelleco",
+     "loomiecoffee",
+     "agapecoffeecart",
+     "mybigfinds",
+     "eatlocofarmersmarkets",
+     "cafecalaveralv",
+     "thegoodbrewcart",
+     "notesandroast"
+    ],
+    "updated": [
+     "machsmatcha",
+     "cafefloress",
+     "easternmarket_dc"
+    ],
+    "checked": [
+     "haut.dmv",
+     "zanatea.us",
+     "cafesorelleco",
+     "loomiecoffee",
+     "agapecoffeecart",
+     "machsmatcha",
+     "cafefloress",
+     "mybigfinds",
+     "eatlocofarmersmarkets",
+     "easternmarket_dc",
+     "cafecalaveralv",
+     "thegoodbrewcart",
+     "notesandroast"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [
+    "haut.dmv",
+    "zanatea.us",
+    "cafesorelleco",
+    "loomiecoffee",
+    "agapecoffeecart",
+    "mybigfinds",
+    "eatlocofarmersmarkets",
+    "cafecalaveralv",
+    "thegoodbrewcart",
+    "notesandroast",
+    "cafe.naki"
+   ],
+   "events": [
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/washington/haut-a-little-taste/4600031332227429",
+     "brand": "HAUT",
+     "handle": "haut.dmv",
+     "title": "HAUT: A Little Taste (matcha pickup, preorder)",
+     "start": "2027-01-15T11:00:00-05:00",
+     "end": "2027-01-17T14:00:00-05:00",
+     "venue": "Petworth home cafe",
+     "city": "Washington",
+     "state": "DC",
+     "source_url": "https://allevents.in/washington/haut-a-little-taste/4600031332227429",
+     "quote": "January 15-17, 2027 ... 11 AM–2 PM daily ... Petworth, Washington, DC",
+     "id": "c970b9eea444",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/henderson/the-pilates-hangout-llc-presents-love-sweat-and-pilates/100002007907116236",
+     "brand": "May May's Matcha",
+     "handle": "maymaysmatcha_",
+     "title": "May May's Matcha at Love, Sweat and Pilates",
+     "start": "2027-02-07T10:30:00-08:00",
+     "end": "2027-02-07T13:00:00-08:00",
+     "venue": "Heritage Park",
+     "address": "350 South Racetrack Road",
+     "city": "Henderson",
+     "state": "NV",
+     "source_url": "https://allevents.in/henderson/the-pilates-hangout-llc-presents-love-sweat-and-pilates/100002007907116236",
+     "quote": "Complimentary matcha from @ May May's Matcha ... takes place on Sun, 07 Feb, 2027 at 10:30 am to Sun, 07 Feb, 2027 at 01:00 pm at Heritage Park, 350 South Racetrack Road, Henderson, United States",
+     "id": "71007e26286b",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "validated_by": "sweep",
+     "validated_from": "https://allevents.in/las-vegas/roses-and-reps/4700031368890410",
+     "brand": "May May's Matcha",
+     "handle": "maymaysmatcha_",
+     "title": "May May's Matcha Bar at Roses & Reps",
+     "start": "2027-02-13T09:00:00-08:00",
+     "end": "2027-02-13T13:00:00-08:00",
+     "venue": "Ghostbar, Palms Casino Resort",
+     "city": "Las Vegas",
+     "state": "NV",
+     "source_url": "https://allevents.in/las-vegas/roses-and-reps/4700031368890410",
+     "quote": "Saturday, February 13, 2027 9:00 AM to 1:00 PM Ghostbar, 55th Floor, Palms Casino Resort, Las Vegas ... May Mays Matcha Bar Fresh matcha and drinks all morning.",
+     "id": "d5686c6d1a71",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": [
+    "triangle: no new dated pop-up on any readable page. Saiko says TBD, HARU and Frame print no dates, Raleigh Iron Works has the Triangle Pop-Up market on Jan 9 with no vendor list, triangleonthecheap.com answers 403. Littlefoot's Jan 18 class in Cary is on file",
+    "washington: matchaclubdmv.com is the area's matcha pop-up calendar (467 dated events from July to Nov 29, 2026, with an open ICS and JSON feed) but nothing after Nov 29. The roster has it as a brand, and --apply cannot change a kind, so its ICS was not added as a channel: it would credit every line to the calendar itself. It needs its own finder",
+    "washington: Soft Whisk, Charm Tea, Kho Kafe, Kawa Matcha (Richmond), Cassia's Matcha, Selahmatcha, Cafe Noury and Cha Coffee Co are active vendors on that calendar with no handle proved on a readable page, so they are not on the roster",
+    "washington: the Jan 3 pop-up at My Big Finds is by Soup's Matcha House (mybigfinds.com and allevents print it). It is on file twice, once credited to matchahouse.nyc and once to the shop, so a third record was not written",
+    "boston: byChae's site is its shop, Whisked Away prints no dates, Nomu's weekly Kendall Square pop-up ended with the season; burntloaf.cafe and do617.com are closed to us by robots.txt",
+    "las vegas: May May's Matcha is the only cart with printed dates, both in February; Market in the Alley says 2027 dates are coming",
+    "sacramento: Mellobun x Matte Matcha print nothing after Dec 31; The Point, Luz & Leaf and Kara have no page we can read",
+    "atlanta: Shogun, Oohmami, Notcha and Kinfolk print no January dates; Shogun's Friday, Saturday and Sunday stands are only in April and June 2026 press, too old to file as weekly",
+    "left out as wellness or music events with no matcha brand named: Be Still (Jan 23), The Sunday Cloud Club (Jan 31), COFFEE + PRIVATE ATLANTA (Jan 9), EVOLVE (Washington, Jan 30)"
+   ]
+  }
+ ]
+}

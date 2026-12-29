@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:January pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7d54e0e82568@matchamap-cu7.pages.dev
+DTSTAMP:20261229T115046Z
+LAST-MODIFIED:20261229T084902Z
+DTSTART:20270124T150000Z
+DTEND:20270124T170000Z
+SUMMARY:January matcha pop-up at The Carmina Plant City
+LOCATION:Tampa\, FL
+DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/7d54e0e82568/
+URL:https://matchamap.app/e/7d54e0e82568/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

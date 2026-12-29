@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b67573658e36@matchamap-cu7.pages.dev
+DTSTAMP:20261229T115046Z
+LAST-MODIFIED:20261229T054902Z
+DTSTART:20270104T000000Z
+DTEND:20270104T020000Z
+SUMMARY:Haus Jam Improv Show
+LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
+DESCRIPTION:Isaac Abolitz and Mitchell Goecke host a live improv performanc
+ e featuring the community that has developed through the weekly Haus Jam. 
+ Proceeds support the Save Brooklyn Art Haus fundraiser.\nMore: https://mat
+ chamap.app/e/b67573658e36/
+URL:https://matchamap.app/e/b67573658e36/
+GEO:40.713391;-73.954964
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

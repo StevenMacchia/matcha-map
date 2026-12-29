@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Haut pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c970b9eea444@matchamap-cu7.pages.dev
+DTSTAMP:20261229T115046Z
+LAST-MODIFIED:20261229T115046Z
+DTSTART:20270115T160000Z
+DTEND:20270117T190000Z
+SUMMARY:HAUT: A Little Taste (matcha pickup\, preorder)
+LOCATION:Washington\, DC
+DESCRIPTION:HAUT: A Little Taste (matcha pickup\, preorder). January 15-17\
+ , 2027 ... 11 AM–2 PM daily ... Petworth\, Washington\, DC\nDetails not 
+ confirmed yet. Check the brand's post before you go.\nMore: https://matcha
+ map.app/e/c970b9eea444/
+URL:https://matchamap.app/e/c970b9eea444/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Las Vegas\, NV
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d5686c6d1a71@matchamap-cu7.pages.dev
+DTSTAMP:20261229T115046Z
+LAST-MODIFIED:20261229T115046Z
+DTSTART:20270213T170000Z
+DTEND:20270213T210000Z
+SUMMARY:May May's Matcha Bar at Roses & Reps
+LOCATION:Ghostbar\, Las Vegas\, NV
+DESCRIPTION:May May's Matcha Bar at Roses & Reps. Saturday\, February 13\, 
+ 2027 9:00 AM to 1:00 PM Ghostbar\, 55th Floor\, Palms Casino Resort\, Las 
+ Vegas ... May Mays Matcha Bar Fresh matcha and drinks all morning.\nLikely
+ \, not fully confirmed.\nMore: https://matchamap.app/e/d5686c6d1a71/
+URL:https://matchamap.app/e/d5686c6d1a71/
+GEO:36.114291;-115.194635
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

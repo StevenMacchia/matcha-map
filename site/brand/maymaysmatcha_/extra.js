@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"maymaysmatcha_","upcoming":[{"id":"d5686c6d1a71","day":"Saturday, Feb 13","time":"9 AM–1 PM","place":"Ghostbar, Las Vegas","url":"/e/d5686c6d1a71/","map":"/?event=d5686c6d1a71"}],"drinks":[],"price":null,"story":"Mobile Matcha For Every Day Events🍵🤍 Proudly serving @namimatcha🌟 Las Vegas📍 Send a DM to schedule your next Event!🫶🏽"});

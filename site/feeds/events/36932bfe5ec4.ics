@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:January pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:36932bfe5ec4@matchamap-cu7.pages.dev
+DTSTAMP:20261229T115046Z
+LAST-MODIFIED:20261229T084902Z
+DTSTART:20270130T150000Z
+DTEND:20270130T170000Z
+SUMMARY:January matcha pop-up at Bainbridge Wesley Chapel
+LOCATION:Bainbridge Wesley Chapel\, Tampa\, FL
+DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/36932bfe5ec4/
+URL:https://matchamap.app/e/36932bfe5ec4/
+GEO:28.195285;-82.279256
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
