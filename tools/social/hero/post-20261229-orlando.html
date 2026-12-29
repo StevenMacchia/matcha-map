@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- d07: city feature as a list: the live map crop at 16% opacity on Cream as texture behind the city word and eight rows of places with matcha on the menu, name left, street right, a rule over each row; signature top right.
+     Pick: d07 is the only city composition the last fifteen posts had not used. City: Orlando (not featured before). Map: assets/map-orlando.png (matchamap.app at 28.535,-81.385 z12.2 taken 2026-12-29, 16 pins in view, app chrome hidden
+     with MAP_ONLY), not redrawn, only faded.
+     The rows are data/shops.json, city Orlando FL, one per brand, the two tier-shop places first: Saikō 7059 S Orange Blossom Trl (address read today on their site); Matcha Cafe Maiko 4693 Gardens Park Blvd Suite 117; then six that serve
+     it: Bakery 1908 2021 E Colonial Dr, Meet Fresh 5144 W Colonial Dr and Kyuramen 3402 Technological Ave (matcha items on file in menu_matcha); Qreate Coffee + Studio 1212 Woodward St #1, Diablicos Coffee 200 S Orange Ave and
+     Lucid Beans Coffee 1480 E Michigan St (matcha on their own sites today).
+     Words on the image: 5 (Matcha on the map, Orlando); the rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; opacity: .16; }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .sig { right: 72px; top: 60px; color: var(--ink); }
+  .city { left: 60px; top: 136px; font-size: 200px; line-height: 1; white-space: nowrap; }
+  .list { left: 72px; top: 400px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 16px 0 18px; }
+  .b { font: 600 44px/1.2 "Instrument Sans", sans-serif; font-stretch: 92%; white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 88%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-orlando.png" alt="">
+  <p class="label kicker" data-blk>Matcha on the map</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-surprised" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Orlando</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Saikō</span><span class="v">7059 S Orange Blossom Trl</span></div>
+    <div class="row"><span class="b">Matcha Cafe Maiko</span><span class="v">4693 Gardens Park Blvd</span></div>
+    <div class="row"><span class="b">Bakery 1908</span><span class="v">2021 E Colonial Dr</span></div>
+    <div class="row"><span class="b">Qreate Coffee + Studio</span><span class="v">1212 Woodward St</span></div>
+    <div class="row"><span class="b">Diablicos Coffee</span><span class="v">200 S Orange Ave</span></div>
+    <div class="row"><span class="b">Lucid Beans Coffee</span><span class="v">1480 E Michigan St</span></div>
+    <div class="row"><span class="b">Meet Fresh</span><span class="v">5144 W Colonial Dr</span></div>
+    <div class="row"><span class="b">Kyuramen</span><span class="v">3402 Technological Ave</span></div>
+  </div>
+</div></body></html>

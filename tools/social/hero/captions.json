@@ -2,6 +2,104 @@
   "note": "Captions, tags and posting extras for the hero posts; kit.mjs builds kit.html from this. Handles checked 2026-11-27: janesmatcha (data/shops.json and site/data/brands.json), littlefootmatcha (linked from littlefootmatcha.com; the site's other link, littefootmatcha, is a typo), saikomatchahouse (linked from saikomatchahouse.com), amatosweetlover (site/data/brands.json; its bio names Maynard Crossing, Cary), thebeanflower (its own site, data/shops-south-durham-bean-flower.json), Seattle shops from data/shops.json instagram fields. Hashtags follow tools/social/hashtags.json (always three, two city tags, two rotating). 2026-11-29 posts: amatosweetlover (site/data/brands.json); nanasgreentea_usa (data/shops.json, and the sameAs on nanasgreenteausa.com); LA matcha-shop handles from data/shops.json instagram fields, Matsu Matcha once for its two LA shops, and three left out because the handle does not match the shop (MatchaBar Silverlake: zeusqq, Matcha Cha: matchacha.com.pl, Luna Matcha: organicmatcha.la). Since 2026-12-01 every post has a date (the morning it was made) and a kind (shop, popup, city, weekend, new, hello); kit.mjs shows the newest posts first and keeps the page under the artifact size limit; the posting-kit task adds three posts each morning. Since 2026-12-05 every entry has a format (story or post; entries without one are posts) and a design (the composition id in DESIGNS.md); kit.mjs builds two sections, Stories then Posts. Handles for the 2026-12-05 set: amatosweetlover, celeste.matcha.haven, greentimes.matcha, kyrumatcha, mattematchabar, centralmatcha, matchamootea, whiskdtea from data/events.json rows; hercafekc linked from hercafekc.com; mellobunbakery from the Mellobun row for the same morning; stand.miami and dailywhiskmatcha from data/shops.json.",
   "posts": [
     {
+      "id": "story-20261229-hami",
+      "format": "story",
+      "design": "s06",
+      "kind": "popup",
+      "date": "2026-12-29",
+      "title": "Story: pop-up today, Hami Cafe in 12 South, Nashville",
+      "collab": [
+        "thehamicafe"
+      ],
+      "tag": [
+        "thehamicafe"
+      ],
+      "location": "12 South, 1205 Linden Ave, Nashville",
+      "alt": "Cream story where the time is the picture: 7am, dash 4pm, in two lines of huge deep green numerals. Above, Pop-up today and Matcha Map with the sleepy cup mascot. Below: Tuesday 29 December, Hami Cafe in dark italic, 12 South, 1205 Linden Ave, Nashville TN, Matcha latte, einspanner matcha, salted maple hojicha, a window of the live map with the Hami Cafe pin, and Check @thehamicafe first.",
+      "caption": "Today, Tuesday 29 December, 7am–4pm: the Hami Cafe matcha truck is in 12 South, 1205 Linden Ave, Nashville TN 37212. Matcha latte, einspanner matcha with vanilla-bean cheesecake cold foam, and a salted maple hojicha are on the menu.\n\nTimes can change, so check @thehamicafe before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanashville #nashvillefood #matchalover #localeats"
+    },
+    {
+      "id": "story-20261229-vale",
+      "format": "story",
+      "design": "s01",
+      "kind": "popup",
+      "date": "2026-12-29",
+      "title": "Story: pop-up tonight, Vale Matcha's Matcha & Mingle, Seattle",
+      "collab": [
+        "valematcha"
+      ],
+      "tag": [
+        "valematcha"
+      ],
+      "location": "Vale Matcha, 2000 Terry Ave, Seattle",
+      "alt": "Vale Matcha's own photo of its South Lake Union cafe across the top: glass front with Vale and Matcha On Tap lettering, hanging lamps, blue chairs and green planting. Below on cream: Pop-up tonight, Tuesday 29 Dec, the Vale wordmark in dark brown, 6:30 to 8:30pm very large, Matcha & Mingle, Vale SLU, 2000 Terry Ave, Seattle WA, Nitro matcha on tap, Frame crafting, Ticketed, a window of the live map with the pin and its Today tag, Check @valematcha first, and Matcha Map with the excited cup mascot.",
+      "caption": "Tonight, Tuesday 29 December, 6:30–8:30pm: Matcha & Mingle at Vale Matcha's South Lake Union cafe, 2000 Terry Ave, Seattle WA 98121. You decorate a picture frame, and the ticket covers two 16oz drinks, small bites and cake from Dun Bakehouse.\n\nTimes can change, so check @valematcha before you go. matchamap.app\n\nPhoto and logo: @valematcha (valematcha.com)\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaseattle #seattlefood #matchadrinks #supportsmallbusiness"
+    },
+    {
+      "id": "story-20261229-hami-wed",
+      "format": "story",
+      "design": "s07",
+      "kind": "tomorrow",
+      "date": "2026-12-29",
+      "title": "Story: pop-up tomorrow, Hami Cafe in Wedgewood Houston, Nashville",
+      "collab": [
+        "thehamicafe"
+      ],
+      "tag": [
+        "thehamicafe"
+      ],
+      "location": "475 Gray St #102, Nashville",
+      "alt": "The live map of Nashville fills the story, with the Hami Cafe pin and its Wed tag at the centre, fading to cream at the top and bottom. On top: Matcha Map with the walking cup mascot, Pop-up tomorrow, Hami Cafe in large dark italic, Raspberry matcha, Spiced apple matcha. At the bottom: Wednesday 30 December, 7am to 4pm, Wedgewood Houston, 475 Gray St #102, Nashville TN, and Check @thehamicafe first.",
+      "caption": "Tomorrow, Wednesday 30 December, 7am–4pm: the Hami Cafe matcha truck is in Wedgewood Houston, 475 Gray St #102, Nashville TN. Try the raspberry matcha, or the spiced apple one with green apple puree.\n\nTimes can change, so check @thehamicafe before you go. matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchanashville #nashvillefood #icedmatcha #shopsmall"
+    },
+    {
+      "id": "post-20261229-unlabeled",
+      "format": "post",
+      "design": "ref-popup",
+      "kind": "popup",
+      "date": "2026-12-29",
+      "title": "Pop-up on New Year's Eve: UNLABELED Coffee and Matcha at Kuns Park, La Verne",
+      "collab": [
+        "unlabeled.coffee"
+      ],
+      "tag": [
+        "unlabeled.coffee"
+      ],
+      "location": "Kuns Park, 1600 Bonita Ave, La Verne",
+      "alt": "A cream page of type. UNLABELED in dark italic, Coffee and matcha pop-up in green capitals, New Year's Eve, then a giant deep green 31 with December set down the right side. Under a thin rule: 7:30am to 2pm, Kuns Park, 1600 Bonita Ave, La Verne CA. The cup mascot waves at the bottom right and Matcha Map is at the bottom left.",
+      "caption": "UNLABELED Coffee and Matcha is parked at Kuns Park over New Year, starting this Thursday, 31 December, 7:30am–2pm. The address is 1600 Bonita Ave, La Verne CA 91750.\n\nThey're also there Friday 1 January 7:30am–2pm, then Saturday 2 and Sunday 3 January 8am–2pm. It's the last week for their gingerbread latte.\n\nTimes can change, so check @unlabeled.coffee before you go. matchamap.app\n\n#matcha #matchapopup #matchamap #matchalaverne #lavernefood #popupshop #weekendplans"
+    },
+    {
+      "id": "post-20261229-kin",
+      "format": "post",
+      "design": "p08",
+      "kind": "shop",
+      "date": "2026-12-29",
+      "title": "Featured shop: Kin Espresso Bar, Vienna, Virginia",
+      "collab": [
+        "kin.espresso"
+      ],
+      "tag": [
+        "kin.espresso"
+      ],
+      "location": "Kin Espresso Bar, 145 Church St NW, Vienna, Virginia",
+      "alt": "A dark brown page with Kin's own photo at the top right: an iced matcha with cream and an iced latte, both cups printed with the shop's mug mark, on a dark wood table. On the left in cream and pale green: Featured shop, Vienna, Virginia, and three drinks between thin rules, Carrot cake matcha, Kyoto matcha, Banana pudding matcha. Below, Kin in very large cream italic, Espresso Bar, 145 Church St NW, Mon to Fri 7am to 7pm, Sat 8am to 7pm, Sun 8am to 5pm, and Matcha Map with the happy cup mascot.",
+      "caption": "Kin is a small Japanese-inspired espresso and matcha bar at 145 Church St NW, Vienna VA 22180. The door is round the back, facing the parking lot.\n\nThe carrot cake matcha, with cream cheese cold foam, is their most-ordered drink. There's also a Kyoto matcha with condensed milk and a banana pudding matcha.\n\nMon–Fri 7am–7pm, Sat 8am–7pm, Sun 8am–5pm.\n\nPhoto: @kin.espresso (kinespresso.com)\n\nmatchamap.app\n\n#matcha #matchapopup #matchamap #matchavienna #viennafood #matchalatte #cafehopping"
+    },
+    {
+      "id": "post-20261229-orlando",
+      "format": "post",
+      "design": "d07",
+      "kind": "city",
+      "date": "2026-12-29",
+      "title": "City feature: Orlando",
+      "collab": [],
+      "tag": [],
+      "location": "Orlando, Florida",
+      "alt": "A cream page with the live map of Orlando very faint behind it. Matcha on the map in green capitals, Matcha Map with the surprised cup mascot, Orlando in large dark italic, then eight rows between thin rules: Saikō, 7059 S Orange Blossom Trl; Matcha Cafe Maiko, 4693 Gardens Park Blvd; Bakery 1908, 2021 E Colonial Dr; Qreate Coffee + Studio, 1212 Woodward St; Diablicos Coffee, 200 S Orange Ave; Lucid Beans Coffee, 1480 E Michigan St; Meet Fresh, 5144 W Colonial Dr; Kyuramen, 3402 Technological Ave.",
+      "caption": "Eight places for matcha in Orlando:\n\nSaikō, 7059 S Orange Blossom Trl, 32809 (inside Orlando Racket Sports)\nMatcha Cafe Maiko, 4693 Gardens Park Blvd, Suite 117\nBakery 1908, 2021 E Colonial Dr, 32803\nQreate Coffee + Studio, 1212 Woodward St #1\nDiablicos Coffee, 200 S Orange Ave\nLucid Beans Coffee, 1480 E Michigan St\nMeet Fresh, 5144 W Colonial Dr, 32808\nKyuramen, 3402 Technological Ave, 32817\n\nHours change around the holidays, so check with each place first. The rest are on the map at matchamap.app\n\nMap data © OpenStreetMap contributors, tiles by OpenFreeMap\n\n#matcha #matchapopup #matchamap #matchaorlando #orlandofood #greentea #matchatime"
+    },
+    {
       "id": "story-20261228-hami",
       "format": "story",
       "design": "s12",

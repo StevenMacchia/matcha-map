@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- s07 map, pop-up tomorrow: Hami Cafe's matcha truck in Wedgewood-Houston, 475 Gray St #102, Nashville TN, Wednesday 30 December 2026, 7am-4pm (data/events.json 207d2bd3e7df, popup, confirmed, validated from the calendar on
+     thehamicafe.com; handle thehamicafe). Drinks from the menu on thehamicafe.com, read today: raspberry matcha, spiced apple matcha.
+     The only usable pop-up tomorrow with a page that still stands: Bottled Truth at Jones Co. Coffee, Tulsa (0f98152b0de7) is sold out on Eventbrite, and the source page of Shut Up & Write! in Brooklyn (1ecf542065fd) is gone.
+     Image: the real map crop assets/map-nashville-gray-1230.png (matchamap.app at 36.14114,-86.770308 z15.2, taken today) full bleed, the pin at the page centre with its Wed tag, Cream washes top and bottom. Mattie walks.
+     Headline words: 7; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .mapfull { left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+  .washT { left: 0; top: 0; width: 1080px; height: 800px; background: linear-gradient(rgba(251,245,233,.92) 0%, rgba(251,245,233,.92) 78%, rgba(251,245,233,0) 100%); }
+  .washB { left: 0; top: 1090px; width: 1080px; height: 830px; background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.92) 12%, rgba(251,245,233,.92) 100%); }
+  .label { font-size: 40px; }
+  .sig { left: 72px; top: 262px; color: var(--ink); }
+  .kicker { right: 72px; top: 270px; color: var(--matcha); white-space: nowrap; }
+  .name { left: 60px; top: 340px; font-size: 200px; line-height: 1; white-space: nowrap; }
+  .drinks { left: 72px; top: 566px; font-size: 44px; line-height: 1.2; white-space: nowrap; }
+  .day { left: 68px; top: 1166px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .time { left: 60px; top: 1246px; font-size: 146px; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .venue { left: 70px; top: 1402px; font-size: 60px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1470px; font-size: 40px; line-height: 1.2; color: var(--matcha); white-space: nowrap; }
+  .check { left: 72px; top: 1530px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="mapfull" src="assets/map-nashville-gray-1230.png" alt="">
+  <div class="washT"></div>
+  <div class="washB"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-walk2" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Pop-up tomorrow</p>
+  <p class="disp it name" data-blk>Hami Cafe</p>
+  <p class="body drinks" data-blk>Raspberry matcha<br>Spiced apple matcha</p>
+  <p class="disp it day" data-blk>Wednesday 30 December</p>
+  <p class="disp time" data-blk>7am–4pm</p>
+  <p class="disp it venue" data-blk>Wedgewood Houston</p>
+  <p class="body addr" data-blk>475 Gray St #102, Nashville TN</p>
+  <p class="label check" data-blk>Check @thehamicafe first</p>
+</div></body></html>

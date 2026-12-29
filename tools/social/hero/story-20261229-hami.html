@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- s06 clock, pop-up today: Hami Cafe's matcha truck in 12 South, 1205 Linden Ave, Nashville TN 37212, Tuesday 29 December 2026, 7am-4pm (data/events.json d76b1091215e, popup, confirmed, validated from the calendar on
+     thehamicafe.com, whose entry reads "12 south", "1205 Linden Ave, Nashville, TN 37212"; handle thehamicafe). Drinks from the menu on thehamicafe.com, read today: matcha latte, einspanner matcha, salted maple hojicha.
+     No photo of the truck or the drinks on the site, so the name in type.
+     Image: the time in two lines of Matcha numerals on Cream; a window of the real map crop assets/map-nashville-12south-1229.png (matchamap.app at 36.127583,-86.789634 z15.2, taken today). Mattie sleepy (7am).
+     Pick: the last fifteen stories used every pop-up composition, so the list was refilled with the ones used longest ago (s07, s06, s10, s16, s01) and shuffled; s10 was this truck at this address on 26 December, so it was swapped out.
+     Headline words: 7; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; }
+  .label { font-size: 40px; }
+  .kicker { left: 72px; top: 270px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 258px; color: var(--ink); }
+  .time { left: 44px; top: 340px; font-size: 400px; line-height: 0.8; font-weight: 600; color: var(--matcha); letter-spacing: -0.05em; white-space: nowrap;
+          font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0; }
+  .day { left: 68px; top: 1050px; font-size: 72px; line-height: 1; white-space: nowrap; }
+  .rule { left: 72px; top: 1144px; width: 936px; color: var(--ink); }
+  .name { left: 66px; top: 1160px; font-size: 104px; line-height: 1; white-space: nowrap; }
+  .venue { left: 70px; top: 1284px; font-size: 56px; line-height: 1; white-space: nowrap; }
+  .addr { left: 72px; top: 1350px; font-size: 40px; line-height: 1.2; color: var(--matcha); white-space: nowrap; }
+  .drinks { left: 72px; top: 1414px; font: 500 40px/1.2 "Instrument Sans", sans-serif; font-stretch: 90%; }
+  .map { left: 648px; top: 1172px; width: 360px; height: 340px; overflow: hidden; }
+  .map img { position: absolute; left: -360px; top: -790px; width: 1080px; height: 1920px; display: block; }
+  .check { left: 72px; top: 1530px; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Pop-up today</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-sleepy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp time" data-blk>7am<br>–4pm</p>
+  <p class="disp it day" data-blk>Tuesday 29 December</p>
+  <div class="rule"></div>
+  <p class="disp it name" data-blk>Hami Cafe</p>
+  <p class="disp it venue" data-blk>12 South</p>
+  <p class="body addr" data-blk>1205 Linden Ave, Nashville TN</p>
+  <p class="drinks" data-blk>Matcha latte, einspanner matcha,<br>salted maple hojicha</p>
+  <div class="map"><img src="assets/map-nashville-12south-1229.png" alt=""></div>
+  <p class="label check" data-blk>Check @thehamicafe first</p>
+</div></body></html>
