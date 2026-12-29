@@ -50,9 +50,11 @@ foreach ($name in $Retired) {
 
 foreach ($j in $Jobs) {
   $log = Join-Path $Repo (Join-Path ".cache" $j.Log)
-  # cmd.exe: put Node first on PATH, move to the repo, run the script, append output to a log.
-  $cmd = "/c set `"PATH=$nodeDir;%PATH%`" && cd /d `"$Repo`" && npm run $($j.Npm) >> `"$log`" 2>&1"
-  $action = New-ScheduledTaskAction -Execute "cmd.exe" -Argument $cmd -WorkingDirectory $Repo
+  # Always through run-task-hidden.vbs, never cmd.exe directly: Task Scheduler shows a cmd.exe action in a window that pops in front of
+  # everything on each run. The launcher runs the same line hidden (Node first on PATH, output appended to the log) and returns its exit code.
+  $launcher = Join-Path $Repo "tools\run-task-hidden.vbs"
+  if (-not (Test-Path $launcher)) { throw "Missing $launcher. Not registering '$($j.Name)': it would open a window on every run." }
+  $action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\wscript.exe" -Argument "//B //Nologo `"$launcher`" $($j.Npm) $($j.Log)" -WorkingDirectory $Repo
   if ($j.Daily) {
     $trigger = New-ScheduledTaskTrigger -Daily -At $DailyAt
   } elseif ($j.Weekend) {
