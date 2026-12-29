@@ -12,6 +12,7 @@ import { readerOf, readerOfRaw } from "./validated.js";
 import { textSignal } from "./popup-signal.js"; // signal: "text" when the candidate's own text prints a strong matcha word, or the whole caption does and made one candidate; keepEvent reads it (docs/VALIDATION.md)
 import { timeForDay, timeText } from "./flyer.js";
 import { zonedIso } from "./tz.js";
+import { dropCoveredBios } from "./bio.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 
@@ -210,7 +211,10 @@ export async function finalize(candidates, { now, geocoder, fetcher = null, live
   if (!dry) geocoder.save();
   const held = dropSuperseded(readEvents(), final);
   const gone = endedOccurrences(held, readSeries(), now);
-  const existing = gone.size ? held.filter((e) => !gone.has(e.id)) : held;
+  // A day a bio named (ingest/lib/bio.js) gives way to a post or page of the same account that names it, whichever was read first.
+  const kept = gone.size ? held.filter((e) => !gone.has(e.id)) : held;
+  const existing = dropCoveredBios(kept, final);
+  final.splice(0, final.length, ...dropCoveredBios(final, [...final, ...kept]));
   let decay = {};
   try { decay = JSON.parse(fs.readFileSync("data/decay.json", "utf8")); } catch { /* first run */ }
   const merged = mergeEvents(existing, final, { now, liveSourceIds, decay, sourceIds });

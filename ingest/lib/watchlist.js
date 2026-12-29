@@ -55,11 +55,20 @@ export const isActive = (acc, now = new Date()) => acc.status === "watching" && 
   (!!acc.next_event && acc.next_event >= new Date(now).toISOString().slice(0, 10)) ||
   (!!acc.last_post_with_popup && new Date(now) - Date.parse(acc.last_post_with_popup) <= RECENT_HIT_DAYS * DAY));
 
+// A matcha brand whose own name or bio says it does pop-ups (2026-12-29). Many post their dates only as a picture ("January schedule"), which
+// the light read does not carry, so they never became active and were read every three to seven days: 110 of them that day, 45 weekly. They get
+// the full read once a day, out of calls the hourly runs were leaving unspent (13 to 81 of about 111). Shops and hosts have their own rules.
+const POPUP_BRAND_MATCHA = /matcha|hojicha/i;
+const POPUP_BRAND_WORDS = /pop[\s-]?ups?|\bcart\b|\bmobile\b|\bschedule\b|farmers? market|\b(?:find|catch) us\b/i;
+export const isPopupBrand = (acc) => acc.role !== HOST && !isShopCandidate(acc) && ["watching", "candidate", "quiet"].includes(acc.status)
+  && POPUP_BRAND_MATCHA.test([acc.handle, acc.name, acc.bio].join(" ")) && POPUP_BRAND_WORDS.test([acc.name, acc.bio].join(" "));
+
 // 24h for watching with a hit in the last 30 days or an upcoming event on the map, 72h for watching with neither (and candidates), 168h for
 // quiet. The priority fast lane (acc.priority, set by markPriority: the Triangle or a top-25 metro): a watching account is read every 24h, and
 // every 12h while it is active.
 export function cadenceFor(acc, now = new Date()) {
   if (acc.status === "quiet" && isShopCandidate(acc) && !(acc.hits > 0)) return QUIET_SHOP_HOURS;
+  if (isPopupBrand(acc)) return acc.priority && isActive(acc, now) ? PRIORITY_ACTIVE_HOURS : 24;
   if (acc.status === "quiet" || acc.status === UNREADABLE || isStaleCandidate(acc)) return 168;
   if (acc.status === "watching" && acc.priority) return isActive(acc, now) ? PRIORITY_ACTIVE_HOURS : 24;
   if (isActive(acc, now)) return 24;
@@ -84,7 +93,7 @@ export function hostFull(acc, mode = hostFullMode()) {
   if (acc.role !== HOST || acc.status !== "watching" || mode === "off") return false;
   return mode === "all" || acc.priority === "triangle" || (mode === "priority" && !!acc.priority);
 }
-export const graphHeavy = (acc, now = new Date(), mode = hostFullMode()) => (acc.role === HOST ? hostFull(acc, mode) : isActive(acc, now));
+export const graphHeavy = (acc, now = new Date(), mode = hostFullMode()) => (acc.role === HOST ? hostFull(acc, mode) : isActive(acc, now) || isPopupBrand(acc));
 
 // ---- the priority fast lane (capture lane, 2026-12-01) -------------------------------------------------------------------------------------
 // Steven, 2026-12-01: catch more pop-ups every day in the major cities and the Triangle. The priority set is every account whose city and state

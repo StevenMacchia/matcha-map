@@ -288,3 +288,9 @@ Feeds that answered but printed no dated pop-up line and fewer than two matcha s
 - WI: isthmus.com, kenosha.com, kfiz.com, madison365.com, milwaukeemag.com, milwaukeerecord.com, mkewithkids.com, onmilwaukee.com, oshkoshherald.com, racinecountyeye.com, seehafernews.com, shepherdexpress.com, urbanmilwaukee.com, visiteauclaire.com, weau.com, wizmnews.com
 - WV: dominionpost.com, newsandsentinel.com, theintelligencer.net, wboy.com, weelunk.com, weirtondailytimes.com, wowktv.com, wsaz.com, wtap.com, wvgazettemail.com, wvliving.com
 - WY: capcity.news, county17.com, oilcity.news, sweetwaternow.com, thesheridanpress.com, wyomingnews.com
+
+## Brand bios and picture-only brands (2026-12-29)
+
+- `ingest/lib/bio.js` reads the dates a matcha brand prints in its Instagram bio. The biography already comes with every Graph read, so it costs no call. Explicit dates only, up to 75 days ahead, with a place on the line; closures, sold-out days, launches, weekdays and ranges are skipped. A proven post for the same account and day replaces the bio row. Dry run over the bios on file that day: 13 dated pop-ups: 9 on no list we had, 1 that confirmed a row held as unconfirmed, 3 already on file.
+- 110 matcha brands whose name or bio says "pop-up", "cart", "mobile" or "schedule" were on the light read (no pictures) every three or seven days, so a brand that posts its dates as a picture never became active. `isPopupBrand` (`ingest/lib/watchlist.js`) gives them the full read once a day.
+- Still lost: month and week schedules posted as a picture, which Tesseract garbles (@matcheebar, @prosperitea.sd, @thaiyo.cafe).
