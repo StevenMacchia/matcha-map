@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- ref-city, city feature: Phoenix and the towns round it. Facts: data/shops.json on 2026-12-30, the rows inside this map view (Phoenix, Tempe, Scottsdale, Mesa, Chandler, Gilbert): 42 rows, 39 places once Matcha Magic and one Paris
+     Baguette (each in twice) are counted once and Matcha Grove, Gilbert is left out (its website now belongs to someone else, so it could not be confirmed). 4 of the 39 are matcha shops: Matcha Darlin', Matcha Magic and Matcha Cafe Maiko
+     in Tempe, Gozen Kamicha in Chandler. Not featured before.
+     Pick: ref-city is the only city composition the last fifteen posts had not used.
+     Image: a real crop of matchamap.app at 33.45,-111.95 z10.8 taken today (assets/map-phoenix.png, 1080x1350), full bleed, pins not recoloured; a Cream wash at the bottom edge. Mattie excited in the signature.
+     Words: 3 (Phoenix, Matcha Map); the counts are data. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 960px; width: 1080px; height: 390px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.9) 30%, rgba(251,245,233,.97) 100%); }
+  .city { left: 58px; top: 996px; font-size: 220px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .count { left: 72px; top: 1262px; color: var(--matcha); white-space: nowrap; font-stretch: 88%; }
+  .sig { right: 72px; top: 1248px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-phoenix.png" alt="">
+  <div class="wash"></div>
+  <p class="disp it city" data-blk>Phoenix</p>
+  <p class="label count" data-blk>39 places · 4 matcha shops</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-excited" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
