@@ -636,7 +636,7 @@
 
   function pinLabel(it) {
     if (it.kind === "e" && it.approx) return approxLabel(it.data);
-    if (it.kind === "e" && it.data.kind === "class" && !it.approx) return it.data.brand + ", class, " + (it.now ? "happening now" : "today, " + whenText(it.data));
+    if (it.kind === "e" && it.data.kind === "class" && !it.approx) return it.data.brand + ", class, " + (it.now ? "happening now" : (isToday(it.data) ? "today, " : "") + whenText(it.data));
     if (it.kind === "e" && !it.past && isToday(it.data) && !it.now) return it.data.brand + ", today, " + whenText(it.data);
     if (it.kind === "s") return it.data.name + (it.serves ? ", matcha on the menu" : ", shop") + (it.data.city ? ", " + it.data.city : "");
     return it.kind === "e" ? it.data.brand + ", " + whenText(it.data) + (it.now ? ", happening now" : "") : it.data.brand + ", " + it.data.home_city + ", brand";
@@ -3324,12 +3324,12 @@
       var g = new Date(data.generated);
       $("updated").textContent = "Last updated " + MONTHS[g.getMonth()] + " " + g.getDate() + ", " + g.getFullYear() + ".";
     }
-    // A class (data/KINDS.md) is on the map only on its own day, by the visitor's clock now (site/classday.js; the data file is
-    // cached up to 600 s, so the page decides, not the generator). A page left open past midnight picks it up on its next load.
+    // A class (data/KINDS.md) is on the map from the day it is found until it is over (owner, 2026-12-30), by the visitor's clock
+    // now (site/classday.js; the data file is cached up to 600 s, so the page decides, not the generator).
     // The pins are validated-only (owner, 2026-12-03): events-slim.json holds only validated events, but the full events.json (the
     // fallback when the slim file fails) carries the unvalidated ones the pages list, marked validated: false. Those never pin.
     var CD = window.MatchaClassDay;
-    state.events = (data.events || []).filter(function (e) { return e.validated !== false && e.lat != null && e.lng != null && (CD ? CD.shown(e) : e.kind !== "class"); }).map(function (e) {
+    state.events = (data.events || []).filter(function (e) { return e.validated !== false && e.lat != null && e.lng != null && (CD ? CD.onMap(e) : e.kind !== "class"); }).map(function (e) {
       e.status = liveStatus(e);
       var it = { kind: "e", key: "e:" + e.id, ll: [e.lat, e.lng], data: e, past: e.status === "past", name: e.brand, approx: isApprox(e) };
       items[it.key] = it;

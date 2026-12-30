@@ -1,9 +1,9 @@
 // Classes on their day (Steven, 2026-12-02: "they can be temporary counts because some pop-ups are in class, but it should have a
 // different icon like a ticket and only appear when the class date is"). An event of kind "class" (data/KINDS.md: a ticketed class,
 // workshop, tasting, fitness session or social event) is shown from local midnight of its own day, in the event's own zone, until its
-// end, or until the end of that day when it has none. One rule for the map (app.js applies it with the visitor's clock when the data
-// loads: the slim file is cached up to 600 s, so the page decides, not the generator) and for every generator in node
-// (ingest/lib/classday.js imports this file). Pure functions, no network.
+// end, or until the end of that day when it has none. That is the rule of every generator in node (ingest/lib/classday.js
+// imports this file). The map also shows a class ahead of its day since 2026-12-30 (onMap; app.js applies it with the visitor's clock when
+// the data loads: the slim file is cached up to 600 s, so the page decides, not the generator). Pure functions, no network.
 (function (root) {
   "use strict";
   var KIND = "class";
@@ -49,8 +49,16 @@
     if (isFinite(end) && !(isFinite(from) && end <= from)) return t < end; // an end at or before the start says nothing
     return !over && today <= day;
   }
+  // Is this class still to come, before its own day? (Not on now, and it has not started.)
+  function ahead(e, now) {
+    var t = now == null ? Date.now() : +new Date(now), from = Date.parse(e && e.start);
+    return isClass(e) && isFinite(t) && isFinite(from) && t < from && !visible(e, now);
+  }
+  // The map's own rule (owner, 2026-12-30: "Show them ahead of time"): a class from the day it is found until it is over. The pages,
+  // listings and feeds stay on shown().
+  function onMap(e, now) { return shown(e, now) || ahead(e, now); }
   // Everything but a class not on its day.
   function shown(e, now) { return !isClass(e) || visible(e, now); }
 
-  root.MatchaClassDay = { KIND: KIND, OPENS_DAYS_BEFORE: OPENS_DAYS_BEFORE, isClass: isClass, visible: visible, shown: shown, localDay: localDay };
+  root.MatchaClassDay = { KIND: KIND, OPENS_DAYS_BEFORE: OPENS_DAYS_BEFORE, isClass: isClass, visible: visible, shown: shown, ahead: ahead, onMap: onMap, localDay: localDay };
 })(typeof window !== "undefined" ? window : globalThis);
