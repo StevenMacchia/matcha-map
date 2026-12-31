@@ -8,25 +8,25 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:1ea4f57c7728@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T054902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T190000Z
 DTEND:20270101T220000Z
 SUMMARY:New Year’s Mini Food Fest
 LOCATION:San Francisco\, CA
-DESCRIPTION:New Year’s Mini Food Fest is presented by MO IKKAI and caffei
- ne depot at Plant by Post. The lineup includes caffeine depot\, \, fan hou
- se and Kushi & Coal.\nMenu: mochi\, yakitori\nDetails not confirmed yet. C
- heck the brand's post before you go.\nMore: https://matchamap.app/e/1ea4f5
- 7c7728/
+DESCRIPTION:New Year’s Mini Food Fest is presented by mō ikkai and caffe
+ ine depot at Plant by Post. Featuring indoor dining and a lineup including
+  caffeine depot\, Churochi\, Fan House\, and Kushi & Coal.\nMenu: mochi\, 
+ yakitori\, hojicha\nDetails not confirmed yet. Check the brand's post befo
+ re you go.\nMore: https://matchamap.app/e/1ea4f57c7728/
 URL:https://matchamap.app/e/1ea4f57c7728/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:eba9b7a8b9dc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T224902Z
 DTSTART:20270109T180000Z
 DTEND:20270109T200000Z
 SUMMARY:Plantd Space pop-up at Four Embarcadero Center
@@ -35,6 +35,21 @@ DESCRIPTION:Plant'd in 2027...\nDetails not confirmed yet. Check the brand'
  s post before you go.\nMore: https://matchamap.app/e/eba9b7a8b9dc/
 URL:https://matchamap.app/e/eba9b7a8b9dc/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:d2224d975583@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T114530Z
+DTSTART:20270124T190000Z
+DTEND:20270124T220000Z
+SUMMARY:Manifest 2027 in Full Color: Vision Boards + Aura Pics + Matcha
+LOCATION:1 Hotel San Francisco\, 8 Mission Street\, San Francisco\, CA
+DESCRIPTION:Manifest 2027 in Full Color: Vision Boards + Aura Pics + Matcha
+ .\nMore: https://matchamap.app/e/d2224d975583/
+URL:https://matchamap.app/e/d2224d975583/
+GEO:37.793681;-122.393215
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

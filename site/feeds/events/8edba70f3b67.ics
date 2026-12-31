@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mochis Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8edba70f3b67@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270116T190000Z
+DTEND:20270117T000000Z
+SUMMARY:Mochis Matcha pop-up
+LOCATION:Thaiyo & Friends Matcha Market\, 8655 Production Ave\, San Diego\,
+  CA
+DESCRIPTION:Catch us every Thursday-Sunday at shine__naturalmarket Thursday
+  + Friday 9am-1pm\, Saturday + Sunday 10am-2pm.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/8ed
+ ba70f3b67/
+URL:https://matchamap.app/e/8edba70f3b67/
+GEO:32.882253;-117.165768
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

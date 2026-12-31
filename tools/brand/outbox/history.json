@@ -1144,5 +1144,114 @@
         "washi"
       ]
     }
+  },
+  "2026-12-30": {
+    "brands": [
+      "cafemia.bk",
+      "jonescocoffee",
+      "numumatcha",
+      "plenteamatcha",
+      "ryorilab.tx"
+    ],
+    "shops": [
+      "brand:web-ryori-lab-tx-houston-11700-westheimer-rd-e-9c1075",
+      "brand:web-cafe-mia-ny-brooklyn-1128-broadway-8cbd0a"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-cafe-mia-ny-brooklyn-1128-broadway-8cbd0a",
+      "metro": "NY/brooklyn",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "washi"
+      ],
+      "story": [
+        "sticker",
+        "garden"
+      ]
+    }
+  },
+  "2026-12-31": {
+    "brands": [
+      "dewcaffeinecart",
+      "finewithus",
+      "isshikimatcha",
+      "matchahouse.nyc",
+      "mellobunbakery",
+      "minimomatcha",
+      "moment.of.tea",
+      "taitealincoln",
+      "tenzomatcha",
+      "themossgreen"
+    ],
+    "shops": [
+      "brand:web-fine-company-nv-las-vegas-10970-rosemary-park-c51445",
+      "brand:web-tai-tea-near-disney-ca-anaheim-874-w-lincoln-a-d7540c"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-tai-tea-near-disney-ca-anaheim-874-w-lincoln-a-d7540c",
+      "metro": "CA/anaheim",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "pastel",
+        "editorial"
+      ],
+      "story": [
+        "comic",
+        "diner"
+      ]
+    }
+  },
+  "2027-01-01": {
+    "brands": [
+      "caffeine.depot",
+      "celeste.matcha.haven",
+      "joon.miami",
+      "kyrumatcha",
+      "matcha.amor.ct",
+      "momnemcoffee",
+      "pandazbobasprings",
+      "thematchafest"
+    ],
+    "shops": [
+      "brand:web-pandaz-boba-tea-co-colorado-springs-1835-briar-59c2d0",
+      "brand:web-mom-n-em-coffee-wine-oh-cincinnati-3128-colera-6625c1"
+    ],
+    "regions": {
+      "triangle": {
+        "feed": 0,
+        "story": 0
+      }
+    },
+    "feat": {
+      "shop": "brand:web-mom-n-em-coffee-wine-oh-cincinnati-3128-colera-6625c1",
+      "metro": "OH/cincinnati",
+      "city": null
+    },
+    "styles": {
+      "feed": [
+        "garden",
+        "frost"
+      ],
+      "story": [
+        "washi",
+        "sticker"
+      ]
+    }
   }
 }

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"admaritea","upcoming":[],"drinks":[{"slug":"ceremony-matcha","name":"Ceremony Matcha","art":"/art/drinks/ceremony-matcha.svg"}],"price":null,"story":"Sharing Modern Tea Culture Since 2007 Founded by @adrienneaetkin"});
+mmBrandExtra({"v":1,"brand":"admaritea","upcoming":[],"drinks":[],"price":null,"story":"Sharing Modern Tea Culture Since 2007 Founded by @adrienneaetkin"});

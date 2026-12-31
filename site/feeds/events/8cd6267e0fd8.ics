@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dallasfortworth pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8cd6267e0fd8@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dallasfortworth matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:oat milk will be available starting THIS SATURDAY!!! you asked\
+ , we listened we’ll be using minorfigures organic oat starting this week
+ end\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/8cd6267e0fd8/
+URL:https://matchamap.app/e/8cd6267e0fd8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

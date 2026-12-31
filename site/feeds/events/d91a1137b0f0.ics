@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Proper Shot Coffee pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d91a1137b0f0@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T114558Z
+DTSTART:20270107T230000Z
+DTEND:20270108T030000Z
+SUMMARY:Proper Shot Coffee at Sunset Market at Midtown Tampa
+LOCATION:Sunset Market at Midtown Tampa\, 3650 Midtown Dr\, Tampa\, FL
+DESCRIPTION:Proper Shot Coffee at Sunset Market at Midtown Tampa. Sunset Ma
+ rket at Midtown Tampa Thursday\, Jan 7 · 6 p.m. – 10 p.m.\nMore: https:
+ //matchamap.app/e/d91a1137b0f0/
+URL:https://matchamap.app/e/d91a1137b0f0/
+GEO:27.952925;-82.502916
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

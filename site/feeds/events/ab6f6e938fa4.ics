@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Fest pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ab6f6e938fa4@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Matcha Fest pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:2027 hasn't even started\, and we've already got plans for you\
+ , Orlando.\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/ab6f6e938fa4/
+URL:https://matchamap.app/e/ab6f6e938fa4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

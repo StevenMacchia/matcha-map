@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Magnaye pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:eee64defa0b7@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270110T180000Z
+DTEND:20270110T210000Z
+SUMMARY:Winter Mornings: Matcha y Miel
+LOCATION:AYI South Park\, 2234 30th St\, San Diego\, CA
+DESCRIPTION:Winter Mornings is a Sunday series at AYI South Park\, hosted b
+ y Magnaye with AYI\, featuring specialty coffee and pastries. The featured
+  pastry chef for this session is Matcha y Miel.\nMenu: pastry\nLikely\, no
+ t fully confirmed.\nMore: https://matchamap.app/e/eee64defa0b7/
+URL:https://matchamap.app/e/eee64defa0b7/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

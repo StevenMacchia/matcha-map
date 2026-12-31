@@ -1,0 +1,37 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Fort Lauderdale\, FL
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:1b2c5353277f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Alma Matcha pop-up
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:Guess who’s back\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/1b2c5353277f/
+URL:https://matchamap.app/e/1b2c5353277f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:1aa6842c7772@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Alma Matcha pop-up
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:Guess who’s back\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/1aa6842c7772/
+URL:https://matchamap.app/e/1aa6842c7772/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
