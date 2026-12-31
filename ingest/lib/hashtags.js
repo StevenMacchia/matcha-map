@@ -24,7 +24,7 @@ import { hasPopupIntent, hasEventIntent } from "./write.js";
 import { parseAddress, refDate } from "./extract.js";
 import { STATES } from "./tz.js";
 import { TEXT_CITY_STATE } from "./sites/common.js";
-import { loadCities, findCity, EXTRA_CITIES } from "./cities.js";
+import { loadCities, findCity, EXTRA_CITIES, loadTowns, townByName } from "./cities.js";
 import { prettyHandle } from "./names.js";
 import { slug, loadHosts, popupFind, brandsNamed } from "./watchlist.js";
 import { warn, info } from "./log.js";
@@ -267,6 +267,7 @@ const byName = () => {
     for (const k of keys) if (k && !cityMap.has(k)) cityMap.set(k, c.name);
   }
   for (const c of EXTRA_CITIES) cityMap.set(letters(c.name), c.name);
+  for (const t of loadTowns()) if (townByName(t) && !cityMap.has(letters(t.name))) cityMap.set(letters(t.name), t.name); // #encinitas, #santamonica
   return cityMap;
 };
 const cityHit = (name, st) => { const c = findCity(name, st); return c ? { city: c.state === "DC" ? "Washington DC" : c.name, state: c.state } : null; };
@@ -640,7 +641,8 @@ const EXTRA_CITIES_TEXT = {
   Madison: "WI", Albuquerque: "NM", Gallup: "NM", "Fort Lauderdale": "FL", "St. Petersburg": "FL", Berkeley: "CA", "Palo Alto": "CA", "Santa Barbara": "CA", Cincinnati: "OH",
 };
 const ALIASES = { NYC: ["New York", "NY"], "New York City": ["New York", "NY"], "Bay Area": ["San Francisco", "CA"], DC: ["Washington DC", "DC"], ATL: ["Atlanta", "GA"], Philly: ["Philadelphia", "PA"], Vegas: ["Las Vegas", "NV"] };
-const CITIES = new Map([...Object.entries(TEXT_CITY_STATE), ...Object.entries(EXTRA_CITIES_TEXT)].map(([c, s]) => [c, [c, s]]).concat(Object.entries(ALIASES)));
+const TOWN_TEXT = loadTowns().filter((t) => townByName(t) && findCity(t.name)?.state === t.state).map((t) => [t.name, t.state]);
+const CITIES = new Map([...TOWN_TEXT, ...Object.entries(TEXT_CITY_STATE), ...Object.entries(EXTRA_CITIES_TEXT)].map(([c, s]) => [c, [c, s]]).concat(Object.entries(ALIASES)));
 const CITY_RE = new RegExp(`(?<![\\w#@])(${[...CITIES.keys()].sort((a, b) => b.length - a.length).map((c) => c.replace(/[.]/g, "\\.")).join("|")})(?![\\w])`);
 const CITY_ST = new RegExp(`\\b([A-Z][A-Za-z.'-]+(?:\\s[A-Z][A-Za-z.'-]+){0,2}),\\s*(${STATES.join("|")})\\b`);
 
