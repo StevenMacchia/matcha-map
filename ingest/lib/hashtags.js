@@ -646,11 +646,16 @@ const CITIES = new Map([...TOWN_TEXT, ...Object.entries(TEXT_CITY_STATE), ...Obj
 const CITY_RE = new RegExp(`(?<![\\w#@])(${[...CITIES.keys()].sort((a, b) => b.length - a.length).map((c) => c.replace(/[.]/g, "\\.")).join("|")})(?![\\w])`);
 const CITY_ST = new RegExp(`\\b([A-Z][A-Za-z.'-]+(?:\\s[A-Z][A-Za-z.'-]+){0,2}),\\s*(${STATES.join("|")})\\b`);
 
+// The town of a "City, ST" match, without the end of the line before it: "First Floor / Easthampton, MA" was the town "First Floor Easthampton",
+// which no map has, and five dates had no pin (2026-12-31). A name the city lists know is kept whole.
+const LINE_END = /^\S+(?:\s\S+)?\s(?:Floor|Level|Suite|Building|Market|Mall|Plaza|Center|Centre|Hall|Cafe|Studios?|Street|Avenue)\s(?=[A-Z])|^(?:Floor|Level|Suite|Building|Market|Mall|Plaza|Center|Centre|Hall|Cafe|Studios?|Street|Avenue)\s(?=[A-Z])/;
+export const townOf = (name, st) => (findCity(name, st) ? name : String(name).replace(LINE_END, "") || name);
+
 // A home city from an account's biography: "City, ST", a city we know, or a place hashtag.
 export function homeFromText(text) {
   const t = String(text || "").replace(/\s+/g, " ");
   const cs = CITY_ST.exec(t);
-  if (cs && findCity(cs[1], cs[2])) return { city: cs[1], state: cs[2] };
+  if (cs && findCity(townOf(cs[1], cs[2]), cs[2])) return { city: townOf(cs[1], cs[2]), state: cs[2] };
   const c = CITY_RE.exec(t);
   if (c) { const [city, state] = CITIES.get(c[1]); return { city, state }; }
   for (const m of t.matchAll(/#([A-Za-z]{2,40})/g)) { const p = placeOfTag(m[1]); if (p?.kind === "city") return { city: p.city, state: p.state }; }
@@ -684,7 +689,7 @@ export function usPlace(caption, tag = "", home = null, hosts = [], shops = null
   // A known host beats a bare city word: "@transfercofoodhall" had no place before 2026-11-29, and "Durham Central Park" gave only Durham.
   const h = hostIn(text, hosts);
   if (h && (!cs || cs[2] === h.state)) return { city: h.city, state: h.state, address: h.address || a?.address || "", ...(h.address ? { venue: h.name } : {}), from: "host", host: h };
-  if (cs) return withShop(text, shops, { city: cs[1], state: cs[2], address: a?.address || "", from: "city-state" });
+  if (cs) return withShop(text, shops, { city: townOf(cs[1], cs[2]), state: cs[2], address: a?.address || "", from: "city-state" });
   const c = CITY_RE.exec(text);
   if (c) { const [city, state] = CITIES.get(c[1]); return withShop(text, shops, { city, state, address: a?.address || "", from: "city" }); }
   const tags = [...text.matchAll(/#([A-Za-z]{2,40})(?![A-Za-z0-9_])/g)].map((m) => m[1]).concat(tag ? [String(tag)] : []).map(placeOfTag).filter(Boolean);

@@ -76,6 +76,10 @@ The other 25 metros are the largest US metropolitan areas by the Census 2023 est
 
 `node ingest/roster.js --rotation [YYYY-MM-DD]` prints the day's five metros. The day number is the count of days since 1970-01-01, modulo 5.
 
+### Finding brands we do not know yet
+
+A web search limited to one site gives brand handles without opening Instagram: search "<city> matcha pop-up", "<city> matcha cart" or "<city> matcha farmers market" with the results limited to `instagram.com`. Only the handle in the result's address is used; the page is never opened, and a date in the result text is a lead, not a proof. On 2026-12-31, 63 such searches gave about 156 handles that were not on the watch list. Rotate the wording and the smaller cities, because a repeated search mostly returns the same accounts.
+
 ## Lifecycle
 
 **How an account enters.** Every `--seed`, `--plan`, `--check` and `--apply` first syncs the roster from these sources, so the roster grows with them. Nothing is ever removed.

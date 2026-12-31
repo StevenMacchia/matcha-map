@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { findCity, loadCities, loadTowns } from "../ingest/lib/cities.js";
-import { homeFromText, placeOfTag } from "../ingest/lib/hashtags.js";
+import { homeFromText, placeOfTag, townOf, usPlace } from "../ingest/lib/hashtags.js";
 import { townsFrom } from "../tools/gen-towns.js";
 const at = (c) => (c ? `${c.name || c.city}, ${c.state}` : null);
 test("a town the city list leaves out is known by name and state, with a point and a time zone", () => {
@@ -26,4 +26,8 @@ test("gen-towns: only US rows with a point, never a Yelp row or a listed city", 
   const p = { state: "CA", lat: 34, lng: -118 };
   assert.deepEqual(townsFrom({ shops: [{ city: "Brea", ...p }, { city: "Los Angeles", ...p }, { city: "Tustin", ...p, source: "yelp" }, { city: "First Floor Brea", ...p }], events: [{ city: "Brea", ...p }, { city: "Ojai", ...p, approx: true }] }).map((t) => `${t.name} ${t.n}`), ["Brea 2"]);
   assert.ok(loadTowns().length > 500);
+});
+test("the line above a town is not part of its name", () => {
+  assert.equal(at(usPlace("Matcha pop-up at Eastworks\nFirst Floor\nEasthampton, MA")), "Easthampton, MA");
+  for (const [n, st] of [["Port St Lucie", "FL"], ["West Columbia", "SC"], ["Overland Park", "KS"], ["Newton Center", "MA"], ["Santa Monica", "CA"]]) assert.equal(townOf(n, st), n);
 });
