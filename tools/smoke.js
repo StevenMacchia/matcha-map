@@ -263,4 +263,11 @@ console.log(bad.length ? `\nsmoke: ${bad.length} of ${results.length} checks fai
 console.log(gate ? `card gate: ${gate.cases - gate.failed} of ${gate.cases} cases passed${gate.failed ? " (screens in qa/cards/2026-11-23/fail/)" : ""}` : "card gate: did not run");
 console.log("shop gate (reduced): " + (shopGate || "did not run"));
 console.log(mapGate ? `map gate (reduced): ${mapGate.cases - mapGate.failed} of ${mapGate.cases} cases passed${mapGate.failed ? " (screens in qa/brands/2026-11-23/map-fail/)" : ""}` : "map gate: did not run");
-process.exit(bad.length || !gate || gate.failed || shopGate !== "passed" || !mapGate || mapGate.failed ? 1 : 0);
+const why = [];
+if (bad.length) why.push(`${bad.length} page checks (${bad[0].url} @${bad[0].w})`);
+if (!gate) why.push("card gate did not run"); else if (gate.failed) why.push(`card gate ${gate.failed} of ${gate.cases} (${[...new Set(gate.rows.filter((r) => r.fails.length).map((r) => r.fixture))].join(", ")})`);
+if (shopGate !== "passed") why.push(`shop gate ${shopGate || "did not run"}`);
+if (!mapGate) why.push("map gate did not run"); else if (mapGate.failed) why.push(`map gate ${mapGate.failed} of ${mapGate.cases}`);
+// last line on purpose: the daily run's report and issue quote only the last line of a failed step
+if (why.length) console.log(`smoke FAILED: ${why.join("; ")}`);
+process.exit(why.length ? 1 : 0);
