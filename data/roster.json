@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2026-12-29T11:50:46.250Z",
+ "updated": "2026-12-31T23:16:05.710Z",
  "accounts": [
   {
    "handle": "_b",
@@ -2884,20 +2884,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-29",
    "found_from": "https://www.zola.com/wedding-vendors/wedding-bar-services/agape-coffee-co-dmv",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links the account. Matcha on the menu; private events, no public dates found.",
    "lat": 39.1486,
    "lng": -77.1951,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://www.zola.com/wedding-vendors/wedding-bar-services/agape-coffee-co-dmv: \"I’m Maria, founder of Agape Coffee Co., a mobile coffee cart serving weddings and celebrations throughout DC, MD & Va.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.zola.com/wedding-vendors/wedding-bar-services/agape-coffee-co-dmv: \"I’m Maria, founder of Agape Coffee Co., a mobile coffee cart serving weddings and celebrations throughout DC, MD & Va.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "agendamatcha",
@@ -21430,6 +21438,35 @@
    "lng": -121.8146
   },
   {
+   "handle": "cafe.naki",
+   "name": "cafe.naki",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2026-12-29",
+   "found_from": "https://luma.com/pjazr0fr",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "cafe1023",
    "name": "cafe1023",
    "kind": "brand",
@@ -21838,20 +21875,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-29",
    "found_from": "https://whatnow.com/las-vegas/restaurants/cafe-calavera-lv-to-pop-up-throughout-the-valley/",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The article links the account. Coffee trailer with a matcha menu; no schedule page found.",
    "lat": 36.009,
    "lng": -115.0268,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://whatnow.com/las-vegas/restaurants/cafe-calavera-lv-to-pop-up-throughout-the-valley/: \"The mobile cafe is slated to pop up throughout Nevada, primarily in Henderson, but is also available for private events.\""
+   "checked_note": "sweep --apply: quoted proof on https://whatnow.com/las-vegas/restaurants/cafe-calavera-lv-to-pop-up-throughout-the-valley/: \"The mobile cafe is slated to pop up throughout Nevada, primarily in Henderson, but is also available for private events.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "cafecart",
@@ -22375,7 +22420,7 @@
    "name": "cafefloress",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "other",
    "city": "Woodbridge",
    "state": "VA",
    "how_found": "hashtag",
@@ -23588,6 +23633,11 @@
      "url": "https://cafesorelle.co/pop-ups",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -23596,13 +23646,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Has a pop-up schedule page; it still shows August 8 on 2026-12-29.",
    "lat": 38.9042,
    "lng": -77.0165,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://cafesorelle.co/pop-ups: \"Catch the Cafe Sorelle matcha cart at one of our upcoming pop-ups. Follow @cafesorelleco for the latest announcements.\""
+   "checked_note": "sweep --apply: quoted proof on https://cafesorelle.co/pop-ups: \"Catch the Cafe Sorelle matcha cart at one of our upcoming pop-ups. Follow @cafesorelleco for the latest announcements.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "cafesorosoro",
@@ -47501,6 +47553,11 @@
      "url": "https://eatloco.org/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -47509,11 +47566,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The site links the account. Ashbrook, Brambleton, Reston and MetPark markets carry several matcha vendors (Soft Whisk, Cafe Flores, Kaphiy, Loomie, whisk'd) per Matcha Club DMV; no dated vendor list on the site.",
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://eatloco.org/: \"Ashburn, VA at Ashbrook Saturdays 9AM-1PM Open Year-round\""
+   "checked_note": "sweep --apply: quoted proof on https://eatloco.org/: \"Ashburn, VA at Ashbrook Saturdays 9AM-1PM Open Year-round\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "eatnettle",
@@ -63568,6 +63627,11 @@
      "url": "https://www.hautdmv.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -63576,13 +63640,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The site links this Instagram account. Home cafe in Petworth, preorder pickup; first drop Jan 15-17. The site says its own spot is the later plan.",
    "lat": 38.9042,
    "lng": -77.0165,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://www.hautdmv.com/: \"Fresh matcha, zero notes. Pull up to Petworth Jan 15–17, 11AM–2PM.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.hautdmv.com/: \"Fresh matcha, zero notes. Pull up to Petworth Jan 15–17, 11AM–2PM.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "havencafephl",
@@ -85412,6 +85478,11 @@
      "url": "https://loomiecoffee.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -85420,13 +85491,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The site links the account. Hand-whisked matcha bar; Matcha Club DMV's calendar lists its Reston Farmers Market stands through Nov 29. No public dates on its site.",
    "lat": 38.9042,
    "lng": -77.0165,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://loomiecoffee.com/pages/mobile-matcha-bar-dmv: \"Matcha Bar Catering in DC, VA & MD | Loomie Coffee\""
+   "checked_note": "sweep --apply: quoted proof on https://loomiecoffee.com/pages/mobile-matcha-bar-dmv: \"Matcha Bar Catering in DC, VA & MD | Loomie Coffee\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "loose",
@@ -87739,7 +87812,7 @@
    "name": "Mach’s Matcha",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "other",
    "city": "Derwood",
    "state": "MD",
    "how_found": "hashtag",
@@ -106332,6 +106405,11 @@
      "url": "https://www.mybigfinds.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -106340,13 +106418,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Shop that hosts matcha pop-ups; its home page has an Upcoming events block. The site links this account (the roster's my_big_finds is a guessed handle).",
    "lat": 39.1486,
    "lng": -77.1951,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://www.mybigfinds.com/: \"My Big Finds is so excited to welcome Soup’s Matcha House for a special matcha pop-up!\""
+   "checked_note": "sweep --apply: quoted proof on https://www.mybigfinds.com/: \"My Big Finds is so excited to welcome Soup’s Matcha House for a special matcha pop-up!\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "mydowntowncamden",
@@ -110718,20 +110798,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-29",
    "found_from": "https://www.zola.com/wedding-vendors/wedding-bar-services/notes-and-roast--2",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links the account. Mobile matcha and coffee bar; private events, no public dates found.",
    "lat": 33.7629,
    "lng": -84.4227,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://www.zola.com/wedding-vendors/wedding-bar-services/notes-and-roast--2: \"From premium espresso and matcha to mocktails, boba, fresh juices, and custom signature drinks, we offer something distinctive for every guest.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.zola.com/wedding-vendors/wedding-bar-services/notes-and-roast--2: \"From premium espresso and matcha to mocktails, boba, fresh juices, and custom signature drinks, we offer something distinctive for every guest.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "notescoffeehouse",
@@ -153145,20 +153233,28 @@
    "how_found": "sweep",
    "found_on": "2026-12-29",
    "found_from": "https://www.zola.com/wedding-vendors/wedding-bar-services/the-good-brew-cart",
-   "channels": {},
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
    "graph_readable": null,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "The vendor page links the account. Matcha on one package; private events, no public dates found.",
    "lat": 38.5677,
    "lng": -121.4682,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://www.zola.com/wedding-vendors/wedding-bar-services/the-good-brew-cart: \"The Good Brew is a mobile espresso bar for weddings, corporate events and private parties in Sacramento and across Northern California.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.zola.com/wedding-vendors/wedding-bar-services/the-good-brew-cart: \"The Good Brew is a mobile espresso bar for weddings, corporate events and private parties in Sacramento and across Northern California.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "thehalalfoodguru",
@@ -170364,6 +170460,11 @@
      "url": "https://marketspread.com/vendor/123372/zana-tea/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": null,
@@ -170372,13 +170473,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "ma.to and its own site link the account. Based in Fairfax per MarketSpread; Eastern Market and Burke Farmers Market stands through Nov 21, no 2027 dates printed on 2026-12-29.",
    "lat": 38.8532,
    "lng": -77.299,
    "checked_by_hand": "2026-12-29",
-   "checked_note": "sweep --apply: quoted proof on https://ma.to/venue/zanatea.us: \"Washington, DC-based pop-up tea haus for globally sourced loose-leaf teas, matcha and original tea drinks.\""
+   "checked_note": "sweep --apply: quoted proof on https://ma.to/venue/zanatea.us: \"Washington, DC-based pop-up tea haus for globally sourced loose-leaf teas, matcha and original tea drinks.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "zaproszenie",
@@ -170728,7 +170831,7 @@
   "unknown": {
    "unreadable": 1369,
    "dropped": 935,
-   "candidate": 444,
+   "candidate": 443,
    "active": 64
   },
   "philadelphia": {
@@ -170742,7 +170845,7 @@
    "active": 569,
    "unreadable": 51,
    "dropped": 19,
-   "candidate": 85
+   "candidate": 87
   },
   "new-york": {
    "quiet": 84,
