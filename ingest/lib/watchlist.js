@@ -311,7 +311,8 @@ export function recordCheck(acc, { now = new Date(), hitCount = 0, foundCount = 
     const since = Date.parse(acc.last_post_with_popup || acc.first_seen);
     if (acc.status === "watching" && n - since > QUIET_AFTER_DAYS * DAY) acc.status = "quiet";
     else if (acc.status === "candidate" && isShopCandidate(acc)) { if (acc.checks >= SHOP_QUIET_AFTER_READS) acc.status = "quiet"; } // a shop: quiet, never dropped
-    else if (acc.status === "candidate" && n - Date.parse(acc.first_seen) > DROP_CANDIDATE_DAYS * DAY) acc.status = "dropped";
+    // A brand whose own profile says matcha and pop-ups is never dropped for a quiet two months: it goes quiet and stays read.
+    else if (acc.status === "candidate" && n - Math.max(Date.parse(acc.first_seen), Date.parse(acc.graph_retried_at || "") || 0) > DROP_CANDIDATE_DAYS * DAY) acc.status = isPopupBrand(acc) ? "quiet" : "dropped";
   }
   acc.cadence_hours = cadenceFor(acc, n);
   return acc;
@@ -634,6 +635,46 @@ export function retryVouched(accounts, vouched, now = new Date()) {
     delete a.unreadable_prior; delete a.unreadable_at; delete a.graph_error; delete a.graph_error_at;
     a.graph_retried_at = new Date(now).toISOString();
     a.cadence_hours = cadenceFor(a, now);
+    out.push(a.handle);
+  }
+  return out;
+}
+
+// ---- spare reads (2026-12-31) ------------------------------------------------------------------------------------------------------------
+// Most hourly runs left 40 to 70 of their 84 Graph calls unspent, while a brand on a 72-hour or two-week cadence can announce a pop-up and hold
+// it between two reads. What the due accounts leave is spent, up to SPARE_CEILING calls a run in all, on two lists:
+//   retryUnreadable: "Invalid user id" is a personal account, and small brands switch to a business account as they grow. An unreadable account
+//     is asked again every UNREADABLE_RETRY_DAYS, matcha handles first. A second no puts it back for another month.
+//   spareOrder: accounts not due yet, by how long since their last read against how likely the next post is a pop-up.
+export const SPARE_CEILING = 70;
+export const UNREADABLE_RETRY_DAYS = 28;
+export const SPARE_MIN_HOURS = 20;
+export function retryUnreadable(accounts, now = new Date(), cap = 0) {
+  const at = (a) => Math.max(Date.parse(a.unreadable_at || "") || 0, Date.parse(a.graph_retried_at || "") || 0);
+  const pick = accounts.filter((a) => a.platform === "instagram" && a.status === UNREADABLE && !a.guess && new Date(now) - at(a) >= UNREADABLE_RETRY_DAYS * DAY)
+    .sort((a, b) => /matcha/i.test(b.handle) - /matcha/i.test(a.handle) || (b.hits > 0) - (a.hits > 0) || at(a) - at(b)).slice(0, Math.max(0, cap));
+  for (const a of pick) {
+    a.status = a.unreadable_prior || "candidate";
+    delete a.unreadable_prior; delete a.unreadable_at; delete a.graph_error; delete a.graph_error_at;
+    a.graph_retried_at = new Date(now).toISOString();
+  }
+  return pick;
+}
+const spareWeight = (a) => (isShopCandidate(a) && !(a.hits > 0) ? 8 : a.role === HOST ? 3 : a.status === "watching" || isPopupBrand(a) ? 1 : 2);
+export function spareOrder(accounts, now = new Date(), { skip = new Set() } = {}) {
+  const hours = (a) => (new Date(now) - Date.parse(a.graph_checked_at)) / HOUR;
+  return accounts.filter((a) => a.platform === "instagram" && !skip.has(a) && ["watching", "candidate", "quiet"].includes(a.status) && a.graph_checked_at && !graphSkipped(a, now) && hours(a) >= SPARE_MIN_HOURS)
+    .sort((a, b) => hours(b) / spareWeight(b) - hours(a) / spareWeight(a));
+}
+// Dropped accounts whose stored profile says matcha and pop-ups come back once. From 2026-11-26 to 11-29 our own id failed and "guessed handle,
+// Graph does not know it" was written on accounts Graph had already read (@happysipshtx, "Specialty Lattes & Matchas, Pop-Ups, Markets").
+export function reviveDropped(accounts, now = new Date()) {
+  const out = [];
+  for (const a of accounts) {
+    if (a.platform !== "instagram" || a.status !== "dropped" || a.revived_at || !a.bio || a.role === HOST || !isPopupBrand({ ...a, status: "candidate" })) continue;
+    a.status = "candidate"; a.revived_at = a.first_seen = new Date(now).toISOString();
+    delete a.dropped_at; delete a.guess; delete a.graph_error; delete a.graph_error_at; a.notes = "";
+    a.cadence_hours = cadenceFor(a, now); a.last_checked = null;
     out.push(a.handle);
   }
   return out;
