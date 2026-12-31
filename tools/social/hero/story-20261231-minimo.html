@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- s08 spine, open today: Minimo Matcha, 508 West Ave, Austin TX, Thursday 31 December 2026, 9am-3pm (data/events.json be5cb6037e3c, popup, confirmed, validated; the brand's own flyer: "dec 31 9 AM - 3PM", "508 West Ave Austin, TX",
+     "Save our holiday hours"). data/shops.json lists the same address as its shop, so the page says Open today and Holiday hours, not pop-up (as story-20261226-minimo). The flyer's New Year's Day line is hard to read in the row, so it is
+     left out. No drinks named. Handle minimomatcha from the row; no site of its own on file, so the name in type.
+     Image: Usucha page, the street set vertically in Matcha italic, a window of the real map crop assets/map-austin-minimo-1231.png (matchamap.app at 30.270096,-97.751134 z15.2, taken today). Mattie peeks over the map, so the signature
+     is the name alone. Headline words: 9; the rest is the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { height: 1920px; background: var(--usucha); }
+  .label { font-size: 40px; }
+  .spine { left: 40px; top: 262px; height: 1318px; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 208px; line-height: 1; white-space: nowrap; color: var(--matcha); text-align: right; }
+  .sig { left: 320px; top: 262px; color: var(--ink); }
+  .kicker { right: 72px; top: 266px; color: var(--hojicha); white-space: nowrap; }
+  .name { left: 310px; top: 340px; font-size: 200px; line-height: 0.9; white-space: nowrap; }
+  .sub { left: 320px; top: 724px; color: var(--matcha); white-space: nowrap; }
+  .mattie { left: 790px; top: 807px; width: 190px; height: 113px; }
+  .map { left: 320px; top: 920px; width: 688px; height: 266px; overflow: hidden; }
+  .map img { position: absolute; left: -196px; top: -827px; width: 1080px; height: 1920px; display: block; }
+  .day { left: 316px; top: 1208px; font-size: 64px; line-height: 1; white-space: nowrap; }
+  .time { left: 310px; top: 1272px; font-size: 164px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+  .addr { left: 320px; top: 1476px; font-size: 42px; line-height: 1.2; white-space: nowrap; }
+  .check { left: 320px; top: 1530px; color: var(--matcha); white-space: nowrap; font-stretch: 80%; letter-spacing: 0.04em; }
+</style></head>
+<body><div class="canvas">
+  <p class="disp it spine" data-blk>508 West Ave</p>
+  <div class="sig" data-blk><span>Matcha Map</span></div>
+  <p class="label kicker" data-blk>Open today</p>
+  <p class="disp it name" data-blk>Minimo<br>Matcha</p>
+  <p class="label sub" data-blk>Holiday hours</p>
+  <svg class="mattie" viewBox="0 0 64 38" data-blk><use href="#m-peek" width="64" height="38"/></svg>
+  <div class="map"><img src="assets/map-austin-minimo-1231.png" alt=""></div>
+  <p class="disp it day" data-blk>Thursday 31 December</p>
+  <p class="disp time" data-blk>9am–3pm</p>
+  <p class="body addr" data-blk>508 West Ave, Austin TX</p>
+  <p class="label check" data-blk>Check @minimomatcha first</p>
+</div></body></html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- d08, city feature: Seattle. The live map full bleed with a Cream wash down the left edge, the city word set vertically in it, label above, signature bottom left.
+     Map: assets/map-seattle-1231.png (matchamap.app at 47.622,-122.340 z13.2, taken today, app chrome hidden with build.mjs MAP_ONLY), nothing redrawn or recoloured; the wash is Cream.
+     Counts for the caption from data/shops.json today: 38 Seattle WA rows, 13 of them matcha shops (tier shop). Three to start (caption), all tier shop with their own sites and never featured: Matcha Magic, 1530 11th Ave; Mina's Matcha,
+     5200 Roosevelt Way NE Ste A; Junbi Matcha, 722 E Pike St Ste 110. Seattle's last city feature was 27 November, more than 30 days ago. A weekend roundup was the other Thursday choice, but almost every brand with a usable row this
+     weekend had a post in the last 60 days. All five city compositions were in the last fifteen posts; d08 is the one used longest ago (26 December).
+     Mattie base. Words on the image: 5 (City feature, Seattle, Matcha Map). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: 0; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 0; width: 600px; height: 1350px;
+          background: linear-gradient(to right, rgba(251,245,233,.96) 0%, rgba(251,245,233,.9) 50%, rgba(251,245,233,0) 100%); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); }
+  .city { left: 40px; top: 150px; font-size: 330px; line-height: 1; writing-mode: vertical-rl; white-space: nowrap; }
+  .sig { left: 72px; top: 1262px; color: var(--ink); }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-seattle-1231.png" alt="">
+  <div class="wash"></div>
+  <p class="label kicker" data-blk>City feature</p>
+  <p class="disp it city" data-blk>Seattle</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-base" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
