@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Schaumburg Explore & Connect pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:594d4a398c59@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270109T163000Z
+DTEND:20270109T183000Z
+SUMMARY:Matcha & Conversations at Sayfani
+LOCATION:Sayfani Coffee House\, 157 W Golf Rd\, Schaumburg\, IL
+DESCRIPTION:Join us for a relaxed Saturday morning over matcha\, coffee\, a
+ nd great conversations at Sayfani Coffee House in Schaumburg. Let's get to
+  know each other\, share a few laughs\, and make new friends.\nMore: https
+ ://matchamap.app/e/594d4a398c59/
+URL:https://matchamap.app/e/594d4a398c59/
+GEO:42.049057;-88.084257
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

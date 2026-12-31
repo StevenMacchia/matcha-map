@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"notchamatchaofficial","upcoming":[],"drinks":[],"price":null,"story":"Whisked with soul 🩷 🍑 GA based | 🍵 Pop-ups & sips 🌱Plant-based friendly & clean ingredients By: @queenvrly"});
+mmBrandExtra(null);

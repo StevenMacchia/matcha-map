@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kome Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d36962a9393e@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART:20270109T120000Z
+DTEND:20270109T140000Z
+SUMMARY:Kome Matcha pop-up
+LOCATION:25 Railroad Square Unit 202\, Haverhill\, MA
+DESCRIPTION:We are popping up with Pulse Haus studio in their Haverhill loc
+ ation! January 9th for their morning classes 7am-9am. We hope to see you t
+ here! Enjoy some movement and a post class matcha.\nLikely\, not fully con
+ firmed.\nMore: https://matchamap.app/e/d36962a9393e/
+URL:https://matchamap.app/e/d36962a9393e/
+GEO:42.773675;-71.085618
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

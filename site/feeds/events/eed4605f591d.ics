@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Market Studios pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:eed4605f591d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T024902Z
+DTSTART:20270116T200000Z
+DTEND:20270116T220000Z
+SUMMARY:Market Studios matcha pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Starting the year off right\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/eed4605f591d
+ /
+URL:https://matchamap.app/e/eed4605f591d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

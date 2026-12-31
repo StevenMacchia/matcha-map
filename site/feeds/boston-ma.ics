@@ -7,23 +7,39 @@ X-WR-CALNAME:Matcha Map: Boston\, MA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:49ceab88eacc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T074902Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Nicole pop-up
+UID:09b85a1f86a8@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T144902Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Medspa matcha pop-up at cosmeticsolutionsspa
 LOCATION:Boston\, MA
-DESCRIPTION:new vietnamese owned east village cafe!!\nMenu: latte\nDetails 
- not confirmed yet. Check the brand's post before you go.\nMore: https://ma
- tchamap.app/e/49ceab88eacc/
-URL:https://matchamap.app/e/49ceab88eacc/
+DESCRIPTION:The last appointment part ONE blowouts & matcha today and tomor
+ row to get ready for the new year (cafecíto for my coffee lovers)\nDetail
+ s not confirmed yet. Check the brand's post before you go.\nMore: https://
+ matchamap.app/e/09b85a1f86a8/
+URL:https://matchamap.app/e/09b85a1f86a8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:8b3e37e24ad6@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Caribe & Co. pop-up
+LOCATION:Boston\, MA
+DESCRIPTION:First restock of 2027 will be 1/1/27 10am EST\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/8b3e37e24ad6/
+URL:https://matchamap.app/e/8b3e37e24ad6/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:573f695bef70@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261210T094902Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118

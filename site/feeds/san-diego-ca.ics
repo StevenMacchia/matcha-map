@@ -7,8 +7,24 @@ X-WR-CALNAME:Matcha Map: San Diego\, CA
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:ad5c0bb8a1fd@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prosperitea pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Hope everyone had a great long holiday weekend full of good foo
+ d\, company & laughs!\nMenu: strawberry\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/ad5c0bb8a1f
+ d/
+URL:https://matchamap.app/e/ad5c0bb8a1fd/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:a523f9d9d77b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T054903Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
@@ -23,24 +39,92 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:207e30a0aae7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+UID:eee64defa0b7@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270110T180000Z
+DTEND:20270110T210000Z
+SUMMARY:Winter Mornings: Matcha y Miel
+LOCATION:AYI South Park\, 2234 30th St\, San Diego\, CA
+DESCRIPTION:Winter Mornings is a Sunday series at AYI South Park\, hosted b
+ y Magnaye with AYI\, featuring specialty coffee and pastries. The featured
+  pastry chef for this session is Matcha y Miel.\nMenu: pastry\nLikely\, no
+ t fully confirmed.\nMore: https://matchamap.app/e/eee64defa0b7/
+URL:https://matchamap.app/e/eee64defa0b7/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:f1d587c27a80@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270116T173000Z
-DTEND:20270116T193000Z
-SUMMARY:Shore & Sage Wellness Market
-LOCATION:Kyoto Coast Matcha\, 2360 India St\, San Diego\, CA
-DESCRIPTION:Shore & Sage Wellness Market at Kyoto Coast Matcha in San Diego
- \, Sat Jan 16. Free — set times\, lineup and venue info on DoSD.\nMore: 
- https://matchamap.app/e/207e30a0aae7/
-URL:https://matchamap.app/e/207e30a0aae7/
+DTEND:20270116T220000Z
+SUMMARY:Shore and Sage Wellness Market
+LOCATION:Kyoto Coast Matcha + Stroll\, 2360 India St\, San Diego\, CA
+DESCRIPTION:The first Shore and Sage Wellness Market of 2027 is a free comm
+ unity wellness market presented by Olivia Tokumbo Wellness at Kyoto Coast 
+ Matcha + Stroll in Little Italy.\nPrice: free\nMore: https://matchamap.app
+ /e/f1d587c27a80/
+URL:https://matchamap.app/e/f1d587c27a80/
 GEO:32.729086;-117.170919
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:8edba70f3b67@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270116T190000Z
+DTEND:20270117T000000Z
+SUMMARY:Mochis Matcha pop-up
+LOCATION:Thaiyo & Friends Matcha Market\, 8655 Production Ave\, San Diego\,
+  CA
+DESCRIPTION:Catch us every Thursday-Sunday at shine__naturalmarket Thursday
+  + Friday 9am-1pm\, Saturday + Sunday 10am-2pm.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/8ed
+ ba70f3b67/
+URL:https://matchamap.app/e/8edba70f3b67/
+GEO:32.882253;-117.165768
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:eed4605f591d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T024902Z
+DTSTART:20270116T200000Z
+DTEND:20270116T220000Z
+SUMMARY:Market Studios matcha pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Starting the year off right\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/eed4605f591d
+ /
+URL:https://matchamap.app/e/eed4605f591d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:b63712ba2c04@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270117T180000Z
+DTEND:20270117T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2234 30th St\, San Diego\, CA
+DESCRIPTION:Welcoming you into the new year with a Sunday series alongside 
+ our friends shop.ayi featuring a beautiful lineup of amazing pastry chefs.
+ \nMenu: pastry\nLikely\, not fully confirmed.\nMore: https://matchamap.app
+ /e/b63712ba2c04/
+URL:https://matchamap.app/e/b63712ba2c04/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:151d61bba26e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T190329Z
 DTSTART:20270117T200000Z
 DTEND:20270117T220000Z
@@ -57,8 +141,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e5e6b4b4e76a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270117T200000Z
 DTEND:20270117T220000Z
 SUMMARY:open studio: coffee & matcha pop-up + Polaroid tin frames
@@ -67,6 +151,40 @@ DESCRIPTION:Likely\, not fully confirmed.\nMore: https://matchamap.app/e/e5
  e6b4b4e76a/
 URL:https://matchamap.app/e/e5e6b4b4e76a/
 GEO:32.712967;-117.153098
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:426129818280@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270124T180000Z
+DTEND:20270124T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2234 30th St\, San Diego\, CA
+DESCRIPTION:Welcoming you into the new year with a Sunday series alongside 
+ our friends shop.ayi featuring a beautiful lineup of amazing pastry chefs.
+ \nMenu: pastry\nLikely\, not fully confirmed.\nMore: https://matchamap.app
+ /e/426129818280/
+URL:https://matchamap.app/e/426129818280/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:eaa0af9fbd02@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270131T180000Z
+DTEND:20270131T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2234 30th St\, San Diego\, CA
+DESCRIPTION:Welcoming you into the new year with a Sunday series alongside 
+ our friends shop.ayi featuring a beautiful lineup of amazing pastry chefs.
+ \nMenu: pastry\nLikely\, not fully confirmed.\nMore: https://matchamap.app
+ /e/eaa0af9fbd02/
+URL:https://matchamap.app/e/eaa0af9fbd02/
+GEO:32.729335;-117.130457
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

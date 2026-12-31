@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"ninelivesmatcha","upcoming":[{"id":"630d646148e6","day":"Friday, Jan 1","time":"9 AM–12 PM","place":"Femme, Hackensack","url":"/e/630d646148e6/","map":"/?event=630d646148e6"}],"drinks":[],"price":null,"story":"🍵 at-home iced matcha bar 📍 ridgefield park, nj • daily pickups 💍 weddings • pop-ups • private events 👇 order pickup"});

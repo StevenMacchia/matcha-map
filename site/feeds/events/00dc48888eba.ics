@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Firstharvestmatcha Co pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:00dc48888eba@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270131T150000Z
+DTEND:20270131T190000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:First Floor Easthampton\, MA
+DESCRIPTION:Easthampton\, we’re coming for you!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/00
+ dc48888eba/
+URL:https://matchamap.app/e/00dc48888eba/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

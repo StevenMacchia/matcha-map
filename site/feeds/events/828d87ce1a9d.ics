@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PIP coffee+clay pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:828d87ce1a9d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270131T170000Z
+DTEND:20270131T190000Z
+SUMMARY:PIP coffee+clay pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:CHANDLER!! It’s time for another matcha workshop with Neighbo
+ r Matcha. Swipe for more details\nMenu: matcha bowl\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /828d87ce1a9d/
+URL:https://matchamap.app/e/828d87ce1a9d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

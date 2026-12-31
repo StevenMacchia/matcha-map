@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:e01d27321b8f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20261206T160000Z
 DTEND:20270321T230000Z
@@ -27,7 +27,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0ea05a86fe82@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20261213T160000Z
 DTEND:20270328T230000Z
@@ -46,7 +46,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:11d772984701@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T204902Z
 DTSTART:20261220T160000Z
 DTEND:20270404T230000Z
@@ -65,7 +65,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:077685304723@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20261227T160000Z
 DTEND:20270411T230000Z
@@ -83,330 +83,72 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:d76b1091215e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
-DTSTART:20261229T130000Z
-DTEND:20261229T220000Z
-SUMMARY:Hami Cafe at 12 south
-LOCATION:12 south\, 1205 Linden Ave\, Nashville\, TN
-DESCRIPTION:More: https://matchamap.app/e/d76b1091215e/
-URL:https://matchamap.app/e/d76b1091215e/
-GEO:36.127583;-86.789634
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:29f2a6c32957@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261226T182411Z
-DTSTART:20261229T160000Z
-DTEND:20261229T180000Z
-SUMMARY:Deconstructing The Matcha Latte: A Guided Tasting of Regions and Pr
- ofiles (class)
-LOCATION:Kettl Greenpoint Ave\, 70 Greenpoint Ave\, Brooklyn\, NY
-DESCRIPTION:Menu: latte\nMore: https://matchamap.app/e/29f2a6c32957/
-URL:https://matchamap.app/e/29f2a6c32957/
-GEO:40.729523;-73.958159
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:2938329830ee@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261229T170000Z
-DTEND:20261229T230000Z
-SUMMARY:333Matcha pop-up at commonragshouse
-LOCATION:Dallas\, TX
-DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
- the brand's post before you go.\nMore: https://matchamap.app/e/2938329830e
- e/
-URL:https://matchamap.app/e/2938329830ee/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:23e103db7049@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261230T023000Z
-DTEND:20261230T043000Z
-SUMMARY:Vale Matcha pop-up at Vale SLU
-LOCATION:Vale Matcha SLU\, 2000 Terry Ave\, Seattle\, WA
-DESCRIPTION:Matcha & Mingle is a picture perfect crafting social at Vale Ma
- tcha SLU. Attendees decorate a picture frame using supplied craft material
- s.\nMenu: cake\nLikely\, not fully confirmed.\nMore: https://matchamap.app
- /e/23e103db7049/
-URL:https://matchamap.app/e/23e103db7049/
-GEO:47.617271;-122.334857
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:49ceab88eacc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T074902Z
-DTSTART;VALUE=DATE:20261230
-DTEND;VALUE=DATE:20261231
-SUMMARY:Nicole pop-up
+UID:09b85a1f86a8@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T144902Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Medspa matcha pop-up at cosmeticsolutionsspa
 LOCATION:Boston\, MA
-DESCRIPTION:new vietnamese owned east village cafe!!\nMenu: latte\nDetails 
- not confirmed yet. Check the brand's post before you go.\nMore: https://ma
- tchamap.app/e/49ceab88eacc/
-URL:https://matchamap.app/e/49ceab88eacc/
+DESCRIPTION:The last appointment part ONE blowouts & matcha today and tomor
+ row to get ready for the new year (cafecíto for my coffee lovers)\nDetail
+ s not confirmed yet. Check the brand's post before you go.\nMore: https://
+ matchamap.app/e/09b85a1f86a8/
+URL:https://matchamap.app/e/09b85a1f86a8/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:207d2bd3e7df@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
-DTSTART:20261230T130000Z
-DTEND:20261230T220000Z
-SUMMARY:Hami Cafe at Wedgewood Houston
-LOCATION:Wedgewood Houston\, 475 Gray St #102\, Nashville\, TN
-DESCRIPTION:More: https://matchamap.app/e/207d2bd3e7df/
-URL:https://matchamap.app/e/207d2bd3e7df/
-GEO:36.141140;-86.770308
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:7d5544f89d4c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
-DTSTART:20261230T130000Z
-DTEND:20261230T200000Z
-SUMMARY:numu matcha pop-up
-LOCATION:Boca Raton\, FL
-DESCRIPTION:Our new weekly hours: effective after grand opening on Wednesda
- y 12/30/2026\nDetails not confirmed yet. Check the brand's post before you
-  go.\nMore: https://matchamap.app/e/7d5544f89d4c/
-URL:https://matchamap.app/e/7d5544f89d4c/
+UID:ad09ae849cfc@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:The Matcha Edit pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:Open today\, closed tomorrow HAPPY NEW YEAR!\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/ad09ae849cfc/
+URL:https://matchamap.app/e/ad09ae849cfc/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:d2111260aa6a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261230T170000Z
-DTEND:20261230T230000Z
-SUMMARY:333Matcha pop-up at commonragshouse
-LOCATION:Dallas\, TX
-DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
- the brand's post before you go.\nMore: https://matchamap.app/e/d2111260aa6
- a/
-URL:https://matchamap.app/e/d2111260aa6a/
+UID:ad5c0bb8a1fd@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Prosperitea pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Hope everyone had a great long holiday weekend full of good foo
+ d\, company & laughs!\nMenu: strawberry\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/ad5c0bb8a1f
+ d/
+URL:https://matchamap.app/e/ad5c0bb8a1fd/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:0b0ff070284b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
-DTSTART:20261231T001500Z
-DTEND:20261231T021500Z
-SUMMARY:Shut Up & Write!
-LOCATION:Brooklyn Art Haus\, 24 Marcy Ave\, Brooklyn\, NY
-DESCRIPTION:A shared writing session with the Shut Up & Write! community.\n
- Price: free\nMore: https://matchamap.app/e/0b0ff070284b/
-URL:https://matchamap.app/e/0b0ff070284b/
-GEO:40.713391;-73.954964
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:1ecf542065fd@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T224903Z
-DTSTART:20261231T001500Z
-DTEND:20261231T021500Z
-SUMMARY:Shut Up & Write!
-LOCATION:Brooklyn Art Haus\, 24 Marcy Ave\, Brooklyn\, NY
-DESCRIPTION:A shared writing session with the Shut Up & Write! community.\n
- Price: free\nMore: https://matchamap.app/e/1ecf542065fd/
-URL:https://matchamap.app/e/1ecf542065fd/
-GEO:40.713391;-73.954964
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:61d33b4949d5@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
-DTSTART:20261231T001500Z
-DTEND:20261231T021500Z
-SUMMARY:Shut Up & Write!
-LOCATION:Brooklyn Art Haus\, 24 Marcy Ave\, Brooklyn\, NY
-DESCRIPTION:A shared writing session with the Shut Up & Write! community.\n
- Price: free\nMore: https://matchamap.app/e/61d33b4949d5/
-URL:https://matchamap.app/e/61d33b4949d5/
-GEO:40.713391;-73.954964
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:bf84ae877acc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
-DTSTART:20261231T001500Z
-DTEND:20261231T021500Z
-SUMMARY:Shut Up & Write!
-LOCATION:Brooklyn Art Haus\, 24 Marcy Ave\, Brooklyn\, NY
-DESCRIPTION:A shared writing session with the Shut Up & Write! community.\n
- Price: free\nMore: https://matchamap.app/e/bf84ae877acc/
-URL:https://matchamap.app/e/bf84ae877acc/
-GEO:40.713391;-73.954964
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:f3caa231e916@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T214902Z
-DTSTART:20261231T001500Z
-DTEND:20261231T021500Z
-SUMMARY:Shut Up & Write!
-LOCATION:Brooklyn Art Haus\, 24 Marcy Ave\, Brooklyn\, NY
-DESCRIPTION:A shared writing session with the Shut Up & Write! community.\n
- Price: free\nMore: https://matchamap.app/e/f3caa231e916/
-URL:https://matchamap.app/e/f3caa231e916/
-GEO:40.713391;-73.954964
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:0f98152b0de7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
-DTSTART:20261231T003000Z
-DTEND:20261231T023000Z
-SUMMARY:Bottled Truth: Piece by Piece\, matcha flight and DJ
-LOCATION:Jones Co. Coffee\, 2446 East 11th Street\, Tulsa\, OK
-DESCRIPTION:Bottled Truth: Piece by Piece\, matcha flight and DJ. Wed\, 30 
- Dec 2026 • 6:30 PM to 8:30 PM (GMT-06:00) Jones Co. Coffee 2446 East 11t
- h Street\, Tulsa\, United States ...\nMenu: matcha flight\nMore: https://m
- atchamap.app/e/0f98152b0de7/
-URL:https://matchamap.app/e/0f98152b0de7/
-GEO:36.147603;-95.956226
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:d5233cf8897e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T204902Z
-DTSTART:20261231T130000Z
-DTEND:20261231T163000Z
-SUMMARY:Southflorida Coffee matcha pop-up
-LOCATION:400 N Cypress Dr Ste 9\, Tequesta\, FL
-DESCRIPTION:this Thursday Dec 31st & Saturday January 2nd\nDetails not conf
- irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
- app/e/d5233cf8897e/
-URL:https://matchamap.app/e/d5233cf8897e/
-GEO:26.957182;-80.089119
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:320da103b40a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261231T150000Z
-DTEND:20261231T230000Z
-SUMMARY:MATCH | A pop-up at Regular Hours
-LOCATION:Chicago\, IL
-DESCRIPTION:Holidays hours\nDetails not confirmed yet. Check the brand's po
- st before you go.\nMore: https://matchamap.app/e/320da103b40a/
-URL:https://matchamap.app/e/320da103b40a/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:be5a1a76a37d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261231T150000Z
-DTEND:20261231T210000Z
-SUMMARY:Matcha Moo Tea pop-up
-LOCATION:Chicago\, IL
-DESCRIPTION:we’ll be open for your matcha and sourdough cravings on the h
- olidays 9am-3pm\, pick-ups only in brighton park\, 60632!\nDetails not con
- firmed yet. Check the brand's post before you go.\nMore: https://matchamap
- .app/e/be5a1a76a37d/
-URL:https://matchamap.app/e/be5a1a76a37d/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:be5cb6037e3c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T074902Z
-DTSTART:20261231T150000Z
-DTEND:20261231T210000Z
-SUMMARY:Minimo Matcha pop-up
-LOCATION:508 West Ave\, Austin\, TX
-DESCRIPTION:Holiday hours\, same matcha obsession.\nMore: https://matchamap
- .app/e/be5cb6037e3c/
-URL:https://matchamap.app/e/be5cb6037e3c/
-GEO:30.270096;-97.751134
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:67e96fc86bce@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261231T153000Z
-DTEND:20261231T220000Z
-SUMMARY:UNLABELED Coffee and Matcha pop-up
-LOCATION:1600 Bonita Ave\, Los Angeles\, CA
-DESCRIPTION:Happy New Year 2027! Kick off the new year with us at Kuns Park
-  (12/31–1/3) — and don’t miss your last week for our Gingerbread Lat
- te before it’s gone.\nMenu: latte\nLikely\, not fully confirmed.\nMore: 
- https://matchamap.app/e/67e96fc86bce/
-URL:https://matchamap.app/e/67e96fc86bce/
-GEO:34.103786;-117.778782
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:135b54178367@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+UID:46085ef917a5@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20261231T160000Z
-DTEND:20261231T190000Z
-SUMMARY:Dew Caffeine (NYC Pop-Ups) pop-up
-LOCATION:New York\, NY
-DESCRIPTION:Last Monday of 2026\, I can’t believe it No better way to end
-  it than with a lil sweet treat Pre-Order is LIVE Dm for link\nMenu: sugar
-  cookie matcha\, sweet potato matcha\, tres leches matcha\nDetails not con
- firmed yet. Check the brand's post before you go.\nMore: https://matchamap
- .app/e/135b54178367/
-URL:https://matchamap.app/e/135b54178367/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:22a7cf8edeaa@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261231T160000Z
-DTEND:20261231T230000Z
-SUMMARY:The Sen Tea and Coffee House pop-up
-LOCATION:Denver\, CO
-DESCRIPTION:WE’RE OPEN FOR THE HOLIDAYS!\nMenu: strawberry matcha\, choco
- late matcha\, banana cinnamon matcha\nDetails not confirmed yet. Check the
-  brand's post before you go.\nMore: https://matchamap.app/e/22a7cf8edeaa/
-URL:https://matchamap.app/e/22a7cf8edeaa/
-STATUS:TENTATIVE
+DTEND:20270101T000000Z
+SUMMARY:A Cheetahlicious Year 2027
+LOCATION:Glowgirl\, 222 West Boulevard\, Charlotte\, NC
+DESCRIPTION:A Cheetahlicious Year 2027 is a cheetah-themed girls' New Year 
+ gathering at Glowgirl\, held on Thursday\, December 31\, 2026\, and Friday
+ \, January 1\, 2027\, from 11 AM to 7 PM each day.\nMenu: cold foam\nMore:
+  https://matchamap.app/e/46085ef917a5/
+URL:https://matchamap.app/e/46085ef917a5/
+GEO:35.213882;-80.861079
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:84450bce1a35@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T054902Z
 DTSTART:20261231T170000Z
 DTEND:20270101T030000Z
@@ -421,24 +163,9 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:b6c9eab0eec9@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
-DTSTART:20261231T170000Z
-DTEND:20261231T230000Z
-SUMMARY:333Matcha pop-up at commonragshouse
-LOCATION:Dallas\, TX
-DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
- the brand's post before you go.\nMore: https://matchamap.app/e/b6c9eab0eec
- 9/
-URL:https://matchamap.app/e/b6c9eab0eec9/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:68cabb765b70@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20261231T180000Z
 DTEND:20270101T000000Z
 SUMMARY:Moment of Tea pop-up
@@ -452,8 +179,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8596036981a8@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T184030Z
 DTSTART:20261231T180000Z
 DTEND:20270101T020000Z
 SUMMARY:Glimpse Matcha pop-up
@@ -466,58 +193,69 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:b4569e03cab6@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+UID:73f1771ea411@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T020000Z
 DTEND:20270101T060000Z
-SUMMARY:Let’s Gather & Play — NYE Edition
-LOCATION:Gather LES\, 54 Orchard Street\, New York\, NY
+SUMMARY:Let’s Gather & Play: NYE Edition
+LOCATION:Gather\, 54 Orchard Street\, New York\, NY
 DESCRIPTION:The New Year’s Eve edition of Let’s Gather & Play rings in 
- 2027 at Gather with an evening of food\, wine and celebration. The celebra
- tion runs from 9 PM on December 31 to 1 AM on January 1.\nPrice: $70\nLike
- ly\, not fully confirmed.\nMore: https://matchamap.app/e/b4569e03cab6/
-URL:https://matchamap.app/e/b4569e03cab6/
+ 2027 at Gather with an evening of food\, wine\, and celebration.\nPrice: $
+ 70\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/73f1771ea
+ 411/
+URL:https://matchamap.app/e/73f1771ea411/
 GEO:40.716597;-73.990766
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:e830fafb94da@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T224903Z
-DTSTART:20270101T030000Z
-DTEND:20270101T070000Z
-SUMMARY:Date Night at Elsewhere
-LOCATION:Elsewhere\, 2326 J Street\, Midtown Sacramento\, CA
-DESCRIPTION:A live DJ plays a low-key set for Elsewhere’s Thursday Date N
- ight. Dinner and cocktails are available separately. Admission is free and
-  walk-ins are welcome.\nPrice: free\nMore: https://matchamap.app/e/e830faf
- b94da/
-URL:https://matchamap.app/e/e830fafb94da/
-GEO:38.577765;-121.483905
-STATUS:CONFIRMED
+UID:0dc6afc3773a@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Matcha Amor pop-up
+LOCATION:Fairfield\, CT
+DESCRIPTION:New year\, new experiences!\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/0dc6afc3773a
+ /
+URL:https://matchamap.app/e/0dc6afc3773a/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:1b2c5353277f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Alma Matcha pop-up
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:Guess who’s back\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/1b2c5353277f/
+URL:https://matchamap.app/e/1b2c5353277f/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4db31024f075@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Joon (Persian matcha and coffee) pop-up
 LOCATION:Miami\, FL
-DESCRIPTION:One more week of holiday sips before we say see you next year\n
- Menu: cookie\nDetails not confirmed yet. Check the brand's post before you
-  go.\nMore: https://matchamap.app/e/4db31024f075/
+DESCRIPTION:new year\, same joon.\nDetails not confirmed yet. Check the bra
+ nd's post before you go.\nMore: https://matchamap.app/e/4db31024f075/
 URL:https://matchamap.app/e/4db31024f075/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:9eba4218fdbb@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Sesame Matcha pop-up
@@ -530,8 +268,25 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:fe7d4dddfd45@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Market Studios matcha pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:Our new cherry cheesecake matcha is THAT girl and we just know 
+ you’re gonna be obsessed once you get your hands on one Dropping at our 
+ pop-up market on January 1st.\nMenu: cherry cheesecake\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/fe7d4dddfd45/
+URL:https://matchamap.app/e/fe7d4dddfd45/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:296de9348104@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T204902Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
@@ -545,7 +300,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:511f7f1572f6@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
@@ -562,7 +317,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a523f9d9d77b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T054903Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
@@ -578,8 +333,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f06f1af48ff4@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T130000Z
 DTEND:20270101T220000Z
 SUMMARY:Hami Cafe at Modera Germantown
@@ -595,8 +350,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ddcbd0f0049a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART:20270101T133000Z
 DTEND:20270101T170000Z
 SUMMARY:January matcha pop-up at ISI Wesley Chapel
@@ -610,8 +365,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:630d646148e6@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T134902Z
 DTSTART:20270101T140000Z
 DTEND:20270101T170000Z
 SUMMARY:Nine Lives Matcha pop-up at Femme
@@ -626,8 +381,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:5a71b54916b5@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T150000Z
 DTEND:20270101T170000Z
 SUMMARY:Austin's 2027 Matcha (Half) Marathon
@@ -640,9 +395,39 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:8b3e37e24ad6@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Caribe & Co. pop-up
+LOCATION:Boston\, MA
+DESCRIPTION:First restock of 2027 will be 1/1/27 10am EST\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/8b3e37e24ad6/
+URL:https://matchamap.app/e/8b3e37e24ad6/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:fe7ab891cb8f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270101T150000Z
+DTEND:20270101T170000Z
+SUMMARY:Matcha Fest pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:2027 hasn't even started\, and we've already got plans for you\
+ , Orlando.\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/fe7ab891cb8f/
+URL:https://matchamap.app/e/fe7ab891cb8f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:1e9fe2f21892@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
 DTSTART:20270101T153000Z
 DTEND:20270101T220000Z
 SUMMARY:UNLABELED Coffee and Matcha pop-up
@@ -658,8 +443,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:16eb91e07c52@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
 DTSTART:20270101T160000Z
 DTEND:20270101T230000Z
 SUMMARY:The Sen Tea and Coffee House pop-up at New Year’s Day
@@ -673,11 +458,11 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:1b32d43a8bec@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T170000Z
 DTEND:20270101T230000Z
-SUMMARY:333Matcha pop-up at commonragshouse
+SUMMARY:333Matcha end of year pop-up at commonragshouse
 LOCATION:Dallas\, TX
 DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
  the brand's post before you go.\nMore: https://matchamap.app/e/1b32d43a8be
@@ -688,8 +473,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8126fefc6807@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T180000Z
 DTEND:20270102T020000Z
 SUMMARY:Moment of Tea pop-up
@@ -703,25 +488,41 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:1ea4f57c7728@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T054902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270101T190000Z
 DTEND:20270101T220000Z
 SUMMARY:New Year’s Mini Food Fest
 LOCATION:San Francisco\, CA
-DESCRIPTION:New Year’s Mini Food Fest is presented by MO IKKAI and caffei
- ne depot at Plant by Post. The lineup includes caffeine depot\, \, fan hou
- se and Kushi & Coal.\nMenu: mochi\, yakitori\nDetails not confirmed yet. C
- heck the brand's post before you go.\nMore: https://matchamap.app/e/1ea4f5
- 7c7728/
+DESCRIPTION:New Year’s Mini Food Fest is presented by mō ikkai and caffe
+ ine depot at Plant by Post. Featuring indoor dining and a lineup including
+  caffeine depot\, Churochi\, Fan House\, and Kushi & Coal.\nMenu: mochi\, 
+ yakitori\, hojicha\nDetails not confirmed yet. Check the brand's post befo
+ re you go.\nMore: https://matchamap.app/e/1ea4f57c7728/
 URL:https://matchamap.app/e/1ea4f57c7728/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:04e8d9df359f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Sips matcha pop-up at TAZA
+LOCATION:TAZA\, Orlando\, FL
+DESCRIPTION:New year\, new sips.\nMenu: vanilla\, chocolate\, pistachio\, r
+ aspberry matcha\, raspberry refresher\nDetails not confirmed yet. Check th
+ e brand's post before you go.\nMore: https://matchamap.app/e/04e8d9df359f/
+URL:https://matchamap.app/e/04e8d9df359f/
+GEO:28.335130;-81.590229
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:08562dc64139@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T054902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Matcha House pop-up
@@ -734,8 +535,100 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:684313822e3c@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Kyru at Vintage Vintage Vintage
+LOCATION:Washington\, DC
+DESCRIPTION:Kyru\, a Virginia-based specialty café concept\, hosts a pop-u
+ p at Vintage Vintage Vintage DC on January 2. Café drinks are served duri
+ ng the visit.\nDetails not confirmed yet. Check the brand's post before yo
+ u go.\nMore: https://matchamap.app/e/684313822e3c/
+URL:https://matchamap.app/e/684313822e3c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:4c0eb7ca0339@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T144902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:The Matcha Bar @ Dear Society pop-up
+LOCATION:Kansas City\, MO
+DESCRIPTION:Resting our whisks until 2027. See you again on Jan 2nd.\nDetai
+ ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
+ /matchamap.app/e/4c0eb7ca0339/
+URL:https://matchamap.app/e/4c0eb7ca0339/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:653db5637aa4@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Buri Matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:come try it at our pop up THIS SATURDAY first pop up of 2027\nD
+ etails not confirmed yet. Check the brand's post before you go.\nMore: htt
+ ps://matchamap.app/e/653db5637aa4/
+URL:https://matchamap.app/e/653db5637aa4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:8561c08ab0ae@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Gacho Matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:Schedule is fully booked!\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/8561c08ab0ae/
+URL:https://matchamap.app/e/8561c08ab0ae/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:8cd6267e0fd8@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dallasfortworth matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:oat milk will be available starting THIS SATURDAY!!! you asked\
+ , we listened we’ll be using minorfigures organic oat starting this week
+ end\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/8cd6267e0fd8/
+URL:https://matchamap.app/e/8cd6267e0fd8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:9bbe84aded0f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Addisontx matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:Hello Addison TX we will be in you THIS weekend. Be there or yo
+ u’ll prob miss us for another couple months!\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/9bbe
+ 84aded0f/
+URL:https://matchamap.app/e/9bbe84aded0f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:dab036ec785e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T054902Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
@@ -751,7 +644,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d84da805a2dd@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261229T084902Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
@@ -767,7 +660,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ab3856931357@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T204902Z
 DTSTART:20270102T130000Z
 DTEND:20270102T163000Z
@@ -783,8 +676,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d1789d5d685c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T140000Z
 DTEND:20270102T220000Z
 SUMMARY:Hami Cafe at Uncommon James
@@ -797,7 +690,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2966dc7a0644@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270102T150000Z
 DTEND:20270102T170000Z
@@ -811,8 +704,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:5eb0974b7387@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T104902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T150000Z
 DTEND:20270102T170000Z
 SUMMARY:New Year's Run + Longevity Chat w/ Matcha
@@ -827,8 +720,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d37937f37cf1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T054902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T214902Z
 DTSTART:20270102T150000Z
 DTEND:20270102T170000Z
 SUMMARY:Café OLIVIA pop-up
@@ -842,8 +735,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:b5a2f447a150@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
 DTSTART:20270102T153000Z
 DTEND:20270102T220000Z
 SUMMARY:UNLABELED Coffee and Matcha pop-up
@@ -859,8 +752,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:37508a683bf8@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T160000Z
 DTEND:20270102T180000Z
 SUMMARY:Kyru pop-up at vintagevintagevintage.dc
@@ -877,29 +770,29 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:810c8ab96dea@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T054902Z
-DTSTART:20270102T161500Z
-DTEND:20270102T183000Z
-SUMMARY:Shut Up & Write! (Jan 2)
-LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
-DESCRIPTION:Writers of all experience levels gather for introductions\, a q
- uiet timed writing session and conversation afterward. No one is required 
- to share their work. Bring your writing tools.\nPrice: free\nMore: https:/
- /matchamap.app/e/810c8ab96dea/
-URL:https://matchamap.app/e/810c8ab96dea/
-GEO:40.713391;-73.954964
+UID:4fc8668745ce@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270102T160000Z
+DTEND:20270102T210000Z
+SUMMARY:Amato pop-up at Gather Goods Co
+LOCATION:Gather Goods Co.\, 417 Kildaire Farm Rd\, Cary\, NC
+DESCRIPTION:Amatō hosts a special Matcha Bar Pop-Up at Gather Goods Co. on
+  January 2\, 2027\, from 11 AM to 4 PM. The pop-up features handcrafted dr
+ inks made with premium Marukyu Koyamaen Japanese tea.\nMore: https://match
+ amap.app/e/4fc8668745ce/
+URL:https://matchamap.app/e/4fc8668745ce/
+GEO:35.781941;-78.780091
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0d7c6b0755d4@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T170000Z
 DTEND:20270102T230000Z
-SUMMARY:333Matcha pop-up at commonragshouse
+SUMMARY:333Matcha end of year pop-up at commonragshouse
 LOCATION:Dallas\, TX
 DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
  the brand's post before you go.\nMore: https://matchamap.app/e/0d7c6b0755d
@@ -910,7 +803,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4675d35e8011@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T113956Z
 DTSTART:20270102T170000Z
 DTEND:20270102T200000Z
@@ -926,8 +819,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d752a0520c3f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T170000Z
 DTEND:20270102T190000Z
 SUMMARY:Huntington Beach Matcha Jogathon
@@ -941,8 +834,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7768c1c5d369@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T173000Z
 DTEND:20270102T193000Z
 SUMMARY:Moment of Tea pop-up
@@ -957,8 +850,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ed81b64d5eaf@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T204902Z
 DTSTART:20270102T173000Z
 DTEND:20270102T220000Z
 SUMMARY:Aura Kathwa matcha pop-up
@@ -973,7 +866,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:b6a6bfa6443e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T144902Z
 DTSTART:20270102T180000Z
 DTEND:20270102T200000Z
@@ -989,8 +882,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:637ba9191dbe@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T214902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270102T190000Z
 DTEND:20270102T210000Z
 SUMMARY:Wild Flow: An Energetic Practice
@@ -1004,26 +897,24 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:593e332c6806@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+UID:33ad505fe797@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270103T030000Z
-DTEND:20270103T070000Z
-SUMMARY:The Witching Hour
-LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
-DESCRIPTION:Brooklyn Art Haus hosts a goth dance party with music by Joe Ha
- rt throughout the night. God Complex and Ram Belle perform\, Lollygag offe
- rs tattoos\, and Jacqueline White reads tarot.\nPrice: $17.95\nMore: https
- ://matchamap.app/e/593e332c6806/
-URL:https://matchamap.app/e/593e332c6806/
-GEO:40.713391;-73.954964
-STATUS:CONFIRMED
+DTEND:20270103T050000Z
+SUMMARY:Matcha Moo Tea pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:to celebrate the launch of our new Shōji matcha and to close o
+ ut 2026\, we’re giving one away!!\nDetails not confirmed yet. Check the 
+ brand's post before you go.\nMore: https://matchamap.app/e/33ad505fe797/
+URL:https://matchamap.app/e/33ad505fe797/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:04d7c413c6df@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T214902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:@bookclubbingdetroit
@@ -1038,8 +929,41 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:3840da0e7379@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Partea NYC pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Catch your next Pokémon ETB\, mystery pack or graded slab from
+  our claw machines\, or skip the claw and purchase one straight away!\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/3840da0e7379/
+URL:https://matchamap.app/e/3840da0e7379/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:92e6f3b70d89@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:@bookclubbingdetroit
+LOCATION:Detroit\, Detroit\, MI
+DESCRIPTION:is a monthly book-club social held on the first Sunday of each 
+ month. Attendees bring a book\, settle into a nightclub setting\, and meet
+  new people over coffee or matcha while live ambient music plays.\nLikely\
+ , not fully confirmed.\nMore: https://matchamap.app/e/92e6f3b70d89/
+URL:https://matchamap.app/e/92e6f3b70d89/
+GEO:42.331551;-83.046640
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:5ca6a619cc80@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
@@ -1053,7 +977,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:24f1f6deff57@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T074903Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
@@ -1068,7 +992,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:288f37205d4c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T125536Z
 DTSTART:20270103T150000Z
 DTEND:20270103T190000Z
@@ -1085,7 +1009,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4ab4da6f6b66@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T114513Z
 DTSTART:20270103T150000Z
 DTEND:20270103T160000Z
@@ -1100,8 +1024,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:af0b84d3a558@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270103T160000Z
 DTEND:20270103T203000Z
 SUMMARY:Momoko Mart Pop-Up
@@ -1115,8 +1039,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f54282f13dbc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
 DTSTART:20270103T160000Z
 DTEND:20270103T220000Z
 SUMMARY:UNLABELED Coffee and Matcha pop-up
@@ -1132,8 +1056,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:fea737fb63be@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T224903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270103T160000Z
 DTEND:20270103T203000Z
 SUMMARY:Momoko Mart Pop-Up with Bearly Awake
@@ -1148,25 +1072,26 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:94ce79466644@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
-DTSTART:20270103T170000Z
+UID:ff68d52219a3@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270103T160000Z
 DTEND:20270103T210000Z
-SUMMARY:Celeste Matcha Haven pop-up at Kapow Buddy
-LOCATION:Kapow Buddy\, Washington\, DC
-DESCRIPTION:First 2027 Matcha Pop Up kicks off\nDetails not confirmed yet. 
- Check the brand's post before you go.\nMore: https://matchamap.app/e/94ce7
- 9466644/
-URL:https://matchamap.app/e/94ce79466644/
-GEO:39.025008;-77.146032
-STATUS:TENTATIVE
+SUMMARY:Amato pop-up at Gather Goods Co
+LOCATION:Gather Goods Co.\, 417 Kildaire Farm Rd\, Cary\, NC
+DESCRIPTION:Amatō hosts a special Matcha Bar Pop-Up at Gather Goods Co. on
+  January 3\, 2027\, from 11 AM to 4 PM. The pop-up features handcrafted dr
+ inks made with premium Marukyu Koyamaen Japanese tea.\nMore: https://match
+ amap.app/e/ff68d52219a3/
+URL:https://matchamap.app/e/ff68d52219a3/
+GEO:35.781941;-78.780091
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a2eb8b8108cf@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270103T170000Z
 DTEND:20270103T190000Z
 SUMMARY:Soup's Matcha House Pop-up
@@ -1180,7 +1105,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c6fc35503a7f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T144901Z
 DTSTART:20270103T170000Z
 DTEND:20270103T200000Z
@@ -1195,12 +1120,30 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:c9adbd8851f6@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270103T170000Z
+DTEND:20270103T210000Z
+SUMMARY:Celeste Matcha Haven pop-up at Kapow Buddy
+LOCATION:Kapow Buddy Montgomery Mall\, Washington\, DC
+DESCRIPTION:Celeste Matcha Haven and Kapow Buddy host their first 2027 matc
+ ha pop-up at Kapow Buddy Montgomery Mall. The event takes place on Sunday\
+ , January 3\, 2027\, from noon to 4 PM.\nMenu: strawberry\, honey\, pistac
+ hio latte\, yuzu\, pumpkin\nDetails not confirmed yet. Check the brand's p
+ ost before you go.\nMore: https://matchamap.app/e/c9adbd8851f6/
+URL:https://matchamap.app/e/c9adbd8851f6/
+GEO:39.025008;-77.146032
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:e07c904c3141@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270103T170000Z
 DTEND:20270103T230000Z
-SUMMARY:333Matcha pop-up at commonragshouse
+SUMMARY:333Matcha end of year pop-up at commonragshouse
 LOCATION:Dallas\, TX
 DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
  the brand's post before you go.\nMore: https://matchamap.app/e/e07c904c314
@@ -1210,9 +1153,24 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:fa5df2f21e57@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270103T170000Z
+DTEND:20270103T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:Sacramento\, CA
+DESCRIPTION:Apologies Sacramento friends!\nDetails not confirmed yet. Check
+  the brand's post before you go.\nMore: https://matchamap.app/e/fa5df2f21e
+ 57/
+URL:https://matchamap.app/e/fa5df2f21e57/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:bee902a889be@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270103T173000Z
 DTEND:20270103T193000Z
 SUMMARY:Moment of Tea pop-up
@@ -1226,42 +1184,43 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:9b539eaf0040@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
-DTSTART:20270103T223000Z
+UID:623be19e4ec6@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
+DTSTART:20270103T200000Z
 DTEND:20270104T000000Z
-SUMMARY:Community Service Open Mic (Jan 3)
-LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
-DESCRIPTION:Catch your next Pokémon ETB\, mystery pack or graded slab from
-  our claw machines\, or skip the claw and purchase one straight away!\nPri
- ce: free\nMore: https://matchamap.app/e/9b539eaf0040/
-URL:https://matchamap.app/e/9b539eaf0040/
-GEO:40.713391;-73.954964
+SUMMARY:Saintcha Matcha pop-up
+LOCATION:1010 NE 66th St\, Seattle\, WA
+DESCRIPTION:After selling out so quickly at our last pop-up together\, Sain
+ tcha × anspired.cake_seattle are back for our first pop-up of 2027\nMenu:
+  strawberry\, mango\, peach matcha\, einspanner\, banana hojicha)\, cream 
+ puff\, mochi\nPrice: $16.49\nLikely\, not fully confirmed.\nMore: https://
+ matchamap.app/e/623be19e4ec6/
+URL:https://matchamap.app/e/623be19e4ec6/
+GEO:47.676698;-122.316763
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:b67573658e36@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T054902Z
-DTSTART:20270104T000000Z
+UID:6e2f672c3b7e@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270103T230000Z
 DTEND:20270104T020000Z
-SUMMARY:Haus Jam Improv Show
-LOCATION:Brooklyn Art Haus\, 24 Marcy Avenue\, Brooklyn\, NY
-DESCRIPTION:Isaac Abolitz and Mitchell Goecke host a live improv performanc
- e featuring the community that has developed through the weekly Haus Jam. 
- Proceeds support the Save Brooklyn Art Haus fundraiser.\nMore: https://mat
- chamap.app/e/b67573658e36/
-URL:https://matchamap.app/e/b67573658e36/
-GEO:40.713391;-73.954964
+SUMMARY:Vinyl Night at The Mouth
+LOCATION:The Mouth\, 20 Marcy Avenue\, Brooklyn\, NY
+DESCRIPTION:Vinyl Night brings record listening to The Mouth\, the restaura
+ nt beside Brooklyn Art Haus.\nPrice: free\nMore: https://matchamap.app/e/6
+ e2f672c3b7e/
+URL:https://matchamap.app/e/6e2f672c3b7e/
+GEO:40.713439;-73.955003
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:70bdcc453394@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270104T130000Z
 DTEND:20270104T220000Z
 SUMMARY:Hami Cafe at The Gulch
@@ -1274,8 +1233,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:aba35f34b492@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270105T130000Z
 DTEND:20270105T220000Z
 SUMMARY:Hami Cafe at 12 south
@@ -1287,8 +1246,70 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:c2d1926bcb5f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270107T000000Z
+DTEND:20270107T020000Z
+SUMMARY:Practice Japanese With Matcha + Handrolls
+LOCATION:Oni Maki\, 1424 W Taylor St\, Chicago\, IL
+DESCRIPTION:A no-pressure Japanese language exchange where participants pra
+ ctice conversations around New Year goals and ordering food and drinks.\nM
+ enu: latte\, mango\, strawberry\, ube\, onigiri\nPrice: free\nMore: https:
+ //matchamap.app/e/c2d1926bcb5f/
+URL:https://matchamap.app/e/c2d1926bcb5f/
+GEO:41.869549;-87.662702
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:a9027de1b83f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T144902Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Indy Clover - Plano\, Texas matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:GIVEAWAY!!!\nMenu: cake\nDetails not confirmed yet. Check the b
+ rand's post before you go.\nMore: https://matchamap.app/e/a9027de1b83f/
+URL:https://matchamap.app/e/a9027de1b83f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:8b815ba7a9fb@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART:20270107T170000Z
+DTEND:20270108T010000Z
+SUMMARY:Beauty matcha pop-up
+LOCATION:San Jose\, CA
+DESCRIPTION:rumi matcha | san jose\, ca\nMenu: ceremonial\, strawberry chee
+ secake\, double matcha latte\nDetails not confirmed yet. Check the brand's
+  post before you go.\nMore: https://matchamap.app/e/8b815ba7a9fb/
+URL:https://matchamap.app/e/8b815ba7a9fb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:d91a1137b0f0@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T114558Z
+DTSTART:20270107T230000Z
+DTEND:20270108T030000Z
+SUMMARY:Proper Shot Coffee at Sunset Market at Midtown Tampa
+LOCATION:Sunset Market at Midtown Tampa\, 3650 Midtown Dr\, Tampa\, FL
+DESCRIPTION:Proper Shot Coffee at Sunset Market at Midtown Tampa. Sunset Ma
+ rket at Midtown Tampa Thursday\, Jan 7 · 6 p.m. – 10 p.m.\nMore: https:
+ //matchamap.app/e/d91a1137b0f0/
+URL:https://matchamap.app/e/d91a1137b0f0/
+GEO:27.952925;-82.502916
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:84d9cf01b904@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T181554Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
@@ -1303,8 +1324,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:befa2ddc3e5e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270108T130000Z
 DTEND:20270108T220000Z
 SUMMARY:Hami Cafe at Modera Germantown
@@ -1317,7 +1338,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:593ecb5ee4d9@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T084902Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
@@ -1331,8 +1352,25 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:d36962a9393e@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART:20270109T120000Z
+DTEND:20270109T140000Z
+SUMMARY:Kome Matcha pop-up
+LOCATION:25 Railroad Square Unit 202\, Haverhill\, MA
+DESCRIPTION:We are popping up with Pulse Haus studio in their Haverhill loc
+ ation! January 9th for their morning classes 7am-9am. We hope to see you t
+ here! Enjoy some movement and a post class matcha.\nLikely\, not fully con
+ firmed.\nMore: https://matchamap.app/e/d36962a9393e/
+URL:https://matchamap.app/e/d36962a9393e/
+GEO:42.773675;-71.085618
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:6051df48ea5c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T114513Z
 DTSTART:20270109T140000Z
 DTEND:20270109T163000Z
@@ -1348,7 +1386,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f652611ee4da@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270109T150000Z
 DTEND:20270109T190000Z
@@ -1363,8 +1401,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d091d58f4176@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART:20270109T153000Z
 DTEND:20270109T170000Z
 SUMMARY:January matcha pop-up at Sentosa Epperson Apartments
@@ -1378,8 +1416,73 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:594d4a398c59@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270109T163000Z
+DTEND:20270109T183000Z
+SUMMARY:Matcha & Conversations at Sayfani
+LOCATION:Sayfani Coffee House\, 157 W Golf Rd\, Schaumburg\, IL
+DESCRIPTION:Join us for a relaxed Saturday morning over matcha\, coffee\, a
+ nd great conversations at Sayfani Coffee House in Schaumburg. Let's get to
+  know each other\, share a few laughs\, and make new friends.\nMore: https
+ ://matchamap.app/e/594d4a398c59/
+URL:https://matchamap.app/e/594d4a398c59/
+GEO:42.049057;-88.084257
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:ca7d1bcbdb34@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T184316Z
+DTSTART:20270109T163000Z
+DTEND:20270109T183000Z
+SUMMARY:Matcha & Conversations at Sayfani
+LOCATION:Sayfani\, Aurora\, IL
+DESCRIPTION:Join us for a relaxed Saturday morning over matcha\, coffee\, a
+ nd great conversations at Sayfani Coffee House in Schaumburg. Let's get to
+  know each other\, share a few laughs\, and make new friends.\nLikely\, no
+ t fully confirmed.\nMore: https://matchamap.app/e/ca7d1bcbdb34/
+URL:https://matchamap.app/e/ca7d1bcbdb34/
+GEO:42.048631;-88.083882
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:0c690d2d2c9d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270109T170000Z
+DTEND:20270109T190000Z
+SUMMARY:mako matcha pop-up
+LOCATION:Denver\, CO
+DESCRIPTION:We’re kicking off 2027 with our first pop-up bodyalive_denver
+ \nDetails not confirmed yet. Check the brand's post before you go.\nMore: 
+ https://matchamap.app/e/0c690d2d2c9d/
+URL:https://matchamap.app/e/0c690d2d2c9d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:57f7f613076d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270109T170000Z
+DTEND:20270109T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:Slow braised beef bulgogi and corn cheese have been added to ou
+ r meetusatmellobun menu\nMenu: cookie\nMore: https://matchamap.app/e/57f7f
+ 613076d/
+URL:https://matchamap.app/e/57f7f613076d/
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:7823f1323053@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270109T170000Z
 DTEND:20270109T200000Z
@@ -1395,8 +1498,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:eba9b7a8b9dc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T224902Z
 DTSTART:20270109T180000Z
 DTEND:20270109T200000Z
 SUMMARY:Plantd Space pop-up at Four Embarcadero Center
@@ -1409,8 +1512,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:04c18a4f764b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270109T190000Z
 DTEND:20270109T210000Z
 SUMMARY:Junbi Mountain View Matcha Omakase Experience
@@ -1422,8 +1525,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:f68519e708fd@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270109T200000Z
+DTEND:20270110T000000Z
+SUMMARY:Mochis Matcha pop-up
+LOCATION:Green Art Labs\, 573 2nd St\, Encinitas\, CA
+DESCRIPTION:Catch us every Thursday-Sunday at shine__naturalmarket Thursday
+  + Friday 9am-1pm\, Saturday + Sunday 10am-2pm.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/f68
+ 519e708fd/
+URL:https://matchamap.app/e/f68519e708fd/
+GEO:33.044965;-117.294592
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:6ddeab71ce5f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T131756Z
 DTSTART:20270109T220000Z
 DTEND:20270110T010000Z
@@ -1439,8 +1559,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:41d297c9d9c0@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T214902Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Velto Pickleball Club pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Season 4 of Matcha & Matches brings a women's pickleball league
+  session to Velto Pickleball Club on Sunday\, January 10\, 2027. Matcha dr
+ inks feature as part of the gathering.\nMenu: as part of the gathering\nDe
+ tails not confirmed yet. Check the brand's post before you go.\nMore: http
+ s://matchamap.app/e/41d297c9d9c0/
+URL:https://matchamap.app/e/41d297c9d9c0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:99dc5babd40b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T084902Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
@@ -1455,7 +1592,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2c994f1b450e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T125536Z
 DTSTART:20270110T150000Z
 DTEND:20270110T190000Z
@@ -1472,8 +1609,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:883a1e794093@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270110T150000Z
 DTEND:20270110T170000Z
 SUMMARY:Matcha & Meditation (+ Sound Bath)
@@ -1488,7 +1625,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a229997981b8@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270110T150000Z
 DTEND:20270110T170000Z
@@ -1502,7 +1639,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e74a788c8da5@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T114513Z
 DTSTART:20270110T150000Z
 DTEND:20270110T170000Z
@@ -1517,7 +1654,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:133bdde28a59@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270110T160000Z
 DTEND:20270425T230000Z
@@ -1535,9 +1672,58 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:73b8579241e1@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T134902Z
+DTSTART:20270110T160000Z
+DTEND:20270110T180000Z
+SUMMARY:LATTE lab. pop-up at Park Meadows Mall
+LOCATION:Park Meadows Mall\, Denver\, CO
+DESCRIPTION:new year\, same matcha obsession\nMenu: latte\nDetails not conf
+ irmed yet. Check the brand's post before you go.\nMore: https://matchamap.
+ app/e/73b8579241e1/
+URL:https://matchamap.app/e/73b8579241e1/
+GEO:39.559719;-104.878512
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:7d4c528598b4@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270110T170000Z
+DTEND:20270110T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:Slow braised beef bulgogi and corn cheese have been added to ou
+ r meetusatmellobun menu\nMenu: cookie\nMore: https://matchamap.app/e/7d4c5
+ 28598b4/
+URL:https://matchamap.app/e/7d4c528598b4/
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:eee64defa0b7@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270110T180000Z
+DTEND:20270110T210000Z
+SUMMARY:Winter Mornings: Matcha y Miel
+LOCATION:AYI South Park\, 2234 30th St\, San Diego\, CA
+DESCRIPTION:Winter Mornings is a Sunday series at AYI South Park\, hosted b
+ y Magnaye with AYI\, featuring specialty coffee and pastries. The featured
+  pastry chef for this session is Matcha y Miel.\nMenu: pastry\nLikely\, no
+ t fully confirmed.\nMore: https://matchamap.app/e/eee64defa0b7/
+URL:https://matchamap.app/e/eee64defa0b7/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:1e3bda7ef4ca@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270111T130000Z
 DTEND:20270111T220000Z
 SUMMARY:Hami Cafe at The Gulch
@@ -1550,8 +1736,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:093ec37d6c9b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T134902Z
 DTSTART:20270112T010000Z
 DTEND:20270112T030000Z
 SUMMARY:Songbird Coffee  & Tea House pop-up
@@ -1565,8 +1751,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:74090e6691f2@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270112T130000Z
 DTEND:20270112T220000Z
 SUMMARY:Hami Cafe at 12 south
@@ -1579,7 +1765,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:bc377f32b096@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T180003Z
 DTSTART:20270112T190000Z
 DTEND:20270112T210000Z
@@ -1592,9 +1778,40 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:0bfff6f63999@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T214902Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Velto Pickleball Club pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Season 4 of Matcha & Matches brings a women's pickleball league
+  session to Velto Pickleball Club on Thursday\, January 14\, 2027. Matcha 
+ drinks feature as part of the gathering.\nMenu: as part of the gathering\n
+ Details not confirmed yet. Check the brand's post before you go.\nMore: ht
+ tps://matchamap.app/e/0bfff6f63999/
+URL:https://matchamap.app/e/0bfff6f63999/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:4f02939892e8@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270114T130000Z
+DTEND:20270114T220000Z
+SUMMARY:Hami Cafe at The Broadview @ Vanderbilt
+LOCATION:Nashville\, TN
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/4f02939892e8/
+URL:https://matchamap.app/e/4f02939892e8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:658c2548036c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270114T180000Z
 DTEND:20270115T020000Z
 SUMMARY:Glimpse Matcha pop-up
@@ -1609,8 +1826,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:642bddbc854e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270115T130000Z
 DTEND:20270115T220000Z
 SUMMARY:Hami Cafe at Modera Germantown
@@ -1623,7 +1840,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3814a3e69c9c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270115T160000Z
 DTEND:20270115T220000Z
@@ -1640,7 +1857,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c970b9eea444@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261229T115046Z
 DTSTART:20270115T160000Z
 DTEND:20270117T190000Z
@@ -1656,8 +1873,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:1f7b1207ffcc@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270116T000000Z
 DTEND:20270116T020000Z
 SUMMARY:Matcha and Manifest 2027 - A Vision Board & Matcha Social
@@ -1672,8 +1889,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8c8cbb551074@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Infinery Matcha pop-up at vintagevintagevintage.dc
@@ -1686,8 +1903,22 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:f91f9ba6326e@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T144902Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Indy Clover - Plano\, Texas matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:GIVEAWAY!!!\nMenu: cake\nDetails not confirmed yet. Check the b
+ rand's post before you go.\nMore: https://matchamap.app/e/f91f9ba6326e/
+URL:https://matchamap.app/e/f91f9ba6326e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:f4f0496075d6@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T181554Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
@@ -1702,8 +1933,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a799740d9dd9@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART:20270116T120000Z
 DTEND:20270116T140000Z
 SUMMARY:January matcha pop-up at Culture Pilates Dade City -Tpm
@@ -1717,8 +1948,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:41b9ca86a72c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270116T140000Z
 DTEND:20270116T220000Z
 SUMMARY:Hami Cafe at Uncommon James
@@ -1731,8 +1962,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:507c375a6bfb@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270116T140000Z
 DTEND:20270116T210000Z
 SUMMARY:Hawaii’s First Luxury Mobile Matcha Bar pop-up at Morgan Street F
@@ -1749,7 +1980,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0657169c8395@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270116T170000Z
 DTEND:20270116T190000Z
@@ -1765,7 +1996,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:99cea773a0bd@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T125544Z
 DTSTART:20270116T170000Z
 DTEND:20270116T210000Z
@@ -1783,7 +2014,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:bba62ffc3273@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270116T170000Z
 DTEND:20270116T200000Z
@@ -1798,24 +2029,42 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:207e30a0aae7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+UID:f1d587c27a80@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270116T173000Z
-DTEND:20270116T193000Z
-SUMMARY:Shore & Sage Wellness Market
-LOCATION:Kyoto Coast Matcha\, 2360 India St\, San Diego\, CA
-DESCRIPTION:Shore & Sage Wellness Market at Kyoto Coast Matcha in San Diego
- \, Sat Jan 16. Free — set times\, lineup and venue info on DoSD.\nMore: 
- https://matchamap.app/e/207e30a0aae7/
-URL:https://matchamap.app/e/207e30a0aae7/
+DTEND:20270116T220000Z
+SUMMARY:Shore and Sage Wellness Market
+LOCATION:Kyoto Coast Matcha + Stroll\, 2360 India St\, San Diego\, CA
+DESCRIPTION:The first Shore and Sage Wellness Market of 2027 is a free comm
+ unity wellness market presented by Olivia Tokumbo Wellness at Kyoto Coast 
+ Matcha + Stroll in Little Italy.\nPrice: free\nMore: https://matchamap.app
+ /e/f1d587c27a80/
+URL:https://matchamap.app/e/f1d587c27a80/
 GEO:32.729086;-117.170919
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:294ca2f71b64@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270116T180000Z
+DTEND:20270116T220000Z
+SUMMARY:Divine Market Matcha Shopping Day
+LOCATION:Cry Baby\, 1120 Naylor St\, Houston\, TX
+DESCRIPTION:Divine Market's first market of 2027 takes place on Saturday\, 
+ January 16 at Cry Baby. The indoor\, rain-or-shine event runs from 12 to 4
+  pm and is free and family friendly\; parking is free.\nPrice: free\nMore:
+  https://matchamap.app/e/294ca2f71b64/
+URL:https://matchamap.app/e/294ca2f71b64/
+GEO:29.769719;-95.358204
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:6ba807f85937@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261227T132328Z
 DTSTART:20270116T180000Z
 DTEND:20270116T230000Z
@@ -1831,8 +2080,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ca920f030d15@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270116T180000Z
 DTEND:20270116T200000Z
 SUMMARY:fckurpov matcha pop-up
@@ -1845,8 +2094,26 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:8edba70f3b67@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270116T190000Z
+DTEND:20270117T000000Z
+SUMMARY:Mochis Matcha pop-up
+LOCATION:Thaiyo & Friends Matcha Market\, 8655 Production Ave\, San Diego\,
+  CA
+DESCRIPTION:Catch us every Thursday-Sunday at shine__naturalmarket Thursday
+  + Friday 9am-1pm\, Saturday + Sunday 10am-2pm.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/8ed
+ ba70f3b67/
+URL:https://matchamap.app/e/8edba70f3b67/
+GEO:32.882253;-117.165768
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:7a05a9b41320@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261219T215423Z
 DTSTART:20270116T193000Z
 DTEND:20270116T213000Z
@@ -1862,9 +2129,24 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:eed4605f591d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T024902Z
+DTSTART:20270116T200000Z
+DTEND:20270116T220000Z
+SUMMARY:Market Studios matcha pop-up
+LOCATION:San Diego\, CA
+DESCRIPTION:Starting the year off right\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/eed4605f591d
+ /
+URL:https://matchamap.app/e/eed4605f591d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:dca769423238@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T134902Z
 DTSTART:20270116T210000Z
 DTEND:20270116T230000Z
 SUMMARY:Songbird Coffee  & Tea House pop-up
@@ -1878,8 +2160,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:610c59d6b75e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270117T020000Z
 DTEND:20270117T040000Z
 SUMMARY:LAIDREY & standstill | TEA\, MATCHA & INTENTION
@@ -1894,7 +2176,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:573f695bef70@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261210T094902Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
@@ -1909,8 +2191,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:9bc287b0766d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Bakez & Cakez Pop-Up
@@ -1925,8 +2207,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:5a78a543fae0@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270117T150000Z
 DTEND:20270117T170000Z
 SUMMARY:The January Reset
@@ -1940,8 +2222,23 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:d20c66f0c5b3@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270117T150000Z
+DTEND:20270117T190000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:First Floor Easthampton\, MA
+DESCRIPTION:Easthampton\, we’re coming for you!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/d2
+ 0c66f0c5b3/
+URL:https://matchamap.app/e/d20c66f0c5b3/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:e0b3ce08ff96@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T125536Z
 DTSTART:20270117T150000Z
 DTEND:20270117T190000Z
@@ -1958,8 +2255,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:379eaa9f4b56@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270117T163000Z
 DTEND:20270117T183000Z
 SUMMARY:VISION BOARD x MATCHA | DARE TO DREAM 2027
@@ -1972,7 +2269,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3d558451db19@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261228T114513Z
 DTSTART:20270117T170000Z
 DTEND:20270117T200000Z
@@ -1987,8 +2284,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:b63712ba2c04@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270117T180000Z
+DTEND:20270117T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2234 30th St\, San Diego\, CA
+DESCRIPTION:Welcoming you into the new year with a Sunday series alongside 
+ our friends shop.ayi featuring a beautiful lineup of amazing pastry chefs.
+ \nMenu: pastry\nLikely\, not fully confirmed.\nMore: https://matchamap.app
+ /e/b63712ba2c04/
+URL:https://matchamap.app/e/b63712ba2c04/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:a350eaa2cf0d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270117T183000Z
 DTEND:20270117T203000Z
@@ -2002,7 +2316,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:151d61bba26e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T190329Z
 DTSTART:20270117T200000Z
 DTEND:20270117T220000Z
@@ -2019,8 +2333,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e5e6b4b4e76a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270117T200000Z
 DTEND:20270117T220000Z
 SUMMARY:open studio: coffee & matcha pop-up + Polaroid tin frames
@@ -2034,8 +2348,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7a75c526261e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T134902Z
 DTSTART:20270117T230000Z
 DTEND:20270118T010000Z
 SUMMARY:Songbird Coffee  & Tea House pop-up
@@ -2049,8 +2363,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:64c5a14b3dfe@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270118T130000Z
 DTEND:20270118T220000Z
 SUMMARY:Hami Cafe at The Gulch
@@ -2063,8 +2377,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e9daa89e56d1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T134902Z
 DTSTART:20270118T230000Z
 DTEND:20270119T010000Z
 SUMMARY:Songbird Coffee  & Tea House pop-up
@@ -2078,8 +2392,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:bb923832e71f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270119T130000Z
 DTEND:20270119T220000Z
 SUMMARY:Hami Cafe at 12 south
@@ -2092,8 +2406,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ed246d1c50e7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270122T130000Z
 DTEND:20270122T220000Z
 SUMMARY:Hami Cafe at Modera Germantown
@@ -2106,12 +2420,12 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:56e1a2cdc3f9@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261225T130002Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T180006Z
 DTSTART:20270123T020000Z
 DTEND:20270123T040000Z
 SUMMARY:Paint & Sip MATCHA!
-LOCATION:Baldwin\, PA
+LOCATION:Ontario\, CA
 DESCRIPTION:**PAINT\, SIP & MATCHA!** A little creativity\, a little matcha
  \, and a whole lot of fun! Join **The Hot Spot Pottery & Painting x Almond
   Haus** for a cozy evening of creativity and connection!\nMenu: matcha bow
@@ -2123,8 +2437,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e8c8d3308366@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART:20270123T120000Z
 DTEND:20270123T140000Z
 SUMMARY:January matcha pop-up at Culture Pilates Dade City -Tpm
@@ -2138,7 +2452,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:8a4aab5c062d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270123T130000Z
 DTEND:20270123T140000Z
@@ -2154,8 +2468,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f80bfcdbc265@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270123T150000Z
 DTEND:20270123T200000Z
 SUMMARY:Uma Matcha at Sunshine Market at Midtown Tampa
@@ -2171,7 +2485,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:b6187d8d5fcb@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270123T170000Z
 DTEND:20270123T200000Z
@@ -2186,9 +2500,26 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:6ffad13931f2@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270123T180000Z
+DTEND:20270123T220000Z
+SUMMARY:Mochis Matcha pop-up
+LOCATION:Always Hungry Carlsbad\, 325 Carlsbad Village Dr\, Carlsbad\, CA
+DESCRIPTION:Catch us every Thursday-Sunday at shine__naturalmarket Thursday
+  + Friday 9am-1pm\, Saturday + Sunday 10am-2pm.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/6ff
+ ad13931f2/
+URL:https://matchamap.app/e/6ffad13931f2/
+GEO:33.158392;-117.350605
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:b03f70fa5a06@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270123T180000Z
 DTEND:20270123T200000Z
 SUMMARY:Y2K Matcha Social
@@ -2202,7 +2533,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:52e2169bd908@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270123T200000Z
 DTEND:20270123T210000Z
@@ -2220,8 +2551,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7d54e0e82568@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART:20270124T150000Z
 DTEND:20270124T170000Z
 SUMMARY:January matcha pop-up at The Carmina Plant City
@@ -2235,7 +2566,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:879d27aff47c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270124T150000Z
 DTEND:20270124T170000Z
@@ -2249,7 +2580,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e447f4914cde@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270124T160000Z
 DTEND:20270509T230000Z
@@ -2267,9 +2598,41 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:426129818280@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270124T180000Z
+DTEND:20270124T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2234 30th St\, San Diego\, CA
+DESCRIPTION:Welcoming you into the new year with a Sunday series alongside 
+ our friends shop.ayi featuring a beautiful lineup of amazing pastry chefs.
+ \nMenu: pastry\nLikely\, not fully confirmed.\nMore: https://matchamap.app
+ /e/426129818280/
+URL:https://matchamap.app/e/426129818280/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:d2224d975583@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T114530Z
+DTSTART:20270124T190000Z
+DTEND:20270124T220000Z
+SUMMARY:Manifest 2027 in Full Color: Vision Boards + Aura Pics + Matcha
+LOCATION:1 Hotel San Francisco\, 8 Mission Street\, San Francisco\, CA
+DESCRIPTION:Manifest 2027 in Full Color: Vision Boards + Aura Pics + Matcha
+ .\nMore: https://matchamap.app/e/d2224d975583/
+URL:https://matchamap.app/e/d2224d975583/
+GEO:37.793681;-122.393215
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:a42c58219874@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270125T130000Z
 DTEND:20270125T220000Z
 SUMMARY:Hami Cafe at The Gulch
@@ -2282,8 +2645,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:5c6534e0e950@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270126T130000Z
 DTEND:20270126T220000Z
 SUMMARY:Hami Cafe at 12 south
@@ -2296,8 +2659,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:307cc5046d81@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270126T230000Z
 DTEND:20270127T010000Z
 SUMMARY:Epicutis: Matcha & Masks
@@ -2311,8 +2674,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:bfea00433def@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270129T130000Z
 DTEND:20270129T220000Z
 SUMMARY:Hami Cafe at Modera Germantown
@@ -2324,22 +2687,8 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:15a1b98ad6ce@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261224T183153Z
-DTSTART:20270129T183000Z
-DTEND:20270129T203000Z
-SUMMARY:Kettl pop-up
-LOCATION:New York\, NY
-DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
- .\nMore: https://matchamap.app/e/15a1b98ad6ce/
-URL:https://matchamap.app/e/15a1b98ad6ce/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:6cda987a7ef3@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T204903Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
@@ -2354,7 +2703,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3429a18879f5@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270130T150000Z
 DTEND:20270130T190000Z
@@ -2369,8 +2718,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:36932bfe5ec4@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261229T144902Z
 DTSTART:20270130T150000Z
 DTEND:20270130T170000Z
 SUMMARY:January matcha pop-up at Bainbridge Wesley Chapel
@@ -2385,8 +2734,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3c7f9928464d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270130T150000Z
 DTEND:20270130T170000Z
 SUMMARY:Retro Matcha Market
@@ -2399,9 +2748,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:ecec5eb3402d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T114558Z
+DTSTART:20270130T153000Z
+DTEND:20270130T193000Z
+SUMMARY:Matcha by Papi Cart Tampa at A Valentine's Experience by ELEVATE ER
+ A
+LOCATION:Tampa\, FL
+DESCRIPTION:Matcha by Papi Cart Tampa at A Valentine's Experience by ELEVAT
+ E ERA.\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/ecec5eb3402d/
+URL:https://matchamap.app/e/ecec5eb3402d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:d7a2adc06e84@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270130T160000Z
 DTEND:20270130T180000Z
 SUMMARY:Music and Matcha - Hastings Market
@@ -2416,7 +2781,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:31b8c908c9a0@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270130T170000Z
 DTEND:20270130T200000Z
@@ -2431,9 +2796,26 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:f04b666f8c93@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270130T180000Z
+DTEND:20270130T220000Z
+SUMMARY:Mochis Matcha pop-up
+LOCATION:Always Hungry Carlsbad\, 325 Carlsbad Village Dr\, Carlsbad\, CA
+DESCRIPTION:Catch us every Thursday-Sunday at shine__naturalmarket Thursday
+  + Friday 9am-1pm\, Saturday + Sunday 10am-2pm.\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/f04
+ b666f8c93/
+URL:https://matchamap.app/e/f04b666f8c93/
+GEO:33.158392;-117.350605
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:d4698ea2265c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270130T220000Z
 DTEND:20270131T020000Z
 SUMMARY:Marilyn’s Vintage Bash
@@ -2448,9 +2830,23 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:1aa6842c7772@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Alma Matcha pop-up
+LOCATION:Fort Lauderdale\, FL
+DESCRIPTION:Guess who’s back\nDetails not confirmed yet. Check the brand'
+ s post before you go.\nMore: https://matchamap.app/e/1aa6842c7772/
+URL:https://matchamap.app/e/1aa6842c7772/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:7dadc1a2fb95@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270131T140000Z
 DTEND:20270131T210000Z
 SUMMARY:Hawaii’s First Luxury Mobile Matcha Bar pop-up at Morgan Street F
@@ -2466,8 +2862,23 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:00dc48888eba@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270131T150000Z
+DTEND:20270131T190000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:First Floor Easthampton\, MA
+DESCRIPTION:Easthampton\, we’re coming for you!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/00
+ dc48888eba/
+URL:https://matchamap.app/e/00dc48888eba/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:6f4679e66c50@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270131T160000Z
 DTEND:20270516T230000Z
@@ -2485,8 +2896,41 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:828d87ce1a9d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270131T170000Z
+DTEND:20270131T190000Z
+SUMMARY:PIP coffee+clay pop-up
+LOCATION:Phoenix\, AZ
+DESCRIPTION:CHANDLER!! It’s time for another matcha workshop with Neighbo
+ r Matcha. Swipe for more details\nMenu: matcha bowl\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /828d87ce1a9d/
+URL:https://matchamap.app/e/828d87ce1a9d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:eaa0af9fbd02@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270131T180000Z
+DTEND:20270131T210000Z
+SUMMARY:Magnaye pop-up
+LOCATION:2234 30th St\, San Diego\, CA
+DESCRIPTION:Welcoming you into the new year with a Sunday series alongside 
+ our friends shop.ayi featuring a beautiful lineup of amazing pastry chefs.
+ \nMenu: pastry\nLikely\, not fully confirmed.\nMore: https://matchamap.app
+ /e/eaa0af9fbd02/
+URL:https://matchamap.app/e/eaa0af9fbd02/
+GEO:32.729335;-117.130457
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:834ba654793f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270131T183000Z
 DTEND:20270131T203000Z
@@ -2500,8 +2944,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:5fb59593de5a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270131T200000Z
 DTEND:20270131T220000Z
 SUMMARY:Mediation & Matcha
@@ -2515,7 +2959,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ee98abe4a9ff@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
@@ -2529,8 +2973,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c00dbd50bc0e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270201T130000Z
 DTEND:20270201T220000Z
 SUMMARY:Hami Cafe at The Gulch
@@ -2543,8 +2987,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:24f2db950e67@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T094902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
 DTSTART;VALUE=DATE:20270202
 DTEND;VALUE=DATE:20270203
 SUMMARY:Kyru pop-up at vintagevintagevintage.dc
@@ -2558,8 +3002,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f9b1c369557d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270202T130000Z
 DTEND:20270202T220000Z
 SUMMARY:Hami Cafe at 12 south
@@ -2572,8 +3016,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:61a5ccc47116@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270205T130000Z
 DTEND:20270205T220000Z
 SUMMARY:Hami Cafe at Modera Germantown
@@ -2586,7 +3030,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0ff4c42a4973@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270205T150000Z
 DTEND:20270205T170000Z
@@ -2600,7 +3044,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:84db0bfd70ee@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270206T150000Z
 DTEND:20270206T170000Z
@@ -2614,7 +3058,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7218527cc377@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270206T170000Z
 DTEND:20270206T200000Z
@@ -2628,7 +3072,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a2b5d4af4cae@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270206T170000Z
 DTEND:20270206T183000Z
@@ -2644,7 +3088,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:1285a45a00ac@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270207T160000Z
 DTEND:20270523T230000Z
@@ -2663,8 +3107,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:6ff95dbdcead@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270208T130000Z
 DTEND:20270208T220000Z
 SUMMARY:Hami Cafe at The Gulch
@@ -2677,8 +3121,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:87039365231e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270209T130000Z
 DTEND:20270209T220000Z
 SUMMARY:Hami Cafe at 12 south
@@ -2691,7 +3135,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c1002c02cdc1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270211T150000Z
 DTEND:20270211T170000Z
@@ -2704,8 +3148,22 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:dd894c710ff1@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270212T130000Z
+DTEND:20270212T220000Z
+SUMMARY:Hami Cafe at Modera Germantown
+LOCATION:Modera Germantown\, 1420 Adams St\, Nashville\, TN
+DESCRIPTION:More: https://matchamap.app/e/dd894c710ff1/
+URL:https://matchamap.app/e/dd894c710ff1/
+GEO:36.183503;-86.784473
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:706d9605b4b7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270213T150000Z
 DTEND:20270213T190000Z
@@ -2720,7 +3178,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d5686c6d1a71@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261229T115046Z
 DTSTART:20270213T170000Z
 DTEND:20270213T210000Z
@@ -2737,7 +3195,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f79b3aa65558@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270213T170000Z
 DTEND:20270213T200000Z
@@ -2751,7 +3209,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:5630c33b8fe5@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270213T183000Z
 DTEND:20270213T203000Z
@@ -2764,9 +3222,23 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:3839bcc26d07@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T204902Z
+DTSTART:20270213T190000Z
+DTEND:20270213T220000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:Holyoke\, MA
+DESCRIPTION:Mom\, I am a rich man.\nDetails not confirmed yet. Check the br
+ and's post before you go.\nMore: https://matchamap.app/e/3839bcc26d07/
+URL:https://matchamap.app/e/3839bcc26d07/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:b381665f8018@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T114902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
 DTSTART:20270213T220000Z
 DTEND:20270214T000000Z
 SUMMARY:Saint Cloud Matcha pop-up at Hemisfair
@@ -2780,8 +3252,38 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:eaa4d433dbd6@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270214T150000Z
+DTEND:20270214T190000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:First Floor Easthampton\, MA
+DESCRIPTION:Easthampton\, we’re coming for you!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/ea
+ a4d433dbd6/
+URL:https://matchamap.app/e/eaa4d433dbd6/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:5fabe3b4207c@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T204902Z
+DTSTART:20270214T160000Z
+DTEND:20270214T220000Z
+SUMMARY:Studio matcha pop-up at WHERE TO FIND US
+LOCATION:Midland\, TX
+DESCRIPTION:your matcha date destination is here!\nMenu: pastry\nDetails no
+ t confirmed yet. Check the brand's post before you go.\nMore: https://matc
+ hamap.app/e/5fabe3b4207c/
+URL:https://matchamap.app/e/5fabe3b4207c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:757b6a9fc691@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T183153Z
 DTSTART:20270214T183000Z
 DTEND:20270214T203000Z
@@ -2794,8 +3296,23 @@ STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:ab6f6e938fa4@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Matcha Fest pop-up
+LOCATION:Miami\, FL
+DESCRIPTION:2027 hasn't even started\, and we've already got plans for you\
+ , Orlando.\nDetails not confirmed yet. Check the brand's post before you g
+ o.\nMore: https://matchamap.app/e/ab6f6e938fa4/
+URL:https://matchamap.app/e/ab6f6e938fa4/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:b3a6ec6d3618@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270220T170000Z
 DTEND:20270220T200000Z
@@ -2809,7 +3326,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:708ebeea1fd7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270221T160000Z
 DTEND:20270606T230000Z
@@ -2828,7 +3345,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2a86d6abc1c9@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2843,7 +3360,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:31af64535ba4@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2858,7 +3375,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:31c20f03d0c1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2873,7 +3390,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:60caeb2aaff3@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2888,7 +3405,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:6ebad5f56dfb@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2903,7 +3420,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:aeac7fe932d7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2918,7 +3435,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e2aecc0fa107@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261225T181103Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2933,7 +3450,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:20532b623fdb@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261222T034904Z
 DTSTART;VALUE=DATE:20270227
 DTEND;VALUE=DATE:20270228
@@ -2948,7 +3465,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:23892d9584ed@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270227T150000Z
 DTEND:20270227T190000Z
@@ -2963,7 +3480,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:15262e287226@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173553Z
 DTSTART:20270227T170000Z
 DTEND:20270228T000000Z
@@ -2979,7 +3496,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:eefd8d9828a1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270227T170000Z
 DTEND:20270227T200000Z
@@ -2993,7 +3510,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:64e86f1a8beb@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T190329Z
 DTSTART:20270227T180000Z
 DTEND:20270228T010000Z
@@ -3008,9 +3525,24 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:294860682a7c@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270228T150000Z
+DTEND:20270228T190000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:First Floor Easthampton\, MA
+DESCRIPTION:Easthampton\, we’re coming for you!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/29
+ 4860682a7c/
+URL:https://matchamap.app/e/294860682a7c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:762042f1194e@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270228T180000Z
 DTEND:20270301T020000Z
 SUMMARY:Glimpse Matcha pop-up
@@ -3025,7 +3557,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:62b886870d67@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261224T135440Z
 DTSTART:20270303T163000Z
 DTEND:20270303T183000Z
@@ -3039,7 +3571,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e7a19e07e178@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270306T150000Z
 DTEND:20270306T190000Z
@@ -3054,7 +3586,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:260333626dd9@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270306T170000Z
 DTEND:20270306T200000Z
@@ -3068,7 +3600,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d27fa2980a94@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270307T160000Z
 DTEND:20270620T230000Z
@@ -3087,8 +3619,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:fc757965cb2c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270313T150000Z
 DTEND:20270313T170000Z
 SUMMARY:The Philly Coffee Tour - MATCHA MARCH EDITION
@@ -3102,7 +3634,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:2f7a9d4e4e2c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261226T173148Z
 DTSTART:20270313T170000Z
 DTEND:20270313T183000Z
@@ -3118,7 +3650,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7fe76e051fa4@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270313T170000Z
 DTEND:20270313T200000Z
@@ -3131,9 +3663,24 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:b9c45f6c84e0@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T144902Z
+DTSTART:20270314T140000Z
+DTEND:20270314T180000Z
+SUMMARY:Firstharvestmatcha Co matcha pop-up
+LOCATION:First Floor Easthampton\, MA
+DESCRIPTION:Easthampton\, we’re coming for you!\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/b9
+ c45f6c84e0/
+URL:https://matchamap.app/e/b9c45f6c84e0/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:a039be1d1dea@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270314T150000Z
 DTEND:20270314T170000Z
 SUMMARY:The Philly Coffee Tour - MATCHA MARCH
@@ -3148,7 +3695,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7a6748d0c7ca@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270320T140000Z
 DTEND:20270320T180000Z
@@ -3163,7 +3710,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:3444ad596707@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270320T160000Z
 DTEND:20270320T190000Z
@@ -3177,7 +3724,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:9c9b0ff98217@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270327T160000Z
 DTEND:20270327T190000Z
@@ -3191,24 +3738,22 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:50fbe06b1989@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T234903Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T184426Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:The Matcha Edit pop-up
 LOCATION:Miami\, FL
-DESCRIPTION:Not your typical Sunday plans. An intimate afternoon dedicated 
- to the art of horsemanship\, meaningful connections and the beauty of tryi
- ng something new. No prior riding experience necessary.\nDetails not confi
- rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
- pp/e/50fbe06b1989/
+DESCRIPTION:Everybody’s doing Pilates. I wanted to see what y’all would
+  do with a horse.\nDetails not confirmed yet. Check the brand's post befor
+ e you go.\nMore: https://matchamap.app/e/50fbe06b1989/
 URL:https://matchamap.app/e/50fbe06b1989/
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:1eddc3c2b1b1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270403T160000Z
 DTEND:20270403T190000Z
@@ -3222,7 +3767,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:badf994e7a95@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T183336Z
 DTSTART:20270410T140000Z
 DTEND:20270410T180000Z
@@ -3237,7 +3782,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:58c59ca80f3c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270410T160000Z
 DTEND:20270410T190000Z
@@ -3251,7 +3796,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:14b1ecb8ad91@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270417T160000Z
 DTEND:20270417T190000Z
@@ -3265,7 +3810,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7ba324db3e2b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270424T160000Z
 DTEND:20270424T190000Z
@@ -3279,8 +3824,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:926a17c1221f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261229T084902Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T224902Z
 DTSTART:20270501T150000Z
 DTEND:20270501T220000Z
 SUMMARY:I Love Matcha Fest pop-up
@@ -3293,7 +3838,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:76d1963ec1d7@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270501T160000Z
 DTEND:20270501T190000Z
@@ -3307,7 +3852,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:fc8e13d27e6f@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270508T160000Z
 DTEND:20270508T190000Z
@@ -3321,7 +3866,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:cbeb9a88e50b@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270515T160000Z
 DTEND:20270515T190000Z
@@ -3335,7 +3880,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:76a4b77e0719@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270522T160000Z
 DTEND:20270522T190000Z
@@ -3349,8 +3894,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:1e3c5d71038c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270522T180000Z
 DTEND:20270523T000000Z
 SUMMARY:VALE MATCHA AND COFFEE at Renegade Craft Fair Seattle
@@ -3364,8 +3909,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c8688ae51059@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270522T180000Z
 DTEND:20270523T000000Z
 SUMMARY:CUPID’S MATCHA at Renegade Craft Fair Seattle
@@ -3379,7 +3924,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f26b2e17bd56@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261211T181249Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
@@ -3394,8 +3939,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ed956d666804@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270523T180000Z
 DTEND:20270524T000000Z
 SUMMARY:CUPID’S MATCHA at Renegade Craft Fair Seattle
@@ -3409,8 +3954,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f5f213178237@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20270523T180000Z
 DTEND:20270524T000000Z
 SUMMARY:VALE MATCHA AND COFFEE at Renegade Craft Fair Seattle
@@ -3424,7 +3969,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:37459a680220@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270529T160000Z
 DTEND:20270529T190000Z
@@ -3438,7 +3983,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:003d67aea39d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
@@ -3453,7 +3998,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:eda459c9c49c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270605T160000Z
 DTEND:20270605T190000Z
@@ -3467,7 +4012,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:bb3bb162e53d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270612T160000Z
 DTEND:20270612T190000Z
@@ -3481,7 +4026,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ac7aac47dd1a@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270619T160000Z
 DTEND:20270619T190000Z
@@ -3495,7 +4040,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:fff932c8dbd0@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270626T160000Z
 DTEND:20270626T190000Z
@@ -3509,7 +4054,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:a454e99df906@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270703T160000Z
 DTEND:20270703T190000Z
@@ -3523,7 +4068,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4c525ad5683d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270710T160000Z
 DTEND:20270710T190000Z
@@ -3537,7 +4082,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:d5693ac263c1@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261223T183234Z
 DTSTART:20270717T160000Z
 DTEND:20270717T190000Z
@@ -3551,7 +4096,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:c63cc78bbb0c@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
+DTSTAMP:20261231T225419Z
 LAST-MODIFIED:20261214T184229Z
 DTSTART:20270814T160000Z
 DTEND:20270814T210000Z
@@ -3568,8 +4113,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e83a4c054374@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20271120T010000Z
 DTEND:20271120T040000Z
 SUMMARY:MOONBEE MATCHA at Renegade Craft Fair Seattle
@@ -3583,8 +4128,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7f27f8ebc96d@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20271120T190000Z
 DTEND:20271121T010000Z
 SUMMARY:MOONBEE MATCHA at Renegade Craft Fair Seattle
@@ -3598,8 +4143,8 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:52224facfd43@matchamap-cu7.pages.dev
-DTSTAMP:20261229T115046Z
-LAST-MODIFIED:20261228T184120Z
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
 DTSTART:20271121T190000Z
 DTEND:20271122T010000Z
 SUMMARY:MOONBEE MATCHA at Renegade Craft Fair Seattle

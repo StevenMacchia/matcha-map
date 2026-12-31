@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Veltopickleball pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0bfff6f63999@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T214902Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Velto Pickleball Club pop-up
+LOCATION:New York\, NY
+DESCRIPTION:Season 4 of Matcha & Matches brings a women's pickleball league
+  session to Velto Pickleball Club on Thursday\, January 14\, 2027. Matcha 
+ drinks feature as part of the gathering.\nMenu: as part of the gathering\n
+ Details not confirmed yet. Check the brand's post before you go.\nMore: ht
+ tps://matchamap.app/e/0bfff6f63999/
+URL:https://matchamap.app/e/0bfff6f63999/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

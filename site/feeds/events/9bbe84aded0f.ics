@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Addisontx pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9bbe84aded0f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261230T204902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Addisontx matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:Hello Addison TX we will be in you THIS weekend. Be there or yo
+ u’ll prob miss us for another couple months!\nDetails not confirmed yet.
+  Check the brand's post before you go.\nMore: https://matchamap.app/e/9bbe
+ 84aded0f/
+URL:https://matchamap.app/e/9bbe84aded0f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
