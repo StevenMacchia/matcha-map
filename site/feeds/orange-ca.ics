@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Orange\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9bc9da752610@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270123T180000Z
+DTEND:20270123T210000Z
+SUMMARY:Mahjong\, Matcha\, & Market
+LOCATION:Orange Home Grown Farmers & Artisans Market\, 303 W Palm Ave\, Ora
+ nge\, CA
+DESCRIPTION:Mahjong\, Matcha\, & Market. Mahjong\, Matcha\, & Market\, Satu
+ rday\, January 23\, 2027\, 10 AM to 1 PM\, Orange Home Grown Farmers & Art
+ isans Market\, 303 W Palm Ave\, Orange\, CA\nMore: https://matchamap.app/e
+ /9bc9da752610/
+URL:https://matchamap.app/e/9bc9da752610/
+GEO:33.791592;-117.855419
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

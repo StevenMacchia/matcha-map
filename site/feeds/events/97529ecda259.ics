@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PAIR Charcuterie pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:97529ecda259@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270121T230000Z
+DTEND:20270122T010000Z
+SUMMARY:PAIR Coffee\, Matcha & Syrup Lab
+LOCATION:PAIR Culinary Studio\, 215 Smithfield St\, Pittsburgh\, PA
+DESCRIPTION:PAIR Coffee\, Matcha & Syrup Lab. PAIR Coffee\, Matcha & Syrup 
+ Lab\, Thursday\, January 21\, 2027\, 6 PM to 8 PM\, PAIR Culinary Studio\,
+  215 Smithfield St\, Pittsburgh\, PA\nMore: https://matchamap.app/e/97529e
+ cda259/
+URL:https://matchamap.app/e/97529ecda259/
+GEO:40.437956;-80.000181
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

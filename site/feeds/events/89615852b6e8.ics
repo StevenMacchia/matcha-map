@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hyori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:89615852b6e8@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270109T170000Z
+DTEND:20270109T210000Z
+SUMMARY:Hyori Matcha Cafe Pop-up + Photoshoots
+LOCATION:tokofoto studio\, 860 N California Ave\, Chicago\, IL
+DESCRIPTION:Hyori Matcha Cafe Pop-up + Photoshoots. Hyori Matcha Cafe Pop-u
+ p + Photoshoots\, Saturday\, January 9\, 2027\, 11 AM to 3 PM\, tokofoto s
+ tudio\, 860 N California Ave\, Chicago\, IL\nMore: https://matchamap.app/e
+ /89615852b6e8/
+URL:https://matchamap.app/e/89615852b6e8/
+GEO:41.897438;-87.697126
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
