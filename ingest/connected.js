@@ -95,4 +95,7 @@ async function main() {
   try { await runConnected({ dry }); } finally { release(); }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().then(() => process.exit(0), (e) => { warn("connected:", e.message); process.exit(1); });
+// process.exit() straight after a fetch aborts Node on Windows (UV_HANDLE_CLOSING, exit 3221226505), which failed every hourly run.
+// Set the code and let the loop drain; the unref'd timer only fires when something is still holding the process open.
+const finish = (code) => { process.exitCode = code; setTimeout(() => process.exit(code), 5000).unref(); };
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().then(() => finish(0), (e) => { warn("connected:", e.message); finish(1); });
