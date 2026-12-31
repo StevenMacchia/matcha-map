@@ -636,7 +636,7 @@
 
   function pinLabel(it) {
     if (it.kind === "e" && it.approx) return approxLabel(it.data);
-    if (it.kind === "e" && it.data.kind === "class" && !it.approx) return it.data.brand + ", class, " + (it.now ? "happening now" : "today, " + whenText(it.data));
+    if (it.kind === "e" && it.data.kind === "class" && !it.approx) return it.data.brand + ", class, " + (it.now ? "happening now" : (isToday(it.data) ? "today, " : "") + whenText(it.data));
     if (it.kind === "e" && !it.past && isToday(it.data) && !it.now) return it.data.brand + ", today, " + whenText(it.data);
     if (it.kind === "s") return it.data.name + (it.serves ? ", matcha on the menu" : ", shop") + (it.data.city ? ", " + it.data.city : "");
     return it.kind === "e" ? it.data.brand + ", " + whenText(it.data) + (it.now ? ", happening now" : "") : it.data.brand + ", " + it.data.home_city + ", brand";
@@ -2120,14 +2120,16 @@
     listUnplaced = unplacedN;
     if (up.length && !wide.matches) html += rowsHTML(placed);
     else if (up.length) html += "<li class=\"head pophead\"><span class=\"hd1\">" + up.length + " pop-up" + (up.length === 1 ? "" : "s") + (datesNote ? "<span class=\"n-q\"> · " + dates + " dates</span>" : "") + "</span></li>" + (unplacedN ? "<li class=\"headsub\">" + unplacedN + " without a place yet</li>" : "") + rowsHTML(placed);
+    var laterRow = dated() ? laterHTML(up.length) : "";
     order.forEach(function (k) {
       var g = groups[k], open = !!apOpen[k], city = g[0].data.city || "this city";
       html += "<li class=\"apgroup\"><button type=\"button\" class=\"aprow\" data-ap-open=\"" + esc(k) + "\" aria-expanded=\"" + open + "\"><span class=\"apl\">" + (placed.length ? g.length + " more" : g.length + " pop-up" + (g.length === 1 ? "" : "s")) + " in " + esc(city) + "</span><span class=\"apq\">place not posted yet</span></button></li>" + (open ? rowsHTML(g, true) : "");
     });
+    if (up.length) html += laterRow;
     if (past.length) html += headHTML("Recent") + rowsHTML(past);
     // No pop-ups but shops or brands in view: one quiet line above their sections, never the sleepy empty state
     var others = shopsIn.length + brands.length, noPops = !up.length && !past.length;
-    if (noPops && others) html += "<li class=\"nopops\">No pop-ups here" + (rangeWords() || " yet") + ".</li>";
+    if (noPops && others) html += "<li class=\"nopops\">No pop-ups here" + (rangeWords() || " yet") + ".</li>" + laterRow;
     // The list lists whatever the map draws, at every zoom (the map shows shops from zoom 6; the list used to say
     // "Zoom in to see them" below 8, so the two disagreed): rows up to a cap, then one line with the rest.
     if (shopsIn.length) {
@@ -2231,6 +2233,23 @@
     syncListSub();
   }
   var nearestKey = "", nearestWords = "", lastListN = 0;
+  // A thin date (under LATER_MIN pop-ups in view) ends with what the same view holds past it, one tap away: the next 7 days when they hold
+  // more, else any date.
+  var LATER_MIN = 10;
+  function laterHTML(n) {
+    if (n >= LATER_MIN) return "";
+    var chip = state.chip, day = state.day, best = null;
+    try {
+      ["week", "any"].some(function (c) {
+        if (!day && chip === c) return false;
+        state.chip = c; state.day = "";
+        var m = visibleEvents().filter(function (it) { return it.data.status !== "past" && inView(it.ll); }).length;
+        if (m > n) best = [c, m];
+        return !!best;
+      });
+    } finally { state.chip = chip; state.day = day; }
+    return best ? "<li class=\"svnote\"><span>" + best[1] + " dates " + (best[0] === "week" ? "in the next 7 days" : "coming up") + "</span><span aria-hidden=\"true\"> · </span><button type=\"button\" class=\"linkbtn\" data-later=\"" + best[0] + "\" aria-label=\"Show " + (best[0] === "week" ? "the next 7 days" : "any date") + "\">Show</button></li>" : "";
+  }
   function rangeWords() { return !dated() ? "" : state.day ? " on this day" : " " + (RANGE_WORDS[state.chip] || "on these dates"); }
   function placeWord(it) { var d = it.data || {}; return d.city || d.home_city || it.name || "a pop-up"; }
   function emptyCopy(near, vis) {
@@ -2277,6 +2296,8 @@
   $("list").addEventListener("click", function (ev) {
     if (ev.target.closest("[data-clear-ap]")) { state.apCity = ""; renderList(false); return; }
     if (ev.target.closest("[data-brands-all]")) { brandsAll = !brandsAll; renderList(false); flushList(); var ba = document.querySelector("#list [data-brands-all]"); if (ba) ba.focus(); return; }
+    var later = ev.target.closest("[data-later]");
+    if (later) { state.chip = later.getAttribute("data-later"); state.day = ""; applyFilters(); return; }
     if (ev.target.closest("[data-sv-show]")) { servesOn = true; syncShow(); stage(700); refreshEvents(true); return; } // for this visit, not saved
     var ap = ev.target.closest("[data-ap-open]");
     if (ap) { var k = ap.getAttribute("data-ap-open"); apOpen[k] = !apOpen[k]; renderList(false); flushList(); var again = document.querySelector("#list [data-ap-open=\"" + k.replace(/"/g, "") + "\"]"); if (again) again.focus(); return; }
@@ -3270,8 +3291,13 @@
   // ---------- load ----------
   function getJSON(u) { twirl(); return window.mmJSON ? window.mmJSON(u, { cache: "no-cache" }) : fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
 
+  // The map opens on Any date (owner: the default is Everything). A date tapped on an earlier visit used to come back, so one tap on
+  // Today opened every later visit on that day's few pop-ups (2 on the evening of 2026-12-29, 206 dates behind them). It is
+  // kept only for a step back or forward to the map, as from an event's page.
   try {
-    var saved = JSON.parse(localStorage.getItem("matchamap.filter") || "null");
+    var navE = performance.getEntriesByType("navigation")[0], back = !!navE && navE.type === "back_forward";
+    if (!back) localStorage.removeItem("matchamap.filter");
+    var saved = back ? JSON.parse(localStorage.getItem("matchamap.filter") || "null") : null;
     if (saved && ["today", "tomorrow", "sat", "sun", "weekend", "week", "any"].indexOf(saved.chip) >= 0) state.chip = saved.chip;
     if (wide.matches && (state.chip === "sat" || state.chip === "sun")) state.chip = "weekend";
   } catch (e) { /* ignore */ }
@@ -3298,12 +3324,12 @@
       var g = new Date(data.generated);
       $("updated").textContent = "Last updated " + MONTHS[g.getMonth()] + " " + g.getDate() + ", " + g.getFullYear() + ".";
     }
-    // A class (data/KINDS.md) is on the map only on its own day, by the visitor's clock now (site/classday.js; the data file is
-    // cached up to 600 s, so the page decides, not the generator). A page left open past midnight picks it up on its next load.
+    // A class (data/KINDS.md) is on the map from the day it is found until it is over (owner, 2026-12-30), by the visitor's clock
+    // now (site/classday.js; the data file is cached up to 600 s, so the page decides, not the generator).
     // The pins are validated-only (owner, 2026-12-03): events-slim.json holds only validated events, but the full events.json (the
     // fallback when the slim file fails) carries the unvalidated ones the pages list, marked validated: false. Those never pin.
     var CD = window.MatchaClassDay;
-    state.events = (data.events || []).filter(function (e) { return e.validated !== false && e.lat != null && e.lng != null && (CD ? CD.shown(e) : e.kind !== "class"); }).map(function (e) {
+    state.events = (data.events || []).filter(function (e) { return e.validated !== false && e.lat != null && e.lng != null && (CD ? CD.onMap(e) : e.kind !== "class"); }).map(function (e) {
       e.status = liveStatus(e);
       var it = { kind: "e", key: "e:" + e.id, ll: [e.lat, e.lng], data: e, past: e.status === "past", name: e.brand, approx: isApprox(e) };
       items[it.key] = it;

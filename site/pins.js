@@ -4,7 +4,7 @@
 //         hours say open now;
 //   pop-up: a warm rounded card with a tail, the photo or the drawn card art, a day pill ("Today", "Sat", "Mar 7"), a
 //         going badge only when the real count is at least one, a soft pulse ring when it is on today;
-//   class (kind "class", on its day only, data/KINDS.md; Steven, 2026-12-02 "a different icon like a ticket"): the pop-up's card cut
+//   class (kind "class", data/KINDS.md; Steven, 2026-12-02 "a different icon like a ticket"): the pop-up's card cut
 //         into a ticket, a notch in each side and a perforation, its edge drawn over the photo; the same size, palette, pill and tail;
 //   brand: the picture in a sage mochi frame, or the drawn card art with the initial (never a blank face);
 //   stack (two or more pins closer than 28 px): the first two pins fanned with a count;

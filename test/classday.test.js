@@ -60,12 +60,12 @@ test("shownNow passes everything but a class off its day; publishedNow also need
   assert.equal(publishedNow(cls(v), "2026-12-11T15:00:00Z"), false);
 });
 
-test("the map loads site/classday.js before app.js, the worker precaches it, and app.js keeps a class off its day out at load", () => {
+test("the map loads site/classday.js before app.js, the worker precaches it, and app.js keeps a class that is over out at load", () => {
   const html = fs.readFileSync("site/index.html", "utf8");
   assert.ok(html.indexOf('src="classday.js') > 0 && html.indexOf('src="classday.js') < html.indexOf('src="app.js'));
   assert.match(fs.readFileSync("site/sw.js", "utf8"), /"\/classday\.js"/);
   const app = fs.readFileSync("site/app.js", "utf8");
-  assert.ok(app.includes("var CD = window.MatchaClassDay;") && app.includes('(CD ? CD.shown(e) : e.kind !== "class")'), "app.js filters at load");
+  assert.ok(app.includes("var CD = window.MatchaClassDay;") && app.includes('(CD ? CD.onMap(e) : e.kind !== "class")'), "app.js filters at load");
 });
 
 test("the page publishers take pagedNow (every event, a class only on its day), the pins and crops publishedNow (validated too); the slim file keeps a class with its kind for the map", async () => {
@@ -86,6 +86,20 @@ test("the page publishers take pagedNow (every event, a class only on its day), 
   const v = { validated_by: "finder", validated_from: "https://www.eventbrite.com/e/1" };
   const out = slimData({ generated: "x", events: [cls(v), cls({ id: "c2" })] });
   assert.deepEqual(out.events.map((e) => [e.id, e.kind]), [["c1", "class"]], "validated only; the class keeps its kind");
+});
+
+test("the map shows a class ahead of its day and drops it when it is over (owner, 2026-12-30)", async () => {
+  const C = globalThis.MatchaClassDay, e = cls({ brand: "Whisk Co", city: "Raleigh", state: "NC", lat: 35.78, lng: -78.64, status: "upcoming" });
+  for (const [t, map, ahead] of [["2026-12-01T12:00:00Z", true, true], ["2026-12-12T05:00:00Z", true, false], ["2026-12-12T17:00:00Z", false, false], ["2026-12-20T12:00:00Z", false, false]]) {
+    assert.equal(C.onMap(e, t), map, t); assert.equal(C.ahead(e, t), ahead, t);
+  }
+  assert.equal(C.onMap({ kind: "popup" }), true);
+  const { cardHtml } = await import("../site/cards.js");
+  const at = (d) => { const s = new Date(Date.now() + d * 864e5).toISOString(); return cardHtml(cls({ id: "aaaaaaaaaaaa", brand: "Whisk Co", city: "Raleigh", state: "NC", venue: "Studio", address: "1 Main St", lat: 35.78, lng: -78.64, status: "upcoming", start: s, end: null, tz: "UTC", description: "Whisk ".repeat(80) }), {}); };
+  const early = at(9);
+  assert.match(early, /href="\?event=aaaaaaaaaaaa" data-mm-share/);
+  assert.doesNotMatch(early, /e\/aaaaaaaaaaaa\/|\.ics/, "no link to a page or file that is not there yet");
+  assert.match(at(0), /e\/aaaaaaaaaaaa\/" data-mm-share/, "on its day, its own page");
 });
 
 test("a generator run with a class before, on and after its day lists it only on its day (feeds)", async () => {
