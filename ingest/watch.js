@@ -24,6 +24,7 @@ import { planWatch, formatPlan, hashtagBudget, slotHold, pace, createPacer, skip
 import { hasMatcha } from "./adapters/mato.js";
 import { setVerbose, warn, info } from "./lib/log.js";
 import * as wlib from "./lib/watchlist.js";
+import { bioItems, dropCoveredBios } from "./lib/bio.js";
 import mato from "./adapters/mato.js";
 import luma from "./adapters/luma.js";
 import eventbrite from "./adapters/eventbrite.js";
@@ -180,6 +181,12 @@ async function main() {
   // accounts stopped there go to `held` and are tried again after the hashtags.
   let ceiling = Infinity;
   const held = [];
+  // Where a venue's own account is, for a bio that names it by handle only: the watch list's place for it, else the hosts file's.
+  const handlePlace = new Map();
+  for (const h of [...wlib.loadHosts(), ...wl.accounts]) if (h.city && h.state) handlePlace.set(h.handle.toLowerCase(), { city: h.city, state: h.state });
+  for (const e of readEvents()) if (/^@/.test(e.venue || "") && e.city && e.state) { const h = e.venue.slice(1).toLowerCase(); if (!handlePlace.has(h)) handlePlace.set(h, { city: e.city, state: e.state }); }
+  const placeOfHandle = (h) => handlePlace.get(h) || null;
+  let bioDates = 0;
   async function check(acc) {
     const real = sources.find((s) => s.id === acc.source_id);
     let source = real || wlib.pseudoSource(acc);
@@ -257,6 +264,16 @@ async function main() {
     let { candidates: cs, popupAt } = await processItems(items, source, { now, handle: source.instagram ?? (wlib.readNote(acc.notes) ? null : acc.handle) });
     if (watchOnly) cs = cs.filter((c) => passesWatchRule([c.title, c.description], c));
     cs = cs.map(asClassIfClass);
+    // The dates the brand prints in its bio (ingest/lib/bio.js): the read above already carried it, so this costs no call.
+    if (facts?.biography) {
+      const said = bioItems({ ...acc, bio: facts.biography }, { now, cityOf: placeOfHandle, brand: source.brand });
+      if (said.length) {
+        const { candidates: bc } = await processItems(said, source, { now, handle: acc.handle });
+        bioDates += bc.length;
+        cs = cs.concat(dropCoveredBios(bc.map(asClassIfClass), cs));
+        popupAt ||= new Date(now).toISOString();
+      }
+    }
     // No post picture: the account's profile picture stands in.
     if (acc.profile_picture_url) for (const c of cs) if (!c.image_url && !c.image) c.image_url = acc.profile_picture_url;
     const ids = new Set(dedupeCandidates(cs, now).map((c) => c.id));
@@ -315,6 +332,7 @@ async function main() {
   saveBudget(budget, undefined, now); // credits are spent even on --dry
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });
   for (const k of ["instagram", "tiktok"]) info(`by-handle ${k}: ${stat[k].checked} accounts checked, ${stat[k].posts} posts of theirs seen, ${stat[k].events} dated events, ${stat[k].credits} credits`);
+  info(`bios: ${bioDates} dated pop-ups read from account bios`);
   info(`graph: ${counted.spent} of ${allowance} calls this run${counted.waited ? ` (waited ${Math.round(counted.waited / 1000)} s for the last run's calls to leave the hour)` : ""}${harvestOn ? ` (hashtags: ${tagStats?.tags ?? 0} of ${tagStats?.due ?? slot.due.length} due tags read, ${tagStats?.fixedRead ?? 0} of ${tagStats?.fixedDue ?? slot.fixed.length} fixed, ${reserve} calls held for them${tagStats ? `; ${funnelLine(tagStats.funnel)}` : ""})` : ""}; ${unreadable} newly unreadable (Invalid user id, never retried), ${graphErrors} other accounts with a Graph error (skipped for ${wlib.GRAPH_RETRY_DAYS} days), ${dropped} dropped for no matcha, ${namesSet} names set`);
   if (ctx.postOcr) { const o = ctx.postOcr.stats; info(`post pictures (OCR): ${o.considered} picture posts, ${o.images} pictures (${o.read} read now, ${o.cached} from the sample), ${o.text} printed text, ${o.dated} a date, ${o.timed} a time, ${o.places} a place, ${o.brands} the brand, ${o.menus} drinks; ${o.failed} failed, ${o.capped} over the run cap${o.unavailable ? `, ${o.unavailable} not read (tesseract.js not installed: npm install)` : ""}, ${Math.round(o.ms / 1000)} s`); }
   if (tagStats?.ocr) { const o = tagStats.ocr; info(`hashtag pictures (OCR): ${o.images} pictures (${o.read} read now, ${o.cached} from the sample), ${o.text} printed text, ${o.dated} a date, ${o.places} a place, ${o.brands} the brand; ${o.failed} failed, ${o.capped} over the run cap, ${Math.round(o.ms / 1000)} s`); }
