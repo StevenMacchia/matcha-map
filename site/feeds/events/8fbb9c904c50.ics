@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:South 3rd Collective pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8fbb9c904c50@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270102T173000Z
+DTEND:20270102T190000Z
+SUMMARY:The Wellness Social
+LOCATION:Touché Memphis\, 497 North Hollywood Street\, Memphis\, TN
+DESCRIPTION:The Wellness Social. The Wellness Social\, Saturday\, January 2
+ \, 2027\, 11:30 AM to 1 PM\, Touché Memphis\, 497 North Hollywood Street\
+ , Memphis\, TN\nMore: https://matchamap.app/e/8fbb9c904c50/
+URL:https://matchamap.app/e/8fbb9c904c50/
+GEO:35.149211;-89.977074
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

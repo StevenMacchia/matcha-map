@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:PlayHard pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cfdcfd2e83d5@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270109T220000Z
+DTEND:20270110T010000Z
+SUMMARY:The Official Launch of PlayHard: The Play Date
+LOCATION:The Hot Spot\, 940 Tyler Street\, Benicia\, CA
+DESCRIPTION:The Official Launch of PlayHard: The Play Date. The Official La
+ unch of PlayHard: The Play Date\, Saturday\, January 9\, 2027\, 2 PM to 5 
+ PM\, The Hot Spot\, 940 Tyler Street\, Benicia\, CA\nMore: https://matcham
+ ap.app/e/cfdcfd2e83d5/
+URL:https://matchamap.app/e/cfdcfd2e83d5/
+GEO:38.045304;-122.137372
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

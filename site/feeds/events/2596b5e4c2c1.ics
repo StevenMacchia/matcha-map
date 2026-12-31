@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Koa Flō pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2596b5e4c2c1@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270116T140000Z
+DTEND:20270116T163000Z
+SUMMARY:Summit Sessions: Notion Lagree
+LOCATION:Notion Lagree Fitness Studio\, 910 Northwest Blue Parkway\, Lee's 
+ Summit\, MO
+DESCRIPTION:Summit Sessions: Notion Lagree. Summit Sessions: Notion Lagree\
+ , Saturday\, January 16\, 2027\, 8 AM to 10:30 AM\, Notion Lagree Fitness 
+ Studio\, 910 Northwest Blue Parkway\, Lee's Summit\, MO\nMore: https://mat
+ chamap.app/e/2596b5e4c2c1/
+URL:https://matchamap.app/e/2596b5e4c2c1/
+GEO:38.931467;-94.401944
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Alpharetta\, GA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f1a4bdf0852f@matchamap-cu7.pages.dev
+DTSTAMP:20261231T233506Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270220T210000Z
+DTEND:20270220T230000Z
+SUMMARY:Your New Favorite Matcha Date: PVOLVE Edition
+LOCATION:Pvolve Alpharetta\, 970 North Point Drive\, Alpharetta\, GA
+DESCRIPTION:Your New Favorite Matcha Date: PVOLVE Edition. Your New Favorit
+ e Matcha Date: PVOLVE Edition\, Saturday\, February 20\, 2027\, 4 PM to 6 
+ PM\, Pvolve Alpharetta\, 970 North Point Drive\, Alpharetta\, GA\nMore: ht
+ tps://matchamap.app/e/f1a4bdf0852f/
+URL:https://matchamap.app/e/f1a4bdf0852f/
+GEO:34.050503;-84.284448
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
