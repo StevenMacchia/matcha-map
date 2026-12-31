@@ -20,7 +20,7 @@ seo gate: 9 rules, 1 failed; indexable 1441, noindex 1960, lastmod moved 0
 
 A failing line carries the number of problems and up to five examples. Exit code 1 on any failure. The daily run never passes `--baseline`.
 
-**The state file**, `data/seo-state.json`, has one owner per key: `registry` and `gone` belong to the generators (rule 3), `indexable` and `pages` to the gate. `pages` is a copy of `data/pages-lastmod.json` as of the last passing run (per page: content hash, lastmod, the six section hashes of a city page), and `indexable` is the sitemap's evergreen set (every URL but event pages and feeds). The gate moves the state forward only on a passing run, so a failure repeats every day until it is fixed (or, for rule 9, until a person raises the limit or records a new baseline). `data/pages-lastmod.json` is the generators' own store and is not served.
+**The state file**, `data/seo-state.json`, has one owner per key: `registry` and `gone` belong to the generators (rule 3), `indexable` and `pages` to the gate. `pages` is a copy of `data/pages-lastmod.json` as of the last passing run (per page: content hash, lastmod, the six section hashes of a city page), and `indexable` is the sitemap's evergreen set (every URL but event pages). The gate moves the state forward only on a passing run, so a failure repeats every day until it is fixed (or, for rule 9, until a person raises the limit or records a new baseline). `data/pages-lastmod.json` is the generators' own store and is not served.
 
 First run, by hand: `node tools/seo-gate.js --baseline`. Without a state the gate fails rule 9 with "no previous state".
 
@@ -81,6 +81,8 @@ First run, by hand: `node tools/seo-gate.js --baseline`. Without a state the gat
 **Enforced.** `sitemapFiles()` and `writeSitemaps()` in `tools/seo-lib.js`, used by `gen-pages.js` and `gen-sitemap-extras.js` (which reads an index back, adds the weekend, event and feed URLs, and writes the parts again; stale parts are removed). `SITEMAP_SPLIT` and `SITEMAP_CHUNK` are 45,000; tests force small ones.
 
 **Fails as.** `/city/nc/x/: in the sitemap, no file`, `in the sitemap and noindex`, `listed twice`, `lastmod "..." is not YYYY-MM-DD`, `robots.txt does not name https://matchamap.app/sitemap.xml`, `N URLs in one file: past 45,000 it must be an index`, `sitemap-1.xml: N URLs, the limit is 50,000`.
+
+**What the sitemap names (2026-12-24).** Search Console on Dec 24: 980 pages indexed, 1,567 "Discovered, currently not indexed", a few dozen crawl requests a day (4,000 on Nov 24), no manual action, and 0 external links. Of the 2,011 URLs in the sitemap, 879 were pop-ups that had already ended and 51 were calendar files. `gen-sitemap-extras.js` now leaves both out (`endedIds()`), so what little Google crawls goes to pages someone can still use. An ended pop-up's page keeps its address, stays indexable and stays linked from its city and brand pages (rule 3); only the sitemap stops naming it. A calendar feed is never in the sitemap. `/brand/`, the index of the brand pages that earned an index (`brandsIndexPage()` in `gen-pages.js`, written by `run()`), is in the sitemap and linked from the home page: before it, 29 indexable brand pages could not be reached by links from the home page.
 
 ## Rule 7: structured data
 

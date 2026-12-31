@@ -968,6 +968,24 @@ ${list.map((s) => `<li><a href="/${stateHref(s.st)}">${esc(s.name)}</a>${s.ups ?
   return shell({ title, desc, canonical, ld: [crumbLd([["Matcha Map", SITE_URL + "/"], ["States", canonical]])], body });
 }
 
+// /brand/, the index of the brand pages that earned an index: the ones with a date coming up first, soonest first, then the rest by name.
+// run() writes it and gen-sitemap-extras.js adds it to the sitemap, so buildSite's own page set stays as the freeze test holds it.
+// rows: [{ slug, name, home, ups, next: { day, city } | null, past }]
+export function brandsIndexPage(rows) {
+  const canonical = `${SITE_URL}/brand/`, title = "Matcha pop-up brands: who is pouring next, and where";
+  const soon = rows.filter((r) => r.next).sort((a, b) => a.next.at - b.next.at || a.name.localeCompare(b.name));
+  const rest = rows.filter((r) => !r.next).sort((a, b) => a.name.localeCompare(b.name));
+  const desc = `${plural(rows.length, "matcha brand")} with pop-ups on Matcha Map, ${soon.length} with a date coming up. Each page has the brand's dates, places and links.`;
+  const a = (r) => `<a href="/brand/${esc(r.slug)}/">${esc(r.name)}</a>`;
+  const li = (r, text) => `<li>${a(r)}${text ? ` <span class="pg-dim">${esc(text)}</span>` : ""}</li>`;
+  const next = soon[0];
+  const lead = `${plural(rows.length, "brand")} with a matcha pop-up on file. ${next ? `${soon.length} ${soon.length === 1 ? "has" : "have"} a date coming up; the next is ${next.name}, ${next.next.day}${next.next.city ? ` in ${next.next.city}` : ""}.` : "No date is posted right now."}`;
+  const body = `${crumbHtml([["Matcha Map", "/"]], "Brands")}
+<h1>Matcha pop-up brands</h1>
+<p class="pg-lead">${esc(lead)}</p>
+${soon.length ? `<section><h2>With a date coming up</h2>\n<ul class="pg-chips">\n${soon.map((r) => li(r, `${r.next.day}${r.next.city ? `, ${r.next.city}` : ""}${r.ups > 1 ? `, and ${r.ups - 1} more` : ""}`)).join("\n")}\n</ul></section>\n` : ""}${rest.length ? `<section><h2>Between pop-ups</h2>\n<ul class="pg-chips">\n${rest.map((r) => li(r, [r.home, `${plural(r.past, "past pop-up")} on file`].filter(Boolean).join(", "))).join("\n")}\n</ul></section>\n` : ""}<p><a href="/weekend/">Matcha pop-ups this weekend</a> · <a href="/state/">Matcha pop-ups by state</a> · <a href="/add/">Add your pop-up</a></p>`;
+  return shell({ title, desc, canonical, ld: [crumbLd([["Matcha Map", SITE_URL + "/"], ["Brands", canonical]])], body });
+}
 
 export function buildSite(d) {
   const nowMs = d.now instanceof Date ? d.now.getTime() : Date.parse(d.now);
@@ -1185,6 +1203,7 @@ export function buildSite(d) {
   const headName = (b) => (b.events.length > 0 ? titleName(b.name) || b.slug : titleName(b.name) || b.name);
   const brandNames = new Map();
   for (const b of brandPages) brandNames.set(norm(headName(b)), (brandNames.get(norm(headName(b))) || 0) + 1);
+  const brandRows = []; // the indexable ones, for /brand/ (brandsIndexPage)
   const brandCity = {}; // slug -> "st/city slug" of its home city page: where a removed brand page is sent
   for (const b of brandPages) {
     const ups = b.events.filter((x) => x.up).sort((a, c) => Date.parse(a.e.start) - Date.parse(c.e.start));
@@ -1287,6 +1306,12 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
     for (const it of ups) ld.push({ "@context": "https://schema.org", ...eventLd(it.e, { brand: it.brand, insta: b.instagram ? `https://www.instagram.com/${b.instagram}/` : "", website: b.website, brandPage: canonical, art: (id) => (d.eventArt && d.eventArt.has(id) ? (d.eventArt.get ? d.eventArt.get(id) || true : true) : false) }), ...(keepsEventPage(it.e, nowMs) ? { url: `${SITE_URL}/e/${it.e.id}/` } : {}) }); // 2026-12-10: tied to its own page
     const bs = stamp(`brand/${b.slug}`, shell({ title, desc, canonical, ld, body, noindex: !indexable }), newestDay(b.events.map((x) => x.e), lastmod));
     files.set(`brand/${b.slug}/index.html`, bs.html);
+    if (indexable) {
+      const nx = ups[0] && ups[0].e, at = nx ? locate(nx) : null;
+      // two brands with one name carry the handle, as their titles do; a run that began before today reads "on now"
+      const day = nx ? (dayKey(Date.parse(nx.start), nx.tz || (at && at.tz)) < dayKey(nowMs, nx.tz || (at && at.tz)) ? "on now" : shortDayOf(nx, at && at.tz)) : "";
+      brandRows.push({ slug: b.slug, name: hn + tag, home, ups: ups.length, past: b.events.length - ups.length, next: nx ? { at: Date.parse(nx.start), day, city: [nx.city, nx.state].filter(Boolean).join(", ") } : null });
+    }
     brandCity[b.slug] = hc ? `${hc.state.toLowerCase()}/${hc.slug}` : "";
     urls.push({ loc: canonical, lastmod: bs.lm, thin: !b.events.length && !b.city, slug: b.slug, noindex: !indexable });
   }
@@ -1340,14 +1365,14 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
   files.set("robots.txt", robots);
   const nCity = [...files.keys()].filter((p) => p.startsWith("city/")).length;
   homeCities.sort((a, b) => b.ups - a.ups || (b.c.pop || 0) - (a.c.pop || 0) || a.c.name.localeCompare(b.c.name));
-  return { homeCities, files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, brandsIndexable: [...files.keys()].filter((p) => p.startsWith("brand/")).length - brandsNoindex, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
+  return { homeCities, brandRows, files, urls, lastmods: stamps, counts: { cities: nCity, brands: [...files.keys()].filter((p) => p.startsWith("brand/")).length, brandsIndexable: [...files.keys()].filter((p) => p.startsWith("brand/")).length - brandsNoindex, states: [...files.keys()].filter((p) => /^state\/[a-z]{2}\//.test(p)).length, indexable: tally.indexable, noindex: tally.noindex, queued: tally.queued, admitted: tally.admitted, queue: pace.queued, indexableByState: tally.byState, stateThin: tally.stateThin, bytes: pageBytes + [...sitemaps.values()].reduce((n, x) => n + Buffer.byteLength(x), 0) + robots.length }, registry: { brands: brandCity } };
 }
 
 // ---- home head (between the markers in site/index.html) ----
 export const SEO_START = "<!-- seo:start (written by tools/gen-pages.js) -->";
 export const SEO_END = "<!-- seo:end -->";
 export function homeHead() {
-  const title = "Matcha Map: matcha pop-ups across America, by day";
+  const title = "Matcha Map: matcha pop-ups and shops near you, by day"; // "near me" searches are the ones Google shows the site for (Search Console, 2026-12-24)
   const desc = "Find matcha pop-ups near you, day by day. One map of pop-ups, markets and shops across America, with times, places and menus.";
   const ld = { "@context": "https://schema.org", "@type": "WebSite", name: "Matcha Map", url: SITE_URL + "/", potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: SITE_URL + "/?q={search_term_string}" }, "query-input": "required name=search_term_string" },
     publisher: { "@type": "Organization", name: "Matcha Map", url: SITE_URL + "/", logo: SITE_URL + "/icons/icon-512.png", sameAs: [INSTAGRAM_URL] } };
@@ -1374,8 +1399,8 @@ export function citiesBlock(cities, n = 50, home = null) {
   const top = home && home.ranked ? home.ranked.slice(0, n).map((r) => r.c) : [...cities].filter((c) => !c.extra).sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name)).slice(0, n);
   const chips = `<ul class="pg-chips">\n${top.map((c) => `<li><a href="/${cityPath(c)}">${esc(c.name)}, ${esc(c.state)}</a></li>`).join("\n")}\n</ul>`;
   if (!home) return chips;
-  // what a crawler reads before the map's script runs: what the site is, how to use it, and the two hubs
-  return `<p class="hix-intro">${esc(HOME_INTRO)}</p>\n<p class="hix-hubs"><a href="/weekend/">Matcha pop-ups this weekend</a> · <a href="/state/">Matcha pop-ups by state</a></p>\n<p class="hix-h">Matcha pop-ups by city</p>\n${chips}`;
+  // what a crawler reads before the map's script runs: what the site is, how to use it, and the three hubs
+  return `<p class="hix-intro">${esc(HOME_INTRO)}</p>\n<p class="hix-hubs"><a href="/weekend/">Matcha pop-ups this weekend</a> · <a href="/state/">Matcha pop-ups by state</a> · <a href="/brand/">Matcha brands</a></p>\n<p class="hix-h">Matcha pop-ups by city</p>\n${chips}`;
 }
 // The "Last updated" line under About, written at build from the data's own date; the app rewrites it the same way once it loads.
 const UPDATED_RE = /<p id="updated" class="credit">[^<]*<\/p>/;
@@ -1431,6 +1456,7 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const isSitemap = (p) => /^sitemap(-\d+)?\.xml$/.test(p);
   for (const [p, text] of out.files) { if (isSitemap(p)) continue; const f = path.join(site, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); }
   writeSitemaps(site, new Map([...out.files].filter(([p]) => isSitemap(p))));
+  if (out.brandRows.length) { fs.mkdirSync(path.join(site, "brand"), { recursive: true }); fs.writeFileSync(path.join(site, "brand", "index.html"), brandsIndexPage(out.brandRows)); }
   if (root === ROOT) writeStatic(); // site/static.css, the file these pages link (built from the sources, so a test tree skips it)
   writeRedirects(root, patchState(root, (s) => {
     updateRegistry(s, "brands", out.registry.brands, onDisk);
