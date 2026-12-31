@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:mako matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0c690d2d2c9d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T124902Z
+DTSTART:20270109T170000Z
+DTEND:20270109T190000Z
+SUMMARY:mako matcha pop-up
+LOCATION:Denver\, CO
+DESCRIPTION:We’re kicking off 2027 with our first pop-up bodyalive_denver
+ \nDetails not confirmed yet. Check the brand's post before you go.\nMore: 
+ https://matchamap.app/e/0c690d2d2c9d/
+URL:https://matchamap.app/e/0c690d2d2c9d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

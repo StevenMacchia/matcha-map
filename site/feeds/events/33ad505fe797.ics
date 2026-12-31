@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Moo Tea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:33ad505fe797@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270103T030000Z
+DTEND:20270103T050000Z
+SUMMARY:Matcha Moo Tea pop-up
+LOCATION:Chicago\, IL
+DESCRIPTION:to celebrate the launch of our new Shōji matcha and to close o
+ ut 2026\, we’re giving one away!!\nDetails not confirmed yet. Check the 
+ brand's post before you go.\nMore: https://matchamap.app/e/33ad505fe797/
+URL:https://matchamap.app/e/33ad505fe797/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

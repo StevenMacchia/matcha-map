@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Elk Grove\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:57f7f613076d@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270109T170000Z
+DTEND:20270109T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:Slow braised beef bulgogi and corn cheese have been added to ou
+ r meetusatmellobun menu\nMenu: cookie\nMore: https://matchamap.app/e/57f7f
+ 613076d/
+URL:https://matchamap.app/e/57f7f613076d/
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:7d4c528598b4@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T225419Z
+DTSTART:20270110T170000Z
+DTEND:20270110T210000Z
+SUMMARY:Mellobun Cafe x Matte Matcha Bar pop-up
+LOCATION:9639 E Stockton Blvd\, Elk Grove\, CA
+DESCRIPTION:Slow braised beef bulgogi and corn cheese have been added to ou
+ r meetusatmellobun menu\nMenu: cookie\nMore: https://matchamap.app/e/7d4c5
+ 28598b4/
+URL:https://matchamap.app/e/7d4c528598b4/
+GEO:38.407831;-121.384719
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

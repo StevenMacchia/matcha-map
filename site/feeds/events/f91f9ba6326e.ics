@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Indy Clover - Plano\, Texas pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f91f9ba6326e@matchamap-cu7.pages.dev
+DTSTAMP:20261231T225419Z
+LAST-MODIFIED:20261231T144902Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Indy Clover - Plano\, Texas matcha pop-up
+LOCATION:Dallas\, TX
+DESCRIPTION:GIVEAWAY!!!\nMenu: cake\nDetails not confirmed yet. Check the b
+ rand's post before you go.\nMore: https://matchamap.app/e/f91f9ba6326e/
+URL:https://matchamap.app/e/f91f9ba6326e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
