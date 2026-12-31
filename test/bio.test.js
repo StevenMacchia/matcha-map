@@ -66,3 +66,27 @@ test("a matcha brand that says it pops up gets the full read daily; a shop, a ho
   assert.ok(!isPopupBrand(acc("cafe", "matcha and coffee, open daily")));
   assert.ok(!isPopupBrand({ ...a, status: "dropped" }));
 });
+
+// ---- spare reads (ingest/lib/watchlist.js) ----
+import { retryUnreadable, spareOrder, reviveDropped, recordCheck, UNREADABLE } from "../ingest/lib/watchlist.js";
+const T = new Date("2026-12-31T20:00:00Z"), ago = (h) => new Date(T - h * 3600000).toISOString();
+test("unreadable accounts are asked again after a month, matcha handles first, within the cap", () => {
+  const mk = (handle, h, x = {}) => ({ handle, platform: "instagram", status: UNREADABLE, unreadable_prior: "watching", unreadable_at: ago(h), graph_error: "Invalid user id", graph_error_at: ago(h), ...x });
+  const list = [mk("sipcart", 900), mk("ube.matcha", 700), mk("new.matcha", 100), mk("tried.matcha", 900, { graph_retried_at: ago(200) }), mk("guess.matcha", 900, { guess: true })];
+  assert.deepEqual(retryUnreadable(list, T, 1).map((a) => a.handle), ["ube.matcha"]);
+  assert.equal(list[1].status, "watching"); assert.equal(list[1].graph_error, undefined);
+  assert.deepEqual(retryUnreadable(list, T, 9).map((a) => a.handle), ["sipcart"]);
+});
+test("spare reads take the accounts waiting longest for how likely they are to post a pop-up", () => {
+  const mk = (handle, status, h, x = {}) => ({ handle, platform: "instagram", status, graph_checked_at: ago(h), ...x });
+  const list = [mk("fresh", "watching", 5), mk("brand", "watching", 60), mk("cand", "candidate", 100), mk("host", "watching", 70, { role: "host" }), mk("cafe", "quiet", 200, { found_via: "shop" }), mk("gone", "dropped", 900)];
+  assert.deepEqual(spareOrder(list, T).map((a) => a.handle), ["brand", "cand", "cafe", "host"]);
+});
+test("a dropped brand whose profile says matcha and pop-ups comes back once and is not dropped again", () => {
+  const a = { handle: "happysipshtx", platform: "instagram", status: "dropped", bio: "Specialty Lattes & Matchas. Pop-Ups, Markets, Events", first_seen: ago(2000) };
+  const other = { handle: "x", platform: "instagram", status: "dropped", bio: "rating matcha", first_seen: ago(2000) };
+  assert.deepEqual(reviveDropped([a, other], T), ["happysipshtx"]);
+  recordCheck(a, { now: new Date(+T + 70 * 86400000) });
+  assert.equal(a.status, "quiet");
+  a.status = "dropped"; assert.deepEqual(reviveDropped([a], T), []);
+});

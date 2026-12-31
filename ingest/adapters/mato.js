@@ -19,10 +19,13 @@ export function slugDate(slug) {
   return m && MON[m[2]] ? Date.UTC(+m[3], MON[m[2]] - 1, +m[1]) : null;
 }
 
-// Event links on a venue page, deduped, in page order.
+// A venue with nothing of its own coming up gets other places' events under "Also happening in New York" (and "Similar places"): a dance party
+// at Brooklyn Art Haus was listed four times as a pop-up of four matcha brands (2026-12-31). Those sections are cut before the links are read.
+const OTHERS = /<h2[^>]*>\s*(?:Also happening|Similar places|Nearby|More (?:events )?in|Events in)\b[\s\S]*?(?=<h2\b|$)/gi;
+// Event links on a venue page that are the venue's own, deduped, in page order.
 export function eventLinks(html) {
   const seen = new Set();
-  for (const m of html.matchAll(/href="\/event\/([a-z0-9-]+)"/g)) seen.add(m[1]);
+  for (const m of String(html).replace(OTHERS, "").matchAll(/href="\/event\/([a-z0-9-]+)"/g)) seen.add(m[1]);
   return [...seen];
 }
 
@@ -46,6 +49,18 @@ export const slugHasMatcha = (s) => /matcha|hojicha|genmaicha|usucha|koicha/i.te
 export function needsMatchaFilter(source) {
   return String(source?.id || "").startsWith("mato:") || ["venue", "organizer"].includes(source?.kind);
 }
+// A brand's source can point at the page of a place that hosts it (Tenzo Matcha: ma.to/venue/gather_les). That place's events are the brand's
+// only when they say matcha or name the brand. pageName: the venue page's own name ("Gather" from "Gather, New York: food and drink events | MATO").
+const bare = (s) => String(s || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const PLAIN = /^(?:matcha|tea|cafe|coffee|bar|house|the|and|pop|popup|shop|club|studio|co|nyc|la|sf|dc|atl)$/;
+const nameWords = (s) => String(s || "").normalize("NFKD").toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !PLAIN.test(w));
+export function hostPage(source, pageName) {
+  const slug = bare(/\/venue\/([^/?#]+)/.exec(source?.schedule_url || "")?.[1]), brand = bare(source?.brand), page = bare(pageName);
+  if (!pageName || !brand || slug === bare(source.instagram)) return false;
+  if (page.includes(brand) || brand.includes(page) || (slug && (slug.includes(brand) || brand.includes(slug)))) return false;
+  return !nameWords(source.brand).some((w) => nameWords(pageName).includes(w));
+}
+export const namesBrand = (raw, source) => { const b = bare(source?.brand); return b.length > 3 && bare(`${raw.text} ${raw.hints?.title || ""}`).includes(b); };
 // RawItem -> true when its title, description, tags or venue name (or the source brand) has a matcha word.
 export function rawHasMatcha(raw, source = {}) {
   return hasMatcha(raw.text, raw.description, raw.tags, raw.hints?.title, raw.hints?.venue, source.brand);
@@ -109,6 +124,7 @@ export default {
     if (!page.ok) throw new Error(page.blocked ? "blocked by robots.txt" : `HTTP ${page.status || "error"}`);
     const og = metaContent(page.text, "og:image");
     const venueImage = og && !/mato-logo/.test(og) ? og : null;
+    const host = hostPage(source, String(metaContent(page.text, "og:title") || "").split(/, |: | \| /)[0]);
     const cutoff = ctx.now.getTime() - 86400000;
     const slugs = eventLinks(page.text).filter((s) => { const d = slugDate(s); return d === null || d >= cutoff; });
     const items = [];
@@ -118,6 +134,7 @@ export default {
       if (!r.ok) { debug("mato event failed", url, r.status); continue; }
       const raw = eventToRaw(jsonLd(r.text).find((x) => x["@type"] === "Event"), url, venueImage);
       // The event page's JSON-LD prints the date: validated by the finder (validation-gate lane).
+      if (raw && host && !rawHasMatcha(raw) && !namesBrand(raw, source)) continue;
       if (raw && (!needsMatchaFilter(source) || rawHasMatcha(raw, source))) items.push({ ...raw, validation: "finder" });
     }
     return items;

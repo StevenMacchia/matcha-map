@@ -76,6 +76,8 @@ async function main() {
   // An unreadable handle a public page vouches for (its source row, a shop's own site, a host) gets one Graph retry; the rest stay unreadable, cost nothing.
   const retried = wlib.retryVouched(wl.accounts, wlib.vouchedHandles({ sources, shops: shops0, hosts: wlib.loadHosts() }), now);
   if (retried.length) info(`unreadable: ${retried.length} handles a public page vouches for get one Graph retry (${retried.slice(0, 12).map((h) => "@" + h).join(", ")}${retried.length > 12 ? ", ..." : ""})`);
+  const revived = wlib.reviveDropped(wl.accounts, now);
+  if (revived.length) info(`dropped: ${revived.length} matcha brands that say they pop up are back on the list (${revived.slice(0, 12).map((h) => "@" + h).join(", ")})`);
   // One-off: accounts stamped checked while our Graph id was dead (2026-11-26 to 2026-11-29) are due again, and the own-id error is cleared.
   const repaired = wlib.repairDeadWindow(wl.accounts);
   if (repaired.stamps || repaired.errors) info(`dead-window repair: ${repaired.stamps} accounts checked without a Graph read between ${wlib.DEAD_WINDOW.join(" and ")} are due again, ${repaired.errors} own-id errors cleared`);
@@ -328,6 +330,22 @@ async function main() {
   const due = [...fast, ...rest];
   info(`${due.length} of ${wl.accounts.length} accounts to check`);
   for (const acc of rest) await check(acc);
+
+  // Step 4: the calls the due accounts left (wlib "spare reads"): accounts marked unreadable a month ago first, up to half, then the accounts
+  // that are not due yet. The pacer still decides whether each call is made.
+  if (harvestOn && !all && !counted.skip && !ctx.rateStopped) {
+    const spare = () => Math.min(allowance, wlib.SPARE_CEILING) - counted.spent;
+    const before = counted.spent;
+    ceiling = Math.min(allowance, wlib.SPARE_CEILING);
+    const again = wlib.retryUnreadable(wl.accounts, now, Math.ceil(spare() / 2));
+    for (const acc of again) await check(acc);
+    const back = again.filter((a) => a.graph_checked_at && Date.parse(a.graph_checked_at) >= now.getTime());
+    const readNow = new Set([...due, ...again]);
+    let reread = 0;
+    for (const acc of wlib.spareOrder(wl.accounts, now, { skip: readNow })) { if (spare() <= 0 || !room() || ctx.rateStopped) break; await check(acc); reread++; }
+    ceiling = Infinity; held.length = 0;
+    info(`spare reads: ${counted.spent - before} calls; ${again.length} unreadable accounts asked again, ${back.length} now readable${back.length ? ` (${back.map((a) => "@" + a.handle).join(", ")})` : ""}; ${reread} accounts read ahead of their turn`);
+  }
 
   saveBudget(budget, undefined, now); // credits are spent even on --dry
   const { merged } = await finalize(candidates, { now, geocoder, fetcher, liveSourceIds: live, dry, sourceIds });

@@ -29,6 +29,7 @@
 import fs from "node:fs";
 import { findDates, findTime, parseAddress, menuFromText, payFromText, refDate } from "./extract.js";
 import { STATES } from "./tz.js";
+import { findCity } from "./cities.js";
 import { usableRows, datesFromReading, eventMenuFromReading, fixDigits, LINE_CONF } from "./ocr.js";
 
 const ymd = (d) => `${d.y}-${String(d.mo).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
@@ -285,6 +286,49 @@ function dateVenues(dates, { own, city }) {
   return out;
 }
 
+// A schedule set in blocks, often two columns of them: the place's name, its street under it, the day and hours under that. Read across, the
+// columns mix ("573 2nd St, Encinitas 937 S Coast Hwy 101"), so each day line looks up its own column by position. Mochi's Matcha,
+// 2026-12-29: all four January dates were pinned at one address in Carlsbad, NM; the flyer prints Encinitas, San Diego and Carlsbad, CA.
+// Only days flyerDates accepted count, and only with a street over them. -> {day: {venue, address, city, state, time, row}}, {} under two stops.
+const STOP_TAIL = /\s+(?:grand opening|opening|pop-?ups?)$/i;
+function flyerStops(readings, dates, { ref, own }) {
+  const days = new Set(dates.filter((d) => !d.relative).map((d) => d.day));
+  const ownKeys = new Set((own || []).map(letters).filter(Boolean));
+  const stops = [];
+  for (const r of readings) {
+    const lines = (r.lines || []).filter((l) => l.box && l.conf >= LINE_CONF);
+    const over = (l) => {
+      const h = l.box.y1 - l.box.y0;
+      return lines.filter((o) => o !== l && Math.abs(o.box.x0 - l.box.x0) <= h && o.box.y1 <= l.box.y0 + h * 0.3 && l.box.y0 - o.box.y1 <= h * 1.6).sort((a, b) => b.box.y1 - a.box.y1)[0] || null;
+    };
+    for (const l of lines) {
+      const text = fixDigits(l.text);
+      const got = [...new Set(findDates(text, ref).filter((g) => ["md", "dm", "num"].includes(g.kind)).flatMap((g) => g.dates.map(ymd)))].filter((d) => days.has(d));
+      if (!got.length) continue;
+      const street = over(l), a = street && parseAddress(titleCase(fixDigits(street.text)));
+      if (!a) continue;
+      const top = over(street), name = top ? titleCase(top.text).replace(STOP_TAIL, "").trim() : "";
+      const venue = name && nameLike(name) && !NOT_VENUE.test(name) && !ownKeys.has(letters(name)) ? tidyVenue(name) : null;
+      const tail = /,\s*([A-Z][A-Za-z.' -]{2,28})$/.exec(titleCase(street.text).trim())?.[1]?.trim() || null; // "573 2nd St, Encinitas"
+      const c = a.city ? null : tail && findCity(tail);
+      const t = findTime(MER_FIX(text));
+      stops.push({ days: got, venue, address: a.address, city: a.city || (tail && !/\d/.test(tail) ? tail : null), state: a.state || c?.state || null, time: t ? { start: t.start, end: t.end || null } : null, row: `${top && venue ? `${top.text} | ` : ""}${street.text} | ${l.text}` });
+    }
+  }
+  if (new Set(stops.map((s) => letters(s.address))).size < 2) return {};
+  // A stop that prints no state takes the one the others agree on, and a town its own name ends in ("Always Hungry Carlsbad").
+  const states = [...new Set(stops.map((s) => s.state).filter(Boolean))];
+  const out = {}, twice = new Set();
+  for (const s of stops) {
+    if (!s.state && states.length === 1) s.state = states[0];
+    if (!s.city && s.state && s.venue) { const w = s.venue.split(" "); for (const n of [2, 1]) { const c = w.length > n && findCity(w.slice(-n).join(" "), s.state); if (c) { s.city = c.name; break; } } }
+    const { days: ds, ...o } = s;
+    for (const d of ds) { if (out[d]) twice.add(d); else out[d] = o; }
+  }
+  for (const d of twice) delete out[d]; // two places on one day: the extractor's own reading stands
+  return out;
+}
+
 // ---- brand, handles, notes ------------------------------------------------------------------------------------------------------------------
 const HANDLE = /(?<![\w.])@([A-Za-z0-9._]{3,30})/g;
 function flyerHandles(rows, index) {
@@ -353,13 +397,14 @@ export function flyerFields(readings, { ref, caption = "", published_at = null, 
   const menu = [...menuSet].filter((n) => n && n.length <= 40).slice(0, 8);
   const notes = flyerNotes(text);
   const byDay = dateVenues(dates, { own: [brand?.name, brand?.handle, account?.name, account?.handle], city: place.city });
+  const stops = flyerStops(rs, dates, { ref, own: [brand?.name, brand?.handle, account?.name, account?.handle] });
   const multi = dates.length >= 2 && (place.places >= 2 || new Set(Object.values(byDay).map((v) => letters(v.name))).size >= 2);
   // The rows the extractor reads with the caption: the date and time rows (a flyer's other words would hand it junk venues), the whole flyer
   // for a schedule so each date finds its own place.
   const dateRows = new Set(dates.map((d) => d.row));
   const timeRows = new Set(times.map((t) => t.row));
   const extract = multi ? rows.map((r) => r.text).join("\n") : rows.filter((r) => dateRows.has(r.text) || timeRows.has(r.text)).map((r) => r.text).join("\n");
-  return { rows: rows.map((r) => ({ text: r.text, conf: r.conf })), text, dates, times, venue: place.venue, address: place.address, city: place.city, places: place.places, dateVenues: byDay, brand, handles, collaborators, notes, menu, multi, extract, notEvent, allText: allText.length };
+  return { rows: rows.map((r) => ({ text: r.text, conf: r.conf })), text, dates, times, venue: place.venue, address: place.address, city: place.city, places: place.places, dateVenues: byDay, stops, brand, handles, collaborators, notes, menu, multi, extract, notEvent, allText: allText.length };
 }
 
 // The time a flyer prints for one day: a time on that day's own row or the row under it, else the flyer's only time. -> time or null.
@@ -384,6 +429,7 @@ export function compactFields(f) {
     times: f.times.map((t) => ({ start: t.start, end: t.end || null, row: cut(t.row), inferred: !!t.inferred, ...(t.soldOut ? { soldOut: true } : {}) })),
     venue: f.venue ? { ...f.venue, row: cut(f.venue.row) } : null,
     dateVenues: Object.fromEntries(Object.entries(f.dateVenues || {}).slice(0, 12).map(([k, v]) => [k, { name: v.name, row: cut(v.row) }])),
+    ...(Object.keys(f.stops || {}).length ? { stops: Object.fromEntries(Object.entries(f.stops).slice(0, 12).map(([k, v]) => [k, { ...v, row: cut(v.row) }])) } : {}),
     address: f.address ? { ...f.address, row: cut(f.address.row) } : null,
     city: f.city ? { ...f.city, row: cut(f.city.row) } : null,
     brand: f.brand, handles: f.handles.slice(0, 8), collaborators: f.collaborators.slice(0, 6), notes: f.notes, menu: f.menu, multi: f.multi,
