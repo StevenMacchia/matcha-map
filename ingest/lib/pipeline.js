@@ -11,7 +11,8 @@ import { matoKind, isMatoSource, isPseudoId, eventId, mergeEvents, readEvents, w
 import { readerOf, readerOfRaw } from "./validated.js";
 import { textSignal } from "./popup-signal.js"; // signal: "text" when the candidate's own text prints a strong matcha word, or the whole caption does and made one candidate; keepEvent reads it (docs/VALIDATION.md)
 import { timeForDay, timeText } from "./flyer.js";
-import { zonedIso } from "./tz.js";
+import { zonedIso, tzFor } from "./tz.js";
+import { findCity } from "./cities.js";
 import { dropCoveredBios } from "./bio.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
@@ -107,6 +108,20 @@ export async function itemToCandidates(raw0, source, now, handle) {
     dayVenue.add(c.start);
     const t = String(c.title || "");
     return { ...c, venue: v.name, title: / pop-up$/.test(t) ? `${t} at ${v.name}`.slice(0, 120) : t };
+  });
+  // A schedule flyer's own block for the day (flyer.js flyerStops: name, street, day in one column) is that day's place and hours, over
+  // whatever the text read across the columns gave. No state printed anywhere: the caption's place keeps its state.
+  if (fl?.stops) cands = cands.map((c) => {
+    const day = String(c.start).slice(0, 10), s = fl.stops[day];
+    if (!s) return c;
+    const state = s.state || c.state, city = s.city || (findCity(c.city, state) ? c.city : "");
+    if (!state || !city) return c;
+    const tz = tzFor({ state, city }) || c.tz, [y, mo, d] = day.split("-").map(Number);
+    const hm = (iso) => { const m = /T(\d\d):(\d\d)/.exec(String(iso || "")); return m ? { h: +m[1], mi: +m[2] } : null; };
+    const from = s.time?.start || (c.all_day ? { h: 0, mi: 0 } : hm(c.start)), to = s.time ? s.time.end : c.all_day ? null : hm(c.end);
+    const start = zonedIso(tz, y, mo, d, from.h, from.mi), end = to ? zonedIso(tz, y, mo, d, to.h, to.mi) : null;
+    dayVenue.add(start);
+    return { ...c, venue: s.venue || "", address: s.address, city, state, zip: null, lat: null, lng: null, cityInferred: false, tz, start, end: end && end > start ? end : null, ...(s.time ? { all_day: false, timed: true } : {}), title: `${String(c.title || "").replace(/ at .*$/, "")}${s.venue ? ` at ${s.venue}` : ""}`.slice(0, 120) };
   });
   // The time the flyer prints, for a day the extractor read with no time (a caption that names the day, a flyer that prints the hours on
   // another row): that day's own time row, else the flyer's only time.
