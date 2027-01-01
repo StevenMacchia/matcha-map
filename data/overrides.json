@@ -1270,7 +1270,11 @@
   },
   "4a5c658e3668": {
     "kind": "class",
-    "why": "Pilates & Matcha (2027-01-02, Orem): a fitness class (pilates, yoga, sculpt or a run) with matcha after it, not a walk-up pop-up; the page says \"Enjoy a 45-minute Pilates class led by Naomi followed by delicious matcha from The Matcha\""
+    "why": "Pilates & Matcha (2027-01-02, Orem): a fitness class (pilates, yoga, sculpt or a run) with matcha after it, not a walk-up pop-up; the page says \"Enjoy a 45-minute Pilates class led by Naomi followed by delicious matcha from The Matcha\" | Pilates and Matcha at Halo Venue: stored all day; the page prints 10 AM to 12 PM (checked 2026-12-31)",
+    "start": "2027-01-02T10:00:00-07:00",
+    "end": "2027-01-02T12:00:00-07:00",
+    "all_day": false,
+    "validated_from": "https://www.eventbrite.com/e/pilates-matcha-tickets-2004901591631"
   },
   "6510ccc30659": {
     "kind": "class",
@@ -1278,7 +1282,11 @@
   },
   "6f4e1e459d04": {
     "kind": "class",
-    "why": "Sculpted By HER (2027-02-27, Aurora): a fitness class (pilates, yoga, sculpt or a run) with matcha after it, not a walk-up pop-up; the page says \"Your kind of wellness morning. Yoga with Nikki, feel-good DJ beats, coffee + matcha bar & giving back to\""
+    "why": "Sculpted By HER (2027-02-27, Aurora): a fitness class (pilates, yoga, sculpt or a run) with matcha after it, not a walk-up pop-up; the page says \"Your kind of wellness morning. Yoga with Nikki, feel-good DJ beats, coffee + matcha bar & giving back to\" | Sculpted By HER: stored all day; the page prints 9 AM to 11 AM (checked 2026-12-31)",
+    "start": "2027-02-27T09:00:00-06:00",
+    "end": "2027-02-27T11:00:00-06:00",
+    "all_day": false,
+    "validated_from": "https://www.eventbrite.com/e/sculpted-by-her-tickets-2003490912251"
   },
   "8f4e2cc3ee02": {
     "kind": "class",
@@ -1338,7 +1346,11 @@
   },
   "1592600cd51b": {
     "kind": "class",
-    "why": "GOOD COMPANY: A Day of Rest (2027-05-15, Avondale Estates): a social, brunch, game-night or networking event where matcha is one of the drinks, not a matcha pop-up; the page says \"Enjoy coffee and matcha, wellness sessions, games, creative activities, & local vendors with good food,\""
+    "why": "GOOD COMPANY: A Day of Rest (2027-05-15, Avondale Estates): a social, brunch, game-night or networking event where matcha is one of the drinks, not a matcha pop-up; the page says \"Enjoy coffee and matcha, wellness sessions, games, creative activities, & local vendors with good food,\" | GOOD COMPANY: stored all day; the page prints Saturday, May 15, 2027, 10 AM to 2 PM. Its text still says October 10, so look again before May (checked 2026-12-31)",
+    "start": "2027-05-15T10:00:00-04:00",
+    "end": "2027-05-15T14:00:00-04:00",
+    "all_day": false,
+    "validated_from": "https://www.eventbrite.com/e/good-company-a-day-of-rest-tickets-2002637500674"
   },
   "538d2a04d681": {
     "kind": "class",
@@ -2328,5 +2340,331 @@
     "lat": 38.5664373,
     "lng": -121.4995849,
     "why": "Mellobun: 01/10 is binchoyaki, 2226 10th St, Sacramento; the reader took the address of the 01/09 stop"
+  },
+  "a229997981b8": {
+    "drop": true,
+    "why": "Kettl Jan 10: duplicate; a Los Angeles class read as a New York pop-up, and the Los Angeles row for that class is already on file (checked 2026-12-31)"
+  },
+  "a350eaa2cf0d": {
+    "drop": true,
+    "why": "Kettl Jan 17: duplicate; a Los Angeles class read as a New York pop-up, and the Los Angeles row for that class is already on file (checked 2026-12-31)"
+  },
+  "879d27aff47c": {
+    "drop": true,
+    "why": "Kettl Jan 24: duplicate; a Los Angeles class read as a New York pop-up, and the Los Angeles row for that class is already on file (checked 2026-12-31)"
+  },
+  "834ba654793f": {
+    "drop": true,
+    "why": "Kettl Jan 31 1:30pm: wrong city and kind; the page is a Los Angeles class at 4677 Hollywood Blvd, not a New York pop-up. Entered again as the class in data/sweeps/2027-01-01-corrections-apply.json (checked 2026-12-31)"
+  },
+  "0ff4c42a4973": {
+    "drop": true,
+    "why": "Kettl Feb 5 10:00am: wrong city and kind; the page is a Los Angeles class at 4677 Hollywood Blvd, not a New York pop-up. Entered again as the class in data/sweeps/2027-01-01-corrections-apply.json (checked 2026-12-31)"
+  },
+  "84db0bfd70ee": {
+    "drop": true,
+    "why": "Kettl Feb 6 10:00 am: wrong city and kind; the page is a Los Angeles class at 4677 Hollywood Blvd, not a New York pop-up. Entered again as the class in data/sweeps/2027-01-01-corrections-apply.json (checked 2026-12-31)"
+  },
+  "c1002c02cdc1": {
+    "drop": true,
+    "why": "Kettl Feb 11 10:00am: wrong city and kind; the page is a Los Angeles class at 4677 Hollywood Blvd, not a New York pop-up. Entered again as the class in data/sweeps/2027-01-01-corrections-apply.json (checked 2026-12-31)"
+  },
+  "5630c33b8fe5": {
+    "drop": true,
+    "why": "Kettl Feb 13 1:30pm: wrong city and kind; the page is a Los Angeles class at 4677 Hollywood Blvd, not a New York pop-up. Entered again as the class in data/sweeps/2027-01-01-corrections-apply.json (checked 2026-12-31)"
+  },
+  "757b6a9fc691": {
+    "drop": true,
+    "why": "Kettl Feb 14 1:30pm: wrong city and kind; the page is a Los Angeles class at 4677 Hollywood Blvd, not a New York pop-up. Entered again as the class in data/sweeps/2027-01-01-corrections-apply.json (checked 2026-12-31)"
+  },
+  "2966dc7a0644": {
+    "drop": true,
+    "why": "Kettl Jan 2: duplicate; a Los Angeles class read as a New York pop-up. The Los Angeles row for that day, 7f0cad223ab7, is already on file (checked 2026-12-31)"
+  },
+  "2a86d6abc1c9": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "31af64535ba4": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "31c20f03d0c1": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "60caeb2aaff3": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "6ebad5f56dfb": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "aeac7fe932d7": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "e2aecc0fa107": {
+    "drop": true,
+    "why": "Celebrate Lunar Orlando, Feb 27: duplicate; a page heading read as a brand and Noma Cha as the venue. The real event is MeESO Matcha at Luminary Green Park, row 15262e; the Noma Cha page lists that vendor for 2026 only (checked 2026-12-31)"
+  },
+  "f26b2e17bd56": {
+    "drop": true,
+    "why": "Wild Orchard at Patagonia: the page prints May 23, 2026, so the event is over (checked 2026-12-31)"
+  },
+  "1e3c5d71038c": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, May 22 and 23, 2027: the vendor list on the page is headed \"2026 Roster\"; applications for 2027 are still open, so no 2027 vendor is known (checked 2026-12-31)"
+  },
+  "c8688ae51059": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, May 22 and 23, 2027: the vendor list on the page is headed \"2026 Roster\"; applications for 2027 are still open, so no 2027 vendor is known (checked 2026-12-31)"
+  },
+  "f5f213178237": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, May 22 and 23, 2027: the vendor list on the page is headed \"2026 Roster\"; applications for 2027 are still open, so no 2027 vendor is known (checked 2026-12-31)"
+  },
+  "ed956d666804": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, May 22 and 23, 2027: the vendor list on the page is headed \"2026 Roster\"; applications for 2027 are still open, so no 2027 vendor is known (checked 2026-12-31)"
+  },
+  "e83a4c054374": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, November 2027: the vendor list on the page is headed \"2026 Roster\", so it does not show who sells in 2027 (checked 2026-12-31)"
+  },
+  "7f27f8ebc96d": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, November 2027: the vendor list on the page is headed \"2026 Roster\", so it does not show who sells in 2027 (checked 2026-12-31)"
+  },
+  "52224facfd43": {
+    "drop": true,
+    "why": "Renegade Craft Fair Seattle, November 2027: the vendor list on the page is headed \"2026 Roster\", so it does not show who sells in 2027 (checked 2026-12-31)"
+  },
+  "04d7c413c6df": {
+    "drop": true,
+    "why": "bookclubbingdetroit, Jan 3: duplicate; the same Big Pink night as row 92e6f3 (checked 2026-12-31)"
+  },
+  "684313822e3c": {
+    "drop": true,
+    "why": "Kyru at Vintage Vintage Vintage, Jan 2: duplicate; the same pop-up as row 37508a, which has the street address and the time (checked 2026-12-31)"
+  },
+  "af0b84d3a558": {
+    "drop": true,
+    "why": "Momoko Mart, Jan 3: duplicate; the same pop-up as row fea737, and it is in Chamblee, not Atlanta (checked 2026-12-31)"
+  },
+  "ea0949262c4f": {
+    "drop": true,
+    "why": "Matcha on the Mat, Jan 9: duplicate; the same class as row 6510ccc30659, which has the street address and a pin at the venue (checked 2026-12-31)"
+  },
+  "ca7d1bcbdb34": {
+    "drop": true,
+    "why": "Matcha and Conversations at Sayfani, Jan 9: duplicate; the same meetup as row 594d4a, and the page prints Schaumburg, not Aurora (checked 2026-12-31)"
+  },
+  "0185ff08080b": {
+    "drop": true,
+    "why": "A New Leaf New Year's Eve Pilates and Matcha: do210 prints January 31, but its ticket page on Eventbrite says December 31, 2026, 10 AM to 2 PM, so it is over (checked 2026-12-31)"
+  },
+  "5ca6a619cc80": {
+    "drop": true,
+    "why": "Necessity Matcha, Jan 3: not an event; the date comes from a shipping notice, \"orders placed between December 18-31 will be shipped on January 3rd\" (checked 2026-12-31)"
+  },
+  "84d9cf01b904": {
+    "drop": true,
+    "why": "Aloha Matcha Hawaii, Jan 8: the Koolau Night Market listing for that day names no vendors; the page lists this brand only for December 2026 markets (checked 2026-12-31)"
+  },
+  "f4f0496075d6": {
+    "drop": true,
+    "why": "Aloha Matcha Hawaii, Jan 16: the vendor list of the Made With Aloha Gift Fair for that day does not name this brand; the page lists it only for December 2026 markets (checked 2026-12-31)"
+  },
+  "f06f1af48ff4": {
+    "drop": true,
+    "why": "Hami Cafe, Jan 1: the brand's own calendar no longer lists this stop; its next one is January 2 (checked 2026-12-31)"
+  },
+  "73f1771ea411": {
+    "drop": true,
+    "why": "Let's Gather and Play NYE: the page names no matcha; it is a wine and champagne party (checked 2026-12-31)"
+  },
+  "6e2f672c3b7e": {
+    "drop": true,
+    "why": "Vinyl Night at The Mouth, Jan 3: the page names no matcha; it is a record listening night at a restaurant (checked 2026-12-31)"
+  },
+  "9bc287b0766d": {
+    "drop": true,
+    "why": "Bakez and Cakez, Jan 17: the page names no matcha and no place beyond Seattle; it is a home bakery's sale (checked 2026-12-31)"
+  },
+  "e01d27321b8f": {
+    "end": "2026-12-06T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2026-12-06/"
+  },
+  "0ea05a86fe82": {
+    "end": "2026-12-13T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2026-12-13/"
+  },
+  "11d772984701": {
+    "end": "2026-12-20T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2026-12-20/"
+  },
+  "077685304723": {
+    "end": "2026-12-27T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2026-12-27/"
+  },
+  "133bdde28a59": {
+    "end": "2027-01-10T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-10/"
+  },
+  "e447f4914cde": {
+    "end": "2027-01-24T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-24/"
+  },
+  "6f4679e66c50": {
+    "end": "2027-01-31T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-31/"
+  },
+  "1285a45a00ac": {
+    "end": "2027-02-07T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-02-07/"
+  },
+  "708ebeea1fd7": {
+    "end": "2027-02-21T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-02-21/"
+  },
+  "d27fa2980a94": {
+    "end": "2027-03-07T14:00:00-06:00",
+    "why": "Matcha Moo at Wicker Park's Indoor Farmer's Market: stored as running for months; the page says \"10 a.m. to 2 p.m. on select Sundays\", one day per page (checked 2026-12-31)",
+    "validated_from": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-03-07/"
+  },
+  "7f0cad223ab7": {
+    "end": null,
+    "why": "Kettl Los Angeles, Jan 2: stored as ending the next day; the page prints only 01/02 Sat 1:30pm (checked 2026-12-31)",
+    "validated_from": "https://kettl.co/products/class-los-angeles-the-matcha-latte-pouring-technique?variant=68467984859386"
+  },
+  "a039be1d1dea": {
+    "start": "2027-03-20T10:00:00-04:00",
+    "end": "2027-03-20T12:00:00-04:00",
+    "all_day": false,
+    "why": "Philly Coffee Tour, Fairmount: stored on March 14; the page now prints Sat, 20 Mar 2027, 10:00 AM to 12:00 PM (checked 2026-12-31)",
+    "validated_from": "https://allevents.in/philadelphia/the-philly-coffee-tour-matcha-march/100002007776092340"
+  },
+  "e15ee7b158ce": {
+    "city": "Denver",
+    "state": "CO",
+    "address": "525 Santa Fe Drive",
+    "lat": 39.7243006,
+    "lng": -104.9992028,
+    "why": "Queen City Collective Coffee, 525 Santa Fe Drive, Denver: the pin was in Texas (checked 2026-12-31)"
+  },
+  "1ea4f57c7728": {
+    "city": "Campbell",
+    "state": "CA",
+    "address": "146 Dillon Ave",
+    "lat": 37.285182,
+    "lng": -121.941931,
+    "why": "New Year's Mini Food Fest: the page prints 146 Dillon Ave, Campbell 95008, not San Francisco (checked 2026-12-31)"
+  },
+  "c9adbd8851f6": {
+    "city": "Bethesda",
+    "state": "MD",
+    "address": "7101 Democracy Blvd",
+    "lat": 39.024176,
+    "lng": -77.1460924,
+    "why": "Celeste at Kapow Buddy, Montgomery Mall: the page prints Montgomery Mall, MD; the mall is in Bethesda, not Washington (checked 2026-12-31)"
+  },
+  "56e1a2cdc3f9": {
+    "city": "Claremont",
+    "state": "CA",
+    "venue": "The Hot Spot Pottery & Painting",
+    "address": "101 N Indian Hill Blvd Suite C1-102",
+    "lat": 34.1042343,
+    "lng": -117.7202624,
+    "why": "Paint and Sip Matcha: the page prints 101 N Indian Hill Blvd, Claremont, CA 91711, not Ontario (checked 2026-12-31)"
+  },
+  "f652611ee4da": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "3429a18879f5": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "706d9605b4b7": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "23892d9584ed": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "e7a19e07e178": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "7a6748d0c7ca": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "badf994e7a95": {
+    "city": "Sioux Falls",
+    "state": "SD",
+    "venue": "Falls Park Farmers Market (winter, at Monick Yards)",
+    "address": "605 E 8th St",
+    "lat": 43.5485424,
+    "lng": -96.7197212,
+    "why": "Third Day Matcha: the page says the winter market is held at Monick Yards, 605 E 8th St; the row had no address (checked 2026-12-31)"
+  },
+  "41d297c9d9c0": {
+    "city": "Brooklyn",
+    "state": "NY",
+    "address": "160 Van Brunt St",
+    "lat": 40.6831865,
+    "lng": -74.0063047,
+    "why": "Matcha and Matches at Velto Pickleball Club: the club is at 160 Van Brunt Street, Brooklyn (pickleheads.com); the row had no address (checked 2026-12-31)"
+  },
+  "0bfff6f63999": {
+    "city": "Brooklyn",
+    "state": "NY",
+    "address": "160 Van Brunt St",
+    "lat": 40.6831865,
+    "lng": -74.0063047,
+    "why": "Matcha and Matches at Velto Pickleball Club: the club is at 160 Van Brunt Street, Brooklyn (pickleheads.com); the row had no address (checked 2026-12-31)"
   }
 }
