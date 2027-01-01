@@ -395,7 +395,8 @@ export function planLines(p, { metro = "all", limit = Infinity } = {}) {
 // ---- apply: the sweep's proposals ----------------------------------------------------------------------------------------------------
 // Does the quoted line print the event's day and name its place? -> null when it does, else the reason (written as the event's hold).
 export function quoteProof(ev) {
-  const q = String(ev.quote || "").replace(/\s+/g, " ").trim();
+  // "01.09.27" (Littlefoot Matcha's own page, 2027-01-01) is a full date: read as 1/9/2027.
+  const q = String(ev.quote || "").replace(/\s+/g, " ").trim().replace(/(?<![\d.])(0?[1-9]|1[0-2])\.(0?[1-9]|[12]\d|3[01])\.(?:20)?(2\d)(?![\d.])/g, "$1/$2/20$3");
   if (!q) return "no quoted line from the page";
   const d = day(ev.start);
   const ref = refDate(ev.start ? new Date(Date.parse(ev.start) - 20 * 86400000) : new Date(), ev.tz || "America/New_York");
