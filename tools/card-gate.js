@@ -205,7 +205,7 @@ export async function runCardGate(cdp, base, opts = {}) {
   // The gate opens each card on the map (?event=<id>), so its fixtures come from the events the map draws: the validated ones, the
   // same cut as the pins (tools/slim-events.js). site/data/events.json also carries the unvalidated events the pages list (owner,
   // 2026-12-03); one of those has no pin, so a card for it never opens on the map (its card is the static one on /e/<id>/).
-  // A class is on the map only on its own day (site/classday.js), so one on a later day is no fixture either: on 2026-12-29 a class
+  // A class ahead of its day is left out as a fixture too (the map has shown those since 2026-12-30, with no event page): on 2026-12-29 a class
   // for Jan 2 had the longest brand name, its card never opened, and the daily run did not publish.
   const events = (opts.events || JSON.parse(fs.readFileSync(path.join(ROOT, "site", "data", "events.json"), "utf8")).events).filter((e) => publishedNow(e));
   const brands = opts.brands || JSON.parse(fs.readFileSync(path.join(ROOT, "site", "data", "brands.json"), "utf8")).brands;

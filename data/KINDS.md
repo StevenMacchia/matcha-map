@@ -40,7 +40,7 @@ An event (not a source) whose `kind` is `class` is a ticketed class, workshop, t
 - Validation is unchanged: a class is on the map only when `validated(event)` is true, like every other event; since 2026-12-03 an unvalidated class is listed on the pages on its day, marked unconfirmed (docs/VALIDATION.md). A listing nobody can go to (`PRIVATE` in quality.js: students only, invitation only) is held, not published as a class.
 - On the map from the day it is found until it is over, with its date, like any other event (owner, 2026-12-30, asked whether to show upcoming classes before their day: "Show them ahead of time"; `site/classday.js` `onMap`). Before its day its card has no event page or calendar file, so Share gives the map link.
 - On the pages, lists and feeds only on its own day: from local midnight of the event's day in its own zone until its end, or the end of that day when it has none (`ingest/lib/classday.js` `classVisible`, one window constant). Upcoming lists, the weekend page, the feeds, event pages, city-page listings and the posting kit leave a class out until its day.
-- On the map: a ticket-shaped marker instead of the pop-up marker; the card says "Class" and gives the ticket link when the source has one; the Show menu's Pop-ups count includes it on its day. It shows when "Classes and meetups" (kind `organizer`) is on.
+- On the map: a ticket-shaped marker instead of the pop-up marker; the card says "Class" and gives the ticket link when the source has one; the Show menu's Pop-ups count includes it. It shows when "Classes and meetups" (kind `organizer`) is on.
 - The source schema has no `class` kind: a source that runs classes is an `organizer`.
 
 ## category

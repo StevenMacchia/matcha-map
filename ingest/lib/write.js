@@ -157,7 +157,7 @@ export const POPUP_INTENT = /pop[\s-]?ups?\b|\bmarket\b|\bvendors?\b|\bbooth\b|\
 export const hasPopupIntent = (...parts) => POPUP_INTENT.test(parts.filter(Boolean).join(" | "));
 export const hasPlace = (e) => !!(e.venue || e.address || e.city);
 // A class, workshop, tasting, fitness session or social event post (quality.js NOT_POPUP_WORDS, read over the whole text) is an event
-// too since 2026-12-02 (data/KINDS.md, kind "class": shown on its own day only, a ticket on the map); one nobody can go to (PRIVATE:
+// too since 2026-12-02 (data/KINDS.md, kind "class": on the map once found, on the pages its own day only); one nobody can go to (PRIVATE:
 // students only, invitation only) is not. -> the word, or null.
 export function classWord(...parts) {
   const w = notPopup({ title: parts.filter(Boolean).join(" | ") });

@@ -13,7 +13,8 @@ export const classVisible = C.visible;
 export const localDay = C.localDay;
 // Everything but a class not on its day (now: a Date, ms or a date string).
 export const shownNow = C.shown;
-// What the map's pins may show at `now` (tools/slim-events.js, the city crops): validated, and a class only on its day.
+// Validated, and a class only on its day: the city crops and the card gate's fixtures. The map itself also shows an upcoming class
+// before its day (owner, 2026-12-30; onMap in site/classday.js).
 export const publishedNow = (e, now = new Date()) => validated(e) && C.shown(e, now);
 // What the pages, listings and feeds publish at `now` (owner, 2026-12-03: every real event on the site, the pins aside): every event
 // but a class off its day, an unvalidated one shown as unconfirmed (validated.js asPublished).

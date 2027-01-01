@@ -251,7 +251,7 @@ export function handKind(ov) {
 
 // gateEvents(events, {now, overrides}) -> {publish, held: [{event, reason}]}. A hand validation is applied first (it sets the fields on
 // that id and releases it, the way a drop removes one). A class, fitness session or social event (quality.js NOT_POPUP_WORDS) is
-// published as kind "class" (shown only on its day, ingest/lib/classday.js); one nobody can go to (quality.js PRIVATE) is held and
+// published as kind "class" (on the map once found, on the pages only on its day: data/KINDS.md); one nobody can go to (quality.js PRIVATE) is held and
 // never written.
 // Owner, 2026-12-03 ("we need to fix that and revert whatever even if the pins dont show up we need them on the site and have pages"):
 // an event that is not validated is still written to data/events.json, carrying `hold` (the reason) and `validated: false`
