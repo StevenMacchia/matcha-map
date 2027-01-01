@@ -342,6 +342,10 @@ test("quoteProof: the quoted line must print the day and name the place", () => 
   assert.match(R.quoteProof({ ...ev, quote: "This Saturday at Raleigh Iron Works" }), /does not print/);
   assert.match(R.quoteProof({ ...ev, quote: "Dec 12, 11-4" }), /does not name the place/);
   assert.match(R.quoteProof({ ...ev }), /no quoted line/);
+  const lf = { venue: "Day Drinkers", start: "2027-01-09T10:00:00-05:00", tz: "America/New_York" };
+  assert.equal(R.quoteProof({ ...lf, quote: "01.09.27 greenville, sc pop up @ day drinkers 10am - 2pm" }), null, "01.09.27 is a printed date");
+  assert.match(R.quoteProof({ ...lf, quote: "01.10.27 greenville, sc pop up @ day drinkers" }), /does not print/);
+  assert.equal(R.quoteProof({ ...lf, start: "2027-01-31T11:00:00-05:00", venue: "Union Market - Dock 5", quote: "01.30.27 - 01.31.27 winter clubhouse union market - dock 5" }), null);
 });
 
 // ---- the daily run ----------------------------------------------------------------------------------------------------------------
