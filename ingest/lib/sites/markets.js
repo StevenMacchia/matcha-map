@@ -544,6 +544,9 @@ export function tecToRaw(ev, market, now = new Date()) {
   const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(ev?.start_date || "");
   if (!m) return null;
   const e = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(ev.end_date || "");
+  // One day of a repeating event (its address ends in its own day) can carry the end of the whole run: Choose Chicago's Jan 10 market
+  // "ends" Apr 25, 6 PM (2026-12-31). Its hours are that day's, so the end is that hour on the day itself.
+  if (e && new RegExp(`/${m[1]}-${m[2]}-${m[3]}/?$`).test(String(ev.url || "")) && `${e[4]}${e[5]}` > `${m[4]}${m[5]}`) { e[1] = m[1]; e[2] = m[2]; e[3] = m[3]; }
   const v = ev.venue && !Array.isArray(ev.venue) ? ev.venue : {};
   const state = String(v.state || v.stateprovince || v.province || "").trim().toUpperCase();
   const city = decode(String(v.city || "")).trim() || null;
@@ -846,9 +849,17 @@ export function parseRenegadeEvent(html) {
     street = (lines[i - 1] || "").replace(/,$/, "").trim();
     venue = (lines[i - 2] || "").replace(/,$/, "").replace(/^Renegade Craft @\s*/i, "").trim() || null;
   }
-  const vendors = [...String(html).matchAll(/<h4 class="artist-title">([^<]+)<\/h4>/g)].map((m) => decode(m[1]).trim()).filter(Boolean);
+  // The vendor list is headed with its year ("2026 Roster"). After a fair the page gets next year's dates while the old list stays, so a
+  // list for another year names nobody for these days (2026-12-31: seven Seattle rows for May and November 2027 from the 2026 list).
+  const roster = [];
+  let year = null;
+  for (const m of String(html).matchAll(/<h[1-6][^>]*>\s*(20\d{2})\s+Roster\s*<\/h[1-6]>|<h4 class="artist-title">([^<]+)<\/h4>/gi)) {
+    if (m[1]) year = +m[1];
+    else if (decode(m[2]).trim()) roster.push({ name: decode(m[2]).trim(), year });
+  }
+  const vendors = roster.map((v) => v.name);
   const title = decode(/<title>([^<]+)<\/title>/.exec(html)?.[1] || "").replace(/\s*[—–-]\s*/, " ").trim();
-  return { title, days: uniq, venue, street, city, state, zip, vendors };
+  return { title, days: uniq, venue, street, city, state, zip, vendors, roster };
 }
 
 async function renegade(b, m, hostName, now, raws, have, stats) {
@@ -868,11 +879,12 @@ async function renegade(b, m, hostName, now, raws, have, stats) {
     if (!r.ok) continue;
     const p = parseRenegadeEvent(r.text);
     const days = p.days.filter((d) => Date.UTC(d.y, d.mo - 1, d.d) >= today);
-    const mine = p.vendors.filter((v) => hasMatcha(v));
+    const mine = p.roster.filter((v) => hasMatcha(v.name));
     stats.vendors += mine.length;
     if (!days.length || !p.city || !p.state || !mine.length) continue;
     const tz = tzFor({ city: p.city, state: p.state }) || "America/Los_Angeles";
-    for (const v of mine) for (const d of days) {
+    for (const { name: v, year } of mine) for (const d of days) {
+      if (year && year !== d.y) continue;
       const k = brandDay(v, `${d.y}-${String(d.mo).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`);
       if (have.has(k)) continue;
       have.add(k);
