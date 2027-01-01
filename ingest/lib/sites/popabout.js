@@ -5,6 +5,8 @@
 //   city page      https://popabout.app/<city>/matcha/ is server-rendered: the next 7 days as cards linking to /e/<id>.
 //   event page     https://popabout.app/e/<id>: one JSON-LD Event with the hours, the venue, a street address and the brand as organizer.
 // On 2027-01-01 eleven cities had such a page and it held 11 pop-up days at 7 brands the map did not have.
+// Its listing alone is a lead, not proof: what this finds is shown as not confirmed, with no pin, until the brand's own post or the
+// venue's page backs it (listingOnly in ../validated.js). Checked by hand that day, 10 of the 11 were backed.
 // Facts only are kept (who, where, when) with a link to the page; its descriptions and pictures are its own and are left there.
 // A listing whose venue is the brand itself ("999 Matcha Bar" at 999 Matcha Bar) is that shop's own hours, not a pop-up, and is left out.
 import { ldEvents, ldToRaw, siteBudget, gate, finish, skipped, slugify, hasMatcha } from "./common.js";

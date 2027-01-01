@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import * as pop from "../ingest/lib/sites/popabout.js";
+import { validationFor, legacyValidation, gateEvents, HOLD } from "../ingest/lib/validate.js";
+import { validated } from "../ingest/lib/validated.js";
 import { NAMES } from "../ingest/lib/sites/index.js";
 
 const NOW = new Date("2027-01-01T12:00:00Z");
@@ -32,4 +34,18 @@ test("popabout: discover reads the sitemap's matcha pages, then each listing onc
   assert.equal(r.items.length, 1);
   assert.equal(r.items[0].source_hint.id, "popabout:drinkity-dinkity");
   assert.ok(NAMES.includes("popabout"));
+});
+
+test("popabout: its listing alone is never proof; a hand check against the brand's post is", () => {
+  const raw = { ...pop.parseEventPage(page(), URL_, NOW) };
+  assert.equal(validationFor(raw, { id: "popabout:drinkity-dinkity" }, { start: raw.hints.start, date_from: "hint" }).hold, HOLD.listing);
+  const e = { id: "aaaaaaaaaaaa", brand: "Drinkity Dinkity", title: "Matcha pop-up", kind: "popup", source_id: "sweep:drinkity-dinkity", extracted_by: "sweep", source_url: URL_, start: "2027-01-02T09:00:00-06:00", venue: "Solidcore Addison", validated_by: "manual", validated_from: URL_ };
+  assert.equal(validated(e), false);
+  assert.equal(legacyValidation(e).hold, HOLD.listing);
+  const held = gateEvents([e], { now: NOW }).publish[0];
+  assert.equal(held.hold, HOLD.listing);
+  assert.equal(held.validated_by, undefined);
+  const ok = gateEvents([e], { now: NOW, overrides: { aaaaaaaaaaaa: { validated_by: "caption", validated_from: "https://www.instagram.com/p/DhZwKGGACnv/", why: "the brand's own post" } } }).publish[0];
+  assert.equal(validated(ok), true);
+  assert.equal(ok.hold, undefined);
 });
