@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Moo Tea pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0ba9aa65836d@matchamap-cu7.pages.dev
+DTSTAMP:20270101T021448Z
+LAST-MODIFIED:20270101T004902Z
+DTSTART:20270103T180000Z
+DTEND:20270103T220000Z
+SUMMARY:Matcha Moo Tea pop-up at southloopfarmersmarket
+LOCATION:Chicago\, IL
+DESCRIPTION:✩ POP-UP: Jan 3\, 12-4pm at Water Tower Place\nDetails not co
+ nfirmed yet. Check the brand's post before you go.\nMore: https://matchama
+ p.app/e/0ba9aa65836d/
+URL:https://matchamap.app/e/0ba9aa65836d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

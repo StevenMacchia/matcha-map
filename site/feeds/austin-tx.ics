@@ -7,24 +7,9 @@ X-WR-CALNAME:Matcha Map: Austin\, TX
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:68cabb765b70@matchamap-cu7.pages.dev
-DTSTAMP:20261231T233506Z
-LAST-MODIFIED:20261231T225419Z
-DTSTART:20261231T180000Z
-DTEND:20270101T000000Z
-SUMMARY:Moment of Tea pop-up
-LOCATION:Austin\, TX
-DESCRIPTION:We wish you a Merry Christmas Eve from Moment of Tea.\nDetails 
- not confirmed yet. Check the brand's post before you go.\nMore: https://ma
- tchamap.app/e/68cabb765b70/
-URL:https://matchamap.app/e/68cabb765b70/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:5a71b54916b5@matchamap-cu7.pages.dev
-DTSTAMP:20261231T233506Z
-LAST-MODIFIED:20261231T233506Z
+DTSTAMP:20270101T021448Z
+LAST-MODIFIED:20270101T021448Z
 DTSTART:20270101T150000Z
 DTEND:20270101T170000Z
 SUMMARY:Austin's 2027 Matcha (Half) Marathon
@@ -34,53 +19,6 @@ DESCRIPTION:Likely\, not fully confirmed.\nMore: https://matchamap.app/e/5a
 URL:https://matchamap.app/e/5a71b54916b5/
 GEO:30.276485;-97.739768
 STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:8126fefc6807@matchamap-cu7.pages.dev
-DTSTAMP:20261231T233506Z
-LAST-MODIFIED:20261231T225419Z
-DTSTART:20270101T180000Z
-DTEND:20270102T020000Z
-SUMMARY:Moment of Tea pop-up
-LOCATION:Austin\, TX
-DESCRIPTION:We wish you a Merry Christmas Eve from Moment of Tea.\nDetails 
- not confirmed yet. Check the brand's post before you go.\nMore: https://ma
- tchamap.app/e/8126fefc6807/
-URL:https://matchamap.app/e/8126fefc6807/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:7768c1c5d369@matchamap-cu7.pages.dev
-DTSTAMP:20261231T233506Z
-LAST-MODIFIED:20261231T225419Z
-DTSTART:20270102T173000Z
-DTEND:20270102T193000Z
-SUMMARY:Moment of Tea pop-up
-LOCATION:1701 Toomey Road\, Austin\, TX
-DESCRIPTION:We’re hiring tea tenders.\nPrice: $14\nDetails not confirmed 
- yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
- 7768c1c5d369/
-URL:https://matchamap.app/e/7768c1c5d369/
-GEO:30.264437;-97.761542
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:bee902a889be@matchamap-cu7.pages.dev
-DTSTAMP:20261231T233506Z
-LAST-MODIFIED:20261231T225419Z
-DTSTART:20270103T173000Z
-DTEND:20270103T193000Z
-SUMMARY:Moment of Tea pop-up
-LOCATION:1701 Toomey Road\, Austin\, TX
-DESCRIPTION:We’re hiring tea tenders.\nPrice: $14\nDetails not confirmed 
- yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
- bee902a889be/
-URL:https://matchamap.app/e/bee902a889be/
-GEO:30.264437;-97.761542
-STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

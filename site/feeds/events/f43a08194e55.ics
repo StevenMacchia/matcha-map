@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:HerCafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f43a08194e55@matchamap-cu7.pages.dev
+DTSTAMP:20270101T021448Z
+LAST-MODIFIED:20270101T000101Z
+DTSTART:20270103T160000Z
+DTEND:20270103T180000Z
+SUMMARY:HerCafe matcha pop-up at shopblackbirdcollection
+LOCATION:@shopblackbirdcollection\, 122 Southwest Blvd\, Kansas City\, MO
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/f43a08194e55/
+URL:https://matchamap.app/e/f43a08194e55/
+GEO:39.090298;-94.585191
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

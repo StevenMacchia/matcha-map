@@ -5,51 +5,57 @@
       "slot": "story",
       "kind": "location",
       "time": "08:00",
-      "title": "Today in Florida",
+      "title": "Today in California",
       "tag": "Today",
       "date": "2027-01-01",
-      "city": "Miami",
-      "state": "FL",
+      "city": "San Francisco",
+      "state": "CA",
       "region": null,
-      "link": "https://matchamap.app/city/fl/miami/",
+      "link": "https://matchamap.app/city/ca/san-francisco/",
       "hashtags": [
         "#matcha",
         "#matchapopup",
         "#matchamap",
-        "#matchamiami",
-        "#miamifood",
+        "#matchasanfrancisco",
+        "#sanfranciscofood",
         "#supportsmallbusiness",
         "#shopsmall"
       ],
-      "caption": "Today in Florida: Joon (Persian matcha and coffee), Matcha Fest.\n\nMore matcha in Florida: https://matchamap.app/city/fl/miami/\n\n#matcha #matchapopup #matchamap #matchamiami #miamifood #supportsmallbusiness #shopsmall\n",
+      "caption": "Today in California: Caffeine Depot; UNLABELED Coffee and Matcha.\n\nMore matcha in California: https://matchamap.app/city/ca/san-francisco/\n\n#matcha #matchapopup #matchamap #matchasanfrancisco #sanfranciscofood #supportsmallbusiness #shopsmall\n",
       "user_tags": [],
       "mentions": [],
       "brands": [],
       "shopId": null,
       "group": {
-        "key": "s:FL",
+        "key": "s:CA",
         "rows": [
           {
-            "id": "4db31024f075",
-            "brand": "Joon (Persian matcha and coffee)",
+            "id": "1ea4f57c7728",
+            "brand": "Caffeine Depot",
             "kind": "popup",
-            "sub": "All day",
-            "drinks": []
+            "sub": "11 am to 2 pm",
+            "drinks": [
+              "mochi",
+              "hojicha"
+            ]
           },
           {
-            "id": "fe7ab891cb8f",
-            "brand": "Matcha Fest",
-            "kind": "festival",
-            "sub": "From 10 am",
-            "drinks": []
+            "id": "1e9fe2f21892",
+            "brand": "UNLABELED Coffee and Matcha",
+            "kind": "popup",
+            "sub": "7:30 am to 2 pm",
+            "drinks": [
+              "latte"
+            ]
           }
         ],
-        "place": "Florida",
-        "title": "Today in Florida",
+        "place": "California",
+        "title": "Today in California",
         "n": 1,
         "of": 2,
         "names": [
-          "Joon (Persian matcha and coffee), Matcha Fest"
+          "Caffeine Depot",
+          "UNLABELED Coffee and Matcha"
         ]
       },
       "role": "title",
@@ -59,65 +65,69 @@
       "more": 0,
       "shop": null,
       "n": "01",
-      "name": "01-story-location-florida",
+      "name": "01-story-location-california",
       "style": "washi",
-      "image_url": "https://matchamap.app/social/2027-01-01/01-story-location-florida.png"
+      "image_url": "https://matchamap.app/social/2027-01-01/01-story-location-california.png"
     },
     {
       "slot": "story",
       "kind": "today",
       "time": "08:30",
-      "title": "Today in Miami",
+      "title": "Today in San Francisco",
       "tag": "Today",
       "date": "2027-01-01",
-      "city": "Miami",
-      "state": "FL",
+      "city": "San Francisco",
+      "state": "CA",
       "region": null,
-      "link": "https://matchamap.app/city/fl/miami/",
+      "link": "https://matchamap.app/city/ca/san-francisco/",
       "hashtags": [
         "#matcha",
         "#matchapopup",
         "#matchamap",
-        "#matchamiami",
-        "#miamifood",
+        "#matchasanfrancisco",
+        "#sanfranciscofood",
         "#cafehopping",
         "#localeats"
       ],
-      "caption": "Today in Miami: 2 matcha pop-ups.\n\nJoon (Persian matcha and coffee) (@joon.miami), all day\nMatcha Fest (@thematchafest), from 10 am\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Miami on the map: https://matchamap.app/city/fl/miami/\n\n#matcha #matchapopup #matchamap #matchamiami #miamifood #cafehopping #localeats\n",
+      "caption": "Today in San Francisco. Caffeine Depot (@caffeine.depot) is popping up at Plant by Post in San Francisco, CA, today, Friday, January 1, 11 am to 2 pm.\n\nOn the menu: mochi, yakitori, hojicha.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in San Francisco on the map: https://matchamap.app/city/ca/san-francisco/\n\n#matcha #matchapopup #matchamap #matchasanfrancisco #sanfranciscofood #cafehopping #localeats\n",
       "user_tags": [],
       "mentions": [
-        "joon.miami",
-        "thematchafest"
+        "caffeine.depot"
       ],
       "brands": [
-        "joon.miami",
-        "thematchafest"
+        "caffeine.depot"
       ],
       "shopId": null,
       "group": {
-        "key": "s:FL",
+        "key": "s:CA",
         "rows": [
           {
-            "id": "4db31024f075",
-            "brand": "Joon (Persian matcha and coffee)",
+            "id": "1ea4f57c7728",
+            "brand": "Caffeine Depot",
             "kind": "popup",
-            "sub": "All day",
-            "drinks": []
+            "sub": "11 am to 2 pm",
+            "drinks": [
+              "mochi",
+              "hojicha"
+            ]
           },
           {
-            "id": "fe7ab891cb8f",
-            "brand": "Matcha Fest",
-            "kind": "festival",
-            "sub": "From 10 am",
-            "drinks": []
+            "id": "1e9fe2f21892",
+            "brand": "UNLABELED Coffee and Matcha",
+            "kind": "popup",
+            "sub": "7:30 am to 2 pm",
+            "drinks": [
+              "latte"
+            ]
           }
         ],
-        "place": "Florida",
-        "title": "Today in Florida",
+        "place": "California",
+        "title": "Today in California",
         "n": 1,
         "of": 2,
         "names": [
-          "Joon (Persian matcha and coffee), Matcha Fest"
+          "Caffeine Depot",
+          "UNLABELED Coffee and Matcha"
         ]
       },
       "role": "content",
@@ -125,44 +135,143 @@
       "metro": null,
       "events": [
         {
-          "id": "4db31024f075",
-          "brand": "Joon (Persian matcha and coffee)",
-          "handle": "joon.miami",
-          "venue": "",
+          "id": "1ea4f57c7728",
+          "brand": "Caffeine Depot",
+          "handle": "caffeine.depot",
+          "venue": "Plant by Post",
           "venueHandle": null,
-          "address": "",
-          "city": "Miami",
-          "state": "FL",
+          "address": "146 Dillon Ave",
+          "city": "San Francisco",
+          "state": "CA",
           "day": "2027-01-01",
-          "time": "All day",
-          "pour": null,
-          "menu": [],
+          "time": "11 am to 2 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "mochi",
+                "plain": false
+              },
+              {
+                "name": "hojicha",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "mochi",
+            "yakitori",
+            "hojicha"
+          ],
           "series": null,
           "kind": "popup"
-        },
-        {
-          "id": "fe7ab891cb8f",
-          "brand": "Matcha Fest",
-          "handle": "thematchafest",
-          "venue": "",
-          "venueHandle": null,
-          "address": "",
-          "city": "Miami",
-          "state": "FL",
-          "day": "2027-01-01",
-          "time": "From 10 am",
-          "pour": null,
-          "menu": [],
-          "series": null,
-          "kind": "festival"
         }
       ],
       "more": 0,
       "shop": null,
       "n": "02",
-      "name": "02-story-today-miami",
+      "name": "02-story-today-san-francisco",
       "style": "washi",
-      "image_url": "https://matchamap.app/social/2027-01-01/02-story-today-miami.png"
+      "image_url": "https://matchamap.app/social/2027-01-01/02-story-today-san-francisco.png"
+    },
+    {
+      "slot": "story",
+      "kind": "today",
+      "time": "09:00",
+      "title": "Today in Los Angeles",
+      "tag": "Today",
+      "date": "2027-01-01",
+      "city": "Los Angeles",
+      "state": "CA",
+      "region": null,
+      "link": "https://matchamap.app/city/ca/los-angeles/",
+      "hashtags": [
+        "#matcha",
+        "#matchapopup",
+        "#matchamap",
+        "#matchalosangeles",
+        "#losangelesfood",
+        "#weekendplans",
+        "#matchadrinks"
+      ],
+      "caption": "Today in Los Angeles. UNLABELED Coffee and Matcha (@unlabeled.coffee) is popping up at 1600 Bonita Ave, Los Angeles, CA, today, Friday, January 1, 7:30 am to 2 pm.\n\nOn the menu: latte.\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Los Angeles on the map: https://matchamap.app/city/ca/los-angeles/\n\n#matcha #matchapopup #matchamap #matchalosangeles #losangelesfood #weekendplans #matchadrinks\n",
+      "user_tags": [],
+      "mentions": [
+        "unlabeled.coffee"
+      ],
+      "brands": [
+        "unlabeled.coffee"
+      ],
+      "shopId": null,
+      "group": {
+        "key": "s:CA",
+        "rows": [
+          {
+            "id": "1ea4f57c7728",
+            "brand": "Caffeine Depot",
+            "kind": "popup",
+            "sub": "11 am to 2 pm",
+            "drinks": [
+              "mochi",
+              "hojicha"
+            ]
+          },
+          {
+            "id": "1e9fe2f21892",
+            "brand": "UNLABELED Coffee and Matcha",
+            "kind": "popup",
+            "sub": "7:30 am to 2 pm",
+            "drinks": [
+              "latte"
+            ]
+          }
+        ],
+        "place": "California",
+        "title": "Today in California",
+        "n": 1,
+        "of": 2,
+        "names": [
+          "Caffeine Depot",
+          "UNLABELED Coffee and Matcha"
+        ]
+      },
+      "role": "content",
+      "why": null,
+      "metro": null,
+      "events": [
+        {
+          "id": "1e9fe2f21892",
+          "brand": "UNLABELED Coffee and Matcha",
+          "handle": "unlabeled.coffee",
+          "venue": "",
+          "venueHandle": null,
+          "address": "1600 Bonita Ave",
+          "city": "Los Angeles",
+          "state": "CA",
+          "day": "2027-01-01",
+          "time": "7:30 am to 2 pm",
+          "pour": {
+            "items": [
+              {
+                "name": "latte",
+                "plain": false
+              }
+            ],
+            "more": 0
+          },
+          "menu": [
+            "latte"
+          ],
+          "series": null,
+          "kind": "popup"
+        }
+      ],
+      "more": 0,
+      "shop": null,
+      "n": "03",
+      "name": "03-story-today-los-angeles",
+      "style": "washi",
+      "image_url": "https://matchamap.app/social/2027-01-01/03-story-today-los-angeles.png"
     },
     {
       "slot": "feed",
@@ -246,10 +355,10 @@
         "tier": "serves",
         "seen": "2026-11-24"
       },
-      "n": "03",
-      "name": "03-feed-featured-shop-mom-n-em-coffee-wine",
+      "n": "04",
+      "name": "04-feed-featured-shop-mom-n-em-coffee-wine",
       "style": "garden",
-      "image_url": "https://matchamap.app/social/2027-01-01/03-feed-featured-shop-mom-n-em-coffee-wine.png"
+      "image_url": "https://matchamap.app/social/2027-01-01/04-feed-featured-shop-mom-n-em-coffee-wine.png"
     },
     {
       "slot": "story",
@@ -268,10 +377,10 @@
         "#matchamap",
         "#matchacoloradosprings",
         "#coloradospringsfood",
-        "#weekendplans",
-        "#matchadrinks"
+        "#matchalatte",
+        "#matchalover"
       ],
-      "caption": "New in Colorado: Pandaz Boba Tea.\n\nMore matcha in Colorado: https://matchamap.app/city/co/colorado-springs/\n\n#matcha #matchapopup #matchamap #matchacoloradosprings #coloradospringsfood #weekendplans #matchadrinks\n",
+      "caption": "New in Colorado: Pandaz Boba Tea.\n\nMore matcha in Colorado: https://matchamap.app/city/co/colorado-springs/\n\n#matcha #matchapopup #matchamap #matchacoloradosprings #coloradospringsfood #matchalatte #matchalover\n",
       "user_tags": [],
       "mentions": [],
       "brands": [],
@@ -304,10 +413,10 @@
       "events": [],
       "more": 0,
       "shop": null,
-      "n": "04",
-      "name": "04-story-location-colorado",
+      "n": "05",
+      "name": "05-story-location-colorado",
       "style": "sticker",
-      "image_url": "https://matchamap.app/social/2027-01-01/04-story-location-colorado.png"
+      "image_url": "https://matchamap.app/social/2027-01-01/05-story-location-colorado.png"
     },
     {
       "slot": "story",
@@ -326,10 +435,10 @@
         "#matchamap",
         "#matchacoloradosprings",
         "#coloradospringsfood",
-        "#matchalatte",
-        "#matchalover"
+        "#icedmatcha",
+        "#matchatime"
       ],
-      "caption": "New on the map: Pandaz Boba Tea (@pandazbobasprings) in Colorado Springs, CO. 1835 Briargate Blvd.\n\nMatcha on the menu: Matcha Line, Brown Sugar Matcha Latte, Ube Matcha, Taro Matcha.\n\nFind it and more matcha spots in Colorado Springs: https://matchamap.app/city/co/colorado-springs/\n\n#matcha #matchapopup #matchamap #matchacoloradosprings #coloradospringsfood #matchalatte #matchalover\n",
+      "caption": "New on the map: Pandaz Boba Tea (@pandazbobasprings) in Colorado Springs, CO. 1835 Briargate Blvd.\n\nMatcha on the menu: Matcha Line, Brown Sugar Matcha Latte, Ube Matcha, Taro Matcha.\n\nFind it and more matcha spots in Colorado Springs: https://matchamap.app/city/co/colorado-springs/\n\n#matcha #matchapopup #matchamap #matchacoloradosprings #coloradospringsfood #icedmatcha #matchatime\n",
       "user_tags": [],
       "mentions": [
         "pandazbobasprings"
@@ -406,51 +515,57 @@
         "tier": "serves",
         "seen": "2026-11-24"
       },
-      "n": "05",
-      "name": "05-story-shop-pandaz-boba-tea",
+      "n": "06",
+      "name": "06-story-shop-pandaz-boba-tea",
       "style": "sticker",
-      "image_url": "https://matchamap.app/social/2027-01-01/05-story-shop-pandaz-boba-tea.png"
+      "image_url": "https://matchamap.app/social/2027-01-01/06-story-shop-pandaz-boba-tea.png"
     },
     {
       "slot": "feed",
       "kind": "weekend",
       "time": "13:00",
-      "title": "This weekend in Washington",
+      "title": "This weekend in Kansas City",
       "tag": "This weekend",
       "date": "2027-01-01",
-      "city": "Washington",
-      "state": "DC",
+      "city": "Kansas City",
+      "state": "MO",
       "region": null,
-      "link": "https://matchamap.app/city/dc/washington-dc/",
+      "link": "https://matchamap.app/city/mo/kansas-city/",
       "hashtags": [
         "#matcha",
         "#matchapopup",
         "#matchamap",
-        "#matchawashington",
-        "#washingtonfood",
+        "#matchakansascity",
+        "#kansascityfood",
         "#icedmatcha",
         "#matchatime"
       ],
-      "caption": "This weekend in Washington: 2 matcha pop-ups.\n\nKyru (@kyrumatcha), Saturday all day, Vintage Vintage Vintage DC\nCeleste Matcha Haven (@celeste.matcha.haven), Sunday 12 pm to 4 pm, Kapow Buddy Montgomery Mall\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Washington on the map: https://matchamap.app/city/dc/washington-dc/\n\n#matcha #matchapopup #matchamap #matchawashington #washingtonfood #icedmatcha #matchatime\n",
+      "caption": "This weekend in Kansas City: 2 matcha pop-ups.\n\nThe Matcha Bar @ Dear Society (@thematchabarx), Saturday all day\nHerCafe (@hercafekc), Sunday 10 am to 12 pm, at @shopblackbirdcollection\n\nTimes and places come from each brand's own posts; check their page before you go.\n\nEvery pop-up in Kansas City on the map: https://matchamap.app/city/mo/kansas-city/\n\n#matcha #matchapopup #matchamap #matchakansascity #kansascityfood #icedmatcha #matchatime\n",
       "user_tags": [
         {
-          "username": "kyrumatcha",
+          "username": "thematchabarx",
           "x": 0.5,
           "y": 0.5
         },
         {
-          "username": "celeste.matcha.haven",
+          "username": "hercafekc",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "username": "shopblackbirdcollection",
           "x": 0.5,
           "y": 0.5
         }
       ],
       "mentions": [
-        "kyrumatcha",
-        "celeste.matcha.haven"
+        "thematchabarx",
+        "hercafekc",
+        "shopblackbirdcollection"
       ],
       "brands": [
-        "kyrumatcha",
-        "celeste.matcha.haven"
+        "thematchabarx",
+        "hercafekc"
       ],
       "shopId": null,
       "group": null,
@@ -459,14 +574,14 @@
       "metro": null,
       "events": [
         {
-          "id": "684313822e3c",
-          "brand": "Kyru",
-          "handle": "kyrumatcha",
-          "venue": "Vintage Vintage Vintage DC",
+          "id": "4c0eb7ca0339",
+          "brand": "The Matcha Bar @ Dear Society",
+          "handle": "thematchabarx",
+          "venue": "",
           "venueHandle": null,
           "address": "",
-          "city": "Washington",
-          "state": "DC",
+          "city": "Kansas City",
+          "state": "MO",
           "day": "2027-01-02",
           "time": "All day",
           "pour": null,
@@ -475,53 +590,39 @@
           "kind": "popup"
         },
         {
-          "id": "c9adbd8851f6",
-          "brand": "Celeste Matcha Haven",
-          "handle": "celeste.matcha.haven",
-          "venue": "Kapow Buddy Montgomery Mall",
-          "venueHandle": null,
-          "address": "",
-          "city": "Washington",
-          "state": "DC",
+          "id": "f43a08194e55",
+          "brand": "HerCafe",
+          "handle": "hercafekc",
+          "venue": "",
+          "venueHandle": "shopblackbirdcollection",
+          "address": "122 Southwest Blvd",
+          "city": "Kansas City",
+          "state": "MO",
           "day": "2027-01-03",
-          "time": "12 pm to 4 pm",
-          "pour": {
-            "items": [
-              {
-                "name": "pistachio latte",
-                "plain": false
-              }
-            ],
-            "more": 0
-          },
-          "menu": [
-            "strawberry",
-            "honey",
-            "pistachio latte",
-            "yuzu"
-          ],
+          "time": "10 am to 12 pm",
+          "pour": null,
+          "menu": [],
           "series": null,
           "kind": "popup"
         }
       ],
       "more": 0,
       "shop": null,
-      "n": "06",
-      "name": "06-feed-weekend-washington",
+      "n": "07",
+      "name": "07-feed-weekend-kansas-city",
       "style": "frost",
-      "image_url": "https://matchamap.app/social/2027-01-01/06-feed-weekend-washington.png"
+      "image_url": "https://matchamap.app/social/2027-01-01/07-feed-weekend-kansas-city.png"
     }
   ],
   "featured": {
     "brands": [
       "caffeine.depot",
-      "celeste.matcha.haven",
-      "joon.miami",
-      "kyrumatcha",
-      "matcha.amor.ct",
+      "hercafekc",
       "momnemcoffee",
+      "ninelivesmatcha",
       "pandazbobasprings",
-      "thematchafest"
+      "thematchabarx",
+      "unlabeled.coffee"
     ],
     "shops": [
       "brand:web-pandaz-boba-tea-co-colorado-springs-1835-briar-59c2d0",

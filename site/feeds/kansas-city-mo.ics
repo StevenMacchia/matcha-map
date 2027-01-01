@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:4c0eb7ca0339@matchamap-cu7.pages.dev
-DTSTAMP:20261231T233506Z
+DTSTAMP:20270101T021448Z
 LAST-MODIFIED:20261231T144902Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
@@ -18,6 +18,21 @@ DESCRIPTION:Resting our whisks until 2027. See you again on Jan 2nd.\nDetai
  ls not confirmed yet. Check the brand's post before you go.\nMore: https:/
  /matchamap.app/e/4c0eb7ca0339/
 URL:https://matchamap.app/e/4c0eb7ca0339/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:f43a08194e55@matchamap-cu7.pages.dev
+DTSTAMP:20270101T021448Z
+LAST-MODIFIED:20270101T000101Z
+DTSTART:20270103T160000Z
+DTEND:20270103T180000Z
+SUMMARY:HerCafe matcha pop-up at shopblackbirdcollection
+LOCATION:@shopblackbirdcollection\, 122 Southwest Blvd\, Kansas City\, MO
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/f43a08194e55/
+URL:https://matchamap.app/e/f43a08194e55/
+GEO:39.090298;-94.585191
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
