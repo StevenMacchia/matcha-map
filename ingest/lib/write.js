@@ -466,7 +466,7 @@ export function readEvents(dataPath = "data/events.json") {
   const spread = spreadPosts(events);
   return events.map((e) => {
     const src = byId.get(e.source_id) || null;
-    const legacy = isValidated(e) ? {} : legacyValidation(e, { source: src, spread });
-    return migrateEvent({ ...e, ...legacy }, src);
+    if (isValidated(e)) return migrateEvent({ ...e }, src);
+    return migrateEvent({ ...withValidation(e), ...legacyValidation(e, { source: src, spread }) }, src);
   });
 }

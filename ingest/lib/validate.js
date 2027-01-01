@@ -15,11 +15,12 @@
 // on the site's pages, marked unconfirmed; the map's pins stay validated-only).
 import { SOCIAL_POST, findDates, refDate, postTimeOf } from "./extract.js";
 import { notPopup, PRIVATE, CLASS_KIND } from "./quality.js";
+import { listingOnly } from "./validated.js";
 
 export const KINDS = ["caption", "ocr", "finder", "manual"];
 export const VFIELDS = ["validated_by", "validated_from", "validated_quote"];
 // Event sites and calendars (pseudo-source prefixes, ingest/lib/sites): their listing prints the date.
-export const FINDER_SITES = new Set(["mato", "luma", "eventbrite", "ticketmaster", "dostuff", "popabout", "meetup", "allevents", "marketspread", "markets", "feeds", "linktree", "ownsites", "beacons", "permits", "roundups"]);
+export const FINDER_SITES = new Set(["mato", "luma", "eventbrite", "ticketmaster", "dostuff", "meetup", "allevents", "marketspread", "markets", "feeds", "linktree", "ownsites", "beacons", "permits", "roundups"]);
 // Posts found by a web search (instagram:<handle>, tiktok:<handle>): the snippet is the caption, but the post date is a search
 // engine's, so only an explicit date counts.
 export const POST_SITES = new Set(["instagram", "tiktok"]);
@@ -38,6 +39,7 @@ export const HOLD = {
   hashtagPlace: "hashtag post with no printed place",
   model: "date read by the model, not printed where the rules read it",
   noUrl: "no evidence URL",
+  listing: "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
   paste: "pasted text of a social post (not read from the post itself: a submitter could type anything)",
   ocrUnchecked: "date read from the picture without passing the OCR checks",
   ocrPlace: "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
@@ -53,7 +55,7 @@ const hostOf = (u) => { try { return new URL(u).host.replace(/^www\./, ""); } ca
 export const prefixOf = (id) => { const m = /^([a-z]+):/.exec(String(id || "")); return m ? m[1] : null; };
 const quoteOf = (q) => (q ? String(q).replace(/\s+/g, " ").trim().slice(0, 80) : null);
 
-export const isValidated = (e) => !!e && KINDS.includes(e.validated_by) && isUrl(e.validated_from);
+export const isValidated = (e) => !!e && KINDS.includes(e.validated_by) && isUrl(e.validated_from) && !listingOnly(e.validated_from);
 export function makeValidation(kind, url, quote = null) {
   const v = { validated_by: kind, validated_from: String(url).split("#")[0] };
   if (quote) v.validated_quote = quoteOf(quote);
@@ -100,6 +102,7 @@ function ocrRow(raw, day, tz) {
 // validationFor(raw, source, candidate) -> {validated_by, validated_from, validated_quote?, hold: null} when validated, else {hold: reason}.
 // candidate.date_from ("hint" | "explicit" | "relative" | "model"), candidate.range and candidate.date_quote come from extract.js.
 export function validationFor(raw = {}, source = {}, c = {}) {
+  if (listingOnly(raw.source_url)) return { hold: HOLD.listing };
   // OCR (ocr-menus lane): "ocr" only for a day the picture printed (raw.ocr.dates, "YYYY-MM-DD"), quoting the printed row; any other
   // date of the item was read from the caption and is judged as a caption.
   if (raw.validation === "ocr") {
@@ -204,6 +207,7 @@ export function legacyValidation(e, { source = null, spread = new Set() } = {}) 
   const post = postUrl(e);
   const url = post || (isUrl(e.source_url) ? e.source_url : (e.evidence || []).find(isUrl));
   if (!url) return no(HOLD.noUrl);
+  if (listingOnly(url)) return no(HOLD.listing);
   if (prefix === "hashtag" || (prefix && POST_SITES.has(prefix))) {
     const q = descriptionDates(e);
     if (!q) return no(prefix === "hashtag" ? HOLD.hashtagDate : HOLD.relative);
@@ -266,7 +270,7 @@ export function gateEvents(events, { now = new Date(), overrides = {} } = {}) {
   // here by the legacy rule, so no caller can lose a validated event or mark an unvalidated one validated.
   const spread = spreadPosts(events);
   for (const e00 of events) {
-    const e0 = isValidated(e00) || e00.hold ? e00 : { ...e00, ...legacyValidation(e00, { spread }) };
+    const e0 = isValidated(e00) || e00.hold ? e00 : { ...withValidation(e00), ...legacyValidation(e00, { spread }) };
     const hand = handValidation(overrides[e0.id]);
     const e1 = hand ? withValidation(e0, hand) : e0;
     // The finder words are read on finder and hand-entered listings (a brand's own post saying "class" is not judged by them: "our class

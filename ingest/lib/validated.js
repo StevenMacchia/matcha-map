@@ -34,7 +34,11 @@
 
 export const CAPTION = new Set(["graph"]);
 export const IMAGE = new Set(["graph-ocr"]);
-export const FINDER = new Set(["mato", "luma", "eventbrite", "eventbrite-api", "allevents", "meetup", "dostuff", "popabout", "ticketmaster", "ics", "website", "marketspread", "gcaljson", "shopify", "markets", "feeds", "ownsites", "beacons", "linktree"]);
+export const FINDER = new Set(["mato", "luma", "eventbrite", "eventbrite-api", "allevents", "meetup", "dostuff", "ticketmaster", "ics", "website", "marketspread", "gcaljson", "shopify", "markets", "feeds", "ownsites", "beacons", "linktree"]);
+// A listing site that writes its own listings from other people's posts. Its word alone is a lead, not proof: an event that cites only its page
+// is shown as not confirmed, with no pin, until the brand's own post or the venue's page backs it (owner's rule, applied 2027-01-01).
+const LISTING_HOST = /^https?:\/\/(?:www\.)?popabout\.app(?:[/?#]|$)/i;
+export const listingOnly = (url) => LISTING_HOST.test(String(url || ""));
 export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);
 export const HASHTAG = new Set(["hashtag"]);
@@ -106,6 +110,7 @@ const hasValidatedBy = (e) => e.validated_by !== undefined && e.validated_by !==
 export const REASONS = ["held", "unsure", "projection", "hashtag-only", "search-only", "model-read", "unknown-evidence", "no-place"];
 export function whyNot(e) {
   if (!e || typeof e !== "object") return "unknown-evidence";
+  if (hasValidatedBy(e) && listingOnly(e.validated_from)) return "held";
   if (hasValidatedBy(e)) return Object.hasOwn(VALIDATED_BY, e.validated_by) ? null : "unknown-evidence";
   // The ingest gate held it (ingest/lib/validate.js gateEvents writes `hold`, the reason, on an unvalidated event it keeps): its
   // reader cannot validate it here either, or a row the gate held would reach the map's pins by the derivation below.
