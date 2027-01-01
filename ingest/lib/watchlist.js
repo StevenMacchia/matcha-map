@@ -469,6 +469,18 @@ export function graphOrder(accounts, idx = null) {
   const lane = (a) => (fastLane(a) ? 0 : 1);
   return accounts.slice().sort((a, b) => lane(a) - lane(b) || tier.get(a) - tier.get(b) || shopKey(a) - shopKey(b) || read(a) - read(b) || seen(a) - seen(b));
 }
+// First reads (2026-12-31): a few calls a run go to real brands never read, before the watched accounts. With about 60 watched accounts
+// coming due an hour and 84 calls to spend, the never-read tier got what was left: of 130 pop-up brands added by hand in one evening 9 were
+// read in three hours, and the last would have waited most of a day. A brand's first read finds its dated posts at once; a watched account
+// read an hour later loses nothing. Guessed handles, hashtag finds and shops keep their place behind. At most a quarter of the allowance.
+export const FIRST_READS = 20;
+export function firstReads(accounts, now = new Date(), allowance = Infinity) {
+  const cap = Math.min(FIRST_READS, Math.floor(allowance / 4));
+  if (!(cap > 0)) return [];
+  const hand = (a) => (a.found_via === "manual" ? 0 : 1);
+  return accounts.filter((a) => a.platform === "instagram" && a.status === "candidate" && !a.graph_checked_at && readTier(a) === 1 && !isShopCandidate(a) && !graphSkipped(a, now))
+    .sort((a, b) => hand(a) - hand(b) || String(a.first_seen || "").localeCompare(String(b.first_seen || ""))).slice(0, cap);
+}
 // Instagram accounts Graph could still read and has never read: the backlog the planner works down. Shop candidates are not a backlog (they are a
 // slow drip read behind everything else), so they never shrink the hashtag share (ingest/lib/plan.js hashtagBudget).
 export const graphBacklog = (accounts, now = new Date()) => accounts.filter((a) => a.platform === "instagram" && a.status !== "dropped" && !a.graph_checked_at && !graphSkipped(a, now) && !isShopCandidate(a)).length;

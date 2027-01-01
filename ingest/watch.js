@@ -298,8 +298,12 @@ async function main() {
   // Step 1: the priority fast lane, before anything else spends the run's calls: due watching accounts in the Triangle and the top-25 metros,
   // in read order (graphOrder), up to the allowance less the held calls. Same allowance, same pacer: this only puts them first.
   const fast = only ? [] : wlib.graphOrder(due0.filter(wlib.fastLane), evIdx);
-  const done = new Set(fast);
   ceiling = reserve ? allowance - reserve : Infinity;
+  // Before it, a few never-read real brands (wlib.firstReads), so new brands do not wait behind accounts read every day.
+  const first = only || all || !igOn || noFetch || counted.skip ? [] : wlib.firstReads(due0, now, allowance);
+  const done = new Set([...first, ...fast]);
+  for (const acc of first) await check(acc);
+  if (first.length) info(`first reads: ${first.length} brands never read before, ${counted.spent} Graph calls`);
   for (const acc of fast) await check(acc);
   ceiling = Infinity;
   const fastSpent = counted.spent;
@@ -327,7 +331,7 @@ async function main() {
   const rest = wl.accounts.filter((a) => !done.has(a) && isDueNow(a));
   const order = new Map(wlib.graphOrder(rest, evIdx).map((a, k) => [a, k]));
   rest.sort((a, b) => order.get(a) - order.get(b));
-  const due = [...fast, ...rest];
+  const due = [...first, ...fast, ...rest];
   info(`${due.length} of ${wl.accounts.length} accounts to check`);
   for (const acc of rest) await check(acc);
 
