@@ -46,6 +46,9 @@ const SCRIPTS = {
   "shops-images": ["ingest/shops-images.js", "--kind", "all", "--limit", "100", "--minutes", "20"],
   // chain: true or false on every row of data/shops.json (8 or more rows of a name, or data/chains.json), and the slim site file with it; soft
   chains: ["tools/mark-chains.js", "--merged", "--quiet"],
+  // the shop files the site reads, from data/shops.json and data/shop-images.json, part of the chains step: a run that stopped after the images
+  // were saved and before this left 163 shops with an old photo or none (2026-12-29)
+  "site-shops": ["ingest/lib/site-shops.js"],
   smoke: ["tools/smoke.js"],
   "perf-gate": ["tools/perf-gate.js"], // Lighthouse mobile on four page types against the budgets in docs/PERFORMANCE.md; soft
   "seo-gate": ["tools/seo-gate.js"],
@@ -58,7 +61,7 @@ const SCRIPTS = {
 };
 export const STATS_URL = "https://matchamap.app/stats/"; // "What the map finds", tools/gen-stats.js
 // Explicit paths only, each only if it exists. Never `git add -A`.
-export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/index.html", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json", "data/stats-history.json", "site/stats"];
+export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/city-assets", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/index.html", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json", "data/stats-history.json", "site/stats"];
 // site/sitemap-1.xml, sitemap-2.xml... exist only once the sitemap passes 45,000 URLs; they are staged by name when present.
 export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "site")) ? fs.readdirSync(path.join(root, "site")).filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => `site/${n}`) : []);
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
@@ -342,8 +345,8 @@ async function main() {
       }
       case "chains": {
         // soft like shops-images: a failure keeps yesterday's flags and is recorded as "chains FAILED (soft)"
-        const r = await node(SCRIPTS.chains);
-        rec(name, r.ok ? "ok" : "FAILED (soft)", r.secs, r.ok ? "" : `chains FAILED (soft): ${r.note}`);
+        const r = await node(SCRIPTS.chains), s = await node(SCRIPTS["site-shops"]), bad = [r, s].find((x) => !x.ok);
+        rec(name, bad ? "FAILED (soft)" : "ok", r.secs + s.secs, bad ? `chains FAILED (soft): ${bad.note}` : "");
         break;
       }
       case "mentions": {

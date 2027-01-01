@@ -84,7 +84,7 @@ test("a social find whose year-less caption date landed more than 150 days after
 
 test("the extractor drops a year-less date more than 150 days ahead of the post, keeps a near one", () => {
   const ref = new Date("2026-11-22T12:00:00Z");
-  const run = (text) => extract({ text, source_url: "https://www.instagram.com/p/x/", handle: "b" }, { id: "b", brand: "B", home_city: "Denver", home_state: "CO" }, ref);
+  const run = (text) => extract({ text, source_url: "https://www.instagram.com/p/x/", handle: "b" }, { source: { id: "b", brand: "B", home_city: "Denver", home_state: "CO" }, now: ref });
   const far = run("Matcha Mondays at Ironworks on Fox, 651 W 42nd Ave Denver, July 13!");
   assert.equal(far.filter((c) => String(c.start).startsWith("2027-07")).length, 0);
   const near = run("Matcha pop-up at Ironworks, 651 W 42nd Ave Denver, December 13 from 2 to 5pm");

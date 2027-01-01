@@ -5,3 +5,5 @@ site/city-assets/*.css text eol=lf
 site/city-assets/*.js text eol=lf
 site/city-assets/fonts/*.woff2 binary
 site/city-crops/**/*.webp binary
+# The stats page is compared byte for byte with what tools/gen-stats.js writes (test/stats.test.js).
+site/stats/index.html text eol=lf

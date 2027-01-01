@@ -61,7 +61,8 @@ export function placeOf(e) {
 // A city name as a crawler gave it -> as the map should print it. All-lower-case input ("philadelphia", "st. louis", "winston-salem")
 // is title-cased word by word; anything that already carries a capital letter (McLean, DeKalb, LaGrange) is left alone. Empty -> null.
 export function tidyCity(city) {
-  const s = String(city ?? "").replace(/\s+/g, " ").trim();
+  // "eastworks_community | First Floor Easthampton, MA": the floor is not part of the town's name.
+  const s = String(city ?? "").replace(/\s+/g, " ").trim().replace(/^(?:(?:ground|first|second|third|\d(?:st|nd|rd|th))\s+floor)[\s,]+(?=\S)/i, "");
   if (!s) return null;
   if (/[A-Z]/.test(s)) return s;
   return s.replace(/(^|[\s\-'’.(])([a-z])/g, (m, pre, ch) => pre + ch.toUpperCase());
