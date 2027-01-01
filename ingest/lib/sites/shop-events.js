@@ -117,7 +117,9 @@ export function readEventsPage(html, source, pageUrl, now = new Date()) {
   const days = (l) => new Set(explicitDates(l, ref).flatMap((d) => d.dates.map((x) => `${x.y}-${x.mo}-${x.d}`)));
   const dated = (l) => days(l).size > 0;
   // A line repeated on the page is navigation, unless it is an address (the venue's street repeats under every card of a calendar).
-  const address = (l) => /\b\d{2,5}\s+[A-Z]/.test(l);
+  // So are the hours and the town: cards share "10am - 2pm" and "greenville, sc" (Littlefoot Matcha, 2027-01-01).
+  const closes = (l) => (l.length <= 30 && TIME.test(l)) || /^[A-Za-z .'-]{3,30},\s*[A-Za-z]{2}(?:\s+\d{5})?$/.test(l);
+  const address = (l) => /\b\d{2,5}\s+[A-Z]/.test(l) || closes(l);
   const plain = (j) => j >= 0 && j < lines.length && !used.has(j) && (count.get(lines[j]) === 1 || address(lines[j])) && lines[j].length <= 120 && !dated(lines[j]) && !UI_LINE.test(lines[j]);
   const items = [], seen = new Set(), used = new Set();
   lines.forEach((l, i) => {
@@ -125,7 +127,8 @@ export function readEventsPage(html, source, pageUrl, now = new Date()) {
     const mine = days(l);
     const sameDay = (j) => j < lines.length && !used.has(j) && lines[j].length <= 120 && dated(lines[j]) && [...days(lines[j])].every((d) => mine.has(d));
     const parts = [], took = [i];
-    if (plain(i - 1)) { parts.push(lines[i - 1]); took.push(i - 1); }
+    // The line before is a title; the hours or the town there close the card above ("greenville, sc" stood over a Washington date).
+    if (plain(i - 1) && !closes(lines[i - 1])) { parts.push(lines[i - 1]); took.push(i - 1); }
     parts.push(l);
     for (let j = i + 1; j < lines.length && parts.length < 6; j++) {
       if (lines[j].length > 120) break;

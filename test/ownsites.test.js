@@ -183,3 +183,15 @@ test("discover writes a weekly stand on the brand's own page to the series file,
   assert.equal((await run()).weekly.length, 0);
   assert.equal(own.readSeries(seriesFile).length, 1);
 });
+
+test("dates written 01.09.27 on a US brand's page are read (Littlefoot Matcha, 2027-01-01)", () => {
+  const src = { id: "littlefoot", brand: "Littlefoot Matcha", home_city: "Raleigh", home_state: "NC" }, at = new Date("2027-01-01T12:00:00Z");
+  const html = ["pop ups & events", "01.09.27", "greenville, sc", "pop up @ day drinkers", "10am - 2pm", "2903 old buncombe rd", "02.13.27", "north bethesda, md", "pop up @ filo cafe", "11am - 2pm"].map((l) => `<p>${l}</p>`).join("");
+  const url = "https://littlefootmatcha.com/pages/find-us";
+  const got = own.readOwnPage(html, src, url, at).map((i) => i.text);
+  assert.equal(got.length, 2);
+  assert.match(got[0], /1\/0?9\/2027.*day drinkers.*10am - 2pm/i);
+  assert.match(got[1], /0?2\/13\/2027.*filo cafe/i);
+  assert.equal(own.readOwnPage(html, { ...src, home_country: "GB" }, url, at).length, 0, "day and month order is not known abroad");
+  assert.equal(own.readOwnPage("<p>app v1.2.26 updated 10am</p><p>file 192.1.2.26 10am</p>", src, url, at).length, 0);
+});
