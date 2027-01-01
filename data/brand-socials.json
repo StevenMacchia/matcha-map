@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2027-01-01T12:49:01.944Z",
+ "updated": "2027-01-01T13:32:39.219Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -217,6 +217,46 @@
     "https://ma.to/venue/airamatchastudio": {
      "status": 404,
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "alanascoffeevenice",
+   "brand": "Alanascoffeevenice",
+   "source_id": "alanascoffeevenice",
+   "city": "Venice",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "alanascoffeevenice",
+     "from": "https://ma.to/venue/alanascoffeevenice",
+     "checked": "2027-01-01"
+    },
+    "mato": {
+     "value": "alanascoffeevenice",
+     "from": "https://ma.to/venue/alanascoffeevenice",
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/alanascoffeevenice": {
+     "status": 200,
+     "checked": "2027-01-01"
     }
    }
   },
@@ -2281,6 +2321,46 @@
      "where": [
       "no page to read"
      ]
+    }
+   }
+  },
+  {
+   "id": "chingonawellnessclubmn",
+   "brand": "Chingonawellnessclubmn",
+   "source_id": "chingonawellnessclubmn",
+   "city": "Minneapolis",
+   "state": "MN",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "chingonawellnessclubmn",
+     "from": "https://ma.to/venue/chingonawellnessclubmn",
+     "checked": "2027-01-01"
+    },
+    "mato": {
+     "value": "chingonawellnessclubmn",
+     "from": "https://ma.to/venue/chingonawellnessclubmn",
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/chingonawellnessclubmn": {
+     "status": 200,
+     "checked": "2027-01-01"
     }
    }
   },
@@ -10315,6 +10395,56 @@
    }
   },
   {
+   "id": "ig:mjsmatcha",
+   "brand": "matcha pop-up",
+   "source_id": null,
+   "city": "San Jose",
+   "state": "CA",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "mjsmatcha",
+     "from": "graph:username",
+     "checked": "2027-01-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/mjsmatcha",
+     "from": "graph:website",
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://linktr.ee/mjsmatcha robots"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://linktr.ee/mjsmatcha robots"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://ma.to/venue/mjsmatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/mjsmatcha": {
+     "status": "robots",
+     "checked": "2027-01-01"
+    },
+    "https://ma.to/venue/mjsmatcha": {
+     "status": 404,
+     "checked": "2027-01-01"
+    }
+   }
+  },
+  {
    "id": "ig:morimatcha_",
    "brand": "mori matcha bar",
    "source_id": null,
@@ -10330,16 +10460,6 @@
     "website": {
      "value": "http://morimatchabar.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
-    }
-   },
-   "read": {
-    "https://ma.to/venue/morimatcha_": {
-     "status": 404,
-     "checked": "2027-01-01"
-    },
-    "http://morimatchabar.com": {
-     "status": 200,
      "checked": "2027-01-01"
     }
    },
@@ -10361,6 +10481,16 @@
      "where": [
       "https://ma.to/venue/morimatcha_ 404"
      ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/morimatcha_": {
+     "status": 404,
+     "checked": "2027-01-01"
+    },
+    "http://morimatchabar.com": {
+     "status": 200,
+     "checked": "2027-01-01"
     }
    }
   },
@@ -11110,16 +11240,6 @@
      "checked": "2027-01-01"
     }
    },
-   "read": {
-    "https://ma.to/venue/pinkcrescentcafe": {
-     "status": 404,
-     "checked": "2027-01-01"
-    },
-    "https://pinkcrescent.com": {
-     "status": 200,
-     "checked": "2027-01-01"
-    }
-   },
    "misses": {
     "eventbrite": {
      "checked": "2027-01-01",
@@ -11138,6 +11258,16 @@
      "where": [
       "https://ma.to/venue/pinkcrescentcafe 404"
      ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/pinkcrescentcafe": {
+     "status": 404,
+     "checked": "2027-01-01"
+    },
+    "https://pinkcrescent.com": {
+     "status": 200,
+     "checked": "2027-01-01"
     }
    }
   },
@@ -23036,5 +23166,5 @@
    }
   }
  ],
- "read_at": "2027-01-01T12:49:01.944Z"
+ "read_at": "2027-01-01T13:32:39.219Z"
 }

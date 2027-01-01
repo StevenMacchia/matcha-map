@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"isshikimatcha","upcoming":[],"drinks":[],"price":{"min":0,"max":23.25,"text":"Free to $23.25"},"story":"Ceremonial Grade Matcha From Japan 🍵 Email for partnerships, events, catering & wholesale 📨 Visit Us in NYC: 183 Grand St, 20 W 29th St, 176 8th Ave"});

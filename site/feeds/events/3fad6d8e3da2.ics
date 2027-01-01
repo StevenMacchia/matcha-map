@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sipandspeak Chi pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3fad6d8e3da2@matchamap-cu7.pages.dev
+DTSTAMP:20270101T134103Z
+LAST-MODIFIED:20270101T133345Z
+DTSTART:20270107T000000Z
+DTEND:20270107T020000Z
+SUMMARY:Practice Japanese With Matcha + Handrolls
+LOCATION:Oni Maki\, 1424 W Taylor St\, Chicago\, IL
+DESCRIPTION:A no-pressure Japanese language exchange where participants pra
+ ctice conversations around New Year goals and ordering food and drinks.\nM
+ enu: latte\, mango\, strawberry\, ube\, onigiri\nPrice: free\nMore: https:
+ //matchamap.app/e/3fad6d8e3da2/
+URL:https://matchamap.app/e/3fad6d8e3da2/
+GEO:41.869549;-87.662702
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

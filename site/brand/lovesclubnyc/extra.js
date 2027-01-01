@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"lovesclubnyc","upcoming":[],"drinks":[],"price":{"min":40,"max":40,"text":"$40"},"story":"Sunday: 10am - 12am Monday - Thursday: 10am - 2am Friday - Saturday: 10am - 4am CLOSED Tuesday"});

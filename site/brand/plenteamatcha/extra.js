@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"plenteamatcha","upcoming":[],"drinks":[],"price":{"min":0,"max":23.25,"text":"Free to $23.25"},"story":"By invitation Ceremonial Matcha Uji🇯🇵NY @ritzcarltonkyoto @casaciprianinyc @1hotels @mostrador.bodega @santa.teresita @marrammontauk @fouquets.newyork"});

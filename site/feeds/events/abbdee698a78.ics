@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Unity Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:abbdee698a78@matchamap-cu7.pages.dev
+DTSTAMP:20270101T134103Z
+LAST-MODIFIED:20270101T133345Z
+DTSTART:20270101T180000Z
+DTEND:20270101T220000Z
+SUMMARY:Unity Matcha at Kitty Corner Cat Lounge
+LOCATION:Kitty Corner Cat Lounge\, 915 W Parker Rd #315\, Plano\, TX
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/abbdee698a78/
+URL:https://matchamap.app/e/abbdee698a78/
+GEO:33.042497;-96.714713
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

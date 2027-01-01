@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"oohyou.co","upcoming":[],"drinks":[{"slug":"mochi","name":"Mochi","art":"/art/drinks/mochi.svg"}],"price":null,"story":"Craft Beverage Lab (우유) matcha • hojicha • coffee 📍hawai’i 6g first harvest matcha housemade oat milk + syrups BTS @oohyou.4u"});

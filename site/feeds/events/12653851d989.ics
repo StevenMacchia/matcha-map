@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:She Bloom Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:12653851d989@matchamap-cu7.pages.dev
+DTSTAMP:20270101T134103Z
+LAST-MODIFIED:20270101T133345Z
+DTSTART:20270102T180000Z
+DTEND:20270102T200000Z
+SUMMARY:She Bloom Matcha at Kitty Corner
+LOCATION:Kitty Corner Cat Lounge\, 915 W Parker Rd #315\, Plano\, TX
+DESCRIPTION:Up coming pop up kittycornerplano on January 2nd from 12 - 2 pm
+ !! Can’t wait to see you guys in the new year\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/126
+ 53851d989/
+URL:https://matchamap.app/e/12653851d989/
+GEO:33.042497;-96.714713
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

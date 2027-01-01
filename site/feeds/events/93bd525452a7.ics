@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chingona Wellness Club pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:93bd525452a7@matchamap-cu7.pages.dev
+DTSTAMP:20270101T134103Z
+LAST-MODIFIED:20270101T133345Z
+DTSTART:20270117T170000Z
+DTEND:20270117T210000Z
+SUMMARY:Chihiro Matcha & Chingona Pop-up
+LOCATION:Monarca Thrift Club\, 2400 N 2nd Street\, Minneapolis\, MN
+DESCRIPTION:Chihiro Matcha\, Monarca Thrift Club\, and Chingona Wellness Cl
+ ub present a joint pop-up at Monarca Thrift Club on Sunday\, January 17\, 
+ 2027\, from 11am to 3pm.\nMore: https://matchamap.app/e/93bd525452a7/
+URL:https://matchamap.app/e/93bd525452a7/
+GEO:45.003984;-93.279664
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

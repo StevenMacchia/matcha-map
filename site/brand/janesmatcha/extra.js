@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"janesmatcha","upcoming":[],"drinks":[],"price":null,"story":"🍵 tearoom + ceramics shop 📍 93 franklin street, jersey city ✨ tues - fri 7am-4pm 🍯 sat-sun 9am-4pm CLOSED MONDAYS"});

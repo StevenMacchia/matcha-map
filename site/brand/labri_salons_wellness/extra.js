@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"labri_salons_wellness","upcoming":[],"drinks":[],"price":null,"story":"Premium, curated suites for beauty & wellness entrepreneurs in Richardson, TX. ✨ Now Touring 📲 Call or Text: ( 💬 DM to inquire"});

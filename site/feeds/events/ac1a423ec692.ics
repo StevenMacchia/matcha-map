@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:333Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ac1a423ec692@matchamap-cu7.pages.dev
+DTSTAMP:20270101T134103Z
+LAST-MODIFIED:20270101T133345Z
+DTSTART:20270102T170000Z
+DTEND:20270102T230000Z
+SUMMARY:333 Matcha end of year pop-up at Common Rags House
+LOCATION:Common Rags House\, 1015 W Davis St\, Dallas\, TX
+DESCRIPTION:wonderful things loading….\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/ac1a423ec69
+ 2/
+URL:https://matchamap.app/e/ac1a423ec692/
+GEO:32.749561;-96.839636
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

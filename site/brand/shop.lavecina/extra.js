@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"shop.lavecina","upcoming":[],"drinks":[],"price":null,"story":"Neighborhood Shop Women Owned Pantry~Produce~Home &More✨ EBT Accepted Garvanza - Highland Park M-F 9AM - 7PM Sat-Sun 9AM - 6PM"});

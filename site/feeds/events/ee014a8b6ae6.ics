@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stir Coffee & Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ee014a8b6ae6@matchamap-cu7.pages.dev
+DTSTAMP:20270101T134103Z
+LAST-MODIFIED:20270101T133345Z
+DTSTART:20270103T163000Z
+DTEND:20270103T210000Z
+SUMMARY:Stir Coffee & Matcha Bar at Pink Flamingo Food Court
+LOCATION:Pink Flamingo Food Court\, 7221 McNeil Dr\, Austin\, TX
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/ee014a8b6ae6/
+URL:https://matchamap.app/e/ee014a8b6ae6/
+GEO:30.434689;-97.765987
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

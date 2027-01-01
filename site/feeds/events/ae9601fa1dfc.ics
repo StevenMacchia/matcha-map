@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:ae9601fa1dfc@matchamap-cu7.pages.dev
-DTSTAMP:20270101T131856Z
+DTSTAMP:20270101T134103Z
 LAST-MODIFIED:20270101T114813Z
 DTSTART:20270101T170000Z
 DTEND:20270102T000000Z
@@ -17,10 +17,11 @@ LOCATION:Fubonn Shopping Center (inside Happy Lemon)\, 2850 SE 82nd Ave\, P
  ortland\, OR
 DESCRIPTION:Fuel Matcha at Fubonn (inside Happy Lemon). Fubonn Shopping Cen
  ter (inside Happy Lemon)\, Montavilla · Fri\, Jan 1 · 9 AM–4 PM\nMenu:
-  lemon\nMore: https://matchamap.app/e/ae9601fa1dfc/
+  lemon\nDetails not confirmed yet. Check the brand's post before you go.\n
+ More: https://matchamap.app/e/ae9601fa1dfc/
 URL:https://matchamap.app/e/ae9601fa1dfc/
 GEO:45.501585;-122.576915
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

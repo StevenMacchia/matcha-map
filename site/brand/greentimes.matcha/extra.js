@@ -1,1 +1,0 @@
-mmBrandExtra({"v":1,"brand":"greentimes.matcha","upcoming":[],"drinks":[{"slug":"mochi","name":"Mochi","art":"/art/drinks/mochi.svg"},{"slug":"cookie","name":"Cookie","art":"/art/drinks/cookie.svg"}],"price":null,"story":"Pop up every THURSDAY @fishcakehawaii 11AM-3PM CLOSED TILL JANUARY DM us for possible private pop up events!"});
