@@ -70,3 +70,4 @@ One line per `node ingest/roster.js --apply` run (docs/ROSTER.md).
 - 2027-01-01 07:55 ET: no metro named; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 0 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
 - 2027-01-01 08:18 ET: triangle, jacksonville, long beach, milwaukee, st-louis, san-antonio; 43 accounts checked, 8 new accounts, 9 new watch-list candidates, events 2 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
 - 2027-01-01 09:31 ET: los-angeles, new-york, miami, detroit, austin; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 22 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
+- 2027-01-01 09:44 ET: triangle; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 0 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Davie\, FL
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c46aa40e6b5d@matchamap-cu7.pages.dev
+DTSTAMP:20270101T143135Z
+LAST-MODIFIED:20270101T143134Z
+DTSTART:20270131T160000Z
+DTEND:20270131T190000Z
+SUMMARY:The Motherhood Gathering
+LOCATION:Tree Tops Park\, 3900 Southwest 100th Avenue\, Davie\, FL
+DESCRIPTION:The Motherhood Gathering. January 31\, 2027\, Tree Tops Park\, 
+ 3900 Southwest 100th Avenue\, Davie\, FL 33328. Meaningful conversations\,
+  matcha\, cold brew\, light refreshments\nMenu: cold brew\nMore: https://m
+ atchamap.app/e/c46aa40e6b5d/
+URL:https://matchamap.app/e/c46aa40e6b5d/
+GEO:26.072172;-80.280640
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
