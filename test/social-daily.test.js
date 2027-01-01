@@ -121,9 +121,11 @@ test("plan: banned words never appear, captions stay under 2,200 characters, 5 t
 });
 
 test("plan: Thursday and Friday add the weekend roundup", () => {
-  const p = plan({ date: "2026-11-27", data: DATA, history: {} });
+  // A weekend of its own: the live data keeps an event 30 days, so the week this test names leaves it (2026-12-29: it then failed every day).
+  const wk = { ...FIX, events: [1, 2].map((n) => ev({ id: "w" + n, brand: "Weekend Whisk " + n, handle: "weekendwhisk" + n, start: `2026-11-28T1${n}:00:00-05:00`, end: "2026-11-28T15:00:00-05:00", venue: "Corner Books", city: "Durham", state: "NC" })) };
+  const p = plan({ date: "2026-11-27", data: wk, history: {} });
   assert.ok(p.items.some((i) => i.kind === "weekend" && /^This weekend in /.test(i.title)));
-  assert.ok(!plan({ date: "2026-11-24", data: DATA, history: {} }).items.some((i) => i.kind === "weekend"));
+  assert.ok(!plan({ date: "2026-11-24", data: wk, history: {} }).items.some((i) => i.kind === "weekend"));
 });
 
 const hasChrome = fs.existsSync(chromePath());

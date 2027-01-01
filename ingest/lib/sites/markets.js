@@ -550,7 +550,8 @@ export function tecToRaw(ev, market, now = new Date()) {
   const v = ev.venue && !Array.isArray(ev.venue) ? ev.venue : {};
   const state = String(v.state || v.stateprovince || v.province || "").trim().toUpperCase();
   const city = decode(String(v.city || "")).trim() || null;
-  const tz = ev.timezone && /\//.test(ev.timezone) ? ev.timezone : tzFor({ city: city || market.city, state: STATE_RE.test(state) ? state : market.state }) || "America/New_York";
+  // A calendar left on its default clock says "UTC" or "Etc/UTC" and prints local times (Ponce City Market, 2026-12-12): the place's zone then.
+  const tz = ev.timezone && /\//.test(ev.timezone) && !/^etc\//i.test(ev.timezone) ? ev.timezone : tzFor({ city: city || market.city, state: STATE_RE.test(state) ? state : market.state }) || "America/New_York";
   const allDay = !!ev.all_day;
   const start = zonedIso(tz, +m[1], +m[2], +m[3], allDay ? 0 : +m[4], allDay ? 0 : +m[5]);
   const end = e && !allDay ? zonedIso(tz, +e[1], +e[2], +e[3], +e[4], +e[5]) : null;

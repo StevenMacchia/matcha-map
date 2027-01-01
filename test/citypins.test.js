@@ -107,7 +107,14 @@ test("today's data: California shows its cities, not two or three clusters", () 
   }
   for (const p of z6) for (const c of p.cities) assert.ok(CP.miles(p.ll, c.ll) <= CP.mergeMiles(p.ll[0], 6) + 0.01, "zoom 6: " + c.city + " folded into " + p.city + " from outside the merge distance");
   assert.ok(z6.length >= 4, "zoom 6: " + z6.length + " pins"); // not two or three clusters (7 before 2026-12-01, when only validated pop-ups were published)
-  assert.ok(z8.length >= cities - 2, "zoom 8: " + z8.length + " pins for " + cities + " cities (only next-door pairs may still share one)");
+  // The same rule at zoom 8. It was "at most two fewer pins than cities", a guess about how many next-door pairs a day has: on 2027-01-01
+  // three pairs stood inside the merge distance and folded as designed.
+  for (let i = 0; i < z8.length; i++) for (let j = i + 1; j < z8.length; j++) {
+    const d = CP.miles(z8[i].ll, z8[j].ll);
+    assert.ok(d > CP.mergeMiles(z8[i].ll[0], 8) || d > CP.mergeMiles(z8[j].ll[0], 8), "zoom 8: " + name(z8[i]) + " and " + name(z8[j]) + " are " + d.toFixed(1) + " mi apart, inside the merge distance");
+  }
+  for (const p of z8) for (const c of p.cities) assert.ok(CP.miles(p.ll, c.ll) <= CP.mergeMiles(p.ll[0], 8) + 0.01, "zoom 8: " + c.city + " folded into " + p.city + " from outside the merge distance");
+  assert.ok(z8.length > z6.length, "zoom 8 splits pins that zoom 6 folds");
   for (const p of z6) assert.ok(p.city, "a pin names its city");
 });
 
