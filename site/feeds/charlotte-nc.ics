@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:d21abda46039@matchamap-cu7.pages.dev
-DTSTAMP:20270101T143135Z
-LAST-MODIFIED:20270101T133345Z
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T182028Z
 DTSTART:20270101T160000Z
 DTEND:20270102T000000Z
 SUMMARY:A Cheetahlicious Year 2027
@@ -21,6 +21,36 @@ DESCRIPTION:A Cheetahlicious Year 2027 is a cheetah-themed girls' New Year
 URL:https://matchamap.app/e/d21abda46039/
 GEO:35.213882;-80.861079
 STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:375d1ce9b9c7@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T154902Z
+DTSTART:20270123T143000Z
+DTEND:20270123T183000Z
+SUMMARY:TO:ME Cafe (Matcha Bar Pop Up) pop-up at Club Pilates Dilworth
+LOCATION:Charlotte\, NC
+DESCRIPTION:Jan 23:Club Pilates Dilworth |9:30am-1:30pm\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/375d1ce9b9c7/
+URL:https://matchamap.app/e/375d1ce9b9c7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:28888763a356@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T154902Z
+DTSTART:20270131T170000Z
+DTEND:20270131T230000Z
+SUMMARY:TO:ME Cafe (Matcha Bar Pop Up) pop-up at Tet Festival Park Expo
+LOCATION:Charlotte\, NC
+DESCRIPTION:Jan 31:Tet Festival Park Expo |12-6pm\nDetails not confirmed ye
+ t. Check the brand's post before you go.\nMore: https://matchamap.app/e/28
+ 888763a356/
+URL:https://matchamap.app/e/28888763a356/
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

@@ -531,6 +531,10 @@
     "lng": -93.650334,
     "source": "nominatim"
   },
+  "10700 sw beaverton-hillsdale hwy bldg 2 beaverton or": {
+    "miss": true,
+    "at": 1798827043801
+  },
   "10815 n wolfe rd cupertino ca 95014": {
     "lat": 37.335311,
     "lng": -122.014654,
@@ -1214,6 +1218,11 @@
   "1218 san anselmo ave san anselmo ca 94960": {
     "lat": 37.979541,
     "lng": -122.572444,
+    "source": "nominatim"
+  },
+  "122 southwest blvd kansas city mo": {
+    "lat": 39.090201,
+    "lng": -94.585709,
     "source": "nominatim"
   },
   "122 w elder st cincinnati oh 45202": {
@@ -4755,6 +4764,10 @@
     "lng": -95.37044,
     "source": "nominatim"
   },
+  "2617 n 24 st phoenix az": {
+    "miss": true,
+    "at": 1798822691893
+  },
   "262 s 52nd street philadelphia pa": {
     "lat": 39.955332,
     "lng": -75.22614,
@@ -7130,6 +7143,10 @@
     "lng": -111.843385,
     "source": "nominatim"
   },
+  "44 w erie st phoenix az": {
+    "miss": true,
+    "at": 1798822695080
+  },
   "44 washington ave brooklyn ny 11205": {
     "lat": 40.697414,
     "lng": -73.967974,
@@ -7903,6 +7920,11 @@
   "52 e 8th st new york ny 10003": {
     "lat": 40.730982,
     "lng": -73.993659,
+    "source": "nominatim"
+  },
+  "52 west main street new market md 21774": {
+    "lat": 39.384484,
+    "lng": -77.285214,
     "source": "nominatim"
   },
   "520 broadway chula vista ca 91910": {
@@ -9880,6 +9902,11 @@
     "lng": -80.266461,
     "source": "nominatim"
   },
+  "827 19th ave s nashville tn": {
+    "lat": 36.149478,
+    "lng": -86.795969,
+    "source": "nominatim"
+  },
   "828 ralph mcgill blvd": {
     "lat": 33.764458,
     "lng": -84.385443,
@@ -10541,6 +10568,11 @@
   "9668 main st fairfax va 22031": {
     "lat": 38.841873,
     "lng": -77.27585,
+    "source": "nominatim"
+  },
+  "97 wall st norwalk ct": {
+    "lat": 41.116532,
+    "lng": -73.414517,
     "source": "nominatim"
   },
   "970 north point drive alpharetta ga": {
@@ -12173,6 +12205,10 @@
     "lng": -122.271356,
     "source": "nominatim"
   },
+  "oip me": {
+    "miss": true,
+    "at": 1798818801750
+  },
   "olastudionyc brooklyn ny": {
     "miss": true,
     "at": 1795379619356
@@ -13145,6 +13181,10 @@
     "miss": true,
     "at": 1798437260284
   },
+  "venue: clawzania denton denton tx": {
+    "miss": true,
+    "at": 1798822688728
+  },
   "venue: cloud city flea portland or": {
     "miss": true,
     "at": 1798685989709
@@ -13158,6 +13198,10 @@
     "lat": 30.55832,
     "lng": -98.114143,
     "source": "nominatim-venue"
+  },
+  "venue: club pilates dilworth charlotte nc": {
+    "miss": true,
+    "at": 1798818798839
   },
   "venue: cocoa + cream | toluca lake los angeles ca": {
     "miss": true,
@@ -13272,6 +13316,11 @@
   "venue: del mar civic center san diego ca": {
     "lat": 32.95497,
     "lng": -117.264006,
+    "source": "nominatim-venue"
+  },
+  "venue: denton civic center denton tx": {
+    "lat": 33.21781,
+    "lng": -97.128742,
     "source": "nominatim-venue"
   },
   "venue: desert west market phoenix az": {
@@ -13679,6 +13728,10 @@
     "lat": 29.735673,
     "lng": -95.398057,
     "source": "nominatim-venue"
+  },
+  "venue: hothouse minneapolis mn": {
+    "miss": true,
+    "at": 1798822698221
   },
   "venue: hotworx brookhaven atlanta ga": {
     "miss": true,
@@ -14522,6 +14575,11 @@
     "miss": true,
     "at": 1797216849908
   },
+  "venue: phoenix phoenix az": {
+    "lat": 33.448437,
+    "lng": -112.074141,
+    "source": "nominatim-venue"
+  },
   "venue: photo booth - all day orlando fl": {
     "miss": true,
     "at": 1798502389566
@@ -15069,6 +15127,10 @@
     "miss": true,
     "at": 1796247137814
   },
+  "venue: tet festival park expo charlotte nc": {
+    "miss": true,
+    "at": 1798818800856
+  },
   "venue: texas spice dallas tx": {
     "miss": true,
     "at": 1798552234152
@@ -15117,7 +15179,7 @@
   },
   "venue: the cafe phoenix az": {
     "miss": true,
-    "at": 1797728312164
+    "at": 1798822696861
   },
   "venue: the carmina plant city tampa fl": {
     "miss": true,

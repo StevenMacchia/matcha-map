@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cookology Culinary School pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:394a014f3004@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T182028Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:International Baking: Japan
+LOCATION:Cookology Culinary School\, 4238 Wilson Boulevard\, Arlington\, VA
+DESCRIPTION:Explore the flavors of Japan as students prepare freshly brewed
+  green tea and homemade matcha cookies\, combining the earthy taste of mat
+ cha\nMenu: cookie\nLikely\, not fully confirmed.\nMore: https://matchamap.
+ app/e/394a014f3004/
+URL:https://matchamap.app/e/394a014f3004/
+GEO:38.879014;-77.110671
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

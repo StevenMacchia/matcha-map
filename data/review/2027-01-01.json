@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T13:00:01.573Z",
+  "generated": "2027-01-01T18:20:28.151Z",
   "items": [
     {
       "brand": "Kyoto Coast Matcha",
@@ -544,6 +544,39 @@
       "notes": "found by roundups; city inferred from the source; pin at the city centre"
     },
     {
+      "brand": "Green Haven on Main",
+      "title": "Matcha & Movement",
+      "start": "2027-01-01T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Green Haven on Main",
+      "address": "52 West Main Street",
+      "city": "New Market",
+      "state": "MD",
+      "zip": "21774",
+      "lat": 39.384484,
+      "lng": -77.285214,
+      "approx": false,
+      "source_id": "eventbrite:green-haven-on-main",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/matcha-movement-tickets-2008276708697",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/matcha-movement-tickets-2008276708697"
+      },
+      "description": "Drop in, grab a BOGO Matcha and participate in one of the classes on New Year’s Day! use this link",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/matcha-movement-tickets-2008276708697"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/matcha-movement-tickets-2008276708697",
+      "notes": "found by eventbrite; dropped: better source has it"
+    },
+    {
       "brand": "Shikisand Matcha",
       "title": "Shikisand Matcha pop-up",
       "start": "2027-01-01T00:00:00-07:00",
@@ -605,9 +638,8 @@
       "evidence": [
         "https://popabout.app/e/1ae52d25-3425-4213-9a15-4b3716ff4c93"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/1ae52d25-3425-4213-9a15-4b3716ff4c93",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "found by popabout; dropped: better source has it"
     },
     {
       "brand": "Bonhomie Coffee Bar",
@@ -679,8 +711,7 @@
       "evidence": [
         "https://popabout.app/e/e3c60fb8-7457-5512-b9e3-219d496e1000"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/e3c60fb8-7457-5512-b9e3-219d496e1000",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -712,9 +743,8 @@
       "evidence": [
         "https://popabout.app/e/41d49391-4d5a-535f-885f-cbde2d4b2749"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/41d49391-4d5a-535f-885f-cbde2d4b2749",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "found by popabout; dropped: better source has it"
     },
     {
       "brand": "Caffeine Depot",
@@ -784,8 +814,7 @@
       "evidence": [
         "https://popabout.app/e/dff523ae-074a-434f-8ba7-2e9e4f41f421"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/dff523ae-074a-434f-8ba7-2e9e4f41f421",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -817,9 +846,8 @@
       "evidence": [
         "https://popabout.app/e/2a9aa268-92d9-4a3a-83be-383faba91f01"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/2a9aa268-92d9-4a3a-83be-383faba91f01",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id abbdee698a78)"
     },
     {
       "brand": "Buri Matcha",
@@ -911,8 +939,7 @@
       "evidence": [
         "https://popabout.app/e/99e1c77c-9ca3-5ba6-8146-383e0dbbbe57"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/99e1c77c-9ca3-5ba6-8146-383e0dbbbe57",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -944,9 +971,8 @@
       "evidence": [
         "https://popabout.app/e/0f15f1e1-acaa-44bc-be2f-424b0d956976"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/0f15f1e1-acaa-44bc-be2f-424b0d956976",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "found by popabout; dropped: better source has it"
     },
     {
       "brand": "Cavé Matcha",
@@ -977,9 +1003,8 @@
       "evidence": [
         "https://popabout.app/e/0904742b-6bcc-4235-8215-083645548ab9"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/0904742b-6bcc-4235-8215-083645548ab9",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id 3dac45e01da6)"
     },
     {
       "brand": "Drinkity Dinkity",
@@ -1010,8 +1035,7 @@
       "evidence": [
         "https://popabout.app/e/fd627165-fe8e-57b8-84ed-74500b69188a"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/fd627165-fe8e-57b8-84ed-74500b69188a",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -1110,8 +1134,7 @@
       "evidence": [
         "https://popabout.app/e/7855fba4-becc-55ae-bd9b-8e7a2d57c007"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/7855fba4-becc-55ae-bd9b-8e7a2d57c007",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -1178,9 +1201,8 @@
       "evidence": [
         "https://popabout.app/e/899ee4ef-1e7a-4c1c-830a-8ce2177962e3"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/899ee4ef-1e7a-4c1c-830a-8ce2177962e3",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id 5417b6284888)"
     },
     {
       "brand": "amato",
@@ -1246,9 +1268,8 @@
       "evidence": [
         "https://popabout.app/e/28b44ec1-15ca-59c1-b59d-7007ecec8b4b"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/28b44ec1-15ca-59c1-b59d-7007ecec8b4b",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "found by popabout; dropped: better source has it"
     },
     {
       "brand": "Gacho Matcha",
@@ -1269,19 +1290,20 @@
       "kind": "popup",
       "source_url": "https://popabout.app/e/799c8e0d-f2b1-5e2b-a5da-ee0773149b61",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/DhomyRbS09D/",
         "tiktok": null,
         "other": "https://popabout.app/e/799c8e0d-f2b1-5e2b-a5da-ee0773149b61"
       },
+      "description": "2027 resolution: more matcha",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/991033922_18159458476564848_4174396719219020116_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=oZwORlVhsHoQ7kNvwHhN51v&_nc_oc=AdoL27uqYPzHr54QAeYD0faE8ld4hRy_AQUIyif_WUMaf09woGaUojfbpohLzFkrbF0&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=oEH1jn1ZrVwmIn2wUeW7UQ&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQacmZZ6iP4T3M0bOA7_FGF_X99zbhIQznUzRagSEl2HdQ&oe=6B3C8179",
       "confidence": "confirmed",
       "extracted_by": "rule",
       "via": "popabout",
       "evidence": [
         "https://popabout.app/e/799c8e0d-f2b1-5e2b-a5da-ee0773149b61"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/799c8e0d-f2b1-5e2b-a5da-ee0773149b61",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id e0ba3003a34f)"
     },
     {
       "brand": "Nicho's Matcha",
@@ -1312,8 +1334,7 @@
       "evidence": [
         "https://popabout.app/e/6c765e6a-4ec6-49e3-8003-7c44a456c4d9"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/6c765e6a-4ec6-49e3-8003-7c44a456c4d9",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -1335,19 +1356,20 @@
       "kind": "popup",
       "source_url": "https://popabout.app/e/4e0741d3-cf97-5e1f-bf57-b2b776a219e4",
       "posts": {
-        "instagram": null,
+        "instagram": "https://www.instagram.com/p/Dha0xuhsG5e/",
         "tiktok": null,
         "other": "https://popabout.app/e/4e0741d3-cf97-5e1f-bf57-b2b776a219e4"
       },
+      "description": "Up coming pop up kittycornerplano on January 2nd from 12 - 2 pm!! Can’t wait to see you guys in the new year",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/982929605_17919874704603504_5167954272105161336_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=YI8KNRJAckgQ7kNvwH1pshm&_nc_oc=Adq4q_CbuE-1Addne8ajNwPQywOyMUT9gyIEG98ecm5GcFdoRxSweRX6SxXgVBE_h2I&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=-GAgYncqPmyQR6ZTpdMvkw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQaa3qQC9eezsNsdXcTEt_EVaBJO7W9mnuiN7NNKRTs-Lg&oe=6B370BA7",
       "confidence": "confirmed",
       "extracted_by": "rule",
       "via": "popabout",
       "evidence": [
         "https://popabout.app/e/4e0741d3-cf97-5e1f-bf57-b2b776a219e4"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/4e0741d3-cf97-5e1f-bf57-b2b776a219e4",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id 12653851d989)"
     },
     {
       "brand": "Leha Cakes",
@@ -1391,6 +1413,75 @@
       "notes": "found by roundups; city inferred from the source"
     },
     {
+      "brand": "PotteryChicago",
+      "handle": "potterychicago",
+      "title": "PotteryChicago pop-up",
+      "start": "2027-01-02T16:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Oip",
+      "state": "ME",
+      "approx": false,
+      "source_id": "potterychicago",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/DhBJOJkGy7j/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhBJOJkGy7j/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha mornings"
+      ],
+      "description": "Your 2027 personality could be “I made that.”",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958164082_17977121253194161_1770503684621828178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DXLGZ9QLqPcQ7kNvwFnsY57&_nc_oc=Adqq85Q7b0C-eGrW_XBJYJJbXKqxttLDvJWN9MaCf3GL2_D6WDPjqb6LWZdn7zcp5O0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=lcAtXTdNIwGCqupCUiD8Mg&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQYrY1F_Ls4GU4J1KSXEkpFzidiRcnuTp-HwY2fil-BY_Q&oe=6B3DB362",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/DhBJOJkGy7j/"
+      ],
+      "source_text": "kitchen course 🔨 Build your own course + More! Who knows, maybe pottery is your new goal for 2027! #pottery #matcha #handmade #newyear #hobby at from Jan 2 0 4 PM Sundays from Jan 3 to 4 PM Matcha Mornings from Sun, Jan 10 6:30 PM Wednesdays from Jan 6 Matcha Mondays from Jan 4 Tuesdays from Jan 5",
+      "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
+      "notes": "held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id faf38ea468ca)"
+    },
+    {
+      "brand": "Cookology Culinary School",
+      "title": "International Baking: Japan",
+      "start": "2027-01-03T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Cookology Culinary School",
+      "address": "4238 Wilson Boulevard",
+      "city": "Arlington",
+      "state": "VA",
+      "zip": "22203",
+      "lat": 38.879014,
+      "lng": -77.110671,
+      "approx": false,
+      "source_id": "eventbrite:cookology-culinary-school",
+      "kind": "popup",
+      "source_url": "https://www.eventbrite.com/e/international-baking-japan-tickets-2008080276162",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.eventbrite.com/e/international-baking-japan-tickets-2008080276162"
+      },
+      "menu": [
+        "cookie"
+      ],
+      "description": "Explore the flavors of Japan as students prepare freshly brewed green tea and homemade matcha cookies, combining the earthy taste of matcha",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "eventbrite",
+      "evidence": [
+        "https://www.eventbrite.com/e/international-baking-japan-tickets-2008080276162"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.eventbrite.com/e/international-baking-japan-tickets-2008080276162",
+      "notes": "found by eventbrite"
+    },
+    {
       "brand": "Unlabeled Coffee & Matcha",
       "title": "Unlabeled Coffee & Matcha at Kuns Park",
       "start": "2027-01-03T08:00:00-08:00",
@@ -1419,9 +1510,8 @@
       "evidence": [
         "https://popabout.app/e/eb5a079c-b6c5-4c90-ad55-ae9368bbf59b"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/eb5a079c-b6c5-4c90-ad55-ae9368bbf59b",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "found by popabout; dropped: better source has it"
     },
     {
       "brand": "Ikigai Matcha Cafe",
@@ -1452,9 +1542,8 @@
       "evidence": [
         "https://popabout.app/e/fe8f33c7-71bf-5f2b-85e8-1bbeb0234be4"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/fe8f33c7-71bf-5f2b-85e8-1bbeb0234be4",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id a4e4be79ba93)"
     },
     {
       "brand": "Kita Matcha",
@@ -1549,8 +1638,7 @@
       "evidence": [
         "https://popabout.app/e/76c6b2f0-e67f-59e6-8a3b-2229cdc4ebda"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/76c6b2f0-e67f-59e6-8a3b-2229cdc4ebda",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -1584,8 +1672,7 @@
       "evidence": [
         "https://popabout.app/e/4243eae4-ea5a-5ea0-b7df-5d69eb518d7e"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/4243eae4-ea5a-5ea0-b7df-5d69eb518d7e",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -1617,9 +1704,8 @@
       "evidence": [
         "https://popabout.app/e/ba65fbf9-fc4a-40ff-9efa-be7412902e70"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/ba65fbf9-fc4a-40ff-9efa-be7412902e70",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id ee014a8b6ae6)"
     },
     {
       "brand": "amato",
@@ -1685,9 +1771,8 @@
       "evidence": [
         "https://popabout.app/e/695b4ac7-b1c2-5fd5-99f9-2aa639392486"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/695b4ac7-b1c2-5fd5-99f9-2aa639392486",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "found by popabout; dropped: better source has it"
     },
     {
       "brand": "Celeste Matcha Haven",
@@ -1758,9 +1843,41 @@
       "evidence": [
         "https://popabout.app/e/25477314-23db-5111-830b-6ca742f41963"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/25477314-23db-5111-830b-6ca742f41963",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id 805a8c1e01e3)"
+    },
+    {
+      "brand": "PotteryChicago",
+      "handle": "potterychicago",
+      "title": "PotteryChicago pop-up",
+      "start": "2027-01-03T16:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Oip",
+      "state": "ME",
+      "approx": false,
+      "source_id": "potterychicago",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/DhBJOJkGy7j/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhBJOJkGy7j/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha mornings"
+      ],
+      "description": "Your 2027 personality could be “I made that.”",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958164082_17977121253194161_1770503684621828178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DXLGZ9QLqPcQ7kNvwFnsY57&_nc_oc=Adqq85Q7b0C-eGrW_XBJYJJbXKqxttLDvJWN9MaCf3GL2_D6WDPjqb6LWZdn7zcp5O0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=lcAtXTdNIwGCqupCUiD8Mg&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQYrY1F_Ls4GU4J1KSXEkpFzidiRcnuTp-HwY2fil-BY_Q&oe=6B3DB362",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/DhBJOJkGy7j/"
+      ],
+      "source_text": "kitchen course 🔨 Build your own course + More! Who knows, maybe pottery is your new goal for 2027! #pottery #matcha #handmade #newyear #hobby at from Jan 2 0 4 PM Sundays from Jan 3 to 4 PM Matcha Mornings from Sun, Jan 10 6:30 PM Wednesdays from Jan 6 Matcha Mondays from Jan 4 Tuesdays from Jan 5",
+      "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
+      "notes": "held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id f0bc2581d766)"
     },
     {
       "brand": "Nicho's Matcha",
@@ -1791,9 +1908,41 @@
       "evidence": [
         "https://popabout.app/e/f11a0325-52cf-4016-9106-95f541f0ad96"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/f11a0325-52cf-4016-9106-95f541f0ad96",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
+    },
+    {
+      "brand": "PotteryChicago",
+      "handle": "potterychicago",
+      "title": "PotteryChicago pop-up",
+      "start": "2027-01-05T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "city": "Oip",
+      "state": "ME",
+      "approx": false,
+      "source_id": "potterychicago",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/DhBJOJkGy7j/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhBJOJkGy7j/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha mornings"
+      ],
+      "description": "Your 2027 personality could be “I made that.”",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958164082_17977121253194161_1770503684621828178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DXLGZ9QLqPcQ7kNvwFnsY57&_nc_oc=Adqq85Q7b0C-eGrW_XBJYJJbXKqxttLDvJWN9MaCf3GL2_D6WDPjqb6LWZdn7zcp5O0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=lcAtXTdNIwGCqupCUiD8Mg&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQYrY1F_Ls4GU4J1KSXEkpFzidiRcnuTp-HwY2fil-BY_Q&oe=6B3DB362",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/DhBJOJkGy7j/"
+      ],
+      "source_text": "kitchen course 🔨 Build your own course + More! Who knows, maybe pottery is your new goal for 2027! #pottery #matcha #handmade #newyear #hobby at from Jan 2 0 4 PM Sundays from Jan 3 to 4 PM Matcha Mornings from Sun, Jan 10 6:30 PM Wednesdays from Jan 6 Matcha Mondays from Jan 4 Tuesdays from Jan 5",
+      "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
+      "notes": "held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id 213376de02f5)"
     },
     {
       "brand": "Nicho’s Matcha Cafe",
@@ -1864,8 +2013,7 @@
       "evidence": [
         "https://popabout.app/e/71f6669e-495d-44b1-80e4-93299f48ecfe"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/71f6669e-495d-44b1-80e4-93299f48ecfe",
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
       "notes": "found by popabout; dropped: better source has it"
     },
     {
@@ -1897,9 +2045,8 @@
       "evidence": [
         "https://popabout.app/e/f8dc366a-746d-5044-bf71-67502abddf33"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/f8dc366a-746d-5044-bf71-67502abddf33",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id 9aae46153727)"
     },
     {
       "brand": "Sipandspeak Chi",
@@ -1936,6 +2083,39 @@
       "notes": "found by luma"
     },
     {
+      "brand": "PotteryChicago",
+      "handle": "potterychicago",
+      "title": "PotteryChicago pop-up",
+      "start": "2027-01-06T18:30:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Oip",
+      "state": "ME",
+      "approx": false,
+      "source_id": "potterychicago",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/DhBJOJkGy7j/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhBJOJkGy7j/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha mornings"
+      ],
+      "description": "Your 2027 personality could be “I made that.”",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958164082_17977121253194161_1770503684621828178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DXLGZ9QLqPcQ7kNvwFnsY57&_nc_oc=Adqq85Q7b0C-eGrW_XBJYJJbXKqxttLDvJWN9MaCf3GL2_D6WDPjqb6LWZdn7zcp5O0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=lcAtXTdNIwGCqupCUiD8Mg&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQYrY1F_Ls4GU4J1KSXEkpFzidiRcnuTp-HwY2fil-BY_Q&oe=6B3DB362",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/DhBJOJkGy7j/"
+      ],
+      "source_text": "kitchen course 🔨 Build your own course + More! Who knows, maybe pottery is your new goal for 2027! #pottery #matcha #handmade #newyear #hobby at from Jan 2 0 4 PM Sundays from Jan 3 to 4 PM Matcha Mornings from Sun, Jan 10 6:30 PM Wednesdays from Jan 6 Matcha Mondays from Jan 4 Tuesdays from Jan 5",
+      "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
+      "notes": "held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id 239b35530f7a)"
+    },
+    {
       "brand": "Frankie’s Matcha",
       "title": "Frankie’s Matcha cafe residency",
       "start": "2027-01-07T09:00:00-05:00",
@@ -1964,9 +2144,8 @@
       "evidence": [
         "https://popabout.app/e/d5021fc4-8ad8-5c21-8f77-11d341976b26"
       ],
-      "validated_by": "finder",
-      "validated_from": "https://popabout.app/e/d5021fc4-8ad8-5c21-8f77-11d341976b26",
-      "notes": "found by popabout"
+      "hold": "only a listing site says so (not backed by the brand's own post or the venue's page yet)",
+      "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id 469743412df5)"
     },
     {
       "brand": "Balance Me Out",
@@ -2520,6 +2699,39 @@
       "notes": "found by meetup"
     },
     {
+      "brand": "PotteryChicago",
+      "handle": "potterychicago",
+      "title": "PotteryChicago pop-up",
+      "start": "2027-01-10T18:30:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Oip",
+      "state": "ME",
+      "approx": false,
+      "source_id": "potterychicago",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/DhBJOJkGy7j/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhBJOJkGy7j/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "matcha mornings"
+      ],
+      "description": "Your 2027 personality could be “I made that.”",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958164082_17977121253194161_1770503684621828178_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=DXLGZ9QLqPcQ7kNvwFnsY57&_nc_oc=Adqq85Q7b0C-eGrW_XBJYJJbXKqxttLDvJWN9MaCf3GL2_D6WDPjqb6LWZdn7zcp5O0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=lcAtXTdNIwGCqupCUiD8Mg&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQYrY1F_Ls4GU4J1KSXEkpFzidiRcnuTp-HwY2fil-BY_Q&oe=6B3DB362",
+      "confidence": "likely",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/DhBJOJkGy7j/"
+      ],
+      "source_text": "kitchen course 🔨 Build your own course + More! Who knows, maybe pottery is your new goal for 2027! #pottery #matcha #handmade #newyear #hobby at from Jan 2 0 4 PM Sundays from Jan 3 to 4 PM Matcha Mornings from Sun, Jan 10 6:30 PM Wednesdays from Jan 6 Matcha Mondays from Jan 4 Tuesdays from Jan 5",
+      "hold": "flyer prints a date but no place (no venue or street on the flyer or in the caption)",
+      "notes": "held: flyer prints a date but no place (no venue or street on the flyer or in the caption) (id 3290aa53c5eb)"
+    },
+    {
       "brand": "Balance Me Out",
       "handle": "balancemeoutnow",
       "title": "Balance Me Out pop-up",
@@ -2875,10 +3087,10 @@
       "start": "2027-01-16T13:00:00-05:00",
       "tz": "America/New_York",
       "all_day": false,
-      "city": "Alpharetta",
+      "city": "Smyrna",
       "state": "GA",
-      "lat": 34.0709,
-      "lng": -84.2726,
+      "lat": 33.8626,
+      "lng": -84.5161,
       "approx": true,
       "source_id": "meetup:atl-ladies-social",
       "kind": "class",
@@ -2934,6 +3146,43 @@
       "notes": "found by meetup"
     },
     {
+      "brand": "Portland Japanese Culture Workshops",
+      "title": "Japanese Matcha Workshop: Learn to Enjoy Tea in Everyday Life",
+      "start": "2027-01-16T13:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "KEC Education Group – Beaverton",
+      "address": "10700 SW Beaverton-Hillsdale Hwy Bldg.2",
+      "city": "Beaverton",
+      "state": "OR",
+      "lat": 45.478,
+      "lng": -122.817,
+      "approx": true,
+      "source_id": "meetup:portland-japanese-culture-workshops",
+      "kind": "class",
+      "source_url": "https://www.meetup.com/portland-japanese-culture-workshops/events/318036044/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://www.meetup.com/portland-japanese-culture-workshops/events/318036044/"
+      },
+      "menu": [
+        "how to enjoy matcha",
+        "matcha lovers"
+      ],
+      "price": "$20",
+      "description": "**Learn how to make matcha part of your everyday life **",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "meetup",
+      "evidence": [
+        "https://www.meetup.com/portland-japanese-culture-workshops/events/318036044/"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://www.meetup.com/portland-japanese-culture-workshops/events/318036044/",
+      "notes": "found by meetup; pin at the city centre"
+    },
+    {
       "brand": "Kita Matcha",
       "title": "Kita Matcha at The Farmers' Market at Lakewood Ranch",
       "start": "2027-01-17T10:00:00-05:00",
@@ -2982,6 +3231,40 @@
       "approx": false,
       "source_id": "mato:chingonawellnessclubmn",
       "kind": "popup",
+      "source_url": "https://ma.to/event/chihiro-matcha-chingona-pop-up-17-jan-2027",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/chihiro-matcha-chingona-pop-up-17-jan-2027"
+      },
+      "description": "Chihiro Matcha, Monarca Thrift Club, and Chingona Wellness Club present a joint pop-up at Monarca Thrift Club on Sunday, January 17, 2027, from 11am to 3pm.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/chihiro-matcha-chingona-pop-up-17-jan-2027"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/chihiro-matcha-chingona-pop-up-17-jan-2027",
+      "notes": "found by mato"
+    },
+    {
+      "brand": "Chingonawellnessclubmn",
+      "handle": "chingonawellnessclubmn",
+      "title": "Chihiro Matcha & Chingona Pop-up",
+      "start": "2027-01-17T11:00:00-06:00",
+      "end": "2027-01-17T15:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "venue": "Monarca Thrift Club",
+      "address": "2400 N 2nd Street",
+      "city": "Minneapolis",
+      "state": "MN",
+      "lat": 45.003984,
+      "lng": -93.279664,
+      "approx": false,
+      "source_id": "chingonawellnessclubmn",
+      "kind": "venue",
       "source_url": "https://ma.to/event/chihiro-matcha-chingona-pop-up-17-jan-2027",
       "posts": {
         "instagram": null,
@@ -3080,6 +3363,41 @@
       "lng": -118.467951,
       "approx": false,
       "source_id": "mato:alanascoffeevenice",
+      "kind": "class",
+      "source_url": "https://ma.to/event/vegan-sushi-making-class-matcha-23-jan-2027",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://ma.to/event/vegan-sushi-making-class-matcha-23-jan-2027"
+      },
+      "description": "A hands-on vegan sushi making class with matcha, hosted by Alana’s Coffee Roasters in Venice.",
+      "confidence": "confirmed",
+      "extracted_by": "rule",
+      "via": "mato",
+      "evidence": [
+        "https://ma.to/event/vegan-sushi-making-class-matcha-23-jan-2027"
+      ],
+      "validated_by": "finder",
+      "validated_from": "https://ma.to/event/vegan-sushi-making-class-matcha-23-jan-2027",
+      "notes": "found by mato"
+    },
+    {
+      "brand": "Alanascoffeevenice",
+      "handle": "alanascoffeevenice",
+      "title": "Vegan Sushi Making Class + Matcha",
+      "start": "2027-01-23T15:30:00-08:00",
+      "end": "2027-01-23T17:30:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "venue": "Alana’s Coffee Roasters",
+      "address": "2524 Pacific Ave",
+      "city": "Venice",
+      "state": "CA",
+      "zip": "90291",
+      "lat": 33.98258,
+      "lng": -118.467951,
+      "approx": false,
+      "source_id": "alanascoffeevenice",
       "kind": "class",
       "source_url": "https://ma.to/event/vegan-sushi-making-class-matcha-23-jan-2027",
       "posts": {

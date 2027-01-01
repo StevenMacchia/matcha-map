@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Denton\, TX
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:20362203896c@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T164902Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Drinkity Dinkity matcha pop-up at Clawzania denton
+LOCATION:Denton\, TX
+DESCRIPTION:1/9 Clawzania denton 12-4\nDetails not confirmed yet. Check the
+  brand's post before you go.\nMore: https://matchamap.app/e/20362203896c/
+URL:https://matchamap.app/e/20362203896c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:bd3ee0bbf4dc@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T164902Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Drinkity Dinkity matcha pop-up at denton civic center
+LOCATION:denton civic center\, Denton\, TX
+DESCRIPTION:1/16 denton civic center 12-5\nLikely\, not fully confirmed.\nM
+ ore: https://matchamap.app/e/bd3ee0bbf4dc/
+URL:https://matchamap.app/e/bd3ee0bbf4dc/
+GEO:33.217810;-97.128742
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

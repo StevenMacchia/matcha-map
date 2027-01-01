@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TO:ME Cafe (Matcha Bar Pop Up) pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:375d1ce9b9c7@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T154902Z
+DTSTART:20270123T143000Z
+DTEND:20270123T183000Z
+SUMMARY:TO:ME Cafe (Matcha Bar Pop Up) pop-up at Club Pilates Dilworth
+LOCATION:Charlotte\, NC
+DESCRIPTION:Jan 23:Club Pilates Dilworth |9:30am-1:30pm\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/375d1ce9b9c7/
+URL:https://matchamap.app/e/375d1ce9b9c7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

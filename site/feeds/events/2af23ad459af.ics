@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Post Coffee Company pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2af23ad459af@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T182028Z
+DTSTART:20270103T160000Z
+DTEND:20270104T020000Z
+SUMMARY:Blackbird Collection Open House
+LOCATION:Blackbird Collection\, 122 Southwest Blvd\, Kansas City\, MO
+DESCRIPTION:Blackbird Collection hosts an open house to celebrate its move 
+ and offer a first look at its moving sale.\nMore: https://matchamap.app/e/
+ 2af23ad459af/
+URL:https://matchamap.app/e/2af23ad459af/
+GEO:39.090201;-94.585709
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

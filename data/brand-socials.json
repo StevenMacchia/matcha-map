@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2027-01-01T13:32:39.219Z",
+ "updated": "2027-01-01T17:49:02.068Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -237,24 +237,33 @@
      "value": "alanascoffeevenice",
      "from": "https://ma.to/venue/alanascoffeevenice",
      "checked": "2027-01-01"
+    },
+    "website": {
+     "value": "https://www.handstamp.com",
+     "from": "graph:website",
+     "checked": "2027-01-01"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2027-01-01",
      "where": [
-      "no page to read"
+      "https://www.handstamp.com 200"
      ]
     },
     "luma": {
      "checked": "2027-01-01",
      "where": [
-      "no page to read"
+      "https://www.handstamp.com 200"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/alanascoffeevenice": {
+     "status": 200,
+     "checked": "2027-01-01"
+    },
+    "https://www.handstamp.com": {
      "status": 200,
      "checked": "2027-01-01"
     }
@@ -2163,7 +2172,7 @@
     "website": {
      "value": "http://chachamatcha.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "chachamatcha",
@@ -2341,25 +2350,34 @@
      "value": "chingonawellnessclubmn",
      "from": "https://ma.to/venue/chingonawellnessclubmn",
      "checked": "2027-01-01"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/Chingonawellness",
+     "from": "graph:website",
+     "checked": "2027-01-01"
     }
    },
    "misses": {
     "eventbrite": {
      "checked": "2027-01-01",
      "where": [
-      "no page to read"
+      "https://linktr.ee/Chingonawellness robots"
      ]
     },
     "luma": {
      "checked": "2027-01-01",
      "where": [
-      "no page to read"
+      "https://linktr.ee/Chingonawellness robots"
      ]
     }
    },
    "read": {
     "https://ma.to/venue/chingonawellnessclubmn": {
      "status": 200,
+     "checked": "2027-01-01"
+    },
+    "https://linktr.ee/Chingonawellness": {
+     "status": "robots",
      "checked": "2027-01-01"
     }
    }
@@ -6194,7 +6212,7 @@
     "instagram": {
      "value": "ahrymatcha",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -6762,7 +6780,7 @@
     "website": {
      "value": "http://www.cafe-86.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -7370,6 +7388,47 @@
    }
   },
   {
+   "id": "ig:drinkity_dinkity",
+   "brand": "Drinkity Dinkity",
+   "source_id": null,
+   "city": "Denton",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "drinkity_dinkity",
+     "from": "graph:username",
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://ma.to/venue/drinkity_dinkity 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/drinkity_dinkity": {
+     "status": 404,
+     "checked": "2027-01-01"
+    }
+   }
+  },
+  {
    "id": "ig:drinkmuracha",
    "brand": "MURACHA",
    "source_id": null,
@@ -7531,7 +7590,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/frogtownjiujitsu",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "frogtownjj",
@@ -10661,7 +10720,7 @@
     "instagram": {
      "value": "naru.boston",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "leads": [
@@ -11387,7 +11446,7 @@
     "website": {
      "value": "https://propershotcoffee.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -12281,7 +12340,7 @@
     "instagram": {
      "value": "sippinprettyhi",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -13531,6 +13590,56 @@
    }
   },
   {
+   "id": "ig:yamyamsmatcha",
+   "brand": "yamyam’s matcha",
+   "source_id": null,
+   "city": null,
+   "state": null,
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "yamyamsmatcha",
+     "from": "graph:username",
+     "checked": "2027-01-01"
+    },
+    "website": {
+     "value": "https://www.namimatcha.com",
+     "from": "graph:website",
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://www.namimatcha.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://www.namimatcha.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://ma.to/venue/yamyamsmatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/yamyamsmatcha": {
+     "status": 404,
+     "checked": "2027-01-01"
+    },
+    "https://www.namimatcha.com": {
+     "status": 200,
+     "checked": "2027-01-01"
+    }
+   }
+  },
+  {
    "id": "ig:yasminesmatcha",
    "brand": "yasminesmatcha",
    "source_id": null,
@@ -13591,12 +13700,12 @@
     "instagram": {
      "value": "yelpbayarea",
      "from": "graph:username",
-     "checked": "2026-12-29"
+     "checked": "2027-01-01"
     },
     "website": {
      "value": "https://sprout.link",
      "from": "graph:website",
-     "checked": "2026-12-29"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -14134,12 +14243,12 @@
     "tiktok": {
      "value": "jessnajem",
      "from": "https://www.jessnajem.com",
-     "checked": "2026-12-01"
+     "checked": "2027-01-01"
     },
     "website": {
      "value": "https://www.jessnajem.com",
-     "from": "graph:website",
-     "checked": "2027-01-01"
+     "from": "data/sources.json",
+     "checked": "2026-12-02"
     },
     "mato": {
      "value": "jessnajem",
@@ -14147,15 +14256,24 @@
      "checked": "2026-12-01"
     }
    },
+   "leads": [
+    {
+     "kind": "lead",
+     "url": "https://posh.vip/e/2027-moodboardmaxing?u=jessnajem&_t=mycvci33&os=ios&src=event_page",
+     "from": "graph:website",
+     "checked": "2027-01-01",
+     "result": "kept as a lead"
+    }
+   ],
    "misses": {
     "eventbrite": {
-     "checked": "2026-12-01",
+     "checked": "2027-01-01",
      "where": [
       "https://www.jessnajem.com 200"
      ]
     },
     "luma": {
-     "checked": "2026-12-01",
+     "checked": "2027-01-01",
      "where": [
       "https://www.jessnajem.com 200"
      ]
@@ -14168,7 +14286,7 @@
     },
     "https://www.jessnajem.com": {
      "status": 200,
-     "checked": "2026-12-01"
+     "checked": "2027-01-01"
     }
    }
   },
@@ -16243,7 +16361,7 @@
     "website": {
      "value": "http://www.matchabeatsclub.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "luma": {
      "value": "https://luma.com/mbcnyc",
@@ -19196,6 +19314,55 @@
    }
   },
   {
+   "id": "postcoffeecompany",
+   "brand": "Post Coffee Company",
+   "source_id": "postcoffeecompany",
+   "city": "Kansas City",
+   "state": "MO",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "postcoffeecompany",
+     "from": "https://ma.to/venue/postcoffeecompany",
+     "checked": "2027-01-01"
+    },
+    "website": {
+     "value": "https://postcoffeecompany.com",
+     "from": "graph:website",
+     "checked": "2027-01-01"
+    },
+    "mato": {
+     "value": "postcoffeecompany",
+     "from": "https://ma.to/venue/postcoffeecompany",
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://postcoffeecompany.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://postcoffeecompany.com 200"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/postcoffeecompany": {
+     "status": 200,
+     "checked": "2027-01-01"
+    },
+    "https://postcoffeecompany.com": {
+     "status": 200,
+     "checked": "2027-01-01"
+    }
+   }
+  },
+  {
    "id": "posterncoffee",
    "brand": "Postern Coffee",
    "source_id": "posterncoffee",
@@ -21257,7 +21424,7 @@
     "instagram": {
      "value": "teesmatcha25",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -21922,12 +22089,12 @@
     "instagram": {
      "value": "to.mecafe",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "tiktok": {
      "value": "to.mecafe",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -23166,5 +23333,5 @@
    }
   }
  ],
- "read_at": "2027-01-01T13:32:39.219Z"
+ "read_at": "2027-01-01T16:49:02.044Z"
 }

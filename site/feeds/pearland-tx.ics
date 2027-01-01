@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Pearland\, TX
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3dac45e01da6@matchamap-cu7.pages.dev
+DTSTAMP:20270101T182028Z
+LAST-MODIFIED:20270101T182028Z
+DTSTART:20270102T150000Z
+DTEND:20270102T184500Z
+SUMMARY:Cavé Matcha at Hot & Toned Pilates Studio
+LOCATION:Hot & Toned Pilates Studio\, 9603 Broadway St\, Pearland\, TX
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/3dac45e01da6/
+URL:https://matchamap.app/e/3dac45e01da6/
+GEO:29.557173;-95.368940
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -6753,7 +6753,8 @@
     "active": true,
     "notes": "Watch-list brand with an event finder: mato https://ma.to/venue/alanascoffeevenice (proven on https://ma.to/venue/alanascoffeevenice); 1 upcoming dated events on 2027-01-01. City and state from its Graph profile place. Added by the brand-socials lane (data/brand-socials.json).",
     "added": "2027-01-01",
-    "verified": "2027-01-01"
+    "verified": "2027-01-01",
+    "auto_name": "Alana’s Coffee Venice Beach"
   },
   {
     "id": "chingonawellnessclubmn",
@@ -6771,6 +6772,26 @@
     "adapter": "mato",
     "active": true,
     "notes": "Watch-list brand with an event finder: mato https://ma.to/venue/chingonawellnessclubmn (proven on https://ma.to/venue/chingonawellnessclubmn); 0 upcoming dated events on 2027-01-01. City and state from its Graph profile place. Added by the brand-socials lane (data/brand-socials.json).",
+    "added": "2027-01-01",
+    "verified": "2027-01-01",
+    "auto_name": "CHINGONA WELLNESS CLUB"
+  },
+  {
+    "id": "postcoffeecompany",
+    "brand": "Post Coffee Company",
+    "kind": "venue",
+    "category": "matcha",
+    "kind_note": "Watch-list account whose finder lists every event it hosts; only its matcha events are kept.",
+    "home_city": "Kansas City",
+    "home_state": "MO",
+    "website": "https://postcoffeecompany.com",
+    "instagram": "postcoffeecompany",
+    "tiktok": null,
+    "schedule_url": "https://ma.to/venue/postcoffeecompany",
+    "schedule_kind": "website",
+    "adapter": "mato",
+    "active": true,
+    "notes": "Watch-list brand with an event finder: mato https://ma.to/venue/postcoffeecompany (proven on https://ma.to/venue/postcoffeecompany); 1 upcoming dated events on 2027-01-01. City and state from the finder's events. Added by the brand-socials lane (data/brand-socials.json).",
     "added": "2027-01-01",
     "verified": "2027-01-01"
   }
