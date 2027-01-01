@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"potteryforthepeopleoc","upcoming":[],"drinks":[{"slug":"latte","name":"Latte","art":"/art/drinks/latte.svg"}],"price":null,"story":"A pottery studio offering clay classes and memberships in Oak cliff, Dallas, Texas. Healing through clay Closed to public: Sunday/monday"});

@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"shopbellacucina","upcoming":[],"drinks":[],"price":null,"story":"by @alisabarry Beautiful Essentials for kitchen & home Artful Living | Elevate everyday cooking, eating and entertaining Store x Studio | Atlanta"});

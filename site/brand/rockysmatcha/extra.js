@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"rockysmatcha","upcoming":[],"drinks":[{"slug":"hojicha-latte","name":"Hojicha latte","art":"/art/drinks/hojicha-latte.svg"}],"price":null,"story":"a great cup of matcha for good people everywhere —— EW.Pharmacy # 106 1F Harajuku Quest, 1-13-14 Jingumae, Shibuya-ku, Tokyo 150-0001"});

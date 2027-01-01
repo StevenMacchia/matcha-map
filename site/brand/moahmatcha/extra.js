@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"moahmatcha","upcoming":[],"drinks":[],"price":null,"story":"모아 (mo-ah) | to gather 🍵 matcha, made to gather 🤲 🍃 first flush & stone milled directly from Japan ❣️ popping up in Detroit 🫶🏼 tins available online"});

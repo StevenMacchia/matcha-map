@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"bk_arthaus","upcoming":[],"drinks":[],"price":{"min":40,"max":40,"text":"$40"},"story":"🟣THEATER • BAR • GALLERY • STUDIOS 🔵Brooklyn’s Home for Artistic Innovation + Activism 🟣Open 11am TU-SU 🔵Happy Hour 4-6pm @themouthbk next door"});

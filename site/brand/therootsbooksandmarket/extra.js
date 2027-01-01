@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"therootsbooksandmarket","upcoming":[],"drinks":[],"price":null,"story":"Roots Bookstore & Market Miami's Black Owned Bookstore Open: Tues. - Sat. 8 am - 6 pm @thematcheditmiami Tues. - Sat. 8am - 4pm #LLDANNY"});

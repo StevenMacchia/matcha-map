@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"chingonawellnessclubmn","upcoming":[{"id":"93bd525452a7","day":"Sunday, Jan 17","time":"11 AM–3 PM","place":"Monarca Thrift Club, Minneapolis","url":"/e/93bd525452a7/","map":"/?event=93bd525452a7"}],"drinks":[],"price":null,"story":"Watch-list account whose finder lists every event it hosts; only its matcha events are kept."});

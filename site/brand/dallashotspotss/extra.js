@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"dallashotspotss","upcoming":[],"drinks":[],"price":{"min":59,"max":129,"text":"$59 to $129"},"story":"📍Bringing you the hottest spots in DFW 💌 for inquiries 🌆 Fort Worth - @fortworthhotspotss 🏙️ Lubbock - @lubbockhotspots"});

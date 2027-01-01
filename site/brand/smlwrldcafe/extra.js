@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"smlwrldcafe","upcoming":[],"drinks":[],"price":{"min":0,"max":0,"text":"Free"},"story":"DAIRY FREE matcha cafe & slow bar 📍441 W Canfield St (Shinola Det) 📍301 S Main St (Shinola Ann Arbor) 📍109 W 17th St (NYC) inside @reformingpilates"});
