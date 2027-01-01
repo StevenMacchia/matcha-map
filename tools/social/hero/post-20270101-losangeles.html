@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- p03, city feature on a real map crop with the counts and three places to start. Los Angeles (last featured 29 November, 33 days ago). Map: a real crop of matchamap.app at 34.055,-118.300 z12.1 (assets/map-losangeles-0101.png, 1080x1350,
+     taken today, app chrome hidden with build.mjs MAP_ONLY), full bleed and moved up 130 px so Hollywood, Koreatown and Little Tokyo sit above the wash, pins and labels as the app draws them.
+     Counts from data/shops.json today, city Los Angeles CA: 17 rows of tier shop, two of them repeats (Chitchat on Sawtelle, Tea Master on E 2nd), so 15 matcha shops; 81 cafés that pour it (tier serves).
+     Three to start, one per neighbourhood, addresses from data/shops.json: Kettl 4677 Hollywood Blvd (also read today on kettl.co), Matsu Matcha 547 S Western Ave, Tea Master 450 E 2nd St.
+     Every city composition was used in the last fifteen posts, so p03, used longest ago. Cream wash at the bottom edge only. Mattie (point) is the signature. Words on the image: 6 (Los Angeles, Start with, Matcha Map); the counts and rows are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .map { left: 0; top: -130px; width: 1080px; height: 1350px; display: block; }
+  .wash { left: 0; top: 690px; width: 1080px; height: 660px;
+          background: linear-gradient(rgba(251,245,233,0) 0%, rgba(251,245,233,.9) 24%, rgba(251,245,233,1) 60%); }
+  .sig { left: 72px; top: 64px; color: var(--ink); }
+  .city { left: 60px; top: 772px; font-size: 160px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .counts { left: 72px; top: 950px; color: var(--matcha); white-space: nowrap; }
+  .start { left: 72px; top: 1016px; color: var(--ink); white-space: nowrap; }
+  .list { left: 72px; top: 1066px; width: 936px; border-bottom: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; border-top: 2px solid var(--ink); padding: 12px 0 14px; }
+  .b { font: 600 44px/1.1 "Instrument Sans", sans-serif; color: var(--ink); white-space: nowrap; }
+  .v { font: 500 36px/1.2 "Instrument Sans", sans-serif; font-stretch: 90%; color: var(--matcha); white-space: nowrap; }
+</style></head>
+<body><div class="canvas">
+  <img class="map" src="assets/map-losangeles-0101.png" alt="">
+  <div class="wash"></div>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-point" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <p class="disp it city" data-blk>Los Angeles</p>
+  <p class="body counts" data-blk>15 matcha shops · 81 cafés that pour it</p>
+  <p class="label start" data-blk>Start with</p>
+  <div class="list" data-blk>
+    <div class="row"><span class="b">Kettl</span><span class="v">4677 Hollywood Blvd</span></div>
+    <div class="row"><span class="b">Matsu Matcha</span><span class="v">547 S Western Ave</span></div>
+    <div class="row"><span class="b">Tea Master</span><span class="v">450 E 2nd St</span></div>
+  </div>
+</div></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- d02, featured shop: Boba Baba Cafe, Bradford Shopping Center, 12102 Bradford Green Square, Cary NC 27513 (data/shops.json, tier serves, instagram bobababacafe, also linked on the site). Address and hours read today on bobababacafe.com:
+     winter hours "Sunday to Thursday 11:30AM to 8:00PM, Friday to Saturday 11:30AM to 9:00PM" (the data row has the summer ones, an hour later; not used). Drinks from bobababacafe.com/drinks, read today, all "single origin first-harvest
+     Shizuoka matcha": Strawberry Matcha Latte, Triple Matcha, Banana Cream Matcha (winter menu).
+     The Triangle post of this six-day stretch (the last was 26 December). Dealt from d01, d02, d04, p07, p10: p07 is Cream like the piece after it, d01 would set the name over the cup in their one matcha photo, so d02.
+     Image: their own one-colour logo (assets/bobababa-logo.png, bobababacafe.com, unaltered) as the hero on Usucha; the drink engine's strawberry matcha latte crosses the rule; Mattie happy in the signature.
+     Words on the image: 8 or fewer (Featured shop, Boba Baba, Cary, Matcha Map); street, hours and drinks are the listing. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  .canvas { background: var(--usucha); }
+  .kicker { left: 72px; top: 76px; color: var(--matcha); white-space: nowrap; }
+  .sig { right: 72px; top: 62px; color: var(--ink); }
+  .logo { left: 72px; top: 176px; width: 540px; height: auto; display: block; }
+  .city { left: 650px; top: 200px; font-size: 188px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .drink { left: 650px; top: 470px; width: 370px; height: 378px; }
+  .rule { left: 72px; top: 800px; width: 936px; color: var(--ink); }
+  .drinks { left: 68px; top: 836px; font-size: 76px; line-height: 1.12; color: var(--matcha); white-space: nowrap; }
+  .addr { left: 72px; top: 1146px; font-size: 40px; line-height: 1.3; white-space: nowrap; }
+  .hours { right: 72px; top: 1146px; font-size: 40px; line-height: 1.3; white-space: nowrap; text-align: right; }
+</style></head>
+<body><div class="canvas">
+  <p class="label kicker" data-blk>Featured shop</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-happy" width="64" height="64"/></svg><span>Matcha Map</span></div>
+  <img class="logo" src="assets/bobababa-logo.png" alt="Boba Baba" data-blk>
+  <p class="disp it city" data-blk>Cary</p>
+  <div class="rule"></div>
+  <div class="drink"><!--drink:Strawberry Matcha Latte--></div>
+  <p class="disp it drinks" data-blk>Strawberry matcha latte<br>Triple matcha<br>Banana cream matcha</p>
+  <p class="body addr" data-blk>12102 Bradford<br>Green Square</p>
+  <p class="body hours" data-blk>Sun–Thu 11:30–8<br>Fri–Sat 11:30–9</p>
+</div></body></html>
