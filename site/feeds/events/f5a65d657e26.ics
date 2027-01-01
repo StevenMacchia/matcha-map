@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f5a65d657e26@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270116T160000Z
+DTEND:20270116T210000Z
+SUMMARY:Mori Matcha at Aviator Nation
+LOCATION:Aviator Nation\, 1325 S Congress Ave\, Austin\, TX
+DESCRIPTION:Mori Matcha at Aviator Nation. aviator nation saturday\, januar
+ y 16 10:00 am – 3:00 pm aviator nation\, 1325 s congress ave\, austin\, 
+ tx 78704\, usa\nMore: https://matchamap.app/e/f5a65d657e26/
+URL:https://matchamap.app/e/f5a65d657e26/
+GEO:30.250222;-97.749173
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

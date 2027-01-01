@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pink Crescent pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f9e41161e797@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Vision board and matcha
+LOCATION:Austin\, TX
+DESCRIPTION:Vision board and matcha. Sunday\, January 10\, 2027 Vision boar
+ d and matcha\nDetails not confirmed yet. Check the brand's post before you
+  go.\nMore: https://matchamap.app/e/f9e41161e797/
+URL:https://matchamap.app/e/f9e41161e797/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Littlefoot Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7a9880af3520@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270213T160000Z
+DTEND:20270213T190000Z
+SUMMARY:Littlefoot Matcha at Filo Cafe
+LOCATION:Filo Cafe\, 4836 Boiling Brook Pkwy\, North Bethesda\, MD
+DESCRIPTION:Littlefoot Matcha at Filo Cafe. 02.13.27 north bethesda\, md po
+ p up @ filo cafe 11am - 2pm 4836 boiling brook pkwy\, north bethesda\, md\
+ nDetails not confirmed yet. Check the brand's post before you go.\nMore: h
+ ttps://matchamap.app/e/7a9880af3520/
+URL:https://matchamap.app/e/7a9880af3520/
+GEO:39.046508;-77.097352
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

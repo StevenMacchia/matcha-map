@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"bigpinklovesyou","upcoming":[{"id":"04d7c413c6df","day":"Sunday, Jan 3","time":"All day","place":"Detroit, Detroit","url":"/e/04d7c413c6df/","map":"/?event=04d7c413c6df"}],"drinks":[],"price":null,"story":"💖 Detroit 💖 ⚡️ @iamchesterpink & @munchmusic ⚡️ ⬇️ All Tix Here ⬇️"});
+mmBrandExtra(null);

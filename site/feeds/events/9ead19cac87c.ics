@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9ead19cac87c@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270215T143000Z
+DTEND:20270215T193000Z
+SUMMARY:Mori Matcha at 1 Hotel Austin
+LOCATION:1 Hotel Austin\, 96 Red River St\, Austin\, TX
+DESCRIPTION:Mori Matcha at 1 Hotel Austin. 1 hotel x mori monday\, february
+  15 8:30 am – 1:30 pm 96 red river st\, austin\, tx 78701\nMore: https:/
+ /matchamap.app/e/9ead19cac87c/
+URL:https://matchamap.app/e/9ead19cac87c/
+GEO:30.260978;-97.739435
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

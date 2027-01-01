@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Littlefoot Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:314964b69c75@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270109T150000Z
+DTEND:20270109T190000Z
+SUMMARY:Littlefoot Matcha at Day Drinkers
+LOCATION:Day Drinkers\, 2903 Old Buncombe Rd\, Greenville\, SC
+DESCRIPTION:Littlefoot Matcha at Day Drinkers. 01.09.27 greenville\, sc pop
+  up @ day drinkers 10am - 2pm 2903 old buncombe rd greenville\, sc\nDetail
+ s not confirmed yet. Check the brand's post before you go.\nMore: https://
+ matchamap.app/e/314964b69c75/
+URL:https://matchamap.app/e/314964b69c75/
+GEO:34.880814;-82.417205
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Littlefoot Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:01429b5f3cbe@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Littlefoot Matcha at Trade Street Farmers Market
+LOCATION:Winston-Salem\, NC
+DESCRIPTION:Littlefoot Matcha at Trade Street Farmers Market. 03.06.27 wins
+ ton salem\, nc trade street farmers market\nDetails not confirmed yet. Che
+ ck the brand's post before you go.\nMore: https://matchamap.app/e/01429b5f
+ 3cbe/
+URL:https://matchamap.app/e/01429b5f3cbe/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

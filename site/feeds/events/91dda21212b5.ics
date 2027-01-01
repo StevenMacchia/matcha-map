@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Littlefoot Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:91dda21212b5@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270131T160000Z
+DTEND:20270131T220000Z
+SUMMARY:Littlefoot Matcha at Winter Clubhouse
+LOCATION:Washington\, DC
+DESCRIPTION:Littlefoot Matcha at Winter Clubhouse. 01.30.27 - 01.31.27 Wash
+ ington dc winter clubhouse union market - dock 5 01.30 littlefoot x kyru 1
+ 1-5pm 01.31 special menu 11-5pm\nDetails not confirmed yet. Check the bran
+ d's post before you go.\nMore: https://matchamap.app/e/91dda21212b5/
+URL:https://matchamap.app/e/91dda21212b5/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

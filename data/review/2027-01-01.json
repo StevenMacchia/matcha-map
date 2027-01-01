@@ -1,6 +1,317 @@
 {
-  "generated": "2027-01-01T02:14:48.689Z",
+  "generated": "2027-01-01T11:48:13.779Z",
   "items": [
+    {
+      "brand": "Shikisand Matcha",
+      "title": "Shikisand Matcha pop-up",
+      "start": "2027-01-01T00:00:00-07:00",
+      "tz": "America/Denver",
+      "all_day": true,
+      "city": "Gallup",
+      "state": "NM",
+      "lat": 35.5138,
+      "lng": -108.7437,
+      "approx": true,
+      "source_id": "hashtag:shikisand-matcha",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/DhoqX0BKLGa/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/DhoqX0BKLGa/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "ube"
+      ],
+      "description": "Ube is making it's return New Years Day We will be at the Gallup flea market tomorrow Friday !!",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/DhoqX0BKLGa/"
+      ],
+      "source_text": "Ube is making it's return New Years Day ❄️🫶 We will be at the Gallup flea market tomorrow Friday !! See you there Gallup ❤️ #shikisandmatcha #matchapopup #matcha #gallup #smallbusiness",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id 4973b8df0bd9)"
+    },
+    {
+      "brand": "Buri Matcha",
+      "title": "Buri Matcha pop-up",
+      "start": "2027-01-02T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "approx": true,
+      "source_id": "hashtag:buri-matcha",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/Dhny70UzV7V/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dhny70UzV7V/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "come try it at our pop up THIS SATURDAY first pop up of 2027",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/reel/Dhny70UzV7V/"
+      ],
+      "source_text": "come try it at our pop up THIS SATURDAY 🍵🍵🍵 first pop up of 2027⭐️✨ #matchapopup #dallasfortworth #dallasmatcha #mobilematchacart #burimatcha",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id 653db5637aa4)"
+    },
+    {
+      "brand": "Dallasfortworth",
+      "title": "Dallasfortworth matcha pop-up",
+      "start": "2027-01-02T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "approx": true,
+      "source_id": "hashtag:dallasfortworth",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/Dhn9Pbmz416/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/Dhn9Pbmz416/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "oat milk will be available starting THIS SATURDAY!!! you asked, we listened we’ll be using minorfigures organic oat starting this weekend",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/982722342_18129908548992426_6006406425026347222_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=ivWx5KgmyGIQ7kNvwE9h198&_nc_oc=AdqfiIKYBImhvfhr9p3bDvESncIaZTjwOc77sVCAInvd88Snb4cJXxW6oDxhIZTCX2U&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=ytbFkTEHhpNeKLEnbzKgsQ&_nc_ct=FQQlFBUKLDwVChUKAAAA&oh=00_AQbUrsP7hwX9ZY4nlxhdeFh-z_R5FH85cIxRRxB_WUgRpQ&oe=6B3B82AF",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/reel/Dhn9Pbmz416/"
+      ],
+      "source_text": "oat milk will be available starting THIS SATURDAY!!! you asked, we listened💙💙💙 we’ll be using minorfigures organic oat starting this weekend 🍵 #matchapopup #dallasfortworth #dallasmatchapopup #mobilematchacart",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 8cd6267e0fd8)"
+    },
+    {
+      "brand": "Balance Me Out",
+      "handle": "balancemeoutnow",
+      "title": "Balance Me Out pop-up",
+      "start": "2027-01-08T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.5677,
+      "lng": -121.4682,
+      "approx": true,
+      "source_id": "balancemeoutnow",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/Dhn8Cblkwho/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dhn8Cblkwho/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "chocolate",
+        "coconut",
+        "croissant",
+        "strawberry"
+      ],
+      "description": "January is our anniversary month balancecoffeeshop",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958125359_18138647225480856_157891355356354750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=vqdbDkOuX0gQ7kNvwHbYGPw&_nc_oc=AdoIGXDoCtdL2rrdLtBYkCsdF0yMeGkljW0Gc25lwUu9uDuCb2WMIpo7gSuN5Z1eNT4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=adOAEwuyKVP_jWMYm8QjtA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbVwXRUXSJNhj5eTYS5WvqKCaPmP--ZDGetEMDYwv3fRA&oe=6B3CFB36",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/Dhn8Cblkwho/"
+      ],
+      "source_text": "1/5 National Bird day- Bring your watercolors and paint with me! 1/6 Chocolate Coconut Croissants Strawberry Turnovers Persimmon Winter Bread Jan. 8th-11th 2 YEAR ANNIVERSARY FUN - Opportunity to Win Free Merch FIGGY Matcha & FIGGY Coffee Make It Back For Round 2 1/18 Special Menu For Martin Luther",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 52617b15d258)"
+    },
+    {
+      "brand": "Balance Me Out",
+      "handle": "balancemeoutnow",
+      "title": "Balance Me Out pop-up",
+      "start": "2027-01-09T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.5677,
+      "lng": -121.4682,
+      "approx": true,
+      "source_id": "balancemeoutnow",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/Dhn8Cblkwho/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dhn8Cblkwho/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "chocolate",
+        "coconut",
+        "croissant",
+        "strawberry"
+      ],
+      "description": "January is our anniversary month balancecoffeeshop",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958125359_18138647225480856_157891355356354750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=vqdbDkOuX0gQ7kNvwHbYGPw&_nc_oc=AdoIGXDoCtdL2rrdLtBYkCsdF0yMeGkljW0Gc25lwUu9uDuCb2WMIpo7gSuN5Z1eNT4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=adOAEwuyKVP_jWMYm8QjtA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbVwXRUXSJNhj5eTYS5WvqKCaPmP--ZDGetEMDYwv3fRA&oe=6B3CFB36",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/Dhn8Cblkwho/"
+      ],
+      "source_text": "1/5 National Bird day- Bring your watercolors and paint with me! 1/6 Chocolate Coconut Croissants Strawberry Turnovers Persimmon Winter Bread Jan. 8th-11th 2 YEAR ANNIVERSARY FUN - Opportunity to Win Free Merch FIGGY Matcha & FIGGY Coffee Make It Back For Round 2 1/18 Special Menu For Martin Luther",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 3bdf9738780d)"
+    },
+    {
+      "brand": "Littlefoot Matcha",
+      "handle": "littlefootmatcha",
+      "title": "Littlefoot Matcha at Day Drinkers",
+      "start": "2027-01-09T10:00:00-05:00",
+      "end": "2027-01-09T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Day Drinkers",
+      "address": "2903 Old Buncombe Rd",
+      "city": "Greenville",
+      "state": "SC",
+      "lat": 34.880814,
+      "lng": -82.417205,
+      "approx": false,
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "source_url": "https://littlefootmatcha.com/pages/find-us",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://littlefootmatcha.com/pages/find-us"
+      },
+      "description": "Littlefoot Matcha at Day Drinkers. 01.09.27 greenville, sc pop up @ day drinkers 10am - 2pm 2903 old buncombe rd greenville, sc",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://littlefootmatcha.com/pages/find-us"
+      ],
+      "source_text": "01.09.27 greenville, sc pop up @ day drinkers 10am - 2pm 2903 old buncombe rd greenville, sc",
+      "hold": "the quoted line does not print 2027-01-09",
+      "notes": "held: the quoted line does not print 2027-01-09 (id 314964b69c75)"
+    },
+    {
+      "brand": "Pink Crescent",
+      "handle": "pinkcrescentcafe",
+      "title": "Vision board and matcha",
+      "start": "2027-01-10T00:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": true,
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.2986,
+      "lng": -97.7541,
+      "approx": true,
+      "source_id": "pinkcrescentcafe",
+      "kind": "popup",
+      "source_url": "https://pinkcrescent.com/",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://pinkcrescent.com/"
+      },
+      "description": "Vision board and matcha. Sunday, January 10, 2027 Vision board and matcha",
+      "confidence": "unsure",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://pinkcrescent.com/"
+      ],
+      "source_text": "Sunday, January 10, 2027 Vision board and matcha",
+      "hold": "the quoted line does not name the place",
+      "notes": "pin at the city centre; held: the quoted line does not name the place (id f9e41161e797)"
+    },
+    {
+      "brand": "Balance Me Out",
+      "handle": "balancemeoutnow",
+      "title": "Balance Me Out pop-up",
+      "start": "2027-01-10T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.5677,
+      "lng": -121.4682,
+      "approx": true,
+      "source_id": "balancemeoutnow",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/Dhn8Cblkwho/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dhn8Cblkwho/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "chocolate",
+        "coconut",
+        "croissant",
+        "strawberry"
+      ],
+      "description": "January is our anniversary month balancecoffeeshop",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958125359_18138647225480856_157891355356354750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=vqdbDkOuX0gQ7kNvwHbYGPw&_nc_oc=AdoIGXDoCtdL2rrdLtBYkCsdF0yMeGkljW0Gc25lwUu9uDuCb2WMIpo7gSuN5Z1eNT4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=adOAEwuyKVP_jWMYm8QjtA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbVwXRUXSJNhj5eTYS5WvqKCaPmP--ZDGetEMDYwv3fRA&oe=6B3CFB36",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/Dhn8Cblkwho/"
+      ],
+      "source_text": "1/5 National Bird day- Bring your watercolors and paint with me! 1/6 Chocolate Coconut Croissants Strawberry Turnovers Persimmon Winter Bread Jan. 8th-11th 2 YEAR ANNIVERSARY FUN - Opportunity to Win Free Merch FIGGY Matcha & FIGGY Coffee Make It Back For Round 2 1/18 Special Menu For Martin Luther",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 49041acc840e)"
+    },
+    {
+      "brand": "Balance Me Out",
+      "handle": "balancemeoutnow",
+      "title": "Balance Me Out pop-up",
+      "start": "2027-01-11T00:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": true,
+      "city": "Sacramento",
+      "state": "CA",
+      "lat": 38.5677,
+      "lng": -121.4682,
+      "approx": true,
+      "source_id": "balancemeoutnow",
+      "kind": "venue",
+      "source_url": "https://www.instagram.com/p/Dhn8Cblkwho/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dhn8Cblkwho/",
+        "tiktok": null,
+        "other": null
+      },
+      "menu": [
+        "chocolate",
+        "coconut",
+        "croissant",
+        "strawberry"
+      ],
+      "description": "January is our anniversary month balancecoffeeshop",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/958125359_18138647225480856_157891355356354750_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=vqdbDkOuX0gQ7kNvwHbYGPw&_nc_oc=AdoIGXDoCtdL2rrdLtBYkCsdF0yMeGkljW0Gc25lwUu9uDuCb2WMIpo7gSuN5Z1eNT4&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AJ-jyNUEAAAA&_nc_gid=adOAEwuyKVP_jWMYm8QjtA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbVwXRUXSJNhj5eTYS5WvqKCaPmP--ZDGetEMDYwv3fRA&oe=6B3CFB36",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/Dhn8Cblkwho/"
+      ],
+      "source_text": "1/5 National Bird day- Bring your watercolors and paint with me! 1/6 Chocolate Coconut Croissants Strawberry Turnovers Persimmon Winter Bread Jan. 8th-11th 2 YEAR ANNIVERSARY FUN - Opportunity to Win Free Merch FIGGY Matcha & FIGGY Coffee Make It Back For Round 2 1/18 Special Menu For Martin Luther",
+      "hold": "one post spread over days it does not name (a date range)",
+      "notes": "pin at the city centre; held: one post spread over days it does not name (a date range) (id 6a3d910a3e0e)"
+    },
     {
       "brand": "Glimpse Matcha",
       "handle": "glimpsematchapopup",
@@ -76,6 +387,71 @@
       "notes": "held: hashtag post with no printed date (id 507c375a6bfb)"
     },
     {
+      "brand": "Market Studios",
+      "handle": "market",
+      "title": "Market Studios matcha pop-up",
+      "start": "2027-01-16T12:00:00-08:00",
+      "tz": "America/Los_Angeles",
+      "all_day": false,
+      "city": "San Diego",
+      "state": "CA",
+      "lat": 32.815,
+      "lng": -117.1356,
+      "approx": true,
+      "source_id": "hashtag:market",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/Dhi_CwgAZ4n/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dhi_CwgAZ4n/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "Starting the year off right",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/958572915_18123677273138688_8930326226120978857_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=mvyVufGbBykQ7kNvwGxL_L5&_nc_oc=AdpLGskhcnif81gFM9iohokdc7gu_JrKpbRWgC0aaRGF7ZmZtxgX5-cal6lbV-J34G0&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AF5x9v8EAAAA&_nc_gid=fgk6Po3jb2uEi2bBuLJMSw&_nc_ct=FQQlAhUKLDwVChUCAAAA&oh=00_AQZ5lGBu6xonzgvrA5IfSSGQ7tw4Sjf4DKtIkbdrt3Aw2w&oe=6B3CFFA2",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/Dhi_CwgAZ4n/"
+      ],
+      "source_text": "Starting the year off right 🙂‍↕️🍵 Save the date: January 16th the matcha market is BACK! More vendors, more space, & more giveaways Wanna be a vendor? We’re accepting limited spots now! Apply with the link in our bio #matchamarket #sandiegoevents #sandiegomatcha",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id eed4605f591d)"
+    },
+    {
+      "brand": "Littlefoot Matcha",
+      "handle": "littlefootmatcha",
+      "title": "Littlefoot Matcha at Winter Clubhouse",
+      "start": "2027-01-30T11:00:00-05:00",
+      "end": "2027-01-30T17:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Union Market - Dock 5",
+      "city": "Washington",
+      "state": "DC",
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "approx": true,
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "source_url": "https://littlefootmatcha.com/pages/find-us",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://littlefootmatcha.com/pages/find-us"
+      },
+      "description": "Littlefoot Matcha at Winter Clubhouse. 01.30.27 - 01.31.27 Washington dc winter clubhouse union market - dock 5 01.30 littlefoot x kyru 11-5pm 01.31 special menu 11-5pm",
+      "confidence": "unsure",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://littlefootmatcha.com/pages/find-us"
+      ],
+      "source_text": "01.30.27 - 01.31.27 Washington dc winter clubhouse union market - dock 5 01.30 littlefoot x kyru 11-5pm 01.31 special menu 11-5pm",
+      "hold": "the quoted line does not print 2027-01-30",
+      "notes": "pin at the city centre; held: the quoted line does not print 2027-01-30 (id fe133aa3982f)"
+    },
+    {
       "brand": "Hawaii’s First Luxury Mobile Matcha Bar",
       "handle": "drinkmatchapop",
       "title": "Hawaii’s First Luxury Mobile Matcha Bar pop-up at Morgan Street Food Hall",
@@ -116,6 +492,107 @@
       "notes": "held: hashtag post with no printed date (id 7dadc1a2fb95)"
     },
     {
+      "brand": "Littlefoot Matcha",
+      "handle": "littlefootmatcha",
+      "title": "Littlefoot Matcha at Winter Clubhouse",
+      "start": "2027-01-31T11:00:00-05:00",
+      "end": "2027-01-31T17:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Union Market - Dock 5",
+      "city": "Washington",
+      "state": "DC",
+      "lat": 38.9042,
+      "lng": -77.0165,
+      "approx": true,
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "source_url": "https://littlefootmatcha.com/pages/find-us",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://littlefootmatcha.com/pages/find-us"
+      },
+      "description": "Littlefoot Matcha at Winter Clubhouse. 01.30.27 - 01.31.27 Washington dc winter clubhouse union market - dock 5 01.30 littlefoot x kyru 11-5pm 01.31 special menu 11-5pm",
+      "confidence": "unsure",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://littlefootmatcha.com/pages/find-us"
+      ],
+      "source_text": "01.30.27 - 01.31.27 Washington dc winter clubhouse union market - dock 5 01.30 littlefoot x kyru 11-5pm 01.31 special menu 11-5pm",
+      "hold": "the quoted line does not print 2027-01-31",
+      "notes": "pin at the city centre; held: the quoted line does not print 2027-01-31 (id 91dda21212b5)"
+    },
+    {
+      "brand": "Littlefoot Matcha",
+      "handle": "littlefootmatcha",
+      "title": "Littlefoot Matcha at Filo Cafe",
+      "start": "2027-02-13T11:00:00-05:00",
+      "end": "2027-02-13T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Filo Cafe",
+      "address": "4836 Boiling Brook Pkwy",
+      "city": "North Bethesda",
+      "state": "MD",
+      "lat": 39.046508,
+      "lng": -77.097352,
+      "approx": false,
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "source_url": "https://littlefootmatcha.com/pages/find-us",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://littlefootmatcha.com/pages/find-us"
+      },
+      "description": "Littlefoot Matcha at Filo Cafe. 02.13.27 north bethesda, md pop up @ filo cafe 11am - 2pm 4836 boiling brook pkwy, north bethesda, md",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://littlefootmatcha.com/pages/find-us"
+      ],
+      "source_text": "02.13.27 north bethesda, md pop up @ filo cafe 11am - 2pm 4836 boiling brook pkwy, north bethesda, md",
+      "hold": "the quoted line does not print 2027-02-13",
+      "notes": "held: the quoted line does not print 2027-02-13 (id 7a9880af3520)"
+    },
+    {
+      "brand": "Littlefoot Matcha",
+      "handle": "littlefootmatcha",
+      "title": "Littlefoot Matcha at Vintage Vintage Vintage",
+      "start": "2027-02-14T10:00:00-05:00",
+      "end": "2027-02-14T14:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "venue": "Vintage Vintage Vintage",
+      "address": "1348 4th St NE",
+      "city": "Washington",
+      "state": "DC",
+      "lat": 38.897164,
+      "lng": -77.000569,
+      "approx": false,
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "source_url": "https://littlefootmatcha.com/pages/find-us",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://littlefootmatcha.com/pages/find-us"
+      },
+      "description": "Littlefoot Matcha at Vintage Vintage Vintage. 02.14.27 Washington DC pop up @ vintage vintage vintage 10am - 2pm 1348 4th st ne washington, dc 20002",
+      "confidence": "confirmed",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://littlefootmatcha.com/pages/find-us"
+      ],
+      "source_text": "02.14.27 Washington DC pop up @ vintage vintage vintage 10am - 2pm 1348 4th st ne washington, dc 20002",
+      "hold": "the quoted line does not print 2027-02-14",
+      "notes": "held: the quoted line does not print 2027-02-14 (id afbcfaf2d383)"
+    },
+    {
       "brand": "Glimpse Matcha",
       "handle": "glimpsematchapopup",
       "title": "Glimpse Matcha pop-up",
@@ -148,6 +625,38 @@
       "source_text": "for the extension. thank you downtown_cleansafe downtownpdx for giving us this opportunity. huge shoutout to prosperportland for sponsoring this program. last but not least, thank you all for all the love 🥰💖💖 Glimpse Matcha 📍433 NW 10th Ave Portland OR 🗓️ Jan 14 to Feb 28 ⏰ 10 am to 6 pm",
       "hold": "one post spread over days it does not name (a date range)",
       "notes": "held: one post spread over days it does not name (a date range) (id 762042f1194e)"
+    },
+    {
+      "brand": "Littlefoot Matcha",
+      "handle": "littlefootmatcha",
+      "title": "Littlefoot Matcha at Trade Street Farmers Market",
+      "start": "2027-03-06T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "venue": "Trade Street Farmers Market",
+      "city": "Winston-Salem",
+      "state": "NC",
+      "lat": 36.1029,
+      "lng": -80.2608,
+      "approx": true,
+      "source_id": "littlefootmatcha",
+      "kind": "popup",
+      "source_url": "https://littlefootmatcha.com/pages/find-us",
+      "posts": {
+        "instagram": null,
+        "tiktok": null,
+        "other": "https://littlefootmatcha.com/pages/find-us"
+      },
+      "description": "Littlefoot Matcha at Trade Street Farmers Market. 03.06.27 winston salem, nc trade street farmers market",
+      "confidence": "unsure",
+      "extracted_by": "sweep",
+      "via": "sweep",
+      "evidence": [
+        "https://littlefootmatcha.com/pages/find-us"
+      ],
+      "source_text": "03.06.27 winston salem, nc trade street farmers market",
+      "hold": "the quoted line does not print 2027-03-06",
+      "notes": "pin at the city centre; held: the quoted line does not print 2027-03-06 (id 01429b5f3cbe)"
     }
   ]
 }

@@ -1,1 +1,1 @@
-mmBrandExtra({"v":1,"brand":"tenzo-matcha","upcoming":[{"id":"73f1771ea411","day":"Thursday, Dec 31","time":"9 PM–1 AM","place":"Gather, New York","url":"/e/73f1771ea411/","map":"/?event=73f1771ea411"}],"drinks":[],"price":{"min":0,"max":70,"text":"Free to $70"},"story":"Matcha brand; one dated giveaway pop-up seen."});
+mmBrandExtra({"v":1,"brand":"tenzo-matcha","upcoming":[],"drinks":[],"price":{"min":0,"max":23.25,"text":"Free to $23.25"},"story":"Matcha brand; one dated giveaway pop-up seen."});

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5844e83a373d@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Mori Matcha at Roommate Collective
+LOCATION:Roommate Collective\, 1023 Springdale Rd #6B\, Austin\, TX
+DESCRIPTION:Mori Matcha at Roommate Collective. valentines with roommate co
+ llective saturday\, february 13 roommate collective\, 1023 springdale rd \
+ , austin\, tx 78721\, usa\nMore: https://matchamap.app/e/5844e83a373d/
+URL:https://matchamap.app/e/5844e83a373d/
+GEO:30.267557;-97.694015
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

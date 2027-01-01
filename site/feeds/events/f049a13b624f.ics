@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f049a13b624f@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270110T150000Z
+DTEND:20270110T200000Z
+SUMMARY:Mori Matcha at Solidcore Domain
+LOCATION:Austin\, TX
+DESCRIPTION:Mori Matcha at Solidcore Domain. solidcore domain sunday\, janu
+ ary 10 9:00 am – 2:00 pm solidcore domain\nDetails not confirmed yet. Ch
+ eck the brand's post before you go.\nMore: https://matchamap.app/e/f049a13
+ b624f/
+URL:https://matchamap.app/e/f049a13b624f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

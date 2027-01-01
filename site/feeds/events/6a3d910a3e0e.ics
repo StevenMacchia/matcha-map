@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Balance Me Out pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:6a3d910a3e0e@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T054901Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Balance Me Out pop-up
+LOCATION:Sacramento\, CA
+DESCRIPTION:January is our anniversary month balancecoffeeshop\nMenu: choco
+ late\, coconut\, croissant\, strawberry\nDetails not confirmed yet. Check 
+ the brand's post before you go.\nMore: https://matchamap.app/e/6a3d910a3e0
+ e/
+URL:https://matchamap.app/e/6a3d910a3e0e/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

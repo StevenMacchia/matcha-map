@@ -892,6 +892,190 @@
     }
    ],
    "holes": []
+  },
+  {
+   "at": "2026-12-31 21:50 ET",
+   "file": "2027-01-01-corrections-apply.json",
+   "metros": [
+    "los-angeles"
+   ],
+   "checked": 0,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 6,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [],
+    "checked": [],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "Kettl",
+     "title": "Los Angeles: An Introduction to Matcha (class)",
+     "kind": "class",
+     "start": "2027-01-31T13:30:00-08:00",
+     "venue": "Kettl Hollywood Blvd",
+     "address": "4677 Hollywood Blvd",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "quote": "01/31 Sun 1:30pm, 4677 Hollywood Blvd, Los Angeles, CA 90027",
+     "validated_by": "sweep",
+     "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "id": "5682ae2d537e",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kettl",
+     "title": "Los Angeles: Deconstructing The Matcha Latte (class)",
+     "kind": "class",
+     "start": "2027-02-05T10:00:00-08:00",
+     "venue": "Kettl Hollywood Blvd",
+     "address": "4677 Hollywood Blvd",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
+     "quote": "02/05 Fri 10:00am, 4677 Hollywood Blvd, Los Angeles, CA 90027",
+     "validated_by": "sweep",
+     "validated_from": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
+     "id": "f39e8864379a",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kettl",
+     "title": "Los Angeles: An Introduction to Matcha (class)",
+     "kind": "class",
+     "start": "2027-02-06T10:00:00-08:00",
+     "venue": "Kettl Hollywood Blvd",
+     "address": "4677 Hollywood Blvd",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "quote": "02/06 Sat 10:00 am, 4677 Hollywood Blvd, Los Angeles, CA 90027",
+     "validated_by": "sweep",
+     "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "id": "ad1314d5cb0d",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kettl",
+     "title": "Los Angeles: Deconstructing The Matcha Latte (class)",
+     "kind": "class",
+     "start": "2027-02-11T10:00:00-08:00",
+     "venue": "Kettl Hollywood Blvd",
+     "address": "4677 Hollywood Blvd",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
+     "quote": "02/11 Thur 10:00am, 4677 Hollywood Blvd, Los Angeles, CA 90027",
+     "validated_by": "sweep",
+     "validated_from": "https://kettl.co/products/class-los-angeles-deconstructing-the-matcha-latte-a-guided-tasting-of-regions-and-profiles",
+     "id": "26609df12103",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kettl",
+     "title": "Los Angeles: An Introduction to Matcha (class)",
+     "kind": "class",
+     "start": "2027-02-13T13:30:00-08:00",
+     "venue": "Kettl Hollywood Blvd",
+     "address": "4677 Hollywood Blvd",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "quote": "02/13 1:30pm, 4677 Hollywood Blvd, Los Angeles, CA 90027",
+     "validated_by": "sweep",
+     "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "id": "666f93d41048",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    },
+    {
+     "brand": "Kettl",
+     "title": "Los Angeles: An Introduction to Matcha (class)",
+     "kind": "class",
+     "start": "2027-02-14T13:30:00-08:00",
+     "venue": "Kettl Hollywood Blvd",
+     "address": "4677 Hollywood Blvd",
+     "city": "Los Angeles",
+     "state": "CA",
+     "source_url": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "quote": "02/14 Sun 1:30pm, 4677 Hollywood Blvd, Los Angeles, CA 90027",
+     "validated_by": "sweep",
+     "validated_from": "https://kettl.co/products/class-los-angeles-an-introduction-to-matcha",
+     "id": "082e1d2e8f47",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": []
+  },
+  {
+   "at": "2026-12-31 22:20 ET",
+   "file": "2027-01-01-queue-apply.json",
+   "metros": [
+    "seattle"
+   ],
+   "checked": 0,
+   "newAccounts": 0,
+   "candidates": 0,
+   "written": 1,
+   "merged": 0,
+   "reproved": 0,
+   "unconfirmed": 0,
+   "rejected": 0,
+   "series": 0,
+   "unchanged": false,
+   "roster": {
+    "added": [],
+    "updated": [
+     "raleighdurhamfoodtrucks"
+    ],
+    "checked": [
+     "raleighdurhamfoodtrucks"
+    ],
+    "placeholders": []
+   },
+   "watchlist_candidates": [],
+   "events": [
+    {
+     "brand": "Thức Cafe",
+     "title": "Thức Cafe matcha pop-up at Macadons Cafe",
+     "kind": "popup",
+     "start": "2027-01-02T10:00:00-08:00",
+     "end": "2027-01-02T14:00:00-08:00",
+     "venue": "Macadons Cafe",
+     "city": "Renton",
+     "state": "WA",
+     "source_url": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-dec-953",
+     "quote": "RENTON — Thức Cafe is popping up with Vietnamese coffee and matcha, served until sold out. Sat 1/2, 10am-2pm at Macadons Cafe.",
+     "validated_by": "sweep",
+     "validated_from": "https://letitsimmernewsletter.substack.com/p/this-week-in-seattle-pop-ups-dec-953",
+     "id": "4d0ab90ac192",
+     "hold": null,
+     "result": "written",
+     "changed": true
+    }
+   ],
+   "holes": []
   }
  ]
 }

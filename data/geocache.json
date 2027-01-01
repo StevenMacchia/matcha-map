@@ -344,6 +344,15 @@
     "lng": -115.318651,
     "source": "nominatim"
   },
+  "1023 springdale rd 6b austin tx": {
+    "miss": true,
+    "at": 1798804100512
+  },
+  "1023 springdale rd austin tx": {
+    "lat": 30.267557,
+    "lng": -97.694015,
+    "source": "nominatim"
+  },
   "1023 springdale rd building 6d austin tx": {
     "miss": true,
     "at": 1797742494330
@@ -602,6 +611,10 @@
   "1100 north meridian ave puyallup wa 98371": {
     "miss": true,
     "at": 1795486121500
+  },
+  "11000 middle fiskville rd bldg b austin tx": {
+    "miss": true,
+    "at": 1798804108745
   },
   "1101 e adams st brownsville tx 78520": {
     "lat": 25.902948,
@@ -1544,6 +1557,11 @@
   "1325 quincy st minneapolis mn": {
     "lat": 45.001502,
     "lng": -93.250569,
+    "source": "nominatim"
+  },
+  "1325 s congress ave austin tx": {
+    "lat": 30.250222,
+    "lng": -97.749173,
     "source": "nominatim"
   },
   "133-33 39th ave flushing ny 11354": {
@@ -3531,6 +3549,11 @@
     "lng": -94.586258,
     "source": "nominatim"
   },
+  "211 n robinson ave oklahoma city ok 73102": {
+    "lat": 35.469325,
+    "lng": -97.516813,
+    "source": "nominatim"
+  },
   "211 sutter st san francisco ca 94108": {
     "lat": 37.789617,
     "lng": -122.404268,
@@ -4631,6 +4654,11 @@
     "lng": -157.831025,
     "source": "nominatim"
   },
+  "2602 e cesar chavez st austin tx": {
+    "lat": 30.254095,
+    "lng": -97.714996,
+    "source": "nominatim"
+  },
   "2604 hillsborough st raleigh nc 27607": {
     "lat": 35.788531,
     "lng": -78.670119,
@@ -5034,6 +5062,11 @@
     "lng": -118.296296,
     "source": "nominatim"
   },
+  "2850 se 82nd ave portland or": {
+    "lat": 45.501585,
+    "lng": -122.576915,
+    "source": "nominatim"
+  },
   "2855 creek blvd ste 9254 santa clara ca 95050": {
     "miss": true,
     "at": 1795479848209
@@ -5102,6 +5135,11 @@
   "290 way mont ct": {
     "miss": true,
     "at": 1798759128189
+  },
+  "2903 old buncombe rd greenville sc": {
+    "lat": 34.880814,
+    "lng": -82.417205,
+    "source": "nominatim"
   },
   "2905 district ave fairfax va": {
     "lat": 38.873835,
@@ -5766,6 +5804,15 @@
   "3304 w esplanade ave n suite b7 metairie la 70002": {
     "miss": true,
     "at": 1795529230216
+  },
+  "3310 dallas pkwy plano tx 75093": {
+    "lat": 33.033674,
+    "lng": -96.829752,
+    "source": "nominatim"
+  },
+  "3310 dallas pkwy suite 121 plano tx 75093": {
+    "miss": true,
+    "at": 1798790123846
   },
   "3311 fm 518 rd e league city tx 77573": {
     "miss": true,
@@ -8352,6 +8399,11 @@
     "lng": -122.407355,
     "source": "nominatim"
   },
+  "613 w 29th st austin tx": {
+    "lat": 30.295409,
+    "lng": -97.74363,
+    "source": "nominatim"
+  },
   "6151 h st sacramento ca": {
     "lat": 38.569003,
     "lng": -121.426618,
@@ -8983,6 +9035,11 @@
   "709 a rivergate pkwy goodlettsville tn": {
     "lat": 36.306205,
     "lng": -86.703372,
+    "source": "nominatim"
+  },
+  "709 w 14th st austin tx": {
+    "lat": 30.277857,
+    "lng": -97.747269,
     "source": "nominatim"
   },
   "710 13th st san diego ca": {
@@ -10277,6 +10334,11 @@
     "lng": -95.466775,
     "source": "nominatim"
   },
+  "96 red river st austin tx": {
+    "lat": 30.260978,
+    "lng": -97.739435,
+    "source": "nominatim"
+  },
   "960 w 5th ave columbus oh": {
     "lat": 39.988259,
     "lng": -83.032173,
@@ -10867,6 +10929,11 @@
   "castro valley ca": {
     "lat": 37.713606,
     "lng": -122.071566,
+    "source": "nominatim"
+  },
+  "catonsville md": {
+    "lat": 39.260992,
+    "lng": -76.745548,
     "source": "nominatim"
   },
   "central park orlando fl": {
@@ -12644,12 +12711,13 @@
     "source": "nominatim-venue"
   },
   "venue: boba bliss castro valley ca": {
-    "miss": true,
-    "at": 1798149218171
+    "lat": 37.401467,
+    "lng": -122.113096,
+    "source": "nominatim-venue"
   },
   "venue: boba bliss castro valley castro valley ca": {
     "miss": true,
-    "at": 1798149217023
+    "at": 1798790120459
   },
   "venue: body alive aurora aurora il": {
     "miss": true,
@@ -13806,6 +13874,10 @@
     "miss": true,
     "at": 1796766721713
   },
+  "venue: macadons cafe renton wa": {
+    "miss": true,
+    "at": 1798773657023
+  },
   "venue: macadons cafe seattle wa": {
     "miss": true,
     "at": 1798742039849
@@ -14141,7 +14213,7 @@
   },
   "venue: old town tustin farmers": {
     "miss": true,
-    "at": 1798149219105
+    "at": 1798790122732
   },
   "venue: oldies new york ny": {
     "lat": 40.656021,
@@ -14637,6 +14709,10 @@
     "lng": -122.292884,
     "source": "nominatim-venue"
   },
+  "venue: solidcore domain austin tx": {
+    "miss": true,
+    "at": 1798804095803
+  },
   "venue: solidcore the woodlands the woodlands tx": {
     "miss": true,
     "at": 1796430193855
@@ -15098,6 +15174,10 @@
     "miss": true,
     "at": 1797825254868
   },
+  "venue: trade street farmers market winston-salem nc": {
+    "miss": true,
+    "at": 1798804107723
+  },
   "venue: tresse washington dc": {
     "miss": true,
     "at": 1795400356722
@@ -15148,6 +15228,10 @@
   "venue: uncertified caf newport news va": {
     "miss": true,
     "at": 1796500586699
+  },
+  "venue: union market - dock 5 washington dc": {
+    "miss": true,
+    "at": 1798804105805
   },
   "venue: union market tiny basket washington dc": {
     "miss": true,

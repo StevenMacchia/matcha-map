@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:57c9663eaf18@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270131T160000Z
+DTEND:20270131T200000Z
+SUMMARY:Mori Matcha at Alienated Majesty Books
+LOCATION:Alienated Majesty Books\, 613 W 29th St\, Austin\, TX
+DESCRIPTION:Mori Matcha at Alienated Majesty Books. alienated majesty books
+  sunday\, january 31 10:00 am – 2:00 pm alienated majesty books\, 613 w 
+ 29th st\, austin\, tx 78705\, usa\nMore: https://matchamap.app/e/57c9663ea
+ f18/
+URL:https://matchamap.app/e/57c9663eaf18/
+GEO:30.295409;-97.743630
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

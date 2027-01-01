@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stir Coffee & Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0e8294071b38@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270102T140000Z
+DTEND:20270102T180000Z
+SUMMARY:Stir Coffee & Matcha Bar at Austin Pickle Ranch
+LOCATION:Austin\, TX
+DESCRIPTION:Stir Coffee & Matcha Bar at Austin Pickle Ranch. Austin Pickle 
+ Ranch\, The Domain · Sat\, Jan 2 · 8 AM–12 PM\nDetails not confirmed y
+ et. Check the brand's post before you go.\nMore: https://matchamap.app/e/0
+ e8294071b38/
+URL:https://matchamap.app/e/0e8294071b38/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

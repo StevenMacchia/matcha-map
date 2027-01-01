@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mori Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c90d8ccd17ee@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T114813Z
+DTSTART:20270128T230000Z
+DTEND:20270129T030000Z
+SUMMARY:Mori Matcha at All Good Things Studio
+LOCATION:All Good Things Studio\, 2602 E Cesar Chavez St\, Austin\, TX
+DESCRIPTION:Mori Matcha at All Good Things Studio. spoiled vintage market -
+  we’re back!! thursday\, january 28 5:00 pm – 9:00 pm all good things 
+ studio\, 2602 e cesar chavez st\, austin\, tx 78702\, usa\nMore: https://m
+ atchamap.app/e/c90d8ccd17ee/
+URL:https://matchamap.app/e/c90d8ccd17ee/
+GEO:30.254095;-97.714996
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

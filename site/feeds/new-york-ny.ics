@@ -7,26 +7,9 @@ X-WR-CALNAME:Matcha Map: New York\, NY
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:73f1771ea411@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
-LAST-MODIFIED:20261231T233506Z
-DTSTART:20270101T020000Z
-DTEND:20270101T060000Z
-SUMMARY:Let’s Gather & Play: NYE Edition
-LOCATION:Gather\, 54 Orchard Street\, New York\, NY
-DESCRIPTION:The New Year’s Eve edition of Let’s Gather & Play rings in 
- 2027 at Gather with an evening of food\, wine\, and celebration.\nPrice: $
- 70\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/73f1771ea
- 411/
-URL:https://matchamap.app/e/73f1771ea411/
-GEO:40.716597;-73.990766
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:08562dc64139@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
-LAST-MODIFIED:20270101T021448Z
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T104902Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Matcha House pop-up
@@ -40,7 +23,7 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:4ab4da6f6b66@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
+DTSTAMP:20270101T114813Z
 LAST-MODIFIED:20261228T114513Z
 DTSTART:20270103T150000Z
 DTEND:20270103T160000Z
@@ -54,58 +37,44 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:6e2f672c3b7e@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
-LAST-MODIFIED:20261231T233506Z
-DTSTART:20270103T230000Z
-DTEND:20270104T020000Z
-SUMMARY:Vinyl Night at The Mouth
-LOCATION:The Mouth\, 20 Marcy Avenue\, Brooklyn\, NY
-DESCRIPTION:Vinyl Night brings record listening to The Mouth\, the restaura
- nt beside Brooklyn Art Haus.\nPrice: free\nMore: https://matchamap.app/e/6
- e2f672c3b7e/
-URL:https://matchamap.app/e/6e2f672c3b7e/
-GEO:40.713439;-73.955003
-STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
 UID:41d297c9d9c0@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
-LAST-MODIFIED:20261231T214902Z
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T104902Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Velto Pickleball Club pop-up
-LOCATION:New York\, NY
+LOCATION:Velto Pickleball Club\, 160 Van Brunt St\, Brooklyn\, NY
 DESCRIPTION:Season 4 of Matcha & Matches brings a women's pickleball league
   session to Velto Pickleball Club on Sunday\, January 10\, 2027. Matcha dr
  inks feature as part of the gathering.\nMenu: as part of the gathering\nDe
  tails not confirmed yet. Check the brand's post before you go.\nMore: http
  s://matchamap.app/e/41d297c9d9c0/
 URL:https://matchamap.app/e/41d297c9d9c0/
+GEO:40.683186;-74.006305
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:0bfff6f63999@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
-LAST-MODIFIED:20261231T214902Z
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T104902Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Velto Pickleball Club pop-up
-LOCATION:New York\, NY
+LOCATION:Velto Pickleball Club\, 160 Van Brunt St\, Brooklyn\, NY
 DESCRIPTION:Season 4 of Matcha & Matches brings a women's pickleball league
   session to Velto Pickleball Club on Thursday\, January 14\, 2027. Matcha 
  drinks feature as part of the gathering.\nMenu: as part of the gathering\n
  Details not confirmed yet. Check the brand's post before you go.\nMore: ht
  tps://matchamap.app/e/0bfff6f63999/
 URL:https://matchamap.app/e/0bfff6f63999/
+GEO:40.683186;-74.006305
 STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:213e521b2d42@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
+DTSTAMP:20270101T114813Z
 LAST-MODIFIED:20261231T231912Z
 DTSTART:20270131T180000Z
 DTEND:20270201T000000Z
@@ -116,21 +85,6 @@ DESCRIPTION:New York Pop-Up Market | Matcha\, Local Makers & Unique Gifts.\
 URL:https://matchamap.app/e/213e521b2d42/
 GEO:40.750452;-74.003391
 STATUS:CONFIRMED
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:f26b2e17bd56@matchamap-cu7.pages.dev
-DTSTAMP:20270101T021448Z
-LAST-MODIFIED:20261211T181249Z
-DTSTART;VALUE=DATE:20270523
-DTEND;VALUE=DATE:20270524
-SUMMARY:Matcha Cart Pop Up in NYC with at Wild Orchard
-LOCATION:New York\, NY
-DESCRIPTION:Listed on the Wild Orchard vendor page.\nDetails not confirmed 
- yet. Check the brand's post before you go.\nMore: https://matchamap.app/e/
- f26b2e17bd56/
-URL:https://matchamap.app/e/f26b2e17bd56/
-STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

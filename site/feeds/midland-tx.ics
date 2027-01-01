@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Midland\, TX
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cdcb87e01932@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T094901Z
+DTSTART:20270214T160000Z
+DTEND:20270214T220000Z
+SUMMARY:Torontofoodies matcha pop-up
+LOCATION:Midland\, TX
+DESCRIPTION:Do you want to go grab matcha?\nMenu: pastry\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/cdcb87e01932/
+URL:https://matchamap.app/e/cdcb87e01932/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

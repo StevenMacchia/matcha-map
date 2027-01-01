@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MATCH | A pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:fd96fac64cab@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T021448Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Opening Class at SPACE ON GRACE
+LOCATION:Chicago\, IL
+DESCRIPTION:MATCH-A and SPACE ON GRACE present an Opening Class on January 
+ 1 as a collaboration between the two. Spots are limited and can be reserve
+ d.\nDetails not confirmed yet. Check the brand's post before you go.\nMore
+ : https://matchamap.app/e/fd96fac64cab/
+URL:https://matchamap.app/e/fd96fac64cab/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

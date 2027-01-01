@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:SESAME MATCHA pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a07c6f3b2c64@matchamap-cu7.pages.dev
+DTSTAMP:20270101T114813Z
+LAST-MODIFIED:20270101T074902Z
+DTSTART:20270101T160000Z
+DTEND:20270101T190000Z
+SUMMARY:SESAME MATCHA pop-up at charm.city.links
+LOCATION:Catonsville\, MD
+DESCRIPTION:New year\, amazing matcha and new jewels YOU’RE INVITED!!\nMe
+ nu: latte\nDetails not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/a07c6f3b2c64/
+URL:https://matchamap.app/e/a07c6f3b2c64/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
