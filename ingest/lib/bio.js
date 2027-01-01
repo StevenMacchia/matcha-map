@@ -12,6 +12,7 @@ import { findDates, findTime, parseAddress, refDate } from "./extract.js";
 import { tzFor } from "./tz.js";
 import { isValidated } from "./validate.js";
 import { homeFromText, usPlace } from "./hashtags.js";
+import { findCity } from "./cities.js";
 
 export const BIO_AHEAD_DAYS = 75;
 export const BIO_MEDIA = "PROFILE";
@@ -64,6 +65,16 @@ export function bioPlace(text, own = []) {
   return { venue: t };
 }
 
+// The state of a town a bio pins with no state: the brand's own, unless the name is a bigger city just over the line. HerCafe is in Overland Park,
+// KS, and its "📍Kansas City" stop is in Missouri (2026-12-31).
+const OVER_LINE_KM = 60;
+function townState(town, home) {
+  const c = findCity(town), h = findCity(home.city, home.state);
+  if (!c || !h || c.state === home.state) return home.state;
+  const km = Math.hypot((c.lat - h.lat) * 111, (c.lng - h.lng) * 111 * Math.cos((h.lat * Math.PI) / 180));
+  return km <= OVER_LINE_KM ? c.state : home.state;
+}
+
 // cityOf(handle) -> {city, state} | null: where the venue's own account is, when the watch list or the hosts know it.
 export function bioItems(acc, { now = new Date(), cityOf = () => null, brand = null } = {}) {
   const bio = String(acc?.bio || "");
@@ -96,7 +107,7 @@ export function bioItems(acc, { now = new Date(), cityOf = () => null, brand = n
       if (!place && !street?.address) return;
       // "NEXT: JAN 1st @charm.city.links" / "📍Catonsville 11am-2pm": the pinned line under the date names the town.
       const town = home && k === dates.length - 1 && raws[i + 1] && !explicit(lines[i + 1]).length ? /^\s*📍\s*([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\s*(?:$|[|,]?\s*\d)/u.exec(raws[i + 1])?.[1] : null;
-      const at = (place?.handle && cityOf(place.handle)) || (town ? { city: town, state: home.state } : home);
+      const at = (place?.handle && cityOf(place.handle)) || (town ? { city: town, state: townState(town, home) } : home);
       if (!at?.city || !at.state) return;
       const name = brand || acc.name || acc.handle, where = place ? place.venue.replace(/^@/, "") : street.address;
       out.push({

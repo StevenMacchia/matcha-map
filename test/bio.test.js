@@ -90,3 +90,9 @@ test("a dropped brand whose profile says matcha and pop-ups comes back once and 
   assert.equal(a.status, "quiet");
   a.status = "dropped"; assert.deepEqual(reviveDropped([a], T), []);
 });
+test("a town pinned with no state is over the line when the bigger city of that name is next door", async () => {
+  const one = async (home, bio) => { const [c] = await read(acc("hercafekc", bio, { name: "HerCafe", ...home })); return `${c.city}, ${c.state} ${c.start}`; };
+  const bio = "Home of The First Matcha Cart\n1/3: 10am-12pm @shopblackbirdcollection \n📍Kansas City";
+  assert.equal(await one({ city: "Overland Park", state: "KS" }, bio), "Kansas City, MO 2027-01-03T10:00:00-06:00");
+  assert.equal(await one({ city: "Baltimore", state: "MD" }, bio.replace("Kansas City", "Columbus")), "Columbus, MD 2027-01-03T10:00:00-05:00"); // far away: the brand's own state
+});
