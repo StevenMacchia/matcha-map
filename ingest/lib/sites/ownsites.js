@@ -229,11 +229,21 @@ export function withMapPlace(text, maps) {
   return text;
 }
 
+// "01.09.27" on a US brand's page is January 9, 2027 (Littlefoot Matcha's pop-up list, 2027-01-01: six dates, none read). Written with
+// slashes the date readers know it. Month first, so US pages only; never part of a longer number, a path or a version ("v1.2.26").
+export const slashDates = (s) => String(s || "").replace(/(?<![\w./-])(0?[1-9]|1[0-2])\.(0?[1-9]|[12]\d|3[01])\.(?:20)?(2\d)(?![\w/]|\.\d)/g, "$1/$2/20$3");
+
+// A "find us" page is mostly shop hours, so it is read as an events page only under a pop-up heading of its own ("pop ups & events").
+const FIND_PATH = /\/(?:find-?us|where-?to-?find(?:-?us)?|locations?|visit(?:-?us)?)\/?$/i;
+const POPUP_HEADING = /^(?:our |upcoming |next )?(?:pop[\s-]?ups?|events?)(?:\s*(?:&|and|\+|\/)\s*(?:pop[\s-]?ups?|events?|markets?))?(?: schedule| dates)?\s*:?$/i;
+export const listsPopups = (pageUrl, lines) => { try { return FIND_PATH.test(new URL(pageUrl).pathname) && lines.some((l) => POPUP_HEADING.test(l.trim()) && lines.filter((x) => x === l).length === 1); } catch { return false; } };
+
 // One page -> RawItems for a source. now is the reference day for year-less dates. opts.series: data/series.json rows (recurrence lines
 // become series leads in opts.leads, when given). A page whose address says events, pop-ups, schedule or calendar is read line by line
 // when it has no events heading of its own (a list, a table or cards on a dedicated page; the Shopify page body has no heading).
 export function readOwnPage(html, source, pageUrl, now = new Date(), opts = {}) {
   const cc = normCountry(source.home_country) || "US"; // a source abroad reads its dates on its own clock (international lane, rung 4)
+  if (cc === "US") html = slashDates(html);
   const tz = (cc !== "US" && sourceTz(source, cc)) || tzFor({ city: source.home_city, state: source.home_state }) || "America/New_York";
   const ref = refDate(now, tz);
   const items = [], seen = new Set(), maps = mapLinks(html);
@@ -258,7 +268,7 @@ export function readOwnPage(html, source, pageUrl, now = new Date(), opts = {}) 
       items.push({ source_url: pageUrl, text, maxAheadDays: 60, handle: source.instagram || null, source_hint: source, ...(cc !== "US" ? { hints: { country: cc } } : {}) });
     });
   }
-  if (!items.length && isEventsPath(pageUrl)) {
+  if (!items.length && (isEventsPath(pageUrl) || listsPopups(pageUrl, lines))) {
     for (const it of readEventsPage(html, source, pageUrl, now)) {
       const text = withMapPlace(it.text, maps);
       if (seen.has(text) || (needsMatchaFilter(source) && !hasMatcha(text, source.brand))) continue;

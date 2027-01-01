@@ -130,4 +130,8 @@ import * as beacons from "./beacons.js";
 import * as ownsites from "./ownsites.js";
 SITES.push(beacons, ownsites);
 NAMES.push(beacons.name, ownsites.name);
+// 2027-01-01: a pop-up listing by city whose matcha pages held a weekend the map had missed.
+import * as popabout from "./popabout.js";
+SITES.push(popabout);
+NAMES.push(popabout.name);
 export const REVIEW_ONLY = new Set(["reddit", "mastodon", "gnews", "yelpevents", "roundups", "ownsites", "beacons"]);
