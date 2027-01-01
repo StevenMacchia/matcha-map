@@ -12,10 +12,11 @@ import { findCity } from "./cities.js";
 import { mergeDuplicateEvents } from "./dedupe.js";
 import { normCountry, countryOf } from "./country.js";
 import { STATES as US_STATES, zonedIso } from "./tz.js";
-import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents } from "./validate.js";
+import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents, descriptionDates } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
 import { readerOf, markValidated, MENTION } from "./validated.js";
 import { popupSignal } from "./popup-signal.js";
+import { notAPopupDate } from "./date-says.js";
 
 const CONF = ["unsure", "likely", "confirmed"];
 const DAY = 86400000;
@@ -190,6 +191,10 @@ export function keepEvent(e, { sourceIds = null } = {}) {
     const from = postTimeOf(e.source_url) || e.first_seen;
     if (from && Date.parse(e.start) - Date.parse(from) > 150 * 86400000) return false;
   }
+  // Shop hours, a winner drawn, tickets on sale, a restock, a job ad, or a pop-up the post itself cancels (ingest/lib/date-says.js, 2026-12-31).
+  if (notAPopupDate(e, e.validated_quote || (e.source_text ? descriptionDates(e) : null))) return false;
+  // Kettl's "Class | Los Angeles" pages, read a second time as New York: the Los Angeles calendar already lists them at 4677 Hollywood Blvd.
+  if (/\/class-los-angeles-/i.test(String(e.source_url || "")) && e.state !== "CA") return false;
   if (!keepMatoEvent(e)) return false;
   // Site and web finds (pseudo sources) must name matcha as the point: hotel, craft-class and generic listings go (ingest/lib/quality.js).
   if (isPseudoId(e.source_id) && !judge(e).keep) return false;
@@ -362,9 +367,15 @@ export function applyCityOverrides(events, overridesPath = "data/overrides.json"
   let renamed = 0;
   const out = events.map((e) => {
     const ov = o[e.id];
-    if (!ov || typeof ov.city !== "string" || !ov.city || (e.city === ov.city && (!ov.state || e.state === ov.state))) return e;
+    if (!ov || typeof ov.city !== "string" || !ov.city) return e;
+    const m = { ...e, city: ov.city, state: ov.state || e.state };
+    // A street and a point given by hand go with the city (2026-12-31: HerCafe's row took Missouri but kept its pin 2.6 miles off).
+    if (typeof ov.address === "string" && ov.address) m.address = ov.address;
+    if (typeof ov.venue === "string" && ov.venue) m.venue = ov.venue;
+    if (Number.isFinite(ov.lat) && Number.isFinite(ov.lng)) Object.assign(m, { lat: ov.lat, lng: ov.lng, geocode_source: "manual", approx: false });
+    if (["city", "state", "address", "venue", "lat", "lng", "approx"].every((k) => m[k] === e[k])) return e;
     renamed++;
-    return { ...e, city: ov.city, state: ov.state || e.state };
+    return m;
   });
   return { events: out, renamed };
 }
