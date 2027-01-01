@@ -1,7 +1,7 @@
 // Quality rules for noisy event-site and web finds: a listing whose title is a hotel or a generic place is not a matcha pop-up
 // unless the title itself names matcha as the point. Rules are data (NOISE below, one entry per pattern) plus one check
 // (matchaSignal). judge(e) -> {keep, reason, kind}: kind CLASS_KIND ("class") for a ticketed class, workshop, tasting, fitness
-// session or social event with matcha in it (data/KINDS.md, "The event kind class": shown only on its own day, with a ticket
+// session or social event with matcha in it (data/KINDS.md, "The event kind class": on the map once found, on pages its own day; a ticket
 // marker; Steven, 2026-12-02).
 import fs from "node:fs";
 import { hasMatcha } from "../adapters/mato.js";
