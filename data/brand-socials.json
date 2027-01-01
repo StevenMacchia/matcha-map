@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2027-01-01T10:49:02.020Z",
+ "updated": "2027-01-01T12:49:01.944Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -709,7 +709,7 @@
     "website": {
      "value": "https://www.bakedon8th.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -997,7 +997,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/bkarthaus",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -1115,7 +1115,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/blueroosterart",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -3121,7 +3121,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/dallashotspots",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -4599,7 +4599,7 @@
     "website": {
      "value": "https://girlnextdoorflea.com",
      "from": "graph:bio",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "girlnextdoorflea",
@@ -4704,7 +4704,7 @@
     "website": {
      "value": "http://drinkgishiki.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "drinkgishiki",
@@ -6913,7 +6913,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/cloverandmaven",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "cloverandmaven",
@@ -7541,7 +7541,7 @@
     "website": {
      "value": "https://clyx.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "girlsgoexplorenyc",
@@ -7590,7 +7590,7 @@
     "website": {
      "value": "http://glasswingshop.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "glasswingshop",
@@ -7783,12 +7783,12 @@
     "instagram": {
      "value": "harumatcha.nc",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "website": {
      "value": "https://canva.link",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -7925,7 +7925,7 @@
     "website": {
      "value": "http://heartinseoulseattle.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -8220,12 +8220,12 @@
     "instagram": {
      "value": "ilovematchafest",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "website": {
      "value": "http://ilovematchafest.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -9976,12 +9976,12 @@
     "instagram": {
      "value": "matcheebar",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "website": {
      "value": "http://matcheebar.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -10311,6 +10311,56 @@
     "https://ma.to/venue/mitchie_matcha": {
      "status": 200,
      "checked": "2026-12-07"
+    }
+   }
+  },
+  {
+   "id": "ig:morimatcha_",
+   "brand": "mori matcha bar",
+   "source_id": null,
+   "city": "Austin",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "morimatcha_",
+     "from": "graph:username",
+     "checked": "2027-01-01"
+    },
+    "website": {
+     "value": "http://morimatchabar.com",
+     "from": "graph:website",
+     "checked": "2027-01-01"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/morimatcha_": {
+     "status": 404,
+     "checked": "2027-01-01"
+    },
+    "http://morimatchabar.com": {
+     "status": 200,
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "http://morimatchabar.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "http://morimatchabar.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://ma.to/venue/morimatcha_ 404"
+     ]
     }
    }
   },
@@ -11038,6 +11088,56 @@
     "https://linktr.ee/pnj_bakery": {
      "status": "robots",
      "checked": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "ig:pinkcrescentcafe",
+   "brand": "Pink Crescent",
+   "source_id": null,
+   "city": "Austin",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "pinkcrescentcafe",
+     "from": "graph:username",
+     "checked": "2027-01-01"
+    },
+    "website": {
+     "value": "https://pinkcrescent.com",
+     "from": "graph:website",
+     "checked": "2027-01-01"
+    }
+   },
+   "read": {
+    "https://ma.to/venue/pinkcrescentcafe": {
+     "status": 404,
+     "checked": "2027-01-01"
+    },
+    "https://pinkcrescent.com": {
+     "status": 200,
+     "checked": "2027-01-01"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://pinkcrescent.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://pinkcrescent.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-01",
+     "where": [
+      "https://ma.to/venue/pinkcrescentcafe 404"
+     ]
     }
    }
   },
@@ -11951,12 +12051,12 @@
     "instagram": {
      "value": "shibam.philly",
      "from": "graph:username",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "website": {
      "value": "http://shibamcoffee.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -12857,7 +12957,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/unapologeticallyplussizemarket",
      "from": "graph:website",
-     "checked": "2026-12-29"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "unapologeticallyplussizemarket",
@@ -14508,7 +14608,7 @@
     "website": {
      "value": "http://www.kittycohens.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "kittycohens",
@@ -15255,7 +15355,7 @@
     "website": {
      "value": "https://llsc.club",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "tiktok": {
      "value": "littlelions_socialclub",
@@ -15528,7 +15628,7 @@
     "website": {
      "value": "http://www.lovesclubnewyork.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "lovesclubnyc",
@@ -18473,7 +18573,7 @@
     "website": {
      "value": "https://www.odo.nyc",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "odo.nyc",
@@ -18854,7 +18954,7 @@
     "website": {
      "value": "http://plantd.space",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "plantdsf",
@@ -19084,7 +19184,7 @@
     "website": {
      "value": "http://www.potteryforthepeopleoc.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "mato": {
      "value": "potteryforthepeopleoc",
@@ -19519,7 +19619,7 @@
     "website": {
      "value": "https://www.roundtwodallas.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     },
     "tiktok": {
      "value": "round.two.dallas",
@@ -20175,7 +20275,7 @@
     "website": {
      "value": "http://shoplavecina.com",
      "from": "graph:website",
-     "checked": "2026-12-31"
+     "checked": "2027-01-01"
     }
    },
    "misses": {
@@ -22936,5 +23036,5 @@
    }
   }
  ],
- "read_at": "2027-01-01T07:49:02.031Z"
+ "read_at": "2027-01-01T12:49:01.944Z"
 }

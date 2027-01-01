@@ -66,3 +66,6 @@ One line per `node ingest/roster.js --apply` run (docs/ROSTER.md).
 - 2026-12-31 21:50 ET: los-angeles; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 6 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
 - 2026-12-31 22:20 ET: seattle; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 1 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
 - 2027-01-01 06:48 ET: triangle, austin, portland, phoenix, charlotte, baltimore; 63 accounts checked, 7 new accounts, 10 new watch-list candidates, events 17 written, 0 merged, 0 reproved, 7 unconfirmed, 1 rejected
+- 2027-01-01 07:36 ET: seattle, dallas, los-angeles, san-diego, atlanta, houston; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 11 written, 1 merged, 0 reproved, 0 unconfirmed, 0 rejected
+- 2027-01-01 07:55 ET: no metro named; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 0 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
+- 2027-01-01 08:18 ET: triangle, jacksonville, long beach, milwaukee, st-louis, san-antonio; 43 accounts checked, 8 new accounts, 9 new watch-list candidates, events 2 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected

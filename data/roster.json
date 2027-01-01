@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2027-01-01T11:48:13.779Z",
+ "updated": "2027-01-01T13:18:56.324Z",
  "accounts": [
   {
    "handle": "_b",
@@ -849,21 +849,33 @@
      "url": "https://www.1hotels.com/austin/do/events",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/1hotelaustin",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Hosts Mori Matcha on Mondays, per Mori's own schedule.",
    "lat": 30.2986,
    "lng": -97.7541,
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://www.1hotels.com/austin/do/events: \"Follow us on Instagram @1hotelaustin\""
+   "checked_note": "sweep --apply: quoted proof on https://www.1hotels.com/austin/do/events: \"Follow us on Instagram @1hotelaustin\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "2214matchabar",
@@ -1668,7 +1680,7 @@
    "found_from": "https://www.5stmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -5362,8 +5374,8 @@
    "kind": "brand",
    "platform": "instagram",
    "metro": "unknown",
-   "city": null,
-   "state": null,
+   "city": "Jacksonville",
+   "state": "FL",
    "how_found": "hashtag",
    "found_on": "2026-11-24",
    "found_from": "https://www.instagram.com/p/DXCcsHmlWHJ/",
@@ -5386,10 +5398,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
-   "notes": "",
-   "watch_status": "candidate"
+   "notes": "sweep 2027-01-01: Jacksonville per its founder's VoyageJacksonville interview. Pops up at Kissing Tulips, Josephine and Bar Citra; dates on Instagram only.",
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.anabacafe.com/: \"anaba is a traveling café bringing japanese single-cultivar matcha, coffee, and thoughtful hospitality to gatherings, brands, and spaces we love.\""
   },
   {
    "handle": "anaheim_public_library",
@@ -5807,6 +5822,11 @@
      "last_checked": "2026-12-31T01:49:02.376Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://anhsbreadtherapy.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -5815,10 +5835,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://anhsbreadtherapy.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "animecafe",
@@ -6000,6 +6023,11 @@
      "last_checked": "2026-12-28T16:49:02.010Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://annkellokahawa.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -6008,12 +6036,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "candidate",
    "lat": 29.7857,
-   "lng": -95.3888
+   "lng": -95.3888,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://annkellokahawa.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "anothersideofmeblog",
@@ -7010,7 +7041,7 @@
    "found_from": "https://www.argentaartsdistrict.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T07:49:02.703Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -8850,7 +8881,7 @@
    "found_from": "https://atthegateway.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -9250,7 +9281,7 @@
    "found_from": "https://auroradowntown.org/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -9720,7 +9751,7 @@
    "found_from": "https://www.avondalebrewing.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -10595,7 +10626,7 @@
    "found_from": "ma.to/nashville",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -11195,7 +11226,7 @@
    "found_from": "https://banksfoodhall.com/our-events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -15498,7 +15529,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -15862,6 +15893,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://blackcoffeefw.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -15870,10 +15906,13 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://blackcoffeefw.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "blackelephantcoffeela",
@@ -16934,7 +16973,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -18944,7 +18983,7 @@
    "found_from": "https://www.braidedriverbrewing.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -24044,21 +24083,33 @@
      "url": "https://www.cafenoury.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/cafenoury",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Its site links the account. No public dates printed.",
    "lat": 39.3,
    "lng": -76.6105,
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://www.cafenoury.com/: \"Mobile Coffee and Matcha Cart Catering serving MD, DC, VA and PA\""
+   "checked_note": "sweep --apply: quoted proof on https://www.cafenoury.com/: \"Mobile Coffee and Matcha Cart Catering serving MD, DC, VA and PA\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "cafeoliviatx",
@@ -25868,7 +25919,7 @@
    "found_from": "https://www.capecoralfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -27516,6 +27567,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://ceremonybrand.co/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -27526,12 +27582,15 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "unreadable",
    "lat": 36.1718,
-   "lng": -86.785
+   "lng": -86.785,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://ceremonybrand.co/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "ceremonymatcha",
@@ -27788,6 +27847,11 @@
      "last_checked": "2026-12-30T22:49:03.283Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://chachacup.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -27796,10 +27860,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://chachacup.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "chachamatcha",
@@ -28850,7 +28917,7 @@
    "found_from": "https://www.chattanoogamarket.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -28973,6 +29040,36 @@
    ],
    "notes": "",
    "watch_status": "candidate"
+  },
+  {
+   "handle": "che.de.cafe",
+   "name": "CHE de CAFE",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "triangle",
+   "city": "Wendell",
+   "state": "NC",
+   "how_found": "own site",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.che-de-cafe.com/",
+   "channels": {
+    "ownsite": {
+     "url": "https://www.che-de-cafe.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Bookable coffee and matcha cart; its site links the account and prints no public dates.",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.che-de-cafe.com/: \"CHE de CAFE | Luxury coffee cart in Raleigh - Book yours today\""
   },
   {
    "handle": "checafemn",
@@ -29413,7 +29510,7 @@
    "found_from": "https://www.chestnutsquare.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -30488,6 +30585,11 @@
      "last_checked": "2026-12-28T15:49:02.018Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://chongmatcha.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -30496,10 +30598,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://chongmatcha.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "christinames",
@@ -30948,7 +31053,7 @@
    "found_from": "https://www.citycenteratoysterpoint.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -31283,7 +31388,7 @@
    "found_from": "https://www.cityofrochester.gov/publicmarket",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -31911,7 +32016,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -34241,7 +34346,7 @@
    "found_from": "https://commonbondbrewers.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -35054,7 +35159,7 @@
    "found_from": "https://visitdowntownfayetteville.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -36231,7 +36336,7 @@
    "found_from": "https://craftlakecity.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -36240,6 +36345,11 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-13T18:35:31.023Z",
      "last_status": "ok, 7 pages, 0 matcha items, 0 vendors named"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/craftlakecity",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -38939,7 +39049,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -40949,7 +41059,7 @@
    "found_from": "https://www.desertwestmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -42005,7 +42115,7 @@
    "found_from": "https://discoverftlbeach.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43449,7 +43559,7 @@
    "found_from": "https://www.downtownmobile.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -43563,7 +43673,7 @@
    "found_from": "https://www.downtownakron.com/calendar",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -44258,7 +44368,7 @@
    "found_from": "https://www.downtownfortcollins.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45027,7 +45137,7 @@
    "found_from": "https://www.downtownknoxville.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45259,7 +45369,7 @@
    "found_from": "https://downtownmckinney.com/about-us",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45491,7 +45601,7 @@
    "found_from": "https://www.downtownop.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -45918,7 +46028,7 @@
    "found_from": "https://www.downtownslc.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46115,7 +46225,7 @@
    "found_from": "https://www.downtowntempe.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46722,6 +46832,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://drinkalmatcha.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -46730,10 +46845,13 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://drinkalmatcha.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "drinkatomicmatcha",
@@ -46853,7 +46971,7 @@
    "found_from": "data/sources.json",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T10:49:02.514Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -46998,21 +47116,28 @@
      "url": "https://www.drinkhanamatcha.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Works Frederick and Baltimore. The site has a \"Where to find us next\" block, empty on 2027-01-01.",
    "lat": 39.264,
    "lng": -77.8813,
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://www.drinkhanamatcha.com/: \"Hana Matcha is a mobile matcha cart serving weddings, markets and private events across West Virginia's Eastern Panhandle and the DMV.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.drinkhanamatcha.com/: \"Hana Matcha is a mobile matcha cart serving weddings, markets and private events across West Virginia's Eastern Panhandle and the DMV.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "drinkity_dinkity",
@@ -47832,7 +47957,7 @@
    "found_from": "https://www.dsmpartnership.com/desmoinesfarmersmarket/visit-the-market",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -47841,6 +47966,11 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-14T18:33:36.568Z",
      "last_status": "ok, 4 pages, 0 matcha items, 0 vendors named"
+    },
+    "linktree": {
+     "url": "https://linktr.ee/DesMoinesFarmersMarket",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -47947,7 +48077,7 @@
    "found_from": "https://downtownmarketgr.com/public-events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -48602,7 +48732,7 @@
    "found_from": "https://www.downtowneugene.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -53366,7 +53496,7 @@
    "found_from": "https://www.fallsparkfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -53850,7 +53980,7 @@
    "found_from": "https://www.farmfreshri.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -56540,7 +56670,7 @@
    "found_from": "ma.to/boston",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -57023,6 +57153,32 @@
    "lat": 32.782,
    "lng": -97.3486,
    "address": "2414 Clinton Ave, Fort Worth, TX 76164"
+  },
+  {
+   "handle": "foundcoffeestl",
+   "name": "Found Coffee",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "st-louis",
+   "city": "St. Louis",
+   "state": "MO",
+   "how_found": "mention",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.feastmagazine.com/makers/found-coffee-coffee-pop-up-st-louis-stl/article_38a5bc0b-736c-4225-8f69-0dba11ccde95.html",
+   "channels": {},
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Pop-up by Angela James: robusta coffee and first-harvest matcha. The article links the account. No site with dates.",
+   "lat": 38.6357,
+   "lng": -90.2446,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.feastmagazine.com/makers/found-coffee-coffee-pop-up-st-louis-stl/article_38a5bc0b-736c-4225-8f69-0dba11ccde95.html: \"For updates and more information, follow Found Coffee on Instagram\""
   },
   {
    "handle": "founderscoffeelv",
@@ -58471,7 +58627,7 @@
    "found_from": "https://www.fultonstreetmarket.org/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -59275,6 +59431,11 @@
      "last_checked": "2026-12-28T16:49:02.010Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://gathersteabar.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -59283,10 +59444,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://gathersteabar.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "gaypride",
@@ -60122,6 +60286,38 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "gigeast",
+   "name": "Gig East Exchange",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Wilson",
+   "state": "NC",
+   "how_found": "host lineup",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.gigeast.com/events/",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.gigeast.com/events/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "127 Goldsboro St. S. Hosted El Cafecito's monthly coffee and matcha pop-up in 2026; January 2027 is empty.",
+   "lat": 35.7315,
+   "lng": -77.9308,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.gigeast.com/events/: \"Coffee Pop-Up with El Cafecito\""
+  },
+  {
    "handle": "gigi.bandz",
    "name": "gigi.bandz",
    "kind": "brand",
@@ -60391,7 +60587,7 @@
    "found_from": "ma.to/columbus",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60443,7 +60639,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -60657,7 +60853,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -65695,7 +65891,7 @@
    "found_from": "https://www.instagram.com/reel/DgshXWDCSfh/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66771,7 +66967,7 @@
    "found_from": "ma.to/seattle",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -66891,6 +67087,35 @@
    "channels": {
     "graph": {
      "last_checked": "2026-12-31T08:49:02.549Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
+   "handle": "hefshaus",
+   "name": "hefshaus",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2027-01-01",
+   "found_from": "web search, 2027-01-01",
+   "channels": {
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
@@ -69540,6 +69765,11 @@
      "last_checked": "2027-01-01T04:49:02.904Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://homebody.cafe/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -69550,12 +69780,15 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "watching",
    "lat": 41.837,
-   "lng": -87.6849
+   "lng": -87.6849,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://homebody.cafe/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "homebodyabq",
@@ -73013,7 +73246,7 @@
    "found_from": "https://www.instagram.com/p/DemPBPKpL0J/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -75359,13 +75592,13 @@
      "last_status": "ok, 40 dated items"
     },
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-27",
+   "last_event_found": "2027-01-01",
    "events_found": 0,
    "status": "active",
    "source_id": null,
@@ -76009,6 +76242,38 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "jaxnightmarket",
+   "name": "Jax Night Market",
+   "kind": "market",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Jacksonville Beach",
+   "state": "FL",
+   "how_found": "market page",
+   "found_on": "2027-01-01",
+   "found_from": "https://jaxnightmarket.com/events.html",
+   "channels": {
+    "market_page": {
+     "url": "https://jaxnightmarket.com/events.html",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Asian night market; first 2027 dates Jan 29-30 at Beach Marine. No vendor list yet.",
+   "lat": 30.2679,
+   "lng": -81.3881,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://jaxnightmarket.com/events.html: \"2027 Night Market Schedule | Jax Night Market | Jacksonville · Jax Beach · St. Augustine\""
   },
   {
    "handle": "jaz.matcha",
@@ -80073,7 +80338,7 @@
    "found_from": "https://kendallnightmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -81116,6 +81381,36 @@
    "quiet_since": "2026-12-02"
   },
   {
+   "handle": "kissing.tulips",
+   "name": "Kissing Tulips",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Jacksonville",
+   "state": "FL",
+   "how_found": "mention",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.aol.com/articles/best-matcha-jacksonville-5-caf-091555000.html",
+   "channels": {
+    "venue_page": {
+     "url": "https://www.kissingtulips.com/events",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Flower shop, 1026 Edgewood Ave S; hosts anaba's Sunday gatherings per the article. Its events page is empty.",
+   "lat": 30.3369,
+   "lng": -81.6616
+  },
+  {
    "handle": "kita",
    "name": "kita",
    "kind": "brand",
@@ -81261,7 +81556,7 @@
    "found_from": "ma.to/austin",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -84587,6 +84882,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://lalalandkindcafe.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -84595,10 +84895,13 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://lalalandkindcafe.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "lalunesucree",
@@ -84919,7 +85222,7 @@
    "found_from": "https://www.lanecountyfarmersmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -86453,6 +86756,11 @@
      "last_checked": "2027-01-01T08:49:01.933Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://letstoastofficial.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -86461,10 +86769,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://letstoastofficial.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "levantecoffeeshop",
@@ -87653,7 +87964,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -87929,7 +88240,7 @@
    "found_from": "https://culdesac.com/tempe/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -89583,7 +89894,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -92159,7 +92470,7 @@
    "found_from": "https://mainframestudios.org/connect",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -97838,6 +98149,36 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "matchaempdx",
+   "name": "matchaempdx",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2027-01-01",
+   "found_from": "https://whitelotusmarket.org/events",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": false,
+     "by": "the hourly watch (Graph API)",
+     "last_status": "Graph API HTTP 400: Invalid user id"
+    }
+   },
+   "graph_readable": false,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "unreadable",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "unreadable"
+  },
+  {
    "handle": "matchaen",
    "name": "matchaen",
    "kind": "brand",
@@ -99694,21 +100035,28 @@
      "url": "https://www.matchaman.cafe/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Its site links the account. No public dates printed.",
    "lat": 30.2986,
    "lng": -97.7541,
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://www.matchaman.cafe/: \"Austin’s mobile matcha bar for office gatherings, brand activations, weddings, and pop-ups.\""
+   "checked_note": "sweep --apply: quoted proof on https://www.matchaman.cafe/: \"Austin’s mobile matcha bar for office gatherings, brand activations, weddings, and pop-ups.\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "matchamanila",
@@ -101566,7 +101914,7 @@
    "found_from": "web search result titled 'MATCHEE (@matcheebar)'",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -107158,9 +107506,9 @@
    "name": "mjsmatcha",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "bay-area",
+   "city": "San Jose",
+   "state": "CA",
    "how_found": "hand",
    "found_on": "2026-12-31",
    "found_from": "https://www.instagram.com/mjsmatcha/",
@@ -107177,15 +107525,17 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2026-12-05",
+   "events_found": 1,
    "status": "candidate",
    "source_id": null,
    "from": [
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "lat": 37.347503,
+   "lng": -121.893711
   },
   {
    "handle": "mjw_concept",
@@ -109476,6 +109826,11 @@
      "last_checked": "2027-01-01T08:49:01.933Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://moricafela.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -109484,19 +109839,22 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://moricafela.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "morimatcha",
    "name": "morimatcha",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "austin",
+   "city": "Austin",
+   "state": "TX",
    "how_found": "hashtag",
    "found_on": "2026-12-07",
    "found_from": "https://www.instagram.com/p/DgowguNEe0V/",
@@ -109506,6 +109864,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://morimatchabar.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -109514,10 +109877,15 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "lat": 30.261,
+   "lng": -97.7394,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://morimatchabar.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "morimatcha_",
@@ -109535,17 +109903,23 @@
      "url": "https://morimatchabar.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": "2027-02-22",
    "events_found": 15,
-   "status": "candidate",
+   "status": "active",
    "source_id": "mori-matcha",
    "from": [
     "sweep",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "watchlist"
    ],
    "notes": "Its site links the account and draws a dated schedule from https://morimatchabar.com/api/schedule (months > events), a shape the calendar reader does not know yet. | no handle proved; key is a placeholder | also found by: own site | placeholder row mori-matcha merged in 2027-01-01",
    "lat": 30.2986,
@@ -109554,7 +109928,8 @@
    "checked_note": "sweep --apply: quoted proof on https://morimatchabar.com/: \"1 hotel x mori monday, january 4 8:30 am – 1:30 pm 96 red river st, austin, tx 78701\"",
    "merged_keys": [
     "mori-matcha"
-   ]
+   ],
+   "watch_status": "watching"
   },
   {
    "handle": "morimorimatcha",
@@ -116229,7 +116604,7 @@
    "found_from": "https://nourishknoxville.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -117758,7 +118133,7 @@
    "found_from": "ma.to/new-york",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -117970,6 +118345,11 @@
      "last_checked": "2026-12-28T00:49:02.857Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://offlinecoffee.co/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -117978,10 +118358,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://offlinecoffee.co/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "offlinetulsacollective",
@@ -118718,7 +119101,7 @@
    "found_from": "https://oldcityknoxville.org/events/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -118800,7 +119183,7 @@
    "found_from": "https://www.oldglorydistilling.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -118839,7 +119222,7 @@
    "found_from": "https://arizonacommunityfarmersmarkets.com/old-town-scottsdale",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -121857,6 +122240,11 @@
      "last_checked": "2027-01-01T07:49:02.031Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://paletteonbakehouse.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -121865,12 +122253,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "candidate",
    "lat": 47.6779,
-   "lng": -122.1153
+   "lng": -122.1153,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://paletteonbakehouse.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "palmbeachmatcha",
@@ -122582,21 +122973,28 @@
      "url": "https://paradigmcoffeeco.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Its site links the account. No public dates printed.",
    "lat": 45.537,
    "lng": -122.65,
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://paradigmcoffeeco.com/: \"Mobile Espresso, Matcha & Mocktail Cart · Portland & Vancouver, WA\""
+   "checked_note": "sweep --apply: quoted proof on https://paradigmcoffeeco.com/: \"Mobile Espresso, Matcha & Mocktail Cart · Portland & Vancouver, WA\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "paradise_hairbyif",
@@ -123691,7 +124089,7 @@
    "found_from": "https://perkinsrowe.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -125217,7 +125615,7 @@
    "name": "Pink Crescent",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
+   "metro": "austin",
    "city": "Austin",
    "state": "TX",
    "how_found": "hashtag",
@@ -125225,7 +125623,7 @@
    "found_from": "https://www.instagram.com/p/DZ-8Zs1Cdb6/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T01:49:02.694Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -125239,16 +125637,19 @@
    "graph_readable": true,
    "last_event_found": "2027-01-10",
    "events_found": 1,
-   "status": "candidate",
+   "status": "active",
    "source_id": null,
    "from": [
     "watchlist",
-    "sweep"
+    "sweep",
+    "brand-socials"
    ],
    "notes": "sweep 2027-01-01: Schedule JSON at https://pinkcrescent.com/api/events; one date printed (January 10) with no place.",
-   "watch_status": "candidate",
+   "watch_status": "watching",
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://pinkcrescent.com/: \"gathering across Austin, one pop-up at a time.\""
+   "checked_note": "sweep --apply: quoted proof on https://pinkcrescent.com/: \"gathering across Austin, one pop-up at a time.\"",
+   "lat": 30.2986,
+   "lng": -97.7541
   },
   {
    "handle": "pinkiescoffeeandcocktails",
@@ -125710,7 +126111,7 @@
    "found_from": "ma.to/san-francisco",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -127354,7 +127755,7 @@
    "found_from": "https://portwarwick.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -127805,7 +128206,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -128825,7 +129226,7 @@
    "found_from": "https://proctorfarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -129190,7 +129591,7 @@
    "found_from": "https://www.providenceflea.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134115,7 +134516,7 @@
    "found_from": "https://my.spokanecity.org/riverfrontspokane/calendar/default.aspx",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -134315,6 +134716,11 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-21T18:36:06.617Z",
      "last_status": "ok, 6 pages, 0 matcha items, 0 vendors named"
+    },
+    "market_page#2": {
+     "url": "https://marketspread.com/market/9833/riverside-arts-market/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -134324,9 +134730,10 @@
    "source_id": null,
    "from": [
     "watchlist",
-    "hosts"
+    "hosts",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2027-01-01: MarketSpread lists the vendors for each Saturday; none for January 2, 9, 16 or 23 is a matcha drink stand.",
    "watch_status": "watching",
    "lat": 30.3369,
    "lng": -81.6616,
@@ -134787,6 +135194,11 @@
      "last_checked": "2026-12-29T01:49:02.694Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://rokcoffeeandtea.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -134795,10 +135207,13 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://rokcoffeeandtea.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "rokmatcha",
@@ -135414,7 +135829,7 @@
    "found_from": "ma.to/dallas",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -135842,6 +136257,38 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "rudysflowertruck",
+   "name": "Rudy's Flower Truck",
+   "kind": "host",
+   "platform": "instagram",
+   "metro": "st-louis",
+   "city": "St. Louis",
+   "state": "MO",
+   "how_found": "host lineup",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.rudysflowertruck.com/blog/youre-invited-to-our-summer-series-in-st-louis",
+   "channels": {
+    "ownsite": {
+     "url": "https://www.rudysflowertruck.com/",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Its St. Louis courtyard hosted Found Coffee, Aira Matcha Studio and Maza Matcha in July 2026.",
+   "lat": 38.6357,
+   "lng": -90.2446,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.rudysflowertruck.com/blog/youre-invited-to-our-summer-series-in-st-louis: \"JULY 18 • Aira Matcha Studio 10am-2pm\""
   },
   {
    "handle": "rujimatcha",
@@ -137643,7 +138090,7 @@
    "found_from": "https://www.salemcommunitymarkets.com/saturday-market.html",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -138781,7 +139228,7 @@
    "found_from": "https://eugenesaturdaymarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -139348,6 +139795,11 @@
      "last_checked": "2026-12-28T16:49:02.010Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://sawadacoffee.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -139356,12 +139808,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "candidate",
    "lat": 41.837,
-   "lng": -87.6849
+   "lng": -87.6849,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://sawadacoffee.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "sawmillmarketabq",
@@ -140553,8 +141008,8 @@
    "kind": "brand",
    "platform": "instagram",
    "metro": "unknown",
-   "city": null,
-   "state": null,
+   "city": "Fuquay-Varina",
+   "state": "NC",
    "how_found": "mention",
    "found_on": "2026-12-20",
    "found_from": "https://ma.to/event/handcrafted-holiday-market-sat-19-dec-2026",
@@ -140572,9 +141027,10 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
-   "notes": "",
+   "notes": "sweep 2027-01-01: Mobile espresso and matcha cart. Based in the Triangle per web search results (2027-01-01), not proved on a page. Its square.site answers 404.",
    "watch_status": "unreadable"
   },
   {
@@ -140808,6 +141264,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://senbirdtea.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -140818,12 +141279,15 @@
    "from": [
     "watchlist",
     "sources",
-    "brand-socials"
+    "brand-socials",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "unreadable",
    "lat": 40.6627,
-   "lng": -73.9387
+   "lng": -73.9387,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://senbirdtea.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "senkava.detroit",
@@ -141994,7 +142458,7 @@
    "found_from": "https://allevents.in/philadelphia/shibams-womens-self-care-day-ft-the-pink-gym/100002006662700154",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -142564,7 +143028,7 @@
    "found_from": "ma.to/los-angeles",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-31T22:49:02.867Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -142762,7 +143226,7 @@
    "found_from": "https://www.cromptoncollective.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -143947,21 +144411,28 @@
      "url": "https://sipbeans.com/",
      "from": "sweep",
      "last_checked": null
+    },
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
     }
    },
-   "graph_readable": null,
+   "graph_readable": true,
    "last_event_found": null,
    "events_found": 0,
    "status": "candidate",
    "source_id": null,
    "from": [
-    "sweep"
+    "sweep",
+    "watchlist"
    ],
    "notes": "Title: Handcrafted Coffee & Matcha. Its site links the account; stops are posted on Instagram only.",
    "lat": 35.209,
    "lng": -80.831,
    "checked_by_hand": "2027-01-01",
-   "checked_note": "sweep --apply: quoted proof on https://sipbeans.com/: \"Mobile Coffee Truck Charlotte, NC\""
+   "checked_note": "sweep --apply: quoted proof on https://sipbeans.com/: \"Mobile Coffee Truck Charlotte, NC\"",
+   "watch_status": "candidate"
   },
   {
    "handle": "sipcafehnl",
@@ -144995,7 +145466,7 @@
    "found_from": "https://slipawaycape.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -145004,6 +145475,11 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-21T18:36:06.617Z",
      "last_status": "ok, 4 pages, 0 dated lines"
+    },
+    "venue_page": {
+     "url": "https://linkstre.am/SlipawayCapeCoral",
+     "from": "data/watchlist.json",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -149612,7 +150088,7 @@
    "found_from": "https://www.strangewaysbrewing.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -150189,7 +150665,7 @@
    "found_from": "https://www.studioparkgr.com",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -152753,7 +153229,7 @@
    "found_from": "https://tacomafarmersmarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -153750,6 +154226,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://tasteofalohahi.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -153758,10 +154239,13 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://tasteofalohahi.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "tasteoftea.store",
@@ -155916,7 +156400,7 @@
    "found_from": "https://www.tempemarketplace.com/events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -160206,6 +160690,43 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "thegreenhousejax",
+   "name": "The Greenhouse",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "other",
+   "city": "Jacksonville",
+   "state": "FL",
+   "how_found": "own site",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.thegreenhousebar.com/events",
+   "channels": {
+    "ownsite": {
+     "url": "https://www.thegreenhousebar.com/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "venue_page": {
+     "url": "https://www.thegreenhousebar.com/events",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Shop at 200 Riverside Ave with a cart at Riverside Arts Market. Its calendar lists each Saturday through Dec 19, 2026 and no January one yet.",
+   "lat": 30.3369,
+   "lng": -81.6616,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.thegreenhousebar.com/events: \"Visit The Greenhouse coffee cart at Riverside Arts Market in Jacksonville, FL, every Saturday for specialty coffee, matcha, refreshing mocktails, and plant bund\""
+  },
+  {
    "handle": "thehalalfoodguru",
    "name": "Halal Food Guru",
    "kind": "brand",
@@ -160492,6 +161013,11 @@
      "readable": false,
      "by": "the hourly watch (Graph API)",
      "last_status": "Graph API HTTP 400: Invalid user id"
+    },
+    "ownsite": {
+     "url": "https://thelaststrawmatcha.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": false,
@@ -160500,10 +161026,13 @@
    "status": "unreadable",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
-   "watch_status": "unreadable"
+   "watch_status": "unreadable",
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://thelaststrawmatcha.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "thelifeofnadja",
@@ -161165,6 +161694,40 @@
    "watch_status": "watching",
    "lat": 39.0904,
    "lng": -94.5854
+  },
+  {
+   "handle": "thematchacart",
+   "name": "thematchacart",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "sweep",
+   "found_on": "2027-01-01",
+   "found_from": "web search, 2027-01-01",
+   "channels": {
+    "graph": {
+     "last_checked": "2027-01-01T12:49:01.944Z",
+     "readable": true,
+     "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "http://thematchacart.com/",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": true,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "thematchaduo",
@@ -162648,7 +163211,7 @@
    "found_from": "https://www.spokanefarmersmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -166625,6 +167188,43 @@
    "lng": -73.6753
   },
   {
+   "handle": "true_vine_coffee_",
+   "name": "True Vine Coffee",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "triangle",
+   "city": "Garner",
+   "state": "NC",
+   "how_found": "own site",
+   "found_on": "2027-01-01",
+   "found_from": "https://www.truevinecoffee.com/events",
+   "channels": {
+    "ownsite": {
+     "url": "https://www.truevinecoffee.com/",
+     "from": "sweep",
+     "last_checked": null
+    },
+    "venue_page": {
+     "url": "https://www.truevinecoffee.com/events",
+     "from": "sweep",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2027-01-30",
+   "events_found": 2,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "sweep"
+   ],
+   "notes": "Mobile coffee trailer; its menu page has Matcha, Dirty Matcha and Maple Matcha. Its site links the account and keeps a dated calendar. The weekday UNC Health Johnston stops do not say they are open to the public, so they are not filed.",
+   "lat": 35.6895,
+   "lng": -78.6146,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://www.truevinecoffee.com/events: \"True Vine Coffee will be at The Village Apartments in North Raleigh on Saturday, January 9, 11 AM–2 PM.\""
+  },
+  {
    "handle": "truematchalv",
    "name": "truematchalv",
    "kind": "brand",
@@ -167249,7 +167849,7 @@
    "found_from": "https://www.tuppsbrewery.com/upcoming-events",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -168273,7 +168873,7 @@
    "found_from": "ma.to/minneapolis",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -169155,7 +169755,7 @@
    "found_from": "https://www.alwaysuptown.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -169878,7 +170478,7 @@
    "found_from": "https://vancouverfarmersmarket.org/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -172762,7 +173362,7 @@
    "found_from": "https://waterfire.org",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -174190,6 +174790,11 @@
      "last_checked": "2026-12-29T01:49:02.694Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
+    },
+    "ownsite": {
+     "url": "https://whiskdbyfrank.com/",
+     "from": "sweep",
+     "last_checked": null
     }
    },
    "graph_readable": true,
@@ -174198,12 +174803,15 @@
    "status": "candidate",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "sweep"
    ],
    "notes": "",
    "watch_status": "candidate",
    "lat": 33.0508,
-   "lng": -96.7479
+   "lng": -96.7479,
+   "checked_by_hand": "2027-01-01",
+   "checked_note": "sweep --apply: quoted proof on https://whiskdbyfrank.com/: \"The site links to this exact Instagram account.\""
   },
   {
    "handle": "whiskdtea",
@@ -174395,7 +175003,7 @@
    "found_from": "https://www.whiteakercommunitymarket.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T11:49:02.756Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -177214,7 +177822,7 @@
    "found_from": "https://yonkersdowntown.com/",
    "channels": {
     "graph": {
-     "last_checked": "2026-12-29T10:49:02.743Z",
+     "last_checked": "2027-01-01T12:49:01.944Z",
      "readable": true,
      "by": "the hourly watch (Graph API)"
     },
@@ -178594,7 +179202,7 @@
    "quiet": 186,
    "active": 566,
    "unreadable": 51,
-   "candidate": 95,
+   "candidate": 99,
    "dropped": 19
   },
   "new-york": {
@@ -178611,10 +179219,11 @@
    "dropped": 1
   },
   "austin": {
-   "candidate": 5,
+   "candidate": 4,
    "quiet": 8,
    "dropped": 1,
-   "active": 12
+   "active": 14,
+   "unreadable": 1
   },
   "baltimore": {
    "unreadable": 1,
@@ -178644,7 +179253,7 @@
   "st-louis": {
    "active": 9,
    "unreadable": 1,
-   "candidate": 1
+   "candidate": 3
   },
   "los-angeles": {
    "active": 28,
@@ -178691,7 +179300,7 @@
    "active": 34,
    "quiet": 23,
    "unreadable": 9,
-   "candidate": 8,
+   "candidate": 10,
    "dropped": 1
   },
   "charlotte": {
@@ -178745,7 +179354,7 @@
    "quiet": 29,
    "active": 26,
    "dropped": 4,
-   "candidate": 15
+   "candidate": 16
   },
   "san-antonio": {
    "candidate": 2,

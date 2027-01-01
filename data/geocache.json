@@ -881,6 +881,11 @@
     "lng": -95.357753,
     "source": "nominatim"
   },
+  "1145 euclid ave ne atlanta ga": {
+    "lat": 33.764872,
+    "lng": -84.350036,
+    "source": "nominatim"
+  },
   "1145 providence st houston tx 77002": {
     "lat": 29.76795,
     "lng": -95.357761,
@@ -1651,6 +1656,11 @@
     "lng": -104.93997,
     "source": "nominatim"
   },
+  "136 us-70 highway garner nc": {
+    "lat": 35.693273,
+    "lng": -78.568166,
+    "source": "nominatim"
+  },
   "1360 fitzgerald dr pinole ca 94564": {
     "lat": 37.987666,
     "lng": -122.311391,
@@ -1824,10 +1834,19 @@
     "miss": true,
     "at": 1795486012965
   },
+  "1427 228th st se bothell wa": {
+    "lat": 47.791654,
+    "lng": -122.213732,
+    "source": "nominatim"
+  },
   "1427 228th st se bothell wa 98021 bothell wa": {
     "lat": 47.791654,
     "lng": -122.213732,
     "source": "nominatim"
+  },
+  "1427 228th st se d6 bothell wa": {
+    "miss": true,
+    "at": 1798807001431
   },
   "1427 228th st se d6 bothell wa 98021 bothell wa": {
     "miss": true,
@@ -3318,6 +3337,15 @@
     "lng": -77.003297,
     "source": "nominatim"
   },
+  "201 n ballard ave suite 100 wylie tx": {
+    "miss": true,
+    "at": 1798807008269
+  },
+  "201 n ballard ave wylie tx": {
+    "lat": 33.015347,
+    "lng": -96.538976,
+    "source": "nominatim"
+  },
   "201 north edison street kennewick wa 99336": {
     "lat": 46.211614,
     "lng": -119.19193,
@@ -3767,6 +3795,11 @@
   "2176 north point cir alpharetta ga 30022": {
     "lat": 34.050692,
     "lng": -84.29162,
+    "source": "nominatim"
+  },
+  "219 e 4th st santa ana ca": {
+    "lat": 33.748264,
+    "lng": -117.865802,
     "source": "nominatim"
   },
   "219 s west st raleigh nc 27603": {
@@ -8057,6 +8090,15 @@
     "lng": -118.039917,
     "source": "nominatim"
   },
+  "5455 belt line rd addison tx": {
+    "lat": 32.954474,
+    "lng": -96.844526,
+    "source": "nominatim"
+  },
+  "5455 belt line rd suite 120 addison tx": {
+    "miss": true,
+    "at": 1798807005572
+  },
   "547 s western ave los angeles ca 90020": {
     "lat": 34.06447,
     "lng": -118.309196,
@@ -9912,6 +9954,11 @@
     "lng": -81.256695,
     "source": "nominatim"
   },
+  "8810 autumn winds drive raleigh nc": {
+    "lat": 35.904603,
+    "lng": -78.659815,
+    "source": "nominatim"
+  },
   "8821 metropark dr shenandoah tx 77385": {
     "lat": 30.195229,
     "lng": -95.45242,
@@ -9920,6 +9967,11 @@
   "8845 founders square dr naples fl 34120": {
     "miss": true,
     "at": 1795486229157
+  },
+  "888 westheimer rd houston tx": {
+    "lat": 29.744757,
+    "lng": -95.390318,
+    "source": "nominatim"
   },
   "888 westheimer road houston tx": {
     "lat": 29.744757,
@@ -10076,6 +10128,11 @@
   "915 s santa fe ave los angeles ca": {
     "lat": 34.032338,
     "lng": -118.230096,
+    "source": "nominatim"
+  },
+  "915 w parker rd 315 plano tx": {
+    "lat": 33.042497,
+    "lng": -96.714713,
     "source": "nominatim"
   },
   "915 w parker rd plano tx": {
@@ -10261,6 +10318,11 @@
   "9350 the resort pkwy rancho cucamonga ca 91730": {
     "lat": 34.082926,
     "lng": -117.563127,
+    "source": "nominatim"
+  },
+  "937 s coast hwy encinitas ca": {
+    "lat": 33.040443,
+    "lng": -117.292526,
     "source": "nominatim"
   },
   "9393 bellaire blvd houston tx 77036": {
@@ -12927,6 +12989,11 @@
   "venue: chateau marmot atlanta ga": {
     "miss": true,
     "at": 1798502383229
+  },
+  "venue: chelsea new york ny": {
+    "lat": 40.746491,
+    "lng": -74.001528,
+    "source": "nominatim-venue"
   },
   "venue: chengdu teahouse lansing mi": {
     "miss": true,

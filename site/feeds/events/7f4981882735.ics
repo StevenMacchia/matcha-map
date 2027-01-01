@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:True Vine Coffee pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7f4981882735@matchamap-cu7.pages.dev
+DTSTAMP:20270101T131856Z
+LAST-MODIFIED:20270101T131856Z
+DTSTART:20270109T160000Z
+DTEND:20270109T190000Z
+SUMMARY:True Vine Coffee at The Village Apartments
+LOCATION:The Village Apartments\, 8810 Autumn Winds Drive\, Raleigh\, NC
+DESCRIPTION:True Vine Coffee at The Village Apartments. True Vine Coffee wi
+ ll be at The Village Apartments in North Raleigh on Saturday\, January 9\,
+  11 AM–2 PM. This stop is open to the public\, so come see us!\nMore: ht
+ tps://matchamap.app/e/7f4981882735/
+URL:https://matchamap.app/e/7f4981882735/
+GEO:35.904603;-78.659815
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
