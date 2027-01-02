@@ -31,8 +31,13 @@ export function normalizeBio(line) {
   t = t.replace(/(\d)\s?([ap])(?=\s*(?:[-–—|,)]|to\b|$|\s))/gi, (_, d, m) => `${d}${m.toLowerCase()}m`);
   t = t.replace(/(?<![\d.$/:])(1[0-2]|0?[1-9])\.(3[01]|[12]\d|0?[1-9])(?![\d.%])(?=\s*(?:[-–:|]\s*)?@)/g, "$1/$2");
   // "1/3" and "1/8" are a recipe's fractions to the extractor; in a bio beside a time, a weekday, a place or "next" they are days.
-  if (LEAD.test(t) || findTime(t) || /@|\b(?:mon|tue|wed|thu|fri|sat|sun)/i.test(t)) t = t.replace(/(?<![\d/$.])(1[0-2]|0?[1-9])\/(3[01]|[12]\d|0?[1-9])(?![\d/%]|\s*(?:cups?|oz|off|price|lbs?|tsp|tbsp|g\b))/gi, (_, m, d) => `${MONTHS[m - 1]} ${+d}`);
+  if (LEAD.test(t) || findTime(t) || /^\W*\d{1,2}\/\d{1,2}\s*[•|:–—-]\s*[A-Za-z]/.test(t) || /@|\b(?:mon|tue|wed|thu|fri|sat|sun)/i.test(t)) t = t.replace(/(?<![\d/$.])(1[0-2]|0?[1-9])\/(3[01]|[12]\d|0?[1-9])(?![\d/%]|\s*(?:cups?|oz|off|price|lbs?|tsp|tbsp|g\b))/gi, (_, m, d) => `${MONTHS[m - 1]} ${+d}`);
   if (LEAD.test(t)) t = t.replace(/((?:next|upcoming|pop[\s-]?ups?|event)[^\d]{0,14})(1[0-2]|0?[1-9])\.(3[01]|[12]\d|0?[1-9])(?![\d.%])/gi, "$1$2/$3");
+  // "Jan 10, 16, 17, 23 @pizzakaijusd": every later number is a day of the same month (rising, and never the start of hours or a street).
+  t = t.replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})((?:\s*(?:,|&)\s*\d{1,2}(?![\d:/]))+)(?=\s*(?:[@|)•·📍]|$))/gu, (all, mon, first, rest) => {
+    const days = [first, ...rest.match(/\d{1,2}/g)].map(Number);
+    return days.every((d, i) => d >= 1 && d <= 31 && (!i || d > days[i - 1])) ? days.map((d) => `${mon} ${d}`).join(", ") : all;
+  });
   return t.replace(/\s+/g, " ").trim();
 }
 
@@ -43,6 +48,24 @@ function cityIn(text) {
   if (p?.city && p.state && p.from !== "host") return { city: p.city.replace(/^(?:serving|based in|based|in|from)\s+/i, ""), state: p.state };
   const m = METRO.find(([re]) => re.test(String(text || "")));
   return m ? { city: m[1], state: m[2] } : null;
+}
+// "dallas, texas", "📍 san antonio", "matcha pop-up in boston": a city in small letters. With its state, any city; alone, only after a pin or "in",
+// and only a big city whose name is no other place's (findCity answers null for a name two states share).
+const STATE_OF = new Map("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map((x) => [x.slice(3).toLowerCase(), x.slice(0, 2)]));
+const BIG = 200000;
+export function looseCity(text) {
+  for (const line of String(text || "").normalize("NFKC").split(/\n/)) {
+    for (const m of line.matchAll(/([A-Za-z][A-Za-z.' ]{2,30}?)(?=,\s*([A-Za-z]+(?: [A-Za-z]+)?))/g)) {
+      const words = m[2].toLowerCase().split(" "), st = STATE_OF.get(words.join(" ")) || STATE_OF.get(words[0]);
+      if (!st) continue;
+      const w = m[1].trim().split(/\s+/);
+      for (let i = Math.max(0, w.length - 3); i < w.length; i++) { const c = findCity(w.slice(i).join(" "), st); if (c) return { city: c.name, state: c.state }; }
+    }
+    const one = /(?:📍|\bin\b|\bbased in\b)\s*([a-z][a-z.' ]{2,24}?)\s*(?:$|[|•·(/&]|\s-\s)/iu.exec(line);
+    const c = one && findCity(one[1].trim());
+    if (c && c.pop >= BIG) return { city: c.name, state: c.state };
+  }
+  return null;
 }
 const iso = (d) => `${d.y}-${String(d.mo).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
 const isStreet = (t) => !!parseAddress(t)?.address;
@@ -80,7 +103,7 @@ export function bioItems(acc, { now = new Date(), cityOf = () => null, brand = n
   const bio = String(acc?.bio || "");
   if (!bio || !MATCHA.test([acc.handle, acc.name, bio].join(" "))) return [];
   // Where the brand is: the watch list's place for it, else the city its bio or name prints. A date with no city at all is not usable.
-  const home = acc.city && acc.state ? { city: acc.city, state: acc.state } : homeFromText(bio) || homeFromText(acc.name) || cityIn(bio) || cityIn(acc.name) || cityIn(String(acc.handle || "").replace(/[._]+/g, " "));
+  const home = acc.city && acc.state ? { city: acc.city, state: acc.state } : homeFromText(bio) || homeFromText(acc.name) || cityIn(bio) || cityIn(acc.name) || cityIn(String(acc.handle || "").replace(/[._]+/g, " ")) || looseCity(bio);
   const tz = tzFor({ state: home?.state, city: home?.city }) || "America/New_York";
   const today = refDate(now, tz), t0 = Date.parse(iso(today));
   const raws = bio.split(/\n/).filter((l) => normalizeBio(l)), lines = raws.map(normalizeBio);
@@ -88,12 +111,14 @@ export function bioItems(acc, { now = new Date(), cityOf = () => null, brand = n
   const out = [];
   lines.forEach((line, i) => {
     const dates = explicit(line);
+    // "@fishcake 11-3pm (Jan 2, Jan 5)": dates with nothing between them share the line's one place and hours.
+    const shared = dates.length > 1 && dates.every((g, k) => !k || /^[\s,&+/]*(?:and)?[\s,&+/]*$/i.test(line.slice(dates[k - 1].end, g.start)));
     dates.forEach((g, k) => {
       if (g.dates.length !== 1 || g.dates[0].range) return;
       const day = iso(g.dates[0]), ahead = (Date.parse(day) - t0) / DAY;
       if (ahead < 0 || ahead > BIO_AHEAD_DAYS) return;
       // One date: the whole line. Several: from this one to the next.
-      let seg = dates.length === 1 ? line : line.slice(g.start, dates[k + 1]?.start ?? line.length);
+      let seg = dates.length === 1 ? line : shared ? line.slice(0, dates[0].start) + line.slice(g.start, g.end) + line.slice(dates[dates.length - 1].end) : line.slice(g.start, dates[k + 1]?.start ?? line.length);
       if (NOT_A_STOP.test(seg)) return;
       // The hours and the street often stand on the next lines ("Yoga House Jan. 09" / "8:30am-2pm" / "6421 N 10th St").
       if (k === dates.length - 1) for (let j = i + 1; j < lines.length && j <= i + 2; j++) {
@@ -101,7 +126,7 @@ export function bioItems(acc, { now = new Date(), cityOf = () => null, brand = n
         if (explicit(n).length || NOT_A_STOP.test(n)) break;
         if ((!findTime(seg) && findTime(n) && n.length <= 24) || (!isStreet(seg) && isStreet(n))) seg += ` ${n}`; else break;
       }
-      const said = seg.replace(line.slice(g.start, g.end), " ");
+      const said = seg.replace(line.slice(g.start, g.end), " ").replace(/\(\s*\)/g, " ");
       const street = parseAddress(said);
       const place = bioPlace(street?.address ? said.slice(0, Math.max(0, said.indexOf(street.address))) : said, [acc.handle]);
       if (!place && !street?.address) return;

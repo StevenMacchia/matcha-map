@@ -96,3 +96,14 @@ test("a town pinned with no state is over the line when the bigger city of that 
   assert.equal(await one({ city: "Overland Park", state: "KS" }, bio), "Kansas City, MO 2027-01-03T10:00:00-06:00");
   assert.equal(await one({ city: "Baltimore", state: "MD" }, bio.replace("Kansas City", "Columbus")), "Columbus, MD 2027-01-03T10:00:00-05:00"); // far away: the brand's own state
 });
+// 2027-01-02: fifteen US dates stood in bios the reader skipped.
+test("a city in small letters, a list of days, and days in brackets after the place are read", () => {
+  const days = (a) => bioItems(a, { now: new Date("2027-01-02T12:00:00-05:00") }).map((i) => [i.bio_day, i.hints.venue, `${i.hints.city}, ${i.hints.state}`]);
+  assert.deepEqual(days(acc("matc.hamuse", "matcha bar, dallas, texas \nNext pop up: @thatshotmarket on 1/3 from 12-5pm")), [["2027-01-03", "@thatshotmarket", "Dallas, TX"]]);
+  assert.deepEqual(days(acc("ram_cafe", "matcha \n📍 san antonio • pop-up\n📣 upcoming pop-ups:\n01/10 • Pho Sure")), [["2027-01-10", "Pho Sure", "San Antonio, TX"]]);
+  assert.deepEqual(days(acc("heymidoriclub", "🍵 Matcha\n🗓️: Jan 10, 16, 17, 23  @pizzakaijusd 10-4pm", { city: "San Diego", state: "CA" })).map((d) => d[0]), ["2027-01-10", "2027-01-16", "2027-01-17", "2027-01-23"]);
+  const sean = acc("sipsbysean", "Pop ups matcha\n•@paikohawaii Fri 10-3pm (1/8)\n•@lainehonolulu tbd\n•@fishcakehawaii 11-3pm (12/30,1/2,1/5)", { city: "Honolulu", state: "HI" });
+  assert.deepEqual(days(sean).map((d) => d.slice(0, 2)), [["2027-01-08", "@paikohawaii"], ["2027-01-02", "@fishcakehawaii"], ["2027-01-05", "@fishcakehawaii"]]);
+  assert.deepEqual(days(acc("x.matcha", "matcha\n📍 london • pop-up\nnext: 1/10 @somewhere")), [], "a city abroad is no US city");
+  assert.deepEqual(days(acc("y.matcha", "matcha 📍dallas, texas\nJan 9, 12 - 4pm @venue")).map((d) => d[0]), ["2027-01-09"], "the hours after a comma are not days");
+});
