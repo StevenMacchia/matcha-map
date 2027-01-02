@@ -2231,6 +2231,7 @@ window.CITIES = {
   "Van Buren|AR": [35.4512, -94.354],
   "Vancouver|WA": [45.6372, -122.5966],
   "Velva|ND": [48.0582, -100.9329],
+  "Venice|CA": [33.985, -118.4695],
   "Vermillion|SD": [42.7817, -96.9256],
   "Vernon|CT": [41.8376, -72.459],
   "Versailles|KY": [38.0491, -84.725],

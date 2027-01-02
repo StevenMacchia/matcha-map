@@ -16,6 +16,10 @@ data.now = new Date(Date.parse(JSON.stringify(data.generated).slice(1, -1)) || D
 // prevPages is empty so the result does not depend on the stamps stored in the repo; the migration test below supplies its own.
 // The gate's stored stamps (data/seo-state.json, gatePages) are left out for the same reason: the baseline generator has none.
 data.gatePages = {};
+// "Usually here, not confirmed" (tools/regulars.js, 2027-01-02) is a section the baseline never had: a page that lists a weekly regular gains an
+// H2, its links and a new lastmod, on purpose. Left out here so everything else stays frozen; test/regulars.test.js holds it to the page body
+// (head, robots, title, description and markup unchanged).
+data.regulars = [];
 const before = buildBaseline({ ...data, prevPages: {}, v2: null });
 const after = buildSite({ ...data, prevPages: {}, v2: true });
 const cityFiles = [...before.files.keys()].filter((p) => /^city\/.+\/index\.html$/.test(p));
