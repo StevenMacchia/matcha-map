@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { weekendWindow, inWindow, buildWeekend, windowText, indexPage, emptyCityPage } from "../tools/gen-weekend.js";
 import { mergeSitemap, parseSitemap, extraPaths, endedIds } from "../tools/gen-sitemap-extras.js";
-import { buildExtras, priceRange } from "../tools/gen-brand-extras.js";
+import { buildExtras, priceRange, run as runExtras } from "../tools/gen-brand-extras.js";
 
 const TZ = "America/New_York";
 const at = (iso) => Date.parse(iso);
@@ -141,6 +141,31 @@ test("brand extras: upcoming dates, distinct drinks with art, price range", () =
   assert.equal(buildExtras({ events: evs, sources, art, now: NOW, hasPage: () => false }).size, 0);
   assert.equal(priceRange(["free"]).text, "Free");
   assert.equal(priceRange(["ask"]), null);
+});
+
+test("brand extras: a brand with nothing to show gets no file, and its page stops asking for one (the site's file limit, 2027-01-02)", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "mm-extras-"));
+  const w = (p, t) => { const f = path.join(root, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
+  const block = `<div id="brand-extras" class="bx-bio" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>\n`;
+  const html = (robots) => `<head><meta name="robots" content="${robots}"></head><main>before\n${block}after</main>`;
+  w("site/data/events.json", JSON.stringify({ events: [ev({})] }));
+  w("data/sources.json", JSON.stringify(sources));
+  w("site/brand/moonbeematcha/index.html", html("noindex, follow"));
+  for (const [b, robots] of [["quiet", "noindex, follow"], ["listed", "index, follow"]]) {
+    w(`site/brand/${b}/index.html`, html(robots)); w(`site/brand/${b}/extra.js`, "mmBrandExtra(null);\n"); w(`site/brand/${b}/extra.json`, "{}");
+  }
+  const at2 = (p) => path.join(root, "site/brand", p), text = (p) => fs.readFileSync(at2(p), "utf8");
+  for (let i = 0; i < 2; i++) { // a second run over its own output changes nothing
+    runExtras({ root, now: NOW });
+    assert.match(text("moonbeematcha/extra.js"), /^mmBrandExtra\(\{"v":1/);
+    assert.equal(text("moonbeematcha/index.html"), html("noindex, follow"), "a brand with extras keeps the block");
+    assert.deepEqual(fs.readdirSync(at2("quiet")), ["index.html"]);
+    assert.equal(text("quiet/index.html"), html("noindex, follow").replace(block, ""));
+    assert.equal(text("listed/index.html"), html("index, follow"), "an indexable page is hashed as written, so it keeps the block");
+    assert.equal(text("listed/extra.js"), "mmBrandExtra(null);\n");
+    assert.ok(!fs.existsSync(at2("listed/extra.json")));
+  }
+  fs.rmSync(root, { recursive: true, force: true });
 });
 
 test("weekend pages: a brand links to its brand page only when that page exists; the event's Details link stays (quality audit, 2026-12-10)", () => {

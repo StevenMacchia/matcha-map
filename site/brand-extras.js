@@ -1,4 +1,4 @@
-// Renders site/brand/<handle>/extra.json (tools/gen-brand-extras.js) into <div id="brand-extras">. Plain script, no
+// Renders site/brand/<handle>/extra.js (tools/gen-brand-extras.js) into <div id="brand-extras">. Plain script, no
 // dependencies, text only (nothing from the JSON is ever parsed as HTML). Include on a brand page with:
 //   <div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>
 (function () {
@@ -43,7 +43,7 @@
     if (box.childNodes.length) host.appendChild(box);
   }
   // The pages' CSP is default-src 'none' (no connect-src), so a fetch() of the JSON is blocked. Load extra.js instead (script-src 'self'),
-  // which calls mmBrandExtra(<the same object as extra.json>) or mmBrandExtra(null) for a brand with nothing extra.
+  // which calls mmBrandExtra(<the brand's object>), or mmBrandExtra(null) when there is nothing extra.
   window.mmBrandExtra = render;
   var sc = document.createElement("script");
   sc.src = (host.getAttribute("data-src") || "extra.json").replace(/.json$/, ".js");
