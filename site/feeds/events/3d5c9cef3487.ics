@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matchee pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3d5c9cef3487@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270109T150000Z
+DTEND:20270109T210000Z
+SUMMARY:Matchee at Verde Pilates & Barrio Antiguo Designs
+LOCATION:Verde Pilates & Barrio Antiguo Designs\, 803 W 24th St\, Houston\,
+  TX
+DESCRIPTION:Matchee at Verde Pilates & Barrio Antiguo Designs. Jan. 9\, 9 A
+ M - 3 PM\, Verde Pilates & Barrio Antiguo Designs\, 803 W 24th St\nMore: h
+ ttps://matchamap.app/e/3d5c9cef3487/
+URL:https://matchamap.app/e/3d5c9cef3487/
+GEO:29.807905;-95.412522
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

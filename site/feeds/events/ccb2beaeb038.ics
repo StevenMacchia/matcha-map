@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Green Bean Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ccb2beaeb038@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270117T160000Z
+DTEND:20270117T200000Z
+SUMMARY:Green Bean Matcha at the Big Bend Market\, Lovelock Ranch
+LOCATION:Lovelock Ranch\, 17320 Carlton Lake Rd\, Wimauma\, FL
+DESCRIPTION:Green Bean Matcha at the Big Bend Market\, Lovelock Ranch. Janu
+ ary 17 Big Bend Market\, 11:00am to 3:00pm\, Lovelock Ranch\nMore: https:/
+ /matchamap.app/e/ccb2beaeb038/
+URL:https://matchamap.app/e/ccb2beaeb038/
+GEO:27.706381;-82.244683
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

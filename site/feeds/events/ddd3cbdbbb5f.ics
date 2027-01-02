@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Chowa House pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ddd3cbdbbb5f@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T131919Z
+DTSTART:20270103T190000Z
+DTEND:20270103T230000Z
+SUMMARY:Chowa House matcha pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:Chowa House matcha pop-up.\nDetails not confirmed yet. Check th
+ e brand's post before you go.\nMore: https://matchamap.app/e/ddd3cbdbbb5f/
+URL:https://matchamap.app/e/ddd3cbdbbb5f/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

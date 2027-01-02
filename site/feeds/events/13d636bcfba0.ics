@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:books ✷ gifts ✷ gatherings pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:13d636bcfba0@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270103T180000Z
+DTEND:20270103T200000Z
+SUMMARY:Matcha\, Chai & Good Books
+LOCATION:Tall Tales\, 3131 Adams Ave\, San Diego\, CA
+DESCRIPTION:Tall Tales brings back its seasonal menu for a Sunday gathering
+  on January 3\, with matcha\, chai\, and nostalgic reads. The gathering be
+ gins at 10 a.m. and continues until sold out.\nMenu: chai\nMore: https://m
+ atchamap.app/e/13d636bcfba0/
+URL:https://matchamap.app/e/13d636bcfba0/
+GEO:32.763175;-117.126669
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

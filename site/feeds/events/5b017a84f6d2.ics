@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Humbly Caffeinated pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5b017a84f6d2@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270116T170000Z
+DTEND:20270116T220000Z
+SUMMARY:Humbly Caffeinated at Pinole's Uptown Yard
+LOCATION:Pinole's Uptown Yard\, 2337 San Pablo Ave\, Pinole\, CA
+DESCRIPTION:Humbly Caffeinated at Pinole's Uptown Yard. January Schedule: S
+ at 1/16\, 9 AM - 2 PM\, Pinole's Uptown Yard\, 2337 San Pablo Ave.\, Pinol
+ e\, CA 94564\nMore: https://matchamap.app/e/5b017a84f6d2/
+URL:https://matchamap.app/e/5b017a84f6d2/
+GEO:38.005648;-122.290534
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

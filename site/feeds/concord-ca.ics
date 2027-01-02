@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:cfdcfd2e83d5@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
+DTSTAMP:20270102T135058Z
 LAST-MODIFIED:20261231T231912Z
 DTSTART:20270109T220000Z
 DTEND:20270110T010000Z
@@ -20,6 +20,38 @@ DESCRIPTION:The Official Launch of PlayHard: The Play Date. The Official La
  ap.app/e/cfdcfd2e83d5/
 URL:https://matchamap.app/e/cfdcfd2e83d5/
 GEO:38.045304;-122.137372
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:bc724cc65dc9@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270117T170000Z
+DTEND:20270117T220000Z
+SUMMARY:Humbly Caffeinated at Boichik Bagels
+LOCATION:Boichik Bagels\, 2980 Treat Blvd\, Concord\, CA
+DESCRIPTION:Humbly Caffeinated at Boichik Bagels. January Schedule: Sun 1/1
+ 7\, 9 AM - 2 PM\, Boichik Bagels\, 2980 Treat Blvd\, Concord\, CA 94518\nM
+ ore: https://matchamap.app/e/bc724cc65dc9/
+URL:https://matchamap.app/e/bc724cc65dc9/
+GEO:37.938460;-122.025641
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:4ea041d261e7@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270131T170000Z
+DTEND:20270131T220000Z
+SUMMARY:Humbly Caffeinated at Berk's Beans Coffee
+LOCATION:Berk's Beans Coffee\, 1717 Solano Way STE 12\, Concord\, CA
+DESCRIPTION:Humbly Caffeinated at Berk's Beans Coffee. January Schedule: Su
+ n 1/31\, 9 AM - 2 PM\, Berk's Beans Coffee\, 1717 Solano Way STE 12\, Conc
+ ord\, CA 94520\nMore: https://matchamap.app/e/4ea041d261e7/
+URL:https://matchamap.app/e/4ea041d261e7/
+GEO:37.995179;-122.052565
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

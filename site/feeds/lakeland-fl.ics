@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Lakeland\, FL
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5afb0fa6ccf8@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270124T150000Z
+DTEND:20270124T170000Z
+SUMMARY:Likkl Sips at The Carmina
+LOCATION:Plant City\, FL
+DESCRIPTION:Likkl Sips at The Carmina. 1/24 - The Carmina Plant City 10am-1
+ 2pm\nDetails not confirmed yet. Check the brand's post before you go.\nMor
+ e: https://matchamap.app/e/5afb0fa6ccf8/
+URL:https://matchamap.app/e/5afb0fa6ccf8/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

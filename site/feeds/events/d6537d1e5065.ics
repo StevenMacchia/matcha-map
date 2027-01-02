@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hell Yeah Helena! pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:d6537d1e5065@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T130002Z
+DTSTART:20270103T170000Z
+DTEND:20270103T220000Z
+SUMMARY:Hell Yeah Helena x Matcha y Miel
+LOCATION:San Diego\, CA
+DESCRIPTION:A weekend pop-up at Michi Michi brings together Hell Yeah Helen
+ a and Matcha y Miel.\nMenu: cookie\, strawberry\, chocolate\, black sesame
+ \, pastry\, caramel\, brown sugar\, cake\nDetails not confirmed yet. Check
+  the brand's post before you go.\nMore: https://matchamap.app/e/d6537d1e50
+ 65/
+URL:https://matchamap.app/e/d6537d1e5065/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

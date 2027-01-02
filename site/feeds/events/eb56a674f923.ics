@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Resident Cha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:eb56a674f923@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270102T140000Z
+DTEND:20270102T180000Z
+SUMMARY:Resident Cha at Montclair Farmers Market
+LOCATION:Montclair Farmers Market\, 86 Walnut St\, Montclair\, NJ
+DESCRIPTION:Resident Cha at Montclair Farmers Market. Come find us this Sat
+ urday (posted Dec 30\, so January 2). Montclair Farmers Market Saturday 9a
+ m-1pm\nMore: https://matchamap.app/e/eb56a674f923/
+URL:https://matchamap.app/e/eb56a674f923/
+GEO:40.817002;-74.210734
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RAM Vietnamese Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b516b8667d90@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135054Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:RAM Vietnamese Cafe at Pho Sure
+LOCATION:San Antonio\, TX
+DESCRIPTION:RAM Vietnamese Cafe at Pho Sure. san antonio\, upcoming pop-ups
+ : 01/10 Pho Sure\nDetails not confirmed yet. Check the brand's post before
+  you go.\nMore: https://matchamap.app/e/b516b8667d90/
+URL:https://matchamap.app/e/b516b8667d90/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

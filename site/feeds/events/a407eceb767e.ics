@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sipcha Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:a407eceb767e@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T131919Z
+DTSTART:20270129T000000Z
+DTEND:20270129T023000Z
+SUMMARY:Sipcha Matcha at Hatch Hangouts
+LOCATION:Jenna Alexander Studio\, 73 San Marco Ave\, St. Augustine\, FL
+DESCRIPTION:Sipcha Matcha at Hatch Hangouts. "streetAddress":"Jenna Alexand
+ er Studio" … sip a delicious iced matcha with Sipcha Matcha … "startDa
+ te":"2027-01-28T19:00:00.000-05:00"\nMenu: iced matcha\nMore: https://matc
+ hamap.app/e/a407eceb767e/
+URL:https://matchamap.app/e/a407eceb767e/
+GEO:29.902236;-81.316101
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

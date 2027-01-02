@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Likkl Sips pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:3e4d0155b134@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270109T153000Z
+DTEND:20270109T170000Z
+SUMMARY:Likkl Sips at Sentosa Epperson Apartments
+LOCATION:Sentosa Epperson Apartments\, Wesley Chapel\, FL
+DESCRIPTION:Likkl Sips at Sentosa Epperson Apartments. 1/9 - Sentosa Eppers
+ on Apartments 10:30am-12pm\nLikely\, not fully confirmed.\nMore: https://m
+ atchamap.app/e/3e4d0155b134/
+URL:https://matchamap.app/e/3e4d0155b134/
+GEO:28.271043;-82.280794
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

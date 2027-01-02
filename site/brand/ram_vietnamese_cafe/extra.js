@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"ram_vietnamese_cafe","upcoming":[{"id":"b516b8667d90","day":"Sunday, Jan 10","time":"All day","place":"San Antonio, TX","url":"/e/b516b8667d90/","map":"/?event=b516b8667d90"}],"drinks":[],"price":null,"story":"📍 san antonio • pop-up 📣 upcoming pop-ups: 01/10 • Pho Sure 📌 pinned posts for details!"});

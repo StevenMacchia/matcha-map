@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Shygirl Cafe pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:5bd1b5661dd0@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270109T160000Z
+DTEND:20270109T200000Z
+SUMMARY:Shygirl Cafe matcha pop-up at Kitty Corner
+LOCATION:Kitty Corner Cat Lounge\, 915 W Parker Rd #315\, Plano\, TX
+DESCRIPTION:Shygirl Cafe matcha pop-up at Kitty Corner.\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/5bd1b5661dd0/
+URL:https://matchamap.app/e/5bd1b5661dd0/
+GEO:33.042497;-96.714713
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

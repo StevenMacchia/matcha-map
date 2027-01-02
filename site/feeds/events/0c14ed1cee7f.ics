@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mochi's Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:0c14ed1cee7f@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270107T170000Z
+DTEND:20270107T210000Z
+SUMMARY:Mochi's Matcha at Shine Market
+LOCATION:Shine Market\, 937 S Coast Hwy\, Encinitas\, CA
+DESCRIPTION:Menu: mochi\nDetails not confirmed yet. Check the brand's post 
+ before you go.\nMore: https://matchamap.app/e/0c14ed1cee7f/
+URL:https://matchamap.app/e/0c14ed1cee7f/
+GEO:33.040443;-117.292526
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

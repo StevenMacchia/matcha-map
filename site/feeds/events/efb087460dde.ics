@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Muneca pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:efb087460dde@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T131919Z
+DTSTART:20270130T200000Z
+DTEND:20270130T230000Z
+SUMMARY:Open Studio: Matcha Pop-up & A La Carte Crafts
+LOCATION:San Diego\, CA
+DESCRIPTION:Open Studio: Matcha Pop-up & A La Carte Crafts.\nDetails not co
+ nfirmed yet. Check the brand's post before you go.\nMore: https://matchama
+ p.app/e/efb087460dde/
+URL:https://matchamap.app/e/efb087460dde/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tsukime Matcha Bar pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c1aac8ce9ea8@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270117T180000Z
+DTEND:20270118T000000Z
+SUMMARY:Tsukime Matcha Bar at Fremont Sunday Market
+LOCATION:Fremont Sunday Market\, 3401 Evanston Ave N\, Seattle\, WA
+DESCRIPTION:Tsukime Matcha Bar at Fremont Sunday Market.\nDetails not confi
+ rmed yet. Check the brand's post before you go.\nMore: https://matchamap.a
+ pp/e/c1aac8ce9ea8/
+URL:https://matchamap.app/e/c1aac8ce9ea8/
+GEO:47.650107;-122.351617
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

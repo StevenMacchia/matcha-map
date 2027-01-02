@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:11773c03f7eb@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270102T094902Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270102T163000Z
 DTEND:20270102T203000Z
 SUMMARY:Indy Clover - Plano\, Texas matcha pop-up
@@ -23,33 +23,47 @@ CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:e0ba3003a34f@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270101T182028Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270102T170000Z
 DTEND:20270102T200000Z
 SUMMARY:Gacho Matcha pop-up at Lulu Modern
 LOCATION:Lulu Modern\, 3310 Dallas Pkwy Suite 121\, Plano\, TX
-DESCRIPTION:2027 resolution: more matcha\nDetails not confirmed yet. Check 
- the brand's post before you go.\nMore: https://matchamap.app/e/e0ba3003a34
- f/
+DESCRIPTION:2027 resolution: more matcha\nMore: https://matchamap.app/e/e0b
+ a3003a34f/
 URL:https://matchamap.app/e/e0ba3003a34f/
 GEO:33.033674;-96.829752
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:12653851d989@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270101T182028Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270102T180000Z
 DTEND:20270102T200000Z
 SUMMARY:She Bloom Matcha at Kitty Corner
 LOCATION:Kitty Corner Cat Lounge\, 915 W Parker Rd #315\, Plano\, TX
 DESCRIPTION:Up coming pop up kittycornerplano on January 2nd from 12 - 2 pm
- !! Can’t wait to see you guys in the new year\nDetails not confirmed yet
- . Check the brand's post before you go.\nMore: https://matchamap.app/e/126
- 53851d989/
+ !! Can’t wait to see you guys in the new year\nMore: https://matchamap.a
+ pp/e/12653851d989/
 URL:https://matchamap.app/e/12653851d989/
+GEO:33.042497;-96.714713
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:5bd1b5661dd0@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270109T160000Z
+DTEND:20270109T200000Z
+SUMMARY:Shygirl Cafe matcha pop-up at Kitty Corner
+LOCATION:Kitty Corner Cat Lounge\, 915 W Parker Rd #315\, Plano\, TX
+DESCRIPTION:Shygirl Cafe matcha pop-up at Kitty Corner.\nDetails not confir
+ med yet. Check the brand's post before you go.\nMore: https://matchamap.ap
+ p/e/5bd1b5661dd0/
+URL:https://matchamap.app/e/5bd1b5661dd0/
 GEO:33.042497;-96.714713
 STATUS:TENTATIVE
 CATEGORIES:Matcha

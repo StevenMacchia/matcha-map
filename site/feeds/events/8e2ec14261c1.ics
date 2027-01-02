@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Likkl Sips pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:8e2ec14261c1@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270123T120000Z
+DTEND:20270123T180000Z
+SUMMARY:Likkl Sips at Culture Pilates
+LOCATION:Dade City\, FL
+DESCRIPTION:Likkl Sips at Culture Pilates. 1/23 - Culture Pilates Dade City
+  7am-1pm\nDetails not confirmed yet. Check the brand's post before you go.
+ \nMore: https://matchamap.app/e/8e2ec14261c1/
+URL:https://matchamap.app/e/8e2ec14261c1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2027-01-02T12:49:02.711Z",
+ "updated": "2027-01-02T13:33:03.849Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -5414,6 +5414,46 @@
    }
   },
   {
+   "id": "hellyeah-helena",
+   "brand": "Hellyeah Helena",
+   "source_id": "hellyeah-helena",
+   "city": "San Diego",
+   "state": "CA",
+   "status": "source",
+   "channels": {
+    "instagram": {
+     "value": "hellyeah.helena",
+     "from": "https://ma.to/venue/hellyeah.helena",
+     "checked": "2027-01-02"
+    },
+    "mato": {
+     "value": "hellyeah.helena",
+     "from": "https://ma.to/venue/hellyeah.helena",
+     "checked": "2027-01-02"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-02",
+     "where": [
+      "no page to read"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-02",
+     "where": [
+      "no page to read"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/hellyeah.helena": {
+     "status": 200,
+     "checked": "2027-01-02"
+    }
+   }
+  },
+  {
    "id": "hercafe-kc",
    "brand": "HerCafe",
    "source_id": "hercafe-kc",
@@ -6220,16 +6260,6 @@
      "checked": "2027-01-02"
     }
    },
-   "read": {
-    "https://links.aestheticsocietystudios.com": {
-     "status": "robots",
-     "checked": "2027-01-02"
-    },
-    "https://ma.to/venue/aestheticsocietystudios": {
-     "status": 404,
-     "checked": "2027-01-02"
-    }
-   },
    "misses": {
     "eventbrite": {
      "checked": "2027-01-02",
@@ -6248,6 +6278,16 @@
      "where": [
       "https://ma.to/venue/aestheticsocietystudios 404"
      ]
+    }
+   },
+   "read": {
+    "https://links.aestheticsocietystudios.com": {
+     "status": "robots",
+     "checked": "2027-01-02"
+    },
+    "https://ma.to/venue/aestheticsocietystudios": {
+     "status": 404,
+     "checked": "2027-01-02"
     }
    }
   },
@@ -6861,6 +6901,61 @@
     "https://ma.to/venue/bujimatcha": {
      "status": 404,
      "checked": "2027-01-01"
+    }
+   }
+  },
+  {
+   "id": "ig:burimatcha",
+   "brand": "Buri Matcha",
+   "source_id": null,
+   "city": "Lewisville",
+   "state": "TX",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "burimatcha",
+     "from": "http://burimatcha.com",
+     "checked": "2027-01-02"
+    },
+    "website": {
+     "value": "http://burimatcha.com",
+     "from": "graph:website",
+     "checked": "2027-01-01"
+    },
+    "tiktok": {
+     "value": "buri.matcha",
+     "from": "http://burimatcha.com",
+     "checked": "2027-01-02"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-02",
+     "where": [
+      "http://burimatcha.com 200"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-02",
+     "where": [
+      "http://burimatcha.com 200"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://ma.to/venue/burimatcha 404"
+     ]
+    }
+   },
+   "read": {
+    "https://ma.to/venue/burimatcha": {
+     "status": 404,
+     "checked": "2027-01-02"
+    },
+    "http://burimatcha.com": {
+     "status": 200,
+     "checked": "2027-01-02"
     }
    }
   },
@@ -12688,16 +12783,6 @@
      "checked": "2027-01-02"
     }
    },
-   "read": {
-    "https://linktr.ee/softwhiskmatchaa": {
-     "status": "robots",
-     "checked": "2027-01-02"
-    },
-    "https://ma.to/venue/softwhiskmatchaa": {
-     "status": 404,
-     "checked": "2027-01-02"
-    }
-   },
    "misses": {
     "eventbrite": {
      "checked": "2027-01-02",
@@ -12716,6 +12801,16 @@
      "where": [
       "https://ma.to/venue/softwhiskmatchaa 404"
      ]
+    }
+   },
+   "read": {
+    "https://linktr.ee/softwhiskmatchaa": {
+     "status": "robots",
+     "checked": "2027-01-02"
+    },
+    "https://ma.to/venue/softwhiskmatchaa": {
+     "status": 404,
+     "checked": "2027-01-02"
     }
    }
   },
@@ -23630,5 +23725,5 @@
    }
   }
  ],
- "read_at": "2027-01-02T12:49:02.711Z"
+ "read_at": "2027-01-02T13:33:03.849Z"
 }

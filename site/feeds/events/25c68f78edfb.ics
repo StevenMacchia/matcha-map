@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Flour My Day pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25c68f78edfb@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T131919Z
+DTSTART:20270106T150000Z
+DTEND:20270106T190000Z
+SUMMARY:Flour My Day matcha pop-up
+LOCATION:Tampa\, FL
+DESCRIPTION:Flour My Day matcha pop-up.\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/25c68f78edfb
+ /
+URL:https://matchamap.app/e/25c68f78edfb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
