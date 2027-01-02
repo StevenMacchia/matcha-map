@@ -37,7 +37,7 @@ export const IMAGE = new Set(["graph-ocr"]);
 export const FINDER = new Set(["mato", "luma", "eventbrite", "eventbrite-api", "allevents", "meetup", "dostuff", "ticketmaster", "ics", "website", "marketspread", "gcaljson", "shopify", "markets", "feeds", "ownsites", "beacons", "linktree"]);
 // A listing site that writes its own listings from other people's posts. Its word alone is a lead, not proof: an event that cites only its page
 // is shown as not confirmed, with no pin, until the brand's own post or the venue's page backs it (owner's rule, applied 2027-01-01).
-const LISTING_HOST = /^https?:\/\/(?:www\.)?popabout\.app(?:[/?#]|$)/i;
+const LISTING_HOST = /^https?:\/\/(?:www\.)?(?:popabout\.app|popupped\.com)(?:[/?#]|$)/i;
 export const listingOnly = (url) => LISTING_HOST.test(String(url || ""));
 export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);

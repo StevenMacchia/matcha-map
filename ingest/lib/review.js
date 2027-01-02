@@ -4,6 +4,7 @@
 // file here and promotes the items at confidence confirmed or likely that pass the quality rules; an item that is the same event as
 // one already in events.json (same brand, same start day, and the same venue or within 300 m) is merged into it, richer value kept.
 // Unsure items stay in their file for a human (`npm run review` lists them).
+import { listingOnly } from "./validated.js";
 import fs from "node:fs";
 import path from "node:path";
 import { eventId, NETWORKING } from "./write.js";
@@ -243,21 +244,31 @@ export function isSettled(i, settled = new Map(), now = new Date()) {
 //   now     a row whose day ended is no one's call any more (what settled.json's hand-written "past" verdict said, item by item)
 //   events  data/events.json: a row the pipeline already published as a validated event (same page and day) is done
 // and the same item read on several days sits in several daily files: it is one row.
-export function unsureTable(items, settled = readSettled(), { now = null, events = [] } = {}) {
+//
+// A row only a listing site backs (Popabout, popupped: listingOnly) is not a question for a person: the rule already answers it. It is
+// not confirmed and has no pin until the brand or the venue prints the date (2026-12-31), and every new listing used to land here again.
+// It stays in the queue when it cites any other page, since that page can confirm it. `listing` counts the rows left out, so
+// npm run review still says how many there are.
+export const byListingRule = (i) => { const u = [i.source_url, ...arr(i.evidence)].filter(Boolean); return u.length > 0 && u.every(listingOnly); };
+// A row whose event a person took off the map (data/overrides.json drop: true, by the id in its notes) is answered too: dropping an
+// event put its held item back in this queue, since it was no longer "already a validated event" (2027-01-02: six rows of one post).
+export function unsureTable(items, settled = readSettled(), { now = null, events = [], overrides = {} } = {}) {
   const dayOf = (x) => String(x.start || "").slice(0, 10);
   const done = new Set();
   for (const e of events) if (e && e.validated !== false && e.validated_by) for (const u of new Set([e.source_url, ...arr(e.evidence)])) if (u) done.add(`${u}|${dayOf(e)}`);
   const published = (i) => [i.source_url, ...arr(i.evidence)].some((u) => u && done.has(`${u}|${dayOf(i)}`));
+  const dropped = (i) => overrides[heldId(i)]?.drop === true;
   const ended = (i) => now != null && Date.parse(i.start) + 86400000 < new Date(now).getTime();
   const once = new Set(), first = (i) => { const k = `${i.source_url}|${dayOf(i)}|${String(i.brand || "").toLowerCase()}`; return once.has(k) ? false : !!once.add(k); };
   // a held item (the publish gate's: not validated) is a person's call too, whatever its confidence
   // an old class hold is not a person's call any more when the item is validated (promote takes it as a class)
-  const rows = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || (i.hold && !(oldClassHold(i) && isValidated(i)))) && !isSettled(i, settled) && !ended(i) && !published(i)).sort((a, b) => String(a.start).localeCompare(String(b.start))).filter(first);
+  const open = items.filter((i) => (!PROMOTE.has(effectiveConfidence(i)) || (i.hold && !(oldClassHold(i) && isValidated(i)))) && !isSettled(i, settled) && !ended(i) && !published(i) && !dropped(i)).sort((a, b) => String(a.start).localeCompare(String(b.start))).filter(first);
+  const rows = open.filter((i) => !byListingRule(i));
   const cut = (s, n) => { const t = String(s ?? "").replace(/\s+/g, " "); return (t.length > n ? t.slice(0, n - 1) + "…" : t).padEnd(n); };
   const lines = [`${cut("date", 16)} ${cut("brand", 22)} ${cut("title", 34)} ${cut("where", 28)} ${cut("file", 18)} evidence`];
   for (const i of rows) {
     const where = [i.venue, [i.city, i.state].filter(Boolean).join(", ")].filter(Boolean).join(" / ");
     lines.push(`${cut(String(i.start || "").slice(0, 16).replace("T", " "), 16)} ${cut(i.brand, 22)} ${cut(i.title, 34)} ${cut(where, 28)} ${cut(i._file, 18)} ${arr(i.evidence)[0] || i.source_url || ""}`);
   }
-  return { rows, text: lines.join("\n") };
+  return { rows, text: lines.join("\n"), listing: open.length - rows.length };
 }
