@@ -20,6 +20,7 @@ import { acquire, waitFor } from "./lib/runlock.js";
 import { readSiteShops } from "./lib/site-shops.js";
 import { coverageLines, FILE as COVERAGE_FILE } from "../tools/coverage-board.js";
 import { countryOf } from "./lib/country.js";
+import { fileRoom } from "../tools/file-room.js"; // Cloudflare Pages' file limit: the report's "Site files" line
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GH = "C:\\Program Files\\GitHub CLI\\gh.exe";
@@ -133,6 +134,7 @@ export function renderReport(d) {
     `- New today (${d.newTotal}) by source: ${list(d.newBySource)}`,
     `- Keyed calls today: ${list(d.calls)}`,
     `- Social outbox: ${socialText(d.social)}`,
+    ...(d.files ? [`- Site files: ${d.files}`] : []),
     `- Failures: ${fails.length ? fails.map((s) => `${s.name}${s.note ? ` (${s.note})` : ""}`).join("; ") : "none"}`, "",
     "Steps:",
     ...(d.steps.length ? d.steps : [{ name: "none run yet", status: "" }]).map((s) => `- ${s.name}${s.status ? ": " + s.status : ""}${s.secs != null ? ` ${s.secs}s` : ""}${s.note ? ` (${s.note})` : ""}`),
@@ -275,7 +277,8 @@ async function main() {
   const fromRun = (name, r) => rec(name, r.ok ? "ok" : "FAILED", r.secs, r.note);
   const state = { smokeOk: false, gateOk: false, pushOk: false, deployOk: false, before: null };
   const snapshot = () => { if (!state.before) state.before = dataHash(); };
-  const build = () => ({ date: today, etLabel: fmtET(new Date()), utcLabel: fmtUTC(new Date()), totalSecs: Math.round((Date.now() - started.getTime()) / 1000), steps: [...steps], ...collect(ROOT, today) });
+  let files = null; // the "Site files" line, set by the report step
+  const build = () => ({ date: today, etLabel: fmtET(new Date()), utcLabel: fmtUTC(new Date()), totalSecs: Math.round((Date.now() - started.getTime()) / 1000), steps: [...steps], files, ...collect(ROOT, today) });
   const writeDaily = (d) => { fs.mkdirSync(path.join(ROOT, "docs"), { recursive: true }); fs.writeFileSync(path.join(ROOT, "docs/DAILY.md"), renderReport(d)); };
   // The LADDER line of this run; written again (replacing the first) when the report step runs a second time after a resync.
   let ladderWritten = null;
@@ -310,6 +313,11 @@ async function main() {
     rec("coverage", bad ? "FAILED (soft)" : "ok", secs, bad ? `coverage FAILED (soft): ${bad.note}` : firstLines(r.out.split(/\r?\n/).filter((l) => /^- Coverage:/.test(l)).join(" "), 1));
   };
   const reportStep = () => {
+    // Cloudflare Pages refuses a site over its file limit. Running low is recorded as a failed step, so the report and the GitHub
+    // issue name it weeks ahead; it does not stop the commit, the push or the deploy.
+    const room = fileRoom(ROOT);
+    files = room.text;
+    if (room.low && !steps.some((x) => x.name === "file-room")) rec("file-room", "FAILED", null, room.text);
     const d = build();
     writeDaily(d);
     const line = ladderLine(d);
