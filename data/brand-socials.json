@@ -1,6 +1,6 @@
 {
  "note": "One record per matcha pop-up brand with every channel it publishes. Built by tools/brand-socials.js; see docs/BRAND-SOCIALS.md.",
- "updated": "2027-01-02T10:49:02.689Z",
+ "updated": "2027-01-02T12:49:02.711Z",
  "brands": [
   {
    "id": "333-matcha",
@@ -280,12 +280,12 @@
     "instagram": {
      "value": "alivecoffeeandmore",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/Alivecoffeeandmore",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -1242,7 +1242,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/boondockscoffeeroasters",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -1748,7 +1748,7 @@
     "website": {
      "value": "https://cafeoliviatx.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "cafeoliviatx",
@@ -1803,7 +1803,7 @@
     "website": {
      "value": "https://caffeine-depot.square.site",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "caffeine.depot",
@@ -2631,7 +2631,7 @@
     "website": {
      "value": "https://shop.colbo.nyc",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "colbo.nyc",
@@ -2828,7 +2828,7 @@
     "website": {
      "value": "https://www.courtneysbakehouse.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "courtneysbakehouse",
@@ -2972,7 +2972,7 @@
     "link_in_bio": {
      "value": "https://linkin.bio/cremesatx",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -3604,7 +3604,7 @@
     "website": {
      "value": "https://www.dovandcompany.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "dovandcompany",
@@ -4802,7 +4802,7 @@
     "website": {
      "value": "http://drinkgishiki.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "drinkgishiki",
@@ -4860,7 +4860,7 @@
     "instagram": {
      "value": "glimpsematchapopup",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "tiktok": {
      "value": "glimpsematchapopup",
@@ -4870,7 +4870,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/glimpsematchapopup",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -5126,12 +5126,12 @@
     "instagram": {
      "value": "greenbeanmatcha",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "tiktok": {
      "value": "greenbeanmatcha",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -5345,7 +5345,7 @@
     "website": {
      "value": "http://thehamicafe.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "tiktok": {
      "value": "thehamicafe",
@@ -5845,7 +5845,7 @@
     "website": {
      "value": "https://www.bkstr.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "howardbookstore",
@@ -5939,7 +5939,7 @@
     "instagram": {
      "value": "hrzcoffeefishtown",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "eventbrite": {
      "value": "https://www.eventbrite.com/o/haraz-coffee-house-fishtown-121972224478",
@@ -5949,7 +5949,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/harazfishtown",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -6198,6 +6198,56 @@
     "https://ma.to/venue/adagioteas": {
      "status": 404,
      "checked": "2026-12-02"
+    }
+   }
+  },
+  {
+   "id": "ig:aestheticsocietystudios",
+   "brand": "South Florida Salon Suites",
+   "source_id": null,
+   "city": "Hollywood",
+   "state": "FL",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "aestheticsocietystudios",
+     "from": "graph:username",
+     "checked": "2027-01-02"
+    },
+    "website": {
+     "value": "https://links.aestheticsocietystudios.com",
+     "from": "graph:website",
+     "checked": "2027-01-02"
+    }
+   },
+   "read": {
+    "https://links.aestheticsocietystudios.com": {
+     "status": "robots",
+     "checked": "2027-01-02"
+    },
+    "https://ma.to/venue/aestheticsocietystudios": {
+     "status": 404,
+     "checked": "2027-01-02"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://links.aestheticsocietystudios.com robots"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://links.aestheticsocietystudios.com robots"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://ma.to/venue/aestheticsocietystudios 404"
+     ]
     }
    }
   },
@@ -6693,7 +6743,7 @@
     "instagram": {
      "value": "bonsai.dtx",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -7159,7 +7209,7 @@
     "instagram": {
      "value": "cocos_matcha",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -7200,7 +7250,7 @@
     "instagram": {
      "value": "connectbythepark",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -8772,7 +8822,7 @@
     "instagram": {
      "value": "karacafeusa",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -9091,7 +9141,7 @@
     "website": {
      "value": "https://www.kyotomatcha.us",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -9236,7 +9286,7 @@
     "instagram": {
      "value": "letsgograbmatcha",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -9322,7 +9372,7 @@
     "website": {
      "value": "https://lisasaysgah.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "lisasaysgah",
@@ -9776,7 +9826,7 @@
     "website": {
      "value": "http://www.maromatcha.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -9867,7 +9917,7 @@
     "website": {
      "value": "https://matchaagusto.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -10570,7 +10620,7 @@
     "website": {
      "value": "https://www.mitchiematcha.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "mitchie_matcha",
@@ -10820,12 +10870,12 @@
     "instagram": {
      "value": "mylaimatcha",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/MylaiMatcha",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -11153,12 +11203,12 @@
     "instagram": {
      "value": "ohchamatcha.kl",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "website": {
      "value": "https://ohchamatcha.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -12126,7 +12176,7 @@
     "instagram": {
      "value": "sakumatchaco",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -12580,12 +12630,12 @@
     "instagram": {
      "value": "snobbyorlando",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "website": {
      "value": "http://snobby.us",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -12616,6 +12666,56 @@
     "http://snobby.us": {
      "status": 200,
      "checked": "2026-12-12"
+    }
+   }
+  },
+  {
+   "id": "ig:softwhiskmatchaa",
+   "brand": "Soft Whisk",
+   "source_id": null,
+   "city": "Washington",
+   "state": "DC",
+   "status": "watching",
+   "channels": {
+    "instagram": {
+     "value": "softwhiskmatchaa",
+     "from": "graph:username",
+     "checked": "2027-01-02"
+    },
+    "link_in_bio": {
+     "value": "https://linktr.ee/softwhiskmatchaa",
+     "from": "graph:website",
+     "checked": "2027-01-02"
+    }
+   },
+   "read": {
+    "https://linktr.ee/softwhiskmatchaa": {
+     "status": "robots",
+     "checked": "2027-01-02"
+    },
+    "https://ma.to/venue/softwhiskmatchaa": {
+     "status": 404,
+     "checked": "2027-01-02"
+    }
+   },
+   "misses": {
+    "eventbrite": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://linktr.ee/softwhiskmatchaa robots"
+     ]
+    },
+    "luma": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://linktr.ee/softwhiskmatchaa robots"
+     ]
+    },
+    "mato": {
+     "checked": "2027-01-02",
+     "where": [
+      "https://ma.to/venue/softwhiskmatchaa 404"
+     ]
     }
    }
   },
@@ -12685,7 +12785,7 @@
     "website": {
      "value": "https://strawmatcha.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -12870,12 +12970,12 @@
     "instagram": {
      "value": "sunspirecafe",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/sunspirecafe",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -13051,12 +13151,12 @@
     "instagram": {
      "value": "thaiyo.cafe",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "website": {
      "value": "https://thaiyo.square.site",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -13151,12 +13251,12 @@
     "instagram": {
      "value": "thepeoplesmatcha",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "link_in_bio": {
      "value": "https://linktr.ee/thepeoplesmatcha",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -14541,7 +14641,7 @@
     "instagram": {
      "value": "joon.miami",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -14861,7 +14961,7 @@
     "instagram": {
      "value": "kettltea",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "website": {
      "value": "https://kettl.co",
@@ -14871,7 +14971,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/kettltea",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -14955,7 +15055,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/kinkanyc",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "kinka_nyc",
@@ -15003,7 +15103,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/kinsco",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -16264,7 +16364,7 @@
     "website": {
      "value": "http://magnificocoffee.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "magnifico_coffee_roasters",
@@ -16883,7 +16983,7 @@
     "website": {
      "value": "http://matchahousenyc.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "matchahouse.nyc",
@@ -17682,7 +17782,7 @@
     "instagram": {
      "value": "drinkmikamatcha",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -19313,7 +19413,7 @@
     "instagram": {
      "value": "pinkmatchabar",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -19448,7 +19548,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/plenteamatcha",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "mato": {
      "value": "plenteamatcha",
@@ -20769,7 +20869,7 @@
     "website": {
      "value": "http://shoplavecina.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -21026,7 +21126,7 @@
     "instagram": {
      "value": "sondermatchapdx",
      "from": "graph:username",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -22053,7 +22153,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/thebrightonbazaar",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -22378,7 +22478,7 @@
     "website": {
      "value": "http://tsukimematcha.com",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     },
     "tiktok": {
      "value": "tsukimematchabar",
@@ -22909,7 +23009,7 @@
     "link_in_bio": {
      "value": "https://linktr.ee/veltopb",
      "from": "graph:website",
-     "checked": "2027-01-01"
+     "checked": "2027-01-02"
     }
    },
    "misses": {
@@ -23530,5 +23630,5 @@
    }
   }
  ],
- "read_at": "2027-01-02T04:49:02.644Z"
+ "read_at": "2027-01-02T12:49:02.711Z"
 }
