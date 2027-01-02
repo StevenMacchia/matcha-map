@@ -7,7 +7,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isUpcoming, handleSlug, eventHandle, dayKey, dayLabel, timeText, isApprox } from "./gen-pages.js";
 import { drinkLookup, drinkSlug, drinkName } from "../site/search.js";
-import { pagedNow } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
+import { validated } from "../ingest/lib/validated.js";
+import { pagedNow, isClass } from "../ingest/lib/classday.js"; // what the pages publish: every event, an unvalidated one marked unconfirmed, a class only on its day (owner 2026-12-03; data/KINDS.md)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -25,6 +26,50 @@ export function priceRange(prices) {
   const min = Math.min(...nums), max = Math.max(...nums);
   const f = (n) => (n === 0 ? "Free" : "$" + (Number.isInteger(n) ? n : n.toFixed(2)));
   return { min, max, text: min === max ? f(min) : `${f(min)} to ${f(max)}` };
+}
+
+// The brand's own dates list (site/dates/show/, docs/REVENUE.md): the rows a brand puts on its own website, so stricter than the brand
+// page. Only validated dates, and a class ahead of its day too (a shop wants its classes booked). `end` lets the list drop a date the
+// minute it is over, without waiting for the next publish. Free keeps SCHED_FREE rows (the list shows five of them); Plus keeps them all.
+export const SCHED_FREE = 15, SCHED_PLUS = 60;
+export function plusOf(plus, slug, nowMs) {
+  const p = plus && plus.brands && plus.brands[slug];
+  if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.until || "") || Date.parse(p.until + "T23:59:59Z") < nowMs) return null;
+  return { color: /^#[0-9a-f]{6}$/i.test(p.color || "") ? p.color : null };
+}
+export function schedule(events, { nowMs, plus = null }) {
+  const end = (e) => (e.end && !isNaN(Date.parse(e.end)) ? Date.parse(e.end) : Date.parse(e.start) + (e.all_day ? 864e5 : 3 * 36e5)); // as isUpcoming()
+  const rows = events.filter((e) => validated(e) && isUpcoming(e, nowMs)).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  return {
+    name: rows.length ? rows[0].brand : null,
+    total: rows.length,
+    plus,
+    rows: rows.slice(0, plus ? SCHED_PLUS : SCHED_FREE).map((e) => ({
+      id: e.id, day: dayLabel(dayKey(Date.parse(e.start), e.tz)), time: timeText(e, e.tz), end: new Date(end(e)).toISOString(),
+      what: isClass(e) ? String(e.title || "Class").replace(/\s*\(class\)\s*$/i, "").slice(0, 90) : "",
+      place: [isApprox(e) ? "" : e.venue, e.city, e.state].filter(Boolean).join(", "),
+    })),
+  };
+}
+
+// Every brand with a page and a confirmed date ahead, in one file (site/data/brand-dates.json): one file because the site is near its file limit.
+export function buildDates({ events, sources = [], plus = null, now = new Date(), hasPage = () => true }) {
+  const nowMs = +new Date(now), srcById = new Map(sources.map((s) => [s.id, s])), by = new Map();
+  for (const e of events) {
+    const slug = eventHandle(e, srcById);
+    if (slug) by.set(slug, [...(by.get(slug) || []), e]);
+  }
+  const brands = {};
+  for (const [slug, list] of [...by].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const p = plusOf(plus, slug, nowMs), d = schedule(list, { nowMs, plus: p });
+    if ((d.total || p) && hasPage(slug)) brands[slug] = d;
+  }
+  // a paying brand with no date on file still shows no Matcha Map line
+  for (const slug of Object.keys((plus && plus.brands) || {})) {
+    const p = plusOf(plus, slug, nowMs);
+    if (p && !brands[slug] && hasPage(slug)) brands[slug] = schedule([], { nowMs, plus: p });
+  }
+  return { v: 1, brands };
 }
 
 export function buildExtras({ events, sources = [], brands = [], art = null, now = new Date(), hasPage = () => true }) {
@@ -83,6 +128,9 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const ev = read("site/data/events.json");
   const art = fs.existsSync(path.join(site, "art", "index.json")) ? read("site/art/index.json") : null;
   const brands = fs.existsSync(path.join(site, "data", "brands.json")) ? read("site/data/brands.json").brands : [];
+  const plus = fs.existsSync(path.join(root, "data", "plus.json")) ? read("data/plus.json") : null;
+  const dates = buildDates({ events: ev.events, sources: read("data/sources.json"), plus, now, hasPage: (slug) => fs.existsSync(path.join(site, "brand", slug, "index.html")) });
+  fs.writeFileSync(path.join(site, "data", "brand-dates.json"), JSON.stringify(dates));
   const out = buildExtras({ events: pagedNow(ev.events, now), sources: read("data/sources.json"), brands, art, now,
     hasPage: (slug) => fs.existsSync(path.join(site, "brand", slug, "index.html")) });
   // extra.js is a script because the page CSP has no connect-src: it calls mmBrandExtra(<the object>).

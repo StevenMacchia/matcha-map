@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="pg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'">
+<title>Your dates on your website | Matcha Map</title>
+<meta name="description" content="A free list of your upcoming matcha pop-ups for your own website or bio link. It updates when your dates do.">
+<link rel="canonical" href="https://matchamap.app/dates/">
+<meta name="theme-color" content="#FBF6EA">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/add/add.css">
+<link rel="stylesheet" href="/promote/promote.css">
+</head>
+<body class="pg">
+<header class="pg-top"><a class="pg-home" href="/"><svg class="pg-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-base"/></svg><span>Matcha Map</span></a><a class="pg-map" href="/">Open the map</a></header>
+<main class="pr fm" id="main">
+<div class="fm-hero"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="/characters.svg#m-excited"/></svg><h1>Your dates on your website</h1></div>
+<p class="fm-lead">Stop typing your pop-up dates twice.</p>
+<section class="fm-card pr-card">
+<h2>Get your list</h2>
+<p class="pr-sub">A free list of your next five dates. When a date reaches Matcha Map, it shows up on your site after our next update. Dates that are over drop off.</p>
+<form id="dt-form" novalidate>
+<div class="fm-row"><label for="dt-brand">Your Instagram handle</label><input id="dt-brand" name="brand" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="@yourbrand"><span class="fm-err" id="dt-err" role="alert"></span></div>
+<button class="fm-btn" type="submit">Show my dates</button>
+</form>
+</section>
+<div id="dt-out"></div>
+<noscript><p class="fm-note">This page needs JavaScript to build your list.</p></noscript>
+</main>
+<footer class="pg-foot"><p><a href="/privacy/">Privacy</a> &middot; <a href="/promote/">Promote your pop-up</a> &middot; <a href="/add/">Add a pop-up</a></p></footer>
+<script src="/dates/show/show.js"></script>
+<script src="/dates/dates.js"></script>
+</body>
+</html>

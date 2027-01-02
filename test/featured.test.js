@@ -84,7 +84,7 @@ test("the queue lists featured requests for the moderator", async () => {
   assert.equal((await queue({ request: new Request("https://x.test/api/queue?kinds=featured"), env })).status, 401);
 });
 
-test("the page: same CSP as /add/, no inline script, plain price, disabled Pay, banned words absent", () => {
+test("the page: same CSP as /add/, no inline script, free only (no price, no Pay button), banned words absent", () => {
   const html = fs.readFileSync(new URL("../site/featured/index.html", import.meta.url), "utf8");
   const add = fs.readFileSync(new URL("../site/add/index.html", import.meta.url), "utf8");
   const csp = (h) => /Content-Security-Policy" content="([^"]+)"/.exec(h)[1];
@@ -92,9 +92,8 @@ test("the page: same CSP as /add/, no inline script, plain price, disabled Pay, 
   assert.match(csp(html), /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   assert.equal([...html.matchAll(/<script\b([^>]*)>/g)].filter((m) => !/\bsrc=/.test(m[1])).length, 0);
   assert.doesNotMatch(html, /\son[a-z]+=/i);
-  assert.match(html, /\$25/);
-  assert.match(html, /\$60/);
-  assert.match(html, /<button[^>]*disabled[^>]*>Pay<\/button>/);
-  assert.match(html, /Payments open once Stripe is connected\./);
+  assert.doesNotMatch(html, /\$\d|>Pay</); // the paid week is off the page until the map has the visitors to be worth it (docs/REVENUE.md)
+  assert.match(html, /name="plan" value="free"/);
+  assert.doesNotMatch(html, /top of its city/); // the pick is a label; nothing moves it up the list
   assert.doesNotMatch(html, /kawaii|uwu|cute|cutesy|girly/i);
 });

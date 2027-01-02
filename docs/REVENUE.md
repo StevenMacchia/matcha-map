@@ -1,4 +1,32 @@
-# Revenue options (2026-11-23)
+# Revenue
+
+## First way to earn: Dates Plus (2027-01-02)
+
+**What.** `/dates/` gives a brand a list of its own upcoming pop-ups and classes for its website or bio link, filled from what the map already knows (one file, `site/data/brand-dates.json`, written by `npm run brand-extras`). Free shows the next five with "Dates by Matcha Map" under them. Plus shows every date (up to 60), in the brand's colour, without that line.
+
+**Why this one first.** Everything in the November list below sells our visitors, and there are almost none yet (Google and social sent 4 page views in the 7 days to 2026-12-24). A dates list is worth the same to a brand whether the map has ten visitors or ten thousand, because it saves typing the dates twice. The free version also puts Matcha Map on brands' own sites, which is the missing piece for search (`docs/SEO-2026-12.md`).
+
+**Size.** On 2027-01-02, 84 accounts with a known handle had something upcoming, 17 of those with their own website on file, and about 30 had two or more confirmed dates. Ten paying brands at $9 is about $84 a month after Stripe's fees (2.9% + 30c, plus 0.7% for subscriptions). This is a first sale, not an income.
+
+**Price.** $9 a month is proposed, not decided. The closest thing a brand can buy, Elfsight's events calendar, lists $6 a month ($3 on a yearly plan) for its first paid plan, and the owner types every date in by hand.
+
+**Turning it on.** Plus is invisible until `PLUS` at the top of `site/dates/dates.js` has both a Stripe Payment Link and a price. Then, for each sale: add the handle to `data/plus.json` with its colour and last paid day, run `npm run brand-extras`, publish. When that day passes, the list goes back to free at the next publish. Stripe is the record of who paid; no email goes in this public repo.
+
+**Rules.**
+- Only validated dates go in the list. It is the brand's own website, so "not confirmed" is not good enough.
+- The link under the code is the brand's choice and the list works without it. Google counts a required link, or one sold for ranking, as link spam, so never make it a condition or sell it.
+- Paying never changes what the map, the pages or the Featured pick show.
+- Views inside a brand's site are not counted as Matcha Map visits (`countable` in `functions/_lib/metrics.js`).
+
+**First message to brands** (Steven sends it by hand, after the page is live; one message per account, as in `docs/OUTREACH.md`). Start with brands that have a website and several dates: @littlefootmatcha, @thehamicafe, @kettltea, @matchahouse.nyc, @potterychicago, @mellobunbakery.
+
+> Hi, I'm Steven. I run Matcha Map (matchamap.app). I made a free list of your upcoming dates that you can put on your own website: matchamap.app/dates/?brand=<handle>. Paste it once and it updates when your dates do. If anything on it is wrong, tell me and I'll fix it the same day.
+
+Do not mention Plus in the first message. Brands that use the free list see it on the page.
+
+**Featured is free only for now.** The page promised "the top of its city" for $25, but the code only adds a label, and there are too few visitors to charge for. The price and the Pay button are off `/featured/`; the API still accepts `paid`, so it can come back once a city has steady visitors.
+
+# The November list (2026-11-23)
 
 Goal: a first revenue path that does not cheapen the map. No ad scripts, no tracking beyond one anonymous page-view beacon, prices shown plainly.
 

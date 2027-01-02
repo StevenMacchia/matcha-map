@@ -49,6 +49,7 @@ const rand = () => crypto.randomUUID().replace(/-/g, "").slice(0, 16);
 // True when this is a page a person could see: a GET answered 200 with HTML, not the API and not the dashboard itself.
 export function countable(request, response) {
   if (request.method !== "GET" || !response || response.status !== 200) return false;
+  if (/^i?frame$/.test(request.headers.get("sec-fetch-dest") || "")) return false; // a brand's dates list inside its own website: their visitor, not ours
   const p = new URL(request.url).pathname;
   if (p.startsWith("/api/") || p.startsWith("/m/")) return false;
   return /text\/html/i.test(response.headers.get("content-type") || "");
