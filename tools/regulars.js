@@ -54,7 +54,7 @@ export function regularsHtml(rows, { now, brandHref = () => "", own = false, cls
   const li = rows.map((r) => {
     const href = own ? "" : brandHref(r.handle), name = href ? `<a href="${esc(href)}">${esc(r.brand)}</a>` : esc(r.brand);
     const where = [r.venue, r.address, `${r.city}, ${r.state}`].filter(Boolean).join(" · ");
-    return `<li><strong>${own ? esc(whenText(r, today)) : name}</strong>${own ? "" : ` <span>${esc(whenText(r, today))}</span>`}<br><span class="pg-dim">${esc(where)}</span> <a href="${esc(r.source_url)}" rel="noopener">${/\/p\//.test(r.source_url) ? "See the post" : "Check their Instagram"}</a></li>`;
+    return `<li><strong>${own ? esc(whenText(r, today)) : name}</strong>${own ? "" : ` <span>${esc(whenText(r, today))}</span>`}<br><span class="pg-dim">${esc(where)}</span> · <a href="${esc(r.source_url)}" rel="noopener">${/\/p\//.test(r.source_url) ? "See the post" : "Check their Instagram"}</a></li>`;
   }).join("\n");
   return `<section class="pg-reg${cls}"><h2>Usually here, not confirmed</h2>\n<p class="pg-dim">${own ? "The brand says it is here" : "These brands say they are here"} every week. We have not seen a post for the next date, so check before you go.</p>\n<ul>\n${li}\n</ul></section>\n`;
 }
