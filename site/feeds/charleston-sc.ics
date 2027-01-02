@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Charleston\, SC
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:dc6d67a09383@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270101T143134Z
+DTSTART:20270102T140000Z
+DTEND:20270102T150000Z
+SUMMARY:Pulse x Pour (class)
+LOCATION:The Rise Coffee Bar\, 77 Wentworth Street\, Charleston\, SC
+DESCRIPTION:Pulse x Pour (class). January 2\, 2027 9:00 AM\, The Rise Coffe
+ e Bar\, 77 Wentworth Street\, Charleston\, SC 29401. Coffee or matcha incl
+ uded with every ticket\nMore: https://matchamap.app/e/dc6d67a09383/
+URL:https://matchamap.app/e/dc6d67a09383/
+GEO:32.782015;-79.934539
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

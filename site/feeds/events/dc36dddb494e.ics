@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bluestone Lane pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:dc36dddb494e@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20261231T231912Z
+DTSTART:20270102T190000Z
+DTEND:20270102T194500Z
+SUMMARY:Whisk & Bloom: The Art of Matcha Class
+LOCATION:Bluestone Lane - Downtown Café\, 127 Rosa L Parks Boulevard\, Nas
+ hville\, TN
+DESCRIPTION:Whisk & Bloom: The Art of Matcha Class. Whisk & Bloom: The Art 
+ of Matcha Class\, Saturday\, January 2\, 2027\, 1 PM to 1:45 PM\, Blueston
+ e Lane - Downtown Café\, 127 Rosa L Parks Boulevard\, Nashville\, TN\nMor
+ e: https://matchamap.app/e/dc36dddb494e/
+URL:https://matchamap.app/e/dc36dddb494e/
+GEO:36.159821;-86.782943
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

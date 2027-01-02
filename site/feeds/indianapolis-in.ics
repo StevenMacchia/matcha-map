@@ -7,9 +7,39 @@ X-WR-CALNAME:Matcha Map: Indianapolis\, IN
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:3edcacf71e0d@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T084902Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:LittleCup matcha pop-up at bobblesandlaceindianapolis
+LOCATION:Indianapolis\, IN
+DESCRIPTION:NEXT POPUP Jan 9\nDetails not confirmed yet. Check the brand's 
+ post before you go.\nMore: https://matchamap.app/e/3edcacf71e0d/
+URL:https://matchamap.app/e/3edcacf71e0d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:354d89b874b6@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T114714Z
+DTSTART:20270116T150000Z
+DTEND:20270116T180000Z
+SUMMARY:Matcha by Little Cup Indy at The Art of Stillness
+LOCATION:Gallery Forty-Two\, 42 E Washington St\, Indianapolis\, IN
+DESCRIPTION:Matcha by Little Cup Indy at The Art of Stillness. Saturday\, J
+ anuary 16\, 2027 10:00 AM – 1:00 PM\nDetails not confirmed yet. Check th
+ e brand's post before you go.\nMore: https://matchamap.app/e/354d89b874b6/
+URL:https://matchamap.app/e/354d89b874b6/
+GEO:39.767374;-86.156681
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:926a17c1221f@matchamap-cu7.pages.dev
-DTSTAMP:20270101T182028Z
-LAST-MODIFIED:20270101T124901Z
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T004902Z
 DTSTART:20270501T150000Z
 DTEND:20270501T220000Z
 SUMMARY:I Love Matcha Fest pop-up

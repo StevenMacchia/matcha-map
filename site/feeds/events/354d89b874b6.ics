@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Little Cup Indy pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:354d89b874b6@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T114714Z
+DTSTART:20270116T150000Z
+DTEND:20270116T180000Z
+SUMMARY:Matcha by Little Cup Indy at The Art of Stillness
+LOCATION:Gallery Forty-Two\, 42 E Washington St\, Indianapolis\, IN
+DESCRIPTION:Matcha by Little Cup Indy at The Art of Stillness. Saturday\, J
+ anuary 16\, 2027 10:00 AM – 1:00 PM\nDetails not confirmed yet. Check th
+ e brand's post before you go.\nMore: https://matchamap.app/e/354d89b874b6/
+URL:https://matchamap.app/e/354d89b874b6/
+GEO:39.767374;-86.156681
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

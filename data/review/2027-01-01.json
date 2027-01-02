@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T18:20:28.151Z",
+  "generated": "2027-01-01T21:49:02.061Z",
   "items": [
     {
       "brand": "Kyoto Coast Matcha",
@@ -850,36 +850,6 @@
       "notes": "held: only a listing site says so (not backed by the brand's own post or the venue's page yet) (id abbdee698a78)"
     },
     {
-      "brand": "Buri Matcha",
-      "title": "Buri Matcha pop-up",
-      "start": "2027-01-02T00:00:00-06:00",
-      "tz": "America/Chicago",
-      "all_day": true,
-      "city": "Dallas",
-      "state": "TX",
-      "lat": 32.7933,
-      "lng": -96.7665,
-      "approx": true,
-      "source_id": "hashtag:buri-matcha",
-      "kind": "popup",
-      "source_url": "https://www.instagram.com/reel/Dhny70UzV7V/",
-      "posts": {
-        "instagram": "https://www.instagram.com/reel/Dhny70UzV7V/",
-        "tiktok": null,
-        "other": null
-      },
-      "description": "come try it at our pop up THIS SATURDAY first pop up of 2027",
-      "confidence": "unsure",
-      "extracted_by": "rule",
-      "via": "graph",
-      "evidence": [
-        "https://www.instagram.com/reel/Dhny70UzV7V/"
-      ],
-      "source_text": "come try it at our pop up THIS SATURDAY 🍵🍵🍵 first pop up of 2027⭐️✨ #matchapopup #dallasfortworth #dallasmatcha #mobilematchacart #burimatcha",
-      "hold": "hashtag post with no printed place",
-      "notes": "pin at the city centre; held: hashtag post with no printed place (id 653db5637aa4)"
-    },
-    {
       "brand": "Dallasfortworth",
       "title": "Dallasfortworth matcha pop-up",
       "start": "2027-01-02T00:00:00-06:00",
@@ -1338,6 +1308,38 @@
       "notes": "found by popabout; dropped: better source has it"
     },
     {
+      "brand": "Buri Matcha",
+      "title": "Buri Matcha pop-up",
+      "start": "2027-01-02T12:00:00-06:00",
+      "end": "2027-01-02T20:00:00-06:00",
+      "tz": "America/Chicago",
+      "all_day": false,
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.7933,
+      "lng": -96.7665,
+      "approx": true,
+      "source_id": "hashtag:buri-matcha",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/reel/DhqyDf0zi9K/",
+      "posts": {
+        "instagram": "https://www.instagram.com/reel/DhqyDf0zi9K/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "POP UP THIS SATURDAY",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/reel/DhqyDf0zi9K/"
+      ],
+      "hours": "12-8pm",
+      "source_text": "POP UP THIS SATURDAY📢📢📢 meet us @ 2601 state hwy 121 hours: 12-8pm #matchapopup #dallasfortworth #dallasmatchapopup #mobilematchacart #burimatcha",
+      "hold": "hashtag post with no printed date",
+      "notes": "pin at the city centre; held: hashtag post with no printed date (id 653db5637aa4)"
+    },
+    {
       "brand": "She Bloom Matcha",
       "title": "She Bloom Matcha at Kitty Corner",
       "start": "2027-01-02T12:00:00-06:00",
@@ -1480,6 +1482,37 @@
       "validated_by": "finder",
       "validated_from": "https://www.eventbrite.com/e/international-baking-japan-tickets-2008080276162",
       "notes": "found by eventbrite"
+    },
+    {
+      "brand": "Alohamatchahawaii",
+      "title": "Alohamatchahawaii matcha pop-up",
+      "start": "2027-01-03T00:00:00-10:00",
+      "tz": "Pacific/Honolulu",
+      "all_day": true,
+      "city": "Honolulu",
+      "state": "HI",
+      "lat": 21.3243,
+      "lng": -157.8476,
+      "approx": true,
+      "source_id": "hashtag:alohamatchahawaii",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/Dhqkh2AmBg3/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/Dhqkh2AmBg3/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "Happy New Year 2027!",
+      "image_url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/959001745_18128588174067823_4832564877394854833_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Ir91Qh8m3-wQ7kNvwHQAPPI&_nc_oc=AdrQXBCxrUdwhpTxrwinJPSN3ThPje1jD8YjU2wAC7Zc1i9Ne9nueo2o5FI9N86tCq8&_nc_zt=23&_nc_ht=scontent-atl3-1.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=rnIsTZUKe-clTE5jZzhpdA&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYOQjAXWXJQMF5Hyg5Z9Odo3PqqKZHY_1VVQThyLnGwhA&oe=6B3E01EF",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/Dhqkh2AmBg3/"
+      ],
+      "source_text": "everyone a happy, healthy, and beautiful year ahead. Here’s to another year of sharing good matcha and good vibes! Our first pop-up of 2027 is happening January 3 fishcakehawaii ! Come kick off the new year with us! With aloha, Aloha Matcha Hawaii #alohamatchahawaii #matchapopup #honolulu #2027",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id 209602aebfc7)"
     },
     {
       "brand": "Unlabeled Coffee & Matcha",
@@ -3415,6 +3448,69 @@
       "validated_by": "finder",
       "validated_from": "https://ma.to/event/vegan-sushi-making-class-matcha-23-jan-2027",
       "notes": "found by mato"
+    },
+    {
+      "brand": "Wellnessjourney",
+      "title": "Wellnessjourney matcha pop-up",
+      "start": "2027-01-30T00:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": true,
+      "city": "Chesapeake",
+      "state": "VA",
+      "lat": 36.6794,
+      "lng": -76.3018,
+      "approx": true,
+      "source_id": "hashtag:wellnessjourney",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DhqlMQdDx4M/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhqlMQdDx4M/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "Hey guys! This is what our storefront will eventually offer — our membership tiers, the big experience we're leading up to. This is what our pop-ups will help create, fund, and brand!",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/990842475_18221952064362217_7566552497139232660_n.png?stp=dst-jpg_e35_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=yLhcRtlLeGwQ7kNvwH0wQcr&_nc_oc=AdqZ4Kma8HtDnsVeVUOVnqPAs0hgHu2hf7DtOxa7qTTXK6FF1kfUgDFj4Zm54VSe4rM&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=kvNB8x2-0UhOHGHSH4ymtQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQbS-mjHaSYP9-J9ZL1ZvyZP5bD_qvXNrRL1mirmUw4lEQ&oe=6B3DF734",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "hashtag",
+      "evidence": [
+        "https://www.instagram.com/p/DhqlMQdDx4M/"
+      ],
+      "source_text": "big experience we're leading up to. This is what our pop-ups will help create, fund, and brand! Follow along, or come to our first pop-up on January 30th for more information! 💜 Founding member spots are open, link in bio! Don't miss out! — Lauren, BSN, RN, Founder & CEO thetotalhealthco ·",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id 4a7a12c5b47c)"
+    },
+    {
+      "brand": "Bath",
+      "handle": "bath",
+      "title": "Bath matcha pop-up",
+      "start": "2027-01-30T11:00:00-05:00",
+      "tz": "America/New_York",
+      "all_day": false,
+      "city": "Chesapeake",
+      "state": "VA",
+      "lat": 36.6794,
+      "lng": -76.3018,
+      "approx": true,
+      "source_id": "hashtag:bath",
+      "kind": "popup",
+      "source_url": "https://www.instagram.com/p/DhqtahkjzGN/",
+      "posts": {
+        "instagram": "https://www.instagram.com/p/DhqtahkjzGN/",
+        "tiktok": null,
+        "other": null
+      },
+      "description": "Quick questions — be honest",
+      "image_url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/969949461_18221959198362217_8260995905238017379_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=IB9v4_O0-GwQ7kNvwERuhsf&_nc_oc=AdogxEPms9TL5z8DB9Xc39TtBbXJNNqrj2VuvJGG6jexy1WCwXp_PggJ2iAayibLK24&_nc_zt=23&_nc_ht=scontent-atl3-2.cdninstagram.com&edm=AEVBmj4EAAAA&_nc_gid=kvNB8x2-0UhOHGHSH4ymtQ&_nc_ct=FQQlFBUKLDwVChUCAAAA&oh=00_AQYCXyCIlMClkX8BTTT0-4fhmUD5SW7BYJgn8GfidS2eaQ&oe=6B3DEED3",
+      "confidence": "unsure",
+      "extracted_by": "rule",
+      "via": "graph",
+      "evidence": [
+        "https://www.instagram.com/p/DhqtahkjzGN/"
+      ],
+      "source_text": "And when is the last time you did something just for YOU? If you nodded at even one of those… this is for you. 💜 Our first pop-up is Saturday, January 30 — a steamer sauna session, red light therapy, a matcha you make yourself, and a closing 30-minute sound bath to reset it all. Two sessions: 11",
+      "hold": "hashtag post with no printed place",
+      "notes": "pin at the city centre; held: hashtag post with no printed place (id a054e5a8c8bc)"
     },
     {
       "brand": "Littlefoot Matcha",

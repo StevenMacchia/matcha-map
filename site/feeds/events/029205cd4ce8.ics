@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bayareacoffeecommunity pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:029205cd4ce8@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T094902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Bayareacoffeecommunity matcha pop-up at Uptown Yard
+LOCATION:Uptown Yard\, San Francisco\, CA
+DESCRIPTION:Happy New Year\, everyone!! Here’s our schedule for the month
+ !\nDetails not confirmed yet. Check the brand's post before you go.\nMore:
+  https://matchamap.app/e/029205cd4ce8/
+URL:https://matchamap.app/e/029205cd4ce8/
+GEO:38.005548;-122.290477
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

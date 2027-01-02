@@ -8,17 +8,17 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:213376de02f5@matchamap-cu7.pages.dev
-DTSTAMP:20270101T182028Z
-LAST-MODIFIED:20270101T154902Z
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T034903Z
+DTSTART:20270105T233000Z
+DTEND:20270106T013000Z
 SUMMARY:PotteryChicago pop-up
 LOCATION:Oip\, ME
 DESCRIPTION:Your 2027 personality could be “I made that.”\nMenu: matcha
-  mornings\nDetails not confirmed yet. Check the brand's post before you go
- .\nMore: https://matchamap.app/e/213376de02f5/
+  mornings\nLikely\, not fully confirmed.\nMore: https://matchamap.app/e/21
+ 3376de02f5/
 URL:https://matchamap.app/e/213376de02f5/
-STATUS:TENTATIVE
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

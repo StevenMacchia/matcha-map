@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wellnessjourney pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4a7a12c5b47c@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T094902Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Wellnessjourney matcha pop-up
+LOCATION:Chesapeake\, VA
+DESCRIPTION:Hey guys! This is what our storefront will eventually offer —
+  our membership tiers\, the big experience we're leading up to. This is wh
+ at our pop-ups will help create\, fund\, and brand!\nDetails not confirmed
+  yet. Check the brand's post before you go.\nMore: https://matchamap.app/e
+ /4a7a12c5b47c/
+URL:https://matchamap.app/e/4a7a12c5b47c/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

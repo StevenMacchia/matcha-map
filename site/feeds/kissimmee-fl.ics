@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Kissimmee\, FL
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:2f3df1be5f29@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T094902Z
+DTSTART:20270102T140000Z
+DTEND:20270102T160000Z
+SUMMARY:Musa Tariq matcha pop-up
+LOCATION:Kissimmee\, FL
+DESCRIPTION:HELLO 2027! New year\, new hours\, same MUSA!\nPrice: free\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/2f3df1be5f29/
+URL:https://matchamap.app/e/2f3df1be5f29/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:80541b8383b1@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T034903Z
+DTSTART:20270102T140000Z
+DTEND:20270102T160000Z
+SUMMARY:Musa matcha pop-up
+LOCATION:Kissimmee\, FL
+DESCRIPTION:HELLO 2027! New year\, new hours\, same MUSA!\nPrice: free\nDet
+ ails not confirmed yet. Check the brand's post before you go.\nMore: https
+ ://matchamap.app/e/80541b8383b1/
+URL:https://matchamap.app/e/80541b8383b1/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

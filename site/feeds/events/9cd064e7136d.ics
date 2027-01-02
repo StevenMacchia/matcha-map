@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Centralfl Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:9cd064e7136d@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T094902Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Centralfl Matcha pop-up
+LOCATION:Orlando\, FL
+DESCRIPTION:started the new year doing what we love. our seasonal menu is o
+ fficially live\, and we loved seeing so many of you try our new flavors! a
+ vailable for curbside pickup starting on Monday\nDetails not confirmed yet
+ . Check the brand's post before you go.\nMore: https://matchamap.app/e/9cd
+ 064e7136d/
+URL:https://matchamap.app/e/9cd064e7136d/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

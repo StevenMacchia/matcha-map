@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kettl pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:7f0cad223ab7@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270101T182028Z
+DTSTART:20270102T213000Z
+DTEND:20270102T233000Z
+SUMMARY:Los Angeles: The Matcha Latte\, Pouring & Technique (class)
+LOCATION:Kettl Hollywood Blvd\, 4677 Hollywood Blvd\, Los Angeles\, CA
+DESCRIPTION:Class: An Introduction to Matcha. 01/02 Sat 10:00am ... The cla
+ ss will be held at Kettl Los Feliz 4677 Hollywood Blvd\, Los Angeles\, CA 
+ 90027\nMenu: latte\nMore: https://matchamap.app/e/7f0cad223ab7/
+URL:https://matchamap.app/e/7f0cad223ab7/
+GEO:34.100927;-118.291149
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

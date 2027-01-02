@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"burimatcha","upcoming":[{"id":"653db5637aa4","day":"Saturday, Jan 2","time":"12–8 PM","place":"Dallas, TX","url":"/e/653db5637aa4/","map":"/?event=653db5637aa4"}],"drinks":[],"price":null,"story":"📍DFW mobile matcha cart matcha worth coming back to. saturdays at bslm hq 12-8 ⭐️ event coming up? fill out an inquiry ↓"});

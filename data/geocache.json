@@ -100,6 +100,11 @@
     "lng": -78.81448,
     "source": "nominatim"
   },
+  "1000 larkin st san francisco ca 94109": {
+    "lat": 37.787175,
+    "lng": -122.418187,
+    "source": "nominatim"
+  },
   "1000 lassen drive knightdale nc 27545": {
     "miss": true,
     "at": 1798390485835
@@ -689,6 +694,15 @@
     "lng": -97.748146,
     "source": "nominatim"
   },
+  "11088 olson dr rancho cordova ca 95670": {
+    "lat": 38.598024,
+    "lng": -121.280982,
+    "source": "nominatim"
+  },
+  "11088 olson dr unit a rancho cordova ca 95670": {
+    "miss": true,
+    "at": 1798883877149
+  },
   "1109 south 348th street federal way wa 98003": {
     "lat": 47.289773,
     "lng": -122.319894,
@@ -942,6 +956,11 @@
   "115 jersey street boston ma 02215": {
     "lat": 42.342715,
     "lng": -71.097061,
+    "source": "nominatim"
+  },
+  "115 s 21st ave hollywood fl": {
+    "lat": 26.011063,
+    "lng": -80.14872,
     "source": "nominatim"
   },
   "1150 lake street roselle il 60172": {
@@ -2989,6 +3008,10 @@
   "1941 preston rd ste 1008 plano tx 75093": {
     "miss": true,
     "at": 1798116815834
+  },
+  "1941 preston rd unit 1008 plano tx 75093": {
+    "miss": true,
+    "at": 1798883879488
   },
   "1944 s 1100 e salt lake city ut 84106": {
     "lat": 40.727952,
@@ -6842,6 +6865,11 @@
     "lng": -78.780091,
     "source": "nominatim"
   },
+  "42 e washington st indianapolis in": {
+    "lat": 39.767374,
+    "lng": -86.156681,
+    "source": "nominatim"
+  },
   "420 e church st 115 orlando fl": {
     "miss": true,
     "at": 1796063273878
@@ -7088,6 +7116,11 @@
   "4345 camino de la plaza san ysidro ca 92173": {
     "lat": 32.545342,
     "lng": -117.040263,
+    "source": "nominatim"
+  },
+  "435 5th ave new york ny": {
+    "lat": 40.751227,
+    "lng": -73.982124,
     "source": "nominatim"
   },
   "435 s market street san francisco ca": {
@@ -8435,6 +8468,11 @@
     "lng": -115.223509,
     "source": "nominatim"
   },
+  "6000 w osceola pkwy kissimmee fl": {
+    "lat": 28.342718,
+    "lng": -81.526374,
+    "source": "nominatim"
+  },
   "6007 snell ave san jose ca 95123": {
     "miss": true,
     "at": 1795486753259
@@ -9087,6 +9125,11 @@
   "7007 sea world drive orlando fl": {
     "lat": 28.41101,
     "lng": -81.461876,
+    "source": "nominatim"
+  },
+  "701 bangs ave asbury park nj 07712": {
+    "lat": 40.217273,
+    "lng": -74.011758,
     "source": "nominatim"
   },
   "701 lynnhaven pkwy virginia beach va 23452": {
@@ -10264,6 +10307,10 @@
     "miss": true,
     "at": 1798810281608
   },
+  "915 w parker rd mckinney tx": {
+    "miss": true,
+    "at": 1798862103478
+  },
   "915 w parker rd plano tx": {
     "lat": 33.042497,
     "lng": -96.714713,
@@ -10273,6 +10320,10 @@
     "lat": 33.042497,
     "lng": -96.714713,
     "source": "nominatim"
+  },
+  "915 w parker rd ste 315 mckinney tx": {
+    "miss": true,
+    "at": 1798862102430
   },
   "915 wonder rd stafford va 22554": {
     "lat": 38.424137,
@@ -10541,6 +10592,11 @@
     "source": "nominatim"
   },
   "9603 broadway st pearland tx 77584": {
+    "lat": 29.557173,
+    "lng": -95.36894,
+    "source": "nominatim"
+  },
+  "9603 west broadway st pearland tx 77584": {
     "lat": 29.557173,
     "lng": -95.36894,
     "source": "nominatim"
@@ -13147,6 +13203,11 @@
     "miss": true,
     "at": 1795400366809
   },
+  "venue: chi spot dallas tx": {
+    "lat": 32.945665,
+    "lng": -96.683847,
+    "source": "nominatim-venue"
+  },
   "venue: chicago athletic association chicago il": {
     "lat": 41.881886,
     "lng": -87.625219,
@@ -13940,6 +14001,10 @@
     "miss": true,
     "at": 1798577513122
   },
+  "venue: kitty corner cafe dallas tx": {
+    "miss": true,
+    "at": 1798837012808
+  },
   "venue: knock twice speakeasy detroit mi": {
     "lat": 42.544057,
     "lng": -83.38219,
@@ -14147,6 +14212,11 @@
   "venue: manitoga new york ny": {
     "miss": true,
     "at": 1796947108734
+  },
+  "venue: marion square": {
+    "lat": 32.786834,
+    "lng": -79.935673,
+    "source": "nominatim-venue"
   },
   "venue: market street walk-ins": {
     "miss": true,
@@ -14805,7 +14875,7 @@
   },
   "venue: sapphire social studio": {
     "miss": true,
-    "at": 1798203253211
+    "at": 1798851290872
   },
   "venue: sapphire social studio bedford nh": {
     "miss": true,
@@ -15499,6 +15569,11 @@
   "venue: uptown farmers market": {
     "lat": 44.949536,
     "lng": -93.29705,
+    "source": "nominatim-venue"
+  },
+  "venue: uptown yard san francisco ca": {
+    "lat": 38.005548,
+    "lng": -122.290477,
     "source": "nominatim-venue"
   },
   "venue: usually pops up near richardson/garland richardson tx": {

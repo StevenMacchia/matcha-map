@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cry Baby pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:c82481fcc4d7@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T094902Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Cry Baby pop-up
+LOCATION:Houston\, TX
+DESCRIPTION:Houston\, we’re open till 2 AM with special music curations t
+ onight and tomorrow. Come experience the sound\, the cocktails\, and the c
+ ulture. Come see what Cry Baby is all about.\nDetails not confirmed yet. C
+ heck the brand's post before you go.\nMore: https://matchamap.app/e/c82481
+ fcc4d7/
+URL:https://matchamap.app/e/c82481fcc4d7/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

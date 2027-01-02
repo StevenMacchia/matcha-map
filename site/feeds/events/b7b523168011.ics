@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Kali Roasters pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:b7b523168011@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270101T143134Z
+DTSTART:20270102T200000Z
+DTEND:20270102T220000Z
+SUMMARY:Matcha 101: Introduction to Matcha
+LOCATION:23900 Alessandro Blvd ste d\, 23900 Alessandro Boulevard\, Moreno 
+ Valley\, CA
+DESCRIPTION:Matcha 101: Introduction to Matcha. Saturday\, January 2\, 2027
+ \, 12 PM - 2 PM\, 23900 Alessandro Blvd ste d\, Moreno Valley\, CA. Intera
+ ctive\, bilingual matcha workshop\nMore: https://matchamap.app/e/b7b523168
+ 011/
+URL:https://matchamap.app/e/b7b523168011/
+GEO:33.917358;-117.245531
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Yu-Yubu pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:581001de349c@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270101T182028Z
+DTSTART:20270102T160000Z
+DTEND:20270102T170000Z
+SUMMARY:Matcha Tasting with Chef KYu — One Matcha\, Three Temperatures
+LOCATION:Yu-Yubu\, 520 N Michigan Ave Suite 426\, Chicago\, IL
+DESCRIPTION:Ticketed matcha tasting: one matcha at three temperatures\, plu
+ s roasted hojicha.\nPrice: $55\nMore: https://matchamap.app/e/581001de349c
+ /
+URL:https://matchamap.app/e/581001de349c/
+GEO:41.891402;-87.625522
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

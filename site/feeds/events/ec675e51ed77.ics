@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pilattes pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ec675e51ed77@matchamap-cu7.pages.dev
+DTSTAMP:20270102T114714Z
+LAST-MODIFIED:20270102T114714Z
+DTSTART:20270102T173000Z
+DTEND:20270102T193000Z
+SUMMARY:Pilattes New Year Class - Launch Party: Pilates\, Lattes and Networ
+ king
+LOCATION:435 5th Ave\, 435 5th Ave\, New York\, NY
+DESCRIPTION:Pilattes New Year Class - Launch Party: Pilates\, Lattes and Ne
+ tworking.\nMenu: latte\nMore: https://matchamap.app/e/ec675e51ed77/
+URL:https://matchamap.app/e/ec675e51ed77/
+GEO:40.751227;-73.982124
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
