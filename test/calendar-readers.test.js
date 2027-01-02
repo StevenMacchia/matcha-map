@@ -95,6 +95,7 @@ test("extract: 01/02 with a leading zero or a weekday is a date, 1/2 of a cup is
   assert.deepEqual([days("01/02 Sat 10:00am"), days("1/8 Fri 4pm"), days("1/2 cup of oat milk"), days("1/4 matcha, 3/4 milk")], [1, 1, 0, 0]);
   assert.equal(parseAddress("300 Morgan St NE, Atlanta, GA 30312").city, "Atlanta");
   assert.equal(parseAddress("601 9th Ave S, Nashville, TN 37203").address, "601 9th Ave S");
+  assert.equal(parseAddress("628 N Ave 64, Los Angeles, CA 90042").address, "628 N Ave 64", "an avenue named by its number");
 });
 
 test("a closure line flags a shop only by its whole name and only in the outlet's own state", () => {

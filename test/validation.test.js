@@ -182,6 +182,7 @@ test("legacy events: classified from stored fields; hashtag finds need the date 
   assert.equal(legacyValidation(ev({ extracted_by: "sweep", source_url: "https://letitsimmernewsletter.substack.com/p/x" })).validated_by, "manual");
   const unproved = ev({ extracted_by: "sweep", source_url: "https://kettl.co/products/x", hold: "the quoted line does not print 2027-01-02" });
   assert.deepEqual(legacyValidation(unproved), { hold: unproved.hold }, "a sweep row its quote did not prove is not released by a later read");
+  assert.deepEqual(legacyValidation(ev({ extracted_by: "sweep", hold: HOLD.paste })), { hold: HOLD.paste }, "a date typed in from a social post stays held when it is read back; only data/overrides.json confirms it");
   assert.equal(legacyValidation(ev()).validated_by, "caption");
   assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://www.shopvillagedistrict.com/events/" }), { source: { adapter: "website", schedule_kind: "website" } }).hold, HOLD.pageLegacy, "a page reading from before the explicit-date fix");
   assert.equal(legacyValidation(ev({ source_id: "x", source_url: "https://ma.to/venue/x" }), { source: { adapter: "mato", schedule_kind: "website" } }).validated_by, "finder");

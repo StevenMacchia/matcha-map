@@ -203,6 +203,8 @@ export function legacyValidation(e, { source = null, spread = new Set() } = {}) 
   // A sweep row its own quoted line did not prove (roster.js quoteProof) stays held: citing a page is not enough to release it on the next
   // read (2026-12-24: Kettl Jan 2 and 8, ten Hami Cafe stops). A fresh --apply that proves it does, or a hand check.
   if (QUOTE_HOLD.test(String(e.hold || ""))) return no(e.hold);
+  // A row typed in from a social post was held on entry (HOLD.paste): reading it back is no new proof. data/overrides.json confirms it.
+  if (e.hold === HOLD.paste) return no(e.hold);
   const prefix = prefixOf(e.source_id);
   const post = postUrl(e);
   const url = post || (isUrl(e.source_url) ? e.source_url : (e.evidence || []).find(isUrl));
