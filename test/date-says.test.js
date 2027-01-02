@@ -20,6 +20,8 @@ test("dates that are not a pop-up", () => {
   assert.equal(says("before we take a winter break from 12/20-1/1", "12/20-1/1"), "a break or a closure");
   assert.equal(says("Part-time, mostly Saturday and Sunday, with weekday shifts too. Shifts are between 11:30 AM and 8:15 PM. $14 an hour No experience needed.", "Saturday"), "a job ad");
   assert.equal(says("We are cancelling Sundays’ 01/03 pop-up due to the storm.", "01/03"), "the post cancels it");
+  assert.equal(says("*NOTICE FOR JAN 2ND* We will not have service at Uptown Yard tomorrow due to illness hitting some of us this week", "JAN 2ND"), "the post cancels it");
+  assert.equal(says("Also joining the winter lineup: Raspberry Matcha Available starting January 2nd. See you at TAZA.", "January 2nd"), "a new menu starts that day");
 });
 
 test("real stops in the same kind of post stay", () => {
@@ -31,6 +33,7 @@ test("real stops in the same kind of post stay", () => {
   assert.equal(says("DEC 24 Christmas Eve 11AM - 6PM DEC 25 Christmas Day CLOSED DEC 31 New Year's Eve 11AM - 9PM Saturdays, Dec 26 & Jan 2 MAI BESTIE MAI SOURDOUGH JOURNEY", "Jan 2"), null);
   assert.equal(says("The 1/3 market is cancelled, so our pop-up moved to 1/10 at the same place", "1/10"), null);
   assert.equal(says("Jan 3: 10am-12pm @shopblackbirdcollection", "Jan 3"), null);
+  assert.equal(says("We will be at the market Jan 3, see you there", "Jan 3"), null);
   assert.equal(says("We’re closed Jan 2. Pop-up Jan 2 at Casa Lagree", "Jan 2"), null, "one clean mention keeps the row");
 });
 

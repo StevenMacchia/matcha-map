@@ -19,11 +19,12 @@ import { keepEvent } from "../ingest/lib/write.js";
 const skip = !ocrAvailable() && "tesseract.js not installed";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const lines = (ls, y0, size = 62, fill = "#1d3b1f") => ls.map((l, i) => `<text x="540" y="${y0 + i * Math.round(size * 1.6)}" font-family="Arial, Helvetica, sans-serif" font-size="${size}" font-weight="bold" fill="${fill}" text-anchor="middle">${esc(l)}</text>`).join("");
+// The handle is set a little wide: with the fonts on the GitHub runner the "b" of "testbrand" touched the "r" and was read as "testborand" (2027-01-02).
 // A phone screenshot of a story: 1080 x 2340, the header at the top left, the flyer on a card, the reply bar at the bottom.
 async function phone(handle, age, flyer) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2340"><rect width="100%" height="100%" fill="#26302a"/>
 <rect x="40" y="30" width="1000" height="6" rx="3" fill="#ffffff" opacity="0.9"/><circle cx="90" cy="150" r="42" fill="#8fbf7a"/>
-<text x="150" y="166" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#ffffff">${esc(handle)}</text>
+<text x="150" y="166" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" letter-spacing="2" fill="#ffffff">${esc(handle)}</text>
 <text x="${150 + handle.length * 26 + 30}" y="166" font-family="Arial, Helvetica, sans-serif" font-size="44" fill="#e0e0e0">${esc(age)}</text>
 <rect x="60" y="560" width="960" height="1100" rx="30" fill="#f3f7e9"/>${lines(flyer, 900)}
 <rect x="40" y="2190" width="820" height="100" rx="50" fill="none" stroke="#ffffff" stroke-width="3"/><text x="90" y="2255" font-family="Arial, Helvetica, sans-serif" font-size="40" fill="#ffffff">Send message</text></svg>`;
