@@ -171,6 +171,7 @@ ${!ups.length ? `<p class="dim" data-boiler>Dates come from each brand's own pos
     }
     b += `</section>\n`;
   }
+  b += (x.regHtml || "").replace(/^<section class="pg-reg">/, '<section class="pg-reg" data-rv>');
 
   if (sh.length) {
     // SEO 2026-12-10: the city's own places by tier, then the neighbours' under Nearby (gen-pages.js splitShops)

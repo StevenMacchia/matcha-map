@@ -1,6 +1,7 @@
 // npm run pages: write the static, indexable layer into site/: one page per city (site/city/<st>/<slug>/), one per brand
 // (site/brand/<handle>/), sitemap.xml, robots.txt, and the SEO head of the home page. Runs at the end of `npm run ingest`
 // (never from watch). The pages load no map; they link into the app with ?city=, ?event= and ?brand=.
+import { loadRegulars, liveRegulars, notYetDated, regularsOfCity, regularsOfBrand, regularsHtml } from "./regulars.js";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -755,6 +756,7 @@ ${introText ? `<p class="pg-intro">${esc(introText)}</p>\n` : ""}<p class="pg-su
     }
     add("events", b + `</section>\n`);
   }
+  add("events", x.regHtml || ""); // "Usually here, not confirmed" (tools/regulars.js): never counted, no markup
   // every other verified place past the nearest twelve, by town: the same block in both templates (city-editorial.js moreShopsHtml)
   const EH = x.H || editorialHelpers(d);
   const pool = sh.filter(notChain), top = sh.length > NEARBY_MAX ? pool.slice(0, NEARBY_MAX) : pool;
@@ -804,7 +806,7 @@ ${credited.size ? `<p class="pg-credit">Every pop-up belongs to its brand: ${[..
   let html = plain, legacy = null;
   if (x.v2) {
     const shown = sh.slice(0, NEARBY_MAX);
-    const v2 = cityBodyEditorial(EH, { pastHtml, inSet, h1k: only ? shopWord(shIn.length) : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: introText, indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
+    const v2 = cityBodyEditorial(EH, { regHtml: x.regHtml || "", pastHtml, inSet, h1k: only ? shopWord(shIn.length) : "Matcha pop-ups in", nowMs: x.nowMs, moreShops, c, key, label, lead, intro: introText, indexable, ups, groups: groupByDay(ups, c.tz, today), wk, sh, shown, home, nearby, near3, faqHtml: faqBlock, crumb, mapLinkHtml: mapLink("city=" + key + "&amp;from=city:" + key, "Open " + c.name + " on the map"), ctaHtml, weekendHtml, nearbyCitiesHtml, howHtml, UPDATED });
     html = shell({ ...args, body: v2, tpl2: true, mapHref: `/?city=${key}&amp;from=city:${key}`, look: "editorial", hero: EH.crop(c) });
     legacy = plain; // stamp() compares the plain page's hash once, so the new look moves no lastmod
   }
@@ -994,6 +996,8 @@ export function buildSite(d) {
   const shops = (d.shops || []).filter((s) => s.verified && isFinite(s.lat) && isFinite(s.lng) && s.name);
   const srcById = new Map(sources.map((s) => [s.id, s]));
   const locate = makeCityLocator(cities);
+  const regulars = notYetDated(liveRegulars(d.regulars, nowMs), (d.events || []).filter((e) => isUpcoming(e, nowMs)), nowMs);
+  const regHref = (h) => (brands.has(handleSlug(h)) ? `/brand/${handleSlug(h)}/` : "");
   const updated = new Date(d.generated || nowMs);
   const lastmod = updated.toISOString().slice(0, 10);
   const updatedText = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" }).format(updated);
@@ -1173,7 +1177,7 @@ export function buildSite(d) {
   for (const { c, key, ups, sh, home, nearby, nearest, out, counts, earned } of prep) {
     const queued = earned && !pace.admitted.has(key);
     const indexable = earned && !queued;
-    const pg = cityPage(c, { past: pastByCity.get(k0(c)) || [], stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
+    const pg = cityPage(c, { regHtml: regularsHtml(regularsOfCity(regulars, c), { now: nowMs, brandHref: regHref }), past: pastByCity.get(k0(c)) || [], stateShops: stateShopCities.get(c.state) || 0, d, nowMs, updatedText, cap: lastmod, ups, sh, home, nearby: indexable ? nearby : nearby.slice(0, 3), nearest, near3: near3Of(c, indexable ? liveCities : null), indexable, queued, label: labelOf(c), counts, nearbyTotal: out.length, v2: v2On(key), H: EH });
     const st = stamp(key, pg.html, pg.lastDay, pg);
     files.set(cityPath(c) + "index.html", st.html);
     if (indexable) homeCities.push({ c, ups: ups.length });
@@ -1264,6 +1268,7 @@ ${ups.length ? "" : `<div class="pg-bempty"><svg viewBox="0 0 64 64" aria-hidden
     // UX audit 2026-12-10, item 10: the dates first, right under the header (a visitor from a brand link wants "when and where next");
     // the paragraphs about the brand follow, unchanged
     if (ups.length) body += `<section><h2>Upcoming pop-ups</h2>\n<ul class="pg-list">\n${seriesGroups(ups, tzE).map((g) => (g.list.length > 1 ? seriesCard(g.list) : cards(g.list, true))).join("\n")}\n</ul></section>\n`;
+    body += regularsHtml(regularsOfBrand(regulars, b.slug), { now: nowMs, own: true });
     if (indexable) body += brandAbout({ ...b, name: dn }, { ups, facts: d.brandFacts && d.brandFacts.get(b.slug), locate });
     // N8: next dates, drinks with art and the story, from extra.json when `npm run brand-extras` wrote one
     // wave 3 (finding 22): the extras block repeats the Instagram bio as its story; where the about section already quotes it, the
@@ -1422,7 +1427,7 @@ export function loadData({ root = ROOT, now = new Date() } = {}) {
   const ev = read("site/data/events.json");
   return {
     now, generated: ev.generated, events: pagedNow(ev.events, now),
-    cities: loadCities(root), sources: read("data/sources.json"),
+    cities: loadCities(root), sources: read("data/sources.json"), regulars: loadRegulars(root),
     prevPages: (() => { try { return read("data/pages-lastmod.json"); } catch { return {}; } })(),
     shops: readSiteShops(root).shops || [], // every field: site/data/shops.json is the slim file now
     cityFeeds: new Set(fs.existsSync(path.join(root, "site/feeds")) ? fs.readdirSync(path.join(root, "site/feeds")).filter((n) => n.endsWith(".ics")).map((n) => n.slice(0, -4)) : []),
