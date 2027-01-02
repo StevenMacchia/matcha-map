@@ -156,6 +156,9 @@
       if (p && slug && (p.brands || []).indexOf(slug) >= 0) lt.value = siteLink(e, true);
     }).catch(function () { /* the event link stands */ });
 
+    var bh = String(e.handle || "").replace(/^@/, "").toLowerCase();
+    if (bh) { c = card("All your dates on your website", "A free list that updates when your dates do."); c.appendChild(h("p", "", '<a class="fm-btn alt" href="/dates/?brand=' + esc(encodeURIComponent(bh)) + '">Get your list</a>')); }
+
     c = card("Counter QR", "Print it for the counter. It opens the map.");
     c.id = "qr-card";
     var qrBox = h("div", "pr-qr"); c.appendChild(qrBox);

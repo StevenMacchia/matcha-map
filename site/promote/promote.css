@@ -31,3 +31,6 @@
 }
 /* design 2026-11-23: same column as the header on a wide screen (add.css sets it for the forms; this file loads after it) */
 @media (min-width: 800px) { .pr { max-width: 760px; padding-right: 216px; } }
+/* /dates/: the preview of a brand's dates list */
+.dt-frame { display: block; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.pr .fm-check { display: flex; margin: 0 0 10px; }

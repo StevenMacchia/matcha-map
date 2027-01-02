@@ -48,7 +48,9 @@ function pages() {
   if (brand) list.push(`/brand/${brand}/`);
   list.push("/add/");
   if (ev) list.push(`/promote/?event=${ev}`);
-  list.push("/promote/", "/featured/");
+  list.push("/promote/", "/featured/", "/dates/");
+  const dated = (() => { try { return fs.readdirSync(path.join(SITE, "brand")).sort().find((d) => fs.existsSync(path.join(SITE, "brand", d, "extra.json"))); } catch { return null; } })();
+  if (dated) list.push(`/dates/?brand=${dated}`, `/dates/show/?brand=${dated}`); // a brand with a list: the page that makes it (it holds the list in a frame) and the list itself
   if (ev) list.push(`/e/${ev}/`, `/?event=${ev}`, `/?plan=${ev}`); // the shared-link forms: the card on the map (sometimes before the real map exists), a one-stop plan
   list.push("/weekend/", "/art/gallery.html", "/404.html");
   const social = (() => { try { return fs.readdirSync(path.join(SITE, "social")).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(path.join(SITE, "social", d, "index.html"))).sort().pop(); } catch { return null; } })();
