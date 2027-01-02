@@ -40,11 +40,32 @@ test("the live table leaves out a past day, a row already a validated event and 
   assert.equal(unsureTable(items, new Map()).rows.length, 3, "without the options only the second copy folds");
 });
 
+test("a row only a listing site backs is not queued; one that cites another page still is", () => {
+  const pop = "https://popabout.app/e/1", held = { confidence: "confirmed", hold: "only a listing site says so" };
+  const { rows, listing } = unsureTable([
+    item({ ...held, title: "Listing only", source_url: pop, evidence: [pop, "https://www.popupped.com/listing/?id=1"] }),
+    item({ ...held, title: "Cites the venue", source_url: "https://popabout.app/e/2", evidence: ["https://popabout.app/e/2", "https://venue.example/events"] }),
+    item({ title: "Listing only, unsure", source_url: "https://popabout.app/e/3", evidence: [] }),
+    item({ ...held, title: "Held, own page", source_url: "https://brand.example/e", evidence: [] }),
+  ], new Map());
+  assert.deepEqual(rows.map((r) => r.title), ["Cites the venue", "Held, own page"]);
+  assert.equal(listing, 2);
+  // still listed, not confirmed, exactly as before
+  const p = promote([item({ ...held, title: "B matcha pop-up", state: "TX", city: "Houston", source_url: pop, evidence: [pop] })], [], { now: NOW, overrides: {}, settled: new Map() });
+  assert.deepEqual([p.candidates.length, p.candidates[0].validated_by, !!p.candidates[0].hold], [1, undefined, true]);
+});
+
+test("a row whose event a person dropped does not come back to the queue", () => {
+  const row = item({ title: "Dropped", notes: "held: a date and no place (id 0123456789ab)", hold: "a date and no place" });
+  assert.equal(unsureTable([row], new Map(), { overrides: { "0123456789ab": { drop: true, why: "a class timetable" } } }).rows.length, 0);
+  assert.equal(unsureTable([row], new Map(), { overrides: { "0123456789ab": { city: "Durham" } } }).rows.length, 1);
+});
+
 test("data/review: the open queue is under 20 and every settled entry has a reason", () => {
   const items = readReview();
   // the live queue as `npm run review` prints it: past days, rows already a validated event and second copies are not open
   const events = JSON.parse(fs.readFileSync("data/events.json", "utf8")).events || [];
-  const { rows, text } = unsureTable(items, readSettled(), { now: new Date(), events });
+  const { rows, text } = unsureTable(items, readSettled(), { now: new Date(), events, overrides: JSON.parse(fs.readFileSync("data/overrides.json", "utf8")) });
   // The events lane owns this queue (LADDER.md: "review queue under 20"): open each row's evidence, then settle it in
   // data/review/settled.json (url, day, verdict, why) or fix the item. The message lists the rows so that can start from the failure.
   assert.ok(rows.length < 20, `${rows.length} open review items (npm run review prints them all; settle each in data/review/settled.json):\n${text.split("\n").slice(0, 26).join("\n")}`);

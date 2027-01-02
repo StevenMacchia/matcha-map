@@ -151,6 +151,7 @@ async function main() {
   // Draw a cartoon for new drinks and photo-less events (tools/illustrate; never fails the ingest).
   if (!a.flags.has("no-art")) { const o = await (await import("./lib/art.js")).renderMissingArt({ events: merged.events, sources }); if (o) info(o.line); }
   // Keep the static city and brand pages in step with the data (never from watch).
+  await (await import("../tools/home-cities.js")).run(); // a new brand's home city joins site/cities.js first
   try { const { run } = await import("../tools/gen-pages.js"); const o = run(); info(`pages: ${o.counts.cities} city, ${o.counts.brands} brand`); }
   catch (e) { warn(`pages not regenerated: ${e.message}`); }
   // Calendar and RSS feeds, and one shareable page per upcoming event.

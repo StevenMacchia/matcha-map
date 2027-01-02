@@ -62,13 +62,13 @@ const SCRIPTS = {
 };
 export const STATS_URL = "https://matchamap.app/stats/"; // "What the map finds", tools/gen-stats.js
 // Explicit paths only, each only if it exists. Never `git add -A`.
-export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/city-assets", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/index.html", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json", "data/stats-history.json", "site/stats"];
+export const COMMIT_PATHS = ["data/events.json", "data/review", "data/geocache.json", "data/watchlist.json", "data/hashtags.json", "data/tavily-budget.json", "data/shops.json", "data/shops-extra.json", "data/shop-images.json", "data/shop-images-blocked.json", "data/sources.json", "data/brand-socials.json", "data/roster.json", "data/mentions.json", "data/sweeps", "data/pages.json", "site/data", "site/art", "site/img", "site/feeds", "site/e", "site/city", "site/city-assets", "site/state", "site/brand", "site/weekend", "site/world", "site/og", "site/index.html", "site/cities.js", "site/sitemap.xml", "site/robots.txt", "site/_redirects", "site/social", "tools/brand/outbox", "data/pages-lastmod.json", "data/seo-state.json", "docs/DAILY.md", "LADDER.md", "data/coverage-board.json", "data/stats-history.json", "site/stats"];
 // site/sitemap-1.xml, sitemap-2.xml... exist only once the sitemap passes 45,000 URLs; they are staged by name when present.
 export const sitemapParts = (root = ROOT) => (fs.existsSync(path.join(root, "site")) ? fs.readdirSync(path.join(root, "site")).filter((n) => /^sitemap-\d+\.xml$/.test(n)).map((n) => `site/${n}`) : []);
 // The generators ingest/run.js runs after the data is written, in its order (plus the slim first-paint file `npm run pages` writes).
 const PAGES_SCRIPT = `
 const u = (p) => import(${JSON.stringify(pathToFileURL(ROOT + path.sep).href)} + p);
-for (const [f, fn] of [["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/slim-brands.js", "writeSlimBrands"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"], ["tools/gen-stats.js", "run"]]) {
+for (const [f, fn] of [["tools/home-cities.js", "run"], ["tools/gen-pages.js", "run"], ["tools/slim-events.js", "writeSlim"], ["tools/slim-brands.js", "writeSlimBrands"], ["tools/gen-feeds.js", "run"], ["tools/gen-event-pages.js", "run"], ["tools/gen-weekend.js", "generate"], ["tools/gen-brand-extras.js", "run"], ["tools/gen-world-pages.js", "run"], ["tools/gen-sitemap-extras.js", "run"], ["tools/gen-stats.js", "run"]]) {
   const m = await u(f); await m[fn](); console.log("ok " + f);
 }`;
 
@@ -293,7 +293,11 @@ async function main() {
   // The steps a resync runs again (see commit): pages, seo-gate, smoke, report.
   const pagesStep = async (force = false) => {
     if (!force && state.before && state.before === dataHash()) { rec("pages", "skipped", null, "steps 5 to 7 changed no data"); return; }
-    fromRun("pages", await node(["--input-type=module", "-e", PAGES_SCRIPT]));
+    const r = await node(["--input-type=module", "-e", PAGES_SCRIPT]);
+    fromRun("pages", r);
+    // tools/home-cities.js: a new brand's home city with no point would fail the check on main, so the report names it
+    const gap = r.out.split(/\r?\n/).find((l) => l.startsWith("home cities: "));
+    if (gap) rec("home-cities", "FAILED (soft)", null, gap.trim());
   };
   const gateStep = async () => {
     // --dry prints and writes no state; the daily run never passes --baseline (a person records the first set)
