@@ -16,12 +16,13 @@ const BEFORE = [
   ["orders ship that day", /\b(?:shipp?(?:s|ed|ing)?|ship\s+out)\b(?:\s+(?:out|on|by|starting))*\s*$/i],
   ["an offer ends that day", /\b(?:available|valid|deals?|offers?|special)\b[^.!?\n]{0,24}\b(?:through|thru|until|till?)\s*$/i],
   ["an offer ends that day", /\bnow\s+(?:through|thru|until|till?)\s*$/i],
+  ["a new menu starts that day", /\bavailable\s+(?:starting|beginning)\s+(?:on\s+)?$/i],
   ["a break or a closure", /\b(?:winter|holiday|short|little)?\s*(?:break|closure|vacation)\s+(?:from|until|till?|through|thru)\b[^.!?\n]{0,14}$/i],
   ["the shop is closed", /\b(?:we(?:['’]re| are| will be|['’]ll be)\s+)?closed\s+(?:on\s+|for\s+)?$/i],
   ["shop hours", /\b(?:regular|normal|usual)\s+(?:opening\s+|business\s+|store\s+)?hours\b[^.!?\n]{0,24}$/i],
 ];
 // Anywhere in the sentence the date is in.
-const CANCELLED = /\b(?:cancel(?:l?ed|l?ing)|postpon(?:ed|ing)|called off)\b/i;
+const CANCELLED = /\b(?:cancel(?:l?ed|l?ing)|postpon(?:ed|ing)|called off|(?:will not|won['’]?t|not going to) (?:have (?:service|a pop[\s-]?up)|be (?:at|popping up|serving)))\b/i;
 const NOT_CANCELLED = /\b(?:not|never|isn['’]?t|won['’]?t be)\s+(?:being\s+)?(?:cancel|postpon)|\bcancel\w*\s+(?:polic|fee)|\b(?:re-?scheduled|moved|postponed|new date)\b[^.!?\n]{0,20}\b(?:to|for|is|:)/i;
 // A job ad: the "date" is a weekday shift.
 const JOB = /\$\s?\d+(?:\.\d+)?\s*(?:\/|an?\s+|per\s+)h(?:ou)?r\b[^\n]{0,120}\b(?:experience|handler|resume|apply|availability)\b|\b(?:part|full)[- ]time\b[^\n]{0,120}\bshifts?\b/i;
