@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2027-01-02T13:50:54.706Z",
+ "updated": "2027-01-02T14:09:25.407Z",
  "accounts": [
   {
    "handle": "_b",
@@ -69490,9 +69490,9 @@
    "name": "heymidoriclub",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "san-diego",
+   "city": "San Diego",
+   "state": "CA",
    "how_found": "hand",
    "found_on": "2026-12-31",
    "found_from": "https://www.instagram.com/heymidoriclub/",
@@ -69512,7 +69512,9 @@
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "lat": 32.69991,
+   "lng": -117.14555
   },
   {
    "handle": "heysismatcha",
@@ -98072,9 +98074,9 @@
    "name": "matcha & mo’",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "other",
+   "city": "Kahului",
+   "state": "HI",
    "how_found": "finder",
    "found_on": "2026-11-22",
    "found_from": "tavily",
@@ -98094,7 +98096,9 @@
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "lat": 20.876434,
+   "lng": -156.454864
   },
   {
    "handle": "matcha.dachi",
@@ -133952,9 +133956,9 @@
    "name": "ram_vietnamese_cafe",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "san-antonio",
+   "city": "San Antonio",
+   "state": "TX",
    "how_found": "hashtag",
    "found_on": "2026-12-20",
    "found_from": "https://www.instagram.com/reel/DhJq_mZxZNc/",
@@ -133975,7 +133979,9 @@
     "brand-socials"
    ],
    "notes": "",
-   "watch_status": "watching"
+   "watch_status": "watching",
+   "lat": 29.4628,
+   "lng": -98.5246
   },
   {
    "handle": "ramen",
@@ -147594,9 +147600,9 @@
    "name": "Sean | cafe content guy :D",
    "kind": "brand",
    "platform": "instagram",
-   "metro": "unknown",
-   "city": null,
-   "state": null,
+   "metro": "other",
+   "city": "Honolulu",
+   "state": "HI",
    "how_found": "finder",
    "found_on": "2026-11-22",
    "found_from": "tavily",
@@ -147616,7 +147622,9 @@
     "watchlist"
    ],
    "notes": "",
-   "watch_status": "candidate"
+   "watch_status": "candidate",
+   "lat": 21.29831,
+   "lng": -157.861377
   },
   {
    "handle": "sipscoffeeco",
@@ -182692,8 +182700,8 @@
   "unknown": {
    "unreadable": 1467,
    "dropped": 970,
-   "candidate": 522,
-   "active": 67
+   "candidate": 519,
+   "active": 66
   },
   "philadelphia": {
    "active": 18,
@@ -182705,7 +182713,7 @@
    "quiet": 186,
    "active": 568,
    "unreadable": 52,
-   "candidate": 104,
+   "candidate": 106,
    "dropped": 23
   },
   "new-york": {
@@ -182720,7 +182728,7 @@
    "active": 19,
    "unreadable": 6,
    "dropped": 1,
-   "candidate": 1
+   "candidate": 2
   },
   "austin": {
    "candidate": 5,
@@ -182862,7 +182870,7 @@
   },
   "san-antonio": {
    "candidate": 2,
-   "active": 7,
+   "active": 8,
    "unreadable": 3,
    "quiet": 6,
    "dropped": 1

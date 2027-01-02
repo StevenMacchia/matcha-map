@@ -75,3 +75,5 @@ One line per `node ingest/roster.js --apply` run (docs/ROSTER.md).
 - 2027-01-02 08:19 ET: triangle, oklahoma city, albuquerque, omaha, chicago, dallas; 35 accounts checked, 2 new accounts, 15 new watch-list candidates, events 2 written, 0 merged, 0 reproved, 12 unconfirmed, 0 rejected
 - 2027-01-02 08:50 ET: houston, tampa, los-angeles, bay-area; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 33 written, 0 merged, 0 reproved, 2 unconfirmed, 0 rejected
 - 2027-01-02 08:50 ET: honolulu, san-diego, dallas, los-angeles, san-antonio; 0 accounts checked, 0 new accounts, 0 new watch-list candidates, events 15 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
+- 2027-01-02 09:09 ET: triangle, oklahoma city, albuquerque, omaha, chicago, dallas; 35 accounts checked, 0 new accounts, 13 new watch-list candidates, events 0 written, 0 merged, 2 reproved, 12 unconfirmed, 0 rejected
+- 2027-01-02 09:09 ET: chicago, charlotte; 0 accounts checked, 0 new accounts, 2 new watch-list candidates, events 0 written, 0 merged, 0 reproved, 0 unconfirmed, 0 rejected
