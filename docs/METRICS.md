@@ -9,6 +9,15 @@ Branch `claude/lane-metrics-962e28`, not deployed. Dashboard at `/m/` (noindex, 
 - **Unique visitors per day**: a row `mv:<day>:<salted SHA-256 of address + user agent + day>` with a two-day TTL. First sight of the hash that day marks the view `u:1`. The address is never stored, the hash cannot be turned back, and it changes every day, so nobody can be followed across days.
 - **Feature taps** (`site/metrics.js` -> `POST /api/ev`): map moved, zoom in/out, pin tap, card opened (event or shop id), I'm going, Directions, Calendar, Share, Near me, search, date filter, list tap, Promote, Report, alerts sign-up, theme toggle. The Mattie nudge to the filters (`nudge_shown`, `nudge_show_cafes`, `nudge_not_now`) and `serves_auto` were counted from 2026-12-01 to 2026-12-04; the nudge and the sparse-view rule are gone (the 2026-11-28 view is the default again), so those names only hold old rows. The first-open card that replaced the nudge ("What should the map show you?") sends nothing: the visitor's pick stays on their device. No identifiers. Nothing is sent when `navigator.doNotTrack` is "1" or `globalPrivacyControl` is true.
 
+## Real people (from 2026-12-24)
+
+The "human" class above is only "not a declared bot". From about December 15 to 23 it was mostly crawlers passing as desktop browsers: on December 22, 4,308 "human" visitors made 82 taps, 98% were desktop, and most opened a deep page as their first of the day while naming this site as the referrer. Do not steer by it.
+
+- `site/metrics.js` sends `{ k: "visit", v: <referrer host>, p: <path> }` once per page load, after the first trusted touch, mouse, wheel or key event, and never when `navigator.webdriver` is set.
+- `POST /api/ev` writes one `mf:` row for it, with `u: 1` on the first of the day for that salted hash (`mr:<day>:<hash>`, two-day TTL, same hash as page views).
+- `GET /api/metrics`: `series[].people` (null before counting began) and `windows[w].real` (`people`, `visits`, `referrers`, `states`, `countries`, `groups`, `devices`; all but `visits` and `groups` count each person once a day).
+- Misses: anyone with Do Not Track or Global Privacy Control, and anyone who leaves without touching the page. So it is a floor.
+
 ## City pages to the map
 
 Every link from a city page into the map carries `from=city:<slug>` (`/?city=raleigh-nc&from=city:raleigh-nc`, `/?event=<id>&from=...`, `/?shop=<id>&from=...`; built by `toMap()` in `tools/city-v2.js`; the header's "Open the map" on a city page goes to `/?city=<slug>&from=city:<slug>` too). `test/city-map-links.test.js` checks every committed city page. Without the tag a map open from a city page is a plain home view with referrer `(this site)`, indistinguishable from any other.

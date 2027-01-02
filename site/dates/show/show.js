@@ -1,4 +1,4 @@
-// /dates/show/?brand=<handle>: one brand's upcoming dates, from /brand/<handle>/extra.json (tools/gen-brand-extras.js). It runs inside
+// /dates/show/?brand=<handle>: one brand's upcoming dates, from /data/brand-dates.json (tools/gen-brand-extras.js). It runs inside
 // the brand's own website (an iframe) or as the brand's bio link. No cookies, no storage, no counting. Text only: nothing from the
 // data is ever parsed as HTML. Pure part first (tested in test/dates.test.js).
 (function () {
@@ -10,12 +10,15 @@
   }
   // What to draw at `now`: dates that are over are gone, free shows five, Plus shows all with no Matcha Map line and in the brand's colour.
   function view(x, now) {
-    var d = (x && x.dates) || {}, plus = d.plus || null, rows = d.rows || [];
+    var d = x || {}, plus = d.plus || null, rows = d.rows || [];
     var live = rows.filter(function (r) { return Date.parse(r.end) >= now; });
     var total = Math.max(0, (d.total || 0) - (rows.length - live.length)), shown = plus ? live : live.slice(0, FREE_ROWS);
     return { name: d.name || "", rows: shown, more: Math.max(0, total - shown.length), credit: !plus, color: plus && /^#[0-9a-f]{6}$/i.test(plus.color || "") ? plus.color : "" };
   }
-  var api = { handle: handle, view: view };
+  // The brand's entry in the file, or null when it has no confirmed date ahead.
+  function pick(all, h) { var b = (all && all.brands) || {}; return Object.prototype.hasOwnProperty.call(b, h) ? b[h] : null; }
+  function load(h) { return fetch("/data/brand-dates.json").then(function (r) { if (!r.ok) throw new Error("data"); return r.json(); }).then(function (all) { return pick(all, h); }); }
+  var api = { handle: handle, view: view, pick: pick, load: load };
   if (typeof window !== "undefined") window.MatchaDates = api;
   var box = typeof document !== "undefined" && document.getElementById ? document.getElementById("dates") : null;
   if (!box) return;
@@ -45,9 +48,5 @@
   var q = new URLSearchParams(location.search), h = handle(q.get("brand"));
   if (q.get("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
   if (!h) { empty("This list needs a brand.", "Make yours", SITE + "/dates/"); return; }
-  fetch("/brand/" + h + "/extra.json").then(function (r) {
-    if (r.status === 404) return {};
-    if (!r.ok) throw new Error("data");
-    return r.json();
-  }).then(function (x) { draw(x, h); }).catch(function () { empty("The dates did not load.", "See them on Matcha Map", SITE + "/brand/" + h + "/"); });
+  load(h).then(function (x) { draw(x, h); }).catch(function () { empty("The dates did not load.", "See them on Matcha Map", SITE + "/brand/" + h + "/"); });
 })();

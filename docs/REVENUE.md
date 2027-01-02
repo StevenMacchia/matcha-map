@@ -2,7 +2,7 @@
 
 ## First way to earn: Dates Plus (2027-01-02)
 
-**What.** `/dates/` gives a brand a list of its own upcoming pop-ups and classes for its website or bio link, filled from what the map already knows. Free shows the next five with "Dates by Matcha Map" under them. Plus shows every date (up to 60), in the brand's colour, without that line.
+**What.** `/dates/` gives a brand a list of its own upcoming pop-ups and classes for its website or bio link, filled from what the map already knows (one file, `site/data/brand-dates.json`, written by `npm run brand-extras`). Free shows the next five with "Dates by Matcha Map" under them. Plus shows every date (up to 60), in the brand's colour, without that line.
 
 **Why this one first.** Everything in the November list below sells our visitors, and there are almost none yet (Google and social sent 4 page views in the 7 days to 2026-12-24). A dates list is worth the same to a brand whether the map has ten visitors or ten thousand, because it saves typing the dates twice. The free version also puts Matcha Map on brands' own sites, which is the missing piece for search (`docs/SEO-2026-12.md`).
 

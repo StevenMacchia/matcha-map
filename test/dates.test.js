@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
-import { buildExtras, plusOf, SCHED_FREE } from "../tools/gen-brand-extras.js";
+import { buildDates, plusOf, SCHED_FREE } from "../tools/gen-brand-extras.js";
 import { countable } from "../functions/_lib/metrics.js";
 
 const read = (p) => fs.readFileSync(new URL("../site/dates/" + p, import.meta.url), "utf8");
@@ -11,27 +11,27 @@ const load = (p) => { const c = { window: {} }; vm.runInNewContext(read(p), c); 
 const D = load("show/show.js").MatchaDates, P = load("dates.js").MatchaDatesPage;
 const NOW = new Date("2027-01-02T12:00:00Z");
 const ev = (i, o = {}) => ({ id: "e" + i, brand: "Moon & Bee", handle: "moonbee", kind: "popup", start: `2027-01-${String(i + 3).padStart(2, "0")}T11:00:00-05:00`, end: `2027-01-${String(i + 3).padStart(2, "0")}T15:00:00-05:00`, tz: "America/New_York", venue: "Books", address: "1 Main St", city: "Raleigh", state: "NC", status: "upcoming", confidence: "confirmed", validated_by: "finder", validated: true, ...o });
-const build = (allEvents, plus = null, events = allEvents) => buildExtras({ events, allEvents, plus, now: NOW }).get("moonbee");
+const build = (events, plus = null) => buildDates({ events, plus, now: NOW }).brands.moonbee;
 
 test("only confirmed, live, upcoming dates go in; a class goes in ahead of its day with its title", () => {
   const unproven = ev(1, { validated_by: undefined, validated: false, via: "llm", confidence: "unsure" });
   const x = build([ev(0), unproven, ev(2, { status: "cancelled" }), ev(3, { kind: "class", title: "Whisking 101 (class)" }), ev(4, { start: "2026-12-01T11:00:00-05:00", end: "2026-12-01T12:00:00-05:00" })]);
-  assert.deepEqual(x.dates.rows.map((r) => r.id), ["e0", "e3"]);
-  assert.equal(x.dates.rows[1].what, "Whisking 101");
-  assert.equal(x.dates.rows[0].place, "Books, Raleigh, NC");
-  assert.equal(x.dates.rows[0].end, "2027-01-03T20:00:00.000Z");
+  assert.deepEqual(x.rows.map((r) => r.id), ["e0", "e3"]);
+  assert.equal(x.rows[1].what, "Whisking 101");
+  assert.equal(x.rows[0].place, "Books, Raleigh, NC");
+  assert.equal(x.rows[0].end, "2027-01-03T20:00:00.000Z");
 });
 
-test("a brand whose only dates are classes still gets its list, though the pages show nothing yet", () => {
-  const k = ev(0, { kind: "class", title: "Class" });
-  const x = build([k], null, []);
-  assert.equal(x.upcoming.length, 0);
-  assert.equal(x.dates.total, 1);
+test("a brand with no page, or nothing confirmed ahead, is left out; a paying one stays without the credit", () => {
+  assert.deepEqual(buildDates({ events: [ev(0)], now: NOW, hasPage: () => false }).brands, {});
+  const none = buildDates({ events: [], plus: { brands: { moonbee: { color: "#AA3355", until: "2027-02-01" } } }, now: NOW });
+  assert.equal(D.view(none.brands.moonbee, +NOW).credit, false);
+  assert.equal(D.pick(none, "constructor"), null);
 });
 
 test("free shows five with the credit and says how many more; a date drops off when it ends", () => {
   const x = build(Array.from({ length: 20 }, (_, i) => ev(i)));
-  assert.equal(x.dates.rows.length, SCHED_FREE);
+  assert.equal(x.rows.length, SCHED_FREE);
   const v = D.view(x, +NOW);
   assert.deepEqual([v.rows.length, v.more, v.credit, v.color], [5, 15, true, ""]);
   const later = D.view(x, Date.parse("2027-01-04T21:00:00Z"));

@@ -59,9 +59,9 @@
     var h = D.handle(inp.value), mine = ++turn;
     err.textContent = ""; inp.removeAttribute("aria-invalid");
     if (!h) { err.textContent = "Type your Instagram handle."; inp.setAttribute("aria-invalid", "true"); out.textContent = ""; return; }
-    // the brand page says whether we know the brand; extra.json is only there when it has something to show
-    fetch("/brand/" + h + "/extra.json").then(function (r) {
-      if (r.ok) return r.json();
+    // no dates ahead: the brand page says whether we know the brand
+    D.load(h).then(function (x) {
+      if (x) return x;
       return fetch("/brand/" + h + "/", { method: "HEAD" }).then(function (p) { if (p.ok) return {}; if (p.status === 404) return null; throw new Error("data"); });
     }).then(function (x) {
       if (mine !== turn) return;

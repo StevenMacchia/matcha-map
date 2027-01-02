@@ -28,11 +28,11 @@ import("/search.js").then(function (S) {
 Written to `site/weekend/<city>-<st>/index.html` plus `site/weekend/index.html`. Cards land in `site/og/weekend-<city>-<st>.png` and `site/og/city-<city>-<st>.png` (key = `<slug>-<st>`, same as `/feeds/<key>.ics` and `?city=`; the state is in the name because city slugs repeat across states). `npm run weekend -- --no-og` skips Chrome. `ingest/run.js` runs weekend, brand-extras and sitemap-extras after the feeds and event pages. Link to `/weekend/` from the footer or About if wanted.
 
 ### Brand pages: extras (tools/gen-brand-extras.js, site/brand-extras.js)
-`npm run brand-extras` writes `site/brand/<handle>/extra.json` (next dates, drinks with art, price range, story) for brands with something to show. gen-pages.js has no hook for it; add this one line to the brand page body in `buildSite` (after the `pg-sub` paragraph, before the Upcoming section):
+`npm run brand-extras` writes `site/brand/<handle>/extra.js` (next dates, drinks with art, price range, story) for brands with something to show. gen-pages.js writes this line on every brand page, and brand-extras takes it back out of a noindex page whose brand has nothing to show, so that page asks for no file (the site has a file limit, `tools/file-room.js`):
 ```js
 body += `<div id="brand-extras" data-src="extra.json"></div><script src="/brand-extras.js" defer></script>\n`;
 ```
-The script loads `/weekend.css` itself, builds DOM with textContent only, and renders nothing when `extra.json` is missing. The brand-page CSP already allows `script-src 'self'`.
+The script loads `/weekend.css` itself, builds DOM with textContent only, and renders nothing when `extra.js` is missing. The brand-page CSP already allows `script-src 'self'`.
 
 ### City pages: per-city OG image (gen-pages.js)
 `npm run weekend` renders `site/og/city-<slug>-<st>.png` for every city with an upcoming pop-up. In `shell()` pass an `image` option and use it for `og:image` and `twitter:image` instead of the fixed `${SITE_URL}/og.png`:
