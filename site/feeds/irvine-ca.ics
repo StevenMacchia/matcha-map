@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Irvine\, CA
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:cfa8a5e15b63@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270102T180000Z
+DTEND:20270102T220000Z
+SUMMARY:Ruma Latte at Reset Wellness x TTC Newport Beach (RSVP required)
+LOCATION:TTC Newport Beach\, 11 Clubhouse Dr\, Newport Beach\, CA
+DESCRIPTION:Ruma Latte at Reset Wellness x TTC Newport Beach (RSVP required
+ ). Reset Wellness x TTC Newport Beach (RSVP required)\, Jan 2\, 10am - 2pm
+ \, 11 Clubhouse Dr\, Newport Beach\, CA\nMenu: latte\nMore: https://matcha
+ map.app/e/cfa8a5e15b63/
+URL:https://matchamap.app/e/cfa8a5e15b63/
+GEO:33.609702;-117.881682
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:fcde570f6bf9@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270109T170000Z
+DTEND:20270109T190000Z
+SUMMARY:Ruma Latte at the Mind Over Miles New Year Run
+LOCATION:Jeffrey Open Space Trail\, Irvine\, CA
+DESCRIPTION:Ruma Latte at the Mind Over Miles New Year Run. Mind Over Miles
+  New Year Run\, Jan 9\, Starts at 9am\, Jeffrey Open Trail\nMenu: latte\nL
+ ikely\, not fully confirmed.\nMore: https://matchamap.app/e/fcde570f6bf9/
+URL:https://matchamap.app/e/fcde570f6bf9/
+GEO:33.704245;-117.753067
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

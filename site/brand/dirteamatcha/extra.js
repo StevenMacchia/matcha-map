@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"dirteamatcha","upcoming":[{"id":"4cf2b027f07b","day":"Saturday, Jan 9","time":"8:30 AM–2 PM","place":"Yoga House, McAllen","url":"/e/4cf2b027f07b/","map":"/?event=4cf2b027f07b"}],"drinks":[],"price":null,"story":"Mobile Matcha Bar ⭑.ᐟ Yoga House Jan. 09 8:30am-2pm 6421 N 10th St McAllen, Tx ★ ⋆｡‧˚ʚ🍵ɞ˚‧｡⋆ dm us for events"});

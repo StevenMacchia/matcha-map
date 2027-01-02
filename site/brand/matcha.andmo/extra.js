@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"matcha.andmo","upcoming":[{"id":"f7a2af30a645","day":"Saturday, Jan 2","time":"7 AM","place":"Rise Studio, Kahului","url":"/e/f7a2af30a645/","map":"/?event=f7a2af30a645"},{"id":"bd4b517d287c","day":"Sunday, Jan 3","time":"7 AM","place":"Rise Studio, Kahului","url":"/e/bd4b517d287c/","map":"/?event=bd4b517d287c"}],"drinks":[],"price":null,"story":"📍maui, hawaii matcha pop up 🍵 upcoming event: Rise Studio 1/2 7am & 8:30am classes Rise Studio 1/3 7am & 8:30am classes"});

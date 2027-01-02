@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Humbly Caffeinated pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:4ea041d261e7@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270131T170000Z
+DTEND:20270131T220000Z
+SUMMARY:Humbly Caffeinated at Berk's Beans Coffee
+LOCATION:Berk's Beans Coffee\, 1717 Solano Way STE 12\, Concord\, CA
+DESCRIPTION:Humbly Caffeinated at Berk's Beans Coffee. January Schedule: Su
+ n 1/31\, 9 AM - 2 PM\, Berk's Beans Coffee\, 1717 Solano Way STE 12\, Conc
+ ord\, CA 94520\nMore: https://matchamap.app/e/4ea041d261e7/
+URL:https://matchamap.app/e/4ea041d261e7/
+GEO:37.995179;-122.052565
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

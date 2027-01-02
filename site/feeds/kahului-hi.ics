@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Matcha Map: Kahului\, HI
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:f7a2af30a645@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135054Z
+DTSTART:20270102T170000Z
+DTEND:20270102T190000Z
+SUMMARY:Matcha & Mo' at Rise Studio\, at the 7am and 8:30am classes
+LOCATION:Rise Studio\, 1050 Hookele St\, Kahului\, HI
+DESCRIPTION:Matcha & Mo' at Rise Studio\, at the 7am and 8:30am classes. ma
+ tcha pop up\, upcoming event: Rise Studio 1/2 7am & 8:30am classes\nMore: 
+ https://matchamap.app/e/f7a2af30a645/
+URL:https://matchamap.app/e/f7a2af30a645/
+GEO:20.876434;-156.454864
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:bd4b517d287c@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135054Z
+DTSTART:20270103T170000Z
+DTEND:20270103T190000Z
+SUMMARY:Matcha & Mo' at Rise Studio\, at the 7am and 8:30am classes
+LOCATION:Rise Studio\, 1050 Hookele St\, Kahului\, HI
+DESCRIPTION:Matcha & Mo' at Rise Studio\, at the 7am and 8:30am classes. ma
+ tcha pop up\, upcoming event: Rise Studio 1/3 7am & 8:30am classes\nMore: 
+ https://matchamap.app/e/bd4b517d287c/
+URL:https://matchamap.app/e/bd4b517d287c/
+GEO:20.876434;-156.454864
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

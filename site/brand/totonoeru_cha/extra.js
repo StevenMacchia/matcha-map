@@ -1,1 +1,1 @@
-mmBrandExtra(null);
+mmBrandExtra({"v":1,"brand":"totonoeru_cha","upcoming":[{"id":"40e030dbc60b","day":"Saturday, Jan 9","time":"All day","place":"Little Tokyo Farmers Market, Los Angeles","url":"/e/40e030dbc60b/","map":"/?event=40e030dbc60b"},{"id":"934a7a0bde04","day":"Saturday, Jan 23","time":"All day","place":"Little Tokyo Farmers Market, Los Angeles","url":"/e/934a7a0bde04/","map":"/?event=934a7a0bde04"}],"drinks":[],"price":null,"story":"🌱Japanese Tea advisor Farmers Market l Wholesale I Popup @littletokyocfm 2027 Jan 9.23"});

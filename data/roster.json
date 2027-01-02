@@ -1,6 +1,6 @@
 {
  "note": "The pop-up roster: one row per account behind pop-ups, checked daily through every allowed channel (docs/ROSTER.md). Written by ingest/roster.js.",
- "updated": "2027-01-02T13:20:00.368Z",
+ "updated": "2027-01-02T13:50:54.706Z",
  "accounts": [
   {
    "handle": "_b",
@@ -5012,6 +5012,41 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "amaraatparaiso",
+   "name": "amaraatparaiso",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "ma.to/miami",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    },
+    "mato": {
+     "url": "https://ma.to/venue/amaraatparaiso",
+     "slug": "amaraatparaiso",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "amarenamatcha",
    "name": "amarenamatcha",
    "kind": "brand",
@@ -7831,6 +7866,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "arteaolife",
+   "name": "arteaolife",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "http://crescentcoffeenc.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "arteaomatcha",
@@ -10936,6 +11000,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "baiko_s_matcha",
+   "name": "baiko_s_matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "popabout",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "bakandjo_cafe",
@@ -21418,6 +21511,35 @@
    "lng": -72.607
   },
   {
+   "handle": "buri_matcha",
+   "name": "buri_matcha",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "popabout",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "burimatcha",
    "name": "buri matcha",
    "kind": "brand",
@@ -21439,18 +21561,25 @@
      "from": "data/watchlist.json",
      "last_checked": "2026-12-27T18:15:54.318Z",
      "last_status": "ok, 2 pages, 0 dated lines"
+    },
+    "tiktok": {
+     "handle": "buri.matcha",
+     "from": "data/brand-socials.json",
+     "last_checked": null,
+     "by": "never opened"
     }
    },
    "graph_readable": true,
    "last_event_found": "2027-01-02",
    "events_found": 1,
-   "status": "candidate",
+   "status": "active",
    "source_id": null,
    "from": [
-    "watchlist"
+    "watchlist",
+    "brand-socials"
    ],
    "notes": "",
-   "watch_status": "candidate",
+   "watch_status": "watching",
    "lat": 32.7933,
    "lng": -96.7665
   },
@@ -42808,8 +42937,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-26",
-   "events_found": 0,
+   "last_event_found": "2027-01-09",
+   "events_found": 1,
    "status": "active",
    "source_id": null,
    "from": [
@@ -43437,6 +43566,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "dngdesignz",
+   "name": "dngdesignz",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "https://blackcoffeefw.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "do_not_disturb",
@@ -48792,6 +48950,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "dstswr",
+   "name": "dstswr",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "https://blackcoffeefw.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "dtarlington",
@@ -58742,6 +58929,41 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "freemindthestudio",
+   "name": "freemindthestudio",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "ma.to/new-york",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    },
+    "mato": {
+     "url": "https://ma.to/venue/freemindthestudio",
+     "slug": "freemindthestudio",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "freighthousefarmersmarket",
    "name": "Freight House Farmers Market",
    "kind": "market",
@@ -61732,8 +61954,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-18",
-   "events_found": 0,
+   "last_event_found": "2027-01-23",
+   "events_found": 1,
    "status": "active",
    "source_id": null,
    "from": [
@@ -64259,8 +64481,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2027-01-03",
-   "events_found": 9,
+   "last_event_found": "2027-01-31",
+   "events_found": 15,
    "status": "active",
    "source_id": "green-bean-matcha",
    "from": [
@@ -68766,6 +68988,45 @@
    "dropped_reason": "guessed handle, Graph does not know it"
   },
   {
+   "handle": "hellyeah.helena",
+   "name": "hellyeah.helena",
+   "kind": "venue",
+   "platform": "instagram",
+   "metro": "san-diego",
+   "city": "San Diego",
+   "state": "CA",
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "ma.to/san-diego",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    },
+    "mato": {
+     "url": "https://ma.to/venue/hellyeah.helena",
+     "slug": "hellyeah.helena",
+     "from": "data/watchlist.json",
+     "last_checked": null
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": "2027-01-03",
+   "events_found": 1,
+   "status": "active",
+   "source_id": "hellyeah-helena",
+   "from": [
+    "watchlist",
+    "sources",
+    "brand-socials"
+   ],
+   "notes": "",
+   "watch_status": "watching",
+   "lat": 32.815,
+   "lng": -117.1356
+  },
+  {
    "handle": "hemisfair",
    "name": "Hemisfair",
    "kind": "host",
@@ -69243,8 +69504,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2027-01-23",
+   "events_found": 4,
    "status": "candidate",
    "source_id": null,
    "from": [
@@ -77431,7 +77692,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-27",
+   "last_event_found": "2027-01-30",
    "events_found": 13,
    "status": "active",
    "source_id": "japanvillagebrooklyn",
@@ -87513,6 +87774,35 @@
    "dropped_reason": "no matcha in last 12 posts"
   },
   {
+   "handle": "le_dao_cafe",
+   "name": "le_dao_cafe",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "popabout",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "le-matcha",
    "name": "Le Matcha",
    "kind": "brand",
@@ -96958,8 +97248,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2027-01-16",
+   "events_found": 3,
    "status": "candidate",
    "source_id": null,
    "from": [
@@ -97412,6 +97702,35 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "matcha_muse_coffee",
+   "name": "matcha_muse_coffee",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "popabout",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "matcha_panda_cafe_rittenhouse",
    "name": "matcha_panda_cafe_rittenhouse",
    "kind": "brand",
@@ -97767,8 +98086,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2027-01-03",
+   "events_found": 2,
    "status": "candidate",
    "source_id": null,
    "from": [
@@ -103568,8 +103887,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-28",
-   "events_found": 2,
+   "last_event_found": "2027-01-16",
+   "events_found": 4,
    "status": "active",
    "source_id": null,
    "from": [
@@ -108724,6 +109043,35 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "misskelsar",
+   "name": "misskelsar",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "https://paa.ge/matchamadeinheaven/en",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "missmatcha",
    "name": "𝐌𝐢𝐬𝐬 𝐌𝐚𝐭𝐜𝐡𝐚 ☕︎︎",
    "kind": "brand",
@@ -112426,6 +112774,35 @@
    "notes": "",
    "watch_status": "dropped",
    "dropped_reason": "no matcha in last 12 posts"
+  },
+  {
+   "handle": "mr._mrs.ou",
+   "name": "mr._mrs.ou",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "https://drinkalmatcha.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "mrs.stript",
@@ -133589,8 +133966,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-06",
-   "events_found": 0,
+   "last_event_found": "2027-01-10",
+   "events_found": 1,
    "status": "active",
    "source_id": null,
    "from": [
@@ -134288,7 +134665,7 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-27",
+   "last_event_found": "2027-01-03",
    "events_found": 11,
    "status": "active",
    "source_id": "readtalltales",
@@ -135423,8 +135800,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-05",
-   "events_found": 1,
+   "last_event_found": "2027-01-02",
+   "events_found": 2,
    "status": "active",
    "source_id": null,
    "from": [
@@ -138515,8 +138892,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2026-12-27",
-   "events_found": 0,
+   "last_event_found": "2027-01-09",
+   "events_found": 3,
    "status": "active",
    "source_id": "ruma-latte",
    "from": [
@@ -141295,6 +141672,35 @@
    ],
    "notes": "",
    "watch_status": "unreadable"
+  },
+  {
+   "handle": "sashimilovers5.kt",
+   "name": "sashimilovers5.kt",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "https://chongmatcha.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
   },
   {
    "handle": "satellitecoffee",
@@ -147202,8 +147608,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2027-01-08",
+   "events_found": 3,
    "status": "candidate",
    "source_id": null,
    "from": [
@@ -154140,6 +154546,35 @@
    "watch_status": "candidate"
   },
   {
+   "handle": "sunflowerman",
+   "name": "sunflowerman",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "mention",
+   "found_on": "2027-01-02",
+   "found_from": "https://blackcoffeefw.com/",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "sunhousesac",
    "name": "sunhousesac",
    "kind": "brand",
@@ -160186,6 +160621,35 @@
    "watch_status": "unreadable"
   },
   {
+   "handle": "the_matcha_box",
+   "name": "the_matcha_box",
+   "kind": "brand",
+   "platform": "instagram",
+   "metro": "unknown",
+   "city": null,
+   "state": null,
+   "how_found": "finder",
+   "found_on": "2027-01-02",
+   "found_from": "popabout",
+   "channels": {
+    "graph": {
+     "last_checked": null,
+     "readable": null,
+     "by": "the hourly watch (Graph API)"
+    }
+   },
+   "graph_readable": null,
+   "last_event_found": null,
+   "events_found": 0,
+   "status": "candidate",
+   "source_id": null,
+   "from": [
+    "watchlist"
+   ],
+   "notes": "",
+   "watch_status": "candidate"
+  },
+  {
    "handle": "the_matchabar",
    "name": "The Matcha Bar",
    "kind": "brand",
@@ -163365,8 +163829,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": "2027-02-15",
-   "events_found": 29,
+   "last_event_found": "2027-02-16",
+   "events_found": 31,
    "status": "active",
    "source_id": "hami-cafe",
    "from": [
@@ -169114,8 +169578,8 @@
     }
    },
    "graph_readable": true,
-   "last_event_found": null,
-   "events_found": 0,
+   "last_event_found": "2027-01-23",
+   "events_found": 2,
    "status": "candidate",
    "source_id": null,
    "from": [
@@ -182228,7 +182692,7 @@
   "unknown": {
    "unreadable": 1467,
    "dropped": 970,
-   "candidate": 508,
+   "candidate": 522,
    "active": 67
   },
   "philadelphia": {
@@ -182253,7 +182717,7 @@
   },
   "san-diego": {
    "quiet": 23,
-   "active": 18,
+   "active": 19,
    "unreadable": 6,
    "dropped": 1,
    "candidate": 1
@@ -182272,11 +182736,11 @@
    "quiet": 2
   },
   "dallas": {
-   "active": 39,
+   "active": 40,
    "dropped": 3,
    "quiet": 17,
    "unreadable": 7,
-   "candidate": 9
+   "candidate": 8
   },
   "denver": {
    "active": 22,
@@ -182325,10 +182789,10 @@
   },
   "miami": {
    "active": 26,
-   "candidate": 4,
    "dropped": 6,
    "unreadable": 4,
-   "quiet": 22
+   "quiet": 22,
+   "candidate": 4
   },
   "phoenix": {
    "quiet": 13,

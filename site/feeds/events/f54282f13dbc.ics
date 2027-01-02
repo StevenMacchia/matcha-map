@@ -8,19 +8,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:f54282f13dbc@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270102T034903Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270103T160000Z
 DTEND:20270103T220000Z
-SUMMARY:UNLABELED Coffee and Matcha pop-up
-LOCATION:1600 Bonita Ave\, Los Angeles\, CA
+SUMMARY:Unlabeled Coffee & Matcha at Kuns Park
+LOCATION:Los Angeles\, CA
 DESCRIPTION:Happy New Year 2027! Kick off the new year with us at Kuns Park
   (12/31–1/3) — and don’t miss your last week for our Gingerbread Lat
- te before it’s gone.\nMenu: latte\nLikely\, not fully confirmed.\nMore: 
- https://matchamap.app/e/f54282f13dbc/
+ te before it’s gone.\nMenu: latte\nDetails not confirmed yet. Check the 
+ brand's post before you go.\nMore: https://matchamap.app/e/f54282f13dbc/
 URL:https://matchamap.app/e/f54282f13dbc/
-GEO:34.103786;-117.778782
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

@@ -7,8 +7,53 @@ X-WR-CALNAME:Matcha Map: Tampa\, FL
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:c1c7ab94fc11@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270102T130000Z
+DTEND:20270102T180000Z
+SUMMARY:Green Bean Matcha at MAA Breakwater
+LOCATION:MAA Breakwater\, 5432 W Tyson Ave\, Tampa\, FL
+DESCRIPTION:Green Bean Matcha at MAA Breakwater.\nLikely\, not fully confir
+ med.\nMore: https://matchamap.app/e/c1c7ab94fc11/
+URL:https://matchamap.app/e/c1c7ab94fc11/
+GEO:27.886691;-82.539253
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:62f8bc766d72@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270103T130000Z
+DTEND:20270103T180000Z
+SUMMARY:Green Bean Matcha at Solidcore Hyde Park
+LOCATION:Solidcore Hyde Park\, 732 S Village Cir\, Tampa\, FL
+DESCRIPTION:Green Bean Matcha at Solidcore Hyde Park.\nMore: https://matcha
+ map.app/e/62f8bc766d72/
+URL:https://matchamap.app/e/62f8bc766d72/
+GEO:27.936681;-82.475555
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:25c68f78edfb@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T131919Z
+DTSTART:20270106T150000Z
+DTEND:20270106T190000Z
+SUMMARY:Flour My Day matcha pop-up
+LOCATION:Tampa\, FL
+DESCRIPTION:Flour My Day matcha pop-up.\nDetails not confirmed yet. Check t
+ he brand's post before you go.\nMore: https://matchamap.app/e/25c68f78edfb
+ /
+URL:https://matchamap.app/e/25c68f78edfb/
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:d91a1137b0f0@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
+DTSTAMP:20270102T135058Z
 LAST-MODIFIED:20261231T114558Z
 DTSTART:20270107T230000Z
 DTEND:20270108T030000Z
@@ -23,55 +68,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:d091d58f4176@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20261229T144902Z
-DTSTART:20270109T153000Z
-DTEND:20270109T170000Z
-SUMMARY:January matcha pop-up at Sentosa Epperson Apartments
-LOCATION:Sentosa Epperson Apartments\, Tampa\, FL
-DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
- t confirmed yet. Check the brand's post before you go.\nMore: https://matc
- hamap.app/e/d091d58f4176/
-URL:https://matchamap.app/e/d091d58f4176/
-GEO:28.271043;-82.280794
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:a799740d9dd9@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20261229T144902Z
-DTSTART:20270116T120000Z
-DTEND:20270116T140000Z
-SUMMARY:January matcha pop-up at Culture Pilates Dade City -Tpm
-LOCATION:Tampa\, FL
-DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
- t confirmed yet. Check the brand's post before you go.\nMore: https://matc
- hamap.app/e/a799740d9dd9/
-URL:https://matchamap.app/e/a799740d9dd9/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:e8c8d3308366@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20261229T144902Z
-DTSTART:20270123T120000Z
-DTEND:20270123T140000Z
-SUMMARY:January matcha pop-up at Culture Pilates Dade City -Tpm
-LOCATION:Tampa\, FL
-DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
- t confirmed yet. Check the brand's post before you go.\nMore: https://matc
- hamap.app/e/e8c8d3308366/
-URL:https://matchamap.app/e/e8c8d3308366/
-STATUS:TENTATIVE
+UID:2c9424175fc9@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270123T130000Z
+DTEND:20270123T190000Z
+SUMMARY:Green Bean Matcha at [solidcore] Hyde Park
+LOCATION:[solidcore] Hyde Park\, 732 S Village Cir\, Suite F\, Tampa\, FL
+DESCRIPTION:Green Bean Matcha at [solidcore] Hyde Park. January 23 (Sat) [s
+ olidcore] Hyde Park\, 8:00am to 2:00pm\, Hyde Park Tampa\nMore: https://ma
+ tchamap.app/e/2c9424175fc9/
+URL:https://matchamap.app/e/2c9424175fc9/
+GEO:27.936681;-82.475555
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:f80bfcdbc265@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270101T182028Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270123T150000Z
 DTEND:20270123T200000Z
 SUMMARY:Uma Matcha at Sunshine Market at Midtown Tampa
@@ -86,39 +101,24 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
-UID:7d54e0e82568@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20261229T144902Z
-DTSTART:20270124T150000Z
-DTEND:20270124T170000Z
-SUMMARY:January matcha pop-up at The Carmina Plant City
-LOCATION:Tampa\, FL
-DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
- t confirmed yet. Check the brand's post before you go.\nMore: https://matc
- hamap.app/e/7d54e0e82568/
-URL:https://matchamap.app/e/7d54e0e82568/
-STATUS:TENTATIVE
-CATEGORIES:Matcha
-END:VEVENT
-BEGIN:VEVENT
-UID:36932bfe5ec4@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20261229T144902Z
+UID:720c2a0c8622@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
 DTSTART:20270130T150000Z
-DTEND:20270130T170000Z
-SUMMARY:January matcha pop-up at Bainbridge Wesley Chapel
-LOCATION:Bainbridge Wesley Chapel\, Tampa\, FL
-DESCRIPTION:New month\, more matcha\, and plenty of good vibes!\nDetails no
- t confirmed yet. Check the brand's post before you go.\nMore: https://matc
- hamap.app/e/36932bfe5ec4/
-URL:https://matchamap.app/e/36932bfe5ec4/
-GEO:28.195285;-82.279256
-STATUS:TENTATIVE
+DTEND:20270130T190000Z
+SUMMARY:Green Bean Matcha at Fitlife Foods
+LOCATION:Fitlife Foods\, 1902 S Dale Mabry Hwy\, Tampa\, FL
+DESCRIPTION:Green Bean Matcha at Fitlife Foods. January 30 (Sat) Fitlife Fo
+ ods\, 10:00am to 2:00pm\, South Tampa\nMore: https://matchamap.app/e/720c2
+ a0c8622/
+URL:https://matchamap.app/e/720c2a0c8622/
+GEO:27.927988;-82.505406
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:ecec5eb3402d@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
+DTSTAMP:20270102T135058Z
 LAST-MODIFIED:20261231T114558Z
 DTSTART:20270130T153000Z
 DTEND:20270130T193000Z
@@ -130,6 +130,22 @@ DESCRIPTION:Matcha by Papi Cart Tampa at A Valentine's Experience by ELEVAT
  More: https://matchamap.app/e/ecec5eb3402d/
 URL:https://matchamap.app/e/ecec5eb3402d/
 STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:d682670b7095@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270131T130000Z
+DTEND:20270131T190000Z
+SUMMARY:Green Bean Matcha at Pilates Social Tampa
+LOCATION:Pilates Social Tampa\, 4203 W El Prado Blvd\, Tampa\, FL
+DESCRIPTION:Green Bean Matcha at Pilates Social Tampa. January 31 (Sun) Pil
+ ates Social Tampa\, 8:00am to 2:00pm\, South Tampa\nMore: https://matchama
+ p.app/e/d682670b7095/
+URL:https://matchamap.app/e/d682670b7095/
+GEO:27.911653;-82.514517
+STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 END:VCALENDAR

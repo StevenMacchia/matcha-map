@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Frankie’s Matcha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:05cf6dec874f@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
+DTSTART:20270108T140000Z
+DTEND:20270108T200000Z
+SUMMARY:Frankie’s Matcha cafe residency
+LOCATION:Read The Room\, 691 John Wesley Dobbs Ave NE Unit P\, Atlanta\, GA
+DESCRIPTION:Details not confirmed yet. Check the brand's post before you go
+ .\nMore: https://matchamap.app/e/05cf6dec874f/
+URL:https://matchamap.app/e/05cf6dec874f/
+GEO:33.759316;-84.364679
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

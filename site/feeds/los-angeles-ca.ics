@@ -8,25 +8,24 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:b5a2f447a150@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270102T034903Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270102T153000Z
 DTEND:20270102T220000Z
-SUMMARY:UNLABELED Coffee and Matcha pop-up
-LOCATION:1600 Bonita Ave\, Los Angeles\, CA
+SUMMARY:Unlabeled Coffee & Matcha at Kuns Park
+LOCATION:Los Angeles\, CA
 DESCRIPTION:Happy New Year 2027! Kick off the new year with us at Kuns Park
   (12/31–1/3) — and don’t miss your last week for our Gingerbread Lat
- te before it’s gone.\nMenu: latte\nLikely\, not fully confirmed.\nMore: 
- https://matchamap.app/e/b5a2f447a150/
+ te before it’s gone.\nMenu: latte\nDetails not confirmed yet. Check the 
+ brand's post before you go.\nMore: https://matchamap.app/e/b5a2f447a150/
 URL:https://matchamap.app/e/b5a2f447a150/
-GEO:34.103786;-117.778782
-STATUS:CONFIRMED
+STATUS:TENTATIVE
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:7f0cad223ab7@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270101T182028Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270102T213000Z
 DTEND:20270102T233000Z
 SUMMARY:Los Angeles: The Matcha Latte\, Pouring & Technique (class)
@@ -40,25 +39,89 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:8604792a89f9@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Commute Coffee at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Commute Coffee at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Sun January 3\, Commute Coffee\nMore: https://matchamap.app/e/8
+ 604792a89f9/
+URL:https://matchamap.app/e/8604792a89f9/
+GEO:34.119142;-118.178639
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:f54282f13dbc@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270102T034903Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270103T160000Z
 DTEND:20270103T220000Z
-SUMMARY:UNLABELED Coffee and Matcha pop-up
-LOCATION:1600 Bonita Ave\, Los Angeles\, CA
+SUMMARY:Unlabeled Coffee & Matcha at Kuns Park
+LOCATION:Los Angeles\, CA
 DESCRIPTION:Happy New Year 2027! Kick off the new year with us at Kuns Park
   (12/31–1/3) — and don’t miss your last week for our Gingerbread Lat
- te before it’s gone.\nMenu: latte\nLikely\, not fully confirmed.\nMore: 
- https://matchamap.app/e/f54282f13dbc/
+ te before it’s gone.\nMenu: latte\nDetails not confirmed yet. Check the 
+ brand's post before you go.\nMore: https://matchamap.app/e/f54282f13dbc/
 URL:https://matchamap.app/e/f54282f13dbc/
-GEO:34.103786;-117.778782
+STATUS:TENTATIVE
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:3f7074a0dff7@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270107T170000Z
+DTEND:20270107T210000Z
+SUMMARY:Commute Coffee at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Commute Coffee at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Thu January 7\, Commute Coffee\nMore: https://matchamap.app/e/3
+ f7074a0dff7/
+URL:https://matchamap.app/e/3f7074a0dff7/
+GEO:34.119142;-118.178639
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:40e030dbc60b@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135054Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Totonoeru Cha at Little Tokyo Farmers Market
+LOCATION:Little Tokyo Farmers Market\, 244 S San Pedro St\, Los Angeles\, C
+ A
+DESCRIPTION:Totonoeru Cha at Little Tokyo Farmers Market. Farmers Market\, 
+ Popup \, Little Tokyo Farmers Market\, 2027 Jan 9\nMore: https://matchamap
+ .app/e/40e030dbc60b/
+URL:https://matchamap.app/e/40e030dbc60b/
+GEO:34.047392;-118.241906
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:5d68b28fc8ce@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Café Alegría at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Café Alegría at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Sun January 10\, Cafe Alegria\nMore: https://matchamap.app/e/5d
+ 68b28fc8ce/
+URL:https://matchamap.app/e/5d68b28fc8ce/
+GEO:34.119142;-118.178639
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
 UID:80d66e909cd5@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
+DTSTAMP:20270102T135058Z
 LAST-MODIFIED:20261231T231912Z
 DTSTART:20270111T000000Z
 DTEND:20270111T030000Z
@@ -73,9 +136,25 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:5cfb6d4b1872@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270114T170000Z
+DTEND:20270114T210000Z
+SUMMARY:Commute Coffee at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Commute Coffee at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Thu January 14\, Commute Coffee\nMore: https://matchamap.app/e/
+ 5cfb6d4b1872/
+URL:https://matchamap.app/e/5cfb6d4b1872/
+GEO:34.119142;-118.178639
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:610c59d6b75e@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
-LAST-MODIFIED:20270101T182028Z
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T133428Z
 DTSTART:20270117T020000Z
 DTEND:20270117T040000Z
 SUMMARY:LAIDREY & standstill | TEA\, MATCHA & INTENTION
@@ -89,8 +168,57 @@ STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT
 BEGIN:VEVENT
+UID:863e05cd7645@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Café Alegría at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Café Alegría at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Sun January 17\, Cafe Alegria\nMore: https://matchamap.app/e/86
+ 3e05cd7645/
+URL:https://matchamap.app/e/863e05cd7645/
+GEO:34.119142;-118.178639
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:94b605dcec06@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270121T170000Z
+DTEND:20270121T210000Z
+SUMMARY:Commute Coffee at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Commute Coffee at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Thu January 21\, Commute Coffee\nMore: https://matchamap.app/e/
+ 94b605dcec06/
+URL:https://matchamap.app/e/94b605dcec06/
+GEO:34.119142;-118.178639
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:934a7a0bde04@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135054Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Totonoeru Cha at Little Tokyo Farmers Market
+LOCATION:Little Tokyo Farmers Market\, 244 S San Pedro St\, Los Angeles\, C
+ A
+DESCRIPTION:Totonoeru Cha at Little Tokyo Farmers Market. Farmers Market\, 
+ Popup \, Little Tokyo Farmers Market\, 2027 Jan 23\nMore: https://matchama
+ p.app/e/934a7a0bde04/
+URL:https://matchamap.app/e/934a7a0bde04/
+GEO:34.047392;-118.241906
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
 UID:e5a6ddf1887f@matchamap-cu7.pages.dev
-DTSTAMP:20270102T114714Z
+DTSTAMP:20270102T135058Z
 LAST-MODIFIED:20261231T231912Z
 DTSTART:20270123T180000Z
 DTEND:20270123T210000Z
@@ -101,6 +229,38 @@ DESCRIPTION:Manzil x Rivian Manzil x Rivian \, Saturday\, January 23\, 2027
  atchamap.app/e/e5a6ddf1887f/
 URL:https://matchamap.app/e/e5a6ddf1887f/
 GEO:33.990078;-118.459909
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:e223de743fab@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270128T170000Z
+DTEND:20270128T210000Z
+SUMMARY:Commute Coffee at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Commute Coffee at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Thu January 28\, Commute Coffee\nMore: https://matchamap.app/e/
+ e223de743fab/
+URL:https://matchamap.app/e/e223de743fab/
+GEO:34.119142;-118.178639
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+BEGIN:VEVENT
+UID:11034bb15200@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Commute Coffee at La Vecina
+LOCATION:La Vecina\, 628 N Ave 64\, Los Angeles\, CA
+DESCRIPTION:Commute Coffee at La Vecina. Jan 2027 popups\, La Vecina\, High
+ land Park: Sun January 31\, Commute Coffee\nMore: https://matchamap.app/e/
+ 11034bb15200/
+URL:https://matchamap.app/e/11034bb15200/
+GEO:34.119142;-118.178639
 STATUS:CONFIRMED
 CATEGORIES:Matcha
 END:VEVENT

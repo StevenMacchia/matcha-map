@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Humbly Caffeinated pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:bc724cc65dc9@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135044Z
+DTSTART:20270117T170000Z
+DTEND:20270117T220000Z
+SUMMARY:Humbly Caffeinated at Boichik Bagels
+LOCATION:Boichik Bagels\, 2980 Treat Blvd\, Concord\, CA
+DESCRIPTION:Humbly Caffeinated at Boichik Bagels. January Schedule: Sun 1/1
+ 7\, 9 AM - 2 PM\, Boichik Bagels\, 2980 Treat Blvd\, Concord\, CA 94518\nM
+ ore: https://matchamap.app/e/bc724cc65dc9/
+URL:https://matchamap.app/e/bc724cc65dc9/
+GEO:37.938460;-122.025641
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR

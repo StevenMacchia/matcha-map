@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Matcha Map//Pop-ups//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Totonoeru Cha pop-up
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:934a7a0bde04@matchamap-cu7.pages.dev
+DTSTAMP:20270102T135058Z
+LAST-MODIFIED:20270102T135054Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Totonoeru Cha at Little Tokyo Farmers Market
+LOCATION:Little Tokyo Farmers Market\, 244 S San Pedro St\, Los Angeles\, C
+ A
+DESCRIPTION:Totonoeru Cha at Little Tokyo Farmers Market. Farmers Market\, 
+ Popup \, Little Tokyo Farmers Market\, 2027 Jan 23\nMore: https://matchama
+ p.app/e/934a7a0bde04/
+URL:https://matchamap.app/e/934a7a0bde04/
+GEO:34.047392;-118.241906
+STATUS:CONFIRMED
+CATEGORIES:Matcha
+END:VEVENT
+END:VCALENDAR
