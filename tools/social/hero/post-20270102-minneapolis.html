@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- p11 Ink line, city feature: Minneapolis. Every city composition was in the last fifteen posts, so the one used longest ago (p11, 28 December). No city feature for it before.
+     Ink page, the city in Cream on one line, the real map crop as a hard-edged window at its own scale, the count as an Usucha label; Mattie surprised. Map: matchamap.app at 44.957,-93.262 z12 taken today (assets/map-minneapolis-0102.png), app chrome hidden.
+     Count from data/shops.json today: 28 places within 15 miles of downtown (44.97,-93.26), 7 of them tier shop. The caption's three are rows of the same file in the city itself; Caphin had its own post on 21 December, so it is not named again.
+     Words on the image: 4 (Minneapolis, 28 places nearby). -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="hero.css">
+<style>
+  p { white-space: nowrap; }
+  .canvas { background: var(--ink); color: var(--cream); }
+  .map { left: 0; top: 0; width: 1080px; height: 940px; overflow: hidden; }
+  .map img { position: absolute; left: 0; top: -300px; width: 1080px; height: 1350px; display: block; }
+  .city { left: 58px; top: 984px; font-size: 196px; line-height: 1; letter-spacing: -0.035em; }
+  .count { left: 72px; top: 1236px; color: var(--usucha); }
+  .sig { right: 72px; top: 1222px; }
+</style></head>
+<body><div class="canvas">
+<div class="map"><img src="assets/map-minneapolis-0102.png" alt=""></div>
+  <p class="disp it city" data-blk>Minneapolis</p>
+  <p class="label count" data-blk>28 places nearby</p>
+  <div class="sig" data-blk><svg viewBox="0 0 64 64"><use href="#m-surprised" width="64" height="64"/></svg><span>Matcha Map</span></div>
+</div></body></html>
