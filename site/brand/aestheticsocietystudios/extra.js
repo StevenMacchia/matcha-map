@@ -1,0 +1,1 @@
+mmBrandExtra({"v":1,"brand":"aestheticsocietystudios","upcoming":[{"id":"c41dd727434d","day":"Saturday, Jan 2","time":"10 AM–2 PM","place":"Aesthetic Society Studios, Hollywood","url":"/e/c41dd727434d/","map":"/?event=c41dd727434d"}],"drinks":[],"price":null,"story":""});
