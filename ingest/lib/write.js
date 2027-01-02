@@ -14,7 +14,7 @@ import { normCountry, countryOf } from "./country.js";
 import { STATES as US_STATES, zonedIso } from "./tz.js";
 import { isValidated, validationOf, withValidation, VFIELDS, legacyValidation, spreadPosts, gateEvents, descriptionDates } from "./validate.js";
 import { toItem, writeReview } from "./review.js";
-import { readerOf, markValidated, MENTION } from "./validated.js";
+import { readerOf, markValidated, MENTION, refusedSite } from "./validated.js";
 import { popupSignal } from "./popup-signal.js";
 import { notAPopupDate } from "./date-says.js";
 
@@ -174,6 +174,18 @@ export const isWatchPseudo = (e, sourceIds) => !isPseudoId(e.source_id) && !Stri
 
 // Keep or drop one event. ctx.sourceIds (optional) switches on the watch-list rule.
 let DROPS = null; // data/overrides.json entries with drop: true are removed by id (a human call)
+let BACKED = null; // data/overrides.json ids with the page a person checked (validated_from)
+const backedBy = (id) => { if (!BACKED) { try { BACKED = JSON.parse(fs.readFileSync("data/overrides.json", "utf8")); } catch { BACKED = {}; } } return BACKED[id]?.validated_from || null; };
+const ownPage = (u) => /^https?:\/\//i.test(String(u || "")) && !refusedSite(u);
+// An event found on a site we do not read (validated.js refusedSite) that a person backed with the brand's or the venue's page: that page
+// becomes its source and the refused one leaves the record.
+export function ownSource(e) {
+  if (!refusedSite(e.source_url) && !(e.evidence || []).some(refusedSite)) return e;
+  const source_url = ownPage(e.source_url) ? e.source_url : e.validated_from;
+  if (!ownPage(source_url)) return e;
+  const posts = e.posts && refusedSite(e.posts.other) ? { ...e.posts, other: postsFrom([source_url])?.other || null } : e.posts;
+  return { ...e, source_url, posts, evidence: [...new Set([source_url, ...(e.evidence || []).filter((u) => !refusedSite(u))])] };
+}
 function dropped(id) {
   if (!DROPS) { try { const o = JSON.parse(fs.readFileSync("data/overrides.json", "utf8")); DROPS = new Set(Object.keys(o).filter((k) => o[k] && o[k].drop === true)); } catch { DROPS = new Set(); } }
   return DROPS.has(id);
@@ -184,6 +196,7 @@ export const STALE_YEAR = /(?:instagram|tiktok)\.com/i;
 export const NETWORKING = /^\s*matcha\s*\+\s*meetup\b/i;
 export function keepEvent(e, { sourceIds = null } = {}) {
   if (dropped(e.id)) return false;
+  if (refusedSite(e.source_url) && !ownPage(e.validated_from) && !ownPage(backedBy(e.id))) return false; // a site whose terms forbid reading it
   if (NETWORKING.test(String(e.title || ""))) return false; // the "Matcha + Meetup" networking series is not a pop-up (docs/LANES.md)
   // A caption date with no year rolled to next year: more than 150 days after the post was made (its shortcode's time; accuracy-audit,
   // 2026-12-01: Tea Pulse NYC's Mar 12, 2026 post showed Mar 7, 2027), or, when the URL carries none, after the day we first saw it.
@@ -440,7 +453,7 @@ export function writeEvents(events, { now = new Date(), dataPath = "data/events.
   const gate = gateEvents(events, { now, overrides: readOverridesFile(path.join(path.dirname(dataPath), "overrides.json")) });
   if (reviewDir) holdForReview(gate.held, { now, dir: reviewDir });
   const ovPath = path.join(path.dirname(dataPath), "overrides.json");
-  events = markValidated(snapApprox(applyTimeOverrides(applyCityOverrides(gate.publish, ovPath).events, ovPath).events).events);
+  events = markValidated(snapApprox(applyTimeOverrides(applyCityOverrides(gate.publish.map(ownSource), ovPath).events, ovPath).events).events);
   const generated = new Date(now).toISOString();
   const body = JSON.stringify({ generated, events }, null, 2) + "\n";
   for (const [p, text] of [[dataPath, body], [sitePath, body]]) {

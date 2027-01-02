@@ -39,6 +39,12 @@ export const FINDER = new Set(["mato", "luma", "eventbrite", "eventbrite-api", "
 // is shown as not confirmed, with no pin, until the brand's own post or the venue's page backs it (owner's rule, applied 2027-01-01).
 const LISTING_HOST = /^https?:\/\/(?:www\.)?(?:popabout\.app|popupped\.com)(?:[/?#]|$)/i;
 export const listingOnly = (url) => LISTING_HOST.test(String(url || ""));
+// A site whose terms forbid automated reading (popupped.com, terms read 2027-01-01): do not open it, and no event is kept with it as the
+// source. The morning sweep brought in twelve dates from it on 2027-01-02. One the brand's own account or the venue's page also prints is
+// kept with that page as its source (data/overrides.json validated_from; write.js keepEvent and ownSource). Any host added here is a
+// listing site too (LISTING_HOST), so it never counts as proof.
+const REFUSED_HOST = /^https?:\/\/(?:www\.)?popupped\.com(?:[/?#]|$)/i;
+export const refusedSite = (url) => REFUSED_HOST.test(String(url || ""));
 export const HAND = new Set(["sweep", "manual", "paste"]);
 export const PROJECTION = new Set(["series"]);
 export const HASHTAG = new Set(["hashtag"]);

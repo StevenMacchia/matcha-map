@@ -3570,5 +3570,36 @@
     "lat": 38.908785,
     "lng": -76.997896,
     "why": "Littlefoot's own page: 01.30.27 - 01.31.27, Washington DC, Winter Clubhouse, Union Market Dock 5"
+  },
+  "dd45cb959ecf": {
+    "start": "2027-01-17T12:00:00-08:00",
+    "end": "2027-01-17T16:00:00-08:00",
+    "all_day": false,
+    "validated_by": "manual",
+    "validated_from": "https://luma.com/workshop-i6ig",
+    "city": "San Diego",
+    "state": "CA",
+    "venue": "Muñeca, Art Block Building",
+    "address": "710 13th St, Suite 202",
+    "lat": 32.712767,
+    "lng": -117.152922,
+    "why": "the venue's own Luma page: open studio: coffee & matcha pop-up, January 17, 12 to 4 pm, 710 13th St; free, RSVP required (read 2027-01-02)"
+  },
+  "efb087460dde": {
+    "start": "2027-01-30T12:00:00-08:00",
+    "end": "2027-01-30T15:00:00-08:00",
+    "all_day": false,
+    "validated_by": "manual",
+    "validated_from": "https://luma.com/c3uhwptt",
+    "city": "San Diego",
+    "state": "CA",
+    "venue": "Muñeca, Art Block Building, suite 202",
+    "lat": 32.712767,
+    "lng": -117.152922,
+    "why": "the venue's own Luma page: open studio: matcha pop-up, January 30, 12 to 3 pm, 710 13th St; free, RSVP required (read 2027-01-02). No street is set here: the Pilates & Matcha Social at 710 13th St the same morning is another event, and the duplicate rule would fold the two"
+  },
+  "e5e6b4b4e76a": {
+    "drop": true,
+    "why": "the same event as dd45cb959ecf, which cites the venue's own Luma page and has its name and end time (2027-01-02)"
   }
 }
