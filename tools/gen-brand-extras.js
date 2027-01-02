@@ -1,6 +1,7 @@
-// npm run brand-extras: per brand, a small JSON fragment at site/brand/<handle>/extra.json with the upcoming dates, the
-// distinct drinks (with art paths), the price range and a one-line story. site/brand-extras.js renders it on the brand page.
-// Only brands whose page exists (site/brand/<handle>/index.html) and that have something to show get a fragment.
+// npm run brand-extras: per brand, a small script at site/brand/<handle>/extra.js with the upcoming dates, the distinct
+// drinks (with art paths), the price range and a one-line story. site/brand-extras.js renders it on the brand page.
+// Only brands whose page exists (site/brand/<handle>/index.html) and that have something to show get one; any other brand
+// page is written without the block that asks for it, so no file is published just to say "nothing" (tools/file-room.js).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,6 +71,12 @@ export function buildExtras({ events, sources = [], brands = [], art = null, now
   return out;
 }
 
+const EXTRAS_MARK = 'id="brand-extras"';
+const EXTRAS_RE = /<div id="brand-extras"[^>]*><\/div><script src="\/brand-extras\.js" defer><\/script>\r?\n/;
+// A brand page without the block that loads its extras. An indexable page keeps the block (and gets an empty extra.js): the SEO
+// gate's rule 2 hashes those pages as gen-pages.js wrote them. There were 4 such pages on 2027-01-02, against 2,275 noindex ones.
+export const withoutExtras = (html) => (/<meta name="robots" content="[^"]*noindex/i.test(html) ? html.replace(EXTRAS_RE, "") : html);
+
 export function run({ root = ROOT, now = new Date() } = {}) {
   const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
   const site = path.join(root, "site");
@@ -78,15 +85,18 @@ export function run({ root = ROOT, now = new Date() } = {}) {
   const brands = fs.existsSync(path.join(site, "data", "brands.json")) ? read("site/data/brands.json").brands : [];
   const out = buildExtras({ events: pagedNow(ev.events, now), sources: read("data/sources.json"), brands, art, now,
     hasPage: (slug) => fs.existsSync(path.join(site, "brand", slug, "index.html")) });
-  // Every brand page asks for extra.js (a script, because the page CSP has no connect-src): a brand with extras gets
-  // extra.json plus extra.js calling mmBrandExtra(<that object>); any other brand page gets a stub so the request never 404s.
+  // extra.js is a script because the page CSP has no connect-src: it calls mmBrandExtra(<the object>).
   const bdir = path.join(site, "brand");
   if (fs.existsSync(bdir)) {
     for (const d of fs.readdirSync(bdir)) {
-      if (!fs.existsSync(path.join(bdir, d, "index.html"))) continue;
-      const x = out.get(d), js = path.join(bdir, d, "extra.js"), json = path.join(bdir, d, "extra.json");
-      if (x) { fs.writeFileSync(json, JSON.stringify(x)); fs.writeFileSync(js, `mmBrandExtra(${JSON.stringify(x)});\n`); }
-      else { if (fs.existsSync(json)) fs.rmSync(json); fs.writeFileSync(js, "mmBrandExtra(null);\n"); }
+      const page = path.join(bdir, d, "index.html");
+      if (!fs.existsSync(page)) continue;
+      const x = out.get(d), js = path.join(bdir, d, "extra.js");
+      fs.rmSync(path.join(bdir, d, "extra.json"), { force: true }); // written until 2027-01-02; nothing read it
+      if (x) { fs.writeFileSync(js, `mmBrandExtra(${JSON.stringify(x)});\n`); continue; }
+      const html = fs.readFileSync(page, "utf8"), cut = withoutExtras(html);
+      if (cut === html && html.includes(EXTRAS_MARK)) fs.writeFileSync(js, "mmBrandExtra(null);\n");
+      else { fs.rmSync(js, { force: true }); if (cut !== html) fs.writeFileSync(page, cut); }
     }
   }
   return { count: out.size };
