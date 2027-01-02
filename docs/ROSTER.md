@@ -80,6 +80,8 @@ The other 25 metros are the largest US metropolitan areas by the Census 2023 est
 
 A web search limited to one site gives brand handles without opening Instagram: search "<city> matcha pop-up", "<city> matcha cart" or "<city> matcha farmers market" with the results limited to `instagram.com`. Only the handle in the result's address is used; the page is never opened, and a date in the result text is a lead, not a proof. On 2026-12-31, 63 such searches gave about 156 handles that were not on the watch list. Rotate the wording and the smaller cities, because a repeated search mostly returns the same accounts.
 
+popupped.com is not opened or read: its terms forbid scraping (`docs/LANES.md`). When a search names a pop-up there, find the brand's own account or the venue's page and cite that, or leave it out.
+
 ## Lifecycle
 
 **How an account enters.** Every `--seed`, `--plan`, `--check` and `--apply` first syncs the roster from these sources, so the roster grows with them. Nothing is ever removed.

@@ -26,7 +26,7 @@ import { createGeocoder } from "./lib/geocode.js";
 import { processItems, finalize } from "./lib/pipeline.js";
 import { isDuplicate } from "./lib/dedupe.js";
 import { readEvents, writeEvents, eventId, asClassIfClass, keepEvent, endMs, KEEP_PAST_DAYS } from "./lib/write.js";
-import { validated } from "./lib/validated.js";
+import { validated, refusedSite } from "./lib/validated.js";
 import { VFIELDS } from "./lib/validate.js";
 import { hostItems, popupHandles } from "./lib/hashtags.js";
 import { hasMatcha } from "./adapters/mato.js";
@@ -333,6 +333,7 @@ export function reproof(e, c, ev, { day }) {
 // Why the writer kept no record of a candidate (for "rejected (why)").
 function notKeptWhy(c, merged, now) {
   if (new Date(now).getTime() - endMs(c) > KEEP_PAST_DAYS * 86400000) return `ended more than ${KEEP_PAST_DAYS} days ago`;
+  if (refusedSite(c.source_url)) return "its page is on a site whose terms forbid automated reading (docs/LANES.md): cite the brand's own account or the venue's page";
   if (!keepEvent(c)) return "the writer's noise rules (no matcha signal, a generic title or no state)";
   const h = (merged.held || []).find((x) => x.event?.id === c.id);
   if (h) return `held by the publish gate: ${h.reason}`;
